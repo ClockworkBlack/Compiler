@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 358; not cited yet: 68.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 426; in the chain: 364; not cited yet: 62.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 54 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -137,7 +137,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Banana Native: Ocarina | D12.331, D12.332 |
 | · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
 | · Ship of Harkinian | **not cited yet** |
-| · If a Winlator fork or Eden is ever used | **not cited yet**; staged as UQD1 |
+| · If a Winlator fork or Eden is ever used | D12.423 |
 | Contradictions with the repository | D12.159 |
 | · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | (by its parent section) |
 | Dead ends | **not cited yet**; staged as XPD22 |
@@ -152,8 +152,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | (the file as a whole) |
-| Claims | D3.61, D5.384, D11.140 |
+| Summary | D12.432, D18.236 |
+| Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431 |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | (the file as a whole) |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
@@ -195,9 +195,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UED18 |
-| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144 |
+| Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.111, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
-| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
+| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD3 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
 | · Takeaway | **not cited yet**; staged as UED18 |
 | · Cited Findings | **not cited yet**; staged as UED18 |
@@ -223,11 +223,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | **not cited yet**; staged as UED35, UFD12 |
-| · Takeaway | **not cited yet**; staged as UED35, UFD12 |
-| · Cited Findings | **not cited yet**; staged as UED35, UFD12 |
-| · Inferences | **not cited yet**; staged as UED35, UFD12 |
-| · Gaps | **not cited yet**; staged as UED35, UFD12 |
+| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | D12.444 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | What the Fold 7 can use | **not cited yet**; staged as UED23 |
 | Contradictions with the repository | **not cited yet**; staged as UED5 |
 | Dead ends | **not cited yet**; staged as research-adreno-830-link11-02 |
@@ -351,7 +351,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D11.196, D11.197 |
-| Claims table | D11.198, D11.199, D11.200, D11.201, D11.202, D11.203, D11.209 |
+| Claims table | D11.198, D11.199, D11.200, D11.201, D11.202, D11.203, D11.209, D12.445 |
 | Spec and measurement tables | (inside it) |
 | · Table 1. The 830 against its neighbours (from the drivers unless marked) | D11.204 |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
@@ -364,12 +364,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | D10.262, D11.207, D11.208 |
 | · Inferences | **not cited yet**; staged as XAD5 |
 | · Gaps | D11.232 |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210 |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58, D11.192, D11.210, D12.446, D12.447, D12.448 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 3. Command processor, AQE, GMU and power features | D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.193, D11.194 |
+| 3. Command processor, AQE, GMU and power features | D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.193, D11.194, D12.449, D12.450 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -384,7 +384,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | D11.219, D11.220, D11.221 |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | D11.219, D11.220, D11.221, D12.451 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -505,7 +505,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.140, D12.36, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
+| Verdicts | D11.140, D12.36, D12.426, D12.432, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
 | Cross-note questions | D17.29 |
 | · 1. Which driver GameNative uses on a Fold 7 by default | (by its parent section) |
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |
@@ -521,10 +521,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D10.41, D10.239, D10.240, D10.242, D10.244, D10.245, D10.246, D11.141, D11.142, D11.143, D11.144, D15.26, D16.23 |
+| Verdicts | D10.41, D10.239, D10.240, D10.242, D10.244, D10.245, D10.246, D11.141, D11.142, D11.143, D11.144, D12.425, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D15.26, D16.23 |
 | Sweep: 2–3 December 2026 | (the file as a whole) |
 | Corrected statements for the final report | (the file as a whole) |
-| Further findings the researcher missed | (the file as a whole) |
+| Further findings the researcher missed | D12.435 |
 | Sources | (the file as a whole) |
 
 ### notes/verification/performance-power-observability.verify.md

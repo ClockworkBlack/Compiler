@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1277,
-  "logic": 170,
+  "data": 1246,
+  "logic": 168,
   "open": 147,
-  "checked_src": 677,
-  "checked_repo": 82,
+  "checked_src": 665,
+  "checked_repo": 75,
   "contradictions": 5
  },
  "slices": [
@@ -41716,37 +41716,9 @@
      "contradicts": []
     },
     {
-     "id": "XOD16",
-     "kind": "D",
-     "line": 37,
-     "text": "libadrenotools falls back to the system driver silently when a custom driver fails to load, so a run can use Qualcomm's driver while GameNative's menu shows a Turnip name; Turnip Gen8 names the adapter \"Adreno (TM) 830 ()\". The worst reported failure is K11MCH1's Adreno 840 crash that \"left the default driver unrecoverable until a reboot\".",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/custom-drivers.md",
-       "section": "",
-       "heading": "Q5. How loading works on Android 16 / One UI 8.0",
-       "found_at_line": 309
-      }
-     ],
-     "source_text": "[research/adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Q5. How loading works on Android 16 / One UI 8.0\"",
-     "belongs_to": "link 12; check the log's driver line or the adapter name before trusting any driver A/B (O12.2)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "O12.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XOL1",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "On the Fold 7, BCn emulation is off with either driver (Turnip, and Qualcomm 512.800.39 above 512.530 with native BC), so the BCn cache, ASTC block, Quality and Transcoder settings do nothing for GTA V; changing them is not an A/B.",
      "from_chain": [
       "D11.39"
@@ -41764,7 +41736,7 @@
     {
      "id": "XOL2",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "DXVK 3.x's own shader cache sits in the prefix under the executable's hashed path, so a DXVK 3.x A/B on GTA V must keep the game's folder fixed and discard each version's first run, as D14.19 already asks.",
      "from_chain": [
       "D14.19"
@@ -41780,7 +41752,7 @@
     {
      "id": "XOL3",
      "kind": "L",
-     "line": 45,
+     "line": 44,
      "text": "Same-chip games at about 60 fps draw 5.3–6.2 W, against the Fold 7's estimated 3–4 W sustained, so a 30 cap (about 3.3–4.1 W by the reference-phone figures) is the only frame rate near the budget for long sessions [inferred].",
      "from_chain": [
       "D5.9"
@@ -41796,7 +41768,7 @@
     {
      "id": "XOO1",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "The real FP32 and FP16 throughput of the Fold 7's GPU at 1,200 MHz on a cool phone",
      "how": "vkpeak or clpeak once, cool, unplugged",
      "needs": "A Vulkan or OpenCL benchmark app on the phone",
@@ -41805,7 +41777,7 @@
     {
      "id": "XOO2",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "The Fold 7's memory part and speed grade (LPDDR5X-9600 or -10667)",
      "how": "A teardown or the phone's own memory properties",
      "needs": "A source not yet found",
@@ -42585,35 +42557,9 @@
      "contradicts": []
     },
     {
-     "id": "XTD3",
-     "kind": "D",
-     "line": 20,
-     "text": "On an AYN Odin 3 Portal (fan-cooled, Adreno 830), generic Turnip v26.0.0 R8 \"couldn't start Vulkan\"; the tester's notes date Gen8 Turnip support from V26 in March 2026, \"experimental until mid-July\" (ATN, 30 Nov 2026).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 12
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 12: the tester's dating; StevenMXZ's Gen8 tags are named from 10 Jan 2026 (`Turnip-Gen8-20260110-…`), and its `v26` is a commit of 5 Feb",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "XTD4",
      "kind": "D",
-     "line": 21,
+     "line": 20,
      "text": "Eden (Switch) on the same AYN Odin 3 Portal: Hogwarts Legacy \"crashed in its opening cutscene\" on the stock driver, and on Turnip Gen8 V39 reached gameplay at 29–33 fps (ASTC decoded on the CPU, async shaders on); at 2x on V39 Metroid Dread and Celeste ran 60 fps and Super Mario Odyssey 58 (ATN, 30 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -42640,38 +42586,9 @@
      "contradicts": []
     },
     {
-     "id": "XTD5",
-     "kind": "D",
-     "line": 22,
-     "text": "Eden's lead developer (reported in a hands-on, 7 Nov 2026): the Adreno 830 \"can fly around most of the games\"; the trouble spots are \"memory barriers and GPU bandwidth compression\"; the goal is to \"remove the constant dependency towards turnip bit by bit\".",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Summary",
-       "found_at_line": 12
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
-     "belongs_to": "link 18: the two areas match D11.43's Qualcomm work-arounds and the UBWC lines of link 12; no Banana Native measurement",
-     "links": [
-      12,
-      18
-     ],
-     "chain_ids": [
-      "D11.43"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "XTD6",
      "kind": "D",
-     "line": 23,
+     "line": 21,
      "text": "Eden on a Galaxy Z Fold 8 (Snapdragon 8 Elite Gen 5, Adreno 840, Android 17, Qualcomm 842.8): \"Asynchronous GPU Emulation OFF\" stopped the full crashes, and Extended Dynamic State 3 on made the game fail to load (Eden issue reports #753, 26 Oct 2026).",
      "label": "[other]",
      "labels": [
@@ -42697,7 +42614,7 @@
     {
      "id": "XTD7",
      "kind": "D",
-     "line": 24,
+     "line": 22,
      "text": "A handheld guide (overclockedhq, 20 Nov 2026) for 8 Elite handhelds: \"only use builds labelled a8xx or Gen8, or Qualcomm v8xx\"; \"some Turnip builds lose speed with DXVK newer than 2.4.1. Pair them with 2.4.1 builds\"; \"newer Qualcomm packages are sometimes faster in modern DX12 games\". No device, figure or method is given.",
      "label": "[report]",
      "labels": [
@@ -42726,7 +42643,7 @@
     {
      "id": "XTL1",
      "kind": "L",
-     "line": 30,
+     "line": 28,
      "text": "Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13).",
      "from_chain": [
       "D16.20",
@@ -42744,7 +42661,7 @@
     {
      "id": "XTL2",
      "kind": "L",
-     "line": 31,
+     "line": 29,
      "text": "The Switch emulator nearest Banana Native prefers Turnip on this GPU while Banana Native measured faster on Qualcomm's driver; the difference is the emulator's own Qualcomm work-arounds and mesh path, so Eden's results carry over in kind (where the Qualcomm driver breaks), not as a driver choice for Ocarina, which stays C3.1.",
      "from_chain": [
       "C3.1",
@@ -66617,39 +66534,9 @@
      "contradicts": []
     },
     {
-     "id": "ULD2",
-     "kind": "D",
-     "line": 37,
-     "text": "The same 3.2 notes: \"Fix how per-sample shading is enabled. Massively improved performance on Turnip in some edge cases.\"; also a rewrite of how `WRITE_BACK` memory is allocated and \"Add various workarounds for games\" (raw `CHANGELOG.md` at ref `v3.2`, opened 4 Dec 2026). No device or figure is given.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Forward look, to about March 2027",
-       "found_at_line": 175
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Forward look, to about March 2027\"",
-     "belongs_to": "link 15 (link 12); adds to D15.26; a reason for O15.3's probe on Turnip",
-     "links": [
-      12,
-      15
-     ],
-     "chain_ids": [
-      "D15.26",
-      "O15.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "ULD3",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "GameNative v1.4.2 stable is expected about mid-December 2026, inferred from the 2 Dec prerelease and two earlier prerelease-to-stable gaps of 15 and 6 days; the note names neither earlier pair, so the gaps are not traceable.",
      "label": "[inferred]",
      "labels": [
@@ -66678,7 +66565,7 @@
     {
      "id": "ULD17",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "Banana Native's ADPF switches, in patch 0005's switch table (context lines from v0.3.54): `DM_VK_ADPF_GPU` (live, default 1: work-duration reports carry the frame's GPU time when the platform has `AWorkDuration`; 0 leaves it out) and `DM_VK_ADPF_PIPELINE` (restart, default 1: the session is made as part of the graphics pipeline, API 36, and plainly if the platform refuses; 0 makes it plainly).",
      "label": "[doc]",
      "labels": [
@@ -66706,7 +66593,7 @@
     {
      "id": "ULD18",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "`ANativeWindow_setFrameRate` (the three-argument call) is \"Same as ANativeWindow_setFrameRateWithChangeStrategy(…, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)\"; the other strategy, ALWAYS, \"Change the frame rate even if the transition is going to be non-seamless\", is available from API 31; the vote \"won't introduce frame rate throttling\".",
      "label": "[doc]",
      "labels": [
@@ -66734,7 +66621,7 @@
     {
      "id": "ULD19",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "Google's pre-rotation guide: on a Pixel 4 XL, after shipping titles pre-rotated, \"the GPU frequency drops 40%\" because the compositor's boosted clock is no longer needed, besides the \"1-3ms hits to frametimes\" the extra pass caused (page \"Last updated 2026-12-01\").",
      "label": "[other]",
      "labels": [
@@ -66762,7 +66649,7 @@
     {
      "id": "ULL2",
      "kind": "L",
-     "line": 47,
+     "line": 46,
      "text": "VKD3D-Proton 3.2's default path, descriptor heaps, has nothing to run on here: no Adreno 830 driver lists VK_EXT_descriptor_heap. What 3.2 brings this phone is its structurizer rewrite and the Turnip per-sample fix, through the old descriptor-buffer path. That path is behind `no_descriptor_heap`; whether 3.2 falls back to it by itself was not read. So 3.2 stays a probe (O15.3) until GameNative offers it, and Enhanced stays on 3.1 [inferred].",
      "from_chain": [
       "D12.54",
@@ -67525,94 +67412,9 @@
      "contradicts": []
     },
     {
-     "id": "UED3",
-     "kind": "D",
-     "line": 36,
-     "text": "Eden's driver fetcher for the \"Adreno 830, AYN Odin 3\" offers Qualcomm drivers repackaged from GameHub on its stable channel (0.2.1, unchanged since 1 June) and \"a community Turnip build, the same one as the 740\" on nightly, behind Settings › GPU driver manager › GPU driver fetcher and a \"Recommended Driver\" badge (heldgames guide, 16 Nov 2026).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; a Switch emulator's default for this GPU is a Qualcomm package, as C3.1 for Banana Native",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C3.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED5",
-     "kind": "D",
-     "line": 37,
-     "text": "StevenMXZ's Qualcomm 891.7 for A8xx was posted on 5 Oct 2026 as \"extracted from Honor Firmware\" (FauxVkDB's build stamp on a Xiaomi 15 decodes to 7 Sep 2026), and 891.11 on 23 Oct 2026 as \"extracted from Xiaomi sources\" (release feed, quoted in the horizon fact-check).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.47, which says 891.14 and 891.17 name no source",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.47"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED6",
-     "kind": "D",
-     "line": 38,
-     "text": "Baldur's Gate 3 on a OnePlus PJZ110 (Adreno830v2, Android 17, DroidDeck 0.7.1, DD-Turnip v0.7.0): `noubwc` \"improves visible corruption but does not prevent device loss\", and `nolrz` and `nobin` still crash; Black Myth: Wukong runs normally on the same phone. On 2 Dec 2026 the reporter, on DroidDeck 0.7.11 with DD-Turnip v1.0.0, described a per-draw GPU wait as a local mitigation, not a fix (the fetch tool's summary).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.36 (quotes read in the emulator fact-check, emu-eco-35); fits S12.8's order (noubwc only against corruption)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.36",
-      "S12.8"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED7",
      "kind": "D",
-     "line": 39,
+     "line": 36,
      "text": "The VKD3D-Proton log of Hitman on an OPPO Find X8 Ultra (Android 17, DroidDeck 0.5.0, WN-Turnip-1.19-b) repeats \"Calibrated timestamps not supported by device\" (DroidDeck issue 1293, 22 Oct 2026).",
      "label": "[8E]",
      "labels": [
@@ -67639,38 +67441,9 @@
      "contradicts": []
     },
     {
-     "id": "UED8",
-     "kind": "D",
-     "line": 40,
-     "text": "Cyberpunk 2077 on a Lenovo Legion Y700 Gen 4 (Adreno 830, Android 15, DroidDeck) at 720p lowest \"holds roughly 30-41 FPS\", then hangs on a GPU fence (\"stuck due to an unsignaled fence\"), the same on WN-Turnip-1.19-b and Mesa Turnip v27.0.0-20261024-r2-A8xx (DroidDeck issue 1472, 24 Oct 2026); ATN says the reporter got past it with `flushall` and `syncdraw`.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; a second A830 hang that serialising submission tames, beside D12.36; supports C12.7 (flushall past a hang)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.7",
-      "D12.36"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED9",
      "kind": "D",
-     "line": 41,
+     "line": 37,
      "text": "On an AYN Odin 3 Portal Max (fan, stock driver V@0800.72 in firmware), GameNative ran Dishonored at 28–35 fps against Winlator's 112–130 fps, its overlay saying the processor limited it; in a Cyberpunk benchmark GameNative averaged 8.18, then 3.33 fps (about 14–34 fps held) while DroidDeck's Turnip hit a GPU fault. ATN says GameNative \"draws through the stock driver\" but gives no version or driver setting (ATN fixes page, 30 Nov 2026).",
      "label": "[8E]",
      "labels": [
@@ -67696,63 +67469,9 @@
      "contradicts": []
     },
     {
-     "id": "UED10",
-     "kind": "D",
-     "line": 42,
-     "text": "A Linux-desktop-on-Android project (Azkali's phosh-termux-gpu, undated) writes that \"the brand-new Adreno 8xx Turnip has a rare post-unlock race that serializing GPU submission (flushall,syncdraw) tames\" and sets those flags itself on Adreno 8xx.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; a third source for the hang family behind C12.7; no device or Turnip version named",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.7"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED11",
-     "kind": "D",
-     "line": 43,
-     "text": "A reposted release note of an older Gen8 Turnip (a8xx-gen8-V20.2, undated) reads \"A830 – works (sysmem-only, GMEM hangs)\" and advises `TU_DEBUG=sysmem,nolrz`, `deck_emu` if a game will not start and `nolrz` if unstable; the repost (Telegram) was not linked or opened, so the build and its date are unchecked.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; an old build (V20.2, before V30); needs the original release page to say anything about current builds",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "UED14",
      "kind": "D",
-     "line": 44,
+     "line": 38,
      "text": "PPSSPP at `a21c3f3` (2 Dec 2026), `Common/GPU/Vulkan/VulkanContext.cpp`: a Qualcomm Vulkan device starts as PerfClass SLOW but on Android is set to FAST when the system version is 30 or more (Android 11+), so a Fold 7 on Android 16 is rated FAST; the comment \"The roughest heuristic ever\" sits above that test (raw file of hrydgard/ppsspp at a21c3f3, opened 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -67780,7 +67499,7 @@
     {
      "id": "UED15",
      "kind": "D",
-     "line": 45,
+     "line": 39,
      "text": "PPSSPP master as fetched on 4 Dec 2026 (newer than the note's `a21c3f3`), `thin3d_vulkan.cpp`: Turnip is now detected by driver ID as well as by name, and none of the Qualcomm work-arounds, `SUBPASS_FEEDBACK_BROKEN` included, applies to it; a new entry sets `NO_DEPTH_CANNOT_DISCARD_STENCIL_ADRENO` on Qualcomm's own driver for Adreno 700–899 and X-series GPUs (\"Silent Hill: Origins lost its flashlight\", seen on an Adreno 840 with 512.842.19, the 7xx unchecked). At `a21c3f3` subpass feedback was marked broken for every Adreno, Turnip included, and nothing targeted the 7xx or 8xx.",
      "label": "[doc]",
      "labels": [
@@ -67806,202 +67525,9 @@
      "contradicts": []
     },
     {
-     "id": "UED16",
-     "kind": "D",
-     "line": 46,
-     "text": "A Last of Us Remastered Android port on a RedMagic 10 Pro (Snapdragon 8 Elite) names \"Turnip Gen8 V38. Patched\" as its default Adreno 8xx driver (gamegpu, 6 Nov 2026).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; another app shipping V38's Patched zip, where GameNative ships the plain one (D12.62)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.62"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED17",
-     "kind": "D",
-     "line": 47,
-     "text": "A thin, unsourced guide (gamehelptech, 15 Oct 2026) says Watch Dogs \"fails to load when using Qualcomm's stock drivers\" and GTA 5 \"fails to display\" correctly in GameHub on an 8 Elite; no device, version or log is given.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/emulator-ecosystem.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 70
-      }
-     ],
-     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-     "belongs_to": "link 12; needs a report with a device and driver build before it bears on C12.3 (System only as Legacy's fallback)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.3"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED21",
-     "kind": "D",
-     "line": 48,
-     "text": "Qualcomm's XDC 2026 slides (late Sep): \"Gen8 (a8xx, x2-*) support!\", Rusticl on by default with OpenCL 3.1, a CI lab whose first device is an a702 (June 2026) with \"Upcoming devices: a8xx (prob a840?)\"; the platform table lists the a850, a845 and a840 and has no Adreno 830 row.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; Qualcomm's upstream testing aims at the 840, not the 830 (slides quoted in the horizon fact-check, horizon-06)",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "UED26",
-     "kind": "D",
-     "line": 49,
-     "text": "Fixes for the Android 17 linker crash, app by app (3 Dec 2026): libadrenotools PR 27 is a draft and issue 26 open, with libadrenotools and liblinkernsbypass last changed on 10 Sep 2024; PPSSPP merged #23017, \"Stop linkernsbypass from running at load; no custom drivers on 17+\"; DroidDeck's fix (PR 3328) is a draft; ACNH-Universal merged its own copy on 2 Dec, neither compiled nor run on a device.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to L10.5 (\"no shared library has the fix\"): PPSSPP answers by dropping custom drivers on 17+ (horizon-23 and further finding 14 of the fact-check)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "L10.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED28",
-     "kind": "D",
-     "line": 50,
-     "text": "Mesa's release calendar (`docs/release-calendar.csv` at Mesa main d6cc2dc2e4): 26.3.x every two weeks from 26.3.2 (2 Dec 2026) to 26.3.8 on 24 Feb 2027, \"the last planned release of the 26.3.x series\"; 27.0.0-rc1 on 13 Jan 2027 to rc4 on 3 Feb 2027, \"Or 27.0.0 final.\"",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds the 26.3.x end date to D12.13 and C12.11 (a backport has until 26.3.8)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.11",
-      "D12.13"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED29",
-     "kind": "D",
-     "line": 51,
-     "text": "Mesa 26.3.1 (18 Nov 2026) Turnip lines: \"tu: Advertise VK_KHR_shader_maximal_reconvergence\", \"tu: Lower terminate to demote in fragment shaders\", \"tu: Disable LRZ for imported depth images\" (`docs/relnotes/26.3.1.rst` at d6cc2dc2e4).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.10 (\"26.3.1 has no A8xx line\"): these three are generic Turnip lines; staged again as XPD24",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED30",
-     "kind": "D",
-     "line": 52,
-     "text": "Mesa 26.3.0 (9 Nov 2026) lines on Qualcomm hardware: \"freedreno: add 2 slice Adreno 840 chip id\", \"freedreno: Add support for Adreno 710 and 720\", \"ci: add Qualcomm LAVA lab\" and later \"ci: disable Qualcomm farm due to setup changes\" (`docs/relnotes/26.3.0.rst` at d6cc2dc2e4); no Adreno 830 line.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; Qualcomm's CI lab entered and left Mesa's CI within one release, beside UED21",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "UED31",
      "kind": "D",
-     "line": 53,
+     "line": 40,
      "text": "Turnip exposes no device-local-only memory type by default, so VKD3D-Proton treats the GPU as unified memory; Mesa 26.3.0 added the drirc option `tu_expose_device_local_only_memory_type`, set only for Red Dead Redemption 2's native Vulkan renderer (application name \"Red Dead Redemption 2\"), while its Direct3D 12 path (\"RDR2.exe\") \"must keep UMA\" (`00-turnip-defaults.conf` and `tu_device.cc` at d6cc2dc2e4).",
      "label": "[doc]",
      "labels": [
@@ -68025,37 +67551,9 @@
      "contradicts": []
     },
     {
-     "id": "UED32",
-     "kind": "D",
-     "line": 54,
-     "text": "Igalia (3 Nov 2026), on Valve's Steam Frame, where Turnip replaces Qualcomm's driver: \"in many cases Turnip is now faster than the proprietary driver\"; gpu-trace-perf snapshot tests run in Mesa's pre-merge CI; a user's Adreno 730 phone \"nearly doubled\" its frame rate from one register value. The note's \"168 changes to Mesa this year\" was not found by the fact-check.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; Steam Frame under Linux, not this phone or Android; adds to D15.26 (quotes read in the horizon fact-check, horizon-34)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D15.26"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UED33",
      "kind": "D",
-     "line": 55,
+     "line": 41,
      "text": "GameNative v1.4.1's notes (25 Nov 2026): \"Support for Adreno 85x\" (#2503, default the Rutabaga-26.10.10 Turnip there) and \"Keep the Samsung-only UBWC flag hint out of best configs on other devices\" (#2379); the follow-up #2392, which drops a saved hint at launch, was open when the note read it.",
      "label": "[doc]",
      "labels": [
@@ -68084,7 +67582,7 @@
     {
      "id": "UED34",
      "kind": "D",
-     "line": 56,
+     "line": 42,
      "text": "GameNative master pinned \"the Rockstar helper that starts Epic copies of GTA V\" (#2519, 26 Nov 2026), after v1.4.1; the commit was not re-checked by the fact-check.",
      "label": "[doc]",
      "labels": [
@@ -68110,96 +67608,9 @@
      "contradicts": []
     },
     {
-     "id": "UED35",
-     "kind": "D",
-     "line": 57,
-     "text": "FauxVkDB's Adreno 830 page (read twice on 3 Dec 2026): four Qualcomm packages loaded on other A830 phones, 891.14 (OnePlus 13, latest 14 Nov), Qualcomm 849, 891.7 (Xiaomi 15) and 891.11, but no report on 891.17; 29 community Turnips, among them WN-Turnip 1.19 and 1.16, Turnip-Rutabaga-v3, AnkaTurnip-1.0.0 and faux123 v1.2.10.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.47 (891.17 has no profile anywhere) and O12.10; read in the horizon fact-check, horizon-46",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.47",
-      "O12.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED36",
-     "kind": "D",
-     "line": 58,
-     "text": "FauxVkDB rates faux123 Turnip \"Verified\" on the Adreno 830: an AYN Odin 3 on v1.2.8, \"76 checks passed, none failed\" (report 3607), and a OnePlus 13 (\"Adreno 830v1\") on v1.2.10, 72 passed, none failed (report 2437); v1.2.6 to v1.2.10 came 6–10 Nov 2026.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.31 and D12.52 (matrix quoted in the horizon fact-check, horizon-47)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.31",
-      "D12.52"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UED37",
-     "kind": "D",
-     "line": 59,
-     "text": "FauxVkDB's comparison of Samsung's One UI 9 driver (0603ba43d2) with Turnip Gen8 V39 (Mesa 27.0.0-devel 2648b2059f), each measured on different phones: Vulkan 1.3.284 against 1.4.367; 34 extensions only in V39 (graphics pipeline library, placed memory maps, memory budget, extended dynamic state 3, maintenance7, mutable descriptor type among them) and 25 only in the stock driver (present timing, present wait 2, swapchain maintenance 1, maximal reconvergence, device fault, QCOM tile properties among them); compute shared memory 32,768 against 65,536 bytes; V39 fails core.compute_udiv and stress.many_command_buffers_one_submit and crashes on compat.nested_map, all three of which the stock driver passes.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 58
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D11.24 and D12.63 (V39's 64 KiB); the fact-check did not re-open this page",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.24",
-      "D12.63"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UEL1",
      "kind": "L",
-     "line": 65,
+     "line": 48,
      "text": "Sustained GPU work on a fan-cooled Odin 3 Portal Max against a reviewer's Fold 7: the lowest stress loops differ 2.4 times (6,232 against 2,548) while the best differ 1.23 times (6,658 peak against 5,417), so a frame rate the handheld holds in a GPU-bound game can fall to about half on a hot Fold 7; CPU-bound emulation is not covered by this benchmark.",
      "from_chain": [
       "D11.45",
@@ -68217,7 +67628,7 @@
     {
      "id": "UEL2",
      "kind": "L",
-     "line": 66,
+     "line": 49,
      "text": "What the Adreno 830 lacks against Qualcomm's newer GPUs cannot come by software: matrix cores (so no Neural Fusion upscaling or frame generation), a place in the ADRENO_8XX_GEN2 family, the Extreme's 18 MB of High Performance Memory against the 830's 12 MiB of GMEM, and, on the driver side, the 840 driver's mesh shaders and queue hint.",
      "from_chain": [
       "D11.35",
@@ -68705,37 +68116,9 @@
      "contradicts": []
     },
     {
-     "id": "UFD12",
-     "kind": "D",
-     "line": 37,
-     "text": "Mesa (pinned tree d6cc2dc2e4): Turnip advertises `VK_KHR_shader_maximal_reconvergence` where `has_getfiberid` is set, which the Adreno 830 inherits from `a7xx_base` (`freedreno_devices.py`), since commit 64adb6a1bf (authored 24 Sep, committed 8 Nov 2026); the base of StevenMXZ's Turnip V39, 2648b2059f (7 Nov 2026), does not contain it, which fits FauxVkDB listing the extension as stock-only against V39.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/horizon.md",
-       "section": "",
-       "heading": "6. The bleeding edge: driver families, extractions, extensions, profiling tools",
-       "found_at_line": 358
-      }
-     ],
-     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"6. The bleeding edge: driver families, extractions, extensions, profiling tools\", under Inferences",
-     "belongs_to": "link 12; adds to D12.47; the note's \"Turnip builds from Mesa after 18 Nov\" (26.3.1's date) is too late a bound: any base from 8 Nov on has it",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.47"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UFL2",
      "kind": "L",
-     "line": 43,
+     "line": 42,
      "text": "Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver.",
      "from_chain": [
       "D12.47",
@@ -68750,7 +68133,7 @@
     {
      "id": "UFO1",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
      "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
      "needs": "phone, adb",
@@ -68759,7 +68142,7 @@
     {
      "id": "UFO2",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
      "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
      "needs": "desk",
@@ -69741,205 +69124,9 @@
      "contradicts": []
     },
     {
-     "id": "UHD12",
-     "kind": "D",
-     "line": 35,
-     "text": "In Mesa's direct (sysmem) mode each A830 colour-and-depth unit (CCU) gets a 128 KiB colour cache and a 256 KiB depth cache (`a8xx_gen1`), against 64 KiB of colour cache in the A7xx base; in GMEM mode the A830's colour cache is an eighth (16 KiB). Read in `src/freedreno/common/freedreno_devices.py` at the pin d6cc2dc2e4.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "Claims table",
-       "found_at_line": 72
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
-     "belongs_to": "link 12; adds to WSD30 (the A830 entry) and D12.61 (DirectX passes go direct)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.61"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UHD19",
-     "kind": "D",
-     "line": 36,
-     "text": "Mesa's header (`freedreno_dev_info.h` at the pin d6cc2dc2e4): \"Dual-wave dispatch replaces THREAD128 (supports_double_threadsize) on newer devices\", with the warning that \"while a wave may not diverge, a pair of waves might, for example subgroup-ops\"; waves are launched in pairs (`wave_granularity = 2` for the A830), and `a8xx_base` sets `supports_double_threadsize = False`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 352
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
-     "belongs_to": "link 12; adds to D12.9 (64 lanes only) and C12.5 (128-wide waves wrong on this chip)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "C12.5",
-      "D12.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UHD20",
-     "kind": "D",
-     "line": 37,
-     "text": "Qualcomm's spec sheets (22 Sep 2026) give 64 as the subgroup size on A8x: `requiredSubgroupSize` for mesh shaders \"On A7x and A8x, this number is 64\", and \"The optimal ray query subgroup size on A8x is 64\".",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 352
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
-     "belongs_to": "link 12; agrees with D12.9 and D11.38 (64 on the system driver)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.38",
-      "D12.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UHD22",
-     "kind": "D",
-     "line": 38,
-     "text": "Mesa's A7xx base, which the A830 inherits, sets the instruction cache to 127 units of 128 bytes, with the comment \"Blob limits it to 128 but we hang with 128\" (`instr_cache_size`, `freedreno_devices.py` at the pin d6cc2dc2e4).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 352
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
-     "belongs_to": "link 12; adds to WSD30",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "UHD23",
-     "kind": "D",
-     "line": 39,
-     "text": "Mesa's A7xx base, inherited by the A830, sets `has_scalar_alu = True`, and ir3 sizes its branch stack at 512 with dual-wave dispatch, 256 without (`ir3_compiler.c`, pin d6cc2dc2e4); Qualcomm writes that \"Adreno GPUs have a scalar component architecture\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 352
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
-     "belongs_to": "link 12; adds to WSD22 (the scalar ALU's quirk)",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "UHD30",
-     "kind": "D",
-     "line": 40,
-     "text": "airidosas252's Turnip patch 0009 (25 Oct 2026) sets `has_aqe = true` in Turnip's KGSL backend (\"KGSL always loads the AQE on A8XX\") and runs the native mesh path when `TU_EXPERIMENTAL(MESH_NATIVE) && has_aqe`; its README says that with patch 0014 the default is `mesh_shader,mesh_native,barycentric`. So on any KGSL phone a build carrying both turns the native mesh path on with no setting. Read at github.com/airidosas252/turnip-patches, branch main, 4 Dec 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 428
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
-     "belongs_to": "link 12; adds to D12.15 and B12.6 (the idea to turn it on on purpose)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "B12.6",
-      "D12.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "UHD31",
-     "kind": "D",
-     "line": 41,
-     "text": "Upstream Turnip does not use the AQE: at Mesa's pin d6cc2dc2e4 no Turnip source file reads it; only Turnip's copy of `msm_kgsl.h` defines `KGSL_PROP_IS_AQE_ENABLED` (0x30).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 428
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
-     "belongs_to": "link 12; adds to D11.36 and L11.23",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.36",
-      "L11.23"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UHL1",
      "kind": "L",
-     "line": 47,
+     "line": 40,
      "text": "Besides D18.28's two switches (DEFAULT compatibility, touch boost off), two levers on the vote are untried: the change strategy ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS, and a vote after every new swapchain (today one follows each new window but not a rotation without one). Android's source supports DEFAULT as the game value but does not show which lever keeps the inner panel at 30 Hz.",
      "from_chain": [
       "D18.27",
@@ -69957,7 +69144,7 @@
     {
      "id": "UHL2",
      "kind": "L",
-     "line": 48,
+     "line": 41,
      "text": "A possible, untested reason for the inner screen's return to 120 Hz: if its 120 to 30 Hz switch is not seamless, an ONLY_IF_SEAMLESS vote leaves it at 120. The first inner swapchains read 30 Hz, so this explains at most part of it.",
      "from_chain": [
       "D18.27"
@@ -69974,7 +69161,7 @@
     {
      "id": "UHL5",
      "kind": "L",
-     "line": 49,
+     "line": 42,
      "text": "A third-party Turnip carrying patches 0009 and 0014 would run the native mesh path by default on the Fold 7, never tested on an 830, through the 830's AQE firmware (`gen80000_aqe.fw`, not the 840's `gen80200_aqe.fw`), which nothing read shows accepts the mesh packet; the patch itself says a missing AQE path hangs the GPU. Such a build is not for this phone without `TU_EXPERIMENTAL` set to leave `mesh_native` out.",
      "from_chain": [
       "D11.36",
@@ -69990,26 +69177,9 @@
      ]
     },
     {
-     "id": "UHL7",
-     "kind": "L",
-     "line": 50,
-     "text": "Mesa's model gives the A830 about 192 KiB of registers per SP (96 vec4 × 16 B × 64 lanes × 2 waves a pair = 196,608 B), 1,152 KiB for 6 SPs, and the 840 256 KiB per SP; a model, not a die figure.",
-     "from_chain": [
-      "D11.35",
-      "D11.38"
-     ],
-     "from_staged": [
-      "UHD19"
-     ],
-     "belongs_to": "link 11",
-     "links": [
-      11
-     ]
-    },
-    {
      "id": "UHO1",
      "kind": "O",
-     "line": 56,
+     "line": 48,
      "text": "The panel rate a 20 fps vote produces: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the modes `f7 doctor` read (D7.26).",
      "how": "One cool session with Ocarina capped at 20, Developer options › Show refresh rate on, reading Banana Native's pace lines' panel value",
      "needs": "phone",
@@ -70401,37 +69571,9 @@
    ],
    "lines": [
     {
-     "id": "UJD8",
-     "kind": "D",
-     "line": 34,
-     "text": "Turnip at Mesa's pin (`d6cc2dc2e4`, `tu_device.cc` lines 476–479 and 595) exposes ETC2 and ASTC LDR on every chip, BC on every chip but the A702, and ASTC HDR where `has_astc_hdr` is set; `a7xx_base` sets it and no A8xx template overrides it, so Turnip offers ASTC HDR on the Adreno 830.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/silicon-architecture.md",
-       "section": "",
-       "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 635
-      }
-     ],
-     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
-     "belongs_to": "link 12 (and 18); adds to D11.39 (BC native)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.39"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UJD11",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "airidosas252's turnip-patches README (main, read 4 Dec 2026): patches 0026–0028 traverse the BVH with the A8XX `ray_stack` instruction, \"10 to 17% faster\", and 0029–0031 keep the ray stack in GMEM, \"up to 2x faster with big payloads\" (`TU_DEBUG=nogmemstack` turns it off); the set was built on an Adreno X2-90 laptop and partly an Adreno 840 phone. Whether the 830 has `ray_stack` is unknown.",
      "label": "[other]",
      "labels": [
@@ -70459,7 +69601,7 @@
     {
      "id": "UJD12",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Mesa at the pin (`freedreno_devices.py`): `a7xx_base` sets `has_attachment_shading_rate` and `a7xx_gen3` (the A750 and the A830) `has_primitive_shading_rate`, so Turnip's variable-rate shading covers per-draw, per-primitive and attachment rates on the 830; Qualcomm exposes it through `VK_KHR_fragment_shading_rate`, and its Adreno 840 brief adds \"Auto Variable Rate Shading\".",
      "label": "[doc]",
      "labels": [
@@ -70487,7 +69629,7 @@
     {
      "id": "UJD24",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Mesa at the pin puts the Adreno X1-85 (chip `0xffff43050c01`) in the Adreno 740's entry, `[a7xx_base, a7xx_gen2]`, with 3 MiB of GMEM, 6 CCUs and tiles of at most 2,016×2,032 px; `a7xx_gen2` also sets `has_ray_intersection = True`.",
      "label": "[doc]",
      "labels": [
@@ -70511,7 +69653,7 @@
     {
      "id": "UJD26",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "Qualcomm's KGSL (master, read 4 Dec 2026) names different AQE firmware for the two chips, `gen80000_aqe.fw` in both 830 entries and `gen80200_aqe.fw` in both 840 entries; a 25 Nov 2026 issue's claim that the A830 shares the 840's native mesh path stays unverified.",
      "label": "[doc]",
      "labels": [
@@ -70863,27 +70005,9 @@
      "contradicts": []
     },
     {
-     "id": "UKL1",
-     "kind": "L",
-     "line": 36,
-     "text": "ASTC HDR is in the Adreno 830's hardware (Qualcomm's overview, and Turnip offers it on the 830: staged as UJD9 and UJD8 in slice `research-adreno-830-link11-05`), but the stock driver's 2026 format table lists only ASTC LDR. So ASTC HDR textures are safe on Turnip and unconfirmed on the system driver: a runner on the phone's own driver should not rely on them until .39's format list is read.",
-     "from_chain": [
-      "D11.25",
-      "D11.39"
-     ],
-     "from_staged": [
-      "UKD9"
-     ],
-     "belongs_to": "link 11 (L11.20) and link 18",
-     "links": [
-      11,
-      18
-     ]
-    },
-    {
      "id": "UKO1",
      "kind": "O",
-     "line": 42,
+     "line": 41,
      "text": "Whether the phone's 512.800.39 lists any ASTC HDR (SFLOAT) format, though the Vulkan 1.3 feature reads \"yes\" on the 2026 builds. We expect no ASTC HDR format, as FauxVkDB's June table has none and formats did not change across builds.",
      "how": "`adb shell cmd gpu vkjson` (O11.1) and look for `ASTC_*_SFLOAT_BLOCK` format properties, or a FauxVkTest report (O11.7)",
      "needs": "phone, adb, no game running",
@@ -72653,35 +71777,9 @@
    ],
    "lines": [
     {
-     "id": "UQD1",
-     "kind": "D",
-     "line": 23,
-     "text": "Eden's driver fetcher (its source, read by the custom-drivers note on 3 Dec 2026) recommends \"Mr. Purple T30\" for Adreno 711 to 899, an A6xx–A8xx Turnip of 17 Aug 2026 (26.3.0-devel), and lists MrPurple666, crueter, K11MCH1, Weab-chan and whitebelyash as sources.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/adreno-830/notes/custom-drivers.md",
-       "section": "",
-       "heading": "If a Winlator fork or Eden is ever used",
-       "found_at_line": 594
-      }
-     ],
-     "source_text": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"If a Winlator fork or Eden is ever used\"",
-     "belongs_to": "link 12; beside XPD19 (T30's own A8xx claim) and UED3 (heldgames' account of the same fetcher); git.eden-emu.dev not reachable here",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "UQD6",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "GameNative 1.4.0's Gamescope filters include SGSR (VideoCardz, 7 Nov 2026), while a separate pull request adding SGSR to GameNative's OpenGL renderer (#2065) was closed on 22 Oct 2026 without a merge.",
      "label": "[report]",
      "labels": [
@@ -72709,7 +71807,7 @@
     {
      "id": "UQL1",
      "kind": "L",
-     "line": 30,
+     "line": 29,
      "text": "Eden's crash fix on the Galaxy Z Fold 8, Asynchronous GPU Emulation off, does not carry over to Banana Native: it switches Eden's emulated GPU timing, and Banana Native runs recompiled code with no such setting.",
      "from_chain": [
       "C3.1"

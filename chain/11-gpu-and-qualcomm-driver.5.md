@@ -18,6 +18,8 @@ Page 5 of [link 11](11-gpu-and-qualcomm-driver.md), whose first page holds the q
 | ID | From | Therefore |
 |---|---|---|
 | L11.63 | D11.272, D12.109, D11.24, D12.44, L3.15, L12.15 | The 2026 Vulkan work on mesh shading, ray-tracing pipelines, machine learning and video gives this phone nothing on either driver; the driver choice stays a trade of pipeline libraries and a memory budget (Turnip) against Qualcomm's faster compiler in Ocarina [inferred] |
+| L11.64 | D12.446, D11.58, D11.35, D11.38 | Mesa's model gives the A830 about 192 KiB of registers per shader processor (96 vec4 × 16 B × 64 lanes × 2 waves a pair = 196,608 B), 1,152 KiB for its 6, and the 840 (128 vec4) 256 KiB per SP; a model, not a die figure [inferred] |
+| L11.65 | D11.240, D11.241, D12.451, D11.219, D11.39, D11.25 | ASTC HDR is in the Adreno 830's hardware (Qualcomm's overview, and Turnip offers it on the 830), but the stock driver's 2026 format table lists only ASTC LDR, and .39's very likely the same. So ASTC HDR textures are offered on Turnip and absent from the system driver as far as it is read: a runner on the phone's own driver should not rely on them until .39's format list is read [inferred] |
 
 ## Conclusions
 

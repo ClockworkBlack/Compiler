@@ -780,7 +780,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
 - **Labels used:** [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 7 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 6 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -813,9 +813,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link19.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
-- **Labels used:** [8E] [other] [doc] [vendor] [report]
+- **Labels used:** [8E] [other] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 7 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5.md
 

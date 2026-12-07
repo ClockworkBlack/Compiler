@@ -33,7 +33,6 @@ The stock-driver note's tables add detail to link 11 rather than new conclusions
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| UKL1 | ASTC HDR is in the Adreno 830's hardware (Qualcomm's overview, and Turnip offers it on the 830: staged as UJD9 and UJD8 in slice `research-adreno-830-link11-05`), but the stock driver's 2026 format table lists only ASTC LDR. So ASTC HDR textures are safe on Turnip and unconfirmed on the system driver: a runner on the phone's own driver should not rely on them until .39's format list is read. | UKD9, D11.39, D11.25 | link 11 (L11.20) and link 18 |
 
 ## Open items
 

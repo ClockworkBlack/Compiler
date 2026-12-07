@@ -1,6 +1,6 @@
 # research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
 
-> **Slice:** `research-adreno-830-link3` · **Prefix:** `UQ` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 4 of 6) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link3` · **Prefix:** `UQ` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 4 of 6) (marked `src` or `repo`)
 
 The Switch-emulator findings are already staged from the note's Summary and Claims (UED3, UED4, XTD3 to XTD6), so little here is new. What is: Qualcomm's own cost figures for SGSR 1 and SGSR 2 and its licence and release dates, re-read in the project's raw READMEs (no Adreno 830 figure exists; SGSR 1 costs 0.16–0.48 ms on Snapdragon 888 to 8 Gen 2 at top clock); Eden's graphics guide on SGSR and Qualcomm's cubic filter, re-read in Eden's GitHub mirror; and Eden's driver fetcher recommending MrPurple's T30 for Adreno 711–899. Two GameNative SGSR facts (gamescope's filters, a closed pull request) could not be opened and stay `report`.
 
@@ -20,7 +20,6 @@ The Switch-emulator findings are already staged from the note's Summary and Clai
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UQD1 | Eden's driver fetcher (its source, read by the custom-drivers note on 3 Dec 2026) recommends "Mr. Purple T30" for Adreno 711 to 899, an A6xx–A8xx Turnip of 17 Aug 2026 (26.3.0-devel), and lists MrPurple666, crueter, K11MCH1, Weab-chan and whitebelyash as sources. | [doc] | report | [adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), "If a Winlator fork or Eden is ever used" | link 12; beside XPD19 (T30's own A8xx claim) and UED3 (heldgames' account of the same fetcher); git.eden-emu.dev not reachable here |
 | UQD6 | GameNative 1.4.0's Gamescope filters include SGSR (VideoCardz, 7 Nov 2026), while a separate pull request adding SGSR to GameNative's OpenGL renderer (#2065) was closed on 22 Oct 2026 without a merge. | [report] | report | [adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), "Cited Findings" | link 16; adds to D1.14 (v1.4.0's Gamescope); GitHub and VideoCardz pages not reachable here |
 
 ## Logic
