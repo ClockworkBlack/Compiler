@@ -45,7 +45,6 @@ These sections classify 176 FEX fixes of 2025–2026 and give the checklists for
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | WGL1 | On the phone a FEX Windows-module fault is likelier to show as a slow or stalled launcher than as a crash, since Wine absorbs FEX's faults in its own handlers; D8.15's slow service messages are of the shape the taxonomy predicts, though they were traced to SMC write faults, not to a FEX bug [inferred]. | WGD2, D8.15, WCD31 | link 13 (link 8) |
-| WGL2 | Every FEX switch typed into a GameNative container (S13.5's `FEX_EXP_VOLATILE=1`, any TSO or SMC A/B) must use `1` and `0`: `true` silently means off. Whether GameNative's own preset writer uses numbers is unread (WGO1) [inferred]. | WGD8, S13.5, D8.16 | link 13 (link 17); a check before any FEX A/B |
 
 ## Open items
 

@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**1,920 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**1,898 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -46,13 +46,13 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `12-turnip-and-driver-loading.3.md` | 58,093 | 57,344 | -749 | **full** |
 | `12-turnip-and-driver-loading.4.md` | 56,122 | 57,344 | 1,222 | **full** |
 | `12-turnip-and-driver-loading.5.md` | 49,925 | 57,344 | 7,419 |  |
-| `13-wine-proton-fex.md` | 58,379 | 57,344 | -1,035 | **full** |
-| `13-wine-proton-fex.2.md` | 57,648 | 57,344 | -304 | **full** |
+| `13-wine-proton-fex.md` | 58,399 | 57,344 | -1,055 | **full** |
+| `13-wine-proton-fex.2.md` | 57,688 | 57,344 | -344 | **full** |
 | `13-wine-proton-fex.3.md` | 57,067 | 57,344 | 277 | **full** |
-| `13-wine-proton-fex.4.md` | 35,894 | 57,344 | 21,450 |  |
+| `13-wine-proton-fex.4.md` | 37,550 | 57,344 | 19,794 |  |
 | `14-dxvk.md` | 59,877 | 57,344 | -2,533 | **full** |
-| `14-dxvk.2.md` | 56,353 | 57,344 | 991 | **full** |
-| `14-dxvk.3.md` | 31,135 | 57,344 | 26,209 |  |
+| `14-dxvk.2.md` | 56,413 | 57,344 | 931 | **full** |
+| `14-dxvk.3.md` | 34,509 | 57,344 | 22,835 |  |
 | `15-vkd3d-proton.md` | 58,269 | 57,344 | -925 | **full** |
 | `15-vkd3d-proton.2.md` | 16,761 | 57,344 | 40,583 |  |
 | `16-gamenative-app.md` | 57,762 | 57,344 | -418 | **full** |
@@ -78,23 +78,23 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
-| 1 | 21 | 17 · 4 · 0 | 2026-12-04-queue-labels (17), 2026-12-04-queue (4) | 49,789 B | - | D1.5, D1.9, D1.10, D1.14, D1.16, D1.17, D1.20, D1.21 … |
-| 2 | 24 | 17 · 5 · 2 | 2026-12-04-queue (13), 2026-12-04-queue-labels (8), pool (3) | 54,604 B | - | D2.9, D2.17, D2.22, D2.34, L2.13, C2.7 |
+| 1 | 20 | 17 · 3 · 0 | 2026-12-04-queue-labels (17), 2026-12-04-queue (3) | 49,789 B | - | D1.5, D1.9, D1.10, D1.14, D1.16, D1.17, D1.20, D1.21 … |
+| 2 | 21 | 16 · 3 · 2 | 2026-12-04-queue (10), 2026-12-04-queue-labels (8), pool (3) | 54,604 B | - | D2.9, D2.17, D2.22, D2.34, L2.13, C2.7 |
 | 3 | 48 | 35 · 8 · 5 | 2026-12-04-queue-labels (44), 2026-12-04-queue (4) | 33,669 B | - | D3.7, D3.8, D3.9, D3.10, D3.11, D3.12, D3.13, D3.20 … |
-| 4 | 23 | 19 · 3 · 1 | 2026-12-04-queue-labels (19), 2026-12-04-queue (4) | 41,351 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
+| 4 | 22 | 19 · 2 · 1 | 2026-12-04-queue-labels (19), 2026-12-04-queue (3) | 41,351 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
 | 5 | 82 | 28 · 21 · 31 | 2026-12-04-queue-labels (52), 2026-12-04-queue (11), 2026-12-04-gemini-research (7) | 25,082 B | 1 | D5.3, D5.8, D5.9, D5.10, D5.11, D5.13, D5.16, D5.24 … |
 | 6 | 19 | 11 · 5 · 3 | 2026-12-04-queue-labels (18), 2026-12-04-queue (1) | 14,198 B | - | D6.2, D6.5, D6.11, D6.18, D6.20, D6.22, D6.23, D6.33 … |
-| 7 | 86 | 48 · 21 · 17 | 2026-12-04-queue-labels (58), 2026-12-04-queue (25), 2026-12-05-expert-measurement-gaps (2) | 3,910 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.10 … |
-| 8 | 29 | 18 · 9 · 2 | 2026-12-04-queue (16), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
+| 7 | 85 | 47 · 21 · 17 | 2026-12-04-queue-labels (58), 2026-12-04-queue (24), 2026-12-05-expert-measurement-gaps (2) | 3,910 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.10 … |
+| 8 | 26 | 18 · 6 · 2 | 2026-12-04-queue (13), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
 | 9 | 11 | 3 · 6 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 42 | 19 · 9 · 14 | 2026-12-04-queue-labels (24), 2026-12-04-queue (6), 2026-12-04-gemini-research (5) | 7,982 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
 | 11 | 55 | 22 · 11 · 22 | 2026-12-04-queue-labels (34), 2026-12-04-queue (12), 2026-12-05-fold7-reads (5) | 52,325 B | - | D11.6, D11.7, D11.10, D11.12, D11.18, D11.27, D11.28, D11.29 … |
 | 12 | 241 | 229 · 7 · 5 | 2026-12-04-queue (100), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (35) | 4,594 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.15 … |
-| 13 | 231 | 194 · 27 · 10 | 2026-12-04-queue (172), 2026-12-04-queue-labels (47), pool (12) | 20,388 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
-| 14 | 454 | 380 · 52 · 22 | 2026-12-04-queue (423), 2026-12-04-queue-labels (22), pool (8) | 24,667 B | 3 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
-| 15 | 48 | 38 · 7 · 3 | 2026-12-04-queue-labels (24), 2026-12-04-queue (23), pool (1) | 39,658 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.20, D15.22, D15.26 … |
+| 13 | 209 | 183 · 16 · 10 | 2026-12-04-queue (150), 2026-12-04-queue-labels (47), pool (12) | 18,672 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 14 | 447 | 374 · 51 · 22 | 2026-12-04-queue (416), 2026-12-04-queue-labels (22), pool (8) | 21,233 B | 3 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 15 | 46 | 36 · 7 · 3 | 2026-12-04-queue-labels (24), 2026-12-04-queue (21), pool (1) | 39,658 B | - | D15.1, D15.3, D15.5, D15.8, D15.18, D15.20, D15.22, D15.26 … |
 | 16 | 48 | 44 · 4 · 0 | 2026-12-04-queue-labels (34), 2026-12-04-queue (10), pool (4) | 39,219 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
-| 17 | 67 | 58 · 8 · 1 | 2026-12-04-queue-labels (38), 2026-12-04-queue (28), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.17 … |
+| 17 | 66 | 58 · 7 · 1 | 2026-12-04-queue-labels (38), 2026-12-04-queue (27), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.16, D17.17 … |
 | 18 | 218 | 179 · 24 · 15 | 2026-12-04-queue-labels (182), 2026-12-04-queue (26), pool (10) | 43,562 B | 1 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 307 | 269 · 27 · 11 | 2026-12-04-queue (279), 2026-12-04-queue-labels (27), pool (1) | 10,475 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
 | 20 | 0 | 0 · 0 · 0 | - | 2,747 B (full) | - | - |
@@ -115,7 +115,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D10.38 | live | KBD23 | 16 KB pages: Google Play requires 16 KB support from apps that target API 35 or newer and from 1 Feb 2027 will not accept updates without it. NDK r28+ aligns fo |
 | C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
 | D13.18 | live | VUD16 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
-| L13.17 | replaced | VVD12, VVL1 | **Replaced by L13.41.** Was: "Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path." |
+| L13.17 | replaced | VVD12 | **Replaced by L13.41.** Was: "Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path." |
 | D14.26 | live | VML2 | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |
 | D14.31 | live | VED13 | **Also `trace` (D14.63).** DXVK_LOG_LEVEL takes none, error, warn, info (the default) or debug. Under Wine DXVK writes to Wine's debug output (stderr only witho |
 | D14.41 | live | VKL1 | DXVK 2.5 also rewrote memory: a new allocator and, in Direct3D 11, a staging throttle: 48 MiB of staging or discard memory since the last flush forces a submiss |
@@ -142,23 +142,20 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.30 | live | JGD8, JGD9, VED15, VED20, VEL2, VKD1 … (10) | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
 | D14.34 | live | QFD1, VED17, VJD4, VND30, VOD18, VOD3 … (10) | Upstream DXVK supports no Android or mobile driver but takes general fixes (tiler mode, Adreno MSAA rules, ARM64EC and ARM64X builds, a fix found on Android). I |
 | D18.28 | live | TAD25, TDD15, TQD24, TSD23, TSO3, UHD1 … (10) | Three untested routes to hold the panel at 30 Hz, one per cool session: DM_VK_FRAME_RATE_COMPAT=1 (a vote touch boost spares) or DM_VK_FRAME_RATE_TOUCH=0 (touch |
-| D2.9 | partly replaced | QED3, QEL2, UXD12, UXD4, UXL1, VUL3 … (9) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |
 | D7.23 | partly replaced | KCD14, KCD18, THO1, TSD6, UBD5, YAL3 … (9) | **Partly replaced by D10.166.** Was: "The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blo |
-| D13.23 | partly replaced | UYD2, VTD1, VTL1, VTO1, VUL3, VXD23 … (9) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, |
 | D14.15 | live | VBO1, VED6, VEL1, VKD16, VKD18, VNL1 … (9) | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
 | D14.21 | live | UUD12, VJD12, VOD13, VOD6, ZAD2, ZDL1 … (9) | Tags that changed what DXVK needs or does: 2.0, 10 Nov 2022 (Vulkan 1.3, pipeline libraries); 2.4.1, 26 Sep 2024 (GameNative's default); 2.5, 11 Nov 2024 (timel |
 | L14.18 | partly replaced | VJD3, VJD8, VJL1, VKD13, VMD29, VND6 … (9) | **Partly replaced by L15.23.** Was: "Direct3D 11 feature levels under DXVK: Qualcomm's stock driver, with no sparse aliasing, stays below 12_0 (at most 11_1); T |
 | S14.1 | live | VBO1, VED21, VEL1, VKO1, VLO2, VMO1 … (9) | DXVK_LOG_LEVEL=info, for one run |
 | S14.3 | live | VED15, VJD17, VKD14, VMD6, VMD7, VML2 … (9) | DXVK_CONFIG=dxgi.maxFrameRate=30 |
-| B14.5 | live | VDD1, VDL1, VDO1, VED22, VED3, VED4 … (9) | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |
 | B14.7 | live | VED17, VMD10, VMD2, VND22, VND30, VND9 … (9) | Report the four upstream slips of D14.38 to DXVK, written and filed by the owner. |
 | D18.27 | live | KBD20, KDD12, TAD25, TDD15, TQD17, TQD24 … (9) | The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps |
 | D3.11 | partly replaced | KBD13, KBD9, KCD14, KDD8, KRD16, TSD3 … (8) | **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android' |
 | D3.21 | live | KDD20, KJD2, KUD3, KUL1, TKL1, TKO1 … (8) | Banana Native v0.3.54 keeps one pipeline cache file per driver in the game's temporary folder (`vk_pipelines[-<driver>]-fp0.bin`): a custom driver, named by its |
 | C5.13 | replaced | JAO7, KWL1, TAD27, TAL1, TAO3, TAO4 … (8) | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
-| C7.3 | live | JEL1, JFD4, JFL1, QED5, TUD9, VJL3 … (8) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D12.46 | live | KBD16, KCD21, TWD14, TXD12, WLD17, WMD12 … (8) | On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in t |
 | D13.18 | live | UXD6, UXD8, UYL2, VUD16, VXD5, WFD14 … (8) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
+| D13.23 | partly replaced | UYD2, VTD1, VTL1, VTO1, VXD23, VXD30 … (8) | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, |
 | D14.2 | live | QFD6, QFD7, QFL1, VMD23, WJD21, ZAD10 … (8) | The 53 required rows: 22 core features (BC textures, geometry shaders, 16- and 64-bit shader integers among them), 2 of Vulkan 1.1, 14 of 1.2, 8 of 1.3, and 7 e |
 | D14.13 | live | VKD12, VMD28, VND24, VNL1, VOD12, VOL4 … (8) | **The two options lower only the adapter description, not the budget (D14.63).** DXGI reports the largest device-local heap as video memory and, when there is n |
 | D14.26 | live | VLD18, VLD9, VLL1, VLL2, VMD3, VMD5 … (8) | **From 3.2 the sign is ignored (D14.62).** DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate |
@@ -166,8 +163,11 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | L14.6 | live | VHD14, VHL1, VHO1, VID3, VIL4, VIO1 … (8) | Caches carry compiles to the next run only within one DXVK version and one driver (2.4.1-gplasync's state cache, 3.x's shader cache, the driver's own), so every |
 | C14.3 | live | JHL1, VHL2, VIL1, VIL2, VOL1, VOL2 … (8) | Turnip, GameNative's default V30, stays the driver for DXVK, for pipeline libraries and a live memory budget; Qualcomm's driver is the Direct3D 11 fallback for  |
 | O19.2 | live | QKL1, QOL1, QTL1, QUD15, QUL2, QUL3 … (8) | NFL Street's three A/Bs, one change per cool session: 2x against 3x, Vulkan against OpenGL, then GPU Driver Default against a current Turnip (S19.3). |
+| C7.3 | live | JEL1, JFD4, JFL1, TUD9, VJL3, VMD17 … (7) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D14.1 | live | QFD6, QFD8, QFL1, VED2, VHD15, VMD25 … (7) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
 | S14.2 | live | VHD5, VMD15, VML5, VQL1, ZAD14, ZAD21 … (7) | DXVK_HUD=devinfo,fps,frametimes,cs,gpuload,compiler,memory |
+| B14.5 | live | VDL1, VDO1, VED22, VED3, VED4, VOD19 … (7) | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |
 | D18.3 | live | JRD4, KPD1, KQD14, KQL1, KSD1, KSD2 … (7) | Versions: v0.3.54 (28 Nov) is v0.3.51's code plus the hand-over notice, the last release under the current key, which v0.3.55-preview (28 Nov) shares. The new t |
 | D19.31 | live | KGD1, QUD32, QVD29, QWD21, QYD3, QZD5 … (7) | Not found: a Dolphin run of any game on a Fold 7, a run of NFL Street 2 on any Android device, a sustained Dolphin, PSP or PS2 figure from a bare 8 Elite phone, |
 | D1.9 | partly replaced | JFD4, JFL1, KMD5, KZD26, UXL2, YBD6 | **Partly replaced by D1.29.** Was: "The one controlled test (tarikbc/gtav-android: AYN Thor, 8 Gen 2, 16 GB, fan-cooled at 86–88 °C, GameNative 1.3.0, Legacy 1. |
+| D2.9 | partly replaced | UXD12, UXD4, UXL1, VVD2, VXD23, YBD14 | **Partly replaced by D10.173.** Was: "The Snapdragon 8 Elite's CPU has no SVE (from a public feature table; the SVE flag has not been read from the phone), so F |

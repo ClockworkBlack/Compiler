@@ -58,7 +58,6 @@ These sections date FEX's 2026 changes against the build the phone can run (Game
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | WEL1 | Moving GTA V's container from a 2611-gn step to a FEX-2612-based one changes the code cache (new format, cold start), CPUID as the game sees it, WOW64 behaviour and the Wine context-flag contract at once, so it is a new configuration needing its own launcher run, not an upgrade to take silently [inferred]. | WED20, WED21, WED22, WED16, L13.16, C13.5 | link 13; supports C13.5 and C13.9 |
-| WEL2 | On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred]. | WED25, WCD20, D13.17 | link 13; refines WCO2's stakes |
 | WEL3 | The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred]. | WED28, WED11, WED20, D8.15 | link 13 (link 9) |
 
 ## Open items

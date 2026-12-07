@@ -337,9 +337,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-dxvk-link13.md
 
 - **Title:** expert/dxvk, link 13: building DXVK as ARM64X for an ARM64EC Wine, and how DXVK lands in a Wine prefix
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 6 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-01.md
 
@@ -388,7 +388,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 11 mapping, flushes, stubs, DXGI and options, and the Direct3D 9 front end's identity on an Adreno
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 20 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 19 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-08.md
 
@@ -456,16 +456,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-fex-link13-01.md
 
 - **Title:** expert/fex, link 13: FEX's tree, build, configuration layers, host features and releases
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 3 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-02.md
 
 - **Title:** expert/fex, link 13: how FEX decodes x86 code and chooses memory ordering, and the tail of its configuration file
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 11 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-fex-link13-03.md
 
@@ -528,7 +528,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX in 2026, release by release, and what a FEX-2611 build lacks
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 20 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 20 data, 2 logic, 2 open items (not in the chain yet)
 
 ### expert-fex-link13-12.md
 
@@ -542,7 +542,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 - **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 11 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 11 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link3.md
 
@@ -570,7 +570,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
 - **Labels used:** [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 7 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-link14.md
 
@@ -766,7 +766,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-wine-proton, link 13: Wine, Proton, FEX, Box64 and graphics-layer versions to December 2026
 - **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 9 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10.md
 
@@ -976,7 +976,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 13: the Thor's GTA V container, round 4 and the source check
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link16.md
 

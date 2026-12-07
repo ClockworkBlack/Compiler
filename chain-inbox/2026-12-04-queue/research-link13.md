@@ -23,7 +23,6 @@ Most of these three sections is already in the chain; what is new is the Thor's 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XAL3 | An x86-64 Proton in a Bionic container on the Fold 7 means Box64 for all of Wine, the route on which Rockstar's launcher failed on the Thor; the only x86-64 Wine under FEX is the anti-cheat switch. | XAD6, D1.10, D13.51 | link 13 |
 
 ## Open items
 

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QED1	hold		D13.111, D13.115, D13.112	none (libarm64ecfex.def and libwow64fex.def at the pin list every export named)	yes
+QED3	held	13	D13.222, L13.45, D13.285, D2.9	none	yes
+QED5	held	13	D13.237, D13.75, D13.123, L13.49	none	yes
+QED11	fold	13	D13.146, D13.299, D12.199, D12.453	the staged text makes load-acquire/store-release the cause of the overhead; the comment names atomic memory usage, and cites those operations only for why the snoop cost is unlikely to matter	yes
+VDD1	fold	14	D14.47, D2.34, D14.42, D14.29, B14.5	none	yes
+VDD2	fold	14	D14.47, D15.41, B14.5	none in the fact; the staged Belongs to's inference (a pre-3.2 MinGW build may not use the ARM paths) does not follow: without the fix such a build fails with #error unless an ARM macro is defined	yes
+VKD10	fold	14	D14.47, D15.41, D8.78	none	yes
+VDD3	held	14	VKD10, D14.47	VDD3 cites 1f1dfc65 as one of the marking commits; it was reverted (7046b43a) and c6f453f7 is the one that stands	yes
+VDD4	hold		D2.34, D14.160, D14.42	none (2c5c5f1d and 1015c599 first in v3.2, read)	no: borderline scope; the facts are right at the source
+VDD5	fold	14	D2.34, D15.40, D8.4, B14.5	none	yes
+VDD6	fold	14	D14.96, D14.28	none	yes
+VUD3	hold		D13.279, D13.149	both ARCHITECTURE_arm64 and ARCHITECTURE_arm64ec are set in FEX's top CMakeLists.txt (lines 133-141, from the arm64ec processor name), not in Data/CMake/toolchain_mingw.cmake as staged; the 32-byte stamp is Source/Windows/CMakeLists.txt patch_library_wine (dd bs=32 seek=2)	yes
+VUD9	fold	13	D13.119, D13.125, D13.123, D8.16	none (the source also gives the Steam-support profiles, added)	yes
+VUD16	hold		D13.267, D13.291, D13.18, D13.144	109 since 11 Nov: git rev-list at the pin gives 108 after FEX-2611.1's commit time, 110 or 119 from 11 Nov by date; 149 and 96 reproduce	no: hold rather than fold for one PR number; the lead may prefer held as D13.267
+VVD1	fold	13	D13.20, D13.142, D13.203, D13.202, L13.41	staged 'is in FEX-2611.1'; the commit is first in FEX-2611 (5 Nov) and also in 2611.1	yes
+UYL1	fold	13	L13.12, D13.56, D13.35, D1.10, L17.8	none	no: rests on UYD1 (another batch), whose Bionic seccomp read I could not repeat here
+UYL2	hold		D13.60, D4.14	none (FormatVersion 42 at FEX-2611, 43 at FEX-2611.1: D13.60)	yes
+VDL1	hold		O14.8, B14.5, C14.9, D15.41, D14.47	the line says only from 3.2 does a MinGW ARM64EC build reliably take DXVK's ARM paths; util_bit.h before 7abe35f7 has no silent x86 fallback for such a build	yes
+VDL2	fold	14	D14.28, C14.6, D14.96	none	yes
+VTL1	fold	13	L13.45, D13.285, D13.222, D10.173, D13.23	the staged line grounds it on the 8 Elite lacking SVE (D13.23); under Wine FEX forces SVE off whatever the cores have (D13.285), now named	yes
+VUL2	held	13	L13.65, D13.70	none (the chain has since partly replaced it)	yes
+VUL3	held	13	L13.66, D13.167	none (the chain has since partly replaced it)	yes
+VVL1	held	13	L13.41, L13.17, D13.202, D13.203	none	yes
+VVL2	held	13	L13.50, L13.49, D13.236, D13.238, S13.6	none	yes
+VVL3	held	13	L13.67, L13.51, D13.136, D13.249	none	yes
+WEL1	fold	13	L13.36, L13.34, L13.16, C13.5, D13.144	none	yes
+WEL2	held	13	L13.56, D13.262, D13.129, D13.17	WEL2 says GameNative's build carries the logic; D13.262 shows only gn-8 and later do, not gn-7	yes
+WFL1	fold	13	O13.5, L13.56, D13.131, D13.262, L13.15	none	yes
+WGL2	held	13	L13.64, D13.283, D13.266, O13.25	none	yes
+QEL2	held	13	L13.45, D13.222, D2.9, D10.173	none	yes
+XLL1	held	13	L13.26, D13.266, D13.84, D16.66, D13.53	none	yes
+XLL2	hold		O13.7, D4.14, D13.49, D17.23	none	yes
+XAL3	held	13	L13.62, L13.21	none	yes
+YZL1	fold	14	L14.15, C14.4, D14.25, D15.43, S15.14	none	yes

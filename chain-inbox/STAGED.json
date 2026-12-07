@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1224,
-  "logic": 151,
+  "data": 1213,
+  "logic": 140,
   "open": 147,
-  "checked_src": 646,
+  "checked_src": 635,
   "checked_repo": 75,
   "contradictions": 5
  },
@@ -12327,94 +12327,9 @@
    ],
    "lines": [
     {
-     "id": "VDD1",
-     "kind": "D",
-     "line": 18,
-     "text": "DXVK's `build-arm64x.txt` (pin `736e80be`) uses the `arm64ec-w64-mingw32-` gcc, g++, ar, strip and windres, compiles with `-march=armv8.2-a -mtune=cortex-x3 -marm64x`, links with `-marm64x`, and sets `cpu_family = 'aarch64'`; it came with `7dd5edc1` (17 Sep 2026, first in 3.2).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "ARM64X (for ARM64EC Wine)",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-     "belongs_to": "link 13, link 14; the recipe for B14.5",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "B14.5"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VDD2",
-     "kind": "D",
-     "line": 19,
-     "text": "DXVK picks its ARM code paths in `src/util/util_bit.h` by testing `__arm64ec__`/`_M_ARM64EC` before the x86-64 macros an ARM64EC compiler also defines; the `__arm64ec__` test for MinGW (`7abe35f7`, a one-line compile fix, 'not verified in a game' by its own message) and NEON versions of the bit helpers (`3d584633`) both date from 20 Nov 2026 and are first in 3.2.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "ARM64X (for ARM64EC Wine)",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-     "belongs_to": "link 13, link 14; new: an ARM64EC DXVK built with MinGW before 3.2, such as the hub's 3.1.1 (D15.41), may not have used DXVK's ARM paths [inferred]",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "D15.41"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "VDD3",
-     "kind": "D",
-     "line": 20,
-     "text": "On ARM64EC DXVK marks its entry points `hybrid_patchable` (`8c4fd272`, first in 3.1) and, from 3.2, the swap-chain dispatcher through a separate macro (`1f1dfc65`, `c6f453f7`), so that games and overlays that hook `Present` work on ARM64EC Proton.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "ARM64X (for ARM64EC Wine)",
-       "found_at_line": 94
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-     "belongs_to": "link 13, link 14; new: an ARM64EC DXVK older than 3.1 breaks `Present` hooks (overlays, some launchers) [inferred]",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VDD4",
      "kind": "D",
-     "line": 21,
+     "line": 18,
      "text": "DXVK's `package-release.sh` runs `meson install --skip-subprojects` (since `2c5c5f1d`, in 3.2), keeps only `.dll` files, and writes `x64/`, `x32/` and, with `--build-arm64x` or `--arm64x-only`, `arm64x/` (`1015c599`, in 3.2).",
      "label": "[doc]",
      "labels": [
@@ -12441,63 +12356,9 @@
      "contradicts": []
     },
     {
-     "id": "VDD5",
-     "kind": "D",
-     "line": 22,
-     "text": "DXVK's README installs by copying the DLLs into `system32` and `syswow64` and setting `native` overrides for `d3d8`, `d3d9`, `d3d10core`, `d3d11` and `dxgi` in `winecfg`; it does not mention ARM64X or ARM64EC. That `arm64x/` takes the place of `x64/` in an ARM64EC prefix's `system32` is the note's inference.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Installing into a Wine prefix",
-       "found_at_line": 121
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Installing into a Wine prefix\"",
-     "belongs_to": "link 13, link 14; new",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "VDD6",
-     "kind": "D",
-     "line": 23,
-     "text": "DXVK's Windows builds load `winevulkan.dll` first and `vulkan-1.dll` second (`4d0d4558`, since 2.1), logging 'Vulkan: Found vkGetInstanceProcAddr in <dll> @ 0x…'; under Wine this skips the Windows Vulkan loader, so Vulkan layers installed on the Windows side do not load.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/01-tree-build-contributing.md",
-       "section": "",
-       "heading": "Installing into a Wine prefix",
-       "found_at_line": 121
-      }
-     ],
-     "source_text": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Installing into a Wine prefix\"",
-     "belongs_to": "link 13, link 14; new: in GameNative every DXVK version, 2.4.1 included, talks to Wine's Vulkan directly",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VDL1",
      "kind": "L",
-     "line": 29,
+     "line": 24,
      "text": "An ARM64EC A/B (O14.8) should use a DXVK 3.2 or later build: only from 3.2 does a MinGW ARM64EC build reliably take DXVK's ARM paths with NEON helpers, so the hub's ARM64EC 3.1.1 is a weaker arm than B14.5's own 3.2 build.",
      "from_chain": [
       "B14.5",
@@ -12515,26 +12376,9 @@
      ]
     },
     {
-     "id": "VDL2",
-     "kind": "L",
-     "line": 30,
-     "text": "A Vulkan layer meant to pace or inspect DXVK on the phone must sit below Wine, on the Android side (as Gamescope's would), not in the Wine prefix; this agrees with D14.28, where only Gamescope's layer could carry present timing.",
-     "from_chain": [
-      "D14.28"
-     ],
-     "from_staged": [
-      "VDD6"
-     ],
-     "belongs_to": "link 13, link 14; adds to C14.6",
-     "links": [
-      13,
-      14
-     ]
-    },
-    {
      "id": "VDO1",
      "kind": "O",
-     "line": 36,
+     "line": 30,
      "text": "Where GameNative puts the DLLs of an imported DXVK .wcp in an ARM64EC container, and whether an `arm64x/` set is used at all",
      "how": "Read GameNative's .wcp import code for the folder names it copies, or import a test package and list the container's `system32`",
      "needs": "GameNative's source at v1.4.1; or the phone",
@@ -17743,39 +17587,9 @@
      "contradicts": []
     },
     {
-     "id": "VKD10",
-     "kind": "D",
-     "line": 44,
-     "text": "DXVK reserves hot-patchable entry bytes on the DXGI entry points that overlays hook (9370ef15, first in 3.1) and marks the swap-chain dispatcher's methods `DXVK_HOTPATCHABLE_ARM64EC` for ARM64EC builds (c6f453f7, first in 3.2, after the reverted 1f1dfc65); `CreateSwapChainForCoreWindow()` is `E_NOTIMPL`, and `CreateSwapChainForComposition()` too unless `dxgi.enableDummyCompositionSwapchain`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/dxvk/06-d3d11-and-dxgi.md",
-       "section": "11",
-       "heading": "",
-       "found_at_line": 221
-      }
-     ],
-     "source_text": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 11",
-     "belongs_to": "link 14 and link 13; GameNative's DXVKs are x86-64 (D15.41), so the x86 hookable entries (3.1 on) are the ones that apply under FEX; the ARM64EC marks matter only for a B14.5 build",
-     "links": [
-      13,
-      14
-     ],
-     "chain_ids": [
-      "B14.5",
-      "D15.41"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VKD11",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "DXVK's DXGI offers HDR10 only with `dxgi.enableHDR` (default from `DXVK_HDR=1`) and a presenter that supports it, and forces HDR off for Unreal Engine 4 Direct3D 11 games; `DxgiOutput::WaitForVBlank()` only sleeps to an estimate from the last mode's refresh rate ('Inaccurate'); `dxgi.forceRefreshRate` also changes mode matching.",
      "label": "[doc]",
      "labels": [
@@ -17801,7 +17615,7 @@
     {
      "id": "VKD12",
      "kind": "D",
-     "line": 46,
+     "line": 45,
      "text": "DXVK's DXGI on a unified-memory adapter reports the device-local budget for `DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL` too (02e2028c 'Advertize fake nonlocal heap on integrated graphics', 21 Oct 2026, first in 3.2, because Unreal Engine treats a missing non-local heap as an old Intel IGP); `AvailableForReservation` is half of each heap; a heap that is an exact multiple of 4 GiB is reported 32 MiB smaller; the user-mode driver version reported for non-NVIDIA GPUs has low part `0xffffffff`.",
      "label": "[doc]",
      "labels": [
@@ -17830,7 +17644,7 @@
     {
      "id": "VKD13",
      "kind": "D",
-     "line": 47,
+     "line": 46,
      "text": "`d3d11.maxFeatureLevel` replaces the device's computed maximum when it names a known level, without checking support (`D3D11Device::GetMaxFeatureLevel()`), so it can raise the level past what the driver offers as well as lower it. `d3d11.disableMsaa` makes textures single-sampled and resolves become copies.",
      "label": "[doc]",
      "labels": [
@@ -17858,7 +17672,7 @@
     {
      "id": "VKD14",
      "kind": "D",
-     "line": 48,
+     "line": 47,
      "text": "DXVK's option table at the pin (`D3D11Options`, `DxgiOptions`): `d3d11.cachedDynamicResources` is the most used per-game option (23 games), then `dxgi.hideNvidiaGpu` and `dxgi.customVendorId` (13 each); `d3d11.maxTessFactor` defaults to 0 (the header says 8 to 64); `dxgi.maxFrameLatency` 0 and `dxgi.syncInterval` −1 are read here and act in presentation.",
      "label": "[doc]",
      "labels": [
@@ -17887,7 +17701,7 @@
     {
      "id": "VKD15",
      "kind": "D",
-     "line": 49,
+     "line": 48,
      "text": "DXVK refuses a Direct3D 11 shader that writes `oStencilRef` unless the conservative-rasterisation tier is at least 2, although the game is told `PSSpecifiedStencilRefSupported` from `VK_EXT_shader_stencil_export`; the report infers this is unintended. Turnip at the Mesa pin offers `VK_EXT_conservative_rasterization` on chip generation 7 and later, the A830 included.",
      "label": "[inferred]",
      "labels": [
@@ -17914,7 +17728,7 @@
     {
      "id": "VKD16",
      "kind": "D",
-     "line": 50,
+     "line": 49,
      "text": "DXVK's Direct3D 11 log lines for device creation: 'D3D11InternalCreateDevice: Maximum supported feature level: …' and 'D3D11InternalCreateDevice: Using feature level …'; DXGI's 'DXGI: Hiding actual GPU, reporting:' (never printed for Qualcomm, D14.15). With `DXVK_DEBUG=capture` each submission carries its flush reason ('Explicit Flush', 'Map <name> (MAP_READ_WRITE)' and others).",
      "label": "[doc]",
      "labels": [
@@ -17943,7 +17757,7 @@
     {
      "id": "VKD17",
      "kind": "D",
-     "line": 51,
+     "line": 50,
      "text": "DXVK's Direct3D 9 device keeps state on the game thread and turns dirty bits into CS commands at the next draw (`PrepareDraw()`); its device lock is a no-op unless the game created the device with `D3DCREATE_MULTITHREADED`.",
      "label": "[doc]",
      "labels": [
@@ -17969,7 +17783,7 @@
     {
      "id": "VKD18",
      "kind": "D",
-     "line": 52,
+     "line": 51,
      "text": "DXVK's Direct3D 9 front end hides every GPU that is not NVIDIA, AMD or Intel: on an Adreno (vendor 0x5143) it logs 'D3D9: Detected nonclassical vendor ID: 0x5143' and reports 'AMD Radeon RX 6700 XT', vendor 0x1002, device 0x73df (`D3D9Adapter::CacheIdentifierInfo()`); `d3d9.hideIntelGpu` defaults to True; `d3d9.customVendorId` skips the hiding. Formats and vendor hacks then follow the reported AMD identity.",
      "label": "[doc]",
      "labels": [
@@ -17997,7 +17811,7 @@
     {
      "id": "VKD19",
      "kind": "D",
-     "line": 53,
+     "line": 52,
      "text": "DXVK's Direct3D 9 `GetAvailableTextureMem()` starts from device plus system memory capped at `d3d9.maxAvailableMemory` (default 4096 MiB) less 8 MiB, rounded to 1 MiB; `EvictManagedResources()` does nothing.",
      "label": "[doc]",
      "labels": [
@@ -18023,7 +17837,7 @@
     {
      "id": "VKD20",
      "kind": "D",
-     "line": 54,
+     "line": 53,
      "text": "DXVK's Direct3D 9 front end has typed CS commands (d4b5dff4) and batches consecutive draws with no state change into one command (4322877d, both 16 Jun 2026, first in 3.0); like Direct3D 11 it caps flushes at a strong hint on tilers and at explicit flushes with `d3d9.reproducibleCommandStream`.",
      "label": "[doc]",
      "labels": [
@@ -18049,7 +17863,7 @@
     {
      "id": "VKD21",
      "kind": "D",
-     "line": 55,
+     "line": 54,
      "text": "Since DXVK 3.0 (cf983c1a, 28 May 2026; 56b54d8f, 10 Jun 2026) Direct3D 9 fixed function is two prebuilt GLSL ubershaders whose state is packed into spec data and push data, so a fixed-function state change costs a pipeline variant, not a new shader.",
      "label": "[doc]",
      "labels": [
@@ -18075,7 +17889,7 @@
     {
      "id": "VKL1",
      "kind": "L",
-     "line": 61,
+     "line": 60,
      "text": "D14.41 and L14.14 should read: 2.5 brought the 48 MiB per-submission throttle with three times that in flight; 3.2 raised the in-flight limit to four times. GameNative's 2.4.1-gplasync predates both, so a GTA V arm on 2.5–3.1.1 stalls the game at 144 MiB of uploads in flight, on 3.2 at 192 MiB. The reasoning of L14.14 (the throttle is a 2.5 change to watch) stands.",
      "from_chain": [
       "D14.22",
@@ -18093,7 +17907,7 @@
     {
      "id": "VKL2",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "Three Direct3D 11 behaviours GTA V Legacy may meet on the phone with any DXVK: predication never skips draws (VKD7), mapping of a GPU-read buffer renames only in cached memory (VKD2), and query polling forces flushes even on a tiler (VKD5). Each costs GPU or CPU time, none is a fault; the info log's 'SetPredication: Stub' line and the HUD's submissions count show whether the first and third apply.",
      "from_chain": [],
      "from_staged": [
@@ -18110,7 +17924,7 @@
     {
      "id": "VKL3",
      "kind": "L",
-     "line": 63,
+     "line": 62,
      "text": "DXVK versions before 3.2 lack two caps a long GTA V session may need on the phone: the 32-submission limit on the immediate context (f8637768) and the in-flight staging raise (VKD3); a 2.4.1-gplasync session therefore has no bound on queued submissions when the game never presents, as in a loading screen.",
      "from_chain": [
       "D14.22"
@@ -18127,7 +17941,7 @@
     {
      "id": "VKO1",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers.",
      "how": "The first info-level run (S14.1): look for 'SetPredication: Stub'; DXVK_HUD `submissions` during play; a `DXVK_DEBUG=capture` run's flush reasons if a capture is possible.",
      "needs": "phone, game running",
@@ -23960,35 +23774,9 @@
      "contradicts": []
     },
     {
-     "id": "VUD9",
-     "kind": "D",
-     "line": 38,
-     "text": "FEX installs two application profiles at the pin: `client.json` sets `HideHypervisorBit` to 1; `steamwebhelper.json` sets only `ThunksDB` (`\"GL\": 0`). Neither names a Rockstar program.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/01-tree-build-config.md",
-       "section": "5.3",
-       "heading": "",
-       "found_at_line": 237
-      }
-     ],
-     "source_text": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.3",
-     "belongs_to": "link 13; FEX ships no GTA V profile",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "VUD16",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "At the pin (2 Dec 2026), main holds 149 commits not in FEX-2611.1 (96 without merges; 109 committed since 11 Nov), among them `5009290f7` \"WOW64: Enable AVX support\" (PR #6147). D13.18 says 349.",
      "label": "[doc]",
      "labels": [
@@ -24012,41 +23800,6 @@
       "D13.18"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VUL2",
-     "kind": "L",
-     "line": 45,
-     "text": "Changing the FEX preset (TSO, Multiblock, x87) or updating the FEX pack between two runs starts FEX's code cache cold in the second run, so an A/B of FEX settings compares a cold cache with whatever the first run left. Run each arm twice and compare the second runs.",
-     "from_chain": [
-      "D13.53"
-     ],
-     "from_staged": [
-      "VUD4",
-      "VUD5"
-     ],
-     "belongs_to": "link 13; the method for any FEX preset A/B [inferred]",
-     "links": [
-      13
-     ]
-    },
-    {
-     "id": "VUL3",
-     "kind": "L",
-     "line": 46,
-     "text": "On the phone FEX uses neither SVE (forced off on Windows) nor the CPU's RNDRRS (Oryon erratum); 256-bit AVX is split into two NEON halves. None of these can be changed by a container setting.",
-     "from_chain": [
-      "D13.23",
-      "D2.9"
-     ],
-     "from_staged": [
-      "VUD13",
-      "VUD14"
-     ],
-     "belongs_to": "link 13",
-     "links": [
-      13
-     ]
     }
    ]
   },
@@ -24368,37 +24121,9 @@
    ],
    "lines": [
     {
-     "id": "VVD1",
-     "kind": "D",
-     "line": 35,
-     "text": "FEX `2d4f40bf7` (2 Nov 2026), which reads the core number from `TPIDRRO_EL0`, is in FEX-2611.1. In the Windows modules `SupportsCPUIndexInTPIDRRO` is set from the Unix library's check (`FEXUnixLib_CheckSupportsTPIDRRO_CPUHandler()` in `Source/Windows/UnixLib/FEXUnixLib.cpp`), not from Linux's own front end.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/fex/01-tree-build-config.md",
-       "section": "",
-       "heading": "In flux at the pin",
-       "found_at_line": 427
-      }
-     ],
-     "source_text": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), \"In flux at the pin\"",
-     "belongs_to": "link 13; refines D13.20 for the ARM64EC module",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D13.20"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "VVD2",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "FEX uses its 256-bit AVX table only when the host has both AVX support and SVE256 (`Decoder::Decoder()` in `Frontend.cpp`); otherwise every VEX instruction goes through `VEXTableOps_AVX128` and `AVX_128.cpp`, which splits 256-bit work into two 128-bit halves.",
      "label": "[doc]",
      "labels": [
@@ -24426,7 +24151,7 @@
     {
      "id": "VVD3",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A LOCK prefix on an instruction whose table row lacks `FLAGS_SUPPORTS_LOCK` decodes as unimplemented (SIGILL with `X86_TRAPNO_UD`); a handler that forgets the lock is logged as \"Missing LOCK HANDLER\".",
      "label": "[doc]",
      "labels": [
@@ -24452,7 +24177,7 @@
     {
      "id": "VVD5",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "A compile unit stops at `MaxInst` instructions (default 5000) or a decode buffer of 0x10000 bytes (`DefaultDecodedBufferSize` in `Frontend.h`).",
      "label": "[doc]",
      "labels": [
@@ -24478,7 +24203,7 @@
     {
      "id": "VVD6",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "With `SMCChecks` full (or a block marked for full detection), FEX emits before each guest instruction a CRC32 of its bytes and a compare (`_ValidateCode`), with an exit that drops the compiled code if the bytes changed (`GenerateIR()` in `Core.cpp`). The default, mtrack, adds no inline check.",
      "label": "[doc]",
      "labels": [
@@ -24506,7 +24231,7 @@
     {
      "id": "VVD7",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Volatile metadata (`AddForceTSOInformation()`) changes ordering per decoded block only when the whole block lies inside one registered range and holds at least one listed instruction: the listed instructions get ordering forced on, every other instruction of that block forced off. A block that crosses a range edge, or holds no listed instruction, follows the global TSO options.",
      "label": "[doc]",
      "labels": [
@@ -24532,7 +24257,7 @@
     {
      "id": "VVD9",
      "kind": "D",
-     "line": 41,
+     "line": 40,
      "text": "REP MOVS and REP STOS become single `_MemCpy` and `_MemSet` ops whose ordering the back end takes from `MemcpySetTSOEnabled` (`IsMemcpyAtomicTSOEnabled()` in `JIT/MemoryOps.cpp`), not from `TSOEnabled`; nothing in `FEXCore/Source/` reads the op's own `IsAtomic` operand.",
      "label": "[doc]",
      "labels": [
@@ -24558,7 +24283,7 @@
     {
      "id": "VVD12",
      "kind": "D",
-     "line": 42,
+     "line": 41,
      "text": "On a host that is not Linux (the ARM64EC and WOW64 modules) without `SupportsCPUIndexInTPIDRRO`, RDTSCP and RDPID are unimplemented (`RDTSCPOp()`, `RDPIDOp()` raise #UD), and CPUID clears their bits (`SUPPORTS_RDTSCP`, `SUPPORTS_RDPID` in `CPUID.cpp`). On Linux there is a slower system-call path.",
      "label": "[doc]",
      "labels": [
@@ -24586,7 +24311,7 @@
     {
      "id": "VVD13",
      "kind": "D",
-     "line": 43,
+     "line": 42,
      "text": "FEX chooses 80-bit soft-float x87 or reduced 64-bit x87 once, when the decoder is built (`X87F80Ops` or `X87F64Ops` from `X87ReducedPrecision`, default off).",
      "label": "[doc]",
      "labels": [
@@ -24614,7 +24339,7 @@
     {
      "id": "VVD14",
      "kind": "D",
-     "line": 44,
+     "line": 43,
      "text": "REP string instructions are not partially faulting: a fault inside a REP MOVS or STOS does not leave RCX, RSI and RDI at the faulting element (\"FEX doesn't support partial faulting REP instructions\").",
      "label": "[doc]",
      "labels": [
@@ -24640,7 +24365,7 @@
     {
      "id": "VVD15",
      "kind": "D",
-     "line": 45,
+     "line": 44,
      "text": "`Is64BitMode` is fixed for the process; code that switches CS between 32-bit and 64-bit segments at run time is not supported.",
      "label": "[doc]",
      "labels": [
@@ -24664,59 +24389,9 @@
      "contradicts": []
     },
     {
-     "id": "VVL1",
-     "kind": "L",
-     "line": 51,
-     "text": "In the phone's Wine, unless Android's kernel fills `TPIDRRO_EL0`, the game sees no RDTSCP or RDPID in CPUID and gets #UD if it runs them anyway; there is no slow path. A game that checks CPUID falls back to RDTSC or a system call.",
-     "from_chain": [
-      "D13.20"
-     ],
-     "from_staged": [
-      "VVD1",
-      "VVD12"
-     ],
-     "belongs_to": "link 13; replaces L13.17's \"slow path\"",
-     "links": [
-      13
-     ]
-    },
-    {
-     "id": "VVL2",
-     "kind": "L",
-     "line": 52,
-     "text": "Exact x86 ordering needs both `TSOEnabled` and `MemcpySetTSOEnabled`: string copies are ordered only by the second. That is why patch 0009 gives the launcher all four TSO settings, and why a preset that turns only `TSOEnabled` on is not the exact ordering.",
-     "from_chain": [
-      "D8.16"
-     ],
-     "from_staged": [
-      "VVD8",
-      "VVD9"
-     ],
-     "belongs_to": "link 13",
-     "links": [
-      13
-     ]
-    },
-    {
-     "id": "VVL3",
-     "kind": "L",
-     "line": 53,
-     "text": "`FEX_SMCCHECKS=full` costs a check on every instruction, so it belongs only on the programs that need it (Denuvo's), not on the whole container.",
-     "from_chain": [
-      "D8.17"
-     ],
-     "from_staged": [
-      "VVD6"
-     ],
-     "belongs_to": "link 13; method [inferred]",
-     "links": [
-      13
-     ]
-    },
-    {
      "id": "VVO1",
      "kind": "O",
-     "line": 59,
+     "line": 55,
      "text": "Whether the phone's FEX reports RDTSCP and RDPID in CPUID (that is, whether Android's kernel fills `TPIDRRO_EL0` for it)",
      "how": "Add the two CPUID bits (leaf 0x80000001 EDX bit 27; leaf 7 ECX bit 22) to the DirectX 12 probe's CPU line and run it once",
      "needs": "The phone, a probe rebuild",
@@ -29515,26 +29190,9 @@
      ]
     },
     {
-     "id": "WEL2",
-     "kind": "L",
-     "line": 61,
-     "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
-     "from_chain": [
-      "D13.17"
-     ],
-     "from_staged": [
-      "WCD20",
-      "WED25"
-     ],
-     "belongs_to": "link 13; refines WCO2's stakes",
-     "links": [
-      13
-     ]
-    },
-    {
      "id": "WEL3",
      "kind": "L",
-     "line": 62,
+     "line": 61,
      "text": "The open FEX faults nearest the phone's game path are SMC under Wine and lock hangs, not instruction semantics: a GTA V failure with write-fault stalls or a hang at exit should be compared against #6197, #6185, #6073 and the `71444c94b` race before anything else [inferred].",
      "from_chain": [
       "D8.15"
@@ -29553,7 +29211,7 @@
     {
      "id": "WEO1",
      "kind": "O",
-     "line": 68,
+     "line": 67,
      "text": "Whether GameNative's FEX turns on the disk cache (`DiskCache`) in a container, and where the cache folder lies",
      "how": "Read the container's FEX `Config.json` (Edit container's files, or the prefix under GameNative's data) and GameNative's `FEXCoreManager.java` at v1.4.1",
      "needs": "desk; phone for the file",
@@ -29562,7 +29220,7 @@
     {
      "id": "WEO2",
      "kind": "O",
-     "line": 69,
+     "line": 68,
      "text": "Which FEX base (FEX-2611 or 2611.1) and which downstream patches the gn-7 to gn-13 packages carry",
      "how": "Unpack a gn `.wcp` and read the DLLs' embedded `git describe` (or run WDL3's CPUID probe in the container); read GameNative's FEX build log",
      "needs": "desk; phone for the probe",
@@ -30998,24 +30656,6 @@
       8,
       13
      ]
-    },
-    {
-     "id": "WGL2",
-     "kind": "L",
-     "line": 48,
-     "text": "Every FEX switch typed into a GameNative container (S13.5's `FEX_EXP_VOLATILE=1`, any TSO or SMC A/B) must use `1` and `0`: `true` silently means off. Whether GameNative's own preset writer uses numbers is unread (WGO1) [inferred].",
-     "from_chain": [
-      "D8.16",
-      "S13.5"
-     ],
-     "from_staged": [
-      "WGD8"
-     ],
-     "belongs_to": "link 13 (link 17); a check before any FEX A/B",
-     "links": [
-      13,
-      17
-     ]
     }
    ]
   },
@@ -31377,37 +31017,9 @@
      "contradicts": []
     },
     {
-     "id": "QED3",
-     "kind": "D",
-     "line": 19,
-     "text": "FEX under Wine never uses SVE: `Source/Windows/Common/CPUFeatures.cpp` sets `SupportsSVE128` and `SupportsSVE256` false \"until wine/windows gain support for SVE context save/restore\", so AVX runs on 128-bit Neon whatever the CPU offers",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-     "belongs_to": "link 13: refines D2.9 (which rested on a feature table): under Wine the question of the 8 Elite's SVE does not arise",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "D2.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QED4",
      "kind": "D",
-     "line": 20,
+     "line": 19,
      "text": "On an AYN Thor (Snapdragon 8 Gen 2) GameNative's DXVK 2.4.1 package was an x86-64 build translated by FEX; a native ARM64EC build was about 4 % slower in GTA V's benchmark pass 4 (41.0 and 40.5 fps against 42.1) though `dxvk-cs` fell from 39 % to 33.5 % of a core; whether GameNative's newer DXVK packages are ARM64EC is open",
      "label": "[other]",
      "labels": [
@@ -31433,37 +31045,9 @@
      "contradicts": []
     },
     {
-     "id": "QED5",
-     "kind": "D",
-     "line": 21,
-     "text": "FEX's defaults at the pin (`FEXCore/Source/Interface/Config/Config.json.in`): `TSOEnabled` true, `Multiblock` true, `VectorTSOEnabled` false, `MemcpySetTSOEnabled` false, `HalfBarrierTSOEnabled` true, `VolatileMetadata` true",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "3",
-       "heading": "",
-       "found_at_line": 55
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-     "belongs_to": "link 13: FEX's own defaults equal GameNative's Intermediate preset on TSO (vector and memcpy TSO off); C7.3 keeps TSO and Multiblock on",
-     "links": [
-      13
-     ],
-     "chain_ids": [
-      "C7.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "QED6",
      "kind": "D",
-     "line": 22,
+     "line": 20,
      "text": "A DXVK A/B in GameNative can change two things at once, the DXVK version and whether DXVK's own code is translated by FEX, if one package is x86-64 and the other ARM64EC",
      "label": "[inferred]",
      "labels": [
@@ -31491,7 +31075,7 @@
     {
      "id": "QED8",
      "kind": "D",
-     "line": 23,
+     "line": 21,
      "text": "In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false (\"Only useful under x86 emulation where memory accesses tend to be atomic\", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type",
      "label": "[doc]",
      "labels": [
@@ -31515,52 +31099,9 @@
      "contradicts": []
     },
     {
-     "id": "QED11",
-     "kind": "D",
-     "line": 24,
-     "text": "FEX's comment gives the reason: on ARM, uncached memory has \"marked overhead due to atomic memory usage\" because translated x86 code uses load-acquire and store-release accesses; the cost is that the GPU may have to snoop CPU cache lines",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/01-stack-on-the-fold7.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 90
-      }
-     ],
-     "source_text": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-     "belongs_to": "link 13: why a Turnip that has the option may run GameNative titles faster on the CPU side [inferred]",
-     "links": [
-      13
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "QEL2",
-     "kind": "L",
-     "line": 30,
-     "text": "Under Wine, FEX's AVX is always 128-bit Neon pairs, so no Fold 7 measurement can depend on whether the Oryon cores have SVE",
-     "from_chain": [
-      "D2.9"
-     ],
-     "from_staged": [
-      "QED2",
-      "QED3"
-     ],
-     "belongs_to": "link 13: closes D2.9's \"the SVE flag has not been read\" for the Wine path",
-     "links": [
-      13
-     ]
-    },
-    {
      "id": "QEO1",
      "kind": "O",
-     "line": 36,
+     "line": 32,
      "text": "Whether Turnip Gen8 V30's 15 fork commits include the uncached override",
      "how": "`git log` of StevenMXZ's mesa-tu8 at `d185f62a24` for `override_uncached` or `tu_drirc`",
      "needs": "a PC",
@@ -31569,7 +31110,7 @@
     {
      "id": "QEO2",
      "kind": "O",
-     "line": 37,
+     "line": 33,
      "text": "Whether GameNative's DXVK packages other than 2.4.1-gplasync are ARM64EC or x86-64",
      "how": "Read the PE machine field of `d3d11.dll` in each package (`file` or `objdump -f`)",
      "needs": "a PC",
@@ -40394,26 +39935,9 @@
      "contradicts": []
     },
     {
-     "id": "XLL1",
-     "kind": "L",
-     "line": 38,
-     "text": "GameNative's FEX packs read FEXCore's defaults, not FEX's Steam template, so in GTA V's container FEX's disk cache is off unless `FEX_DISKCACHE=1` is set; GameNative's own shared cache (#2356) is the one in use, and FEX's is a per-game experiment that also needs its first run discarded.",
-     "from_chain": [
-      "D4.14"
-     ],
-     "from_staged": [
-      "XLD2",
-      "XLD8"
-     ],
-     "belongs_to": "link 13",
-     "links": [
-      13
-     ]
-    },
-    {
      "id": "XLL2",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "A container moved from Proton 11.0-2 to an 11.0-3 build meets ntsync-android's v10 shared-memory layout, so it is a new prefix in effect; a frame-rate comparison across that move mixes the Proton change with the sync change.",
      "from_chain": [
       "D13.35",
@@ -46226,25 +45750,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "XAL3",
-     "kind": "L",
-     "line": 26,
-     "text": "An x86-64 Proton in a Bionic container on the Fold 7 means Box64 for all of Wine, the route on which Rockstar's launcher failed on the Thor; the only x86-64 Wine under FEX is the anti-cheat switch.",
-     "from_chain": [
-      "D1.10",
-      "D13.51"
-     ],
-     "from_staged": [
-      "XAD6"
-     ],
-     "belongs_to": "link 13",
-     "links": [
-      13
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/research-link16.md",

@@ -45,9 +45,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as QDD1 |
 | 2. Map | **not cited yet**; staged as expert-link14-01 |
-| 3. Who translates what on the Windows path | **not cited yet**; staged as QED1, QED3, QED4, QED5 … |
+| 3. Who translates what on the Windows path | **not cited yet**; staged as QED1, QED4, QED6 |
 | 4. How a setting reaches each layer | D12.179, D12.180 |
-| 5. FEX sets a Turnip option for you | D12.453, D13.299 |
+| 5. FEX sets a Turnip option for you | D12.453, D13.299, D13.310 |
 | 6. The GPU, as each project sees it | D19.61 |
 | 7. What DXVK at the pin needs from the driver | D12.454, D17.67 |
 | 8. Turnip's debug flags in the container | D12.181 |

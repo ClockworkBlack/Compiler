@@ -30,7 +30,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. The configuration system | (inside it) |
 | · 5.1 Declaring an option | D13.281 |
 | · 5.2 Layers and precedence | D13.282 |
-| · 5.3 Where the files live | (the file as a whole) |
+| · 5.3 Where the files live | D13.311 |
 | · 5.4 How values are parsed | D13.283, D13.284 |
 | · 5.5 Every option at the pin | (the file as a whole) |
 | 6. Host feature detection | D13.285, D13.286 |
@@ -40,7 +40,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Pitfalls | (the file as a whole) |
 | How to change it | (the file as a whole) |
 | How to check | (the file as a whole) |
-| In flux at the pin | (the file as a whole) |
+| In flux at the pin | D13.312 |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
 

@@ -8949,85 +8949,10 @@
    "from": ""
   },
   {
-   "id": "VDD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.5: compare before folding in"
-   ],
-   "text": "DXVK's `build-arm64x.txt` (pin `736e80be`) uses the `arm64ec-w64-mingw32-` gcc, g++, ar, strip and windres, compiles with `-march=armv8.2-a -mtune=cortex-x3 -marm64x`, links with `-marm64x`, and sets `cpu_family = 'aarch64'`; it came with `7dd5edc1` (17 Sep 2026, first in 3.2).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-   "belongs_to": "link 13, link 14; the recipe for B14.5",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [
-    "B14.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VDD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.41: compare before folding in"
-   ],
-   "text": "DXVK picks its ARM code paths in `src/util/util_bit.h` by testing `__arm64ec__`/`_M_ARM64EC` before the x86-64 macros an ARM64EC compiler also defines; the `__arm64ec__` test for MinGW (`7abe35f7`, a one-line compile fix, 'not verified in a game' by its own message) and NEON versions of the bit helpers (`3d584633`) both date from 20 Nov 2026 and are first in 3.2.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-   "belongs_to": "link 13, link 14; new: an ARM64EC DXVK built with MinGW before 3.2, such as the hub's 3.1.1 (D15.41), may not have used DXVK's ARM paths [inferred]",
-   "links": [
-    13,
-    14,
-    15
-   ],
-   "touches": [
-    "D15.41"
-   ],
-   "from": ""
-  },
-  {
-   "id": "VDD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On ARM64EC DXVK marks its entry points `hybrid_patchable` (`8c4fd272`, first in 3.1) and, from 3.2, the swap-chain dispatcher through a separate macro (`1f1dfc65`, `c6f453f7`), so that games and overlays that hook `Present` work on ARM64EC Proton.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"ARM64X (for ARM64EC Wine)\"",
-   "belongs_to": "link 13, link 14; new: an ARM64EC DXVK older than 3.1 breaks `Present` hooks (overlays, some launchers) [inferred]",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VDD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:21",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -9051,54 +8976,10 @@
    "from": ""
   },
   {
-   "id": "VDD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's README installs by copying the DLLs into `system32` and `syswow64` and setting `native` overrides for `d3d8`, `d3d9`, `d3d10core`, `d3d11` and `dxgi` in `winecfg`; it does not mention ARM64X or ARM64EC. That `arm64x/` takes the place of `x64/` in an ARM64EC prefix's `system32` is the note's inference.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Installing into a Wine prefix\"",
-   "belongs_to": "link 13, link 14; new",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "VDD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Windows builds load `winevulkan.dll` first and `vulkan-1.dll` second (`4d0d4558`, since 2.1), logging 'Vulkan: Found vkGetInstanceProcAddr in <dll> @ 0x…'; under Wine this skips the Windows Vulkan loader, so Vulkan layers installed on the Windows side do not load.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Installing into a Wine prefix\"",
-   "belongs_to": "link 13, link 14; new: in GameNative every DXVK version, 2.4.1 included, talks to Wine's Vulkan directly",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VDL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:29",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9121,33 +9002,10 @@
    "from": "VDD1, VDD2, D15.41, B14.5, O14.8"
   },
   {
-   "id": "VDL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Vulkan layer meant to pace or inspect DXVK on the phone must sit below Wine, on the Android side (as Gamescope's would), not in the Wine prefix; this agrees with D14.28, where only Gamescope's layer could carry present timing.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13, link 14; adds to C14.6",
-   "links": [
-    13,
-    14
-   ],
-   "touches": [
-    "C14.6",
-    "D14.28"
-   ],
-   "from": "VDD6, D14.28"
-  },
-  {
    "id": "VDO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11689,38 +11547,10 @@
    "from": ""
   },
   {
-   "id": "VKD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.5, D15.41: compare before folding in"
-   ],
-   "text": "DXVK reserves hot-patchable entry bytes on the DXGI entry points that overlays hook (9370ef15, first in 3.1) and marks the swap-chain dispatcher's methods `DXVK_HOTPATCHABLE_ARM64EC` for ARM64EC builds (c6f453f7, first in 3.2, after the reverted 1f1dfc65); `CreateSwapChainForCoreWindow()` is `E_NOTIMPL`, and `CreateSwapChainForComposition()` too unless `dxgi.enableDummyCompositionSwapchain`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/06](../../expert/dxvk/06-d3d11-and-dxgi.md), section 11",
-   "belongs_to": "link 14 and link 13; GameNative's DXVKs are x86-64 (D15.41), so the x86 hookable entries (3.1 on) are the ones that apply under FEX; the ARM64EC marks matter only for a B14.5 build",
-   "links": [
-    13,
-    14,
-    15
-   ],
-   "touches": [
-    "B14.5",
-    "D15.41"
-   ],
-   "from": ""
-  },
-  {
    "id": "VKD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11741,7 +11571,7 @@
    "id": "VKD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11767,7 +11597,7 @@
    "id": "VKD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11792,7 +11622,7 @@
    "id": "VKD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11818,7 +11648,7 @@
    "id": "VKD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11840,7 +11670,7 @@
    "id": "VKD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11867,7 +11697,7 @@
    "id": "VKD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11888,7 +11718,7 @@
    "id": "VKD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -11913,7 +11743,7 @@
    "id": "VKD19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11934,7 +11764,7 @@
    "id": "VKD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11955,7 +11785,7 @@
    "id": "VKD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11976,7 +11806,7 @@
    "id": "VKL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11999,7 +11829,7 @@
    "id": "VKL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -12021,7 +11851,7 @@
    "id": "VKL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -12043,7 +11873,7 @@
    "id": "VKO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15263,31 +15093,10 @@
    "from": ""
   },
   {
-   "id": "VUD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX installs two application profiles at the pin: `client.json` sets `HideHypervisorBit` to 1; `steamwebhelper.json` sets only `ThunksDB` (`\"GL\": 0`). Neither names a Rockstar program.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.3",
-   "belongs_to": "link 13; FEX ships no GTA V profile",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "VUD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15309,79 +15118,10 @@
    "from": ""
   },
   {
-   "id": "VUL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Changing the FEX preset (TSO, Multiblock, x87) or updating the FEX pack between two runs starts FEX's code cache cold in the second run, so an A/B of FEX settings compares a cold cache with whatever the first run left. Run each arm twice and compare the second runs.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; the method for any FEX preset A/B [inferred]",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.53"
-   ],
-   "from": "VUD4, VUD5, D13.53"
-  },
-  {
-   "id": "VUL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the phone FEX uses neither SVE (forced off on Windows) nor the CPU's RNDRRS (Oryon erratum); 256-bit AVX is split into two NEON halves. None of these can be changed by a container setting.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D13.23",
-    "D2.9"
-   ],
-   "from": "VUD13, VUD14, D2.9, D13.23"
-  },
-  {
-   "id": "VVD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.20: compare before folding in"
-   ],
-   "text": "FEX `2d4f40bf7` (2 Nov 2026), which reads the core number from `TPIDRRO_EL0`, is in FEX-2611.1. In the Windows modules `SupportsCPUIndexInTPIDRRO` is set from the Unix library's check (`FEXUnixLib_CheckSupportsTPIDRRO_CPUHandler()` in `Source/Windows/UnixLib/FEXUnixLib.cpp`), not from Linux's own front end.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), \"In flux at the pin\"",
-   "belongs_to": "link 13; refines D13.20 for the ARM64EC module",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.20"
-   ],
-   "from": ""
-  },
-  {
    "id": "VVD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15407,7 +15147,7 @@
    "id": "VVD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15428,7 +15168,7 @@
    "id": "VVD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15449,7 +15189,7 @@
    "id": "VVD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15475,7 +15215,7 @@
    "id": "VVD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15496,7 +15236,7 @@
    "id": "VVD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15517,7 +15257,7 @@
    "id": "VVD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15543,7 +15283,7 @@
    "id": "VVD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15569,7 +15309,7 @@
    "id": "VVD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15590,7 +15330,7 @@
    "id": "VVD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15608,78 +15348,10 @@
    "from": ""
   },
   {
-   "id": "VVL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: L13.17"
-   ],
-   "text": "In the phone's Wine, unless Android's kernel fills `TPIDRRO_EL0`, the game sees no RDTSCP or RDPID in CPUID and gets #UD if it runs them anyway; there is no slow path. A game that checks CPUID falls back to RDTSC or a system call.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; replaces L13.17's \"slow path\"",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.20",
-    "L13.17"
-   ],
-   "from": "VVD12, VVD1, D13.20"
-  },
-  {
-   "id": "VVL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Exact x86 ordering needs both `TSOEnabled` and `MemcpySetTSOEnabled`: string copies are ordered only by the second. That is why patch 0009 gives the launcher all four TSO settings, and why a preset that turns only `TSOEnabled` on is not the exact ordering.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.16"
-   ],
-   "from": "VVD9, VVD8, D8.16"
-  },
-  {
-   "id": "VVL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`FEX_SMCCHECKS=full` costs a check on every instruction, so it belongs only on the programs that need it (Denuvo's), not on the whole container.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; method [inferred]",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.17"
-   ],
-   "from": "VVD6, D8.17"
-  },
-  {
    "id": "VVO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17107,31 +16779,10 @@
    "from": "WED20, WED21, WED22, WED16, L13.16, C13.5"
   },
   {
-   "id": "WEL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the phone an `ExtendedVolatileMetadata` range exemption may take effect (GameNative's build carries #6150's logic, by its author's words) while upstream FEX at the pin ignores range-only entries in images without PE metadata; a result with that option is therefore a GameNative-build result and cannot be reproduced on upstream FEX [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13; refines WCO2's stakes",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.17"
-   ],
-   "from": "WED25, WCD20, D13.17"
-  },
-  {
    "id": "WEL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17154,7 +16805,7 @@
    "id": "WEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:67",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17171,7 +16822,7 @@
    "id": "WEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17912,30 +17563,6 @@
    "from": "WGD2, D8.15, WCD31"
   },
   {
-   "id": "WGL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Every FEX switch typed into a GameNative container (S13.5's `FEX_EXP_VOLATILE=1`, any TSO or SMC A/B) must use `1` and `0`: `true` silently means off. Whether GameNative's own preset writer uses numbers is unread (WGO1) [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (link 17); a check before any FEX A/B",
-   "links": [
-    8,
-    13,
-    17
-   ],
-   "touches": [
-    "D8.16",
-    "S13.5"
-   ],
-   "from": "WGD8, S13.5, D8.16"
-  },
-  {
    "id": "VRD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -18041,36 +17668,10 @@
    "from": ""
   },
   {
-   "id": "QED3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.9: compare before folding in"
-   ],
-   "text": "FEX under Wine never uses SVE: `Source/Windows/Common/CPUFeatures.cpp` sets `SupportsSVE128` and `SupportsSVE256` false \"until wine/windows gain support for SVE context save/restore\", so AVX runs on 128-bit Neon whatever the CPU offers",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-   "belongs_to": "link 13: refines D2.9 (which rested on a feature table): under Wine the question of the 8 Elite's SVE does not arise",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D2.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "QED4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:20",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18092,36 +17693,10 @@
    "from": ""
   },
   {
-   "id": "QED5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3: compare before folding in"
-   ],
-   "text": "FEX's defaults at the pin (`FEXCore/Source/Interface/Config/Config.json.in`): `TSOEnabled` true, `Multiblock` true, `VectorTSOEnabled` false, `MemcpySetTSOEnabled` false, `HalfBarrierTSOEnabled` true, `VolatileMetadata` true",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
-   "belongs_to": "link 13: FEX's own defaults equal GameNative's Intermediate preset on TSO (vector and memcpy TSO off); C7.3 keeps TSO and Multiblock on",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [
-    "C7.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "QED6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18146,7 +17721,7 @@
    "id": "QED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:23",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18164,53 +17739,10 @@
    "from": ""
   },
   {
-   "id": "QED11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX's comment gives the reason: on ARM, uncached memory has \"marked overhead due to atomic memory usage\" because translated x86 code uses load-acquire and store-release accesses; the cost is that the GPU may have to snoop CPU cache lines",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-   "belongs_to": "link 13: why a Turnip that has the option may run GameNative titles faster on the CPU side [inferred]",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QEL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Under Wine, FEX's AVX is always 128-bit Neon pairs, so no Fold 7 measurement can depend on whether the Oryon cores have SVE",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13: closes D2.9's \"the SVE flag has not been read\" for the Wine path",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D2.9"
-   ],
-   "from": "QED3, QED2, D2.9"
-  },
-  {
    "id": "QEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18227,7 +17759,7 @@
    "id": "QEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -20491,32 +20023,10 @@
    "from": ""
   },
   {
-   "id": "XLL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "GameNative's FEX packs read FEXCore's defaults, not FEX's Steam template, so in GTA V's container FEX's disk cache is off unless `FEX_DISKCACHE=1` is set; GameNative's own shared cache (#2356) is the one in use, and FEX's is a per-game experiment that also needs its first run discarded.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.14"
-   ],
-   "from": "XLD2, XLD8, D4.14"
-  },
-  {
    "id": "XLL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-13-wine-proton-link13.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21909,29 +21419,6 @@
     "C6.2"
    ],
    "from": "Cool starts, build 4"
-  },
-  {
-   "id": "XAL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-link13.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "An x86-64 Proton in a Bionic container on the Fold 7 means Box64 for all of Wine, the route on which Rockstar's launcher failed on the Thor; the only x86-64 Wine under FEX is the anti-cheat switch.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.10",
-    "D13.51"
-   ],
-   "from": "XAD6, D1.10, D13.51"
   },
   {
    "id": "WYD5",
@@ -48125,7 +47612,7 @@
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 219,
+   "staged": 215,
    "nothing to fold in": 0
   },
   "expert/fex": {

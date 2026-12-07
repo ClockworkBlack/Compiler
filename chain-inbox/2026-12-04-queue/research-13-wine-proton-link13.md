@@ -35,7 +35,6 @@ Read against the pinned FEX tree (efe2bb7), FEX's own disk cache is off by defau
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XLL1 | GameNative's FEX packs read FEXCore's defaults, not FEX's Steam template, so in GTA V's container FEX's disk cache is off unless `FEX_DISKCACHE=1` is set; GameNative's own shared cache (#2356) is the one in use, and FEX's is a per-game experiment that also needs its first run discarded. | XLD2, XLD8, D4.14 | link 13 |
 | XLL2 | A container moved from Proton 11.0-2 to an 11.0-3 build meets ntsync-android's v10 shared-memory layout, so it is a new prefix in effect; a frame-rate comparison across that move mixes the Proton change with the sync change. | XLD7, D13.35, D13.49 | link 13 |
 
 ## Open items

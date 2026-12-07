@@ -1,6 +1,6 @@
 # expert/fex, link 13: how FEX decodes x86 code and chooses memory ordering, and the tail of its configuration file
 
-> **Slice:** `expert-fex-link13-02` · **Prefix:** `VV` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 11 data lines (as staged: 13 of 15)
+> **Slice:** `expert-fex-link13-02` · **Prefix:** `VV` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 10 data lines (as staged: 13 of 15)
 
 These sections say how FEX turns the game's x86 code into its own code, and which of its settings decide memory ordering, self-modifying-code checks and timers on the phone. Three things matter for GTA V: `TSOEnabled` does not order the string copies (`MemcpySetTSOEnabled` does), `SMCChecks=full` adds a check before every instruction, and in the Windows module RDTSCP and RDPID are not slow, they are missing unless the kernel fills `TPIDRRO_EL0`. The last overturns the chain's L13.17.
 
@@ -32,7 +32,6 @@ These sections say how FEX turns the game's x86 code into its own code, and whic
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| VVD1 | FEX `2d4f40bf7` (2 Nov 2026), which reads the core number from `TPIDRRO_EL0`, is in FEX-2611.1. In the Windows modules `SupportsCPUIndexInTPIDRRO` is set from the Unix library's check (`FEXUnixLib_CheckSupportsTPIDRRO_CPUHandler()` in `Source/Windows/UnixLib/FEXUnixLib.cpp`), not from Linux's own front end. | [doc] | src | [expert/fex/01](../../expert/fex/01-tree-build-config.md), "In flux at the pin" | link 13; refines D13.20 for the ARM64EC module |
 | VVD2 | FEX uses its 256-bit AVX table only when the host has both AVX support and SVE256 (`Decoder::Decoder()` in `Frontend.cpp`); otherwise every VEX instruction goes through `VEXTableOps_AVX128` and `AVX_128.cpp`, which splits 256-bit work into two 128-bit halves. | [doc] | src | [expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 1 | link 13; on the phone SVE is forced off (slice `expert-fex-link13-01`), so GTA V's AVX always takes the 128-bit path; agrees with D2.9 |
 | VVD3 | A LOCK prefix on an instruction whose table row lacks `FLAGS_SUPPORTS_LOCK` decodes as unimplemented (SIGILL with `X86_TRAPNO_UD`); a handler that forgets the lock is logged as "Missing LOCK HANDLER". | [doc] | report | [expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 3.2 | link 13; the two messages to look for in a FEX log after an unexplained crash |
 | VVD5 | A compile unit stops at `MaxInst` instructions (default 5000) or a decode buffer of 0x10000 bytes (`DefaultDecodedBufferSize` in `Frontend.h`). | [doc] | src | [expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 3.3 | link 13 |
@@ -48,9 +47,6 @@ These sections say how FEX turns the game's x86 code into its own code, and whic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VVL1 | In the phone's Wine, unless Android's kernel fills `TPIDRRO_EL0`, the game sees no RDTSCP or RDPID in CPUID and gets #UD if it runs them anyway; there is no slow path. A game that checks CPUID falls back to RDTSC or a system call. | VVD12, VVD1, D13.20 | link 13; replaces L13.17's "slow path" |
-| VVL2 | Exact x86 ordering needs both `TSOEnabled` and `MemcpySetTSOEnabled`: string copies are ordered only by the second. That is why patch 0009 gives the launcher all four TSO settings, and why a preset that turns only `TSOEnabled` on is not the exact ordering. | VVD9, VVD8, D8.16 | link 13 |
-| VVL3 | `FEX_SMCCHECKS=full` costs a check on every instruction, so it belongs only on the programs that need it (Denuvo's), not on the whole container. | VVD6, D8.17 | link 13; method [inferred] |
 
 ## Open items
 
