@@ -18367,135 +18367,10 @@
    "from": ""
   },
   {
-   "id": "ZDD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32: compare before folding in"
-   ],
-   "text": "DXVK's pacing checklist: `DXVK_HUD=fps,frametimes` for the pattern; the log's \"Presenter: … timing enabled (…) FPS\" or \"Present timing disabled\" and \"Enabling frame rate limiter\" lines; a negative `dxgi.maxFrameRate` (cap only when exceeded) before a hard cap; stutter on VSync toggling points to a driver without `swapchain_maintenance1`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/09](../../research/upstream-dxvk/09-presentation-pacing-latency-hdr.md), section 10",
-   "belongs_to": "link 14; adds the swapchain-maintenance clue to D14.32's log lines",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Direct3D 11 does not implement predication (`SetPredication` ignored), the debug layer or video decode and encode; stream output works but costs much more than compute (DXVK wiki); immediate and deferred contexts are separate classes since 2.0 and DXVK always reports driver command lists.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), \"The short version\"",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.10, L14.18: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `D3D11DeviceFeatures::GetMaxFeatureLevel()`: 10_1 unless `drawIndirectFirstInstance`, `fragmentStoresAndAtomics`, `multiDrawIndirect` and `tessellationShader`; 11_0 unless output-merger logic ops and `vertexPipelineStoresAndAtomics`; 11_1 unless tiled resources tier 2 and `TypedUAVLoadAdditionalFormats`; 12_0 unless conservative rasterization (any tier) and ROVs; else 12_1.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 1",
-   "belongs_to": "link 14; confirms D14.10 and L14.18 in today's code (the stock driver, without sparse aliasing, stops at 11_1)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.10",
-    "L14.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.47, L14.18: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 11 tiled-resources tier 2 needs, beyond tier 1 (sparse binding, buffer and 2D residency, aliasing, standard 2D block shape): feature level 11_1, `shaderResourceResidency`, `shaderResourceMinLod`, min/max filtering, `residencyNonResidentStrict` and no `residencyAlignedMipSize`; tier 3 adds 3D residency. Conservative rasterization: tier 1 by default, tier 2 if degenerate triangles rasterize, tier 3 with inner coverage (`DetermineConservativeRasterizationTier`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 1",
-   "belongs_to": "link 14 and link 15; refines L14.18 (min-LOD is a tier-2 requirement too, which D12.47 says 891.14 lacks)",
-   "links": [
-    12,
-    14,
-    15
-   ],
-   "touches": [
-    "D12.47",
-    "L14.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.26: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b): a Direct3D 11 device defaults to 3 frames of latency (`D3D11DXGIDevice` `DefaultFrameLatency` = 3, `d3d11_device.h`); `d3d11.maxFeatureLevel` caps the reported level; there is no debug layer, and annotation markers go nowhere unless `DXVK_DEBUG=markers`. Since 4277b7e (3 Jun 2026, also on `proton-11`) configurations unsupported on Windows fail device creation as they do there.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 1",
-   "belongs_to": "link 14; already D14.26 (3 frames); adds where it is set",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.26"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZDD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18517,190 +18392,10 @@
    "from": ""
   },
   {
-   "id": "ZDD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Direct3D 11 buffer maps: `DYNAMIC` buffers live in host-visible memory and map directly; `MAP_WRITE_DISCARD` renames; `MAP_WRITE_NO_OVERWRITE` returns the current pointer without sync; `MAP_READ`/`MAP_WRITE` on a buffer the GPU still uses waits (CS sync, then GPU sync), except that since 1.10 a staging resource may get a private copy instead of a stall. `UpdateSubresource` uses the 256 KiB staging buffer for tiny updates.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 3.1",
-   "belongs_to": "link 14; the CS and GPU syncs of ZAD14 (slice link14-01) come from these maps",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's `D3D11CommonTexture::DetermineMapMode()` picks NONE, BUFFER (DEFAULT textures with CPU access: a hidden buffer), STAGING (no image at all), DYNAMIC (a temporary buffer per map, copied on unmap) or DIRECT (a linear host-visible image, for one-subresource colour images that are one row tall or video-shaped: at least 160 rows, ≤4 bytes per pixel, 4:3, 16:9 or 21:9); `d3d11.disableDirectImageMapping` exists for games that ignore the row pitch.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 3.2",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.41: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `D3D11Initializer`: initial data goes on the transfer queue where possible, through the CS thread's high-priority queue, flushing after 48 MiB per submission (12 MiB on 32-bit, `MaxMemoryPerSubmission`) and stalling beyond 4× in flight (`MaxMemoryInFlight`), so resource creation on loader threads does not block rendering.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 3.3",
-   "belongs_to": "link 14; refines D14.41 (the initializer has its own copy of the 48 MiB limit)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.41"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.2: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 11 views: typeless resources become mutable-format images with view format lists; buffer render-target views (3.1, older Frostbite games) are emulated with an internal 1D texture; planar video output views (2.7); `DXGI_FORMAT_A8_UNORM` uses Vulkan's `A8_UNORM` through maintenance5 (2.5.2).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 3.4",
-   "belongs_to": "link 14; one use of maintenance5, which D14.2 lists as required since 2.7",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.4: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 11 state objects are deduplicated by description; a new pipeline is needed on shader, input-layout, topology, blend-object or sample-mask, depth-stencil-object and depth-bias-enable changes, while blend factor and stencil reference are cheap; consecutive indirect draws with the same stride are merged into one multi-draw-indirect; `GenerateMips` uses render-pass blits (compute only on RADV); dynamic class linkage works since 3.0 but is slow.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 4",
-   "belongs_to": "link 14; the multi-draw merge is what D14.4 switches off on Qualcomm's driver (multi-draw), not on Turnip",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Direct3D 11 queries: occlusion, occlusion predicate (results only), timestamp and disjoint, pipeline and stream-output statistics; `ID3D11Fence` maps to a shareable timeline semaphore; DXVK's guidelines: a `Flush` after queries or staging writes helps read-back latency, more than 2–3 per frame hurts.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 5",
-   "belongs_to": "link 14",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's extension interfaces (`ID3D11VkExtDevice`/`Context` for multi-draw-indirect, depth bounds, barrier control and CUDA; `ID3D11VkInteropDevice`; `ID3DLowLatencyDevice`; `ID3D11On12Device`, needing vkd3d-proton 26c4fed or later) serve NVAPI, AGS, VR runtimes and vkd3d-proton; DXVK's guidelines say none of the vendor libraries work on non-AMD/NVIDIA GPUs such as ARM systems.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 6",
-   "belongs_to": "link 14; no vendor-library path (NVAPI, AGS, Intel's) applies on an Adreno",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's Direct3D 11 video API serves mainly `VideoProcessorBlt` (YUV to RGB and scaling, used by cut-scene players); decode and encode are not implemented; 2.7 fixed invalid Vulkan usage in Unity games' video playback.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 7",
-   "belongs_to": "link 14; a game decoding video through Direct3D 11 would need another path",
-   "links": [
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZDD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18722,164 +18417,10 @@
    "from": ""
   },
   {
-   "id": "ZDD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.15, D15.40: compare before folding in"
-   ],
-   "text": "DXVK's dxgi.dll hosts swap chains for Direct3D 11 (DXVK) and Direct3D 12 (vkd3d-proton under Proton), which is why DXVK's app profiles have a \"D3D12 games\" section; Adreno GPUs are reported as they are (vendor 0x5143), since the hide rules cover only NVIDIA, NVK, AMD and Intel.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), \"The short version\"",
-   "belongs_to": "link 14 and link 15; already D14.15 and D15.40",
-   "links": [
-    14,
-    15
-   ],
-   "touches": [
-    "D14.15",
-    "D15.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.13, L14.9: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `dxgi_adapter.cpp`: an adapter's DXGI memory is edited only when it is an exact multiple of 4 GiB (minus 32 MiB); an integrated GPU linked to a discrete one reports 512 MiB dedicated; a 32-bit process sees at most 3 GiB (0xC0000000); with no non-local heap, shared memory equals device memory; `dxgi.maxDeviceMemory`/`maxSharedMemory` lower the report.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), \"The short version\"",
-   "belongs_to": "link 14; refines D14.13 and L14.9: the probe's 11,327 MB on Turnip is unedited (not a multiple of 4 GiB); a Qualcomm heap of 15,103 MiB is not either",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.13",
-    "L14.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.13: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `dxgi_adapter.cpp`: `CheckInterfaceSupport` returns a UMD version 35.0.x.y, 0x0013270f for NVIDIA (read by games as 1999.99) and 0xffffffff for others; since 2.7 adapters that fail DXVK's gate are not listed at all; since 3.0.2 a game creating a new factory every frame is cheap; `QueryVideoMemoryInfo` reports DXVK's per-heap budget and usage.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), section 1",
-   "belongs_to": "link 14; on the phone a game reads UMD version 0xffffffff and a budget from `VK_EXT_memory_budget` (D14.13)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.15, S14.8: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `GetAdapterDesc()`: `dxgi.customVendorId`/`customDeviceId`/`customDeviceDesc` replace the IDs and name; otherwise a hidden GPU is reported as AMD Radeon RX 6700 XT (1002:73df), or NVIDIA RTX 3060 (10de:2487) if AMD is hidden too, or dead:beef, logged \"DXGI: Hiding actual GPU, reporting:\"; Intel is hidden automatically when a non-builtin XeSS older than 2.0.2.68 is loaded.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), section 2",
-   "belongs_to": "link 14; refines S14.8 (what a spoof must look like); no hide branch fires on Qualcomm (D14.15)",
-   "links": [
-    14
-   ],
-   "touches": [
-    "D14.15",
-    "S14.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZDD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's DXGI outputs come from its window-system layer with EDID parsed by libdisplay-info; under Wine mode lists come from `EnumDisplaySettingsW` (the modes Wine reports), sorted by refresh rate since 2.5; \"exclusive\" mode changes are emulated and the requested refresh rate feeds the automatic limiter; `dxgi.forceRefreshRate` exposes one rate.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), section 4",
-   "belongs_to": "link 14 and link 16; the refresh rates GTA V can pick on the phone are those GameNative's X server tells Wine",
-   "links": [
-    14,
-    16
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZDD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S14.3, S14.4, S14.7, S14.8: compare before folding in"
-   ],
-   "text": "DXVK's DXGI option defaults: `dxgi.maxDeviceMemory`/`maxSharedMemory` 0 (no cap, MiB); `maxFrameLatency` 0 (the app decides); `maxFrameRate` 0 (`dxvk.maxFrameRate` wins); `syncInterval` -1 (the app decides); `forceRefreshRate` 0; `deferSurfaceCreation` False; `enableHDR` follows `DXVK_HDR`; vendor-hide options Auto.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/11](../../research/upstream-dxvk/11-dxgi.md), section 6",
-   "belongs_to": "link 14; the defaults S14.3, S14.4, S14.7 and S14.8 start from",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.3",
-    "S14.4",
-    "S14.7",
-    "S14.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZDL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19097,36 +18638,10 @@
    "from": ""
   },
   {
-   "id": "ZED14",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B14.7, D14.38: compare before folding in"
-   ],
-   "text": "DXVK's Earth Defense Force 5 profile sets `dxgi.tearFree`, unread since ab005912 (\"[dxvk] Introduce dxvk.tearFree option\", 31 May 2023, released in 2.3), so its intended FIFO-relaxed mode is not applied; with the README's `samplers` HUD item and `dxvk.conf`'s `enablePresentTiming = False` against a code default of true, none was reported upstream from this repository.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/14](../../research/upstream-dxvk/14-app-profiles.md), section 5",
-   "belongs_to": "link 14; already D14.38 and B14.7; adds the commit that made the option dead",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.7",
-    "D14.38"
-   ],
-   "from": ""
-  },
-  {
    "id": "ZED17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19147,7 +18662,7 @@
    "id": "ZED19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19173,7 +18688,7 @@
    "id": "ZED21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19198,7 +18713,7 @@
    "id": "ZEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:56",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-05.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40782,7 +40297,7 @@
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 103,
+   "staged": 86,
    "nothing to fold in": 4
   },
   "research/vulkan": {

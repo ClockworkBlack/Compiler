@@ -1095,14 +1095,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 4): fullscreen and pacing checks, Direct3D 11's feature levels, contexts and map paths, and DXGI's adapters, IDs, memory and options
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 22 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-05.md
 
 - **Title:** research/upstream-dxvk, link 14 (part 5): Direct3D 9 and 8, the HUD, app profiles, and how DXVK is built and packaged
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 13 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 12 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-06.md
 

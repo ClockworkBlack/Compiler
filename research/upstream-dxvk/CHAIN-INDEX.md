@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 121; not cited yet: 107.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 103 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 138; not cited yet: 90.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 86 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -218,18 +218,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZDD3 |
-| 1. Device and feature levels | **not cited yet**; staged as ZDD4, ZDD5, ZDD6 |
+| The short version | D14.346 |
+| 1. Device and feature levels | D14.347, D14.348, D14.349 |
 | 2. Contexts | **not cited yet**; staged as ZDD7 |
-| 3. Resources and mapping | **not cited yet**; staged as ZDD10, ZDD11, ZDD8, ZDD9 |
-| · 3.1 Buffers | **not cited yet**; staged as ZDD8 |
-| · 3.2 Textures: the five map modes | **not cited yet**; staged as ZDD9 |
-| · 3.3 Initial data and creation-time uploads | **not cited yet**; staged as ZDD10 |
-| · 3.4 Views and formats | **not cited yet**; staged as ZDD11 |
-| 4. Pipeline state and draws | **not cited yet**; staged as ZDD12 |
-| 5. Queries, events, fences | **not cited yet**; staged as ZDD13 |
-| 6. Interop and extension interfaces | **not cited yet**; staged as ZDD14 |
-| 7. Video | **not cited yet**; staged as ZDD15 |
+| 3. Resources and mapping | (inside it) |
+| · 3.1 Buffers | D14.350 |
+| · 3.2 Textures: the five map modes | D14.351, D14.352 |
+| · 3.3 Initial data and creation-time uploads | D14.353 |
+| · 3.4 Views and formats | D14.354 |
+| 4. Pipeline state and draws | D14.355, D14.356 |
+| 5. Queries, events, fences | D14.357 |
+| 6. Interop and extension interfaces | D14.358 |
+| 7. Video | D14.359 |
 | 8. D3D10 | D14.39 |
 | 9. Things that surprise people | **not cited yet**; staged as ZDD16 |
 
@@ -241,13 +241,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZDD17, ZDD18 |
-| 1. Factories, adapters, devices | **not cited yet**; staged as ZDD18, ZDD19 |
-| 2. Vendor and device ID reporting | **not cited yet**; staged as ZDD20 |
+| The short version | D14.360 |
+| 1. Factories, adapters, devices | D14.361 |
+| 2. Vendor and device ID reporting | D14.362, D14.363 |
 | 3. Memory reporting | D14.13 |
-| 4. Outputs, monitors and modes | **not cited yet**; staged as ZDD21 |
+| 4. Outputs, monitors and modes | D14.364 |
 | 5. Swap chains | D15.30 |
-| 6. DXGI options at a glance | **not cited yet**; staged as ZDD22 |
+| 6. DXGI options at a glance | D14.365 |
 
 ### 12-d3d9-and-d3d8.md
 
@@ -301,7 +301,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Categories | **not cited yet**; staged as ZED13 |
 | 3. Patterns worth recognising | D14.30 |
 | 4. Changing or adding a profile for yourself | D14.30 |
-| 5. Observations | **not cited yet**; staged as ZED14 |
+| 5. Observations | D14.366 |
 
 ### 14a-app-profile-list.md
 

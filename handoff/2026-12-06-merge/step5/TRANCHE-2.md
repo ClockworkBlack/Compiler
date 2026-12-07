@@ -133,3 +133,11 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V42 | 27 | 3 | 4 | twins of lines folded earlier in the wave: VND19 held as D14.276 and VND23 as D14.266; VND1, VND3, VND6, VND18, VND22 and VND24 cut to what D14.249, D14.257, D14.227, D14.261, D14.292 and D14.245 lack; VND12 kept staged as code names for D14.262's rule (as VED16); D14.158 partly replaced (124 Direct3D 9 profiles and 261 in all, recounted by block), STALE-FIXED row |
 | V37 | 12 | 9 | 6 | QFD3 cut to the pull-request template (the bug form's tick box is D14.263); VED2 held as D14.313 (with D14.333); seven logic lines deferred (deferred-V37) until their premises in V43, V45 and V47; a STALE-FIXED path corrected (D14.158 is on link 14's third page) |
 | V36 | 25 | 1 | 6 | VEL2, VHL1 and VJL1 given standing premises for VED16, VHD7 and VJD3 (kept staged); VML3's and VML5's mechanism of GameNative's limiter written from D7.64 and VMD16 (gating acquire is unread); VHL3's 'the one DXVK switch' cut; YZL1 (deferred-V35) folded as L14.70; UUL2, JHL1 and VIL2 deferred (deferred-V36: UUD9, JHD2, VIO2) |
+
+## Wave 7 (V43–V49), 7 Dec
+
+- Seven Opus/high agents, launched by resume 7 (weekly 59 %, MEASURED at 07:01 UTC), with wave 6's prompt and lessons.
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V46 | 17 | 3 | 14 | ZDD18's second part (the phone's two heaps reported unedited) cut, as its figures are not in its source; ZDD21's mark note corrected (DXGI sorts modes by width, height, then refresh rate: `dxgi_output.cpp` at the pin); the 11 Direct3D 9 and 8 lines kept staged as out of scope; commits 29425878, 4277b7e, 116d488f, deed3379, ab005912, acb57492 and 5868b067 checked with git |
