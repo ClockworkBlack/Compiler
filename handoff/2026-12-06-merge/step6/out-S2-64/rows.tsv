@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D13.76	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.77	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.78	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.79	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.80	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.81	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.82	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.83	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.84	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.85	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.86	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.87	ok	expert/fex/07 sections 10-11, Invariants, Pitfalls, How to change/check; src: fex at efe2bb7 (git log, tags)	none	none
+D13.88	partly	expert/fex/08 paragraph above section 1; src: fex Source/Tools/CMakeLists.txt:3-31, CMakeLists.txt:9,739, Windows/ARM64EC/CMakeLists.txt:14	CMake facts check out, but the report labels the Windows-DLL half '[inferred]' (it infers that the DLLs contain none from their link lists); the row labels the whole line [doc].	Label cell: `[doc]; [inferred] (that FEX's Windows DLLs contain none of them)`
+D13.89	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.90	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.91	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.92	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.93	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.94	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.95	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.96	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.97	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.98	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.99	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.100	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.101	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.102	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.103	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.104	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.105	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.106	wrong	expert/fex/08 sections 10 and 12; src: Data/ThunksDB.json (DB keys: GL, Vulkan, drm, asound, fex_thunk_test, WaylandClient, cuda), ThunkLibs/README.md:26	Content is right (library list, opcode 0F 3F, hash, per-app ThunksDB config) but the Source cell says section 12 (the helper tools); the thunk material is section 10 ('Thunks: forwarding a guest library to the host').	Source cell: [expert/fex/08](../expert/fex/08-linux-usermode.md), section 10
+D13.107	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none
+D13.108	wrong	expert/fex/08 headings (last is section 12); src: Source/Tools/FEXGetConfig/Main.cpp:488-490	Options and help strings check out (arm64 builds only), but the Source cell cites section 14; the report has no section 14, the FEXGetConfig row is in section 12 ('The helper tools').	Source cell: [expert/fex/08](../expert/fex/08-linux-usermode.md), section 12
+D13.109	ok	expert/fex/08 relevant section; src: fex at efe2bb7	none	none

@@ -1,0 +1,8 @@
+id	verdict	sources_read	finding	fix
+D13.215	ok	src: fex FEXCore/Source/Interface/Config/Config.json.in:575; FEXCore/include/FEXCore/Utils/SHMStats.h:55-76 at the pin; expert/fex/04 line 259	none	none
+D13.216	ok	src: fex unittests/InstructionCountCI/Primary.json:16-28 (8 insns, FLAGM disabled), FlagM/Primary.json:16-26 (6, cfinv); expert/fex/05 sec 3	none	none
+D13.217	ok	src: fex FEXCore/Source/Interface/Core/JIT/ALUOps.cpp:290,318,324-326,1246-1257; expert/fex/05 lines 86-91	none	none
+D13.218	ok	expert/fex/05 line 93; chain show D13.182 (UndefinedFlagAcidTest, 651b94f43)	none	none
+D13.219	ok	src: fex FEXCore/Source/Interface/Core/Frontend.cpp:70-79; Config.json.in:668 (Hacks section 593-720, default false)	none	none
+D13.220	ok	src: fex git merge-base: 11a5229f3 (11 Feb 2026) is ancestor of FEX-2611; expert/fex/05 sec 5	none	none
+D13.221	wrong	src: fex FEXCore/Source/Interface/Core/JIT/MiscOps.cpp:110-130 (SetRoundingMode: FZ = Src>>2 into FPCR bit 24); OpcodeDispatcher/X87F64.cpp:35,54 (_Bfe(3,10,FCW)); expert/fex/05 sec 5	The row says the reduced-precision x87 maps the control word's "bit 19" to FPCR.FZ. At the pin FCW bits 12:10 go to SetRoundingMode and FCW bit 12 becomes FPCR.FZ; there is no bit 19 in an x87 control word.	Replace "maps its bit 19 to FPCR.FZ" with "maps its bit 12 (the old infinity-control bit) to FPCR.FZ".
