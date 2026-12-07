@@ -143,7 +143,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · KGSL in depth | D12.395, D12.396, D12.397, D12.398 |
 | · msm and virtio, briefly | (by its parent section) |
 | 5. Buffer objects and memory | D12.148, D12.201, D12.399, D12.400, D12.401, D12.498 |
-| 6. Queue submission, end to end | (the file as a whole) |
+| 6. Queue submission, end to end | D12.469 |
 | 7. Features and properties | D12.372, D12.402, D12.497 |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199, D12.359, D12.493, D12.494, D12.507 |
 | 9. TU_DEBUG and the other variables | (the file as a whole) |

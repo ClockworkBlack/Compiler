@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 181; not cited yet: 74.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 74 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 190; not cited yet: 65.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 65 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -54,10 +54,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as VVD2 |
 | 2. Map | **not cited yet**; staged as expert-fex-link13-02 |
-| 3. Decoding | **not cited yet**; staged as VVD3, VVD4, VVD5, expert-fex-link13-02 |
+| 3. Decoding | (inside it) |
 | · 3.1 The tables | **not cited yet**; staged as expert-fex-link13-02 |
 | · 3.2 One instruction: DecodeInstructionImpl() | **not cited yet**; staged as VVD3 |
-| · 3.3 Blocks and multiblocks: DecodeLoop() | **not cited yet**; staged as VVD4, VVD5 |
+| · 3.3 Blocks and multiblocks: DecodeLoop() | D13.179 |
 | 4. The opcode dispatcher | (inside it) |
 | · 4.1 The translation loop | **not cited yet**; staged as VVD6 |
 | · 4.2 The register cache and block boundaries | **not cited yet**; staged as expert-fex-link13-02 |
@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.7 Strings, locks, x87 and vectors: which file | **not cited yet**; staged as VVD13, VVD14 |
 | Invariants | **not cited yet**; staged as VVD15, VVD4 |
 | Pitfalls | **not cited yet**; staged as VVD8 |
-| How to change it | D13.179, D13.180 |
+| How to change it | D13.180 |
 | How to check | D13.181, D13.182 |
 | In flux at the pin | D13.183, D13.184 |
 | Terms | D13.185 |
@@ -147,7 +147,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. SSE, AVX and AVX2: NEON, SVE256 or 128-bit pairs | D13.222, D13.223, D13.224 |
 | 7. MXCSR, FPCR, NaN and denormals | D13.225, D13.226 |
 | 8. Crypto, bit manipulation and other extensions | D13.227, D13.228, D13.229 |
-| 9. What CPUID tells the guest | D13.230, D13.231, D13.232, D13.233, D13.234 |
+| 9. What CPUID tells the guest | D13.168, D13.230, D13.231, D13.232, D13.233, D13.234 |
 | Invariants | (the file as a whole) |
 | Pitfalls | D13.235 |
 | How to change it | (the file as a whole) |
@@ -194,7 +194,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | (the file as a whole) |
 | 3. The compile path and where the caches sit | D13.61 |
 | 4. The disk cache | (inside it) |
-| · 4.1 Buckets: what invalidates everything at once | D13.62, D13.63, D13.64 |
+| · 4.1 Buckets: what invalidates everything at once | D13.62, D13.63, D13.64, D13.87 |
 | · 4.2 Keys: what identifies one block | D13.65 |
 | · 4.3 Hits: relocation and patching | D13.66 |
 | · 4.4 Stores: what is not cached | D13.67 |
@@ -210,7 +210,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Pitfalls | D13.81, D13.82, D13.83 |
 | How to change it | D13.84 |
 | How to check | D13.85, D13.86 |
-| In flux at the pin | D13.87 |
+| In flux at the pin | (the file as a whole) |
 | Terms | (the file as a whole) |
 | Not covered | (the file as a whole) |
 
@@ -218,12 +218,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FEX on Linux: the loader, the server, system calls, files, threads and thunks
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.88
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | D13.88, D13.89 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-08 |
+| 1. The model in one screen | D13.89 |
+| 2. Map | (the file as a whole) |
 | 3. How a guest program starts | D13.90, D13.91, D13.92, D13.93 |
 | 4. FEXServer and the client | D13.94 |
 | 5. The root filesystem and emulated files | D13.95, D13.96, D13.97 |
@@ -234,13 +234,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 10. Thunks: forwarding a guest library to the host | D13.106, D13.107 |
 | 11. The vDSO and the gdb stub | D13.273, D13.274 |
 | 12. The helper tools | D13.108 |
-| Invariants | **not cited yet**; staged as WBD12 |
+| Invariants | (the file as a whole) |
 | Pitfalls | D13.109 |
-| How to change it | **not cited yet**; staged as expert-fex-link13-08 |
+| How to change it | (the file as a whole) |
 | How to check | D13.110 |
-| In flux at the pin | **not cited yet**; staged as WBD18 |
-| Terms | **not cited yet**; staged as WCD31 |
-| Not covered | **not cited yet**; staged as expert-fex-link13-09 |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 09-wine-arm64ec-and-wow64.md
 
@@ -256,7 +256,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The translator interface: every export | D13.115, D13.116 |
 | 5. WOW64: running 32-bit threads | D13.117, D13.118 |
 | 6. Configuration under Wine | D13.119, D13.120, D13.121, D13.122, D13.123, D13.124, D13.125 |
-| 7. TSO on Windows | D13.17, D13.126, D13.127, D13.128, D13.129, D13.130, D13.131, D13.262 |
+| 7. TSO on Windows | D13.17, D13.126, D13.127, D13.128, D13.129, D13.130, D13.131, D13.185, D13.262 |
 | 8. Exceptions, contexts, suspension | D13.132, D13.133, D13.134, D13.135 |
 | 9. Self-modifying code and image tracking | D13.136, D13.137, D13.138, D13.139 |
 | 10. Memory | D13.140, D13.141 |
@@ -318,12 +318,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.5 x87 | D13.309 |
 | · 3.6 Vectors, SVE and new x86 extensions | D13.302, D13.303 |
 | · 3.7 Memory use | D13.294, D13.295, D13.313 |
-| · 3.8 Threads and locks | D13.314 |
+| · 3.8 Threads and locks | D13.133, D13.314 |
 | · 3.9 CPU-specific work, Oryon included | D13.315, D13.316 |
 | · 3.10 Debugging features in the core | **not cited yet**; staged as expert-fex-link13-11 |
 | · 3.11 Removals | D13.317 |
 | 4. The monthly releases | D13.147, D13.318 |
-| 5. From FEX-2611 to the pin | D13.319, D13.320, D13.321 |
+| 5. From FEX-2611 to the pin | D13.174, D13.319, D13.320, D13.321 |
 | 6. The launcher's own build of FEX-2611 | D13.322, D13.323, D16.77 |
 | 7. Open at the pin | D13.296, D13.306, D13.324, D13.325, D13.326, D13.327, D13.328 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |
@@ -355,7 +355,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.6 Changing an IR op's properties: guest loads kept (4e1ad46b1, 29 Oct 2026; merge 46acbde3c, #6074) | D13.333 |
 | · 3.7 Changing code generation: SHUFPS with one source (604f0188f and 257703d10, 25 Nov 2026; merge 2498816b3, #6169) | D13.334 |
 | · 3.8 Adding an assembly test: single-source SHUFPS (b5a4954f2, 26 Nov 2026) | **not cited yet**; staged as WFD17, WFD18 |
-| · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | **not cited yet**; staged as WFD19 |
+| · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | D13.118 |
 | · 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | **not cited yet**; staged as WGD3 |
 | 4. A taxonomy of real fixes, 2025–2026 | D13.335, D13.336 |
 | 5. Checklist: a private FEX patch for the owner's build | D13.292, D13.293 |

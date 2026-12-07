@@ -85,7 +85,7 @@ In an ARM64EC process, native ARM64EC code and x86-64 code share one address spa
 
 ## 4. The translator interface: every export
 
-Wine's loader calls these by name. The `.def` files are the source of truth for the names, and `BTInterface.h` in each module gives the signatures. Each notification has a "before" and an "after" call (`BOOL After`). FEX takes `ThreadCreationMutex` before the system call and releases it after.
+Wine's loader calls these by name. The `.def` files are the source of truth for the names, and `BTInterface.h` in each module gives the signatures. The allocation, protection, free, unmap and read-file notifications each have a "before" and an "after" call (`BOOL After`); the map-view and memory-dirty ones, and WOW64's process-execute-flags one, take no `BOOL After`. FEX takes `ThreadCreationMutex` before the system call and releases it after.
 
 **ARM64EC (`Source/Windows/ARM64EC/libarm64ecfex.def`, 20 exports).**
 
@@ -202,7 +202,7 @@ The environment is a copy of the PEB's `ProcessParameters->Environment`, taken b
 
 **An alternative that needs no Wine patch** [inferred, not tried on the phone]: a file RockstarService.exe.json in the `AppConfig` folder of the config directory. It applies to that executable whoever starts it, provided the process finds the same config directory (item 4 above).
 
-**Per-application TSO at the variable level.** `UpdateAtomicTSOEmulationConfig()` in `FEXCore/Source/Interface/Context/Context.h` enables vector TSO only when both `TSOEnabled` and `VectorTSOEnabled` are set, and memcpy TSO only with `TSOEnabled` and `MemcpySetTSOEnabled`. `FEX_VECTORTSOENABLED=1` alone does nothing.
+**Per-application TSO at the variable level.** `UpdateAtomicTSOEmulationConfig()` in `FEXCore/Source/Interface/Context/Context.h` enables vector TSO only when both `TSOEnabled` and `VectorTSOEnabled` are set, and memcpy TSO only with `TSOEnabled` and `MemcpySetTSOEnabled`. `FEX_VECTORTSOENABLED=1` does nothing while `TSOEnabled` (default true) is off or hardware TSO is in use.
 
 ## 7. TSO on Windows
 

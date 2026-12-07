@@ -47,11 +47,11 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `12-turnip-and-driver-loading.2.md` | 61,414 | 57,344 | -4,070 | **full** |
 | `12-turnip-and-driver-loading.3.md` | 61,392 | 57,344 | -4,048 | **full** |
 | `12-turnip-and-driver-loading.4.md` | 61,283 | 57,344 | -3,939 | **full** |
-| `12-turnip-and-driver-loading.5.md` | 59,258 | 57,344 | -1,914 | **full** |
-| `12-turnip-and-driver-loading.6.md` | 28,705 | 57,344 | 28,639 |  |
-| `13-wine-proton-fex.md` | 59,394 | 57,344 | -2,050 | **full** |
-| `13-wine-proton-fex.2.md` | 57,940 | 57,344 | -596 | **full** |
-| `13-wine-proton-fex.3.md` | 59,706 | 57,344 | -2,362 | **full** |
+| `12-turnip-and-driver-loading.5.md` | 59,540 | 57,344 | -2,196 | **full** |
+| `12-turnip-and-driver-loading.6.md` | 29,285 | 57,344 | 28,059 |  |
+| `13-wine-proton-fex.md` | 59,852 | 57,344 | -2,508 | **full** |
+| `13-wine-proton-fex.2.md` | 60,355 | 57,344 | -3,011 | **full** |
+| `13-wine-proton-fex.3.md` | 60,435 | 57,344 | -3,091 | **full** |
 | `13-wine-proton-fex.4.md` | 57,035 | 57,344 | 309 | **full** |
 | `13-wine-proton-fex.5.md` | 23,153 | 57,344 | 34,191 |  |
 | `14-dxvk.md` | 61,429 | 57,344 | -4,085 | **full** |
@@ -101,8 +101,8 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 9 | 8 | 2 · 5 · 1 | 2026-12-04-queue-labels (4), 2026-12-04-queue (2), 2026-12-05-expert-measurement-gaps (1) | 6,411 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 20 | 13 · 7 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 48,457 B | - | D10.14, D10.17, D10.19, D10.20, D10.38, D10.51, D10.55, C10.1 … |
 | 11 | 20 | 11 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 27,784 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
-| 12 | 213 | 208 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (86), 2026-12-04-queue-labels (21) | 12,110 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
-| 13 | 105 | 97 · 6 · 2 | 2026-12-04-queue (85), pool (12), 2026-12-04-queue-labels (8) | 29,492 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
+| 12 | 213 | 208 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (86), 2026-12-04-queue-labels (21) | 11,248 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
+| 13 | 105 | 97 · 6 · 2 | 2026-12-04-queue (85), pool (12), 2026-12-04-queue-labels (8) | 25,890 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 132 | 119 · 11 · 2 | 2026-12-04-queue (112), 2026-12-04-queue-labels (11), pool (8) | 23,207 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 15 | 10 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (7), pool (1) | 29,977 B | - | D15.5, D15.8, D15.22, D15.26, D15.40, D15.41, D15.43, C15.3 … |
 | 16 | 10 | 10 · 0 · 0 | 2026-12-04-queue-labels (4), pool (4), 2026-12-04-queue (2) | 22,100 B | - | D16.23 |

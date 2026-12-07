@@ -338,7 +338,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/vulkan | 0 | 0 | 52 | 2 |
 | expert/dolphin | 0 | 0 | 62 | 1 |
 | expert/dxvk | 0 | 0 | 124 | 0 |
-| expert/fex | 0 | 0 | 74 | 0 |
+| expert/fex | 0 | 0 | 65 | 0 |
 | expert/mesa | 0 | 0 | 123 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
@@ -368,4 +368,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 833 | 241 |
+| all | 0 | 2 | 824 | 241 |
