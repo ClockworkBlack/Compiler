@@ -80,7 +80,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `20-measurement.md` | 57,101 | 57,344 | 243 | **full** |
 | `20-measurement.2.md` | 57,721 | 57,344 | -377 | **full** |
 | `20-measurement.3.md` | 3,966 | 57,344 | 53,378 |  |
-| `research/STATE.md` | 30,885 | 32,768 | 1,883 |  |
+| `research/STATE.md` | 30,927 | 32,768 | 1,841 |  |
 | `research/STATE.fixes.md` | 7,406 | 57,344 | 49,938 |  |
 | `research/STATE.open-items.md` | 14,040 | 57,344 | 43,304 |  |
 
