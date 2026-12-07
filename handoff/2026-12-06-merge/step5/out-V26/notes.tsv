@@ -1,0 +1,19 @@
+staged	action	link	compared_with	discrepancy	sure
+WID17	held	12	D12.101, L12.28, D12.192	none	yes
+WID18	fold	12	D12.10, D12.69, D12.312, D12.368, D12.376	staged "lost sync objects on merge"; source: merging two contexts' sync objects or a timestamp with a sync file lost one	yes
+WID19	fold	12	D12.149, D12.364, L15.16	staged omits queue_submit_sparse, which P9 names; added	yes
+WOD7	hold	12	HELD.tsv; chain find	none	yes
+WOD8	hold	12	HELD.tsv; chain find	none	yes
+WOD18	hold	12	HELD.tsv; chain find	none	yes
+WOD22	hold	12	HELD.tsv; D12.202, D12.203	none	yes
+WOD23	hold	12	HELD.tsv; chain find	none	yes
+WOD24	hold	12	HELD.tsv; chain find	none	yes
+WUD17	hold	12	HELD.tsv; chain find	none	yes
+WOD4	fold	12	O14.19, L14.38, D14.126, D11.21	none	yes
+WOD17	fold	12	D12.307, D12.235, O12.25	none	yes
+WID21	fold	12	D12.285, D17.15, S17.21, C12.5	staged omits the bare-name refusal and wave_granularity, which the source gives; added	yes
+WID23	held	12	D12.168, D12.371, D11.37	none	yes
+WID24	fold	12	D12.11, D12.67, D12.248, D12.278	none	yes
+WID25	fold	12	D12.73, D12.16, D12.14, L12.15	staged lists two extensions; source adds VK_KHR_ray_tracing_maintenance1 and the has_ray_intersection condition	yes
+WID26	fold	12	D12.278, D12.375	staged: introduced 28 Jul, converted over following weeks, cut before August; source: written 28 Jul, landed 23 Sep, conversions landed same day	yes
+WID27	fold	12	D12.293, D12.170, D12.361, D12.67, D12.375	staged Belongs to infers V30 lacks the VPC fix; D12.361 says V30 never had the typo; inference not folded	yes
