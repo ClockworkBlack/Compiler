@@ -8,3 +8,5 @@ L19.30	ok	src: dolphin PerformanceMetrics.h:60, strings.xml:331-332, SettingsFra
 L19.31	ok	src: dolphin GraphicsSettings.cpp:102, CommandBufferManager.cpp:233, VKMain.cpp:213, Core.cpp:609-611, MainSettings.cpp:51	none	none
 L19.32	ok	src: dolphin git log 97b33a25 and 47075151 (31 Oct 2026), neither ancestor of tag 2609; 47075151 diff touches RGB565/RGBA6666	none	none
 L19.33	ok	chain show D19.93,D19.97,D19.99,D19.101 (report only)	none	none
+L19.34	ok	src: dolphin AGENTS.md (merged 10 Nov 2026, 36982a2b); chain show D19.131,D19.132,D19.37	none	none
+L19.35	ok	src: dolphin ShaderGenCommon.cpp:34, DriverDetails.cpp:124 (Qualcomm BROKEN_REVERSED_DEPTH_RANGE), VulkanContext.cpp:522, FileUtil Shaders dir; D19.323	none	none
