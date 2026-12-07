@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 13; not cited: 0.
-- Sections: 255; in the chain: 180; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 75 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 255; in the chain: 181; not cited yet: 74.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 74 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -355,9 +355,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.6 Changing an IR op's properties: guest loads kept (4e1ad46b1, 29 Oct 2026; merge 46acbde3c, #6074) | D13.333 |
 | · 3.7 Changing code generation: SHUFPS with one source (604f0188f and 257703d10, 25 Nov 2026; merge 2498816b3, #6169) | D13.334 |
 | · 3.8 Adding an assembly test: single-source SHUFPS (b5a4954f2, 26 Nov 2026) | **not cited yet**; staged as WFD17, WFD18 |
-| · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | **not cited yet**; staged as WFD19, WFD20 |
+| · 3.9 A Windows-module fix: WOW64 syscall results (07a51e7f6, 20 Nov 2026) | **not cited yet**; staged as WFD19 |
 | · 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | **not cited yet**; staged as WGD3 |
-| 4. A taxonomy of real fixes, 2025–2026 | **not cited yet**; staged as WGD1, WGD2, WGD3 |
+| 4. A taxonomy of real fixes, 2025–2026 | D13.335, D13.336 |
 | 5. Checklist: a private FEX patch for the owner's build | D13.292, D13.293 |
 | 6. Checklist: the facts for an upstream bug report the owner writes | D13.297 |
 | Invariants | **not cited yet**; staged as WFD11 |
@@ -378,5 +378,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The files | **not cited yet**; staged as WGD7 |
 | By symptom on the phone | D13.266 |
-| Facts that hold across the folder | **not cited yet**; staged as WGD10, WGD11, WGD9 |
+| Facts that hold across the folder | **not cited yet**; staged as WGD9 |
 | How these files were checked | **not cited yet**; staged as WGD12, WGD13 |

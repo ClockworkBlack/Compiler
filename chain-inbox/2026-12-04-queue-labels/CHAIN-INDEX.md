@@ -209,16 +209,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### kit-wine-link13.md
 
 - **Title:** kit/wine, link 13: how the DirectX 12 probe is built and published
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### kit-wine-link15.md
 
 - **Title:** kit/wine, link 15: running the DirectX 12 probe in GameNative
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link10.md
 
@@ -309,7 +309,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-banana-native, link 13: the alternatives table of report 13
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-banana-native-link16.md
 
@@ -715,14 +715,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 11 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 12 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link12.md
 
@@ -734,16 +734,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link13-01.md
 
 - **Title:** research, link 13: reports 02, 04 and 05 on translators, caches and native builds
-- **Labels used:** [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link13-02.md
 
 - **Title:** research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 7 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-link16-01.md
 
@@ -771,7 +771,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 3 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link3.md
 

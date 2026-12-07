@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 201; not cited yet: 66.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 57 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 205; not cited yet: 62.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 53 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Details | (inside it) |
 | · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39, D8.67 |
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
-| · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59, D12.386, D12.387 |
+| · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59, D12.386, D12.387, D13.340 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
 | · 5. "Massively downgrading": what you can and can't cut | D1.32 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | D10.181, D10.182, D10.183, D10.184 |
@@ -68,11 +68,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | (the file as a whole) |
 | · 3.4 Thermal management | (the file as a whole) |
 | · 3.5 Test matrix to work through | (the file as a whole) |
-| 4. CPU translation ("translation of the simulation") | (the file as a whole) |
-| · 4.1 State of the art (late 2026) | (the file as a whole) |
+| 4. CPU translation ("translation of the simulation") | (inside it) |
+| · 4.1 State of the art (late 2026) | D13.341, D13.347 |
 | · 4.2 ARM64EC | (the file as a whole) |
 | · 4.3 Memory ordering (TSO) | (the file as a whole) |
-| · 4.4 Persistent caches / ahead-of-time translation | (the file as a whole) |
+| · 4.4 Persistent caches / ahead-of-time translation | D13.342, D13.343 |
 | · 4.5 Android-side tuning without root | (the file as a whole) |
 | · 4.6 Game-side CPU load | (the file as a whole) |
 | · 4.7 Realistic ceiling | (the file as a whole) |
@@ -82,7 +82,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | (the file as a whole) |
 | · 5.4 Fallbacks | D1.27 |
 | 6. Build vs. use: the verdict | (inside it) |
-| · 6.1 Survey of the cutting edge | D2.35, D2.36 |
+| · 6.1 Survey of the cutting edge | D2.35, D2.36, D13.349 |
 | · 6.2 The hybrid idea: profile-guided ahead-of-time translation on top of FEX | D1.22 |
 | · 6.3 Comparison | D1.22 |
 | 7. Ranked build roadmap | D1.23 |
@@ -145,7 +145,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | **not cited yet**; staged as UXD5 |
 | Key Findings | (inside it) |
 | · 1. How big is the problem? (characterisation) | D2.37, D2.38 |
-| · 2. How the translators implement AVX on a NEON-only host | **not cited yet**; staged as UXD12, UXD4, UXD5, UXD6 … |
+| · 2. How the translators implement AVX on a NEON-only host | D13.344, D13.345, D13.346, D13.348 |
 | · 3. Avoiding translation: the forms native ARM64 builds can take | D2.47, D2.48, D2.49 |
 | Options compared | D2.39 |
 | The recommended build (native Android APK) | D2.40, D2.41, D2.42, D2.43, D12.391 |
@@ -295,9 +295,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Hardware, Silicon, and OS Constraints Audit on SM-F966U1 | **not cited yet**; staged as HD18, KBD22, KBD23, KLD3 … |
+| Hardware, Silicon, and OS Constraints Audit on SM-F966U1 | (inside it) |
 | · 1. Oryon V2 CPU Microarchitecture: ARMv8.7-A Without SVE or SVE2 | **not cited yet**; staged as UYD2 |
-| · 2. Permanent Non-Root Lockdown and Android 16 Userspace Rules | **not cited yet**; staged as KBD22, KBD23 |
+| · 2. Permanent Non-Root Lockdown and Android 16 Userspace Rules | D13.350 |
 | · 3. Unified Memory Split (12 GB vs. 16 GB SKUs) and the 4.2 mm Thermal Envelope | **not cited yet**; staged as HD18, KLD3 |
 | Workload-Specific Execution Blueprints for the Three Flagship Titles | (inside it) |
 | · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | D3.60 |
@@ -305,7 +305,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3. Grand Theft Auto V (Legacy DX11 vs. Enhanced DX12) | **not cited yet**; staged as TUD17, UYD6, UYD7 |
 | Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | (inside it) |
 | · 1. Bionic Proton 11 ARM64X and FEXCore 2611 vs. Legacy PRoot/glibc | **not cited yet**; staged as TVD9, UYD3, UYD5 |
-| · 2. Rootless Synchronization and Fastpath PRoot for Linux Binaries | **not cited yet**; staged as UYD1, UYD4 |
+| · 2. Rootless Synchronization and Fastpath PRoot for Linux Binaries | D13.351 |
 | · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | D12.312, D12.313, D12.314 |
 | · 4. Zero-Copy Foldable Display Pipeline and Hinge Continuity | **not cited yet**; staged as research-nolink |
 | Day-One System for Console Static Recompilations: RecompForge-ARM64 | D2.78, D2.79 |

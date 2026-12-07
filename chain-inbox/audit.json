@@ -16625,27 +16625,6 @@
    "from": ""
   },
   {
-   "id": "WFD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX's Windows-module fixes ship with no run-time test, since the MinGW tests that would cover them are only built in CI.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.9",
-   "belongs_to": "link 13; with WDD8, WDL1",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WGD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -16668,52 +16647,10 @@
    "from": ""
   },
   {
-   "id": "WGD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Examples of FEX Windows-module fixes: `a69539e58` (1 Jan 2026, FEX-2601) a wrong `RtlWaitOnAddress` signature caused \"loops of segfaults that wine handled behind the scenes\"; `154ff43d7` FEX allocations in the low 4 GB starved a game's LuaJIT; `71444c94b` the termination race. 14 of the class's 21 fixes are from May 2026 or later.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 4",
-   "belongs_to": "link 13; a FEX Windows-module bug can show only as slowness under Wine",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WGD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Other FEX fix classes with a phone-path example: CPUID must act as an instruction fence (\"common practice for games\", `00f8181c3`, Apr 2025, FEX-2505); ARM64EC inline SMC missed when two blocks share a page (`573d0858a`, Jul 2025, FEX-2508); a wrong `FP_XSTATE_MAGIC` without AVX could crash Wine's context saving in ntdll (`1fe17d55d`, Jul 2025); 32-bit widths at the WOW64 boundary (`07a51e7f6`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 4",
-   "belongs_to": "link 13; all but `07a51e7f6` are in every 2611-gn build",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WGD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16731,35 +16668,10 @@
    "from": ""
   },
   {
-   "id": "WGD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.51: compare before folding in"
-   ],
-   "text": "On the owner's phone FEX runs inside GameNative's Wine as two Windows modules, `libarm64ecfex.dll` (64-bit code, ARM64EC) and `libwow64fex.dll` (32-bit code, WOW64); FEX's Linux user-mode side (FEXInterpreter, FEXServer, thunks) is not on that path but shares the core.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/README](../../expert/fex/README.md), \"The files\"",
-   "belongs_to": "link 13; true for the normal container; GameNative's anti-cheat mode uses FEX's Linux mode (D13.51)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.51"
-   ],
-   "from": ""
-  },
-  {
    "id": "WGD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16778,77 +16690,10 @@
    "from": ""
   },
   {
-   "id": "WGD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.23: compare before folding in"
-   ],
-   "text": "Under Wine FEX turns SVE off, so AVX always runs on 128-bit Neon (`Source/Windows/Common/CPUFeatures.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/README](../../expert/fex/README.md), \"Facts that hold across the folder\"",
-   "belongs_to": "link 13; with WCD34; the 8 Elite has no SVE either (D13.23)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WGD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A FEX disk code cache is tied to its format version: one written by FEX-2611 is not reused by a later build.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/README](../../expert/fex/README.md), \"Facts that hold across the folder\"",
-   "belongs_to": "link 13; with WED21, WDD7",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WGD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Extended volatile-metadata entries that give only a range or only a module add to an image's own metadata and change nothing in an image without it (upstream FEX at the pin).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/README](../../expert/fex/README.md), \"Facts that hold across the folder\"",
-   "belongs_to": "link 13; with WCD20; GameNative's build may differ (WEL2)",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WGD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -16869,7 +16714,7 @@
    "id": "WGD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -16891,28 +16736,6 @@
     "L8.9"
    ],
    "from": ""
-  },
-  {
-   "id": "WGL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-13.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the phone a FEX Windows-module fault is likelier to show as a slow or stalled launcher than as a crash, since Wine absorbs FEX's faults in its own handlers; D8.15's slow service messages are of the shape the taxonomy predicts, though they were traced to SMC write faults, not to a FEX bug [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13 (link 8)",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.15"
-   ],
-   "from": "WGD2, D8.15, WCD31"
   },
   {
    "id": "VRD3",
@@ -24706,58 +24529,6 @@
    "from": "NUD1, NUD2, NUD3, D8.1"
   },
   {
-   "id": "NXD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link13.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.25: compare before folding in"
-   ],
-   "text": "The workflow *F7 proton-wine build* (`.github/workflows/f7-proton-wine.yml`) builds the DirectX 12 probe on every push that changes `kit/wine/**` or the workflow itself, as the artifact `f7d3d12probe` (`f7d3d12probe.exe`, the README and `SHA256SUMS`); a manual Wine build that publishes a prerelease also attaches `f7d3d12probe.exe` to it. The program is not stored in the repository. Re-read in the workflow (its header, the `d3d12probe` and `release` jobs)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Get it\"",
-   "belongs_to": "link 13; adds to D8.25 (the F7 Wine packages)",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.25"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NXD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B15.1: compare before folding in"
-   ],
-   "text": "`f7d3d12probe.c` is plain C against `windows.h` only, calling DXGI and Direct3D 12 through each interface's method order, so it needs no Windows SDK; CI compiles it with bylaws' LLVM MinGW 20250920 (UCRT), the Wine build's toolchain: `x86_64-w64-mingw32-clang -O2 -Wall -Wextra -Werror ... -municode -mwindows -static`, linked with `user32`, an x86-64 program. Re-read in the workflow's `d3d12probe` job and the source's header",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"How it is built\"",
-   "belongs_to": "link 13; adds to B15.1 (a rebuilt probe uses the same job)",
-   "links": [
-    13,
-    15
-   ],
-   "touches": [
-    "B15.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "NYD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -24810,36 +24581,10 @@
    "from": ""
   },
   {
-   "id": "NYD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D8.41: compare before folding in"
-   ],
-   "text": "F7 Wine's patch 0011 (package 7014) gives the programs in `WINE_F7_GFXLOG`, by default `GTA5.exe`, `GTA5_Enhanced.exe` and `f7d3d12probe.exe`, `DXVK_LOG_LEVEL=warn` and `VKD3D_DEBUG=warn` with their logs in `D:\\F7` (vkd3d-proton's as `vkd3d-<program>.log`, so `vkd3d-f7d3d12probe.log`), each only where the container has not set it; its event log also records a `dll.load` event per graphics library, builtin or native. Re-read in the patch",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), \"Run it in GameNative\"",
-   "belongs_to": "link 13; adds to D8.41 (which names only the two GTA V programs)",
-   "links": [
-    8,
-    13
-   ],
-   "touches": [
-    "D8.41"
-   ],
-   "from": ""
-  },
-  {
    "id": "NYD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/kit-wine-link15.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26374,36 +26119,10 @@
    "from": ""
   },
   {
-   "id": "JVD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34: compare before folding in"
-   ],
-   "text": "Bannerlator (The412Banner) is at version 3.3.1 (`versionName 3.3.1`, `versionCode 111`, targetSdk 28), built from Star \"marcescence\", in the line Winlator, cmod, Bionic Nightly, Star Bionic, marcescence, Bannerlator; its README (branch `main`, read 4 Dec 2026) lists Proton 10.0-4 and 11.0-2 among its Wine layers and a first-run download of Proton, DXVK, VKD3D, FEXCore, WOWBox64 and a Banners-Turnip driver",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/07](../../research/13-banana-native/07-alternatives-comparison.md), section 7",
-   "belongs_to": "link 13; adds to D4.34 (Bannerlator does not change the choice of GameNative); report 13's v2.7.1 is older",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.34"
-   ],
-   "from": ""
-  },
-  {
    "id": "JVD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:18",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -26428,7 +26147,7 @@
    "id": "JVD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link13.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32453,37 +32172,10 @@
    "from": ""
   },
   {
-   "id": "KBD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.10, D13.31: compare before folding in"
-   ],
-   "text": "Report 10 says Android's app seccomp filter kills `rseq`, `openat2`, `faccessat2` and `futex_waitv` with SIGSYS. Bionic's lists (AOSP mirror `aosp-mirror/platform_bionic`, branch main: `libc/SYSCALLS.TXT`, `SECCOMP_ALLOWLIST_COMMON.TXT`, `SECCOMP_ALLOWLIST_APP.TXT`) hold none of the four (only the older `faccessat`), and `seccomp_policy.cpp` answers an unlisted call with `SECCOMP_RET_TRAP`, a SIGSYS: so Wine's fsync path (`futex_waitv`) cannot run in an app",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[10-gemini-fact-check-of-research-archive](../../research/10-gemini-fact-check-of-research-archive.md), \"2. Permanent Non-Root Lockdown and Android 16 Userspace Rules\"",
-   "belongs_to": "link 13; adds to D13.31 (Bionic's lists) and D1.10 (no fsync on the Thor); the mirror's date against Android 16's tree is unchecked",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.10",
-    "D13.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32508,7 +32200,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32522,37 +32214,10 @@
    "from": "a desk read"
   },
   {
-   "id": "KCD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.34, O13.6: compare before folding in"
-   ],
-   "text": "DroidDeck v0.7.11 added the EA, Ubisoft and Rockstar launchers (report 01)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3",
-   "belongs_to": "link 13; adds to D4.34 (DroidDeck 0.7.11 is the A/B app) and O13.6",
-   "links": [
-    4,
-    13
-   ],
-   "touches": [
-    "D4.34",
-    "O13.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "KCD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32577,7 +32242,7 @@
    "id": "KCD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32604,7 +32269,7 @@
    "id": "KCD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32625,7 +32290,7 @@
    "id": "KCD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32653,7 +32318,7 @@
    "id": "KCD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32678,7 +32343,7 @@
    "id": "KCD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32704,7 +32369,7 @@
    "id": "KCD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32730,7 +32395,7 @@
    "id": "KCD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32755,7 +32420,7 @@
    "id": "KCD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32781,7 +32446,7 @@
    "id": "KCD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32806,7 +32471,7 @@
    "id": "KCD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32832,7 +32497,7 @@
    "id": "KCL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32858,7 +32523,7 @@
    "id": "KCO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32988,153 +32653,10 @@
    "from": "a desk read"
   },
   {
-   "id": "UXD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.42: compare before folding in"
-   ],
-   "text": "Box64 v0.4.4's changelog lists \"Dynarec: Made BOX64_CALLRET=2 default\" and \"RCFILE: Added BOX64_SKIPCPU to avoid using N first cores (for big.LITTLE configuration)\" (ptitSeb/box64 `docs/CHANGELOG.md` on `main`, read 4 Dec 2026 on raw.githubusercontent.com).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.1",
-   "belongs_to": "link 13; adds to XLD9 (staged) and D13.42 (Box64 0.4.4 in GameNative)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.42"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UXD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Box64's DynaCache, a disk cache of generated native code, came in v0.3.8, not on by default (\"but it will use cache file if present\"), and became the default in v0.4.4, compressed and limited to 2 GB of disk (ptitSeb/box64 `docs/CHANGELOG.md` on `main`, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.4",
-   "belongs_to": "link 13; adds the v0.3.8 start to XLD9 (staged)",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UXD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.42: compare before folding in"
-   ],
-   "text": "Box64 v0.4.2 \"Reworked DIRTY=2 with AutoCRC Dynablock\" on ARM64 and LoongArch, and v0.4.0 \"Introduced DYNAREC_PURGE to allow purging of old (unused?) Dynarec block and save memory\" (ptitSeb/box64 `docs/CHANGELOG.md` on `main`, read 4 Dec 2026); report 02 says v0.4.2 \"added\" DIRTY=2.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.4",
-   "belongs_to": "link 13; Box64 is GameNative's x86-64 Proton path (D13.42), not the phone's FEX route",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.42"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UXD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.9: compare before folding in"
-   ],
-   "text": "`BOX64_AVX` defaults to 2 on Arm64 and LoongArch64 (\"fully implemented in DynaRec\"), 0 elsewhere: 1 exposes AVX, BMI1, F16C and VAES; 2 adds AVX2, BMI2, FMA, ADX, VPCLMULQDQ and RDRAND; 0 hides AVX; it applies in WowBox64 and Box64EC too (ptitSeb/box64 `docs/USAGE.md` on `main`, read 4 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 2",
-   "belongs_to": "link 13; beside D2.9 (what FEX presents to a game)",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D2.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UXD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "FEX commit `a6c9df1a6` (19 May 2026, first in FEX-2607) limits the `dc zva` way of zeroing for `vzeroupper` and `vzeroall` to Ampere CPUs; its message says `dc zva` \"is actually dramatically slower\" on Oryon around barriers, and its \"X2E\" microbenchmark gives `dc zva` 145.68 ns per `vzeroupper` against 1.99 ns for the store path (pinned FEX tree `efe2bb7`).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 2",
-   "belongs_to": "link 13; adds the date and figure to WAD21 (staged); contradicts report 04's \"FEX-2611 converts `vzeroupper` zeroing to `dc zva`\"",
-   "links": [
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "UXD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.18: compare before folding in"
-   ],
-   "text": "FEX's peephole for unmasked AVX gathers (`vpcmpeqd` plus `vgatherdps`, `5ec147109`, merged as PR #6011 on 7 Oct 2026) is in FEX-2610; the inlined 128-bit unsigned divide (`9f7913edb`, 21 Oct) is first in FEX-2611 (`git tag --contains` in the pinned tree `efe2bb7`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 2",
-   "belongs_to": "link 13; corrects report 04's list of FEX-2611 changes; adds to D13.18",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.18"
-   ],
-   "from": ""
-  },
-  {
    "id": "UXD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33152,61 +32674,10 @@
    "from": ""
   },
   {
-   "id": "UXD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.18: compare before folding in"
-   ],
-   "text": "FEX-2611.1's \"CPUID: Fixes crash in CPUID\" (`01bcd23c8`, 11 Nov 2026) fixes a crash when an affinity change gives a core index larger than the cores FEX knows of (\"Happens on Frame\"); report 02 calls it a Steam Frame CPUID crash (pinned FEX tree `efe2bb7`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 4.1",
-   "belongs_to": "link 13; GameNative's 2611-gn packs start from FEX-2611.1 (D13.18, XLD8), so they carry it",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UXD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D2.9: compare before folding in"
-   ],
-   "text": "The Snapdragon 8 Elite Gen 5 (SM8850) adds SVE2 and SME1, but phone SVE is 128 bits wide (simdjson issue #2683; Chips and Cheese measured 128-bit SVE on Oryon), and FEX's SVE route for AVX needs 256 bits.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/04](../../research/04-native-arm64-builds-vs-avx-translation.md), section 2",
-   "belongs_to": "link 13; adds to D2.9 and VVD2 (staged): a newer phone would not change the AVX split",
-   "links": [
-    2,
-    13
-   ],
-   "touches": [
-    "D2.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "UXL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33225,58 +32696,10 @@
    "from": "UXD5, D2.9"
   },
   {
-   "id": "UXL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-01.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`BOX64_SKIPCPU` exists to keep work off little cores, which the 8 Elite lacks, so it is no lever here even on GameNative's Box64 path [inferred].",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 13",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.9",
-    "D13.42"
-   ],
-   "from": "UXD1, D1.9, D13.42"
-  },
-  {
-   "id": "UYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D13.31: compare before folding in"
-   ],
-   "text": "`futex_waitv` (the vectored futex wait Wine's fsync uses) is in neither Bionic's `SYSCALLS.TXT` nor its `SECCOMP_ALLOWLIST_COMMON.TXT` or `SECCOMP_ALLOWLIST_APP.TXT`, which together make the seccomp allowlist applied to zygote-spawned (app) processes; only `futex` and, on 32-bit, `futex_time64` are allowed (aosp-mirror/platform_bionic `libc/` on `main`, read 4 Dec 2026; the mirror holds `mseal`, so it is from 2024 or later).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"2. Rootless Synchronization and Fastpath PRoot for Linux Binaries\"",
-   "belongs_to": "link 13; adds to D13.31; confirms report 10's \"seccomp blocks futex_waitv\"; overlaps KBD22 (`futex_waitv` is not in Bionic's seccomp lists for apps)",
-   "links": [
-    13
-   ],
-   "touches": [
-    "D13.31"
-   ],
-   "from": ""
-  },
-  {
    "id": "UYD2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33303,7 +32726,7 @@
    "id": "UYD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33328,7 +32751,7 @@
    "id": "UYD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33349,7 +32772,7 @@
    "id": "UYD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33374,7 +32797,7 @@
    "id": "UYD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33395,7 +32818,7 @@
    "id": "UYD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33421,7 +32844,7 @@
    "id": "UYD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33442,7 +32865,7 @@
    "id": "UYL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33467,7 +32890,7 @@
    "id": "UYL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33490,7 +32913,7 @@
    "id": "UYO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link13-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34007,36 +33430,10 @@
    "from": "KGD5, D19.37, S19.8"
   },
   {
-   "id": "UZD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.17: compare before folding in"
-   ],
-   "text": "Box64 needed a special mode, DIRTY=2, just for heavy self-modifying code: report 02's example of why self-modifying code and embedded JITs defeat static translation (no Box64 page re-read)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 6.1",
-   "belongs_to": "link 13; adds to D1.17",
-   "links": [
-    1,
-    13
-   ],
-   "touches": [
-    "D1.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "UZD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34057,7 +33454,7 @@
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34078,7 +33475,7 @@
    "id": "UZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link2.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46444,13 +45841,13 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 57,
+   "staged": 53,
    "nothing to fold in": 7
   },
   "kit/wine": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 2,
+   "staged": 0,
    "nothing to fold in": 0
   },
   "kit/gamenative": {
@@ -46486,7 +45883,7 @@
   "research/13-banana-native": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 13,
+   "staged": 12,
    "nothing to fold in": 8
   },
   "research/13-fold7-firmware-and-android": {
@@ -46582,7 +45979,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 75,
+   "staged": 74,
    "nothing to fold in": 0
   },
   "expert/mesa": {

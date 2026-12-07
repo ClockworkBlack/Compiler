@@ -1,6 +1,6 @@
 # research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 
-> **Slice:** `research-link11-01` · **Prefix:** `KC` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 12 data lines (as staged: 2 of 28) (marked `src`)
+> **Slice:** `research-link11-01` · **Prefix:** `KC` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 11 data lines (as staged: 2 of 28) (marked `src`)
 
 Most of these sections are already in the chain: the A830's missing extensions and mesh shaders (D3.9, D11.35), the driver order (C1.6, replaced), the Adreno 840 frame times (D3.8), the shader counts and cache (D3.12), the Draw distance figures (YFD1, YAD2), the 891.x draw skips (YFD21) and the system-driver gate (D3.7, YFD20). What is new is detail: two upscalers' licences re-read in their own repositories (Snapdragon GSR 2 is BSD 3-clause; Arm ASR is MIT and derived from FSR 2 v2.2.2), Qualcomm's Neural Fusion SDK needing an 8 Elite Gen 6, the runners' notes on why Turnip is slower (a blocking submit, spills at 48 registers, a private-memory field that wraps above 64 KiB), Banana Native's alias path for drivers without placed maps, and front-end versions from report 01. Outside pages are unreachable from here, so the rest stays `report`; four figures name no device and are leads.
 
@@ -21,7 +21,6 @@ Most of these sections are already in the chain: the A830's missing extensions a
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KCD4 | DroidDeck v0.7.11 added the EA, Ubisoft and Rockstar launchers (report 01) | [doc] | report | [01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 3 | link 13; adds to D4.34 (DroidDeck 0.7.11 is the A/B app) and O13.6 |
 | KCD7 | GameNative v1.4.1 rewrote its "wrapper-gamenative" driver wrapper for Mali, PowerVR and Xclipse GPUs; Adreno is not affected (report 02) | [doc] | report | [02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 2.4 | link 16; with D16.23 (wrapper-gamenative failed on a Mali tablet) |
 | KCD11 | Banana Native builds shaders in the background since v0.3.40, and v0.3.52-preview added a "Compiling shaders" screen capped at 90 s | [doc] | report | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 3.1 | link 18; adds to D3.12 and D18.44 (the prewarm) |
 | KCD13 | Banana Native and DroidPlay Core's merged `oot-perf` work (mesh look-ahead, narrower barriers) cut about 446 to about 200 full barriers a frame with fewer split passes; the project claims no frame-time gain yet | [doc] | report | [07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 1 | link 18; no chain line; report 07's −2 to −6 ms is its own estimate; overlaps TWD12 (the `oot-perf` fix: about 446 to about 200 full barriers a frame, no gain claimed) |

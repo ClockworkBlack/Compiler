@@ -535,14 +535,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: what to watch on the phone's FEX path, and how FEX's developers make changes
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 9 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-13.md
 
 - **Title:** expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 - **Labels used:** [F7] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 11 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link3.md
 
