@@ -2,14 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 9; cited by the chain: 8; not cited: 1.
-- Sections: 55; in the chain: 42; not cited yet: 13.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 0 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Files: 9; cited by the chain: 9; not cited: 0.
+- Sections: 55; in the chain: 45; not cited yet: 10.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 0 need a label first, 7 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `sources.md`: Sources
 
 ## Files
 
@@ -50,7 +46,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2.6 The foldable parts | D10.25, D10.26, D16.30 |
 | 2.7 One UI's layers | D10.155 |
 | 2.8 The app sandbox, and what it means for emulators and translators | D13.30, D13.31, D16.29, M16.12 |
-| 2.9 Stack map | (the file as a whole) |
+| 2.9 Stack map | D10.196, D10.197 |
 
 ### 03-how-it-is-programmed.md
 
@@ -143,8 +139,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone's own data, in this repository | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |
-| Samsung | **not cited yet**; staged as NND4, NND5, NND6, NND7 … |
-| Firmware trackers and device databases | **not cited yet**; staged as NND10, NND9 |
-| News and community reports | **not cited yet**; staged as NND11, NND12, NND13, NND14 … |
+| Samsung | D10.198, D10.199 |
+| Firmware trackers and device databases | D10.200 |
+| News and community reports | D10.201, D10.202, D10.203, D10.204, D10.205 |
 | Source code | **not cited yet** |
 | Documentation | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |

@@ -69,7 +69,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Files | **not cited yet** |
-| Read with the fact-check | D5.486 |
+| Read with the fact-check | D5.486, D10.206 |
 
 ### notes/gap-cpu-heat-budget.md
 
@@ -80,7 +80,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.355 |
-| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102 |
+| Claims | D5.356, D5.357, D5.358, D5.360, D5.361, D5.362, D5.363, D5.365, D5.366, D5.367, D7.102, D10.207, D10.208, D10.209, D10.210, D10.211, D10.212 |
 | Verbatim quotes | D5.368 |
 | Measurement and working tables | (inside it) |
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369, D5.487 |
@@ -150,7 +150,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
 - **Labels used:** none
-- **Cited as a whole by:** D10.101, D10.104
+- **Cited as a whole by:** D10.101, D10.104, D10.206
 
 | Section | Chain lines |
 |---|---|

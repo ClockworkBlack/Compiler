@@ -237,7 +237,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
 | · 3.2 Driver path | D3.55 |
-| · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186 |
+| · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187 |
 | · 3.4 Shaders, pipelines and Prepare | **not cited yet**; staged as KDD10, KDD20, KDD21 |
 | · 3.5 Thermals, pacing and game speed | D5.464 |
 | · 3.6 Frame generation and upscaling | D2.71 |

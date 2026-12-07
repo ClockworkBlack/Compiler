@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 21; cited by the chain: 16; not cited: 5.
-- Sections: 91; in the chain: 68; not cited yet: 23.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 91; in the chain: 70; not cited yet: 21.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 0 need a label first, 13 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -54,11 +54,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 3. Banana Native on the Galaxy Z Fold 7 | (inside it) |
 | · 3.1 Hardware that matters | M11.15, D18.7 |
-| · 3.2 Firmware status (December 2026) | **not cited yet**; staged as JQD1, JQD2, JQD3, JQD4 |
+| · 3.2 Firmware status (December 2026) | D10.192, D10.193, D10.194 |
 | · 3.3 Root and bootloader | **not cited yet**; staged as research-13-banana-native-link10 |
 | · 3.4 Real data from the closest devices (issue tracker, November 2026) | D18.15, D18.16 |
 | · 3.5 Thermals: Black Shark Magnetic Cooler 6 Pro and the OtterBox Defender Pro XT | M5.1 |
-| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | **not cited yet**; staged as JQD5, JQD6, JQD7 |
+| · 3.6 One UI settings (general Samsung guidance; Banana Native-specific behavior is marked) | D10.195 |
 | · 3.7 Foldable-specific behavior | D18.26 |
 | · 3.8 Controllers on the Fold 7 | D18.20 |
 

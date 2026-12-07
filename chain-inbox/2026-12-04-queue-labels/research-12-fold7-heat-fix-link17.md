@@ -1,6 +1,6 @@
 # research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
 
-> **Slice:** `research-12-fold7-heat-fix-link17` · **Prefix:** `TJ` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 13 of 14) (marked `src` or `repo`)
+> **Slice:** `research-12-fold7-heat-fix-link17` · **Prefix:** `TJ` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 13 of 14) (marked `src` or `repo`)
 
 Both sections are about Samsung's own settings, so their facts belong to link 5 (heat) and link 10 (the phone), not to GameNative's settings, where the queue's word match put them. The chain holds the headline of most rows (D5.35, D5.47, D10.54, S5.4, S5.5, S10.8) and two more are staged (XZD6, XVD5); staged here is what stands behind the rows in evidence W2, W4, W6, W10 and W11: what Samsung itself says, the one measurement of the Light profile (on another chip), the basis of the brightness figure, and what the menus are called. One row has no origin: no note quotes a source for the Auto download over Wi-Fi switch, and it matters, because an update that downloads by itself is booted by the next restart (L10.7). Only the radio figures could be re-read at a public source; the rest was re-read in the evidence notes, which quote their sources.
 
@@ -15,14 +15,12 @@ Both sections are about Samsung's own settings, so their facts belong to link 5 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| TJD7 | Report 12 names a switch, Settings › Software update › Auto download over Wi-Fi, and advises it off while testing, so that no system update arrives in the middle of a test series. None of report 12's evidence files quotes a source for the switch's name, its default or what it does on One UI 8.0, and whether it was on during the logged sessions is an open question there (evidence W2, "Open questions"). Missing: a Samsung page, or a reading of this phone's own Software update screen. | [lead] | report | [research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5 | link 10; bears on S10.1, S10.8 and L10.7: an update installs into the other slot and the next restart boots it (D10.43), so "leave Download and install alone" does not cover a download that starts by itself |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | TJL1 | By TJD2's scale the inner screen costs about 0.003 W a nit for a 16:9 picture (0.151 mW × 19.87 square inches). Extra brightness, which took GSMArena's unit to 707 nits (TJD3), is then worth about 0.86 W at the top of the slider against the 419 cd/m² another reviewer measured as the manual maximum (XVD5) [inferred]. Against the 3–4 W the body sheds (D5.9), the 0.9–1.5 W between a middle and a full slider is 22–50 % of the budget (0.9 / 4 to 1.5 / 3). O9.2 asks for brightness to be written down, but no stored log holds it (HAD12 for 1 Dec) and the notes of runs A and E do not name it: an unrecorded variable of the size of the effects the runs are meant to show. | TJD2, TJD3, XVD5, HAD12, D5.9, O9.2 | link 5 (D5.44's checklist; the run notes) |
-| TJL3 | S10.1's hold on updates is only as good as the phone's download switch. If a system update can download by itself (TJD7, unverified), it installs into the other slot (D10.43) and S10.8's restart before a session would boot it (L10.7), ending the baseline on driver 512.800.39 and emptying the pipeline cache (C10.1, D3.21), which the stored logs show took more than one session to fill (staged as TKD5). Until the switch is read on the phone, the look at Settings › Software update before each restart (S10.8) is the only guard. | TJD7, TKD5, D10.43, L10.7, S10.1, S10.8, C10.1, D3.21 | link 10 (S10.1, S10.8) |
 
 ## Open items
 

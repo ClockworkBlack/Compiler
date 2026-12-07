@@ -96,8 +96,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. What is doing the throttling | **not cited yet**; staged as QAD1, TAD27 |
 | 2. No setting removes the limits | D5.298 |
 | 3. Thermal Guardian | D5.15, D5.46 |
-| 4. Is the runner a game, to Samsung? | D5.275 |
-| 5. Settings worth using | D5.278, D5.279, D5.280, D5.281, D5.282, D5.283, D5.284, D5.471, D5.472, D10.177 |
+| 4. Is the runner a game, to Samsung? | D5.275, D10.188, D10.189 |
+| 5. Settings worth using | D5.278, D5.279, D5.280, D5.281, D5.282, D5.283, D5.284, D5.471, D5.472, D10.177, D10.190 |
 | 6. Settings to test, one at a time, after a cool-start baseline | D5.276, D5.277, D5.285, D5.473, D5.474, D10.178 |
 | 7. Settings to leave alone | D10.55 |
 | 8. Updating to One UI 9 | D10.54 |
@@ -263,7 +263,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D18.205, D18.222, D18.223 |
+| Found by the re-check | D18.205, D18.222, D18.223, D18.230, D18.231, D18.232 |
 | Open questions | **not cited yet**; staged as QAD1 |
 
 ### evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md
@@ -275,7 +275,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | D18.146 |
-| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155 |
+| Found by the re-check | D6.46, D6.47, D6.48, D6.49, D6.50, D6.51, D6.60, D7.94, D18.154, D18.155, D18.233 |
 | Open questions | D5.260, D18.180, D18.181 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
@@ -348,7 +348,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W12: Firmware and driver state of the SM-F966U1
 - **Labels used:** [F7] [8E]
-- **Cited as a whole by:** D10.54
+- **Cited as a whole by:** D10.54, D10.198
 
 | Section | Chain lines |
 |---|---|
@@ -360,7 +360,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W2: Samsung's settings on One UI 8
 - **Labels used:** [F7] [other]
-- **Cited as a whole by:** D5.332
+- **Cited as a whole by:** D5.332, D10.188, D10.189
 
 | Section | Chain lines |
 |---|---|
@@ -389,7 +389,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | D5.335, D5.336, D18.167, D18.206, D18.207 |
+| Found by the re-check | D5.335, D5.336, D10.191, D18.167, D18.206, D18.207 |
 | Open questions | D18.168 |
 
 ### evidence/W5-chip-power-and-the-thermal-budget.md

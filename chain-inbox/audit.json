@@ -29529,39 +29529,10 @@
    "from": ""
   },
   {
-   "id": "TFD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.31, D5.53, O9.8: compare before folding in"
-   ],
-   "text": "Good Lock's Game Booster+ › Game category settings can \"Set an unclassified game app as a game\" (SamMobile, 15 Mar 2025) and was still present on One UI 9 at report 12's re-check. Its warning, as Sammy Fans printed it on 15 Mar 2025: \"if you set a non-game app as a game, the app may malfunction\" (SammyGuru's guide of 24 Sep 2026: it \"may cause the app to malfunction\"); no Samsung page with the warning was read. The one owner who found Add games not enough (a US post of 13 Jul 2025) credits Good Lock's module without naming the setting, and what Samsung then applies to a sideloaded runner is untested on any phone.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 4",
-   "belongs_to": "link 10; adds the warning and the thin footing to D5.53 and to run H (D5.31, O9.8)",
-   "links": [
-    5,
-    9,
-    10
-   ],
-   "touches": [
-    "D5.31",
-    "D5.53",
-    "O9.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TFD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -29591,7 +29562,7 @@
    "id": "TFL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29616,7 +29587,7 @@
    "id": "TFO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -29819,38 +29790,10 @@
    "from": "TLD2, TLD7, TLD8, D18.46, D18.47, D5.27"
   },
   {
-   "id": "TJD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.43, L10.7, S10.1, S10.8: compare before folding in"
-   ],
-   "text": "Report 12 names a switch, Settings › Software update › Auto download over Wi-Fi, and advises it off while testing, so that no system update arrives in the middle of a test series. None of report 12's evidence files quotes a source for the switch's name, its default or what it does on One UI 8.0, and whether it was on during the logged sessions is an open question there (evidence W2, \"Open questions\"). Missing: a Samsung page, or a reading of this phone's own Software update screen.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 5",
-   "belongs_to": "link 10; bears on S10.1, S10.8 and L10.7: an update installs into the other slot and the next restart boots it (D10.43), so \"leave Download and install alone\" does not cover a download that starts by itself",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.43",
-    "L10.7",
-    "S10.1",
-    "S10.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "TJL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -29873,37 +29816,10 @@
    "from": "TJD2, TJD3, XVD5, HAD12, D5.9, O9.2"
   },
   {
-   "id": "TJL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "S10.1's hold on updates is only as good as the phone's download switch. If a system update can download by itself (TJD7, unverified), it installs into the other slot (D10.43) and S10.8's restart before a session would boot it (L10.7), ending the baseline on driver 512.800.39 and emptying the pipeline cache (C10.1, D3.21), which the stored logs show took more than one session to fill (staged as TKD5). Until the switch is read on the phone, the look at Settings › Software update before each restart (S10.8) is the only guard.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 10 (S10.1, S10.8)",
-   "links": [
-    3,
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D10.43",
-    "D3.21",
-    "L10.7",
-    "S10.1",
-    "S10.8"
-   ],
-   "from": "TJD7, TKD5, D10.43, L10.7, S10.1, S10.8, C10.1, D3.21"
-  },
-  {
    "id": "TJO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30003,42 +29919,10 @@
    "from": ""
   },
   {
-   "id": "TKD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D3.11, D5.29, D7.23: compare before folding in"
-   ],
-   "text": "Why the share is half, per the comment above `vkpg_spec_ok` in v0.3.54's `vka_psogate.h` (lines 42–46, same mirror and tag): driver compilers leave memory maps behind that do not come back. On Qualcomm's driver, in Banana Native issue 338 (Ocarina of Time on an Adreno 830 phone), the prewarm of compute shaders took the process from 12,000 to 49,000 maps outside the guest block while the count never fell (13,000 blocks of about 73 KB); on Turnip one long compile adds up to about 28,000 maps, 43 % of the limit (device not named), \"which is why the cap is half: a compile that starts under it has room to finish\".",
-   "labels": [
-    "[8E]",
-    "[doc]"
-   ],
-   "label": "[8E]",
-   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Found by the re-check\"",
-   "belongs_to": "link 18, also link 10; the reason behind D5.29's pause; beside D7.23 (the map crash) and staged YRD6",
-   "links": [
-    3,
-    5,
-    7,
-    10,
-    18
-   ],
-   "touches": [
-    "D3.11",
-    "D5.29",
-    "D7.23"
-   ],
-   "from": ""
-  },
-  {
    "id": "TKD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30064,7 +29948,7 @@
    "id": "TKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30091,7 +29975,7 @@
    "id": "TKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30798,39 +30682,10 @@
    "from": ""
   },
   {
-   "id": "TDD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.27, D18.27: compare before folding in"
-   ],
-   "text": "A game screen that Android builds again with saved state while no game is running does not start the game: v0.3.54 shows its \"stopped in the background\" error instead, as the host starts only on a screen with no saved state (`android/app/src/main/java/dev/nxnative/android/GameActivity.java` lines 205–212, public mirror Kaoz625/BananaNative, tag `v0.3.54`). With patch 0014 no game runs while the warm-start notice waits, so if Android ends the app or rebuilds the screen during a long wait, the player would most likely get that error and have to start again [inferred]. Folding or unfolding is not such a rebuild: the game screen's manifest entry handles orientation, screenSize, screenLayout, smallestScreenSize and density changes itself (`android/app/src/main/AndroidManifest.xml` line 81, same tag), and the stored 1 Dec session ran on through an unfold [F7].",
-   "labels": [
-    "[F7]",
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build](../../research/12-fold7-heat-fix/evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md), \"Found by the re-check\"",
-   "belongs_to": "link 18 (and link 10); answers the re-check's unknown (whether a fold recreates the screen: no); adds to D10.27 (the five flags a Vulkan app needs to survive a fold: this app declares them all) and D18.27",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D10.27",
-    "D18.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30854,39 +30709,10 @@
    "from": ""
   },
   {
-   "id": "TDD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.8, D18.30: compare before folding in"
-   ],
-   "text": "This phone's Power HAL is most likely at interface version 5, and Android 16's CPU and GPU headroom queries are then not supported on it [inferred]. The app's ADPF feature line (stored 1 Dec log, line 172: sessions 1, power efficiency 1, graphics pipeline 0, auto CPU 0, auto GPU 0) is exactly what Android 16 fills in itself for a Power HAL older than version 6: at version 5 one session mode, power efficiency, with `headroom.isCpuSupported` and `headroom.isGpuSupported` false (`aosp-mirror/platform_frameworks_base`, branch `android16-release`, `services/core/java/com/android/server/power/hint/HintManagerService.java`, `getSupportInfo`, lines 373–422). A vendor side built from Android 15 (D10.8) fits. Not read on the phone.",
-   "labels": [
-    "[F7]",
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis](../../research/12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md), \"Found by the re-check\"",
-   "belongs_to": "link 10 (and link 18); adds to D18.30 and TAD26 (staged: the same log line); TDO2 reads it on the phone",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "D10.8",
-    "D18.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -30913,7 +30739,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30930,7 +30756,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -30947,7 +30773,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31197,81 +31023,10 @@
    "from": "TGD11, TGD12, QAD3, QAD19, QAD20, QAD23, THD11, D7.33, D18.46, B18.7, O9.5"
   },
   {
-   "id": "JQD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Korea's first stable One UI 9 build for the Galaxy Z Fold 7, F966NKSUCCZIH, was a 534.56 MB download for beta testers in late September 2026 (report 13; the figure is Android Headlines', and another outlet gives about 550 MB)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2",
-   "belongs_to": "link 10; adds the size to XFD4 (staged: the build, dated 28 Sep 2026 on Samsung's Korean page)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "JQD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.4: compare before folding in"
-   ],
-   "text": "The US carrier Fold 7 (SM-F966U) got One UI 9 as F966USQUCCZIH from about 5 Oct 2026, and the global SM-F966B got F966BXXUCCZIH after it (report 13, from SamMobile and Nokiamob)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2",
-   "belongs_to": "link 10; adds the build names to D10.4 (the SM-F966U1's F966U1UEUCCZIH of 6 Oct); XFD4 (staged) dates the US carrier models from 2 Oct, so the 5 Oct here is most likely a later report of the same rollout; differs from XFD4 and NND5 (US carrier models from about 5 Oct here, from 2 Oct there; no page was opened again)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JQD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40: compare before folding in"
-   ],
-   "text": "One UI 9.5 beta 1 began on 18 Nov 2026 by Wikipedia's One UI table; whether it reached the Fold 7 was not verified",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.2",
-   "belongs_to": "link 10; adds the start to D10.40 (beta 2 on 2 Dec 2026, Galaxy S26 only, no Fold 7 build seen)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40"
-   ],
-   "from": ""
-  },
-  {
    "id": "JQD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:21",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31295,31 +31050,10 @@
    "from": ""
   },
   {
-   "id": "JQD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native's wiki says battery saver and Samsung's low-power modes cut clocks, so they should be off while playing (report 13; wiki page not named)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[13-banana-native/03](../../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.6",
-   "belongs_to": "link 10; no chain line on battery saver",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JQD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31344,7 +31078,7 @@
    "id": "JQD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link10.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31641,62 +31375,10 @@
    "from": ""
   },
   {
-   "id": "NND1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.9, D16.29: compare before folding in"
-   ],
-   "text": "Under Android's Generic Kernel Image, Google's kernel (branch android15-6.6, module interface android15-8) sits in the `boot` partition, and Qualcomm's and Samsung's drivers, the GPU's KGSL driver behind `/dev/kgsl-3d0` among them, load as modules from `vendor_dlkm` (Google's own modules from `system_dlkm`); per source.android.com's GKI page as report 13 reads it; the Fold 7's own module list is unread",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[firmware 02](../../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.9",
-   "belongs_to": "link 10; adds to D10.9 (the kernel string), D16.29 (the GPU node)",
-   "links": [
-    10,
-    16
-   ],
-   "touches": [
-    "D10.9",
-    "D16.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O10.1: compare before folding in"
-   ],
-   "text": "A Fold 7's protected virtual machines most likely run on Qualcomm's Gunyah hypervisor: the Galaxy S25+ kernel source builds Gunyah support and ships Qualcomm's `crosvm-gunyah`, Qualcomm's brief lists a type-1 hypervisor, and an SM-F966U's property dump (another owner's Fold 7, One UI 8.0) declares `ro.boot.hypervisor.protected_vm.supported=true` and a `pvmfw` partition. Background only: nothing in the chain's games depends on it",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[firmware 02](../../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.9",
-   "belongs_to": "link 10; adds to O10.1 (whether `/dev/gunyah` is visible to the shell is a phone check)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "O10.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "NND3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31722,109 +31404,10 @@
    "from": ""
   },
   {
-   "id": "NND4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.4: compare before folding in"
-   ],
-   "text": "Samsung's SM-F966U1 software update page, fetched on 2 Dec 2026, listed 18 builds, the newest F966U1UESECZK2 (Android 17, released 17 Nov 2026, patch level 5 Nov 2026), with no December entry; quoted in evidence W12's re-check of W12-1",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-   "belongs_to": "link 10; adds to D10.4 (the count of builds)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.4, D11.15: compare before folding in"
-   ],
-   "text": "One UI 9's first stable Fold 7 build was Korea's: F966NKSUCCZIH (SM-F966N) with the 5 Sep 2026 security patch, dated 28 Sep 2026 on Samsung's Korean update page (the press reported it on 29 Sep); US carrier models followed from 2 Oct, India and Europe on 5 and 6 Oct, and the SM-F966U1 on 6 Oct. The Korean page's URL was not kept",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-   "belongs_to": "link 10; adds to D10.4, D11.15 (the SM-F966U1's 6 Oct date); overlaps XFD4 (Korea's first stable build of 28 Sep 2026 and the rollout dates after it)",
-   "links": [
-    10,
-    11
-   ],
-   "touches": [
-    "D10.4",
-    "D11.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.40, L10.21: compare before folding in"
-   ],
-   "text": "Samsung opened the One UI 9 beta to the Galaxy Z Fold 7 on 1 Sep 2026 in India, Korea, the UK and the US (Samsung Mobile Press, 1 Sep 2026)",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-   "belongs_to": "link 10; adds to D10.40, L10.21 (the beta is over now that One UI 9 is stable)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.40",
-    "L10.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Samsung's stated policy for this generation: seven OS upgrades and seven years of security updates; the URL was not kept and the source list says it is \"as the first draft read it\"",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Samsung\"",
-   "belongs_to": "link 10",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "NND8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31847,158 +31430,10 @@
    "from": ""
   },
   {
-   "id": "NND9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "samfrew's firmware pages give the Fold 7 security support until 31 Jul 2032",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Firmware trackers and device databases\"",
-   "belongs_to": "link 10",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "NND10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O10.1: compare before folding in"
-   ],
-   "text": "On a Galaxy S25 Ultra sold unlocked in the US (SM-S938U1), the dialer codes `*#0808#`, `*#9900#`, `*#0011#` and `*#2263#` opened and `*#73#` and `*#*#4636#*#*` did not (an XDA thread, Feb 2025); which open on the owner's SM-F966U1 is unread",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"Firmware trackers and device databases\"",
-   "belongs_to": "link 10; adds to O10.1",
-   "links": [
-    10
-   ],
-   "touches": [
-    "O10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.6: compare before folding in"
-   ],
-   "text": "Samsung's Galaxy XR headset is the one Samsung device with a working OEM unlocking switch (Android Authority, 24 Oct 2025; SamMobile, 26 Oct 2025)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 10; adds to D10.6",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.43, O10.1: compare before folding in"
-   ],
-   "text": "The Galaxy S25, the Fold 7's same-generation phone, uses virtual A/B updates, which keep the second slot as snapshots instead of a full copy (Android Police, Jan 2025); whether the Fold 7 does is unread (`ro.virtual_ab.enabled`)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 10; adds to D10.43, O10.1",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.43",
-    "O10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.19: compare before folding in"
-   ],
-   "text": "The Snapdragon 8 Elite's caches, per the press: L1 192 KB per prime core and 128 KB per performance core; L2 12 MB per cluster, 24 MB in all; an 8 MB system-level cache; no CPU L3 (9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache; URLs not kept)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 10; adds to D10.19 (the cores)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NND14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.39, O10.5: compare before folding in"
-   ],
-   "text": "Google Play system updates on Galaxy phones: seven had arrived by early June 2026 after resuming in February, and the October and November 2026 updates have reached Galaxy phones (Android Authority, 18 Feb and 5 Jun 2026; SammyGuru and Sammy Fans, 2 Dec 2026; URLs not kept)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 10; adds to D10.39, O10.5",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.39",
-    "O10.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "NND15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32021,31 +31456,10 @@
    "from": ""
   },
   {
-   "id": "NND16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Samsung's Auto Blocker can block dialer codes (MakeUseOf, Jul 2026; URL not kept)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[firmware sources](../../research/13-fold7-firmware-and-android/sources.md), \"News and community reports\"",
-   "belongs_to": "link 10; adds to NND10",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "NND17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32072,7 +31486,7 @@
    "id": "NNL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33009,251 +32423,10 @@
    "from": "JFD1, JFD3, JFD4, D1.9, C7.3"
   },
   {
-   "id": "KZD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "The kit's `f7 doctor` saves only `dumpsys performance_hint 2>&1 \\| head -n 200` (`kit/f7kit/doctor.py` line 53, read 4 Dec 2026), and in Android 16's dump the \"CPU Headroom Supported\" and \"GPU Headroom Supported\" lines come after the list of hint sessions (nine lines each, per the verification note), so a saved doctor file can end before them; the headroom check needs `dumpsys performance_hint \\| grep -i headroom` run fresh.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/README](../../research/13-measurement-gaps/notes/README.md), \"Read with the fact-check\"",
-   "belongs_to": "link 10; with XGO2 and D10.28; the doctor line re-read in the kit",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Linux device-tree binding (`Documentation/devicetree/bindings/arm/cpus.yaml`, torvalds/linux master, opened 4 Dec 2026): `dynamic-power-coefficient` is \"in units of uW/MHz/V^2\", with \"Pdyn = dynamic-power-coefficient * V^2 * f where voltage is in V, frequency is in MHz\"; `capacity-dmips-mhz` is a CPU capacity \"in DMIPS/MHz, relative to highest capacity-dmips-mhz in the system\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; how to read XGD13's 238 and 588: dynamic power only, at equal voltage; overlaps JAD10 (what `capacity-dmips-mhz` means)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's reference device tree for the SM8750 (`sun.dtsi`, LineageOS lineage-22.2, opened 4 Dec 2026, lines 227–259): a core's \"ret\" state has exit latency 129 µs and minimum residency 560 µs on the performance cores, 130 and 686 µs on the prime cores; the cluster's \"ret-pll-off\" state has entry 2,150 µs, exit 1,983 µs and minimum residency 9,144 µs.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; reference tree, Samsung's values unread",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.1",
-    "touches O9.1: compare before folding in"
-   ],
-   "text": "The same thermal tree's zones: `cpu-0-0-0` to `cpu-0-5-1` (two sensors on each of six performance cores), `cpu-1-0-0` to `cpu-1-1-1` (prime), `cpuss-0-0`, `cpuss-0-1`, `cpuss-1-0`, `cpuss-1-1`, `gpuss-0` to `gpuss-7` and `ddr`; cooling-device aliases include `thermal-pause-1` and `cpu-hotplug0`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; names to look for in `dumpsys thermalservice` (O9.1); the note says `gpuss-0` to `gpuss-4` (Corrections)",
-   "links": [
-    9,
-    10
-   ],
-   "touches": [
-    "O9.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.34: compare before folding in"
-   ],
-   "text": "Android's developer story says on-device power-rail data (ODPM) \"is currently only available for Pixel 6 and higher devices\", and Perfetto's power page says this hardware \"is not yet available on most production phones\"; nothing was found about any Samsung phone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; beside D10.34; a measured CPU rail is not expected on the Fold 7",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.34"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O7.1",
-    "touches D10.51, O7.1: compare before folding in"
-   ],
-   "text": "A Samsung Members (Korea) post of 5 Aug 2025, phone model not stated, Game Optimizing Service 4.2.00.3 on the One UI 8 fourth beta: Game Booster's balanced mode held the CPU mostly at 900–1,100 MHz and the GPU at 220–604 MHz by load; performance mode \"still boosts the CPU clock\"; Wuthering Waves at full options held 50–60 fps for over an hour in a 28 °C room; frame interpolation made the CPU clock jump.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; a game Samsung knows, not a sideloaded runner; beside D10.51 and O7.1; overlaps THD15 (the Samsung Members post of 5 Aug 2025: CPU 900 to 1,100 MHz and GPU 220 to 604 MHz in Balanced mode; read there in evidence W8's quote: repo)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D10.51",
-    "O7.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The kernel's cpufreq statistics: `stats/time_in_state` holds one \"<frequency> <time>\" line per clock step, time in 10 ms units, per cluster, idle time not excluded (Linux documentation as the note reads it).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; the clock mix over a run, which `f7 bench` does not read (KZD31)",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "Android 16's system policy (LineageOS `android_system_sepolicy`, lineage-23.0, opened 4 Dec 2026) gives every domain, the adb shell included, read access to the CPU sysfs tree: `r_dir_file(domain, sysfs_devices_system_cpu)` (`private/domain.te` line 205) and `genfscon sysfs /devices/system/cpu u:object_r:sysfs_devices_system_cpu:s0` (`private/genfs_contexts` line 126): `scaling_cur_freq`, `scaling_max_freq` and `stats/time_in_state` included. Samsung's policy is unread.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked)\"",
-   "belongs_to": "link 10; adds to XGD17 and D10.28; untested on the Fold 7",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KZD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The same policy files (`private/shell.te`, `private/domain.te`, lineage-23.0) name no rule for `/proc/uid_cputime`, `/proc/uid_time_in_state` or `sysfs_thermal`: absence in two files, not a proof of denial.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; use the `dumpsys` routes first",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.1",
-    "touches O9.1: compare before folding in"
-   ],
-   "text": "Android 16's `ThermalManagerService` (AOSP `android16-release`, mirror opened 4 Dec 2026, lines 827–847): `dumpsys thermalservice` prints \"Thermal Status:\", \"Cached temperatures:\", \"Current temperatures from HAL:\", \"Current cooling devices from HAL:\", \"Temperature static thresholds from HAL:\" and \"Temperature headroom thresholds:\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 10; what O9.1's read will show; which sensors Samsung's HAL lists is unread",
-   "links": [
-    9,
-    10
-   ],
-   "touches": [
-    "O9.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33274,7 +32447,7 @@
    "id": "KZD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33295,7 +32468,7 @@
    "id": "KZD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33316,7 +32489,7 @@
    "id": "KZD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33337,7 +32510,7 @@
    "id": "KZD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33358,7 +32531,7 @@
    "id": "KZD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33384,7 +32557,7 @@
    "id": "KZD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33411,7 +32584,7 @@
    "id": "KZD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33437,7 +32610,7 @@
    "id": "KZD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33458,7 +32631,7 @@
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33483,7 +32656,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33506,7 +32679,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33523,7 +32696,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33540,7 +32713,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33557,7 +32730,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45300,36 +44473,10 @@
    "from": ""
   },
   {
-   "id": "KBD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.16, D10.55: compare before folding in"
-   ],
-   "text": "Android Authority's test on a Galaxy S25 Ultra found no storage swap at all, and the total zram pool stayed at 16 GB whatever the RAM Plus setting",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 3.3",
-   "belongs_to": "link 10; adds to D10.16 (SamMobile: zram only) and GD100 (staged: a 3 GB zram floor); the Fold 7's own setting is unread (D10.55)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.16",
-    "D10.55"
-   ],
-   "from": ""
-  },
-  {
    "id": "KBD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45354,7 +44501,7 @@
    "id": "KBD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45381,7 +44528,7 @@
    "id": "KBD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45406,7 +44553,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -60191,13 +59338,13 @@
   "research/13-banana-native": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 15,
+   "staged": 13,
    "nothing to fold in": 8
   },
   "research/13-fold7-firmware-and-android": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 10,
+   "staged": 7,
    "nothing to fold in": 3
   },
   "research/13-measurement-gaps": {
