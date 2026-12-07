@@ -192,7 +192,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 11): Dolphin's Vulkan start-up, its driver-bug table and the 2026 driver work
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link12.md
 
@@ -227,7 +227,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 3): Dolphin's game defaults, host settings table, frame-time log, release contents and the AI limits
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 9 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-01.md
 
@@ -276,7 +276,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: Dolphin for Android's start-up, JNI, threads, storage, input, platform hooks and launch; where its config files live and how a game's INI is matched
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 10 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-08.md
 
@@ -290,7 +290,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: the end of the testing note, and Dolphin in 2026: releases, the Android app's year, the JIT, video, core threads, build, security, policy and open pull requests
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 12 data, 2 logic, 1 open items (not in the chain yet)
 
 ### expert-dolphin-link19-10.md
 
@@ -304,7 +304,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 3): Dolphin's configuration layers and their precedence
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link4.md
 

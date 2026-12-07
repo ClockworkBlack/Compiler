@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 197; not cited yet: 70.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 69 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 201; not cited yet: 66.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 65 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -256,18 +256,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | (the file as a whole) |
 | 2. Map | (the file as a whole) |
-| 3. Where the files live | (the file as a whole) |
+| 3. Where the files live | D19.343 |
 | 4. Layers and their precedence | D19.68, D19.69, D19.70, D19.71, D19.72 |
 | 5. Reading, setting, and reacting to changes | (the file as a whole) |
 | 6. How game INI files reach the config system | (inside it) |
-| · 6.1 Matching a game | (the file as a whole) |
+| · 6.1 Matching a game | D19.344 |
 | · 6.2 Loading | D19.263 |
 | · 6.3 Saving | (the file as a whole) |
-| · 6.4 When the layers are loaded | (the file as a whole) |
-| 7. What the tree ships for one game family: NFL Street | (the file as a whole) |
+| · 6.4 When the layers are loaded | D19.345 |
+| 7. What the tree ships for one game family: NFL Street | D19.346 |
 | 8. How a default for a game gets into the tree | D19.124 |
 | 9. Settings for host performance and host graphics | D19.90, D19.98, D19.125 |
-| 10. Settings whose effect is on emulated behaviour | D19.91 |
+| 10. Settings whose effect is on emulated behaviour | D19.91, D19.347, D19.348 |
 | 11. Command line, movies, NetPlay and Android | D19.126 |
 | Invariants | (the file as a whole) |
 | Pitfalls | D19.225, D19.226 |
@@ -303,7 +303,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Invariants | D19.249 |
 | Pitfalls | D19.250 |
 | How to change it | **not cited yet**; staged as expert-dolphin-link17-03 |
-| How to check | **not cited yet**; staged as QYD1 |
+| How to check | D19.349 |
 | In flux at the pin | **not cited yet**; staged as QYD2 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-09 |
 | Not covered | **not cited yet**; staged as QYD3 |
@@ -316,13 +316,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as QYD4, QYD5 |
+| 1. The model in one screen | D19.353 |
 | 2. Map | **not cited yet**; staged as expert-dolphin-link19-09 |
-| 3. How releases are cut, and what the clone holds | **not cited yet**; staged as QYD6, QYD7, QYD8 |
+| 3. How releases are cut, and what the clone holds | D19.354, D19.355, D19.356 |
 | 4. By area: what changed and what is still moving | D19.132 |
-| · 4.1 The Android app | D19.254 |
-| · 4.2 Vulkan, driver workarounds and other host graphics | D19.137, D19.138, D19.140, D19.141 |
-| · 4.3 The ARM64 JIT and the shared JIT code | (by its parent section) |
+| · 4.1 The Android app | D19.254, D19.352, D19.357, D19.358 |
+| · 4.2 Vulkan, driver workarounds and other host graphics | D19.137, D19.138, D19.140, D19.141, D19.350 |
+| · 4.3 The ARM64 JIT and the shared JIT code | D19.359 |
 | · 4.4 Video infrastructure | D19.115 |
 | · 4.5 The core's host-side structure | (by its parent section) |
 | · 4.6 Build system and dependencies | (by its parent section) |
@@ -330,7 +330,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.8 Tooling and tests | (by its parent section) |
 | · 4.9 The security wave | (by its parent section) |
 | · 4.10 Project policy | D19.131, D19.155 |
-| 5. Per release: notable changes between tags | **not cited yet**; staged as QPD12, QPD13 |
+| 5. Per release: notable changes between tags | D19.351 |
 | 6. Open at the pin: pull requests that show direction | **not cited yet**; staged as QYD20, QYD21 |
 | 7. Who works on what (2026, non-merge commits) | **not cited yet**; staged as QYD22 |
 | 8. What to watch on a recent Snapdragon phone | D19.142, D19.143, D19.144 |

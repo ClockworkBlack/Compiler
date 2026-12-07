@@ -2831,36 +2831,10 @@
    "from": ""
   },
   {
-   "id": "QKD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.16, S19.2: compare before folding in"
-   ],
-   "text": "`f708ac2b` (merge `370585aa`, 7 Oct 2026, PR #14835) made Vulkan the default on Linux and kept OpenGL first on Android in `GetAvailableBackends()`; GLX was removed in `fc470915` (20 Apr 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.2",
-   "belongs_to": "link 19: confirms D19.16; S19.2's per-game Vulkan stays needed",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.16",
-    "S19.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "QKD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:28",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2885,7 +2859,7 @@
    "id": "QKD26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:29",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link11.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3356,57 +3330,10 @@
    "from": ""
   },
   {
-   "id": "QPD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The NEON texture decoder (`97b33a25`, pull request 14928) and the ARM64 vertex loader (`47075151`, pull request 14943) were merged on 31 Oct 2026, after the 2609 tag (23 Sep); `6103e4f5` (4 Oct, `TextureDecoder_ARM64.cpp`) is part of the first. 2609b is a hotfix release of 2609, so it most likely lacks both; development builds after 31 Oct carry them",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 5",
-   "belongs_to": "link 19: answers QND33's open question (most likely no); a 2609b against a recent development build A/B would show them on the Fold 7",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QPD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.13, S19.1: compare before folding in"
-   ],
-   "text": "The Adreno TEV workaround (`4ba37f1d`, 1 Oct 2026) is in 2609b as a hotfix (\"the Adreno colour fix\"); 2609 also brought Android SDK 37 and NDK 30 (`990b4212`, merged 13 Jul 2026)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 5",
-   "belongs_to": "link 19: with D19.13 and S19.1",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.13",
-    "S19.1"
-   ],
-   "from": ""
-  },
-  {
    "id": "QPD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3427,7 +3354,7 @@
    "id": "QPD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3452,7 +3379,7 @@
    "id": "QPD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4825,60 +4752,10 @@
    "from": ""
   },
   {
-   "id": "QWD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.37: compare before folding in"
-   ],
-   "text": "Dolphin's main config files under the user directory: Config/Dolphin.ini (`Main`), Config/GFX.ini (`GFX`: `[Hardware]`, `[Settings]`, `[Enhancements]`, `[Hacks]`, `[GameSpecific]` and others), the controller INIs, Logger.ini and RetroAchievements.ini; per-game overrides in `GameSettings/<ID>.ini`. On Android the user directory is set by the app.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 3",
-   "belongs_to": "link 19; refines D19.37 (where the kit's INI lands)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.53: compare before folding in"
-   ],
-   "text": "At master `44f6a703`, Dolphin's `Data/Sys/GameSettings/` holds 9 one-letter files, 1,435 three-character files, 403 six-character files and 37 revision files; a later file in the order of D19.53 replaces the same key from an earlier one, and there is no other wildcard syntax.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.1",
-   "belongs_to": "link 19; refines D19.53",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.53"
-   ],
-   "from": ""
-  },
-  {
    "id": "QWD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4896,102 +4773,10 @@
    "from": ""
   },
   {
-   "id": "QWD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.17: compare before folding in"
-   ],
-   "text": "Dolphin adds the game layers when the running game ID changes (not for `00000000`), before `System::Initialize()`, and `Core::Init()` re-runs `PopulateBackendInfo()` 'in case a GameINI overrides the video backend setting'.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.4",
-   "belongs_to": "link 19; agrees with D19.17",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.17"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.55: compare before folding in"
-   ],
-   "text": "Dolphin's shipped NFL Street files at master: GNN.ini (GNNE69, GNNP69, NFL Street) sets `SafeTextureCacheColorSamples = 512` (default 128) and `ImmediateXFBEnable = False`; GN7.ini (GN7E69, GN7P69, NFL Street 2) sets `EFBAccessEnable = True` and `ImmediateXFBEnable = False`; there is no G.ini, no six-character or revision file for these IDs, and no file names NFL Street Reborn.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 7",
-   "belongs_to": "link 19; agrees with D19.55; adds that GN7.ini, unlike GNN.ini, leaves the texture-cache samples at 128",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.55"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QWD27",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's emulation-side defaults include `AccurateFmadds` true (the one accuracy switch on by default), `FPRF`, `AccurateNaNs`, `FloatExceptions`, `DivByZeroExceptions`, `MMU` and `AccurateCPUCache` false, `Fastmem`, `PageTableFastmem`, `FastmemArena`, `JITFollowBranch` and `LargeEntryPointsMap` true (`MainSettings.cpp`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 10",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QWD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's GFX `Settings/SafeTextureCacheColorSamples` defaults to 128 (`GraphicsSettings.cpp`), `VertexLoaderType` to `Native`, `EnableGPUTextureDecoding` false, and `[Hacks]` `EFBEmulateFormatChanges` false and `VISkip` false.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 10",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QWD29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5016,7 +4801,7 @@
    "id": "QWO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5030,31 +4815,10 @@
    "from": "adb, Dolphin 2609b, the image on the phone"
   },
   {
-   "id": "QYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's unit tests pass when gtest prints `[  PASSED  ]` with no `[  FAILED  ]` line; on Android that output, not the script's 'Total failed tests' line, is the verdict.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/09](../../expert/dolphin/09-testing-debugging-tools.md), \"How to check\"",
-   "belongs_to": "link 19; agrees with QXD9 (staged in `expert-dolphin-link19-08`)",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QYD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5079,7 +4843,7 @@
    "id": "QYD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5101,35 +4865,10 @@
    "from": ""
   },
   {
-   "id": "QYD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.7: compare before folding in"
-   ],
-   "text": "Dolphin releases four times a year, named YYMM: 2512 (21 Dec 2025), 2603 (11 Mar 2026), 2606 (24 Jun 2026), 2609 (23 Sep 2026), with lettered hotfixes on release branches (2603a, 2606a, 2609a, 2609b); the pin is development build `2609-336`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 1",
-   "belongs_to": "link 19; agrees with D19.7; the next release, by this cadence 2612, is due about December 2026 [inferred]",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "QYD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5147,161 +4886,10 @@
    "from": ""
   },
   {
-   "id": "QYD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin cuts a release as 'ScmRevGen: Bump version to NNNN' on a `release-prep-NNNN` branch (2609's tag commit is `f84df020`, merged back by `0d93fc03` on 23 Sep 2026); hotfixes are cherry-picks with new hashes, so a fix must be searched by subject across a release branch, never by hash.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 3",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.7: compare before folding in"
-   ],
-   "text": "The pinned Dolphin clone holds the tags 2407 to 2609 and 2503a, 2506a, but not 2603a, 2606a, 2609a or 2609b; GitHub lists 2609a on 8 Oct 2026 ('First hotfix release for 2609') and 2609b on 8 Nov 2026 ('Second hotfix for 2609'), so `git log 2609..2609b` cannot be run from the clone.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 3",
-   "belongs_to": "link 19; refines D19.7: release-level claims about 2609b rest on GitHub and the progress report, not the clone",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "QYD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's 2609 progress report says its macOS build machine was compromised from 8 to 15 Aug 2026, that macOS builds of that window were analysed and found clean, and that Windows, Android and Linux builds were unaffected.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 3",
-   "belongs_to": "link 19; new: the Android release is not affected",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin for Android at tag 2609 and at the pin builds with `compileSdk` 37, `targetSdk` 37, `minSdk` 24 and NDK `30.0.15729638` (`Source/Android/app/build.gradle.kts`), and has no `.java` file left under `Source/Android/`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1",
-   "belongs_to": "link 19; new: 2609b targets SDK 37, above the phone's Android 16 (SDK 36)",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Android fixes the note places in 2609a, not ancestors of tag 2609: `5f395ab7` (`abiFilters` under `ndk {}`, after Compose pulled in a 32-bit library that made Google Play offer the app to 32-bit devices) and `36128b98` (`ACCESS_LOCAL_NETWORK` for NetPlay on Android 17 and later).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1",
-   "belongs_to": "link 19; new",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since `c73dde21` (in 2606), Dolphin for Android serialises nothing before calling the core: JNI entry points such as `PauseEmulation` call `Core::SetState()` from the Kotlin caller's thread (the note's reading of the diff).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.1",
-   "belongs_to": "link 19; new: a fold that recreates the activity reaches the core from the UI thread",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QYD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Non-merge commits touching Dolphin's `JitArm64/` per release window: 38 (2509→2512), 14 (→2603), 3 (→2606), 4 (→2609), 7 after 2609; the Jit64 register-cache rewrite of Nov 2026 is x86-64 only.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/10](../../expert/dolphin/10-bleeding-edge-2026.md), section 4.3",
-   "belongs_to": "link 19; new: a regression on the phone is likelier in video, Android or driver code than in the ARM64 JIT",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QYD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5322,7 +4910,7 @@
    "id": "QYD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5343,7 +4931,7 @@
    "id": "QYD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5364,7 +4952,7 @@
    "id": "QYD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5385,7 +4973,7 @@
    "id": "QYD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5406,7 +4994,7 @@
    "id": "QYD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5431,7 +5019,7 @@
    "id": "QYD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5452,7 +5040,7 @@
    "id": "QYD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5473,7 +5061,7 @@
    "id": "QYD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -5498,7 +5086,7 @@
    "id": "QYL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5520,7 +5108,7 @@
    "id": "QYL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -5543,7 +5131,7 @@
    "id": "QYO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:68",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6017,48 +5605,6 @@
    "label": "[doc]",
    "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 4",
    "belongs_to": "link 19: `[Video_Settings]` and `[video_settings]` are the same section in the kit's INI",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QHD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link3.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Only `Base` (by `Config::Save()`) and `LocalGame` (the user's game INI) are saved; `CommandLine`, `Netplay` and `CurrentRun` never are, and `Movie` goes into the `.dtm` header",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 4",
-   "belongs_to": "link 19: nothing set at boot or from the command line survives a restart",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QHD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`Layer::Set(info, Config::DefaultState{})` deletes the key; \"Reset to default\" in a game's settings removes the line rather than writing the default",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 4",
-   "belongs_to": "link 19: a reset game setting falls through to Dolphin's own GN7.ini, not to the global default",
    "links": [
     19
    ],
@@ -28996,7 +28542,7 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 69,
+   "staged": 65,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
