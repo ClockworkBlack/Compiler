@@ -184,3 +184,10 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V57 | 11 | 3 | 22 | UFD6 (waiting since V19) folded to link 11 as D11.275 from the S25+ kernel mirror read by the lead (`kgsl_pwrscale.c` lines 491–507: the AB vote drops at the lowest step under either the heat cap or the PM QoS cap); UFD8 held as D11.87 (its send condition, the GMU thermal-mitigation flag, is set from the A830 entries' own feature list, `adreno_gen8_hwsched.c` lines 713–714, so the profile is always sent); QGD8 held as QOD18 (V60); QGD6 kept staged out of scope, as QUD37 (V59); QTD2's gate flag '-1447' is the cpu log's file name, not a UTC offset; 8 carried on in `deferred-V57.jsonl` |
 | V62 | 17 | 3 | 14 | read by the lead in the clone: c73dde21 is in tags 2606 and 2609, not 2603 (QYD12); tag 2609 builds with compileSdk and targetSdk 37, minSdk 24, NDK 30.0.15729638 (QYD9); GNN.ini and GN7.ini as QWD26 quotes them; QYD5 kept staged (its 934 and 132 do not reproduce at the pin); QPD5 kept staged with QTD14 (V57, out of scope); 8 carried on in `deferred-V62.jsonl` |
 | V63 | 9 | 4 | 24 | QYL1, QYL3 and QZL1 (deferred-V62) folded with QYD18, QYD20, QZD9 and QZD10; QYL1 rewritten on standing lines (it named QYD2, kept staged in V62, and called `a95137ad` master-only, which QYD18's reading of the 2609 progress report contradicts: 2609b carries the save-state LZO and FIFO-log bounds, most likely not `f5438ce0`); QZD3 held as D19.283 (QWD20); QZD8 held as QOD14, its menu-pause clause unconfirmed in `MenuFragment.kt`; QZD10 cut to what QWD19 lacks (read in `EmulationActivity.kt` line 262 and `EmulationFragment.kt` lines 191–197); link 19's next page opened; 5 lines carried on in `deferred-V63.jsonl` (UTL1, UPL1, KGL1, XTL1 for V64; VIL2 for V67) |
+
+## Wave 10 (V64–V69), 7 Dec
+
+- Six Opus/high agents, launched by resume 9 (weekly 66 %, MEASURED at 08:52 UTC), with wave 9's lessons in a general form, as the batches mix the heat logs, the GPU and kernel, DXVK, FEX, Mesa and the source pool.
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
