@@ -379,28 +379,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
 - **Labels used:** [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 25 data, 2 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 22 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 18 data, 4 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 12 data, 2 logic, 7 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
 - **Title:** research/13-measurement-gaps, link 7: worked watt estimates for Ocarina and GTA V, and the GPU-clock levers
 - **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 5 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link9-01.md
 
 - **Title:** research/13-measurement-gaps, link 9: the study's merge notes, ledger summary and working tables
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 5 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-ready.md
 
@@ -435,7 +435,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/14-gemini-measurement-gaps, link 7: what the hand-staged GM lines left out of report 14's check
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-01.md
 
@@ -477,7 +477,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
 - **Labels used:** [8E] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 36 data, 8 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 35 data, 7 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link11-05.md
 
@@ -531,9 +531,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link19-01.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
-- **Labels used:** [8E] [doc] [vendor]
+- **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 7 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link3.md
 
@@ -561,7 +561,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 42 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 39 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 

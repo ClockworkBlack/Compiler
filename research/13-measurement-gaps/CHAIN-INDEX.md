@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 8; not cited: 3.
-- Sections: 75; in the chain: 40; not cited yet: 35.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 32 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 75; in the chain: 41; not cited yet: 34.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 0 need a label first, 31 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -87,7 +87,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | D5.369 |
 | · B. Device-tree model against the tuner's table (inferred) | D5.359 |
 | · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | D5.364 |
-| · D. Worked estimates (inferred; every input labelled) | (the file as a whole) |
+| · D. Worked estimates (inferred; every input labelled) | D5.467, D5.468, D5.469 |
 | Levers | D7.101 |
 | Readings to take once, on a cool phone | (the file as a whole) |
 | Contradictions with the earlier reports | D5.370, D7.103 |
@@ -104,11 +104,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D20.83, D20.84, D20.85, D20.86 |
+| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D7.116, D20.83, D20.84, D20.85, D20.86, D20.88, D20.90, D20.91 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
 | Working tables | (inside it) |
 | · A. The repository's derived numbers, with an honest interval (inferred) | D5.377, D5.378 |
-| · B. How many frames, minutes and sessions (inferred) | **not cited yet**; staged as JBD3, JBD4, JBD5, JBD6 |
+| · B. How many frames, minutes and sessions (inferred) | D20.89 |
 | · C. Which unit to count | **not cited yet**; staged as JAD21 |
 | Levers | **not cited yet**; staged as XGD3 |
 | Contradictions with the earlier reports | **not cited yet**; staged as JAD1 |
@@ -155,7 +155,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | D5.365, D5.366 |
+| 1. Verdicts | D5.365, D5.366, D5.467, D5.468, D5.469 |
 | 2. Statements as the final report should carry them | (the file as a whole) |
 | 3. New findings | D5.380, D5.381 |
 | 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
@@ -168,9 +168,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Verdicts | D5.272 |
+| 1. Verdicts | D5.272, D7.111, D7.113, D20.87, D20.90 |
 | 2. Statements as the final report should carry them | **not cited yet**; staged as JAD2 |
-| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382 |
+| 3. New findings | D5.273, D5.374, D5.376, D5.377, D5.382, D7.112, D7.114, D7.115 |
 | 4. Pages to keep out of the report, and leads not opened | **not cited yet**; staged as research-13-measurement-gaps-link9-01 |
 
 ### notes/verification/gap-gpu-clock-readers.verify.md

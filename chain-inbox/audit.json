@@ -35566,57 +35566,10 @@
    "from": ""
   },
   {
-   "id": "KZD55",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Kalibera and Jones (ISMM 2013; Java and SPEC CPU on desktop machines): an interval \"uses only the variance estimate at the highest level\" of repetition, and fewer than 5 top-level executions \"could hardly be used to get the variance estimate right\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; the cool-start session is the top level here; beside GD111 and XGL3; staged again as JAD22",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KZD56",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.44: compare before folding in"
-   ],
-   "text": "Changing only link order and environment size gave a 7 % variation in speedup on Pentium 4 and Core 2 machines (SPEC CPU2006; Mytkowicz and others, ASPLOS 2009); over 484 randomised setups one speedup came out 1.007 ± 0.003.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; posture, case, brightness and battery level are the phone's counterparts (D5.44)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.44"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZD57",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35634,35 +35587,10 @@
    "from": ""
   },
   {
-   "id": "KZD58",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.30: compare before folding in"
-   ],
-   "text": "The kit's `repeatability()` passes (spread within 5 %) less often the more runs it gets: at a true 2 % scatter 92 % of the time with 2 runs, 82 % with 3, 61 % with 5; at 3 % scatter 76 %, 53 % and 24 % (simulated with the kit's code).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; D7.30",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35685,7 +35613,7 @@
    "id": "KZL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35710,7 +35638,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35727,7 +35655,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35744,7 +35672,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35761,7 +35689,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36022,156 +35950,10 @@
    "from": ""
   },
   {
-   "id": "JAD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.14: compare before folding in"
-   ],
-   "text": "The strict floor rule over shorter runs: with independent late frames and 1,800 frames a minute, a 15–20 minute run (14–19 judged minutes) whose true late share is 0.6 % fails by chance 19–25 % of the time, and at 0.7 % 54–66 %. The kit fails a minute at 19 or more late frames of 1,800, since `floor_test()` rounds the share to one decimal and fails above 1 (`kit/f7kit/stats.py`, lines 129 and 161, read 5 Dec).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 1",
-   "belongs_to": "link 7; adds to XGD6 (29 minutes) and D7.14; D7.14 already voids runs under 21 minutes",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15: compare before folding in"
-   ],
-   "text": "When late frames come in runs of m (a Poisson count of runs a minute, 1,800 frames, 29 judged minutes), the strict floor test fails by chance far more often than XGD6 shows: m = 3, 29 % at a true share of 0.4 % and 63 % at 0.5 %; m = 5, 17 % at 0.2 % and 83 % at 0.4 %; m = 10, 78 % at 0.2 %; m = 30 (one Banana Native step-up), 97 % at 0.2 %.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-   "belongs_to": "link 7; adds to D7.15's strict test: a strict pass means about 0.5 % late or less with no bursts in that session",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.19: compare before folding in"
-   ],
-   "text": "Kalibera and Jones (ISMM 2013; Java and SPEC CPU on desktop machines): an interval \"uses only the variance estimate at the highest level\" of repetition, and fewer than 5 top-level executions \"could hardly be used to get the variance estimate right\"; of 90 surveyed papers on execution time, 65 gave ratios and 3 an interval for them.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 1",
-   "belongs_to": "link 7; for the phone the top level is the cool-start session (JAL6); against L7.19's three runs per arm",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.36: compare before folding in"
-   ],
-   "text": "XGD4's false-winner rates for the kit's `compare()` depend almost wholly on the assumed run scatter: with 3 runs per arm on `median_fps`, 7.4 % at 3 % normal scatter but 0.8 % at 2 % and 0.0 % at 1 %, and 2.0 % with heavy-tailed scatter of the same 3 %. The scatter of a capped game on a Fold 7 is unmeasured.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 1",
-   "belongs_to": "link 7; qualifies XGD4 (staged); D7.36",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.36: compare before folding in"
-   ],
-   "text": "Under a cap `median_fps` stays at 30 in both arms, but `low1_fps` can read only 30, 24 or 20: if each run reads 24 instead of 30 with chance q, three runs per arm give a false \"wins\" in 5.4 % of trials at q = 0.1, 18.6 % at 0.2, 33.9 % at 0.3 and 50.0 % at 0.5. `f7 ab` and `f7 compare` run `compare()` on `low1_fps` beside the median (`kit/f7kit/cli.py`, read 5 Dec).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-   "belongs_to": "link 7; adds to D7.36 (`f7 ab` decides on 1% low too)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.36"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JAD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Requiring complete separation of the arms before a \"wins\" helps only from four runs per arm: two identical arms separate completely in 10 % of trials with 3 against 3 (worse than the kit's present 7.4 % at 3 % scatter) and 2.9 % with 4 against 4; the price at 4 against 4 is that a true 5 % gain at 3 % scatter is called in only 36 % of trials (a 10 % gain in 90 %).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-error-bars.verify](../../research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md), section 3",
-   "belongs_to": "link 7; qualifies XGL3 (staged); overlaps XGD4 (complete separation with four runs an arm: at most 2.9 % false winners)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36196,7 +35978,7 @@
    "id": "JAD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36218,31 +36000,10 @@
    "from": ""
   },
   {
-   "id": "JAL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Keep FPS 02's 58–66 fps break-even as the cautious target for a 30 cap: for tuning, the high frame rate is the safe end, so the median's interval of 47–64 fps (XGD9) is a statement of uncertainty, not a replacement target.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (L7.2)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.2"
-   ],
-   "from": "XGD9, L7.2"
-  },
-  {
    "id": "JAL3",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36268,7 +36029,7 @@
    "id": "JAL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36287,31 +36048,10 @@
    "from": "JAD9, JAD6"
   },
   {
-   "id": "JAL6",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Before any A/B difference smaller than one cap step is claimed, five identical cool-start sessions should give the session-to-session scatter; the kit's false-winner rates (XGD4, JAD23) cannot be read until then.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (L7.19)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.19"
-   ],
-   "from": "JAD22, JAD23, XGD4, L7.19"
-  },
-  {
    "id": "JAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36328,7 +36068,7 @@
    "id": "JAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36345,7 +36085,7 @@
    "id": "JAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36362,7 +36102,7 @@
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36379,7 +36119,7 @@
    "id": "JAO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36396,7 +36136,7 @@
    "id": "JAO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36413,7 +36153,7 @@
    "id": "JAO7",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36433,31 +36173,10 @@
    "from": "The phone, adb"
   },
   {
-   "id": "JED1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Estimate for Ocarina in menus, the title screen and light scenes at a 30 cap on the Fold 7: the two frame threads use about 0.10 of a core (0.05–0.09 W), other threads are taken as at most one core-equivalent on a performance core, the GPU under 0.2 W in menus, base 0.9–1.2 W: 1.2–1.9 W in all, CPU 5–40 %. Inputs from the hot 1 Dec log and report 12's power budget.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"D. Worked estimates (inferred; every input labelled)\"",
-   "belongs_to": "link 7 (and 5); a menu figure for the budget beside staged TND28",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JED2",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:19",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:18",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36482,7 +36201,7 @@
    "id": "JED3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:20",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:19",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36500,57 +36219,10 @@
    "from": ""
   },
   {
-   "id": "JED4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.3, D7.5: compare before folding in"
-   ],
-   "text": "Estimate for GTA V Legacy at a 30 cap, 1280x720 reduced settings, with Fold 7 CPU clocks near 2 GHz: the AYN Thor's 3.8–4.0 busy cores uncapped at about 50 fps scale to 2.3–2.9 at 30 fps; CPU 1.0–1.3 W on performance cores, 1.4–1.65 W with the main and render threads on the prime cores; GPU 0.3–1.4 W, base 0.9–1.2 W: 2.2–4.3 W in all, CPU about 45 % (28–59 %). Whether Samsung clamps GameNative near 2 GHz is unknown, and an Oryon core is assumed to equal a Thor core, good to a factor of 1.5 either way.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"D. Worked estimates (inferred; every input labelled)\"",
-   "belongs_to": "link 7 (and 5); a watt figure for C7.3's GTA V 30 cap; rests on D7.5 and staged YBD2",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.3",
-    "D7.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JED5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Same GTA V case with free clocks (the governor running the same work near 3 GHz or more part of the time): energy per cycle 0.35–0.45 against 0.225 nJ, so CPU 1.6–3.3 W and 2.8–5.9 W in all, CPU 38–73 %.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"D. Worked estimates (inferred; every input labelled)\"",
-   "belongs_to": "link 7 (and 5); with JED4: the GTA V cap halves the CPU's heat only if clocks also fall",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "JEL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36574,7 +36246,7 @@
    "id": "JEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36597,7 +36269,7 @@
    "id": "JEO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36636,111 +36308,10 @@
    "from": ""
   },
   {
-   "id": "JBD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15: compare before folding in"
-   ],
-   "text": "With independent frames, one minute at 30 fps (1,800 frames) shows \"at most 1 % late\" at 95 % only when 9 or fewer frames are late: the Wilson upper limit is 0.95 % at 9 and 1.02 % at 10.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"B. How many frames, minutes and sessions (inferred)\"",
-   "belongs_to": "link 7; beside D7.15's strict test (1 % a minute) and XGD6",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JBD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.30: compare before folding in"
-   ],
-   "text": "A 1 % low at a 30 cap rests on 18 frames a minute (90 in 5 minutes, 540 in 30); for its rank interval to stay within ±0.2 percentile points it needs about 5 minutes (9,000 frames: the 98.8th to 99.2nd percentile), if frames were independent.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"B. How many frames, minutes and sessions (inferred)\"",
-   "belongs_to": "link 7; for D7.30's 1 % low per run",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.30"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JBD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L7.19: compare before folding in"
-   ],
-   "text": "If every one of n sessions passes, the share of failing sessions is bounded at one-sided 95 % only below 1 − 0.05^(1/n): 78 % for 2, 63 % for 3, 45 % for 5, 26 % for 10, 10 % for 30. Ten passing sessions are needed to say \"fails fewer than 1 session in 4\".",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"B. How many frames, minutes and sessions (inferred)\"",
-   "belongs_to": "link 7; extends XGD7 (staged, n = 2); against L7.19's two passing runs",
-   "links": [
-    7
-   ],
-   "touches": [
-    "L7.19"
-   ],
-   "from": ""
-  },
-  {
-   "id": "JBD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.5: compare before folding in"
-   ],
-   "text": "A distribution-free 95 % interval for a median needs at least 6 readings (with 5, lowest to highest covers only 93.75 %; with 6, 96.9 %); with 10 it runs from the 2nd to the 9th reading (97.9 %).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"B. How many frames, minutes and sessions (inferred)\"",
-   "belongs_to": "link 7; report 12's two-window medians (D5.5) carry no interval; staged again as KZD49",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "JBD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36767,7 +36338,7 @@
    "id": "JBD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36792,7 +36363,7 @@
    "id": "JBD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -36817,7 +36388,7 @@
    "id": "JBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36838,7 +36409,7 @@
    "id": "JBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36859,7 +36430,7 @@
    "id": "JBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -36880,7 +36451,7 @@
    "id": "JBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link9-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -37212,61 +36783,10 @@
    "from": ""
   },
   {
-   "id": "LAD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.6: compare before folding in"
-   ],
-   "text": "Fieller's confidence interval for a ratio of two measured means becomes infinite when the denominator's uncertainty approaches its size (\"When g is very close to 1, the confidence interval is infinite\"); for two similar systems the ratio interval is about √2 wider than either system's own (Kalibera and Jones, section 10.2), per report 13's error-bars note, claim error-bars-08",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"E1. Uncertainty statements and minimum repeats\"",
-   "belongs_to": "link 7; a caution for any ratio of a cap A/B (C7.6); beside the staged Fieller lines GD111, HD41",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.6"
-   ],
-   "from": ""
-  },
-  {
-   "id": "LAD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15, D7.30: compare before folding in"
-   ],
-   "text": "A resampling interval for dependent data needs blocks: the `arch` package (7.2.0) offers the stationary bootstrap, the circular block bootstrap and an optimal block length, and warns that the moving-block form under-samples the ends; for one session, whole minutes resampled in blocks give a within-run interval where a single run has no between-run spread (report 13's error-bars note, claim error-bars-35)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[research/14-gemini-measurement-gaps/02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), \"E1. Uncertainty statements and minimum repeats\"",
-   "belongs_to": "link 7; adds to D7.15 and D7.30 (how one run's figures could carry an interval)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15",
-    "D7.30"
-   ],
-   "from": ""
-  },
-  {
    "id": "LAL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40593,35 +40113,10 @@
    "from": ""
   },
   {
-   "id": "UHD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.27: compare before folding in"
-   ],
-   "text": "Android 15's adaptive refresh rate (ARR) lowers high-refresh residency through View votes (`setRequestedFrameRate`, categories NORMAL and HIGH): a feature of Android's UI toolkit, not an API for a game's swapchain (Android developers' ARR guide, undated).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing\", under Takeaway",
-   "belongs_to": "link 7; adds to D7.27 (the votes that set the panel)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "UHD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40648,7 +40143,7 @@
    "id": "UHD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40669,7 +40164,7 @@
    "id": "UHD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40694,7 +40189,7 @@
    "id": "UHD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40720,7 +40215,7 @@
    "id": "UHD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40747,7 +40242,7 @@
    "id": "UHD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40773,7 +40268,7 @@
    "id": "UHD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40798,7 +40293,7 @@
    "id": "UHD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40823,7 +40318,7 @@
    "id": "UHD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40848,7 +40343,7 @@
    "id": "UHD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40873,7 +40368,7 @@
    "id": "UHD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40898,7 +40393,7 @@
    "id": "UHD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40923,7 +40418,7 @@
    "id": "UHD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40948,7 +40443,7 @@
    "id": "UHD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40969,7 +40464,7 @@
    "id": "UHD18",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -40995,7 +40490,7 @@
    "id": "UHD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41021,7 +40516,7 @@
    "id": "UHD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41048,7 +40543,7 @@
    "id": "UHD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41073,7 +40568,7 @@
    "id": "UHD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41094,7 +40589,7 @@
    "id": "UHD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41115,7 +40610,7 @@
    "id": "UHD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41136,7 +40631,7 @@
    "id": "UHD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41162,7 +40657,7 @@
    "id": "UHD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41187,7 +40682,7 @@
    "id": "UHD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41212,7 +40707,7 @@
    "id": "UHD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41237,7 +40732,7 @@
    "id": "UHD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41262,7 +40757,7 @@
    "id": "UHD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41289,7 +40784,7 @@
    "id": "UHD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41316,7 +40811,7 @@
    "id": "UHD32",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41342,7 +40837,7 @@
    "id": "UHD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41369,7 +40864,7 @@
    "id": "UHD34",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:65",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41390,7 +40885,7 @@
    "id": "UHD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41415,7 +40910,7 @@
    "id": "UHD36",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41440,7 +40935,7 @@
    "id": "UHD37",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41465,7 +40960,7 @@
    "id": "UHL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:74",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41488,7 +40983,7 @@
    "id": "UHL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:75",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41506,32 +41001,10 @@
    "from": "UHD1, UHD3, D18.27"
   },
   {
-   "id": "UHL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:77",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Adaptive refresh rate does not reach these games: none of Banana Native, GameNative or Dolphin draws its game through Android Views, so their panel rate comes from the window vote and the game-mode votes.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.27",
-    "D7.28"
-   ],
-   "from": "UHD2, D7.27, D7.28"
-  },
-  {
    "id": "UHL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41554,7 +41027,7 @@
    "id": "UHL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:77",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41580,7 +41053,7 @@
    "id": "UHL6",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:80",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41601,7 +41074,7 @@
    "id": "UHL7",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:81",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:79",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41623,7 +41096,7 @@
    "id": "UHL8",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:82",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41644,7 +41117,7 @@
    "id": "UHO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:88",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md:86",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -43607,56 +43080,10 @@
    "from": ""
   },
   {
-   "id": "UPD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.28: compare before folding in"
-   ],
-   "text": "Android 16's Game Mode downscale (`cmd game set --downscale R`) is a window-manager compatibility scale, `return new CompatScale(1f / scalingFactor);` (GameManagerService.java line 963, android16-release), read at the app's next start; an app can opt out with the meta-data `com.android.graphics.intervention.wm.allowDownscale`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
-   "belongs_to": "link 7; adds to D7.28 (the other Game Mode intervention); source lines quoted in the platform fact-check, pv-41 (android16-release at 99b01a6)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UPD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Google's Game Mode page claims \"Enabling resize can result in a reduction of up to 30% of GPU and 10% of overall system power usage\" (page last updated 26 Feb 2026); no device or method is given.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
-   "belongs_to": "link 7; for apps that set their own render size (Banana Native, GameNative) downscale shrinks only the final pass (UPL1); quote read in the platform fact-check, pv-44",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UPD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43684,7 +43111,7 @@
    "id": "UPD6",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43709,7 +43136,7 @@
    "id": "UPD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -43736,7 +43163,7 @@
    "id": "UPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44472,35 +43899,10 @@
    "from": ""
   },
   {
-   "id": "TSD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.27: compare before folding in"
-   ],
-   "text": "Since One UI 7 Game Booster's \"Gaming motion smoothness\" offers only 60 Hz or 120 Hz (older One UI offered 48 Hz); Samsung says it \"won't affect games that have their own refresh rate setting\" (GSMArena, 16 Dec 2024; the One UI 9 state was not checked).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 7; adds to D7.27 (Samsung's own game default)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.27"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44523,62 +43925,10 @@
    "from": ""
   },
   {
-   "id": "TSD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L11.13: compare before folding in"
-   ],
-   "text": "Android Frame Pacing (Swappy) documents unpaced 30 fps on a 60 Hz panel as frames of \"49 milliseconds, 16 milliseconds, 33 milliseconds\", and lists 120, 90, 60, 45, 40 and 30 fps for 60+90+120 Hz devices; neither runner is stated to use Swappy.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 7; adds to L11.13 (Swappy is the library route on Android 16)",
-   "links": [
-    7,
-    11
-   ],
-   "touches": [
-    "L11.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.28: compare before folding in"
-   ],
-   "text": "Android's Game Mode FPS throttling, as Google documents it, takes `fps` 0, 30, 40, 45, 60, 90 or 120 through `adb shell device_config put game_overlay`, offers 120, 60, 40 and 30 on 120 Hz displays, and with the app's own pacing as well \"generally the final frame rate is the lower targeting frame rate\"; Google claims up to 50 % GPU and 20 % system power saved, and up to 30 % and 10 % for downscaling, which needs an app restart.",
-   "labels": [
-    "[doc]",
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 7; adds to D7.28; see TSD48 (that route is not adb-writable)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD26",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44599,7 +43949,7 @@
    "id": "TSD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44624,7 +43974,7 @@
    "id": "TSD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44650,7 +44000,7 @@
    "id": "TSD40",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44675,7 +44025,7 @@
    "id": "TSD41",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44700,7 +44050,7 @@
    "id": "TSD42",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44725,7 +44075,7 @@
    "id": "TSD45",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44750,7 +44100,7 @@
    "id": "TSD46",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:68",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44775,7 +44125,7 @@
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44800,7 +44150,7 @@
    "id": "TSD48",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44827,7 +44177,7 @@
    "id": "TSD49",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:68",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44852,7 +44202,7 @@
    "id": "TSD50",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44877,7 +44227,7 @@
    "id": "TSD51",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44902,7 +44252,7 @@
    "id": "TSD52",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:74",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44929,7 +44279,7 @@
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:75",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44955,7 +44305,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:73",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44981,7 +44331,7 @@
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:74",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45010,7 +44360,7 @@
    "id": "TSL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:83",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:80",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45034,7 +44384,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:84",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:81",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45057,7 +44407,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:90",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:87",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45080,7 +44430,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:91",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:88",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45101,7 +44451,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:92",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:89",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -70320,7 +69670,7 @@
   "research/13-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 32,
+   "staged": 31,
    "nothing to fold in": 3
   },
   "research/13-wine-proton": {
@@ -70350,7 +69700,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 186,
+   "staged": 185,
    "nothing to fold in": 15
   },
   "research/gamenative": {

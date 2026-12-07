@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**2,811 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 19 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**2,785 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 18 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -22,11 +22,12 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.4.md` | 56,541 | 57,344 | 803 | **full** |
 | `05-heat.5.md` | 56,216 | 57,344 | 1,128 | **full** |
 | `05-heat.6.md` | 56,374 | 57,344 | 970 | **full** |
-| `05-heat.7.md` | 11,027 | 57,344 | 46,317 |  |
+| `05-heat.7.md` | 13,351 | 57,344 | 43,993 |  |
 | `06-ocarina-picture-and-build.md` | 56,373 | 57,344 | 971 | **full** |
 | `06-ocarina-picture-and-build.2.md` | 8,008 | 57,344 | 49,336 |  |
 | `07-thirty-fps-floor.md` | 59,285 | 57,344 | -1,941 | **full** |
-| `07-thirty-fps-floor.2.md` | 53,642 | 57,344 | 3,702 |  |
+| `07-thirty-fps-floor.2.md` | 56,030 | 57,344 | 1,314 | **full** |
+| `07-thirty-fps-floor.3.md` | 6,854 | 57,344 | 50,490 |  |
 | `08-gta-v-on-the-phone.md` | 57,782 | 57,344 | -438 | **full** |
 | `08-gta-v-on-the-phone.2.md` | 16,274 | 57,344 | 41,070 |  |
 | `09-next-data.md` | 39,941 | 57,344 | 17,403 |  |
@@ -61,7 +62,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `19-dolphin-and-native-ports.2.md` | 56,495 | 57,344 | 849 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 45,590 | 57,344 | 11,754 |  |
 | `20-measurement.md` | 56,443 | 57,344 | 901 | **full** |
-| `20-measurement.2.md` | 51,321 | 57,344 | 6,023 |  |
+| `20-measurement.2.md` | 54,367 | 57,344 | 2,977 |  |
 | `research/STATE.md` | 29,778 | 32,768 | 2,990 |  |
 | `research/STATE.fixes.md` | 7,406 | 57,344 | 49,938 |  |
 | `research/STATE.open-items.md` | 14,040 | 57,344 | 43,304 |  |
@@ -76,13 +77,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 76 | 67 · 6 · 3 | 2026-12-04-queue-labels (59), 2026-12-04-queue (14), pool (3) | 16,532 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.8, D2.9, D2.11 … |
 | 3 | 130 | 108 · 17 · 5 | 2026-12-04-queue-labels (124), 2026-12-04-queue (6) | 58,295 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 52 | 46 · 5 · 1 | 2026-12-04-queue-labels (38), 2026-12-04-queue (14) | 49,906 B | - | D4.1, D4.2, D4.4, D4.5, D4.13, D4.14, D4.23, D4.24 … |
-| 5 | 144 | 79 · 37 · 26 | 2026-12-04-queue-labels (107), 2026-12-04-queue (18), 2026-12-04-gemini-research (7) | 48,192 B | 1 | D5.1, D5.3, D5.5, D5.6, D5.8, D5.9, D5.10, D5.11 … |
+| 5 | 145 | 77 · 37 · 29 | 2026-12-04-queue-labels (108), 2026-12-04-queue (18), 2026-12-04-gemini-research (7) | 45,868 B | 1 | D5.1, D5.3, D5.6, D5.8, D5.9, D5.10, D5.11, D5.13 … |
 | 6 | 90 | 72 · 15 · 3 | 2026-12-04-queue-labels (86), 2026-12-04-queue (4) | 50,307 B | - | D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.11, D6.13 … |
-| 7 | 265 | 198 · 45 · 22 | 2026-12-04-queue-labels (219), 2026-12-04-queue (43), 2026-12-05-expert-measurement-gaps (2) | 1,761 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
+| 7 | 236 | 175 · 42 · 19 | 2026-12-04-queue-labels (190), 2026-12-04-queue (43), 2026-12-05-expert-measurement-gaps (2) | 49,863 B | 1 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
 | 8 | 53 | 38 · 13 · 2 | 2026-12-04-queue-labels (28), 2026-12-04-queue (24), pool (1) | 40,632 B | - | D8.1, D8.2, D8.9, D8.10, D8.14, D8.15, D8.16, D8.17 … |
 | 9 | 26 | 14 · 11 · 1 | 2026-12-04-queue-labels (16), 2026-12-04-queue (8), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.3, O9.5, O9.6, O9.8 |
 | 10 | 230 | 190 · 21 · 19 | 2026-12-04-queue-labels (200), 2026-12-04-queue (18), 2026-12-04-gemini-research (5) | 20,280 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.14, D10.15 … |
-| 11 | 290 | 227 · 44 · 19 | 2026-12-04-queue-labels (213), 2026-12-04-queue (68), 2026-12-05-fold7-reads (5) | 48,978 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 11 | 289 | 226 · 44 · 19 | 2026-12-04-queue-labels (212), 2026-12-04-queue (68), 2026-12-05-fold7-reads (5) | 48,978 B | 2 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 374 | 341 · 26 · 7 | 2026-12-04-queue (185), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (83) | 50,506 B | 2 | D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11, D12.12 … |
 | 13 | 250 | 214 · 28 · 8 | 2026-12-04-queue (189), 2026-12-04-queue-labels (49), pool (12) | 29,528 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 484 | 406 · 56 · 22 | 2026-12-04-queue (452), 2026-12-04-queue-labels (23), pool (8) | 34,511 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
@@ -91,13 +92,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 17 | 72 | 62 · 10 · 0 | 2026-12-04-queue-labels (39), 2026-12-04-queue (32), pool (1) | 42,483 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.15, D17.16 … |
 | 18 | 265 | 219 · 32 · 14 | 2026-12-04-queue-labels (215), 2026-12-04-queue (40), pool (10) | 4,263 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
 | 19 | 323 | 283 · 29 · 11 | 2026-12-04-queue (286), 2026-12-04-queue-labels (36), pool (1) | 11,994 B | 2 | D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9, D19.10 … |
-| 20 | 0 | 0 · 0 · 0 | - | 6,924 B | - | - |
+| 20 | 0 | 0 · 0 · 0 | - | 3,878 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-28 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+27 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
@@ -107,7 +108,6 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | S5.1 | live | QAD38 | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec Refined by D5.141. Refined by L5.66. Refined by D5.347. Refined by D5.424. |
 | D7.21 | live | TSD42 | A capped load need not throttle: a reviewer's Fold 7 (12 GB) held Genshin Impact at its 60 fps limit, 59.9 fps on average, for 30 minutes from cold in a 29 °C r |
 | D7.25 | live | TVD7 | Cold against sustained in GTA V. The one phone with both figures, the Xiaomi 17T Pro (cooling not stated), ran scripted city driving at about 0.7–0.8 of its ben |
-| L7.19 | partly replaced | JAD22, JBD5 | **Partly replaced by D7.51.** Was: "One run proves nothing: identical runs on the Thor differed by up to 10%, and some fell into a slow mode. A floor needs two  |
 | D8.10 | live | TUD23 | `steam-cdkey`, signed in to the owning account, got `Fail` from Steam for 271590 (Legacy) and 3240220 (Enhanced), twice on 1 Dec |
 | O9.2 | answered | XXL5 | **Answered by D5.74.** Was: "One logged Ocarina session from a cool start (run A), on build 4 with Automatic settings off" |
 | D10.20 | live | UYD2 | LLVM's `oryon-1` CPU model is Armv8.6-A plus NEON, crypto (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authe |
@@ -148,13 +148,13 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D14.4 | live | VBD7, VHD9, VID12, VMD22, VMD27, VMD30 … (13) | DXVK tells Turnip (Vulkan driver ID 18) from Qualcomm's own driver (ID 8). Of the two, only Qualcomm's driver gets VK_EXT_multi_draw switched off ('broken on so |
 | D14.19 | live | UUD11, VHD11, VHD12, VHD7, VHL1, VID3 … (13) | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |
 | D5.9 | partly replaced | TBL1, TBO3, TGL1, TJL1, TND25, TND28 … (12) | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
-| C7.3 | live | JED4, JEL1, JFD4, JFL1, KGD9, QED5 … (12) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | C10.1 | live | KCD15, NSD1, QBD10, TJL3, TKO1, TSD45 … (12) | **Do not update the firmware yet.** It is one-way (binary 5 to 14 for good), gives the GPU almost nothing (no new clock control), likely keeps Samsung's CPU lim |
 | D14.7 | live | JGD2, VHD2, VHD4, VMD30, VND10, VND23 … (12) | On both Adreno drivers DXVK binds resources with legacy descriptor sets ('Binding model: Legacy'). Descriptor heaps are kept only on RADV, NVK, llvmpipe, ANV an |
 | S14.6 | live | JGD1, VHD18, VHD5, VID9, VIL3, VJD1 … (12) | One-subsystem switches: dxvk.enableGraphicsPipelineLibrary, enableDescriptorHeap/Buffer, d3d11.relaxedBarriers, reproducibleCommandStream, DXVK_SHADER_CACHE=0,  |
 | D3.5 | live | KDD1, KDD2, KDD5, KDD6, KFD1, KFD2 … (11) | The PC recompiles (Hookshot v3.0.1, Longshot v3.2.0) are Windows x64 and Linux x86-64 builds only. Under FEX they would need AVX2 (the Linux AppImage), mesh sha |
 | D7.11 | live | KBD18, KRD17, KSD4, TPD5, TRD23, TSD4 … (11) | On a 12 GB AYN Odin 2 (Adreno 740, Android 13, Turnip; Banana Native test builds, 27 Nov 2026) Ocarina was killed by Android's low-memory killer 15.5–20.5 minut |
 | D7.13 | live | TRD21, TTD4, TTD5, TTD6, TTL1, TUD15 … (11) | No controlled GTA V measurement exists on a Fold 7. The only Fold 7 figures are GameNative's crowd telemetry (180 days to 1 Dec 2026; Legacy: 147 of 219 session |
+| C7.3 | live | JEL1, JFD4, JFL1, KGD9, QED5, TUD9 … (11) | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D11.36 | live | UGD10, UHD27, UHD28, UHD29, UHD31, UHL5 … (11) | The AQE, two helper cores for binning and low-priority compute, is on for the 830 in Qualcomm's and Samsung's kernel sources (gen80000_aqe.fw), and both define  |
 | D14.1 | live | QFD6, QFD8, QFL1, VBD1, VBD2, VBD9 … (11) | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
 | D14.22 | live | VBD6, VCD12, VJD12, VJL2, VKL1, VKL3 … (11) | GameNative's default, 2.4.1-gplasync, predates DXVK's timeline semaphores and all of its tiler work (2.6 on); it keeps the state cache and async compilation, an |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 40; not cited: 6.
-- Sections: 494; in the chain: 293; not cited yet: 201.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 186 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 294; not cited yet: 200.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 185 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -347,14 +347,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · What serious sources measure | **not cited yet**; staged as TQD6, TQD7, TQD8 |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
-| Pacing on the Fold 7 panels | **not cited yet**; staged as TSD19, TSD20, TSD21, TSD22 … |
+| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122 |
 | Where to cap | (inside it) |
 | · PC and Linux evidence | **not cited yet**; staged as TQD10, TQD9 |
 | · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
 | No-root measurement on Android 17 | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
 | · Recipe | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
-| Adaptive caps | D5.422 |
+| Adaptive caps | D5.422, D7.123 |
 | Claims | D5.457 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
@@ -770,7 +770,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| New findings (not in the researcher's notes, or correcting them) | (the file as a whole) |
+| New findings (not in the researcher's notes, or correcting them) | D7.122 |
 | Not reached | (the file as a whole) |
 
 ### notes/verification/device-cooling-charging.verify.md

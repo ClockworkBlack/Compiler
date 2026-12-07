@@ -56,7 +56,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| E1. Uncertainty statements and minimum repeats | (the file as a whole) |
+| E1. Uncertainty statements and minimum repeats | D20.90, D20.91 |
 | E2. Modelling GPU time against clock | (the file as a whole) |
 | E3. Pooling ratios across devices | (the file as a whole) |
 | E4. Run-to-run variation | (the file as a whole) |

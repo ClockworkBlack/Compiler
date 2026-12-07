@@ -314,12 +314,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| Q5b. The Game Mode API and adb shell cmd game | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
-| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | D18.170, D18.171 |
+| Q5b. The Game Mode API and adb shell cmd game | D7.118, D7.119 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | D7.117, D18.170, D18.171 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D19.24 |
+| Verdicts | D7.28, D7.118, D7.119, D19.24 |
 | Cross-note questions | (the file as a whole) |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | (the file as a whole) |
 | · 2. What would an update to One UI 9 really add for apps? | (the file as a whole) |
