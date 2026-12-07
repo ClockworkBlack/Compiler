@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L5.61	partly	D11.87 (kernel source, via chain); chain-inbox/2026-12-04-fold7-runs/timeline.tsv; logs 2026-12-02-162444, run-a, run-a2 (grep of GPU MHz cap)	Counts are right for what is named (443: 1 in run A, 5 on 2 Dec; 607: 44 in run A) but run A2 (5 Dec log) has 2 windows at 443 too, so the list reads as complete and is not; 443 is the step nearest 444, 607 nearest 600 is correct	Logged caps sit near these steps (443, the step nearest 444: one window in run A, two in run A2, five on 2 Dec; 607, ... : 44 in run A)
+L5.62	ok	research/12-fold7-heat-fix/evidence/L3-...:L123-126 (LayerGuard.java:137, one worker from severe, from status 1 under conditions); chain D5.25, D7.49	none	none
+L5.63	ok	kit/f7kit/heatlog.py:36-40 (0.70, 0.55); heat.py; cli.py:1310; D16.32, D6.23; arithmetic (h*30+15)	none	none
+L5.64	ok	chain D5.198, D5.254, L5.54 (48.5 ms, 38-47 band, 28-64 bound)	none	none
+L5.65	ok	D5.161, L5.29, L5.37, D5.199; timeline.tsv run-e	none	none
+L5.66	ok	C5.14, C5.29, D5.113, D5.200, D5.201, S5.1	none	none
+L5.67	ok	D11.91, D11.6, D5.112, L5.54 (LOW_SVS_D2/D3, 547 MHz, 4,761, ACD on levels 0-11)	none	none
+L5.68	ok	D5.210, D5.211, D7.21, L5.36, D5.254	none	none
+L5.69	wrong	timeline.tsv run-e: 03:24:59 status 0 headroom 0.77 cap 900 -> 03:25:04 status 0 headroom 0.77 cap 1200; chain/05-heat.4.md:100 reads 0.77	Row says 'headroom 0.07'; the source (timeline.tsv) and the page both read 0.77	at status 0 and headroom 0.77 run E's GPU cap rose from 900 to 1,200 MHz within ten seconds
+L5.70	ok	D16.32, D5.251 (0.8333), C5.23, L5.63	none	none
+L5.71	ok	timeline.tsv run-a status 0 rows (cap 1200 at 0.69-0.80), L5.29, D5.215, D5.251	none	none
+L5.72	ok	D5.97, D5.98, D5.99, D5.100 (15-24 C, 20.6 C room, 16.1 C, READY 0.50)	none	none
+L5.73	ok	D5.224, D5.227, D5.10, L5.36; 0.27*17.1/(34/60)=8.15 W, +-1 point = +-0.3 W	none	none
+L5.74	ok	D5.181 (encoder 61.0, replay 43.0), D5.254 (recording 84), D18.103, L11.28, L11.31	none	none
+L5.75	ok	D5.181, D5.230 (0.45/0.85 W, 0.4 W a thread)	none	none
+L5.76	ok	L5.37, D5.199 (Was quote); mark names fit	none	none
+L5.77	ok	D11.92 (5,575 vs 6,651; 6,126 vs 6,722: 16.2 % and 8.9 % behind), D11.40, D5.385 (54.9 %)	none	none
+L5.78	partly	research/vulkan/09-performance-playbook.md:87; D11.19, D12.355	The playbook's text is 'A frame that finishes early should sleep rather than spin'; 'Sleep, don't spin' is not found in research/vulkan (grep) and is put in quotation marks	"A frame that ends early should sleep to the next present, as the 30 and 20 caps do. The playbook's advice is that it should sleep rather than spin [inferred]"
+L5.79	ok	D5.253, D5.255, D5.194 (A: status 2 at 35 s, 3 at 3 min; A2: 50 s, 5 min), D5.192; (45-36)=9 C	none	none
+L5.80	ok	D5.253, D5.194, L5.31	none	none
+L5.81	ok	D5.256; research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-wait.txt; chain-inbox/2026-12-05-fold7-reads/data.md:23	none	none
+L5.82	ok	D5.275, D5.276, D5.285, D5.53, L10.29, D18.29	none	none
+L5.83	ok	D5.277 (3.36 to 2.84 = 15 %), D10.18 (3,532/4,473 x0.85 = 3,002/3,802), D5.16, D5.105, D11.62, D5.31	none	none
+L5.84	partly	D18.185 (26-29.5 v 21; 17.6-17.8 v 19.9; 25 v 26.5), O9.5, O9.16, D5.81, C5.29, D5.31	Figures check, but 'run both arms from run A's cool start' is stale: run A started at headroom 0.69-0.70, which C5.29 says is no cool start	run both arms from the same cool start (headroom 0.55 or lower, C5.29), and treat a warm repeat as a second question
+L5.85	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021 pace lines 1401-1590: thermal 4, headroom 1.06,1.05x5,1.04,1.05; D5.57, D5.166	none	none
+L5.86	partly	D18.187, D18.188, D18.156, D5.262, D5.11; log 2026-12-01-233021 'read in'/'memory maps' lines	'the log's probes about 2 % of a core plus under 0.6 s a minute': the 0.6 s a minute is in no cited line; the logged probe times (rss reads 535+338+316 ms, six maps lines 373.6 ms in all) give about 1.56 s over a session of roughly 2.5 minutes, near 0.6 s a minute, so 'under' is not shown	the log's probes about 2 % of a core plus about 1.6 s of reads in the session (D18.156)
+L5.87	ok	D5.278, D5.279, D5.339, D5.400, D5.43	none	none
+L5.88	ok	D5.315, D5.180, D5.85, D5.159, D5.256, D5.67; recomputed 66 %, 88/70 %, 28 %, 44/71/51 %	none	none
+L5.89	ok	D5.325-D5.329, D5.2, D5.32, D5.44	none	none
+L5.90	wrong	D5.269; log 2026-12-02-162444 pace lines 502-1293 (CPU MHz 1996/1996 1958/1958); D5.16; windows sum 72.9 s	Row says 'The 1,998 / 1,958 pair'; the logged pair is 1,996 / 1,958 MHz (D5.16, D5.269, the log). Other figures (1,200 to 389; 3,072/3,840 to 960/1,017; 73 s) check	The 1,996 / 1,958 pair is one step of that stair, met at any status, not a ceiling
+L5.91	ok	D18.151 (0.77, battery 35), D5.56, D5.57, L5.63; 0.77*30+15=38.1	none	none
+L5.92	ok	D5.338, D5.339, D5.340, D5.53, D5.35	none	none
+L5.93	ok	D5.346, D5.347; run E log line 183 swapchain 2184x1968	none	none
+L5.94	ok	D5.239 (34-77 M), L11.27, D5.254; 48.5 ms x 1,200 MHz = 58 M, 64.5 ms x 900 = 58 M	none	none

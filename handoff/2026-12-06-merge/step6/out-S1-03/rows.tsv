@@ -14,3 +14,15 @@ L5.37	ok	D5.105, D5.106 (timeline.tsv); run-e log:512 ADPF present period; D11.6
 L5.38	ok	D5.84 (thermalservice dump A), D5.74, D5.18	none	none
 L5.39	ok	D11.10, D11.49, D5.116, D18.62, L5.26	none	none
 L5.40	ok	D5.130, D5.118, D5.61, D5.62, D5.129, D20.5	none	none
+L5.41	ok	D5.156, D5.143, D5.118; thermalservice-after-run-e	none	none
+L5.42	ok	L5.36, D5.67, D5.68, D5.134, D5.135, D5.211, D5.9; arithmetic 8.5/3.5=2.4	none	none
+L5.43	ok	D5.144, D5.159, D5.160, D5.85, D5.71	none	none
+L5.44	ok	research/14-gemini-measurement-gaps/01:89, 02-verification.md:29; D5.61/62/94-96/161; O9.28	none	none
+L5.45	ok	D5.154-157; dump after run E (AP 29.8, SKIN 31.7)	none	none
+L5.46	ok	D5.163-167, D5.166 numbers	none	none
+L5.47	ok	D5.159, D5.160	none	none
+L5.48	ok	D5.121, D5.168, D5.169, D10.84, D10.85; chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md:53	none	none
+L5.49	wrong	D5.172, D5.178; timeline.tsv run-e windows >900 draws at headroom 0.75-0.80 (155 windows, GPU cap median 900, 900 on 93)	"at 0.75-0.80, mostly the house: 940" - the GPU cap there is 900 MHz (median 900; D5.172, D5.178)	replace "mostly the house: 940)" with "mostly the house: 900)"
+L5.50	ok	D5.171, D5.174, D5.175, D5.74; arithmetic	none	none
+L5.51	partly	D5.176; chain/09-next-data.md O9.14 as it stands (text says "headroom about 0.50 at the home screen before the game opens, as the title screen raises it: L20.13, L5.51"); git log of O9.14	The line quotes O9.14 as saying "title-screen headroom about 0.50 after it settles"; step 6 reworded O9.14, so the quote is no longer in it	re-word the last sentence: "So waiting at the title screen cannot bring a rested start back to about 0.50 (the start O9.14 asks for is read at the home screen, before the game opens): a start below about 0.69 means loading the save soon after the launch [inferred; the settled level is O9.32]"
+L5.52	ok	D5.172, D5.173; timeline.tsv run-a porch headroom 0.97-1.00; O9.33	none	none
