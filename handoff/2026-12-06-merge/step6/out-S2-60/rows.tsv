@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D12.440	ok	research/adreno-830/notes/horizon.md:L111,L374; verification/horizon.verify.md:L57	none	none
+D12.441	ok	research/adreno-830/notes/horizon.md:L114; horizon.verify.md:L58	none	none
+D12.442	ok	research/adreno-830/notes/horizon.md:L114; chain L11.12, D11.29	none	none
+D12.443	ok	research/adreno-830/notes/horizon.md:L114	none	none
+D12.444	ok	src: mesa tu_device.cc:299; freedreno_devices.py:778 (a7xx_base); git log 64adb6a1bf (author 24 Sep, commit 8 Nov), 2648b2059f (7 Nov), not an ancestor	none	none
+D12.445	ok	src: mesa freedreno_devices.py a8xx_gen1 L1467-1476, a7xx_base L747+, A830 entry L1568	none	none
+D12.446	ok	src: mesa freedreno_dev_info.h:L38,L259-267; freedreno_devices.py A830 entry wave_granularity=2, a8xx_base supports_double_threadsize=False	none	none
+D12.447	ok	src: mesa freedreno_devices.py a7xx_base (L767-768); freedreno_dev_info.h:L97-100	none	none
+D12.448	ok	src: mesa freedreno_devices.py a7xx_base has_scalar_alu; freedreno_dev_info.h:L276; silicon-architecture.md:L391	none	none
+D12.449	ok	silicon-architecture.md:L471-483; read airidosas252 patch 0009 and README at source (Date 25 Oct 2026; mesh_native = TU_EXPERIMENTAL(MESH_NATIVE) && has_aqe; has_aqe=true in KGSL; README default mesh_shader,mesh_native,barycentric)	none	none
+D12.450	ok	src: mesa grep aqe in src/freedreno/vulkan: only msm_kgsl.h:361 KGSL_PROP_IS_AQE_ENABLED 0x30	none	none
+D12.451	ok	src: mesa tu_device.cc:476-479,595; freedreno_devices.py has_astc_hdr L115,154,752	none	none
+D12.452	wrong	src: mesa git show 1eda96238b and 03cb1ebc72 (Part-of MR); expert/01-stack-on-the-fold7.md:L178	Both commits say 'Part-of: .../merge_requests/47007', not 47000. Dates (written 18 Nov, landed 3 Dec 2026), the files and the absence of a tag are right.	Replace 'merge request 47000' with 'merge request 47007'.
+D12.453	ok	src: mesa git 103887766cb (1 May / 8 May), aa26be6ea9 (2 Jun), tags 26.2-branchpoint, not 26.1; fex git b7bfbc3fc (8 May 2026); expert/01:L104	none	none
+D12.454	ok	src: mesa tu_device.cc:479; expert/01 section 7	none	none
+D12.455	ok	src: mesa tu_device.cc:499-507,1888-1902; tu_knl_kgsl.cc:2209-2210	none	none
+D12.456	ok	src: mesa freedreno_devices.py:794 (a7xx_base), 876 (a7xx_gen3), A830 entry; tu_device.cc:617-619; silicon-architecture.md:L665-686	none	none
+D12.457	ok	research/adreno-830/notes/silicon-architecture.md:L867; research/08-claude-build-plan...md:L139	none	none
+D12.458	ok	research/adreno-830/notes/stock-driver.verify.md:L50 (build bb2281a779, Date 10/12/26, E17.52.10.13, 1.3.351, 1.4.1.0, 189, 65 of 66, #2436, CPH2655, Android 16, adrenotools, 14 Nov)	none	none
+D12.459	ok	research/adreno-830/notes/stock-driver.verify.md:L50; stock-driver.md:L179	none	none
+D12.460	ok	src: mesa tu_device.cc:610-611; translation-layers.md:L108-109	none	none
+D12.461	ok	fps/notes/gtav-gamenative-state.md:L80; read GameNative strings.xml raw at v1.4.1 (L3262) and master (L3345): identical text, key game_launch_tip_18 (the note itself gives neither tag nor key; the 6 Dec date of the master read could not be checked)	none	none
+D12.462	ok	fps/notes/gtav-measurements.md:L63,L92	none	none
+D12.463	ok	fps/notes/prior-ocarina.md:L72; research/07-closing-open-challenges...md:L207	none	none
+D12.464	ok	fps/notes/prior-ocarina.md:L72; research/07:L94,L208-210	none	none
+D12.465	ok	fps/notes/prior-ocarina.md:L72 ([M] for the probe, device 'none given'); research/07:L94; chain D18.293	none	none
+D12.466	ok	fps/notes/verification/cross-android17-platform.verify.md:L20; chain D12.434	none	none
+D12.467	ok	research/objects/01-symptoms-causes-fixes.md:L87 (section 1.4; status date 2 Dec 2026)	none	none
+D12.468	partly	research/objects/01-symptoms-causes-fixes.md:L168 (section 2.7): 'one user on Turnip v30 (Adreno 830) reported ... (#418, no log, unanswered)'	The text is right, but the label [8E] means another 8 Elite device named by the source; the source names no device, only the GPU, and gives no log, so the report is an unlogged user claim.	Label cell: '[report] (one user's unlogged claim; an Adreno 830 device, not named)'.
+D12.469	ok	src: mesa tu_device.cc:1691-1713,1888-1914,2126-2131; 00-turnip-defaults.conf:L74-75; tu_drirc_gen.py:108; upstream-dxvk/03:L141-149; expert/mesa/05:L223	none	none
+D12.470	ok	src: mesa git b828bba6f6, ff4e1b9ed9 (11 Feb/12 Feb, 26.1-branchpoint), 9ee6a23b8f (20 Mar/1 May, 26.2-branchpoint); vulkan/02:L27,L60,L72	none	none
+D12.471	wrong	src: mesa tu_device.cc:333 ('.EXT_custom_resolve = true'); git 520e3f3a47 (written 9 Jun 2025, landed 8 Dec 2025, in 26.0-branchpoint, not 25.3); chain D12.354 also says line 333	The source cell gives `tu_device.cc` line 336; line 336 is '.EXT_depth_clamp_zero_one'; EXT_custom_resolve is at line 333.	In the Source cell replace '`tu_device.cc` line 336' with '`tu_device.cc` line 333'.
+D12.472	ok	src: mesa git cd1770a077 (7 Mar/11 Mar, message 'Before it ends up in a release branch', 0x44050000 and 0x44050001 FD830 to Adreno (TM) 830), 9da2ebf09c (14 Feb), both in 26.1-branchpoint not 26.0	none	none
+D12.473	wrong	src: mesa tu_shader.cc:3175-3176 (QCTDD10982019_double_pvtmem_size, per_sp_size *= 2); tu_setup_pvtmem L3136+; a6xx.xml:3748 (MEMSIZEPERITEM low 0 high 7 shr 9); git 791d6d0faf (MR 46640, 24 Nov)	The doubling is at tu_shader.cc lines 3175-3176, not 3184-3185. Everything else (per_sp_size only, per-fiber size next power of two, 8 bits of 512-byte units, 255 units = 127.5 KiB, MR 46640) checks out.	Replace '`tu_shader.cc` lines 3184–3185' with '`tu_shader.cc` lines 3175–3176'.

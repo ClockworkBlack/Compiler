@@ -6,3 +6,16 @@ D13.218	ok	expert/fex/05 line 93; chain show D13.182 (UndefinedFlagAcidTest, 651
 D13.219	ok	src: fex FEXCore/Source/Interface/Core/Frontend.cpp:70-79; Config.json.in:668 (Hacks section 593-720, default false)	none	none
 D13.220	ok	src: fex git merge-base: 11a5229f3 (11 Feb 2026) is ancestor of FEX-2611; expert/fex/05 sec 5	none	none
 D13.221	wrong	src: fex FEXCore/Source/Interface/Core/JIT/MiscOps.cpp:110-130 (SetRoundingMode: FZ = Src>>2 into FPCR bit 24); OpcodeDispatcher/X87F64.cpp:35,54 (_Bfe(3,10,FCW)); expert/fex/05 sec 5	The row says the reduced-precision x87 maps the control word's "bit 19" to FPCR.FZ. At the pin FCW bits 12:10 go to SetRoundingMode and FCW bit 12 becomes FPCR.FZ; there is no bit 19 in an x87 control word.	Replace "maps its bit 19 to FPCR.FZ" with "maps its bit 12 (the old infinity-control bit) to FPCR.FZ".
+D13.222	ok	src: fex Source/Windows/Common/CPUFeatures.cpp:70-101 at the pin, and at tag FEX-2611 line 81; chain show D2.9	none	none
+D13.223	ok	src: fex FEXCore/Source/Interface/Core/Frontend.cpp:82-88; Source/Common/HostFeatures.cpp:394,588; FEXCore/include/FEXCore/Core/CoreState.h:122; OpcodeDispatcher/AVX_128.cpp exists	none	none
+D13.224	ok	src: fex FEXCore/Source/Interface/Core/JIT/VectorOps.cpp:1537-1562 (DEF_OP(VFRecp), RPRES branch frecpe, else fmov/fdiv); git log 8d7071e54 (29 Apr 2026, MAXPS/MAXPD fix, ancestor of FEX-2611); expert/fex/05 line 170	none	none
+D13.225	ok	src: fex OpcodeDispatcher/Vector.cpp:3179-3184,3314-3318 (0xFFC0); FEXCore/include/FEXCore/Core/CoreState.h:280 (0x1F80)	none	none
+D13.226	ok	src: fex JIT/MiscOps.cpp:110-139; ArchHelpers/Arm64Emitter.cpp:637-662 (NEP, AH set), 683-698 (spill clears NEP, AH, FIZ); expert/fex/05 secs 7	none	none
+D13.227	ok	src: fex JIT/ALUOps.cpp:736-760 (PDep bdep under SupportsSVEBitPerm, else mask loop); JIT/EncryptionOps.cpp:154; Core/CPUID.cpp:450,488,507,512	none	none
+D13.228	ok	src: fex Source/Common/HostFeatures.cpp:443-482 (HandleErrata, #ifdef ARCHITECTURE_arm64); CMakeLists.txt:134-141; Config.json.in:165-171 (SoftwareRNG)	none	none
+D13.229	ok	src: fex Source/Common/HostFeatures.cpp:385-420,587; Core/CPUID.cpp:1124,1181; Config.json.in:64-141	none	none
+D13.230	ok	src: fex FEXCore/Source/Interface/Core/CPUID.cpp:455-466 (vendor Intel, eax 0x16 "Skylake"), 106-107,204-205 (Oryon-1, Oryon-3)	none	none
+D13.231	ok	src: fex Config.json.in:157-163, 685-691; Core/CPUID.cpp:170,187,421,476; git 8bfa6b817 (1 Feb 2026, ancestor of FEX-2611)	none	none
+D13.232	ok	src: fex Core/CPUID.cpp:499-516, 715-720, 733-781 (SupportsAVX bits; AVX-512 bits 0)	none	none
+D13.233	ok	src: fex Core/CPUID.cpp:1002-1060 (FEXIFEXIEMU, leaf 4000_0001 sub-leaves 3-10); git 505d2502e (30 Nov 2026), not ancestor of FEX-2611 or FEX-2611.1	none	none
+D13.234	ok	src: fex git log of Core/CPUID.cpp for Nov 2026: 8 commits, incl. eb7a9f233 (10 Nov), 505d2502e (30 Nov); none ancestor of FEX-2611	none	none
