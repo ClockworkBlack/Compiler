@@ -19,3 +19,9 @@ Owner, 7 Dec, in answer to the skill's cards for tranche 2: budget "the whole qu
 
 --- 2026-12-07T05:36:22+00:00 ---
 Owner, 7 Dec ~05:00 UTC, after wave 3 (V01-V21 folded: 567 folded, 110 held; weekly 49 % to 54 %): asked how waves 4-10 should run, chose "Fresh session (Recommended)": write the handover with the skill and continue in a fresh Opus/high session.
+
+--- 2026-12-07T05:40:41+00:00 ---
+Owner, 7 Dec ~06:00 UTC, in answer to the skill's cards in the resumed session: "Continue here (Recommended)" (no further fresh session); mode "Make It Go" for waves 4-10; budget "Keep the whole queue, 28 pts" (stop if a wave takes over 4 points or the reading would pass 80 %); show as "Usage % (Recommended)". Weekly reading 54 % (MEASURED, probe) at the start.
+
+--- 2026-12-07T05:40:42+00:00 ---
+Mode switched from Interactive to Make It Go at 2026-12-07T05:40:42+00:00 (saved settings in force; nothing re-asked).
