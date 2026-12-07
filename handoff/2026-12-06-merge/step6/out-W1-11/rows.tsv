@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+C17.5	ok	chain show L17.6, D17.12, D17.25, D17.28, D17.29, L17.16, C1.7, O17.10, O17.12, L16.25; research/fps/06-memory-and-platform-stability.md section 5; chain find (FEXCore Version, Use Adrenotools Turnip, phantom process limit): none of the five read since	none	none

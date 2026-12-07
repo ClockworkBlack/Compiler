@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+C1.7	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md sections 3.1 (table) and 3.5; chain show L1.16, L1.7, L1.11, D15.15, D17.9, D13.32, D8.18, L8.8, L17.16, O17.12; kit/f7kit/doctor.py:195-205	none	none

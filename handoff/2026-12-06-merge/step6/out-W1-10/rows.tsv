@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+B15.1	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c:42 (PROBE_VERSION "2"), :520-545 (create loop keeps the first device), :1576 (d3d12core listed once, after pass 1), :1610 (summary shader model from configured, pass 1); git log of the probe (fc32452c, 5 Dec, version 1 to 2 with the wave check); chain show D15.4, D15.31, D8.23, D15.34, L15.6, O15.1	none	none
