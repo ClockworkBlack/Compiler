@@ -27,6 +27,7 @@ The Max row is the one in force. It comes from one wave in a cloud container tha
 | all | 7 Dec, 22:01–22:47 | the whole Claude Code span, waves A–C and the lead | 12 Opus/high agents and the lead's write | 12 | logs 15,286,755 effective (MEASURED, one span) | 39 % → 72 % (probe) | 6 % → 11 % (probe) | effective 463,235 (449,610–477,711) | **effective about 3.06M (2.55M–3.82M): the first weekly figure the skill trusts (5 points)** | 2.6 five-hour, about 0.4 weekly |
 | 6 | 7 Dec, 22:50–22:56 | Claude Code, cloud session (resume 20) | verifier Y25 (J48's 13 edits and 9 outside rows), Opus/high; the lead meanwhile applied the kit patch, ran the 378 tests and built step 7's batches | 1 | notice 187,851; logs 1,090,456 effective for the whole span (lead and Y25), 78 requests | 73 % → 76 % (probe) | 11 % → 11 % (probe) | effective about 363,000 (273,000–545,000 for ±1 point): loose, 3 points | — | about 3 five-hour with the lead's work |
 | 7 | 7 Dec, 22:57–23:02 | Claude Code, cloud session (resume 20) | wave S1 (step 7), 10 Sonnet/medium checkers, S1-01..S1-10 (34–35 lines each, 2 plants each), all at once; the lead only waited and committed their rows | 10 | notices 1,864,740 (161,690–211,781 each); logs: Sonnet 5,850,271 effective ($11.70 at list price, 368 requests), the lead (Opus) 468,451 effective ($1.87, 30 requests); 6,318,721 effective, $13.57 in all | 76 % → 86 % (probe) | 11 % → 13 % (probe) | effective about 632,000 (575,000–702,000); notices about 186,000 | not trusted (2 points) | **a Sonnet checker about 1.0 five-hour point** and about 0.2 weekly (with the lead's share) |
+| 8 | 7 Dec, 23:03–23:07 | Claude Code, cloud session (resume 20) | wave S1b, 5 Sonnet/medium checkers (S1-11..S1-15); the lead meanwhile wrote J48's 13 edits and Y25's outside changes, ran the tests and regenerated | 5 | notices 897,766 (157,016–200,831 each); logs: Sonnet 2,650,697 effective ($5.30), the lead 321,598 ($1.29); 2,972,295 effective, $6.59 in all | 86 % → 91 % (probe) | 13 % → 13 % (probe) | effective about 594,000 (495,000–743,000) | — | a Sonnet checker about 1.0 five-hour point with the lead's write inside it (two waves agree, n = 2) |
 
 The lead's own turns fall inside each row and are not counted in the tokens column, so each per-point figure is a little high (ESTIMATED: under 10 %). A weekly rise of 7 points is just above the 5 points the skill needs before it trusts a plan-% change; the 5-hour rise of 37 points is firm.
 
@@ -62,6 +63,10 @@ The lead's own turns fall inside each row and are not counted in the tokens colu
 - **What it does to the plan (PLAN.md row 7):** the 131 checker batches left cost about 130 five-hour and 26 weekly points; with the fixers and verifiers for 15–25 % flagged (about 2.6 five-hour and 0.4 weekly points each) and the lead's writes, the rest of the job is about 315–420 five-hour and 50–70 weekly points.
 - **Quality:** the 10 checkers flagged all 20 plants (19 with the right value; L5.33's checker named another figure) and 24 of the 322 real lines (7 %, against 25 % in step 6's Opus pass of the D lines, which these lines had already been corrected by). One checker (S1-01) said it compared its batch rows with the chain pages, which shows the plants without reading the sources: the brief now forbids it in so many words.
 
+
+### What row 8 adds (ESTIMATED from MEASURED counts)
+
+- **The Sonnet figure holds:** about 530,000 effective tokens a checker (585,000 in row 7) and 1.0 five-hour point each with the lead's share; $1.32 a five-hour point at list price (row 7: $1.36). Quality the same: 10 of 10 plants flagged, 8 of 161 real lines (5 %).
 
 ## The test in Claude Code (next session)
 
