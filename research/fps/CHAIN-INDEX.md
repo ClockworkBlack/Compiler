@@ -908,7 +908,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of ocarina-banana-state.md (adversarial check, 2 Dec 2026)
 - **Labels used:** none
-- **Cited as a whole by:** D7.4
+- **Cited as a whole by:** D5.304, D7.4
 
 | Section | Chain lines |
 |---|---|

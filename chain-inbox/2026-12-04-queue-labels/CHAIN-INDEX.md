@@ -253,21 +253,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
 - **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 8 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-01.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 19 data, 3 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-02.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 31 data, 6 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 16 data, 6 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-03.md
 

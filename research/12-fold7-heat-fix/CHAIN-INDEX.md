@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 54; not cited: 12.
-- Sections: 175; in the chain: 91; not cited yet: 84.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 74 staged in `chain-inbox/` (read, waiting to be folded in), 10 hold nothing to fold in.
+- Sections: 175; in the chain: 98; not cited yet: 77.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 67 staged in `chain-inbox/` (read, waiting to be folded in), 10 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -53,10 +53,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Why the start matters so much | **not cited yet**; staged as QAD8 |
 | Before a session | D5.44 |
-| The start check | **not cited yet**; staged as TAD6, TAD7, TAD8, TAD9 |
+| The start check | D5.294, D10.179, D18.186 |
 | During a session | D5.265 |
 | After a session, and between test runs | D5.44 |
-| Safety lines | **not cited yet**; staged as TAD12 |
+| Safety lines | D5.296 |
 
 ### 03-runner-cool-profile.md
 
@@ -69,11 +69,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Where the text lines go | D4.31 |
 | 2. First test: two lines | **not cited yet**; staged as HAD2 |
 | 3. In the game: frame cap and distances | D18.20 |
-| 4. A small saving, after the first test is measured | D18.156 |
+| 4. A small saving, after the first test is measured | D18.156, D18.187, D18.188 |
 | 5. The one-off warm-up | D6.45, D18.152, D18.153, D18.160, D18.161, D18.162 |
 | 6. Do not use these for cooling | **not cited yet**; staged as TGD2, TGD3, TGD4, TGD5 … |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
-| 8. Reading the result | D18.150 |
+| 8. Reading the result | D5.295, D7.91, D18.150 |
 
 ### 04-build-changes.md
 
@@ -84,10 +84,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Take upstream's GPU clock floor default (ready) | D18.177, D18.178, D18.179 |
-| 2. Finish compiles before play: upstream's boot hold (to pick) | **not cited yet**; staged as TAD19 |
-| 3. Pause Prepare while a game runs (to pick) | **not cited yet**; staged as TAD20, TAD21, TAD22 |
-| 4. A heat governor for Android (a patch exists; not yet built or run) | **not cited yet**; staged as TAD23 |
-| 5. Log what the proof needs | **not cited yet**; staged as TAD24 |
+| 2. Finish compiles before play: upstream's boot hold (to pick) | D18.189 |
+| 3. Pause Prepare while a game runs (to pick) | D18.190, D18.191 |
+| 4. A heat governor for Android (a patch exists; not yet built or run) | D5.297 |
+| 5. Log what the proof needs | D18.192 |
 | 6. Smaller items, to test before adopting | **not cited yet**; staged as TAD16, TAD25 |
 | 7. Order | **not cited yet**; staged as research-12-fold7-heat-fix-link5-01 |
 
@@ -100,7 +100,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. What is doing the throttling | **not cited yet**; staged as QAD1, TAD27 |
-| 2. No setting removes the limits | **not cited yet**; staged as TAD28 |
+| 2. No setting removes the limits | D5.298 |
 | 3. Thermal Guardian | D5.15, D5.46 |
 | 4. Is the runner a game, to Samsung? | D5.275 |
 | 5. Settings worth using | D5.278, D5.279, D5.280, D5.281, D5.282, D5.283, D5.284, D10.177 |
@@ -116,12 +116,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. What the Fold 7's body can do | (the file as a whole) |
+| 1. What the Fold 7's body can do | D5.299, D5.300, D5.301, D5.302, D5.303, D5.304, D5.305 |
 | 2. Room | (the file as a whole) |
-| 3. Posture | (the file as a whole) |
+| 3. Posture | D5.306, D5.307 |
 | 4. Case | (the file as a whole) |
 | 5. Coolers and fans | D5.51 |
-| 6. Charging | (the file as a whole) |
+| 6. Charging | D5.308, D5.309, D5.310 |
 | 7. In order of worth | (the file as a whole) |
 
 ### 07-power-budget.md
@@ -133,7 +133,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. What the phone can shed | D5.9 |
-| 2. What the chip can produce | (the file as a whole) |
+| 2. What the chip can produce | D5.311 |
 | 3. What the game needs | (the file as a whole) |
 | 4. The estimate | (the file as a whole) |
 | 5. How fast the phone heats and cools | (the file as a whole) |
