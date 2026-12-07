@@ -27,3 +27,9 @@ C5.10	ok	chain show L5.17, L5.3, L5.18, D5.34, D5.44, D5.85, D5.100, O9.15	none	
 C5.12	ok	chain show L5.23, L5.24, D5.29, D18.44, D5.44, L5.12, L5.18, S10.8, D5.55, D5.60, D5.71, D5.72, D5.73, D18.52, D18.53; research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md (Set-up, Times)	none	none
 C5.13	ok	chain show C5.14 ("Replaces C5.13"), L5.20, L5.25, L5.26	none	none
 C5.14	ok	chain show D5.115, D5.105, D5.106, L5.37, C5.7, D5.56, D5.57, C5.29, D5.192, L5.66; kit/f7kit/heat.py header (lines 1-4)	none	none
+C5.15	ok	chain show L5.30, L5.32, D5.71, C5.14	none	none
+C5.16	ok	chain show L5.31, L5.35, D5.91, D5.89, O9.14	none	none
+C5.17	ok	chain show L11.27, L11.28, L11.29, C5.4, C11.6, O9.13; banana/research/2026-12-02-build3/README.md section 20 (line 804)	none	none
+C5.18	ok	chain show L5.33, O9.18, C10.5	none	none
+C5.19	ok	chain show L5.41, L5.72; research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt:23-28 (AP, BAT, SKIN, SUBBAT in the HAL block)	none	none
+C5.20	ok	chain show D5.120, L5.41, O9.25; chain find SIOP (no Fold 7 SIOP line yet)	none	none
