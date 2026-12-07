@@ -8,7 +8,7 @@
 
 ## Bottom line
 
-- **Memory already ended Ocarina sessions on the owner's phone.** The 16 GB SM-F966U1 (MemTotal 15,103 MiB, Android 16) began two logged sessions of 1 December with 6.2 and 8.5 GB already in compressed swap. Android closed one session for memory at the first save load, and another was killed after 19 minutes while it was in the background, most likely for memory [F7]. Restart the phone before a session and start with 8 GB or more available ([report 12](../12-fold7-heat-fix/02-start-cool-checklist.md)). GTA V's memory is unmeasured on a Fold 7.
+- **Memory most likely ended Ocarina sessions on the owner's phone.** The 16 GB SM-F966U1 (MemTotal 15,103 MiB, Android 16) began two logged sessions of 1 December with 6.2 and 8.5 GB already in compressed swap. Android closed one session at the first save load, its log ending with no crash or GPU-hang line, and another was killed after 19 minutes while it was in the background [F7]; both most likely for memory [inferred; corrected 7 Dec 2026, chain D5.12]. Restart the phone before a session and start with 8 GB or more available ([report 12](../12-fold7-heat-fix/02-start-cool-checklist.md)). GTA V's memory is unmeasured on a Fold 7.
 - **Memory ends sessions on the same timescale as heat.** Ocarina was killed 15.5-20.5 minutes in, in 6 of 7 runs on a 12 GB handheld, and another 16 GB phone fell from 30 to 9-10 fps after 1-2 minutes and then stopped [other]. Low memory shows first as stutter [8E].
 - **Android 17's memory limiter does not apply to the owner's phone yet.** It comes only with One UI 9 (Android 17), which this phone has not installed [F7]; updates are one-way [doc]. After such an update, run `adb shell am memory-limiter status` first: on One UI 9's Android base the limiter works per process and exists only if Samsung ships a configuration file; the 8,192 and 10,240 MiB per-app limits belong to a later base [doc].
 - **Ocarina: the released settings do not prevent the 12 GB kill, and 16 GB is not immune** [other], [F7]. The texture-cache fix (PR #700) is merged, unreleased, tested twice on another driver [other], and not in the F7 build the owner runs [doc].
@@ -23,7 +23,7 @@ A 30 fps floor fails for three memory reasons that no thermal log shows: a kill 
 
 | Case | Device, build, date | What happened | Evidence |
 |---|---|---|---|
-| Close and kill on the owner's phone | Galaxy Z Fold 7 SM-F966U1 (16 GB, Android 16), Banana Native v0.3.54 and the F7 build, 1 Dec 2026 | Closed by Android for memory at the first save load from an empty pipeline cache; a 19-minute session killed while in the background, most likely for memory (section 3) | [F7] |
+| Close and kill on the owner's phone | Galaxy Z Fold 7 SM-F966U1 (16 GB, Android 16), Banana Native v0.3.54 and the F7 build, 1 Dec 2026 | Closed by Android at the first save load from an empty pipeline cache, most likely for memory [inferred; corrected 7 Dec 2026: the log stops with no crash or GPU-hang line, chain D5.12]; a 19-minute session killed while in the background, most likely for memory (section 3) | [F7] |
 | Kill | AYN Odin 2 (Adreno 740, 12 GB), Banana Native test builds, 27 Nov 2026 | Killed 15.5-20.5 minutes in, in 6 of 7 runs (section 3.1) | [other] |
 | Collapse on 16 GB | Xiaomi Poco F9 Ultra (Adreno 840, 16 GB), v0.3.53-preview, 26 Nov 2026 | 30 fps, then 9-10 fps after 1-2 minutes and an out-of-memory stop; MemAvailable 6,492 to 1,526 MiB | [other]; fps as the user reported it |
 | Page faults | Galaxy S25 (Adreno 830), Turnip, game start (undated) | Free memory under 1 GB during driver compiles; up to 2,500 major faults a frame; frame-time p95 30-38 ms, against 17.7-19.4 ms after the fix | [8E] |
@@ -76,7 +76,7 @@ The owner runs this repository's F7 build: v0.3.54 plus upstream #629, #776 (the
 | Session | At the start | During the session | End |
 |---|---|---|---|
 | Morning, official v0.3.54, 30 cap, 19 minutes (6 of play) | 8.5 GB of about 20 GB of compressed swap already in use | MemAvailable down to 1,095 MiB; seven trips out of the app; at the end 975 MiB resident and 4,961 MiB of the game in swap | Killed while in the background, most likely for memory; play after the last save lost |
-| 22:23, F7 build, 83 s, the first save load from an empty pipeline cache | 6.2 GB in compressed swap, 4.5 GB available | Frames of 7.7 s and then 35.7 s while pipelines were built on the frame path; MemAvailable 1,554 MiB, 2,324 MiB of the game in swap | Closed by Android for memory, with no crash line |
+| 22:23, F7 build, 83 s, the first save load from an empty pipeline cache | 6.2 GB in compressed swap, 4.5 GB available | Frames of 7.7 s and then 35.7 s while pipelines were built on the frame path; MemAvailable 1,554 MiB, 2,324 MiB of the game in swap | Closed by Android with no crash or GPU-hang line, most likely for memory [inferred; corrected 7 Dec 2026, chain D5.12] |
 | 23:20, F7 build, 81 s | – | MemAvailable down to 1,463 MiB; 193 slow pipeline compiles beside the game | Stopped by the user |
 | 23:30, F7 build, 150 s | 4.4 GiB available | MemAvailable down to 909 MiB; swap in use up by 7.6 GiB; at 131 s 1,145 MiB resident and 4,421 MiB of the game in swap | Stopped by the user |
 
@@ -258,7 +258,7 @@ The owner's phone reports a MemTotal of 15,103 MiB [F7]. Items 1, 4, 5 and 7 of 
 
 | # | Item | Evidence |
 |---|---|---|
-| 1 | Do not assume headroom. After a restart, start only with 8 GB or more available and little in swap (report 12's routine before a session; `f7 heat check` tests both): two of the owner's sessions began with 6.2 and 8.5 GB in swap, and one was closed for memory | [F7]; [inferred] |
+| 1 | Do not assume headroom. After a restart, start only with 8 GB or more available and little in swap (report 12's routine before a session; `f7 heat check` tests both): two of the owner's sessions began with 6.2 and 8.5 GB in swap, and one was closed by Android, most likely for memory (chain D5.12) | [F7]; [inferred] |
 | 2 | Ocarina: the 12 GB profile keys do not apply. Start with **RAM saver** off and decide from the log. No pinned reserve. **Max resolution**, **Texture pool x2** and frame generation off | [doc]; [other]; [inferred] |
 | 3 | Ocarina in a new install or after a driver change: let the pipeline compiles finish once at the title screen on a cool, freshly restarted phone before the first save load ([report 12](../12-fold7-heat-fix/03-runner-cool-profile.md), section 5). The one close on this phone came at a first save load from an empty pipeline cache | [F7]; [inferred] |
 | 4 | GTA V: stay at 1280x720 (4 GB free on a 16 GB handheld; 1 of 2 sessions lost at 1920x1080). **Texture Quality** and **Population Variety** may go up if memory allows | [other] |

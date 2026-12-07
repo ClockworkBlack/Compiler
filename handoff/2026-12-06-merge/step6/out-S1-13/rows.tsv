@@ -1,0 +1,11 @@
+id	verdict	sources_read	finding	fix
+L12.75	wrong	silicon-architecture.md:470-483 (airidosas252 patch 0009, README patch 0014); D12.449	Names patches 0009 and 0019; the source says the default-on patch is 0014 (D12.449 also says 0014).	Replace 'patches 0009 and 0019' with 'patches 0009 and 0014'.
+L12.76	ok	research/07-closing-open-challenges-banana-anka.md:519 (Recompia bundles Turnip because the phone's own driver showed a black picture); chain show D3.36, C3.1, C12.1	none	none
+L12.77	ok	src: mesa src/freedreno/vulkan/tu_knl_kgsl.cc:903-910,1756,1972-1976 at pin; src: dxvk src/dxvk/dxvk_instance.cpp:269 (messenger only under Validation); chain D12.398/195/102/82	none	none
+L12.78	ok	src: mesa src/freedreno/vulkan/tu_device.cc:2161-2172, tu_knl_kgsl.cc:2196-2219; arithmetic 15103*0.75=11327; 15103-11327=3776 MiB=3.69 GiB	none	none
+L12.79	ok	git merge-base at the Mesa pin: f448ad3adf7 in 26.3-branchpoint, 5b2db4b8e3e/df911094d36/cc656a6ce1e not; trailers read	none	none
+L12.80	ok	src: mesa src/vulkan/util/vk_extensions.py:357-359,387-389; meson.options:608-613; src: dxvk src/dxvk/dxvk_device_info.cpp:1068-1080	none	none
+L12.81	ok	src: mesa meson.options:608-613 (default 35), vk_extensions.py:357-359; chain D12.87	none	none
+L12.82	ok	src: mesa tu_device.cc:274,275; tu_knl_kgsl.cc:2231 (is_perf_cntr_selectable=false); vk_extensions.py:319	none	none
+S12.6	ok	chain show D12.28,D12.30,D12.31,D12.39,D12.331,L12.6; research/turnip-adreno830/03-community-builds.md:24,29; 02:76-78 (nolrz added for names with 'gen8')	none	none
+S12.14	partly	chain show D12.49-51, D11.106, O12.8, L12.18 (partly replaced by L11.45); research/13-fold7-firmware-and-android/02-android-architecture.md:67	Rests on L12.18, which is marked 'Partly replaced by L11.45', without naming the new line.	In the Source cell write 'L12.18 (partly replaced by L11.45)'.

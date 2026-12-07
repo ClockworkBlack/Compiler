@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L12.41	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.42	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.43	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.44	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.45	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.46	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.47	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.48	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.49	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.50	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.51	wrong	src: mesa git 5529f15f31b committed 2026-05-14; expert/mesa/07 section 7 L212	Row says concurrent binning was on by default 'to 16 May 2026'; the commit that turned it off landed 14 May 2026 (D12.111, expert/mesa/07 L212).	Replace '28 Oct 2025 (`ea24dce5e37`, expert/mesa/07 section 7) to 16 May 2026' with '... to 14 May 2026'.
+L12.52	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.53	wrong	chain D12.60, D12.197 (V30 base 25 Apr 2026); src: mesa git 9a247643ebd 13 May 2026	Row gives V30's base as 'Mesa main of 28 Apr 2026'; every source (D12.60, D12.188, D12.198, D12.199) says 25 Apr 2026.	Replace 'Mesa main of 28 Apr 2026' with 'Mesa main of 25 Apr 2026'.
+L12.54	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.55	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.56	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.57	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.58	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.59	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.60	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.61	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.62	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.63	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.64	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.65	partly	D12.322, D12.324, D12.325, D10.130, D12.329; O10.3 (answered by D11.106)	Steps follow from the AOSP reads, but the line says a null primaryCpuAbi 'settles O10.3', which D11.106 already answered on 5 Dec (the package is a shell with no libraries); the line reads as if O10.3 were open.	Append: 'O10.3 itself was answered by D11.106 (5 Dec); this is the check that would have settled it without the APK.' and say 'would settle' for 'settles'.
+L12.66	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.67	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.68	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.69	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.70	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.71	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.72	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.73	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
+L12.74	ok	cited D/L/C/O lines via chain show; src: mesa tree at pin (git log, tu_device.cc, ir3.c, freedreno_devices.py, tu_autotune.cc); expert/mesa pages	none	none
