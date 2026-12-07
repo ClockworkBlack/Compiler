@@ -11176,85 +11176,6 @@
    "from": ""
   },
   {
-   "id": "XTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D16.20, D19.10, D19.11: compare before folding in"
-   ],
-   "text": "Dolphin's GPU Driver dialog (\"Select the GPU driver for Dolphin\") offers \"Default\" (the system driver) and \"Install driver\", and shows install failures on screen: \"Failed to unzip the provided driver package\", \"…invalid due to missing metadata\", \"…contains invalid metadata\", \"Your device doesn't meet the minimum Android version requirements for the supplied driver\" and \"The supplied driver package is already installed.\" (Source/Android/app/src/main/res/values/strings.xml lines 937–949 at 44f6a703).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Dolphin: NFL Street Reborn\"",
-   "belongs_to": "link 19: adds the messages to D19.10 and D19.11; unlike GameNative (D16.20), a refused zip in Dolphin says why",
-   "links": [
-    16,
-    19
-   ],
-   "touches": [
-    "D16.20",
-    "D19.10",
-    "D19.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XTD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.11: compare before folding in"
-   ],
-   "text": "Weab-chan's driver-package builder writes `\"minApi\": 27` into meta.json; no other package's builder was read by the note.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Dolphin: NFL Street Reborn\"",
-   "belongs_to": "link 19: passes D19.11's check on SDK 36, but Weab-chan's builds lack the A8xx (XPD12 in this queue)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XTL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link19.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19: S19.3, O19.2",
-   "links": [
-    16,
-    19
-   ],
-   "touches": [
-    "D16.20",
-    "D19.10",
-    "D19.13",
-    "O19.2",
-    "S19.3"
-   ],
-   "from": "XTD1, D19.10, D19.13, D16.20"
-  },
-  {
    "id": "YBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -11650,33 +11571,6 @@
    ],
    "touches": [
     "D12.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-turnip-adreno830-link19.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C12.2, D19.43: compare before folding in"
-   ],
-   "text": "The kit's Ship of Harkinian manifest (`kit/manifests/soh-oot-n64.json`) sets the first run as \"Renderer and resolution: the app's defaults first\"; no custom-driver picker is documented for the app in this repository or in the Turnip track's sources.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[turnip-adreno830/04](../../research/turnip-adreno830/04-what-to-use-in-each-app.md), section 4",
-   "belongs_to": "link 19; agrees with D19.43 (OpenGL ES 3.0 only, so a Turnip zip has nothing to replace) and C12.2",
-   "links": [
-    12,
-    19
-   ],
-   "touches": [
-    "C12.2",
-    "D19.43"
    ],
    "from": ""
   },
@@ -12894,29 +12788,6 @@
    "from": ""
   },
   {
-   "id": "TFO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Use fast cores takes hold on this phone (the `[nxlaunch] thread placement:` line) and what it does to heat and late frames",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.31",
-    "L10.11"
-   ],
-   "from": "phone, cool start, game running"
-  },
-  {
    "id": "TLD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -12991,55 +12862,6 @@
    "from": "TJD2, TJD3, XVD5, HAD12, D5.9, O9.2"
   },
   {
-   "id": "TJO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link17.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether this phone has an Auto download over Wi-Fi switch under Settings › Software update, how it is set, and whether an update is already downloaded and waiting",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.7",
-    "S10.1",
-    "S10.8"
-   ],
-   "from": "the owner, about a minute"
-  },
-  {
-   "id": "TKO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link18.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether a warm-up from an empty cache finishes in one start on this phone, how long it takes, and whether the pause at half the map limit (TKD6) then holds it",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    3,
-    10,
-    18
-   ],
-   "touches": [
-    "C10.1",
-    "D3.21",
-    "O18.2",
-    "S18.12"
-   ],
-   "from": "the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log"
-  },
-  {
    "id": "THL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
@@ -13064,27 +12886,6 @@
     "L5.26"
    ],
    "from": "THD3, THD5, THD12, QAD8, D5.42, D5.24, C5.13, L5.26"
-  },
-  {
-   "id": "THO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.23"
-   ],
-   "from": "a session that can reach the project's site; no phone"
   },
   {
    "id": "TAD27",
@@ -13140,48 +12941,10 @@
    "from": "TAD29, D5.30, XXL2, RL2, RO7"
   },
   {
-   "id": "TAO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether One UI moves the GPU cap from the app's ADPF work reports, as an Odin 3's system did (D18.23)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.23"
-   ],
-   "from": "phone, two cool starts"
-  },
-  {
-   "id": "TAO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the dialler code `*#0228#` opens a battery screen on this phone (One UI 8.0)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
-  },
-  {
    "id": "TAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13204,7 +12967,7 @@
    "id": "TAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13227,31 +12990,10 @@
    "from": "the stored log of a later session"
   },
   {
-   "id": "TBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether this phone cuts its charge current when Samsung's surface estimate passes 38 and 39 to 40 °C, as the Galaxy S25+ table does (TBD14, TBD31; TED4 of this batch)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10
-   ],
-   "touches": [
-    "O10.9"
-   ],
-   "from": "phone, adb, wall charger, a cool start"
-  },
-  {
    "id": "TBO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13272,7 +13014,7 @@
    "id": "TBO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13296,7 +13038,7 @@
    "id": "TBO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13635,33 +13377,6 @@
    "from": "TGD11, TGD12, QAD3, QAD19, QAD20, QAD23, THD11, D7.33, D18.46, B18.7, O9.5"
   },
   {
-   "id": "JWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link19.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.16, D19.26: compare before folding in"
-   ],
-   "text": "NFL Street Reborn got a roster update on 27 Nov 2026, after version 3.0 of 12 Sep 2026 (report 13, from the project's site; the page is not named)",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2",
-   "belongs_to": "link 19; adds to D1.16 (Reborn 3.0) and D19.26 (the team's blog of the same day): the image `f7 nfl prepare` patches may need the newest roster",
-   "links": [
-    1,
-    19
-   ],
-   "touches": [
-    "D1.16",
-    "D19.26"
-   ],
-   "from": ""
-  },
-  {
    "id": "NND15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -13900,31 +13615,10 @@
    "from": ""
   },
   {
-   "id": "KZD32",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "No CPU power or clock figure for Dolphin on Android was found; search summaries alone say it splits its work over two threads and keeps that mode on by default on Android (forum and review pages not opened: HTTP 403 and time-outs).",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), \"Claims\"",
-   "belongs_to": "link 19; needs Dolphin's own documentation or a forum page opened",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -13949,7 +13643,7 @@
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13972,7 +13666,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -13989,7 +13683,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14006,7 +13700,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14023,7 +13717,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14378,31 +14072,6 @@
    "from": ""
   },
   {
-   "id": "ULD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L19.7: compare before folding in"
-   ],
-   "text": "Google's pre-rotation guide: on a Pixel 4 XL, after shipping titles pre-rotated, \"the GPU frequency drops 40%\" because the compositor's boosted clock is no longer needed, besides the \"1-3ms hits to frametimes\" the extra pass caused (page \"Last updated 2026-12-01\").",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Claims table\"",
-   "belongs_to": "link 19; adds to L19.7 (the 1–3 ms): a turned picture can also cost GPU clock, so heat; quoted in the platform fact-check, row pv-25",
-   "links": [
-    19
-   ],
-   "touches": [
-    "L19.7"
-   ],
-   "from": ""
-  },
-  {
    "id": "UMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
@@ -14470,60 +14139,10 @@
    "from": "adb, the phone"
   },
   {
-   "id": "UED1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.15: compare before folding in"
-   ],
-   "text": "The developer behind Dolphin pull request #14819 tested the old Qualcomm work-arounds on Android devices with Adreno drivers 494.0, 676.0 and 800.70 and found \"all of them seem to have been fixed at some point\"; the end versions set are upper bounds (commit `9b06d75bb2`, quoted in the emulator fact-check; the devices are not named).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-   "belongs_to": "link 19; adds to D19.15: an 800-series driver (800.70) had none of the five bugs, so on this phone's 512.800.39 the work-arounds most likely only cost accuracy (24-bit depth)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UED2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.6: compare before folding in"
-   ],
-   "text": "Before Dolphin 2609b, the Wii colour fix on an AYN Odin 3 (8 Elite, fan) was per game: long-press the game › Edit Game Settings › Graphics Settings › Shader Compilation Mode › Exclusive Ubershaders (Joey's Odin 3 guide, modified 4 Nov 2026).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Claims\"",
-   "belongs_to": "link 19; adds to D19.6 (the old cure's cost)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "UED14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14548,7 +14167,7 @@
    "id": "UED15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -14573,7 +14192,7 @@
    "id": "UED31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14594,7 +14213,7 @@
    "id": "UEL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14652,31 +14271,10 @@
    "from": "desk"
   },
   {
-   "id": "UGD38",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin at the pinned commit 44f6a703 (3 Dec 2026) opens no ADPF session: no file under `Source` names APerformanceHint, PerformanceHintManager, createHintSession, getThermalHeadroom or SystemHealthManager.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom\", under Gaps",
-   "belongs_to": "link 19; answers half of the note's gap (\"whether GameNative or Dolphin use ADPF\"); GameNative is UGO5",
-   "links": [
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "UGO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14697,7 +14295,7 @@
    "id": "UGO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14714,7 +14312,7 @@
    "id": "UGO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14731,7 +14329,7 @@
    "id": "UGO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14748,7 +14346,7 @@
    "id": "UGO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -14954,212 +14552,10 @@
    "from": ""
   },
   {
-   "id": "UWD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link16.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.48: compare before folding in"
-   ],
-   "text": "From a search snippet of Android's \"About ANGLE\" page (page not opened): \"In Android 17 and higher developers can add a metadata flag in the application's manifest to request ANGLE as the GLES driver. This isn't a guarantee ANGLE will be used.\" Needs the page read and the flag's name confirmed.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash\", under Cited Findings",
-   "belongs_to": "link 19; adds to D19.48 (on Android 16 only the per-app adb settings route exists); the phone runs Android 16",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.48"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UTD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link17.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.48, S19.13: compare before folding in"
-   ],
-   "text": "Android 16 picks an app's GLES driver in this order (`queryAngleChoice`, `core/java/android/os/GraphicsEnvironment.java`, android16-release, lines 392–499): `angle_gl_driver_all_angle` set to 1 forces ANGLE for every app; else the per-app lists `angle_gl_driver_selection_pkgs` and `_values` (one value per package: `angle`, `native` or `default`), ignored whole (\"Global.Settings values are invalid\") if the two lists differ in length; else, behind the flag `enableAngleAllowList`, the platform's `config_angleAllowList`; else the system driver. The choice is skipped when the system GLES driver is ANGLE itself.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help?\", under Cited Findings",
-   "belongs_to": "link 19; adds to D19.48 and S19.13 (set both lists to one entry each)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.48",
-    "S19.13"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UTD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link17.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.47, D19.48: compare before folding in"
-   ],
-   "text": "When ANGLE is chosen, Android 16 first tries an ANGLE APK and otherwise sets up \"system ANGLE\" without checking that it exists (\"System ANGLE always exists\", `setupAngleFromSystem`, same file, lines 666–680).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help?\", under Cited Findings",
-   "belongs_to": "link 19; adds to D19.48 (whether Samsung ships ANGLE's libraries is unknown) and D19.47 (system GLES is Qualcomm's)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.47",
-    "D19.48"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UTD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link17.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.18: compare before folding in"
-   ],
-   "text": "Android 16 loads an ANGLE debug package only for a debuggable app or a debuggable device (`getAngleDebugPackage` returns nothing otherwise; same file, lines 527–535); the per-app selection itself has no such check.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help?\", under Cited Findings",
-   "belongs_to": "link 19; a retail Fold 7 cannot side-load a newer ANGLE for Ship of Harkinian or Dolphin (L10.18: only F7 builds can be made debuggable)",
-   "links": [
-    10,
-    19
-   ],
-   "touches": [
-    "L10.18"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UTL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link17.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "If the Fold 7 has no ANGLE libraries, putting Ship of Harkinian on `angle` most likely stops its OpenGL ES renderer at start, as Android assumes system ANGLE exists; the choice is read when the app's process starts, so S19.13's delete commands and a restart of the app undo it. Try it only for a visible glitch (O19.6), never with `angle_gl_driver_all_angle`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19 (S19.13)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.48",
-    "O19.6",
-    "S19.13"
-   ],
-   "from": "UTD1, UTD2, D19.48, S19.13, O19.6"
-  },
-  {
-   "id": "UPD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B19.5: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 Portal Max (Adreno 830, fan), Sonic Colors showed about 29 fps while Dolphin's speed readout said 100 %, so the game ran at full speed at its own 30 fps (ATN, 30 Nov 2026).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"What the Fold 7 can use\"",
-   "belongs_to": "link 19; supports B19.5's use of the speed percentage over the frame counter; quote read in the emulator fact-check, emu-eco-17",
-   "links": [
-    19
-   ],
-   "touches": [
-    "B19.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UPD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.2, S19.1: compare before folding in"
-   ],
-   "text": "Dolphin's colour work-around (PR #14899) entered master in merge `eb236466` on 4 Oct 2026, which `git describe` names 2609-57: a development build numbered 2609-57 or later carries it; master at the pin (`44f6a703`, 3 Dec 2026) is 2609-336.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"What the Fold 7 can use\"",
-   "belongs_to": "link 19; adds to D19.2 and S19.1 (a development build as an alternative to 2609b); counted in the pinned Dolphin tree",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.2",
-    "S19.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UPD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O19.6: compare before folding in"
-   ],
-   "text": "Android 16 has no Game Mode ANGLE intervention: GameManagerService's `updateUseAngle` reads \"TODO (b/188475576): Nothing to do yet.\" (lines 1682–1684, android16-release).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
-   "belongs_to": "link 19; adds to O19.6 (per-app ANGLE goes through Developer options, not Game Mode); quoted in the platform fact-check, pv-38",
-   "links": [
-    19
-   ],
-   "touches": [
-    "O19.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "UPD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -15181,31 +14577,6 @@
     "D19.56"
    ],
    "from": ""
-  },
-  {
-   "id": "UPL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link19-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Unless Samsung or the installer gives it the category, Dolphin (isGame only) gets none of Game Mode: `cmd game` refuses it, and Android sends it neither the GAME power mode nor the game default frame rate; GameNative and Banana Native get both when in front. Downscale would shrink only their final presentation pass, as both set their own render size, so Google's up-to-30 % GPU saving does not carry over to them.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19 (O11.4)",
-   "links": [
-    11,
-    18,
-    19
-   ],
-   "touches": [
-    "D18.29",
-    "D19.56",
-    "O11.4"
-   ],
-   "from": "UPD3, UPD4, UPD5, UPD7, D18.29, D19.56"
   },
   {
    "id": "TSO1",
@@ -16808,132 +16179,6 @@
    "from": "a desk read"
   },
   {
-   "id": "KGD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.33: compare before folding in"
-   ],
-   "text": "Retro Game Corps' Android emulator advice, as report 01 cites it: ARMSX2 as the main PS2 emulator with NetherSX2 kept for games that run better there; Vulkan on Snapdragon 8 Gen 2, Gen 3 and 8 Elite; 2x–3x internal resolution easy on an 8 Elite; PSP games at 2x–4x in PPSSPP. No device, game or frame rate named.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
-   "belongs_to": "link 19; adds to D19.33",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.33"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KGD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D19.37, S19.8: compare before folding in"
-   ],
-   "text": "Dolphin for Android's Import User Data (master `44f6a703`, 3 Dec 2026: `UserDataActivity.kt` `importUserData`, string `user_data_import_warning`) accepts only a zip that holds `Config/Dolphin.ini`, warns \"All existing user data will be deleted!\", deletes every file in the user directory and the game-list cache, unpacks the zip and restarts the app. It cannot add a lone `Load/Textures/GN7E69` folder.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
-   "belongs_to": "link 19; corrects report 02's step 5 and report 03's B11 (see Corrections); adds to D19.37 and S19.8 (where the textures must land)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.37",
-    "S19.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KGD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.5, D19.52: compare before folding in"
-   ],
-   "text": "Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
-   "belongs_to": "link 19; adds to D1.5 and D19.52 (`f7 nfl prepare` takes that image and folder)",
-   "links": [
-    1,
-    19
-   ],
-   "touches": [
-    "D1.5",
-    "D19.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KGD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.5: compare before folding in"
-   ],
-   "text": "The ImRetroidGaming guide (17 Jan 2026, pre-3.0 Reborn), as report 02 reads it: with PlayStation button icons the mod itself swaps Square and Circle; a Bluetooth controller is mapped in Dolphin.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
-   "belongs_to": "link 19; adds to D1.5",
-   "links": [
-    1,
-    19
-   ],
-   "touches": [
-    "D1.5"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KGL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 19 (S19.8)",
-   "links": [
-    19
-   ],
-   "touches": [
-    "D19.37",
-    "S19.8"
-   ],
-   "from": "KGD5, D19.37, S19.8"
-  },
-  {
    "id": "UZD35",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -17020,32 +16265,6 @@
    ],
    "touches": [
     "D11.7"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KMD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link8.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.16: compare before folding in"
-   ],
-   "text": "The original NFL Street games, by report 01: NFL Street (13 Jan 2004; PS2, Xbox, GameCube), NFL Street 2 (Dec 2004; PS2, Xbox, GameCube; PSP *Unleashed* Mar 2005) and NFL Street 3 (Nov 2006; PS2 and PSP only). So NFL Street 3 has no GameCube version for Dolphin.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 1",
-   "belongs_to": "link 19; adds to D1.16 and KGD1 (staged: the PS2 and PSP emulators)",
-   "links": [
-    1,
-    19
-   ],
-   "touches": [
-    "D1.16"
    ],
    "from": ""
   },
@@ -28183,7 +27402,7 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 52,
+   "staged": 51,
    "nothing to fold in": 7
   },
   "research/fps": {

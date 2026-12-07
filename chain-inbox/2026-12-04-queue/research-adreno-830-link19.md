@@ -1,6 +1,6 @@
 # research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
 
-> **Slice:** `research-adreno-830-link19` · **Prefix:** `XT` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 1 of 7)
+> **Slice:** `research-adreno-830-link19` · **Prefix:** `XT` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 7)
 
 Link 19 already holds the Dolphin core of both sections (2609b's colour work-around and its gate, the GPU Driver item, minApi, OpenGL first, NFL Street 2's INI, Reborn 3.0's PC fork, the Odin 3 Portal figures, libadrenotools at 8fae8ce). This slice adds what Dolphin's own strings say an install failure looks like, and the Eden and community reports the summary cites but the chain does not: they bear on Banana Native (a Switch runner on the same GPU) and on DXVK's version for Legacy. One older line: the Dolphin section's Turnip list (R3, faux123 v1.2.10 or a Banners A8xx build) predates C12.6, which picks Banners-AIO, not Banners' A8xx.
 
@@ -15,14 +15,11 @@ Link 19 already holds the Dolphin core of both sections (2609b's colour work-aro
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| XTD1 | Dolphin's GPU Driver dialog ("Select the GPU driver for Dolphin") offers "Default" (the system driver) and "Install driver", and shows install failures on screen: "Failed to unzip the provided driver package", "…invalid due to missing metadata", "…contains invalid metadata", "Your device doesn't meet the minimum Android version requirements for the supplied driver" and "The supplied driver package is already installed." (Source/Android/app/src/main/res/values/strings.xml lines 937–949 at 44f6a703). | [doc] | src | [adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), "Dolphin: NFL Street Reborn" | link 19: adds the messages to D19.10 and D19.11; unlike GameNative (D16.20), a refused zip in Dolphin says why |
-| XTD2 | Weab-chan's driver-package builder writes `"minApi": 27` into meta.json; no other package's builder was read by the note. | [doc] | report | [adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), "Dolphin: NFL Street Reborn" | link 19: passes D19.11's check on SDK 36, but Weab-chan's builds lack the A8xx (XPD12 in this queue) |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| XTL1 | Installing a Turnip in Dolphin needs no log read to know it was refused: the dialog names the reason. Whether a driver that installed is the one a game ran on still needs the log (custom drivers load only through Vulkan, D19.13). | XTD1, D19.10, D19.13, D16.20 | link 19: S19.3, O19.2 |
 
 ## Open items
 

@@ -120,6 +120,8 @@ Page 4 of [link 10](10-phone-platform.md), whose first page holds the question, 
 
 | ID | The missing data | How to get it | Needs | We expect | It decides |
 |---|---|---|---|---|---|
+| O10.24 | Whether this phone has an Auto download over Wi-Fi switch under Settings › Software update, how it is set, and whether a system update is already downloaded and waiting | On the phone: Settings › Software update; read the switches and any notice of a waiting update without tapping Download and install; if the switch is there, turn it off | the owner, about a minute | No basis for the switch's default on One UI 8.0, as no source for it was found (D10.190); One UI 9 exists for the model on Samsung's server (D10.136), so a waiting download is possible [inferred] | L10.47, S10.1: whether the hold on updates is safe against the restart before a session (S10.8, L10.7) |
+| O10.25 | Whether the dialler code `*#0228#` opens a battery screen on this phone (One UI 8.0) | Type the code in the Phone app once and note what opens | phone | Nothing, as the one site that mentions it says it no longer works on One UI 8 or later (D10.179) [report] | D10.179: whether the phone shows a battery temperature anywhere outside the runner's overlay |
 
 ## Where the detail is
 

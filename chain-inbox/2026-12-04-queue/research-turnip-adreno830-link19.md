@@ -1,6 +1,6 @@
 # research/turnip-adreno830, link 19: Ship of Harkinian and the driver choice
 
-> **Slice:** `research-turnip-adreno830-link19` · **Prefix:** `YW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 1 of 1)
+> **Slice:** `research-turnip-adreno830-link19` · **Prefix:** `YW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 1)
 >
 > **Folded into the chain on 5 Dec 2026:** Nothing new went in: YWD1 and YWL1 restate D19.43 and L19.13 (Ship of Harkinian is OpenGL ES 3.0 only, no driver choice); the section is cited from M22.4.
 
@@ -16,7 +16,6 @@ The Turnip track's one Ship of Harkinian section finds no driver picker and keep
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| YWD1 | The kit's Ship of Harkinian manifest (`kit/manifests/soh-oot-n64.json`) sets the first run as "Renderer and resolution: the app's defaults first"; no custom-driver picker is documented for the app in this repository or in the Turnip track's sources. | [doc] | repo | [turnip-adreno830/04](../../research/turnip-adreno830/04-what-to-use-in-each-app.md), section 4 | link 19; agrees with D19.43 (OpenGL ES 3.0 only, so a Turnip zip has nothing to replace) and C12.2 |
 
 ## Logic
 

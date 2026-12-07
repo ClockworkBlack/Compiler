@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 367; not cited yet: 59.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 52 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 426; in the chain: 368; not cited yet: 58.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -135,7 +135,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What the Fold 7 can use | (inside it) |
 | · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | D12.158 |
 | · Banana Native: Ocarina | D12.331, D12.332 |
-| · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
+| · Dolphin: NFL Street Reborn | D19.375, D19.376 |
 | · Ship of Harkinian | **not cited yet** |
 | · If a Winlator fork or Eden is ever used | D12.423 |
 | Contradictions with the repository | D12.159 |
@@ -153,9 +153,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D12.432, D14.442, D18.236, D18.261, D18.262 |
-| Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441, D16.78 |
+| Claims | D3.61, D5.384, D11.140, D12.424, D12.425, D12.426, D12.427, D12.428, D12.429, D12.430, D12.431, D14.441, D16.78, D19.377, D19.378 |
 | Per-emulator table | D19.49, M19.4 |
-| What the Fold 7 can use | (the file as a whole) |
+| What the Fold 7 can use | D19.379 |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -208,7 +208,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | D10.247, D10.248 |
+| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | D10.247, D10.248, D19.381 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -309,12 +309,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.184, D18.234, D18.264, D18.266 |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.184, D18.234, D18.264, D18.266, D19.383 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5b. The Game Mode API and adb shell cmd game | D7.118, D7.119, D10.261 |
+| Q5b. The Game Mode API and adb shell cmd game | D7.118, D7.119, D10.261, D19.380 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -329,12 +329,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
-| Claims table | D10.258, D10.259, D18.169, D18.265 |
+| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | D19.384, D19.385, D19.386 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| Claims table | D10.258, D10.259, D18.169, D18.265, D19.382 |
 | Inventory table | (the file as a whole) |
 | What the Fold 7 can use | (the file as a whole) |
 | Contradictions with the repository | (the file as a whole) |
@@ -505,7 +505,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.140, D12.36, D12.426, D12.432, D14.441, D14.442, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
+| Verdicts | D11.140, D12.36, D12.426, D12.432, D14.441, D14.442, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, D19.377, M19.6 |
 | Cross-note questions | D17.29 |
 | · 1. Which driver GameNative uses on a Fold 7 by default | (by its parent section) |
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |

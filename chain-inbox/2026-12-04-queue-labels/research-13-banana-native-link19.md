@@ -1,6 +1,6 @@
 # research/13-banana-native, link 19: the owner's titles as report 13 saw them
 
-> **Slice:** `research-13-banana-native-link19` · **Prefix:** `JW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 0 of 2) (marked `src` or `repo`)
+> **Slice:** `research-13-banana-native-link19` · **Prefix:** `JW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 2) (marked `src` or `repo`)
 
 Almost all of the section is already in the chain: Ocarina's title and version (D18.10), GTA V's route and BattlEye (D1.4, D8.2), the "just above 40 FPS" at 720p Normal on a Lenovo Y700 Gen 4 (D7.25), Reborn 3.0 of 12 Sep 2026 and its platforms (D1.16), the Dolphin route (C1.3) and the ports' ARM64 builds (D2.2, D2.11). New are two press items the report names without a page that opens here: a roster update for NFL Street Reborn on 27 Nov 2026, and an AndroidSage article and a video of 9 Sep 2026 claiming a "native GTA 5 Android port" at 58–80 fps, which the report flags as unverified and a malware risk.
 
@@ -14,7 +14,6 @@ Almost all of the section is already in the chain: Ocarina's title and version (
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| JWD1 | NFL Street Reborn got a roster update on 27 Nov 2026, after version 3.0 of 12 Sep 2026 (report 13, from the project's site; the page is not named) | [report] | report | [13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2 | link 19; adds to D1.16 (Reborn 3.0) and D19.26 (the team's blog of the same day): the image `f7 nfl prepare` patches may need the newest roster |
 
 ## Logic
 

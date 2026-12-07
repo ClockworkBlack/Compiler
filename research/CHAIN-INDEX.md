@@ -29,11 +29,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Verdict per game | **not cited yet**; staged as research-link19 |
 | · Comparison of approaches | **not cited yet**; staged as research-link16-01 |
 | Details | (inside it) |
-| · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39, D8.67 |
+| · 1. Status of each game (verified late November 2026) | D1.37, D1.38, D1.39, D8.67, D19.369 |
 | · 2. Can a closed-source x86-64 Windows game be "recompiled" into an ARM64 APK? | D1.33, D1.34, D1.35, D1.36 |
 | · 3. Winlator-style compatibility layers in late 2026 | D4.57, D4.58, D4.59, D12.386, D12.387, D13.340 |
 | · 4. Real-world GTA V performance on Snapdragon 8 Elite phones | D7.190 |
-| · 5. "Massively downgrading": what you can and can't cut | D1.32, D17.70 |
+| · 5. "Massively downgrading": what you can and can't cut | D1.32, D17.70, D19.368 |
 | · 6. Galaxy Z Fold 7 specifics (verified) | D10.181, D10.182, D10.183, D10.184 |
 | · 7. Alternatives that are usually better | D1.20, M1.4 |
 | Recommendations | D1.20 |
@@ -79,7 +79,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. NFL Street Reborn on the Fold 7 | (inside it) |
 | · 5.1 What Reborn v3.0 is (official sources) | D1.27 |
 | · 5.2 Android status | D1.27 |
-| · 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | (the file as a whole) |
+| · 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | D19.370, D19.371, D19.372 |
 | · 5.4 Fallbacks | D1.27 |
 | 6. Build vs. use: the verdict | (inside it) |
 | · 6.1 Survey of the cutting edge | D2.35, D2.36, D13.349 |

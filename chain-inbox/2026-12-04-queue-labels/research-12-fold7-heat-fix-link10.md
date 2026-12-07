@@ -34,7 +34,6 @@ Samsung's GPU clock table for this chip is Qualcomm's reference table, unchanged
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TFO1 | Whether Use fast cores takes hold on this phone (the `[nxlaunch] thread placement:` line) and what it does to heat and late frames | After run A's baseline and run K: one cool-start session with the game's page › Performance › Advanced › Use fast cores on and nothing else changed; read the log for the placement line, then compare late frames and the time of the first status change with the baseline. Expected: the line reads 2 cores at about 4,473 MHz for the replay thread and 6 for the rest, and little or no gain in frames while Samsung's cap is on (TFL2) | phone, cool start, game running | Whether the replay thread belongs on the prime cores: the other side of run K (D5.31, L10.11) |
 
 ## Corrections found
 

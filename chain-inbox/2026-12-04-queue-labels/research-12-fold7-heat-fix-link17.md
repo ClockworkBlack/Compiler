@@ -26,7 +26,6 @@ Both sections are about Samsung's own settings, so their facts belong to link 5 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TJO1 | Whether this phone has an Auto download over Wi-Fi switch under Settings › Software update, how it is set, and whether an update is already downloaded and waiting | On the phone: Settings › Software update; read the switches and any notice of a waiting update, without tapping Download and install; if there is such a switch, turn it off | the owner, about a minute | Whether S10.1's hold is safe against S10.8's restart (L10.7); answers evidence W2's open question |
 
 ## Corrections found
 

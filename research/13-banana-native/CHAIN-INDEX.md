@@ -86,7 +86,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 5. Game Compatibility and Your Titles | (inside it) |
 | · 5.1 Official Banana Native list (README and wiki, December 1–2, 2026; numbers from the developer's Adreno 840 phone unless stated) | D18.10, M18.7 |
-| · 5.2 Your named titles | D1.41 |
+| · 5.2 Your named titles | D1.41, D19.373 |
 
 ### 06-bleeding-edge.md
 

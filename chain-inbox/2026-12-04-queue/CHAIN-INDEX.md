@@ -813,9 +813,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link19.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's driver menu and what other emulators found on the Adreno 830
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link5.md
 
@@ -1051,9 +1051,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-turnip-adreno830-link19.md
 
 - **Title:** research/turnip-adreno830, link 19: Ship of Harkinian and the driver choice
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link11.md
 

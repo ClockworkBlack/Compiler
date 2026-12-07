@@ -1,6 +1,6 @@
 # research/adreno-830, link 16: the horizon note on Android 17 QPR3 and the custom-driver crash
 
-> **Slice:** `research-adreno-830-link16` · **Prefix:** `UW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 0 of 3) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link16` · **Prefix:** `UW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 3) (marked `src` or `repo`)
 
 The crash itself, GameNative's fix and where it ships are in the chain (D4.37, D7.29, D16.5, L10.5), and the QPR3 beta dates, the app-by-app fixes and QPR3's expected stable date are staged (UED25 to UED27, TTD15, TTD18). What is left is context: Google's December quarterly release reached Pixels on 1 Dec 2026 with security features and no graphics change named, and a search snippet says Android 17 lets an app ask for ANGLE in its manifest, which nobody here has read on the page.
 
@@ -14,7 +14,6 @@ The crash itself, GameNative's fix and where it ships are in the chain (D4.37, D
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UWD3 | From a search snippet of Android's "About ANGLE" page (page not opened): "In Android 17 and higher developers can add a metadata flag in the application's manifest to request ANGLE as the GLES driver. This isn't a guarantee ANGLE will be used." Needs the page read and the flag's name confirmed. | [lead] | report | [adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), "3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash", under Cited Findings | link 19; adds to D19.48 (on Android 16 only the per-app adb settings route exists); the phone runs Android 16 |
 
 ## Logic
 

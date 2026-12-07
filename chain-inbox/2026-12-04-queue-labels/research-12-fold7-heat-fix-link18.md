@@ -25,7 +25,6 @@ The chain holds the warm-up as a plan and says no log shows it done (D18.32, D5.
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| TKO1 | Whether a warm-up from an empty cache finishes in one start on this phone, how long it takes, and whether the pause at half the map limit (TKD6) then holds it | At the next clean install of the F7 build, or the first start after a new build of the phone's GPU driver: phone cool, at the title screen, **Show the log over the game** on (TKD2); share the log of each start and read the `prewarm:` end line, the number of `took … ms (prewarm)` lines, the highest `memory maps: N of 65530` and any `speculative pipeline compiles … wait` line | the phone with an empty cache (not worth forcing: it comes with the next reinstall or firmware update); a computer to read the log | Whether S18.12 and O18.2 keep "several starts"; how much of the first session after a firmware update goes to compiles (D3.21, C10.1) |
 
 ## Corrections found
 

@@ -27,7 +27,6 @@ The three sections are lists of web addresses with dates; what each address was 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| THO1 | What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line | Open upstream's `docs/reference/memory.md` on its `android` branch (the project's own site) and search it for "Fold 7"; note the figure, the driver and the date. Expected: a memory or map count from the same Fold 7 as THD8 and THD9, on a Turnip driver | a session that can reach the project's site; no phone | Whether upstream holds a memory-map or memory figure from a Fold 7 to set beside this phone's own counts (D7.23) |
 
 ## Corrections found
 
