@@ -3,3 +3,4 @@ O13.1	found by fixer G06	its title still asks for the kernel and page size, read
 L18.47	held by fixer G10	"8-22 s every run" rests only on D18.308, whose verify row quotes no compile time; read Banana Native v0.3.54 docs/reference/memory.md line 512
 L18.10	stale	H05 fixer: L18.10 still calls the panel rate "unknown"; D18.73 answers it for the inner screen (not resting on O18.1, so not edited in wave 3)
 D10.1	check	H02 fixer: the 5 Dec getprop log reads ro.bootloader as F966USQS5AYJ3; D10.1 and STATE give F966U1UES5AYJ3 (perhaps another field: check which)
+D11.89, D5.193	self-reference	H06 fixer: their "Replaces" notes name themselves since step 3 renumbered the retired ID they replaced (as O19.9 did: O26.1); restore without the retired ID
