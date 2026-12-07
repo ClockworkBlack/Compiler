@@ -1,0 +1,6 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-J11/edits.jsonl	1	D5.279	label	accept	chain show D5.279; evidence W6 W6-1 re-check (lines 25-30) and 'Found by the re-check' bullet 2 (line 162)	W6 line 162: 'converter loss stays in the phone ... Inferred.'; the kernel read (NOT_CHARGING, CHARGING_OFF) stays [doc]; label form matches other split labels	
+fixout-J11/edits.jsonl	2	D5.295	fact	accept	chain show D5.295, D5.481	a full stop before the 'Refined by' mark, as FOLDING.md places it at the end of the text	
+fixout-J11/edits.jsonl	3	D5.295	source	accept	evidence L4 rows L4-9, L4-12 (lines 15, 18) and notes (lines 114-150: vka_perf.c:297 100 ms trigger, :330 default 250); 03-runner-cool-profile.md headings	L4-9 holds the two probes and the 100 ms longframe trigger, L4-12 the sampler four times a second and DM_LONGFRAME_THREADS default 250; section 8 alone does not	
+fixout-J11/edits.jsonl	4	D5.302	fact	accept	fps/notes/device-fold7-thermal-envelope.md row 22 (line 46: 'Find N5 uses the 7-core 8 Elite') and table line 128; row 14; 06-cooling-and-charging.md section 1	the note says the Find N5 uses the 7-core 8 Elite, not the Fold 7's 8-core 'for Galaxy' chip; label [8E] still fits	
+fixout-J11/edits.jsonl	5	D5.302	source	accept	fps/notes/device-fold7-thermal-envelope.md Claims row 22	row 22 holds the core count; a repository note, no mirror	

@@ -1,1 +1,2 @@
 file	n	id	column	verdict	sources_read	why	new
+fixout-J09/edits.jsonl	1	D5.118	source	accept	run A log line 2745 (thermal 1, headroom 0.84) and 2698 (thermal 0, 0.77); chain show D5.59, D5.56	Line 2745 is the run's first status 1, at headroom 0.84 = (40.2 - 15)/30 by D5.56's mapping; D5.59 cites the same line	
