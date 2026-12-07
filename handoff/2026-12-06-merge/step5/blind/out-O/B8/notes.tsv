@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD2	fold	19	D10.173, D19.112	staged says the AFP read is missing; D10.173 (5 Dec) has the phone's afp flag, so that sentence is dropped	yes
+QVD4	fold	19	D19.113, D19.92	NUM_FRAMES_IN_FLIGHT is in Constants.h, not CommandBufferManager.h; the 'high-water mark' is the running total m_descriptor_set_count	yes
+QWD9	fold	19	D19.40, D19.116, B19.1	none	yes
+QWD26	fold	19	D19.55, D19.112, D19.124	none	yes
+QYD14	fold	19	D19.115, L19.32	staged 'arrived in Nov 2025': commits dated 11 Nov, merge 22 Nov 2025; decoder clause held by D19.115	yes
+QZD20	fold	19	D19.250, D19.121, L19.30	none	no: D19.250 and D19.121 hold the gist; folded only for the desktop string and the code reference
+QZD3	fold	19	D19.141, D19.115	none (the note already reads 'four days'); 4fb368cf part held by D19.141	yes
+VED20	fold	14	D14.30, D14.158, D14.159	none	yes
+VND26	fold	14	D14.15, L14.9, D12.148	staged 'size / 010' should be 'size / 100'	yes
+VND5	fold	14	D14.123, D14.125, D14.107	none	no: close to D14.123 + D14.107; folded only for the commit title and m_hasPendingUnresolvedPass
+VZD19	hold	13	D13.51	none	yes
+WED21	fold	13	D13.60, D13.62, D13.64, L13.36	none	no: D13.60 + D13.62 + D13.64 hold nearly all of it; folded for the struct and file name
+WMD8	hold	12	D12.83, D12.338, L12.71	none	yes
+NUD2	fold	8	D8.1, D1.21	none	yes
+TJD4	fold	5	D5.203, D18.27	none	yes
+TJD12	fold	5	D5.47, S5.4	none	yes
+TGD7	fold	5	D5.10, L5.36, D5.228	staged '1,050 GHz' should be '1,050 MHz'	yes
+KZD16	fold	10	D20.65, D10.102, D10.134, D7.67	staged '10 s units' should be '10 ms units'	yes
+UED27	fold	10	L10.5, D10.40	none	yes
+UHD10	fold	11	D11.2, D11.40	none	yes
+UTD3	fold	19	S19.13, D12.50, D12.322	none	yes
+TWD13	fold	18	D5.36, C5.17, L11.27, D20.52	none	yes
+TND16	fold	7	L7.13, D7.20, D7.21, D5.8	none	yes
+KCD7	fold	16	D16.23, D16.50, D16.51	staged label [doc]; read only in the report, so [report]	yes
+KCD4	fold	13	D4.34, O13.6, D8.54	report 01 says 'added the EA, Ubisoft and Rockstar launchers'; the release notes say stores, with no launchers to install	yes
+KGD4	fold	19	D19.33	staged attributes the 2x-3x and PSP 2x-4x figures to Retro Game Corps; the report states them itself	yes
+ZCD10	fold	14	D14.7, D14.151, C14.2	none	yes
+ZFD14	fold	14	D14.23, D14.39	none	yes
+QBL2	fold	8	D8.51, C8.6, O8.7, O8.8	staged 'on this Wine' rests on QBD3's F7 Wine 7013, which D8.51 lacks; written 'on the phone'	no: rests on QBD3, staged and not in this batch; named its chain twin D8.51 instead
+VKL3	hold	14	D14.61, D14.108, D14.22, L14.14	the conclusion 'no bound on queued submissions' is wrong: 2.4.1's submission queue waits at 32	yes
+TPL2	fold	5	D5.8, D5.207, D11.40, L5.77	none	yes
+XXL5	held	5	L7.36, D3.31, O9.40, O9.13, D5.72, D5.74	none	no: 'a run A at the plan's own settings is not needed' is only implied by L7.36
+TRO1	held	7	D20.12, O20.1, O20.10, O20.16, L20.40, D7.37	none	no: the percentage-drop check and its 10 % expectation are not written as such in the chain; its question is answered or open there
