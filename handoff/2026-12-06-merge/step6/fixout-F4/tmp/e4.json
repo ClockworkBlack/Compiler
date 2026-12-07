@@ -1,0 +1,3 @@
+[
+{"edit":"D7.51","column":"fact","old":"marks gaps 1, 2, 3, 6 and 8 closed,","new":"marks gaps 1, 2, 3, 6 and 8 closed, 10 (old values in the manifests) closed with two remnants, of which the kit has since fixed one (`kit/README.md` lists Ocarina's `cave-walls` A/B; `oot-switch2.json`'s `gpu-clock` note still calls the '6 of 6 runs' figure a Swap2-Native measurement),","why":"FPS 07 section 3, gap 10: 'Closed (2 Dec 2026), with two remnants'; read now: kit/README.md line 75 lists cave-walls, kit/manifests/oot-switch2.json line 110 still says 'the earlier 6 of 6 runs figure was a Swap2-Native measurement'"}
+]

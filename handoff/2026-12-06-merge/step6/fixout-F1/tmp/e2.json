@@ -1,0 +1,5 @@
+[{"edit":"C2.7","column":"status","old":"Ship of Harkinian has not run on the phone (O9.9, O19.7).","new":"Ship of Harkinian has not run on the phone (O9.9, O19.10).","why":"O19.7 is replaced by O19.10, the same first-run item, which names C2.7 in It decides (chain show O19.7, O19.10)"},
+{"edit":"O9.9","column":"how to get it","old":"Ship of Harkinian: O19.7","new":"Ship of Harkinian: O19.10","why":"O19.7 is replaced by O19.10 (the same first run; its package name comes from adb, not doctor)"},
+{"edit":"O9.9","column":"we expect","old":"Ship of Harkinian: no basis for its rate (O19.7)","new":"Ship of Harkinian: no basis for its rate (O19.10)","why":"O19.7 is replaced by O19.10, whose We expect is the same"},
+{"edit":"C19.7","column":"status","old":"is unproven (O19.7).","new":"is unproven (O19.10).","why":"O19.7 is replaced by O19.10, which names C19.7 in It decides"},
+{"edit":"S19.12","column":"state","old":"untested (O19.7)","new":"untested (O19.10)","why":"O19.7 is replaced by O19.10, the same first run"}]

@@ -1,0 +1,4 @@
+[
+{"edit":"S7.1","column":"effect","old":"The floor verdict voids a run only when a sample's battery status reads charging, so a cable on a full battery still passes (D7.14): unplug by hand","new":"The floor verdict voids a run when any sample shows external power (AC, USB or wireless), charging or not (D7.51), so a run left on the cable is lost: unplug before it starts","why":"kit/f7kit/bench.py line 212 (external_power from ac, usb or wireless powered) and line 767 (charging=any(charging or external_power)); D7.51; D7.14's charging-only rule is partly replaced"},
+{"edit":"S7.1","column":"from","old":"D7.30, D7.14, C5.1","new":"D7.30, D7.14 (partly replaced), D7.51, C5.1","why":"the void rule now stands in D7.51"}
+]

@@ -1,0 +1,3 @@
+[
+{"edit":"C7.6","column":"conclusion","old":"**Report 13 adds an interval and a late-event count (D20.76).**","new":"**Since 5 Dec the floor test also gives the late share's 95 % Wilson interval, over the whole run, and late events, overall and per minute (D20.79; report 13's proposal, D20.76 (partly replaced)).**","why":"kit/f7kit/stats.py wilson (l.88), late_events (l.99), floor_test l.172-176: the kit has the interval and the event count (D7.54, refined by D20.79: the interval is overall only), so they are no longer only report 13's proposal"}
+]

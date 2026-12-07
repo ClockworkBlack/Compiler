@@ -1,0 +1,5 @@
+[
+{"edit":"C8.3","column":"conclusion","old":"; untested alternative: start the game once through Steam on a Windows PC (D8.11)","new":"; starting it once through Steam on a Windows PC is not a known fix (D8.11 (withdrawn), L8.10)","why":"D8.11 is withdrawn ('not in the source'); L8.10: starting through Steam on a Windows PC is not a known fix; the Status cell already says the alternative is withdrawn"},
+{"edit":"C8.3","column":"status","old":"so route C, then B (O8.1, O8.2);","new":"route C ran on 3 Dec and stopped at its web helper (D8.51), so next its restart with GPU acceleration disabled (O8.7, O8.8), else route B (O8.2);","why":"D8.51, D8.65 and kit/gamenative/FULL-STEAM.md 'Result of C (3 December)': the client updated, then showed 'steamwebhelper ... is not responding'; 'Next: the dialog's own Restart Steam with GPU Acceleration disabled' (O8.7, O8.8); STATE.md open item 7 says the same"},
+{"edit":"C8.3","column":"from","old":"L8.4, L8.10,","new":"L8.4 (partly replaced), L8.21, L8.10,","why":"L8.4 is partly replaced by L8.21 ('most likely the account; the Steam session is not ruled out'), which is what the conclusion states"}
+]
