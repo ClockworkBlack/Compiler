@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.323	ok	src: dolphin Source/Core/VideoBackends/Vulkan/ObjectCache.cpp:560-650; ShaderGenCommon.h:170; expert/dolphin/06 s13	none	none
+D19.324	ok	src: dolphin Source/Core/VideoCommon/DriverDetails.cpp:100-170; git log 4ba37f1d 003c61b7; tags (2609 lacks both)	none	none
+D19.325	ok	src: dolphin CommandBufferManager.cpp:98-108,426; expert/dolphin/06 Invariants I6	none	none
+D19.326	ok	src: dolphin AndroidManifest.xml:85-100; expert/dolphin/07 s7	none	none
+D19.327	ok	src: AndroidManifest.xml:50; DolphinSensorEventListener.kt:222 (SDK_INT>=30); grep WindowLayoutInfo/PiP none; expert/dolphin/07 s7	none	none
+D19.328	ok	expert/dolphin/07 s7, s9 (lines 152,183-184); AndroidManifest/Kotlin settings	none	none
+D19.329	ok	git log c3be0495 (26 Jul 2025, tag 2509); expert/dolphin/07 s7	none	none
+D19.330	ok	src: SettingsActivityPresenter.kt:111-125, SettingsActivity.kt:199; git log 82c86221 (29 Oct 2025, tag 2512)	none	none
+D19.331	ok	src: SettingsFragmentPresenter.kt:2933-2969	none	none
+D19.332	ok	src: MainSettings.cpp:240-252; GraphicsSettings.cpp; grep of Source/Android finds none of the nine keys	none	none
+D19.333	ok	git log bf61c890 (author 27 Oct 2025, committed 11 Nov), 3fd8d072 (22 Nov 2025); tags 2512-2609; PerformanceMetrics.cpp:320	none	none
+D19.334	ok	src: VideoConfig.cpp:277-292; DriverDetails.cpp:146-149	none	none
+D19.335	ok	src: ShaderCache.cpp:186,273; VideoConfig.cpp:391	none	none
+D19.336	ok	expert/dolphin/05 How to check; strings.xml:774,331,317; VideoConfig.h:45	none	none
+D19.337	ok	src: ArmCPUDetect.cpp:269-295; JitArm64_FloatingPoint.cpp:500; JitAsm.cpp:576; grep cpu_info in JitArm64	none	none
+D19.338	ok	src: ArmFPURoundMode.cpp:54-58; research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt:1 (afp present)	none	none
+D19.339	ok	src: MemTools.cpp:261-330; Jit.cpp:606; JitArm64Cache.cpp:77,99; expert/dolphin/04 s13	none	none
+D19.340	ok	expert/dolphin/04 Pitfalls P8; MainSettings.cpp defaults	none	none
+D19.341	ok	src: VideoBackendBase.cpp:202-227 at pin and refs/tags/2609; StringSetting.kt:44; MainAndroid.cpp:391	none	none
+D19.342	ok	src: VideoBackendBase.cpp:254-270; VideoConfig.cpp:208-226	none	none
+D19.343	ok	src: CommonPaths.h:106-113; GraphicsSettings.cpp sections; expert/dolphin/08 s3	none	none
+D19.344	wrong	src: ls Data/Sys/GameSettings at pin: 9 one-letter, 1,435 three-char, 403 six-char, 37 revision files; expert/dolphin/08 s6.1	Row says 1,635 three-character files; the tree has 1,435 (expert note 08 s6.1 also 1,435). Total 9+1,435+403+37 plus 3 other files = 1,887, matching D19.88.	Replace '1,635 three-character' with '1,435 three-character'.
+D19.345	ok	src: ConfigManager.cpp:234-290; BootManager.cpp:56,159	none	none
+D19.346	ok	src: Data/Sys/GameSettings/GNN.ini, GN7.ini; GraphicsSettings.cpp:44 (128); ls shows no G.ini/GNN*/GN7* others	none	none
+D19.347	ok	src: MainSettings.cpp:227-240 at pin and refs/tags/2609	none	none
+D19.348	ok	src: GraphicsSettings.cpp:137,208-212 at pin and tag 2609; SettingsFragmentPresenter.kt:1853,1949; strings.xml:304	none	none
+D19.349	ok	expert/dolphin/09 How to check; Tools/run-unit-tests-android.sh	none	none
+D19.350	ok	git log 370585aa (7 Oct 2026, PR #14835), fc470915 (20 Apr 2026); VideoBackendBase.cpp:215-219	none	none
+D19.351	ok	git log 47075151 (#14943), 97b33a25 (#14928) both 31 Oct 2026; 6103e4f5 author 4 Oct, committed 11 Oct	none	none
+D19.352	ok	git show refs/tags/2609 and HEAD build.gradle.kts:10-41; git log 990b4212, aeb3fec0; no .java	none	none
+D19.353	ok	git log tag commits 2512/2603/2606/2609 (UTC dates); expert/dolphin/10 s1,s3	none	none
+D19.354	ok	git log f84df020, 0d93fc03, 6376e0c1, 8a90cbf6; expert/dolphin/10 s3	none	none
+D19.355	ok	expert/dolphin/10 s3 (web read, 3 Dec 2026), report only	none	none
+D19.356	ok	expert/dolphin/10 s3 (progress report cited), report only	none	none
+D19.357	ok	git log 36128b98, f87e849a; NetplaySetupScreen.kt:109; AndroidManifest.xml:29 (absent at tag 2609); expert/dolphin/10 s5	none	none
