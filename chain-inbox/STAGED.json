@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1747,
-  "logic": 210,
+  "data": 1717,
+  "logic": 209,
   "open": 147,
-  "checked_src": 845,
-  "checked_repo": 173,
+  "checked_src": 842,
+  "checked_repo": 162,
   "contradictions": 5
  },
  "slices": [
@@ -42847,35 +42847,9 @@
      "contradicts": []
     },
     {
-     "id": "XGD7",
-     "kind": "D",
-     "line": 24,
-     "text": "Two passing runs of two bound the share of failing sessions only below 78 % (95 %).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/README.md",
-       "section": "2",
-       "heading": "",
-       "found_at_line": 30
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 2",
-     "belongs_to": "link 7; FPS 07 section 5's \"two passing runs\" is not a verdict",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "XGO1",
      "kind": "O",
-     "line": 35,
+     "line": 34,
      "text": "Whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone",
      "how": "`adb shell 'cat /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq; dumpsys thermalservice | grep -m 1 \"Thermal Status\"'` idle, then 30 s after the game is in front; 1996800 and 1958400 at status 0 confirm the ceiling",
      "needs": "The phone, cool",
@@ -47016,37 +46990,9 @@
      "contradicts": []
     },
     {
-     "id": "YED3",
-     "kind": "D",
-     "line": 23,
-     "text": "`-benchmark -benchmarkFrameTimes` runs GTA V's five scripted passes and exits; only the last, 117 s driving pass is judged, and the line must be removed afterwards. Nobody has used it on an 8 Elite device.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/04-gta-v-in-gamenative.md",
-       "section": "6",
-       "heading": "",
-       "found_at_line": 156
-      }
-     ],
-     "source_text": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6",
-     "belongs_to": "link 7; a repeatable CPU-bound reading for an A/B, not a floor test (D7.15 needs minutes of play)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.15"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "YED4",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "**Normal** is the lowest level of GTA V's eight quality drop-downs (Shader, Shadow, Texture, Water, Particles, Reflection, Post FX, Grass), and **Tessellation** also has Off, so \"Normal preset\" and \"everything lowest\" differ only in the sliders and toggles; DirectX 11 ran faster than 10 and 10.1 on PC (NVIDIA, 2015).",
      "label": "[other]",
      "labels": [
@@ -47081,7 +47027,7 @@
     {
      "id": "YED5",
      "kind": "D",
-     "line": 25,
+     "line": 24,
      "text": "Memory costs of GTA V's settings on PC (NVIDIA, 2015): the best Texture Quality adds 1,335 MB of video memory at 1920x1080 with a frame rate \"nearly identical on every setting\"; 8x MSAA adds 1,211 MB at 1080p; Population Variety has \"no effect on performance\" and sets how many distinct models and textures are loaded (50 % loads 50 vehicles and 25 civilians).",
      "label": "[other]",
      "labels": [
@@ -47113,7 +47059,7 @@
     {
      "id": "YED6",
      "kind": "D",
-     "line": 26,
+     "line": 25,
      "text": "DroidPlay Core's render scale on a bare Galaxy S25 Edge beyond D7.4: at 100 % three development hosts ran 24.9, 21.0 and 25.6 fps from a cold start (the third with the GPU capped at 832–734 MHz from the first minutes); at 75 % 24.9, 29.2 and 28.1. A warm phone (12 Nov 2026, one run per level) ran 100 / 85 / 75 / 65 % at 20.4 / 19.9 / 20.6 / 20.7 fps with GPU clock medians of 734 / 525 / 607 / 566 MHz. Banana Native's default scene (about 960x540) is already near DroidPlay Core's 65 % step.",
      "label": "[inferred]",
      "labels": [
@@ -47142,7 +47088,7 @@
     {
      "id": "YED7",
      "kind": "D",
-     "line": 27,
+     "line": 26,
      "text": "Banana Native's released memory switches for Ocarina: **RAM saver: Strong** (game page › Performance › Advanced) caps the texture cache at a sixth of MemTotal (1.8 GiB at 11 GiB), drops the two finest texture levels and needs gigabytes of free storage (on in all seven Odin 2 runs); **Soft textures** drops the finest level of large textures (unmeasured); **Max resolution**, **Texture pool x2** and frame generation all add memory; Preview's v0.3.55-preview carries \"lower memory caps for Ocarina of Time on 12 GB phones\" (PR #524, open). FPS 06 advises Strong off at first on 16 GB.",
      "label": "[other]",
      "labels": [
@@ -47172,7 +47118,7 @@
     {
      "id": "YED8",
      "kind": "D",
-     "line": 28,
+     "line": 27,
      "text": "`DM_VK_IMG_RESERVE_MB=1536` pins Banana Native's texture-cache reserve; it was set in every Odin 2 run, so its own effect is not isolated, and a large permanent reserve gave 0.1–0.4 fps on a 15 GiB phone. The app's own shrink under memory pressure acts at 25 % pressure, but on the Odin 2 lmkd acted at 12–20 %, first.",
      "label": "[other]",
      "labels": [
@@ -47201,7 +47147,7 @@
     {
      "id": "YED9",
      "kind": "D",
-     "line": 29,
+     "line": 28,
      "text": "On the 16 GB AYN Thor, 1280x720 left about 0.7 GB more free memory than 1920x1080.",
      "label": "[other]",
      "labels": [
@@ -47229,7 +47175,7 @@
     {
      "id": "YEL1",
      "kind": "L",
-     "line": 35,
+     "line": 34,
      "text": "A GTA V driver A/B (Turnip V30 against a Banners-AIO, or against Qualcomm's driver) changes the adapter description DXVK reports, and the game may then reset `settings.xml` to its defaults (800x600, VSync Half). Either add `-ignoreDifferentVideoCard` to the exec arguments, or pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and in any case open Settings › Graphics after each driver change, or the A/B compares two different game settings.",
      "from_chain": [
       "D7.8",
@@ -47248,7 +47194,7 @@
     {
      "id": "YEO1",
      "kind": "O",
-     "line": 41,
+     "line": 40,
      "text": "Whether GTA V Legacy's current build resets its graphics settings on a driver change, and whether `-ignoreDifferentVideoCard` still prevents it",
      "how": "At the first driver A/B: note `VideoCardDescription` and the resolution in `settings.xml` before and after the switch, once without and once with the switch",
      "needs": "A launch that reaches gameplay",
@@ -64358,41 +64304,9 @@
      "contradicts": []
     },
     {
-     "id": "TDD5",
-     "kind": "D",
-     "line": 37,
-     "text": "In Banana Native v0.3.54 a playing movie is stepped at 30 whatever frame rate cap is set: `fps_step_cap` returns 30 while a movie plays, before it reads the cap (\"a movie: its player takes a picture per game frame, paced for the Switch's 30\"; `dm/gfx/nvn/hle_nvn.c` lines 2298–2309, public mirror Kaoz625/BananaNative, tag `v0.3.54`). Upstream's later code, on the mirror's `preview` branch as read on 4 Dec 2026 (lines 2339–2352, naming upstream commit `9f824c7d`), steps a movie of 50 or more pictures a second at 60 \"whatever the target or the frame limit\" unless its thermal cap is on, and gives the reason: \"Ocarina of Time's 60-picture AV1 movies played at half speed at a 30 fps cap\". That commit is not among the F7 build's picks (`banana/picks.tsv`). So the half-speed opening movie is the base's movie rule: in the F7 builds a 60 cap would most likely not cure it, and a 20 cap or build 4's 20 fps hold would not slow a movie further [inferred].",
-     "label": "[inferred]",
-     "labels": [
-      "[doc]",
-      "[inferred]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md",
-       "section": "",
-       "heading": "General",
-       "found_at_line": 244
-      }
-     ],
-     "source_text": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"General\"",
-     "belongs_to": "link 18 (and link 7); explains D18.42 and qualifies S18.3's note (\"at 30 the opening movie played at half speed\"): the cap is not the cause, and upstream has a cure; D7.33; overlaps TCD12 (the same function: a movie is stepped at 30 whatever the cap)",
-     "links": [
-      7,
-      18
-     ],
-     "chain_ids": [
-      "D18.42",
-      "D7.33",
-      "S18.3"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TDD10",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "A game screen that Android builds again with saved state while no game is running does not start the game: v0.3.54 shows its \"stopped in the background\" error instead, as the host starts only on a screen with no saved state (`android/app/src/main/java/dev/nxnative/android/GameActivity.java` lines 205–212, public mirror Kaoz625/BananaNative, tag `v0.3.54`). With patch 0014 no game runs while the warm-start notice waits, so if Android ends the app or rebuilds the screen during a long wait, the player would most likely get that error and have to start again [inferred]. Folding or unfolding is not such a rebuild: the game screen's manifest entry handles orientation, screenSize, screenLayout, smallestScreenSize and density changes itself (`android/app/src/main/AndroidManifest.xml` line 81, same tag), and the stored 1 Dec session ran on through an unfold [F7].",
      "label": "[inferred]",
      "labels": [
@@ -64424,7 +64338,7 @@
     {
      "id": "TDD15",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "The `panel … Hz` figure in Banana Native's pace lines is the display's refresh period as Android reports it through `vkGetRefreshCycleDurationGOOGLE`: v0.3.54 read it at each new swapchain and for 300 presents after a change of the window's frame rate, and F7 patch 0010 reads it every 240 presents after those 300 (the patch's own description, `banana/patches/`). It is the display mode the system has set, not a measurement of the LTPO panel's scan, so a logged 120 Hz is an upper bound on what the panel did [inferred].",
      "label": "[inferred]",
      "labels": [
@@ -64454,7 +64368,7 @@
     {
      "id": "TDD20",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "This phone's Power HAL is most likely at interface version 5, and Android 16's CPU and GPU headroom queries are then not supported on it [inferred]. The app's ADPF feature line (stored 1 Dec log, line 172: sessions 1, power efficiency 1, graphics pipeline 0, auto CPU 0, auto GPU 0) is exactly what Android 16 fills in itself for a Power HAL older than version 6: at version 5 one session mode, power efficiency, with `headroom.isCpuSupported` and `headroom.isGpuSupported` false (`aosp-mirror/platform_frameworks_base`, branch `android16-release`, `services/core/java/com/android/server/power/hint/HintManagerService.java`, `getSupportInfo`, lines 373–422). A vendor side built from Android 15 (D10.8) fits. Not read on the phone.",
      "label": "[inferred]",
      "labels": [
@@ -64485,7 +64399,7 @@
     {
      "id": "TDL4",
      "kind": "L",
-     "line": 46,
+     "line": 45,
      "text": "By the kit's limits Link's house at Draw distance Auto is an open scene: at about 1,020 to 1,055 draws a frame (QAD21, QAD30) it sits just over the 1,000-draw line (TDD11) and is judged against 20 fps, not 30. So `heat log` prints for run A \"light scenes 28.7 fps (27 windows), open scenes 12.8 fps (339 windows)\" and for run E \"light scenes 26.0 fps (1 window), open scenes 15.1 fps (358 windows)\", with house and village mixed in the open figure; run E's house (a median 28.8 fps, QAD30) is counted there, where it clears the 19.5 mark, while as a light scene it would miss 29.0. A verdict on \"30 in light scenes\" (D5.30) needs the line above the house's draws, or a split by scene.",
      "from_chain": [
       "D5.30"
@@ -64504,7 +64418,7 @@
     {
      "id": "TDO1",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "Whether a long wait at the F7 build's warm-start notice, with the screen switched off, ends in the \"stopped in the background\" error instead of a start (TDD9, TDD10). Expected: the game starts, unless Android has ended the app meanwhile, which a phone with several GB in swap may do (QAD36: closed for memory after about 85 s on 2 Dec)",
      "how": "On a warm phone (thermal status 2, or headroom 0.85 or more) start Ocarina in the F7 build, leave the notice up, let the screen switch off for ten minutes, wake the phone, tap Start anyway, then read the log's `[nxlaunch] heat at start:` line or the error shown",
      "needs": "phone, F7 build 4, one warm start",
@@ -64513,7 +64427,7 @@
     {
      "id": "TDO2",
      "kind": "O",
-     "line": 53,
+     "line": 52,
      "text": "Whether this phone's Power HAL answers Android 16's CPU and GPU headroom queries (TDD20 infers no)",
      "how": "`adb shell dumpsys performance_hint` while Banana Native runs: the lines `CPU Headroom Supported:` and `GPU Headroom Supported:`. They come after the list of sessions, so the doctor's stored first 200 lines may not reach them. Expected: both false",
      "needs": "phone, adb",
@@ -64522,7 +64436,7 @@
     {
      "id": "TDO3",
      "kind": "O",
-     "line": 54,
+     "line": 53,
      "text": "Whether the opening movie also plays at half speed with the Frame rate cap at 60 in the F7 build (TDD5 infers yes: v0.3.54 steps any movie at 30)",
      "how": "On a cool phone set the game's page › Performance › Speed › Frame rate cap to 60, start a new game and time the opening movie against a clock; then once more at 30. Expected: the same length at both, twice the movie's own",
      "needs": "phone, F7 build 4, two starts",
@@ -69152,35 +69066,9 @@
      "contradicts": []
     },
     {
-     "id": "KZD57",
-     "kind": "D",
-     "line": 49,
-     "text": "On a Nexus 9 (Android 6), an identical CPU-bound workload after each fresh boot gave a different energy distribution; the study runs variants in rotated round-robin order so close-in-time runs share a battery state (Bokhari and others, arXiv 2004.04500, 2020).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/gap-error-bars.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 23
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-     "belongs_to": "link 7; supports A B B A order (XGL3); here each run must also start cool",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "KZL2",
      "kind": "L",
-     "line": 55,
+     "line": 54,
      "text": "Under a cap, `f7 repeat` and `f7 compare` on the 1 % low judge a three-valued number, so repeats and A/Bs must be judged on late-frame counts per minute (D7.14), and at least five cool sessions per arm are the least that give a usable spread.",
      "from_chain": [
       "D7.30",
@@ -69199,7 +69087,7 @@
     {
      "id": "KZL4",
      "kind": "L",
-     "line": 56,
+     "line": 55,
      "text": "The readings that would split CPU heat by thread and clock (cpufreq ceilings, `time_in_state`, per-thread CPU time) are readable from an unrooted shell on stock Android 16, so they can ride on O9.1's adb session without root, while pinning threads must stay inside the apps.",
      "from_chain": [
       "D10.28"
@@ -69217,7 +69105,7 @@
     {
      "id": "KZO1",
      "kind": "O",
-     "line": 62,
+     "line": 61,
      "text": "Which cores Banana Native's replay, encoder and compile threads (and GTA V's main and render threads) run on, and their CPU time",
      "how": "Twice, 60 s apart, in play: `adb shell 'P=$(pidof dev.nxnative.android.f7); cd /proc/$P/task && for t in *; do echo \"$t $(cat $t/comm) $(sed \"s/.*) //\" $t/stat | cut -d\" \" -f12,13,37)\"; done'` (user ticks, kernel ticks, last CPU; 0–5 performance, 6–7 prime). Expect the frame threads busy most of the time outdoors, on either cluster",
      "needs": "The phone, cool, game in front, adb",
@@ -69226,7 +69114,7 @@
     {
      "id": "KZO2",
      "kind": "O",
-     "line": 63,
+     "line": 62,
      "text": "Whether `time_in_state` and Samsung's power profile work from the shell on One UI 8",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after five minutes of play; `adb shell 'dumpsys batterystats --power-profile | grep -i -E \"cpu|cluster\"'`. Expect both to answer (KZD17); expect real per-step values only if Samsung measured them (KZD23)",
      "needs": "The phone, adb",
@@ -69235,7 +69123,7 @@
     {
      "id": "KZO3",
      "kind": "O",
-     "line": 64,
+     "line": 63,
      "text": "The watts of one busy core at each step on this phone, the 4.47 GHz prime step included",
      "how": "A one-thread load pinned from inside an app at two or three ceilings, read with `f7 bench --sample-s 1` (mean `power_w`, A B B A); no kit tool does it yet. Expect about 0.45 W (performance) and 0.85 W (prime) near 2 GHz if the tuner's table holds",
      "needs": "A build change (an app-side load), the phone",
@@ -69244,7 +69132,7 @@
     {
      "id": "KZO4",
      "kind": "O",
-     "line": 65,
+     "line": 64,
      "text": "Whether the Fold 7's device tree keeps the reference coefficients (238, 588), idle states and CPU trip points",
      "how": "Samsung's open-source kernel package for the Fold 7 (`sun.dtsi` and `sun-thermal.dtsi`); expected the same as the reference, as the S25 releases' GPU items matched (D11.48)",
      "needs": "The Fold 7 kernel package (O10.9)",
@@ -69741,37 +69629,9 @@
      "contradicts": []
     },
     {
-     "id": "JAD14",
-     "kind": "D",
-     "line": 34,
-     "text": "Order-of-magnitude estimate for GTA V at a 30 cap on the Fold 7, from an AYN Thor (Snapdragon 8 Gen 2) CPU profile at unrecorded clocks and the tuner's per-core watts: CPU 1.0–1.7 W near 2 GHz or 1.6–3.3 W with free clocks, GPU 0.3–1.4 W, base 0.9–1.2 W; 2.2–4.3 W in all (clamped) or 2.8–5.9 W (free); the CPU 28–59 % (clamped) or 38–73 % (free). The arithmetic was re-run by the fact-check.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md",
-       "section": "1",
-       "heading": "",
-       "found_at_line": 7
-      }
-     ],
-     "source_text": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-     "belongs_to": "link 7; beside D7.5 (the Thor's main-thread pacing): the CPU may be GTA V's largest heat share at a 30 cap",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.5"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "JAD15",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "In the tuner's file for the standard 8 Elite (helloklf/scheduler master, `scene9/9.0/ep/sun/8GEN4`, read 5 Dec) the step 3,072,000 kHz is in both the CPU 0–5 and the CPU 6–7 lists, so a `cat` of every policy's `stats/time_in_state` (two tables printed one after the other with no heading) can be split only by order; reading each policy folder with its name printed avoids that. The Fold 7's own step lists are unread.",
      "label": "[inferred]",
      "labels": [
@@ -69799,7 +69659,7 @@
     {
      "id": "JAD16",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "Google's generic kernel configuration for Android 15 on kernel 6.6 (aosp-mirror/kernel_common, branch android15-6.6, `arch/arm64/configs/gki_defconfig`, read 5 Dec) sets `CONFIG_CPU_FREQ_STAT=y` (cpufreq `time_in_state`), `CONFIG_CPU_FREQ_TIMES=y` (per-process time at each clock) and `CONFIG_SCHEDSTATS=y` (`schedstat`). Which file the second creates, and whether adb may read it, is not established.",
      "label": "[doc]",
      "labels": [
@@ -69827,7 +69687,7 @@
     {
      "id": "JAD17",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "Android 16's power profile names its CPU entries `cpu.scaling_policy_power.policy<N>` and `cpu.scaling_step_power.policy<N>`, and still parses the older `cpu.cluster_power.cluster`, `cpu.core_speeds.cluster` and `cpu.core_power.cluster` (aosp-mirror/platform_frameworks_base, android16-release, `PowerProfile.java` lines 496–525, read 5 Dec).",
      "label": "[doc]",
      "labels": [
@@ -69853,7 +69713,7 @@
     {
      "id": "JAD27",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "The GPU study behind the note's claim that GPU time need not follow the core clock (arXiv 1701.05308 v2, 2018) ran a desktop NVIDIA GTX 980 (Maxwell), 12 CUDA SDK 6.5 kernels, core and memory clocks each 400–1,000 MHz in 100 MHz steps (49 pairs); core clock barely moved three kernels' times and strongly moved three others.",
      "label": "[other]",
      "labels": [
@@ -69881,7 +69741,7 @@
     {
      "id": "JAL5",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "A traced run is a separate arm: until one A/B on the phone shows the same temperature slope with and without recipe A's trace, a floor verdict from a traced run does not stand for an untraced one.",
      "from_chain": [],
      "from_staged": [
@@ -69896,7 +69756,7 @@
     {
      "id": "JAO1",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found)",
      "how": "One cool-start Banana Native F7 session that passes through two or three GPU caps in one scene, read from its pace lines",
      "needs": "The phone, cool",
@@ -69905,7 +69765,7 @@
     {
      "id": "JAO2",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "How strongly late frames follow each other: the run length of late frames and the autocorrelation at 1 s and 10 s, in GameNative and in Banana Native",
      "how": "Frame intervals from one long `f7 bench` run per app; count runs of consecutive late frames",
      "needs": "The phone, adb",
@@ -69914,7 +69774,7 @@
     {
      "id": "JAO3",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "The session-to-session scatter of a late share from identical cool starts",
      "how": "Five sessions of one unchanged set-up, each from a cool start",
      "needs": "The phone, several days",
@@ -69923,7 +69783,7 @@
     {
      "id": "JAO4",
      "kind": "O",
-     "line": 53,
+     "line": 52,
      "text": "Whether the Fold 7 exposes `current_avg`, the gauge's update period and the standard deviation of `current_now` at 1 s in a capped game (the gauge part is unknown)",
      "how": "`adb shell ls /sys/class/power_supply/battery/`; `f7 bench --sample-s 1` for 5 minutes",
      "needs": "The phone, adb",
@@ -69932,7 +69792,7 @@
     {
      "id": "JAO5",
      "kind": "O",
-     "line": 54,
+     "line": 53,
      "text": "Whether `cmd power set-fixed-performance-mode-enabled true` does anything on One UI 8",
      "how": "Run it, read the CPU caps and GPU clock with a game in front, then set it back to false",
      "needs": "The phone, adb",
@@ -69941,7 +69801,7 @@
     {
      "id": "JAO6",
      "kind": "O",
-     "line": 55,
+     "line": 54,
      "text": "A per-core power curve for the 8 Elite's performance core near 2 GHz from a named device",
      "how": "Read Geekerwan's power-against-score chart for the performance core at the score it reaches near 2 GHz",
      "needs": "A person watching the video",
@@ -69950,7 +69810,7 @@
     {
      "id": "JAO7",
      "kind": "O",
-     "line": 56,
+     "line": 55,
      "text": "Time at each CPU clock per cluster during a session",
      "how": "`adb shell 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p\"; cat $p/stats/time_in_state; done'` before and after a session",
      "needs": "The phone, adb",
@@ -84152,37 +84012,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD49",
-     "kind": "D",
-     "line": 62,
-     "text": "Samsung's Game Booster per-game \"Customisations for individual games\" offered an FPS slider of 20, 30, 40, 50 and 60 on One UI 7 (SamMobile, 7 Feb 2025); not verified on One UI 8 or 9, a Fold 7 or a Vulkan-presenting runner.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 7; adds to YAD32 (staged: the same menu's frame booster) and C7.9",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD53",
      "kind": "D",
-     "line": 63,
+     "line": 62,
      "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
      "label": "[report]",
      "labels": [
@@ -84211,7 +84043,7 @@
     {
      "id": "TSD54",
      "kind": "D",
-     "line": 64,
+     "line": 63,
      "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
      "label": "[report]",
      "labels": [
@@ -84239,7 +84071,7 @@
     {
      "id": "TSD58",
      "kind": "D",
-     "line": 65,
+     "line": 64,
      "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
      "label": "[other]",
      "labels": [
@@ -84268,7 +84100,7 @@
     {
      "id": "TSL2",
      "kind": "L",
-     "line": 71,
+     "line": 70,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -84286,7 +84118,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 77,
+     "line": 76,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -84295,7 +84127,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 78,
+     "line": 77,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -84304,7 +84136,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 79,
+     "line": 78,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -89853,38 +89685,9 @@
      "contradicts": []
     },
     {
-     "id": "TMD5",
-     "kind": "D",
-     "line": 34,
-     "text": "Google's figure for Android's OS-level frame-rate throttle (Game Mode): \"up to a 50% GPU power reduction and a 20% system power reduction\", no device named.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Adaptive caps",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-     "belongs_to": "link 7; beside D7.28 and C7.9 (the override is a refresh vote here): a saving claimed for capping, not shown on any Fold 7",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.9",
-      "D7.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TMD9",
      "kind": "D",
-     "line": 35,
+     "line": 34,
      "text": "Game Booster+ (Good Lock) runs on One UI 9 from version 2.0.00.33: SammyGuru tested Game category settings (a list of installed apps with a toggle) on a Galaxy S24 on a One UI 9 beta (24 Sep 2026); availability \"can vary depending on the model, One UI version, and region\". Nothing shows that marking an app a game makes the charging pause engage.",
      "label": "[report]",
      "labels": [
@@ -89912,7 +89715,7 @@
     {
      "id": "TMD12",
      "kind": "D",
-     "line": 36,
+     "line": 35,
      "text": "The setting's name and conditions were unchanged on late-2026 firmware: \"Pause USB PD charging when gaming\" in Gaming Hub, 25 W or more with PPS, battery above 20 % (MakeUseOf on a Galaxy S26 Ultra, 23 Oct 2026); Engadget's One UI 9 round-up (7 Nov 2026) says \"the tools themselves haven't changed\".",
      "label": "[report]",
      "labels": [
@@ -89940,7 +89743,7 @@
     {
      "id": "TMD14",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "A reader of GSMArena's Game Booster+ news (17 Mar 2025) wrote he could \"add Ship of Harkinian and my emulators\" as games; he did not say whether the charging pause then worked.",
      "label": "[report]",
      "labels": [
@@ -89967,7 +89770,7 @@
     {
      "id": "TMO1",
      "kind": "O",
-     "line": 48,
+     "line": 47,
      "text": "Whether a PPS charger's power passes through a cooler's pass-through port or a USB-C hub, so that adb by cable and a 25 W PPS charger can share the phone's one port during a bypass-charging run",
      "how": "With the charger on the hub, read `adb shell dumpsys battery` and Gaming Hub's Pause USB PD switch (greyed or not)",
      "needs": "phone, a USB-C hub, the PPS charger",
@@ -90310,66 +90113,9 @@
    ],
    "lines": [
     {
-     "id": "TND7",
-     "kind": "D",
-     "line": 31,
-     "text": "— No fps-over-time log of 30 minutes or more on a Fold 7 was found in reviews (searched 2 Dec 2026). The nearest: Geek Culture tested Wuthering Waves, Zenless Zone Zero, Genshin Impact and PUBG Mobile on a Fold 7 with PerfDog, but its numbers are only in a video; its text says \"a mixed bag, bogged down by inconsistent performance and thermal management\" (verification file, new finding 7).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Dead ends",
-       "found_at_line": 179
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Dead ends\"",
-     "belongs_to": "link 7; why C7.1's floors rest on the owner's own runs; adds to D7.21",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.1",
-      "D7.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND15",
-     "kind": "D",
-     "line": 32,
-     "text": "Honor of Kings at 60 FPS on a reviewer's Fold 7 at 2.37 W (MyDrivers) against 119.8 FPS on a Xiaomi 15 at 3.65 W (a leaker's chart, GSMArena 25 Oct 2024) fit about 1.1 W plus 21 mJ a frame: doubling the frame rate cost 54 % more power. Different phones, screens and labs: indicative only.",
-     "label": "[inferred]",
-     "labels": [
-      "[F7-other]",
-      "[8E]",
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 7; a light game's power is far from square in frame rate (contrast TND16)",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TND16",
      "kind": "D",
-     "line": 33,
+     "line": 31,
      "text": "Near the top of the curve power goes roughly with the square of the frame rate: a Galaxy S25 Ultra's Wild Life floor was 76.0 of 138.4 fps (55 %) for about 5.2 of 15.9 W (33 %), an exponent of 1.9–2.1. It mixes a GPU stress test with a CPU and GPU battery run, so treat it as \"about 2\".",
      "label": "[inferred]",
      "labels": [
@@ -90396,122 +90142,9 @@
      "contradicts": []
     },
     {
-     "id": "TND17",
-     "kind": "D",
-     "line": 34,
-     "text": "Energy a frame may cost = (budget − base) / frame rate. With a base of about 1.2 W (a reviewer's Fold 7 web-browsing runtime, about 150 cd/m², 2025 firmware): at 30 fps about 60 mJ at a 3 W budget, 93 mJ at 4 W, 110 mJ at 4.5 W, 160 mJ at 6 W; at 4.5 W 165 mJ at 20 fps and 55 mJ at 60 fps. Measured costs: Honor of Kings 20 mJ and Genshin about 47 mJ on reviewers' Fold 7s; Genshin 54–83 mJ, Star Rail 78 mJ, Wuthering Waves 106 mJ on a Galaxy S25 Ultra (arithmetic re-run in the verification file, claim 31). Each extra 0.3 W of base takes 10 mJ off at 30 fps.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 7; a per-frame form of D5.10 and D5.52's watt targets",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D5.10",
-      "D5.52"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND18",
-     "kind": "D",
-     "line": 35,
-     "text": "Wccftech's update (4 Apr 2026): in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, Adreno 840, liquid cooling) running Resident Evil Requiem at 80–90 FPS through GameHub, the overlay showed a 48.3 W peak but GameHub \"was reporting a faulty reading that doubled the displayed wattage\"; the peak was 24.1 W (half the overlay figure, not a second measurement; quote re-read in the verification file, claim 32).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 7; why D7.37's kit watts and any overlay's need a battery-percentage cross-check",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.37"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND22",
-     "kind": "D",
-     "line": 36,
-     "text": "AOSP's \"Measure device power\" page: a fuel gauge's resolution and update rate depend on the gauge chip, its sense resistor and the driver; \"Even with identical test environments, measurements are not guaranteed to be of high absolute accuracy\"; compare long A/B runs from the same starting charge, and a 1-minute window averages the noise (examples are Nexus devices with 175.8 ms or 3.5 s updates; nothing Samsung-specific).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.37: per-sample watts are noise, a minute's mean is the unit",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.37"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TND23",
-     "kind": "D",
-     "line": 37,
-     "text": "AOSP's `BatteryService.java` (GitHub mirror `aosp-mirror/platform_frameworks_base`, ref `main`, read 4 Dec 2026): `cmd battery get [-f]` offers `current_now` and `current_average`, in microamps, only when the flag `batteryServiceSupportCurrentAdbCommand` is on; `dumpsys battery` prints \"Charge counter\", \"voltage\" (mV) and \"temperature\" (tenths of °C) but no current; `unplug` is \"Force battery unplugged, freezing battery state.\"; `suspend_input` (\"Suspend charging even if plugged in.\") exists only on debuggable builds.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-     "belongs_to": "link 7; a second adb route to D7.37's current; HD62 (staged) holds the `dumpsys` part, and on this phone Samsung's own `current now` line is in µA (GD59, staged)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.37"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TND30",
      "kind": "D",
-     "line": 38,
+     "line": 32,
      "text": "The kit's README (4 Dec 2026, lines 49 and 96) now says to measure over wireless debugging with the cable out, as \"a USB cable charges the phone, which adds heat and spoils the watt readings\", and `heat check` only notes a USB cable; the note's \"the README steers users to USB\" (claim 44, contradiction 6, read 2 Dec) is overtaken. `power_w_avg` still averages every sample whatever the charging flag says (`kit/f7kit/bench.py` lines 537–540).",
      "label": "[doc]",
      "labels": [
@@ -90537,27 +90170,9 @@
      "contradicts": []
     },
     {
-     "id": "TNL3",
-     "kind": "L",
-     "line": 44,
-     "text": "At a planning budget of about 4 W and a 1.2 W base, a 30 fps cap may spend about 93 mJ a frame; a Fold 7 held Genshin at about 47 mJ a frame for 30 minutes, so a capped game at or under about 90 mJ a frame should hold, and the owner's minutes 2–5 of `f7 bench` unplugged give the game's own figure.",
-     "from_chain": [
-      "D5.52",
-      "D7.21"
-     ],
-     "from_staged": [
-      "TND17",
-      "TND28"
-     ],
-     "belongs_to": "link 7 (L7.2, L7.13)",
-     "links": [
-      7
-     ]
-    },
-    {
      "id": "TNO1",
      "kind": "O",
-     "line": 50,
+     "line": 43,
      "text": "One game's whole-phone watts at a 30 and a 60 cap on the owner's Fold 7 (no such pair exists for any Snapdragon 8 Elite phone). Expected: well under double at 60, as Honor of Kings suggests (TND15), unless the game is near the GPU's top (TND16).",
      "how": "`f7 bench` unplugged over wireless debugging, the same scene at each cap from a cool start, minutes 2–5, cross-checked with the battery percentage",
      "needs": "phone, adb, cool start",
@@ -90566,7 +90181,7 @@
     {
      "id": "TNO2",
      "kind": "O",
-     "line": 51,
+     "line": 44,
      "text": "Whether `cmd battery get current_now` answers on the owner's firmware (AOSP gates it behind a flag). Expected: no output, as the flag is new and Samsung's `dumpsys battery` already prints its own current line (GD59, staged).",
      "how": "`adb shell cmd battery get current_now` and `-f`, once, unplugged",
      "needs": "phone, adb",
@@ -91588,121 +91203,9 @@
    ],
    "lines": [
     {
-     "id": "TQD1",
-     "kind": "D",
-     "line": 36,
-     "text": "Latency of frame generation, worked out from Banana Native's documented \"one game frame behind\": with 2x generation the picture is held one game frame, so the delay grows by about 33.3 ms at a 30 fps base, 50 ms at 20 and 66.7 ms at 15, plus the generation time (2–5 ms on the GPU paths, 11–22 ms on the NPU path of the open PR #703). No latency with and without generation has been measured on any Adreno 830 device.",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-framegen-upscaling.md",
-       "section": "",
-       "heading": "Latency arithmetic (inferred)",
-       "found_at_line": 160
-      }
-     ],
-     "source_text": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Latency arithmetic (inferred)\"",
-     "belongs_to": "link 7; adds to D7.10 (cost in delay, not only in GPU time); one more reason for C7.5",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.5",
-      "D7.10"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD2",
-     "kind": "D",
-     "line": 37,
-     "text": "Android 17's Memory Limiter, AOSP's default tiers: a phone with MemTotal 9,216 to under 14,336 MiB (the 12 GB tier) gets 8,192 MiB per app while visible, throttling (`memory.high`) from 7,373 MiB (90 %), 4,096 MiB while not visible and 4,096 MiB of swap per process; the 8 GB tier (6,800 to under 9,216 MiB) 5,120 / 4,608 / 3,072 / 3,072 MiB; below 3,200 MiB or from 18,432 MiB no default limits apply. Read on AOSP's undated page on 2 Dec 2026, as quoted in the verification note (row memory-stability-20).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "C. Android 17 Memory Limiter platform limits (AOSP documentation)",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-     "belongs_to": "link 7; adds to D7.29 (which holds only the 16 GB tier's 10,240 MiB); none of it applies before an update to Android 17",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD3",
-     "kind": "D",
-     "line": 38,
-     "text": "On the Memory Limiter's 16 GB tier (MemTotal 14,336 to under 18,432 MiB) the limit for an app with no visible process is 5,120 MiB, half the visible 10,240, and swap is capped at 5,120 MiB per process; a foreground-service process counts as not visible, so an app that leaves the screen falls to the lower limit (AOSP's page, as quoted in the verification note's row memory-stability-20 and new finding 6).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "C. Android 17 Memory Limiter platform limits (AOSP documentation)",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-     "belongs_to": "link 7; adds to D7.29 and to the stay-in-the-game rule (L7.8)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.29",
-      "L7.8"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD4",
-     "kind": "D",
-     "line": 39,
-     "text": "A 12 GB Galaxy S25 reports 11,114 MiB MemTotal (Banana Native issue #396, as Banana Native's `memory.md` gives it), so a 12 GB Snapdragon 8 Elite Galaxy falls in the limiter's 12 GB tier.",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "C. Android 17 Memory Limiter platform limits (AOSP documentation)",
-       "found_at_line": 126
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-     "belongs_to": "link 7; read in the verification note (row memory-stability-20); places the 12 GB Fold 7 by analogy, not by its own reading",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TQD5",
      "kind": "D",
-     "line": 40,
+     "line": 36,
      "text": "The limiter's adb commands (no root): `adb shell am memory-limiter status` prints the limits; `status version` prints 2 when the two-threshold limiter is on and 0 when off; `ignore <uid>` temporarily excludes one app's UID (`ignore none` restores); Google's page says the commands have no effect on a device that imposes no limits. Read on developer.android.com and AOSP on 2 Dec 2026, as quoted in the verification note (row memory-stability-22).",
      "label": "[doc]",
      "labels": [
@@ -91729,146 +91232,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD6",
-     "kind": "D",
-     "line": 41,
-     "text": "Android vitals' slow session, in Google's words: more than 25 % of frames slow, a frame being slow when it is not presented within 50 ms of the previous one (20 FPS metric) or misses the 34 ms target (30 FPS metric); monitoring begins only after the game has run one minute, and sessions are judged from the present-to-present histogram of any SurfaceFlinger layer the app owns. Read on developer.android.com and the Play reporting API on 2 Dec 2026, as quoted in the verification note (rows 06 and 51).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "What serious sources measure",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-     "belongs_to": "link 7; adds to D7.16 (the first minute left out and the per-layer histogram, which D7.15's \"minutes 2–30\" follows)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.15",
-      "D7.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD7",
-     "kind": "D",
-     "line": 42,
-     "text": "Android's Frame Rate guide tracks average, P90 FPS (\"consistent baseline\") and P99 FPS (\"stutter indicator\"), both from the `presentToPresent` histogram, and warns that \"A game might avoid the Slow Session threshold but still suffer from micro-stuttering\" (developer.android.com, read 2 Dec 2026, as quoted in the verification note, row 06).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "What serious sources measure",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-     "belongs_to": "link 7; adds to D7.16 (Google itself says its 25 % line can pass a stuttering game)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.16"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD8",
-     "kind": "D",
-     "line": 43,
-     "text": "CapFrameX (blog of 31 May 2020, updated 10 Aug 2022): \"there is no clear definition of how x% low values are to be calculated\" and \"percentiles are not about times, but only about frames\"; its \"low average\" is the mean of the slowest x % of frames and its \"low integral\" the rate the run is below for x % of its time (quoted in the verification note, row 06).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "What serious sources measure",
-       "found_at_line": 22
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-     "belongs_to": "link 7; why D7.15 defines its own late-frame share instead of a \"1 % low\"",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.15"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD9",
-     "kind": "D",
-     "line": 44,
-     "text": "Blur Busters' G-SYNC 101 input-lag tests (2017, page modified 29 Nov 2026; a PC, Overwatch, a high-speed camera): in-game frame limiters add no measurable delay, RTSS up to 1 frame, the legacy NVIDIA Inspector limiter 2 frames (2 to 3.5 with G-SYNC).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "PC and Linux evidence",
-       "found_at_line": 100
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"PC and Linux evidence\"",
-     "belongs_to": "link 7; the only measured ranking of limiter places; GameNative's present-side gate is outside the game, so up to about one frame is the expectation, unmeasured (TQO2)",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TQD10",
-     "kind": "D",
-     "line": 45,
-     "text": "A Steam Deck's Gamescope frame limiter (SteamOS 3.2 beta, one tester, 240 fps camera, Rogue Legacy 2, Wccftech of 2 May 2022): input latency 31.8 ms uncapped at 60 Hz, 75.8 ms at a 60 cap, 145.9 ms at a 30 cap; at 40 Hz 34.3 ms uncapped, 121.1 ms at a 40 cap and 232.0 ms at a 20 cap; a game's own cap (Rocket League, 50 fps at 50 Hz) added \"minimal to no\" latency. May not describe today's SteamOS.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "PC and Linux evidence",
-       "found_at_line": 100
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"PC and Linux evidence\"",
-     "belongs_to": "link 7; the one measured compositor-limiter delay, on another Gamescope; nothing like it exists for GameNative (TQO2)",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TQD11",
      "kind": "D",
-     "line": 46,
+     "line": 37,
      "text": "GameNative v1.4.1 sends every cap change through one call, `PowerManager.applyFpsCapToEngines()`, which sets the same three limiters the quick menu drives (`xServerView.setFrameRateLimit`, the X11 Present extension and `ShmFramePacer`), unless `fpsCapApplier`, set \"while frame generation owns pacing\", takes it first (`PowerManager.kt`, lines 551–570, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -91897,7 +91263,7 @@
     {
      "id": "TQD12",
      "kind": "D",
-     "line": 47,
+     "line": 38,
      "text": "GameNative's X11 limiter is a \"back-pressure limiter\" in the Present extension: it paces on the Choreographer's vsync callback, fires 0.7 ms early (`FIRE_EARLY_NS = 700_000L`) and falls back to a CPU pacer thread when no Choreographer is available (`PresentExtension.java`, lines 43, 72–104 and 142–190, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -91923,7 +91289,7 @@
     {
      "id": "TQD13",
      "kind": "D",
-     "line": 48,
+     "line": 39,
      "text": "GTA V's own VSync, per PCGamingWiki (page of 27 Nov 2026): a \"Half Refresh Rate option\" exists; the game is \"Double buffered in fullscreen mode, triple buffered in bordeless windowed mode\" (as quoted in the verification note, row 30).",
      "label": "[doc]",
      "labels": [
@@ -91950,91 +91316,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD14",
-     "kind": "D",
-     "line": 49,
-     "text": "Samsung's GPUWatch (Developer options › GPUWatch) is an overlay of \"GPU work, resource allocation, processor status\"; Samsung's page lists devices only up to Android R and does not say what its FPS figure counts.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "No-root measurement on Android 17",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-     "belongs_to": "link 7; a sanity check at most; untried on this phone",
-     "links": [
-      7
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TQD15",
-     "kind": "D",
-     "line": 50,
-     "text": "An F-Droid overlay, FPS Meter 4.0 (28 Nov 2026), reads frames either from the Choreographer (\"Measures display refresh and vsync pace\", the display's cadence, not the game's frames) or from SurfaceFlinger through Shizuku, without root.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "No-root measurement on Android 17",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-     "belongs_to": "link 7; adds to B7.1 (a Shizuku route): only its SurfaceFlinger mode counts game frames",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "B7.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD16",
-     "kind": "D",
-     "line": 51,
-     "text": "GameNative v1.4.1 keeps its HUD frame statistics in base units under frame generation (`frameSampleStride`, the generation multiplier while it runs, 1 otherwise), and its tuner takes a \"repeated-frame input\" only in Gamescope sessions (`PowerManager.kt`, lines 95–100 and 556–559, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026). That a Gamescope layer re-presents frames is the note's inference: check the layer's rate against the HUD at a known cap.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "No-root measurement on Android 17",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-     "belongs_to": "link 7; adds to D7.10 (GameNative's HUD, unlike SurfaceFlinger, reports game frames)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.10"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD17",
      "kind": "D",
-     "line": 52,
+     "line": 40,
      "text": "Banana Native's own timing lines: a `present latency:` line (a frame's last submission to its first refresh on screen, p50/p90 every 300 frames) and a `[vk] pace` line every `DM_VK_PACE_LOG` ms (default 5,000; 0 off), which its reference headed \"diagnostic, not phone-checked\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 43). The owner's 1 Dec logs carry pace lines (D18.27).",
      "label": "[doc]",
      "labels": [
@@ -92058,39 +91342,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD18",
-     "kind": "D",
-     "line": 53,
-     "text": "Android's Frame Pacing library (Swappy) documents that 30 fps on a 60 Hz panel without pacing gives frames of 49, 16 and 33 ms, and cures it with presentation timestamps (`VK_GOOGLE_display_timing`) and sync fences; its rate list for a 60+90+120 Hz device is 120, 90, 60, 45, 40 and 30 fps (developer.android.com, read 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D18.30 and L11.13 (what Swappy would give B18.9)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "B18.9",
-      "D18.30",
-      "L11.13"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD19",
      "kind": "D",
-     "line": 54,
+     "line": 41,
      "text": "Android's adaptive refresh rate (ARR, Android 15 and later) moves the panel in discrete steps that divide its tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multiple-refresh (MRR) or ARR, not both; `Display.hasArrSupport()` and `getSuggestedFrameRate(int)` are API 36 (source.android.com and Android 16's feature page, read 2 Dec 2026). Whether the Fold 7 reports ARR was not found.",
      "label": "[doc]",
      "labels": [
@@ -92118,7 +91372,7 @@
     {
      "id": "TQD20",
      "kind": "D",
-     "line": 55,
+     "line": 42,
      "text": "GSMArena's Fold 7 review (2025, launch firmware): the displays \"can go down to 24Hz to preserve power\", and Motion smoothness Standard \"caps the refresh rate to 60Hz\".",
      "label": "[report]",
      "labels": [
@@ -92146,7 +91400,7 @@
     {
      "id": "TQD21",
      "kind": "D",
-     "line": 56,
+     "line": 43,
      "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile, 7 Sep 2026); the Fold 7 is not named.",
      "label": "[report]",
      "labels": [
@@ -92174,7 +91428,7 @@
     {
      "id": "TQD22",
      "kind": "D",
-     "line": 57,
+     "line": 44,
      "text": "Since One UI 7, Game Booster's **Gaming motion smoothness** offers only 60 or 120 Hz (older One UI also 48 Hz), and Samsung says it \"won't affect games that have their own refresh rate setting\" (GSMArena news, 16 Dec 2024, One UI 7 beta; One UI 9 unchecked).",
      "label": "[report]",
      "labels": [
@@ -92200,7 +91454,7 @@
     {
      "id": "TQD23",
      "kind": "D",
-     "line": 58,
+     "line": 45,
      "text": "AOSP's multiple-refresh-rate policy: SurfaceFlinger picks a rate that is a multiple of the layers' requested rates (\"24 and 60 ... will pick 120Hz\"), and battery saver restricts the refresh rate to 60 Hz or lower (source.android.com, read 2 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -92228,7 +91482,7 @@
     {
      "id": "TQD24",
      "kind": "D",
-     "line": 59,
+     "line": 46,
      "text": "Banana Native's window frame rate after its fix (branch `android`, after v0.3.54): an LTPO panel on an Honor PNM-N49 (Adreno 840) followed the app's 30 fps request down to 30 Hz and hitched on the way back to 60, so the window now gets the highest rate used within `DM_VK_FRAME_RATE_HOLD` (5,000 ms); \"Not yet checked on the phone\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 32).",
      "label": "[other]",
      "labels": [
@@ -92257,7 +91511,7 @@
     {
      "id": "TQD25",
      "kind": "D",
-     "line": 60,
+     "line": 47,
      "text": "`adb shell device_config put game_overlay …` is probably not a no-root route on current Android: AOSP's list of namespaces adb may write without root has 11 entries and `game_overlay` is not one, and the shell's general `WRITE_DEVICE_CONFIG` is switched off by the flag `android.security.protect_device_config_flags`; the shell does hold `MANAGE_GAME_MODE`, so `cmd game set --fps` is the adb route (AOSP main, read 2 Dec 2026, the verification note's new finding 1). Refused on One UI is inferred, untested.",
      "label": "[doc]",
      "labels": [
@@ -92284,37 +91538,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD26",
-     "kind": "D",
-     "line": 61,
-     "text": "Google's figure for Game Mode's FPS throttling: \"up to a 50% GPU power reduction and a 20% system power reduction\" (developer.android.com, read 2 Dec 2026; device not named).",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 7; adds to C7.9 (the override is unproven as a cap; this is Google's claim for what a real cap saves)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C7.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD28",
      "kind": "D",
-     "line": 62,
+     "line": 48,
      "text": "`SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom` (API 36) report 0–100, 0 meaning no more resources, and throw `UnsupportedOperationException` where the device lacks them; Samsung support was not found (developer.android.com, read 2 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -92340,7 +91566,7 @@
     {
      "id": "TQD29",
      "kind": "D",
-     "line": 63,
+     "line": 49,
      "text": "Banana Native's release notes, as the note read them, date \"The GPU clock floor and the power hint follow an active frame rate cap, so there is less heat with a 30 or 40 fps cap\" to v0.3.50 (21 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -92370,7 +91596,7 @@
     {
      "id": "TQL1",
      "kind": "L",
-     "line": 69,
+     "line": 55,
      "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
      "from_chain": [
       "D10.14",
@@ -92388,7 +91614,7 @@
     {
      "id": "TQL2",
      "kind": "L",
-     "line": 70,
+     "line": 56,
      "text": "Only the phone's own read counts for its modes: GSMArena's \"down to 24 Hz\" is a launch-firmware review, while the doctor on the owner's phone read 10 Hz as well; the useful new fact is that Motion smoothness Standard holds 60 Hz, where a 40 cap judders.",
      "from_chain": [
       "D7.17",
@@ -92405,7 +91631,7 @@
     {
      "id": "TQO1",
      "kind": "O",
-     "line": 76,
+     "line": 62,
      "text": "Whether the phone imposes Android 17's memory limits after an update",
      "how": "`adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's",
      "needs": "phone, adb, an update the owner chooses",
@@ -92414,7 +91640,7 @@
     {
      "id": "TQO2",
      "kind": "O",
-     "line": 77,
+     "line": 63,
      "text": "The input delay of GameNative's FPS limiter at a 30 cap",
      "how": "A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure",
      "needs": "phone, a camera with a 240 fps mode",
@@ -92869,66 +92095,9 @@
    ],
    "lines": [
     {
-     "id": "TRD1",
-     "kind": "D",
-     "line": 36,
-     "text": "Energy a frame may cost = (budget − base) / frame rate. With a 1.2 W base (a reviewer's Fold 7 web-surfing runtime, 14 h 15 min on 17.07 Wh, about 150 cd/m², 2025 firmware) and a 4.5 W budget: 165 mJ at 20 fps, 110 mJ at 30, 82 mJ at 40, 55 mJ at 60; at 30 fps 60 mJ for a 3 W budget and 160 mJ for 6 W. Every extra 0.3 W of base takes 10 mJ off at 30 fps. Arithmetic re-run in the note's verification (power-budget-31).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "C. Energy per frame (inferred)",
-       "found_at_line": 143
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"C. Energy per frame (inferred)\"",
-     "belongs_to": "link 7; adds to D5.9 and D5.10 (a per-frame unit for the budget); overlaps TND17 (the energy-a-frame formula, its 1.2 W base and the 3, 4.5 and 6 W figures)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D5.10",
-      "D5.9"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TRD2",
-     "kind": "D",
-     "line": 37,
-     "text": "Energy per frame of 60 fps mobile games, from published whole-phone watts less the base: on reviewers' Fold 7s Honor of Kings 20 mJ (2.37 W at 60 fps), Peacekeeper Elite 24 mJ (3.36 W at 89.8 fps) and Genshin Impact about 47 mJ (about 4 W at 59.9 fps); on a Galaxy S25 Ultra Genshin 54-83 mJ (two testers), Honkai: Star Rail 78-79, Zenless Zone Zero 95 and Wuthering Waves 106 mJ; on a fan-cooled RedMagic 10 Pro Wuthering Waves 139 mJ. The 20, 83 and 106 mJ and the Fold 7's 47 mJ were re-derived in the verification (power-budget-31).",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/gap-power-budget.md",
-       "section": "",
-       "heading": "C. Energy per frame (inferred)",
-       "found_at_line": 143
-      }
-     ],
-     "source_text": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"C. Energy per frame (inferred)\"",
-     "belongs_to": "link 7; adds to D7.21 (the Genshin run that held 30 minutes); overlaps TND17 (Honor of Kings 20, Genshin 47, S25 Ultra Genshin 54-83, Star Rail 78, Wuthering Waves 106 mJ); overlaps XUD12 (MyDrivers' 2.37 W at 60 fps and 3.36 W at 89.8 fps)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "D7.21"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRD7",
      "kind": "D",
-     "line": 38,
+     "line": 36,
      "text": "A Galaxy S20 Ultra (a panel without LTPO) drew 472 mW at 60 Hz against 656 mW at 120 Hz on a black screen, 184 mW apart (SamMobile relaying AnandTech, 2020). No such reading exists for the Fold 7's LTPO panel.",
      "label": "[other]",
      "labels": [
@@ -92956,7 +92125,7 @@
     {
      "id": "TRD10",
      "kind": "D",
-     "line": 39,
+     "line": 37,
      "text": "An emulator overlay doubled the watts: in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, liquid cooling, 24 GB) in Resident Evil Requiem at 80-90 fps in GameHub, the overlay showed a 48.3 W peak; Wccftech's update (4 Apr 2026) gives 24.1 W, half the overlay figure, not a second measurement. Read in the verification's quote (power-budget-32).",
      "label": "[other]",
      "labels": [
@@ -92984,7 +92153,7 @@
     {
      "id": "TRD11",
      "kind": "D",
-     "line": 40,
+     "line": 38,
      "text": "The kit's README now steers runs whose heat and watts matter to wireless debugging with the cable out, and explains `frame window overruns`: the PC polled slower than the game layer's 128-frame history; keep wireless debugging on a strong 5 GHz link near the router (kit/README.md, the line on the connection and the troubleshooting table).",
      "label": "[doc]",
      "labels": [
@@ -93012,7 +92181,7 @@
     {
      "id": "TRD12",
      "kind": "D",
-     "line": 41,
+     "line": 39,
      "text": "GameNative's adaptive cap on master (AdaptiveFpsCap.kt, raw file read 4 Dec 2026): rungs are the cap, round(3/4) and round(1/2), never under 20, so 45 gives 45, 34, 23, 36 gives 36, 27 and 30 gives 30, 23. It steps up as well as down: after 60 cycles in a row within 1 fps of the cap while the clock tuner reports spare headroom, it probes one rung up and opens all clocks; it watches 15 cycles, and after 3 grace cycles one cycle more than 3 fps under the new cap steps back down and starts a backoff of 300, 600, then 1,200 cycles (`CYCLES_PER_MINUTE` 60: 5, 10, 20 min), during which no probe starts; a clean watch commits the rung. The downward step waits while a tuner holds the clocks back.",
      "label": "[doc]",
      "labels": [
@@ -93041,7 +92210,7 @@
     {
      "id": "TRD13",
      "kind": "D",
-     "line": 42,
+     "line": 40,
      "text": "AYN Thor (Snapdragon 8 Gen 2, fan) after new thermal paste (11 Oct 2026), one run on 13 Oct, GTA V benchmark at 1280x720: pass 4 52.4 against 55.4 fps, overall 45.7 against 48.7, inside the run spread; CPU 85.7 °C average and 88 °C peak against 88.1 and 90 before; the CPU clocks already ran at their maximum, so a fan-cooled handheld shows no thermal penalty in this test (tarikbc/gtav-android, main, `docs/how-it-works/PERFORMANCE.md`).",
      "label": "[other]",
      "labels": [
@@ -93070,7 +92239,7 @@
     {
      "id": "TRD14",
      "kind": "D",
-     "line": 43,
+     "line": 41,
      "text": "On the Xiaomi 17T Pro (Dimensity 9500, cooling not stated), scripted driving at 38-40 fps held the big cores at 1.8-2.7 GHz of 3.5 / 4.2 GHz (0.43-0.64 of the prime core's top clock) with the CPU at 82-90 °C (GameNative discussion #2173, 17 Oct 2026, quoted in the verification).",
      "label": "[other]",
      "labels": [
@@ -93098,7 +92267,7 @@
     {
      "id": "TRD16",
      "kind": "D",
-     "line": 44,
+     "line": 42,
      "text": "A REDMAGIC 11 Pro (Snapdragon 8 Elite Gen 5, liquid cooling and fan) in Red Dead Redemption 2 at 720p low: its top \"Diablo\" power profile lifted the low 40s to the low 50s fps (about +25 %) at a shown 40 W (45 W peak), by the same GameHub overlay that doubled the watts in TRD10, so most likely about 20 W [inferred] (ETA Prime, 5 Apr 2026).",
      "label": "[other]",
      "labels": [
@@ -93124,7 +92293,7 @@
     {
      "id": "TRD20",
      "kind": "D",
-     "line": 45,
+     "line": 43,
      "text": "None of the kit's GameNative patches (0001-0006) calls `Surface.setFrameRate`, which report 11's cap-ladder item (section 6, item 4) asked for on the game surface, with the acceptance \"no 1% low below the rung minus 10%\" over a 30-minute run at 120 Hz (a text search of the six patches finds no call).",
      "label": "[doc]",
      "labels": [
@@ -93152,7 +92321,7 @@
     {
      "id": "TRD21",
      "kind": "D",
-     "line": 46,
+     "line": 44,
      "text": "GameNative's telemetry for GTA V Enhanced (180 days to 29 Nov 2026) on two Snapdragon 8 Elite devices: Galaxy S25 Ultra 194 sessions, 56 % playable, median 59 fps; AYN Odin 3 412 sessions, 58 %, median 57 (report 01's table). No settings are published, so whether frame generation, menus or the lack of a VSync Half lock lift them is unknown.",
      "label": "[8E]",
      "labels": [
@@ -93180,7 +92349,7 @@
     {
      "id": "TRD23",
      "kind": "D",
-     "line": 47,
+     "line": 45,
      "text": "Swap2-Native's Ocarina note (main, read 4 Dec 2026): entering Castle Town on a 16 GB POCO F7 Ultra on 891.14 the game fell to 0.1-0.5 fps for minutes, with 5.9 GiB of the process in swap and 13,000 major faults a second (24 Nov 2026); with a 1,280 MiB image-cache ceiling it ran about 12 fps against about 14.5 without, so the ceiling no longer applies on 16 GB there.",
      "label": "[8E]",
      "labels": [
@@ -93209,7 +92378,7 @@
     {
      "id": "TRD24",
      "kind": "D",
-     "line": 48,
+     "line": 46,
      "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
      "label": "[doc]",
      "labels": [
@@ -93237,7 +92406,7 @@
     {
      "id": "TRL1",
      "kind": "L",
-     "line": 54,
+     "line": 52,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -93255,7 +92424,7 @@
     {
      "id": "TRL2",
      "kind": "L",
-     "line": 55,
+     "line": 53,
      "text": "Screen power is a large share of a 3.5 W budget: maximum brightness costs 0.36-0.61 W at idle on same-chip and Fold 6 phones and the inner screen 0.14-0.43 W more than the cover, each about 4-17 % of the budget. An A/B or a watt reading means little unless brightness and screen are the same in both arms; a 60 Hz panel mode would save at most about 0.2 W.",
      "from_chain": [
       "D5.9"
@@ -93274,7 +92443,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 61,
+     "line": 59,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -93283,7 +92452,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 62,
+     "line": 60,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -93292,7 +92461,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 63,
+     "line": 61,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",
@@ -98139,40 +97308,9 @@
      "contradicts": []
     },
     {
-     "id": "KGD9",
-     "kind": "D",
-     "line": 29,
-     "text": "Report 11's grades for its targets on a bare 16 GB Fold 7 over 20–30 minutes: GTA V Legacy 30 \"extrapolated\"; Ocarina 30 in light scenes \"measured elsewhere (Adreno 830 and 840 phones)\" and 20 outdoors \"extrapolated from 17–26 fps logs\"; NFL Street 60 and Ship of Harkinian 60 \"unknown (not measured)\".",
-     "label": "[inferred]",
-     "labels": [
-      "[inferred]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/11-claude-fact-check-of-gemini-f7rk-unified.md",
-       "section": "8",
-       "heading": "",
-       "found_at_line": 203
-      }
-     ],
-     "source_text": "[research/11](../../research/11-claude-fact-check-of-gemini-f7rk-unified.md), section 8",
-     "belongs_to": "link 7; agrees with C7.1, C7.3, C7.4 and C19.6 (none proven on this phone)",
-     "links": [
-      7
-     ],
-     "chain_ids": [
-      "C19.6",
-      "C7.1",
-      "C7.3",
-      "C7.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "KGL1",
      "kind": "L",
-     "line": 35,
+     "line": 34,
      "text": "To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
      "from_chain": [
       "D19.37",

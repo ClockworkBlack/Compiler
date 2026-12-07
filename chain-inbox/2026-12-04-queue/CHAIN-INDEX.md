@@ -736,9 +736,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link5.md
 
 - **Title:** research/13-measurement-gaps, link 5: error bars on the heat numbers and the CPU's share of the heat
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7.md
 
@@ -864,7 +864,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 17: GTA V's in-game settings, scaling, and Banana Native's memory settings
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18.md
 

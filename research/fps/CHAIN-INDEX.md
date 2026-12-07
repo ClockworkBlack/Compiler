@@ -2,15 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 43; not cited: 3.
-- Sections: 494; in the chain: 315; not cited yet: 179.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 164 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 46; cited by the chain: 44; not cited: 2.
+- Sections: 494; in the chain: 325; not cited yet: 169.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 154 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the FPS research
-- `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
 - `notes/verification/README.md`: Fact-check files
 
 ## Files
@@ -115,7 +114,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
 | 5. Stack settings | **not cited yet**; staged as YBD10, YBD4, YBD5, YBD6 … |
-| 6. In-game settings | D14.60 |
+| 6. In-game settings | D7.165, D14.60 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
 | 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
@@ -294,12 +293,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Verdict per stack | **not cited yet**; staged as YAD10 |
 | Claims | D3.32, D3.33, D3.34, D7.78, D7.79, D7.80, D7.81, D7.82, D7.83, D7.84, D10.167, D10.168, D16.73, D16.74, D17.60, D17.61, D17.62, D18.137, D18.138, D18.139, D18.140, D18.141, D18.142, D18.143 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as YAD10 |
-| Measurement tables | **not cited yet**; staged as TQD1, TYD1, YAD11, YAD16 … |
+| Measurement tables | (inside it) |
 | · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet**; staged as TYD1 |
 | · Ocarina on the same SoC as the Fold 7 (AYN Odin 3, Adreno 830, 26 Nov 2026) | **not cited yet**; staged as YFD2 |
 | · Frame generation cost in Banana Native | **not cited yet**; staged as YAD11 |
 | · Ocarina with LSFG over 30 minutes (AYN Thor, Adreno 740, Turnip Gen8 V32, Banana 0.3.51, 30 cap, DM_LSFG_MULT=2 DM_LSFG_TARGET=60) | **not cited yet**; staged as YAD16 |
-| · Latency arithmetic (inferred) | **not cited yet**; staged as TQD1 |
+| · Latency arithmetic (inferred) | D7.166 |
 | Levers | **not cited yet**; staged as YAD15 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TWD1 |
 | Dead ends | **not cited yet**; staged as YAD32 |
@@ -317,10 +316,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as TSD3 |
 | Claims | **not cited yet**; staged as TSD10, TSD11, TSD12, TSD13 … |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD17, TSD18 |
-| Measurement tables | **not cited yet**; staged as TQD2, TQD3, TQD4, TSD6 … |
+| Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
 | · B. Memory maps against the 65,530 limit | **not cited yet**; staged as TSD6 |
-| · C. Android 17 Memory Limiter platform limits (AOSP documentation) | **not cited yet**; staged as TQD2, TQD3, TQD4 |
+| · C. Android 17 Memory Limiter platform limits (AOSP documentation) | D7.167, D7.168, D7.169 |
 | · D. GTA V memory in a Wine container | **not cited yet**; staged as XYD1 |
 | Levers | **not cited yet**; staged as TQD5 |
 | Checklists | **not cited yet**; staged as TQD2, XYD3 |
@@ -340,17 +339,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D7.64 |
-| Definitions | **not cited yet**; staged as TQD6, TQD7, TQD8, research-fps-link7-03 |
-| · What serious sources measure | **not cited yet**; staged as TQD6, TQD7, TQD8 |
+| Definitions | (inside it) |
+| · What serious sources measure | D7.170, D7.171, D7.172 |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
 | Pacing on the Fold 7 panels | D7.120, D7.121, D7.122 |
 | Where to cap | (inside it) |
-| · PC and Linux evidence | **not cited yet**; staged as TQD10, TQD9 |
+| · PC and Linux evidence | D7.173, D7.174 |
 | · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
-| No-root measurement on Android 17 | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
-| · Recipe | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
+| No-root measurement on Android 17 | D7.175, D7.176, D7.177 |
+| · Recipe | (by its parent section) |
 | Adaptive caps | D5.422, D7.123 |
 | Claims | D5.457 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
@@ -401,7 +400,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Working for the derived figures (all inferred) | D5.436 |
 | Levers | **not cited yet**; staged as TED8 |
 | Contradictions with the earlier reports | **not cited yet**; staged as HD34 |
-| Dead ends | **not cited yet**; staged as TND7 |
+| Dead ends | D7.178, D7.179 |
 | Open questions | **not cited yet**; staged as RD1 |
 | Sources | **not cited yet** |
 
@@ -456,12 +455,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445, D5.446, D5.447, D5.448 |
+| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445, D5.446, D5.447, D5.448, D7.180, D7.181, D7.182, D7.183 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · A. Measured watts (and watts derived from measured runtimes) | (the file as a whole) |
 | · B. Heat balance from Notebookcheck's surface grids (inferred) | D5.449, D5.450 |
-| · C. Energy per frame (inferred) | (the file as a whole) |
+| · C. Energy per frame (inferred) | D7.184, D7.185 |
 | · D. Display share (measured and derived) | D5.492, D5.493 |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
 | Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491 |

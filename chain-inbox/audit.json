@@ -22981,31 +22981,10 @@
    "from": ""
   },
   {
-   "id": "XGD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Two passing runs of two bound the share of failing sessions only below 78 % (95 %).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 2",
-   "belongs_to": "link 7; FPS 07 section 5's \"two passing runs\" is not a verdict",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "XGO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24770,35 +24749,10 @@
    "from": ""
   },
   {
-   "id": "YED3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15: compare before folding in"
-   ],
-   "text": "`-benchmark -benchmarkFrameTimes` runs GTA V's five scripted passes and exits; only the last, 117 s driving pass is judged, and the line must be removed afterwards. Nobody has used it on an 8 Elite device.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 6",
-   "belongs_to": "link 7; a repeatable CPU-bound reading for an A/B, not a floor test (D7.15 needs minutes of play)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "YED4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:24",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24824,7 +24778,7 @@
    "id": "YED5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24845,7 +24799,7 @@
    "id": "YED6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24872,7 +24826,7 @@
    "id": "YED7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:27",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24900,7 +24854,7 @@
    "id": "YED8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24927,7 +24881,7 @@
    "id": "YED9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24953,7 +24907,7 @@
    "id": "YEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24977,7 +24931,7 @@
    "id": "YEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link17.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31171,39 +31125,10 @@
    "from": ""
   },
   {
-   "id": "TDD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.42, D7.33, S18.3: compare before folding in"
-   ],
-   "text": "In Banana Native v0.3.54 a playing movie is stepped at 30 whatever frame rate cap is set: `fps_step_cap` returns 30 while a movie plays, before it reads the cap (\"a movie: its player takes a picture per game frame, paced for the Switch's 30\"; `dm/gfx/nvn/hle_nvn.c` lines 2298–2309, public mirror Kaoz625/BananaNative, tag `v0.3.54`). Upstream's later code, on the mirror's `preview` branch as read on 4 Dec 2026 (lines 2339–2352, naming upstream commit `9f824c7d`), steps a movie of 50 or more pictures a second at 60 \"whatever the target or the frame limit\" unless its thermal cap is on, and gives the reason: \"Ocarina of Time's 60-picture AV1 movies played at half speed at a 30 fps cap\". That commit is not among the F7 build's picks (`banana/picks.tsv`). So the half-speed opening movie is the base's movie rule: in the F7 builds a 60 cap would most likely not cure it, and a 20 cap or build 4's 20 fps hold would not slow a movie further [inferred].",
-   "labels": [
-    "[doc]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), \"General\"",
-   "belongs_to": "link 18 (and link 7); explains D18.42 and qualifies S18.3's note (\"at 30 the opening movie played at half speed\"): the cap is not the cause, and upstream has a cure; D7.33; overlaps TCD12 (the same function: a movie is stepped at 30 whatever the cap)",
-   "links": [
-    7,
-    18
-   ],
-   "touches": [
-    "D18.42",
-    "D7.33",
-    "S18.3"
-   ],
-   "from": ""
-  },
-  {
    "id": "TDD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31232,7 +31157,7 @@
    "id": "TDD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31259,7 +31184,7 @@
    "id": "TDD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31288,7 +31213,7 @@
    "id": "TDL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -31315,7 +31240,7 @@
    "id": "TDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31332,7 +31257,7 @@
    "id": "TDO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31349,7 +31274,7 @@
    "id": "TDO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33882,31 +33807,10 @@
    "from": ""
   },
   {
-   "id": "KZD57",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On a Nexus 9 (Android 6), an identical CPU-bound workload after each fresh boot gave a different energy distribution; the study runs variants in rotated round-robin order so close-in-time runs share a battery state (Bokhari and others, arXiv 2004.04500, 2020).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), \"Claims\"",
-   "belongs_to": "link 7; supports A B B A order (XGL3); here each run must also start cool",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KZL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33929,7 +33833,7 @@
    "id": "KZL4",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33954,7 +33858,7 @@
    "id": "KZO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33971,7 +33875,7 @@
    "id": "KZO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33988,7 +33892,7 @@
    "id": "KZO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34005,7 +33909,7 @@
    "id": "KZO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34170,35 +34074,10 @@
    "from": ""
   },
   {
-   "id": "JAD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.5: compare before folding in"
-   ],
-   "text": "Order-of-magnitude estimate for GTA V at a 30 cap on the Fold 7, from an AYN Thor (Snapdragon 8 Gen 2) CPU profile at unrecorded clocks and the tuner's per-core watts: CPU 1.0–1.7 W near 2 GHz or 1.6–3.3 W with free clocks, GPU 0.3–1.4 W, base 0.9–1.2 W; 2.2–4.3 W in all (clamped) or 2.8–5.9 W (free); the CPU 28–59 % (clamped) or 38–73 % (free). The arithmetic was re-run by the fact-check.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), section 1",
-   "belongs_to": "link 7; beside D7.5 (the Thor's main-thread pacing): the CPU may be GTA V's largest heat share at a 30 cap",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "JAD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34223,7 +34102,7 @@
    "id": "JAD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34248,7 +34127,7 @@
    "id": "JAD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34269,7 +34148,7 @@
    "id": "JAD27",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -34294,7 +34173,7 @@
    "id": "JAL5",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34316,7 +34195,7 @@
    "id": "JAO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34333,7 +34212,7 @@
    "id": "JAO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34350,7 +34229,7 @@
    "id": "JAO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34367,7 +34246,7 @@
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34384,7 +34263,7 @@
    "id": "JAO5",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34401,7 +34280,7 @@
    "id": "JAO6",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -34418,7 +34297,7 @@
    "id": "JAO7",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42118,35 +41997,10 @@
    "from": ""
   },
   {
-   "id": "TSD49",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.9: compare before folding in"
-   ],
-   "text": "Samsung's Game Booster per-game \"Customisations for individual games\" offered an FPS slider of 20, 30, 40, 50 and 60 on One UI 7 (SamMobile, 7 Feb 2025); not verified on One UI 8 or 9, a Fold 7 or a Vulkan-presenting runner.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 7; adds to YAD32 (staged: the same menu's frame booster) and C7.9",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD53",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42172,7 +42026,7 @@
    "id": "TSD54",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42198,7 +42052,7 @@
    "id": "TSD58",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:65",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42227,7 +42081,7 @@
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42250,7 +42104,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42273,7 +42127,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:78",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42294,7 +42148,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:79",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:78",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44846,36 +44700,10 @@
    "from": ""
   },
   {
-   "id": "TMD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.9, D7.28: compare before folding in"
-   ],
-   "text": "Google's figure for Android's OS-level frame-rate throttle (Game Mode): \"up to a 50% GPU power reduction and a 20% system power reduction\", no device named.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-   "belongs_to": "link 7; beside D7.28 and C7.9 (the override is a refresh vote here): a saving claimed for capping, not shown on any Fold 7",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.9",
-    "D7.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44901,7 +44729,7 @@
    "id": "TMD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -44927,7 +44755,7 @@
    "id": "TMD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44949,7 +44777,7 @@
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44968,59 +44796,10 @@
    "from": "phone, a USB-C hub, the PPS charger"
   },
   {
-   "id": "TND7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1, D7.21: compare before folding in"
-   ],
-   "text": "— No fps-over-time log of 30 minutes or more on a Fold 7 was found in reviews (searched 2 Dec 2026). The nearest: Geek Culture tested Wuthering Waves, Zenless Zone Zero, Genshin Impact and PUBG Mobile on a Fold 7 with PerfDog, but its numbers are only in a video; its text says \"a mixed bag, bogged down by inconsistent performance and thermal management\" (verification file, new finding 7).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Dead ends\"",
-   "belongs_to": "link 7; why C7.1's floors rest on the owner's own runs; adds to D7.21",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Honor of Kings at 60 FPS on a reviewer's Fold 7 at 2.37 W (MyDrivers) against 119.8 FPS on a Xiaomi 15 at 3.65 W (a leaker's chart, GSMArena 25 Oct 2024) fit about 1.1 W plus 21 mJ a frame: doubling the frame rate cost 54 % more power. Different phones, screens and labs: indicative only.",
-   "labels": [
-    "[F7-other]",
-    "[8E]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 7; a light game's power is far from square in frame rate (contrast TND16)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TND16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45043,112 +44822,10 @@
    "from": ""
   },
   {
-   "id": "TND17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10, D5.52: compare before folding in"
-   ],
-   "text": "Energy a frame may cost = (budget − base) / frame rate. With a base of about 1.2 W (a reviewer's Fold 7 web-browsing runtime, about 150 cd/m², 2025 firmware): at 30 fps about 60 mJ at a 3 W budget, 93 mJ at 4 W, 110 mJ at 4.5 W, 160 mJ at 6 W; at 4.5 W 165 mJ at 20 fps and 55 mJ at 60 fps. Measured costs: Honor of Kings 20 mJ and Genshin about 47 mJ on reviewers' Fold 7s; Genshin 54–83 mJ, Star Rail 78 mJ, Wuthering Waves 106 mJ on a Galaxy S25 Ultra (arithmetic re-run in the verification file, claim 31). Each extra 0.3 W of base takes 10 mJ off at 30 fps.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 7; a per-frame form of D5.10 and D5.52's watt targets",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.10",
-    "D5.52"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "Wccftech's update (4 Apr 2026): in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, Adreno 840, liquid cooling) running Resident Evil Requiem at 80–90 FPS through GameHub, the overlay showed a 48.3 W peak but GameHub \"was reporting a faulty reading that doubled the displayed wattage\"; the peak was 24.1 W (half the overlay figure, not a second measurement; quote re-read in the verification file, claim 32).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 7; why D7.37's kit watts and any overlay's need a battery-percentage cross-check",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "AOSP's \"Measure device power\" page: a fuel gauge's resolution and update rate depend on the gauge chip, its sense resistor and the driver; \"Even with identical test environments, measurements are not guaranteed to be of high absolute accuracy\"; compare long A/B runs from the same starting charge, and a 1-minute window averages the noise (examples are Nexus devices with 175.8 ms or 3.5 s updates; nothing Samsung-specific).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D7.37: per-sample watts are noise, a minute's mean is the unit",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TND23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.37: compare before folding in"
-   ],
-   "text": "AOSP's `BatteryService.java` (GitHub mirror `aosp-mirror/platform_frameworks_base`, ref `main`, read 4 Dec 2026): `cmd battery get [-f]` offers `current_now` and `current_average`, in microamps, only when the flag `batteryServiceSupportCurrentAdbCommand` is on; `dumpsys battery` prints \"Charge counter\", \"voltage\" (mV) and \"temperature\" (tenths of °C) but no current; `unplug` is \"Force battery unplugged, freezing battery state.\"; `suspend_input` (\"Suspend charging even if plugged in.\") exists only on debuggable builds.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"Claims\"",
-   "belongs_to": "link 7; a second adb route to D7.37's current; HD62 (staged) holds the `dumpsys` part, and on this phone Samsung's own `current now` line is in µA (GD59, staged)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.37"
-   ],
-   "from": ""
-  },
-  {
    "id": "TND30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45170,35 +44847,10 @@
    "from": ""
   },
   {
-   "id": "TNL3",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "At a planning budget of about 4 W and a 1.2 W base, a 30 fps cap may spend about 93 mJ a frame; a Fold 7 held Genshin at about 47 mJ a frame for 30 minutes, so a capped game at or under about 90 mJ a frame should hold, and the owner's minutes 2–5 of `f7 bench` unplugged give the game's own figure.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (L7.2, L7.13)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.52",
-    "D7.21",
-    "L7.13",
-    "L7.2"
-   ],
-   "from": "TND17, TND28, D7.21, D5.52"
-  },
-  {
    "id": "TNO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45219,7 +44871,7 @@
    "id": "TNO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45467,108 +45119,10 @@
    "from": "the video, or the phone and the owner's charger"
   },
   {
-   "id": "TQD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.5, D7.10: compare before folding in"
-   ],
-   "text": "Latency of frame generation, worked out from Banana Native's documented \"one game frame behind\": with 2x generation the picture is held one game frame, so the delay grows by about 33.3 ms at a 30 fps base, 50 ms at 20 and 66.7 ms at 15, plus the generation time (2–5 ms on the GPU paths, 11–22 ms on the NPU path of the open PR #703). No latency with and without generation has been measured on any Adreno 830 device.",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Latency arithmetic (inferred)\"",
-   "belongs_to": "link 7; adds to D7.10 (cost in delay, not only in GPU time); one more reason for C7.5",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.5",
-    "D7.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Android 17's Memory Limiter, AOSP's default tiers: a phone with MemTotal 9,216 to under 14,336 MiB (the 12 GB tier) gets 8,192 MiB per app while visible, throttling (`memory.high`) from 7,373 MiB (90 %), 4,096 MiB while not visible and 4,096 MiB of swap per process; the 8 GB tier (6,800 to under 9,216 MiB) 5,120 / 4,608 / 3,072 / 3,072 MiB; below 3,200 MiB or from 18,432 MiB no default limits apply. Read on AOSP's undated page on 2 Dec 2026, as quoted in the verification note (row memory-stability-20).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-   "belongs_to": "link 7; adds to D7.29 (which holds only the 16 GB tier's 10,240 MiB); none of it applies before an update to Android 17",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29, L7.8: compare before folding in"
-   ],
-   "text": "On the Memory Limiter's 16 GB tier (MemTotal 14,336 to under 18,432 MiB) the limit for an app with no visible process is 5,120 MiB, half the visible 10,240, and swap is capped at 5,120 MiB per process; a foreground-service process counts as not visible, so an app that leaves the screen falls to the lower limit (AOSP's page, as quoted in the verification note's row memory-stability-20 and new finding 6).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-   "belongs_to": "link 7; adds to D7.29 and to the stay-in-the-game rule (L7.8)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.29",
-    "L7.8"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A 12 GB Galaxy S25 reports 11,114 MiB MemTotal (Banana Native issue #396, as Banana Native's `memory.md` gives it), so a 12 GB Snapdragon 8 Elite Galaxy falls in the limiter's 12 GB tier.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"C. Android 17 Memory Limiter platform limits (AOSP documentation)\"",
-   "belongs_to": "link 7; read in the verification note (row memory-stability-20); places the 12 GB Fold 7 by analogy, not by its own reading",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TQD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45592,128 +45146,10 @@
    "from": ""
   },
   {
-   "id": "TQD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15, D7.16: compare before folding in"
-   ],
-   "text": "Android vitals' slow session, in Google's words: more than 25 % of frames slow, a frame being slow when it is not presented within 50 ms of the previous one (20 FPS metric) or misses the 34 ms target (30 FPS metric); monitoring begins only after the game has run one minute, and sessions are judged from the present-to-present histogram of any SurfaceFlinger layer the app owns. Read on developer.android.com and the Play reporting API on 2 Dec 2026, as quoted in the verification note (rows 06 and 51).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-   "belongs_to": "link 7; adds to D7.16 (the first minute left out and the per-layer histogram, which D7.15's \"minutes 2–30\" follows)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15",
-    "D7.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.16: compare before folding in"
-   ],
-   "text": "Android's Frame Rate guide tracks average, P90 FPS (\"consistent baseline\") and P99 FPS (\"stutter indicator\"), both from the `presentToPresent` histogram, and warns that \"A game might avoid the Slow Session threshold but still suffer from micro-stuttering\" (developer.android.com, read 2 Dec 2026, as quoted in the verification note, row 06).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-   "belongs_to": "link 7; adds to D7.16 (Google itself says its 25 % line can pass a stuttering game)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.15: compare before folding in"
-   ],
-   "text": "CapFrameX (blog of 31 May 2020, updated 10 Aug 2022): \"there is no clear definition of how x% low values are to be calculated\" and \"percentiles are not about times, but only about frames\"; its \"low average\" is the mean of the slowest x % of frames and its \"low integral\" the rate the run is below for x % of its time (quoted in the verification note, row 06).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"What serious sources measure\"",
-   "belongs_to": "link 7; why D7.15 defines its own late-frame share instead of a \"1 % low\"",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Blur Busters' G-SYNC 101 input-lag tests (2017, page modified 29 Nov 2026; a PC, Overwatch, a high-speed camera): in-game frame limiters add no measurable delay, RTSS up to 1 frame, the legacy NVIDIA Inspector limiter 2 frames (2 to 3.5 with G-SYNC).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"PC and Linux evidence\"",
-   "belongs_to": "link 7; the only measured ranking of limiter places; GameNative's present-side gate is outside the game, so up to about one frame is the expectation, unmeasured (TQO2)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TQD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A Steam Deck's Gamescope frame limiter (SteamOS 3.2 beta, one tester, 240 fps camera, Rogue Legacy 2, Wccftech of 2 May 2022): input latency 31.8 ms uncapped at 60 Hz, 75.8 ms at a 60 cap, 145.9 ms at a 30 cap; at 40 Hz 34.3 ms uncapped, 121.1 ms at a 40 cap and 232.0 ms at a 20 cap; a game's own cap (Rocket League, 50 fps at 50 Hz) added \"minimal to no\" latency. May not describe today's SteamOS.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"PC and Linux evidence\"",
-   "belongs_to": "link 7; the one measured compositor-limiter delay, on another Gamescope; nothing like it exists for GameNative (TQO2)",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TQD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45740,7 +45176,7 @@
    "id": "TQD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -45761,7 +45197,7 @@
    "id": "TQD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45785,81 +45221,10 @@
    "from": ""
   },
   {
-   "id": "TQD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Samsung's GPUWatch (Developer options › GPUWatch) is an overlay of \"GPU work, resource allocation, processor status\"; Samsung's page lists devices only up to Android R and does not say what its FPS figure counts.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-   "belongs_to": "link 7; a sanity check at most; untried on this phone",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TQD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B7.1: compare before folding in"
-   ],
-   "text": "An F-Droid overlay, FPS Meter 4.0 (28 Nov 2026), reads frames either from the Choreographer (\"Measures display refresh and vsync pace\", the display's cadence, not the game's frames) or from SurfaceFlinger through Shizuku, without root.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-   "belongs_to": "link 7; adds to B7.1 (a Shizuku route): only its SurfaceFlinger mode counts game frames",
-   "links": [
-    7
-   ],
-   "touches": [
-    "B7.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.10: compare before folding in"
-   ],
-   "text": "GameNative v1.4.1 keeps its HUD frame statistics in base units under frame generation (`frameSampleStride`, the generation multiplier while it runs, 1 otherwise), and its tuner takes a \"repeated-frame input\" only in Gamescope sessions (`PowerManager.kt`, lines 95–100 and 556–559, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026). That a Gamescope layer re-presents frames is the note's inference: check the layer's rate against the HUD at a known cap.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"No-root measurement on Android 17\"",
-   "belongs_to": "link 7; adds to D7.10 (GameNative's HUD, unlike SurfaceFlinger, reports game frames)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45881,39 +45246,10 @@
    "from": ""
   },
   {
-   "id": "TQD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches B18.9, D18.30, L11.13: compare before folding in"
-   ],
-   "text": "Android's Frame Pacing library (Swappy) documents that 30 fps on a 60 Hz panel without pacing gives frames of 49, 16 and 33 ms, and cures it with presentation timestamps (`VK_GOOGLE_display_timing`) and sync fences; its rate list for a 60+90+120 Hz device is 120, 90, 60, 45, 40 and 30 fps (developer.android.com, read 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 7; adds to D18.30 and L11.13 (what Swappy would give B18.9)",
-   "links": [
-    7,
-    11,
-    18
-   ],
-   "touches": [
-    "B18.9",
-    "D18.30",
-    "L11.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45938,7 +45274,7 @@
    "id": "TQD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45964,7 +45300,7 @@
    "id": "TQD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:56",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -45990,7 +45326,7 @@
    "id": "TQD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46011,7 +45347,7 @@
    "id": "TQD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:58",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46037,7 +45373,7 @@
    "id": "TQD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:59",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46063,7 +45399,7 @@
    "id": "TQD25",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:60",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46087,35 +45423,10 @@
    "from": ""
   },
   {
-   "id": "TQD26",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.9: compare before folding in"
-   ],
-   "text": "Google's figure for Game Mode's FPS throttling: \"up to a 50% GPU power reduction and a 20% system power reduction\" (developer.android.com, read 2 Dec 2026; device not named).",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 7; adds to C7.9 (the override is unproven as a cap; this is Google's claim for what a real cap saves)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD28",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46136,7 +45447,7 @@
    "id": "TQD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46161,7 +45472,7 @@
    "id": "TQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:69",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46185,7 +45496,7 @@
    "id": "TQL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46209,7 +45520,7 @@
    "id": "TQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:76",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46226,7 +45537,7 @@
    "id": "TQO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:77",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46240,62 +45551,10 @@
    "from": "phone, a camera with a 240 fps mode"
   },
   {
-   "id": "TRD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.10, D5.9: compare before folding in"
-   ],
-   "text": "Energy a frame may cost = (budget − base) / frame rate. With a 1.2 W base (a reviewer's Fold 7 web-surfing runtime, 14 h 15 min on 17.07 Wh, about 150 cd/m², 2025 firmware) and a 4.5 W budget: 165 mJ at 20 fps, 110 mJ at 30, 82 mJ at 40, 55 mJ at 60; at 30 fps 60 mJ for a 3 W budget and 160 mJ for 6 W. Every extra 0.3 W of base takes 10 mJ off at 30 fps. Arithmetic re-run in the note's verification (power-budget-31).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"C. Energy per frame (inferred)\"",
-   "belongs_to": "link 7; adds to D5.9 and D5.10 (a per-frame unit for the budget); overlaps TND17 (the energy-a-frame formula, its 1.2 W base and the 3, 4.5 and 6 W figures)",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "D5.10",
-    "D5.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TRD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.21: compare before folding in"
-   ],
-   "text": "Energy per frame of 60 fps mobile games, from published whole-phone watts less the base: on reviewers' Fold 7s Honor of Kings 20 mJ (2.37 W at 60 fps), Peacekeeper Elite 24 mJ (3.36 W at 89.8 fps) and Genshin Impact about 47 mJ (about 4 W at 59.9 fps); on a Galaxy S25 Ultra Genshin 54-83 mJ (two testers), Honkai: Star Rail 78-79, Zenless Zone Zero 95 and Wuthering Waves 106 mJ; on a fan-cooled RedMagic 10 Pro Wuthering Waves 139 mJ. The 20, 83 and 106 mJ and the Fold 7's 47 mJ were re-derived in the verification (power-budget-31).",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[fps/notes/gap-power-budget](../../research/fps/notes/gap-power-budget.md), \"C. Energy per frame (inferred)\"",
-   "belongs_to": "link 7; adds to D7.21 (the Genshin run that held 30 minutes); overlaps TND17 (Honor of Kings 20, Genshin 47, S25 Ultra Genshin 54-83, Star Rail 78, Wuthering Waves 106 mJ); overlaps XUD12 (MyDrivers' 2.37 W at 60 fps and 3.36 W at 89.8 fps)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "D7.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46320,7 +45579,7 @@
    "id": "TRD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46345,7 +45604,7 @@
    "id": "TRD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46370,7 +45629,7 @@
    "id": "TRD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46397,7 +45656,7 @@
    "id": "TRD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46424,7 +45683,7 @@
    "id": "TRD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46449,7 +45708,7 @@
    "id": "TRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46470,7 +45729,7 @@
    "id": "TRD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46495,7 +45754,7 @@
    "id": "TRD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46520,7 +45779,7 @@
    "id": "TRD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46547,7 +45806,7 @@
    "id": "TRD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:48",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -46573,7 +45832,7 @@
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:54",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46596,7 +45855,7 @@
    "id": "TRL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46619,7 +45878,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:61",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46640,7 +45899,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -46661,7 +45920,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49129,39 +48388,10 @@
    "from": ""
   },
   {
-   "id": "KGD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C19.6, C7.1, C7.3, C7.4: compare before folding in"
-   ],
-   "text": "Report 11's grades for its targets on a bare 16 GB Fold 7 over 20–30 minutes: GTA V Legacy 30 \"extrapolated\"; Ocarina 30 in light scenes \"measured elsewhere (Adreno 830 and 840 phones)\" and 20 outdoors \"extrapolated from 17–26 fps logs\"; NFL Street 60 and Ship of Harkinian 60 \"unknown (not measured)\".",
-   "labels": [
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[research/11](../../research/11-claude-fact-check-of-gemini-f7rk-unified.md), section 8",
-   "belongs_to": "link 7; agrees with C7.1, C7.3, C7.4 and C19.6 (none proven on this phone)",
-   "links": [
-    7,
-    19
-   ],
-   "touches": [
-    "C19.6",
-    "C7.1",
-    "C7.3",
-    "C7.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "KGL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link19.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -62281,7 +61511,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 61,
+   "staged": 60,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -62317,7 +61547,7 @@
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 42,
+   "staged": 41,
    "nothing to fold in": 8
   },
   "research/13-banana-native": {
@@ -62365,7 +61595,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 164,
+   "staged": 154,
    "nothing to fold in": 15
   },
   "research/gamenative": {

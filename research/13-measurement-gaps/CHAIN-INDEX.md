@@ -103,7 +103,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as KZD51 |
-| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D7.116, D20.83, D20.84, D20.85, D20.86, D20.88, D20.90, D20.91 |
+| Claims | D5.271, D5.371, D5.372, D5.373, D5.374, D5.375, D5.376, D7.104, D7.105, D7.106, D7.107, D7.108, D7.109, D7.110, D7.116, D20.83, D20.84, D20.85, D20.86, D20.88, D20.90, D20.91, D20.92 |
 | Verbatim quotes | **not cited yet**; staged as KZD37 |
 | Working tables | (inside it) |
 | · A. The repository's derived numbers, with an honest interval (inferred) | D5.377, D5.378 |

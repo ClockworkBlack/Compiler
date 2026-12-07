@@ -1,6 +1,6 @@
 # research/13-measurement-gaps, link 5: error bars on the heat numbers and the CPU's share of the heat
 
-> **Slice:** `research-13-measurement-gaps-link5` · **Prefix:** `XG` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 3 of 17)
+> **Slice:** `research-13-measurement-gaps-link5` · **Prefix:** `XG` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 3 of 17)
 
 > **Folded into the chain on 6 Dec 2026:** XGD1 is chain D5.225; XGD2 is D5.226; XGD3 is not folded: the kit it describes changed on 5 Dec (D7.54); XGD4 is D7.65; XGD5 and XGD7 are D20.80; XGD6 is D7.66; XGD8 is D5.227; XGD9 is D5.228; XGD10 is D5.229; XGD11 is D20.62, L20.28; XGD12 is D5.230; XGD13 is D10.104; XGD14 is D5.231; XGD15 is D5.232; XGD16 is D18.103 (verified: seven samples; the claims ledger now says seven too; three of the seven windows had CPU caps 1,785 / 1,689, not 1,996 / 1,958); XGD17 is D10.141. XGL1 is L5.54, D5.112, L11.34; XGL2 is L5.74; XGL3 is L7.41; XGL4 is L5.75. XGO1 is answered by D5.199 and D5.223 (M24.3); XGO2 is O10.21; XGO3 is O18.12. The section "Levers" is cited from M24.3.
 
@@ -21,7 +21,6 @@ The fourth 1 Dec log's eleven heavy windows contradict D5.5: the windows marked 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | XGD3 | The kit (`kit/f7kit/stats.py`, read 4 Dec): `compare()` calls "A wins" or "B wins" when the medians differ by more than 5 % and by more than the larger interquartile range, and adds "fewer than 3 runs per arm, treat as a hint" under 3 runs; `REPEAT_METRICS = ("median_fps", "low1_fps")`; `FLOOR_MIN_MINUTES = 20`; no Wilson interval or late-event count exists in `floor_test()`. | [doc] | repo | [research/13-measurement-gaps/notes/gap-error-bars](../../research/13-measurement-gaps/notes/gap-error-bars.md), "Levers" | link 7; beside D7.14; STATE open item 5 |
-| XGD7 | Two passing runs of two bound the share of failing sessions only below 78 % (95 %). | [inferred] | report | [research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 2 | link 7; FPS 07 section 5's "two passing runs" is not a verdict |
 
 ## Logic
 

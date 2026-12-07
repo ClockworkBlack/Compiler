@@ -281,7 +281,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -377,16 +377,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-measurement-gaps-link5-01.md
 
 - **Title:** research/13-measurement-gaps, link 5: the notes behind report 13 on CPU heat and error bars
-- **Labels used:** [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 21 data, 2 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 20 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link5-02.md
 
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 11 data, 1 logic, 7 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 10 data, 1 logic, 7 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
@@ -561,7 +561,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [8E] [other] [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 30 data, 1 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 29 data, 1 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
@@ -636,16 +636,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-03.md
 
 - **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
-- **Labels used:** [8E] [doc] [vendor] [report]
+- **Labels used:** [8E] [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-04.md
 
 - **Title:** research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
-- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 8 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link5-05.md
 
@@ -657,16 +657,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link7-03.md
 
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 28 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 14 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - **Labels used:** [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 13 data, 2 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 11 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link8-01.md
 
@@ -762,9 +762,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link19.md
 
 - **Title:** research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 7 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link2.md
 
