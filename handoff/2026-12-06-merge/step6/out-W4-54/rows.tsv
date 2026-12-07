@@ -1,0 +1,6 @@
+id	verdict	sources_read	finding	fix
+D13.28	ok	research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.2 (kernel table, "Pages and addresses"); 01-firmware.md, section 1.1 (the dump: an SM-F966U's, One UI 8.0, posted on XDA in March 2026)	none (the owner's phone has since read 4 KB pages itself, D10.58; that agrees)	none
+D13.30	ok	research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.1 ("64-bit only" row) and section 2.8 ("No 32-bit ARM")	none	none
+D13.31	ok	research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.8 ("seccomp, precisely"); chain D13.350 (refines D13.31 as marked)	none	none
+D13.32	ok	kit/f7kit/doctor.py:44-46 (phantom probe), :195-205 (check: ok when monitor or flag is false, else warn naming Developer options > 'Disable child process restrictions' or the adb settings command); chain D10.131, D17.57	none (the warning also names the adb settings command as a second cure; D17.57 records the flag read)	none
+D13.33	ok	research/13-wine-proton/02-open-questions-answered.md, section 3 ("ntsync" bullet); chain D13.259 (refines as marked)	none	none
