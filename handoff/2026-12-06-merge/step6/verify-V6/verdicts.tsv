@@ -1,0 +1,2 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-G04/edits.jsonl	1	L7.59	therefore	accept	chain show L7.59, D7.21, D7.185, D7.184, D5.491; research/fps/notes/verification/gap-power-budget.verify.md rows power-budget-06 (sections 1 and 2), power-budget-20, new finding 1	163.com: '30分钟游戏的平均帧率仍稳定在59.9帧' after a full cool-down, room 29 °C, no watts; ZOL: 30 minutes of Genshin at '平均帧率59.9fps，功耗也仅有4W', room and start not stated (new finding 1); D7.21 already holds both; D7.185 gives about 47 mJ from about 4 W. Two reviewers' runs, as the edit says.	

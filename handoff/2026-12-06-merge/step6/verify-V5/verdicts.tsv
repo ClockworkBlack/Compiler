@@ -1,0 +1,2 @@
+file	n	id	column	verdict	sources_read	why	new
+fixout-G02/edits.jsonl	1	L5.56	therefore	accept	chain show L5.56, D5.188, L5.26, L5.60	D5.188: a write to cpufreq_max_limit runs cflm_freq_decision(CFLM_USERSPACE, ...); 'Who writes it on the phone is not in the kernel source'. The source shows the input exists, not that it is used, so 'can move' and 'whether one does ... is not shown' are what it supports; the rest of the cell (still [inferred]) stays consistent.	
