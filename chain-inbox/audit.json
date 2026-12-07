@@ -2548,31 +2548,10 @@
    "judge_run": "47420291326"
   },
   {
-   "id": "QAD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Over adb on the Fold 7, `/sys/class/power_supply/battery/current_now` is Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and, per battery event, `current_avg`, voltage and temperature",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\"",
-   "belongs_to": "link 7: the bench's power reading must come from `dumpsys battery`, not sysfs",
-   "links": [
-    7
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QAD37",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2593,7 +2572,7 @@
    "id": "QAD38",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -2615,31 +2594,10 @@
    "from": ""
   },
   {
-   "id": "QAL4",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Link's house at a 30 cap the cooler turned status 3 and 21.9 fps into status 0 and 29–30 fps, from a cooler start (0.60 against 0.70) and before the AC minutes",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7: first support for C7.1's 30 in light scenes, with a cooler",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1"
-   ],
-   "from": "QAD21, QAD30, QAD28, QAD29"
-  },
-  {
    "id": "QAO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:38",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2662,7 +2620,7 @@
    "id": "QAO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:39",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2885,35 +2843,10 @@
    "from": ""
   },
   {
-   "id": "QBD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.6: compare before folding in"
-   ],
-   "text": "Report 13 for the kit: add a Wilson interval and a late-event count to `floor_test()`; drop the 1 % low from `compare()` and `repeatability()` under a cap; print no winner below four runs per arm (three per arm cannot reach p < 0.10)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 items 5–6",
-   "belongs_to": "link 7: C7.6 and STATE open item 5; not yet in `kit/f7kit/stats.py`",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.6"
-   ],
-   "from": ""
-  },
-  {
    "id": "QBL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2935,7 +2868,7 @@
    "id": "QBL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2956,7 +2889,7 @@
    "id": "QBL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:36",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2977,7 +2910,7 @@
    "id": "QBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:42",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -2998,7 +2931,7 @@
    "id": "QBO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:43",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3019,7 +2952,7 @@
    "id": "QBO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:44",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -3040,7 +2973,7 @@
    "id": "QBO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:45",
+   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4313,32 +4246,10 @@
    "from": "a PC"
   },
   {
-   "id": "QPD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`PrecisionFrameTiming` defaults to false on Android (\"disabled by default on Android for concern of increased power usage while on battery. It is also not yet exposed in the UI on Android\"), true elsewhere (`MainSettings.cpp`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 9",
-   "belongs_to": "link 19, link 7: an untested pacing A/B through the game INI, at a power cost",
-   "links": [
-    7,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QPD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:34",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4359,7 +4270,7 @@
    "id": "QPD5",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:35",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4384,7 +4295,7 @@
    "id": "QPD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:36",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4402,32 +4313,10 @@
    "from": ""
   },
   {
-   "id": "QPD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`PerformanceMetrics` writes frame intervals to `render_times.txt` and field intervals to `vblank_times.txt` in User/Logs, one value per line in milliseconds with eight decimals, flushed per line (`std::endl`); the stream opens with `std::ios_base::out`, so each run overwrites the last file (`PerformanceTracker.cpp`, `PerformanceMetrics.h`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dolphin/09](../../expert/dolphin/09-testing-debugging-tools.md), section 11",
-   "belongs_to": "link 19, link 7: copy the file off the phone after each session",
-   "links": [
-    7,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QPD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4448,7 +4337,7 @@
    "id": "QPD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4469,7 +4358,7 @@
    "id": "QPD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4495,7 +4384,7 @@
    "id": "QPD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:41",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -4516,7 +4405,7 @@
    "id": "QPD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:42",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -4541,7 +4430,7 @@
    "id": "QPD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17786,32 +17675,10 @@
    "from": ""
   },
   {
-   "id": "WED10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since `957c1fc42` (#5357, 11 Mar 2026, FEX-2604) FEX's `DynamicL1Cache` and `DisableL2Cache` default to true (`Config.json.in`); their option texts say \"Saving memory\" and \"Can potentially introduce more stutters\". `aabddede8` (#5279, FEX-2603) disabled the 48-bit VA optimisation.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.7",
-   "belongs_to": "link 13 (link 7); a stutter-for-memory trade in every GameNative FEX, never measured on the phone",
-   "links": [
-    7,
-    13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WED11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17832,7 +17699,7 @@
    "id": "WED12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17857,7 +17724,7 @@
    "id": "WED13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17878,7 +17745,7 @@
    "id": "WED14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17900,7 +17767,7 @@
    "id": "WED15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17921,7 +17788,7 @@
    "id": "WED16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17946,7 +17813,7 @@
    "id": "WED17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -17971,7 +17838,7 @@
    "id": "WED18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -17992,7 +17859,7 @@
    "id": "WED19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18013,7 +17880,7 @@
    "id": "WED20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:53",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18034,7 +17901,7 @@
    "id": "WED21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:54",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18055,7 +17922,7 @@
    "id": "WED22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:55",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18076,7 +17943,7 @@
    "id": "WED23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:56",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18102,7 +17969,7 @@
    "id": "WED24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:57",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18123,7 +17990,7 @@
    "id": "WED25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18148,7 +18015,7 @@
    "id": "WED26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18169,7 +18036,7 @@
    "id": "WED27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18191,7 +18058,7 @@
    "id": "WED28",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -18217,7 +18084,7 @@
    "id": "WED29",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:62",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18238,7 +18105,7 @@
    "id": "WED30",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:63",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:62",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18259,7 +18126,7 @@
    "id": "WEL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:69",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:68",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18282,7 +18149,7 @@
    "id": "WEL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:70",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:69",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18303,7 +18170,7 @@
    "id": "WEL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:71",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18326,7 +18193,7 @@
    "id": "WEO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:77",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:76",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -18343,7 +18210,7 @@
    "id": "WEO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:78",
+   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:77",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24241,35 +24108,10 @@
    "from": ""
   },
   {
-   "id": "YAL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Frame generation cannot help prove or reach a floor on this phone: it adds shown frames only (D7.10), the makers ask for a 30 base or more (YAD28), the measured runs did not hold their base (YAD12, YAD16), and on Android 16 a pacing daemon may halve it (YAD13). Keep it off in both apps while proving a floor, and on the F7 builds check it is off for every game (YAD21).",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7",
-   "links": [
-    7,
-    16,
-    18
-   ],
-   "touches": [
-    "D7.10",
-    "S16.8",
-    "S18.9"
-   ],
-   "from": "D7.10, YAD12, YAD13, YAD16, YAD21, YAD28, S18.9, S16.8"
-  },
-  {
    "id": "YAL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:32",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24293,7 +24135,7 @@
    "id": "YAL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue/research-fps-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44270,35 +44112,10 @@
    "from": ""
   },
   {
-   "id": "TWL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 2 has already logged its GPU at 342–607 MHz in play (D11.5), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1)",
-   "links": [
-    6,
-    7,
-    11
-   ],
-   "touches": [
-    "C7.1",
-    "D11.5",
-    "D6.8"
-   ],
-   "from": "TWD5, D11.5, D6.8"
-  },
-  {
    "id": "TWL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -44322,7 +44139,7 @@
    "id": "TWO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47537,33 +47354,10 @@
    "from": ""
   },
   {
-   "id": "KBL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Galaxy S25 Edge is a Samsung phone and the most reliable of the four in GameNative's crowd data (90 % of 51 sessions), so the Fold 7's 67 % more likely comes from sample size and configuration (launcher and Proton versions when the sessions were logged) than from One UI itself; no source explains the gap",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (L1.16)",
-   "links": [
-    1,
-    7
-   ],
-   "touches": [
-    "D1.8",
-    "L1.16"
-   ],
-   "from": "D1.8, TRD19"
-  },
-  {
    "id": "KBL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -47588,7 +47382,7 @@
    "id": "KBO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:57",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link10.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49135,34 +48929,10 @@
    "from": ""
   },
   {
-   "id": "KDL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The one Adreno 830 phone with a published Ocarina run on a Banana-family runner holds the 30 cap in Kokiri Forest and falls to 17–18 fps in the heaviest views, the same shape as the Odin 3's 30 at Kokiri and about 20 outdoors: on this chip the open areas, not Kokiri, set the floor",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 7 (C7.1: 30 in light scenes, 20 outdoors)",
-   "links": [
-    3,
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "D3.20",
-    "D7.2"
-   ],
-   "from": "KDD22, D7.2, D3.20"
-  },
-  {
    "id": "KDO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link18.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -49598,37 +49368,10 @@
    "from": ""
   },
   {
-   "id": "KJD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C7.1, C7.6, C7.8: compare before folding in"
-   ],
-   "text": "Report 06's example manifest proposed passing an Ocarina profile at an average of 24 fps or more, 1 % lows of 15 or more, no low-memory kill, over 20 minutes on a route of Kokiri spawn, Kokiri loop and the Hyrule Field gate. The kit's `kit/manifests/oot-switch2.json` (re-read 5 Dec 2026) sets instead `targets` of 30 fps in light scenes and 20 outdoors for 30 minutes.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.3",
-   "belongs_to": "link 7; the kit's targets match C7.1 and C7.8; report 06's averages-based rule is superseded by the late-frame verdict (C7.6)",
-   "links": [
-    7
-   ],
-   "touches": [
-    "C7.1",
-    "C7.6",
-    "C7.8"
-   ],
-   "from": ""
-  },
-  {
    "id": "KJL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-link3.md:26",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50172,56 +49915,10 @@
    "from": ""
   },
   {
-   "id": "KTD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana issue #495 (19 Nov 2026, AYN Odin 3 Ultra, 24 GB, Android 15, downloaded Qualcomm 891.14, v0.3.45): white flashing light on rocks, pillars and buildings and a pattern in the water in Zora's Domain; closed into #546, not traced",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KTD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "NX2navi, a PC recompile of the same game, copies every uniform range a submission binds from CPU-written pools at the start of its replay and binds the copy (`vk_usnap.c`), because the game rewrites per-object uniform blocks soon after submitting the frame that reads them (`docs/architecture.md`, raw file, `main`, read 5 Dec 2026); Banana binds such ranges in place, and how often its gates already prevent a wrong read is unmeasured",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/05](../../research/objects/05-upstream-work.md), section 3",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KTD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50242,7 +49939,7 @@
    "id": "KTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50811,35 +50508,10 @@
    "from": ""
   },
   {
-   "id": "KRD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.13: compare before folding in"
-   ],
-   "text": "The game sets the sun's visibility from occlusion counts; in another runner sunlight left the ground and the haze brightened for one frame in about 70; Qualcomm's zero counts may do the same in Banana, not measured",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/02](../../research/objects/02-gold-flash.md), section 4.6",
-   "belongs_to": "link 6; adds to D6.13",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.13"
-   ],
-   "from": ""
-  },
-  {
    "id": "KRD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50860,7 +50532,7 @@
    "id": "KRD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50881,7 +50553,7 @@
    "id": "KRD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50902,7 +50574,7 @@
    "id": "KRD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50928,7 +50600,7 @@
    "id": "KRD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -50953,7 +50625,7 @@
    "id": "KRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -50974,7 +50646,7 @@
    "id": "KRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51229,152 +50901,10 @@
    "from": ""
   },
   {
-   "id": "KPD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native issue #98 (v0.2.8, 10 Nov 2026): every few seconds 1–3 frames of the whole picture went dark while walking (mean luminance of the frame from about 76 to about 31 and back), never standing still; `DM_VK_EVENT_WAIT=0` removed it. v0.2.9's release notes (10 Nov) list it fixed",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Before the cross-queue waits existed (8 Nov 2026), the CPU's per-frame lighting clear landed while the GPU read it in about 4 of 400 frames on an Adreno 840 phone; that the waits and gates end it is inferred, not re-measured. No origin found: the game note's entry on the lighting buffer (2026-11-08) records words 4–11 written by the CPU, not this count; needs `nvn-objects.md`'s event-wait section read in full",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.5",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.2: compare before folding in"
-   ],
-   "text": "On drivers without mesh shading (this phone's), Banana builds the game's mesh programs as compute \"forms\" synchronously on the frame path, so new foliage or buildings on a cold cache freeze the picture for seconds rather than go missing; only a form the driver refuses has its draws skipped; building them in the background or at Prepare is listed upstream as future work (the folder cites `rendering.md`; not found there by search)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.6",
-   "belongs_to": "link 6; adds to D6.2",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "DroidPlay Core's `shaders.md` (raw file, `main` branch), \"Texture array layers keep integer locals\": on an Adreno, Ocarina's three lightmap layers all read layer 0 and the lighting came out much brighter before bloom, because the shared Ryujinx-based translator typed the layer local by its first use (FP32 for every `TextureSample` source), carrying 1 and 2 as denormal bit patterns that Adreno's large fragment pipelines read as 0 (a compute shader with the same steps did not); fixed by typing the layer S32 (`GetSourceVarType`), found by the nx2android fork (commit `5164b63`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.4",
-   "belongs_to": "link 6; adds to D6.16 (rank 5's mechanism)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "Banana Native's translator at `f885e9e7` still types a copied local by its first use (`StructuredProgram.cs`, `GetVarTypeFromUses` returns `InstructionInfo.GetSrcVarType` of the first using instruction) and has no `GetSourceVarType` layer rule; DroidPlay's check `dm/tools/tests/test_texture_layer_type.py` does not exist in Banana's tree (404 at that commit)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.4",
-   "belongs_to": "link 6; adds to D6.16; YSO3 staged (whether Banana's pipelines read layer 0 on Qualcomm's driver)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KPD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "In nx2android's replay on an AYN Odin 3 (Qualcomm `0x80320048`), from 8 Nov 2026 the whole in-world frame was white and gold and far too bright and light-probe values climbed from frame to frame; nx2android fixed it on 9 Nov and DroidPlay in PR #147 on 11 Nov",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.4",
-   "belongs_to": "link 6; adds to D6.16",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KPD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51399,7 +50929,7 @@
    "id": "KPD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51421,52 +50951,10 @@
    "from": ""
   },
   {
-   "id": "KPD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In nx2android's replay on an AYN Odin 3 (`0x80320048`), the game's reflection cubes (one mip level a pass, six faces as six layers of one image) had outputs land in the wrong faces: Kokiri Forest's water turned black as the camera rose. DroidPlay's workaround `DM_VK_LAYER_SCRATCH` is off by default because its own replay on `0x8032004a` drew it right",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.9",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "KPD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana Native has no equivalent switch: `DM_VK_LAYER_SCRATCH` is absent from its switch list and its rendering, shader and object references at `f885e9e7`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.9",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KPD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51484,31 +50972,10 @@
    "from": ""
   },
   {
-   "id": "KPD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Banana's withdrawn v0.2.8 fix made an image for every texture slot written: Ocarina registers about 6,000 textures, giving 5,500–6,200 images and 3.0–3.7 GiB in Link's house (4.6–5.4 GiB of Vulkan memory) against about 1,400 and 1.6 GiB without, on both drivers, and a low-memory kill in Kokiri Forest. The design that replaced it reports read IDs through the bitmap, so a texture first read through the pool reads 0 for the frame that reports it (`rendering.md`, \"Textures read only through the pool were never made\")",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.1",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KPD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51529,7 +50996,7 @@
    "id": "KPD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51550,7 +51017,7 @@
    "id": "KPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51571,7 +51038,7 @@
    "id": "KPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51585,60 +51052,10 @@
    "from": "The phone"
   },
   {
-   "id": "KQD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "Banana Native issue #267 (opened 14 Nov 2026, still open): on a vivo iQOO 13 (Snapdragon 8 Elite, Adreno 830) with a downloaded Qualcomm 891.14 driver on v0.3.22, Castle Town market NPCs and stall awnings drew as glowing white-green untextured shapes while the game ran 20–22 fps (GPU 37–44 ms); the material samples a slot as a 2D array where the game binds a 3D texture",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/02](../../research/objects/02-gold-flash.md), section 4.4",
-   "belongs_to": "link 6; adds to D6.16 (rank 4)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KQD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "Banana's Vulkan replay threads ran with the game's flush-to-zero FPCR (`0x1000000`), which Qualcomm's pipeline compiles inherited; the host fixed it on 8 Nov 2026 (the Ocarina game note at `f885e9e7`, its over-bright picture entries)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/02](../../research/objects/02-gold-flash.md), section 4.5",
-   "belongs_to": "link 6; adds to D6.16 (rules out the flush-to-zero cause)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KQD5",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51661,35 +51078,10 @@
    "from": ""
   },
   {
-   "id": "KQD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.5: compare before folding in"
-   ],
-   "text": "With Keep cave walls on at every report, an Adreno 840 phone ran Ocarina at 5.4 fps; the option's own text in Stable says about 7 fps slower in the castle",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 3",
-   "belongs_to": "link 6; adds to D6.5",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "KQD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51710,7 +51102,7 @@
    "id": "KQD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51728,36 +51120,10 @@
    "from": ""
   },
   {
-   "id": "KQD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.2, D6.21: compare before folding in"
-   ],
-   "text": "Banana's mesh arena of one submission is bound whole as one storage buffer, so it cannot pass the device's `maxStorageBufferRange`: 128 MiB on an Adreno 740 with both Turnip V39 and Qualcomm 819.2; Hyrule Field asked 139.6 MiB in one submission and logged `some mesh workgroups were not drawn` (PR #620's description)",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 9",
-   "belongs_to": "link 6; adds to D6.2, D6.21",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.2",
-    "D6.21"
-   ],
-   "from": ""
-  },
-  {
    "id": "KQD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51775,82 +51141,10 @@
    "from": ""
   },
   {
-   "id": "KQD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.11, D6.22: compare before folding in"
-   ],
-   "text": "Run A's log (4 Dec 2026, F7 build, this phone) prints the lines the folder's table lists: `pipeline warmup (last 741.1 s): 1 pipelines waited (0 made in time, 1 timed out, 100 ms waiting), 2 draws skipped waiting`; 3 `not in the prewarm list` lines; and one `is a known damaged file: served as …` line (one of the three stand-ins the profile serves on a `.nup`)",
-   "labels": [
-    "[F7]"
-   ],
-   "label": "[F7]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 3",
-   "belongs_to": "link 6; adds to D6.11, D6.22",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.11",
-    "D6.22"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KQD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "PR #661 counted white pixels in two boxes over the Kokiri shards, at one save with the switch changed live: 5,045–5,142 and 2,037 with the push workaround off, 0 and 0 with it on (three screenshots)",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 6",
-   "belongs_to": "link 6; adds to D6.16 (rank 3)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KQD13",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "PR #662, on an AYN Odin 3 Portal (Adreno 830, 16 GB, Android 15) with the system driver `0x80320048`: with `DM_VK_FS_NAN_ZERO=0` the mist cloud covered 0.6–0.8 % of the picture in saturated white in three screenshots, against 0.0 % with the profile's rows on Turnip",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/04](../../research/objects/04-test-and-diagnosis.md), section 6",
-   "belongs_to": "link 6",
-   "links": [
-    6
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KQD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -51875,7 +51169,7 @@
    "id": "KQD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51896,7 +51190,7 @@
    "id": "KQD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51917,7 +51211,7 @@
    "id": "KQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -51940,7 +51234,7 @@
    "id": "KQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -62987,7 +62281,7 @@
   "research": {
    "ready": 0,
    "needs a label": 2,
-   "staged": 62,
+   "staged": 61,
    "nothing to fold in": 7
   },
   "kit/wine": {
@@ -63089,7 +62383,7 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 45,
+   "staged": 34,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {
@@ -63125,7 +62419,7 @@
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 99,
+   "staged": 97,
    "nothing to fold in": 0
   },
   "expert/mesa": {

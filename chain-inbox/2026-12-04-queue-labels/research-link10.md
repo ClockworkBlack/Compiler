@@ -47,7 +47,6 @@ The one fact re-read at its origin is report 10's claim that Android's app secco
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KBL1 | The Galaxy S25 Edge is a Samsung phone and the most reliable of the four in GameNative's crowd data (90 % of 51 sessions), so the Fold 7's 67 % more likely comes from sample size and configuration (launcher and Proton versions when the sessions were logged) than from One UI itself; no source explains the gap | D1.8, TRD19 | link 7 (L1.16) |
 | KBL2 | Developer options › Disable child process restrictions keeps Android from trimming Wine's child processes but does nothing against the low-memory killer, which ends a foreground game for memory alone: on 12 GB phones the levers stay memory ones (RAM saver, file-backed pools) | D13.32, D3.11, KBD18 | link 10 (L3.18) |
 
 ## Open items

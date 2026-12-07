@@ -2,3 +2,11 @@ staged	decided_in	waits_for	its_batch	reason
 KPL1	V06	KPD20, KPD21	V22, V08	rests on both; KPD19 is D6.53 and D6.54
 TCL5	V06	TCD9	V52	rests on TCD9 (no build job compiles a test of hle_fpslock.c)
 KVL1	V06	KVD8	V55	rests on KVD8 (what the skipped-work notice counts)
+TNL3	V08	TND17	V09	rests on TND17; other grounds folded
+TPL1	V08	TPD8	V10	rests on TPD8
+TQL1	V08	TQD2, TQD3, TQO1	V09, V66	rests on TQD2, TQD3; names TQO1
+TRL2	V08	TRD7	V10	TRD7 carries its last clause (60 Hz saves at most about 0.2 W)
+QOL2	V08	QOD11, QOD23	V60, V61	rests on both
+NUL1	V10	NUD3	V48	waits for its premise
+WFL2	V10	WFD7, WFD8, WED20	V33	waits for its premises
+WGL1	V10	WGD2	V34	waits for its premise

@@ -617,7 +617,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - **Labels used:** [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 10 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link18-02.md
 
@@ -715,7 +715,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
 - **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 19 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-link11-01.md
 
@@ -757,7 +757,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 12 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 12 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link19.md
 
@@ -778,7 +778,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 3: report 06's coexistence checklist, manifest example and measurement plan
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-link4.md
 
@@ -841,7 +841,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 9 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -869,7 +869,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
 - **Labels used:** [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 11 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 10 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 
@@ -881,16 +881,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
-- **Labels used:** [8E] [other] [doc] [report] [lead]
+- **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 17 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
 - **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
-- **Labels used:** [F7] [8E] [other] [doc] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 14 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link7.md
 

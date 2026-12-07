@@ -39,7 +39,6 @@ The most useful new fact: Banana Native PR #629's 30 fps readings at every third
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| TWL1 | On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 2 has already logged its GPU at 342–607 MHz in play (D11.5), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred] | TWD5, D11.5, D6.8 | link 7 (C7.1) |
 | TWL2 | The replay's fixed costs (occlusion queries 6.9 ms, event waits 3.5 ms, mesh draws 7–19 ms on an Adreno 840) are each larger than the 2–3.7 ms the upscaling presets save, and their fixes sit in branches that are not public; so no setting or pickable patch is known to recover them, and the outdoor 20 cap stands [inferred] | TWD10, TWD11, TWD7, D3.8 | link 18 (C6.2) |
 
 ## Open items

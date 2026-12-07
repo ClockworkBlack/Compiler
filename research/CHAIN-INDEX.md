@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 13; not cited: 3.
-- Sections: 267; in the chain: 196; not cited yet: 71.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 62 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
+- Sections: 267; in the chain: 197; not cited yet: 70.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 61 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -217,7 +217,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. One system for everything | (inside it) |
 | · 6.1 Architecture changes to report 05's tool | **not cited yet**; staged as research-link1 |
 | · 6.2 Coexistence checklist (Fold 7) | D3.51 |
-| · 6.3 Manifest example | **not cited yet**; staged as KJD4 |
+| · 6.3 Manifest example | D7.163 |
 | · 6.4 GTA V regression check (after the Switch-side set-up) | **not cited yet**; staged as research-nolink |
 | 7. Measurement plan (Fold 7) | **not cited yet**; staged as research-link3 |
 | 8. Legal and repository hygiene (general information, not legal advice) | D2.67 |

@@ -1,6 +1,6 @@
 # chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
 
-> **Slice:** `chain-inbox-2026-12-04-fold7-runs-link5` · **Prefix:** `QA` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 3 data lines (as staged: 34 of 39) (repo)
+> **Slice:** `chain-inbox-2026-12-04-fold7-runs-link5` · **Prefix:** `QA` · **Sections:** 6 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 34 of 39) (repo)
 
 > **Folded into the chain on 6 Dec 2026:** QAD1, QAD2 and QAD3 are held by D5.251 and D5.252; QAD4 is chain D10.57, D10.59 (the kernel is held by D10.172); QAD5 is D10.61, D10.62; QAD6 is held by D5.258; QAD7 is held by D5.60; QAD8 is held by D5.199; QAD9 is D5.215 (recounted: 93, 21 and 12 of 147 lines); QAD10 and QAD23 are D5.216; QAD11 is D18.102; QAD12 and QAD13 are D5.217; QAD14 is D5.67, D5.68; QAD15 and QAD16 are D5.218; QAD17 is D5.219 (the title screen's pace lines read 0.71–0.78, not only 0.72–0.74); QAD18 is D5.220; QAD19 is held by D5.251 and D5.253; QAD20 is D5.75, D5.76 (corrected: GPU cap 525–1,100, CPU caps from 960); QAD21 and QAD22 are D5.77, D5.78, D5.79, D5.80 (fps and GPU are in D5.253); QAD24 and QAD35's memory are D5.221; QAD25 is D5.222; QAD26 is D5.85, D5.159; QAD27 is D5.87, D5.91; QAD28 is D5.223; QAD29 is D5.89, D5.90; QAD30 is D5.91, D5.92, D5.93; QAD31 is D5.94, D5.95, D5.96 (78 status-0 lines, 0.68–0.74, not 72); QAD32 is D5.97 (the overlay reads 15–24 °C, not 17–21); QAD33 and QAD34 are D5.98, D5.99, D5.100, D20.41; QAD35's battery is D5.224 (the 24 % is RR7's, the thermal dump at the end of run E, `2026-12-04-0342-thermalservice-after-run-e.txt`; the log's last overlay line reads 28 %); QAD36 is D5.103, D5.104; QAD37 is D24.25; QAD38 is D24.26; QAD39 is D10.63, D10.64, D18.54, D18.55. QAL1 is L5.71; QAL2 is held by L5.65; QAL3 by L5.79; QAL4 by L5.80; QAL5 is L20.7, L11.34, D20.39, C20.6; QAL6 by L10.38 and L10.43; QAL7 is L18.27. QAO1 is O9.14; QAO2 is held by O9.40; QAO3 is held by D10.174 and D10.55 (RAM Plus off stays an A/B for later). The staged-only logic QAD32 and QAD34 became L5.72, and QAD35's power became L5.73.
 
@@ -21,7 +21,6 @@ The first readings of the Fold 7's own heat table and the first two Ocarina sess
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| QAD6 | Over adb on the Fold 7, `/sys/class/power_supply/battery/current_now` is Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and, per battery event, `current_avg`, voltage and temperature | [F7] | report | [chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), "The phone's own heat table and platform" | link 7: the bench's power reading must come from `dumpsys battery`, not sysfs |
 | QAD37 | Black Shark's companion app Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play) holds install-time grants `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission was granted when read | [F7] | report | [chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), "Other" | link 5: the cooler works without the app (run E used the button) |
 | QAD38 | The Black Shark Magnetic Cooler 6 Pro's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, a double press switches lighting, a long press turns it off; it needs a 40 W or larger charger; a stick-on plate for phones without magnets | [vendor] | report | [chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), "Other" | link 5: corrects S5.1's "low mode, automatic or medium, max" to the real mode names |
 
@@ -29,7 +28,6 @@ The first readings of the Fold 7's own heat table and the first two Ocarina sess
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| QAL4 | In Link's house at a 30 cap the cooler turned status 3 and 21.9 fps into status 0 and 29–30 fps, from a cooler start (0.60 against 0.70) and before the AC minutes | QAD21, QAD30, QAD28, QAD29 | link 7: first support for C7.1's 30 in light scenes, with a cooler |
 
 ## Open items
 

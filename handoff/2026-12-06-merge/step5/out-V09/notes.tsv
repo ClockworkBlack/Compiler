@@ -21,3 +21,15 @@ TQD14	fold	7	D7.10, D7.68, D7.90	none	yes
 TQD15	fold	7	B7.1, D7.68, D7.90	none	yes
 TQD16	fold	7	D7.10, D16.60, D7.84, D17.64	none	yes
 TQD18	held		D7.121, D18.30, L11.13, B18.9	none	yes
+KZD57	fold	20	D20.62, L7.41, D7.50, C7.8	none	no: the study was not re-opened by the fact-check (report only)
+TND7	fold	7	D7.21, D7.125, D7.13, D5.210	none; the label split ('—' and [F7-other]) where the staged line had [report]	yes
+TSD49	held		D5.285, D10.168, D7.124, C7.9	none	yes
+TND15	fold	7	D5.210, D5.404, D7.21	none (MyDrivers' date added from the note's row 03)	yes
+TND16	hold		D5.391, D5.460, L7.13, D5.9	the exponent 1.9-2.1 re-runs as 1.86; its watts are read at different points	yes
+TND18	fold	7	D7.143, D7.37, L20.40	none (24 GB added from the verify file)	yes
+TND22	fold	7	D20.84, D7.37, D7.105, C20.2	none	yes
+TND23	fold	7	D7.41, D5.258, D20.10, D20.14, L20.40	the staged flag name, unit and suspend_input quote come from the stager's mirror read and are not in the note (left out)	no: the flag's name could not be checked at its origin
+TND30	hold		D7.30, S7.1, D7.37, D7.51, L20.40	the kit changed after the line was read: power_w_avg leaves out samples with external power	yes
+TRD1	fold	7	D5.492, D5.9, D5.10, D5.210; staged TND17	none (93 mJ at 4 W added from the verification statement)	yes
+TRD2	fold	7	D5.210, D7.21, D5.492; staged TND17, XUD12 (D5.210)	none (the bases added from section C; label names the devices)	yes
+TND17	held		staged TRD1, TRD2; D5.492, D5.9, D5.10	none	yes

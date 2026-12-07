@@ -38,7 +38,6 @@ Little here is new, and none of it could be re-read at its origin: the runners' 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| KDL1 | The one Adreno 830 phone with a published Ocarina run on a Banana-family runner holds the 30 cap in Kokiri Forest and falls to 17–18 fps in the heaviest views, the same shape as the Odin 3's 30 at Kokiri and about 20 outdoors: on this chip the open areas, not Kokiri, set the floor | KDD22, D7.2, D3.20 | link 7 (C7.1: 30 in light scenes, 20 outdoors) |
 
 ## Open items
 

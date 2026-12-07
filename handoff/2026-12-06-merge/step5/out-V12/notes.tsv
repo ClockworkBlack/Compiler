@@ -23,3 +23,13 @@ NND12	fold	10	D10.43, D10.172, O10.1	the Fold 7's own virtual A/B was read on 5 
 NND13	fold	10	D10.19, D10.104	none	yes
 NND14	fold	10	D10.39, O10.5	none	yes
 NND16	fold	10	D10.144	none	yes
+KZD1	fold	10	D10.141, O10.21, D10.28	doctor.py line 53 (4 Dec) is line 64 now	yes
+KZD6	fold	10	D10.104, D10.108, D10.112, D5.359	none	yes
+KZD9	fold	10	D5.361, D5.362, D10.104	staged lines 227-259; the block is 225-259	yes
+KZD12	fold	10	D5.362, D10.127, D5.117, D5.189	the note says gpuss-0 to -4; the tree has 0 to 7 (staged right)	yes
+KZD14	held	10	D20.59, D5.363, O11.17	none	yes
+KZD15	fold	10	D5.291, D10.51, O7.1	none	yes
+KZD16	held	10	D20.65, D10.102, D10.134	none	yes
+KZD17	held	10	D10.102, D10.134, D20.65, D10.141	none	no: D10.102 lacks the file line numbers and the genfscon line, which only place the rule
+KZD18	fold	10	D10.102, D10.141, D20.65	none	yes
+KZD20	fold	10	D5.117, D5.130, D5.189, D10.28	none	yes

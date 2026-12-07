@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 2730; pass: 2730; fail: 0.
-- Lines that touch an existing chain line (compare them first): 1086.
+- Staged lines: 2700; pass: 2700; fail: 0.
+- Lines that touch an existing chain line (compare them first): 1072.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -13,12 +13,11 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 |---|---|---|
 | RD39 | `chain-inbox/2026-12-04-fold7-runs/data.md:38` | touches S5.1: compare before folding in |
 | RD40 | `chain-inbox/2026-12-04-fold7-runs/data.md:39` | touches S5.1: compare before folding in |
-| QAD38 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:26` | touches S5.1: compare before folding in |
+| QAD38 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:25` | touches S5.1: compare before folding in |
 | QBD2 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19` | touches B8.2, D8.46: compare before folding in |
 | QBD10 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:24` | touches C10.1, D10.4: compare before folding in |
 | QBD12 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:26` | touches C11.5: compare before folding in |
 | QBD13 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:27` | touches O11.2, O11.3: compare before folding in |
-| QBD15 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:28` | touches C7.6: compare before folding in |
 | QGD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:20` | touches D19.18: compare before folding in |
 | QGD6 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:21` | touches S19.2: compare before folding in |
 | QGD8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link1.md:22` | touches D19.37: compare before folding in |
@@ -39,9 +38,9 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | QOD20 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:52` | touches D19.11: compare before folding in |
 | QOD25 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:57` | touches D19.55: compare before folding in |
 | QOD27 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:59` | touches D19.17: compare before folding in |
-| QPD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:35` | touches D19.16: compare before folding in |
-| QPD13 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40` | touches D19.13, S19.1: compare before folding in |
-| QPD18 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:42` | touches D19.37: compare before folding in |
+| QPD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:34` | touches D19.16: compare before folding in |
+| QPD13 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:38` | touches D19.13, S19.1: compare before folding in |
+| QPD18 | `chain-inbox/2026-12-04-queue/expert-dolphin-link17-03.md:40` | touches D19.37: compare before folding in |
 | QTD8 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:42` | touches O19.3: compare before folding in |
 | QTD10 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:44` | touches D19.8: compare before folding in |
 | QTD12 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:46` | touches S19.4: compare before folding in |
@@ -264,12 +263,12 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | VZD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:39` | touches D13.29: compare before folding in |
 | WED4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:37` | touches D13.53: compare before folding in |
 | WED8 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:41` | touches D8.17: compare before folding in |
-| WED12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:45` | touches D13.12: compare before folding in |
-| WED16 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49` | touches C13.9: compare before folding in |
-| WED17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:50` | touches D13.21: compare before folding in |
-| WED23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:56` | touches D16.7: compare before folding in |
-| WED25 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:58` | touches D13.17: compare before folding in |
-| WED28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:61` | touches D8.15: compare before folding in |
+| WED12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:44` | touches D13.12: compare before folding in |
+| WED16 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:48` | touches C13.9: compare before folding in |
+| WED17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:49` | touches D13.21: compare before folding in |
+| WED23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:55` | touches D16.7: compare before folding in |
+| WED25 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:57` | touches D13.17: compare before folding in |
+| WED28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:60` | touches D8.15: compare before folding in |
 | WFD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:36` | touches D13.18: compare before folding in |
 | WFD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:46` | touches D13.23: compare before folding in |
 | WFD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-12.md:48` | touches D13.18, D13.19: compare before folding in |
@@ -1026,7 +1025,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | UZD13 | `chain-inbox/2026-12-04-queue-labels/research-link2.md:35` | touches D12.3, D2.2: compare before folding in |
 | KJD1 | `chain-inbox/2026-12-04-queue-labels/research-link3.md:19` | touches D1.12: compare before folding in |
 | KJD2 | `chain-inbox/2026-12-04-queue-labels/research-link3.md:20` | touches D3.21, D3.22: compare before folding in |
-| KJD4 | `chain-inbox/2026-12-04-queue-labels/research-link3.md:21` | touches C7.1, C7.6, C7.8: compare before folding in |
 | KLD2 | `chain-inbox/2026-12-04-queue-labels/research-link5-01.md:19` | touches D3.10, D3.20: compare before folding in |
 | KLD3 | `chain-inbox/2026-12-04-queue-labels/research-link5-01.md:20` | no link named; touches D11.7: compare before folding in |
 | KMD1 | `chain-inbox/2026-12-04-queue-labels/research-link8.md:19` | touches D8.10, D8.9: compare before folding in |
@@ -1043,7 +1041,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KTD7 | `chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:28` | touches D6.2: compare before folding in |
 | KTD8 | `chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29` | touches D6.2: compare before folding in |
 | KTD19 | `chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:32` | touches D6.16: compare before folding in |
-| KTD21 | `chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:34` | touches D6.16: compare before folding in |
 | KVD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:20` | touches D7.3: compare before folding in |
 | KVD2 | `chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:21` | touches D18.12: compare before folding in |
 | KVD3 | `chain-inbox/2026-12-04-queue-labels/research-objects-link17.md:22` | touches D18.12: compare before folding in |
@@ -1055,9 +1052,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KUD3 | `chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:23` | touches D3.21: compare before folding in |
 | KUD4 | `chain-inbox/2026-12-04-queue-labels/research-objects-link18.md:24` | touches C18.3: compare before folding in |
 | KRD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:27` | touches D18.34: compare before folding in |
-| KRD12 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:32` | touches D6.13: compare before folding in |
-| KRD16 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36` | touches D3.11: compare before folding in |
-| KRD17 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:37` | touches D7.11: compare before folding in |
+| KRD16 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:35` | touches D3.11: compare before folding in |
+| KRD17 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:36` | touches D7.11: compare before folding in |
 | KSD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:26` | touches C6.1, D18.3: compare before folding in |
 | KSD2 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:27` | touches D18.3: compare before folding in |
 | KSD3 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:28` | touches D6.22: compare before folding in |
@@ -1065,20 +1061,10 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KSD5 | `chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:30` | touches D6.20: compare before folding in |
 | KPD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:27` | touches D18.3: compare before folding in |
 | KPD8 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:29` | touches D3.11: compare before folding in |
-| KPD11 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32` | touches D6.2: compare before folding in |
-| KPD12 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33` | touches D6.16: compare before folding in |
-| KPD13 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:34` | touches D6.16: compare before folding in |
-| KPD14 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:35` | touches D6.16: compare before folding in |
-| KPD15 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:36` | touches S18.8: compare before folding in |
-| KPD16 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37` | touches S18.8: compare before folding in |
-| KQD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27` | touches D6.16: compare before folding in |
-| KQD3 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:28` | touches D6.16: compare before folding in |
-| KQD5 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:29` | touches L11.24: compare before folding in |
-| KQD6 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:30` | touches D6.5: compare before folding in |
-| KQD9 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:33` | touches D6.2, D6.21: compare before folding in |
-| KQD11 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:35` | touches D6.11, D6.22: compare before folding in |
-| KQD12 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:36` | touches D6.16: compare before folding in |
-| KQD14 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:38` | touches D18.3: compare before folding in |
+| KPD15 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:30` | touches S18.8: compare before folding in |
+| KPD16 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31` | touches S18.8: compare before folding in |
+| KQD5 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:27` | touches L11.24: compare before folding in |
+| KQD14 | `chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:31` | touches D18.3: compare before folding in |
 | KYD1 | `chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:17` | touches C7.1, D3.8: compare before folding in |
 | KYD2 | `chain-inbox/2026-12-04-queue-labels/research-objects-link7.md:18` | touches L3.25: compare before folding in |
 | NSD1 | `chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:17` | touches C10.1, D10.4: compare before folding in |
@@ -1213,7 +1199,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 | Folder | Ready | Needs a label | Staged | Nothing |
 |---|---|---|---|---|
-| research | 0 | 2 | 62 | 7 |
+| research | 0 | 2 | 61 | 7 |
 | kit/wine | 0 | 0 | 2 | 0 |
 | kit/gamenative | 0 | 0 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
@@ -1230,13 +1216,13 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/fps | 0 | 0 | 164 | 15 |
 | research/gamenative | 0 | 0 | 15 | 2 |
 | research/memory-maps | 0 | 0 | 8 | 3 |
-| research/objects | 0 | 0 | 45 | 5 |
+| research/objects | 0 | 0 | 34 | 5 |
 | research/turnip-adreno830 | 0 | 0 | 22 | 2 |
 | research/upstream-dxvk | 0 | 0 | 109 | 4 |
 | research/vulkan | 0 | 0 | 60 | 2 |
 | expert/dolphin | 0 | 0 | 87 | 1 |
 | expert/dxvk | 0 | 0 | 229 | 0 |
-| expert/fex | 0 | 0 | 99 | 0 |
+| expert/fex | 0 | 0 | 97 | 0 |
 | expert/mesa | 0 | 0 | 147 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
@@ -1263,4 +1249,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1318 | 253 |
+| all | 0 | 2 | 1304 | 253 |

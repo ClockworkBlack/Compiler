@@ -15,3 +15,21 @@ YRD12	fold	18	D18.86, D18.87, D18.132, D5.295	report rounds 6,431 to 6,000 and l
 KRD17	fold	7	D7.11, D7.62, D7.63, D18.125, D3.11	none	yes
 KYD1	fold	7	D3.8, D3.28, D3.62, TYD5 (staged, V53)	the staged line lacked the draw counts and 24.5 ms, added from the source	yes
 KSD4	hold		D7.11, D7.62, D18.125, TWD2 (staged)	figures not in the cited section	yes
+NUD2	fold	8	D8.1, D1.21, D8.64	none	yes
+NUL1	hold		D8.64, D8.1, C8.3	none	yes
+KMD1	fold	8	D8.9, D8.10, D1.21, D16.61	label [vendor] in the staged line; [report] written, as the fact is report 01's	yes
+UYD6	hold		TUD4 (staged), D8.61	none	yes
+TSD15	fold	8	D8.61, D18.11	none	no: a [lead] from a search summary; fold only if the chain takes such leads (D5.490 is one)
+TYD2	fold	8	D8.59, D7.132, D7.13, D1.8, D8.48	none; cut to the parts not in the chain	yes
+TYD3	fold	8	D8.59, D8.48, D7.161	the Mali-G57 and Adreno 619 rows left out (D8.59 holds them); 316 sessions added	yes
+TYL1	held		L8.23, D8.59, D8.48, D7.13	none	yes
+TUD1	fold	8	D8.53, D15.31, D1.4	none	yes
+TUD2	fold	8	D8.53, D7.13	none	yes
+TVL1	fold	8	D1.45, D1.29, D8.2, D8.18	none	yes
+QBD2	held		D16.53, D8.50, L8.20, B8.2	none	yes
+QBL1	held		B8.2, O8.6, L8.21, L8.20, D16.53, D8.10	none	no: a logic line held by three lines together (B8.2, O8.6, L8.21); the lead may prefer a fold
+QBL2	held		C8.6, D8.51, D8.65, O8.7	none	yes
+WED27	fold	13	D8.15, D13.139 (grep: no line holds #6118)	none	yes
+WGD13	hold		D8.16, L8.9	none	yes
+WFL2	hold		—	none	yes
+WGL1	hold		D8.15, D13.139	none	yes

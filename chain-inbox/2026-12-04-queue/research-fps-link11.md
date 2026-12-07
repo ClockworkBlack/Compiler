@@ -28,7 +28,6 @@ The largest block is the frame-generation note's 51 claims: most are new to the 
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| YAL1 | Frame generation cannot help prove or reach a floor on this phone: it adds shown frames only (D7.10), the makers ask for a 30 base or more (YAD28), the measured runs did not hold their base (YAD12, YAD16), and on Android 16 a pacing daemon may halve it (YAD13). Keep it off in both apps while proving a floor, and on the F7 builds check it is off for every game (YAD21). | D7.10, YAD12, YAD13, YAD16, YAD21, YAD28, S18.9, S16.8 | link 7 |
 | YAL2 | The F7 builds' frame step drops back at 28.3 ms (v0.3.54, D7.33); a rebase onto the next upstream release moves it to about 31.7 ms (YAD18). A floor result on build 4 does not carry over to a rebased build without a new run. | YAD18, D7.33, D4.33 | link 18 |
 | YAL3 | With prewarm on and a long key list, the map count reaches 80 % two minutes after loading on an Odin 3 (YAD4); the F7 build has the arena, but a prewarm-heavy first session on this phone should still be watched with `f7 maps log`. | YAD4, YAD6, D7.23 | link 18 |
 
