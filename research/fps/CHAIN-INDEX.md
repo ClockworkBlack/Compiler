@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 335; not cited yet: 159.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Sections: 494; in the chain: 340; not cited yet: 154.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 139 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -314,14 +314,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD3 |
-| Claims | D8.68, D10.265, D10.266 |
-| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD17, TSD18 |
+| Claims | D8.68, D10.265, D10.266, D10.267 |
+| Verbatim quotes (25 words or fewer) | D10.268 |
 | Measurement tables | (inside it) |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet**; staged as TWD2, TWD3 |
 | · B. Memory maps against the 65,530 limit | **not cited yet**; staged as TSD6 |
 | · C. Android 17 Memory Limiter platform limits (AOSP documentation) | D7.167, D7.168, D7.169 |
 | · D. GTA V memory in a Wine container | **not cited yet**; staged as XYD1 |
-| Levers | **not cited yet**; staged as TQD5 |
+| Levers | D10.269 |
 | Checklists | **not cited yet**; staged as TQD2, XYD3 |
 | · 12 GB Fold 7 (256 GB and 512 GB models) | **not cited yet**; staged as TQD2 |
 | · 16 GB Fold 7 (1 TB model) | **not cited yet**; staged as XYD3 |
@@ -343,15 +343,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · What serious sources measure | D7.170, D7.171, D7.172 |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
-| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122 |
+| Pacing on the Fold 7 panels | D7.120, D7.121, D7.122, D10.272, D10.273, D10.274, D10.276 |
 | Where to cap | (inside it) |
 | · PC and Linux evidence | D7.173, D7.174 |
 | · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
 | No-root measurement on Android 17 | D7.175, D7.176, D7.177 |
 | · Recipe | (by its parent section) |
-| Adaptive caps | D5.422, D7.123 |
-| Claims | D5.457 |
+| Adaptive caps | D5.422, D7.123, D10.275 |
+| Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
 | Dead ends | **not cited yet**; staged as TSD26 |
@@ -367,7 +367,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.274, D5.426 |
-| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430, D5.490 |
+| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430, D5.490, D10.278, D10.279, D19.252 |
 | Verbatim quotes | D5.387, D5.488 |
 | Measurement tables | (inside it) |
 | · Cooler against no cooler (3DMark stress tests) | D5.431 |
@@ -390,7 +390,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TMD20 |
-| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399, D7.125, D7.126, D7.127 |
+| Claims | D5.388, D5.389, D5.390, D5.391, D5.392, D5.393, D5.394, D5.395, D5.396, D5.397, D5.398, D5.399, D7.125, D7.126, D7.127, D10.280 |
 | Verbatim quotes | **not cited yet**; staged as research-fps-link5-03 |
 | Measurement tables | (inside it) |
 | · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
@@ -413,10 +413,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as TSD46 |
-| Claims | D5.400, D5.401, D5.489, D7.128, D7.129, D7.130, D7.131 |
+| Claims | D5.400, D5.401, D5.489, D7.128, D7.129, D7.130, D7.131, D10.281, D10.282, D10.283, D10.284 |
 | Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
 | Measurement tables | D5.402 |
-| Levers | **not cited yet**; staged as TSD58 |
+| Levers | D10.283, D10.284 |
 | Myths and unproven tips | **not cited yet**; staged as TSD25 |
 | Contradictions with the earlier reports | **not cited yet**; staged as TSD22 |
 | Dead ends | **not cited yet**; staged as TBD13 |
@@ -644,7 +644,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. Hardware and firmware facts | D5.405 |
 | · B. Stress tests, heat and the throttling timeline | **not cited yet**; staged as HD34 |
 | · C. Frame rates the earlier research expects to hold | D1.44 |
-| · D. Samsung software and clock controls | **not cited yet**; staged as TSD56, TTD10, TTD9 |
+| · D. Samsung software and clock controls | D10.285 |
 | · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet**; staged as TPD5 |
 | · F. Refresh rate and frame pacing | **not cited yet**; staged as research-fps-link7-02 |
 | · G. Coolers, charging and test conditions | **not cited yet**; staged as research-fps-link5-05 |
@@ -730,9 +730,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.135, D7.136, D10.263 |
-| Corrections the final report needs | **not cited yet**; staged as TRD24 |
-| New findings (not in the researcher's notes) | D7.137 |
+| Verdicts | D7.135, D7.136, D10.263, D10.286, D10.287, D10.288, D10.289 |
+| Corrections the final report needs | D10.271 |
+| New findings (not in the researcher's notes) | D7.137, D10.290 |
 | Working notes | **not cited yet**; staged as research-fps-link10-02 |
 
 ### notes/verification/cross-framegen-upscaling.verify.md
@@ -750,12 +750,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of cross-memory-stability.md
 - **Labels used:** none
-- **Cited as a whole by:** D10.133
+- **Cited as a whole by:** D10.133, D10.268, D10.269
 
 | Section | Chain lines |
 |---|---|
 | Verdict table | D7.158 |
-| New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159 |
+| New findings (not in the researcher's notes, or correcting them) | D3.68, D7.159, D10.270 |
 | Could not be opened | (the file as a whole) |
 
 ### notes/verification/cross-pacing-measurement.verify.md
@@ -766,14 +766,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| New findings (not in the researcher's notes, or correcting them) | D7.122 |
+| New findings (not in the researcher's notes, or correcting them) | D7.122, D10.277 |
 | Not reached | (the file as a whole) |
 
 ### notes/verification/device-cooling-charging.verify.md
 
 - **Title:** Verification of device-cooling-charging.md
 - **Labels used:** none
-- **Cited as a whole by:** D5.274, D5.423, D5.424, D5.426
+- **Cited as a whole by:** D5.274, D5.423, D5.424, D5.426, D10.278
 
 | Section | Chain lines |
 |---|---|

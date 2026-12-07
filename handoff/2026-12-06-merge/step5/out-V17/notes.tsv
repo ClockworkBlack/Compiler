@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QBD12	held	11	D11.89, D10.57, D11.90, D11.12	the report no longer says the fixture claim (corrected 4 Dec); the staged line quotes its earlier text	no: held by three lines together (D11.89 named)
+QBD13	held	11	L11.32, D11.66, D11.67, O20.19, D11.90	none	yes
+VBD1	fold	14	D14.1, D14.2	none	yes
+VBD2	fold	14	D14.1, D14.32, D14.166	staged text lacks the 'Device does not support Vulkan 1.3' message the code gives first	yes
+VBD3	fold	14	D14.98	staged says 2.4.1 'tries once' and the retry 'came with' 60978eb9; 2.4.1 did retry, but only with NVX enabled (Nvidia), and 60978eb9 re-added a workaround	yes
+VBD4	fold	14	D14.100, D14.13	none	yes
+VBD5	fold	14	D14.28, L14.32	staged omits 'under Wine'; the source gives it	yes
+VBD6	fold	14	D14.15, D14.4	staged 'unless options hide AMD' is completed from the code (Nvidia RTX 3060 then; a custom vendor ID also stops it)	yes
+VBD7	fold	14	D14.4, D14.15	none	yes
+VBD8	fold	14	D14.92, L14.33, D5.1	staged implies 'Found device:' and 'Driver   :' in 2.4.1 too; 2.4.1 logs 'Driver :'/'Driver:' and has no 'Found device:'	yes
+VBD9	fold	14	D14.1, D14.4	none	yes
+VND8	held	14	VBD8, VBD7, D14.92	none	yes
+VOD17	held	14	D14.93, D14.5	none	yes
+WID14	fold	12	D12.142, D12.108, D12.350, D11.47	none	yes
+WID20	fold	12	D12.168, D12.294, D12.349, D12.371, D11.46	none	yes
+WID22	fold	12	D11.35, D12.279, D12.371, D12.15	staged names has_salu_int_narrowing_quirk as a gen1 trait; it is set in both templates	yes
+WJD2	held	12	WID20, D11.46	none	yes
+KCD8	fold	11	D11.33, C15.10	none	yes
+KCD12	fold	11	D11.27, D11.35, D12.333	none	yes
+KCD23	fold	11	D11.44, L11.24	none	yes
+KCD24	fold	11	D11.44, S11.4	none	yes
+KCD25	fold	11	S11.4, D11.44	none	yes
+KCD26	fold	11	D11.44, S11.4	none	yes
+TFD5	fold	11	D11.3, D11.46, D11.82, D5.20	staged says trailing spaces; they are tabs	yes
+NND3	fold	11	D11.14, D11.16, D19.4	report 03 section 3.4 calls 800.64.7 and 800.64.8 driver versions; they are GL string versions (as staged)	yes
+NND17	fold	11	D11.33, D11.106, D12.49	none	yes
+QBL3	held	11	L10.37, C11.15, C11.5, D10.57, D11.107, O11.3	its conclusion is overtaken by D11.107 (clock_mhz reads over adb)	no: the staged conclusion is stale, held as its corrected form; hold is the alternative
+VBL1	fold	14	L14.33, B14.1, D14.92	none	yes
+VBL2	fold	14	D14.98, C14.3	none	yes
+WIL4	held	11	L11.40, L11.26, L12.36, D12.142, D12.349, O12.34	none	yes
+XJL1	held	11	L10.42, D10.57, D11.107	its last clause is stale; L10.42 says so	yes
+YQL1	fold	11	D18.157, D18.174, D18.176, D18.112, D18.136, D10.176, L18.26	none	yes
+YRL2	fold	18	D18.136, D18.157, D18.158, D18.100, D18.87	none	yes
+ZKL1	fold	11	L12.15, C12.8, D12.109, D11.24, L3.15	none	no: rests on staged ZKD1 in another batch; defer until it folds

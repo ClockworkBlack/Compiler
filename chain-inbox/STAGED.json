@@ -4,11 +4,11 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1570,
-  "logic": 196,
+  "data": 1537,
+  "logic": 195,
   "open": 147,
   "checked_src": 802,
-  "checked_repo": 133,
+  "checked_repo": 130,
   "contradictions": 5
  },
  "slices": [
@@ -80447,177 +80447,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD16",
-     "kind": "D",
-     "line": 45,
-     "text": "A FAST '26 paper reports F2FS fragmentation on 10,000 phones \"even at low utilization\": seen only in a search summary (the PDF timed out); no measurement of storage-caused hitching on a near-full UFS 4.0 phone was found.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-     "belongs_to": "link 10; no chain line; needs the paper",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TSD17",
-     "kind": "D",
-     "line": 46,
-     "text": "Android 17's limiter can be inspected and lifted from adb: `am memory-limiter status`, `am memory-limiter ignore` with an app's uid (or none or all), and `am memory-limiter manual` with a pid and a limit; \"These commands have no effect on a device which does not impose memory limits\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 10; adds to D7.29",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD18",
-     "kind": "D",
-     "line": 47,
-     "text": "A press article (Gizchina, 22 Aug 2026): \"Samsung has not confirmed when it will use Google's new memory limits across all Galaxy devices\"; nothing found showed One UI 9 enforcing them.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Verbatim quotes (25 words or fewer)",
-       "found_at_line": 69
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Verbatim quotes (25 words or fewer)\"",
-     "belongs_to": "link 10; fits D7.29 (only if Samsung ships its configuration file)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD19",
-     "kind": "D",
-     "line": 48,
-     "text": "GSMArena's Fold 7 review: \"The displays can go down to 24Hz to preserve power when the system deems necessary\" and \"The standard caps the refresh rate to 60Hz\" (Motion smoothness Standard); no Fold 7 mode list for One UI 9 was found.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Pacing on the Fold 7 panels",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-     "belongs_to": "link 10; adds to D7.26 and D10.24 (Standard would hold a 30 cap at 60 Hz, which still paces evenly: L7.23)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.24",
-      "D7.26",
-      "L7.23"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD20",
-     "kind": "D",
-     "line": 49,
-     "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile 7 Sep 2026); the Fold 7 is not named.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Pacing on the Fold 7 panels",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-     "belongs_to": "link 10; adds to D7.26 (the owner's phone on One UI 8.0 lists 120, 80, 60, 48, 30, 24, 10 Hz)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD21",
-     "kind": "D",
-     "line": 50,
-     "text": "Android's adaptive refresh rate (Android 15 and later) moves \"using discrete VSync steps\" at divisors of the panel's tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multi-refresh or adaptive, not both; `Display.hasArrSupport()` is API 36. Whether the Fold 7 reports it was not found.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Pacing on the Fold 7 panels",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-     "belongs_to": "link 10; adds to L10.14 (fixed modes, not continuous refresh); staged again as TQD19",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "L10.14"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD23",
      "kind": "D",
-     "line": 51,
+     "line": 45,
      "text": "Banana Native v0.3.54 (`docs/env_switches.tsv`): `DM_VK_FRAME_RATE_HOLD` (Android, live, default 5000 ms) gives the window the highest frame rate the game used in that time, up at once and down only after the lower rate has held that long, because 60/30 switches sent an LTPO panel to 30 Hz and back with a hitch each; `0` follows every change, and `DM_VK_FRAME_RATE=0` stops the vote.",
      "label": "[doc]",
      "labels": [
@@ -80644,93 +80476,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD29",
-     "kind": "D",
-     "line": 52,
-     "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Verbatim quotes",
-       "found_at_line": 74
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Verbatim quotes\"",
-     "belongs_to": "link 10; adds to D1.11 (4.2 mm unfolded): clamps and controllers fit loosely",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D1.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD45",
-     "kind": "D",
-     "line": 53,
-     "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-fold7-thermal-envelope.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-     "belongs_to": "link 10; adds to C10.1 (hold the firmware until a baseline): a claimed gain to measure, not assume",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD46",
-     "kind": "D",
-     "line": 54,
-     "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 10; adds to D10.28 (`dumpsys performance_hint` is readable here: one read answers it)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSD47",
      "kind": "D",
-     "line": 55,
+     "line": 46,
      "text": "Samsung's Performance SDK takes levels, not clocks: `CustomParams.add(type, level, timeout)` with the timeout in ms, CPU, GPU and bus MIN and MAX at levels 0–4, a MAX request outranking a MIN; the mapping of levels to MHz on an SM8750 is not documented.",
      "label": "[doc]",
      "labels": [
@@ -80756,95 +80504,9 @@
      "contradicts": []
     },
     {
-     "id": "TSD53",
-     "kind": "D",
-     "line": 56,
-     "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 10; adds to D10.36 and L10.14",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.36",
-      "L10.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD54",
-     "kind": "D",
-     "line": 57,
-     "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 28
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-     "belongs_to": "link 10; adds to S18.11 (routes to hold the panel's rate)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "S18.11"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TSD58",
-     "kind": "D",
-     "line": 58,
-     "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
-     "label": "[other]",
-     "labels": [
-      "[other]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-samsung-software-levers.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 150
-      }
-     ],
-     "source_text": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Levers\"",
-     "belongs_to": "link 10; adds to D10.28 and O11.2 (test 2: what the shell can read)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.28",
-      "O11.2"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TSL2",
      "kind": "L",
-     "line": 64,
+     "line": 52,
      "text": "Banana Native's memory class rules (the eighth reserve under stall, the low-RAM keys) stop at a MemTotal of 12 GiB, and the owner's phone reads 15,103 MiB, so none applies there: whether RAM saver is needed on the 16 GB phone is read from its own log (MemAvailable and swap), not from the 12 GB results.",
      "from_chain": [
       "D10.14"
@@ -80862,7 +80524,7 @@
     {
      "id": "TSO1",
      "kind": "O",
-     "line": 70,
+     "line": 58,
      "text": "Whether the GPU driver's memory (KGSL; about 2.3 GB for Ocarina on a 12 GB handheld, TSD5) is charged to the app's memory cgroup under Android 17's limiter. Expected: unknown; the docs read do not say",
      "how": "Only after an update to Android 17 with limits imposed: `adb shell am memory-limiter status` during play, against the overlay's GPU memory",
      "needs": "One UI 9 or later (C10.1 holds the update)",
@@ -80871,7 +80533,7 @@
     {
      "id": "TSO2",
      "kind": "O",
-     "line": 71,
+     "line": 59,
      "text": "The input delay GameNative's FPS limiter adds at 30 and at 40 fps. Expected: up to a frame or two, as compositor limiters on a Steam Deck measured (report; no phone figure)",
      "how": "A 240 fps camera filming a button press and the screen, capped at 30 and 40, from a cool start",
      "needs": "phone, a high-speed camera, a game running",
@@ -80880,7 +80542,7 @@
     {
      "id": "TSO3",
      "kind": "O",
-     "line": 72,
+     "line": 60,
      "text": "Whether the Fold 7 reports adaptive refresh (`Display.hasArrSupport()`) and what its panel does when an app asks for 30 fps. Expected: fixed modes (the doctor's seven), no adaptive refresh on One UI 8.0",
      "how": "Developer options › Show refresh rate with each app in front, and `adb shell dumpsys display` for the mode list per screen",
      "needs": "phone, adb",
@@ -81337,121 +80999,9 @@
    ],
    "lines": [
     {
-     "id": "TTD9",
-     "kind": "D",
-     "line": 34,
-     "text": "Game Booster's resolution scaling is said to have broken some games' layouts, so report 01 advises setting the app to 100 % resolution in Game Booster; no source or device is given.",
-     "label": "[lead]",
-     "labels": [
-      "[lead]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "D. Samsung software and clock controls",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"D. Samsung software and clock controls\"",
-     "belongs_to": "link 10; no chain line; needs a dated report on One UI 8 or 9",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TTD10",
-     "kind": "D",
-     "line": 35,
-     "text": "On a Galaxy S25 Ultra the zRAM pool stayed at 16 GB whatever the RAM Plus setting (SamMobile, as reports 06, 07 and 11 carry it).",
-     "label": "[8E]",
-     "labels": [
-      "[8E]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "D. Samsung software and clock controls",
-       "found_at_line": 87
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"D. Samsung software and clock controls\"",
-     "belongs_to": "link 10; adds to D10.16 and D10.55 (the Fold 7's own logs read 20,480 MiB of zram swap on 1 Dec)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.16",
-      "D10.55"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD11",
-     "kind": "D",
-     "line": 36,
-     "text": "samdb lists F966U1UESECZK2 as \"released November 7, 2026\" on bootloader binary 14, with all 21 regions on that build and no December build (read 2 Dec 2026); Samsung's security bulletin had no December entry, its November one revised on 2 Dec.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 10; differs from D10.4 (17 Nov 2026, from Samsung's update page): samdb's date is most likely the build date, Samsung's the release",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.4"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD12",
-     "kind": "D",
-     "line": 37,
-     "text": "Verizon's Fold 7 update page: System Update 18 (5 Nov 2026, `CP2A.260605.016.F966USQUDCZJB`, October patch) \"provides performance improvements for your device\", with no detail of what changed; System Update 19 (17 Nov 2026, CZK2) is the newest listed.",
-     "label": "[vendor]",
-     "labels": [
-      "[vendor]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 10; adds to D10.4 and C10.1 (no update is shown to run cooler)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.1",
-      "D10.4"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD15",
      "kind": "D",
-     "line": 38,
+     "line": 34,
      "text": "PPSSPP PR #23017 (merged 9 Nov 2026) fixed the loader's constructor and hid the custom-driver manager on API 37 and up; after a Galaxy S23+ owner on Android 17 reported custom drivers working (issue #23022), PR #23079 (merged 16 Nov 2026) removed that gate.",
      "label": "[doc]",
      "labels": [
@@ -81478,65 +81028,9 @@
      "contradicts": []
     },
     {
-     "id": "TTD16",
-     "kind": "D",
-     "line": 39,
-     "text": "Android 17 adds nothing to thermal, hint-session, game-mode or sustained-performance APIs: its features page lists none, the API 37 diff of android.os changes no PerformanceHintManager or PowerManager and android.app no GameManager, and the NDK thermal page's newest functions are API 36. Its performance items are app memory limits, generational garbage collection and changes for apps targeting SDK 37.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Verdicts",
-       "found_at_line": 8
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 10; adds to C10.1 (no reason to update)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.1"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TTD18",
-     "kind": "D",
-     "line": 40,
-     "text": "Android 17 QPR3 betas: Beta 4 on 12 Nov 2026 (`DP11.261030.003`), Beta 5 on 1 Dec 2026 (`DP11.261109.008`); QPR2's stable date of 10 Nov 2026 was seen only in search summaries.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes)",
-       "found_at_line": 32
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"New findings (not in the researcher's notes)\"",
-     "belongs_to": "link 10; adds to D7.29 (QPR3 Beta 4 reproduced the crash)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TTD33",
      "kind": "D",
-     "line": 41,
+     "line": 35,
      "text": "Upstream GameNative's manifest (master, re-read 4 Dec 2026 at raw.githubusercontent.com, utkarshdalal/GameNative) declares `android:isGame=\"true\"` and `android:appCategory=\"game\"` but has no `uses-native-library` element, so patch 0002's declaration of Samsung's library is not upstream.",
      "label": "[doc]",
      "labels": [
@@ -81565,7 +81059,7 @@
     {
      "id": "TTO1",
      "kind": "O",
-     "line": 52,
+     "line": 46,
      "text": "Does GameNative or Banana Native ask Android for sustained-performance mode? Expected: no (neither is known to), but DroidDeck 0.2.0 did and that request itself capped clocks (D4.4)",
      "how": "`adb shell dumpsys power` with each app in play, looking for a sustained-performance entry",
      "needs": "phone, adb",
@@ -81574,7 +81068,7 @@
     {
      "id": "TTO2",
      "kind": "O",
-     "line": 53,
+     "line": 47,
      "text": "Do Samsung's Game optimisation modes (Performance, Standard, Battery saver) map to Android's game modes that an app reads with `GameManager.getGameMode()`? Expected: unknown; no Samsung page says",
      "how": "`adb shell cmd game list-modes` for GameNative under each Game Booster mode, and the mode GameNative logs",
      "needs": "phone, adb",
@@ -85529,37 +85023,9 @@
      "contradicts": []
     },
     {
-     "id": "UBD8",
-     "kind": "D",
-     "line": 21,
-     "text": "AOSP's Memory Limiter page (undated, read 2 Dec 2026): limits apply to app UIDs of 10000 and up; \"Production builds must not ship allowlists, per-app overrides, or global switches that disable platform memory limits\"; `am memory-limiter manual` can only lower a limit and `ignore` is temporary.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-memory-stability.verify.md",
-       "section": "",
-       "heading": "New findings (not in the researcher's notes, or correcting them)",
-       "found_at_line": 24
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-     "belongs_to": "link 10; adds to D7.29 and TSD1 (staged): no lasting adb way round the limiter",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "UBD10",
      "kind": "D",
-     "line": 22,
+     "line": 21,
      "text": "Two Banana Native items read by title only (bodies unread, need opening): issue #627, Prepare (`:pack`) died 9 times in 32 minutes during gameplay on a 16 GB AYN Thor (23 Nov 2026); PR #777 (opened 1 Dec 2026), a foreground service so that a suspended game is not the first one the low-memory killer ends.",
      "label": "[lead]",
      "labels": [
@@ -85585,7 +85051,7 @@
     {
      "id": "UBD11",
      "kind": "D",
-     "line": 23,
+     "line": 22,
      "text": "— No Fold 7 issue was found in Banana Native's tracker (search \"Fold\", 2 Dec 2026), and GameNative's tracker had no issue on Android 17's memory limiter (two unrelated pull requests).",
      "label": "[report]",
      "labels": [
@@ -85613,7 +85079,7 @@
     {
      "id": "UBD12",
      "kind": "D",
-     "line": 24,
+     "line": 23,
      "text": "Banana Native's development branch was 696 commits ahead of v0.3.54 on 2 Dec 2026; its merges of 30 Nov–1 Dec include #700 (texture-cache give-back), #576 (prewarm before play behind a compiling-shaders screen), #655 (pause Prepare while a game runs) and #602; no release holds them.",
      "label": "[doc]",
      "labels": [
@@ -85642,7 +85108,7 @@
     {
      "id": "UBL1",
      "kind": "L",
-     "line": 30,
+     "line": 29,
      "text": "A Turnip A/B for Ocarina in Banana Native risks the compile-storm stutter and map crash in its first minutes, which the owner's system-driver runs do not meet; such an arm's first session is a warm-up, not a test, as for a new cache.",
      "from_chain": [
       "C18.3",
@@ -86004,37 +85470,9 @@
    ],
    "lines": [
     {
-     "id": "TMD2",
-     "kind": "D",
-     "line": 31,
-     "text": "Android 16 (API 36) adds CPU and GPU headroom, `SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom`, on a 0–100 scale where 0 means no resources left; a device without it throws `UnsupportedOperationException`. Whether Samsung's firmware supports it was not found.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Adaptive caps",
-       "found_at_line": 193
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-     "belongs_to": "link 10; an untried read on this Android 16 phone beside D10.28's dumpsys reads",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D10.28"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TMD3",
      "kind": "D",
-     "line": 32,
+     "line": 31,
      "text": "Banana Native's frame-rate notes (public mirror `Kaoz625/BananaNative`, branch `android`, `docs/reference/frame-rate.md`, \"ADPF reports that always read on target\"): with GPU time in the reports (`APerformanceHint_reportActualWorkDuration2`) each report's total was the present period, the same as the session's target, so every frame read as on target, a game dropped to 20 fps included (target 50 ms); the fix `DM_VK_ADPF_SPAN=p` defaults to 0 until phone-checked, and the note says \"no measured symptom yet\".",
      "label": "[doc]",
      "labels": [
@@ -86060,7 +85498,7 @@
     {
      "id": "TMD4",
      "kind": "D",
-     "line": 33,
+     "line": 32,
      "text": "On an AYN Odin 3 (Adreno 830, Qualcomm driver v800.72) the system capped the GPU from userspace through `max_pwrlevel`, at level 5 (734 MHz) a few seconds after the game started, with or without a performance-hint session, and moved the cap with the session's reports: menu frames walked it to 389–525 MHz in 5 of 6 Ocarina runs (`thermal_pwrlevel` 0 throughout). Read at the same mirror, \"The GPU stays at a low clock after a menu\".",
      "label": "[8E]",
      "labels": [
@@ -86087,92 +85525,9 @@
      "contradicts": []
     },
     {
-     "id": "TMD9",
-     "kind": "D",
-     "line": 34,
-     "text": "Game Booster+ (Good Lock) runs on One UI 9 from version 2.0.00.33: SammyGuru tested Game category settings (a list of installed apps with a toggle) on a Galaxy S24 on a One UI 9 beta (24 Sep 2026); availability \"can vary depending on the model, One UI version, and region\". Nothing shows that marking an app a game makes the charging pause engage.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-     "belongs_to": "link 10; adds to staged TFD2 (the warning) and D5.53; quote read in the verification, cooling-charging-28",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TMD12",
-     "kind": "D",
-     "line": 35,
-     "text": "The setting's name and conditions were unchanged on late-2026 firmware: \"Pause USB PD charging when gaming\" in Gaming Hub, 25 W or more with PPS, battery above 20 % (MakeUseOf on a Galaxy S26 Ultra, 23 Oct 2026); Engadget's One UI 9 round-up (7 Nov 2026) says \"the tools themselves haven't changed\".",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-     "belongs_to": "link 10; D5.53 survives a One UI 9 update by the press, against staged XZD7 (one S24 FE owner found it greyed after One UI 9)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D5.53"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TMD14",
-     "kind": "D",
-     "line": 36,
-     "text": "A reader of GSMArena's Game Booster+ news (17 Mar 2025) wrote he could \"add Ship of Harkinian and my emulators\" as games; he did not say whether the charging pause then worked.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/device-cooling-charging.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 19
-      }
-     ],
-     "source_text": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-     "belongs_to": "link 19 (Ship of Harkinian) and link 10; adds to TFD2 (staged)",
-     "links": [
-      10,
-      19
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TMO1",
      "kind": "O",
-     "line": 47,
+     "line": 43,
      "text": "Whether a PPS charger's power passes through a cooler's pass-through port or a USB-C hub, so that adb by cable and a 25 W PPS charger can share the phone's one port during a bypass-charging run",
      "how": "With the charger on the hub, read `adb shell dumpsys battery` and Gaming Hub's Pause USB PD switch (greyed or not)",
      "needs": "phone, a USB-C hub, the PPS charger",
@@ -86984,37 +86339,9 @@
      "contradicts": []
     },
     {
-     "id": "TPD5",
-     "kind": "D",
-     "line": 33,
-     "text": "Android's low-memory killer (lmkd, AOSP's README as report 07 cites it): the app in front has score 0 and background processes go first; the killer acts on memory-pressure stalls, with a default complete-stall threshold `ro.lmk.psi_complete_stall_ms` of 700 ms. The AOSP page could not be opened from here (the GitHub mirror holds no copy)",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/prior-device.md",
-       "section": "",
-       "heading": "E. Android APIs (thermal headroom, ADPF, game mode, memory killer)",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"E. Android APIs (thermal headroom, ADPF, game mode, memory killer)\"",
-     "belongs_to": "link 10; beside D7.11 (a game in front is killed for stalls, not for its rank)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.11"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TPL1",
      "kind": "L",
-     "line": 39,
+     "line": 38,
      "text": "On this phone the kit's thermal fail can never fire: adb is refused the GPU clock (C11.5), so `gpu_fail` stays empty, and even with a clock it would only add a sentence. A heat rule for a GameNative run has to come from the CPU caps, the skin reading or the app's own log, as FPS 07's gap 3 proposes",
      "from_chain": [
       "C11.5",
@@ -87031,7 +86358,7 @@
     {
      "id": "TPO1",
      "kind": "O",
-     "line": 45,
+     "line": 44,
      "text": "Whether bypass charging changes heat or frame rate against plain battery play on this chip: the only three-arm test (iQOO 13, BGMI: no charging, bypass, normal charging) is a video that could not be read here",
      "how": "Watch the video's figures by hand, or run the owner's own arm G (charge limit) and a Pause USB PD arm if the phone offers it",
      "needs": "the video, or the phone and the owner's charger",
@@ -87488,38 +86815,9 @@
    ],
    "lines": [
     {
-     "id": "TQD5",
-     "kind": "D",
-     "line": 36,
-     "text": "The limiter's adb commands (no root): `adb shell am memory-limiter status` prints the limits; `status version` prints 2 when the two-threshold limiter is on and 0 when off; `ignore <uid>` temporarily excludes one app's UID (`ignore none` restores); Google's page says the commands have no effect on a device that imposes no limits. Read on developer.android.com and AOSP on 2 Dec 2026, as quoted in the verification note (row memory-stability-22).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-memory-stability.md",
-       "section": "",
-       "heading": "Levers",
-       "found_at_line": 146
-      }
-     ],
-     "source_text": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Levers\"",
-     "belongs_to": "link 10; adds to C10.9 (what adb can change) and D7.29; one read answers whether One UI 9 imposes limits (TQO1)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.9",
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD11",
      "kind": "D",
-     "line": 37,
+     "line": 36,
      "text": "GameNative v1.4.1 sends every cap change through one call, `PowerManager.applyFpsCapToEngines()`, which sets the same three limiters the quick menu drives (`xServerView.setFrameRateLimit`, the X11 Present extension and `ShmFramePacer`), unless `fpsCapApplier`, set \"while frame generation owns pacing\", takes it first (`PowerManager.kt`, lines 551–570, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -87548,7 +86846,7 @@
     {
      "id": "TQD12",
      "kind": "D",
-     "line": 38,
+     "line": 37,
      "text": "GameNative's X11 limiter is a \"back-pressure limiter\" in the Present extension: it paces on the Choreographer's vsync callback, fires 0.7 ms early (`FIRE_EARLY_NS = 700_000L`) and falls back to a CPU pacer thread when no Choreographer is available (`PresentExtension.java`, lines 43, 72–104 and 142–190, read at tag v1.4.1 on raw.githubusercontent.com, 4 Dec 2026).",
      "label": "[doc]",
      "labels": [
@@ -87574,7 +86872,7 @@
     {
      "id": "TQD13",
      "kind": "D",
-     "line": 39,
+     "line": 38,
      "text": "GTA V's own VSync, per PCGamingWiki (page of 27 Nov 2026): a \"Half Refresh Rate option\" exists; the game is \"Double buffered in fullscreen mode, triple buffered in bordeless windowed mode\" (as quoted in the verification note, row 30).",
      "label": "[doc]",
      "labels": [
@@ -87603,7 +86901,7 @@
     {
      "id": "TQD17",
      "kind": "D",
-     "line": 40,
+     "line": 39,
      "text": "Banana Native's own timing lines: a `present latency:` line (a frame's last submission to its first refresh on screen, p50/p90 every 300 frames) and a `[vk] pace` line every `DM_VK_PACE_LOG` ms (default 5,000; 0 off), which its reference headed \"diagnostic, not phone-checked\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 43). The owner's 1 Dec logs carry pace lines (D18.27).",
      "label": "[doc]",
      "labels": [
@@ -87627,147 +86925,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD19",
-     "kind": "D",
-     "line": 41,
-     "text": "Android's adaptive refresh rate (ARR, Android 15 and later) moves the panel in discrete steps that divide its tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multiple-refresh (MRR) or ARR, not both; `Display.hasArrSupport()` and `getSuggestedFrameRate(int)` are API 36 (source.android.com and Android 16's feature page, read 2 Dec 2026). Whether the Fold 7 reports ARR was not found.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; adds to L10.14 (Samsung's 1–120 Hz against the doctor's seven modes)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "L10.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD20",
-     "kind": "D",
-     "line": 42,
-     "text": "GSMArena's Fold 7 review (2025, launch firmware): the displays \"can go down to 24Hz to preserve power\", and Motion smoothness Standard \"caps the refresh rate to 60Hz\".",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; older than D7.26, whose doctor read on the owner's phone lists 10 Hz below 24: the doctor wins (TQL2); the 60 Hz cap of Standard is new",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD21",
-     "kind": "D",
-     "line": 43,
-     "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile, 7 Sep 2026); the Fold 7 is not named.",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; a 40 Hz mode would make a 40 cap even without 120 Hz; whether One UI 9 gives the Fold 7 these modes is unknown (adds to D7.26)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.26"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD22",
-     "kind": "D",
-     "line": 44,
-     "text": "Since One UI 7, Game Booster's **Gaming motion smoothness** offers only 60 or 120 Hz (older One UI also 48 Hz), and Samsung says it \"won't affect games that have their own refresh rate setting\" (GSMArena news, 16 Dec 2024, One UI 7 beta; One UI 9 unchecked).",
-     "label": "[report]",
-     "labels": [
-      "[report]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; a Samsung refresh lever beside Motion smoothness, untried on this phone",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "TQD23",
-     "kind": "D",
-     "line": 45,
-     "text": "AOSP's multiple-refresh-rate policy: SurfaceFlinger picks a rate that is a multiple of the layers' requested rates (\"24 and 60 ... will pick 120Hz\"), and battery saver restricts the refresh rate to 60 Hz or lower (source.android.com, read 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; why power saving stays off for a 40 cap (adds to D7.17, at 60 Hz a 40 cap alternates 16.7 and 33.3 ms)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.17"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TQD24",
      "kind": "D",
-     "line": 46,
+     "line": 40,
      "text": "Banana Native's window frame rate after its fix (branch `android`, after v0.3.54): an LTPO panel on an Honor PNM-N49 (Adreno 840) followed the app's 30 fps request down to 30 Hz and hitched on the way back to 60, so the window now gets the highest rate used within `DM_VK_FRAME_RATE_HOLD` (5,000 ms); \"Not yet checked on the phone\" (frame-rate.md, read 2 Dec 2026, as quoted in the verification note, row 32).",
      "label": "[other]",
      "labels": [
@@ -87794,64 +86954,9 @@
      "contradicts": []
     },
     {
-     "id": "TQD25",
-     "kind": "D",
-     "line": 47,
-     "text": "`adb shell device_config put game_overlay …` is probably not a no-root route on current Android: AOSP's list of namespaces adb may write without root has 11 entries and `game_overlay` is not one, and the shell's general `WRITE_DEVICE_CONFIG` is switched off by the flag `android.security.protect_device_config_flags`; the shell does hold `MANAGE_GAME_MODE`, so `cmd game set --fps` is the adb route (AOSP main, read 2 Dec 2026, the verification note's new finding 1). Refused on One UI is inferred, untested.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "repo",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; adds to C10.9 and D7.28: of Android's two documented FPS-throttling routes only `cmd game` remains for adb",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "C10.9",
-      "D7.28"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "TQD28",
-     "kind": "D",
-     "line": 48,
-     "text": "`SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom` (API 36) report 0–100, 0 meaning no more resources, and throw `UnsupportedOperationException` where the device lacks them; Samsung support was not found (developer.android.com, read 2 Dec 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/cross-pacing-measurement.md",
-       "section": "",
-       "heading": "Claims",
-       "found_at_line": 202
-      }
-     ],
-     "source_text": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-     "belongs_to": "link 10; an Android 16 reading no app or kit uses yet; untested on this phone",
-     "links": [
-      10
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "TQD29",
      "kind": "D",
-     "line": 49,
+     "line": 41,
      "text": "Banana Native's release notes, as the note read them, date \"The GPU clock floor and the power hint follow an active frame rate cap, so there is less heat with a 30 or 40 fps cap\" to v0.3.50 (21 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -87881,7 +86986,7 @@
     {
      "id": "TQL1",
      "kind": "L",
-     "line": 55,
+     "line": 47,
      "text": "The owner's 15,103 MiB falls in the Memory Limiter's 16 GB tier, so if an update to Android 17 brings the limiter, a runner may hold 10,240 MiB while on screen, is throttled from 9,216 MiB and is cut to 5,120 MiB once it leaves the screen; a trip to another app mid-session would halve its ceiling. Until the update none of this applies, and whether Samsung enables it is open (TQO1).",
      "from_chain": [
       "D10.14",
@@ -87897,26 +87002,9 @@
      ]
     },
     {
-     "id": "TQL2",
-     "kind": "L",
-     "line": 56,
-     "text": "Only the phone's own read counts for its modes: GSMArena's \"down to 24 Hz\" is a launch-firmware review, while the doctor on the owner's phone read 10 Hz as well; the useful new fact is that Motion smoothness Standard holds 60 Hz, where a 40 cap judders.",
-     "from_chain": [
-      "D7.17",
-      "D7.26"
-     ],
-     "from_staged": [
-      "TQD20"
-     ],
-     "belongs_to": "link 10 (L10.14)",
-     "links": [
-      10
-     ]
-    },
-    {
      "id": "TQO1",
      "kind": "O",
-     "line": 62,
+     "line": 53,
      "text": "Whether the phone imposes Android 17's memory limits after an update",
      "how": "`adb shell am memory-limiter status version` (2 on, 0 off) and `status`, once, after any update to One UI 9; expected 0 on Android 16, as the limiter is Android 17's",
      "needs": "phone, adb, an update the owner chooses",
@@ -87925,7 +87013,7 @@
     {
      "id": "TQO2",
      "kind": "O",
-     "line": 63,
+     "line": 54,
      "text": "The input delay of GameNative's FPS limiter at a 30 cap",
      "how": "A 240 fps camera on touch and screen, cap 30 against the game's own VSync arm, one cool session (FPS 05's open question 7); expected up to about one frame (33 ms) by TQD9, far less than the Steam Deck's 2022 figure",
      "needs": "phone, a camera with a 240 fps mode",
@@ -88437,37 +87525,9 @@
      "contradicts": []
     },
     {
-     "id": "TRD24",
-     "kind": "D",
-     "line": 38,
-     "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "research/fps/notes/verification/cross-android17-platform.verify.md",
-       "section": "",
-       "heading": "Corrections the final report needs",
-       "found_at_line": 25
-      }
-     ],
-     "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Corrections the final report needs\"",
-     "belongs_to": "link 10; adds to D7.29 (the per-process limit on `CP2A`)",
-     "links": [
-      10
-     ],
-     "chain_ids": [
-      "D7.29"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "TRL1",
      "kind": "L",
-     "line": 44,
+     "line": 43,
      "text": "At the chain's 3.5 W budget and a 1.2 W base a frame may cost about 77 mJ at 30 fps and 115 mJ at 20. D5.10's outdoor estimate at a 20 cap, 3.6-5.6 W, is 120-220 mJ a frame, 4-91 % over that allowance, and outdoors at 30 (about 10 W) is about 290 mJ. Light games on reviewers' Fold 7s cost 20-47 mJ. So outdoor Ocarina needs either a cooler (a larger budget) or about half the GPU work a frame, as XUL3 (staged) and C5.4 say.",
      "from_chain": [
       "D5.10",
@@ -88485,7 +87545,7 @@
     {
      "id": "TRO1",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Whether `current_now` on the two-cell Fold 7 covers both cells, and whether `adb shell cmd battery get -f current_now` answers on this firmware",
      "how": "One unplugged session over wireless debugging: compare the kit's mean `power_w` with the battery-percentage drop (1 % is about 0.17 Wh)",
      "needs": "phone, adb, 30 min unplugged",
@@ -88494,7 +87554,7 @@
     {
      "id": "TRO2",
      "kind": "O",
-     "line": 51,
+     "line": 50,
      "text": "Watts and skin temperature folded against open at one cap and one scene",
      "how": "Two cool-start runs, one per posture, unplugged, same brightness",
      "needs": "phone, adb, two cool sessions",
@@ -88503,7 +87563,7 @@
     {
      "id": "TRO3",
      "kind": "O",
-     "line": 52,
+     "line": 51,
      "text": "What the 60 Hz panel mode saves on the Fold 7 at a 30 fps cap",
      "how": "Two runs at one cap with Motion smoothness Standard and Adaptive, the watts by the battery percentage",
      "needs": "phone, adb",

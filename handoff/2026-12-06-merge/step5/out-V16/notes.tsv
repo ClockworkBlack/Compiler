@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+YQD1	fold	10	D10.158, D10.135	none	yes
+YRD3	fold	10	D7.151, D18.100, D18.175, D10.158	none	yes
+YPD7	held	10	D10.135, D10.118, D10.159, D10.160, D10.163, O10.16	none	yes
+NFD3	fold	10	D10.162, D10.135	none	yes
+NFD4	fold	10	none (grep ReleaseToOs)	none	no: a bare allocator setting with no consequence stated; folded only by the brief's 'when in doubt, fold'
+NGD1	fold	10	D10.158, D10.164, O10.16	none	yes
+NGD2	fold	10	D10.164, O10.16, D10.53	none	yes
+KRD16	hold	10	D10.163, D18.134, D3.11	the source gives the figure but no origin	yes
+KPD8	fold	10	D18.134, D18.233, D3.68, D3.11, D10.163	staged 'its log ... 54,975–57,807': two logs, 57,807 the earlier (aborted), 54,975 the later	yes
+KWD3	fold	10	D3.10, D10.24, D18.26	staged lacked the Mesa hash; 'November 2026' not in the PRs read	yes
+KWD4	fold	18	D18.26, D10.24, D18.41, D18.167, D5.273	staged parenthesis cited staged TDD22 (now D18.167); the log was read instead	yes
+KWD5	held	5	D5.285, D5.47, D10.168, L5.82	none	yes
+NSD1	fold	10	D4.44, D10.136, C10.1, D10.4	none	no: borderline scope (the repository's own tool); folded as kit behaviour behind C10.1
+JZD1	fold	10	D12.360, C10.3, D10.50, D11.46	staged '9 Aug 2026'; the archive dates the post 8 Aug 2026 (UTC)	yes
+ZHD4	held	12	D12.342, D12.107, D11.28, D11.29	none	yes
+NHD2	fold	10	B10.6, M10.15, D10.34	staged 'March 2026'; the post gives 9 Mar 2026	yes
+NNL1	fold	11	D11.14, D11.16, D19.4, O10.5	staged said V@0800.39 is this phone's string; it is unrecorded here	yes
+JCL1	fold	11	L10.27, L10.48, D11.12, D10.57, D11.107, C11.15	none (D11.107's reads added)	yes
+JCL3	fold	11	C11.5, C11.15, L11.5, D11.102	none	yes
+JBL1	fold	11	D10.222, D11.67, D10.170, O11.3, L10.48	staged 'on wake and sleep' -> D11.67's 'every power-level change and 0 at power-off'	yes
+ULL1	fold	11	D11.40, D11.92, D5.386, D5.391	none	yes
+UEL2	hold	11	D11.34, D11.35, D11.37	the step overreaches its sources	yes
+UFL1	fold	11	L5.67, L11.2, D11.113, C11.5	none	yes
+UGL1	fold	11	L11.24, S11.4, D18.142, D11.44	none	yes
+UGL2	fold	11	L5.61, O11.23, D11.87, D11.114, L11.5	none	yes
+UGL3	fold	11	D11.3, D11.6, D11.45	staged took the other devices' memory vote as known; it is Samsung's tree's table	yes
+UHL4	fold	11	L11.2, C11.6, D11.7, L5.67	none	yes
+UHL6	fold	11	D11.35, D11.37, D11.88	none	yes
+UHL7	fold	11	D11.38, D11.58, D11.35	none	yes
+UHL8	fold	11	D11.52, D11.53	none	yes
+UJL1	fold	11	D11.7, D11.88	none	yes
+UJL2	fold	11	L11.20, C11.12, D12.240, D11.39	none	yes
+UJL3	fold	11	D11.3, D11.41	none	yes
+UKL1	fold	11	D11.39, D11.25, L11.20	staged 'safe on Turnip' softened to 'offered on Turnip'	yes

@@ -38793,162 +38793,10 @@
    "from": ""
   },
   {
-   "id": "TSD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A FAST '26 paper reports F2FS fragmentation on 10,000 phones \"even at low utilization\": seen only in a search summary (the PDF timed out); no measurement of storage-caused hitching on a near-full UFS 4.0 phone was found.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Claims\"",
-   "belongs_to": "link 10; no chain line; needs the paper",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TSD17",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Android 17's limiter can be inspected and lifted from adb: `am memory-limiter status`, `am memory-limiter ignore` with an app's uid (or none or all), and `am memory-limiter manual` with a pid and a limit; \"These commands have no effect on a device which does not impose memory limits\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D7.29",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "A press article (Gizchina, 22 Aug 2026): \"Samsung has not confirmed when it will use Google's new memory limits across all Galaxy devices\"; nothing found showed One UI 9 enforcing them.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Verbatim quotes (25 words or fewer)\"",
-   "belongs_to": "link 10; fits D7.29 (only if Samsung ships its configuration file)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.24, D7.26, L7.23: compare before folding in"
-   ],
-   "text": "GSMArena's Fold 7 review: \"The displays can go down to 24Hz to preserve power when the system deems necessary\" and \"The standard caps the refresh rate to 60Hz\" (Motion smoothness Standard); no Fold 7 mode list for One UI 9 was found.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 10; adds to D7.26 and D10.24 (Standard would hold a 30 cap at 60 Hz, which still paces evenly: L7.23)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D10.24",
-    "D7.26",
-    "L7.23"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.26: compare before folding in"
-   ],
-   "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile 7 Sep 2026); the Fold 7 is not named.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 10; adds to D7.26 (the owner's phone on One UI 8.0 lists 120, 80, 60, 48, 30, 24, 10 Hz)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.14: compare before folding in"
-   ],
-   "text": "Android's adaptive refresh rate (Android 15 and later) moves \"using discrete VSync steps\" at divisors of the panel's tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multi-refresh or adaptive, not both; `Display.hasArrSupport()` is API 36. Whether the Fold 7 reports it was not found.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Pacing on the Fold 7 panels\"",
-   "belongs_to": "link 10; adds to L10.14 (fixed modes, not continuous refresh); staged again as TQD19",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.14"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38971,86 +38819,10 @@
    "from": ""
   },
   {
-   "id": "TSD29",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D1.11: compare before folding in"
-   ],
-   "text": "A reviewer fitting a controller found \"the Fold 7 is so thin that there was a gap between the phone and the back of the controller\" (Android Central).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Verbatim quotes\"",
-   "belongs_to": "link 10; adds to D1.11 (4.2 mm unfolded): clamps and controllers fit loosely",
-   "links": [
-    1,
-    10
-   ],
-   "touches": [
-    "D1.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD45",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1: compare before folding in"
-   ],
-   "text": "SammyGuru's account of the Fold 7's third One UI 8.5 beta (firmware ZZD3, 13 Apr 2026) lists \"improved thermal management during gaming to reduce overheating\"; Samsung's notes were not read and no measurement of the effect was found.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-fold7-thermal-envelope](../../research/fps/notes/device-fold7-thermal-envelope.md), \"Claims\"",
-   "belongs_to": "link 10; adds to C10.1 (hold the firmware until a baseline): a claimed gain to measure, not assume",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD46",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "On a Galaxy Tab S8 Ultra (One UI 8) `dumpsys performance_hint` reports `Hint Session Support: false`, so ADPF hint sessions do nothing on that Samsung firmware; it was not read on any 8 Elite phone.",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.28 (`dumpsys performance_hint` is readable here: one read answers it)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSD47",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39072,91 +38844,10 @@
    "from": ""
   },
   {
-   "id": "TSD53",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.36, L10.14: compare before folding in"
-   ],
-   "text": "Galaxy Max Hz 9.2.1 (developer's post, 23 Nov 2026) adds \"Game FPS limit\", a cap through Android's game mode \"on supported devices (requires Shizuku or root)\", and a \"Thermal guard\" that lowers the refresh rate when hot; it notes that Samsung foldables keep separate refresh modes for the inner and outer screens (v9.0 changelog).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to D10.36 and L10.14",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.36",
-    "L10.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD54",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches S18.11: compare before folding in"
-   ],
-   "text": "On one Samsung phone in 2026 `settings put system peak_refresh_rate` and `min_refresh_rate` \"stick until I reboot\"; Samsung's own mode key is `refresh_rate_mode` (a forum post; device and One UI version not stated).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Claims\"",
-   "belongs_to": "link 10; adds to S18.11 (routes to hold the panel's rate)",
-   "links": [
-    10,
-    18
-   ],
-   "touches": [
-    "S18.11"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TSD58",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28, D5.39, O11.2: compare before folding in"
-   ],
-   "text": "On One UI 8 (Galaxy Tab S8 Ultra) these reads worked over adb without root: `dumpsys vendor.perfservice` (which clients hold perf-HAL locks), `getprop sys.siop.level`, and per-second `scaling_max_freq` and the GPU's maximum clock; on the owner's phone the GPU clock file is not readable (D5.39).",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[fps/notes/device-samsung-software-levers](../../research/fps/notes/device-samsung-software-levers.md), \"Levers\"",
-   "belongs_to": "link 10; adds to D10.28 and O11.2 (test 2: what the shell can read)",
-   "links": [
-    5,
-    10,
-    11
-   ],
-   "touches": [
-    "D10.28",
-    "D5.39",
-    "O11.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "TSL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:64",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39179,7 +38870,7 @@
    "id": "TSO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:70",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:58",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39202,7 +38893,7 @@
    "id": "TSO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:71",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:59",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39223,7 +38914,7 @@
    "id": "TSO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:72",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-01.md:60",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39241,108 +38932,10 @@
    "from": "phone, adb"
   },
   {
-   "id": "TTD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Game Booster's resolution scaling is said to have broken some games' layouts, so report 01 advises setting the app to 100 % resolution in Game Booster; no source or device is given.",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"D. Samsung software and clock controls\"",
-   "belongs_to": "link 10; no chain line; needs a dated report on One UI 8 or 9",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TTD10",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.16, D10.55: compare before folding in"
-   ],
-   "text": "On a Galaxy S25 Ultra the zRAM pool stayed at 16 GB whatever the RAM Plus setting (SamMobile, as reports 06, 07 and 11 carry it).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"D. Samsung software and clock controls\"",
-   "belongs_to": "link 10; adds to D10.16 and D10.55 (the Fold 7's own logs read 20,480 MiB of zram swap on 1 Dec)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.16",
-    "D10.55"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.4: compare before folding in"
-   ],
-   "text": "samdb lists F966U1UESECZK2 as \"released November 7, 2026\" on bootloader binary 14, with all 21 regions on that build and no December build (read 2 Dec 2026); Samsung's security bulletin had no December entry, its November one revised on 2 Dec.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-   "belongs_to": "link 10; differs from D10.4 (17 Nov 2026, from Samsung's update page): samdb's date is most likely the build date, Samsung's the release",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.4"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1, D10.4: compare before folding in"
-   ],
-   "text": "Verizon's Fold 7 update page: System Update 18 (5 Nov 2026, `CP2A.260605.016.F966USQUDCZJB`, October patch) \"provides performance improvements for your device\", with no detail of what changed; System Update 19 (17 Nov 2026, CZK2) is the newest listed.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-   "belongs_to": "link 10; adds to D10.4 and C10.1 (no update is shown to run cooler)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.1",
-    "D10.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39367,61 +38960,10 @@
    "from": ""
   },
   {
-   "id": "TTD16",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.1: compare before folding in"
-   ],
-   "text": "Android 17 adds nothing to thermal, hint-session, game-mode or sustained-performance APIs: its features page lists none, the API 37 diff of android.os changes no PerformanceHintManager or PowerManager and android.app no GameManager, and the NDK thermal page's newest functions are API 36. Its performance items are app memory limits, generational garbage collection and changes for apps targeting SDK 37.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-   "belongs_to": "link 10; adds to C10.1 (no reason to update)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "C10.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TTD18",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "Android 17 QPR3 betas: Beta 4 on 12 Nov 2026 (`DP11.261030.003`), Beta 5 on 1 Dec 2026 (`DP11.261109.008`); QPR2's stable date of 10 Nov 2026 was seen only in search summaries.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"New findings (not in the researcher's notes)\"",
-   "belongs_to": "link 10; adds to D7.29 (QPR3 Beta 4 reproduced the crash)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TTD33",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -39448,7 +38990,7 @@
    "id": "TTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39471,7 +39013,7 @@
    "id": "TTO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link10-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41258,36 +40800,10 @@
    "from": ""
   },
   {
-   "id": "UBD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "AOSP's Memory Limiter page (undated, read 2 Dec 2026): limits apply to app UIDs of 10000 and up; \"Production builds must not ship allowlists, per-app overrides, or global switches that disable platform memory limits\"; `am memory-limiter manual` can only lower a limit and `ignore` is temporary.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-   "belongs_to": "link 10; adds to D7.29 and TSD1 (staged): no lasting adb way round the limiter",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "UBD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:22",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:21",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41308,7 +40824,7 @@
    "id": "UBD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:23",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41333,7 +40849,7 @@
    "id": "UBD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:24",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41360,7 +40876,7 @@
    "id": "UBL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link3.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41380,35 +40896,10 @@
    "from": "UBD5, C3.1, C18.3"
   },
   {
-   "id": "TMD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.28: compare before folding in"
-   ],
-   "text": "Android 16 (API 36) adds CPU and GPU headroom, `SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom`, on a 0–100 scale where 0 means no resources left; a device without it throws `UnsupportedOperationException`. Whether Samsung's firmware supports it was not found.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-   "belongs_to": "link 10; an untried read on this Android 16 phone beside D10.28's dumpsys reads",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMD3",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41429,7 +40920,7 @@
    "id": "TMD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41453,84 +40944,10 @@
    "from": ""
   },
   {
-   "id": "TMD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "Game Booster+ (Good Lock) runs on One UI 9 from version 2.0.00.33: SammyGuru tested Game category settings (a list of installed apps with a toggle) on a Galaxy S24 on a One UI 9 beta (24 Sep 2026); availability \"can vary depending on the model, One UI version, and region\". Nothing shows that marking an app a game makes the charging pause engage.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 10; adds to staged TFD2 (the warning) and D5.53; quote read in the verification, cooling-charging-28",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D5.53: compare before folding in"
-   ],
-   "text": "The setting's name and conditions were unchanged on late-2026 firmware: \"Pause USB PD charging when gaming\" in Gaming Hub, 25 W or more with PPS, battery above 20 % (MakeUseOf on a Galaxy S26 Ultra, 23 Oct 2026); Engadget's One UI 9 round-up (7 Nov 2026) says \"the tools themselves haven't changed\".",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 10; D5.53 survives a One UI 9 update by the press, against staged XZD7 (one S24 FE owner found it greyed after One UI 9)",
-   "links": [
-    5,
-    10
-   ],
-   "touches": [
-    "D5.53"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TMD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "A reader of GSMArena's Game Booster+ news (17 Mar 2025) wrote he could \"add Ship of Harkinian and my emulators\" as games; he did not say whether the charging pause then worked.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/device-cooling-charging](../../research/fps/notes/device-cooling-charging.md), \"Claims\"",
-   "belongs_to": "link 19 (Ship of Harkinian) and link 10; adds to TFD2 (staged)",
-   "links": [
-    10,
-    19
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:47",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41695,36 +41112,10 @@
    "from": ""
   },
   {
-   "id": "TPD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.11: compare before folding in"
-   ],
-   "text": "Android's low-memory killer (lmkd, AOSP's README as report 07 cites it): the app in front has score 0 and background processes go first; the killer acts on memory-pressure stalls, with a default complete-stall threshold `ro.lmk.psi_complete_stall_ms` of 700 ms. The AOSP page could not be opened from here (the GitHub mirror holds no copy)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/prior-device](../../research/fps/notes/prior-device.md), \"E. Android APIs (thermal headroom, ADPF, game mode, memory killer)\"",
-   "belongs_to": "link 10; beside D7.11 (a game in front is killed for stalls, not for its rank)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.11"
-   ],
-   "from": ""
-  },
-  {
    "id": "TPL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41748,7 +41139,7 @@
    "id": "TPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-05.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41762,37 +41153,10 @@
    "from": "the video, or the phone and the owner's charger"
   },
   {
-   "id": "TQD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.9, D7.29: compare before folding in"
-   ],
-   "text": "The limiter's adb commands (no root): `adb shell am memory-limiter status` prints the limits; `status version` prints 2 when the two-threshold limiter is on and 0 when off; `ignore <uid>` temporarily excludes one app's UID (`ignore none` restores); Google's page says the commands have no effect on a device that imposes no limits. Read on developer.android.com and AOSP on 2 Dec 2026, as quoted in the verification note (row memory-stability-22).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-memory-stability](../../research/fps/notes/cross-memory-stability.md), \"Levers\"",
-   "belongs_to": "link 10; adds to C10.9 (what adb can change) and D7.29; one read answers whether One UI 9 imposes limits (TQO1)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "C10.9",
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41819,7 +41183,7 @@
    "id": "TQD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -41840,7 +41204,7 @@
    "id": "TQD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41867,7 +41231,7 @@
    "id": "TQD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -41889,134 +41253,10 @@
    "from": ""
   },
   {
-   "id": "TQD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L10.14: compare before folding in"
-   ],
-   "text": "Android's adaptive refresh rate (ARR, Android 15 and later) moves the panel in discrete steps that divide its tearing-effect rate, needs the maker's Composer3 `vrrConfig`, and a display configuration is either multiple-refresh (MRR) or ARR, not both; `Display.hasArrSupport()` and `getSuggestedFrameRate(int)` are API 36 (source.android.com and Android 16's feature page, read 2 Dec 2026). Whether the Fold 7 reports ARR was not found.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; adds to L10.14 (Samsung's 1–120 Hz against the doctor's seven modes)",
-   "links": [
-    10
-   ],
-   "touches": [
-    "L10.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.26: compare before folding in"
-   ],
-   "text": "GSMArena's Fold 7 review (2025, launch firmware): the displays \"can go down to 24Hz to preserve power\", and Motion smoothness Standard \"caps the refresh rate to 60Hz\".",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; older than D7.26, whose doctor read on the owner's phone lists 10 Hz below 24: the doctor wins (TQL2); the 60 Hz cap of Standard is new",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD21",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.26: compare before folding in"
-   ],
-   "text": "One UI 9's beta added 20, 26.67 and 40 Hz modes on the Galaxy S24 Ultra, S25 and S25 Ultra (user-spotted, SamMobile, 7 Sep 2026); the Fold 7 is not named.",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; a 40 Hz mode would make a 40 cap even without 120 Hz; whether One UI 9 gives the Fold 7 these modes is unknown (adds to D7.26)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.26"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD22",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Since One UI 7, Game Booster's **Gaming motion smoothness** offers only 60 or 120 Hz (older One UI also 48 Hz), and Samsung says it \"won't affect games that have their own refresh rate setting\" (GSMArena news, 16 Dec 2024, One UI 7 beta; One UI 9 unchecked).",
-   "labels": [
-    "[report]"
-   ],
-   "label": "[report]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; a Samsung refresh lever beside Motion smoothness, untried on this phone",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "TQD23",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.17: compare before folding in"
-   ],
-   "text": "AOSP's multiple-refresh-rate policy: SurfaceFlinger picks a rate that is a multiple of the layers' requested rates (\"24 and 60 ... will pick 120Hz\"), and battery saver restricts the refresh rate to 60 Hz or lower (source.android.com, read 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; why power saving stays off for a 40 cap (adds to D7.17, at 60 Hz a 40 cap alternates 16.7 and 33.3 ms)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.17"
-   ],
-   "from": ""
-  },
-  {
    "id": "TQD24",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:46",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42039,58 +41279,10 @@
    "from": ""
   },
   {
-   "id": "TQD25",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C10.9, D7.28: compare before folding in"
-   ],
-   "text": "`adb shell device_config put game_overlay …` is probably not a no-root route on current Android: AOSP's list of namespaces adb may write without root has 11 entries and `game_overlay` is not one, and the shell's general `WRITE_DEVICE_CONFIG` is switched off by the flag `android.security.protect_device_config_flags`; the shell does hold `MANAGE_GAME_MODE`, so `cmd game set --fps` is the adb route (AOSP main, read 2 Dec 2026, the verification note's new finding 1). Refused on One UI is inferred, untested.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; adds to C10.9 and D7.28: of Android's two documented FPS-throttling routes only `cmd game` remains for adb",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "C10.9",
-    "D7.28"
-   ],
-   "from": ""
-  },
-  {
-   "id": "TQD28",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`SystemHealthManager.getCpuHeadroom` and `getGpuHeadroom` (API 36) report 0–100, 0 meaning no more resources, and throw `UnsupportedOperationException` where the device lacks them; Samsung support was not found (developer.android.com, read 2 Dec 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Claims\"",
-   "belongs_to": "link 10; an Android 16 reading no app or kit uses yet; untested on this phone",
-   "links": [
-    10
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "TQD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:49",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -42115,7 +41307,7 @@
    "id": "TQL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:55",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:47",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42136,34 +41328,10 @@
    "from": "TQD2, TQD3, D10.14, D7.29"
   },
   {
-   "id": "TQL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Only the phone's own read counts for its modes: GSMArena's \"down to 24 Hz\" is a launch-firmware review, while the doctor on the owner's phone read 10 Hz as well; the useful new fact is that Motion smoothness Standard holds 60 Hz, where a 40 cap judders.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 10 (L10.14)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.17",
-    "D7.26",
-    "L10.14"
-   ],
-   "from": "TQD20, D7.26, D7.17"
-  },
-  {
    "id": "TQO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:62",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:53",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42180,7 +41348,7 @@
    "id": "TQO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:63",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-03.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42246,36 +41414,10 @@
    "from": ""
   },
   {
-   "id": "TRD24",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D7.29: compare before folding in"
-   ],
-   "text": "On Android 17's first release (android-17.0.0_r1, One UI 9's base `CP2A.260605.016`) the memory limiter works per process, takes its numbers from a vendor file and is off without it; the documented example for MemTotal of 14,336 MiB or more (the owner's phone reads 15,103) is 8,192 MiB of memory.high plus 4,096 MiB of swap, with a kill 30 s after anonymous memory plus swap passes the sum, 12,288 MiB. The check on a phone is `adb shell am memory-limiter status` (\"disabled\" or four limits); r1 has no `status version`. What Samsung ships is unknown.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Corrections the final report needs\"",
-   "belongs_to": "link 10; adds to D7.29 (the per-process limit on `CP2A`)",
-   "links": [
-    7,
-    10
-   ],
-   "touches": [
-    "D7.29"
-   ],
-   "from": ""
-  },
-  {
    "id": "TRL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42298,7 +41440,7 @@
    "id": "TRO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42319,7 +41461,7 @@
    "id": "TRO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -42340,7 +41482,7 @@
    "id": "TRO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:52",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link7-04.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -57655,7 +56797,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 144,
+   "staged": 139,
    "nothing to fold in": 15
   },
   "research/gamenative": {

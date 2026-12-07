@@ -11,3 +11,25 @@ UFD8	hold		D11.87, UGD12	the flag gate and lines 2218–2240 are not in the note
 UGD12	fold	11	D11.87, D11.67, D11.49	staged 'used by both Adreno 830 entries' and 'units unknown'; the check names gen8_0_1, and D11.87 reads tj_limit as deci-°C	yes
 UFD9	fold	11	D11.11, D11.107, L11.44, C11.15, O11.2	the staged idle-time clause and kgsl_pwrctrl.c 2754–2782 are not in the source (Claims: 2757–2781)	yes
 UFD14	fold	11	D11.41, D18.17; chain find: none	none	yes
+UGD1	fold	11	D11.45, D5.385, D5.391, D5.392, D11.40	none	yes
+UGD3	fold	11	D5.391, D5.436, D11.40, D11.45	none	yes
+UGD5	fold	11	D11.41, D5.211, D5.352	none	yes
+UGD10	fold	11	D11.88, D11.87, D11.46, D11.36, D11.8	staged `preempt_level` 1 not in the source	yes
+UGD13	fold	11	D11.3, D11.6, D11.82, D11.91	none	yes
+UGD14	fold	11	D10.128, D11.104, XOD6	none	yes
+UGD16	fold	11	D10.31, D11.42, D11.69, B10.5, O11.3	staged line 433; verification 433–434	yes
+UGD21	fold	11	D11.40, D11.92, D5.386, D5.406	none	yes
+UGD23	fold	11	D11.40, D5.391; chain find Magic V3: none	none	yes
+XOD3	fold	11	D11.41, D5.211, D5.352	staged Magic7 Pro '(1,100 MHz)' is inferred in the note; left out	yes
+XOD6	fold	11	D11.107, D11.104, D10.128, B11.1, D11.9	none	yes
+UGD25	fold	11	D11.44, L11.24, S11.4	none	yes
+UGD26	fold	11	S11.4, L11.24, D18.142	staged gives threshold 8 only as 'within 0.002 ms'; folded with the check's exact values	yes
+UGD27	fold	11	S11.4; chain find SGSR 2: none	staged 'the recommended variant' not in the source	yes
+ULD14	held		UGD27, S11.4	none	yes
+UGD28	fold	11	S11.4, D11.43, D18.21	staged SGSR Edge quote not in the note	yes
+UGD29	fold	11	D11.2, D11.44, S11.3	the note puts the sentence in Rev D; its check finds it only in Rev A	yes
+ULD15	held		UGD29, S11.3, D11.44	none	yes
+UGD30	fold	11	D11.44, S11.3, D10.168, D5.466	none	yes
+UMD1	held		UGD30, D11.44	none	yes
+UGD31	fold	11	D10.168, D19.24	none	yes
+UGD33	fold	11	D11.13, D11.2, D11.44	none	yes
