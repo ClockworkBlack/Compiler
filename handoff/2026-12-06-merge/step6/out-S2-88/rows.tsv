@@ -9,3 +9,23 @@ D15.56	ok	research/vulkan/04-presentation-and-frame-pacing.md section 8 L116-119
 D15.57	ok	research/vulkan/claims-ledger.md 'Presentation' P-06 L37	none	none
 D15.58	ok	research/vulkan/05-shaders-spirv-slang-hlsl.md L51 (section 2), L85 and L89 (section 5)	none	none
 D15.59	partly	src: mesa include/vulkan/vulkan_core.h:64 (VK_HEADER_VERSION 368), :16848 (EXT_DESCRIPTOR_HEAP_SPEC_VERSION 1), :17075,17084,17140 at the pin; research/vulkan/03-descriptor-heaps.md section 2 L26-44	The facts hold in Mesa's header at the pin, but the cited source (vulkan/03 section 2) names the functions and maxPushDataSize and not 'header 368', 'spec version 1' or minSamplerHeapReservedRange (it says only 'a minimum size is a device property'). Source pointer is incomplete.	Add to the Source cell: 'src: mesa include/vulkan/vulkan_core.h lines 64 (VK_HEADER_VERSION 368), 16848 (spec version 1) and 17075 (minSamplerHeapReservedRange) at the pin'.
+D15.60	ok	research/adreno-830/notes/verification/translation-layers.verify.md L85-96 (device.c 10145-10147; raytracing_pipeline.c 2582-2591; Hitman log); report only for vkd3d source (no tree)	none	none
+D15.61	ok	research/adreno-830/notes/translation-layers.md L79, claim 45 (3.0 notes: 'Fixes misc rendering bugs reported on e.g. Turnip'); verify.md L54	none	none
+D15.62	ok	src: dxvk git log 626ca91f (2026-12-01, 'Stolen from vkd3d-proton'), a9bdb298 (2026-05-05), 23b07e9b (2026-10-31) at the pin; expert/00-ai-rules.md L162	none	none
+D15.63	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c open_reports() L78-100; README.md 'Run it in GameNative' L21-28	none	none
+D15.64	ok	f7d3d12probe.c L24, L1540, L1594, L760 (180 frames); README.md L14, L30	none	none
+D15.65	ok	research/13-wine-proton/01-deep-research-report.md section 6 table L144-145 (header: report of 2 Dec 2026)	none	none
+D15.66	ok	research/13-wine-proton/01-deep-research-report.md section 6 L146 (incl. the 3 Dec correction)	none	none
+D15.67	ok	research/adreno-830/notes/verification/translation-layers.verify.md row translation-layers-03 (L33); report only for vkd3d source	none	none
+D15.68	ok	verify.md row translation-layers-07 (L36: 9905-9920, no 6.1 step)	none	none
+D15.69	ok	verify.md row translation-layers-07 (L36: 6.2 9933-9949, 6.6 10000-10010, 6.7 10034-10041)	none	none
+D15.70	ok	research/adreno-830/notes/translation-layers.md claim translation-layers-08 (L109 of the verify file's quoted claim) and -44 L145; chain show D15.34, D12.60	none	none
+D15.71	partly	research/adreno-830/notes/translation-layers.md claim translation-layers-17 (L118): flags 1,1,1,11,7,7,15,33,17; 'five device-local types that are not host-visible'; verify.md row 09 (UMA rule, 4300-4320). Flags: 2 = HOST_VISIBLE, so 11, 7, 7 and 15 ARE host-visible	Row says 'nine memory types ... none host-visible', which reads as all nine; flags 11, 7, 7 and 15 include HOST_VISIBLE (bit 2). Only the five listed types (1, 1, 1, 33, 17) are not host-visible; the 'no' follows because the plain and protected ones lack it. Source claim 17 is not named in the Source cell.	Replace '...lists nine memory types with property flags 1, 1, 1, 11, 7, 7, 15, 33 and 17: three plain device-local types (flag 1), a protected one (33) and a lazily allocated one (17), none host-visible;' with '...lists nine memory types with property flags 1, 1, 1, 11, 7, 7, 15, 33 and 17: five device-local types that are not host-visible (three plain, flag 1, a protected one, 33, and a lazily allocated one, 17) and four that are (11, 7, 7, 15);' and add 'claim translation-layers-17' to the Source cell.
+D15.72	ok	research/adreno-830/notes/translation-layers.md L146 (claim 45); research/pool/projects/vkd3d-proton.md L25 (v2.14.1, 10 Jan 2025)	none	none
+D15.73	wrong	research/fps/notes/gap-gtav-enhanced.md L54 (claim gtav-enhanced-27) and L126; pool/projects/vkd3d-proton.md L40	Source reads 'Proton experimental-11.0-20261112'; row says 'experimental-14.0-20261112'.	Replace 'Proton experimental-14.0-20261112' with 'Proton experimental-11.0-20261112'.
+D15.74	ok	research/fps/notes/gap-gtav-enhanced.md L55 (claim gtav-enhanced-28), L244	none	none
+D15.75	ok	research/fps/notes/gtav-measurements.md L62, L158-159	none	none
+M15.4	ok	kit/wine/tools/d3d12probe/README.md 'Reading the summary' L32-45	none	none
+O15.1	ok	chain show B15.1 (f7d3d12probe 3 = next version), kit/wine/tools/d3d12probe/f7d3d12probe.c PROBE_VERSION 2 and L1576; .github/workflows/f7-proton-wine.yml L73	none	none
+O15.5	ok	chain show D15.16, D15.17, D15.51, S15.5, L15.24; README 'The wave check' L47-58	none	none
+O15.6	ok	src: dxvk AGENTS.md at the pin (no PRs/issues by agents; no Co-authored-by or similar trailer); chain show D15.62, D14.340, B14.7	none	none

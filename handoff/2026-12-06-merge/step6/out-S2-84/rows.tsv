@@ -13,3 +13,24 @@ D14.374	ok	src: dxvk dxvk.conf:230-253, config.cpp:138,142,308,313,350,434 (six 
 D14.375	ok	src: dxvk src/dxvk/dxvk_cmdlist.cpp DxvkCommandList::submit(), dxvk_cmdlist.h:425-435, dxvk_context.cpp:9085-9125	none	none
 D14.376	ok	src: dxvk d3d11_device.cpp:1825-1831, d3d11_swapchain.cpp:262; dxvk_queue.cpp:236-256; git 6820e925 first in v3.2, v2.4.1 and v3.1.1 queue have no timeout	none	none
 D14.377	ok	src: dxvk git 05fb634f (2023-03-13, v2.2~61), log.cpp:125; 16-deployment s2 l.38	none	none
+D14.378	wrong	src: dxvk README.md:22-25 at pin; 16-deployment-wine-proton-windows.md s2 l.34	Date is wrong: pin 736e80b is dated 2 Dec 2026, not 2 Dec 2029.	Replace '2 Dec 2029' with '2 Dec 2026'.
+D14.379	ok	src: dxvk git branch -r (origin/v2.6.x, v3.0.x, proton-9.0-4, proton-11; clone made 7 Dec); 16-deployment s3 l.44	none	none
+D14.380	ok	16-deployment-wine-proton-windows.md s5 l.56-59	none	none
+D14.381	ok	16-deployment-wine-proton-windows.md s5 l.61-62	none	none
+D14.382	ok	src: dxvk .github/ISSUE_TEMPLATE/bug_report.yml; 17-debugging s7	none	none
+D14.383	ok	src: dxvk dxvk_instance.cpp:166-200; 17-debugging s3 table	none	none
+D14.384	ok	17-debugging-and-profiling.md s5 l.80	none	none
+D14.385	ok	17-debugging-and-profiling.md s5 l.79,81	none	none
+D14.386	ok	18-performance-guide.md s2 l.32-49	none	none
+D14.387	ok	18-performance-guide.md s2 l.52-57	none	none
+D14.388	ok	18-performance-guide.md s3 table	none	none
+D14.389	ok	src: dxvk tags v1.0 2019-02-25, v1.10.3 2022-08-02, v2.0 2022-11-10; git 00e63d71 2017-10-10; 19-forks s1	none	none
+D14.390	ok	19-forks-and-ecosystem.md s4 l.52; D14.43	none	none
+D14.391	ok	19-forks-and-ecosystem.md s4 l.53	none	none
+D14.392	ok	19-forks-and-ecosystem.md s4 l.54-55	none	none
+D14.393	ok	19-forks-and-ecosystem.md s4 l.56 (GameNative clone not available; master hash per chain convention)	none	none
+D14.394	wrong	19-forks-and-ecosystem.md s6 l.70-71; D16.18	Report: the hub publishes 'DXVK 3.2, DXVK-gplasync 3.1.1-1, DXVK-Sarek 1.14.1 and VKD3D-Proton 3.1'; no DXVK 3.7 exists (latest tag v3.2).	Replace 'DXVK 3.7' with 'DXVK 3.2'.
+D14.395	ok	19-forks-and-ecosystem.md s8 l.85-92	none	none
+D14.396	ok	src: dxvk git 3a57d414 (2026-05-04, v3.0~260); 5d62622c only on origin/proton-11, ancestor of 4ea31ab2, no tag; 4ea31ab2:RELEASE=2.7.1; ENABLE_EXT(khrPipelineLibrary,false)	none	none
+D14.397	ok	src: dxvk git rev-list 8522/8480, shortlog 232; c72c6ec6 (2022-08-29, v2.0~229); 27539fc8 (2024-10-18, v2.5~165)	none	none
+D14.398	ok	src: dxvk git 8c1063b5 (2018-08-11, v0.70), a16c8613/8b67ef72 (2021-06-09, v1.9); claims-ledger H-03, H-08	none	none
