@@ -47,8 +47,6 @@ These sections give the chain the rest of DXVK's resource side (formats, the leg
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VHO1 | How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended. | List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6. | phone, a 3.x DXVK arm | Whether a 3.x arm's 'second run' (L14.6, VHL1) must follow a clean exit |
-| VHO2 | Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL. | The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5). | phone, game running | VHL2 on the phone's real driver; whether gplasync's draw-skipping still matters with GPL |
 
 ## Corrections found
 

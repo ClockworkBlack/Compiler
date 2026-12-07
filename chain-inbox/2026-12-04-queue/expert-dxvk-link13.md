@@ -27,7 +27,6 @@ These two sections are what a self-built DXVK for GameNative's ARM64EC Wine (B14
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VDO1 | Where GameNative puts the DLLs of an imported DXVK .wcp in an ARM64EC container, and whether an `arm64x/` set is used at all | Read GameNative's .wcp import code for the folder names it copies, or import a test package and list the container's `system32` | GameNative's source at v1.4.1; or the phone | Whether B14.5's ARM64X package can be loaded without a GameNative patch |
 
 ## Corrections found
 

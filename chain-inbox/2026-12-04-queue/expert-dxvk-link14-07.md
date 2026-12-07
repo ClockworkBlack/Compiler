@@ -49,7 +49,6 @@ These sections give the chain how DXVK's Direct3D 11 front end maps and uploads 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VKO1 | Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers. | The first info-level run (S14.1): look for 'SetPredication: Stub'; DXVK_HUD `submissions` during play; a `DXVK_DEBUG=capture` run's flush reasons if a capture is possible. | phone, game running | VKL2: which of the three costs GTA V pays |
 
 ## Corrections found
 

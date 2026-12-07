@@ -27,10 +27,6 @@ The merged-branches page's thirteen facts, each re-read in the repository file i
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QBO1 | Why Steam did not answer Show CD key | The same tap with `adb logcat \| grep -i -E "CD key\|LegacyGameKey\|AsyncJob\|logged"` running | phone, adb | whether 0004 can ever show a key (QBL1, B8.2) |
-| QBO2 | Whether Valve's updated client gets past its web helper | The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt` | phone | route C (QBL2, C8.6) |
-| QBO3 | The Fold 7's real memory-map limit | `python3 kit/f7.py maps limit --probe f7-maplimit` | phone, adb | QBD5, the 50 % pause of D5.11 |
-| QBO4 | Whether `power/gpu_frequency` exists on the Fold 7's kernel | `adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4) | phone, adb | QBL3, C11.5 |
 
 ## Corrections found
 

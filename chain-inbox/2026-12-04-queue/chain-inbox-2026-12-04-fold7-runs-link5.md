@@ -33,8 +33,6 @@ The first readings of the Fold 7's own heat table and the first two Ocarina sess
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QAO2 | The village view at Draw distance Medium (150) and Short (80) with Fog Light on a cool phone | Run C of the proof plan, porch view, one setting per session | phone, cool start | whether less work a frame reaches 20 fps outdoors (C7.1, C5.4) |
-| QAO3 | Whether the swap is zram only and whether RAM Plus off changes MemAvailable and heat | `/proc/swaps` is refused; read Settings › Device care › Memory › RAM Plus, test off for one session | phone | whether swap is a heat source (QAL6) |
 
 ## Corrections found
 

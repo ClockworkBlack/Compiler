@@ -37,7 +37,6 @@ The most important finding is upstream's own measurement of the cold-cache cost 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KRO1 | How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone | In a warm-cache session, fire a Deku Seed shot once and read the log's `compute pipeline … not made in 150 ms` and `long compile` lines | The phone | Whether effects pop in on first use on this phone, and whether an effect compute seed would pay |
 
 ## Corrections found
 

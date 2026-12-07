@@ -34,7 +34,6 @@ The most important finding: by the forge's API on 5 Dec 2026 Banana Native still
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KSO1 | Which of #629, #659, #660, #697, #700, #772 and #776 the first new-maintainer release carries, and whether #620, #524, #661 and #662 come with it; expected: all the merged ones, #661 and #662 not, as both still read unmergeable | Read the release notes and its tag when it appears; compare with F7 build 4's picks | The forge | Whether the official app catches up with the F7 build, and what the F7 build must keep carrying |
 
 ## Corrections found
 

@@ -60,7 +60,6 @@ The first half closes the JitArm64 note: the one host CPU feature that changes J
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QTO1 | Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16 | `adb shell cat /proc/cpuinfo` and look for `afp` in the Features line, or search a Dolphin logcat for the FEAT_AFP warning of QTD2 | adb | Which of JitArm64's two floating-point code paths runs on the phone |
 
 ## Corrections found
 

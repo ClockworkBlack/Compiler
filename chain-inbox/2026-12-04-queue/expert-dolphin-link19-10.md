@@ -56,7 +56,6 @@ These sections close the Dolphin folder: the pitfalls and checks of the 2026 not
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QZO1 | Whether Dolphin 2609b keeps NFL Street running smoothly through a fold and an unfold on the Fold 7 | During the first session, fold and unfold once after boot and once in a game, and note any restart, black screen or lost state | the phone, Dolphin 2609b, NFL Street Reborn | Whether to play NFL Street only in one posture |
 
 ## Corrections found
 

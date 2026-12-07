@@ -171,14 +171,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** chain-inbox/2026-12-04-fold7-runs, link 5: the phone's heat table, run A and run E (3–4 Dec)
 - **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 6 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 6 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -220,7 +220,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
 - **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 17 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 17 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link17-03.md
 
@@ -234,7 +234,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19, part 1: Dolphin's tree, build, contribution rules and boot sequence
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-02.md
 
@@ -255,28 +255,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: JitArm64's host checks and history; VideoCommon's start-up, threads and back-end contract
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-05.md
 
 - **Title:** expert/dolphin, link 19: VideoCommon's config latching, batching, shader caches, copies and presentation; the Vulkan back end's shape
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-06.md
 
 - **Title:** expert/dolphin, link 19: Dolphin's Vulkan back end at work (submission, passes on a tiler, caches, the Android swap chain) and the Android Gradle project
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 18 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-07.md
 
 - **Title:** expert/dolphin, link 19: Dolphin for Android's start-up, JNI, threads, storage, input, platform hooks and launch; where its config files live and how a game's INI is matched
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-08.md
 
@@ -290,14 +290,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dolphin, link 19: the end of the testing note, and Dolphin in 2026: releases, the Android app's year, the JIT, video, core threads, build, security, policy and open pull requests
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 9 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 9 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link19-10.md
 
 - **Title:** expert/dolphin, link 19: the end of the 2026 note, the recipes for host-side changes, and the folder's index
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 14 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 14 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link3.md
 
@@ -325,7 +325,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 11: how DXVK negotiates with a driver, and what it does differently on Qualcomm's own driver
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link12.md
 
@@ -339,14 +339,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 13: building DXVK as ARM64X for an ARM64EC Wine, and how DXVK lands in a Wine prefix
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-01.md
 
 - **Title:** expert/dxvk, link 14: DXVK's tree, build, shared utility code and how changes are made
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 12 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 12 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-02.md
 
@@ -367,42 +367,42 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's descriptors, shader cache and pipeline paths, and where a draw still stalls
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-05.md
 
 - **Title:** expert/dxvk, link 14: DXVK's compile workers on a tiler, its pipeline checks, and dxbc-spirv's options and shader math on Turnip
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-06.md
 
 - **Title:** expert/dxvk, link 14: dxbc-spirv's robustness and tessellation rules, its tools, and the Direct3D 11 front end's device, binding and state objects
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-07.md
 
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 11 mapping, flushes, stubs, DXGI and options, and the Direct3D 9 front end's identity on an Adreno
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link14-08.md
 
 - **Title:** expert/dxvk, link 14: DXVK's Direct3D 9 locking, formats and options, and the path of one presented frame
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
 
 ### expert-dxvk-link14-09.md
 
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 

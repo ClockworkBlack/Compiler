@@ -34,7 +34,6 @@ The most important finding is the phone's own: texture pool reads do report on t
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KPO1 | Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report | Stand at the Kokiri pond in a cool, warm-cache session and pitch the camera up slowly; screenshots at three pitches | The phone | Whether a cube-layer workaround is needed here at all |
 
 ## Corrections found
 

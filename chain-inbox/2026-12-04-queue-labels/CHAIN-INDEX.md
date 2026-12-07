@@ -869,28 +869,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
 - **Labels used:** [other] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link3-02.md
 
 - **Title:** research/objects, link 3: upstream fixes waiting for a release, other runners' findings, and the folder's source lists
 - **Labels used:** [other]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 10 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 10 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
 - **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link7.md
 
@@ -967,7 +967,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14: Direct3D 8 profiles, the source map, how the track was made and its sources
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link10-01.md
 

@@ -40,14 +40,11 @@ These sections finish DXVK's pipeline file (compile workers, the tile-based-driv
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| VIL2 | DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK. | VID11, VID13, VID17, VIO2 | link 14; a caution for driver A/B of GTA V's picture (C12.2, C14.3) |
 
 ## Open items
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VIO1 | Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone. | Two runs of the same pass on one driver: DXVK_HUD `compiler,pipelines` and the late-frame verdict on the first and second pass; repeat on the other driver. | phone, game running | VIL4 in numbers; whether L14.6's 'second run' is enough on each driver |
-| VIO2 | Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`. | A Vulkan Hardware Capability Viewer report on the phone's own driver, or its Banana Native log lines if it prints them. | phone, an app | VIL2: whether DXVK 3.x states float modes on the stock driver |
 
 ## Corrections found
 

@@ -60,8 +60,6 @@ These sections explain, from Dolphin's source, where its stutters and waits come
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QUO1 | How often NFL Street peeks the EFB per frame in Dolphin | Settings › Graphics Settings › Statistics, overlay stats (`Settings/OverlayStats`), which count EFB peeks and pokes per frame | Dolphin 2609b and the game on the phone | Whether EFB access is a real cost for this game, and whether `EFBAccessDeferInvalidation` is worth an A/B |
-| QUO2 | The Adreno 830's `pointSizeRange` and `largePoints` on Qualcomm's 512.800.39 and on Turnip | `vulkaninfo` on the phone, or the driver's Vulkan profile (O11-style read) | adb and a Vulkan info tool | Whether Dolphin draws EFB pokes as points or triangles on each driver |
 
 ## Corrections found
 

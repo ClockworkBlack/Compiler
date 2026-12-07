@@ -45,7 +45,6 @@ Dolphin's tree, build and rules, and the first half of its core model, re-read a
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QQO1 | Dolphin's audio on the Fold 7 through OpenSL ES at the default `AudioBufferSize` of 80 ms (the Mixer reads it); the default `AudioLatency` of 20 ms is read only by the OpenAL and WASAPI streams, not by `OpenSLESStream.cpp`, so it does not apply | Play NFL Street with Show Speed on and listen for crackle; `adb shell dumpsys media.audio_flinger` during play shows the track's buffer | phone | whether `AudioBufferSize` needs changing in GN7E69.ini |
 
 ## Corrections found
 

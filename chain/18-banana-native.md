@@ -14,6 +14,7 @@
 | [3](18-banana-native.3.md) | D18.138–D18.219 · L18.26–L18.37 · O18.12–O18.13 |
 | [4](18-banana-native.4.md) | D18.220–D18.314 · L18.38–L18.42 |
 | [5](18-banana-native.5.md) | D18.315–D18.399 · L18.43–L18.52 · O18.14–O18.21 |
+| [6](18-banana-native.6.md) | O18.22–O18.23 |
 
 ## How it works
 
@@ -162,7 +163,7 @@
 | O18.4 | Why the app stopped after a session Refined by O10.22. | `adb shell dumpsys activity exit-info dev.nxnative.android.f7` right after it | adb | A user exit, or a memory kill like the 08:05 session of 1 Dec [inferred] | L7.8: whether memory, not heat, ends sessions |
 | O18.5 | The manifest's A/B tests: gpu-clock, cap and driver (arm B Turnip; the newer reports name 891.14 or 891.17 for speed, O12.10); cave-walls rides on O9.3 | One pair of cool-start runs per test, after run A | phone, cool start, game running | gpu-clock: no gain in play, more heat in menus [inferred]; cap: 20 holds outdoors; driver: Turnip about 20 % slower, after a warm-up session | C5.2, C7.1, C18.1, S18.7: whether the standing settings stay |
 | O18.6 | **Partly answered by D18.27 (3 Dec):** it ran on through one unfold. Still open: shape, a fold, glitches | Fold and unfold once in a light scene, note the shape and any glitch, Share log | phone, game running | It keeps running in the shape read at the start; glitches: no basis. Partly held (D18.27) | S18.4, B18.11: whether the fold-aware build is needed |
-| O18.7 | **Partly answered by D18.50 (3 Dec):** Banana Native takes `-e game` or `-e title_id` on its .Launch alias. Open: whether that, and Dolphin's two forms (the kit's `--es AutoStartFile`; ES-DE's TvMainActivity with a content URI: D4.25), start a game here | `adb shell am start` with each form | adb | Banana Native: no documented extra, though v0.1.1 lists front-end launch (ES-DE, Daijisho, Pegasus) [lead]; Dolphin: documented through ES-DE, untested here. Failed for Banana Native (D18.50). | B4.1, B4.4: whether the launch contract needs a patch in each app |
+| O18.7 | **Partly answered by D18.50 (3 Dec):** Banana Native takes `-e game` or `-e title_id` on its .Launch alias. Open: whether that, and Dolphin's two forms (the kit's `--es AutoStartFile`; ES-DE's TvMainActivity with a content URI: D4.25), start a game here Refined by O19.25. | `adb shell am start` with each form | adb | Banana Native: no documented extra, though v0.1.1 lists front-end launch (ES-DE, Daijisho, Pegasus) [lead]; Dolphin: documented through ES-DE, untested here. Failed for Banana Native (D18.50). | B4.1, B4.4: whether the launch contract needs a patch in each app |
 | O18.8 | **Answered by D18.48 (desk read, 3 Dec).** lsfg-vk's own licence (MIT or GPL, by source); the pack key and driver gate: D18.35, D18.12 | Read its repository's licence file | reading | no basis | B18.1: how its notice states lsfg-vk's licence |
 
 ## Where the sources disagree

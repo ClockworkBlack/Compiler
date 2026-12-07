@@ -51,7 +51,6 @@ These sections place every Dolphin change of 2026 against the releases, which is
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QYO1 | What 2609b holds beyond tag 2609, by commit | Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline` | network access to GitHub | Every line here and in the other Dolphin slices that says 'not in tag 2609' for a fix the release notes might have picked |
 
 ## Corrections found
 

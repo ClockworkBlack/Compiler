@@ -27,7 +27,6 @@ DXVK knows Qualcomm only by Vulkan driver ID; it has no Qualcomm vendor constant
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VBO1 | Which driver ID and version DXVK sees through GameNative's Graphics Driver Wrapper on each driver choice (the Wrapper presents Vulkan 1.3.284, D14.15) | One run with `DXVK_LOG_LEVEL=info` (S14.1) per driver, reading the 'Found device:' and 'Driver   :' lines | the phone, GameNative, a Direct3D 11 program (B14.6) | Whether DXVK's Qualcomm policy lines (multi-draw off, constant arrays lowered, no calibration trust) apply when the stock driver is picked |
 
 ## Corrections found
 

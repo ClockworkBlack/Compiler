@@ -54,7 +54,6 @@ These sections give the chain DXVK's Direct3D 9 buffer and texture locking, its 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | VLO1 | Which `d3d9.dll` GameNative puts in the container's 32-bit system folder, and whether it is a 32-bit DXVK build. | Read GameNative's dxwrapper archives for an x86 (32-bit) `d3d9.dll`, as D15.41 read the x86-64 ones; or a `d3d9.log` from a 32-bit game. | repo, or phone | VLD2 and VLL3: whether the 32-bit address-space saver is live |
-| VLO2 | The swap chain DXVK actually gets on the phone: present mode, image count, colour space and format, and whether it is dynamic. | The info log's 'Presenter: Actual swapchain properties:' block from the first run (S14.1). | phone, game running | VLD16, VLD17 and VLL1: whether a VSync toggle recreates the swap chain and what the acquire waits on |
 
 ## Corrections found
 

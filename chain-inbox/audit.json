@@ -2594,46 +2594,6 @@
    "from": ""
   },
   {
-   "id": "QAO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The village view at Draw distance Medium (150) and Short (80) with Fog Light on a cool phone",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5,
-    7
-   ],
-   "touches": [
-    "C5.4",
-    "C7.1"
-   ],
-   "from": "phone, cool start"
-  },
-  {
-   "id": "QAO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the swap is zram only and whether RAM Plus off changes MemAvailable and heat",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
-  },
-  {
    "id": "QBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -2653,90 +2613,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "QBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Why Steam did not answer Show CD key",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    8
-   ],
-   "touches": [
-    "B8.2"
-   ],
-   "from": "phone, adb"
-  },
-  {
-   "id": "QBO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Valve's updated client gets past its web helper",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    8
-   ],
-   "touches": [
-    "C8.6"
-   ],
-   "from": "phone"
-  },
-  {
-   "id": "QBO3",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Fold 7's real memory-map limit",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    5
-   ],
-   "touches": [
-    "D5.11"
-   ],
-   "from": "phone, adb"
-  },
-  {
-   "id": "QBO4",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.5"
-   ],
-   "from": "phone, adb"
   },
   {
    "id": "QGD2",
@@ -3204,23 +3080,6 @@
    "from": ""
   },
   {
-   "id": "QOO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link17-02.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "a PC"
-  },
-  {
    "id": "QPD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -3395,23 +3254,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "QQO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-01.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Dolphin's audio on the Fold 7 through OpenSL ES at the default `AudioBufferSize` of 80 ms (the Mixer reads it); the default `AudioLatency` of 20 ms is read only by the OpenAL and WASAPI streams, not by `OpenSLESStream.cpp`, so it does not apply",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone"
   },
   {
    "id": "QTD3",
@@ -3798,23 +3640,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "QTO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-04.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "adb"
   },
   {
    "id": "QUD1",
@@ -4219,40 +4044,6 @@
    "from": ""
   },
   {
-   "id": "QUO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How often NFL Street peeks the EFB per frame in Dolphin",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "Dolphin 2609b and the game on the phone"
-  },
-  {
-   "id": "QUO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-05.md:64",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The Adreno 830's `pointSizeRange` and `largePoints` on Qualcomm's 512.800.39 and on Turnip",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "adb and a Vulkan info tool"
-  },
-  {
    "id": "QVD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -4651,40 +4442,6 @@
    "from": ""
   },
   {
-   "id": "QVO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:63",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "adb, Dolphin 2609b, a game"
-  },
-  {
-   "id": "QVO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-06.md:64",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "Dolphin 2609b on the phone"
-  },
-  {
    "id": "QWD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -4775,23 +4532,6 @@
     "S19.7"
    ],
    "from": ""
-  },
-  {
-   "id": "QWO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the kit's `AutoStartFile` launch reaches the game on the phone, and with which path form",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "adb, Dolphin 2609b, the image on the phone"
   },
   {
    "id": "QYD2",
@@ -4989,23 +4729,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "QYO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What 2609b holds beyond tag 2609, by commit",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "network access to GitHub"
   },
   {
    "id": "QZD1",
@@ -5310,23 +5033,6 @@
    "from": ""
   },
   {
-   "id": "QZO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:59",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Dolphin 2609b keeps NFL Street running smoothly through a fold and an unfold on the Fold 7",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "the phone, Dolphin 2609b, NFL Street Reborn"
-  },
-  {
    "id": "QHD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -5430,29 +5136,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "VBO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link11.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which driver ID and version DXVK sees through GameNative's Graphics Driver Wrapper on each driver choice (the Wrapper presents Vulkan 1.3.284, D14.15)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.6",
-    "D14.15",
-    "S14.1"
-   ],
-   "from": "the phone, GameNative, a Direct3D 11 program (B14.6)"
   },
   {
    "id": "VCD4",
@@ -5598,27 +5281,6 @@
     "O14.8"
    ],
    "from": "VDD1, VDD2, D15.41, B14.5, O14.8"
-  },
-  {
-   "id": "VDO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Where GameNative puts the DLLs of an imported DXVK .wcp in an ARM64EC container, and whether an `arm64x/` set is used at all",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.5"
-   ],
-   "from": "GameNative's source at v1.4.1; or the phone"
   },
   {
    "id": "VED1",
@@ -5897,27 +5559,6 @@
    "from": ""
   },
   {
-   "id": "VEO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.8"
-   ],
-   "from": "the phone, wireless adb"
-  },
-  {
    "id": "VFD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -6061,50 +5702,6 @@
    "from": ""
   },
   {
-   "id": "VHO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.6",
-    "O14.6"
-   ],
-   "from": "phone, a 3.x DXVK arm"
-  },
-  {
-   "id": "VHO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-04.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "O14.2",
-    "O14.5"
-   ],
-   "from": "phone, game running"
-  },
-  {
    "id": "VID10",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -6149,67 +5746,6 @@
     "D14.38"
    ],
    "from": ""
-  },
-  {
-   "id": "VIL2",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 14; a caution for driver A/B of GTA V's picture (C12.2, C14.3)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "C12.2",
-    "C14.3"
-   ],
-   "from": "VID11, VID13, VID17, VIO2"
-  },
-  {
-   "id": "VIO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "L14.6"
-   ],
-   "from": "phone, game running"
-  },
-  {
-   "id": "VIO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-05.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, an app"
   },
   {
    "id": "VJD3",
@@ -6279,40 +5815,6 @@
     "O14.6"
    ],
    "from": "VJD12, VJD16, VFL1, D14.22"
-  },
-  {
-   "id": "VJO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-06.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, game running; or a PC"
-  },
-  {
-   "id": "VJO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-06.md:50",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone, game running, a baseline"
   },
   {
    "id": "VKD17",
@@ -6444,27 +5946,6 @@
     "L14.14"
    ],
    "from": "VKD3, VFD16, D14.22"
-  },
-  {
-   "id": "VKO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.1"
-   ],
-   "from": "phone, game running"
   },
   {
    "id": "VLD1",
@@ -6701,27 +6182,6 @@
    "from": "repo, or phone"
   },
   {
-   "id": "VLO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:57",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The swap chain DXVK actually gets on the phone: present mode, image count, colour space and format, and whether it is dynamic.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "S14.1"
-   ],
-   "from": "phone, game running"
-  },
-  {
    "id": "VMD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -6768,33 +6228,10 @@
    "from": ""
   },
   {
-   "id": "VMO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The sleep granularity DXVK gets under F7 Wine (whether Wine's `NtQueryTimerResolution` still fails or returns a value), which sets how precise DXVK's limiter is",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "B14.4",
-    "O14.2",
-    "S14.1"
-   ],
-   "from": "phone, a Direct3D 11 program on DXVK 2.5+ (O14.2's run)"
-  },
-  {
    "id": "VMO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:48",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -6811,7 +6248,7 @@
    "id": "VMO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:49",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -15368,23 +14805,6 @@
    "from": "KRD4, KRD8, C18.3"
   },
   {
-   "id": "KRO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone"
-  },
-  {
    "id": "KSD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -15408,40 +14828,6 @@
     "D7.11"
    ],
    "from": ""
-  },
-  {
-   "id": "KSO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link3-02.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which of #629, #659, #660, #697, #700, #772 and #776 the first new-maintainer release carries, and whether #620, #524, #661 and #662 come with it; expected: all the merged ones, #661 and #662 not, as both still read unmergeable",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The forge"
-  },
-  {
-   "id": "KPO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone"
   },
   {
    "id": "KQD8",
@@ -15511,23 +14897,6 @@
     "L3.23"
    ],
    "from": "KQD14, D18.3, L3.23"
-  },
-  {
-   "id": "KQO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "This phone's `maxStorageBufferRange` on `0x80320027`; expected 128 MiB or more, as on the Adreno 740's drivers, though no Adreno 830 figure is read",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone"
   },
   {
    "id": "KYD2",
@@ -16100,23 +15469,6 @@
    ],
    "touches": [],
    "from": ""
-  },
-  {
-   "id": "JHO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-08.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "phone (capability viewer) or reading only"
   },
   {
    "id": "SBD2",

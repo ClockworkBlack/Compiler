@@ -35,7 +35,6 @@ The finding that matters: upstream DXVK 2.7 and 2.7.1 hard-required `VK_KHR_pipe
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JHO1 | Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync. | The Vulkan capability report of open item 1 for the driver; gplasync's `dxvk_device_info.cpp` at its v2.7.1-1 tag; or the DXVK info log of a System-driver run, looking for "Skipping: Device does not support required feature 'khrPipelineLibrary'" | phone (capability viewer) or reading only | whether gplasync 2.7.1-1 can be the Direct3D 11 fallback's DXVK on the System driver |
 
 ## Corrections found
 

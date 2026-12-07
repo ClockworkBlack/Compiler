@@ -46,8 +46,6 @@ These sections close the dxbc-spirv compiler file and open DXVK's Direct3D 11 an
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VJO1 | Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects. | A DXVK_HUD with `cs,submissions,drawcalls` during play, or an apitrace on a PC (the owner's copy); nothing in the repository reads it. | phone, game running; or a PC | Whether VJD14, VJD15 and VJD16 matter for GTA V at all |
-| VJO2 | Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone. | One arm each after a baseline, from cool starts, through DXVK_CONFIG; f7 bench's verdict per arm and the 'Effective configuration' line. | phone, game running, a baseline | VJL3: whether either joins the settings |
 
 ## Corrections found
 

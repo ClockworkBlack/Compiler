@@ -37,7 +37,6 @@ The most important finding: Banana Native's lead maintainer answered issue #792 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KQO1 | This phone's `maxStorageBufferRange` on `0x80320027`; expected 128 MiB or more, as on the Adreno 740's drivers, though no Adreno 830 figure is read | A Vulkan Hardware Capability Viewer report of the driver (STATE open item 1 already asks for one), or the line in Banana's log if it prints it | The phone | Whether Hyrule Field's mesh batches can overflow on this phone, and so whether F7 patch 0006's larger arenas meet a device limit |
 
 ## Corrections found
 

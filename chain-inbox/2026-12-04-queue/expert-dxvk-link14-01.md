@@ -55,7 +55,6 @@ This note is the groundwork for reading a DXVK log from the phone and for any DX
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VEO1 | What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads) | During a GTA V session, `adb shell ps -T -o tid,ni,cls,name -p <wine pid>` and look at the DXVK worker threads | the phone, wireless adb | Whether shader compiles can steal time from the game's main thread and dxvk-cs (L14.8) |
 
 ## Corrections found
 

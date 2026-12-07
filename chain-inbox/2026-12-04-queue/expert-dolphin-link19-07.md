@@ -46,7 +46,6 @@ These sections tell the chain how Dolphin for Android is put together where it t
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QWO1 | Whether the kit's `AutoStartFile` launch reaches the game on the phone, and with which path form | `adb shell am start -n org.dolphinemu.dolphinemu/.ui.main.MainActivity --es AutoStartFile <path>` with the image on the phone, then `adb logcat -s Dolphinemu DolphinEmuNative Dolphin` | adb, Dolphin 2609b, the image on the phone | Whether `f7 nfl` can start the game itself, or the owner starts it by hand |
 
 ## Corrections found
 

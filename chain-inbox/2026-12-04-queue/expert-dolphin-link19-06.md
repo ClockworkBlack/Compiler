@@ -60,8 +60,6 @@ These sections give the chain what Dolphin's Vulkan back end does on an Android 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QVO1 | Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface | Turn on Dolphin's Video log at Info level, play a minute on the cover screen in landscape, and count 'Resizing swap chain due to suboptimal/out-of-date' lines in logcat | adb, Dolphin 2609b, a game | Whether the cover screen costs Dolphin a swap-chain rebuild per frame (QVL1) |
-| QVO2 | Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost | One cool session each with 1 and −1, Hybrid Ubershaders, with Show Frame Times on | Dolphin 2609b on the phone | Whether to add −1 to the kit's NFL Street settings |
 
 ## Corrections found
 

@@ -5,8 +5,8 @@
   "slices": 271,
   "sections": 2469,
   "data": 486,
-  "logic": 38,
-  "open": 85,
+  "logic": 37,
+  "open": 52,
   "checked_src": 252,
   "checked_repo": 21,
   "contradictions": 5
@@ -212,24 +212,6 @@
       "S5.1"
      ],
      "contradicts": []
-    },
-    {
-     "id": "QAO2",
-     "kind": "O",
-     "line": 36,
-     "text": "The village view at Draw distance Medium (150) and Short (80) with Fog Light on a cool phone",
-     "how": "Run C of the proof plan, porch view, one setting per session",
-     "needs": "phone, cool start",
-     "decides": "whether less work a frame reaches 20 fps outdoors (C7.1, C5.4)"
-    },
-    {
-     "id": "QAO3",
-     "kind": "O",
-     "line": 37,
-     "text": "Whether the swap is zram only and whether RAM Plus off changes MemAvailable and heat",
-     "how": "`/proc/swaps` is refused; read Settings › Device care › Memory › RAM Plus, test off for one session",
-     "needs": "phone",
-     "decides": "whether swap is a heat source (QAL6)"
     }
    ]
   },
@@ -302,42 +284,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QBO1",
-     "kind": "O",
-     "line": 30,
-     "text": "Why Steam did not answer Show CD key",
-     "how": "The same tap with `adb logcat | grep -i -E \"CD key|LegacyGameKey|AsyncJob|logged\"` running",
-     "needs": "phone, adb",
-     "decides": "whether 0004 can ever show a key (QBL1, B8.2)"
-    },
-    {
-     "id": "QBO2",
-     "kind": "O",
-     "line": 31,
-     "text": "Whether Valve's updated client gets past its web helper",
-     "how": "The dialog's *Restart Steam with GPU Acceleration disabled*, sign in by hand if asked, then share `connection_log.txt` and `content_log.txt`",
-     "needs": "phone",
-     "decides": "route C (QBL2, C8.6)"
-    },
-    {
-     "id": "QBO3",
-     "kind": "O",
-     "line": 32,
-     "text": "The Fold 7's real memory-map limit",
-     "how": "`python3 kit/f7.py maps limit --probe f7-maplimit`",
-     "needs": "phone, adb",
-     "decides": "QBD5, the 50 % pause of D5.11"
-    },
-    {
-     "id": "QBO4",
-     "kind": "O",
-     "line": 33,
-     "text": "Whether `power/gpu_frequency` exists on the Fold 7's kernel",
-     "how": "`adb shell 'cat /sys/kernel/tracing/events/power/gpu_frequency/format'`, then a 20 s Perfetto trace (report 13, section 4)",
-     "needs": "phone, adb",
-     "decides": "QBL3, C11.5"
     }
    ]
   },
@@ -1836,15 +1782,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QOO1",
-     "kind": "O",
-     "line": 49,
-     "text": "Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save)",
-     "how": "`git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver`",
-     "needs": "a PC",
-     "decides": "QOD16, QOL1"
     }
    ]
   },
@@ -2637,15 +2574,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QQO1",
-     "kind": "O",
-     "line": 48,
-     "text": "Dolphin's audio on the Fold 7 through OpenSL ES at the default `AudioBufferSize` of 80 ms (the Mixer reads it); the default `AudioLatency` of 20 ms is read only by the OpenAL and WASAPI streams, not by `OpenSLESStream.cpp`, so it does not apply",
-     "how": "Play NFL Street with Show Speed on and listen for crackle; `adb shell dumpsys media.audio_flinger` during play shows the track's buffer",
-     "needs": "phone",
-     "decides": "whether `AudioBufferSize` needs changing in GN7E69.ini"
     }
    ]
   },
@@ -4102,15 +4030,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QTO1",
-     "kind": "O",
-     "line": 63,
-     "text": "Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16",
-     "how": "`adb shell cat /proc/cpuinfo` and look for `afp` in the Features line, or search a Dolphin logcat for the FEAT_AFP warning of QTD2",
-     "needs": "adb",
-     "decides": "Which of JitArm64's two floating-point code paths runs on the phone"
     }
    ]
   },
@@ -4935,24 +4854,6 @@
       "D19.14"
      ],
      "contradicts": []
-    },
-    {
-     "id": "QUO1",
-     "kind": "O",
-     "line": 63,
-     "text": "How often NFL Street peeks the EFB per frame in Dolphin",
-     "how": "Settings › Graphics Settings › Statistics, overlay stats (`Settings/OverlayStats`), which count EFB peeks and pokes per frame",
-     "needs": "Dolphin 2609b and the game on the phone",
-     "decides": "Whether EFB access is a real cost for this game, and whether `EFBAccessDeferInvalidation` is worth an A/B"
-    },
-    {
-     "id": "QUO2",
-     "kind": "O",
-     "line": 64,
-     "text": "The Adreno 830's `pointSizeRange` and `largePoints` on Qualcomm's 512.800.39 and on Turnip",
-     "how": "`vulkaninfo` on the phone, or the driver's Vulkan profile (O11-style read)",
-     "needs": "adb and a Vulkan info tool",
-     "decides": "Whether Dolphin draws EFB pokes as points or triangles on each driver"
     }
    ]
   },
@@ -5773,24 +5674,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QVO1",
-     "kind": "O",
-     "line": 63,
-     "text": "Whether Qualcomm's 512.800.39 (and Turnip) return `VK_SUBOPTIMAL_KHR` from `vkAcquireNextImageKHR` when Dolphin's IDENTITY swap chain is shown on a rotated surface",
-     "how": "Turn on Dolphin's Video log at Info level, play a minute on the cover screen in landscape, and count 'Resizing swap chain due to suboptimal/out-of-date' lines in logcat",
-     "needs": "adb, Dolphin 2609b, a game",
-     "decides": "Whether the cover screen costs Dolphin a swap-chain rebuild per frame (QVL1)"
-    },
-    {
-     "id": "QVO2",
-     "kind": "O",
-     "line": 64,
-     "text": "Whether `ShaderCompilerThreads = -1` (up to 4 workers on the 8 Elite) shortens NFL Street's compile stutter without heat cost",
-     "how": "One cool session each with 1 and −1, Hybrid Ubershaders, with Show Frame Times on",
-     "needs": "Dolphin 2609b on the phone",
-     "decides": "Whether to add −1 to the kit's NFL Street settings"
     }
    ]
   },
@@ -6235,15 +6118,6 @@
       "S19.7"
      ],
      "contradicts": []
-    },
-    {
-     "id": "QWO1",
-     "kind": "O",
-     "line": 49,
-     "text": "Whether the kit's `AutoStartFile` launch reaches the game on the phone, and with which path form",
-     "how": "`adb shell am start -n org.dolphinemu.dolphinemu/.ui.main.MainActivity --es AutoStartFile <path>` with the image on the phone, then `adb logcat -s Dolphinemu DolphinEmuNative Dolphin`",
-     "needs": "adb, Dolphin 2609b, the image on the phone",
-     "decides": "Whether `f7 nfl` can start the game itself, or the owner starts it by hand"
     }
    ]
   },
@@ -7129,15 +7003,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QYO1",
-     "kind": "O",
-     "line": 54,
-     "text": "What 2609b holds beyond tag 2609, by commit",
-     "how": "Fetch tag 2609b from GitHub into the Dolphin clone (`git fetch origin tag 2609b`) and list `git log refs/tags/2609..refs/tags/2609b --oneline`",
-     "needs": "network access to GitHub",
-     "decides": "Every line here and in the other Dolphin slices that says 'not in tag 2609' for a fix the release notes might have picked"
     }
    ]
   },
@@ -7828,15 +7693,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "QZO1",
-     "kind": "O",
-     "line": 59,
-     "text": "Whether Dolphin 2609b keeps NFL Street running smoothly through a fold and an unfold on the Fold 7",
-     "how": "During the first session, fold and unfold once after boot and once in a game, and note any restart, black screen or lost state",
-     "needs": "the phone, Dolphin 2609b, NFL Street Reborn",
-     "decides": "Whether to play NFL Street only in one posture"
     }
    ]
   },
@@ -8161,17 +8017,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "VBO1",
-     "kind": "O",
-     "line": 30,
-     "text": "Which driver ID and version DXVK sees through GameNative's Graphics Driver Wrapper on each driver choice (the Wrapper presents Vulkan 1.3.284, D14.15)",
-     "how": "One run with `DXVK_LOG_LEVEL=info` (S14.1) per driver, reading the 'Found device:' and 'Driver   :' lines",
-     "needs": "the phone, GameNative, a Direct3D 11 program (B14.6)",
-     "decides": "Whether DXVK's Qualcomm policy lines (multi-draw off, constant arrays lowered, no calibration trust) apply when the stock driver is picked"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md",
@@ -8518,15 +8364,6 @@
       13,
       14
      ]
-    },
-    {
-     "id": "VDO1",
-     "kind": "O",
-     "line": 30,
-     "text": "Where GameNative puts the DLLs of an imported DXVK .wcp in an ARM64EC container, and whether an `arm64x/` set is used at all",
-     "how": "Read GameNative's .wcp import code for the folder names it copies, or import a test package and list the container's `system32`",
-     "needs": "GameNative's source at v1.4.1; or the phone",
-     "decides": "Whether B14.5's ARM64X package can be loaded without a GameNative patch"
     }
    ]
   },
@@ -9200,15 +9037,6 @@
       "B14.5"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VEO1",
-     "kind": "O",
-     "line": 58,
-     "text": "What scheduling priority DXVK's compile workers get on the phone under GameNative's Wine (nice value or class of the `dxvk-shader-*` threads)",
-     "how": "During a GTA V session, `adb shell ps -T -o tid,ni,cls,name -p <wine pid>` and look at the DXVK worker threads",
-     "needs": "the phone, wireless adb",
-     "decides": "Whether shader compiles can steal time from the game's main thread and dxvk-cs (L14.8)"
     }
    ]
   },
@@ -10466,24 +10294,6 @@
       "D14.3"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VHO1",
-     "kind": "O",
-     "line": 50,
-     "text": "How much of DXVK 3.x's IR cache survives a GTA V session on the phone: the size of the prefix's `dxvk\\<hash>.dxvk.bin` after a session that ended by a clean exit against one Android ended.",
-     "how": "List the file in the container's `drive_c/users/…/AppData/Local/dxvk` after each kind of exit, on a 3.x arm of O14.6.",
-     "needs": "phone, a 3.x DXVK arm",
-     "decides": "Whether a 3.x arm's 'second run' (L14.6, VHL1) must follow a clean exit"
-    },
-    {
-     "id": "VHO2",
-     "kind": "O",
-     "line": 51,
-     "text": "Whether GameNative's Turnip V30 reports `graphicsPipelineLibraryIndependentInterpolationDecoration`, and how many first-draw compiles GTA V still makes on dxvk-cs with GPL.",
-     "how": "The info-level log's 'Graphics pipeline libraries supported' line (O14.2), then DXVK_HUD's `compiler` item over a first pass of one area (O14.5).",
-     "needs": "phone, game running",
-     "decides": "VHL2 on the phone's real driver; whether gplasync's draw-skipping still matters with GPL"
     }
    ]
   },
@@ -10880,41 +10690,6 @@
       "D14.38"
      ],
      "contradicts": []
-    },
-    {
-     "id": "VIL2",
-     "kind": "L",
-     "line": 43,
-     "text": "DXVK 3.x states its float modes on upstream Turnip and runs Direct3D 11 min-precision in real f16 there, with f16 denormals preserved on the A830; Qualcomm's .39 float properties are unread. A precision artefact that appears on one Adreno driver and not the other is therefore not by itself a driver bug: the two may get different SPIR-V float modes from DXVK.",
-     "from_chain": [],
-     "from_staged": [
-      "VID11",
-      "VID13",
-      "VID17",
-      "VIO2"
-     ],
-     "belongs_to": "link 14; a caution for driver A/B of GTA V's picture (C12.2, C14.3)",
-     "links": [
-      14
-     ]
-    },
-    {
-     "id": "VIO1",
-     "kind": "O",
-     "line": 49,
-     "text": "Whether Turnip V30 and Qualcomm's .39 keep DXVK's pipelines across runs (their disk caches and module identifiers), and how long GTA V's first pass of an area compiles on each; no DXVK pipeline compile time has been measured on the phone.",
-     "how": "Two runs of the same pass on one driver: DXVK_HUD `compiler,pipelines` and the late-frame verdict on the first and second pass; repeat on the other driver.",
-     "needs": "phone, game running",
-     "decides": "VIL4 in numbers; whether L14.6's 'second run' is enough on each driver"
-    },
-    {
-     "id": "VIO2",
-     "kind": "O",
-     "line": 50,
-     "text": "Qualcomm's 512.800.39 float-control properties (denormal independence, RTE and flush for f32, f16 denormals) and `shaderFloat16`.",
-     "how": "A Vulkan Hardware Capability Viewer report on the phone's own driver, or its Banana Native log lines if it prints them.",
-     "needs": "phone, an app",
-     "decides": "VIL2: whether DXVK 3.x states float modes on the stock driver"
     }
    ]
   },
@@ -11324,24 +11099,6 @@
      "links": [
       14
      ]
-    },
-    {
-     "id": "VJO1",
-     "kind": "O",
-     "line": 49,
-     "text": "Whether GTA V Legacy records on Direct3D 11 deferred contexts and how often it creates samplers and state objects.",
-     "how": "A DXVK_HUD with `cs,submissions,drawcalls` during play, or an apitrace on a PC (the owner's copy); nothing in the repository reads it.",
-     "needs": "phone, game running; or a PC",
-     "decides": "Whether VJD14, VJD15 and VJD16 matter for GTA V at all"
-    },
-    {
-     "id": "VJO2",
-     "kind": "O",
-     "line": 50,
-     "text": "Whether `d3d11.samplerAnisotropy` or `d3d11.maxTessFactor` changes GTA V Legacy's late-frame verdict on the phone.",
-     "how": "One arm each after a baseline, from cool starts, through DXVK_CONFIG; f7 bench's verdict per arm and the 'Effective configuration' line.",
-     "needs": "phone, game running, a baseline",
-     "decides": "VJL3: whether either joins the settings"
     }
    ]
   },
@@ -11845,15 +11602,6 @@
      "links": [
       14
      ]
-    },
-    {
-     "id": "VKO1",
-     "kind": "O",
-     "line": 52,
-     "text": "Whether GTA V Legacy uses Direct3D 11 predication, event-query polling or `Map` without discard on GPU-read buffers.",
-     "how": "The first info-level run (S14.1): look for 'SetPredication: Stub'; DXVK_HUD `submissions` during play; a `DXVK_DEBUG=capture` run's flush reasons if a capture is possible.",
-     "needs": "phone, game running",
-     "decides": "VKL2: which of the three costs GTA V pays"
     }
    ]
   },
@@ -12447,15 +12195,6 @@
      "how": "Read GameNative's dxwrapper archives for an x86 (32-bit) `d3d9.dll`, as D15.41 read the x86-64 ones; or a `d3d9.log` from a 32-bit game.",
      "needs": "repo, or phone",
      "decides": "VLD2 and VLL3: whether the 32-bit address-space saver is live"
-    },
-    {
-     "id": "VLO2",
-     "kind": "O",
-     "line": 57,
-     "text": "The swap chain DXVK actually gets on the phone: present mode, image count, colour space and format, and whether it is dynamic.",
-     "how": "The info log's 'Presenter: Actual swapchain properties:' block from the first run (S14.1).",
-     "needs": "phone, game running",
-     "decides": "VLD16, VLD17 and VLL1: whether a VSync toggle recreates the swap chain and what the acquire waits on"
     }
    ]
   },
@@ -12886,18 +12625,9 @@
      "contradicts": []
     },
     {
-     "id": "VMO1",
-     "kind": "O",
-     "line": 48,
-     "text": "The sleep granularity DXVK gets under F7 Wine (whether Wine's `NtQueryTimerResolution` still fails or returns a value), which sets how precise DXVK's limiter is",
-     "how": "One info-level DXVK run with S14.1: look for \"Setting timer interval to\" (absent means the query failed and only the OS sleep's precision applies)",
-     "needs": "phone, a Direct3D 11 program on DXVK 2.5+ (O14.2's run)",
-     "decides": "Whether B14.4's DXVK arm can be even at all"
-    },
-    {
      "id": "VMO2",
      "kind": "O",
-     "line": 49,
+     "line": 48,
      "text": "The refresh rate Wine reports for GameNative's window (`EnumDisplaySettingsW`), which sets VSync Half's limit on DXVK 2.5+",
      "how": "An info-level run on a 2.5+ DXVK with the game's VSync Half: read \"Enabling frame rate limiter (X FPS)\"",
      "needs": "phone, a 2.5+ DXVK arm running a Direct3D 11 game",
@@ -12906,7 +12636,7 @@
     {
      "id": "VMO3",
      "kind": "O",
-     "line": 50,
+     "line": 49,
      "text": "Turnip V30's `maxMultiDrawCount` (DXVK uses multi-draw only at 256 or more; upstream Turnip at the Mesa pin d6cc2dc reports 2048 in `src/freedreno/vulkan/tu_device.cc`, but V30 is a fork)",
      "how": "A Vulkan capability report of V30 (O14.1's report)",
      "needs": "phone or FauxVkDB",
@@ -63842,15 +63572,6 @@
      "links": [
       18
      ]
-    },
-    {
-     "id": "KRO1",
-     "kind": "O",
-     "line": 40,
-     "text": "How long this phone's Qualcomm driver takes for Ocarina's first effect compute compiles, and whether an effect stays missing after the 150 ms wait; expected 1–4.5 s each, as on the Odin 3 and the Adreno 840 phone",
-     "how": "In a warm-cache session, fire a Deku Seed shot once and read the log's `compute pipeline … not made in 150 ms` and `long compile` lines",
-     "needs": "The phone",
-     "decides": "Whether effects pop in on first use on this phone, and whether an effect compute seed would pay"
     }
    ]
   },
@@ -64062,15 +63783,6 @@
       "D7.11"
      ],
      "contradicts": []
-    },
-    {
-     "id": "KSO1",
-     "kind": "O",
-     "line": 37,
-     "text": "Which of #629, #659, #660, #697, #700, #772 and #776 the first new-maintainer release carries, and whether #620, #524, #661 and #662 come with it; expected: all the merged ones, #661 and #662 not, as both still read unmergeable",
-     "how": "Read the release notes and its tag when it appears; compare with F7 build 4's picks",
-     "needs": "The forge",
-     "decides": "Whether the official app catches up with the F7 build, and what the F7 build must keep carrying"
     }
    ]
   },
@@ -64288,17 +64000,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "KPO1",
-     "kind": "O",
-     "line": 37,
-     "text": "Whether this phone's Kokiri pond turns black as the camera rises (the reflection-cube fault of another runner on an Odin 3); expected: no, as DroidPlay's replay on `0x8032004a` drew it right and Banana has no report",
-     "how": "Stand at the Kokiri pond in a cool, warm-cache session and pitch the camera up slowly; screenshots at three pitches",
-     "needs": "The phone",
-     "decides": "Whether a cube-layer workaround is needed here at all"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-02.md",
@@ -64592,15 +64294,6 @@
      "links": [
       18
      ]
-    },
-    {
-     "id": "KQO1",
-     "kind": "O",
-     "line": 40,
-     "text": "This phone's `maxStorageBufferRange` on `0x80320027`; expected 128 MiB or more, as on the Adreno 740's drivers, though no Adreno 830 figure is read",
-     "how": "A Vulkan Hardware Capability Viewer report of the driver (STATE open item 1 already asks for one), or the line in Banana's log if it prints it",
-     "needs": "The phone",
-     "decides": "Whether Hyrule Field's mesh batches can overflow on this phone, and so whether F7 patch 0006's larger arenas meet a device limit"
     }
    ]
   },
@@ -66343,15 +66036,6 @@
      ],
      "chain_ids": [],
      "contradicts": []
-    },
-    {
-     "id": "JHO1",
-     "kind": "O",
-     "line": 38,
-     "text": "Whether the phone's Qualcomm driver 512.800.39, as GameNative's wrapper shows it, lists `VK_KHR_pipeline_library`, and whether dxvk-gplasync 2.7.1-1 keeps upstream 2.7.1's requirement. We expect the driver itself to lack it (the 512.800.72 dump of another 8 Elite phone does) and the wrapper to fake it, as the public wrapper does; no basis for gplasync.",
-     "how": "The Vulkan capability report of open item 1 for the driver; gplasync's `dxvk_device_info.cpp` at its v2.7.1-1 tag; or the DXVK info log of a System-driver run, looking for \"Skipping: Device does not support required feature 'khrPipelineLibrary'\"",
-     "needs": "phone (capability viewer) or reading only",
-     "decides": "whether gplasync 2.7.1-1 can be the Direct3D 11 fallback's DXVK on the System driver"
     }
    ]
   },

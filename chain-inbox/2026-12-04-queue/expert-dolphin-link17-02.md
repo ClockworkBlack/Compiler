@@ -46,7 +46,6 @@ How Dolphin for Android loads a driver, saves a setting and survives a fold, re-
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| QOO1 | Whether 2609b's GPU Driver install path is the same as the pin's (no immediate save) | `git show 2609b:Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/settings/ui/SettingsFragmentPresenter.kt`, `installDriver` | a PC | QOD16, QOL1 |
 
 ## Corrections found
 
