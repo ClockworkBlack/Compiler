@@ -447,9 +447,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-02.md
 
 - **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 2 data, 0 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -489,9 +489,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-06.md
 
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
-- **Labels used:** [8E] [doc]
+- **Labels used:** [8E]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 3 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 1 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-adreno-830-link12-01.md
 
@@ -512,7 +512,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
 - **Labels used:** [8E] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 16 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 14 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link16.md
 
@@ -622,9 +622,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link18-02.md
 
 - **Title:** research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
-- **Labels used:** [8E] [other] [doc] [vendor] [lead]
+- **Labels used:** [8E] [other] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 19 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 17 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link3.md
 
@@ -636,9 +636,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-03.md
 
 - **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
-- **Labels used:** [8E] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-04.md
 
@@ -832,16 +832,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link10.md
 
 - **Title:** research/objects, link 10: the Fold 7 and its Galaxy S25 relatives as Banana Native sees them
-- **Labels used:** [8E] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link11.md
 
 - **Title:** research/objects, link 11: Qualcomm-driver faults in Ocarina (occlusion counts, mesh path, push descriptors, mist NaN, colour reports)
 - **Labels used:** [8E] [other] [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 5 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link12.md
 
@@ -881,9 +881,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link6-01.md
 
 - **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
-- **Labels used:** [other] [doc]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 7 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 6 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-objects-link6-02.md
 
@@ -1000,6 +1000,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link14-01.md
 
 - **Title:** research/vulkan, link 14: the primary sources read locally
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)

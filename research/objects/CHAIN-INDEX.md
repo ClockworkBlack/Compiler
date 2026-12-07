@@ -22,7 +22,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.64, D6.65, D6.66, D6.67 |
 | · 1.2 Occlusion counting must stay on | D6.86, D6.87 |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | D6.88, D6.89, D6.90, D10.299 |
-| · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104 |
+| · 1.4 Mesh draws through compute | D6.68, D6.69, D6.104, D11.262 |
 | · 1.5 Lighting work out of order (fixed) | D6.91, D6.92, D18.219 |
 | 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | D6.80 |
@@ -45,9 +45,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.8 Castle Town red column and orange glow | D6.75 |
 | · 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | D6.97, D6.98 |
 | · 3.10 Candidates found by other runners of the same game | D6.82, D6.83 |
-| · 3.11 Fixed colour faults (history) | D6.102 |
+| · 3.11 Fixed colour faults (history) | D6.102, D11.263 |
 | 4. Textures late, black or stale, and long sessions | (inside it) |
-| · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54, D6.99 |
+| · 4.1 Lit surfaces black for a frame or two after a load | D6.53, D6.54, D6.99, D11.264 |
 | · 4.2 Textures late, blurry or reloading (texture cache and RAM saver) | **not cited yet**; staged as KRD13, KRD14, KRD15 |
 | · 4.3 Long sessions: memory maps and low-memory kills | D7.195 |
 | · 4.4 Keep the shader library current | **not cited yet**; staged as KPD22, KPD23 |
@@ -94,7 +94,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Driver: System first, Turnip only as a test | D12.315 |
 | 6. First run and warm-up | M18.6 |
 | 7. Trade-offs | D7.196 |
-| 8. Fold 7 specifics | D5.494, D18.235 |
+| 8. Fold 7 specifics | D5.494, D11.265, D18.235 |
 | 9. Open questions | D6.104 |
 | Sources | **not cited yet** |
 
@@ -163,4 +163,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Other Android runners of the same game | **not cited yet**; staged as KTD10 |
 | PC recompiles of the same game build, and emulators | **not cited yet**; staged as research-objects-link3-02 |
 | The game on the console | **not cited yet**; staged as research-objects-link18 |
-| Samsung and the Fold 7 | D10.300 |
+| Samsung and the Fold 7 | D10.300, D11.266 |

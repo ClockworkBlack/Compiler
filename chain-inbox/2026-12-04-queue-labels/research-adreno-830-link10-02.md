@@ -1,6 +1,6 @@
 # research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
 
-> **Slice:** `research-adreno-830-link10-02` · **Prefix:** `UM` · **Sections:** 9 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 4 of 6) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link10-02` · **Prefix:** `UM` · **Sections:** 9 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 6) (marked `src` or `repo`)
 
 The newest facts here come from Qualcomm's own KGSL tree, read again at its source. Both Adreno 830 entries carry the same 14 features, among them LPAC, the AQE, IFPC, ACD, BCL, CLX, hardware fences and GMU thermal mitigation. The Adreno 750 already had an AQE but no CLX and no GMU thermal mitigation. Qualcomm's own pages disagree on the frame-generation version: the product page says AFME 2.0, both briefs 2.1. The inventory, the update path, the silicon inferences and the loader verification restate chain lines: link 11 took in the loader finding on 3 Dec (D11.29, D11.31). Three of the platform note's open questions have no chain item yet and are staged as open items. Two lines could be checked only in the notes: Android 17's Vulkan flags and how FauxVkDB builds its lists.
 
@@ -22,8 +22,6 @@ The newest facts here come from Qualcomm's own KGSL tree, read again at its sour
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| UMD5 | In Android 17's release configuration (`cp2a`, GrapheneOS `platform_build_release` branch `17`, commit ae3ffb8 of 17 Nov 2026), the `com.android.graphics.libvulkan.flags` behind the loader's new extensions read "state: ENABLED permission: READ_ONLY": `khr_swapchain_maintenance1`, `present_id2_khr`, `present_mode_fifo_latest_ready_ext2`, `present_timing_ext` and `vk_khr_present_wait2_gpu`. `swapchain_mutable_format_ext` is already enabled in Android 16's `bp2a`. | [doc] | report | [adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 1 | link 11; adds the flags to D11.29 (the loader's six); Samsung's own flag values are unread |
-| UMD6 | FauxVkDB takes each driver build's extension list from a single report: the May 2025 build's from #264 (nubia NX789J, Android 15), the March 2026 build's from #829 (Galaxy S25 Ultra, Android 16), and Qualcomm 891.14's from #2436 (OnePlus 13, Android 16, loaded through adrenotools). So 891.14's "−6" against One UI 9's build and the mutable format "absent May 2025" compare Android loaders, not drivers. | [doc] | report | [adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 1 | link 11; adds to D11.31 (the driver adds one extension by One UI 9) and D12.47 (891.14) |
 
 ## Logic
 

@@ -778,9 +778,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11.md
 
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
-- **Labels used:** [F7-other] [8E] [doc] [vendor] [inferred] [lead]
+- **Labels used:** [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 10 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 7 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link12.md
 
@@ -1002,16 +1002,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-memory-maps-link11.md
 
 - **Title:** research/memory-maps, link 11: why the driver's maps never merge, and what each new thing costs
-- **Labels used:** [F7] [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-memory-maps-link18.md
 
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** [F7] [8E] [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 7 data, 2 logic, 4 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 5 data, 2 logic, 4 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 
@@ -1060,7 +1060,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 11: DXVK's version and feature gate, as the phone's drivers meet it
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 1 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link13.md
 
@@ -1081,7 +1081,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/upstream-dxvk, link 14 (part 2): DXVK's allocator, memory types, images, sparse pages, staging, and the dxbc-spirv shader compiler
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 24 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 22 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-upstream-dxvk-link14-03.md
 
@@ -1130,7 +1130,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/vulkan, link 11: the Vulkan versions, Roadmap 2026 and the 2025–2026 extensions, against the phone's drivers
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link11-02.md
 
@@ -1142,9 +1142,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-vulkan-link11-03.md
 
 - **Title:** research/vulkan, link 11: what the Adreno 830's drivers lack, and the report's verdicts for the Fold 7
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link12.md
 

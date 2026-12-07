@@ -1,6 +1,6 @@
 # research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
 
-> **Slice:** `research-adreno-830-link11-06` · **Prefix:** `UK` · **Sections:** 14 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 10 of 15) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link11-06` · **Prefix:** `UK` · **Sections:** 14 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 10 of 15) (marked `src` or `repo`)
 
 The stock-driver note's tables add detail to link 11 rather than new conclusions: FauxVkDB's ten stock Adreno 830 builds by date, extension counts that mix Android versions, the One UI 9 build's memory heaps (heap 0 follows the phone's RAM, as this phone's 15,103 MiB heap does) and its format table, which lists BC natively but no ASTC HDR format, though Turnip and Qualcomm's own documents give the hardware ASTC HDR. Most of these were re-read in the stock-driver fact-check, which quotes FauxVkDB and the issue pages with dates; Android 17's loader additions were re-read in LineageOS's copy. The fact-check README and both "Method" sections are method only, and the silicon note's dead ends leave three unchecked leads.
 
@@ -28,8 +28,6 @@ The stock-driver note's tables add detail to link 11 rather than new conclusions
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | UKD6 | Qualcomm's 891.14 (build bb2281a779) carries the build date 12 Oct 2026, compiler E17.52.10.13, Vulkan 1.3.351, conformance 1.4.1.0 and 189 extensions, and passed 65 of FauxVkDB's 66 checks, loaded through adrenotools on a OnePlus CPH2655 (Android 16); 849 has 177 extensions (Vulkan 1.4.295) and 891.7 and 891.11 have 189 (quotes read in the stock-driver fact-check, row stock-driver-43). | [8E] (OnePlus CPH2655) | repo | [adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), "Stock driver builds on Adreno 830 phones, oldest first" | link 12; adds to D11.27 and D12.47 (whose 6 Nov 2026 is most likely the package's posting; the driver itself is dated 12 Oct) |
-| UKD14 | Android 17's Vulkan loader (LineageOS `android_frameworks_native`, lineage-24.0, `driver.cpp`, read 4 Dec 2026) also adds the instance extension `VK_KHR_surface_maintenance1` (behind the `khr_swapchain_maintenance1` flag) and `VK_EXT_hdr_metadata` with no condition, where Android 16's (lineage-23.0) adds `VK_EXT_hdr_metadata` only if `has_HDR_display` is set. | [doc] | src | [adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 2 | link 11; adds to D11.29 (Android 17's loader entries) |
-| UKD15 | Android 17's NDK adds `ANativeWindow_setProducerThrottlingEnabled` (API 37), which lets a Vulkan app stop `vkQueuePresentKHR` from stalling the CPU; no app of the owner's is shown to use it. | [doc] | report | [adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 2 | link 11; adds to C11.9 (pacing on Android 17), no reason to update |
 
 ## Logic
 

@@ -1,6 +1,6 @@
 # research/vulkan, link 11: what the Adreno 830's drivers lack, and the report's verdicts for the Fold 7
 
-> **Slice:** `research-vulkan-link11-03` · **Prefix:** `ZK` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines
+> **Slice:** `research-vulkan-link11-03` · **Prefix:** `ZK` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 2 of 2)
 
 Turnip at Mesa main (d6cc2dc) has no mesh shaders, ray-tracing pipelines, cooperative matrices, Vulkan Video, shader objects or pipeline binaries on the Adreno 830, so the 2026 work on mesh shading, ML, video and ray tracing changes nothing for this phone with either driver. The rest of these sections repeat verdicts the chain already holds (L11.9, L12.15, D12.9, D15.13, C12.3, C11.1), most of them already corrected in place on 3 Dec. The registry claims in the ledger that can be read in Mesa's copy of `vk.xml` hold.
 
@@ -32,14 +32,11 @@ Turnip at Mesa main (d6cc2dc) has no mesh shaders, ray-tracing pipelines, cooper
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| ZKD1 | Turnip at Mesa main (d6cc2dc), `tu_device.cc`, lists none of `VK_EXT_mesh_shader`, `VK_KHR_ray_tracing_pipeline`, `VK_KHR_cooperative_matrix`, `VK_KHR_video_queue`, `VK_EXT_fragment_shader_interlock`, `VK_EXT_shader_object` or `VK_KHR_pipeline_binary`; it offers `VK_KHR_acceleration_structure` and `VK_KHR_ray_query` only when the GPU has ray intersection and either has no software fuse or KGSL reports the fuse on (lines 214–221, 227, 284). | [doc] | src | [vulkan/10-ray-tracing-mesh-ml-video](../../research/vulkan/10-ray-tracing-mesh-ml-video.md), "The short version" and sections 2, 4 and 5 | link 12 and link 11; extends D11.24 (the stock driver's gaps) and L12.15 ("upstream Turnip has neither") to Mesa main of 4 Dec: no driver choice gives this phone mesh shaders, DXR pipelines, matrix hardware or Vulkan Video |
-| ZKD2 | Mesa main's `src/vulkan/registry/vk.xml` (header 368): 16 extensions carry `promotedto="VK_VERSION_1_4"`; `VK_EXT_descriptor_buffer` and `VK_NV_per_stage_descriptor_set` carry `deprecatedby="VK_EXT_descriptor_heap"`; there is no `VK_VERSION_1_5` and no `VK_EXT_cooperative_vector` (only `VK_NV_cooperative_vector`). | [doc] | src | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Specification and registry"; [vulkan/README](../../research/vulkan/README.md), "The findings that matter most" | link 11; confirms the ledger's V-01 (at 1.4.368; 1.4.369 is not in Mesa yet), V-04, V-06 and V-11; no effect on the phone |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| ZKL1 | The 2026 Vulkan work on mesh shading, ray tracing, machine learning and video gives this phone nothing on either driver; the driver choice stays a trade of pipeline libraries and memory budget (Turnip) against Qualcomm's faster compiler in Ocarina, as the chain has it. | ZKD1, D11.24, D12.44, L3.15 | link 11 and link 12; holds L12.15 and L3.15; no new test |
 
 ## Open items
 

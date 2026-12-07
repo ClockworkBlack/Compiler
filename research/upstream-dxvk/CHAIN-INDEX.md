@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 24; not cited: 11.
-- Sections: 228; in the chain: 115; not cited yet: 113.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 109 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 118; not cited yet: 110.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 106 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -67,7 +67,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D14.1 |
-| 1. The version and feature gate | **not cited yet**; staged as YYD1, YYD2, YYD3, YYD4 |
+| 1. The version and feature gate | D11.267, D11.268 |
 | 2. The 53 required features, grouped, and what DXVK uses them for | D14.2, M14.2 |
 | · Vulkan 1.0 core (22) | (by its parent section) |
 | · Vulkan 1.1 (2) | (by its parent section) |
@@ -119,7 +119,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Picking memory types | (the file as a whole) |
 | 3. Renaming, relocation and stable addresses | (the file as a whole) |
 | 4. Budget, defragmentation and eviction | D14.14 |
-| 5. Images: layouts, views and usage | (the file as a whole) |
+| 5. Images: layouts, views and usage | D11.269 |
 | 6. Sparse (tiled) resources | (the file as a whole) |
 | 7. Staging and uploads | (the file as a whole) |
 | 8. Shared resources and interop | (the file as a whole) |
@@ -137,11 +137,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. A short history of DXVK's shader compilers | **not cited yet**; staged as ZBD11 |
 | 2. dxbc-spirv in one page | **not cited yet**; staged as ZBD12 |
 | 2.1 The legalisation pipeline, in order | **not cited yet**; staged as ZBD13 |
-| 3. How DXVK drives it | **not cited yet**; staged as ZBD14, ZBD15, ZBD16, ZBD17 … |
+| 3. How DXVK drives it | (inside it) |
 | · 3.1 Creating a shader (D3D11 example) | **not cited yet**; staged as ZBD14, ZBD15 |
 | · 3.2 Converting on a worker: DxvkIrShader::convertIr() | **not cited yet**; staged as ZBD16 |
 | · 3.3 Per-pipeline code: getCode(bindings, linkage) | **not cited yet**; staged as ZBD17 |
-| · 3.4 Device-level compile options | **not cited yet**; staged as ZBD18, ZBD19 |
+| · 3.4 Device-level compile options | D11.270 |
 | · 3.5 D3D11 slot mapping | **not cited yet**; staged as ZBD20 |
 | 4. The IR shader cache (3.0+) | D14.19 |
 | 5. Dumping and inspecting shaders | **not cited yet**; staged as ZBD21 |

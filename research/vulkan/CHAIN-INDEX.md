@@ -2,15 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 14; cited by the chain: 12; not cited: 2.
-- Sections: 111; in the chain: 51; not cited yet: 60.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 58 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Files: 14; cited by the chain: 14; not cited: 0.
+- Sections: 111; in the chain: 55; not cited yet: 56.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 54 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `README.md`: Vulkan research (December 2026)
-- `sources.md`: Vulkan research: sources
 
 ## Files
 
@@ -49,7 +44,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Machine learning and new number types | **not cited yet**; staged as research-vulkan-link11-01 |
 | 8. Video | **not cited yet**; staged as research-vulkan-link11-01 |
 | 9. Platforms and tools | **not cited yet**; staged as research-vulkan-link11-01 |
-| 10. The full timeline | D12.351 |
+| 10. The full timeline | D11.271, D12.351 |
 
 ### 03-descriptor-heaps.md
 
@@ -182,7 +177,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZKD1 |
+| The short version | D11.272 |
 | 1. Ray tracing | D15.23 |
 | 2. Mesh shading | **not cited yet**; staged as ZKD1 |
 | 3. Work graphs | **not cited yet**; staged as research-vulkan-link15 |
@@ -214,7 +209,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The findings that matter most | **not cited yet**; staged as ZKD2 |
+| The findings that matter most | D11.273 |
 | Files | **not cited yet** |
 | Labels | **not cited yet** |
 | How this was done | **not cited yet**; staged as research-vulkan-link11-04 |
@@ -227,7 +222,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Specification and registry | **not cited yet**; staged as ZKD2 |
+| Specification and registry | D11.273 |
 | Presentation | D12.341, D12.342, D15.57 |
 | Drivers | D11.51 |
 | Translation layers | **not cited yet**; staged as research-vulkan-link11-03 |
@@ -243,7 +238,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Primary sources read locally (cloned from GitHub on 2 December 2026) | **not cited yet**; staged as NMD1 |
+| Primary sources read locally (cloned from GitHub on 2 December 2026) | D11.274 |
 | Khronos and LunarG | **not cited yet**; staged as NHD2 |
 | Drivers | **not cited yet**; staged as ZID5 |
 | Translation layers and Valve | **not cited yet**; staged as NLD1 |

@@ -1,6 +1,6 @@
 # research/vulkan, link 11: the Vulkan versions, Roadmap 2026 and the 2025–2026 extensions, against the phone's drivers
 
-> **Slice:** `research-vulkan-link11-01` · **Prefix:** `ZI` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines (as staged: 11 of 12)
+> **Slice:** `research-vulkan-link11-01` · **Prefix:** `ZI` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 11 of 12)
 
 > **Folded into the chain on 6 Dec 2026:** ZID1 is chain D12.350; ZID2 and ZID11 are D12.351; ZID3 and ZID6 are D12.352; ZID4 is D11.97; ZID5 is D12.353; ZID7 and ZID9 are D12.354; ZID8 is D11.98; ZID10 is D12.355; ZID12 is D11.99; ZIL1 is L11.41; ZIO1 is O11.26. Commit hashes of Turnip's extension commits were not folded (history not re-read). The sections staged as nothing new are cited from M28.3 and the others from M28.1–M28.4. Chain link 28 (`chain/28-q-gpu-a.md`).
 
@@ -37,7 +37,6 @@ Even Turnip at Mesa main (d6cc2dc) does not meet Roadmap 2026 on the Adreno 830:
 |---|---|---|---|---|---|
 | ZID6 | Turnip commits and their first Mesa release: `VK_EXT_shader_uniform_buffer_unsized_array` (b828bba6f6) and `VK_KHR_depth_clamp_zero_one` (ff4e1b9ed9), both 11 Feb 2026, in 26.1; `VK_KHR_maintenance9` (9ee6a23b8f, 20 Mar 2026) in 26.2. | [doc] | src | [vulkan/02-new-extensions-2025-2026](../../research/vulkan/02-new-extensions-2025-2026.md), sections 1 and 3 | link 12; confirms the section's Turnip entries; a Turnip build on a base older than 26.2 lacks maintenance9 (whether GameNative's Gen8 V30 has it depends on its Mesa base, link 12) |
 | ZID9 | Turnip implements `VK_EXT_custom_resolve` since 520e3f3a47 (first in Mesa 26.0); it is listed at main (`tu_device.cc` line 333). | [doc] | src | [vulkan/02-new-extensions-2025-2026](../../research/vulkan/02-new-extensions-2025-2026.md), section 3 | link 12; the section names no driver; a tile-friendly MSAA resolve that only Turnip offers here [inferred]; no app on the phone is shown to use it |
-| ZID11 | Mesa's header imports match the timeline's spec updates where both exist: 1.4.340 on 23 Jan 2026 (b30f780c4f), 1.4.348 on 3 Apr 2026 (eff4c00112), 1.4.350 on 1 May 2026 (7a56d8112f), 1.4.368 on 6 Nov 2026 (10981f211f); 1.4.369 is not in Mesa main yet. | [doc] | src | [vulkan/02-new-extensions-2025-2026](../../research/vulkan/02-new-extensions-2025-2026.md), section 10 | link 11; dates the timeline; no effect on the phone |
 
 ## Logic
 

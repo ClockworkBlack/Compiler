@@ -1,6 +1,6 @@
 # research/objects, link 10: the Fold 7 and its Galaxy S25 relatives as Banana Native sees them
 
-> **Slice:** `research-objects-link10` · **Prefix:** `KW` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 3 of 6) (marked `src` or `repo`)
+> **Slice:** `research-objects-link10` · **Prefix:** `KW` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 6) (marked `src` or `repo`)
 
 The most important finding: a Galaxy S25's Banana Native log (attached to issue #248, System driver `0x80320040`, build `f61dec9117` of 26 Mar 2026) shows the same CPU cap pair as this phone, 1,996 / 1,958 MHz, at thermal status 1 with headroom 0.92, about 12 s into the run, after a status-1 reading with both clusters at full clock (KWD2): a second phone of the family capped at the same row. The same log has no pipeline libraries, no mesh shading, 32 push descriptors, no placed maps and 11,113 MiB of MemTotal (KWD1). A contributor's own Fold 7 (SM-F966W, Android 16) reported 10.9 GiB of RAM to Banana (KWD3). The rest of section 8 is held (the owner's driver D6.4, the heat cuts D5.3, the compile times D6.10) or staged (the carrier Fold 7's `0x80320040`, XZD21); Game Booster's per-game settings rest on secondary sources (KWD5).
 
@@ -15,8 +15,6 @@ The most important finding: a Galaxy S25's Banana Native log (attached to issue 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| KWD1 | The log attached to Banana issue #248 (Galaxy S25, Android 16, v0.3.20, System driver): Qualcomm driver `0x80320040`, build `f61dec9117` dated 26 Mar 2026, compiler E031.47.18.50, Vulkan 1.3.284; `graphics pipeline libraries: not on this device`, no mesh shading (mesh draws through compute), `push descriptors yes (32)`, placed maps not advertised, MemTotal 11,113 MiB | [8E] (Galaxy S25) | src | [objects/03](../../research/objects/03-settings-profile.md), section 8 | link 11; adds to D11.14 (`f61dec9117` is One UI 8.5's build), D11.13 |
-| KWD6 | No Banana Native record the folder found (PRs #216, #218, #219, #220, #268, #280, #412, issue #177, PR #659) gives a Fold 7's Qualcomm driver version, as of 2 Dec 2026; the Fold 7 work in them ran on Turnip or names no driver | [doc] | report | [objects/sources](../../research/objects/sources.md), "Samsung and the Fold 7" | link 11; adds to D6.4 (only the owner's logs give `0x80320027`) |
 
 ## Logic
 

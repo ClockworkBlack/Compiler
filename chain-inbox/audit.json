@@ -21858,85 +21858,10 @@
    "from": "XLD7, D13.35, D13.49"
   },
   {
-   "id": "XOD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.41: compare before folding in"
-   ],
-   "text": "Notebookcheck's S25 review, 1,200 MHz Galaxy S25 against 1,100 MHz Xiaomi 15: ahead by 2 % (Aztec Normal offscreen), 18 % (Aztec High offscreen), 11 % (4K), 10 % (Car Chase offscreen) and 19 % (Manhattan 3.0 offscreen); behind by 13 % in Manhattan 3.1 offscreen (268 against 308 fps).",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[research/adreno-830/notes/verification/performance-power-observability.verify](../../research/adreno-830/notes/verification/performance-power-observability.verify.md), \"Corrected statements for the final report\"",
-   "belongs_to": "link 11; with D11.41: the 1,200 MHz part is not uniformly faster, its larger power budget shows in most tests",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.41"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XOD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.40: compare before folding in"
-   ],
-   "text": "Notebookcheck's 12 GB Fold 7 review unit (not this phone) in the two tests D11.40's set leaves out: 4K Aztec High 42 fps against a \"for Galaxy\" average of 49.6 (−15.3 %), Steel Nomad Light Unlimited 1,959 against 2,345 (n = 4, −16.5 %); its largest gaps are three Aztec runs (High on-screen −36.4 %, High offscreen 1440p −30.8 %, Normal offscreen 1080p −23.1 %), not the heaviest test.",
-   "labels": [
-    "[F7-other]"
-   ],
-   "label": "[F7-other]",
-   "source": "[research/adreno-830/notes/verification/performance-power-observability.verify](../../research/adreno-830/notes/verification/performance-power-observability.verify.md), \"Corrected statements for the final report\"",
-   "belongs_to": "link 11; adds to D11.40; a review unit, not the owner's phone",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.40"
-   ],
-   "from": ""
-  },
-  {
-   "id": "XOD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches O11.2: compare before folding in"
-   ],
-   "text": "A Galaxy S25 (SM-S931B, Android 17) owner's comment reads GPU devfreq `trans_stat` as \"no time above 832 MHz since boot\", so `/sys/class/kgsl/kgsl-3d0/devfreq/trans_stat` may give time per clock step [lead]; AOSP's `traced_probes` policy allows `sysfs_devfreq_cur` reads, a possible no-root path to the GPU clock if Samsung labels the GPU devfreq node that way [lead].",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[research/adreno-830/notes/verification/performance-power-observability.verify](../../research/adreno-830/notes/verification/performance-power-observability.verify.md), \"Corrected statements for the final report\"",
-   "belongs_to": "link 11; two more reads for O11.2's shell test",
-   "links": [
-    11
-   ],
-   "touches": [
-    "O11.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "XOD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -21961,7 +21886,7 @@
    "id": "XOD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21982,7 +21907,7 @@
    "id": "XOD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22008,7 +21933,7 @@
    "id": "XOD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22029,7 +21954,7 @@
    "id": "XOD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:38",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22050,7 +21975,7 @@
    "id": "XOD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:39",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22077,7 +22002,7 @@
    "id": "XOD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:40",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -22102,7 +22027,7 @@
    "id": "XOL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22124,7 +22049,7 @@
    "id": "XOL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22145,7 +22070,7 @@
    "id": "XOL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22166,7 +22091,7 @@
    "id": "XOO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:54",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -22183,7 +22108,7 @@
    "id": "XOO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:55",
+   "where": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23535,102 +23460,10 @@
    "from": "The phone, adb"
   },
   {
-   "id": "YQD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Families that never merge: `/kgsl-3d0 (deleted)`, each GPU allocation backed by its own unlinked shmem file (`shmem_file_setup(\"kgsl-3d0\", size, VM_NORESERVE)`, an older Qualcomm kernel tree), with a `close` handler; `/dmabuf:system`, `dma_buf_mmap()` sets the map's file to each buffer's own file; `[anon:scudo:secondary]`, each block between no-access guard pages (alone three VMAs, about two in a dense run); `[anon:nxnative guest]` pieces, write-protected parts for write tracking, where on the Fold 7 1,795 neighbours with the same rights and name stayed apart too (log line 1504).",
-   "labels": [
-    "[F7]",
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 2; `facts.json`, `maps-kgsl-own-file`, `maps-dmabuf-own-file`, `maps-scudo-guard-pages`, `maps-guest-unmerged`",
-   "belongs_to": "link 11 and link 18",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YQD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Rises between readings of the stored F7-build log of 1 Dec on the Fold 7 (real maps, pad lines out): 301→550, prewarm and menus, +7,514 (guest +4,136, kgsl +668, pipelines +1,582); 550→888, the game starts, +8,955 (guest +7,156, kgsl +202, pipelines +139); 888→1077, an area loads in 7 s, +4,471 (guest +2,626, kgsl +1,682, image views +1,674, images +869); 1077→1488, 26.5 s of play, +4,323 (guest +2,579, kgsl +945, views +1,318).",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 3; `facts.json`, `maps-kgsl-fold7`",
-   "belongs_to": "link 11 and link 18",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YQD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link11.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "What the rates give: early, about 0.42 kgsl maps a pipeline (668 / 1,582) and 0.63 to 0.68 arena blocks a pipeline, which cost no maps with the arena on (about 2 maps each without it [inferred]); at the area load about 1 kgsl map per new image view; the guest block grew about 300 maps a second (lines 453→550), about 370 a second in the area load and about 100 a second after the 40 % step.",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 3",
-   "belongs_to": "link 11 and link 18; the 0.63 to 0.68 is the early phase only (see YA's note on fps06 3.4 and YR)",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "YRD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Vulkan host-memory callbacks (`VkAllocationCallbacks`) carry a scope (command, object, cache, device, instance); Qualcomm's driver sends its object-scope blocks through the callbacks the app gives the device, which is how Banana Native counts them (`DM_VK_HOSTMEM=1`) and places them (the arena).",
-   "labels": [
-    "[8E]",
-    "[doc]"
-   ],
-   "label": "[8E]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `research/memory-maps/facts.json`, `maps-vulkan-scopes`",
-   "belongs_to": "link 18 and link 11",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YRD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:24",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23656,7 +23489,7 @@
    "id": "YRD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:25",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:24",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23678,7 +23511,7 @@
    "id": "YRD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:25",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23697,37 +23530,10 @@
    "from": ""
   },
   {
-   "id": "YRD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:27",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.15: compare before folding in"
-   ],
-   "text": "At the end the log counts 4,172 live memory allocations, 4,188 placed maps in the guest block and at least 4,044 dma-buf maps outside it: each guest allocation is very likely mapped twice, once by Banana Native at its guest address and once by the driver. The driver does not advertise placed maps (line 144), so newer drivers may differ.",
-   "labels": [
-    "[F7]",
-    "[inferred]"
-   ],
-   "label": "[inferred]",
-   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5",
-   "belongs_to": "link 18 and link 11; with D18.15",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "D18.15"
-   ],
-   "from": ""
-  },
-  {
    "id": "YRD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:28",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23753,7 +23559,7 @@
    "id": "YRD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:29",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:27",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23775,7 +23581,7 @@
    "id": "YRL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:35",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23797,7 +23603,7 @@
    "id": "YRL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:36",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23816,7 +23622,7 @@
    "id": "YRO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -23839,7 +23645,7 @@
    "id": "YRO2",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:41",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23856,7 +23662,7 @@
    "id": "YRO3",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -23873,7 +23679,7 @@
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -24066,84 +23872,10 @@
    "from": "YWD1, D19.43, D12.2"
   },
   {
-   "id": "YYD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.1, O14.1: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `DxvkDeviceCapabilities::checkDeviceCompatibility()` (`src/dxvk/dxvk_device_info.cpp`) returns, in this order: \"Device does not support Vulkan 1.3\"; \"Device does not have a graphics queue\" (no queue family with both graphics and compute bits, `enableQueues()`); \"Device does not support required feature '<name>' (extension: <ext>)\"; and, without descriptor heaps, \"Device does not support 256 of push data\" (`MaxTotalPushDataSize` = 256, `dxvk_limits.h`). Only the first failure is reported.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1",
-   "belongs_to": "link 11 and link 14; refines D14.1 with the strings O14.1's info-level run would print, one missing row per run",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.1",
-    "O14.1"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YYD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.32: compare before folding in"
-   ],
-   "text": "DXVK master (736e80b) `DxvkDeviceFilter::testAdapter()` logs \"Found device: <name> (<driver> <version>)\" for every Vulkan device, then \"  Skipping: <reason>\" for an incompatible one, \"  Skipping: Device filter\" or \"UUID filter\" for one excluded by `DXVK_FILTER_DEVICE_NAME` (or `dxvk.deviceFilter`) or `DXVK_FILTER_DEVICE_UUID`, and \"  Skipping: Software driver\" for a CPU device.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1",
-   "belongs_to": "link 11 and link 14; adds to D14.32 (the device lines of the log)",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [
-    "D14.32"
-   ],
-   "from": ""
-  },
-  {
-   "id": "YYD3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK master (736e80b) `DxvkInstance` sets the skip-CPU-devices flag only when at least one non-CPU device is enumerated, and a name or UUID filter clears it; so llvmpipe or lavapipe is used when it is the only device or when a filter names it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1",
-   "belongs_to": "link 11; refines the section's \"skipped unless a filter is set\": a phone whose GPU driver failed to load would fall to a software device if one were present, not to nothing",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "YYD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:20",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:17",
    "ok": true,
    "problems": [],
    "notes": [
@@ -24169,7 +23901,7 @@
    "id": "YYL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:26",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25345,32 +25077,10 @@
    "from": ""
   },
   {
-   "id": "ZBD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "With `VK_KHR_unified_image_layouts` most DXVK images live in `GENERAL` and many barriers disappear; 3.0 also takes \"opportunistic paths\" without the extension; `dxvk.enableUnifiedImageLayouts = False` turns both off. An image later needed with extra usage (a late UAV, another format) is reallocated and copied by `ensureImageCompatibility()`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/05](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md), section 5",
-   "belongs_to": "link 14 and link 11; whether either Adreno driver lists unified image layouts is not in the chain",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZBD6",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25391,7 +25101,7 @@
    "id": "ZBD7",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25418,7 +25128,7 @@
    "id": "ZBD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25443,7 +25153,7 @@
    "id": "ZBD9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25465,7 +25175,7 @@
    "id": "ZBD10",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25491,7 +25201,7 @@
    "id": "ZBD11",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:46",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25516,7 +25226,7 @@
    "id": "ZBD12",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:47",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25537,7 +25247,7 @@
    "id": "ZBD13",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:48",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:47",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25563,7 +25273,7 @@
    "id": "ZBD14",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:49",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25588,7 +25298,7 @@
    "id": "ZBD15",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:50",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25613,7 +25323,7 @@
    "id": "ZBD16",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:51",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:50",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25634,7 +25344,7 @@
    "id": "ZBD17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:52",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:51",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25655,7 +25365,7 @@
    "id": "ZBD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:53",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25677,32 +25387,10 @@
    "from": ""
   },
   {
-   "id": "ZBD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "DXVK's buffer handling depends on the device's `minStorageBufferOffsetAlignment`: typed buffer views replace raw buffers above 16 bytes and structured buffers above 4 bytes; raw storage buffers replace typed atomics at 4 bytes; `dxvk.useRawSsbo` overrides. Front-end options: `boundCheckShaderIo` and `limitTessFactor` on, `d3d11.maxTessFactor` lowers the cap.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 3.4",
-   "belongs_to": "link 14 and link 11; which path each Adreno driver takes depends on its alignment, not read for either",
-   "links": [
-    11,
-    14
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZBD20",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:55",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -25727,7 +25415,7 @@
    "id": "ZBD21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:56",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:54",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25748,7 +25436,7 @@
    "id": "ZBD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:57",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:55",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25769,7 +25457,7 @@
    "id": "ZBD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:58",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:56",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25790,7 +25478,7 @@
    "id": "ZBD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:59",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:57",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25811,7 +25499,7 @@
    "id": "ZBL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:65",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:63",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25834,7 +25522,7 @@
    "id": "ZBL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:66",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:64",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -25856,7 +25544,7 @@
    "id": "ZBO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:72",
+   "where": "chain-inbox/2026-12-04-queue/research-upstream-dxvk-link14-02.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -27544,27 +27232,6 @@
    "from": ""
   },
   {
-   "id": "ZID11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's header imports match the timeline's spec updates where both exist: 1.4.340 on 23 Jan 2026 (b30f780c4f), 1.4.348 on 3 Apr 2026 (eff4c00112), 1.4.350 on 1 May 2026 (7a56d8112f), 1.4.368 on 6 Nov 2026 (10981f211f); 1.4.369 is not in Mesa main yet.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/02-new-extensions-2025-2026](../../research/vulkan/02-new-extensions-2025-2026.md), section 10",
-   "belongs_to": "link 11; dates the timeline; no effect on the phone",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "ZJD1",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -27615,80 +27282,6 @@
     "D12.7"
    ],
    "from": ""
-  },
-  {
-   "id": "ZKD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link11-03.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.24, L12.15: compare before folding in"
-   ],
-   "text": "Turnip at Mesa main (d6cc2dc), `tu_device.cc`, lists none of `VK_EXT_mesh_shader`, `VK_KHR_ray_tracing_pipeline`, `VK_KHR_cooperative_matrix`, `VK_KHR_video_queue`, `VK_EXT_fragment_shader_interlock`, `VK_EXT_shader_object` or `VK_KHR_pipeline_binary`; it offers `VK_KHR_acceleration_structure` and `VK_KHR_ray_query` only when the GPU has ray intersection and either has no software fuse or KGSL reports the fuse on (lines 214–221, 227, 284).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/10-ray-tracing-mesh-ml-video](../../research/vulkan/10-ray-tracing-mesh-ml-video.md), \"The short version\" and sections 2, 4 and 5",
-   "belongs_to": "link 12 and link 11; extends D11.24 (the stock driver's gaps) and L12.15 (\"upstream Turnip has neither\") to Mesa main of 4 Dec: no driver choice gives this phone mesh shaders, DXR pipelines, matrix hardware or Vulkan Video",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.24",
-    "L12.15"
-   ],
-   "from": ""
-  },
-  {
-   "id": "ZKD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link11-03.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa main's `src/vulkan/registry/vk.xml` (header 368): 16 extensions carry `promotedto=\"VK_VERSION_1_4\"`; `VK_EXT_descriptor_buffer` and `VK_NV_per_stage_descriptor_set` carry `deprecatedby=\"VK_EXT_descriptor_heap\"`; there is no `VK_VERSION_1_5` and no `VK_EXT_cooperative_vector` (only `VK_NV_cooperative_vector`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), \"Specification and registry\"; [vulkan/README](../../research/vulkan/README.md), \"The findings that matter most\"",
-   "belongs_to": "link 11; confirms the ledger's V-01 (at 1.4.368; 1.4.369 is not in Mesa yet), V-04, V-06 and V-11; no effect on the phone",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "ZKL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-vulkan-link11-03.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The 2026 Vulkan work on mesh shading, ray tracing, machine learning and video gives this phone nothing on either driver; the driver choice stays a trade of pipeline libraries and memory budget (Turnip) against Qualcomm's faster compiler in Ocarina, as the chain has it.",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 11 and link 12; holds L12.15 and L3.15; no new test",
-   "links": [
-    3,
-    11,
-    12
-   ],
-   "touches": [
-    "D11.24",
-    "D12.44",
-    "L12.15",
-    "L3.15"
-   ],
-   "from": "ZKD1, D11.24, D12.44, L3.15"
   },
   {
    "id": "ZLD2",
@@ -30957,62 +30550,10 @@
    "from": "ULD1, ULD2, D12.54, O15.3"
   },
   {
-   "id": "UMD5",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:25",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.29: compare before folding in"
-   ],
-   "text": "In Android 17's release configuration (`cp2a`, GrapheneOS `platform_build_release` branch `17`, commit ae3ffb8 of 17 Nov 2026), the `com.android.graphics.libvulkan.flags` behind the loader's new extensions read \"state: ENABLED permission: READ_ONLY\": `khr_swapchain_maintenance1`, `present_id2_khr`, `present_mode_fifo_latest_ready_ext2`, `present_timing_ext` and `vk_khr_present_wait2_gpu`. `swapchain_mutable_format_ext` is already enabled in Android 16's `bp2a`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 1",
-   "belongs_to": "link 11; adds the flags to D11.29 (the loader's six); Samsung's own flag values are unread",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UMD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.31, D12.47: compare before folding in"
-   ],
-   "text": "FauxVkDB takes each driver build's extension list from a single report: the May 2025 build's from #264 (nubia NX789J, Android 15), the March 2026 build's from #829 (Galaxy S25 Ultra, Android 16), and Qualcomm 891.14's from #2436 (OnePlus 13, Android 16, loaded through adrenotools). So 891.14's \"−6\" against One UI 9's build and the mutable format \"absent May 2025\" compare Android loaders, not drivers.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 1",
-   "belongs_to": "link 11; adds to D11.31 (the driver adds one extension by One UI 9) and D12.47 (891.14)",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.31",
-    "D12.47"
-   ],
-   "from": ""
-  },
-  {
    "id": "UMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31033,7 +30574,7 @@
    "id": "UMO2",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -31056,7 +30597,7 @@
    "id": "UMO3",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32570,60 +32111,10 @@
    "from": ""
   },
   {
-   "id": "UKD14",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.29: compare before folding in"
-   ],
-   "text": "Android 17's Vulkan loader (LineageOS `android_frameworks_native`, lineage-24.0, `driver.cpp`, read 4 Dec 2026) also adds the instance extension `VK_KHR_surface_maintenance1` (behind the `khr_swapchain_maintenance1` flag) and `VK_EXT_hdr_metadata` with no condition, where Android 16's (lineage-23.0) adds `VK_EXT_hdr_metadata` only if `has_HDR_display` is set.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 2",
-   "belongs_to": "link 11; adds to D11.29 (Android 17's loader entries)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.29"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UKD15",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches C11.9: compare before folding in"
-   ],
-   "text": "Android 17's NDK adds `ANativeWindow_setProducerThrottlingEnabled` (API 37), which lets a Vulkan app stop `vkQueuePresentKHR` from stalling the CPU; no app of the owner's is shown to use it.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/verification/platform-vendor-features.verify](../../research/adreno-830/notes/verification/platform-vendor-features.verify.md), section 2",
-   "belongs_to": "link 11; adds to C11.9 (pacing on Android 17), no reason to update",
-   "links": [
-    11
-   ],
-   "touches": [
-    "C11.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "UKL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32647,7 +32138,7 @@
    "id": "UKO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32891,64 +32382,10 @@
    "from": ""
   },
   {
-   "id": "UUD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.10: compare before folding in"
-   ],
-   "text": "The same 512.800.72 dump reports subgroupSupportedOperations 703: basic, vote, arithmetic, ballot, shuffle, shuffle-relative, quad and rotate, without clustered operations.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D15.10 (subgroup size 64)",
-   "links": [
-    11,
-    15
-   ],
-   "touches": [
-    "D15.10"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UUD7",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.44, D15.10: compare before folding in"
-   ],
-   "text": "The same 512.800.72 dump lists VK_KHR_shader_maximal_reconvergence, VK_KHR_shader_quad_control, VK_EXT_swapchain_maintenance1 and both line-rasterization extensions, and lacks VK_KHR_pipeline_library, VK_KHR_present_wait, VK_EXT_map_memory_placed, VK_EXT_non_seamless_cube_map, VK_KHR_unified_image_layouts, VK_EXT_attachment_feedback_loop_layout, VK_EXT_pageable_device_local_memory and VK_KHR_swapchain_maintenance1.",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
-   "belongs_to": "link 11; adds to D15.10 and D12.44; the phone's own 512.800.39 list is unread",
-   "links": [
-    11,
-    12,
-    15
-   ],
-   "touches": [
-    "D12.44",
-    "D15.10"
-   ],
-   "from": ""
-  },
-  {
    "id": "UUD8",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:23",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -32969,7 +32406,7 @@
    "id": "UUD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:26",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -32995,7 +32432,7 @@
    "id": "UUD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:27",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33020,7 +32457,7 @@
    "id": "UUD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:28",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33046,7 +32483,7 @@
    "id": "UUD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:29",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:27",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33071,7 +32508,7 @@
    "id": "UUD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33096,7 +32533,7 @@
    "id": "UUD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33123,7 +32560,7 @@
    "id": "UUD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33149,7 +32586,7 @@
    "id": "UUD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -33176,7 +32613,7 @@
    "id": "UUL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -33199,7 +32636,7 @@
    "id": "UUL2",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link14-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35323,35 +34760,10 @@
    "from": ""
   },
   {
-   "id": "TXD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.44: compare before folding in"
-   ],
-   "text": "Qualcomm's Adreno Neural Fusion SDK (super resolution and frame generation from colour, depth and motion vectors; Qualcomm developer blog, Sep 2026) is supported on Snapdragon 8 Elite Gen 6 and higher, so not on the Adreno 830, as report 07 read it.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-   "belongs_to": "link 11; adds to D11.44 (Qualcomm's game features on the 8 Elite)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.44"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD7",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35374,36 +34786,10 @@
    "from": ""
   },
   {
-   "id": "TXD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L11.24, S11.4: compare before folding in"
-   ],
-   "text": "Snapdragon Game Super Resolution 2 costs about 0.9–1.1 ms a frame on a Snapdragon 8 Gen 3, by Qualcomm's own figure (blog, Oct 2024); Arm's ASR upscaler is MIT-licensed. Report 07's reading: an upscaler buys little in Ocarina, whose cost is not in the pixels.",
-   "labels": [
-    "[vendor]"
-   ],
-   "label": "[vendor]",
-   "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-   "belongs_to": "link 11; adds to L11.24 and S11.4 (Banana uses SGSR 1)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "L11.24",
-    "S11.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "TXD9",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35424,7 +34810,7 @@
    "id": "TXD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35451,7 +34837,7 @@
    "id": "TXD12",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:32",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35476,7 +34862,7 @@
    "id": "TXD13",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35504,7 +34890,7 @@
    "id": "TXD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35529,7 +34915,7 @@
    "id": "TXD15",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:35",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35550,7 +34936,7 @@
    "id": "TXD16",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -35571,7 +34957,7 @@
    "id": "TXD17",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:37",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35596,7 +34982,7 @@
    "id": "TXD19",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35621,7 +35007,7 @@
    "id": "TXD20",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:39",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35646,7 +35032,7 @@
    "id": "TXD21",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:40",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35671,7 +35057,7 @@
    "id": "TXD29",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:41",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35698,7 +35084,7 @@
    "id": "TXD30",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:42",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35724,7 +35110,7 @@
    "id": "TXD31",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link18-02.md:43",
    "ok": true,
    "problems": [],
    "notes": [
@@ -35890,37 +35276,10 @@
    "from": ""
   },
   {
-   "id": "TMD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D18.23, L11.5: compare before folding in"
-   ],
-   "text": "On an AYN Odin 3 (Adreno 830, Qualcomm driver v800.72) the system capped the GPU from userspace through `max_pwrlevel`, at level 5 (734 MHz) a few seconds after the game started, with or without a performance-hint session, and moved the cap with the session's reports: menu frames walked it to 389–525 MHz in 5 of 6 Ocarina runs (`thermal_pwrlevel` 0 throughout). Read at the same mirror, \"The GPU stays at a low clock after a menu\".",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Adaptive caps\"",
-   "belongs_to": "link 11; adds the level and the \"with or without\" to D18.23 and to L11.5's user cap; on this phone `max_pwrlevel` read 0 at rest (staged QAD4)",
-   "links": [
-    11,
-    18
-   ],
-   "touches": [
-    "D18.23",
-    "L11.5"
-   ],
-   "from": ""
-  },
-  {
    "id": "TMO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:43",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-fps-link5-03.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38655,62 +38014,10 @@
    "from": ""
   },
   {
-   "id": "KWD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.13, D11.14: compare before folding in"
-   ],
-   "text": "The log attached to Banana issue #248 (Galaxy S25, Android 16, v0.3.20, System driver): Qualcomm driver `0x80320040`, build `f61dec9117` dated 26 Mar 2026, compiler E031.47.18.50, Vulkan 1.3.284; `graphics pipeline libraries: not on this device`, no mesh shading (mesh draws through compute), `push descriptors yes (32)`, placed maps not advertised, MemTotal 11,113 MiB",
-   "labels": [
-    "[8E]"
-   ],
-   "label": "[8E]",
-   "source": "[objects/03](../../research/objects/03-settings-profile.md), section 8",
-   "belongs_to": "link 11; adds to D11.14 (`f61dec9117` is One UI 8.5's build), D11.13",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.13",
-    "D11.14"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KWD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.4: compare before folding in"
-   ],
-   "text": "No Banana Native record the folder found (PRs #216, #218, #219, #220, #268, #280, #412, issue #177, PR #659) gives a Fold 7's Qualcomm driver version, as of 2 Dec 2026; the Fold 7 work in them ran on Turnip or names no driver",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/sources](../../research/objects/sources.md), \"Samsung and the Fold 7\"",
-   "belongs_to": "link 11; adds to D6.4 (only the owner's logs give `0x80320027`)",
-   "links": [
-    6,
-    11
-   ],
-   "touches": [
-    "D6.4"
-   ],
-   "from": ""
-  },
-  {
    "id": "KWL1",
    "kind": "L",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:25",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link10.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -38784,36 +38091,10 @@
    "from": ""
   },
   {
-   "id": "KTD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.2: compare before folding in"
-   ],
-   "text": "On an Adreno 840 phone with Qualcomm 842.44, the driver's native mesh path drew the foliage's depth-only prepass as glowing white zig-zag spikes (cause open, inside the driver by the evidence); since 12 Nov 2026 Banana leaves `VK_EXT_mesh_shader` off on Qualcomm's driver (driver ID 8) unless `DM_VK_MESH=1`, and the compute path drew every plant at the same 26–29 fps in Kokiri Forest, with Link's house at 50–52 fps against 34–44 (`rendering.md` at `f885e9e7`, \"Depth-only mesh prepass drawn as spikes on Qualcomm's driver\")",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.4",
-   "belongs_to": "link 11; adds to D6.2",
-   "links": [
-    6,
-    11
-   ],
-   "touches": [
-    "D6.2"
-   ],
-   "from": ""
-  },
-  {
    "id": "KTD10",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:30",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38834,7 +38115,7 @@
    "id": "KTD14",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:31",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:30",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38852,36 +38133,10 @@
    "from": ""
   },
   {
-   "id": "KTD19",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D6.16: compare before folding in"
-   ],
-   "text": "A fixed fault: the fog's light classifier `9e6b00b050e30801` read 0 through every pointer loaded past the pool table's 64th entry, because a merge brought back a pool-table search cut to 6 steps (white veil, bleached Deku Tree cut scene); unrolling the search then made two mesh shaders abort Qualcomm's compiler (`std::bad_alloc`, about frame 1,800), so the search became a loop (Ocarina game note at `f885e9e7`)",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.11",
-   "belongs_to": "link 11; adds to D6.16",
-   "links": [
-    6,
-    11
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": ""
-  },
-  {
    "id": "KTD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -38902,7 +38157,7 @@
    "id": "KTO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:44",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link11.md:42",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39863,31 +39118,10 @@
    "from": ""
   },
   {
-   "id": "KPD20",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On an Adreno 840 with Qualcomm's driver `0x8034a02c`, Banana's 128 KiB texture-use bitmap was never written by shaders while it sat in the same descriptor set as the pool's 2^20 sampled images (Link's house walls stayed black; Turnip V39 wrote it); every write landed with the bitmap in a set of its own, which is now set 2 binding 0 on every driver (`rendering.md`, \"Texture pool reads report nothing on Qualcomm's driver\")",
-   "labels": [
-    "[other]"
-   ],
-   "label": "[other]",
-   "source": "[objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.1",
-   "belongs_to": "link 11",
-   "links": [
-    11
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "KPD22",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39908,7 +39142,7 @@
    "id": "KPD23",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:33",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -39926,31 +39160,10 @@
    "from": ""
   },
   {
-   "id": "KPL1",
-   "kind": "L",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Rank 11 of the gold flash (pool-only textures black for a frame or two) cannot be a lasting fault on this phone: the driver writes the bitmap and Banana makes the read textures (thousands of IDs, about a hundred images, none evicted and re-read in runs A and E). It can still cost the frame that first reads a texture after a load, as on every driver",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "link 6 (D6.16)",
-   "links": [
-    6
-   ],
-   "touches": [
-    "D6.16"
-   ],
-   "from": "KPD19, KPD20, KPD21, D6.16"
-  },
-  {
    "id": "KPO1",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-objects-link6-01.md:43",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -40915,31 +40128,6 @@
    ],
    "touches": [
     "D13.16"
-   ],
-   "from": ""
-  },
-  {
-   "id": "NMD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-vulkan-link14-01.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.26: compare before folding in"
-   ],
-   "text": "Vulkan-Docs' `ChangeLog.adoc` on main (raw file read 5 Dec 2026) dates the spec updates 1.4.360 at 14 Aug, 1.4.361 28 Aug, 1.4.362 4 Sep, 1.4.363 18 Sep, 1.4.364 25 Sep, 1.4.365 2 Oct, 1.4.366 23 Oct, 1.4.367 30 Oct, 1.4.368 6 Nov, 1.4.369 20 Nov (its heading appears twice) and 1.4.370 4 Dec 2026: eleven updates in 16 weeks.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[vulkan/sources](../../research/vulkan/sources.md), \"Primary sources read locally (cloned from GitHub on 2 December 2026)\"",
-   "belongs_to": "link 11; adds the dates to D11.26 (\"the newest specification is 1.4.369\", overtaken by 1.4.370: UED39)",
-   "links": [
-    11
-   ],
-   "touches": [
-    "D11.26"
    ],
    "from": ""
   },
@@ -51166,7 +50354,7 @@
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 61,
+   "staged": 60,
    "nothing to fold in": 8
   },
   "research/fps": {
@@ -51202,13 +50390,13 @@
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 109,
+   "staged": 106,
    "nothing to fold in": 4
   },
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 58,
+   "staged": 54,
    "nothing to fold in": 2
   },
   "expert/dolphin": {

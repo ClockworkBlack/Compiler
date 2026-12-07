@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 17; not cited: 2.
-- Sections: 426; in the chain: 357; not cited yet: 69.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 61 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Sections: 426; in the chain: 358; not cited yet: 68.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -453,7 +453,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D15.48, D17.46 |
-| Claims | **not cited yet**; staged as UUD1, UUD10, UUD11, UUD12 … |
+| Claims | D11.247, D11.248 |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
 | WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD8, XOD9 |
 | What the Fold 7 can use | (inside it) |
@@ -539,7 +539,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |
-| Corrected statements for the final report | D5.465, D10.255, D10.256 |
+| Corrected statements for the final report | D5.465, D10.255, D10.256, D11.249, D11.250, D11.251 |
 | Further findings the researcher missed | D11.48, D11.49, D11.50 |
 | Sources | (the file as a whole) |
 
@@ -552,9 +552,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D19.24 |
-| Cross-note questions | (the file as a whole) |
-| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | (the file as a whole) |
-| · 2. What would an update to One UI 9 really add for apps? | (the file as a whole) |
+| Cross-note questions | (inside it) |
+| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | D11.252, D11.253 |
+| · 2. What would an update to One UI 9 really add for apps? | D11.254 |
 | · 3. What this changes in the stock-driver note | (the file as a whole) |
 | Corrected statements for the final report | D7.27, D11.44 |
 | Further findings the researcher missed | D10.36, D11.2, D19.48, M19.9 |
@@ -599,7 +599,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: DXVK, VKD3D-Proton and GameNative's wrapper on the Adreno 830
 - **Labels used:** [F7] [8E] [doc] [inferred] [lead]
-- **Cited as a whole by:** D15.53
+- **Cited as a whole by:** D11.247, D15.53
 
 | Section | Chain lines |
 |---|---|

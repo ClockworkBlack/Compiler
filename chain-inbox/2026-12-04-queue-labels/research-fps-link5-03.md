@@ -1,6 +1,6 @@
 # research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
 
-> **Slice:** `research-fps-link5-03` · **Prefix:** `TM` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 7 of 21) (marked `src` or `repo`)
+> **Slice:** `research-fps-link5-03` · **Prefix:** `TM` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 7 of 21) (marked `src` or `repo`)
 
 The most important finding is that the one sizeable cooler gain the chain leans on (×1.43, D5.51) was measured on an Exynos 2400e phone with an Xclipse GPU, not on any Adreno: no cooler figure from an Adreno 830 phone exists outside the owner's own run E. Most of these sections were already held, by D5.8 (the reviewers' stress runs), D5.51 (cooler gains), D5.53 (Pause USB PD) and by earlier staged lines from report FPS 02 (XUD, XVD, XZD) and report 12 (TBD, TED, TFD); what is new is the fit of a clip-on cooler, Samsung's extra conditions for the pause, two leads on coolers on foldables, Banana Native's ADPF reports and the Odin 3's userspace GPU cap (read at the runner's public mirror), Android's headroom heuristics and APIs, and the reviewers' crowd medians. The outside pages (reviews, forums, Samsung, Google) are not reachable from here; where the notes' verification file re-opened a page and quotes it, the line is `repo`, else `report`.
 
@@ -29,7 +29,6 @@ The most important finding is that the one sizeable cooler gain the chain leans 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
 | TMD3 | Banana Native's frame-rate notes (public mirror `Kaoz625/BananaNative`, branch `android`, `docs/reference/frame-rate.md`, "ADPF reports that always read on target"): with GPU time in the reports (`APerformanceHint_reportActualWorkDuration2`) each report's total was the present period, the same as the session's target, so every frame read as on target, a game dropped to 20 fps included (target 50 ms); the fix `DM_VK_ADPF_SPAN=p` defaults to 0 until phone-checked, and the note says "no measured symptom yet". | [doc] | src | [fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), "Adaptive caps" | link 18; why the performance-hint session cannot be counted on to raise clocks for a late frame |
-| TMD4 | On an AYN Odin 3 (Adreno 830, Qualcomm driver v800.72) the system capped the GPU from userspace through `max_pwrlevel`, at level 5 (734 MHz) a few seconds after the game started, with or without a performance-hint session, and moved the cap with the session's reports: menu frames walked it to 389–525 MHz in 5 of 6 Ocarina runs (`thermal_pwrlevel` 0 throughout). Read at the same mirror, "The GPU stays at a low clock after a menu". | [8E] (AYN Odin 3) | src | [fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), "Adaptive caps" | link 11; adds the level and the "with or without" to D18.23 and to L11.5's user cap; on this phone `max_pwrlevel` read 0 at rest (staged QAD4) |
 
 ## Logic
 

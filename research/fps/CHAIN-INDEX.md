@@ -350,7 +350,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Banana Native (Ocarina) | D3.29, D5.249, D7.76, D18.128, D18.129 |
 | No-root measurement on Android 17 | D7.175, D7.176, D7.177 |
 | · Recipe | (by its parent section) |
-| Adaptive caps | D5.422, D7.123, D10.275 |
+| Adaptive caps | D5.422, D7.123, D10.275, D11.255 |
 | Claims | D5.457, D10.272, D10.273, D10.274, D10.276, D10.277 |
 | Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | D7.89, D7.90 |
@@ -705,7 +705,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
 | · 6. Thermal behaviour | **not cited yet**; staged as RD18 |
 | · 7. Memory limits that end sessions | D3.77, D7.150, D7.151, D7.152 |
-| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD6, TXD7, TXD8, TXD9 |
+| · 8. Frame generation and upscaling | **not cited yet**; staged as TXD6, TXD7, TXD9 |
 | · 9. Drivers and mesh shaders | D11.96, D12.346, D18.131 |
 | · 10. Shader compilation and first start | **not cited yet**; staged as TXD11, TXD12, TXD13 |
 | · 11. What the kit holds and plans to measure | **not cited yet**; staged as research-fps-link18-02 |
