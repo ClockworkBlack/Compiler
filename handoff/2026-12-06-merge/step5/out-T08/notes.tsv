@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KZD10	fold	5	D18.59, D18.76, D10.104	none (the residency written as 9,144 µs, from claim cpu-heat-16)	yes
+KZD11	fold	5	D10.127, D11.49, D5.56, D5.38	none	yes
+KZD13	fold	5	D5.232	none; 'at the same frame rate and settings' added from the page	yes
+KZD19	fold	5	D18.76, S17.16, D20.65, D10.141	the staged 'user ID matches' is the man page's 'effective user ID equal to the real or effective user ID'	yes
+KZD28	fold	5	D5.214, D5.10, D5.228, L5.36, D18.103, D18.70	none in figures; the note's own 1.2–1.9 W and 10–19 % of 4.5 W are corrected in its verification file, whose figures the staged text already carries	yes
+JAD13	held	5	KZD28, D5.214	none	yes
+KZD30	fold	5	D5.230, D5.133, D5.9, D5.227	none	yes
+KZD33	fold	5	D5.230, D5.136	none	yes
+JBD1	fold	5	L5.75, D5.181, D10.104, D10.140, D5.230	none; the staged text lacks KZD34's conditional, added from the same note	yes
+KZD34	held	5	JBD1, L5.75, D5.181	none	yes
+KZD35	fold	5	D5.10, D18.70, D18.103	none	yes
+KZD37	fold	5	D5.18, D5.229, D20.2, D5.6, D5.7	the staged 'every 1 Dec reading in report 12 is above 1.0': the 08:05 session read 0.97–1.03 (D5.6); limited to the 23:30 log	yes
+KZD38	fold	5	D5.57, D5.251, D5.56, D5.18	the staged 'the map should exist' is overtaken by D5.57 (read); the single-sensor clause added from the page	yes
+KZD39	held	5	D20.4, D5.229, D20.1, D20.2	none	yes
+KZD45	fold	5	D5.226, D5.5, L5.54	none	yes
+KZD46	fold	5	L5.14, D5.226	the staged 'six kernels' reads 'three of six kernels shown' (the paper has 12, six in the passage)	yes
+KZD59	fold	5	D5.34, D5.85, D5.144, D5.180, D5.256, L20.30	none	yes
+JAD5	held	5	KZD59, D5.85, D5.180	none	yes
+KZD60	fold	5	D5.7, L5.3, D5.229, D5.18	none	yes
+JAD4	held	5	KZD60, D5.7	none	yes
+KZD61	fold	5	D5.226, D5.112, L5.54, D11.60	none (the note's 1,536 is corrected to 1,538 in its verification file; the staged text already has 1,538)	yes
+KZD62	fold	5	D5.15, D5.56, D5.57, D5.251, D5.229	the staged 'lead until dumpsys thermalservice is read' is overtaken: the phone's thresholds were read (D5.56, D5.57)	yes
+JAD9	fold	5	D10.32, O9.21, D11.66	none	yes
+JAD18	fold	5	D5.133, D5.231, D5.230	none	yes
+JAD19	fold	5	D5.230, D5.133	none	yes
+JAD26	fold	5	D5.226, L11.27, L11.3, L5.14	the staged 'the sign of the 1/clock model's error is unknown' is overtaken by L11.27 (measured on the porch) and left out	yes
+LCD3	fold	5	D5.233, O9.28, D5.49	none (the staged text's attribution of the field to the raw report is left out of the cell)	yes
+KZL1	fold	5	L5.14, D5.21, D5.239, L11.27, D11.60	the staged 33 million is D5.239's 34 (the log's corner 33.6 M); 'a cool-start log decides it' is answered by L11.27 and rewritten	no: the therefore is updated with run E's cool reading (L11.27), which the staged line predates; the porch view is close to, not proven the same as, the 1 Dec heavy windows
+KZL3	fold	5	L5.60, L5.57, D10.127, D10.123, D5.190	From re-grounded: D5.38 to D5.56, D10.51 to D10.123 and D5.190; L5.60 added	yes
+JAL1	fold	5	L5.54, D5.225, D5.226, D5.112, L11.27, D11.60	From re-grounded on chain lines; 'run A's cool reading decides it' updated with run E's porch reading	yes
+JAL3	fold	5	D5.6, D5.18, D5.57, D5.251, D5.59, O9.1	the staged 'the phone's thresholds (O9.1) settle it': O9.1 is answered, so the line keeps only the record's reading as open	yes
+JAL4	held	5	L5.75, D5.181, D5.31, O20.8	none against L5.75's text; its 'sign unknown' is answered by D5.181	yes
+LBL1	fold	18	D18.103, D18.70, L5.74, L11.28, L18.20	none	yes
+LCL1	fold	5	D5.49, D10.169, D11.66, O9.21, D10.123	none in substance; the raw report's name left out of the cell	yes
