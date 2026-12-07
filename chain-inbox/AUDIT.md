@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1890; pass: 1890; fail: 0.
-- Lines that touch an existing chain line (compare them first): 555.
+- Staged lines: 1860; pass: 1860; fail: 0.
+- Lines that touch an existing chain line (compare them first): 527.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -110,39 +110,11 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | VKD18 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-07.md:37` | touches D14.15: compare before folding in |
 | VLD8 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-08.md:43` | touches D14.32: compare before folding in |
 | VMD22 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:37` | touches D14.4: compare before folding in |
-| VMD23 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:38` | touches C14.4, D14.2, L14.2: compare before folding in |
-| VMD24 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:39` | touches L14.2: compare before folding in |
-| VMD25 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:40` | touches D14.1: compare before folding in |
-| VMD26 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:41` | touches B14.2: compare before folding in |
-| VMD27 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:42` | touches D14.4: compare before folding in |
-| VMD28 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:43` | touches D14.13, D14.14, D14.9: compare before folding in |
-| VMD29 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:44` | touches L14.18: compare before folding in |
-| VMD30 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-09.md:45` | touches D14.4, D14.7: compare before folding in |
-| VND1 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:36` | touches D14.4, D14.5: compare before folding in |
-| VND2 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:37` | touches D14.1: compare before folding in |
-| VND4 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:39` | touches L14.4: compare before folding in |
-| VND5 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:40` | touches C14.4: compare before folding in |
-| VND6 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:41` | touches D15.8, L14.18: compare before folding in |
-| VND9 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:42` | touches B14.7: compare before folding in |
-| VND10 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:43` | touches D14.7: compare before folding in |
-| VND11 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:44` | touches S14.3, S14.8: compare before folding in |
-| VND12 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:45` | touches D14.30: compare before folding in |
-| VND13 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:46` | touches D17.17, S14.3, S14.8: compare before folding in |
-| VND15 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:48` | touches D17.17, S14.6: compare before folding in |
-| VND16 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:49` | touches D14.30: compare before folding in |
-| VND17 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:50` | touches D14.30: compare before folding in |
-| VND18 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:51` | touches D14.31: compare before folding in |
-| VND19 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:52` | touches D14.19, D16.16: compare before folding in |
-| VND20 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:53` | touches D14.19, L14.13: compare before folding in |
-| VND21 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:54` | touches S14.6: compare before folding in |
-| VND22 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:55` | touches B14.7, D14.38: compare before folding in |
-| VND23 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:56` | touches D14.7: compare before folding in |
-| VND24 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:57` | touches D14.13, L14.10, S14.4: compare before folding in |
-| VND25 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:58` | touches B14.1, D14.32, S14.1: compare before folding in |
-| VND26 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:59` | touches L14.9: compare before folding in |
-| VND27 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:60` | touches B14.1, D14.32: compare before folding in |
-| VND28 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:61` | touches D14.37, S14.6: compare before folding in |
-| VND30 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:63` | touches B14.7, D14.34: compare before folding in |
+| VND5 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:36` | touches C14.4: compare before folding in |
+| VND12 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:37` | touches D14.30: compare before folding in |
+| VND20 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:38` | touches D14.19, L14.13: compare before folding in |
+| VND28 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:39` | touches D14.37, S14.6: compare before folding in |
+| VND30 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-10.md:41` | touches B14.7, D14.34: compare before folding in |
 | VOD1 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:36` | touches C14.4: compare before folding in |
 | VOD2 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:37` | touches C14.4: compare before folding in |
 | VOD3 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-11.md:38` | touches D14.34: compare before folding in |
@@ -704,7 +676,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | research/upstream-dxvk | 0 | 0 | 103 | 4 |
 | research/vulkan | 0 | 0 | 52 | 2 |
 | expert/dolphin | 0 | 0 | 87 | 1 |
-| expert/dxvk | 0 | 0 | 154 | 0 |
+| expert/dxvk | 0 | 0 | 137 | 0 |
 | expert/fex | 0 | 0 | 74 | 0 |
 | expert/mesa | 0 | 0 | 136 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
@@ -732,4 +704,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1036 | 252 |
+| all | 0 | 2 | 1019 | 252 |

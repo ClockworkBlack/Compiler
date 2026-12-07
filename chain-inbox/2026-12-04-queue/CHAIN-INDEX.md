@@ -402,14 +402,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 14: DXVK's frame-rate limiter, present timing, HUD and the device gate at the pin
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 10 data, 6 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 2 data, 6 logic, 3 open items (not in the chain yet)
 
 ### expert-dxvk-link14-10.md
 
 - **Title:** expert/dxvk, link 14: DXVK's driver adaptations, tiler paths, configuration rules, environment variables and logs
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 28 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 6 data, 4 logic, 2 open items (not in the chain yet)
 
 ### expert-dxvk-link14-11.md
 

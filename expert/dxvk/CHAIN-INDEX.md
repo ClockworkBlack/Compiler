@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 126; not cited yet: 154.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 154 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 143; not cited yet: 137.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 137 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -283,25 +283,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet**; staged as VMD22 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-09 |
 | 3. Negotiation: how a device's answer becomes DXVK's choice | D14.172, D14.173, D14.174, D14.175 |
-| 4. Hard requirements at the pin | **not cited yet**; staged as VMD23, VMD24, VMD25, VMD26 |
-| · The profile file disagrees with the code | **not cited yet**; staged as VMD23, VMD24, VMD25, VMD26 |
-| 5. Optional features: what each one switches | **not cited yet**; staged as VMD27, VMD28, VMD29 |
-| · Extensions | **not cited yet**; staged as VMD27, VMD28 |
-| · Core features that are optional | **not cited yet**; staged as VMD29 |
+| 4. Hard requirements at the pin | D14.311, D14.312 |
+| · The profile file disagrees with the code | D14.313 |
+| 5. Optional features: what each one switches | (inside it) |
+| · Extensions | D14.314, D14.315 |
+| · Core features that are optional | D14.316 |
 | 6. Driver workarounds | (inside it) |
-| · In the policy (disableUnusedFeatures) | **not cited yet**; staged as VMD30 |
-| · In the device (getPerfHints, determineShaderOptions) | **not cited yet**; staged as VND1 |
+| · In the policy (disableUnusedFeatures) | D14.317 |
+| · In the device (getPerfHints, determineShaderOptions) | D14.318 |
 | · Elsewhere | D14.176, D14.177, D14.178 |
 | · Qualcomm and Turnip, in one list | D14.179, D14.180 |
-| 7. Device filtering and selection | **not cited yet**; staged as VND2 |
-| 8. Tile-based GPUs: every place the core adapts | D14.64 |
-| 9. Feature levels | **not cited yet**; staged as VND6 |
+| 7. Device filtering and selection | D14.319 |
+| 8. Tile-based GPUs: every place the core adapts | D14.64, D14.320, D14.321 |
+| 9. Feature levels | D14.322 |
 | 10. The owner's phone | D12.377 |
 | Invariants | D14.181 |
-| Pitfalls | **not cited yet**; staged as VND8, VND9 |
+| Pitfalls | D14.323, D14.324 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-10 |
 | How to check | **not cited yet**; staged as expert-dxvk-link14-10 |
-| In flux at the pin | **not cited yet**; staged as VND10 |
+| In flux at the pin | D14.325 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-10 |
 | Not covered | **not cited yet**; staged as expert-dxvk-link12 |
 
@@ -313,14 +313,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VND11 |
+| 1. The model in one screen | D14.326 |
 | 2. Map | **not cited yet**; staged as expert-dxvk-link14-10 |
-| 3. Where options come from, and who wins | **not cited yet**; staged as VND12, VND13, VND14 |
-| 4. Syntax and value types | **not cited yet**; staged as VND15 |
-| 5. Built-in application profiles | **not cited yet**; staged as VND16, VND17 |
-| 6. Every environment variable DXVK reads | D14.63 |
-| 7. The option reference | **not cited yet**; staged as VND21, VND22, VND23, VND24 |
-| 8. Logs | **not cited yet**; staged as VND25, VND26, VND27 |
+| 3. Where options come from, and who wins | D14.327, D14.328 |
+| 4. Syntax and value types | D14.329 |
+| 5. Built-in application profiles | D14.330, D14.331 |
+| 6. Every environment variable DXVK reads | D14.63, D14.332 |
+| 7. The option reference | D14.333, D14.334, D14.335 |
+| 8. Logs | D14.336, D14.337, D14.338, D14.339 |
 | 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |
 | 10. Debugging method under DXVK's rules | **not cited yet**; staged as VND30 |
 | 11. Testing: what exists, and how changes are checked | **not cited yet**; staged as VOD1 |

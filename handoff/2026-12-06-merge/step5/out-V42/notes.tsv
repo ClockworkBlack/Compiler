@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VMD23	fold	14	D14.2, D14.50, D14.56, D14.57, D14.166	none (staged '16- and 8-bit storage access'; source 'storage buffer access')	yes
+VMD24	fold	14	D14.58, D14.50, D14.2	none	yes
+VMD25	held		D14.173, D14.152, D14.1	none	yes
+VMD26	fold	14	D14.2, B14.2 (find: profile, VP_DXVK, requirements json: none)	none	yes
+VMD27	fold	14	D14.111, D14.4, D12.377	none (the multi-draw part is already D14.111, kept only as the file name)	yes
+VMD28	fold	14	D14.100, D14.175, D14.71, D14.13, D14.58	none	yes
+VMD29	fold	14	D14.10, L14.18, L15.23	none	yes
+VMD30	fold	14	D14.7, D14.151, D14.77, D14.59, S14.6	the staged line's 'then dxvk.enableDescriptorHeap can force either way' holds only when the driver advertises descriptor heaps (source line 497); folded with that condition	yes
+VND1	fold	14	D14.4, D14.5, D14.59	none; the release (v3.0) is from git tag --contains, not in the report	yes
+VND2	fold	14	D14.1, D14.92, D14.97, D14.173	none; staged 'report', checked now at the source	yes
+VND3	fold	14	D14.5, D14.6, D14.126 (find: TileBasedDeferredRenderer, UnifiedMemoryArchitecture: none)	none	yes
+VND4	fold	14	D14.48, D14.123, D14.109, D14.117, D14.112, L14.4, L14.22	staged and report: 'a copy into a bound render target'; code: the copy's source must be a bound colour attachment and the destination must not be bound; spill and CPU-cost clauses not folded	yes
+VND5	hold		D14.123, D14.107, D14.125	none	no: could instead be held as D14.123 (every figure is there); kept staged because the commit title and member name are not in the chain
+VND6	fold	14	D14.10, L14.18, D14.32 (find: maxFeatureLevel: none)	none	yes
+VND9	fold	14	D14.38, D14.55, D14.90, D14.28, D11.29	staged 'until 2.7 stopped using it' without the commit; the report names 3e924608, added	yes
+VND10	fold	14	D14.7, D14.123, D14.125	none; 94c9033e part left to D14.123/D14.125	yes
+VND11	fold	14	D14.70, D14.32, D17.17	none	yes
+VND12	fold	14	D14.30, D14.158, D14.159, D17.17	staged labels the working-directory part [inferred]; the code comment at config.cpp line 1747 states it, so [doc]	yes
+VND13	fold	14	D17.17, D17.66, D14.69	none	yes
+VND14	fold	14	D14.159, D14.26, D14.70, D14.158	none	yes
+VND15	fold	14	D17.17, D17.66, D14.70	none	yes
+VND16	fold	14	D14.158, D14.159, D14.30	contradicts D14.158's 121 Direct3D 9 and 258 in all; recounted at the pin: 124 and 261	yes
+VND17	fold	14	D14.30, D14.127, D12.366, L14.38, O14.14, O14.19	none; Turnip clause and the fork note left to D12.366 and O14.14	yes
+VND18	fold	14	D14.31, D14.63, S14.1	none	yes
+VND19	fold	14	D14.19, D14.78, D16.16, D14.69	staged 'each plus dxvk' could include DXVK_SHADER_CACHE_PATH; the code adds dxvk to the fallbacks only	yes
+VND20	hold		D14.154, D14.170, D14.86, D14.19, D14.69, D14.28, L14.13	none	no: the Gamescope fence rule is a fact about DXVK; held back as a presenter path for a compositor the phone does not run, but it could be folded
+VND21	fold	14	D14.107, S14.6, D14.38, D14.70	none; the staged line names two of the seven keys, all seven written from the report and the count	yes
+VND22	fold	14	D14.38, D14.55, D14.62, D14.167, D14.99, B14.7	staged and report list four slips; dxvk.conf states the enableHDR default correctly and does not claim maxFeatureLevel is checked, so two are folded	yes
+VND23	fold	14	D14.150, D14.7, D14.122	none; added the earlier default (true) from the commit's diff	yes
+VND24	fold	14	D14.63, D14.13, S14.4, L14.10, D14.70	none; first sentence left to D14.63	yes
+VND25	fold	14	D14.31, D14.32, D14.63, B14.1, S14.1	none; staged mixed label split into a [doc] part and an [inferred] part	yes
+VND26	fold	14	D14.32, D14.100, D14.15, L14.9	the report and staged line give no version; at v2.4.1 the log prints MiB only, the GiB format came in 2.7 (5a4d8921)	yes
+VND27	fold	14	D14.32, D14.174, D14.118, D14.130, VND6	none	yes
+VND28	hold		D14.99, D14.37, D14.215, D14.216, S14.6	none	no: could be held as D14.99 instead; kept staged because the function name is not in the chain

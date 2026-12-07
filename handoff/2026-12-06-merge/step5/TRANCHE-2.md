@@ -127,3 +127,4 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V39 | 30 | 0 | 4 | VID10 and VID14 kept staged as out of scope (Direct3D 9 only, as V40's); VJD2 and VJD8 cut by the agent against V40's D14.223, D14.220 and D14.227 |
 | V38 | 17 | 1 | 16 | VHD9 held as D14.249 (V39's VID16: the same two flags; VHD9 adds only a function name); twins in V42, V45 and V47 added to twins-V.tsv |
 | V41 | 30 | 0 | 4 | none; commit dates and first tags of 85d52ccb, c678e8c8, 89ebabd8, 99f11793 and 86a2a2ed checked with git |
+| V42 | 27 | 3 | 4 | twins of lines folded earlier in the wave: VND19 held as D14.276 and VND23 as D14.266; VND1, VND3, VND6, VND18, VND22 and VND24 cut to what D14.249, D14.257, D14.227, D14.261, D14.292 and D14.245 lack; VND12 kept staged as code names for D14.262's rule (as VED16); D14.158 partly replaced (124 Direct3D 9 profiles and 261 in all, recounted by block), STALE-FIXED row |
