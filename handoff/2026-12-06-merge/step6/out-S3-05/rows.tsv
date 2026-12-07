@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D11.45	ok	research/adreno-830/README.md, "How fast it is, and what heat takes" (L154); notes/verification/performance-power-observability.verify.md L131 (04: WLE 52.3 %); emulator-ecosystem.verify.md L41 (emu-eco-43: 94.1 %, 20-minute, plugged in, 23 to 26 C); chain show D11.140, D11.149	none	none

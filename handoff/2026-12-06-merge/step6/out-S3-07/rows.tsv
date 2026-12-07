@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D11.255	ok	research/fps/notes/cross-pacing-measurement.md:L197 ("Adaptive caps"), L245-246 (claims 38, 39); research/fps/notes/ocarina-banana-state.md:L56 (banana-state-28); f7 chain show D18.23	none	none
