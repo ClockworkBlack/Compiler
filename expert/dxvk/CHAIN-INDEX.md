@@ -260,7 +260,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Surface and swap chain: creation, re-creation, loss | **not cited yet**; staged as VLD14 |
 | 6. Present modes, image count and the sync interval | **not cited yet**; staged as VLD15, VLD16, VLD17 |
 | 7. Frame latency, the brake on the app thread | **not cited yet**; staged as VLD18, VLD19 |
-| 8. Frame-rate limits at the pin | D14.62 |
+| 8. Frame-rate limits at the pin | D14.62, D14.167 |
 | 9. Present timing (VK_EXT_present_timing) and frame statistics | **not cited yet**; staged as VMD10, VMD11, VMD8, VMD9 |
 | 10. Latency: Reflex only | **not cited yet**; staged as VMD12 |
 | 11. Window-system back ends (src/wsi/) | **not cited yet**; staged as VMD13, VMD14 |
