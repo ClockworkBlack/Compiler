@@ -12,7 +12,7 @@ Written and checked line by line on 3 Dec 2026 from the GameNative track (source
 
 | Page | Holds |
 |---|---|
-| [2](16-gamenative-app.2.md) | D16.51–D16.103 · L16.22–L16.27 · O16.7–O16.10 |
+| [2](16-gamenative-app.2.md) | D16.51–D16.104 · L16.22–L16.27 · O16.7–O16.10 |
 
 ## How it works
 

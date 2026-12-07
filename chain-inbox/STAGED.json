@@ -2,11 +2,11 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 272,
-  "sections": 2470,
+  "slices": 275,
+  "sections": 2474,
   "data": 486,
   "logic": 37,
-  "open": 25,
+  "open": 21,
   "checked_src": 252,
   "checked_repo": 21,
   "contradictions": 5
@@ -49801,17 +49801,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "UFO2",
-     "kind": "O",
-     "line": 44,
-     "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
-     "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
-     "needs": "desk",
-     "decides": "whether the GPU's microcontroller throttles on its own at a junction temperature the phone can reach in play"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md",
@@ -50212,26 +50202,7 @@
      ]
     }
    ],
-   "lines": [
-    {
-     "id": "UGO2",
-     "kind": "O",
-     "line": 44,
-     "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
-     "how": "Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree)",
-     "needs": "a desk read",
-     "decides": "Whether `tj_limit` 900 means 90.0 °C, the junction temperature where the GPU throttles itself"
-    },
-    {
-     "id": "UGO5",
-     "kind": "O",
-     "line": 45,
-     "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
-     "how": "Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager",
-     "needs": "a desk read",
-     "decides": "Whether D10.28's `dumpsys performance_hint` can show anything for a GTA V run"
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-04.md",
@@ -59340,15 +59311,6 @@
       "D12.46"
      ],
      "contradicts": []
-    },
-    {
-     "id": "KCO1",
-     "kind": "O",
-     "line": 41,
-     "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
-     "how": "Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened",
-     "needs": "a desk read",
-     "decides": "whether C3.5's report to Mesa is still needed"
     }
    ]
   },
@@ -66574,6 +66536,109 @@
       "D12.168",
       "L12.32",
       "L15.5"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-desk-answers/research-adreno-830-link11.md",
+   "slice": "research-adreno-830-link11",
+   "prefix": "MY",
+   "title": "research/adreno-830, link 11: the units of the GMU thermal profile, answered at the source",
+   "sections": [
+    {
+     "section": "Open items",
+     "source": [
+      {
+       "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md",
+       "section": "",
+       "heading": "Open items",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [
+      "MYD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.158",
+      "D11.87"
+     ]
+    },
+    {
+     "section": "Open items",
+     "source": [
+      {
+       "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md",
+       "section": "",
+       "heading": "Open items",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [
+      "MYD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.158",
+      "D11.87"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-desk-answers/research-gamenative-link16.md",
+   "slice": "research-gamenative-link16",
+   "prefix": "MZ",
+   "title": "GameNative's source, link 16: whether GameNative opens an ADPF hint session, answered at the source",
+   "sections": [
+    {
+     "section": "Open items",
+     "source": [
+      {
+       "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md",
+       "section": "",
+       "heading": "Open items",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [
+      "MZD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.28"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-07-desk-answers/research-link12-mesa.md",
+   "slice": "research-link12-mesa",
+   "prefix": "MV",
+   "title": "Mesa at the pin, link 12: the 24 Nov A830 private-memory fix and the size field, answered at the source",
+   "sections": [
+    {
+     "section": "Open items",
+     "source": [
+      {
+       "file": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md",
+       "section": "",
+       "heading": "Open items",
+       "found_at_line": 37
+      }
+     ],
+     "staged_as": [
+      "MVD1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C3.5",
+      "D12.11",
+      "D12.389"
      ]
     }
    ],

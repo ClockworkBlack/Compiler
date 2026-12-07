@@ -16,7 +16,7 @@ Drafted on 3 December 2026 and checked line by line at its sources that day, the
 | [3](12-turnip-and-driver-loading.3.md) | D12.190–D12.298 · L12.38–L12.47 · O12.17–O12.22 |
 | [4](12-turnip-and-driver-loading.4.md) | D12.299–D12.370 · L12.48–L12.67 · O12.23–O12.32 |
 | [5](12-turnip-and-driver-loading.5.md) | D12.371–D12.468 · L12.68–L12.82 · C12.13 · O12.33–O12.34 |
-| [6](12-turnip-and-driver-loading.6.md) | D12.469–D12.472 · O12.35–O12.36 |
+| [6](12-turnip-and-driver-loading.6.md) | D12.469–D12.473 · O12.35–O12.36 |
 
 ## How it works
 
@@ -38,7 +38,7 @@ Drafted on 3 December 2026 and checked line by line at its sources that day, the
 | D12.8 | Mesa 26.1.0's notes list the A830 set-up: LRZ back on for gen8, UBWC 5 and 6, sysmem preferred for DXVK and VKD3D, and no more forced flushall. | [doc] | [Custom check](../research/adreno-830/notes/verification/custom-drivers.verify.md), "Verdicts" |
 | D12.9 | Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), sections 1 and 2 |
 | D12.10 | Mesa's KGSL wait fixes of 8 Oct 2026 ('due to incorrect handling of 0 timeouts we starved GPU') are in Mesa 26.3.0 (9 Nov), with the backported A8xx fix for buffers of 1 GiB and more (!45930); 26.3.1 (18 Nov) has no A8xx line. | [doc] | [Custom check](../research/adreno-830/notes/verification/custom-drivers.verify.md), "Verdicts"; [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), section 1 |
-| D12.11 | The A830 private-memory fix (24 Nov 2026, !46640) doubles the per-wave private memory Mesa gave the A830, too little for some Unreal Engine 5 games, which wrote out of bounds. It is in Mesa main only. Refined by D12.408. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), section 1 |
+| D12.11 | The A830 private-memory fix (24 Nov 2026, !46640) doubles the per-wave private memory Mesa gave the A830, too little for some Unreal Engine 5 games, which wrote out of bounds. It is in Mesa main only. Refined by D12.408. Refined by D12.473. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), section 1 |
 | D12.12 | **Partly replaced by D12.66.** The 21 Nov KGSL wait fix (!46332) is staged for 26.3.2; the rest stands. Was: "Also only in Mesa main on 3 Dec: partial LRZ fast clears, the split of large indirect draws (its 26.3 backport !45525 open), the VPC cache rework of 19–20 Nov, the KGSL changes of 11–21 Nov and the 'Turnip' name prefix" Refined by D12.211. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), section 1 |
 | D12.13 | Mesa's calendar: 26.3.2 was due 2 Dec and untagged on 3 Dec; 26.3.3 on 16 Dec; 27.0.0-rc1 on 13 Jan 2027 and 27.0.0 about 3 Feb 2027. A '27.0.0-devel' build is Mesa main. Refined by D12.96. Refined by D12.417. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), section 6 |
 | D12.14 | No Mesa release up to 26.3 gives Turnip mesh shaders or ray-tracing pipelines; the first upstream step (!46687, 24 Nov 2026) was still open on 3 Dec. | [doc] | [Turnip 01](../research/turnip-adreno830/01-upstream-mesa.md), sections 3 and 4 |

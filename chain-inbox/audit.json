@@ -12565,61 +12565,6 @@
    "from": "UED18, UED19, UED20, D11.35, D11.37"
   },
   {
-   "id": "UFO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "desk"
-  },
-  {
-   "id": "UGO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "a desk read"
-  },
-  {
-   "id": "UGO5",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-03.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    10
-   ],
-   "touches": [
-    "D10.28"
-   ],
-   "from": "a desk read"
-  },
-  {
    "id": "UJD11",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -13561,29 +13506,6 @@
     "D12.46"
    ],
    "from": ""
-  },
-  {
-   "id": "KCO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "C3.5",
-    "D12.11"
-   ],
-   "from": "a desk read"
   },
   {
    "id": "KED2",
@@ -25385,6 +25307,12 @@
    "needs a label": 0,
    "staged": 0,
    "nothing to fold in": 8
+  },
+  "chain-inbox/2026-12-07-desk-answers": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-07-maps": {
    "ready": 0,

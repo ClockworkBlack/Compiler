@@ -15,7 +15,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 | [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.109 · L11.27–L11.40 · C11.13–C11.14 · B11.7 · O11.14–O11.24 |
 | [3](11-gpu-and-qualcomm-driver.3.md) | D11.110–D11.178 · L11.41–L11.52 · C11.15–C11.16 · O11.25–O11.28 |
 | [4](11-gpu-and-qualcomm-driver.4.md) | D11.179–D11.268 · L11.53–L11.62 |
-| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.275 · L11.63–L11.65 · O11.29–O11.37 |
+| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.276 · L11.63–L11.65 · O11.29–O11.37 |
 
 ## How it works
 

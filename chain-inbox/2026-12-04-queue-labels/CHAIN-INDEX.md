@@ -463,14 +463,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
 - **Labels used:** [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 18 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-04.md
 
@@ -722,7 +722,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
 - **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 8 sections read; staged 7 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 8 sections read; staged 7 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link12.md
 

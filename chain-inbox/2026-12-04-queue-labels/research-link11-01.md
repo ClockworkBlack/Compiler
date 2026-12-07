@@ -38,7 +38,6 @@ Most of these sections are already in the chain: the A830's missing extensions a
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| KCO1 | Whether Mesa's 24 Nov A830 private-memory fix (D12.11) also removes the size field's wrap above 64 KiB that Anka reports (KCD22) | Read the fix in the pinned Mesa tree, and Anka's step 13 reproducer when its page can be opened | a desk read | whether C3.5's report to Mesa is still needed |
 
 ## Corrections found
 

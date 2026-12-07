@@ -41,8 +41,6 @@ Most of the power note's 61 claims are already in the chain (D11.3–D11.12, D11
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UGO2 | The units of the GMU thermal profile (UGD12: 900, 1130, 250; levels 50, 37, 20) | Find the definition of `hfi_therm_profile_ctrl` in Qualcomm's KGSL or GMU firmware headers (not in `adreno_hfi.h` or `adreno_gen8_hfi.h` of the S25+ tree) | a desk read | Whether `tj_limit` 900 means 90.0 °C, the junction temperature where the GPU throttles itself |
-| UGO5 | Whether GameNative opens an ADPF hint session (Dolphin does not: UGD38) | Read GameNative's source at `c1dc119` for APerformanceHint or PerformanceHintManager | a desk read | Whether D10.28's `dumpsys performance_hint` can show anything for a GTA V run |
 
 ## Corrections found
 

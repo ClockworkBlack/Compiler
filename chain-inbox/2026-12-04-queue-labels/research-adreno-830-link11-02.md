@@ -41,7 +41,6 @@ The new facts are in the GPU's own throttling and clock code, re-read in the Gal
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UFO2 | The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130) | The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction | desk | whether the GPU's microcontroller throttles on its own at a junction temperature the phone can reach in play |
 
 ## Corrections found
 
