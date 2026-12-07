@@ -1,0 +1,9 @@
+id	verdict	sources_read	finding	fix
+D5.487	ok	gap-cpu-heat-budget.md section A and lines 28,31,127	none	none
+D5.488	ok	fps/notes/device-cooling-charging.md Verbatim quotes L91, claim 32	none	none
+D5.489	ok	fps/notes/device-samsung-software-levers.md claims 12,13	none	none
+D5.490	ok	fps/notes/device-cooling-charging.md claim 30	none	none
+D5.491	ok	fps/notes/gap-power-budget.md L190-205; verification power-budget-20	none	none
+D5.492	ok	fps/notes/gap-power-budget.md claim 02, table D	none	none
+D5.493	ok	fps/notes/gap-power-budget.md claim 13, table D	none	none
+D5.494	ok	research/objects/03-settings-profile.md section 8 and L59,133,134	none	none

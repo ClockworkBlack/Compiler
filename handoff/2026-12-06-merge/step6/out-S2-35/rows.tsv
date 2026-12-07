@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.159	ok	memory-maps/02 s1; kit/f7kit/maps.py:20	none	none
+D10.160	ok	memory-maps/02 s2	none	none
+D10.161	ok	memory-maps/02 s3; 2026-12-01 log:105; chain show D10.90	none	none
+D10.162	ok	memory-maps/02 s4; 2026-12-01 log:1081-1091 (463 and 168 pad groups); D10.294	none	none
+D10.163	ok	memory-maps/02 s4 table	none	none
+D10.164	ok	memory-maps/02 s6; .github/workflows/kit-tests.yml:81-107; D10.296/297, D20.75	none	none
+D10.165	ok	vulkan/07 s5; D19.381	none	none
+D10.166	ok	memory-maps/02 s4; fps/06 s3.4; kit/f7kit/maps.py:20-25; D7.23, D3.11, D10.135	none	none
+D10.167	ok	fps/notes/cross-framegen-upscaling.md Claims row 34	none	none
+D10.168	ok	cross-framegen Claims rows 42, 50; D11.181	none	none
+D10.169	ok	13-measurement-gaps/claims-ledger.md gpu-clock-01..03	none	none
+D10.170	ok	claims-ledger gpu-clock-10, 11	none	none
+D10.171	ok	13-measurement-gaps/README.md rows at 110, 112	none	none
+D10.172	ok	logs 2026-12-05-1447 getprop, kernel, device-states, gunyah	none	none
+D10.173	ok	logs 2026-12-05-1447-cpu.txt, getprop	none	none
+D10.174	wrong	logs 2026-12-05-1458-zram.txt (mm_stat: orig 2,783,870,976 B = 2.59 GiB; compr 747,075,302 B = 0.70 GiB; ratio 3.73); swap.txt	'held as 0.90 GiB' is wrong: the compressed data is 747,075,302 B = 0.70 GiB (and 2.59/0.70 = 3.7 as the line says); chain L10.24/L10.43 context also 0.70	Replace '2.59 GiB held as 0.90 GiB (3.7 to 1)' with '2.59 GiB held as 0.70 GiB (3.7 to 1)'
+D10.175	ok	memory-maps/03 s2; 2026-12-01 log:1406 (119.7 s), 1487; log:1-2 (775548b)	none	none
+D10.176	ok	memory-maps/03 s1; 2026-12-01 log:301,453,550,888,1077,1488 and preceding longframe lines	none	none
+D10.177	ok	12-fold7-heat-fix/05-samsung-settings.md s5 line 65; evidence/W2:144, W2-11 (line 17)	none	none
+D10.178	ok	evidence/W2 'Found by the re-check' (line 168); 05-samsung-settings s6 line 75	none	none
+D10.179	ok	evidence/W11 lines 14, 113-116; 02-start-cool-checklist.md:71	none	none
+D10.180	ok	evidence/W2 line 170, 138	none	none
+D10.181	ok	01-windows-pc-games report line 285 (s6 spec table)	none	none
+D10.182	ok	01 report line 291	none	none
+D10.183	ok	01 report line 290	none	none
+D10.184	ok	01 report line 304	none	none
+D10.185	ok	06-switch-2-games report s6.2	none	none
+D10.186	ok	07-closing-open-challenges s3.3 line 258	none	none
+D10.187	ok	07 report s3.3 line 260	none	none
+D10.188	ok	05-samsung-settings s4 line 54; evidence/W2 lines 59, 61, 65, 68	none	none
+D10.189	wrong	05-samsung-settings s4; evidence/W2 lines 58, 66 (13 Jul 2025)	Date typo: the Samsung Community US post is 13 Jul 2025, not 13 Jul 2225	Replace '13 Jul 2225' with '13 Jul 2025'
+D10.190	ok	05-samsung-settings s5 line 66; evidence/W2 line 180 (grep of evidence for 'Auto download')	none	none
+D10.191	ok	1 Dec log:172; evidence/W4-android-thermal line 171, 97; AOSP HintManagerService lines 373-422 not checkable here (no AOSP tree): report only for those line numbers	none	none
+D10.192	ok	13-banana-native/03 s3.2 line 21; 13-fold7-firmware/01-firmware.md:124	none	none
+D10.193	ok	13-banana-native/03 s3.2 lines 21-22; 13-fold7-firmware/01-firmware.md:124	none	none

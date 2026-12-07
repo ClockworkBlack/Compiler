@@ -1,0 +1,15 @@
+id	verdict	sources_read	finding	fix
+D7.185	ok	research/fps/notes/gap-power-budget.md section C (L143-157), verify.md rows power-budget-31, -25, finding 1, -03	none	none
+D7.186	ok	kit/README.md L49, L151; gap-power-budget.md Levers (L223); chain show S7.1	none	none
+D7.187	wrong	raw tarikbc/gtav-android docs/how-it-works/PERFORMANCE.md 'New thermal paste' (L72-79) and table L35; research/fps/notes/gtav-measurements.md claim 21	Row says '190 Hz'; the source says 'display at 120 Hz'. Other figures (13 Oct run, paste 11 Oct, 52.4 vs 55.4, 45.7 vs 48.7, 85.7/88 vs 88.1/90, clocks at maximum) match.	Replace '190 Hz' with '120 Hz' (display at 120 Hz).
+D7.188	ok	research/fps/notes/gtav-measurements.md claim 24 and section D; verify.md gtav-measurements-24 (arithmetic 1.8/4.2=0.43, 2.7/4.2=0.64)	none	none
+D7.189	ok	research/fps/notes/gtav-measurements.md claim 16, section D L177; gap-power-budget.md L236; verify.md power-budget-32, finding 8	none	none
+D7.190	ok	research/01 section 4 table (29 Nov: S25 Ultra 194/56%/59, Odin 3 412/58%/57); gtav-measurements.md claim 07 (193 at 1 Dec); prior-gtav.md L319 item 3	none	none
+D7.191	ok	raw mamcjr/Swap2-Native main dm/games/0400486024DEC000/README.md L48; prior-ocarina.md prior-ocarina-44, 'Claims never sourced' row 4	none	none
+D7.192	ok	kit/f7kit/bench.py L223-226, L246, L337; prior-device.md prior-device-91/93 and Inconsistencies item 10	none	none
+D7.193	ok	kit/f7kit/stats.py L19, L36-47; prior-device-92	none	none
+D7.194	ok	kit/f7kit/bench.py L726-730, L742; kit/f7kit/stats.py L257-259; prior-device-96	none	none
+D7.195	ok	research/objects/01-symptoms-causes-fixes.md section 4.3 L318	none	none
+D7.196	ok	research/objects/03-settings-profile.md L123 (section 7); fps/notes/ocarina-banana-state.md banana-state-21; raw Kaoz625/BananaNative tag v0.3.54 dm/games/0400486024DEC000/README.md measured paragraph	none	none
+D7.197	ok	research/fps/04-gta-v-in-gamenative.md section 2 L53-63	none	none
+D7.198	ok	research/fps/04-gta-v-in-gamenative.md section 2 L65	none	none

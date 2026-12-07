@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.54	ok	research/12-fold7-heat-fix/evidence/W12 W12-3, W12-6; 05-samsung-settings.md s8	none	none
+D10.55	ok	W11-10 and line 137 (Android guide quote); 05-samsung-settings.md s7; report 11 D28c	none	none
+D10.57	ok	STATE/D11.12/O11.15/D11.127 chain show; doctor bundle not stored (corroborated by D10.172 reads)	none	none
+D10.58	ok	logs/2026-12-05-1447-kernel.txt (same kernel/4096); doctor bundle not stored	none	none
+D10.59	ok	chain D10.99; doctor bundle not stored	none	none
+D10.60	ok	kit/f7kit/doctor.py:47,207; D10.137	none	none
+D10.61	ok	logs/2026-12-03-meminfo.txt	none	none
+D10.62	ok	logs/2026-12-03-meminfo.txt (zram0 1408068; 20971516-16640764=4330752 kB=4.13 GiB)	none	none
+D10.63	ok	owner chat only	none	none
+D10.64	ok	kit/f7kit/adb.py:93	none	none
+D10.65	ok	verify-T1 P-T1-02/P-T1-12, verify-T2 S-T2-09	none	none
+D10.66	ok	verify-T2 S-T2-01; run A log line 244	none	none
+D10.67	ok	verify-T2 P-T2-10	none	none
+D10.68	partly	verify-T3 P-T3-06; D10.255, D10.256, D10.171, D10.143 via chain show	Mark 'Refined by D10.256' names a line that does not refine D10.68 (it is about the root-only perfcounter switch, refining D10.34; only D10.255 says 'Refines D10.68')	Change 'Refined by D10.255, D10.256.' to 'Refined by D10.255.'
+D10.69	ok	verify-T3 P-T3-08	none	none
+D10.70	ok	verify-T3 P-T3-09	none	none
+D10.71	ok	verify-T3 P-T3-10	none	none
+D10.72	ok	verify-T3 P-T3-11	none	none
+D10.73	ok	verify-T4 P-T4-intro(b), P-T4-03	none	none
+D10.74	ok	verify-T6 P-INTRO-swap-1, P-T6-04	none	none
+D10.75	ok	verify-T6 P-INTRO-swap-2	none	none
+D10.76	ok	verify-T6 P-INTRO-swap-3, P-T6-05, new 1	none	none
+D10.77	ok	meminfo log; run E log 8995 max of 1-4 Dec logs; a2 log 9498; verify-T6 new 4	none	none
+D10.78	ok	verify-T6 P-T6-02	none	none
+D10.79	wrong	verify-T6.md P-T6-03 quote	Row has zramsize=2147683648; source gist: zramsize=2147483648 (2 GiB)	"Replace ""zramsize=2147683648,auto_configure"" with ""zramsize=2147483648,auto_configure"""
+D10.80	ok	verify-T6 P-T6-08	none	none
+D10.81	ok	verify-T6 new 2	none	none
+D10.82	ok	verify-T6 new 3	none	none
+D10.83	ok	verify-T6 P-T6-C-1	none	none
+D10.84	ok	verify-V2 B1/N2 (report only)	none	none
+D10.85	ok	verify-V2 B2	none	none
+D10.86	wrong	chain-inbox/2026-12-04-gemini-research-2/verification/verify-V1.md (folder exists as 2026-...); N6	Link path reads 2226-12-04; the folder is 2026-12-04-gemini-research-2	"Replace ""../chain-inbox/2226-12-04-gemini-research-2/verification/verify-V1.md"" with ""../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V1.md"""
+D10.87	ok	verify-V2 K14	none	none
+D10.88	ok	verify-V4 S-prose-a2, S3	none	none
+D10.89	ok	verify-V4 S-prose-b1,b4; verify-V5 S9; D10.160	none	none
