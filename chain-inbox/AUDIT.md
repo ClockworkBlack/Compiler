@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 2261; pass: 2261; fail: 0.
-- Lines that touch an existing chain line (compare them first): 758.
+- Staged lines: 2246; pass: 2246; fail: 0.
+- Lines that touch an existing chain line (compare them first): 753.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -270,18 +270,13 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | QFD7 | `chain-inbox/2026-12-04-queue/expert-link14.md:25` | touches D14.2: compare before folding in |
 | QFD8 | `chain-inbox/2026-12-04-queue/expert-link14.md:26` | touches D14.1: compare before folding in |
 | QFD12 | `chain-inbox/2026-12-04-queue/expert-link14.md:29` | touches L14.2: compare before folding in |
-| WID2 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:30` | touches D12.2: compare before folding in |
-| WID11 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:39` | touches D12.56: compare before folding in |
-| WID12 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:40` | touches D11.21: compare before folding in |
-| WID15 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:42` | touches D11.21: compare before folding in |
-| WID16 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43` | touches D12.21, D12.9: compare before folding in |
-| WID17 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44` | touches D18.32: compare before folding in |
-| WID18 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45` | touches D12.10, D12.69: compare before folding in |
-| WID21 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:47` | touches D17.15, S17.21: compare before folding in |
-| WID23 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:48` | touches D11.37, D12.25, D12.26: compare before folding in |
-| WID24 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:49` | touches D12.11: compare before folding in |
-| WID25 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:50` | touches D12.73: compare before folding in |
-| WID27 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52` | touches D12.60, D12.67, D12.69: compare before folding in |
+| WID17 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:30` | touches D18.32: compare before folding in |
+| WID18 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:31` | touches D12.10, D12.69: compare before folding in |
+| WID21 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:33` | touches D17.15, S17.21: compare before folding in |
+| WID23 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:34` | touches D11.37, D12.25, D12.26: compare before folding in |
+| WID24 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35` | touches D12.11: compare before folding in |
+| WID25 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36` | touches D12.73: compare before folding in |
+| WID27 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:38` | touches D12.60, D12.67, D12.69: compare before folding in |
 | WJD1 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:29` | touches D12.67: compare before folding in |
 | WJD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:30` | touches S12.8: compare before folding in |
 | WJD6 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:33` | touches L12.11: compare before folding in |
@@ -909,7 +904,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | expert/dolphin | 0 | 0 | 87 | 1 |
 | expert/dxvk | 0 | 0 | 222 | 0 |
 | expert/fex | 0 | 0 | 93 | 0 |
-| expert/mesa | 0 | 0 | 144 | 0 |
+| expert/mesa | 0 | 0 | 143 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 25 |
@@ -935,4 +930,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-06-merge-rows | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-06-merged-kit | 0 | 0 | 0 | 8 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 1188 | 253 |
+| all | 0 | 2 | 1187 | 253 |

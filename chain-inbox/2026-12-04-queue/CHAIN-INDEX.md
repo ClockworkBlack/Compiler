@@ -584,7 +584,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 24 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 10 data, 3 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
@@ -696,7 +696,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12 (queued under link 2): NIR's metadata contract and Turnip's IO lowering
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5.md
 

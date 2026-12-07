@@ -15,3 +15,21 @@ WND13	hold	12	B12.5, C12.7, D12.93	none	yes
 WND14	hold	12	B12.5, D12.60	none	yes
 WND17	hold	12	B12.5, D12.55	none	yes
 WND18	hold	12	B12.5, D12.190, C12.7	none	yes
+WHD4	hold	12	D12.338, L12.71, WMD8 (held)	the staged 'after every successful pass' follows the switch's help text; the _PASS macro runs both after every pass, progress or not (report section 6); the cited section 4 does not hold the fact	no: held out of scope like WMD8; D12.338 holds both switch names, and the 6 Dec note calls WHD4 part of D12.338, so 'held as D12.338' is the alternative
+WHD6	held	12	D12.339	none	no: D12.339 lacks the two flag names, which only spell its stated effect; a refine is the alternative
+WHD8	fold	12	D12.340, D12.339	none	yes
+WID1	fold	12	D14.172, O12.19 (chain find: none)	none	yes
+WID2	fold	12	D12.318, D12.188, D12.195, D12.108, D12.2	none	yes
+WID3	held	12	D12.318, D12.188, D12.147	none	yes
+WID4	fold	12	D12.153, D12.178, D12.318 (chain find: none)	none	yes
+WID5	fold	12	D12.366, D12.199, D11.185	staged 'hardware without it'; the commit and the report name the A610 and A619-holi	yes
+WID6	fold	12	D12.152, O12.21, D15.52	none	yes
+WID7	fold	12	D12.306, D12.195, D12.376	none	yes
+WID8	held	12	D12.195, WID7 (folded here)	none	yes
+WID9	held	12	D12.199, D12.366	none	no: D12.199 lacks the function and field names, which only locate its stated effect; a refine is the alternative
+WID10	held	12	D12.201, D12.145, L12.46	none	no: D12.201 says 'broke A8xx rendering' where the commit says 'rendering and compute', and the flag name is not in the chain; a refine is the alternative
+WID11	fold	12	D12.148, D15.7, D12.56, L14.9	none	yes
+WID12	fold	12	D12.148, D12.149, D12.364, L15.16	the staged line says 'process-wide counter'; the commit says tracked across instances, the report keyed by the render node (0 on KGSL)	yes
+WID13	held	12	D12.149, D12.364	none	yes
+WID15	fold	12	D12.377, D12.109, D11.21	none	yes
+WID16	held	12	D12.371, D12.272, D12.369, D12.117, D12.9, D12.320	none	yes

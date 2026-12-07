@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 152; not cited yet: 144.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 296; in the chain: 153; not cited yet: 143.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 143 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -88,7 +88,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Algebraic rules | **not cited yet**; staged as WMD10, WMD9 |
 | 8. The compiler options: what a backend asks for | D12.185 |
 | 9. The optimisation loop | **not cited yet**; staged as WMD12 |
-| 10. IO: from variables to intrinsics, and linking | D12.339, D12.340 |
+| 10. IO: from variables to intrinsics, and linking | D12.339, D12.340, D12.392 |
 | 11. SPIR-V to NIR, and what runs right after | D12.186 |
 | 12. Serialisation and caches | **not cited yet**; staged as WMD15 |
 | 13. Unit tests | **not cited yet**; staged as WMD16 |
@@ -112,7 +112,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-04 |
 | 3. Objects: bases, casts, lifetimes | **not cited yet**; staged as WND3 |
 | 4. Dispatch: generated tables, per-generation entry points, common fallbacks | **not cited yet**; staged as WND4, WND5 |
-| 5. Extensions, features and properties | **not cited yet**; staged as WID1 |
+| 5. Extensions, features and properties | D12.393 |
 | 6. Graphics state: dynamic state, pipeline state, libraries | **not cited yet**; staged as WND6 |
 | 7. Queues, submission and sync | D12.188, D12.189, D12.190 |
 | 8. Shader stages, pipeline caches and the disk cache | D12.191, D12.192 |
@@ -139,12 +139,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | (the file as a whole) |
 | 2. Map | (the file as a whole) |
 | 3. Objects, and creating them | D12.194 |
-| 4. The kernel back ends | (the file as a whole) |
-| · KGSL in depth | (the file as a whole) |
-| · msm and virtio, briefly | (the file as a whole) |
-| 5. Buffer objects and memory | (the file as a whole) |
+| 4. The kernel back ends | D12.394 |
+| · KGSL in depth | D12.395, D12.396, D12.397, D12.398 |
+| · msm and virtio, briefly | (by its parent section) |
+| 5. Buffer objects and memory | D12.399, D12.400, D12.401 |
 | 6. Queue submission, end to end | D12.195 |
-| 7. Features and properties | D12.372 |
+| 7. Features and properties | D12.372, D12.402 |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199, D12.359 |
 | 9. TU_DEBUG and the other variables | (the file as a whole) |
 | 10. Tracing: u_trace, perfetto and RMV | (the file as a whole) |

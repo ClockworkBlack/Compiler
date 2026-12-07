@@ -19046,183 +19046,10 @@
    "from": "a PC, or phone with GTA V"
   },
   {
-   "id": "WID1",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's Vulkan runtime derives the SPIR-V capability set from a device's supported features and extensions (`vk_physical_device_get_spirv_capabilities()`), not from those the application enabled; `spirv_to_nir()` only warns \"Unsupported SPIR-V capability\" for a capability outside it and fails only for one it does not implement (`src/compiler/spirv/spirv_to_nir.c`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 5",
-   "belongs_to": "link 12; on Turnip a shader can use a capability the app never enabled, which DXVK and VKD3D-Proton rely on not doing",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.2: compare before folding in"
-   ],
-   "text": "Turnip's KGSL back end (`src/freedreno/vulkan/tu_knl_kgsl.cc`) lets the kernel choose GPU addresses (except capture-replay BOs), passes no residency list on submit, emulates timelines in user space, detects faults with `KGSL_PROP_GPU_RESET_STAT` per queue, offers one queue priority (`submitqueue_priority_count = 1`), and exposes neither `VK_EXT_physical_device_drm` nor `VK_KHR_display`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 4",
-   "belongs_to": "link 12; what every per-app Turnip on the Fold 7 runs on (D12.2, no root)",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.2"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID3",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:31",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "On KGSL Mesa's runtime takes the deferred submit mode (`VK_QUEUE_SUBMIT_MODE_DEFERRED`), because the timeline is emulated (`vk_sync_timeline`): a submit whose waits are not yet satisfied stays queued until a later flush.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 4",
-   "belongs_to": "link 12; wait-before-signal from VKD3D-Proton's fences is resolved in Turnip's user space on the phone",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:32",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip on KGSL creates one KGSL draw context per Vulkan queue with flags `KGSL_CONTEXT_SAVE_GMEM \\| KGSL_CONTEXT_NO_GMEM_ALLOC \\| KGSL_CONTEXT_PREAMBLE` and passes no priority; `KHR_display` fails at load (\"I can't KHR_display\"); external memory needs `/dev/dma_heap/system` or ION.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-   "belongs_to": "link 12; GameNative's Turnip cannot raise its GPU priority over other apps",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID5",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip on KGSL offers cached-coherent memory only if a `KGSL_MEMFLAGS_IOCOHERENT` write-back allocation works; `7395ae7494d` (22 May 2026) fixed the probe passing on hardware without it, because some KGSL versions strip unsupported flags silently instead of failing.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-   "belongs_to": "link 12; FEX's `tu_override_uncached_as_cache_coherent` (WCD38, `expert-fex-link13-09`) acts only if this probe passes on the phone",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip on KGSL reads `va_size` from `KGSL_PROP_GPU_VA64_SIZE`, else 0x4000000000 (256 GiB) when virtual BOs work; sets `is_perf_cntr_selectable` false, so `VK_KHR_performance_query` is never exposed on KGSL; and reports a suspend count of 0.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-   "belongs_to": "link 12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID7",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's KGSL wait errors: `ETIMEDOUT` is `VK_TIMEOUT`; `EDEADLK`, `EPROTO` (faulted since the last check) and `ENOENT` (context detached) mark the device lost; a reset status other than none or `KGSL_CTX_STAT_INNOCENT_CONTEXT_RESET_EXT` logs \"GPU faulted or hung\" and loses the device, while an innocent reset (another context hung the GPU) does not.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-   "belongs_to": "link 12 (link 15); the log lines that classify a `DEVICE_LOST` in GTA V on Turnip",
-   "links": [
-    12,
-    15
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip on KGSL reports a hang at the next fence, semaphore or queue-idle wait, not at the submit (the runtime calls `check_status` after waits); the strings to search are \"GPU faulted or hung\", \"submit failed\" and \"KGSL timestamp wait failed\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-   "belongs_to": "link 12; where in a log a Turnip hang shows",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WID9",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:29",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19240,156 +19067,10 @@
    "from": ""
   },
   {
-   "id": "WID10",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip restricts `TU_BO_ALLOC_NO_32B_ROLLOVER` to BOs that may be IB1s because all known CP firmware fetches a wrong IB after preemption when an IB1 crosses a 4 GiB boundary (`118ec7f45b1`, 25 Aug 2026). On KGSL the flag (bit 32, `KGSL_MEMFLAGS_FORCE_32BIT`) was dropped by a 32-bit flags field until `df911094d36`, and `cc656a6ce1e` narrowed it to IB1 BOs because shader-read data in the low 4 GiB \"breaks rendering and compute\" on A8xx; both landed 12 Nov 2026.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-   "belongs_to": "link 12; Mesa main between 25 Aug and 12 Nov 2026 had no working rollover workaround on KGSL",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.56: compare before folding in"
-   ],
-   "text": "Turnip's heap is one heap of `os_gpu_heap_size_calculate()` (`src/util/os_misc.h`): 25 % of RAM up to 1 GiB, 50 % up to 4 GiB, else 75 %, rounded down to a MiB, capped at `va_size` only when known; on KGSL `tu_knl_kgsl_load()` computes the heap before it reads `va_size`, so no cap applies. The budget reported is `min(heap, 0.9 × MemAvailable + used)`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-   "belongs_to": "link 12; with the Fold 7's MemTotal of 15,103 MiB this is 11,327 MiB, D12.56's probe heap",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.56"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.21: compare before folding in"
-   ],
-   "text": "Turnip's `vkAllocateMemory` fails with `VK_ERROR_OUT_OF_DEVICE_MEMORY` when heap usage already exceeds the heap or adding the BO would (\"Out of heap memory\"); usage is a process-wide counter, moved into Mesa's runtime by `a5b7ecdf797` (committed 25 Nov 2026).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-   "belongs_to": "link 12 (link 15); Enhanced on Turnip hits a hard 11,327 MiB GPU allocation ceiling, below the stock driver's 15,103 MiB (D11.21)",
-   "links": [
-    11,
-    12,
-    15
-   ],
-   "touches": [
-    "D11.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID13",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's drirc `heap_memory_percent` is a fraction from 0.0 to 1.0, not a percentage (`add_common_vk_options()` in `src/util/drirc_gen.py`); 0 means the heuristic of WID11.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-   "belongs_to": "link 12; the knob that would raise WID12's ceiling in a private build",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID15",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D11.21: compare before folding in"
-   ],
-   "text": "Turnip's limits at the pin: `maxUniformBufferRange` 0x10000, `minUniformBufferOffsetAlignment` 64, `minStorageBufferOffsetAlignment` 4, `maxPushConstantsSize` 256, `maxPushDescriptors` 32, `nonCoherentAtomSize` 64, `sparseAddressSpaceSize` = `va_size`. Not exposed: `EXT_shader_object`, `EXT_mesh_shader`, device-generated commands.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
-   "belongs_to": "link 12; against D11.21 (Qualcomm's .39: uniform alignment 256 B, storage 64 B): the two drivers hand DXVK different alignments",
-   "links": [
-    11,
-    12
-   ],
-   "touches": [
-    "D11.21"
-   ],
-   "from": ""
-  },
-  {
-   "id": "WID16",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D12.21, D12.9: compare before folding in"
-   ],
-   "text": "On the Adreno 830 Turnip takes templates `a7xx_base, a7xx_gen3, a8xx_base, a8xx_gen1, a8xx_vpc_cache_lg`; `a8xx_base` sets `supports_double_threadsize = False`, a texel-buffer limit of 2^29 − 1 elements and a storage-buffer limit of 2^31 − 1 bytes (`src/freedreno/common/freedreno_devices.py`), so the subgroup size is 64 and the texel-buffer and SSBO emulation options change nothing there.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
-   "belongs_to": "link 12; agrees with D12.9 for upstream; community builds that turn 128-wide waves on (D12.21) override this",
-   "links": [
-    12
-   ],
-   "touches": [
-    "D12.21",
-    "D12.9"
-   ],
-   "from": ""
-  },
-  {
    "id": "WID17",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19416,7 +19097,7 @@
    "id": "WID18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:31",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19442,7 +19123,7 @@
    "id": "WID19",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:46",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:32",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19464,7 +19145,7 @@
    "id": "WID21",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:47",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:33",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19491,7 +19172,7 @@
    "id": "WID23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:48",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:34",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19519,7 +19200,7 @@
    "id": "WID24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:49",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:35",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19544,7 +19225,7 @@
    "id": "WID25",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:50",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:36",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19569,7 +19250,7 @@
    "id": "WID26",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:51",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19590,7 +19271,7 @@
    "id": "WID27",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:38",
    "ok": true,
    "problems": [],
    "notes": [
@@ -19617,7 +19298,7 @@
    "id": "WIL1",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:58",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:44",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19640,7 +19321,7 @@
    "id": "WIL2",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:59",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:45",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19664,7 +19345,7 @@
    "id": "WIL3",
    "kind": "L",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:60",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:46",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -19687,7 +19368,7 @@
    "id": "WIO1",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:66",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:52",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -21828,27 +21509,6 @@
    "problems": [],
    "notes": [],
    "text": "Turnip's `ir3_nir_lower_io()` (`src/freedreno/ir3/ir3_nir.c`) lowers shader inputs and outputs with `nir_lower_io_lower_64bit_to_32 \\| nir_lower_io_use_interpolated_input_intrinsics`, so 64-bit varyings become 32-bit pairs and fragment inputs become `load_interpolated_input` with a `nir_io_semantics` slot.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 10",
-   "belongs_to": "link 12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WHD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link2.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "`nir_opt_varyings_bulk()` requires scalar ALU and IO, 64-bit varyings already lowered and, when the consumer is a fragment shader, vertex divergence computed on the producer (the comment under \"Usage\" in `src/compiler/nir/nir_opt_varyings.c`).",
    "labels": [
     "[doc]"
    ],
@@ -51572,7 +51232,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 144,
+   "staged": 143,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {

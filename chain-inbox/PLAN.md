@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**2,063 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**2,048 staged lines** wait, 0 of them failing the audit; 226 name no link. Not counted here: 6 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 76 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -41,10 +41,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `11-gpu-and-qualcomm-driver.3.md` | 55,991 | 57,344 | 1,353 | **full** |
 | `11-gpu-and-qualcomm-driver.4.md` | 41,714 | 57,344 | 15,630 |  |
 | `12-turnip-and-driver-loading.md` | 58,284 | 57,344 | -940 | **full** |
-| `12-turnip-and-driver-loading.2.md` | 59,364 | 57,344 | -2,020 | **full** |
-| `12-turnip-and-driver-loading.3.md` | 57,893 | 57,344 | -549 | **full** |
-| `12-turnip-and-driver-loading.4.md` | 55,942 | 57,344 | 1,402 | **full** |
-| `12-turnip-and-driver-loading.5.md` | 13,639 | 57,344 | 43,705 |  |
+| `12-turnip-and-driver-loading.2.md` | 59,403 | 57,344 | -2,059 | **full** |
+| `12-turnip-and-driver-loading.3.md` | 57,913 | 57,344 | -569 | **full** |
+| `12-turnip-and-driver-loading.4.md` | 56,002 | 57,344 | 1,342 | **full** |
+| `12-turnip-and-driver-loading.5.md` | 18,716 | 57,344 | 38,628 |  |
 | `13-wine-proton-fex.md` | 58,359 | 57,344 | -1,015 | **full** |
 | `13-wine-proton-fex.2.md` | 57,548 | 57,344 | -204 | **full** |
 | `13-wine-proton-fex.3.md` | 57,027 | 57,344 | 317 | **full** |
@@ -52,7 +52,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `14-dxvk.md` | 59,848 | 57,344 | -2,504 | **full** |
 | `14-dxvk.2.md` | 56,293 | 57,344 | 1,051 | **full** |
 | `14-dxvk.3.md` | 28,773 | 57,344 | 28,571 |  |
-| `15-vkd3d-proton.md` | 58,209 | 57,344 | -865 | **full** |
+| `15-vkd3d-proton.md` | 58,229 | 57,344 | -885 | **full** |
 | `15-vkd3d-proton.2.md` | 16,761 | 57,344 | 40,583 |  |
 | `16-gamenative-app.md` | 57,762 | 57,344 | -418 | **full** |
 | `16-gamenative-app.2.md` | 17,707 | 57,344 | 39,637 |  |
@@ -87,11 +87,11 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 8 | 31 | 20 · 9 · 2 | 2026-12-04-queue (18), 2026-12-04-queue-labels (12), pool (1) | 33,161 B | - | D8.1, D8.9, D8.10, D8.15, D8.16, D8.17, D8.18, D8.24 … |
 | 9 | 11 | 3 · 6 · 2 | 2026-12-04-queue-labels (6), 2026-12-04-queue (3), 2026-12-05-expert-measurement-gaps (1) | 17,403 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 43 | 20 · 9 · 14 | 2026-12-04-queue-labels (25), 2026-12-04-queue (6), 2026-12-04-gemini-research (5) | 8,011 B | 1 | D10.14, D10.15, D10.17, D10.19, D10.20, D10.23, D10.28, D10.38 … |
-| 11 | 100 | 61 · 17 · 22 | 2026-12-04-queue-labels (56), 2026-12-04-queue (35), 2026-12-05-fold7-reads (5) | 15,008 B | 1 | D11.6, D11.7, D11.10, D11.12, D11.13, D11.14, D11.18, D11.21 … |
-| 12 | 343 | 311 · 25 · 7 | 2026-12-04-queue (168), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (69) | 41,598 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.13 … |
+| 11 | 98 | 59 · 17 · 22 | 2026-12-04-queue-labels (56), 2026-12-04-queue (33), 2026-12-05-fold7-reads (5) | 15,008 B | 1 | D11.6, D11.7, D11.10, D11.12, D11.13, D11.14, D11.18, D11.21 … |
+| 12 | 328 | 296 · 25 · 7 | 2026-12-04-queue (153), 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue-labels (69) | 36,402 B | 2 | D12.2, D12.3, D12.7, D12.9, D12.10, D12.11, D12.12, D12.13 … |
 | 13 | 242 | 207 · 27 · 8 | 2026-12-04-queue (183), 2026-12-04-queue-labels (47), pool (12) | 26,185 B | 2 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
 | 14 | 466 | 390 · 54 · 22 | 2026-12-04-queue (435), 2026-12-04-queue-labels (22), pool (8) | 27,118 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
-| 15 | 58 | 45 · 10 · 3 | 2026-12-04-queue (29), 2026-12-04-queue-labels (28), pool (1) | 39,718 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
+| 15 | 56 | 43 · 10 · 3 | 2026-12-04-queue-labels (28), 2026-12-04-queue (27), pool (1) | 39,698 B | - | D15.1, D15.3, D15.5, D15.8, D15.10, D15.18, D15.20, D15.22 … |
 | 16 | 48 | 44 · 4 · 0 | 2026-12-04-queue-labels (34), 2026-12-04-queue (10), pool (4) | 39,219 B | - | D16.1, D16.2, D16.7, D16.10, D16.12, D16.13, D16.16, D16.17 … |
 | 17 | 71 | 61 · 10 · 0 | 2026-12-04-queue-labels (38), 2026-12-04-queue (32), pool (1) | 42,463 B | - | D17.1, D17.2, D17.3, D17.5, D17.6, D17.8, D17.15, D17.16 … |
 | 18 | 227 | 187 · 25 · 15 | 2026-12-04-queue-labels (184), 2026-12-04-queue (33), pool (10) | 44,134 B | 2 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
@@ -102,7 +102,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-18 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+17 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
@@ -112,7 +112,6 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D7.25 | live | TVD7 | Cold against sustained in GTA V. The one phone with both figures, the Xiaomi 17T Pro (cooling not stated), ran scripted city driving at about 0.7–0.8 of its ben |
 | D10.20 | live | UYD2 | LLVM's `oryon-1` CPU model is Armv8.6-A plus NEON, crypto (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authe |
 | D10.38 | live | KBD23 | 16 KB pages: Google Play requires 16 KB support from apps that target API 35 or newer and from 1 Feb 2027 will not accept updates without it. NDK r28+ aligns fo |
-| D11.21 | live | WID15 | Memory and limits on .39: an image heap of 15,103 MiB, equal to MemTotal (line 368); guest memory type 6 (0xf: device local, host visible, coherent and cached)  |
 | C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
 | D13.18 | live | VUD16 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | L13.17 | replaced | VVD12, VVL1 | **Replaced by L13.41.** Was: "Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path." |

@@ -4,10 +4,10 @@
  "totals": {
   "slices": 271,
   "sections": 2469,
-  "data": 1346,
+  "data": 1331,
   "logic": 172,
   "open": 147,
-  "checked_src": 717,
+  "checked_src": 707,
   "checked_repo": 85,
   "contradictions": 5
  },
@@ -32816,220 +32816,9 @@
    ],
    "lines": [
     {
-     "id": "WID1",
-     "kind": "D",
-     "line": 29,
-     "text": "Mesa's Vulkan runtime derives the SPIR-V capability set from a device's supported features and extensions (`vk_physical_device_get_spirv_capabilities()`), not from those the application enabled; `spirv_to_nir()` only warns \"Unsupported SPIR-V capability\" for a capability outside it and fails only for one it does not implement (`src/compiler/spirv/spirv_to_nir.c`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/04-vulkan-runtime.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 82
-      }
-     ],
-     "source_text": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 5",
-     "belongs_to": "link 12; on Turnip a shader can use a capability the app never enabled, which DXVK and VKD3D-Proton rely on not doing",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID2",
-     "kind": "D",
-     "line": 30,
-     "text": "Turnip's KGSL back end (`src/freedreno/vulkan/tu_knl_kgsl.cc`) lets the kernel choose GPU addresses (except capture-replay BOs), passes no residency list on submit, emulates timelines in user space, detects faults with `KGSL_PROP_GPU_RESET_STAT` per queue, offers one queue priority (`submitqueue_priority_count = 1`), and exposes neither `VK_EXT_physical_device_drm` nor `VK_KHR_display`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 92
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 4",
-     "belongs_to": "link 12; what every per-app Turnip on the Fold 7 runs on (D12.2, no root)",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.2"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID3",
-     "kind": "D",
-     "line": 31,
-     "text": "On KGSL Mesa's runtime takes the deferred submit mode (`VK_QUEUE_SUBMIT_MODE_DEFERRED`), because the timeline is emulated (`vk_sync_timeline`): a submit whose waits are not yet satisfied stays queued until a later flush.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "4",
-       "heading": "",
-       "found_at_line": 92
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 4",
-     "belongs_to": "link 12; wait-before-signal from VKD3D-Proton's fences is resolved in Turnip's user space on the phone",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID4",
-     "kind": "D",
-     "line": 32,
-     "text": "Turnip on KGSL creates one KGSL draw context per Vulkan queue with flags `KGSL_CONTEXT_SAVE_GMEM | KGSL_CONTEXT_NO_GMEM_ALLOC | KGSL_CONTEXT_PREAMBLE` and passes no priority; `KHR_display` fails at load (\"I can't KHR_display\"); external memory needs `/dev/dma_heap/system` or ION.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "KGSL in depth",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-     "belongs_to": "link 12; GameNative's Turnip cannot raise its GPU priority over other apps",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID5",
-     "kind": "D",
-     "line": 33,
-     "text": "Turnip on KGSL offers cached-coherent memory only if a `KGSL_MEMFLAGS_IOCOHERENT` write-back allocation works; `7395ae7494d` (22 May 2026) fixed the probe passing on hardware without it, because some KGSL versions strip unsupported flags silently instead of failing.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "KGSL in depth",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-     "belongs_to": "link 12; FEX's `tu_override_uncached_as_cache_coherent` (WCD38, `expert-fex-link13-09`) acts only if this probe passes on the phone",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID6",
-     "kind": "D",
-     "line": 34,
-     "text": "Turnip on KGSL reads `va_size` from `KGSL_PROP_GPU_VA64_SIZE`, else 0x4000000000 (256 GiB) when virtual BOs work; sets `is_perf_cntr_selectable` false, so `VK_KHR_performance_query` is never exposed on KGSL; and reports a suspend count of 0.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "KGSL in depth",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-     "belongs_to": "link 12",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID7",
-     "kind": "D",
-     "line": 35,
-     "text": "Turnip's KGSL wait errors: `ETIMEDOUT` is `VK_TIMEOUT`; `EDEADLK`, `EPROTO` (faulted since the last check) and `ENOENT` (context detached) mark the device lost; a reset status other than none or `KGSL_CTX_STAT_INNOCENT_CONTEXT_RESET_EXT` logs \"GPU faulted or hung\" and loses the device, while an innocent reset (another context hung the GPU) does not.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "KGSL in depth",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-     "belongs_to": "link 12 (link 15); the log lines that classify a `DEVICE_LOST` in GTA V on Turnip",
-     "links": [
-      12,
-      15
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID8",
-     "kind": "D",
-     "line": 36,
-     "text": "Turnip on KGSL reports a hang at the next fence, semaphore or queue-idle wait, not at the submit (the runtime calls `check_status` after waits); the strings to search are \"GPU faulted or hung\", \"submit failed\" and \"KGSL timestamp wait failed\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "KGSL in depth",
-       "found_at_line": 107
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"KGSL in depth\"",
-     "belongs_to": "link 12; where in a log a Turnip hang shows",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
      "id": "WID9",
      "kind": "D",
-     "line": 37,
+     "line": 29,
      "text": "Turnip's `tu_bo_init_new_explicit_iova()` (`tu_knl.cc`) swaps an uncached memory request for the cached-coherent type when the drirc option `tu_override_uncached_as_cache_coherent` set `preferred_uncached_as_cached_index`.",
      "label": "[doc]",
      "labels": [
@@ -33053,175 +32842,9 @@
      "contradicts": []
     },
     {
-     "id": "WID10",
-     "kind": "D",
-     "line": 38,
-     "text": "Turnip restricts `TU_BO_ALLOC_NO_32B_ROLLOVER` to BOs that may be IB1s because all known CP firmware fetches a wrong IB after preemption when an IB1 crosses a 4 GiB boundary (`118ec7f45b1`, 25 Aug 2026). On KGSL the flag (bit 32, `KGSL_MEMFLAGS_FORCE_32BIT`) was dropped by a 32-bit flags field until `df911094d36`, and `cc656a6ce1e` narrowed it to IB1 BOs because shader-read data in the low 4 GiB \"breaks rendering and compute\" on A8xx; both landed 12 Nov 2026.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-     "belongs_to": "link 12; Mesa main between 25 Aug and 12 Nov 2026 had no working rollover workaround on KGSL",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID11",
-     "kind": "D",
-     "line": 39,
-     "text": "Turnip's heap is one heap of `os_gpu_heap_size_calculate()` (`src/util/os_misc.h`): 25 % of RAM up to 1 GiB, 50 % up to 4 GiB, else 75 %, rounded down to a MiB, capped at `va_size` only when known; on KGSL `tu_knl_kgsl_load()` computes the heap before it reads `va_size`, so no cap applies. The budget reported is `min(heap, 0.9 × MemAvailable + used)`.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-     "belongs_to": "link 12; with the Fold 7's MemTotal of 15,103 MiB this is 11,327 MiB, D12.56's probe heap",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.56"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID12",
-     "kind": "D",
-     "line": 40,
-     "text": "Turnip's `vkAllocateMemory` fails with `VK_ERROR_OUT_OF_DEVICE_MEMORY` when heap usage already exceeds the heap or adding the BO would (\"Out of heap memory\"); usage is a process-wide counter, moved into Mesa's runtime by `a5b7ecdf797` (committed 25 Nov 2026).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "5",
-       "heading": "",
-       "found_at_line": 161
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-     "belongs_to": "link 12 (link 15); Enhanced on Turnip hits a hard 11,327 MiB GPU allocation ceiling, below the stock driver's 15,103 MiB (D11.21)",
-     "links": [
-      12,
-      15
-     ],
-     "chain_ids": [
-      "D11.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID13",
-     "kind": "D",
-     "line": 41,
-     "text": "Turnip's drirc `heap_memory_percent` is a fraction from 0.0 to 1.0, not a percentage (`add_common_vk_options()` in `src/util/drirc_gen.py`); 0 means the heuristic of WID11.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "",
-       "heading": "Pitfalls",
-       "found_at_line": 388
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), \"Pitfalls\"",
-     "belongs_to": "link 12; the knob that would raise WID12's ceiling in a private build",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WID15",
-     "kind": "D",
-     "line": 42,
-     "text": "Turnip's limits at the pin: `maxUniformBufferRange` 0x10000, `minUniformBufferOffsetAlignment` 64, `minStorageBufferOffsetAlignment` 4, `maxPushConstantsSize` 256, `maxPushDescriptors` 32, `nonCoherentAtomSize` 64, `sparseAddressSpaceSize` = `va_size`. Not exposed: `EXT_shader_object`, `EXT_mesh_shader`, device-generated commands.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 227
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
-     "belongs_to": "link 12; against D11.21 (Qualcomm's .39: uniform alignment 256 B, storage 64 B): the two drivers hand DXVK different alignments",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D11.21"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "WID16",
-     "kind": "D",
-     "line": 43,
-     "text": "On the Adreno 830 Turnip takes templates `a7xx_base, a7xx_gen3, a8xx_base, a8xx_gen1, a8xx_vpc_cache_lg`; `a8xx_base` sets `supports_double_threadsize = False`, a texel-buffer limit of 2^29 − 1 elements and a storage-buffer limit of 2^31 − 1 bytes (`src/freedreno/common/freedreno_devices.py`), so the subgroup size is 64 and the texel-buffer and SSBO emulation options change nothing there.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/05-turnip-architecture.md",
-       "section": "7",
-       "heading": "",
-       "found_at_line": 227
-      }
-     ],
-     "source_text": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
-     "belongs_to": "link 12; agrees with D12.9 for upstream; community builds that turn 128-wide waves on (D12.21) override this",
-     "links": [
-      12
-     ],
-     "chain_ids": [
-      "D12.21",
-      "D12.9"
-     ],
-     "contradicts": []
-    },
-    {
      "id": "WID17",
      "kind": "D",
-     "line": 44,
+     "line": 30,
      "text": "Turnip's pipeline-cache UUID (`tu_device_get_cache_uuid()`) hashes the driver's build id, the low 32 bits of the chip id, `uche_trap_base` and the device's compiler-options bitfield, so any Turnip build change empties the app's Turnip pipeline cache.",
      "label": "[doc]",
      "labels": [
@@ -33250,7 +32873,7 @@
     {
      "id": "WID18",
      "kind": "D",
-     "line": 45,
+     "line": 31,
      "text": "Mesa `e984ef294ea` (8 Oct 2026) and `1da50a1b940` (8 Oct) fixed KGSL zero-timeout waits (\"wait forever\") and lost sync objects on merge; `baa85bd0782` (21 Nov 2026) fixed `kgsl_syncobj_wait_any()` reading an uninitialised vector and carries \"Assisted-by: LLM\", as do several KGSL fixes of autumn 2026.",
      "label": "[doc]",
      "labels": [
@@ -33279,7 +32902,7 @@
     {
      "id": "WID19",
      "kind": "D",
-     "line": 46,
+     "line": 32,
      "text": "Turnip's `queue_submit()` returns from early error paths with `submit_mutex` still held (a failed `tu_insert_dynamic_cmdbufs()`, a failed `tu_submit_create()` that then returns `VK_SUCCESS`, a failed patchpoint resolve), so after such an out-of-memory failure the next submit on that device deadlocks.",
      "label": "[inferred]",
      "labels": [
@@ -33306,7 +32929,7 @@
     {
      "id": "WID21",
      "kind": "D",
-     "line": 47,
+     "line": 33,
      "text": "`FD_DEV_FEATURES=name=value:…` accepts every property and quirk name any entry sets (quirks by full field name, such as `QCTDD13523866_dummy_alu`); an unknown name logs \"Invalid feature\" and calls `exit(1)` inside the app that loaded the driver; top-level sizes (`gmem_size`, `num_ccu`) cannot be overridden.",
      "label": "[doc]",
      "labels": [
@@ -33336,7 +32959,7 @@
     {
      "id": "WID23",
      "kind": "D",
-     "line": 48,
+     "line": 34,
      "text": "Mesa's Adreno 830 entry (`add_gpus()` for \"Adreno (TM) 830\"): GMEM 12 MiB, 6 CCUs, 3 slices, tiles aligned 96 × 32 and at most 16416 × 16384, 32 VSC pipes, `cs_shared_mem_size` 32 KiB, `wave_granularity` 2, `fibers_per_sp` 4096 (64 × 2 × 32).",
      "label": "[doc]",
      "labels": [
@@ -33366,7 +32989,7 @@
     {
      "id": "WID24",
      "kind": "D",
-     "line": 49,
+     "line": 35,
      "text": "On the Adreno 830 the quirk `QCTDD10982019_double_pvtmem_size` doubles per-wave private memory (\"Hw calculates pvtmem address using wave128\", `791d6d0fafe`, 24 Nov 2026), and `QCTDD12766770_r8g8_fc_alignment` keeps R8G8 images out of the generic clear, which \"may lead to a GPU fault\" (`use_generic_clear_for_image_clear()`, `tu_clear_blit.cc`).",
      "label": "[doc]",
      "labels": [
@@ -33394,7 +33017,7 @@
     {
      "id": "WID25",
      "kind": "D",
-     "line": 50,
+     "line": 36,
      "text": "Turnip offers the A830's ray-tracing extensions (`KHR_acceleration_structure`, `KHR_ray_query`, no ray-tracing pipelines) only when `has_sw_fuse` is set and KGSL's `KGSL_PROP_IS_RAYTRACING_ENABLED` says so (`tu_kgsl_get_raytracing()`).",
      "label": "[doc]",
      "labels": [
@@ -33422,7 +33045,7 @@
     {
      "id": "WID26",
      "kind": "D",
-     "line": 51,
+     "line": 37,
      "text": "Mesa's named Qualcomm quirks (`QCTDD…`, tested with `FD_QUIRK()` or `IR3_QUIRK()`) were introduced by `a3c6dff67a6` (Rob Clark, 28 Jul 2026), and older `*_quirk` properties were converted over the following weeks; builds based on Mesa before August 2026 carry the same workarounds under older property names.",
      "label": "[doc]",
      "labels": [
@@ -33448,7 +33071,7 @@
     {
      "id": "WID27",
      "kind": "D",
-     "line": 52,
+     "line": 38,
      "text": "Mesa's A830 properties (`9da2ebf09c0`, 17 Feb 2026) had a wrong `reg_size_vec4` on `a8xx_gen1` until `36109534948` (authored 23 Feb, landed 20 Mar 2026), and VPC position-cache sizes until `901c006e67b` (20 Nov 2026); a wrong property is a silent misrender, not an error.",
      "label": "[doc]",
      "labels": [
@@ -33478,7 +33101,7 @@
     {
      "id": "WIL1",
      "kind": "L",
-     "line": 58,
+     "line": 44,
      "text": "A `DEVICE_LOST` in GTA V on Turnip can be sorted from the log alone: \"GPU faulted or hung\" (a reset charged to this context), \"KGSL timestamp wait failed\" with `EPROTO`/`ENOENT`, or \"submit failed\"; an innocent reset caused by another app does not lose the device [inferred].",
      "from_chain": [
       "D12.36"
@@ -33496,7 +33119,7 @@
     {
      "id": "WIL2",
      "kind": "L",
-     "line": 59,
+     "line": 45,
      "text": "The probe's 11,327 MB heap (D12.56) is exactly upstream Turnip's 75 % rule on the phone's 15,103 MiB with no KGSL address-space cap, which confirms it came from Turnip's heap code; GTA V Enhanced on Turnip therefore has a hard GPU-allocation ceiling about 3.7 GiB below the stock driver's heap [inferred].",
      "from_chain": [
       "D11.21",
@@ -33515,7 +33138,7 @@
     {
      "id": "WIL3",
      "kind": "L",
-     "line": 60,
+     "line": 46,
      "text": "Turnip builds based on Mesa main between 25 Aug and 12 Nov 2026 ran on KGSL with the rollover flag silently dropped, so no 4 GiB workaround acted; V38 (base 19 Oct) and V39 (base 7 Nov) fall in that window, V30 (base 25 Apr) predates it, and only builds after 12 Nov carry both the working flag and its IB1-only scope [inferred]. A rare preemption-time wrong-IB hang is possible on V38/V39, not shown on any phone.",
      "from_chain": [
       "D12.60",
@@ -33532,7 +33155,7 @@
     {
      "id": "WIO1",
      "kind": "O",
-     "line": 66,
+     "line": 52,
      "text": "The full 32-bit `deviceID` Turnip reports on the phone, and whether KGSL offers cached-coherent memory there",
      "how": "`adb shell cmd gpu vkjson` cannot load Turnip; instead run the DirectX 12 probe or a Vulkan info tool inside a GameNative container on V30 with `TU_DEBUG=startup`, and read `deviceID` and the memory types (a type with HOST_CACHED and HOST_COHERENT)",
      "needs": "phone",
@@ -40929,32 +40552,6 @@
       "[doc]"
      ],
      "checked": "src",
-     "source": [
-      {
-       "file": "expert/mesa/03-nir.md",
-       "section": "10",
-       "heading": "",
-       "found_at_line": 239
-      }
-     ],
-     "source_text": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 10",
-     "belongs_to": "link 12",
-     "links": [
-      12
-     ],
-     "chain_ids": [],
-     "contradicts": []
-    },
-    {
-     "id": "WHD8",
-     "kind": "D",
-     "line": 22,
-     "text": "`nir_opt_varyings_bulk()` requires scalar ALU and IO, 64-bit varyings already lowered and, when the consumer is a fragment shader, vertex divergence computed on the producer (the comment under \"Usage\" in `src/compiler/nir/nir_opt_varyings.c`).",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
      "source": [
       {
        "file": "expert/mesa/03-nir.md",
