@@ -84,3 +84,16 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 - **Deferred** (`deferred-V21.jsonl`, the newest): ZKL1 (V22), UHL7 and UKL1 (V28), TKL1 (V52); and TGL2 (V52; deferred-V05), WEL3 (V33; deferred-V15), UQL1 (V53; deferred-V03), UCL1 (V54; deferred-V08). Pass each file with the batch that folds its premise.
 - **Kept staged for later premises** (`waiting-V.tsv`): KPL1 (V22), TQL1 (V66), QOL2 (V60, V61), NUL1 (V48), WFL2 (V33), WGL1 (V34), TCL5 (V52), KVL1 (V55); UFD6 and UFD8, checkable at the S25+ kernel mirror's raw files (path in the file).
 - **Twins in later batches** (`twins-V.tsv`): TCD9 (V52), TYD1 and UGD36 (V53), TSD6, and any the duplicate check finds.
+
+## Wave 4 (V22–V28), 7 Dec: in progress
+
+- **Folded so far:** V22, V24, V25 and V27, one commit a batch; `chain check`, `chain verify` (20 pass, 3 need the network) and the 376 tests pass after each. **Reviewed and folded next:** V23, V26 and V28 (their agents have finished; decision files in `out-V23`, `out-V26`, `out-V28`).
+- **Budget:** weekly 54 % (start of the session) to 56 % after all seven agents and four folds, MEASURED by `token_counter.py limits --probe`: about 2 points, under the wave's 4. The owner chose Make It Go for waves 4–10 with the whole-queue budget (28 points).
+- **The lead's scripts** are now kept here: `lead-fold.sh` (`dry B [deferred files]`, then `write B`) and `lead-commit.sh B` (message on stdin; set `CLAUDE_SESSION_URL` first).
+
+| Batch | Folded | Held | Kept staged | Lead's changes |
+|---|---|---|---|---|
+| V22 | 29 | 4 | 3 | ZKL1 folded (deferred in V21); KPL1 folded from waiting-V (written with D6.54's figures); KTD8 cut to the fault and the default, marking D3.20 refined; TKL1, UHL7, UKL1 deferred again (deferred-V22) |
+| V24 | 2 | 0 | 32 | none (31 Mesa process and compiler lines out of scope, B12.5) |
+| V25 | 11 | 4 | 19 | WHD6 and WID9 kept staged as out of scope (they add only code names to D12.339, D12.199); WID10 folds as D12.399 refining D12.201 |
+| V27 | 13 | 3 | 18 | WJD19 folds only its statistics sentence; WJD28 kept staged as out of scope |
