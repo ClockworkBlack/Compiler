@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 10; cited by the chain: 0; not cited: 10.
-- Sections: 16; in the chain: 0; not cited yet: 16.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/15-gemini-platform-and-observability`): 10 ready to fold in, 6 need a label first, 0 hold nothing to fold in.
+- Files: 11; cited by the chain: 0; not cited: 11.
+- Sections: 18; in the chain: 0; not cited yet: 18.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/15-gemini-platform-and-observability`): 11 ready to fold in, 7 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -18,6 +18,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `work/r1d-ci-release.md`: Batch D: the CI release checklist, the three highest-risk mistakes and the assumptions
 - `work/r2a-perfetto.md`: Batch E: Perfetto GPU clock, memory and heat capture without root (report 02, lines 1–124 and 126–461)
 - `work/r2b-driver-diffs.md`: Batch F: Adreno 830 and 840 Vulkan reports, driver diffs and VulkanCapsViewer privacy
+- `work/r2c-display-timing.md`: Batch G: frame and display timing, Android's Vulkan loader, adrenotools and frame measurement without root (report 02, lines 1–124 and 647–862)
 - `work/r2d-kit-additions.md`: Batch H: the five cheapest additions to an adb-only measurement kit, and the report's assumptions
 
 ## Files
@@ -101,6 +102,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Batch F: Adreno 830 and 840 Vulkan reports, driver diffs and VulkanCapsViewer privacy
 - **Labels used:** [8E] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| What this changes in the chain | **not cited yet** |
+| Assumptions and limits | **not cited yet** |
+
+### work/r2c-display-timing.md
+
+- **Title:** Batch G: frame and display timing, Android's Vulkan loader, adrenotools and frame measurement without root (report 02, lines 1–124 and 647–862)
+- **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
