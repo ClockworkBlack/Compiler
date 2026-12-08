@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 502; pass: 502; fail: 0.
-- Lines that touch an existing chain line (compare them first): 153.
+- Staged lines: 475; pass: 475; fail: 0.
+- Lines that touch an existing chain line (compare them first): 133.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -127,26 +127,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | FPD17 | `chain-inbox/2026-12-08-fps/README.md:30` | touches D5.33, D7.4: compare before folding in |
 | FPD18 | `chain-inbox/2026-12-08-fps/README.md:31` | touches C7.8, L7.19: compare before folding in |
 | FPD19 | `chain-inbox/2026-12-08-fps/README.md:32` | touches D7.23, L7.8: compare before folding in |
-| PGD1 | `chain-inbox/2026-12-08-pool-digest/README.md:20` | touches D16.2: compare before folding in |
-| PGD2 | `chain-inbox/2026-12-08-pool-digest/README.md:21` | touches C12.11, D12.68, D17.1, D17.2, D7.32, L12.21, O12.11: compare before folding in |
-| PGD3 | `chain-inbox/2026-12-08-pool-digest/README.md:22` | touches B16.4, C16.3, D16.23, L16.4, O16.1, O16.5: compare before folding in |
-| PGD4 | `chain-inbox/2026-12-08-pool-digest/README.md:23` | touches O16.5: compare before folding in |
-| PGD5 | `chain-inbox/2026-12-08-pool-digest/README.md:24` | touches D16.46, D16.47, D16.48, S16.1: compare before folding in |
-| PGD6 | `chain-inbox/2026-12-08-pool-digest/README.md:25` | touches D16.49, L16.19: compare before folding in |
-| PGD7 | `chain-inbox/2026-12-08-pool-digest/README.md:26` | touches B16.1, D16.35, L16.12, O16.3, S16.2: compare before folding in |
-| PGD8 | `chain-inbox/2026-12-08-pool-digest/README.md:27` | touches C17.7, D16.49, L16.2: compare before folding in |
-| PGD9 | `chain-inbox/2026-12-08-pool-digest/README.md:28` | touches D7.13, D8.48: compare before folding in |
-| PGD10 | `chain-inbox/2026-12-08-pool-digest/README.md:29` | touches D7.13, D7.38: compare before folding in |
-| PGD11 | `chain-inbox/2026-12-08-pool-digest/README.md:30` | touches D16.28, D7.13: compare before folding in |
-| PGD12 | `chain-inbox/2026-12-08-pool-digest/README.md:31` | touches D12.60, D15.16: compare before folding in |
-| PGD13 | `chain-inbox/2026-12-08-pool-digest/README.md:32` | touches D15.25, D15.44, L15.12: compare before folding in |
-| PGD14 | `chain-inbox/2026-12-08-pool-digest/README.md:33` | touches D12.64, D12.74, L15.12: compare before folding in |
-| PGD15 | `chain-inbox/2026-12-08-pool-digest/README.md:34` | touches D13.18, L13.16: compare before folding in |
-| PGD16 | `chain-inbox/2026-12-08-pool-digest/README.md:35` | touches C13.3, D13.10: compare before folding in |
-| PGD17 | `chain-inbox/2026-12-08-pool-digest/README.md:36` | touches B10.10, B13.12, B13.5, C13.3, C8.2, D13.46, D13.47, L13.10: compare before folding in |
-| PGD18 | `chain-inbox/2026-12-08-pool-digest/README.md:37` | touches O12.2, S12.3: compare before folding in |
-| PGD19 | `chain-inbox/2026-12-08-pool-digest/README.md:38` | touches C5.2, D18.46: compare before folding in |
-| PGD20 | `chain-inbox/2026-12-08-pool-digest/README.md:39` | touches L13.24: compare before folding in |
 | UDD1 | `chain-inbox/2026-12-08-upstream-dxvk/README.md:8` | touches D14.21, D14.25: compare before folding in |
 | UDD2 | `chain-inbox/2026-12-08-upstream-dxvk/README.md:9` | touches D14.11, L14.5, O14.5, O14.6: compare before folding in |
 | UDD3 | `chain-inbox/2026-12-08-upstream-dxvk/README.md:10` | touches C14.3, D14.19, L14.6, L17.12: compare before folding in |
@@ -168,7 +148,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 126 | 21 |
+| research | 7 | 127 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -199,8 +179,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | chain-inbox/2026-12-08-expert-fex | 4 | 0 | 0 |
 | chain-inbox/2026-12-08-expert-mesa | 2 | 2 | 0 |
 | chain-inbox/2026-12-08-fps | 2 | 2 | 0 |
-| chain-inbox/2026-12-08-pool-digest | 5 | 0 | 0 |
 | chain-inbox/2026-12-08-upstream-dxvk | 1 | 3 | 0 |
 | chain-inbox/2026-12-08-vulkan | 2 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1564 | 916 | 225 |
+| all | 1559 | 917 | 225 |
