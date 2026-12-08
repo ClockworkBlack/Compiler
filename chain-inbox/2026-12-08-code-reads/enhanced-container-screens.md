@@ -1,0 +1,9 @@
+# The owner's Enhanced container, read from its settings screens (8 Dec 2026)
+
+Staged, not in the chain. Read from screenshots of the container's Edit screens on the Fold 7 (GameNative, the build the phone runs). They answer part of O17.10 (the settings never written down).
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| OD1 | Enhanced's container, as set on 8 Dec: Wine proton-11.0-2-arm64ec-7014; Screen Size 1280x720 (16:9); Launch Steam Client on, Steam Type Headless; Graphics Driver Wrapper, version Turnip Gen8 V30; Display Server Gamescope; DX Wrapper VKD3D, DXVK 2.4.1-1-gplasync-0, VKD3D 3.1-gn1-0, Feature Level 12_0; Use Adrenotools Turnip on; Present Modes mailbox; Max Device Memory 0; FEXCore Preset Intermediate. VKD3D 3.1-gn1-0 is in the app's list, so the phone's build offers it. | [F7] | Screenshots of the Edit container screens (General, Graphics, Emulation), 8 Dec 2026 | Link 17; answers O17.10 in part (Use Adrenotools Turnip on, Screen Size 1280x720); link 15 (D15.38: the 3.1-gn1-0 entry is offered) |
+| OD2 | FEXCore Version is 2605 (the 64-bit emulator is FEXCore, greyed; the 32-bit emulator is Box64 0.3.7 with preset Performance). | [F7] | The Emulation screen, 8 Dec 2026 | Link 17; answers O17.10 in part (FEXCore Version); link 13 |
+| OD3 | The Environment screen lists, among others: VKD3D_SHADER_MODEL 6_0, TU_DEBUG noconform, MESA_VK_WSI_PRESENT_MODE mailbox, WRAPPER_MAX_IMAGE_COUNT 0, WINEESYNC on, MESA_SHADER_CACHE_MAX_SIZE 512MB, PULSE_LATENCY_MSEC 144. The rows above WRAPPER_MAX_IMAGE_COUNT were not in view. With Display Server Gamescope, GameNative drops MESA_VK_WSI_PRESENT_MODE and WRAPPER_MAX_IMAGE_COUNT at launch (CD8), so the two rows do nothing here. | [F7]; the launch rule [doc] | The Environment screen, 8 Dec 2026; GameNative v1.4.1 XServerScreen.kt:4718–4725 | Link 17 (S15.15: VKD3D_SHADER_MODEL line is in place); link 14 (CD8) |

@@ -1160,6 +1160,33 @@
    "notes": []
   },
   {
+   "id": "OD1",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.38, O17.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "OD2",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O17.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "OD3",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S15.15: compare before folding in"
+   ]
+  },
+  {
    "id": "GD1",
    "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:33",
    "ok": true,

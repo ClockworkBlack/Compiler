@@ -22,6 +22,7 @@ The owner asked for every [inferred] data line to be turned into a code read whe
 | [link4-what-to-build.md](link4-what-to-build.md) | 4, what to build | 19 | WD1–WD25 |
 | [link11-gpu.md](link11-gpu.md) | 11, GPU and Qualcomm's driver | 12 | GD1–GD11 |
 | [link12-turnip.md](link12-turnip.md) | 12, Turnip and driver loading | 11 | TD1–TD12 |
+| [enhanced-container-screens.md](enhanced-container-screens.md) | 17, 15, 13 (owner's Enhanced container) | 3 | OD1–OD3 |
 | [other-links-triage.md](other-links-triage.md) | 1–3, 5–8, 10, 13, 15–19 | 95 | ND1–ND14; the remaining yes and partly lines list the repository and file that would settle them |
 
 Each file starts with a triage table (can code settle it: yes, partly or no, and why), then the staged lines in the inbox form. Each staged line names the chain line it answers and whether it confirms, refines or contradicts it.

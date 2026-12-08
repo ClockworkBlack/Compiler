@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 477; pass: 477; fail: 0.
-- Lines that touch an existing chain line (compare them first): 77.
+- Staged lines: 480; pass: 480; fail: 0.
+- Lines that touch an existing chain line (compare them first): 80.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -24,6 +24,9 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| OD1 | `chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:7` | touches D15.38, O17.10: compare before folding in |
+| OD2 | `chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:8` | touches O17.10: compare before folding in |
+| OD3 | `chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:9` | touches S15.15: compare before folding in |
 | GD1 | `chain-inbox/2026-12-08-code-reads/link11-gpu.md:33` | touches D11.7: compare before folding in |
 | GD2 | `chain-inbox/2026-12-08-code-reads/link11-gpu.md:34` | touches D11.7: compare before folding in |
 | GD3 | `chain-inbox/2026-12-08-code-reads/link11-gpu.md:35` | touches D11.7: compare before folding in |
