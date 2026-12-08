@@ -1,2 +1,4 @@
 id	verdict	sources_read	finding	fix
 D14.190	ok	expert/dxvk/06 section 11 ("Swap-chain layers"); src: dxvk git show 9370ef15 (8 Aug 2026, v3.1~37), 1f1dfc65, 7046b43a (revert), c6f453f7 (v3.2~28); src/dxgi/dxgi_swapchain_dispatcher.h:19 at the pin	none	none
+D14.191	ok	expert/dxvk/06 section 11 ("Factory"); src: dxvk src/dxgi/dxgi_factory.cpp:269-298 at the pin	none	none
+D14.193	ok	expert/dxvk/01 section 3 "Installing into a Wine prefix"; src: dxvk src/vulkan/vulkan_loader.cpp:15-16,39; src/dxvk/dxvk_instance.cpp:195 at the pin; git 4d0d4558 (18 Jan 2023, v2.1~11); chain show D14.96	none	none
