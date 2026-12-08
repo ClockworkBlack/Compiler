@@ -26101,10 +26101,10 @@
  ],
  "queue": {
   "research": {
-   "ready": 0,
-   "needs a label": 1,
-   "staged": 38,
-   "nothing to fold in": 6
+   "ready": 1,
+   "needs a label": 3,
+   "staged": 20,
+   "nothing to fold in": 2
   },
   "kit/wine": {
    "ready": 0,
@@ -26137,10 +26137,10 @@
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
-   "ready": 0,
-   "needs a label": 0,
+   "ready": 6,
+   "needs a label": 5,
    "staged": 33,
-   "nothing to fold in": 4
+   "nothing to fold in": 6
   },
   "research/13-banana-native": {
    "ready": 0,
@@ -26167,16 +26167,22 @@
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
-   "ready": 0,
-   "needs a label": 0,
+   "ready": 3,
+   "needs a label": 3,
    "staged": 0,
-   "nothing to fold in": 0
+   "nothing to fold in": 2
   },
   "research/14-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
    "staged": 21,
    "nothing to fold in": 1
+  },
+  "research/15-gemini-platform-and-observability": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 0
   },
   "research/adreno-830": {
    "ready": 0,
@@ -26187,7 +26193,7 @@
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 84,
+   "staged": 81,
    "nothing to fold in": 10
   },
   "research/gamenative": {
@@ -26205,8 +26211,8 @@
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 17,
-   "nothing to fold in": 5
+   "staged": 16,
+   "nothing to fold in": 4
   },
   "research/turnip-adreno830": {
    "ready": 0,
@@ -26223,7 +26229,7 @@
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 50,
+   "staged": 48,
    "nothing to fold in": 2
   },
   "expert/dolphin": {
@@ -26775,7 +26781,7 @@
    "marked": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "403 tests, 59 in test_chain, test_search and test_verify; STATE.md says 403 and 59"
+   "detail": "418 tests, 59 in test_chain, test_search and test_verify; STATE.md says 418 and 59"
   },
   {
    "id": "V40",
