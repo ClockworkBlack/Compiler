@@ -1,0 +1,340 @@
+diff --git a/kit/f7kit/bench.py b/kit/f7kit/bench.py
+index 57b9427..d3361f1 100644
+--- a/kit/f7kit/bench.py
++++ b/kit/f7kit/bench.py
+@@ -728,6 +728,55 @@ def read_overruns(out_dir: str) -> int:
+         return 0
+ 
+ 
++# The files a capture writes into its run folder: none of them is the app's own log
++KIT_FILES = {"frames.csv", "samples.jsonl", "samples.csv", "events.jsonl", "overruns.jsonl", "run.json",
++             "summary.json", "summary.md"}
++
++
++def frame_steps(out_dir: str) -> Dict:
++    """The frame step's step-downs a run took, from the app's own log in its run folder (FPS 07, section 3, gap 7).
++
++    The app's log is Banana Native's Share log, copied into the run folder: the first file there, by name, that
++    `heat log` reads as a runner log (an `[nxlaunch]` or `[dm]` line; logcat.txt last). A step-down is a
++    `frame step: hold A → B` line that raised the hold by itself (heatlog.own_steps). Its time is the game's clock
++    from the newest `[longframe]` line before it, so the minutes count from the game's start, not the capture's.
++    Returns {"app_log": file name or None, "steps": count or None, "first_step_min": minutes or None}; with no app
++    log, steps is None, never 0."""
++    out: Dict = {"app_log": None, "steps": None, "first_step_min": None}
++    try:
++        names = sorted(os.listdir(out_dir), key=lambda n: (n == "logcat.txt", n))
++    except OSError:
++        return out
++    for name in names:
++        path = os.path.join(out_dir, name)
++        if name in KIT_FILES or not os.path.isfile(path):
++            continue
++        try:
++            with open(path, "rb") as fh:
++                parsed = heatlog.parse(heatlog.decode(fh.read()))
++        except OSError:
++            continue
++        if not parsed["runner_log"]:
++            continue
++        steps = heatlog.own_steps(parsed.get("holds", []))
++        out.update(app_log=name, steps=len(steps))
++        if steps and steps[0]["at_s"] is not None:
++            out["first_step_min"] = round(steps[-1]["at_s"] / 60.0, 1)
++        return out
++    return out
++
++
++def format_frame_steps(fs: Optional[Dict]) -> str:
++    """One run's step-downs in words: "no app log", "0", or "2, the first at 7.3 min" ("at ? min" when no
++    `[longframe]` line came before it)."""
++    if not fs or not fs.get("steps"):
++        return "no app log"
++    if not fs["steps"]:
++        return "0"
++    first = fs.get("first_step_min")
++    return f"{fs['steps']}, the first at {first:g} min" if first is not None else f"{fs['steps']}, the first at ? min"
++
++
+ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
+     """(Re)computes summary.json and summary.md from a run folder's files."""
+     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
+@@ -810,6 +859,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
+         with open(ts_path, encoding="utf-8", errors="replace") as fh:
+             summary["timestats"] = timestats_summary(fh.read(), meta.get("package") or "", meta.get("layer"))
+     summary["causes"] = classify(summary["floor"], th, dict(rel), samples)
++    summary["frame_steps"] = frame_steps(out_dir)
+     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
+         json.dump(summary, fh, indent=2)
+     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
+@@ -865,6 +915,11 @@ def render_md(sm: Dict) -> str:
+               f"All highlighted log events: {sm.get('events_all') or 'none'}"]
+     if sm.get("overruns"):
+         lines.append(f"Frame window overruns (frames lost between polls): {sm['overruns']}")
++    fs = sm.get("frame_steps")
++    if fs is not None:
++        lines.append(f"Frame step-downs the game took by itself: {format_frame_steps(fs)}"
++                     + (f" (from {fs['app_log']}, minutes on the game's clock)" if fs.get("app_log") else
++                        " (copy the game's Share log into the run folder and run 'f7 report' again)"))
+     if sm.get("warnings"):
+         lines.append(f"Warnings: {', '.join(sm['warnings'])}")
+     if sm.get("per_minute"):
+diff --git a/kit/f7kit/cli.py b/kit/f7kit/cli.py
+index 0f76119..cecfe20 100644
+--- a/kit/f7kit/cli.py
++++ b/kit/f7kit/cli.py
+@@ -318,11 +318,21 @@ def _load_summaries(dirs: List[str]) -> List[Dict]:
+     return out
+ 
+ 
++def steps_lines(dirs: Dict[str, List[str]]) -> List[str]:
++    """Each arm's frame step-downs and minutes to the first, run by run, read now from the app's log in each run
++    folder (bench.frame_steps), so a Share log copied in after the run counts (FPS 07, section 3, gap 7)."""
++    return [f"- Frame step-downs, {arm.upper()}: "
++            + "; ".join(f"run {i}: {bench.format_frame_steps(bench.frame_steps(d))}" for i, d in enumerate(ds, 1))
++            for arm, ds in dirs.items()]
++
++
+ def cmd_compare(args) -> int:
+     a, b = _load_summaries(args.a), _load_summaries(args.b)
+     for metric in stats.AB_METRICS:
+         r = stats.compare(a, b, metric)
+         print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
++    for line in steps_lines({"a": args.a, "b": args.b}):
++        print(line)
+     log.get().record("compare", a=args.a, b=args.b)
+     return EXIT_OK
+ 
+@@ -372,6 +382,7 @@ def cmd_ab(args) -> int:
+         if arm.get("in_app"):
+             s.info(f"Arm {arm_key.upper()} ({arm['label']}) is set in the app: {arm['in_app']}")
+     runs: Dict[str, List[Dict]] = {"a": [], "b": []}
++    dirs: Dict[str, List[str]] = {"a": [], "b": []}
+     for i, key in enumerate(order, 1):
+         arm = test[key]
+         s.info(f"--- run {i}/{len(order)}: arm {key.upper()} ({arm['label']})")
+@@ -394,6 +405,7 @@ def cmd_ab(args) -> int:
+         out_dir = s.path("ab", test["id"], re.sub(r"[^A-Za-z0-9._-]+", "_", label))
+         sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"])
+         runs[key].append(sm)
++        dirs[key].append(out_dir)
+         f = sm["frames"]
+         s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
+                f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}")
+@@ -405,6 +417,10 @@ def cmd_ab(args) -> int:
+     for arm in ("a", "b"):
+         verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
+         lines.append(f"- Floor verdicts, {arm.upper()}: " + ", ".join(verdicts))
++    lines += steps_lines(dirs)
++    if any(bench.frame_steps(d)["app_log"] is None for ds in dirs.values() for d in ds):
++        lines.append("- For the step-downs, copy each run's Share log (the game's menu) into its run folder, then run "
++                     "'f7 compare --a A-FOLDERS --b B-FOLDERS'.")
+     for metric in stats.AB_METRICS:
+         r = stats.compare(runs["a"], runs["b"], metric)
+         results[metric] = r
+@@ -985,9 +1001,7 @@ def cmd_heat(args) -> int:
+                 bad.append(f"{path}: cannot be read as a log ({e.strerror or e})")
+                 continue
+             # a log saved as UTF-16 or UTF-32 (some editors and share targets): decoded by its byte-order mark
+-            enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+-                                          (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
+-            parsed = heatlog.parse(raw.decode(enc, errors="replace"))
++            parsed = heatlog.parse(heatlog.decode(raw))
+             if not parsed["runner_log"]:       # not one "[nxlaunch]" or "[dm]" line: some other file
+                 bad.append(f"{path}: this does not look like a Banana Native log (it has no [nxlaunch] and no [dm] "
+                            "line). Use the file from the game's Share log.")
+@@ -1226,7 +1240,10 @@ def build_parser() -> argparse.ArgumentParser:
+     r.add_argument("run_dir")
+     r.set_defaults(func=cmd_report)
+ 
+-    cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...")
++    cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...",
++                        description="Compares two arms' run folders, metric by metric, then gives each run's frame "
++                                    "step-downs and the minutes to its first, from the game's Share log copied into "
++                                    "its run folder ('no app log' where there is none).")
+     cp.add_argument("--a", nargs="+", required=True)
+     cp.add_argument("--b", nargs="+", required=True)
+     cp.set_defaults(func=cmd_compare)
+@@ -1235,7 +1252,9 @@ def build_parser() -> argparse.ArgumentParser:
+                         description="Runs a manifest's A/B test, then a decision. The arms run in the order A B B A, "
+                                     "continued A B B A B A A B for four an arm (each pair holds both arms, and a "
+                                     "steady drift falls on both alike: chain L7.41); --shuffle runs them in a random "
+-                                    "order instead.")
++                                    "order instead. Its summary gives each run's frame step-downs and the minutes "
++                                    "to its first, from the game's Share log in the run folder ('no app log' where "
++                                    "there is none: copy the logs in, then run 'f7 compare').")
+     ab.add_argument("manifest")
+     ab.add_argument("test")
+     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
+diff --git a/kit/f7kit/heatlog.py b/kit/f7kit/heatlog.py
+index 9e64a19..2c4b1d2 100644
+--- a/kit/f7kit/heatlog.py
++++ b/kit/f7kit/heatlog.py
+@@ -254,6 +254,20 @@ def pass_mark(target: float) -> float:
+     return PASS_FPS.get(target, round(PASS_SHARE * target, 1))
+ 
+ 
++def decode(raw: bytes) -> str:
++    """A log's text: UTF-8, or UTF-16/32 by its byte-order mark (some editors and share targets save so)."""
++    enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
++                                  (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
++    return raw.decode(enc, errors="replace")
++
++
++def own_steps(holds: List[Dict]) -> List[Dict]:
++    """The frame step's step-downs the game took by itself: a `frame step: hold A → B` line that raised the hold
++    (B > A: fewer frames a second) for any reason but a change of the frame rate cap. A floor verdict counts such a
++    step as a failed minute (FPS 07, section 3, gaps 7 and 9)."""
++    return [h for h in holds if h["to"] > h["from"] and not h["why"].startswith("the cap changed")]
++
++
+ def parse(text: str) -> Dict:
+     """Everything the heat verdict needs from one log."""
+     out: Dict = {"pace": [], "overlay": [], "pipelines": [], "facts": {}, "lines": 0, "runner_log": False}
+@@ -533,7 +547,7 @@ def analyze(parsed: Dict) -> Dict:
+     holds = parsed.get("holds", [])
+     if holds:
+         by_cap = [h for h in holds if h["why"].startswith("the cap changed")]
+-        own_raise = [h for h in holds if h["to"] > h["from"] and h not in by_cap]
++        own_raise = own_steps(holds)
+         text = (f"The frame step changed its hold {len(holds)} time{'s' if len(holds) != 1 else ''} "
+                 f"({len(by_cap)} with a change of the frame rate cap)")
+         if own_raise:
+diff --git a/kit/tests/test_frame_steps.py b/kit/tests/test_frame_steps.py
+new file mode 100644
+index 0000000..7cc605a
+--- /dev/null
++++ b/kit/tests/test_frame_steps.py
+@@ -0,0 +1,133 @@
++"""FPS 07, section 3, gap 7: `f7 ab` and `f7 compare` give each run's frame step-downs and the minutes to its first,
++from the game's own log in the run folder, and say "no app log" where there is none, never 0."""
++
++import contextlib
++import io
++import json
++import os
++import tempfile
++import unittest
++from unittest import mock
++
++from helpers import FIXTURES  # noqa: F401  (puts the kit on sys.path)
++
++from f7kit import bench, cli, log
++
++# A Banana Native log: the game's clock comes from the [longframe] lines, and of three hold changes one followed a
++# change of the frame rate cap and one lowered the hold, so the game stepped down by itself twice, first at 7.5 min
++APP_LOG = "\n".join([
++    "[nxlaunch] device Adreno (TM) 830; driver system",
++    "[longframe] frame 100 (60.0 s) whole frame 70.0 ms",
++    "[nvn] frame step: hold 1 → 2 vsyncs at present 300 (the cap changed; 60 to 30)",
++    "[longframe] frame 9000 (450.0 s) whole frame 90.0 ms",
++    "[nvn] frame step: hold 2 → 3 vsyncs at present 13000 (three late frames in a row)",
++    "[nvn] frame step: hold 3 → 2 vsyncs at present 14000 (the cost fits again)",
++    "[longframe] frame 20000 (900.0 s) whole frame 95.0 ms",
++    "[nvn] frame step: hold 2 → 3 vsyncs at present 26000 (three late frames in a row)",
++]) + "\n"
++
++
++def run_folder(app_log=None, name="Share-log.txt", extra=None):
++    d = tempfile.mkdtemp()
++    for fname, text in (extra or {}).items():
++        with open(os.path.join(d, fname), "w", encoding="utf-8") as fh:
++            fh.write(text)
++    if app_log is not None:
++        with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
++            fh.write(app_log)
++    return d
++
++
++class FrameStepsTest(unittest.TestCase):
++    def test_counts_the_games_own_step_downs_and_the_first(self):
++        fs = bench.frame_steps(run_folder(APP_LOG))
++        self.assertEqual(fs, {"app_log": "Share-log.txt", "steps": 2, "first_step_min": 7.5})
++        self.assertEqual(bench.format_frame_steps(fs), "2, the first at 7.5 min")
++
++    def test_no_app_log_is_not_zero(self):
++        # the kit's own files and a logcat with no runner line are not the app's log
++        d = run_folder(extra={"summary.json": "{}", "frames.csv": "t_s,interval_ms\n", "logcat.txt": "boot\n"})
++        fs = bench.frame_steps(d)
++        self.assertIsNone(fs["steps"])
++        self.assertEqual(bench.format_frame_steps(fs), "no app log")
++        self.assertEqual(bench.format_frame_steps(None), "no app log")
++
++    def test_a_log_with_no_step_down_is_zero(self):
++        fs = bench.frame_steps(run_folder("[nxlaunch] device x\n[nvn] frame step: hold 1 → 2 vsyncs at present 5 "
++                                          "(the cap changed; 60 to 30)\n"))
++        self.assertEqual((fs["steps"], fs["first_step_min"]), (0, None))
++        self.assertEqual(bench.format_frame_steps(fs), "0")
++
++    def test_a_step_before_any_clock_has_no_minutes(self):
++        fs = bench.frame_steps(run_folder("[dm] start\n[nvn] frame step: hold 2 → 3 vsyncs at present 9 (late)\n"))
++        self.assertEqual((fs["steps"], fs["first_step_min"]), (1, None))
++        self.assertEqual(bench.format_frame_steps(fs), "1, the first at ? min")
++
++    def test_a_utf16_share_log_is_read(self):
++        d = tempfile.mkdtemp()
++        with open(os.path.join(d, "log.txt"), "wb") as fh:
++            fh.write(APP_LOG.encode("utf-16"))
++        self.assertEqual(bench.frame_steps(d)["steps"], 2)
++
++    def test_the_app_log_wins_over_logcat(self):
++        d = run_folder(APP_LOG, extra={"logcat.txt": "[nxlaunch] device x\n"})
++        self.assertEqual(bench.frame_steps(d)["app_log"], "Share-log.txt")
++
++
++class CompareStepsTest(unittest.TestCase):
++    def test_compare_prints_each_arms_steps(self):
++        a1, a2 = run_folder(APP_LOG), run_folder()
++        b1 = run_folder("[nxlaunch] device x\n")
++        for d in (a1, a2, b1):
++            with open(os.path.join(d, "summary.json"), "w", encoding="utf-8") as fh:
++                json.dump({"frames": {"median_fps": 30.0}, "floor": {"late_pct": 1.0}}, fh)
++        out = io.StringIO()
++        root = tempfile.mkdtemp()
++        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
++            rc = cli.main(["--log-dir", root, "-q", "compare", "--a", a1, a2, "--b", b1])
++        log.Session.current = None
++        self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
++        self.assertIn("- Frame step-downs, A: run 1: 2, the first at 7.5 min; run 2: no app log", out.getvalue())
++        self.assertIn("- Frame step-downs, B: run 1: 0", out.getvalue())
++
++
++class AbStepsTest(unittest.TestCase):
++    def test_ab_summary_gives_each_arms_steps(self):
++        m = {"id": "demo", "ab_tests": [{"id": "t", "question": "q?", "a": {"label": "one"}, "b": {"label": "two"}}]}
++
++        class Phone:
++            def ensure_device(self):
++                pass
++
++        def bench_stub(args, adb, label, out_dir, m_, path, arm_label):
++            os.makedirs(out_dir, exist_ok=True)
++            if arm_label == "two":      # only arm B's runs have the game's log in their folders
++                with open(os.path.join(out_dir, "Share-log.txt"), "w", encoding="utf-8") as fh:
++                    fh.write(APP_LOG)
++            return {"frames": {"median_fps": 30.0}, "verdict": {"pass": True}, "floor": {"result": "void"}}
++
++        root = tempfile.mkdtemp()
++        out = io.StringIO()
++        with mock.patch.object(cli, "_target", lambda ref, rank=None: (m, {})), \
++                mock.patch.object(cli, "_adb", lambda args: Phone()), \
++                mock.patch.object(cli, "_bench_from_args", bench_stub), \
++                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
++            rc = cli.main(["--log-dir", root, "-q", "ab", "demo", "t", "--runs", "2", "--cool-to", "0",
++                           "--no-launch", "--settle-s", "0.01", "--yes"])
++        log.Session.current = None
++        self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
++        text = out.getvalue()
++        self.assertIn("- Frame step-downs, A: run 1: no app log; run 2: no app log", text)
++        self.assertIn("- Frame step-downs, B: run 1: 2, the first at 7.5 min; run 2: 2, the first at 7.5 min", text)
++        self.assertIn("copy each run's Share log", text)
++
++
++class ReportStepsTest(unittest.TestCase):
++    def test_summary_md_names_the_steps(self):
++        sm = {"run": {}, "frames": {}, "thermal": {}, "verdict": {"pass": False, "reasons": []},
++              "frame_steps": {"app_log": None, "steps": None, "first_step_min": None}}
++        self.assertIn("Frame step-downs the game took by itself: no app log", bench.render_md(sm))
++
++
++if __name__ == "__main__":
++    unittest.main()
