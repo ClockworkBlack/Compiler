@@ -1160,6 +1160,114 @@
    "notes": []
   },
   {
+   "id": "GD1",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD2",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD3",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD4",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.38: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD5",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.38: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD6",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.47: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD7",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.28: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD8",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.28: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD9",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD10",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.52: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD11",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.52: compare before folding in"
+   ]
+  },
+  {
+   "id": "TD1",
+   "where": "chain-inbox/2026-12-08-code-reads/link12-turnip.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.5: compare before folding in"
+   ]
+  },
+  {
    "id": "CD1",
    "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:18",
    "ok": true,
@@ -1288,24 +1396,6 @@
   },
   {
    "id": "WD1",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.21: compare before folding in"
-   ]
-  },
-  {
-   "id": "WD2",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.21: compare before folding in"
-   ]
-  },
-  {
-   "id": "WD3",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:41",
    "ok": true,
    "problems": [],
@@ -1314,8 +1404,26 @@
    ]
   },
   {
-   "id": "WD4",
+   "id": "WD2",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD3",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD4",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:44",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1324,7 +1432,7 @@
   },
   {
    "id": "WD5",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:43",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:45",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1333,24 +1441,6 @@
   },
   {
    "id": "WD6",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ]
-  },
-  {
-   "id": "WD7",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.23: compare before folding in"
-   ]
-  },
-  {
-   "id": "WD8",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:46",
    "ok": true,
    "problems": [],
@@ -1359,7 +1449,7 @@
    ]
   },
   {
-   "id": "WD9",
+   "id": "WD7",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:47",
    "ok": true,
    "problems": [],
@@ -1368,7 +1458,7 @@
    ]
   },
   {
-   "id": "WD10",
+   "id": "WD8",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:48",
    "ok": true,
    "problems": [],
@@ -1377,8 +1467,26 @@
    ]
   },
   {
-   "id": "WD11",
+   "id": "WD9",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD10",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD11",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1387,7 +1495,7 @@
   },
   {
    "id": "WD12",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:50",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:52",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1396,7 +1504,7 @@
   },
   {
    "id": "WD13",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:51",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1405,7 +1513,7 @@
   },
   {
    "id": "WD14",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:52",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1414,7 +1522,7 @@
   },
   {
    "id": "WD15",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:53",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1423,7 +1531,7 @@
   },
   {
    "id": "WD16",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:54",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1432,7 +1540,7 @@
   },
   {
    "id": "WD17",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:55",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1441,7 +1549,7 @@
   },
   {
    "id": "WD18",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:56",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1450,7 +1558,7 @@
   },
   {
    "id": "WD19",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:57",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1459,7 +1567,7 @@
   },
   {
    "id": "WD20",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:58",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1468,7 +1576,7 @@
   },
   {
    "id": "WD21",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:59",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1477,24 +1585,6 @@
   },
   {
    "id": "WD22",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:60",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D4.37: compare before folding in"
-   ]
-  },
-  {
-   "id": "WD23",
-   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:61",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "no link named"
-   ]
-  },
-  {
-   "id": "WD24",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:62",
    "ok": true,
    "problems": [],
@@ -1503,8 +1593,26 @@
    ]
   },
   {
-   "id": "WD25",
+   "id": "WD23",
    "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "WD24",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:64",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD25",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1513,7 +1621,7 @@
   },
   {
    "id": "ND1",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:177",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:179",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1522,7 +1630,7 @@
   },
   {
    "id": "ND2",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:178",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:180",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1531,7 +1639,7 @@
   },
   {
    "id": "ND3",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:179",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:181",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1541,7 +1649,7 @@
   },
   {
    "id": "ND4",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:180",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:182",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1550,7 +1658,7 @@
   },
   {
    "id": "ND5",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:181",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:183",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1559,7 +1667,7 @@
   },
   {
    "id": "ND6",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:182",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:184",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1568,7 +1676,7 @@
   },
   {
    "id": "ND7",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:183",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:185",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1577,7 +1685,7 @@
   },
   {
    "id": "ND8",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:184",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:186",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1586,7 +1694,7 @@
   },
   {
    "id": "ND9",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:185",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:187",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1595,7 +1703,7 @@
   },
   {
    "id": "ND10",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:186",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:188",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1604,7 +1712,7 @@
   },
   {
    "id": "ND11",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:187",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:189",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1613,7 +1721,7 @@
   },
   {
    "id": "ND12",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:188",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:190",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1622,7 +1730,7 @@
   },
   {
    "id": "ND13",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:189",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:191",
    "ok": true,
    "problems": [],
    "notes": [
@@ -1631,7 +1739,7 @@
   },
   {
    "id": "ND14",
-   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:190",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:192",
    "ok": true,
    "problems": [],
    "notes": [
@@ -3631,8 +3739,8 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-08-code-reads": {
-   "ready": 7,
-   "needs a label": 20,
+   "ready": 9,
+   "needs a label": 21,
    "nothing to fold in": 2
   },
   "chain-inbox/pool": {

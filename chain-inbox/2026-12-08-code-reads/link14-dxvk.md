@@ -3,7 +3,7 @@
 Read on 8 Dec 2026, each at the code named in its Source. Staged, not in the chain. IDs `CD` (code-read data). Every line here was checked at the code itself, not in a report.
 
 **Result first.**
-- Of link 14's 21 standing lines with an [inferred] or [lead] part, code settles 10 fully or in part; 11 are plans, advice, a container's state or a closed driver, which no code can settle (the table at the end).
+- Of link 14's 18 standing lines with an [inferred] or [lead] part (21 labels), code settles 5 fully and 3 in part; 10 are plans, advice, a container's state or a closed driver, which no code can settle (the table at the end).
 - **One contradiction:** D14.30's "tiler mode caches all mapped memory" is true only from DXVK 3.0. In 2.6 to 2.7.1 tiler mode does not reroute mapped memory, and 2.4.1, the phone's default, has no tiler mode, so GTA V's built-in cached-memory profile still matters there (CD5).
 - **Two surprises that matter for the first GTA V runs:**
   - The gplasync 2.4.1-1 patch turns async on by default (its README says opt-in), and on Turnip too. A new pipeline is compiled on a worker and its draw is skipped, where upstream DXVK would draw at once with a fast-linked pipeline library. So on Turnip, gplasync trades no hitch for objects missing for a frame (CD3, CD4).
@@ -29,7 +29,7 @@ Read on 8 Dec 2026, each at the code named in its Source. Staged, not in the cha
 | CD12 | GameNative 1.4.1 sets `DXVK_LOG_LEVEL=none` when it unpacks the DXVK files. A launch builds one environment: the driver and DXVK step runs first, and the container's own variables are merged into the same set later, after them. So a container variable `DXVK_LOG_LEVEL=info` overrides GameNative's `none`. | [doc] | utkarshdalal/GameNative v1.4.1 DXVKHelper.java:21; XServerScreen.kt:2553 (one `EnvVars`), 2590 → 6754/6821 (`DXVKHelper.setEnvVars`), then `setupXEnvironment` → 4713 (`envVars.putAll(container.envVars)`); checked at the code | Link 14 (D14.32) and link 17 (S14.1): confirms open item 3's instruction |
 | CD13 | DXVK tagged v3.2.1 on 8 Dec 2026 (83247ae03d, the head of master that day). The research knows 3.2 (26 Nov, 1011dd97). | [doc] | github.com/doitsujin/dxvk tags, read 8 Dec 2026 | Link 14 (D14.25, L14.21); for the source pool |
 
-## Link 14's 21 lines, one by one
+## Link 14's 18 lines, one by one
 
 | Line | Can code settle it? | Result |
 |---|---|---|

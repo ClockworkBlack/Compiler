@@ -4,11 +4,13 @@ The owner asked for every [inferred] data line to be turned into a code read whe
 
 **Result first.**
 - **The count.** `f7 chain depth` gives **136 [inferred] and 25 [lead]** standing data lines, 161 labels on 155 lines (the 142 and 26 quoted on 8 Dec counted some replaced lines too).
-- **Most cannot be settled by code.** Of the 155 lines read here, code settles fewer than one in five fully and about two in five in part. The rest are predictions of speed or heat, plans and advice, a container's or the phone's state, closed drivers, or files on servers this session cannot reach. Those need the phone or a measurement, and are listed as such.
+- **Most cannot be settled by code.** Of the 155 lines, code can settle 24 fully and 57 in part. The other 74 are predictions of speed or heat, plans and advice, a container's or the phone's state, closed drivers, or files on servers this session cannot reach. Those need the phone or a measurement, and are listed as such.
+- **75 staged lines** come from the code read, each pinned to a commit and line numbers. **Two contradictions:** D14.30 (CD5) and D16.2 (ND7). The rest confirm or refine the lines they answer.
 - **What code changed:**
   - **DXVK (link 14, done first).** The tiler-mode claim in D14.30 holds only from DXVK 3.0 (CD5). gplasync 2.4.1-1 has async on by default, and on Turnip it skips draws that upstream DXVK makes (CD4). In GameNative's Wrapper the container's Present Mode, mailbox by default, most likely overrides the game's VSync choice (CD8, CD9). DXVK 2.5's timeline waits run on Mesa's emulated timeline on V30's KGSL backend (CD2).
   - **GameNative 1.4.2 is a release now.** It was tagged on 7 Dec (5e5103b20d) with #2520, and the 20261204 wrapper archives (#2562) fix the 20261127 ones that failed on Samsung and Xiaomi. D16.2 and D12.6 are stale (ND7; see the Turnip file).
   - **Turnip (link 12).** The probe's 11,327 MB heap is exactly ¾ of the phone's 15,103 MiB, by V30's own code (`tu_get_system_heap_size`). V30 reports 32 KiB of compute shared memory on this chip.
+  - **The GPU (link 11).** KGSL's own table multiplies by the 4 channels itself, and report 10's 85.3 GB/s cannot be reached from the GPU's memory-clock table (D11.7). The probe's 'device 0x0001' is not explained by Turnip or DXVK 2.4.1, which pass on the full 32-bit ID, so it stays open (D11.47).
   - **DXVK 3.2.1** was tagged on 8 Dec (CD13).
 - **Checked here at the code:** the claims above were each read again at the source by this session (V30's heap rule and shared memory, the limiter's steps of 5, every CD line). The other staged lines were read at the code by the agent that wrote them and not read again.
 
@@ -16,9 +18,9 @@ The owner asked for every [inferred] data line to be turned into a code read whe
 
 | File | Link | Lines | Staged |
 |---|---|---|---|
-| [link14-dxvk.md](link14-dxvk.md) | 14, DXVK | 21 (15 inferred, 6 lead) | CD1–CD13 |
+| [link14-dxvk.md](link14-dxvk.md) | 14, DXVK | 18 (15 inferred and 6 lead labels) | CD1–CD13 |
 | [link4-what-to-build.md](link4-what-to-build.md) | 4, what to build | 19 | WD1–WD25 |
-| link11-gpu.md (still being read) | 11, GPU and Qualcomm's driver | 12 | GD lines |
+| [link11-gpu.md](link11-gpu.md) | 11, GPU and Qualcomm's driver | 12 | GD1–GD11 |
 | [link12-turnip.md](link12-turnip.md) | 12, Turnip and driver loading | 11 | TD1–TD12 |
 | [other-links-triage.md](other-links-triage.md) | 1–3, 5–8, 10, 13, 15–19 | 95 | ND1–ND14; the remaining yes and partly lines list the repository and file that would settle them |
 
