@@ -22,3 +22,4 @@ O9.27	ok	chain show D5.290 (S25 Ultra, S24 Ultra owners: negative), D5.126, D5.1
 O9.29	ok	chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md prose test (1) (pip install cryptography; python3 siopcrypt -d ... -o fold7_siop.xml), K9; verify-T1.md S1 T2; chain show D5.168, L5.48	none	none
 O9.30	ok	chain show L5.45, C5.21 (three arms, HAL block every 2 s, logcat for SIOP lines)	none	none
 O9.31	ok	logs/2026-12-04-013335-fold7-oot-run-a.log L17352 (last pace line, headroom 0.99 = 44.7 °C by headroom = (skin - 15) / 30, D5.56-D5.57); logs/2026-12-04-0214-thermalservice-after-run-a.txt L27 (SKIN 42.0, status 3); chain show D5.166 (SEVERE about 42, LIGHT about 38), L5.46, L5.47	none	none
+O9.32	ok	chain-inbox/2026-12-05-predictive-models/predictions.tsv KP48 (0.66-0.73, 10 minutes, bare title screen); chain show D5.176 (0.69-0.71; run E 0.61-0.65 then 0.68-0.69), C5.24, C5.7 (0.70), C5.29, D5.192 (0.55 set on 5 Dec)	none	none
