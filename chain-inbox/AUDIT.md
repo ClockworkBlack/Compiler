@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1128; pass: 1128; fail: 0.
-- Lines that touch an existing chain line (compare them first): 189.
+- Staged lines: 1158; pass: 1158; fail: 0.
+- Lines that touch an existing chain line (compare them first): 185.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -196,10 +196,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | JGD8 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:33` | touches D14.30: compare before folding in |
 | JGD9 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:34` | touches D14.30: compare before folding in |
 | FRD19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
-| LED1 | `chain-inbox/2026-12-08-desk/desk-licence.md:20` | touches B18.1, B18.14: compare before folding in |
-| LED2 | `chain-inbox/2026-12-08-desk/desk-licence.md:21` | touches D4.23: compare before folding in |
-| LED4 | `chain-inbox/2026-12-08-desk/desk-licence.md:22` | touches D16.31, D8.75: compare before folding in |
-| LED3 | `chain-inbox/2026-12-08-desk/desk-licence.md:23` | touches B18.14, D18.63: compare before folding in |
 
 ## The judge's verdicts (AI, beside the checks above)
 

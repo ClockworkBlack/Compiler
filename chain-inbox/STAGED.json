@@ -3,11 +3,11 @@
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
   "slices": 286,
-  "sections": 2543,
-  "data": 479,
-  "logic": 38,
+  "sections": 2544,
+  "data": 475,
+  "logic": 37,
   "open": 15,
-  "checked_src": 249,
+  "checked_src": 246,
   "checked_repo": 19,
   "contradictions": 5
  },
@@ -66685,6 +66685,25 @@
      ]
     },
     {
+     "section": "GameNative's launch of a Rockstar title on Steam Type Normal, read 8 Dec",
+     "source": [
+      {
+       "file": "chain-inbox/2026-12-08-desk/README.md",
+       "section": "",
+       "heading": "GameNative's launch of a Rockstar title, by Steam Type, read 8 Dec",
+       "found_at_line": 22
+      }
+     ],
+     "staged_as": [
+      "LED5",
+      "LEL1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D16.31"
+     ]
+    },
+    {
      "section": "The owner's calls GNLIC raises",
      "source": [
       {
@@ -66702,149 +66721,7 @@
      "already_in_chain": []
     }
    ],
-   "lines": [
-    {
-     "id": "LED1",
-     "kind": "D",
-     "line": 20,
-     "text": "Banana Native v0.3.54's tree (`41b24b42ee`) holds 4,058 files, 545.9 MB; its `git archive` is 132.4 MB through `gzip -9` and 95.6 MB through `xz -9 -T1` (one thread, the workflow patch's setting; 97.1 MB with three threads, as xz splits its input into blocks per thread), read 8 Dec 2026 [measured on the public mirror, not on the phone]. GitHub refuses a file over 100 MB in a push, so a source archive in a hand-over commit has to be split: the prepared workflow patch splits each archive over 45 MiB into parts, about 100 MB a build (three parts) in the hand-over ref and the run artifact.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "handoff/2026-12-08-fold/desk/ITEM11/APPLY.md",
-       "section": "",
-       "heading": "What that push starts, and what it costs",
-       "found_at_line": 38
-      },
-      {
-       "file": "handoff/2026-12-08-fold/desk/ITEM11/SUMMARY.md",
-       "section": "",
-       "heading": ""
-      }
-     ],
-     "source_text": "[ITEM11 APPLY.md](../../handoff/2026-12-08-fold/desk/ITEM11/APPLY.md), \"What that push starts, and what it costs\"; [ITEM11 SUMMARY.md](../../handoff/2026-12-08-fold/desk/ITEM11/SUMMARY.md), item 4; `git ls-tree -r -l` and `git archive` of tag v0.3.54 on the mirror github.com/Kaoz625/BananaNative, read again 8 Dec 2026",
-     "belongs_to": "link 18: adds to B18.1 and B18.14 (what the archive weighs). ITEM11's own `new-line.jsonl` said 97.2 MB for xz -9 and its APPLY.md 95.6 MB: the two differ by xz's thread setting (LED1 gives both: 95,628,896 bytes with one thread, 97,114,480 with three, xz 5.4.5)",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "B18.1",
-      "B18.14"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "LED2",
-     "kind": "D",
-     "line": 21,
-     "text": "GameNative's licence at `c1dc119`: `LICENSE` (35,123 bytes, SHA-256 `c8264e42…`) is the GPL version 3 with its \"How to Apply\" notice filled in for Pluvia, GameNative's origin: \"either version 3 of the License, or (at your option) any later version\", so GPL-3.0-or-later; the README says \"GPL 3.0\". GameNative's own Kotlin files carry no SPDX line; 20 files under `app/src/main/cpp/lsfg` say GPL-3.0-or-later. `THIRD_PARTY_NOTICES` lists four closed parts with no source offered: `libredirect.so` (proprietary), `libsteambootstrap.so` and `libkgslshim.so` (source withheld) and Samsung's Performance SDK jar (\"verify your right to redistribute the SDK\"). Its legacy flavour's assets (`app/src/legacy/`) hold Qualcomm driver packages (`SD8Elite_800.35.zip`, `SD8Elite_800.51.zip`, `SD8Elite_2-842.6.zip`, two `adpkg` zips) and a Turnip package (`adrenotools-Turnip_Gen8_V25.tzst`); the modern flavour's tree holds none.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "handoff/2026-12-08-fold/desk/GNLIC/SUMMARY.md",
-       "section": "",
-       "heading": "GNLIC, desk work of 8 Dec: summary",
-       "found_at_line": 1
-      }
-     ],
-     "source_text": "GameNative `c1dc119eeb41a19a6a1616431e0855e0124d9482`: `LICENSE` lines 634–640, `README.md` \"License\", `THIRD_PARTY_NOTICES` (sections libredirect.so, Steam Client Bootstrap Shim, KGSL Allocation Shim, Samsung Performance SDK), `git grep SPDX-License-Identifier`, `git ls-files app/src/legacy`, read 8 Dec 2026 by GNLIC and its verifier; LICENSE, its notice, THIRD_PARTY_NOTICES and the legacy assets read again by this session; [GNLIC SUMMARY.md](../../handoff/2026-12-08-fold/desk/GNLIC/SUMMARY.md), \"GNLIC, desk work of 8 Dec: summary\"",
-     "belongs_to": "link 16; refines D4.23 (GameNative \"GPL-3.0\": its LICENSE notice says version 3 or any later version)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D4.23"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "LED4",
-     "kind": "D",
-     "line": 22,
-     "text": "GameNative's notices at `c1dc119` list a fifth closed group, not in the APK: its launcher helpers, `steamhost-*.tzst` (`steam.exe` and `steamhost64.exe`, the headless host for Valve's Steam client), `eahost-*.tzst`, `rgschost-*.tzst` (`Launcher.exe` built as `rgscstub.exe`, `scpatch.dll`, `SocialClubVulkanLayer.dll`, `SocialClubD3D12Renderer.dll` and `bink2w64.dll`: the Rockstar Games Launcher stand-in and its in-game adapter) and `ubihost-*.tzst`, downloaded from `downloads.gamenative.app` only when the headless Steam client is on or an EA, Rockstar or Ubisoft title starts. They are proprietary, their source is \"maintained in separate private repositories\", and \"each binary also refuses to run outside the `app.gamenative` package\".",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "src",
-     "source": [
-      {
-       "file": "chain-inbox/2026-12-08-desk/README.md",
-       "section": "",
-       "heading": "GameNative's notices at c1dc119, read 8 Dec",
-       "found_at_line": 9
-      }
-     ],
-     "source_text": "[this folder's README](README.md), \"GameNative's notices at c1dc119, read 8 Dec\": GameNative `c1dc119eeb41a19a6a1616431e0855e0124d9482`, `THIRD_PARTY_NOTICES`, \"Launcher Compatibility Helpers (Source Withheld)\", lines 260–328, read 8 Dec 2026 by this session",
-     "belongs_to": "link 16; answers D8.75 (the stand-in's repository answered 404 because it is private) and adds to D16.31 (the F7 app is `app.gamenative.f7`)",
-     "links": [
-      16
-     ],
-     "chain_ids": [
-      "D16.31",
-      "D8.75"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "LED3",
-     "kind": "D",
-     "line": 23,
-     "text": "GameNative F7's source archive, as the workflow of `8585827` makes it, on `c1dc119` with the kit's six patches and the side-by-side edits [measured on a session's machine, not on the phone]: the tracked tree is 692.6 MiB; with the five checked-out submodules, `xz -9 -T1` gave 592.5 MB in 13 parts of 45 MiB in 558 s for the whole tree, and 154.1 MB in 4 parts in 173 s with the legacy flavours left out (4,543 entries; the parts joined pass `sha256sum -c`). Re-running `git am` 10 minutes later gave the same source commit id, so the same archive. Each run adds about 155 MB to the public hand-over ref and the artifact.",
-     "label": "[doc]",
-     "labels": [
-      "[doc]"
-     ],
-     "checked": "report",
-     "source": [
-      {
-       "file": "handoff/2026-12-08-fold/desk/GNLIC/SUMMARY.md",
-       "section": "",
-       "heading": "GNLIC, desk work of 8 Dec: summary",
-       "found_at_line": 1
-      },
-      {
-       "file": ".github/workflows/gamenative-f7.yml",
-       "section": "",
-       "heading": ""
-      }
-     ],
-     "source_text": "[GNLIC SUMMARY.md](../../handoff/2026-12-08-fold/desk/GNLIC/SUMMARY.md), \"GNLIC, desk work of 8 Dec: summary\"; [gamenative-f7.yml](../../.github/workflows/gamenative-f7.yml), step \"Source archive of the exact tree\"",
-     "belongs_to": "link 18, beside D18.63 (GameNative F7's hand-over, with no dispatched run yet); B18.14",
-     "links": [
-      18
-     ],
-     "chain_ids": [
-      "B18.14",
-      "D18.63"
-     ],
-     "contradicts": []
-    },
-    {
-     "id": "LEL1",
-     "kind": "L",
-     "line": 29,
-     "text": "[inferred] In the F7 app (`app.gamenative.f7`) a GTA V start through GameNative's Rockstar stand-in should fail, as the stand-in refuses to run outside `app.gamenative`; the same holds for the headless Steam host. Route B is not touched by the Steam host, as it runs Valve's real client (*Steam Type* Normal), but whether GameNative fetches and puts the Rockstar stand-in in place for a Rockstar title on that route is unread: if it does, route B's start needs Rockstar's real launcher (`STEAMHOST_LAUNCH_PARAMS`, which works in the official app). A further reason, beside D16.31's paths, to keep playing in the official app",
-     "from_chain": [
-      "D16.31"
-     ],
-     "from_staged": [
-      "LED4"
-     ],
-     "belongs_to": "link 16; adds to D16.31; route B (STATE, the Legacy row)",
-     "links": [
-      16
-     ]
-    }
-   ]
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-08-exam/exam-part1.md",

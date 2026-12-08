@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**934 staged lines** wait, 0 of them failing the audit; 225 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 7 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**964 staged lines** wait, 0 of them failing the audit; 257 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 7 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -15,7 +15,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `02-recompiled-ports.2.md` | 3,858 | 57,344 | 53,486 |  |
 | `03-ocarina-runner.md` | 51,039 | 57,344 | 6,305 |  |
 | `03-ocarina-runner.2.md` | 32,435 | 57,344 | 24,909 |  |
-| `04-what-to-build.md` | 57,900 | 57,344 | -556 | **full** |
+| `04-what-to-build.md` | 57,920 | 57,344 | -576 | **full** |
 | `04-what-to-build.2.md` | 19,198 | 57,344 | 38,146 |  |
 | `05-heat.md` | 61,437 | 57,344 | -4,093 | **full** |
 | `05-heat.2.md` | 59,980 | 57,344 | -2,636 | **full** |
@@ -31,7 +31,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `07-thirty-fps-floor.3.md` | 59,644 | 57,344 | -2,300 | **full** |
 | `07-thirty-fps-floor.4.md` | 4,424 | 57,344 | 52,920 |  |
 | `08-gta-v-on-the-phone.md` | 58,967 | 57,344 | -1,623 | **full** |
-| `08-gta-v-on-the-phone.2.md` | 25,202 | 57,344 | 32,142 |  |
+| `08-gta-v-on-the-phone.2.md` | 25,222 | 57,344 | 32,122 |  |
 | `09-next-data.md` | 51,107 | 57,344 | 6,237 |  |
 | `10-phone-platform.md` | 60,378 | 57,344 | -3,034 | **full** |
 | `10-phone-platform.2.md` | 60,037 | 57,344 | -2,693 | **full** |
@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `15-vkd3d-proton.md` | 59,628 | 57,344 | -2,284 | **full** |
 | `15-vkd3d-proton.2.md` | 27,661 | 57,344 | 29,683 |  |
 | `16-gamenative-app.md` | 59,545 | 57,344 | -2,201 | **full** |
-| `16-gamenative-app.2.md` | 40,199 | 57,344 | 17,145 |  |
+| `16-gamenative-app.2.md` | 45,336 | 57,344 | 12,008 |  |
 | `17-gamenative-settings.md` | 59,416 | 57,344 | -2,072 | **full** |
 | `17-gamenative-settings.2.md` | 42,568 | 57,344 | 14,776 |  |
 | `18-banana-native.md` | 60,995 | 57,344 | -3,651 | **full** |
@@ -71,7 +71,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.3.md` | 61,380 | 57,344 | -4,036 | **full** |
 | `18-banana-native.4.md` | 59,616 | 57,344 | -2,272 | **full** |
 | `18-banana-native.5.md` | 60,520 | 57,344 | -3,176 | **full** |
-| `18-banana-native.6.md` | 6,222 | 57,344 | 51,122 |  |
+| `18-banana-native.6.md` | 8,110 | 57,344 | 49,234 |  |
 | `19-dolphin-and-native-ports.md` | 59,455 | 57,344 | -2,111 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 60,077 | 57,344 | -2,733 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 60,790 | 57,344 | -3,446 | **full** |
@@ -80,10 +80,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `20-measurement.md` | 57,966 | 57,344 | -622 | **full** |
 | `20-measurement.2.md` | 59,391 | 57,344 | -2,047 | **full** |
 | `20-measurement.3.md` | 9,889 | 57,344 | 47,455 |  |
-| `research/STATE.md` | 30,403 | 32,768 | 2,365 |  |
-| `research/STATE.fixes.md` | 8,726 | 57,344 | 48,618 |  |
-| `research/STATE.history.md` | 4,104 | 57,344 | 53,240 |  |
-| `research/STATE.open-items.md` | 16,661 | 57,344 | 40,683 |  |
+| `research/STATE.md` | 30,572 | 32,768 | 2,196 |  |
+| `research/STATE.fixes.md` | 9,013 | 57,344 | 48,331 |  |
+| `research/STATE.history.md` | 4,948 | 57,344 | 52,396 |  |
+| `research/STATE.open-items.md` | 16,984 | 57,344 | 40,360 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
 
@@ -94,21 +94,21 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 1 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 48,422 B | - | D1.9, D1.14 |
 | 2 | 14 | 11 · 2 · 1 | 2026-12-04-queue (7), 2026-12-04-queue-labels (4), pool (3) | 53,873 B | - | D2.9, D2.22, D2.34 |
 | 3 | 13 | 11 · 2 · 0 | 2026-12-04-queue-labels (12), 2026-12-04-queue (1) | 31,214 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, L3.23, L3.25 … |
-| 4 | 5 | 4 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1), 2026-12-08-desk (1) | 37,590 B | - | D4.2, D4.14, D4.23, C4.2, B4.10 |
+| 4 | 4 | 3 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1) | 37,570 B | - | D4.2, D4.14, C4.2, B4.10 |
 | 5 | 41 | 16 · 18 · 5 | 2026-12-04-queue-labels (17), 2026-12-04-gemini-research (7), 2026-12-04-queue (5) | -1,048 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
 | 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 8,692 B | - | D6.2, C6.2 |
 | 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 43,528 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
-| 8 | 13 | 11 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), 2026-12-08-desk (1) | 30,519 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, D8.75, L8.9 |
+| 8 | 12 | 10 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), pool (1) | 30,499 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9 |
 | 9 | 7 | 2 · 5 · 0 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1), 2026-12-05-expert-measurement-gaps (1) | 6,237 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 20 | 13 · 7 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 43,629 B | - | D10.14, D10.17, D10.19, D10.20, D10.38, D10.51, D10.55, C10.1 … |
-| 11 | 20 | 11 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 26,001 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
+| 11 | 21 | 12 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 26,001 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
 | 12 | 206 | 201 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (80), 2026-12-04-queue-labels (20) | 7,450 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
 | 13 | 104 | 97 · 6 · 1 | 2026-12-04-queue (84), pool (12), 2026-12-04-queue-labels (8) | 20,862 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 130 | 118 · 11 · 1 | 2026-12-04-queue (111), 2026-12-04-queue-labels (10), pool (8) | 14,016 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 14 | 9 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (6), pool (1) | 27,399 B | - | D15.5, D15.8, D15.22, D15.40, D15.41, D15.43, C15.3, S15.14 |
-| 16 | 12 | 11 · 1 · 0 | 2026-12-04-queue-labels (4), pool (4), 2026-12-08-desk (3) | 14,944 B | - | D16.23, D16.31 |
+| 16 | 10 | 10 · 0 · 0 | pool (5), 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 9,807 B | - | D16.23 |
 | 17 | 6 | 6 · 0 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (1), pool (1) | 12,704 B | - | D17.33, S17.29 |
-| 18 | 40 | 31 · 7 · 2 | 2026-12-04-queue-labels (27), pool (10), 2026-12-08-desk (2) | 34,618 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
+| 18 | 39 | 30 · 7 · 2 | 2026-12-04-queue-labels (27), pool (11), 2026-12-04-queue (1) | 32,730 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
 | 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 20,162 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
 | 20 | 0 | 0 · 0 · 0 | - | 44,786 B | - | - |
 
@@ -116,7 +116,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-12 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+11 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
@@ -124,7 +124,6 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D3.12 | partly replaced | KDD25 | **Partly replaced by D3.21, D3.26.** Its "a driver change resets that cache" holds only for a driver with no cache of its own yet, or a new build of one: Banana |
 | S5.1 | live | QAD38 | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec Refined by D5.141. Refined by L5.66. Refined by D5.347. Refined by D5.424. |
 | D7.25 | live | TVD7 | Cold against sustained in GTA V. The one phone with both figures, the Xiaomi 17T Pro (cooling not stated), ran scripted city driving at about 0.7–0.8 of its ben |
-| D8.75 | live | LED4 | — The repository of GameNative's Rockstar launcher stand-in (GameNative/rgschost) answered HTTP 404 on 2 Dec 2026, so how the stand-in handles GTA V Enhanced, ` |
 | D10.20 | live | UYD2 | LLVM's `oryon-1` CPU model is Armv8.6-A plus NEON, crypto (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authe |
 | D10.38 | live | KBD23 | 16 KB pages: Google Play requires 16 KB support from apps that target API 35 or newer and from 1 Feb 2027 will not accept updates without it. NDK r28+ aligns fo |
 | D13.18 | live | VUD16 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |

@@ -24,6 +24,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### desk-licence.md
 
 - **Title:** Desk work of 8 Dec, links 16 and 18: the F7 apps' licence and source archives
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
