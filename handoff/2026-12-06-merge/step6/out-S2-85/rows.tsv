@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.399	ok	research/upstream-dxvk/claims-ledger.md E-02; src: dxvk git 1015c599/7dd5edc1/0f5c295c, all 2026-09-17, first in v3.2	none	none
+D14.400	wrong	research/upstream-dxvk/claims-ledger.md E-03; 19-forks-and-ecosystem.md s3 line 41	Source says "no gplasync tag for 3.2 yet" (newest v3.1.1-1); DXVK 3.6 does not exist: newest DXVK tag is v3.2 (1011dd97, 26 Nov 2026).	dxvk-gplasync (Ph42oN) had no tag for DXVK 3.2 when DXVK's upstream track read its tags (2 Dec 2026); its newest was v3.1.1-1.
+D14.401	ok	research/upstream-dxvk/sources.md F2 line 26	none	none
+D14.402	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.403	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.404	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.405	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.406	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.407	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.408	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.409	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.410	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.411	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.412	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.413	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.414	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.415	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.416	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.417	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.418	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.419	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.420	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.421	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.422	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.423	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.424	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.425	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.426	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.427	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.428	wrong	expert/dxvk/11 v2.5 table; src: dxvk v2.4.1:src/d3d11/d3d11_options.cpp:39,44	v2.4.1 default of d3d11.maxImplicitDiscardSize is 256 (d3d11_options.cpp:39), not 253; maxDynamicImageBufferSize default -1 is right.	... which v2.4.1 reads (defaults 256 and -1) ...
+D14.429	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.430	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.431	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.432	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none
+D14.433	ok	src: dxvk tree at pin 736e80be (git show/log, files named in row) and the cited report section	none	none

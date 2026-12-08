@@ -2,7 +2,10 @@
 session's heat: was the phone cool at the start, in how many five-second windows its clocks were cut,
 whether it was warming, and which of the runner's own settings were adding heat.
 
-The verdict is about heat only:
+The verdict is about heat only, and heat is read from the thermal status and the headroom. The clock caps
+are reported beside the game's load but not counted as heat when the log has a thermal status: Samsung's
+limiter caps the app by its load as well as by heat (run E, 4 Dec 2026). Only a log with no thermal status
+is judged by its caps.
   HOT      the session measured a hot phone, so its numbers do not show what the game can do
   WARM     the phone was partly throttled or was warming, or the runner added heat of its own (the GPU clock
            held at its top in every scene, long compiles beside the game, short memory): read the numbers with care
@@ -31,6 +34,11 @@ from .thermal import DEGREES_BETWEEN_ZERO_AND_ONE, status_name
 # 9 degrees under it. The runner's own overlay turns yellow at 0.85 and red at 1.0.
 START_OK_STATUS = 0          # thermal status "none"
 START_OK_HEADROOM = 0.70
+# The mark a test session starts from (chain C5.29, 5 Dec 2026): runs A and A2 passed the 0.70 mark (a skin of 35-36 C)
+# and still reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; 0.55 is about
+# 31.5 C. `heat check` and `heat wait` use it by default, and `heat log` advises it (since 8 Dec 2026); a runner log is
+# still judged warm only past START_OK_HEADROOM (one of the four marks chain C5.27 weighs).
+START_TEST_HEADROOM = 0.55
 START_HOT_STATUS = 2         # "moderate": the runner's overlay is red from here
 START_HOT_HEADROOM = 0.85
 START_OK_BATTERY_C = 35.0    # the battery at the start (heat check's rule; the overlay's battery field from F7 build 3)
@@ -43,13 +51,42 @@ CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
 # 1 Dec 2026 read 1200 MHz as play began, so 1200 is this phone's top step.
 GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
 GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
+# Phones whose GPU step table the kit knows, by ro.product.model prefix. Every cap the Fold 7 has logged is a step
+# of the table above (chain L11.26) [inferred]. Another phone with this chip can have another table (a Galaxy S25
+# Edge reported a 461 MHz step at thermal_pwrlevel 11 [report]), so there a KGSL level stays a level, not MHz.
+GPU_BY_MODEL = (("SM-F966", "Adreno (TM) 830"),)
+
+
+def gpu_steps_for_model(model: Optional[str]):
+    """The GPU's clock steps (MHz, low to high) for a phone the kit knows by its model, else None."""
+    for prefix, gpu in GPU_BY_MODEL:
+        if model and model.startswith(prefix):
+            return GPU_STEPS_MHZ[gpu]
+    return None
+
+
+def gpu_level_mhz(level: Optional[int], steps) -> Optional[int]:
+    """The clock of a KGSL power level (thermal_pwrlevel, max_pwrlevel). KGSL counts its levels from the top clock
+    down: level 0 is the highest step, the last the lowest."""
+    if level is None or not steps or not 0 <= level < len(steps):
+        return None
+    return sorted(steps, reverse=True)[level]
+
+
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
-# under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
-MENU_DRAWS, HEAVY_DRAWS = 100, 1000
-# The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
-# about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
-# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.75 and under. Below this pair is heat.
-SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
+# under 2,000 a light scene (target 30 fps), 2,000 or more an open scene (target 20 fps). Corrected 5 Dec 2026
+# (chain-inbox/2026-12-04-fold7-runs/open.md, RO7): the split was 1,000, but Link's house draws about 1,025-1,055
+# a frame and the porch facing the village about 3,100-3,250; the six stored logs have almost nothing from
+# 1,500 to 2,000.
+MENU_DRAWS, HEAVY_DRAWS = 100, 2000
+# The kit once took 1,996 / 1,958 MHz as Samsung's fixed CPU ceiling for the app, so that a pair at or above it
+# was not heat and one below it was. Run E (4 Dec 2026) rejects that: in Link's house, at thermal status 0, the
+# caps moved every 5 s between 1,996 / 1,958 and 2,745 / 2,649 MHz and the GPU cap fell to 832 MHz; on the
+# porch, at status 2, the caps sat at the top clocks (3,532 / 4,473 and 1,200) under a heavier load. The caps
+# follow the app's load as well as heat (the grading of 4 Dec, 03, P1; mechanism open), so they are reported,
+# not judged, wherever the log has a thermal status.
+CAPS_NOT_HEAT = ("Reported, not judged: Samsung caps the app by its load as well as by heat (run E, 4 Dec 2026), "
+                 "so heat is read from the thermal status and the headroom.")
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 # Pass marks: a kind of scene misses when its median frame rate is below the mark of its target. A window's
 # target is the lower of its kind's target and the frame rate cap in its pace line.
@@ -62,6 +99,9 @@ OWN_SWAP_HIGH_MIB = 1024     # this much of the game's own memory in compressed 
 COMPILE_WARN_S = 30          # logged compile time from which the compiles count as heat
 PREWARM_CPU_SHARE = 20       # per cent of the app's CPU time in the compile thread from which they count as heat
 SLOW_COMPILE_LOG_LIMIT = 200  # the runner logs only the first 200 slow graphics and 200 slow compute pipelines of a run
+BATTERY_STALE_S = 10        # a battery reading older than this on a pace line is not used (patch 0016 marks it "N s old")
+HEAT_RISE = 0.02             # a headroom rise this large across a GPU cap cut counts as heat (it is printed to 0.01)
+LOW_BATTERY_PCT = 15         # at or below this level a cut may be the battery's own limit [inferred]
 RATE_MIN_S = 120             # a headroom rate is fitted only over this many seconds of windows or more
 RATE_MIN_CHANGE = 0.03       # and only when the headroom moved this far (it is printed to 0.01)
 RATE_FLAT = 0.005            # a minute: a slower change is not called warming or cooling
@@ -71,18 +111,30 @@ FOLD7_SCREENS = {"1080x2520": "cover screen (folded)", "2520x1080": "cover scree
                  "1968x2184": "main screen (unfolded)", "2184x1968": "main screen (unfolded)"}
 
 _PACE_MARK = "[vk] pace up to frame"
+_PACE_COST_MARK = "[vk] pace cost up to frame"
 _OVERLAY_MARK = "[overlay] throttle"
 _PACE = re.compile(r"\[vk\] pace up to frame (\d+) \((\d+(?:\.\d+)?) s\):(.*)")
+# The line after each pace line, for the same frame: where the replay thread's recording time went, and each
+# thread's time on a core (from /proc schedstat). "recording 84.1 ms = draws 15.5 + ... + submission start 10.6
+# (waiting for a command buffer slot's GPU work 0.1, ...) + commit 43.1 (encoder drain 41.1, ...) + ...;
+# replay thread on a core 43.5 ms, ...; encoder on a core 61.1 ms, ...; encoder calls ms (count): ...,
+# passes 34.09 (1827), ...". A log's first one reads "replay thread from the next line; encoder from the next line".
+_PACE_COST = re.compile(r"\[vk\] pace cost up to frame (\d+), a frame: (.*)")
 # The runner prints the headroom with two decimals (%.2f), or nan.
 _HEADROOM = r"(-?\d+\.\d\d(?!\d)|-?nan|NaN)"
 # From F7 build 3 the line ends "; battery 38 C, 81 %, on battery" ("?" for a temperature not read)
 _OVERLAY = re.compile(r"\[overlay\] throttle (\w+): thermal status (-?\d+), headroom " + _HEADROOM
                       + r"(?:, CPU caps \(MHz\) ([\d/ ]+))?"
                       + r"(?:; battery (?:(-?\d+) C|\?), (-?\d+) %, (charging or plugged in|on battery))?")
+# Banana Native F7 patch 0016: the pace line ends "; battery 78 % discharging, unplugged, current_now -523000, 3870 mV,
+# 31.4 C", with " (12 s old)" when the launcher's reading is stale; current_now is raw (sign and unit unverified, chain D7.37)
+_BATTERY = re.compile(r"; battery (-?\d+) % ([a-z ]+?|status -?\d+), (unplugged|AC|USB|wireless|dock|plugged -?\d+), "
+                      r"current_now (-?\d+|unknown), (-?\d+|unknown) mV, (-?\d+(?:\.\d+)?|unknown) C(?: \((\d+) s old\))?")
 _LONGFRAME = re.compile(r"\[longframe\] frame (\d+) \((\d+(?:\.\d+)?) s\) whole frame (\d+(?:\.\d+)?) ms")
 # Every slow-compile form: "took N ms (prewarm) (pipeline cache miss", "took N ms (pipeline cache miss" (made while
 # drawing), "took N ms in the background (asynchronous) ...", "compute pipeline <key> took N ms (prewarm)". The
 # "long compile: ... took 1.2 s" lines are a summary of the same work and are not counted.
+_HOLD = re.compile(r"frame step: hold (\d+) → (\d+) vsyncs at present \d+(?: \(([^)]*)\))?")
 _PIPE = re.compile(r"\[vk\] (graphics|compute|mesh) pipeline (?:\(.*?\)|[0-9a-f]+) took (\d+) ms( in the background)?"
                    r"(?: \((?!pipeline cache)([\w ]+)\))?(?: \(pipeline cache (hit|miss))?")
 # The prewarm's end line, after "[vk] prewarm:": "N of M pipeline keys in X s on T threads: A made, B already there,
@@ -126,9 +178,94 @@ def _cap_fps(rest: str) -> Optional[float]:
     return None
 
 
+def _battery(rest: str) -> Optional[Dict]:
+    m = _BATTERY.search(rest)
+    if not m:
+        return None
+    num = lambda v: None if v == "unknown" else int(v)
+    return {"level": int(m.group(1)), "status": m.group(2), "plugged": m.group(3), "current_now": num(m.group(4)),
+            "voltage_mv": num(m.group(5)), "temp_c": None if m.group(6) == "unknown" else float(m.group(6)),
+            "age_s": int(m.group(7)) if m.group(7) else 0}
+
+
+def _quantile(vals: List[float], q: float) -> float:
+    """The nearest-rank quantile (q between 0 and 1) of a non-empty list."""
+    v = sorted(vals)
+    return v[min(len(v) - 1, max(0, int(-(-q * len(v) // 1)) - 1))]
+
+
+def cap_causes(pace: List[Dict]) -> Optional[Dict]:
+    """Each fall of the GPU cap between two pace lines that both carry the battery (patch 0016), sorted by what moved
+    with it. The current rises with the clock, so the two are never read as a correlation over the session; each cut
+    is judged by what changed across it:
+
+    - heat: the headroom rose by HEAT_RISE or more, or the thermal status rose;
+    - current: the headroom held or fell, with the battery current (its magnitude, so sign and unit do not matter)
+      above the session's 75th percentile, or the battery at LOW_BATTERY_PCT or less;
+    - both: heat and such a current or a low battery at once;
+    - charger: the battery's status or plug changed across the cut (charging heats the battery and can change limits);
+    - unclear: none of these.
+    """
+    rows = [r for r in pace if r["battery"] and r["battery"]["age_s"] <= BATTERY_STALE_S
+            and r["gpu_mhz"] and r["gpu_mhz"][1]]
+    if len(rows) < 2:
+        return None
+    mags = [abs(r["battery"]["current_now"]) for r in rows if r["battery"]["current_now"] is not None]
+    q75 = _quantile(mags, 0.75) if len(mags) >= 4 else None
+    drops, rises = [], 0
+    for prev, cur in zip(rows, rows[1:]):
+        if cur["gpu_mhz"][1] > prev["gpu_mhz"][1]:
+            rises += 1
+        if cur["gpu_mhz"][1] >= prev["gpu_mhz"][1]:
+            continue
+        pb, cb = prev["battery"], cur["battery"]
+        dh = (cur["headroom"] - prev["headroom"]) if cur["headroom"] is not None and prev["headroom"] is not None else None
+        status_up = prev["thermal"] >= 0 and cur["thermal"] > prev["thermal"]
+        amps = [abs(b["current_now"]) for b in (pb, cb) if b["current_now"] is not None]
+        high = q75 is not None and bool(amps) and max(amps) > q75
+        low = cb["level"] <= LOW_BATTERY_PCT
+        heat = status_up or (dh is not None and dh >= HEAT_RISE)
+        if (pb["status"], pb["plugged"]) != (cb["status"], cb["plugged"]):
+            kind = "charger"
+        elif heat and (high or low):
+            kind = "both"
+        elif heat:
+            kind = "heat"
+        elif (high or low) and (dh is None or dh < HEAT_RISE):
+            kind = "current"
+        else:
+            kind = "unclear"
+        drops.append({"line": cur["line"], "at_s": cur["at_s"], "from_mhz": prev["gpu_mhz"][1], "to_mhz": cur["gpu_mhz"][1],
+                      "kind": kind, "headroom_change": None if dh is None else round(dh, 2), "status_rose": status_up,
+                      "current_now": cb["current_now"], "level": cb["level"]})
+    med = _median([float(m) for m in mags]) if mags else None
+    neg = sum(1 for r in rows if (r["battery"]["current_now"] or 0) < 0)
+    return {"rows": len(rows), "drops": drops, "rises": rises, "current_q75": q75, "current_median_abs": med,
+            "negative_share": round(neg / len(rows), 2),
+            # a phone at play draws about 0.3 to 3 A: hundreds of thousands are microamperes, hundreds to thousands
+            # milliamperes [inferred]; the unit is not checked on the Fold 7 (chain D7.37)
+            "unit_guess": None if not med else "µA" if med >= 20000 else "mA" if med >= 20 else None,
+            "levels": [rows[0]["battery"]["level"], rows[-1]["battery"]["level"]],
+            "chargers": sorted({f"{r['battery']['status']}, {r['battery']['plugged']}" for r in rows})}
+
+
 def pass_mark(target: float) -> float:
     """The frame rate a kind of scene must reach to pass at this target."""
     return PASS_FPS.get(target, round(PASS_SHARE * target, 1))
+
+
+def decode(raw: bytes) -> str:
+    """A log's text: UTF-8, or UTF-16/32 by its byte-order mark (some editors and share targets save so)."""
+    enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+                                  (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
+    return raw.decode(enc, errors="replace")
+
+
+def own_steps(holds: List[Dict]) -> List[Dict]:
+    """The frame step's step-downs the game took by itself: a `frame step: hold A → B` line that raised the hold
+    (B > A: fewer frames a second) for any reason but a change of the frame rate cap. A floor verdict counts such a
+    step as a failed minute (FPS 07, section 3, gaps 7 and 9)."""
+    return [h for h in holds if h["to"] > h["from"] and not h["why"].startswith("the cap changed")]
 
 
 def parse(text: str) -> Dict:
@@ -144,7 +281,7 @@ def parse(text: str) -> Dict:
         if "[nxlaunch]" in line or "[dm]" in line:
             out["runner_log"] = True
         # (a line cut in its last number looks whole, "GPU MHz 660/12" for 660/1200, so no such line is read)
-        if cut and n == len(lines) and (_PACE_MARK in line or _OVERLAY_MARK in line):
+        if cut and n == len(lines) and (_PACE_MARK in line or _PACE_COST_MARK in line or _OVERLAY_MARK in line):
             facts["cut_line"] = n
             continue
         m = _LONGFRAME.search(line)
@@ -177,8 +314,31 @@ def parse(text: str) -> Dict:
                 "cpu_mhz": [p for p in _pairs(_find(r"CPU MHz ([\d/ ]+)", rest)) if p[1] > 0],
                 # [now, cap]; the cap is None when the runner printed 0 for it
                 "gpu_mhz": [int(gpu.group(1)), int(gpu.group(2)) or None] if gpu else None,
+                # From the pace cost line that follows (None where the log has none). The replay's recording
+                # (recording_ms) is the host's frame: its own work (recording_cpu_ms) plus its waits, of which
+                # drain_ms is the wait for the encoder thread and slot_wait_ms the wait for the GPU. The encoder
+                # runs on its own thread: encoder_core_ms, of which passes_ms went to pass calls (begin, end and
+                # clear: vka_enc.c groups them). passes counts those calls, about two a render pass: not render passes.
+                "slot_wait_ms": None, "drain_ms": None, "replay_core_ms": None, "encoder_core_ms": None,
+                "passes_ms": None, "passes": None,
+                "battery": _battery(rest),                                       # None: no battery field (before patch 0016)
             }
             out["pace"].append(row)
+            continue
+        m = _PACE_COST.search(line)
+        if m:
+            row = out["pace"][-1] if out["pace"] else None
+            if row is not None and row["frame"] == int(m.group(1)):     # the cost of that same pace window
+                rest = m.group(2)
+                passes = re.search(r"\bpasses " + _NUM + r" \((\d+)\)", rest)
+                row.update({
+                    "slot_wait_ms": _f(_find(r"waiting for a command buffer slot's GPU work " + _NUM, rest)),
+                    "drain_ms": _f(_find(r"encoder drain " + _NUM, rest)),
+                    "replay_core_ms": _f(_find(r"replay thread on a core " + _NUM + r" ms", rest)),
+                    "encoder_core_ms": _f(_find(r"encoder on a core " + _NUM + r" ms", rest)),
+                    "passes_ms": _f(passes.group(1)) if passes else None,
+                    "passes": int(passes.group(2)) if passes else None,
+                })
             continue
         m = _OVERLAY.search(line)
         if m:
@@ -195,6 +355,11 @@ def parse(text: str) -> Dict:
             by = (m.group(4) or "").strip() or ("asynchronous" if m.group(3) else "while drawing")
             out["pipelines"].append({"line": n, "kind": m.group(1), "ms": int(m.group(2)), "by": by,
                                      "cache": m.group(5), "at_s": clock})
+            continue
+        m = _HOLD.search(line)
+        if m:   # [nvn] frame step: hold 2 → 3 vsyncs at present N (the cap changed; …): the frames each image is held
+            a_, b_, why = int(m.group(1)), int(m.group(2)), (m.group(3) or "").split(";")[0].strip()
+            out.setdefault("holds", []).append({"line": n, "from": a_, "to": b_, "why": why, "at_s": clock})
             continue
         if "[vk] automatic settings: " in line:   # Banana Native F7 build 4 (patch 0015): Settings › Display › Automatic settings
             rest = line.split("[vk] automatic settings: ", 1)[1]
@@ -216,7 +381,8 @@ def parse(text: str) -> Dict:
         elif "GPU clock floor through KGSL: the queue's kernel context" in line:
             facts["floor_kgsl"] = True
             facts["floor_host_dcvs"] = "host DCVS" in line
-            facts["floor_default_off"] = "so off unless" in line
+            facts["floor_default_off"] = "so off unless" in line                    # upstream PR #710, F7 build 5 and later
+            facts["floor_keep_gpu_up"] = "on with Keep GPU clock up" in line        # the same, with Keep GPU clock up on
             facts["floor_follows"] = "the floor follows the frame" in line          # F7 build 3 and later, by default
             facts["floor_not_following"] = "the floor does not follow the frame" in line   # build 3, set to fixed
         elif "GPU clock floor (VK_QCOM_queue_perf_hint):" in line:
@@ -245,6 +411,7 @@ def parse(text: str) -> Dict:
                 facts.setdefault("compiles_at_once_first", int(n_once))
                 facts["compiles_at_once"] = int(n_once)
                 facts["compiles_at_once_max"] = max(facts.get("compiles_at_once_max", 0), int(n_once))
+            _mem_available(line, facts)          # "... (was 4): MemAvailable 922 MiB, memory maps ..."
         elif "pipelines made this run" in line:
             facts["pipelines_made"] = max(facts.get("pipelines_made", 0), int(_find(r"\((\d+) pipelines made this run\)", line) or 0))
         elif "[vk] swapchain " in line:
@@ -263,10 +430,7 @@ def parse(text: str) -> Dict:
             if "/" not in v:                     # switches only: path values name folders on the phone
                 facts.setdefault("env", {})[k.strip()] = v.strip()
         elif "MemAvailable" in line or "[mem] rss:" in line:
-            v = _find(r"MemAvailable (\d+)(?: of \d+)? MiB", line)
-            if v:
-                facts.setdefault("mem_available_first_mib", int(v))
-                facts["mem_available_min_mib"] = min(facts.get("mem_available_min_mib", 10 ** 9), int(v))
+            _mem_available(line, facts)
             v = _find(r"rss: total \d+ MiB \(pss \d+, in swap (\d+)\)", line)
             if v:
                 facts["own_swap_max_mib"] = max(facts.get("own_swap_max_mib", 0), int(v))
@@ -286,6 +450,14 @@ def parse(text: str) -> Dict:
     if out["pace"]:
         facts["length_s"] = out["pace"][-1]["at_s"]
     return out
+
+
+def _mem_available(line: str, facts: Dict) -> None:
+    """MemAvailable, where a line gives it: the [mem] lines and the background compiles line."""
+    v = _find(r"MemAvailable (\d+)(?: of \d+)? MiB", line)
+    if v:
+        facts.setdefault("mem_available_first_mib", int(v))
+        facts["mem_available_min_mib"] = min(facts.get("mem_available_min_mib", 10 ** 9), int(v))
 
 
 def _median(vals: List[float]) -> Optional[float]:
@@ -320,6 +492,19 @@ def _share_kind(cut: int, judged: int) -> str:
     return "fail" if 2 * cut > judged else "warn"
 
 
+def _by_load(rows: List[Dict], cut: List[Dict]) -> str:
+    """How the capped windows split between light scenes and open ones: a cap that follows the load sits in the open
+    ones."""
+    ids = {id(r) for r in cut}
+    parts = []
+    for name, keep in (("light scenes", lambda r: MENU_DRAWS <= r["draws"] < HEAVY_DRAWS),
+                       ("open scenes", lambda r: r["draws"] >= HEAVY_DRAWS)):
+        rs = [r for r in rows if keep(r)]
+        if rs:
+            parts.append(f"{name} {sum(id(r) in ids for r in rs)} of {len(rs)}")
+    return f" By load: {', '.join(parts)}." if parts else ""
+
+
 def _of(cut: int, judged: int) -> str:
     return f"{cut} of {judged} window{'' if judged == 1 else 's'}"
 
@@ -341,13 +526,8 @@ def _pct(c: float, t: float) -> int:
 
 
 def _cpu_limits(n: int, tops: List[int]) -> Optional[List[float]]:
-    """The cap below which each of n clusters counts as cut. Two clusters: Samsung's ceiling for the app, lowered
-    to 85 % of a cluster's top clock where that is lower (a phone whose clusters top out under the ceiling). Any
-    other number: 85 % of the overlay's top clocks. None when there is nothing to hold them against."""
-    if n == len(SAMSUNG_APP_CEILING_MHZ):
-        if len(tops) == n:
-            return [min(m, CAP_FREE * t) for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)]
-        return list(SAMSUNG_APP_CEILING_MHZ)
+    """The cap below which each of n clusters counts as cut: 85 % of the overlay's top clocks. None when there is
+    nothing to hold them against."""
     if n and len(tops) == n:
         return [CAP_FREE * t for t in tops]
     return None
@@ -364,6 +544,21 @@ def analyze(parsed: Dict) -> Dict:
         add(("note", f"This log holds {facts['launches']} launches of the game. They are read as one session: for a "
                      "verdict on each, share the log after each start."))
 
+    holds = parsed.get("holds", [])
+    if holds:
+        by_cap = [h for h in holds if h["why"].startswith("the cap changed")]
+        own_raise = own_steps(holds)
+        text = (f"The frame step changed its hold {len(holds)} time{'s' if len(holds) != 1 else ''} "
+                f"({len(by_cap)} with a change of the frame rate cap)")
+        if own_raise:
+            h = own_raise[0]
+            # a note, not a warning: the heat verdict stays about heat
+            add(("note", text + f"; {len(own_raise)} raised the hold by itself, the first at line {h['line']} "
+                         f"({h['from']} → {h['to']} vsyncs a frame: {h['why'] or 'no reason given'}). The game stepped "
+                         "down from its cap: a floor verdict counts that as a failed minute (FPS 07, section 3, gap 9)."))
+        else:
+            add(("note", text + ": none raised it by itself."))
+
     if facts.get("auto_on") or facts.get("auto_changes"):
         n = facts.get("auto_changes", 0)
         add(("note", "Automatic settings were on (Settings › Display › Automatic settings): "
@@ -374,6 +569,8 @@ def analyze(parsed: Dict) -> Dict:
 
     # The start: the first overlay line with a reading that comes before play, else the first pace line with one.
     readings = [r for r in pace if r["thermal"] >= 0]
+    # the log has a thermal status (on a pace line or on the overlay line), so the caps are reported, not judged
+    has_status = bool(readings) or any(o["thermal"] >= 0 for o in overlay)
     first_pace_line = pace[0]["line"] if pace else None
     first = next((o for o in overlay if o["thermal"] >= 0 and (first_pace_line is None or o["line"] < first_pace_line)),
                  None)
@@ -390,8 +587,6 @@ def analyze(parsed: Dict) -> Dict:
                     "from": "overlay" if first else ("pace" if src else None)}
     hot_start = warm_start = False
     caps = [(c, t) for c, t in (first["cpu_caps"] if first else [])]
-    ceiling = f"{SAMSUNG_APP_CEILING_MHZ[0]} / {SAMSUNG_APP_CEILING_MHZ[1]} MHz"
-    two = len(caps) == len(SAMSUNG_APP_CEILING_MHZ)
     partly = False                # throttled in some windows, or its clocks were cut at the start
     if src is None:
         if pace or overlay:
@@ -407,9 +602,8 @@ def analyze(parsed: Dict) -> Dict:
                                         or (start_headroom is not None and start_headroom > START_OK_HEADROOM))
         reading = (f"thermal status {start_status} ({status_name(start_status)}), {_head(start_headroom)}"
                    + (f", battery {bat_c:.0f} C" if bat_c is not None else ""))
-        # The overlay's CPU caps at the start. Two clusters: Samsung's ceiling for the app is not heat.
+        # The overlay's CPU caps at the start: reported, not judged (CAPS_NOT_HEAT).
         below_top = [f"{c} of {t} MHz ({_pct(c, t)} %)" for c, t in caps if c / t < CAP_FREE]
-        at_ceiling = two and all(c >= m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
         if hot_start:
             text = (f"The phone was already hot {'when the game started' if first else 'at the first pace line'}: "
                     f"{reading}.")
@@ -417,15 +611,13 @@ def analyze(parsed: Dict) -> Dict:
                 deg = round((start_headroom - HEADROOM_SEVERE) * DEGREES_BETWEEN_ZERO_AND_ONE)
                 text += (f" Headroom {start_headroom:.2f} is about {deg} degree{'' if deg == 1 else 's'} past the skin "
                          "temperature where severe throttling begins.")
-            if below_top and at_ceiling:
-                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above Samsung's usual ceiling "
-                         f"for the app ({ceiling}), not a further cut.")
-            elif below_top:
+            if below_top:
                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
         elif warm_start:
-            aim = (f"Start at headroom {START_OK_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
-                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_OK_HEADROOM:.2f} or less")
+            # judged warm past START_OK_HEADROOM, but advised to start at heat check's mark (one mark: chain C5.29)
+            aim = (f"Start at headroom {START_TEST_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
+                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_TEST_HEADROOM:.2f} or less")
             if warm_battery:
                 aim += f", with the battery at {START_OK_BATTERY_C:g} C or less"
             add(("warn", f"The phone was warm at the start: {reading}. {aim} for a fair run."))
@@ -439,26 +631,8 @@ def analyze(parsed: Dict) -> Dict:
                          "the half that holds the chip: play unplugged, or with charging paused (Game Booster's Pause USB "
                          "PD charging), and say which in the notes."))
         if not hot_start and below_top:
-            if at_ceiling and any(c > 1.05 * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ)):
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is above the {ceiling} "
-                             "pair Samsung holds when the skin is warm, so it is a light cut, not counted as heat. On "
-                             "the Fold 7 the caps rose to the top clocks once the headroom fell to about 0.75 "
-                             "(3 Dec 2026)."))
-            elif at_ceiling:
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung holds about this "
-                             f"pair ({ceiling}) on the runner while the skin is warm, even at thermal status 0 (headroom "
-                             "about 0.80 on a Galaxy S25+ and on this Fold 7), and the overlay's dot turns red from it. "
-                             "It is not heat; a lower pair would be. A cooler phone gets higher caps."))
-            elif two:
-                hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
-                partly = True
-                add(("fail" if hard else "warn",
-                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below Samsung's ceiling for "
-                     f"the app ({ceiling}), so it is heat."))
-            else:
-                partly = True
-                add(("fail" if any(c / t < CAP_HARD for c, t in caps) else "warn",
-                     "CPU clocks capped at the start: " + ", ".join(below_top) + "."))
+            add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". The overlay's dot turns red "
+                         "from caps like these. " + CAPS_NOT_HEAT))
     # The overlay's dot after the start: only real changes of colour (build 3 also writes a line at each 2 C of
     # battery, in the same colour)
     start_line = src["line"] if src else 0
@@ -515,22 +689,22 @@ def analyze(parsed: Dict) -> Dict:
         judged.append(r)
         if any(c < m for c, m in zip(now_caps, limits)):
             cut.append((min(c / m for c, m in zip(now_caps, limits)), r))
-    by_ceiling = bool(judged) and len(judged[0]["cpu_mhz"]) == len(SAMSUNG_APP_CEILING_MHZ) and (
-        len(tops) != len(SAMSUNG_APP_CEILING_MHZ)
-        or all(m <= CAP_FREE * t for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)))
-    limit_text = (f"Samsung's ceiling for the app ({ceiling})" if by_ceiling
-                  else f"{100 * CAP_FREE:.0f} % of their top clocks")
+    limit_text = f"{100 * CAP_FREE:.0f} % of their top clocks"
     if cut:
-        kind = _share_kind(len(cut), len(judged))
-        throttled = throttled or kind == "fail"
-        partly = True
         lowest = min(cut, key=lambda x: x[0])[1]
         word = "pair" if len(lowest["cpu_mhz"]) == 2 else "caps"
-        add((kind, f"CPU clocks cut below {limit_text} in {_of(len(cut), len(judged))}: lowest {word} "
-                   + " / ".join(str(p[1]) for p in lowest["cpu_mhz"]) + f" MHz; first at {_when(cut[0][1])}."))
+        text = (f"CPU clocks capped below {limit_text} in {_of(len(cut), len(judged))}: lowest {word} "
+                + " / ".join(str(p[1]) for p in lowest["cpu_mhz"]) + f" MHz; first at {_when(cut[0][1])}."
+                + _by_load(judged, [r for _, r in cut]))
+        if has_status:
+            add(("note", text + " " + CAPS_NOT_HEAT))
+        else:                         # no thermal status anywhere: the caps are the only sign of heat
+            kind = _share_kind(len(cut), len(judged))
+            throttled = throttled or kind == "fail"
+            partly = True
+            add((kind, text))
     elif judged:
-        add(("ok", f"CPU caps stayed {'at or above ' + limit_text if by_ceiling else 'at ' + limit_text + ' or more'} "
-                   f"in {_all(len(judged))}."))
+        add(("ok", f"CPU caps stayed at {limit_text} or more in {_all(len(judged))}."))
     if unjudged and not judged:
         add(("note", "The CPU caps were not judged: the pace lines show a number of clusters the overlay gave no top "
                      "clocks for."))
@@ -550,9 +724,6 @@ def analyze(parsed: Dict) -> Dict:
         limit = CAP_FREE * top
         cut_rows = [r for r in gpu_rows if r["gpu_mhz"][1] < limit]
         if cut_rows:
-            kind = _share_kind(len(cut_rows), len(gpu_rows))
-            throttled = throttled or kind == "fail"
-            partly = True
             cut_caps = [r["gpu_mhz"][1] for r in cut_rows]
             text = (f"GPU clock capped below {limit:.0f} MHz ({100 * CAP_FREE:.0f} % of {top} MHz, "
                     + ("this GPU's top clock" if known else "the highest cap in this log")
@@ -563,7 +734,14 @@ def analyze(parsed: Dict) -> Dict:
                 lo, hi = f"{top / max(hard):.1f}", f"{top / min(hard):.1f}"
                 text += (f" By clock alone, GPU times here are about {lo if lo == hi else lo + ' to ' + hi} times "
                          "a cool phone's (a straight scaling that may overstate it).")
-            add((kind, text))
+            text += _by_load(gpu_rows, cut_rows)
+            if has_status:
+                add(("note", text + " " + CAPS_NOT_HEAT))
+            else:                     # no thermal status anywhere: the caps are the only sign of heat
+                kind = _share_kind(len(cut_rows), len(gpu_rows))
+                throttled = throttled or kind == "fail"
+                partly = True
+                add((kind, text))
         elif known:
             add(("ok", f"GPU clock cap stayed at {limit:.0f} MHz ({100 * CAP_FREE:.0f} % of {top} MHz) or more in "
                        f"{_all(len(gpu_rows))}."))
@@ -697,9 +875,19 @@ def analyze(parsed: Dict) -> Dict:
     pinned_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 100 % \(0\)", r["floor"])]
     zero_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 0 % \(0\)", r["floor"])]
     where = "every scene" if pinned_rows and len(pinned_rows) == len(floor_rows) else _of(len(pinned_rows), len(floor_rows))
-    if facts.get("floor_follows"):
-        add(("ok", "The GPU clock floor followed the frame (Banana Native F7 build 3 or later): "
-                   f"{_windows(len(zero_rows))} at 0 % (the driver's governor), {len(pinned_rows)} at 100 %."))
+    if facts.get("floor_follows") and pinned_rows:
+        add(("note", "The GPU clock floor followed the frame (Banana Native F7 builds 3 and 4, patch 0005): "
+                     f"{_windows(len(zero_rows))} at 0 % (the driver's governor), {len(pinned_rows)} at 100 %. In play it "
+                     "sits at 100 %, the highest clock the system allows, because the span it judges includes the CPU's "
+                     "recording (upstream issue #683; every play window of the 3-4 Dec runs). F7 build 5 replaces it "
+                     "with upstream PR #710: the floor off by default, Keep GPU clock up turns it on."))
+    elif facts.get("floor_follows"):
+        add(("ok", "The GPU clock floor followed the frame (Banana Native F7 builds 3 and 4): "
+                   f"{_windows(len(zero_rows))} at 0 % (the driver's governor), none at 100 %."))
+    elif pinned_rows and facts.get("floor_keep_gpu_up"):
+        add(("note", f"GPU clock floor at 100 % in {where}: Keep GPU clock up is on, so the GPU stays at the highest "
+                     "clock the system allows, light scenes included (heat). Turn it off (Game settings) unless the game "
+                     "sticks at a low frame rate after a menu."))
     elif pinned_rows and facts.get("floor_not_following"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
                      "KGSL 100 %): this build's floor would follow the frame, but Keep GPU clock up is on or a "
@@ -707,10 +895,11 @@ def analyze(parsed: Dict) -> Dict:
                      "line, unless the game sticks at a low frame rate after a menu."))
     elif pinned_rows and facts.get("floor_host_dcvs") and not facts.get("floor_default_off"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
-                     "KGSL 100 %, host DCVS: highest clock only). That is the default up to Banana Native v0.3.54 and in "
-                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use F7 build 3 "
-                     "or later (its floor follows the frame); on the official app, add the line DM_VK_GPU_FLOOR=0 to "
-                     "the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
+                     "KGSL 100 %, host DCVS: highest clock only). That is the default in official releases before PR #710 (30 Nov 2026) and in "
+                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use an F7 "
+                     "build that carries upstream PR #710, which turns the floor off by default on this kernel "
+                     "(build 5, once built: read refs/builds/banana-f7's build-info.txt); on the official app, add the "
+                     "line DM_VK_GPU_FLOOR=0 to the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
     elif pinned_rows:
         add(("note", "GPU clock floor at 100 %: the GPU does not clock down in light scenes. Leave Keep GPU clock up "
                      "off unless the game sticks at a low frame rate after a menu."))
@@ -793,6 +982,27 @@ def analyze(parsed: Dict) -> Dict:
         add(("warn", f"{lead}: " + " and ".join(parts) + f".{grew} Compressing memory is CPU work too: restart the "
                      "phone or close other apps before a session."))
 
+    causes = cap_causes(pace)
+    if causes:
+        rep["cap_causes"] = causes
+        n = Counter(d["kind"] for d in causes["drops"])
+        unit = (f"; current_now median {causes['current_median_abs']:.0f} (magnitude), negative in "
+                f"{100 * causes['negative_share']:.0f} % of lines"
+                + (f", most likely {causes['unit_guess']} [inferred]" if causes["unit_guess"] else "")
+                if causes["current_median_abs"] is not None else "; no current_now on this phone")
+        if causes["drops"]:
+            parts = [f"{n[k]} {label}" for k, label in (("heat", "with the heat (headroom or status rose)"),
+                     ("current", "with the current (headroom flat or falling, current above the session's 75th percentile or a low battery)"),
+                     ("both", "with both"), ("charger", "at a charger change"), ("unclear", "unclear")) if n[k]]
+            add(("note", f"GPU cap against the battery (patch 0016, {_windows(causes['rows'])}): "
+                         f"{len(causes['drops'])} cut{'' if len(causes['drops']) == 1 else 's'}: " + "; ".join(parts)
+                         + f". First at line {causes['drops'][0]['line']}"
+                         + (f" ({causes['drops'][0]['at_s']:.0f} s)" if causes['drops'][0]['at_s'] is not None else "")
+                         + f"{unit}."))
+        else:
+            add(("note", f"GPU cap against the battery (patch 0016, {_windows(causes['rows'])}): the cap never fell "
+                         f"while the battery was logged{unit}."))
+
     found = [k for k, _ in rep["findings"]]
     if src is None and "fail" not in found and "warn" not in found:
         rep["verdict"] = "no-data"
@@ -849,6 +1059,9 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append(f"  Lowest CPU cluster cap: {_span(rep['cpu_cap_mhz']['min'], rep['cpu_cap_mhz']['max'])}")
     if rep.get("gpu_cap_mhz"):
         out.append(f"  GPU cap: {_span(rep['gpu_cap_mhz']['min'], rep['gpu_cap_mhz']['max'])}")
+    if rep.get("cap_causes"):
+        c = rep["cap_causes"]
+        out.append(f"  Battery: {c['levels'][0]} % to {c['levels'][1]} %; " + "; ".join(c["chargers"]))
     fps = rep.get("fps") or {}
     parts = [f"{label} {fps[key + '_median']:.1f} fps ({fps[key + '_windows']} window{'' if fps[key + '_windows'] == 1 else 's'})"
              for key, label in (("menu", "menus and movies"), ("light", "light scenes"), ("heavy", "open scenes"))
@@ -872,10 +1085,29 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append("")
         out.append("Next: let the phone cool with the game closed (screen off, unfolded, out of its case, not charging). "
                    "Start again only when the five-second line reads thermal 0 and a headroom of "
-                   f"{START_OK_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
+                   f"{START_TEST_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
     elif rep["verdict"] == "hot":
         out.append("")
         out.append("Next: the phone heated up during this session. Lighten the work (a 20 fps cap outdoors, Draw distance "
                    "Medium: research/12-fold7-heat-fix/03-runner-cool-profile.md) or add air (a fan or a clip-on cooler: "
                    "06-cooling-and-charging.md), start cool again, and compare.")
     return "\n".join(out) + "\n"
+
+
+def format_floor(summary: dict, where: str) -> str:
+    """FPS 07, section 3, gap 9: the floor half of a run beside the heat half. The runner's log cannot give late
+    frames (its pace lines count the host's hold: chain D7.34), so they come from an 'f7 bench' run of the same
+    session: its verdict and each judged minute's late share."""
+    fl = summary.get("floor") or {}
+    head = f"Floor, from the bench run {where}: {str(fl.get('result', 'void')).upper()}"
+    if fl.get("late_line_ms"):
+        head += f" (late = over {fl['late_line_ms']} ms)"
+    lines = [head + "."]
+    if fl.get("reasons"):
+        lines.append("  " + "; ".join(fl["reasons"]))
+    mins = fl.get("minutes") or []
+    if mins:
+        lines.append("  late frames per minute: " + ", ".join(f"m{m['minute']} {m['late_pct']:g}%" for m in mins))
+    for c in summary.get("causes") or []:
+        lines.append(f"  likely cause: {c['cause']} ({c['why']})")
+    return "\n".join(lines) + "\n"

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+JQD4	fold	18	D18.11, D3.68, D4.37, L12.2, S11.1	the staged text says the claim comes from the project's issue tracker; section 3.2 names no source for it (written as the report gives it)	yes
+JQD6	fold	18	D18.7, D10.84, D8.37	the staged text says 'from the project's docs'; section 3.6 gives no source for the row, so labelled [report]	yes
+JQD7	fold	18	D6.91, D6.99, D18.219	the staged v0.2.8 (10 Nov 2026) is not in section 3.6; it is in report 13/01 section 1.2's version table, added to the source	yes
+XED7	fold	18	D10.23, B18.10, D18.82, B4.6, D18.36, D18.95	the cited section P9 holds none of the values (only 'banana/ = v0.3.54 + PRs + patches'); they are in banana/pins.env, added to the source; the slice note's 'held by D10.23 and B18.10' does not hold: neither has the base commit or the APK's hash	yes
+LAD2	fold	18	D18.2, D18.172, D18.177, D4.23	the staged text's 4 Dec fetch of android/NOTICE.md and its opening words are in neither report section and cannot be read here (no Banana Native tree; network not used): left out; report 13/01's License row (NOTICE.md lines 22-24 read there on 3 Dec) added to the source	yes
+LAD3	fold	18	D18.39, D18.83, D18.68, D18.49, D4.23, C18.6	none (the report shortens the exclusion to System Libraries and general-purpose tools; the staged text, re-read at SPDX by the stager, adds 'generally available free programs')	yes
+XTD4	fold	18	D19.29, D19.30, D12.432, D12.424, D3.42, D16.72	none (the note's table names the handheld Odin 3 Portal Max)	yes
+XTD6	fold	18	D7.154, D3.39, D18.185, D12.363, D12.48	none	yes
+USD1	fold	18	D18.23, D18.179, D18.88, D18.210, D11.255	none (the horizon section gives only 'a GPU clock floor'; the other items and v0.3.45 are in the source pool's release record, added to the source)	yes
+ULD17	fold	18	D18.77, D18.30, D18.207, D18.234	none (v0.3.54 confirmed by the older F7 patch 0004, made on v0.3.54's files; added to the source)	yes
+ULD18	fold	18	D18.75, D18.28, D10.257, UHD1	none	yes
+UHD1	held	18	ULD18, D18.75, D18.28	none	yes
+UGD36	fold	18	D18.234, D18.77, D18.30	none (the L731 sentence and the zeros already stand, so only the L713-714 rule is written)	yes
+YED6	fold	18	D7.4, D5.208, D5.234, D3.38, D3.40	none (the cold runs' date, 18 Nov 2026, added from the table)	yes
+YED7	fold	18	D18.121, D18.20, D7.62, D7.158, D18.124, L18.28	the staged 'v0.3.55-preview carries' the 12 GB caps: the fact-check reads the quote in v0.3.52-preview's notes; that part and the parts already standing are left out	yes
+YED8	fold	18	D7.195, D7.62, D7.11, D18.126	the 0.1-0.4 fps case is left out: the report puts it on a 15 GiB phone, staged TSD7 on a Galaxy S24+ (MemTotal 11,203 MiB), and neither can be read at the source here	no: the device of the 0.1-0.4 fps case is disputed, so that figure is left out of both YED8 and TSD7
+YFD7	held	18	D7.62, D7.11, D7.158	none	yes
+TYD1	fold	18	D3.62, D3.8, D18.141, D18.142, D3.63	the staged game-note line numbers cannot be read here; Full vegetation off is D3.62, so only Balanced is written	yes
+TWD1	fold	18	D18.142, D11.119, D11.120, S11.4	none	yes
+TSD3	fold	18	D7.158, D18.3, D3.6, D18.95	none (the fact-check's v0.3.55-preview sentence added)	yes
+TSD4	fold	18	D7.195, D7.11, D3.11	the note's 'two commits' is not in the pool record: written as last updated 30 Nov	yes
+TSD5	fold	18	D7.62, D7.11, D18.107	none	yes
+TSD6	fold	18	D10.299, D18.134, D7.23	the staged order is wrong: 54,975 and 54,322 are the later log, 57,807 the earlier one that aborted (verify row memory-stability-10)	yes
+TSD7	fold	18	D18.126, D18.121, L18.28, L18.30	the staged '/proc/pressure/memory' and the Galaxy S24+ (MemTotal 11,203 MiB) are not in the cited note, which puts the starved-cache case on a 15 GiB phone: both left out	no: the S24+ against 15 GiB conflict cannot be settled here, so the starved-cache sentence is left out
+TSD9	fold	18	D5.248, D18.126, D18.107	the staged 2 GB guest / 0.85 GB graphics split and the opening movie are not in the cited section: left out	yes
+TSD10	fold	18	D18.121, L18.28, C3.1	the staged log-line and unmeasured-size clauses are not in the cited section: left out	yes
+TWD2	fold	18	D7.11, D7.62, D7.195, D18.125	none	yes
+TWD3	fold	18	D7.11, D7.62, D18.125, TWD2	none	yes
+TSD23	fold	18	D18.75, D18.27, D18.28, TQD24	none ('DKB' written out as Donkey Kong Bananza)	yes
+TQD24	fold	18	D18.27, D18.28, D18.75, TSD23	the staged 'after v0.3.54' is wrong: the hold is in v0.3.54 (patch 0010 context, the build-3 dossier)	yes
+TQD17	fold	18	D18.27, D18.129	none	yes
+TMD3	fold	18	D18.207, D11.255, D18.77, D18.210	the staged 'DM_VK_ADPF_SPAN defaults to 0 until phone-checked' differs from v0.3.54's switch table (100 when the ADPF session is the floor or with Keep GPU clock up, else 0): the table's version written	yes
+TYD4	fold	18	D7.162, D7.49	the staged 'on by default', 'the Mac reports none' and env_switches line 460 cannot be read here: left out	yes
+TYD5	fold	18	D7.196, D3.8, D3.28, D3.31	the staged 'Turnip was not run' is not in the fact-check: left out	yes

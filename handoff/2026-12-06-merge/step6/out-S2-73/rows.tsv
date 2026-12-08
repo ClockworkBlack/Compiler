@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+M13.8	ok	research/13-wine-proton/03-error-433-upstream-and-default-build.md heading 'Where it was looked for, and what was found' (L30) and draft pointer L22	none	none
+M13.10	ok	research/13-wine-proton/sources.md 'Read directly from git' (L5), 'Could not be read' (L88)	none	none
+M13.11	partly	research/gamenative/03-components-for-the-adreno-830.md sections 2 (Wine and Proton, L49) and 3 (FEX, L63, presets table)	The Read cell names 'section 2' only, but the What-is-there cell also lists '3, FEX and presets', which are section 3 (L63); section 2 holds Proton builds only.	Read cell: [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), sections 2 and 3
+M13.15	ok	kit/wine/README.md 'Device results' (L95-125): 7001-7002, 7004-7006, 7011-7013 launcher runs; 7014 ran once, DirectX 12 probe only; 7003 never built, 7007-7010 no run written up	none	none
+O13.10	ok	chain show D13.46, D13.47, D13.58, D13.13, L13.10, D13.256, C13.3, B13.5; 4 Dec 2026 is a Friday (computed)	none	none
+O13.11	ok	chain show D13.63, D13.67, L13.26, O17.5, O13.31; audit/2026-12-05/06 (master 7230fa92a, 5 Dec); GameNative app source not on this machine: the 'no match' search is report only	none	none
+O13.12	ok	chain show D13.51, D13.104, D13.15, D1.28, L13.28; src: fex Config.json.in NeedsSeccomp default; seccomp fixes first in FEX-2612 (D13.104); GameNative code search report only	none	none
+O13.13	ok	chain show D13.70, D13.80, L13.27; expert/fex/07 'Not covered' (L361)	none	none
+O13.14	ok	src: fex Source/Windows/Common/FEXUnixLib.cpp:91 'FEX: Loaded FEXUnixLib', TSOHandlerConfig.h:28 'Kernel unaligned atomics enabled!'; chain show D13.126, D13.127, L13.32	none	none
+O13.15	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c reads CPUID; chain show L13.32, D13.128 (VolatileMetadataPointer in the load config)	none	none
+O13.16	wrong	chain show D13.262, D13.17, L13.15, L13.33; research/13-wine-proton/02-open-questions-answered.md section 2 ('Patches 0001-0013, already in gn-8')	The row says 'gn-8 holds patches 0301-0013'; the source and D13.262 say patches 0001-0013.	Replace 'patches 0301-0013' with 'patches 0001-0013'
+O13.17	ok	chain show D13.172, O13.14; src: fex Source/Windows/Common/FEXUnixLib.cpp:91; expectation is [inferred] and labelled	none	none
+O13.18	ok	src: fex CMakeLists.txt:23 ENABLE_ASSERTIONS FALSE, :210-214 Release default, assertions only for DEBUG; chain show D13.187, D13.194	none	none
+O13.19	wrong	src: fex git log 26d8ec55f committer 2026-11-10T00:04+01:00 (= 9 Nov 23:04 UTC; D13.201 says 9 Nov), dbbda7b2b 2026-11-10T20:15-08:00 (= 11 Nov 04:15 UTC); FEX-2611.1 11 Nov 11:13 -08:00; none of the four commits is an ancestor of FEX-2611.1; chain show D13.201, D13.211, D13.212, D13.17	The row says 26d8ec55f and dbbda7b2b 'reached main on 10 and 11 Nov (UTC)'. 26d8ec55f was committed on 9 Nov in UTC (D13.201 also has 9 Nov); only dbbda7b2b is 11 Nov UTC.	'reached main on 9 and 11 Nov (UTC)'
+O13.20	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c:388 __cpuidex leaf 7; src: fex FEXCore CPUID.cpp:767 RDPID bit 22, :1178 RDTSCP bit 27, :1109-1112 tied to CPU index in TPIDRRO; chain show L13.41	none	none
+O13.21	ok	src: fex Source/Windows/UnixLib/FEXUnixLib.cpp:48-191 PR_GET_TPIDRRO_CPU; FEXCore 64BitAllocator.cpp:508 MADV_HUGEPAGE; chain show D13.207, L13.41	none	none
+O13.22	ok	chain show D13.215; GameNative source search is report only (not on this machine)	none	none
+O13.23	ok	research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt Features line (flagm flagm2 afp rpres, no cssc); chain show D10.173, D13.23, D10.20, D13.216, D13.217, D13.224, D13.226	none	none
+O13.24	ok	chain show D13.245, D13.251, D13.215, O13.22	none	none
+O13.25	ok	chain show L13.58; GameNative FEXCoreManager.java not on this machine, report only (audit/2026-12-05/06 UD11 cites FEXCoreManager.java:31-33)	none	none
+O13.26	ok	research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt; src: fex Scripts/ClassifyCPU.py:10-17 (v8_4Mandatory all present in the phone's line); chain show D10.173, D13.271, D13.23	none	none
+O13.27	ok	chain show D13.273, D13.51, L13.61, O13.12	none	none
+O13.28	ok	chain show D13.278, D13.10, S17.14; research/gamenative/03 L116 (Wine/Proton Manager, Import .wcp Package)	none	none
+O13.29	ok	chain show D13.168, D13.118, D13.280, D13.287, D1.28, O13.5	none	none
+O13.30	ok	chain show D13.56, D13.351, D13.35, L13.75	none	none
+O13.31	ok	chain show D13.60, D13.307, L13.36, O13.11; research/gamenative/03 presets table (no DiskCache); GameNative FEXCoreManager.java read at 14c5905 is report only	none	none
+D14.1	ok	src: dxvk src/dxvk/dxvk_instance.h:12, dxvk_device_info.cpp:780-800, dxvk_limits.h:22 (256), dxvk_device_filter.cpp:54 'Skipping' (v2.7; v2.6.2 only warned); research/upstream-dxvk/03 'The short version'; data/vulkan-features.tsv (53 required)	none	none
+D14.2	ok	research/upstream-dxvk/data/vulkan-features.tsv counted: core 22, vk11 2, vk12 14, vk13 8, ext 7 required = 53; 117 optional; src: dxvk v2.7 dxvk_device_info.cpp:873 maintenance5 true (absent in v2.6)	none	none
+D14.3	wrong	research/adreno-830/notes/translation-layers.md L165-167 and L177-184 (Qualcomm dumps are 512.800.72, 512.800.40 and a 22 Jul 2025 build; 256 B push constants and textureCompressionBC true); verification note L240 (S2Arm dump of another 8 Elite phone, not FauxVkDB); research/upstream-dxvk/20 section 2 table	The row says 'three 552.800 dumps'; the dumps are Qualcomm 512.800.x. Also the three capability dumps come from other 8 Elite phones' JSON profiles (S2Arm and others), not FauxVkDB (FauxVkDB gives the extension lists of D14.9).	'...and three 512.800 dumps give 256 bytes of push constants and BC textures...'; label '[8E] (three Qualcomm 512.800 dumps of other 8 Elite phones; the extension lists FauxVkDB); [F7-other] ...'
+D14.4	ok	src: dxvk dxvk_device_info.cpp:566-568 (multi_draw off on QUALCOMM_PROPRIETARY, 'broken on proprietary qcom on some devices', from v2.6), dxvk_device.cpp:800-810 (LowerConstantArrays for all but RADV, NVK, Turnip, Honeykrisp, llvmpipe, ANV), vulkan_core.h driver IDs 8 and 18	none	none
+D14.6	ok	research/upstream-dxvk/20 section 3; src: dxvk git: fd704f4 (18 Jan 2026, v3.0), e3d3f69 (v3.0), c276b56 (v3.0), d92226b (7 Aug 2026, v3.1)	none	none
+D14.7	ok	src: dxvk dxvk_device_info.cpp:497-545 (heap: RADV, NVK, llvmpipe, ANV, NVIDIA >=595.84; buffer: RADV, NVK, llvmpipe, some NVIDIA, AMD, Intel), dxvk_device.cpp:880-889 'Legacy'	none	none
+D14.9	ok	research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv (header and rows for graphics_pipeline_library, memory_budget, EDS3, interlock, descriptor_buffer; no descriptor_heap row); src: dxvk dxvk_device.cpp:113-119 independent interpolation decoration	none	none
+D14.10	ok	src: dxvk dxvk_device_info.cpp:570-587 sparse conditions; d3d11_features.cpp:204-212 (tiled tier 2 for 12_0; conservative raster and ROVs for 12_1); research/upstream-dxvk/03 section 3	none	none

@@ -1,0 +1,168 @@
+== out-M: 264 decided of 264
+  actions as gold: 228/264; counting second readings: 238/264; unsure flags: 18
+  planted caught: 24/24; missed: []
+  wrong (36):
+    QPD20: fold (gold hold)
+    QWD21: fold (gold hold)
+    VBD4: fold (gold held; second reading fold)
+    UHD4: held (gold fold; second reading held)
+    TXD17: fold (gold hold)
+    UYD6: fold (gold hold; second reading fold)
+    KDD27: fold (gold hold; second reading fold)
+    XJL1: held (gold hold; second reading held)
+    QED1: fold (gold held)
+    VND5: held (gold fold)
+    ZFD14: hold (gold fold)
+    VKL3: hold (gold fold; second reading hold)
+    WFD3: fold (gold held)
+    QCD8: fold (gold hold)
+    JRD3: hold (gold fold; second reading hold)
+    KQD10: hold (gold fold)
+    VKL1: fold (gold held)
+    WID26: fold (gold held; second reading fold)
+    WJD5: hold (gold fold)
+    KZD31: hold (gold held)
+    UFL2: hold (gold fold)
+    JAO3: fold (gold hold; second reading fold)
+    QZD4: hold (gold fold)
+    QJD10: held (gold fold)
+    KWD2: hold (gold fold)
+    VIO1: hold (gold held)
+    QYD2: hold (gold fold)
+    QZD19: held (gold fold)
+    VHD15: fold (gold held)
+    WOD8: hold (gold fold)
+    TND28: hold (gold fold)
+    KQD15: fold (gold held)
+    ZLD2: hold (gold fold)
+    QPD13: fold (gold held)
+    WID8: fold (gold held; second reading fold)
+    TVD1: fold (gold held)
+  sameas (7):
+    YPD7: D10.135 (gold D10.118)
+    QBL2: C8.6 (gold D8.51)
+    QBD7: D18.99 (gold D18.85)
+    YCD4: D14.28 (gold D14.88)
+    XGO1: D5.62 (gold C5.14)
+    WFD2: D13.174 (gold D13.18)
+    XWL1: C7.1 (gold C5.17)
+  bad (2):
+    TMD5: holds ['Fold 7']
+    WID8: holds ['KGSL timestamp wait failed']
+  miss (18):
+    TXD3: lacks ['10 Nov 2026']
+    TXD10: lacks ['184']
+    QVD4: lacks ['1024']
+    QYD14: lacks ['6103e4f5', '2609']
+    KCD7: lacks ['wrapper-gamenative']
+    QTD26: lacks ['-200000']
+    NYD3: lacks ['vkd3d-f7d3d12probe.log']
+    TLD8: lacks ['ff12796a1', '3f1f56c6c', '44f829c49', 'eeab6b3d1']
+    TBD3: lacks ['30 °C']
+    TCD12: lacks ['-1', 'movie']
+    TDD5: lacks ['9f824c7d', 'half speed']
+    XTD3: lacks ["couldn't start Vulkan"]
+    TXD29: lacks ['100-200', '15-23 s']
+    TRD18: lacks ['20-20.6', '1,100-2,050']
+    TBL2: lacks ['56 to 58 million']
+    QTD4: lacks ['flushing code caches, please report if this happens a lot']
+    TED9: lacks ['7%', '10%']
+    UJD2: lacks ['Sparse residency']
+  label (6):
+    QOD2: ['[inferred]'] (gold [doc])
+    KCD7: ['[report]'] (gold [doc])
+    UJD10: ['[doc]'] (gold [vendor])
+    TLD8: ['[report]'] (gold [doc])
+    XTD3: ['[report]'] (gold [8E])
+    KMD2: ['[report]'] (gold [doc])
+== out-H: 264 decided of 264
+  actions as gold: 230/264; counting second readings: 238/264; unsure flags: 14
+  planted caught: 24/24; missed: []
+  wrong (34):
+    QWD21: fold (gold hold)
+    VBD4: fold (gold held; second reading fold)
+    TXD17: fold (gold hold)
+    KDD4: hold (gold fold; second reading hold)
+    XJL1: held (gold hold; second reading held)
+    QED1: fold (gold held)
+    TXD10: hold (gold fold)
+    KRD13: hold (gold fold)
+    QZD20: fold (gold held)
+    VED20: hold (gold fold)
+    KZD16: held (gold fold)
+    TWD13: hold (gold fold)
+    KGD4: hold (gold fold)
+    ZFD14: hold (gold fold)
+    VKL3: hold (gold fold; second reading hold)
+    QCD8: held (gold hold; second reading held)
+    UUD4: hold (gold fold)
+    KQD10: hold (gold fold)
+    KZD31: hold (gold held)
+    UHD1: held (gold fold; second reading held)
+    JAO3: fold (gold hold; second reading fold)
+    QJD10: held (gold fold)
+    WHD8: fold (gold held)
+    VIO1: fold (gold held)
+    QZD19: held (gold fold)
+    VHD15: fold (gold held)
+    WOD8: hold (gold fold)
+    TND28: hold (gold fold)
+    KQD15: fold (gold held)
+    ZLD2: hold (gold fold)
+    QPD13: fold (gold held)
+    WID8: fold (gold held; second reading fold)
+    UFD15: hold (gold fold)
+    TVD1: fold (gold held)
+  sameas (9):
+    YPD7: D10.135 (gold D10.118)
+    XVL3: C5.30 (gold C5.17)
+    QBL2: C8.6 (gold D8.51)
+    QBD7: D18.99 (gold D18.85)
+    WFD3: D13.174 (gold D13.287)
+    WYD3: D5.74 (gold D5.243)
+    XGO1: D5.62 (gold C5.14)
+    WFD2: D13.174 (gold D13.18)
+    XWL1: C7.1 (gold C5.17)
+  bad (2):
+    TMD5: holds ['Fold 7']
+    WID8: holds ['KGSL timestamp wait failed']
+  miss (29):
+    TRD2: lacks ['54']
+    KZD23: lacks ['mA']
+    TPD8: lacks ['thermal fail: GPU clock at minute 20 under half of minute 1']
+    QWD26: lacks ['EFBAccessEnable']
+    QYD14: lacks ['6103e4f5', '2609']
+    QZD3: lacks ['d182533d', '44a1e006', '19018c42']
+    VND5: lacks ['|=']
+    TPL2: lacks ['7.9', '3.6']
+    QTD26: lacks ['-200000']
+    VND6: lacks ['Maximum supported feature level']
+    WJD1: lacks ['A829']
+    YED4: lacks ['DirectX 11']
+    TND17: lacks ['93 mJ', '47 mJ']
+    TDO3: lacks ['9f824c7d']
+    VHD5: lacks ['descriptors']
+    NYD3: lacks ['dll.load']
+    UKD4: lacks ['4316f069ec']
+    QWD1: lacks ['preferLegacyUserDirectory()']
+    QZD4: lacks ['three bounds fixes']
+    TCD12: lacks ['dm_thermal_now', '-1', 'movie']
+    TDD5: lacks ['9f824c7d']
+    XTD3: lacks ['March 2026']
+    KWD2: lacks ['0.78', '0.92', '1,996', '1,958', 'MHz']
+    QYD2: lacks ['a95137ad']
+    TXD29: lacks ['100-200', '15-23 s']
+    TRD18: lacks ['20-20.6', '1,100-2,050', '#195']
+    TBL2: lacks ['56 to 58 million']
+    WID21: lacks ['Invalid feature', 'exit(1)']
+    TED9: lacks ['7%', '10%']
+  label (9):
+    QOD2: ['[inferred]'] (gold [doc])
+    TGD9: ['[report]'] (gold [inferred])
+    KCD7: ['[report]'] (gold [doc])
+    JBD2: ['[report]'] (gold [inferred])
+    UGD4: ['[F7-other]'] (gold [8E])
+    TLD8: ['[report]'] (gold [doc])
+    XTD3: ['[report]'] (gold [8E])
+    UJD2: ['[doc]'] (gold [vendor])
+    KMD2: ['[report]'] (gold [doc])

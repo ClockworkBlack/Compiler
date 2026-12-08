@@ -2,7 +2,7 @@
 
 Fifty-two questions in thirteen disciplines, four each (a mechanism, a cross-discipline question, the next build or test, and a trap), written on 3 December 2026 by examiners who read the research reports, not the chain. They test whether the chain alone gives an expert's answer. How to sit the exam, and the rules, are in [README.md](README.md).
 
-**If you are answering:** use only what CLAUDE.md loads (STATE.md and chain/README.md), the link files `chain/NN-*.md` and `python3 kit/f7.py chain`. Do not open `chain/exam/grading/`, the reports or the kit's files: the grading key and the sources are there.
+**If you are answering:** use only what CLAUDE.md loads (STATE.md and chain/README.md), the link files `chain/NN-*.md`, the staged lines in `chain-inbox/` (say when an answer rests on one: they are not checked or folded in yet) and `python3 kit/f7.py chain`, but not its `recall` or `verify`, nor `chain-inbox/AUDIT.md`, which carries `verify`'s results. Do not open `chain/exam/grading/`, the reports or the kit's files: the grading key and the sources are there. Since 5 December the fresh set, [questions-2.md](questions-2.md), adds a fifth question to each discipline and two in a fourteenth, engineering.
 
 ## 1. Heat and thermal control on the Galaxy Z Fold 7 (`heat`)
 

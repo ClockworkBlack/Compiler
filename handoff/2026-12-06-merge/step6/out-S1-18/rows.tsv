@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L15.19	ok	kit/wine/ENHANCED.md:58,90; chain D15.34, D17.3, D8.24, D8.56	none	none
+L15.20	partly	research expert/mesa/07 s.8 (lines 234, 256, 304); src: mesa tu_clear_blit.cc per report; chain D12.229, D12.231, D12.234, D14.6, D14.64	'its in-pass clears become draws' is stated for prefer_gmem on the A830 in general. The source: with has_generic_clear (the A830 has it) in-pass clears use the generic clear in the primary; they become quad draws only in a secondary (unknown GMEM layout), i.e. under DXVK 3.1 or later (D12.234; expert/mesa/07 s.8 'Otherwise tu_clear_attachments() clears with a quad draw ... when the GMEM layout is unknown (in a secondary)').	Replace 'its in-pass clears become draws' with 'under DXVK 3.1 or later its in-pass clears, recorded in a secondary, become draws (D12.234)'; keep the rest.
+L15.21	ok	chain D12.155, D15.15, D17.40; research/gamenative/03 line 128	none	none
+L15.22	ok	src: mesa tu_device.cc:84-97, freedreno_devices.py a8xx_base:1427-1428, tu_common.h:110,113, 00-turnip-defaults.conf:60-64, git log 652864e385/9b32234726/dc1bb7bbf4 (all 2026-06-10) at the pin	none	none
+L15.23	ok	kit/wine/tools/d3d12probe/f7d3d12probe.c:616-630 (reserved resources only), kit/wine/ENHANCED.md:59; chain D15.49, L14.18, C15.1	none	none
+L15.24	ok	kit/wine/tools/d3d12probe/README.md:41-58; chain D15.16, D15.17, S15.5, D15.51, O12.3	none	none
+L15.25	ok	research/adreno-830/README.md:273-274, 336, 978; chain L15.4, D16.20, D16.21, L16.5	none	none
+L15.26	ok	chain D14.14, D14.126, D14.71, L14.10, L7.8, L15.16	none	none
+L15.27	ok	chain D17.58, D15.60, L15.7, C15.3, D15.42; report only for vkd3d-proton source lines (no tree)	none	none
+L15.28	ok	src: mesa tu_knl_kgsl.cc:699, 2209-2211; expert/mesa/08 line 190; chain D15.2, D15.14, D12.250, L15.4, L15.5, D8.27	none	none
+L15.29	ok	chain D15.45, D12.54, D15.59, D12.353, O15.3; src: mesa src/freedreno/vulkan has no descriptor_heap at the pin; vkd3d-proton report only	none	none
+L15.30	partly	src: mesa tu_device.cc:299,301,675-679; freedreno_devices.py a7xx_base has_getfiberid; git log 64adb6a1bf (committed 2026-11-08), 825523d2ea (quad control, 2026-09-18); chain D15.69, D15.70, D12.378, D12.444, D12.460	'V30 stops at shader model 6.6 because its branch lacks maximal reconvergence and quad control' states as fact what D15.70 labels [inferred] ('that fits the probe's 6.6'); the line carries no [inferred] mark. The rest (Mesa main after 8 Nov offers both; 6.7 'most likely') checks out at the pin.	Change 'V30 stops at shader model 6.6 because its branch lacks' to 'V30's 6.6 most likely stops there because its branch lacks' and end the line with ' [inferred]'.
+S15.4	ok	chain D15.20, D15.21, L15.14, D17.6, D17.39, D12.26, C12.3; mark names S15.16 which does replace it	none	none
+S15.6	ok	chain D15.7, L15.16, D17.16, S14.4, D14.43, D14.63, L14.47; research/fps/notes/verification/cross-memory-stability.verify.md:21 (three local wrapper patches); chain S17.5 menu path	none	none
+S15.14	ok	kit/f7kit/doctor.py:16-26 (BACKENDS, BACKEND_KEYWORDS; 'droiddeck' matches none); chain D15.29, L15.18, D15.43, D10.133	none	none
+S15.16	ok	kit/wine/tools/d3d12probe/README.md:47-58; kit/wine/ENHANCED.md:44,52; git log wavecheck.hlsl 2026-12-05; chain D15.50, D15.51, L15.14	none	none
+B16.2	wrong	chain D8.22 ('patches 0001-0004 ... GameNative-F7-3686bc9'), D16.34, D16.33	Build cell reads '0041–0004'; the patches are 0001–0004 (D8.22).	GameNative-F7-3686bc9: 0001–0004 on c1dc119, signed on 2 Dec (D8.22).
+B16.3	ok	chain D16.38, D16.36, B8.1, B16.4	none	none
+B16.4	ok	audit/2026-12-05/README.md:134,209; chain D16.51, D16.57, D16.23, D16.24; kit/gamenative/patches (0001-0006 present)	none	none
+C16.3	ok	chain L16.4, L16.5, D16.24, D16.53, O16.7, B16.4	none	none
+C16.9	ok	chain D16.34-D16.38, D16.53, D8.22, L16.10; kit/gamenative/README.md:20-24,148. The first sentence is overtaken by D16.53 (0004 ran once) but the Status carries 'Partly replaced by D16.53'	none	none
+L16.4	wrong	chain D16.6 (c1dc119 has the 20261127 set), D16.51, D16.50, O16.1	'the 20261727 archives' is wrong: the archives are 20261127 (D16.6, D16.51). Also 'all five loaded V30 on an Odin 3' means the five archives (D16.50, an [8E] AYN Odin 3 check), not the five APKs.	Every F7 APK so far uses the 20261127 archives, unlike 1.4.1; they need libandroid.so, which Samsung's game processes cannot load (D16.51), so here they most likely fail with Turnip [inferred], though V30 loaded through all five archives on an Odin 3 [8E] (D16.50). No F7 result counts until its first game start shows none of test 6's lines; on 'Found no drivers', GTA V stays in the official app.
+L16.6	ok	research/adreno-830/README.md:262-278; chain D16.19, D16.20, D16.14, L12.68, C12.6	none	none
+L16.16	ok	chain D16.46, L16.21, D16.4, D16.11	none	none
+L16.22	ok	chain D16.38, D16.54, D16.59, D16.83, B16.4; kit/gamenative/patches (0001-0006)	none	none
+L16.23	ok	chain D16.62, D16.9	none	none
+L16.24	partly	chain D16.33, D16.47, D4.13, D18.388, D10.137, D16.64	The mark cites D18.388 and D16.47 (target 31 rule, release builds target 28), but From names neither (D16.64 (partly replaced), D10.137, D16.33, D4.13). The step follows from lines the From cell does not list.	Change From to: D16.64 (partly replaced), D10.137, D16.33, D4.13, D18.388, D16.47
+L16.25	ok	chain D16.66, L16.7, C17.5	none	none
+L16.26	ok	research/13-measurement-gaps/notes/gap-gpu-clock-readers.md:327-334 (lever 4), verify.md:43; chain D11.129, D11.12, D16.54, D16.35	none	none
+L16.27	ok	chain D17.90, D17.29, D16.38, D16.39	none	none
+S16.2	unsure	chain D16.6, D16.49, D16.51, D16.54, D16.57, D16.38, D8.22; .github/workflows/gamenative-f7.yml:17 (c1dc119 full hash matches); research/pool/data/projects.json:11825 and audit/2026-12-05/04-gemini-b-c.md:120 give only '41de9fdb3200'	Everything else checks out, but the full 40-character hash 41de9fdb32008ad9203dd6aff54a95170a9d4615 could not be verified here: only its first 12 characters appear in the repository's sources (no network fetch allowed).	none (verify the hash tail with git ls-remote on the owner's side)
+S16.8	ok	research/gamenative/04-features-and-settings.md:3; chain D16.73, D1.14, D7.10, C7.6	none	none
+C17.5	ok	chain O17.10, L17.16, O17.12, C1.7, L16.25, D17.12, D17.25, D17.28, D17.29	none	none
+L17.3	ok	chain D17.8, D17.42, D17.17, D17.26, C7.3, L14.28, S14.3, D14.70	none	none

@@ -12,7 +12,7 @@
       "backend": "android",
       "status": "primary",
       "app": {"source": "https://github.com/linkzenic/Shipwright-Ports", "min_version": "v9.3.1-ports.2"},
-      "launch": {"package": "<the installed app's package name: 'f7 doctor' lists it>"},
+      "launch": {"package": "<the installed app's package name: 'adb shell pm list packages' lists it; 'f7 doctor' only if the name holds one of its keywords>"},
       "settings_in_app": [
         "Install from the project's release page and keep its source link",
         "Frame cap 60 (even at 120 Hz); try frame interpolation to 120 only after a steady 30-minute run at 60",

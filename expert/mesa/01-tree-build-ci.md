@@ -196,7 +196,7 @@ From `.turnip-rules` (`src/freedreno/ci/gitlab-ci-inc.yml`) and the lists it ref
 | `&freedreno_core_file_list` (`.freedreno-common-rules`) | The job's own CI files (`deqp-$DEQP_SUITE.toml`, `$GPU_VERSION-{fails,flakes,skips,single-thread,slow-skips}.txt`, the trace files), `src/freedreno/common/`, `src/freedreno/drm/`, `src/freedreno/fdl/`, `src/freedreno/ir3/`, `src/freedreno/isa/`, `src/freedreno/registers/` |
 | `&turnip_file_list` | `src/freedreno/vulkan/` and everything below it |
 
-So a NIR, `src/util/` or runtime change runs the Turnip boards too, and a change to `src/gallium/drivers/freedreno/` does not. The `hw_jobs` pipeline input (`2b0901be020`, March 2026) narrows the hardware jobs: a job is created only if `hw_jobs` contains `all`, `turnip` or `msm.ko` (`.enforce-hw-jobs-turnip-rules`). Set it with `git push -o ci.input='hw_jobs=["turnip"]'` (`docs/ci/index.rst`). `allow_improvements_over_expectations` turns unexpected passes into passes for that pipeline.
+So a NIR, `src/util/` or runtime change runs the Turnip boards too, and a change to `src/gallium/drivers/freedreno/` does not. The `hw_jobs` pipeline input (`2b0901be020`, written March, landed 30 Jun 2026) narrows the hardware jobs: a job is created only if `hw_jobs` contains `all`, `turnip` or `msm.ko` (`.enforce-hw-jobs-turnip-rules`). Set it with `git push -o ci.input='hw_jobs=["turnip"]'` (`docs/ci/index.rst`). `allow_improvements_over_expectations` turns unexpected passes into passes for that pipeline.
 
 ### 7.3 The Turnip jobs at the pin
 

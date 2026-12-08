@@ -1,0 +1,11 @@
+# research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| ULD17 | Banana Native's ADPF switches, in patch 0005's switch table (context lines from v0.3.54): `DM_VK_ADPF_GPU` (live, default 1: work-duration reports carry the frame's GPU time when the platform has `AWorkDuration`; 0 leaves it out) and `DM_VK_ADPF_PIPELINE` (restart, default 1: the session is made as part of the graphics pipeline, API 36, and plainly if the platform refuses; 0 makes it plainly). | [doc] | repo | [adreno-830/notes/platform-vendor-features](../../../../../research/adreno-830/notes/platform-vendor-features.md), "Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom", under Cited Findings | link 18; adds to D18.30 (line 177's "graphics pipeline" session) and TMD3; read in `banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch`, lines 161–162 |
+| ULD20 | Android's composer documentation: "Android devices typically support four overlay planes"; more layers than overlays make the system compose some of them with GLES (the GPU). The Fold 7's plane count is not read. | [doc] | report | [adreno-830/notes/platform-vendor-features](../../../../../research/adreno-830/notes/platform-vendor-features.md), "Claims table" | link 10; beside D5.45 (Disable HW overlays sends everything to the GPU); not re-checked by the fact-check |
+| ULD11 | Notebookcheck's efficiency test of the Snapdragon 8 Elite Gen 5 (Adreno 840): "At around 12 watts" in 3DMark Steel Nomad Light, "1 to 3 watts less than its competitors from Apple and MediaTek"; not re-checked by the fact-check. | [other] | report | [adreno-830/notes/performance-power-observability](../../../../../research/adreno-830/notes/performance-power-observability.md), "Power and efficiency: watts, per-step energy, and the Adreno 750 and 840", under Cited Findings | link 11; the 840's sustained load is far above the Fold 7's 3–4 W budget (D5.9) |

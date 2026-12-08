@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QMD6	held	19	D19.131, D19.149, C4.2	none	yes
+QOD9	fold	19	D19.13, D19.58, D19.128, D19.134, D19.241	none; the shipped-layer clause is held by D19.128 and left out	yes
+QWD1	fold	19	D19.40, B19.1, D19.154	staged text omitted the write-permission-not-denied condition (source has it)	yes
+QZD4	hold	19	D19.238, D19.131 (none holds it)	"three bounds fixes" unnamed; the clone shows three acts-1631 merges plus a DOL-reader fix in Nov; #15083 web only	no: the count and the PR are not settled at a source
+QJD10	held	19	D19.77	none	yes
+WFD2	held	13	D13.174, D13.18, D13.287	none	yes
+WFD8	fold	13	D13.177, D13.174, D13.267	none (the message is quoted up to its first two sentences)	yes
+WHD8	held	12	D12.340	none (D12.340 leaves out the scalar-ALU item and the fragment-consumer condition)	yes
+THD2	fold	5	D5.33, D5.208, D5.240, D3.19	none	yes
+TAD7	fold	5	D5.24, D11.95, D3.29	none	yes
+TCD13	fold	18	D5.250, S18.12, L5.11, C6.1, D5.103	none	yes
+TCD12	fold	7	D7.49, D5.25, D7.33, L5.13	frozen row says lines 2928–2309; source 2298–2309	yes
+TDD5	fold	18	D18.42, S18.3, D7.33, D7.49	none found; the preview-branch lines, quote and commit 9f824c7d could not be read here and are left out	yes (the upstream preview part is folded as [report] only)
+NND7	held	10	D10.153, D11.15	none	yes
+UED23	fold	10	L10.41, D10.155, D5.47, C10.1	frozen row dates Engadget 7 Dec 2026; the source gives 7 Nov 2026	yes
+UED24	fold	10	D10.40, C10.1	none	yes
+UGD28	fold	11	S11.4, L11.24, D11.44	none	yes
+UHD26	fold	11	D11.35, UJD20 (staged)	the note lists four added flags; KGSL master has five (TSENSE_DYNAMIC_PERIOD), as staged	yes
+XTD3	fold	12	D12.34, D19.28, D11.45	none (the R8 failure is held by D12.34; the dating alone is new)	yes
+TSD27	fold	5	D5.53, D5.204, D5.245, L20.29	none	yes
+XZD20	held	10	D3.21, L3.25, D11.14, C10.1	none	yes
+TUD29	fold	13	D4.14	none	yes
+YBD12	fold	17	S17.6, D17.60, D17.1, D1.14	the staged "on X11" is narrower in source: X11 with the SurfaceFlinger display renderer only	yes
+TWD3	fold	18	D7.11, D7.62, D7.63, D18.125	none	yes
+TWD5	fold	6	D6.8, D6.5, D6.36	none	yes
+TND22	fold	7	D7.37, C20.2, D5.227	none	yes
+KBD22	fold	13	D13.31, D1.10, D13.104	none	yes
+KWD2	hold	5	D5.16, D5.42, L5.20 (none holds the S25 #248 figures)	frozen row "3,532 and 4,473 GHz" (MHz); the report section holds only "near 2 GHz at status 1"	no: the figures are only in the issue log, not reachable
+KVD4	fold	12	D12.231, D18.18 (none holds #418)	the staged device, date and Hyrule Castle fps are not in the cited section; issue not reachable; left out	yes (as the report has it)
+KPD15	fold	18	S18.8, D18.20	none	yes
+XWL5	held	6	L6.14, D6.40, D6.41, C6.4, C6.7	none	yes
+XWL1	held	7	C7.1, C5.29, D5.253, C5.4, C5.17	none	yes
+VIO1	hold	14	O14.5, O14.20, L14.6, D14.19	none; the staged item has no "we expect"	no: rests on staged VIL4 outside this batch

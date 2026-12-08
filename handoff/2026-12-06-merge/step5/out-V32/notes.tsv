@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VXD16	hold	13	D13.252, D13.179	none	yes
+VXD23	hold	13	D13.222, D13.285, D10.173	none	yes
+VXD24	hold	13	D13.60, D13.76	none	yes
+VXD25	hold	13	D13.69	none	yes
+VXD28	hold	13	D13.201, L13.42	none	yes
+VXD30	hold	13	D13.167, D13.285	none	yes
+VXD31	hold	13	none	none	yes
+VXD32	hold	13	none	none	yes
+VYD4	hold	13	D13.216, D13.217	none	yes
+VYD11	hold	13	D13.81, D13.116	none	yes
+VYD14	hold	13	D13.223	none	yes
+VYD18	hold	13	D13.225, D13.226	none	yes
+VYD27	hold	13	D13.219, D13.288	none	yes
+VYD28	hold	13	D13.171, D17.50	none	yes
+VYD30	hold	13	none	none	yes
+VYD31	hold	13	D13.234	none	yes
+VZD18	hold	13	D13.252	none	yes
+VZD19	hold	13	none	none	yes
+VZD21	hold	13	D13.29, D13.252	none	yes
+VZD22	hold	13	D13.252	none	yes
+WBD16	hold	13	D13.43, D13.51	none	yes
+WDD27	hold	13	D13.76	none	yes
+VRD3	hold	13	D13.272, D13.160	none	yes
+VTD1	fold	13	D13.223, D13.285, D13.222, D10.173	none	no: the line is a FEX version fact whose effect on the phone is nil (SVE is off there), and the held VXD30 was judged out of scope on similar grounds
+VTD2	fold	13	D13.213, D13.18	none	yes
+VTD3	fold	13	D13.21, D13.18	none (the tag-notes wording is added from FEX-2611's tag)	yes
+VTD4	fold	13	D13.217, D10.173	none (release tags added from the pinned tree)	no: FEX internals with no effect on this phone, whose CPU lists no mops; could be judged out of scope
+WED1	fold	13	D13.287, D13.292	none	yes
+WED3	fold	13	D13.291, D13.287, D13.267	none	yes
+WED4	fold	13	D13.69, D13.53	none (the date and author are in sections 7 and 'In flux at the pin', not 3.1; cited)	yes
+WED5	fold	13	D13.60, D13.184, L13.26	none	yes
+WED6	fold	13	D13.147, D13.127, L13.32	none	yes
+WED7	hold	13	D13.108, D13.255, D13.75	none	no: 788959a98's message says FIST stores now follow the vector TSO option, which a reader could count as behaviour under GameNative's TSO presets
+WED8	fold	13	D13.219, D13.220, D13.221, D13.192, D17.50	none (the FIP sentence is left out, see checked)	no: the FIP sentence was dropped to stay consistent with the held VYD11 and VYD31; the lead may prefer the whole line

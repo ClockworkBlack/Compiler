@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QZD7	fold	19	D19.132, D19.155, D19.131	none	yes
+VAD2	fold	4	D4.48, L4.19	the note says only 'BSD, Valve'; the 3-clause form and clause 2 are from the origin file	yes
+VAD3	fold	4	D4.48	none	no: the added names are minor; held as D4.48 would also be defensible
+WGD4	fold	13	D13.76, D13.154, D13.168, C13.5	none	no: mostly the note's own method; folded for the FEX version-string fact and as the form a private patch would take
+NXD3	fold	4	D4.23, D8.25	none	no: the probe is the kit's own code; folded as a licence fact of a published program, beside D4.23
+KCD1	fold	4	D4.34, D12.363	none	yes
+KCD2	fold	4	D4.34	none	yes
+KCD3	fold	4	D1.8, D4.34	none	yes
+KBD7	fold	4	D4.34, D4.4	staged names coffincolors and Stredohori's build repository, from report 01; report 02 says Cmod was archived	yes
+UZD15	fold	4	D4.23, D2.2, D2.11	none	yes
+UZD16	fold	4	D4.23, D2.11	the report has BSD-3 only from a port's README; the origin file confirms it	yes
+KKD1	fold	4	D4.23, D4.48	none	yes
+KKD2	fold	4	D4.23, D18.37	report 07 lists three GPL parts; the README four (with the mesh draws through compute), as staged	yes
+KKD3	fold	4	B4.6, L3.16, L3.20	staged says the fake engine needs no game data; the README says it leaves out the on-phone packer	yes
+KDD7	fold	4	D4.32, D18.1, B4.5	none	yes
+KDD23	hold		B4.10, D4.5	report only: no source for any figure	yes
+TCD18	fold	18	D4.31, S4.1, D6.29	none found; three Java cites taken from the staging read	no: the Java parts (external files folder, panel writes, DM_CTL= off) were not re-read here
+LCD2	fold	4	D4.42, D4.43, L4.16	none	yes
+USD2	fold	4	D4.34	none	yes
+USD3	fold	4	D4.34, D12.32, D12.153	none	yes
+QAD19	held		D5.74, D5.251, D5.253	none	yes
+TAD7	fold	5	D5.24, D5.270	none found; the warm caps 'at thermal status 1' were not re-read here	no: 'at thermal status 1' and lines 44-53 rest on the staging session's src read
+TJD4	fold	5	D7.120, D5.203, D18.27, D20.67	none	yes
+TJD12	fold	5	D5.47, S5.4	none	yes
+TBD3	fold	5	D5.462, D5.237, D5.208, S5.2	none	yes
+TBD14	fold	5	D5.341, D5.323, D5.35, D5.31	none	yes
+TBD17	fold	5	D5.230, D5.356, D5.357, D5.368, D5.136	none	no: most of the staged line is held; only the heading and the clock-list contrast are folded
+TGD7	fold	5	D5.10, D5.352, D5.353, D5.365, D5.366, D5.228	none	yes
+TBL1	held		L5.101, L5.36, D5.9, L5.4	staged 'near a quarter' is report 12's; its verification has 'a small fraction of peak'	no: held although the 3.5-5.6 multiple and the thin-body remark are not in L5.101; they rest on the overtaken 3.5 W budget
+TBL2	fold	5	L5.14, L11.34, D20.39, D5.21	staged 'about 1.7 billion cycles a second, more than the top clock gives'; written with L11.34's 1,750 MHz	yes
+TPL2	fold	5	D5.436, D5.393, D5.207, D11.40	staged 'within a quarter of the floor'; the verification says 'within 25% of the lowest loop'	yes
+XVL3	held		C5.30, D5.74, D5.77, C5.16, C7.1, C5.4	none	yes
+XWL1	held		C5.30, C5.29, D5.74, D5.253, D5.77, C5.16, C7.1	none	yes
+XXL5	held		L7.36, D3.31, D3.28, O9.13, O9.40, D5.72, D18.42	none	yes

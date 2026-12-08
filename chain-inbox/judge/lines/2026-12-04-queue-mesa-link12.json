@@ -1,0 +1,6065 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-04-queue-mesa-link12",
+ "lines": [
+  {
+   "id": "SBD1",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 9,
+   "data": "Meson 1.7.0 or newer and Python 3.10 or newer are required to build Mesa.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "21a5c2dca3bf",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports build requirements from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Meson and Python are separate requirements that could each stand alone."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The versions and build requirement match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same build requirements."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD2",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 10,
+   "data": "The build requires Mako 0.8 or newer, PyYAML, and packaging or the distutils fallback for version checks.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d767198e64ff",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports build requirements from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The Mako, PyYAML, and packaging requirements could each stand alone."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The dependencies and distutils fallback match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Android packaging, not these build dependencies."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD3",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 11,
+   "data": "Turnip also requires glslangValidator, flex, bison, and libdrm for the msm kernel backend; it does not require LLVM or the CL compiler.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "9fb5101a63b5",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports Turnip requirements from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The dependency list and the LLVM and CL compiler exclusions are distinct findings."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The dependencies and exclusions match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates concern Android compiler behavior, not Turnip requirements."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD4",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 12,
+   "data": "The default build type is debugoptimized, with C11, C++17, and b_ndebug=if-release; assertions are on and MESA_DEBUG is 0 in an unconfigured build.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "17",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a76a9b76d00d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports build defaults from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Build type, language standards, assertion state, and MESA_DEBUG are separate findings."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The stated defaults match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Android build items, not these Mesa defaults."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD5",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 13,
+   "data": "Turnip build-time generation produces entry points, register packers, NIR opcodes and builders, ISA encoder and decoder code, drirc tables, and tracepoints.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "e65eab48156a",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports generated build artifacts from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The different generated artifact types could each stand as separate findings."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The generated artifacts listed match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate records the same generated artifacts."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD6",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 14,
+   "data": "GitLab CI includes every src/**/ci/gitlab-ci.yml file, and merging goes through the Marge bot's full merge pipeline.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5affcc69fabf",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents GitLab CI configuration and the Marge bot merge process."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines two independent claims: CI file inclusion and the merge pipeline."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the inclusion pattern and Marge bot pipeline match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates do not address CI file inclusion or the merge pipeline."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD7",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 15,
+   "data": "Merge-blocking Turnip CI runs on Adreno 618, 660, and 750 boards; A702 runs nightly, and no A8xx board is in CI.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "660",
+     "unit": ""
+    },
+    {
+     "value": "750",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "be5e3c1c5e14",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the CI hardware coverage and schedule."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The board list and schedules describe one CI coverage finding."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The boards, nightly A702 job, and absence of A8xx match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Adreno 830 clock steps, not CI coverage."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD8",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 16,
+   "data": "A test fixed by a patch must be removed from its *-fails.txt expectation file in the same commit, or CI reports an unexpected pass.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7da4a8098dbc",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The expectation-file requirement is documented in the excerpt."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one requirement and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The same-commit removal requirement and unexpected-pass consequence match."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses removing fixed tests from expectation files."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD9",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 17,
+   "data": "Mesa feature releases are every three months, with branches in January, April, July, and October; bug-fix releases are every two weeks on the newest branch.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "2319babd6dd2",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the release cadence."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The release timing is one coherent cadence claim."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The intervals and branch months match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates do not contradict the release cadence under the same conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD10",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 18,
+   "data": "Stable-branch fixes use a Fixes: or Backport-to: trailer, read by bin/pick-ui.sh.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "1. The model in one screen",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d5b806ae41f8",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The trailer mechanism and script are documented in the excerpt."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about trailers used for stable-branch fixes."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The trailer names and bin/pick-ui.sh match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate notes one fix with a stable trailer, consistent with the general mechanism."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD11",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 19,
+   "data": "meson.build and meson.options contain build options, driver and platform selection, and global defines.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "9c251d7f8a7f",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports source-code structure and is labeled documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one finding about the contents of two build files."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It accurately summarizes the source's build-option description."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate line records the same build-file contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD12",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 20,
+   "data": "src/freedreno contains Adreno-related Turnip, ir3, register XML, layout, tools, and CI code.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "dfbb60149b18",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line describes source code and is correctly labeled documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one state about one directory's scope."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "All listed src/freedreno contents match the source excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates concern unrelated build artifacts and compilation targets."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD13",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 21,
+   "data": "src/compiler contains NIR, SPIR-V-to-NIR, ISA description generation, GLSL, and CL code.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "c994dfd9b34f",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line describes source-code structure and is labeled documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about src/compiler's component contents."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The listed contents accurately match the source map."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses src/compiler or the same finding."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD14",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 22,
+   "data": "src/vulkan contains the shared Vulkan runtime, generators and helpers, window systems, registry, and layers.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "fea7e413acf0",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source code and is correctly labeled documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one directory-contents claim."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The runtime, helpers, window systems, registry, and layers match."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate discusses the src/vulkan directory contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD15",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 23,
+   "data": "src/util contains containers, allocators, disk cache, logging, options, formats, drirc generation, and performance tracing.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "b4c34a13fd29",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source code and is labeled documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about src/util's contents."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Each listed utility category matches the source excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates do not record the same src/util finding."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD16",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 24,
+   "data": "include contains Khronos headers, kernel uAPI copies, and Android stubs; the pinned Vulkan header version is 368.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "368",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3669e8ae9ba9",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the include directory and its pinned Vulkan header version."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the directory contents with a separate claim about the header version."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists those contents and specifies VK_HEADER_VERSION 368 at the pin."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate gives a conflicting value for this pinned header version."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD17",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 25,
+   "data": "src/freedreno/vulkan/msm_kgsl.h contains Turnip's KGSL kernel interface for Android.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "01a3d21903c8",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim comes from the source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about the KGSL interface header."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies this path as Turnip’s KGSL kernel interface for Android."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this header or interface."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD18",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 26,
+   "data": "src/android_stub provides stub Android libraries for NDK builds using -Dandroid-stub=true.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3a8eba7c65d6",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim comes from the source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about the stubs and their build option."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives the same path, purpose, and option."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these Android stubs."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD19",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 27,
+   "data": "src/drm-shim and src/freedreno/drm-shim provide a fake DRM device for running the driver without a GPU.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "fc6ddfa68337",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim comes from the source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about the two shim directories."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says these paths provide a fake DRM device so the driver runs without a GPU."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the DRM shim."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD20",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 28,
+   "data": "src/tool contains pps, gamma, and dlclose-skip.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "11f8c6d02ca1",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim comes from the source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The listed tools are one inventory claim about src/tool."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists pps, gamma, and dlclose-skip in src/tool."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the tools in src/tool."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD21",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 29,
+   "data": "subprojects contains Meson fallback wraps, including libdrm, Perfetto SDK, expat, zlib, lua, libxml2, and Rust crates.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a1e717d7e723",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes the documented Meson fallback wraps in subprojects."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about which fallback wraps subprojects contains."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The listed wraps and Rust crates match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same directory contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD22",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 30,
+   "data": "android contains an AOSP build that wraps Meson; it is not the NDK build route.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "26603459dc8a",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is project documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines two separately stateable claims: the build wraps Meson and is not the NDK route."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the AOSP build description and NDK distinction match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this Android build path."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD23",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 31,
+   "data": "bin contains maintainer scripts for release selection, release notes, versioning, calendar entries, Khronos updates, symbols checks, DRM shim, and CI.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "fce7d8ff12b1",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is project documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines multiple separately stateable descriptions of scripts and their functions."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt names pick-ui.sh but does not identify it as a release-selection script."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates concern unrelated projects and topics."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD24",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 32,
+   "data": ".gitlab-ci.yml, .gitlab-ci, and src/freedreno/ci contain CI pipelines, rules, jobs, runners, and expectations.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "44e35ea43c7e",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is project documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the CI contents of the listed paths."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The paths and listed CI components match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records these CI directory contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD25",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 33,
+   "data": "Moving a farm's empty marker file from .ci-farms to .ci-farms-disabled turns that farm's jobs off.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0c192f68cf84",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is project documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one consequence of moving a farm marker file."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The marker, directories, and effect match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates concern unrelated Dolphin settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD26",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 34,
+   "data": "docs contains reStructuredText documentation, release notes, the release calendar, and CI documentation.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "db369b7f4038",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents reStructuredText docs, release notes, the release calendar, and CI documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It lists several distinct kinds of documentation that could each stand as separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The line accurately summarizes the docs entry in the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same documentation inventory."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD27",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 35,
+   "data": "A Turnip build does not compile the other top-level driver and API directories under src.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "2. Map",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "41564ba9678e",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim comes from the source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one finding about what a Turnip build compiles."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt explicitly says a Turnip build does not compile those other directories."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses which source directories a Turnip build compiles."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD28",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 36,
+   "data": "src/freedreno/meson.build enters registers, common, isa, ir2, ir3, and fdl in that order; later directories use headers generated by earlier ones.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d5166da7f29a",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The directory order and generated-header relationship come from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the directory order with a separate claim about generated-header dependencies."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the stated order and the generated-header relationship match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate concerns this directory order or dependency."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD29",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 37,
+   "data": "The DRM, computerator, Perfetto data source, tools, DRM shim, and Vulkan subdirectories are included only when their respective build conditions are met.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "01403cac330d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The build conditions are stated in the source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines inclusion conditions for several distinct subdirectories and tools."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The listed subdirectories are conditioned on build options as summarized."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records these subdirectory build conditions."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD30",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 38,
+   "data": "A7xx and A8xx register definitions are in a6xx.xml; their enums, descriptors, and performance counters also have generation-specific XML files.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7c693d8c1f13",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The register-file details come from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines register locations with the separate claim about generation-specific XML files."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The register location and generation-specific XML details match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate concerns these register definitions or XML files."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD31",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 39,
+   "data": "src/freedreno/common contains device tables, per-generation wrapper headers, UBWC, LRZ, guardband, and rd-dump helpers.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "70e4c4dd620a",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source-code documentation about the directory."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines distinct directory contents that could each stand as separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these tables, headers, and helpers under src/freedreno/common."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these directory contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD32",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 40,
+   "data": "src/freedreno/isa describes ir3 instructions in isaspec XML and includes the encoder and disassembler.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3224a6dbec25",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source-code documentation about the directory."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the instruction-set description with separate encoder and disassembler contents."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies the ir3 XML instruction set, encode.c, and ir3-disasm.c."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the ISA directory contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD33",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 41,
+   "data": "src/freedreno/ir3 contains the NIR-to-ir3 shader compiler, scheduling, register allocation, and assembly.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "33eedb9ec0b8",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source-code documentation about the directory."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines multiple compiler functions that could stand as separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists NIR-to-ir3 compilation, scheduling, register allocation, and assembly."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the ir3 compiler contents."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD34",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 42,
+   "data": "src/freedreno/ir2 contains the A2xx disassembler and is not used by Turnip.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "b47f0062b1e1",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source-code documentation about the directory."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It makes separate claims about the disassembler and Turnip usage."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies the A2xx disassembler and says ir2 is not used by Turnip."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses ir2 or its Turnip usage."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD35",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 43,
+   "data": "src/freedreno/fdl contains image layout, format tables, views, tiled copies, and LRZ layout used by Turnip.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "fe22744b22d8",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes source-code documentation about the directory."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines several directory contents with a separate claim about Turnip usage."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these fdl contents and marks the directory as used by Turnip."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses fdl contents or Turnip usage of fdl."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD36",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 44,
+   "data": "src/freedreno/drm is the Gallium driver's buffer and submit layer; Turnip has separate kernel backends.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d5975967ef4b",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the source directories and their roles."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It makes separate claims about Gallium's DRM layer and Turnip's kernel backends."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies the DRM layer as Gallium's and says Turnip has separate backends."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Vulkan extensions, not these driver layers."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD37",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 45,
+   "data": "src/freedreno/perfcntrs provides generation-specific counter tables, including fd8_perfcntr.c for A8xx, and the fdperf tool.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "cfcf38641c51",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes documented Mesa source contents."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It separately claims the directory has counter tables and provides the fdperf tool."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt names generation-specific tables, fd8_perfcntr.c, and fdperf."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these counter tables or tool."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD38",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 46,
+   "data": "src/freedreno/ds provides a Perfetto data source for pps when Perfetto is enabled.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "da1f9fc89c3e",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports documentation about a source directory."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one directory role and its Perfetto condition."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt describes a Perfetto data source for pps, enabled with Perfetto."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns ray queries and a kernel fuse, not this data source."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD39",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 47,
+   "data": "Freedreno decode, register-database, qrisc, computerator, and DRM-shim directories provide tools rather than Turnip runtime components.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0d8af57fbca3",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line describes documented source-directory roles."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one shared finding: these directories provide tools, not runtime components."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt marks these directories as tools only, including the register-database reader."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate covers these directories or their runtime status."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD40",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 48,
+   "data": "src/freedreno/tests contains XML include checks and reference decodes used by the build and meson test.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f413b2ab174a",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes documented test-directory contents."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one directory summary, including its contents and testing context."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists XML include checks and reference decodes, with build and meson test."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these tests or reference decodes."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD41",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 49,
+   "data": "Turnip links libfreedreno_ir3, libfreedreno_layout, libfreedreno_perfcntrs, and shared Mesa NIR, Vulkan, and utility dependencies.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "3. src/freedreno/, directory by directory",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "48af15892529",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes Turnip's documented link dependencies."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one finding: which dependencies Turnip links."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these same libraries and dependencies."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same dependency list."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD42",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 50,
+   "data": "Meson requires version 1.7.0 or newer; the default build type is debugoptimized, which uses -O2 and -g.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "565561a2be1c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "Both claims come from build documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the Meson minimum version with separate build-type defaults."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives Meson >= 1.7.0 and debugoptimized with -O2 -g."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate addresses these build settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD43",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 51,
+   "data": "The default b_ndebug setting is if-release, so release builds define NDEBUG and disable assertions; debugoptimized builds retain assertions.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "68169065c0dc",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The settings and effects are documented from source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one build-setting behavior across build types."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says NDEBUG applies only to release by default."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Samsung thermal limits, not build settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD44",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 52,
+   "data": "MESA_DEBUG is defined only for debug builds, not debugoptimized builds.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f218b554104c",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The build setting is documented from source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about when MESA_DEBUG is defined."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt limits MESA_DEBUG to debug builds."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses MESA_DEBUG build settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD45",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 53,
+   "data": "Link-time optimization is refused unless allow-broken-lto is enabled.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "82028c6077d4",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The LTO restriction is documented from source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one LTO configuration restriction."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says b_lto=true is refused without the option."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the LTO restriction."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD46",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 54,
+   "data": "Debug and debugoptimized builds run NIR validation after successful shader passes unless NIR_DEBUG=novalidate disables it at runtime.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a3ef440ad77b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents this build behavior and runtime override."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one validation behavior, its build conditions, and its runtime exception."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says validation runs after successful NIR passes and can be disabled with NIR_DEBUG=novalidate."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns driver performance, not NIR validation."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD47",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 55,
+   "data": "The required build layout is mirror.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "4. The top-level build: defaults and what a build type turns on",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "62d223580160",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the required mirror layout."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one build requirement."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says the layout must be mirror."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records a conflicting layout."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD48",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 56,
+   "data": "The default Vulkan driver selection is auto; on aarch64 with KMS it selects swrast, intel, panfrost, freedreno, and asahi.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "79c24ecc6035",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the Vulkan driver default and its aarch64-with-KMS resolution."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It describes one driver-selection setting and its conditional resolution."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The listed default and conditional driver selection match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates do not record this default driver selection."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD49",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 57,
+   "data": "An empty Gallium driver list disables Gallium, DRI, GL, GLES, and GLX.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5160cd3f5428",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the build effects of an empty Gallium driver list."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one configuration effect and its related consequences."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says an empty list disables Gallium, DRI, GL, GLES, and GLX."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate discusses GLES on another device, not this build setting."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD50",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 58,
+   "data": "The default freedreno-kmds list is msm; when msm is absent, Turnip is the only Vulkan driver and no Gallium DRM driver is built.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "bb466d988f13",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the default freedreno-kmds list and its build effects."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the default list with separate consequences when msm is absent."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the default and conditional build effects match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Turnip status and Adreno behavior, not freedreno-kmds."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD51",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 59,
+   "data": "On a KMS system, the default platform selection is x11 and wayland; Android cannot be combined with another platform.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "472fa05a4ee0",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents both platform settings."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the default platform selection with a separate Android compatibility constraint."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the KMS default and Android restriction match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate addresses these platform settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD52",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 60,
+   "data": "Address sanitizer builds define BUILT_WITH_ASAN=1; thread sanitizer builds define THREAD_SANITIZER=1 and load a blacklist.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a0a64520a808",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents sanitizer build behavior."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines address-sanitizer behavior with separate thread-sanitizer behavior."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both macros and the thread-sanitizer blacklist match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses sanitizer build behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD53",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 61,
+   "data": "Shader caching is enabled by default when supported, requires zlib or zstd, and is refused on Windows.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "df3540e6ae9a",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents shader-cache options."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines default enablement, compression requirements, and a Windows restriction."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives a true default, automatic feature selection, compression requirements, and Windows refusal."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate addresses shader caching."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD54",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 62,
+   "data": "Runtime drirc XML configuration is refused on Android and Windows, where compiled-in defaults are used.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f7f61e56d613",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents runtime XML configuration behavior."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one configuration behavior under two operating-system conditions."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both the platform restrictions and compiled-in defaults match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Game Mode, not XML configuration."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD55",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 63,
+   "data": "The default shader cache maximum size is 1 GB when no size is configured.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "1",
+     "unit": "GB"
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "68321bef5d1f",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the shader-cache size default."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one default size with its unit and condition."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt specifies 1GB when the size is unset."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns shader occupancy, not cache size."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD56",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 64,
+   "data": "The default Android platform SDK version option is 35.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "35",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "5. The options that change a Turnip build",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "2d1dde176521",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt lists platform-sdk-version with a default of 35."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one default option value, identified as an Android platform SDK version."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The option’s listed default is 35."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this option’s default."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD57",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 65,
+   "data": "Turnip entrypoint tables are generated for A6XX, A7XX, and A8XX, then layered over a common table according to the device generation.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "41a06b91a02c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation describing generated entrypoint tables."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines which generation tables are generated with how they are layered."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt names A6XX, A7XX, and A8XX tables layered over the common table by device generation."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates mention driver builds or hardware generations, not entrypoint table generation or layering."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD58",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 66,
+   "data": "Vulkan common entrypoints, command queues, feature and property structures, and format information are generated from vk.xml.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "52d63837bc6c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation about generated Vulkan code."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It joins several independently describable generated code categories in one claim."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these Vulkan outputs as generated from vk.xml."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates do not contradict the generation source of these Vulkan structures and outputs."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD59",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 67,
+   "data": "Freedreno ICD manifests are generated with API version 1.4; the development manifest is added to VK_DRIVER_FILES in the Meson development environment.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "1.4",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "c4e03eee3e2e",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents manifest generation and development-environment setup."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the manifest API version with development-manifest environment setup."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt specifies API version 1.4 and VK_DRIVER_FILES in Meson devenv."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states a conflicting manifest version or environment behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD60",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 68,
+   "data": "Freedreno register headers and pack-structure headers are generated from XML register descriptions.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0a0cc236aeda",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents generated register and pack-structure headers."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines register-header generation and pack-structure-header generation."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies gen_header.py generation for both XML register and pack headers."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns unrelated project build flags and generated code."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD61",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 69,
+   "data": "The Freedreno device table is generated from Python device information sources.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "234dc2170f6e",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies Python sources as generating the Freedreno device table."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about how the device table is generated."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says freedreno_devices.h is generated from Python device information sources."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the device table generation."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD62",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 70,
+   "data": "The ir3 disassembler and encoder are generated from the ir3 instruction-set specification.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "6. Code generated at build time",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "663a46318669",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents code generation from the ir3 specification."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about generating the disassembler and encoder."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says decode.py and encode.py generate these from ir3.xml."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses ir3 code generation."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD63",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 71,
+   "data": "The CI stages run in this order: sanity, container, git-archive, build-for-tests, build-only, code-validation, vendor pairs, performance, and deploy.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a3324fa4cbce",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The stage order comes from project documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one ordered sequence of CI stages."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these stages in the stated order."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns driver testing, not CI stage order."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD64",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 72,
+   "data": "Merge pipelines stop with DEQP_RUNNER_MAX_FAILS set to 40.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "40",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0076f060b769",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents this CI setting."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one setting and value; the variable identifies the failure-count threshold."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says DEQP_RUNNER_MAX_FAILS is 40 and stops a run early."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this CI setting."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD65",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 73,
+   "data": "Merge pipelines run matching jobs on success, while manual jobs are not created.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5f30ff6a85f0",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The claim is drawn from project CI documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines job execution behavior with the separate claim that manual jobs are not created."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says matching jobs use on_success and manual jobs are never created."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses merge pipeline behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD66",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 74,
+   "data": "Pre-merge jobs are manual, and fork-push jobs are all manual.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a3ca0e48b7f4",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line summarizes pipeline behavior from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines separate pre-merge and fork-push job behaviors."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says pre-merge and fork-push jobs are all manual."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same pipeline behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD67",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 75,
+   "data": "Nightly CI is scheduled for 04:00 UTC.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "08ab0ae0d3bb",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The scheduled time comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one schedule detail."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt specifies nightly runs at 04:00 UTC."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the nightly schedule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD68",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 76,
+   "data": "Post-merge pushes to main run only the pages website job.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "6442ef45d90c",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The job behavior comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one post-merge pipeline behavior."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says Marge's push to main runs only the website."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records post-merge behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD69",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 77,
+   "data": "Direct pushes to release branches use merge-pipeline behavior.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.1 How the files fit together",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "704a53e300f5",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The release-branch behavior comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one direct-push pipeline behavior."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says direct pushes to release branches behave like merge pipelines."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records release-branch pipeline behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD70",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 78,
+   "data": "The core path list includes .gitlab-ci, build-support, compiler, util, Meson files, subprojects, and src headers and directories.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7312e1a398be",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The path-list summary comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the core path list."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists those CI, build-support, compiler, util, Meson, subproject, and src paths."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns game routing, not core CI paths."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD71",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 79,
+   "data": "The Vulkan path list is src/vulkan and every file below it.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "8b80e2f93ace",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt identifies this as the documented Vulkan path list."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one path-list finding."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says src/vulkan and everything below it are included."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this path list."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD72",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 80,
+   "data": "The Freedreno core list covers Freedreno common, DRM, FDL, IR3, ISA, and register sources.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f384c65888de",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The list comes from source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about which source directories the list covers."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "All six named directories appear in the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these source directories."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD73",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 81,
+   "data": "The Turnip path list is src/freedreno/vulkan and every file below it.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "2366cd70c6ce",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents this path list."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one path-list finding."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says src/freedreno/vulkan and everything below it are included."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns driver behavior, not this path list."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD74",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 82,
+   "data": "A src/gallium/drivers/freedreno change does not trigger the Turnip boards.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a14dffe1541b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The statement comes from source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about a change path and its effect."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt explicitly says this change does not run the Turnip boards."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns runtime driver behavior, not CI triggers."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD75",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 83,
+   "data": "The hw_jobs input was added at pin 2b0901be020; Turnip hardware jobs run only for all, turnip, or msm.ko.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "111adfa71682",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the pipeline input and hardware-job condition."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the input's pin with a separate claim about when hardware jobs run."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt associates the input with that pin and lists the same three triggering values."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the pipeline input or its triggering values."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD76",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 84,
+   "data": "allow_improvements_over_expectations turns unexpected passes into passes for that pipeline.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.2 Which changes trigger Turnip jobs",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0586a29f8d80",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The statement comes from the cited CI rules documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one behavior for unexpected passes."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says unexpected passes become passes for that pipeline."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate chain lines cover this behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD77",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 85,
+   "data": "The sc7180 Collabora A618 board has 11 parallel jobs; its Vulkan job blocks merges.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "11",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3ddbd8c84a13",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The board and merge-blocking details come from CI documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the parallel-job count and merge-blocking status, which could be separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives 11-way parallelism for the Collabora A618 job and says it blocks merges."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate chain lines cover these details."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD78",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 86,
+   "data": "The A618 ASAN board has a 2-hour timeout and FDO_CI_CONCURRENT set to 2.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a7dbc065f569",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The timeout and concurrency setting come from CI documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines two independently stated configuration facts: timeout and concurrency."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt specifies a two-hour timeout and FDO_CI_CONCURRENT set to 2."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate chain lines cover these settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD79",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 87,
+   "data": "The sm8350 HDK A660 Vulkan board has parallel set to 3.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "4bdd5471b192",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The board and parallel setting come from CI documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one parallelism setting for one board."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists the sm8350 HDK A660 job with parallel set to 3."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate chain lines cover this setting."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD80",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 88,
+   "data": "The sm8650 HDK A750 board has parallel set to 3 and DEQP_FRACTION set to 2.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "afa12c68a71d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The board settings come from CI documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the parallel setting and DEQP_FRACTION, which could be separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists parallel set to 3 and DEQP_FRACTION set to 2 for the A750 job."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate chain lines cover these settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD81",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 89,
+   "data": "A702 CI runs on an qrb2210 RB1 board in Qualcomm's farm.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3f80afa2b697",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports a CI configuration detail from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the A702 job's board and farm."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies A702-vk as qrb2210 RB1 in Qualcomm's farm."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this CI configuration."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD82",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 90,
+   "data": "A618, A660, A702, and A750 jobs share the freedreno-a6xx driver name.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f5a24890f975",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The driver name comes from documented board definitions."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the four GPUs' shared driver name."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says all four board definitions set DRIVER_NAME to freedreno-a6xx."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this driver-name detail."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD83",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 91,
+   "data": "The only Turnip GPUs in CI are A618, A660, A702, and A750.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "bd430f5e318e",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The statement comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim listing the GPUs used in Turnip CI."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt names exactly these four GPUs as the only Turnip GPUs in CI."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the GPUs used in Turnip CI."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD84",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 92,
+   "data": "No Turnip CI job runs on an A8xx GPU or through KGSL.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "7.3 The Turnip jobs at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5de708cee307",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The statement comes from documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines separate claims about A8xx GPUs and KGSL."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says no job runs on A8xx and none runs Turnip on KGSL."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns a build archive, not CI coverage."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD85",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 93,
+   "data": "— Meson was unavailable, so the exact Linux arm64 Turnip option set was never configured.",
+   "label": "—",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"8. Building for Turnip\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "8. Building for Turnip",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "b7bd914bc98c",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line records missing configuration data stated in the excerpt."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It connects Meson's unavailability to the single state that configuration never occurred."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says Meson was unavailable and the exact option set was never configured."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records whether this option set was configured."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD86",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 94,
+   "data": "Mesa main's development version is 27.0.0-devel.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "64c735e9bd52",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The version is explicitly identified as Mesa main’s VERSION in documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one version status for Mesa main."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt identifies main’s VERSION as 27.0.0-devel."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D12.13 independently agrees that 27.0.0-devel is a Mesa main build."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD87",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 95,
+   "data": "Mesa 26.3.2 is planned for 2 December 2026, with releases every two weeks to 26.3.8 on 24 February 2027.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "24",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5dee94d56ca2",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The schedule is presented in documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The release dates and cadence form one schedule claim."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives the same planned date and two-week schedule through 26.3.8."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D12.13’s later calendar details are consistent with the stated plan."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD88",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 96,
+   "data": "Mesa 27.0 release candidates are scheduled for 13 January, 20 January, 27 January and 3 February 2027.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "13",
+     "unit": ""
+    },
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "32b733081b51",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The schedule is presented in documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The dates together describe one release-candidate schedule."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate."
+     },
+     "chain": {
+      "v": "fail",
+      "r": "D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD89",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 97,
+   "data": "Feature releases occur about every three months, branch near the second Wednesday of January, April, July or October, and normally have four release candidates.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "166a2bead8c2",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "These release rules are attributed to documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines release cadence, branch timing, and candidate count, each independently stateable."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt states these same release rules."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states a conflicting Mesa release rule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD90",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 98,
+   "data": "Bug-fix releases occur every two weeks only on the latest branch.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "e858028e2fe0",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The release rule is attributed to documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one bug-fix release policy."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says bug-fix releases are biweekly and only on the latest branch."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts this Mesa release policy."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD91",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 99,
+   "data": "The release manager alone pushes to X.Y, while picks are staged on rebased staging/X.Y branches.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "54d70f79843c",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt attributes both release-branch rules to the documented release process."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "Who pushes and how picks are staged are separate claims that could each stand alone."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says only the release manager pushes to X.Y and picks are staged on rebased staging/X.Y branches."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states a conflicting release-manager or staging rule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD92",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 100,
+   "data": "A Fixes: nomination requires the fixed commit to be an ancestor of the release branch; otherwise the nomination and Backport-to: or Cc: entries are ignored.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "b2efea449da8",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents this stable-branch nomination rule."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The nomination condition and its consequence together describe one rule."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says a missing fixed commit prevents nomination and makes Backport-to or Cc entries ignored."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this Fixes nomination condition."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD93",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 101,
+   "data": "Backport-to: YY.N nominates that branch and newer branches; Backport-to: * or Cc: mesa-stable nominates every branch.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "3503db420af9",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents these Backport-to and Cc nomination rules."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt supports branch-and-newer nomination for YY.N and all-branch nomination for the wildcard and its Cc synonym."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these Mesa nomination scopes."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD94",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 102,
+   "data": "Stable commits require merging in main first, bug-fix scope, no regression, independent review, and hardware performance numbers when applicable.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "9. Releases and stable branches",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5dd2ecb6b75e",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt attributes the stable-branch acceptance criteria to documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The line combines multiple independent acceptance criteria."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these requirements, including hardware and program numbers for performance fixes."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states conflicting stable-branch acceptance criteria."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD95",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 103,
+   "data": "Turnip is built only when vulkan-drivers contains freedreno, and the freedreno sub-directory is entered last after every required generated header exists.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "a9479a7e8029",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt presents both build invariants as documented rules."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "The build condition and subdirectory ordering are separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt states both the freedreno condition and the generated-header ordering requirement."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these Turnip build invariants."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD96",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 104,
+   "data": "Only wrapper headers in check_xml_includes.awk include XML headers directly.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "cc4d319b23cf",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source states this as an invariant in documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about which headers include XML headers directly."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches invariant I2."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this header-inclusion rule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD97",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 105,
+   "data": "The Vulkan driver exports only loader-symbol list entries, while version scripts demote every other symbol.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "128a04e9fd60",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source documents the export rule and version-script behavior."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The export restriction and demotion describe one symbol-visibility rule."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It accurately summarizes invariant I3."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this symbol-export rule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD98",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 106,
+   "data": "The deqp-runner concatenated baseline determines whether a test in a *-fails.txt file retains its expected failure status.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "dc53aa52a5a5",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source documents the baseline comparison behavior."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about expected failure status."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches invariant I4’s baseline comparison."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this test-baseline rule."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD99",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 107,
+   "data": "Marge tests only the series tip, so an intermediate breakage may be found later through bisection rather than merge-pipeline CI.",
+   "label": "[inferred]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "fc3f33901de4",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source explicitly marks this conclusion as inferred."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about testing the series tip."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches invariant I5’s stated inference."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses merge-pipeline series testing."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD100",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 108,
+   "data": "A stable Fixes: nomination depends on the fixed commit being present in the release branch.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Invariants",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "4af65aed7f4f",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source documents this stable-nomination dependency."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the Fixes nomination condition."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches invariant I6."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts this nomination dependency."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD101",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 109,
+   "data": "On arm64, Meson setup without driver options selects intel, panfrost, and asahi in addition to other drivers; these require LLVM and the CL compiler.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7806fbca77bc",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports behavior described in source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines driver selection and their LLVM/compiler requirements as separate claims."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt supports all listed drivers and their requirements."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate concerns these ARM64 Meson driver selections."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD102",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 110,
+   "data": "The release build type sets NDEBUG through b_ndebug=if-release in project().",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "8e5e0eb00716",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The release-build mechanism is documented in the source excerpt."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one configuration claim with the setting and mechanism."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches the excerpt's release build and b_ndebug details."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates record this same quantity or finding."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD103",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 111,
+   "data": "NIR_DEBUG=print, NIR_SKIP, and ir3 validators are compiled out under NDEBUG.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "618acb68df64",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The compiled-out behavior comes directly from source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one shared compiled-out behavior under NDEBUG."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The names and NDEBUG condition match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate concerns these compile-time exclusions."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD104",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 112,
+   "data": "nir_fadd, register macros, and tu_device_entrypoints_a8xx are generated rather than defined directly in source files.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "c70f985e3f56",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line identifies source-generation behavior documented in the excerpt."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one finding about all three listed symbols."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says the listed names are generated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns unrelated build flags and generated code."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD105",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 113,
+   "data": "Including a6xx.xml.h in a new file causes configure to fail.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f864f5baa7c9",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The configure failure is stated in source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one finding about including a6xx.xml.h."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches the excerpt's configure-failure claim."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate concerns this header or configure behavior."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD106",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 114,
+   "data": "CI adds -D werror=true, -Wl,--fatal-warnings, and Soong warnings, and builds with GCC and clang.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "ee3de28d2b75",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents CI configuration and compiler choices."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines warning settings with a separate claim about which compilers CI uses."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists these warning settings and says CI builds with GCC and clang."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns Wine patches, not CI build settings."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD107",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 115,
+   "data": "Turnip disables GCC-only -Wmisleading-indentation.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "72bb5ed89d60",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents Turnip's warning configuration."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one warning-related fact."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says this GCC-only warning is disabled for Turnip."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this warning setting."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD108",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 116,
+   "data": "The merge pipeline fails when a test listed in a *-fails.txt file unexpectedly passes.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "4a086cf10f2c",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents merge-pipeline behavior."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one condition and its result."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says an unexpected pass causes the merge pipeline to fail."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate concerns tests listed in fails files."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD109",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 117,
+   "data": "Setting FREEDRENO_HANGCHECK_MS in a suite's [deqp.env] has no effect because it matters at boot.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "9b02e6886bd1",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents the environment variable's behavior."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one setting and its effect."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says the setting has no effect because it matters at boot."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this variable or setting."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD110",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 118,
+   "data": "The A750 job does not cover Adreno 830, and no job covers KGSL.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5b44e3304301",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt documents CI job coverage."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines separate claims about Adreno 830 coverage and KGSL coverage."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt states both coverage gaps."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate mentions a different recipe tested on Adreno 830, not whether the A750 job covers it."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD111",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 119,
+   "data": "A Fixes: reference to a commit that landed on main after a branch point does not nominate that commit for the branch; Backport-to: is not read by resolve_nomination().",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d7a7da998383",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation describing commit and backport behavior."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines two independently reportable claims: Fixes nomination and Backport-to handling."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says a main-only Fixes commit is not nominated and Backport-to is not read."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses branch nomination or Backport-to handling."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD112",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 120,
+   "data": "Builds with b_lto=true have been refused since commit cb571550cc6; bug reports from LTO builds are not acted upon.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Pitfalls",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "96e75aa01d9d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation describing LTO build guidance."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines build refusal with separate guidance about bug reports."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "Both claims match the excerpt's LTO pitfall."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses LTO builds or their bug reports."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD113",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 121,
+   "data": "gen_header.py --validate checks register XML against rules-fd.xsd during the build.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"How to change it\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "How to change it",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "11abcef7c78f",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation describing register XML validation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about what validation checks and when."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says validation checks XML against rules-fd.xsd during the build."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses register XML validation."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD114",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 122,
+   "data": "CI expectation-change commits use the tu/ci: or freedreno/ci: prefix.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"How to change it\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "How to change it",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0c03e117219c",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is documentation describing commit prefixes."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about prefixes for CI expectation changes."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The stated prefixes match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses CI expectation-change prefixes."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD115",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 123,
+   "data": "— The section contains a shell code fence but no check command.",
+   "label": "—",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"How to check\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "How to check",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0f15a3b362f4",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line records missing check-command data."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the section's contents."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt ends at an open shell fence, so later content is unknown."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses whether this section contains a check command."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD116",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 124,
+   "data": "On 18 November 2026, Mesa reworked Vulkan entry-point generator options in commit edc15313ddb; vulkan_gen_beta_arg is the new form.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "In flux at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "e82f0071cd54",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports a source-code change documented in the excerpt."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the options rework and the new form of the generator option."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives the same date, commit, and new option form."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this generator-options change."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD117",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 125,
+   "data": "Freedreno a702 CI jobs were added in June and remain manual.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "In flux at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "23cf4e76f1fb",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports documented CI status."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "Added in June and still manual describe one set of CI jobs."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says the a702 jobs were added in June and remain manual."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate concerns ARM64X packaging, not a702 CI."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD118",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 126,
+   "data": "Freedreno a750 began reporting flakes to IRC on 16 November 2026.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "16",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "In flux at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "0529d4a4e842",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports documented CI activity."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one finding about a750 CI flakes."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says a750 began reporting flakes to IRC on 16 November."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses a750 CI flakes."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD119",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 127,
+   "data": "Freedreno a702-vk CI concurrency changed on 16 November 2026.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "16",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "In flux at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7b796e1000eb",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports a documented CI change."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one change to a702-vk CI concurrency."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt records a702-vk concurrency changing on 16 November."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses a702-vk concurrency."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD120",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 128,
+   "data": "The meson.options comment marks amdgpu-virtio and amd-use-llvm for removal after the 27.1 branch point.",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "27.1",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "In flux at the pin",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "d60a094ce9d7",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line reports what the source documentation says."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The two options are grouped in one removal-status claim."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt names both options and says removal follows the 27.1 branch point."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses these deprecated options."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD121",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 129,
+   "data": "A merge pipeline is the pipeline Marge runs on a merge request; only its result gates merging.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "175398ed0868",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:19Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The definition comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one definition of a merge pipeline."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches the excerpt’s pipeline and merge-gating definition."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the merge-pipeline definition differently."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD122",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 130,
+   "data": "Marge rebases, adds Part-of trailers, and merges assigned merge requests.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "46b59ba8ac5a",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:19Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The bot’s responsibilities come from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The actions are grouped as one description of Marge’s role."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches the excerpt’s description of Marge’s actions."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records Marge’s responsibilities differently."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD123",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 131,
+   "data": "Expectation files include *-fails.txt, *-flakes.txt, *-skips.txt, and *-slow-skips.txt under a driver's CI directory.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "58f416deec67",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:19Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The file list comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one category and lists its file patterns."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The patterns and directory match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses expectation-file patterns."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD124",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 132,
+   "data": "An unexpected improvement is a test listed as failing that passed; by default, it fails the job.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "32ec12034caf",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:19Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The definition comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one definition and its default outcome."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "It matches the excerpt’s definition and default job result."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates were found."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD125",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 133,
+   "data": "GPU_VERSION is the CI device name, such as freedreno-a750, used to select expectation files and trace checksums.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "c326e5d7569a",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:19Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The variable’s meaning comes from documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one variable’s role and use."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The device name and selection uses match the excerpt."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records GPU_VERSION differently."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD126",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 134,
+   "data": "CI farms include Collabora LAVA, Valve ci-tron, and Qualcomm labs.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "8778dd0c0231",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:26Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a documentation definition of a farm."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about which labs host CI boards."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt lists Collabora LAVA, Valve ci-tron, and Qualcomm as farms."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this farm definition."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD127",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 135,
+   "data": "A branch point is the main commit from which a release branch starts, tagged X.Y-branchpoint.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "f3c5364857ce",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:26Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a documentation definition of a branch point."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact defining a branch point."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The line matches the excerpt’s definition and tag format."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts the branch-point definition."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD128",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 136,
+   "data": "A staging/X.Y branch collects release-manager picks and is rebased.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "5421dc2e380b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:26Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a documentation definition of a staging branch."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about the staging branch."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt says staging branches collect picks and are rebased."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate adds a specific pick but does not contradict this definition."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD129",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 137,
+   "data": "A nomination is a Fixes:, Backport-to:, or Cc: mesa-stable trailer that makes pick-ui offer a commit for a stable branch.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "4578628fa478",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:26Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a documentation definition of a nomination."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one definition, including the qualifying trailers and their effect."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The line reproduces the listed trailers and their stated effect."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate’s stable-trailer detail does not contradict this definition."
+     }
+    }
+   }
+  },
+  {
+   "id": "SBD130",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/2026-12-04-queue-mesa-link12/README.md",
+   "row": 138,
+   "data": "meson devenv opens a shell where the build-directory driver is the one the loader finds.",
+   "label": "[doc]",
+   "figures": [],
+   "source": {
+    "cell": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Terms\"",
+    "file": "../../expert/mesa/01-tree-build-ci.md",
+    "heading": "Terms",
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "read in the report only",
+   "digest": "7a9ba617d498",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:26Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a documentation definition of devenv."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one fact about the shell and driver found by the loader."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The line matches the excerpt’s description of meson devenv."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records this devenv behavior."
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+L18.32	ok	chain D18.133, D18.135, D7.23; research/fps/06-memory-and-platform-stability.md s3.4 (line 131 table: 52,284, 80%, 7,563 keys)	none	none
+L18.33	ok	chain D18.145, D18.146, D3.7, D18.44; research/13-banana-native/design-patterns-and-engines/01-design-patterns.md P5 (qcom_old); decode 0x80320027: >>22=512, (>>12)&0x3ff=0x320=800, low=0x27=39 = 512.800.39	none	none
+L18.34	ok	chain D18.89, D18.364, D18.365, D18.95, D18.3, D18.24, D18.91, C5.2; research/12-fold7-heat-fix/04-build-changes.md s1 lines 26-35 (host DCVS log line on this phone)	none	none
+L18.35	ok	chain D18.180, D18.181, D10.18, D10.104, D5.16, L5.37, D5.31, D5.230; arithmetic 3532/4473=79%; 1958*(1894/1792)=2070 vs 1996 = +3.7%; 0.85/0.45=1.9; mask 63 = cpu0-5	none	none
+L18.36	ok	chain D5.74, D5.75, D5.77, D5.79, D5.216, D5.297, D18.102, D18.166, B18.7, O9.5; timeline.tsv; D5.297 parts (floor from status 1, 1 compile from 2, prewarm from 3, step 20 from 3) match the two acting parts	none	none
+L18.37	ok	chain D18.103; 1 Dec log lines 1464 (replay CPU 43.0) etc; arithmetic 43.0/50=0.86, 48.1/50=0.96, 48.2/50=0.96, 62.9/50=1.26	none	none
+L18.38	ok	chain D5.63, D5.91, D6.23, L6.14, B18.6; chain-inbox/2026-12-04-fold7-runs/timeline.tsv (run-e 03:14:34 cap 967, 03:24:59 last 900 row); 0.85*1200=1020	none	none
+L18.39	ok	chain D18.157, D18.158, D18.100, D18.136 (memory-maps/01 s5)	none	none
+L18.40	ok	chain D18.109, D10.293, D18.237, D18.313, L11.50, D7.23	none	none
+L18.41	ok	chain D18.174, D18.176, D18.99, D18.400, D5.75, D5.255, L11.50; 65,530-31,063=34,467	none	none
+L18.42	ok	chain D18.261, D18.236, D18.262, L3.15, C3.1; research/adreno-830/notes/emulator-ecosystem.md Summary items 8 and 9	none	none
+L18.43	ok	chain D18.102, D18.165, D18.166, D18.43, D6.22, B18.7; run A 66.8/341.9 ms, run E 68.1 ms	none	none
+L18.44	ok	chain D18.265, D18.75, D18.28, D18.27; research/adreno-830/notes/platform-vendor-features.md Q5c Inferences (lines 381-432)	none	none
+L18.45	ok	chain D18.265, D18.75, D18.27, D18.170; platform-vendor-features.md Q5c inferences	none	none
+L18.46	ok	chain D18.278, D18.126, D10.14, D7.169, L18.30; 12 GiB = 12,288 MiB < 15,103	none	none
+L18.47	wrong	chain D18.308, D18.309, D18.238, L18.4, C18.2; research/memory-maps/01-why-the-maps-fill.md line 73: "27,000 blocks, about 54,000 maps"	"54,020 memory maps" is not in any source: D18.238 and memory-maps/01 give about 54,000 maps	Replace "54,020 memory maps" with "about 54,000 memory maps"
+L18.48	ok	chain D18.252, D7.166, D18.25, C7.5, L11.27; research/07-closing-open-challenges-banana-anka.md line 344 (15-25 fps, 40-67 ms); 1000/25=40, 1000/15=66.7; L11.27 48.6 ms GPU	none	none
+L18.49	ok	chain D18.325, D18.102, D18.165, D18.166, D3.21; 2026-12-04-013335 run A log line 460 (3286 in 3.5 s); D18.166 (5 draws skipped)	none	none
+L18.50	ok	chain D18.152-155, D18.160-162, D18.359, D18.360, D18.53, D5.28, C5.8, D3.21; prewarm end lines in logs of 2 Dec (65.3 s), 3 Dec (4.7 s), runs A, E, A2 (3.5 s)	none	none
+L18.51	ok	chain D18.200, D18.222, D18.223, D18.378, D7.85, D7.86, L6.14, D6.23, C6.4; research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md s0 (lines 9-22) and s6 (t_fpslock passes on the drafting machine with stubs; output not stored)	none	none
+L18.52	ok	chain D18.347, D18.356, D18.398, D18.3, D18.95, C6.1; research/objects/05-upstream-work.md s1-2 (rows #629 #660 #659 #697 #575/#576 #700 #776; #653 #640 #772)	none	none
+S18.2	ok	chain D18.12, D18.13, D18.18, D18.19, D12.42, L12.16, L18.4, O12.6, O18.5; D18.13's ratios 1.2, 2.24, 1.9, 1.1-1.2, 1.14 give 1.1-2.2x	none	none
+S18.8	ok	chain D18.20, D18.22, D18.43, D6.22, D18.341, L18.29; research/objects/03-settings-profile.md lines 22, 26, 76; research/13-banana-native/04-setup-guide.md line 69	none	none
+S18.12	ok	chain D18.44, D18.32, D18.52, D18.53, D5.192, D5.115, D5.43, D5.248, D18.220, L5.11, L5.12; kit/f7kit/heat.py lines 40, 45 (MEM_OK_MIB, SWAP_BUSY_MIB), 289-306 (charger rules)	none	none
+S18.16	ok	chain D5.87, S5.1, L5.31, D5.91-D5.93; research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md line 8	none	none
+C19.7	stale	chain L19.13, L19.14, D19.43, D19.44, D19.46, D19.47, D19.48, S10.10, D10.172; research/12-fold7-heat-fix/logs/2026-12-05-1447-getprop.txt lines 19-20 (ro.hardware.egl=adreno, persist.graphics.egl=empty); kit/manifests/soh-oot-n64.json	"(unread on this phone)" is out of date: D10.172 read ro.hardware.egl=adreno on the owner's phone on 5 Dec and "Partly replaces D19.47"; the line carries no mark. The rest (v9.3.1-ports.2, OpenGL ES 3.0, MSAA 1, imgui.ini, cap 60, target 60 for 30 min) matches D19.43-D19.46	In the Conclusion cell replace "which is Qualcomm's driver on the carrier model (unread on this phone)" with "which is Qualcomm's driver on this phone (read on 5 Dec: ro.hardware.egl adreno, persist.graphics.egl empty; D10.172)"; add D10.172 to From
+C19.9	ok	chain L19.16, D19.56, D19.276, L19.52, O11.4, O19.1; src: dolphin Source/Android/app/src/main/AndroidManifest.xml line 46 at the pin (isGame only, no appCategory); tags 2603a/2609b not in the local clone, report only for those lines	none	none
+L19.4	ok	chain D19.10, D19.13, D19.14, D19.29, L19.21	none	none
+L19.5	ok	chain D19.9, D19.55, D19.37, L19.22; src: dolphin Source/Core/Core/Config/GraphicsSettings.cpp line 192 (EFBAccessEnable default false), SettingsFragmentPresenter.kt line 1848 (InvertedSwitch: Skip EFB Access), Data/Sys/GameSettings/GN7.ini at the pin	none	none
+L19.9	ok	chain D19.28, D19.30, D5.8, D11.45, L11.18, L7.2, D19.36, L19.49; arithmetic 60/0.52=115, (1920*1584)/(1280*1056)=2.25	none	none
+L19.16	ok	chain D19.25, D19.42, D19.56, D7.27, D7.28, D18.29, D19.306; src: dolphin AndroidManifest.xml line 46 at the pin	none	none
+L19.21	ok	chain D19.59, D19.14, L19.4, S19.3; expert/dolphin/06 s4.3 via D19.59 (six rows)	none	none
+L19.22	wrong	chain L19.5, D19.65, D19.55, L19.24; D19.55: "In 2606 to 2609b it turns EFB access on ... the EFB line came with commit 939b6d95f2 of 14 April 2026"; L19.5 and STATE say from 2606	"(from 2602, D19.55)" is wrong: D19.55 says the EFB line is in 2606 to 2609b and not in 2603a	Replace "(from 2602, D19.55)" with "(from 2606, D19.55)"
+L19.23	ok	chain D19.55, D19.36, C19.6, O19.2, D19.63, D19.64, D19.66; src: dolphin Source/Core/VideoCommon/EFBInterface.cpp line 28 (access off skips the read)	none	none

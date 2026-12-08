@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD6	held	7	D7.40, D7.41, D5.258	staged 4,302,812 µA; source and D7.41 say 4,032,812 µA	yes
+QOD2	fold	19	D19.121, D19.122, S19.4, D19.110, L19.30	staged label [F7]; the source is an expert-note method, no phone data: label set to [doc]/[inferred]; mode name Synchronous is Android's Specialized (added from the pinned source)	yes
+QPD20	hold	19	—	not checked further (scope)	yes
+QVD24	fold	19	D19.10, D19.61, D19.67	staged commit titles shortened; written in full; merge 6b78bcf3 added from the report	yes
+QWD21	hold	19	D19.31	not checked further (scope)	yes
+VBD4	fold	14	D14.100, D14.13, D14.32	staged 'enabled without a feature' contradicts the source (passive = never enabled); source version written	yes
+VCD5	hold	12	—	not checked further (scope, HELD.tsv reason holds)	yes
+VID6	fold	14	D14.32, D14.121, D14.124, D14.75, D14.100	staged '300 s'; source and report say 300 ms (and only under 50 %); 'Failed to compile' is error level, kB under 1 MiB added	yes
+VWD24	hold	13	—	not checked further (scope, HELD.tsv reason holds)	yes
+VXD32	hold	13	—	not checked further (scope, HELD.tsv reason holds)	yes
+WED4	fold	13	D13.53, D13.69, D13.71	none (merge date and 'read 3 Dec' added from the sources)	yes
+WFD10	fold	13	D13.231, L13.47, D13.79	staged/report 'gives every core core 0's MIDR'; code gives each core core 0's product name (MIDR itself kept): code version written	yes
+TKD7	fold	18	D18.72, D5.29, D3.11, D18.44, D10.163	none in figures; the cited report section lacks them (they are in the mirror's code comment, added to source)	yes
+KZD2	fold	5	D5.6, D5.18, D20.5, D5.129, D5.164	none; the cooling-case clause and the reading date added from the verification	yes
+UFD7	fold	11	D11.49, D11.84, D11.87, L5.39	none in figures; the tree named and the verification's wording (counters set up for the steps) used	yes
+UGD13	fold	11	D11.3, D11.6, D11.91	none; the 4,761 MHz figure named from the verification	yes
+UHD4	fold	11	D11.52, D11.53, D12.61, D12.8	none; the fact-check sentence moved to the source	yes
+TSD50	fold	5	D5.37, D5.203, D5.125, D5.53	staged ties 'may use battery power faster' to Samsung UK 19 Mar 2026; the note gives it from Samsung US (14 Jan 2026)	yes
+TXD3	fold	18	D3.11, D18.107, D18.121, D18.122, L18.29	none; the test phone named from the source	yes
+TXD17	hold	10	D10.14	none	yes
+TMD13	fold	5	D5.53, D5.247, L20.29	staged 'always read'; source says never read (search snippet only)	no: a single unread search snippet; folded only as [lead] by the brief's fold-when-in-doubt rule
+TMD3	fold	18	D18.77, D18.67, D18.89, O7.4	none (read at the v0.3.54 commit rather than branch android)	yes
+TRD2	fold	7	D7.21, D5.210, L5.68	staged says the Fold 7's 47 mJ was 're-derived' in the verification; it appears in the corrected statement, not in the re-run arithmetic (20, 83, 106)	yes
+UYD6	hold	8	—	none	yes
+KDD4	fold	18	D18.10, D18.51	staged/report 06: Mario Tennis Fever Supported (6+5); the v0.3.54 README: Experimental (5+6)	yes
+KDD27	hold	2	—	none	yes
+KGD6	fold	19	D1.5, D1.16, L1.18, D19.37, D19.52	staged 'launcher 3.1.40'; report 02 says 3.0.40	yes
+YPD7	held	10	D10.118, D10.135, D10.160, D10.163, D10.166, D7.23	none	yes
+ZFD8	fold	14	D14.21, D14.65, D14.68	none	yes
+ZID11	fold	12	D12.351, D12.350, D12.78	staged '1.5.340'; source and commit say 1.4.340	yes
+QKL2	held	19	L19.36, D19.145, D19.147, D19.148, D19.62, L19.4	staged 'is off' drops the hedge; L19.36 (and D19.148) say 'most likely' [inferred]	yes
+XJL1	held	11	L10.42, D11.101, D11.103, D10.57, D11.107, C11.15, L11.39	XJL1's 'only the clock now still needs Perfetto' is out of date (D11.107: clock_mhz reads over adb); L10.42 says so	yes
+XVL3	held	5	C5.17, C5.4, C7.1, C5.16, D5.74, D5.77, D5.91	none in figures; its From cell names XVD9 (D5.240), which is not the run data it cites (RD18-RD21, RD31)	yes

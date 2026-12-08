@@ -10,7 +10,7 @@ Everything GameNative offers for download comes from one list, `manifest.json` i
 |---|---|---|---|
 | GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64**. *Corrected 3 Dec 2026 (chain C12.3, O17.6):* for GTA V the order is fixed: probe V30, V38 and an imported Banners-AIO build of 24 Nov 2026 or later before Enhanced's first start; V30 starts the game; then one A/B, V30 against that AIO; then V38's own game A/B, then qcom-800.64 or an imported zip; System only as Legacy's Direct3D 11 fallback (section 1) | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
 | Wine | **proton-11.0-2-arm64ec-13** (default), or our F7 Wine 7014 for GTA V | proton-11.0-3-arm64ec-1 | The x86-64 builds, except as a last resort |
-| FEX | The container's version; **2611-gn-13** for new containers | — | Older than 2611 |
+| FEX | The container's version; new containers get **2611-gn-7** on the phone's 1.4.1 and **2611-gn-13** on the 1.4.2 prerelease (chain D17.2) | — | Older than 2611 |
 | DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4). *Corrected 3 Dec 2026 (section 4):* DXVK's code asks for Vulkan 1.3, so 1.3 does not block 3.x; it waits for a GTA V baseline on 2.4.1-gplasync |
 | VKD3D (DirectX 12) | **VKD3D 3.1** | 2.14.1 (default) for a one-launch comparison | Older than 2.13 |
 
@@ -40,7 +40,7 @@ The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE
 |---|---|---|
 | StevenMXZ Adreno-Tools-Drivers `v40` | commit of 23 Nov 2026 | "One AdrenoTools package for A6xx, A7xx and A8xx", built from Mesa main with the A8xx patch set (including mesh shaders emulated with compute shaders) |
 | StevenMXZ `v39` (Turnip Gen8 V39) | 30 Sep 2026. *Corrected 3 Dec 2026 (chain D12.28; [report 13, Wine and Proton, 02](../13-wine-proton/02-open-questions-answered.md), section 10):* 7 Nov 2026 (base `2648b205`), with a "Patched" variant that has mesh shaders | A guide updated 23 Nov 2026 recommends it for the 8 Elite (AYN Odin 3) **[report]** |
-| StevenMXZ `v886.6`, `v891.17` | 24 Nov 2026 | "restore Gen8 profiles and disable A8xx concurrent binning" |
+| StevenMXZ `v886.6`, `v891.17` | 24 Nov 2026 | Qualcomm driver packages for A7xx and A8xx, not Turnips; their tags sit on the repository's commit "restore Gen8 profiles and disable A8xx concurrent binning", which no Turnip release carries yet (corrected 5 Dec 2026) |
 | Banners-Turnip `v27.0.0-20261202` | 2 Dec 2026 | Automated builds from Mesa main, several a day. Its June–September releases carried an A8xx file, and their notes say to add `TU_DEBUG=sysmem` if an A830 looks glitchy **[report]**; the newest release was not opened |
 | Qualcomm 800.72 | — | Listed in another app's (WinNative's) release notes **[report]**; not in GameNative |
 
@@ -100,7 +100,7 @@ The repository's decision for GTA V stands: leave TSO and Multiblock on ([STATE.
 
 | In the list | Note |
 |---|---|
-| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources working **[F7]**. *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* VKD3D 3.1 is the set-up as recorded; the probe's file does not record the VKD3D version |
+| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources created **[F7]**; it maps no tile, so binding is untested (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5: it said tiled resources working*). *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* VKD3D 3.1 is the set-up as recorded; the probe's file does not record the VKD3D version |
 | 3.0.1-0, 3.0.1-4559a01d (nightly), 3.0b, 2.13, 2.12, 2.6 | Older |
 | 2.14.1 | The default; bundled, not in the download list |
 

@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D10.125	ok	audit/2026-12-05/03-kernel-source.md (kernel package not stored here; report only) FKD12 (sun_sec.config line 42); D10.17 shown	none	none
+D10.126	ok	audit/2026-12-05/03-kernel-source.md (kernel package not stored here; report only) FKD13 (207,186 entries, no ntsync); D13.259 shown	none	none
+D10.127	ok	audit/2026-12-05/03-kernel-source.md (kernel package not stored here; report only) FKD14 (thermalConfig.cpp lines, soc IDs, sys-therm-2 thresholds); report only, figures not re-read in the source	none	none
+D10.128	ok	audit/2026-12-05/03-kernel-source.md (kernel package not stored here; report only) FKD17 (kgsl_pwrctrl.c 1254-1274, kgsl.c 5136-5137); research/adreno-830/notes/performance-power-observability.md:233; D10.57, D10.30 shown	none	none
+D10.129	ok	audit/2026-12-05/03-kernel-source.md (kernel package not stored here; report only) FKD18 (sun_sec.config 103, kgsl_pwrctrl.c 26-28, 263-268, 1290-1316, kgsl_trace.h 26-30); D10.33 shown	none	none
+D10.130	unreadable	AOSP platform_frameworks_base Settings.java at android-16.0.0_r2 is not in the repository and may not be fetched; chain D12.321 cites the same pin 99b01a6; research/12-fold7-heat-fix/logs/2026-12-05-1458-*-driver-package.txt hold only a grep of the dump	Source cannot be read here; the claim (fields printed, no meta-data) and L4989-5023, L5145-5195 are unchecked	none
+D10.131	ok	src: kit/f7kit/doctor.py:28-72 (PROBES: 20, twelve getprop keys, seven KGSL files, four game_mode apps), :244-247 (version read), kit/f7kit/adb.py:57-60, kit/f7kit/log.py:141-150, cli.py:48 (doctor.json); D10.117, D10.11, D18.5, D17.57 shown. Commit 8cc595c not in this checkout's history (unverifiable)	none	none
+D10.132	ok	src: kit/f7kit/prep.py:31-82 (PRIVATE, SCANNED_TYPES, NOT_SCANNED, scan_files skips local clock time), judge.py:266-271, leftout.py:53-77, stager.py:143, cli.py:907 (exit 1); kit/tests/test_prep.py:12,55; .github/workflows (10 files, no gitleaks/trufflehog; chain-prep.yml runs test_prep before the commit step). Commit 185b808 unverifiable	none	none
+D10.133	ok	src: kit/f7kit/doctor.py:15-26 (BACKENDS 8 entries, BACKEND_KEYWORDS); research/fps/notes/verification/cross-memory-stability.verify.md:20 (com.droiddeck.launcher, issue #2471, AYN Thor). Commit ab86dc4 unverifiable	none	none
+D10.134	ok	research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-check.txt:8 and heat-wait.txt:9 (No CPU cluster is capped; skin 31.3/31.1 C, headroom 0.54; log names start 14:47); src: kit/f7kit/heat.py:54-55,139-144,246-256; D10.102, D20.65, O10.13, D5.256 shown. f1eecb2 unverifiable	none	none
+D10.135	ok	research/memory-maps/02-the-fold-7-limit.md sections 1 and 4 (errno 13, 463 + 168 = 631 pad lines); D10.118, D10.119 shown	none	none
+D10.136	ok	research/pool/DIGEST.md:361,363; research/pool/data/events.json:1441-1451 (USC and XAA, Android 17, event dated 2026-12-04); D10.4, D11.15 shown	none	none
+D10.137	partly	research/13-fold7-firmware-and-android/04-coding-for-it.md:77 (section 4.5) and 06:59; D16.33, D16.88, D17.89 shown	Report 13 does say the library is the SDK's native library, but D16.33 and D16.88 (as now marked) say Samsung's papers name no native library and the name comes from kit patch 0002; the line stands bare and names D16.88, itself partly replaced by D17.89 and D16.33	Append after 'native library': ' (Samsung's papers name no native library; the name comes from kit patch 0002: D16.33)'; mark 'Refined by D16.33' in place of 'Refined by D16.88'
+D10.138	ok	research/13-wine-proton/02-open-questions-answered.md:338 (section 20)	none	none
+D10.139	ok	research/13-wine-proton/02-open-questions-answered.md:339-340 (section 20)	none	none
+D10.140	ok	research/13-measurement-gaps/README.md:28 (section 1, item 10, [lead]); D10.230, D10.231 shown	none	none
+D10.141	ok	research/13-measurement-gaps/README.md section 3; claims-ledger.md:74-80 (cpu-heat-30, -36, -40, -43); D10.206 shown	none	none
+D10.142	ok	grep of Date: lines: kit/gamenative/patches 6, kit/wine/patches 12, banana/patches 15, research/12-fold7-heat-fix/banana-f7 2, banana/withdrawn 1 = 36, none other than +0000; research/STALE-FIXED.md:638 (34)	none	none
+D10.143	ok	research/adreno-830/notes/performance-power-observability.md:247-248, 290, 666-677 (Contradictions with the repository, AGI row)	none	none
+D10.144	wrong	research/fps/06-memory-and-platform-stability.md:232 (section 6.4); research/fps/01-action-plan.md:71	Source pointer: the Auto Blocker line in fps/01 is in section 1.2 ('Once: read the phone', heading at line 67), not 1.4 (the file has no 1.4); text otherwise matches	[fps/01](../research/fps/01-action-plan.md), section 1.2
+D10.145	ok	research/fps/06-memory-and-platform-stability.md:33 (section 1)	none	none
+D10.146	ok	research/fps/06-memory-and-platform-stability.md:188 (section 5)	none	none
+D10.147	ok	research/fps/06-memory-and-platform-stability.md:212 (section 6.2); D11.14 shown	none	none
+D10.148	ok	research/fps/06-memory-and-platform-stability.md:234 (section 6.4)	none	none
+D10.149	ok	research/fps/06-memory-and-platform-stability.md:236 (section 6.4); D16.30 shown	none	none
+D10.150	ok	research/fps/06-memory-and-platform-stability.md:240 (section 6.5); D7.29, D10.289 shown	none	none
+D10.151	ok	research/13-fold7-firmware-and-android/01-firmware.md:11-19 (section 1.1)	none	none
+D10.152	ok	research/13-fold7-firmware-and-android/01-firmware.md:21 (section 1.1); 02-android-architecture.md:34,116 (section 2.9 stack map)	none	none
+D10.153	ok	research/13-fold7-firmware-and-android/01-firmware.md:122 (section 1.9)	none	none
+D10.154	ok	research/13-fold7-firmware-and-android/01-firmware.md:122-125 (section 1.9); D10.4 shown	none	none
+D10.155	ok	research/13-fold7-firmware-and-android/02-android-architecture.md:90 (section 2.7, [inferred])	none	none
+D10.156	partly	research/13-fold7-firmware-and-android/01-firmware.md:28 (section 1.2); 03-how-it-is-programmed.md:19 (section 3.2)	'with Qualcomm's vendor tree' is not in the sources: 1.2 says the system image is built from Qualcomm's QSSI target 'then adds One UI' (the vendor partition is a separate Android 15 build)	The Fold 7's system image is built from Qualcomm's QSSI system target (`ro.build.product=qssi_64`) with One UI added on top; Samsung's S25+ kernel release builds through ...
+D10.157	ok	research/13-fold7-firmware-and-android/03-how-it-is-programmed.md:36 (section 3.3); README.md:33	none	none
+D10.158	ok	research/memory-maps/01-why-the-maps-fill.md:26-37 (section 1); 02-the-fold-7-limit.md:78-79 (section 5); research/memory-maps/results/2026-12-03-maplimit-github-runner.txt (kernel 7.0.0-1020-azure) and -linux-test-machine.txt (6.18.44)	none	none

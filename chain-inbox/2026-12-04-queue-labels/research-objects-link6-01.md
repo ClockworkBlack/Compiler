@@ -1,0 +1,41 @@
+# research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
+
+> **Slice:** `research-objects-link6-01` · **Prefix:** `KP` · **Sections:** 11 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 17 of 23) (marked `src` or `repo`)
+
+The most important finding is the phone's own: texture pool reads do report on this phone's driver `0x80320027`. The report says the owner's only log line (one readback, 0 IDs) cannot tell; the stored logs of 2 and 4 Dec show 3,879 and then 444,401 IDs read, so lightmaps reached only through the pool are made on this driver (KPD19). Second, a correction: the Galaxy S25 flicker report #183, which the folder cites as Samsung's `0x80320040` driver, ran a downloaded Qualcomm 842.8 driver in its first log (KPD6). Most other facts were re-read at Banana Native's forge (docs at commit `f885e9e7`, release notes and issues through the forge's API) or in DroidPlay's raw docs; the chain held only the occlusion mechanism (D6.13), the release lineage of v0.3.54 (D18.3) and the gold-flash ranks (D6.16, D6.17). Not traced to an origin: the lighting-clear count on an Adreno 840, the synchronous build of mesh compute forms, the v0.3.25 grass-wind fix and the reflection-cube fault in another runner.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 0. Builds, and where to look | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 0 | KPD1 | D18.3 (v0.3.54 is v0.3.51's code plus the notice; next release at least two weeks after 28 Nov) |
+| 1.2 Occlusion counting must stay on | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.2 | KPD2, KPD3, KPD4 | D6.32 (`DM_VK_OCCLUSION=0` reads every report as 1) |
+| 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.3 | KPD5, KPD6, KPD7, KPD8 | D6.13 (#546 as the open root cause) |
+| 1.5 Lighting work out of order (fixed) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 1.5 | KPD9, KPD10 | — |
+| 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 2.6 | KPD11 | D6.2 (every mesh draw on this phone takes the compute path); D3.1 and L3.15 (Turnip about 20 % behind on an Odin 3) |
+| 3.4 The whole frame white and gold (lightmap layer carried as float bits) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.4 | KPD12, KPD13, KPD14 | D6.16 (rank 5 named only) |
+| 3.6 Glowing objects with "Hidden layers off" (the Speedhack) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.6 | KPD15, KPD16 | S18.8 (the switch, state unknown) |
+| 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 3.9 | KPD17, KPD18 | — |
+| 4.1 Lit surfaces black for a frame or two after a load | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.1 | KPD19, KPD20, KPD21, KPL1 | D6.28 (the pool-read line as a later step) |
+| 4.4 Keep the shader library current | [objects/01](../../research/objects/01-symptoms-causes-fixes.md), section 4.4 | KPD22, KPD23 | — |
+| 4.2 Rank 2: shaders missing from a code-only pack | [objects/02](../../research/objects/02-gold-flash.md), section 4.2 | nothing new: the rank and its test (Background pipelines Off leaves rank 2, turns rank 1 into freezes) are held | D6.16, D6.17; YSO1 staged (is the pack code-only) |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- `research/objects/01-symptoms-causes-fixes.md`, section 1.3 (and 03 section 3, "Galaxy S25 logs on `0x80320040` report no graphics pipeline libraries [M, issues #183 and #248]"): *corrected 8 Dec 2026 (step 7; chain D6.89):* #183's log asked for a downloaded Qualcomm 842.8 driver, but the driver that ran reports `0x80320040` (512.800.64, build `0603ba43d2`, Vulkan 1.3.284), Samsung's system driver, so the report is right and the "no pipeline libraries" line in #183 is the system driver's; #248's opening post has no log.
+- `research/objects/01-symptoms-causes-fixes.md`, section 4.1: "The owner's Fold 7 log on `0x80320027` has only the first line (one readback, 0 IDs), which cannot tell" is overtaken by the logs of 2 and 4 Dec (KPD19): reporting works on this driver.

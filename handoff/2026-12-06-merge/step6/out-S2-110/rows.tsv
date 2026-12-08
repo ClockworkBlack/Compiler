@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.184	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.185	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.186	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.187	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.188	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.189	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.190	partly	src: Common/Arm64Emitter.cpp:144-151 (ctr_el0 read, comment big.LITTLE); expert/dolphin/03 s10	The phone's 8 Elite has two clusters (policy0 cpu0-5, policy6 cpu6-7), chain D10.172 reads one CPU part 0x001; 'two core types' is not shown by any source	Replace 'the 8 Elite has two core types' with 'the 8 Elite has two core clusters (policy0 and policy6)'
+D19.191	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.192	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.193	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.194	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.195	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.196	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.197	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.198	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.199	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.200	wrong	git log in dolphin clone: 819553ea 'Arm64Emitter: Make FixupBranch smaller' (2026-08-30), not an ancestor of 2609; expert/dolphin/04 s5	Hash typo: row says `819253ea`; no such commit; the commit is `819553ea`	Replace `819253ea` with `819553ea`
+D19.201	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.202	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.203	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.204	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.205	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.206	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.207	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.208	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.209	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.210	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.211	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.212	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.213	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.214	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.215	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.216	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.217	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none
+D19.218	ok	expert/dolphin/03 or 04 at cited section; src: dolphin tree at pin 44f6a703 (Jit*.cpp/.h, Arm64Emitter, JitBase, Log.h) and git tags	none	none

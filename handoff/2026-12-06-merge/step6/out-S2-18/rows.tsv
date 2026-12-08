@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D5.417	ok	research/fps/notes/verification/device-samsung-software-levers.verify.md new finding 8	none	none
+D5.418	ok	research/fps/notes/verification/device-samsung-software-levers.verify.md new finding 10	none	none
+D5.419	ok	research/fps/notes/prior-gtav.md ledger prior-gtav-21 (L67), Claims never sourced 6	none	none
+D5.420	ok	research/fps/notes/verification/ocarina-measurements.verify.md row ocarina-measurements-05	none	none
+D5.421	unsure	research/fps/notes/verification/ocarina-measurements.verify.md row -31 and new finding 3; research/fps/06 L30; the raw Swap2-Native note is not in the repository	Only the attribution (98 C peaks and 0.6-1.7 s frames blamed on paging) and the 8 Nov 2026 date, Qualcomm 891.11 and POCO F7 Ultra are confirmed locally; the figures (below about 0.5 GB free, 8,000-30,000 major faults per 10 s, kernel 411 % of 800 %, 1-15 fps, CPU zones 95-99 C, 16 GB) appear in no file here and the note could not be opened, so they are unchecked	Re-read the note's bullet on main before keeping the figures
+D5.422	ok	research/fps/notes/cross-pacing-measurement.md L195, L266 (row 59)	none	none
+D5.423	ok	research/fps/notes/device-cooling-charging.md L8, L104; research/fps/notes/verification/device-cooling-charging.verify.md row -05, new finding 8	none	none
+D5.424	ok	research/fps/notes/device-cooling-charging.md L11, L36; research/fps/notes/verification/device-cooling-charging.verify.md row -12	none	none
+D5.425	ok	research/fps/notes/device-cooling-charging.md L49 (row 25), L240-241	none	none
+D5.426	ok	research/fps/notes/verification/device-cooling-charging.verify.md new finding 4 (L43), row -01	none	none
+D5.427	ok	research/fps/notes/device-cooling-charging.md L60 (row 36)	none	none
+D5.428	ok	research/fps/notes/device-cooling-charging.md L63 (row 39)	none	none
+D5.429	ok	research/fps/notes/device-cooling-charging.md L62 (row 38)	none	none
+D5.430	ok	research/fps/notes/device-cooling-charging.md L45 (row 21)	none	none
+D5.431	ok	research/fps/notes/device-cooling-charging.md L32 (row 08), L107	none	none
+D5.432	ok	research/fps/notes/device-cooling-charging.md L71, L157; row 32 (L56)	none	none
+D5.433	ok	research/fps/notes/device-fold7-thermal-envelope.md L118	none	none
+D5.434	ok	research/fps/notes/device-fold7-thermal-envelope.md L50, L119-120	none	none
+D5.435	ok	research/fps/notes/device-fold7-thermal-envelope.md L48, L139-143	none	none
+D5.436	wrong	research/fps/notes/device-fold7-thermal-envelope.md L128; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 28 and new finding 5; arithmetic: 129.7+5x+14*66.8=1548 gives x=96.6	Loop-6 bound is wrong: source says at most 96.6 fps at loop 6 (not 93.6); L5.105 also says 96.6. Loop-10 83.4 is right.	Replace 'loop 6 was at most 93.6 fps' with 'loop 6 was at most 96.6 fps'
+D5.437	ok	research/fps/notes/gap-power-budget.md L31, L110-116; research/fps/notes/verification/gap-power-budget.verify.md rows -07, new finding 2	none	none
+D5.438	ok	research/fps/notes/gap-power-budget.md L36; research/fps/notes/verification/gap-power-budget.verify.md row -07 (L30)	none	none
+D5.439	ok	research/fps/notes/gap-power-budget.md L34, L112-117; research/fps/notes/verification/gap-power-budget.verify.md row -11 (recomputed 5.22, 4.18, 5.12)	none	none
+D5.440	ok	research/fps/notes/gap-power-budget.md L28-29 (recomputed 1.89/2.32 W; 1.32/1.46 W)	none	none
+D5.441	partly	research/fps/notes/gap-power-budget.md L37-38, L137-138 (Fold 6 mean rise 21.55 K, Fold 7 13.2 K)	Order of the mean rises is reversed: Fold 6 (named first) rose 21.6 K, the Fold 7 13.2 K (means 43.55 and 35.2 vs room 22 C); the cell reads as Fold 6 13.2 against Fold 7 21.6. All other figures check.	Replace 'a mean rise of 13.2 against 21.6 K' with 'a mean rise of 21.6 K against the Fold 7's 13.2 K'
+D5.442	ok	research/fps/notes/gap-power-budget.md L45 (row 21), L285	none	none
+D5.443	ok	research/fps/notes/gap-power-budget.md L46, L88	none	none
+D5.444	ok	research/fps/notes/gap-power-budget.md L47, L89	none	none
+D5.445	wrong	research/fps/notes/gap-power-budget.md L57, L126	Source says GTA 5 at 720p 'Very High'; the cell says 726p.	Replace '726p' with '720p'
+D5.446	ok	research/fps/notes/gap-power-budget.md L33, L37, L61, L174 (recomputed spans); D5.493 named mark checked	none	none
+D5.447	ok	research/fps/notes/gap-power-budget.md L62, L94	none	none
+D5.448	ok	research/fps/notes/gap-power-budget.md L69, L296; research/fps/notes/verification/gap-power-budget.verify.md row -11 (4.272*3.88=16.6 Wh, 2.9 % less)	none	none
+D5.449	ok	research/fps/notes/gap-power-budget.md section B L130-139 (ratios recomputed)	none	none
+D5.450	ok	research/fps/notes/gap-power-budget.md L141 (column means recomputed)	none	none
+D5.451	ok	research/fps/notes/gap-power-budget.md L71; research/fps/notes/verification/gap-power-budget.verify.md row -48	none	none

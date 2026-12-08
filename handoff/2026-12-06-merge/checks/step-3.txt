@@ -1,0 +1,17 @@
+# Step 3's done-when checks, run on the tree of commit cd6fcd5 (2026-12-06T20:04Z)
+
+$ python3 kit/f7.py --no-log chain check
+20 links; 2389 data, 708 logic, 217 conclusion, 149 setting, 121 build, 271 open item, 168 map. The chain holds.
+
+$ python3 kit/f7.py --no-log chain verify
+23 checks against the evidence: 20 pass, 0 fail, 3 skipped.
+
+$ cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest   (run before the commit, on the same tree)
+Ran 376 tests in 94.922s
+OK
+
+$ every line of links 21-45 mapped in chain-inbox/RENUMBERED.tsv
+1117 old IDs of links 21-45; 1054 with a new line; 63 not moved (53 maps, 10 held rows)
+
+$ git grep for old IDs of links 21-45 in chain/, STATE*.md, CLAUDE.md
+0 files name one

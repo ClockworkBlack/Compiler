@@ -104,6 +104,11 @@ def parse_battery(text: str) -> Dict:
         m = re.search(rf"{src} powered:\s*(true|false)", text)
         if m:
             out[f"{src.lower()}_powered"] = m.group(1) == "true"
+    # Samsung's dumpsys prints the battery current in microamps; over adb the sysfs current_now is refused on the
+    # Fold 7 (4 Dec 2026, chain-inbox/2026-12-04-fold7-runs/data.md, RD6), so bench reads this instead
+    m = re.search(r"^\s*current now:\s*(-?\d+)", text, re.M)
+    if m:
+        out["current_now_ua"] = int(m.group(1))
     out["charging"] = out.get("status") == 2
     return out
 
@@ -116,6 +121,27 @@ def power_watts(current_now: Optional[int], voltage_now: Optional[int]) -> Optio
     amps = abs(current_now) / (1000.0 if abs(current_now) < 20000 else 1_000_000.0)
     volts = voltage_now / (1000.0 if voltage_now < 100000 else 1_000_000.0)
     return round(amps * volts, 3)
+
+
+def parse_sysfs_values(text: str, names) -> Dict[str, Optional[int]]:
+    """The values of 'cat a 2>&1; cat b 2>&1; ...', file by file in that order. A number fills the next file still
+    waiting; a line naming a waiting file (the shell's 'Permission denied' or 'No such file') takes that file out;
+    any other line counts as that next file's value, unreadable. Each name maps to its number, or None."""
+    vals: Dict[str, Optional[int]] = {n: None for n in names}
+    waiting = list(names)
+    for ln in (text or "").splitlines():
+        ln = ln.strip()
+        if not ln or not waiting:
+            continue
+        if re.fullmatch(r"-?\d+", ln):
+            vals[waiting.pop(0)] = int(ln)
+            continue
+        named = [n for n in waiting if re.search(r"(?:^|/)" + re.escape(n) + r"\b", ln)]
+        for n in named:
+            waiting.remove(n)
+        if not named:
+            waiting.pop(0)
+    return vals
 
 
 def status_name(n: Optional[int]) -> str:

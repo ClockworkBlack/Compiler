@@ -4,8 +4,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 1; cited by the chain: 0; not cited: 1.
 - Sections: 2; in the chain: 0; not cited yet: 2.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-merged-branches`): 1 ready to fold in, 1 need a label first, 0 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-merged-branches`): 0 ready to fold in, 0 need a label first, 1 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
@@ -16,10 +16,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Facts from the branches merged on 4 December 2026, staged for the chain
-- **Labels used:** [F7] [other] [doc] [vendor] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| Data | **not cited yet** |
+| Data | **not cited yet**; staged as QBD1 |
 | Open items | **not cited yet** |

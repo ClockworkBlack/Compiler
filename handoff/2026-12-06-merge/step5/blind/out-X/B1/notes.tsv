@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD6	held	7	D7.40, D7.41, D5.258, D5.238, D20.7	frozen row reads 4,302,812 µA; charging-events.tsv and D7.41 read 4,032,812 µA	yes
+QOD2	fold	19	D19.121, D19.122, D19.110, D19.9, S19.4, L19.30, L19.26	frozen label [F7]: the source is an expert note's method, nothing from the phone; folded as [inferred]	yes
+QPD20	fold	19	D19.60, M19.1-M19.11, D4.49-D4.52; retired M26.4	none	yes
+QVD24	fold	19	D19.10, D19.61, D19.67, L19.4	none in substance: the staged subjects drop their 'Vulkan:'/'Android:' prefixes; the source adds 847ac88a's merge in 6b78bcf3 on 2 Dec	yes
+QWD21	fold	19	D19.31, D19.60, D19.144, O19.14	none	yes
+VBD4	fold	14	D14.100, D14.13, D14.32, D14.2, O14.2	staged 'enabled without a feature'; source: the passive extension needs no enabling and is never passed to device creation (it has a feature entry, extMemoryBudget)	yes
+VCD5	hold		D14.94, D14.141 (Direct3D 9 only as DXVK architecture); HELD.tsv	none	yes
+VID6	fold	14	D14.32, D14.36, D14.157, D14.121, D14.73, D14.89, D14.100	frozen row reads 'after 300 s'; the note and DXVK's code give 300 ms (MinShowDuration 1,500 ms / 5)	yes
+VWD24	hold		D13.186, D13.193, D13.196; HELD.tsv	none (the 19 May 2024 is cb00d9171's author date; committed 24 May 2024)	yes
+VXD32	hold		D13.186-D13.201 (FEX back-end lines of link 13); HELD.tsv	none	yes
+WED4	fold	13	D13.69, D13.70, D13.53, L13.27, D16.67	none; the PR's open state is dated to the note's read of 3 Dec 2026, and 08ed4fb98's merge date (16 Jun 2026) added from the clone	yes
+WFD10	fold	13	D13.231, L13.47, D13.230, D13.12	staged 'gives every core core 0's MIDR': the code keeps each core's MIDR and gives every core core 0's product name and the big class	yes
+TKD7	hold		D18.72, D5.29, D7.23, D10.163, D3.11, D18.44	the cited section lacks every figure; at the code (v0.3.54 vka_psogate.h 42-46) the text matches, but the staged line leaves out 'from the allocator's own mappings' after the 13,000 blocks	yes
+KZD2	hold		D5.6, D5.18, D5.129, D5.130, D5.118, D5.166, D20.5, L5.40	the cited README section has only 'by the page's own sentence it does not' fit; the quote and the 'forecast or another sensor' reading are in the verify file's item 9, and newer chain lines overtake that reading	yes
+UFD7	fold	11	D11.49, D11.84, D11.88, D11.10, L5.39	line numbers: the cited section gives 929-940; the staged '928-940 and 2721' and the trigger-level remark are the note's fact-check's	yes
+UGD13	fold	11	D11.3, D11.6, D11.8, D11.91	none; 'Same tree' written out, bin numbers and 4,761 MHz added from the same claims rows	yes
+UHD4	held	11	D11.56, D11.54, D11.52, D11.57, D11.55	none	yes
+TSD50	fold	5	D5.37, D5.53, D5.47, D5.125, D10.155, D10.168	the staged sentence joins two pages: the 'may use battery power faster' quote is from Samsung's US/Philippines guides (row 12), the Labs move from Samsung UK (row 13); split into two parts	yes
+TXD3	fold	18	D3.11, D18.107, D18.121, D18.122, D3.4, D3.29	the 205 pools are Anka Native's count, and the 343.9 MiB run's phone is not named at the source (the staged label calls it the maintainers' Adreno 840 phone); the menu item reads 'RAM saver (uses storage)'	yes
+TXD17	fold	10	D10.14, D4.39, D3.11	none; 'a 12 GB Fold 7' added from report 09 line 133	yes
+TMD13	fold	5	D5.53, D5.247, L20.29	staged 'seen as a search snippet only, always read'; the note says 'not read' (search snippet only, the site blocks the reader): written as never read	yes
+TMD3	fold	18	D18.77, D18.64, D18.23, D18.89, O18.9, D18.30	none in substance; the section title is 'ADPF reports that always read on target on the Vulkan replay', and the same text is in v0.3.54, cited for the staged 'branch android'	yes
+TRD2	fold	7	D7.21, D5.210, D5.9, D5.10, L5.36	the 47, 54 and 78 mJ are the fact-check's (the note's table has none of them); Peacekeeper Elite ran at 89.8 fps, not 60	yes
+UYD6	fold	8	D8.23, D14.13, L15.4, D4.39	none; the staged leading dash is dropped	yes
+KDD4	fold	18	D18.10, D18.117, D18.47	the staged list (and report 06, section 2.1) has Mario Tennis Fever as supported; v0.3.54's README (line 27) marks it Experimental: 5 supported, 6 experimental	yes
+KDD27	fold	2	D2.15, D3.5, D3.4 (no chain line dates the game)	none; report 05 gives the same date, also without a source	yes
+KGD6	fold	19	D1.5, D1.16, D19.52, O19.4, D4.41	staged 'Windows launcher 3.1.40'; report 02 section 5.3 step 2 says 3.0.40: written as 3.0.40	yes
+YPD7	held	10	D10.135, D10.159, D10.160, D10.161, D10.163, D10.166, D10.118, D10.90	none	yes
+ZFD8	fold	14	D14.21, D14.65, D14.86, D15.40	none in the facts; 'in its tags' worded 'in its history and tags' (the first commit is no tag); the hash is not in the report and was read in DXVK's clone	yes
+ZID11	fold	11	D12.351, D12.345, D12.353, D11.94, D12.350	frozen '1.5.340': the timeline and Mesa's commit say 1.4.340, written as 1.4.340; 'match where both exist' true only of the four named (other imports came 2-5 days after their updates): narrowed; landing dates of 1.4.350 and 1.4.368 added; not held by D12.351, which lacks the four commits	yes
+QKL2	held	19	L19.36, L19.4, L19.21, D19.145, D19.147, D19.148, D19.62	none; L19.36 states it as 'most likely' [inferred], which fits lists from other devices	yes
+XJL1	held	10	L10.42, L10.37, D10.57, D11.107, D11.101, D11.103, D11.3, D11.12	staged 'only the clock now still needs Perfetto' is out of date since the 5 Dec adb read of clock_mhz and max_gpuclk; L10.42 is the corrected form	yes
+XVL3	held	5	L5.31, L5.80, C5.30, C5.17, C5.4, C5.16, C5.29, D5.74, D5.77, D5.91, D5.194, C7.1	none in its figures (21.9 at status 3, status 3 at +2 min 55 s, 29-30 at status 0); the chain adds the cooled run's confound (L5.31) and run A2 (D5.194), and C5.17 already partly replaces C5.4	yes

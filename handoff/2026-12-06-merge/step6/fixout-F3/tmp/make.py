@@ -1,0 +1,21 @@
+import json
+E=[]
+def e(i,c,o,n,w): E.append({"edit":i,"column":c,"old":o,"new":n,"why":w})
+e("D5.194","fact","Partly replaces D5.255: the light and open frame rates. Refined by D5.255.","Partly replaces D5.255: the light and open frame rates.","D5.255 is the line this one partly replaces (its 21.5 / 11.7 overruled here), so it cannot also refine it; marks looped (FOLDED.tsv MKD7, MWD30)")
+e("D5.255","fact","swap 3,106 to 9,092 MiB\". Refines D5.194.","swap 3,106 to 9,092 MiB\".","the line is partly replaced by D5.194, so it cannot refine D5.194; the loop's other half")
+e("L5.3","from","D5.6, D5.7, D5.18","D5.6, D5.7, D5.18, D5.376","the rate now comes with D5.376's reading")
+e("L5.3","therefore","at status 4 it cooled about 1.3 °C a minute by its headroom","at status 4 it cooled about 1.4 °C a minute by its headroom (1.7 from where the fall begins: D5.376)","D5.7: headroom 1.13 to 1.05 from 17 to 123 s, 0.08 x 30 = 2.4 °C in 106 s = 1.36 °C a minute; D5.376: 1.4 (1.1-1.6), 1.7 from 37 s")
+e("L5.6","from","D5.14, D5.18, D5.3, D5.56, D5.57","D5.14, D5.18, D5.3, D11.5, D5.56, D5.57","D11.5 holds the lower status-2 clock")
+e("L5.6","therefore","status 2 already left this phone 37–81% of its GPU clock (D5.3)","status 2 already left this phone 29–81% of its GPU clock (D5.3, 1 Dec; D11.5, 2 Dec: 342 MHz in play)","kit/manifests/oot-switch2.json, 2 Dec entry: 'then 525-607 at status 2 in menus and 342-607 in play'; 342/1200 = 28.5 %, 967/1200 = 80.6 %")
+e("L5.9","from","D5.14, D5.18, D5.22, D5.56, D5.57","D5.14, D5.18, D5.22, D5.56, D5.57, D5.192","the kit's present marks")
+e("L5.9","therefore","The start mark of headroom 0.70 sits","The old start mark of headroom 0.70 (`f7 heat check` and `heat wait` use 0.55 since the merge of 6 Dec; `f7 heat log` keeps 0.70: D5.192) sits","D5.192 and verify V10 (which names L5.9): --headroom defaults to 0.55, heat.judge() alone and heat log 0.70")
+e("L5.26","therefore","; the Fold 7's own table is unread.","; the Fold 7's own table was unread then (from a mirror it holds every logged pair: L5.55).","L5.55 (SM-F966U source, from a mirror; D10.123): every logged pair is a row of the Fold 7's own 23-row table")
+e("L5.27","from","D5.9, D5.10, C5.13 (replaced)","D5.9, D5.10, L5.36, C5.13 (replaced)","D5.9's 3-4 W is partly replaced by L5.36")
+e("L5.27","therefore","(about 10 W against 3–4 W)","(about 10 W against the 3–4 W first estimated; the bare phone shed about 6 W at status 3: L5.36)","L5.36: 'Partly replaces D5.9: the bare open phone held at status 3 shed about 6 W'; D5.10's outdoor 30 fps estimate (about 10 W) is not the replaced part")
+e("L5.62","therefore","(its pack builds do wait: `LayerGuard.java`)","(its pack builds drop to one worker at severe: `LayerGuard.java`)","whether they pause is contested: audit/2026-12-05/04-gemini-b-c.md F5 quotes LayerGuard.java L33 'moderate and severe run one worker..., critical pauses', but L3-11's re-check quotes :137 '(a game in front or not, critical or not: one worker, never none)' and packing.md:279 'heat never pauses a job now'; one worker at severe holds on every reading")
+e("S5.1","effect","29–30 fps in Link's house (L5.31),","29–30 fps in Link's house, though not by itself: run E also started cooler and its mount slid (L5.31),","L5.31: 'its start was cooler (0.60 against 0.70) and its mount slid three times, so the gain is not the cooler's alone'")
+e("S5.1","effect","The outdoor target needs moving air or a cooler for 30 minutes","Outdoors it is no fix: in run E the village view ran 12 fps at status 0 with every cap at its top, set by the host's work (C5.17)","C5.17: 'cannot hold 20 fps on build 4 however cool the phone is ... Not more cooling'; L11.28 (12 fps at status 0, caps at top); the old sentence came from L5.4's partly replaced reading")
+e("S5.1","state","its mount slid (D5.89, D5.90)","its mount slid (D5.89) and the AC blew toward the phone for about 5 minutes (D5.90)","D5.90 is the AC (about 3:29-3:34), not the mount; run E notes")
+e("S5.1","from","L5.27, L5.31, L5.35","L5.27, L5.31, L5.35, C5.17","the new Effect rests on C5.17")
+with open("edits.jsonl","w") as f:
+    for x in E: f.write(json.dumps(x,ensure_ascii=False)+"\n")

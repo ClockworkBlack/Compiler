@@ -161,7 +161,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
 - **`856fb1e63`**, "Snapdragon X2 Elite fixes" (19 Apr; merge `59755ec11`, #5426) [log]:
   - RNDRRS still broken on that CPU;
   - fault-granularity checks done with loads;
-  - Oryon product names added to CPUID. Its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1".
+  - the "Oryon-3" product name added to CPUID ("Oryon-1", part 0x001, has been there since `5f0427c25`, 3 May 2024). Its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1".
 
   So FEX names any Qualcomm (implementer 0x51) part 0x001 core "Oryon-1" (`FEXCore/Source/Interface/Core/CPUID.cpp`) [src]. The errata and the `dc zva` choice that follow from this are in [07](07-code-cache-and-performance.md) section 11.
 - **Random numbers.** `1405755a3` (#5968, Sep): a software fallback for RDRAND and RDSEED. `184c9522e` (#5935): 3DNow! re-enabled after its fixes [log]. Open PR #6195 would use the software fallback on Oryon for RDSEED only (section 7) [web].
@@ -193,7 +193,7 @@ What was removed, so that old notes and patches are read correctly:
 | The old non-unixlib path on Windows | `51c241d1f` (#5881) | Aug |
 | The syscall optimisation | `a6e74cdbe` (#5889) | Aug |
 | Decoder subflags DST_RAX, SRC_RCX, SRC_RAX, DST_RDX | `2790f8994`, `f2e8f580a`, `82510eb45`, `3af19acdd` | Sep |
-| `CONTEXT_ARM64_FEX_YMMSTATE` (Wine now has Windows-compatible flags) | `15f30601b` | Nov, after FEX-2611 |
+| `CONTEXT_ARM64_FEX_YMMSTATE` (Wine now has Windows-compatible flags) | `15f30601b` | Nov, after FEX-2611; released in FEX-2612 (4 Dec) |
 | `ExitOnHLT` | `7f8486851` | Nov, after FEX-2611 |
 | Backend-aware fault-based synchronous faults | `065ea01e1` (merge `0e911b1a7`, #6156) | Nov, after FEX-2611 |
 
@@ -346,7 +346,7 @@ Everything below is **missing from a build of FEX-2611 or FEX-2611.1**, by area 
 - `63ff922e7`: `int 0x81` for WOW64.
 - `ba800514b`: reserve-only allocations no longer tracked, on both WOW64 and ARM64EC.
 - `71444c94b`: the `NtTerminateProcess` race (section 3.8).
-- `15f30601b`: the FEX-private YMM context flag removed. It relies on Wine's Windows-compatible context flags, so pairing a new FEX with an old Wine is a [lead] to check.
+- `15f30601b`: the FEX-private YMM context flag removed. It relies on Wine's Windows-compatible context flags, so pairing a new FEX with an old Wine is a [lead] to check. It shipped in FEX-2612 (4 Dec 2026); GameNative's Wine still keys YMM state on the removed flag (`dlls/ntdll/unwind.h` of proton-11.0-3-20261203).
 
 **Synchronous faults, core and Linux:**
 - `42412a75d`: fault address set;

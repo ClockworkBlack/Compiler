@@ -1,0 +1,1 @@
+{"edit": "C5.9", "column": "status", "old": "build 5 (not built) withdraws", "new": "build 5 (built, unrun) withdraws", "why": "Lead, 7 Dec: refs/builds/banana-f7 holds build 5 plus patch 0016 since 7 Dec (16d7c53; read with git ls-remote and its build-info), and no run is logged; found by verifier Y19."}

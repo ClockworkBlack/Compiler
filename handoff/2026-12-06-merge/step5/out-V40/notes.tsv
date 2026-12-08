@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VJD10	fold	14	D14.32, L14.18, D15.3	the shader-model refusal is an error line without the shader's name, not a warning naming it	yes
+VJD11	fold	14	D14.39	none (the IDXGIDevice to IDXGIDevice4 answers added from the code)	yes
+VJD12	fold	14	D14.16, D14.21, D14.22, D14.94	the staged 'pointer comparison' is the report's 'compare with the stored value'	yes
+VJD13	fold	14	D14.111, D14.4, D14.16	none	yes
+VJD14	fold	14	D14.94, D14.95	none (the error code added from the code)	yes
+VJD15	fold	14	D14.105, D14.106	none	yes
+VJD16	fold	14	D14.143, D14.46, D14.153	none (the 2,048 figure is the chain's D14.143, left out of this line)	yes
+VJD17	fold	14	D12.246, S14.3	none	yes
+VJD18	fold	14	D14.21	none	yes
+VKD1	fold	14	D14.30, D14.159, L14.16, D14.6	none (the CPU-read case added from the code)	yes
+VKD2	fold	14	D14.131, D14.141, D14.6	the staged 'requests a synchronisation flush' is a ConsiderFlush in the code (considers one); 48 MiB holds for 64-bit processes	yes
+VKD4	fold	14	D14.103, D14.141, D14.61	none (the 32-bit figure and the mapped-buffer case added from the code and report)	yes
+VKD5	fold	14	D14.107, D14.105, D14.106, L14.34, O14.18	the staged 'requests' a flush is a ConsiderFlush; the chain's D14.107 dates d3d11.ignoreExplicitFlush to c276b56b (3.0), the code to 6fd968e9 (3.2)	yes
+VKD6	fold	14	D14.94	none	yes
+VKD7	fold	14	D14.32	none (the error level added from the code)	yes
+VKD8	fold	14	D14.38	none	yes
+VKD9	fold	14	D14.99, D14.69	none (the stub's warning added from the code)	yes
+VKD11	fold	14	D14.155, D14.69, D15.41	none (the UE4 test's conditions added from the code)	yes
+VKD12	fold	14	D14.49, D14.13, L14.9, D14.15	the staged '32 MiB smaller' heap rule applies in the code to the adapter's reported memory sizes, not to heaps; its non-local budget part is already D14.49	yes
+VKD13	fold	14	L14.18, L15.23, D14.10	none	yes
+VKD14	fold	14	S14.7, S14.8, D14.158, D14.30	'most used per-game option' holds among Direct3D 11 and DXGI options only (d3d9.maxFrameRate is set 40 times); the code applies maxTessFactor values below 8 too, against its header	no: the maxTessFactor reading (no 8 floor) is mine from d3d11_context.cpp lines 53-57, not the report's
+VKD15	fold	14	D14.147, D15.5, D15.3	none (Turnip's two properties and the resulting tier added from the Mesa and DXVK code)	yes
+VKD16	fold	14	D14.32, D14.73, D14.89, D14.100, D14.15, D14.99	none ('Query read-back' and the info level added from the report and code)	yes
+VKD17	hold		D14.94, D14.103	none	yes
+VKD18	hold		D14.177, D14.15	none	yes
+VKD19	hold		D14.13	none	yes
+VKD20	hold		D14.106, VJD13	none	yes
+VKD21	hold		D14.82	none	yes
+VLD1	hold		D14.61, D14.41	none	yes
+VLD2	hold		D14.141	none	yes
+VLD3	hold		D14.177	none	yes
+VLD4	hold		D14.105	none	yes
+VLD5	hold		D14.158	none	yes
+VLD6	hold		D14.158, D14.154	none	yes

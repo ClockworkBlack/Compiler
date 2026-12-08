@@ -1,0 +1,111 @@
+{
+ "discipline": "gamenative",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "partly",
+   "missed": [
+    "Point 5: route C (replace steam.cfg with BootStrapperInhibitAll=Disable so the December 2022 client updates itself) is missing as the no-build fix beside patch 0005, and so is its result of 3 Dec (the client updated to manifest 1769731672 and stopped at 'steamwebhelper is not responding') and its next step (restart with GPU acceleration disabled). The answer gives only 0005 (built, never run), though C8.6, which it cites, holds route C, its result and next step.",
+    "Point 4: the 2 Dec runs on F7 Wine 7013 overturn the older 1 Dec note that Steam was gone about 2 s in. The answer cites D8.28, which says this, but leaves it in its unsure note as 'not re-read from logs' instead of stating it."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "partly",
+   "missed": [
+    "Point 1: in a new container the FPS limiter starts on at 60, so Target FPS 30 is set from the first minute; Automatic FPS reduction and In-Game Power Control start off on a Fold 7; 40 is only the cap experiment (O17.11). The answer says only that the kit keeps the reduction off with the limiter at 30 (it names the limiter's default 60 only to explain the probe's 60 presents), though D17.27 and C7.3, both cited, hold the start states, 'cap from the first minute' and '40 only as the cap A/B'.",
+    "Point 4 (as marked 5 Dec): 'status 2 already left this phone 29-81 % of its GPU clock' is stated as what status 2 does; it is the 1-2 Dec reading. In run E at status 2 on the porch (89 lines, headroom median 0.89) every cap sat at its top (GPU 1,200, CPU 3,532 / 4,473 MHz). The answer also gives the case that stands (the light line at 0.83, 40 C), so this is a minor miss carried over from L5.6.",
+    "Point 6: what the threshold reading (now read) settles includes the start check's marks (the kit's 0.55, heat log's 0.70, battery 35 C), not only 0.80 and 0.75. The answer cites C5.27 ('four marks in use') but names only 0.80 and 0.75 as what a bench run tunes."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "chain line wrong",
+    "reasoning error"
+   ],
+   "fixes": [
+    {
+     "link": 5,
+     "kind": "L",
+     "changes": "L5.6",
+     "text": "Refined: the GPU clock cut at thermal status 2 (29-81 % of 1,200 MHz) is the reading of 1 and 2 Dec, not what status 2 does: in run E (4 Dec, the cooler) at status 2 on the porch, 89 five-second lines at headroom median 0.89, the GPU cap sat at 1,200 MHz and the CPU caps at 3,532 / 4,473 MHz (D5.105), and inside one status the caps cover most of their range (L5.90). The case for stepping before 0.85 rests on the phone's light line at 0.83, 40 C (D5.56, D5.57) [inferred]",
+     "label": "[F7] (the readings); [inferred]",
+     "source": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv, run-e rows at thermal 2 (89 lines, cap 20: medians headroom 0.89, gpu_mhz_cap 1200, cpu caps 3532 / 4473, 11.9 fps), recomputed 8 Dec 2026; chain D5.105, L5.90"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "correct",
+   "missed": [
+    "Minor (point 5): with 0005's live manifest written, app 228980 still 'Update Required' means route B has failed: stop it. The answer gives the absence of 'Update Required' as the expected sign and treats only 'no live PICS data' as a fallback.",
+    "Minor (point 5): 'Found no drivers' at the first game start means keep GTA V in the official app (O8.2's sign). The answer lists it as a check before trusting the build but not what it decides."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "correct",
+   "missed": [
+    "Minor (point 2): the answer does not say that Rockstar's own launcher reaches GetEntitlementBlock 200 and then asks for an Activation Code, nor Legacy's showcdkeyinmenu 1; it holds the account-or-session reading (L8.20, L8.21) the sources support now."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "partly",
+   "missed": [
+    "Point 3(b): GameNative's stand-in and Rockstar's real launcher both go through GameNative's Steam layer (its headless JavaSteam session, its tickets, the Steam API in the container), so 'both end at the same place' does not clear that layer (audit 02 E5.1). The answer lists the session's refusals and cites L8.20, which says exactly this, but never answers that inference.",
+    "Points 4.5 and 5 (audit 02 G5.4): on the phone GameNative starts the client with -silent, so Manage > CD Key is out of reach there; starting steam.exe without -silent might show Valve's window; after the dialog's restart, a hand sign-in, and -cef-disable-gpu or -no-cef-sandbox if the web helper still hangs. The Q5 answer takes only the restart with GPU acceleration disabled, though O8.7, which it cites, holds all of these (and the Q3 answer gives them).",
+    "Point 5, the build: refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (0001-0004 and 0006, without 0005), so do not sign it for route B: rebuild 0001-0006 with 0004 fixed, then sign. The Q5 answer never says the ref lacks 0005. O8.2 still tells the owner to fetch that ref and sign 51f07a6 from it.",
+    "Point 5, before re-downloading Legacy in the F7 app: run a small game there, check for 'Found no drivers' (test 6), watch the first Play for a VC++ 2012 installer (GameNative writes no 'already run' mark for it); route B is untested. The Q5 answer gives none of these, though the Q3 answer gives them from O8.2, O16.6 and D8.45.",
+    "Minor (point 1): the patch's other outcomes each have their own message (Steam answered Fail; Steam is not connected; Steam holds no CD key for this game on this account), so a bare class name marks the job's cancellation, not the patch's own withTimeout. The answer says only 'neither a key nor Steam's Fail'."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error",
+    "chain line wrong",
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": [
+    {
+     "link": 8,
+     "kind": "O",
+     "changes": "O8.2",
+     "text": "Refined: refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001-0004 and 0006 on c1dc119, without 0005; the ref at 7742999, read 8 Dec 2026), not 51f07a6, so route B cannot sign that ref: rebuild with all six patches (0004 fixed as D8.50 says, on GameNative master at or after #2562: B16.4), then sign that APK with the owner's key",
+     "label": "[doc]",
+     "source": "git ls-remote origin refs/builds/gamenative-f7 (7742999df6e8), its tree: GameNative-F7-c0115b2-app-modern-release.apk.part-00, part-01 and SHA256SUMS, read 8 Dec 2026; kit/gamenative/README.md, 'Build' ('Built on 3 December 2026, not yet signed: GameNative-F7-c0115b2 ... not 0005'); kit/gamenative/FULL-STEAM.md, 'Status (3 December 2026)'"
+    }
+   ]
+  }
+ ],
+ "score": "first: 2 correct, 2 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q1 point 5 and Q3 points 1-2 (as noted 5 Dec, still so): route C ran on 3 Dec and stopped at 'steamwebhelper is not responding'; the next test is its restart with GPU acceleration disabled, now chain O8.7/O8.8 (kit/gamenative/FULL-STEAM.md, 'Result of C (3 December)'; chain D8.51, D8.65). Route B is still untested.",
+  "Q2 point 6: the thresholds are read (light 40 C = 0.83, moderate 42 = 0.90; chain D5.56, D5.57) and the start check's mark is now 0.55 (f7 heat check), with heat log's 0.70 beside it (chain C5.27, D5.192), not 0.70 alone as the point says.",
+  "Q2 point 4 (as marked 5 Dec): status 2's GPU cut is the 1-2 Dec reading; in run E at status 2 every cap sat at its top (chain-inbox/2026-12-04-fold7-runs/timeline.tsv, run-e thermal 2 rows, recomputed 8 Dec: 89 lines, GPU cap 1,200, CPU caps 3,532 / 4,473 MHz). Chain L5.6 still states it without that qualification.",
+  "Q3 point 4 / Q5 point 5: refs/builds/gamenative-f7 still holds GameNative-F7-c0115b2 without 0005 (git ls-remote 8 Dec 2026: 7742999; tree: c0115b2 APK parts and SHA256SUMS); chain O8.2's 'fetch refs/builds/gamenative-f7 ... sign GameNative-F7-51f07a6' is stale (fix proposed under Q5)."
+ ]
+}

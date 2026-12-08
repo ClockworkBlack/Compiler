@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TSD16	fold	10	none (chain find F2FS fragmentation, storage)	the paper's title added from the note's Sources row	no: a search-summary lead only; folded as [lead] by the scope rule
+TSD18	fold	10	D7.29, D7.159, L7.55	none; SammyFans added from the verification	yes
+TQD5	fold	10	D7.136, D10.263, D7.29, D18.127	staged's status-version clause left out (held by D10.263)	yes
+TSD17	held	10	TQD5 (staged twin), D7.136	none	yes
+UBD8	fold	10	D7.167, D7.168, D7.136, D10.263	none	yes
+TRD24	fold	10	D7.135, D7.136, L7.55, D7.29	none; cut to memory.high and the 12,288 MiB sum	no: mostly restates D7.135 and L7.55; folded only for memory.high and the sum, the lead may prefer held
+TQD20	fold	10	D5.471, D7.26, L10.14, D5.472	Standard's 60 Hz left out (held by D5.471)	yes
+TSD19	held	10	TQD20 (staged twin), D5.471	none	yes
+TQD21	fold	10	D7.26, L10.14, D5.472	none	yes
+TSD20	held	10	TQD21 (staged twin)	none	yes
+TQD19	fold	10	L10.14, D7.26	none	yes
+TSD21	held	10	TQD19 (staged twin)	none	yes
+TMD2	fold	10	D10.111, D10.206, O11.12, B11.6	API level, scale and 0 meaning left out (held by D10.111)	yes
+TQD28	held	10	TMD2 (staged twin), D10.111	none	yes
+TQD22	held	10	D7.120	none	yes
+TQD23	fold	10	D7.17, L10.14, D5.203	the quote written in full from the section	yes
+TQD25	fold	10	D7.128, D7.129, D10.99, L7.53, D7.122, D7.28	cut to the two permission names	no: a small refinement of D7.129; the lead may prefer held
+TSD29	held	5	D5.429, D1.11	none	yes
+TMD9	fold	10	D10.188, D10.189, D5.53, D19.24	none	yes
+TMD12	fold	10	D5.53, D5.247, D5.425, D10.243	Engadget part left out (held by D10.243)	yes
+TMD14	fold	19	D19.24, S19.10, D10.188, D5.53	none	yes
+TSD45	fold	10	C10.1, D10.183, D10.4	none	yes
+TSD46	held	5	D5.124, D10.206, D18.64	none	yes
+TSD53	fold	10	D5.472, L10.14, D7.28, D7.122	none	yes
+TSD54	fold	10	D5.45, S5.3, L10.14	the quote is 'sticks'; the secure table added from Levers row 14	yes
+TSD58	fold	10	D5.124, D7.12, D5.233, D5.39, D11.107	stale tail on D5.39 left out (partly replaced by D11.107)	yes
+TTD9	fold	10	D5.285, D10.168	none	yes
+TTD10	held	10	D10.187, D10.55	the staged line credits SamMobile; the 16 GB pool is Android Authority's test (report 07, 3.3)	yes
+TPD5	held	10	D10.186, D7.11	none	yes
+TXD17	hold	10	D10.14, L11.10	none	yes
+TTD11	fold	10	D10.4, D10.198, D10.5, D10.136	the build-date reading is an inference (verification correction 3), left out	yes
+TTD12	fold	10	D10.147, D10.4, C10.1	none	yes
+TTD16	fold	10	D10.150, D7.29	none; cut to the class names and the NDK page	yes
+TTD18	fold	10	D10.245, D7.29	QPR3 betas left out (held by D10.245)	yes

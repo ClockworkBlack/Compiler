@@ -35,7 +35,7 @@
 | `asynchronous:` (inside `[nvn] pipelines up to frame N:`) | Background pipelines queued and made, and `draws skipped waiting K` | Pop-in, or object shapes showing sky, fog or bloom colour | All current |
 | `pipeline warmup (last` and `while its draw waited (` | Per second during warm-up: pipelines that waited, timed out, draws still skipped; then each slow pipeline by name | Which object was late, and why | `android` builds after 30 Nov only |
 | `not in the prewarm list:` | A route not yet warmed on this driver | Pop-in that should fade with play | All current |
-| `not made in 150 ms (DM_VK_CS_WAIT_MS)` | A compute dispatch skipped while its pipeline compiles | Missing or frozen effects; once-only lighting left undone | All current (since v0.3.50) |
+| `not made in 150 ms (DM_VK_CS_WAIT_MS)` | A compute dispatch skipped while its pipeline compiles | Missing or frozen effects; once-only lighting left undone | v0.3.50 to v0.3.54 (on `android` since 4 Dec only with `DM_VK_CS_ASYNC=1`) |
 | `: -13; its draws are skipped` | The driver refused a pipeline: its draws stay skipped for the run | An object that stays missing or see-through | All |
 | `[longframe]` | A long frame split into compiles, uploads and waits | Stutter rather than pop-in | All current |
 | `pipeline cache` | At start: bytes read, or "started empty" because of a new driver or shader library | Whether a run was warm | All current |
@@ -77,7 +77,7 @@ Diagnostic only (remove the line after one test run; these make the picture or s
 | `DM_VK_OCCLUSION=0` | Extra environment (restart) | Whether vanishing follows occlusion counts; lights and fog then flicker |
 | `DM_VK_PSO_WAIT_MS=0` | `android` builds after 30 Nov | Brings back skipping at once, to reproduce warm-up colours on purpose |
 | `DM_VK_PCACHE=0` | Extra environment (restart) | Forces a cold start every run |
-| `DM_VK_CS_ASYNC=0` | Extra environment or `nxctl.sh env` | Missing or frozen effects from skipped compute dispatches (the frame waits instead) |
+| `DM_VK_CS_ASYNC=0` (v0.3.54; the default on `android` since 4 Dec) | Extra environment or `nxctl.sh env` | Missing or frozen effects from skipped compute dispatches (the frame waits instead) |
 | `DM_VK_EVENT_WAIT=0`, `DM_VK_GATE_EVENT=0` | Extra environment (restart) | Whether a lighting flash follows cross-queue ordering |
 | `DM_VK_GUEST_FPCR=1` | Extra environment (restart; every pipeline is made again) | Over-bright or yellow-white looks tied to the compile environment |
 | `DM_VK_POOL_EAGER=1` | Extra environment (experimental) | One-frame black surfaces from textures read only through the pool |

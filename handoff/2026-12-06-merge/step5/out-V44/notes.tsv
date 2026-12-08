@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+XQD1	held	14	D14.64, D14.6	none	yes
+YBD7	held	14	D14.17, D14.54, L2.13, L14.7	none	yes
+XZD9	held	14	D17.66, D17.17, D14.14, D14.71, D17.16	none	yes
+TSD14	fold	14	D14.43, D10.135, D10.166	none; the 15,000 figure is in the note only, the two mapping patches are confirmed in the verification file	yes
+YBD17	fold	14	D7.64, D17.26, D16.15, L14.13, C14.5, L14.67, D14.281	the source code shows two more X11 routes (the X server view and ShmFramePacer) beside the Present extension; left out as the staged line names the Present extension only, which the source confirms	no: the 'Vulkan shim' location rests on PR text, the shim's own native code is not in the GameNative clone
+YCD3	held	14	D14.65, D14.40, D14.21, D16.18	none	yes
+YCD4	held	14	D14.88, D14.28, D14.301	none	yes
+YCD5	held	14	D14.28, L14.11	none	yes
+JGD1	fold	14	D14.69, D14.99, D14.37, S14.6	none	yes
+JGD2	hold	14	D14.151, D14.317, D14.7, B14.9	the staged line says no code comment marks the deprecation; dxvk_device_info.cpp at the pin has two (from 287fbbfa, first in v3.0)	yes
+ZAD1	held	14	D13.374, D14.192, D14.170, D4.48, D4.63	none	yes
+ZAD2	hold	14	D14.21, D14.65, D14.94	none	no: the pre-2.0 eras could be read as version facts, since GameNative still lists DXVK 1.x builds
+ZAD3	hold	14	D14.34	2026 commits: 901 by commit date against the staged 881	yes
+ZAD4	hold	14	D14.39, D14.15, D15.40, D14.192	none	yes
+ZAD6	fold	14	D14.16, D14.26, D14.83, D14.94, D14.122, D14.275	none	yes
+ZAD7	fold	14	D14.116, D12.469, L14.35, D14.1, D15.52	none	yes
+ZAD9	hold	14	D14.97, D14.319, D11.268, D14.69	none	yes
+ZAD10	hold	14	D14.313, D14.10, D14.2	none	yes
+ZAD11	fold	14	D14.99, D14.32, D14.33	none	yes
+ZAD12	hold	14	D14.16, D14.200, D14.94	none	yes
+ZAD13	hold	14	D14.198	none	yes
+ZAD14	held	14	D14.103, D14.140, D14.36	none	yes
+ZAD15	hold	14	D14.11, D14.234, L14.56, D14.109	none	yes
+ZAD16	fold	14	D14.6, D14.112, D14.113, D12.218, D12.231	none	yes
+ZAD17	held	14	D14.112, D14.6, D14.113, D14.110, D14.138, D14.64	the report ties 3.0's pass overlap to VK_KHR_unified_image_layouts; the code's unsynchronized-pass test does not	no: the 3.0 overlap clause is held only by two lines together (D14.110, D14.138)
+ZAD18	fold	14	S14.6, D14.6, D14.33	the report's 'skip it blindly' against dxvk.conf's exact wording (WAW in compute, all UAV hazards in graphics)	yes
+ZAD19	held	14	D14.95, D14.115, D14.116, L14.35, D14.208	none	yes
+ZAD20	fold	14	D14.23, D15.52, D14.116, O14.18	the staged 'up to four submissions' counts without the closing transfer-queue wait the code also submits	no: a submission-order internal; kept because the extra signal-only submit per presented list bears on O14.18's submissions per frame
+ZAD21	held	14	D14.134, D14.16, D14.305, D14.157, D14.124	none	yes
+ZAD22	fold	14	D14.118, D14.37, D14.339	the staged line and the report say DXGI_ERROR_DEVICE_REMOVED; the code returns DXGI_ERROR_DEVICE_RESET	yes
+ZAD23	held	14	D14.17, D14.54	none	yes
+ZAD24	hold	14	D14.23	none	yes
+ZAD25	hold	14	D14.14, D14.129, D14.132, D14.131	none	yes
+ZAD26	held	14	D14.14, D14.126, D14.127, D14.6	none	yes

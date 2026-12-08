@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TQD11	fold	17	D17.27, D7.32, D14.368, D16.32	staged says every cap change goes through the one call; at v1.4.1 only the adaptive cap's steps do (the quick menu has its own path to the same three limiters); staged lines 551-570 are 561-579	yes
+TQD12	fold	17	D14.368, D7.176, D17.26	none (staged line numbers 43, 72-104, 142-190 match the file at v1.4.1)	yes
+TQD13	fold	17	S17.33, L7.21, L14.65, D14.307, D14.424, D8.72	staged label [doc]; written [report] (PCGamingWiki, as D8.72)	yes
+TSD47	fold	17	D16.88, D17.45, D5.205, D10.137	none against its note; D16.88 says levels 1 to 4, the verified Samsung quote and GameNative's code say 0 to 4	no: Samsung's page could not be read here; 0-4 rests on the verification file's quote and GameNative's constants, and 'MAX outranks MIN' is report only
+UAD1	fold	17	D17.29, S17.30, D16.80, D8.48	staged says GTA V's known config; the note says GTA V Enhanced's	yes
+TUD7	fold	17	D17.27, S17.25, S17.26	none	yes
+TUD9	fold	17	D17.61, D7.177, D7.10, S16.8, D16.73	none	yes
+TUD10	fold	17	D16.73, D16.74, D7.10, S16.8	none	yes
+TUD11	fold	17	D17.45, D5.205, D17.27, D10.138	none (the root clause added from the same note's Dead ends)	yes
+TZD1	fold	17	D17.27, D17.45, L17.13, S17.26	staged lines 249-267; the when block ends at 268	yes
+TZD3	fold	17	D17.2, S17.16	none	yes
+TZD4	fold	17	D17.1, S17.6, D17.60	staged paraphrases the app's text; the code also shows both switches only on X11, Compatibility Mode only with the SurfaceFlinger renderer	yes
+TZD5	fold	17	D17.1, S17.6, D17.60	none; its X11-for-old-containers half is D17.60's and is not folded again	yes
+TRD12	fold	17	D17.27, D16.32	none against the code; the staged line says master only, the file is the same at v1.4.1	yes
+YBD12	held	17	TZD4, D17.1, S17.6, D17.60, D16.96	the note's 'release notes claim low latency' is in no release note read here	no: held over several lines (same_as names TZD4); the latency claim is dropped as unsourced
+YBD13	fold	17	D17.29, S17.30, D16.80	'sorted by Same device' is a scope in the code; 'can pin old components' written as the code's missing-component handling	yes
+UCD5	fold	17	D17.70, S17.33, D1.20, D7.8	staged says no source describes the option; the gtav-settings note quotes Rockstar's 2015 list and PCGamingWiki's 0-1 range	no: the option's description is from a 2015 press copy and a wiki, read only in the note
+TXD21	fold	17	D17.26, D17.61, D7.177	staged 'payload 20261031.1' is the test build (merged fix 20261031.2, #2297); the figures are in commits #2297, #2336, #2313, not #2484's own text	yes
+TZD2	fold	17	D17.45, D17.27, L17.13	none	yes
+KVD1	fold	18	D6.9, D6.42, D6.63, D7.3, S18.5	staged 'experimental' and 'Auto' differ from the base row (tier friendly, default 'Full (the game's own)'); '25 to 200 %' and 'six gates (oot_foliage.c)' at f885e9e7 not readable here: only 'up to 200 %' and the six distances (report) are carried	no: the 200 % and six distances are report only (the game note at f885e9e7 is not reachable here)
+KVD5	fold	18	D6.9, S18.5	none	no: report only; Hookshot's docs were not opened by the report or here
+TLL1	hold	18	D18.91, B18.8, D18.47, D5.27	rests on TLD8 (kept staged); build 5 now takes #710	yes
+TCL7	fold	18	D18.165, D18.166, D18.102, D18.43, B18.7, L18.36	staged 'whatever the switch said': the logs show it on	yes
+LAL1	hold	18	D18.2, D18.172	none	yes
+UHL1	fold	18	D18.75, D18.28, S18.11	none; most of it is D18.75's, only the missing finding is written	no: close to D18.75; held would also be defensible were 'Android 16 ... does not show which lever' judged implicit in 'not built'
+UHL2	fold	18	D18.27, D18.75, D18.170	none	yes
+TSL2	fold	18	L18.30, D18.126, D10.14, D7.169	none	yes
+TWL2	hold	18	D3.74, D18.97	rests on TWD10 (kept staged)	yes
+UBL1	fold	18	L18.4, C18.2, D18.19, D18.238	'map crash' written as the source's crash and 54,000 maps	yes
+KCL1	fold	18	D7.166, S18.9, C7.5, D18.25	staged From D3.13, D7.1 do not hold the 15-25 base; report 07 does	yes
+KUL1	fold	18	C18.2, L18.4, D18.102, D18.165, D18.166	staged 'therefore ran on a cache that was empty or thrown away' widened: the phone's 2 Dec log shows an unfinished prewarm does it too	yes
+KRL1	hold	18	D6.57, D6.58	the warm and cold frame times are in no repository file	yes
+KSL1	fold	18	C6.1, C18.1, D18.3, D18.95	staged 'none tested together on a Samsung driver' is contradicted by build 4's runs on the Fold 7; replaced by the source's 'three never tried on Ocarina'	no: a logic line rewritten from its source; rests on KSD1 and KSD2, still staged
+KQL1	fold	18	L3.23, D18.3, D18.95	none	no: rests on KQD14, whose maintainer answer (issue #792) cannot be read here and contradicts objects/05

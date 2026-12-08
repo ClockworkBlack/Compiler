@@ -1,0 +1,787 @@
+[
+ {
+  "id": "D28.1",
+  "link": 3,
+  "link_why": "Its subject is Ocarina's speed in a sibling runner (Swap2-Native) on another 8 Elite phone, as in D3.20, not Banana Native itself",
+  "verdict": "new",
+  "why": "No standing line holds these rates. D18.13's POCO F7 Ultra Hyrule Field 25.6 on 891.14 is another run, the grass sweep (research/fps/notes/ocarina-measurements.md:54); 25.1-25.3 is the DM_VK_CHUNK 200 run (same note, line 53). Castle Town 14.5 and the 'no source shows 30 held' statement are in no line; D3.20 holds only the GPU profile."
+ },
+ {
+  "id": "D28.2",
+  "link": 3,
+  "link_why": "It corrects report 07's draw-count claim, which link 3 records beside D3.8's draws per distance; the subject is cost, not Ocarina's picture",
+  "verdict": "new",
+  "why": "No line with an ID holds it, but link 3's 'Changed by later links' prose (chain/03-ocarina-runner.md:112) already says the same: 1,885 was at distance 50; Medium is 150 and barely changes the market, though it works in Hyrule Field. Fold it as the ID'd form of that bullet, not as a second statement."
+ },
+ {
+  "id": "D28.3",
+  "link": 18,
+  "verdict": "new",
+  "why": "No line of links 1-20 holds the 3-minute walk (D7.23 has only the long sessions). Flag: the sources pair the frame rates both ways. research/fps/06-memory-and-platform-stability.md:129 and research/fps/notes/cross-memory-stability.md:118-119 give 19.0 without the arena and 19.1 with it (as this row); research/memory-maps/01-why-the-maps-fill.md:85 and cross-memory-stability.md:33 give 19.0 with it and 19.1 without, as does the twin D25.39 (link 25, also moving). Write '19.0-19.1 fps either way' unless PR #776 itself is read; fold only one of D28.3 and D25.39."
+ },
+ {
+  "id": "D28.4",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.23",
+  "adds": "The long sessions' counts without the arena (56,846 after 144,000 frames, 60,898 after 220,000); the prewarm-on reading (52,284, 80 %, two minutes after loading with 7,563 stored keys); and the reading that prewarm off makes the crash a long-session problem and a long prewarm list a short one",
+  "why": "D7.23 holds the Odin 3's crashes after about 220,000 frames without the arena; these figures and the prewarm reading are in no standing line, and nothing contradicts it (220,000 frames at 30 fps is 122 minutes, D7.23's 'about 2 hours')."
+ },
+ {
+  "id": "D28.5",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.23",
+  "adds": "The abort's details: SM-S931W, system driver, Banana Native 0.3.25, no cap and unlocked frame rate, 15 Nov 2026, 88 % in the last log line, std::bad_alloc",
+  "why": "D7.23 says only 'A Galaxy S25 on Android 17, uncapped, aborted after logging 57,807 maps': same figure, device and Android version."
+ },
+ {
+  "id": "D28.6",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.23",
+  "adds": "33,488 maps (51 %) when play began on the official app; the F7 build's 21,029 (32 %) about 30 s in at the title with 142 arena blocks live; its later close for memory in the save load with 626 blocks live and none refused, so memory, not maps",
+  "why": "D7.23 holds the official app's 40,705 maximum and that the F7 build's arena refused no block in the 22:23 session; the rest is new. D25.48 (link 25, also moving) is the same set of readings and adds that the official app was killed in the background: fold one."
+ },
+ {
+  "id": "D28.7",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.87",
+  "adds": "Banana Native's own guest memory was 58 % of the maps at 95 s; the /kgsl-3d0 maps are the driver's own CPU-visible GPU allocations, which never merge, 9,000-11,000 on the Odin 3 against 3,613 here; the fps report's single blocks-per-pipeline range mixes the two phases",
+  "why": "D18.87 holds the 0.63-0.68 and 1.13-1.19 ratios and the 3,613 /kgsl-3d0 maps at 95 s; D18.85 says only 'more than half' guest memory. Nothing contradicts."
+ },
+ {
+  "id": "D28.8",
+  "link": 10,
+  "verdict": "contests",
+  "other": "D7.23",
+  "right": "ours",
+  "evidence": "research/fps/06-memory-and-platform-stability.md:139 (D7.23's own source now reads: 'These are counts of lines, not maps: 30-746 above 65,530'); research/memory-maps/02-the-fold-7-limit.md:52, 58, 63-75 (pad lines are not VMAs; Banana Native counts lines; the crash-point table)",
+  "why": "D7.23 says an Odin 3 'crashed at 66,071 and 66,084 maps', and D3.11 that a process 'reached 66,085 memory maps against the kernel's default limit of 65,530'; both cannot be maps, as no process holds more than the limit (+1), and the newer map study and D7.23's own source call them line counts. D10.119 already says so for this phone (631 pad lines). On folding: write D7.23's and D3.11's figures as the app's line counts, and put the kit's FOLD7_LIMIT and PAD_MARK beside D10.119 and D20.75. The fit of the excess to one phone's pad lines is [inferred] in both sources: add [inferred] to this row's label. D25.45 (link 25, also moving) is the same table."
+ },
+ {
+  "id": "D28.9",
+  "link": 7,
+  "link_why": "The FPS study is link 7's source; how far its claims were checked bears on link 7's lines, not on the GPU",
+  "verdict": "new",
+  "why": "No line with an ID holds the study's method; link 7's header prose (chain/07-thirty-fps-floor.md:7) already gives the ledger's 192 claims: 97 confirmed, 93 corrected, 1 refuted, 1 not confirmed. New: the 16 angles, the 752 claims and the 560 left at their researcher's grade."
+ },
+ {
+  "id": "D28.10",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.25",
+  "adds": "The two DLL-free generators in open pull requests: #572 Native FG (the game's motion vectors and depth, 2x only, only Fire Emblem profiled) and #703 (FSR 4.0.2 ML frame generation on the Hexagon NPU, user-built QAIRT assets for HTP v81, run only on 8 Elite Gen 5); neither covers Ocarina, which uses its own NDSR network",
+  "why": "D18.25 (and D3.13) hold that v0.3.54's frame generation is LSFG from the user's own Lossless.dll; no standing line names the two PRs."
+ },
+ {
+  "id": "D28.11",
+  "link": 18,
+  "link_why": "Its subject is the GPU cost of a Banana Native pull request's generator, not the GPU or its driver",
+  "verdict": "new",
+  "why": "No standing line holds Native FG's cost. It narrows D7.10's 'No figure exists for an Adreno 830', which is about LSFG and stays true: the OnePlus Pad 3's 4.6-4.7 ms is Native FG's, not LSFG's."
+ },
+ {
+  "id": "D28.12",
+  "link": 7,
+  "verdict": "new",
+  "why": "No standing line holds PR #703's runs."
+ },
+ {
+  "id": "D28.13",
+  "link": 7,
+  "link_why": "Its subject is frame pacing of generated frames (a pacing daemon's throttle), link 7's",
+  "verdict": "new",
+  "why": "No line of links 1-20 holds it. D23.6 (link 23, also moving) holds the same PR #703 claim, from fps/05: fold one."
+ },
+ {
+  "id": "D28.14",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.10",
+  "adds": "After PR #518 (merged 21 Nov 2026), Donkey Kong Bananza at 1920x1080, flow 50 %: 2x 1.75-1.93 ms on Turnip v26.3.0-R6 and 2.50 ms on Qualcomm's driver (which ran out of memory before a full run); 4x at 120 Hz 3.96 ms (2.56 ms at flow 25 %); GPU time of the pass, not an fps cost",
+  "why": "D7.10 holds '1.75-2.5 ms of GPU a game frame at 2x' on an AYN Thor; ours splits it by driver and adds the PR, game, resolution, flow and 4x figures. Same device and range."
+ },
+ {
+  "id": "D28.15",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.25",
+  "adds": "The pacer floor DM_LSFG_MIN_FPS (30) in target-rate mode; PR #518's rule that a game whose speed follows its frame rate (Ocarina) generates while it keeps three quarters of its own rate; the settings Target frame rate, Frames per game frame and Motion estimation resolution (25-100 %), defaults off and 50 %",
+  "why": "D18.25 holds the multipliers and targets, shown frames only and one frame of latency (the row's 'one game frame behind'); the rest is new."
+ },
+ {
+  "id": "D28.16",
+  "link": 7,
+  "verdict": "new",
+  "why": "No standing line holds Banana Native issue #626's runs."
+ },
+ {
+  "id": "D28.17",
+  "link": 3,
+  "link_why": "It reads D3.13's Ocarina data point (the Xiaomi M154FF report), which sits in link 3",
+  "verdict": "adds",
+  "other": "D3.13",
+  "adds": "The arithmetic (21-26 fps is 38-48 ms, 14.7 is 68 ms: a 20-30 ms gap against a measured 2-4 ms generation cost), its reading as a stepped cause such as D28.13's throttle rather than generation's GPU time, and that a 15 fps frame step does not exist",
+  "why": "D3.13 holds the reporter, device, Banana 0.2.8, Android 17 and the 21-26 and 14.7 figures, and leaves open whether 14.7 counts rendered or shown frames; ours adds a reading and does not contradict it."
+ },
+ {
+  "id": "D28.18",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.33",
+  "adds": "On the android branch after v0.3.54: the hold steps up on three late frames in a row and back only after 30 frames within FSTEP_FIT of the shorter hold; FSTEP_FIT 0.95 (0.85 before), about 31.7 ms for 30 fps; not yet in a run on Android; no 15 fps step (below 20 the limiter waits)",
+  "why": "D7.33 holds v0.3.54's step (back at 0.85 of the shorter hold, 28.3 ms; below 20 the game slows) and D7.17 already says '31.7 is upstream's later value'; the branch's rule is new."
+ },
+ {
+  "id": "D28.19",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line holds the three presets' windows and scenes or the game's ten dynamic-resolution levels; D6.22's 960x540 scene at Performance agrees."
+ },
+ {
+  "id": "D28.20",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.21",
+  "adds": "On an Adreno 840 in Kokiri Forest (12 Nov 2026) the game's own network (Native) took 48.7 ms against 42.7 ms for SGSR 1; Bilinear changes nothing",
+  "why": "D18.21 holds the Upscaler row (SGSR 1, on Ocarina's page only with Tester settings on); the costs are new."
+ },
+ {
+  "id": "D28.21",
+  "link": 18,
+  "verdict": "new",
+  "why": "No standing line says frame generation is global in v0.3.54 and per game only from PR #583; D18.21 and D6.29 place the switch (Settings › Display and the in-game panel) without its scope."
+ },
+ {
+  "id": "D28.22",
+  "link": 3,
+  "verdict": "adds",
+  "other": "D2.16",
+  "adds": "OoT Native v0.2.0-beta.2 (21 Nov 2026) is rebased on Banana Native v0.3.43, documents no frame-generation or upscaler setting, and its 15 fps was in Kokiri Forest on Turnip; DroidPlay Core's README caption 'Galaxy Z Fold 8: Kokiri Forest, about 20 fps'; Anka Native 0.3.0 uses the same LSFG port and needs Lossless.dll",
+  "why": "D2.16 holds 'OoT Native about 15 fps on an AYN Thor (Adreno 740)' and Anka Native 0.3.0's own figures; nothing contradicts."
+ },
+ {
+  "id": "D28.23",
+  "link": 16,
+  "verdict": "adds",
+  "other": "S16.8",
+  "adds": "Since v0.9.1 (PR #1322, 1 May 2026); Lossless.dll is taken from the user's Steam copy of Lossless Scaling (app 993090), never bundled; the controls: multiplier, flow scale 0.25-1.0 (default 0.80) and performance mode (default on)",
+  "why": "S16.8 holds the setting (Quick Menu › LSFG-VK, needs Lossless Scaling) and its effect; the version, PR, source of the DLL and the controls are new."
+ },
+ {
+  "id": "D28.24",
+  "link": 17,
+  "verdict": "adds",
+  "other": "D17.1",
+  "adds": "PR #2220 (merged 22 Oct 2026, v1.4.0-prerelease); new containers only, existing ones with no saved display server stay on X11; non-bionic containers have no Gamescope path; verified only with 2D games (Odin 3, Retroid Pocket 6), with no cost or latency figure",
+  "why": "D17.1 holds Display Server Gamescope as a new container's default from v1.4.0, and D1.14 and D16.2 the v1.4.0 change; nothing contradicts."
+ },
+ {
+  "id": "D28.25",
+  "link": 17,
+  "verdict": "adds",
+  "other": "D1.14",
+  "adds": "The fix is PR #2484 (merged 22 Nov 2026): before it the FPS cap was disarmed whenever LSFG was armed, so the game ran at refresh / multiplier; now the cap reaches the shim and generation gets min(cap x (m-1), refresh - cap); the PR's table is the formula's output, and what was measured is the cap reaching the shim on a Retroid Pocket Nova",
+  "why": "D1.14 says only that v1.4.1 'fixed gamescope's FPS limit', which research/09-gemini-fact-check-of-report-08.md:39 ties to #2484; no standing line names the PR or its mechanism."
+ },
+ {
+  "id": "D28.26",
+  "link": 16,
+  "verdict": "new",
+  "why": "No standing line names PR #1911."
+ },
+ {
+  "id": "D28.27",
+  "link": 10,
+  "verdict": "new",
+  "why": "No standing line holds LSFG-Android; D4.21 holds the rule behind it (an app cannot inject a Vulkan layer into another)."
+ },
+ {
+  "id": "D28.28",
+  "link": 7,
+  "verdict": "new",
+  "why": "No line of links 1-20 holds the makers' minimum base rates. D23.6 (link 23, also moving) holds Lossless Scaling's 30 minimum (40 preferred): fold one; AMD's FSR 3 rule is only here."
+ },
+ {
+  "id": "D28.29",
+  "link": 7,
+  "verdict": "new",
+  "why": "No standing line holds Digital Foundry's account."
+ },
+ {
+  "id": "D28.30",
+  "link": 17,
+  "verdict": "new",
+  "why": "No standing line holds Enhanced's upscalers, DLSS frame generation or OptiScaler's BattlEye condition; D17.33 (ENHANCED.md step 5: frame scaling and frame generation off for the first reading) does not conflict."
+ },
+ {
+  "id": "D28.31",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.10",
+  "adds": "A measured case: dumpsys SurfaceFlinger --latency, which f7 bench polls, read 60.0 frames a second for a 30 fps game with 2x generation (PR #572, AYN Thor at 60 Hz); the overlay's format '<game>→<presented> fps' with 'LSFG'; no f7kit code path mentions generated frames",
+  "why": "D7.10 holds that SurfaceFlinger and the kit's bench count generated frames and that Banana Native's overlay shows game and presented rates apart; ours adds the measured case, the format and the kit's gap."
+ },
+ {
+  "id": "D28.32",
+  "link": 10,
+  "link_why": "Its subject is a Samsung service (Gaming Hub's Game Booster), link 10's, not the GPU",
+  "verdict": "new",
+  "why": "No standing line holds the per-game frame booster's menu path or the 'Game Assist' leak; D11.44 lists Qualcomm's AFME 2.1, and D19.24 names frame booster only in passing."
+ },
+ {
+  "id": "D28.33",
+  "link": 3,
+  "verdict": "adds",
+  "other": "D3.19",
+  "adds": "A third Samsung Adreno 830 model in Banana Native's device reports, the SM-S936U (Galaxy S25+): 29.2 fps median before an abort (Banana 0.3.0); the wiki's summary '25 to 40 fps ... on Adreno 830 and 840 phones', frame generation not stated",
+  "why": "D3.19 holds the S25 logs' medians (30 from three SM-S931B logs, 47.9 from an SM-S931W); the S25+ log and the wiki's range are new. D3.19 counts four logs from two models, so the row's 'third log' should read 'third model'."
+ },
+ {
+  "id": "D28.34",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.24",
+  "adds": "The prior-GTA V ledger's advice to pin Turnip builds by SHA-256, not 'latest'; that the rule 'Turnip for DXVK and VKD3D, the proprietary driver as fallback' comes from launcher guides, with no systematic compatibility list",
+  "why": "D12.24 holds Banners-Turnip's near-daily Mesa main builds, each 'checked by CI, not tested on a device'; nothing contradicts."
+ },
+ {
+  "id": "D28.35",
+  "link": 16,
+  "verdict": "same",
+  "other": "D16.5",
+  "why": "D16.5 holds #2520 of 27 Nov, not in v1.4.1, tested only on Android 15 and 13 devices with custom drivers on Android 17 unverified; the hash 7a79381e is D16.51's and the SIGILL at a BTI-guarded libdl.so page D4.37's; 'two days after v1.4.1' is D16.2's 25 Nov. Nothing is left over."
+ },
+ {
+  "id": "D28.36",
+  "link": 19,
+  "link_why": "Dolphin's own code",
+  "verdict": "new",
+  "why": "No standing line holds the Vulkan version Dolphin asks for or VMA's 1.2 build. O19.8 already reads the same log line ('Using Vulkan 1.{}, supported: ...') per driver, and D19.58 (the driverID read only at 1.2 or later) is its neighbour."
+ },
+ {
+  "id": "D28.37",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.38",
+  "link": 19,
+  "link_why": "Dolphin's own code",
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's device-extension choice. Its citation is off: the stock driver's missing memory budget is D11.19 (log line 368, 'no VK_EXT_memory_budget') and L11.9, not D11.13; cite D11.19 when folding."
+ },
+ {
+  "id": "D28.39",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.40",
+  "link": 19,
+  "verdict": "same",
+  "other": "D19.62",
+  "why": "D19.62 holds both entries' effects (every staging buffer, upload as well as readback, host-visible coherent; Android only, a linear image filled with vkCmdBlitImage before the buffer copy, one more blit per peek miss), read at 2609b and at the same pin; D19.55 is the EFB access line."
+ },
+ {
+  "id": "D28.41",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.2",
+  "adds": "The work-around's commit 4ba37f1d (1 Oct 2026, 'Work around Adreno TEV zero input miscompilation'), merged in eb236466 (4 Oct 2026); its effect is a shader-generator change in PixelShaderGen.cpp; analytics name 'broken-tev-color-zero'; 2609b's change-log line",
+  "why": "D19.2 holds the bug and that 2609b is the first release with the work-around; the dates fit (2609 was released 23 Sep, the work-around merged 4 Oct: expert/dolphin/10-bleeding-edge-2026.md:12, 89)."
+ },
+ {
+  "id": "D28.42",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.3",
+  "adds": "The fix 003c61b7 (16 Aug 2026; 'driverVersion = properties.driverVersion;' in VulkanContext.cpp); DriverDetails::Init()'s range rule (start inclusive, end exclusive, -1 open); for Vulkan the raw driverVersion is cast to a double, so ranges use the driver's own encoding (0x802bc000 for Qualcomm)",
+  "why": "D19.3 holds that 2609a never filled the field. No conflict with D19.2's '2609 and 2609a carry neither': 003c61b7 is dated 16 Aug but was merged in eb236466 on 4 Oct, after 2609 of 23 Sep (expert/dolphin/10-bleeding-edge-2026.md:12, 88-89)."
+ },
+ {
+  "id": "D28.43",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.44",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds the macOS retirement pattern; D19.15 (#14819, ending five old Qualcomm work-arounds) is the case it is the pattern for."
+ },
+ {
+  "id": "D28.45",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.16",
+  "adds": "The draw interface split into commit and render steps by 4fb368cf (merge d182533d, 1 Nov 2026), in master after 2609b, so a master build differs from 2609b; f708ac2b (merge 370585aa, Oct 2026) made Vulkan the default on Linux and kept OpenGL first on Android; GLX removed in fc470915 (Apr 2026)",
+  "why": "D19.16 holds that 2609b for Android starts on OpenGL; nothing contradicts."
+ },
+ {
+  "id": "D28.46",
+  "link": 19,
+  "verdict": "new",
+  "why": "No standing line holds what Dolphin's shader-cache file names carry or that a cache made on one side of the colour gate is reused on the other."
+ },
+ {
+  "id": "D28.47",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.16",
+  "adds": "Precision frame timing defaults off on Android, and the 2025 presentation settings are INI-only there",
+  "why": "D19.16 holds OpenGL first on Android and D19.66 dual core on by default on Android; the other two defaults are new."
+ },
+ {
+  "id": "D28.48",
+  "link": 19,
+  "link_why": "Its subject is Dolphin for Android's code (thread safety on a fold, no heat adaptation), not heat",
+  "verdict": "adds",
+  "other": "D19.60",
+  "adds": "Since c73dde21 (29 Apr 2026, 'Android: Remove HostThreadLock') the app serialises nothing before calling the core, so a fold or unfold that recreates the activity reaches Core::SetState() from any Kotlin thread: a crash risk worth one test; f0ef8001 (24 Sep 2026) stops hotkey polling when none is mapped; nothing else adapts to heat or battery",
+  "why": "D19.60 holds that a fold or unfold recreates the game screen while emulation keeps running; the crash risk and the rest are new."
+ },
+ {
+  "id": "D28.49",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.50",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.51",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D28.52",
+  "link": 19,
+  "link_why": "Its conclusion (bSupportsUnrestrictedDepthRange on both drivers) is Dolphin's, beside D28.51",
+  "verdict": "new"
+ },
+ {
+  "id": "D28.53",
+  "link": 11,
+  "link_why": "The stock driver's sparse features, a GPU-driver fact",
+  "verdict": "same",
+  "other": "D15.8",
+  "why": "D15.8 quotes the same 1 Dec log line 141 on 512.800.39, 'aliased 0' included, and draws the same reading: sparse binding and residency, no sparse aliasing, no 3D sparse images."
+ },
+ {
+  "id": "D28.54",
+  "link": 12,
+  "link_why": "Mesa's device table, Turnip's code",
+  "verdict": "adds",
+  "other": "D12.168",
+  "adds": "The 0xffff ids match either revision whatever its fuse id, via dev_id_compare() in freedreno_dev_info.c; the entry's name 'Adreno (TM) 830'; so Turnip makes no difference between revisions 1 and 2",
+  "why": "D12.168 holds the one entry, its ids (0xffff44050000, 0xffff44050001, KGSL's 0x44050001, the 831's 0x44050100) and its features at d6cc2dc; ours agrees with L11.26."
+ },
+ {
+  "id": "D28.55",
+  "link": 12,
+  "link_why": "Turnip's KGSL code",
+  "verdict": "adds",
+  "other": "D12.142",
+  "adds": "Where the chip id comes from on KGSL: 'device->dev_id.chip_id = info.chip_id', straight from the kernel's device information (tu_knl_kgsl.cc line 2178)",
+  "why": "D12.142 holds 'props->deviceID = pdevice->dev_id.chip_id' (tu_device.cc, Mesa d6cc2dc) and 0x44050001 on a KGSL A830. The tail 'a second way to read the revision, beside test 1' is dated: the revision was read on 5 Dec as gpu_model Adreno830v2 (L11.26; research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt:8)."
+ },
+ {
+  "id": "D28.56",
+  "link": 12,
+  "link_why": "Turnip's code",
+  "verdict": "adds",
+  "other": "D12.108",
+  "adds": "The full version a build from main reports for an A830, 1.4.368 (the header version 368 of D12.78 as patch number), with the lines (tu_device.cc 139, 1331-1333)",
+  "why": "D12.108 holds apiVersion 1.4 when chip >= 7, else 1.3, at d6cc2dc; D12.78 the header version 368."
+ },
+ {
+  "id": "D28.57",
+  "link": 12,
+  "link_why": "Its subject is Mesa's copy of the Vulkan header (D12.78's), not the GPU or Qualcomm's driver",
+  "verdict": "adds",
+  "other": "D12.78",
+  "adds": "The header's 'SPDX-License-Identifier: Apache-2.0 OR MIT' (line 7), consistent with the licence change at 1.4.355; 368 is of 6 Nov 2026, and 1.4.369 is not in Mesa's copy",
+  "why": "D12.78 holds the pinned tree's VK_HEADER_VERSION 368; D11.26's newest specification 1.4.369 agrees with 369 being absent."
+ },
+ {
+  "id": "D28.58",
+  "link": 12,
+  "link_why": "Turnip's extension list at main",
+  "verdict": "adds",
+  "other": "D12.109",
+  "adds": "The Roadmap 2026 extensions Turnip lists at main (robustness2, present_id2, present_wait2, swapchain_maintenance1, maintenance7-9, shader_clock, workgroup_memory_explicit_layout, compute_shader_derivatives, depth_clamp_zero_one, fragment_shading_rate with attachment shading rate); KHR_shader_untyped_pointers and KHR_copy_memory_indirect absent; so no A830 driver, stock or Turnip, meets Roadmap 2026",
+  "why": "D12.109 holds that Turnip at d6cc2dc lacks KHR_pipeline_binary and KHR_cooperative_matrix; D11.26 that Roadmap 2026 needs 1.4, which the stock driver cannot meet. L28.8 draws the same conclusion."
+ },
+ {
+  "id": "D28.59",
+  "link": 11,
+  "verdict": "new",
+  "why": "No standing line counts the registry's extensions; D11.26's newest specification 1.4.369 agrees with '483 at 1.4.369'."
+ },
+ {
+  "id": "D28.60",
+  "link": 12,
+  "link_why": "Mesa's drivers",
+  "verdict": "adds",
+  "other": "D12.54",
+  "adds": "RADV has VK_EXT_descriptor_heap behind RADV_EXPERIMENTAL=heap from Mesa 26.1 and by default from 26.2; the extension entered the spec at 1.4.340 (23 Jan 2026)",
+  "why": "D12.54 holds that no A830 driver lists descriptor heaps (no Mesa release up to 26.3; !45146 open on 3 Dec) and D12.109 that tu_device.cc at d6cc2dc has none; the RADV and specification dates are new."
+ },
+ {
+  "id": "D28.61",
+  "link": 12,
+  "link_why": "Turnip's extension list",
+  "verdict": "new",
+  "why": "No standing line holds that Turnip lists unified_image_layouts (line 316) and custom_resolve (line 333) at main; D14.51 presumes Turnip exposes unifiedImageLayouts, and its 'changes nothing' concerns only the feedback-loop structure, not layout transitions."
+ },
+ {
+  "id": "D28.62",
+  "link": 11,
+  "link_why": "A Vulkan extension and whether the phone's drivers list it, not heat",
+  "verdict": "new",
+  "why": "No standing line names VK_SEC_throttle_hint."
+ },
+ {
+  "id": "D28.63",
+  "link": 12,
+  "link_why": "Turnip's extension list",
+  "verdict": "new",
+  "why": "No standing line lists these absences for Turnip; it supports B11.5's rejection (tile_memory_heap and tile_shading) for Turnip too."
+ },
+ {
+  "id": "D28.64",
+  "link": 11,
+  "link_why": "The Adreno 830 drivers' Vulkan version and conformance",
+  "verdict": "adds",
+  "other": "D11.26",
+  "adds": "Qualcomm had a 1.4-conformant development driver in December 2024; Collabora's statement that Turnip is 1.4-conformant on Adreno 700-series hardware is dated September 2026",
+  "why": "D11.26 holds that every stock 830 driver reports 1.3.284; D12.43 that Turnip's 1.4 conformance is for the Adreno 700 series, with no A8xx submission."
+ },
+ {
+  "id": "D28.65",
+  "link": 14,
+  "link_why": "Its subject is DXVK's code (dxvk_device_info.cpp, dxvk_presenter.cpp)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's use of either swapchain_maintenance1. Fix the citation when folding: D11.28 does not name the EXT version; the stock builds' EXT_swapchain_maintenance1 'yes' is research/adreno-830/notes/stock-driver.md:438 (for .39 inferred from other builds), and the KHR one from Android 17's loader is D11.29."
+ },
+ {
+  "id": "D28.66",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D14.28",
+  "adds": "From Mesa main's header 368: the four present stages and VK_ERROR_PRESENT_TIMING_QUEUE_FULL_EXT; vk.xml's whole dependency list (swapchain, present_id2, get_surface_capabilities2, calibrated_timestamps), the calibrated-timestamps dependency being why Android 17's loader adds present timing only for drivers that have them",
+  "why": "D14.28 holds that present timing needs present_id2 and calibrated timestamps, and D11.29 that Android 17's loader adds it only if the driver has calibrated timestamps; the reason and the rest of the list are new."
+ },
+ {
+  "id": "D28.67",
+  "link": 14,
+  "link_why": "Its subject is DXVK's log code (dxvk_device_filter.cpp, dxvk_device_info.cpp)",
+  "verdict": "new",
+  "why": "No standing line holds DXVK's 'Found device' line or its version decoding; D14.32 lists the device block ('Driver :') but not this line; D5.1 and link 3's prose (chain/03-ocarina-runner.md:109) hold the 10/10/12 decoding to 512.800.39."
+ },
+ {
+  "id": "D28.68",
+  "link": 12,
+  "link_why": "Turnip's extension list",
+  "verdict": "new",
+  "why": "No standing line lists Turnip's VK_QCOM extensions against D11.20's twelve; D12.106 agrees (image_processing in 26.1.0, rotated_copy_commands in 26.3.0)."
+ },
+ {
+  "id": "D28.69",
+  "link": 11,
+  "verdict": "same",
+  "other": "D11.67",
+  "why": "D11.67 holds the same S25+ source and lines (kgsl_pwrctrl.c 268, 2501, 2511): gpu_frequency at every power-level change, in kHz (gpu_freq/1000), and 0 at power-off; 'GPU id 0' is only the call's argument. The tail 'the Fold 7's own kernel is unread' is dated: D10.129 read the SM-F966U retail source (a mirror, not the U1 build), where gpu_frequency is outside the ship guard and written at every level change."
+ },
+ {
+  "id": "D28.70",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D11.85",
+  "adds": "max_gpuclk prints in Hz the frequency of the slower of the two levels (S25+ lines 532-542; the phone read 1200000000 on 5 Dec, research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt:12); thermal_pwrlevel_show's S25+ lines (374-384)",
+  "why": "D11.85 and D11.86 (the SM-F966U source) already hold that thermal_pwrlevel shows the larger of the cooling state and the PM QoS limit, D11.10 and D5.19 that max_gpuclk shows the stricter cap, and D11.89 that level 0 is the top step; only the unit and the lines are new."
+ },
+ {
+  "id": "D28.71",
+  "link": 11,
+  "verdict": "same",
+  "other": "D10.129",
+  "why": "D10.129 holds the same three events compiled out under CONFIG_SAMSUNG_PRODUCT_SHIP and settles this row's inference: the SM-F966U retail config (a mirror) sets it to y. The S25+ line numbers add nothing beyond the Fold 7 model's own config."
+ },
+ {
+  "id": "D28.72",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D10.33",
+  "adds": "The kgsl group's GPU-cap event: trace_kgsl_thermal_constraint ('Thermal max freq=...') fires when a PM-QoS limit changes the level (line 1953) and when the cooling device changes state (line 1997), S25+ source",
+  "why": "D10.33 holds that kgsl/* vendor events are probably closed to Perfetto on a retail build; no standing line names this event."
+ },
+ {
+  "id": "D28.73",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D11.70",
+  "adds": "KGSL's sysfs attribute list (S25+ lines 1196-1222): read-only temp, gpubusy, gpu_available_frequencies, gpu_clock_stats, thermal_time, num_pwrlevels, gpu_busy_percentage, clock_mhz, freq_table_mhz; read-write gpuclk, max_gpuclk, max_pwrlevel, min_pwrlevel, thermal_pwrlevel, default_pwrlevel, min_clock_mhz, max_clock_mhz, idle_timer, force_*",
+  "why": "D11.70 holds that the S25+ source gives gpuclk and the two level files the same mode (0644) and that SELinux, not the mode, refuses gpuclk; the full list is new and agrees with the phone's 5 Dec reads (D45.11)."
+ },
+ {
+  "id": "D28.74",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D11.86",
+  "adds": "A read of /sys/kernel/gpu/gpu_max_clock gives in MHz the slower of thermal_pwrlevel and pmqos_max_pwrlevel (as max_gpuclk does in Hz); its write goes through kgsl_pwrctrl_set_thermal_limit() to the PM-QoS request sysfs_thermal_req; S25+ lines 1258 and 1263",
+  "why": "D11.86 holds that a write to gpu_max_clock sets a PM QoS request that becomes pmqos_max_pwrlevel, and D10.128 the modes (gpu_max_clock 0644, gpu_info 0660) in the SM-F966U source; the read side and the names are new."
+ },
+ {
+  "id": "D28.75",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D11.66",
+  "adds": "atrace.rc sets mode 0666 at every boot, on every build type, on the enable switches of power/gpu_frequency, gpu_work_period, cpu_frequency, cpu_frequency_limits and clock_set_rate; cpu_frequency and clock_set_rate are labelled debugfs_tracing too; adb's shell, not only Perfetto's traced_probes, may read and write them on user builds",
+  "why": "D11.66 holds the debugfs_tracing labels of gpu_frequency, gpu_work_period, cpu_frequency_limits and the thermal events, enabled by traced_probes on a user build, and the catch-all label's userdebug and eng limit; nothing contradicts."
+ },
+ {
+  "id": "D28.76",
+  "link": 10,
+  "verdict": "same",
+  "other": "D11.68",
+  "why": "D11.68 holds the same CDD clauses (7.1.4.6 H-0-1 and H-1-4); the getprop step is in O11.17, O11.21 and L11.32."
+ },
+ {
+  "id": "D28.77",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D11.73",
+  "adds": "Perfetto makes power/gpu_frequency one counter per GPU (SQL name gpufreq, in kHz, shown as '... Frequency' in the GPU group); KGSL's duplicate kgsl/kgsl_gpu_frequency feeds the same counter in another unit, so it must not go in a trace config (B10.4's f7 trace)",
+  "why": "D11.73 holds the android_gpu_frequency table and its columns, built from tracks named gpufreq; no standing line warns against kgsl_gpu_frequency."
+ },
+ {
+  "id": "D28.78",
+  "link": 10,
+  "verdict": "adds",
+  "other": "D10.68",
+  "adds": "AGI's device list ends at the Galaxy S21; Qualcomm's current Snapdragon Profiler pages cover only its Linux boards",
+  "why": "D10.68 holds AGI's list stopping at Adreno 660 (the S21's GPU, so it agrees), and D10.34 that AGI's GPU counters and Snapdragon Profiler's power profiling need root; the Snapdragon Profiler point is [lead] and does not contradict D10.34."
+ },
+ {
+  "id": "D28.79",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.18",
+  "adds": "The six repositories behind Download... (MrPurple666, K11MCH1, whitebelyash, Weab-chan, crueter/GameHub-8Elite-Drivers, StevenMXZ) and the list's label 'Qualcomm 891.14 (recommended) and Turnip'; also GameNative's other defaults, 85x Rutabaga-26.10.10 and 6xx/7xx Turnip v26.2.0 R4",
+  "why": "D18.18 counts six repositories without naming them, and D18.17 holds 891.14 as the picker's '(recommended)'. The row's 'are in D16.13' is only partly true: D16.13 has 84x T26 and 85x Rutabaga but neither Rutabaga's version nor the 6xx/7xx default, which belong beside D16.13 in link 16."
+ },
+ {
+  "id": "D28.80",
+  "link": 12,
+  "link_why": "How each app loads a driver (Eden, Termux), driver loading",
+  "verdict": "adds",
+  "other": "D12.30",
+  "adds": "Eden (Switch) has a GPU driver manager with a built-in fetcher, whose loader needs Qualcomm's KGSL, which the Fold 7 has; Termux and Linux containers use a system Mesa in the container (Termux packages or lfdevs builds), not adrenotools",
+  "why": "D12.30 holds that lfdevs' Mesa is for Termux and Linux containers; the Dolphin part is D19.10's, which is more precise (Settings › Graphics Settings › GPU Driver, global, the driver used only on Vulkan)."
+ },
+ {
+  "id": "D28.81",
+  "link": 12,
+  "link_why": "Turnip's known faults on the A830",
+  "verdict": "same",
+  "other": "D12.173",
+  "why": "D12.173 holds both issues word for word: #34's title, closed 9 Nov 2026 by a pull request; MrPurple666 #31 tracing BotW shrine corruption on A750 and A830 to Turnip's occlusion-query and Z-mode interaction, only with occlusion queries active."
+ },
+ {
+  "id": "D28.82",
+  "link": 12,
+  "link_why": "Mesa merge requests and Turnip's code",
+  "verdict": "adds",
+  "other": "D12.109",
+  "adds": "The watch list's merge requests !46729 (GMEM with tessellation), !46400 (KHR_pipeline_binary), !46204 (device-generated commands), !47010 and !47011 (2 Dec); at d6cc2dc tu_device.cc lists EXT_descriptor_buffer (line 339) and not EXT_device_generated_commands",
+  "why": "D12.109 holds the absence of pipeline_binary and descriptor_heap at d6cc2dc, D12.54 !45146 open on 3 Dec, and D12.220 the tessellation rule ('Uses tessellation shaders'); the other MRs, descriptor_buffer and device-generated commands are new."
+ },
+ {
+  "id": "D28.83",
+  "link": 18,
+  "link_why": "Its subject is Banana Native's per-game profiles for other games (Fire Emblem, Orbitals) and the design note's correction, not Ocarina's runner",
+  "verdict": "new",
+  "why": "No standing line names Fire Emblem's or Orbitals' profiles or qcom_old; D3.7 holds Ocarina's recommend row and that older Qualcomm drivers get no recommendation for Ocarina, which this does not contradict."
+ },
+ {
+  "id": "D28.84",
+  "link": 18,
+  "link_why": "Its subject is Banana Native's prewarm default (D18.44's), not the GPU",
+  "verdict": "adds",
+  "other": "D18.44",
+  "adds": "The names: qcom_old (Qualcomm 512.x below 512.800) sets DM_VK_PREWARM's default to 0 instead of 4 (vka_pso.c line 1316 of the F7 source)",
+  "why": "D18.44 holds that the prewarm is off by default only on Qualcomm's 512 drivers below 512.800, so here it runs on 4 threads; D5.11 holds the vk-prewarm thread of 1 Dec."
+ },
+ {
+  "id": "D28.85",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D3.22",
+  "adds": "The README's own wording (v0.3.54): 'Games with a recommendation for your phone show it at the top of their ⋯ page: one tap applies it'",
+  "why": "D3.22 (read in the code) holds where it is, more precisely: the card 'Recommended for this phone' (Recommended or Custom) on the game page's Performance tab; D18.12 that it applies to every setting the player has not set. Fold it as the README's claim only."
+ },
+ {
+  "id": "L28.1",
+  "link": 7,
+  "link_why": "Frame generation's floor rule is link 7's",
+  "verdict": "adds",
+  "other": "L7.7",
+  "adds": "That frame generation cannot help reach a floor either: the makers ask for a 30 base or more (D28.28), the measured runs did not hold their base (D28.12, D28.16), and on Android 16 a pacing daemon may halve it (D28.13); keep it off in both apps and, on the F7 builds, check it is off for every game, as the switch is global in v0.3.54 (D28.21)",
+  "why": "L7.7 and L18.9 (with C7.5, S16.8, S18.9) already conclude: keep frame generation off while proving a floor, since it adds shown frames only."
+ },
+ {
+  "id": "L28.2",
+  "link": 7,
+  "link_why": "Whether a floor result survives a change of the frame step, link 7's",
+  "verdict": "new",
+  "why": "No standing line draws it; D7.17 already says '31.7 is upstream's later value'. Scope it when folding: by D7.33 and D7.17 the step-back threshold acts only from a 60 cap (at a 30 cap the hold never passes 2 and nothing steps down or back; a 20 cap holds 3), so the FSTEP_FIT change alone would not move a 30- or 20-cap floor result; a rebased build needs a new run on general grounds."
+ },
+ {
+  "id": "L28.3",
+  "link": 18,
+  "link_why": "Banana Native's prewarm and map count (D28.4, D28.6), beside D18.85-D18.87",
+  "verdict": "new",
+  "why": "No standing line draws it; L7.8 covers the maps only without the arena, and C6.6 the warm-up's order without the map count."
+ },
+ {
+  "id": "L28.4",
+  "link": 19,
+  "link_why": "Dolphin's shader cache in NFL Street's driver A/B",
+  "verdict": "new",
+  "why": "No standing line holds Dolphin's shader-cache reuse across a driver A/B; it adds a step to O19.2."
+ },
+ {
+  "id": "L28.5",
+  "link": 19,
+  "link_why": "Dolphin's depth paths in NFL Street's driver A/B",
+  "verdict": "adds",
+  "other": "L19.21",
+  "adds": "A seventh path, Dolphin's unrestricted depth range (depth_clamp_control with depth_range_unrestricted), is most likely off on both drivers, so it adds no difference between the arms [inferred]",
+  "why": "L19.21 holds the six paths the A/B changes, depth format and depth range among them. Fix when folding: L19.21's 'depth range' is the reversed range (D19.14, D19.59), which still differs between the arms, so 'a depth difference ... then comes from D32F against D24_S8' should read 'from the depth format or the reversed depth range (L19.21), not from this path'; it narrows L19.21, not only L19.4."
+ },
+ {
+  "id": "L28.6",
+  "link": 19,
+  "link_why": "Dolphin on Turnip",
+  "verdict": "new",
+  "why": "No standing line draws it (L12.32 is DXVK's counterpart). Fix the parenthesis when folding: hiding extensions is android-strict's filter (D12.136, L12.32), not D19.54's minApi check, which decides only whether a zip may load (both Turnips C12.2 names pass it)."
+ },
+ {
+  "id": "L28.7",
+  "link": 11,
+  "link_why": "Its conclusion is the A830's revision (L11.26's subject); the Turnip mechanism is D12.142's and L12.36's",
+  "verdict": "contests",
+  "other": "L11.26",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt:8 ('gpu_model: Adreno830v2'), chain D45.11",
+  "why": "L28.7 ends 'Until that layer is read this is a hint, not a reading, and test 1 stays the check'; L11.26 reads 'Revision 2 read: Adreno830v2 (D45.11)', from the adb read of 5 Dec. The revision is read; the probe's 0x0001 now tells only what the layer below DXGI did (O28.4). The rest (revision 1 0x44050000, revision 2 0x44050001, Turnip passing the kernel's id on, 0x0001 as the low 16 bits) agrees with D12.142 and L12.36 and can fold as a refinement of L12.36 with the tail rewritten."
+ },
+ {
+  "id": "L28.8",
+  "link": 11,
+  "link_why": "Roadmap 2026 against the A830's drivers, beside D11.26 and L11.9",
+  "verdict": "adds",
+  "other": "D11.26",
+  "adds": "Turnip at main falls short too, lacking four required extensions (pipeline binary, cooperative matrix, untyped pointers, indirect memory copy), so no A830 driver meets Roadmap 2026 and 'Roadmap 2026 device' claims will not apply to the Fold 7 in 2026",
+  "why": "D11.26 holds that Roadmap 2026 needs 1.4, which the stock driver cannot meet; no standing line draws it for Turnip. D28.58 states the same fact."
+ },
+ {
+  "id": "L28.9",
+  "link": 14,
+  "link_why": "Reading DXVK's log",
+  "verdict": "new",
+  "why": "No standing line draws it; L12.33 asks for a check that the intended driver ran but says nothing of DXVK's '0.800.39'."
+ },
+ {
+  "id": "L28.10",
+  "link": 10,
+  "link_why": "Where the kit reads the GPU clock and cap over adb, beside L10.37",
+  "verdict": "adds",
+  "other": "L10.37",
+  "adds": "Perfetto's power/gpu_frequency now serves for clock changes between adb reads",
+  "why": "L10.37 already holds that the kit reads clock_mhz and takes the cap from max_gpuclk (else max_clock_mhz) for any app, that adb read these on 5 Dec, and that the Perfetto-only claim is out (it partly replaces L10.36); max_gpuclk in Hz and thermal_pwrlevel as an index are D28.70's."
+ },
+ {
+  "id": "L28.11",
+  "link": 11,
+  "link_why": "KGSL's trace event on the phone, beside L11.32",
+  "verdict": "adds",
+  "other": "L11.32",
+  "adds": "A trace must not add kgsl/kgsl_gpu_frequency (D28.77)",
+  "why": "L11.32 holds the same reading (Android 16 allows the trace on a retail build, the same-chip driver emits it in kHz, it may still be empty), and D10.129 now backs 'sent by KGSL' with the Fold 7 model's retail config. Its 'the 20-second probe of O11.3' names the wrong item: the 20 s trace is O11.21's (O11.3 is test 3: perfetto --query and --gpuwork)."
+ },
+ {
+  "id": "L28.12",
+  "link": 12,
+  "link_why": "Turnip's merge requests",
+  "verdict": "adds",
+  "other": "L12.50",
+  "adds": "What would lift each limit: !46729 the tessellation rule; !46400, !45146 or !46204 pipeline binaries, descriptor heaps or device-generated commands for VKD3D-Proton; neither before a Mesa build after 3 Dec",
+  "why": "L12.50 (from D12.220) holds that tessellation forces direct (sysmem) passes on every build with the rule, and L12.23 and L15.15 that no driver here has descriptor heaps; the merge requests, pipeline binaries and device-generated commands are new."
+ },
+ {
+  "id": "L28.13",
+  "link": 18,
+  "link_why": "Banana Native's defaults on this phone (D28.83, D28.84)",
+  "verdict": "adds",
+  "other": "D18.44",
+  "adds": "No game offers this phone Turnip by the 512.800 rule (Fire Emblem's row needs a driver below 512.800, D28.83)",
+  "why": "D18.44 holds that the prewarm runs here because the driver is not below 512.800, D18.12 that Recommended picks the system driver as 0x80320027 passes, and link 3's prose (chain/03-ocarina-runner.md:109) the 10/10/12 decoding."
+ },
+ {
+  "id": "O28.1",
+  "link": 7,
+  "link_why": "Frame pacing of generated frames",
+  "verdict": "new",
+  "why": "No standing open item asks whether Samsung's firmware throttles a frame-generated game."
+ },
+ {
+  "id": "O28.2",
+  "link": 19,
+  "link_why": "Dolphin on a fold",
+  "verdict": "adds",
+  "other": "O10.6",
+  "adds": "For Dolphin and NFL Street: fold and unfold once mid-game and keep the log; expect a pass most runs, one crash possible, as the app serialises nothing before the core (D28.48)",
+  "why": "O10.6 holds the open item for 'a fold, and the other games' (fold and unfold with each app open, watching for a restart); ours narrows it to Dolphin, with an expectation."
+ },
+ {
+  "id": "O28.3",
+  "link": 11,
+  "link_why": "The stock driver's extension list",
+  "verdict": "adds",
+  "other": "O11.1",
+  "adds": "A further route (Dolphin's HOST_GPU log, or vulkaninfo from an app) and an expectation for the two depth extensions (range extension yes, clamp control no), which decides D28.52 and L28.5",
+  "why": "O11.1 (test 1) reads the driver's whole Vulkan profile (cmd gpu vkjson, a capability report) and expects the FauxVkDB list (D11.25); O14.11 asks the same list for pipeline_library."
+ },
+ {
+  "id": "O28.4",
+  "link": 12,
+  "link_why": "GameNative's wrapper and V30 as they pass the device id",
+  "verdict": "adds",
+  "other": "O12.14",
+  "adds": "Whether the wrapper or V30 cuts the id to 16 bits or replaces it; read the wrapper's source and V30's patches for deviceID, or list Vulkan devices with Turnip loaded without the wrapper during test 1",
+  "why": "O12.14 asks whether the wrapper narrows or re-exposes the device ID. Ours 'It decides: whether the probe's 0x0001 tells the revision' is moot: the revision was read on 5 Dec (D45.11, L11.26); it now decides only which layer set 0x0001 (L12.36)."
+ },
+ {
+  "id": "O28.5",
+  "link": 11,
+  "link_why": "Whether the phone's driver lists an extension",
+  "verdict": "new",
+  "why": "No standing open item asks for VK_SEC_throttle_hint; O11.1's vkjson read would answer it with the rest of the list."
+ },
+ {
+  "id": "O28.6",
+  "link": 11,
+  "link_why": "Beside O11.17 and O11.21",
+  "verdict": "adds",
+  "other": "O11.21",
+  "adds": "A firmer expectation: declared, as a Galaxy handheld on Android 16 should [inferred]",
+  "why": "O11.21 and O11.17 both start with the same 'getprop graphics.gpu.profiler.support'; O11.21 expects 'true or empty' and decides L11.32, which already ties the property to whether gpu_frequency must be reported."
+ }
+]

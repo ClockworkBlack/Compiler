@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D18.238	ok	research/memory-maps/01-why-the-maps-fill.md:L73 (section 3); facts.json maps-maps-per-pipeline-noarena	none	none
+D18.239	ok	research/06-switch-2-...md:L59,L87	none	none
+D18.240	partly	research/06-switch-2-...md:L88	The line says the table gives no source for this, yet labels it [doc]; an unsourced figure from a report table is [report].	Label cell: [report]
+D18.241	ok	research/06-switch-2-...md:L83,L90,L91	none	none
+D18.242	ok	research/06-switch-2-...md:L105 (2.2)	none	none
+D18.243	ok	research/07-closing-...md:L272-279 (3.4)	none	none
+D18.244	ok	research/07-closing-...md:L288	none	none
+D18.245	ok	research/06-switch-2-...md:L198, L438	none	none
+D18.246	ok	research/07-closing-...md:L235-240 (3.3); 06:L196	none	none
+D18.247	ok	research/07-closing-...md:3.3 DroidPlay PR #296 paragraph	none	none
+D18.248	ok	research/07-closing-...md:L409	none	none
+D18.249	ok	research/06-switch-2-...md:L164 (3.1)	none	none
+D18.250	partly	research/07-closing-...md:L57 (section 1 table); chain D3.75	Label [doc] but the source is report 07's own priority table (an unverified report claim, "[E]" gain, project claims none); not a document read.	Label cell: [report]
+D18.251	ok	research/07-closing-...md:section 1 (#438)	none	none
+D18.252	ok	research/07-closing-...md:L344	none	none
+D18.253	ok	research/06-switch-2-...md:L224	none	none
+D18.254	ok	research/06-switch-2-...md:6.2 GPU drivers bullet	none	none
+D18.255	ok	research/13-banana-native/03-...md:L22	none	none
+D18.256	ok	research/13-banana-native/03-...md:L62	none	none
+D18.257	wrong	research/13-banana-native/03-...md:L64; 01-identity-and-history.md:L27,L36	Date year wrong: report 13/01 version table is "Date (2026)": v0.2.8 = Nov 10 2026, not 2022.	replace "(10 Nov 2022)" with "(10 Nov 2026)"
+D18.258	ok	banana/pins.env:L5-18	none	none
+D18.259	ok	research/14-gemini-measurement-gaps/02-verification.md:L38,L312; 13-banana-native/01:L16	none	none
+D18.260	ok	research/14-gemini-measurement-gaps/02-verification.md:L288-291	none	none
+D18.261	ok	research/adreno-830/notes/emulator-ecosystem.md:L54,L106 (emu-eco-30)	none	none
+D18.262	ok	research/adreno-830/notes/emulator-ecosystem.md:L107 (emu-eco-31)	none	none
+D18.263	wrong	research/pool/projects/banana-native.md:L37-40; adreno-830/notes/horizon.md:L107,L160	v0.3.45 date wrong: pool releases feed gives v0.3.45 on 19 Nov 2026 (v0.3.44 18 Nov).	replace "v0.3.45 (11 Nov 2026)" with "v0.3.45 (19 Nov 2026)"
+D18.264	ok	adreno-830/notes/platform-vendor-features.md:L298-299; banana-f7/0004 patch L122-123	none	none
+D18.265	ok	adreno-830/notes/platform-vendor-features.md:L404-405,L581,L638; verification/...verify.md:L30	none	none
+D18.266	ok	platform-vendor-features.md:L284-ff (pv-12); verify.md:L28; logs/2026-12-01-233021-fold7-oot-banana-f7.log:L172	none	none
+D18.267	ok	research/fps/05-...md:L157	none	none
+D18.268	ok	research/fps/05-...md:L158,L160	none	none
+D18.269	ok	research/fps/06-memory-and-platform-stability.md:L108	none	none
+D18.270	ok	research/fps/06-memory-and-platform-stability.md:L109-110	none	none
+D18.271	ok	research/fps/06-...md:L87,L96,L111,L114; fps/notes/cross-memory-stability.md memory-stability-06	none	none

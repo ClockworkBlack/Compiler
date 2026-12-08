@@ -1,0 +1,43 @@
+# research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
+
+> **Slice:** `research-12-fold7-heat-fix-link7` · **Prefix:** `TG` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 11 of 12) (marked `src` or `repo`)
+
+Seven sections of report 12, written on 1 and 2 Dec before the phone had a cool start: most of their figures are in the chain, and their expectations for light rooms, open areas and a cooler are overtaken by the phone's runs of 4 Dec, which are staged already and not staged again here. Staged are 12 facts the chain lacks: the origin of the "28 to 31 ms" same-chip figure (it states no clock), what five groups of runner switches really do at v0.3.54, how the watt estimate was built and how its own re-check narrowed it, and the floor part of the unbuilt heat governor. Two logic lines set the estimate against run E's battery reading and the governor's floor part against run A's thermal statuses. Two sections add nothing.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 5. Why 3 to 5 fps | [research/12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 5 | TGD1 | D5.5, L5.2, D5.21, L5.14, D5.36, D7.1, D7.33, D7.34, D11.6, D18.17; staged elsewhere: XGD1 (all eleven heavy windows of the 1 Dec log), QAD31 and XVL1 (the dense view on the cool phone: about the full clock for 20 fps, which overtakes the section's "about 950 MHz") |
+| 2. First test: two lines | [research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 2 | nothing new: the floor trade on the sibling runner is staged as THD10, upstream's 832 against 342 MHz as YFD15, the 1 Dec log's pipeline count as HAD2 and its map share of 48 % as TKD8, and the F7 builds' own floor lines as XUD1 and QAD23 | D5.11, D5.13, D5.28, D5.29, C5.2, D18.24, D18.44, D18.46; staged elsewhere: TAD18 (the `[adv] none` line), TKD3 and QAD11 (the list has since finished), XDD2 (the prewarm's default by driver) |
+| 6. Do not use these for cooling | [research/12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 6 | TGD2, TGD3, TGD4, TGD5, TGD6 | D18.23 (Keep GPU clock up runs warmer), D18.47 and D18.46 (the automatic floor), D5.25 (the heat cap is for iOS only), D5.27 (the boot hold: not taken), D6.32 (the occlusion switch and its flicker); staged elsewhere: TYD4 (`DM_THERMAL_CAP`), TAD19 (`DM_VK_PREPARE`), TAD13 (`DM_VK_ENC_SPIN`), TWD11 (the two savings, from a report) |
+| 4. The estimate | [research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 4 | TGD7, TGD8, TGD9, TGD10, TGL1 | D5.9, D5.10, L5.4, D5.33, D7.20, D7.4, D5.4, D3.8, D5.13, D5.36, C5.13; staged elsewhere: YFD1 (the walk test at Draw distance 150), TWD10 (Link's house 25.5 ms, and 17.7–18.8 ms with mesh draws off), TBD17 (the tuner's table at its source), UHD33 and XND1 (the GPU's idle timer and voltage levels), QAD19, QAD21, QAD30 and QAD35 (the phone's own light room and battery reading) |
+| 5. What to expect | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 5 | nothing new: every estimate in the table is in the chain, and the phone's runs that overtake its three rows and its last sentence are staged as QAD19, QAD21, QAD22, QAD30 and QAD31 | D5.9, D5.10, L5.4, D5.33, D7.4, D7.20, D5.4, C5.4, C7.1, C5.13 |
+| (d) GPU clock floor | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(d) GPU clock floor" | TGD11, TGL2 | D5.26, D5.27, B18.7, D18.23, D18.46; staged elsewhere: TAD23 (the governor's steps and marks) |
+| 9. Variant without PR #710's pick | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 9 | TGD12 | D5.13 (the default of 100 up to v0.3.54), D5.27, D18.46, D18.47, B18.8 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| TGD12 | The design's variant of that part for a tree without pull request 710 is two changed lines in `vka_dev.c`: `floor_top()` gets the same first test, and `vka_gpu_floor()` takes its value from `floor_top()` instead of reading `DM_VK_GPU_FLOOR` itself. Its minus lines are v0.3.54's own (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `dm/gfx/vk_android/vka_dev.c`, lines 1387 and 1403), and of the F7 builds' 15 patches only 0005 touches these functions, as a context line that leaves `floor_top()` unchanged (`banana/patches/`; the builds' upstream picks were not re-read), so the variant most likely still fits the tree of builds 3 and 4 there. In that tree `vka_gpu_floor()` hands the value to the frame-following rule as its top (`if (mode == 1) s = floor_auto(s, f);`, line 1406 at v0.3.54), so with the variant a warm phone's floor would be 0 in play as well as in menus [inferred]. | [doc]; [inferred] (the effect on builds 3 and 4) | src | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 9 | link 18; beside D18.47 and D5.27: the same zeroed top that kept pull request 710 out of the F7 build; adds to B18.7's reopen clause what the floor part would do on today's builds |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| TGL2 | On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from 40 °C rising and holds it to about 38 °C cooling (QAD3, corrected 5 Dec), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred]. | TGD11, TGD12, QAD3, QAD19, QAD20, QAD23, THD11, D7.33, D18.46, B18.7, O9.5 | link 18 (B18.7); link 5 (O9.5) |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- `01-log-analysis.md`, section 5, says another Adreno 830 device "at full clock" needed 28 to 31 ms in Kokiri Forest. The origin (TGD1) states no clock, and the two ends of the range are two vegetation settings on the app-loaded driver 891.14: 31.2 ms with full vegetation, 28.8 ms with lower. The section's "about 950 MHz" for 20 fps is also overtaken by the cool phone's dense view (staged as QAD31 and XVL1).
+- `03-runner-cool-profile.md`, section 2, says cached pipelines "take 0.2 to 1.7 ms". No evidence file holds that figure. The 1 Dec log's own count is 3,571 ms for the 1,670 pipelines made up to frame 300 (staged as HAD2), about 2.1 ms each on a phone at thermal status 4.
+- `03-runner-cool-profile.md`, section 6, lists `DM_VK_GPU_FLOOR_AUTO=1` as "no help on this kernel". That is v0.3.54's meaning. In F7 builds 3 and 4 the value 1 is the default and names the frame-following floor (D18.46; the header of `banana/withdrawn/0005-…`), so on the installed build typing it changes nothing and `DM_VK_GPU_FLOOR_AUTO=0` is the line that brings the fixed top-clock floor back.
+- `07-power-budget.md`, section 4, gives Link's house as "18.8 to 25.5 ms of GPU time a frame on an Adreno 840 phone". By upstream's game note at v0.3.54 (line 332) the figure is 25.5 ms; 17.7–18.8 ms is the same room with mesh draws switched off for a test (staged as TWD10).
+- `07-power-budget.md`, section 4, says the maintainers' Honor reads status 3 near 44 °C "with the GPU still at full clock". The source comment (TGD10) says about 44 °C and "while the SoC has room"; it names no GPU clock.
+- `thermal-governor-design.md`, section 9, says that without the pick "the floor's default is 100, highest clock, in every scene". That was the tree of 2 Dec with patches 0001 to 0003. Builds 3 and 4 carry the frame-following floor instead (D18.46), so there the part would matter in play rather than in menus (TGD12, TGL2).

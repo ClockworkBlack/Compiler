@@ -61,7 +61,7 @@
       },
       "driver_order": [
         "Turnip Gen8 V30 (GameNative's default)",
-        "Then the one driver A/B, once a version of GTA V runs: a Banners-AIO zip of Mesa main dated 24 Nov 2026 or later (The412Banner/Banners-Turnip releases), imported through Settings > Emulation > Driver Manager > Import ZIP from device, with TU_DEBUG=noconform,nolrz (the game's menu > Edit container > Environment) so that nolrz matches V30, since GameNative adds nolrz only to driver names with 'gen8'; A, B, A, B, each from a cool start (research/turnip-adreno830/06)",
+        "Then the one driver A/B, once a version of GTA V runs: a Banners-AIO zip of Mesa main dated 24 Nov 2026 or later (The412Banner/Banners-Turnip releases), imported through Settings > Emulation > Driver Manager > Import ZIP from device, with TU_DEBUG=noconform,nolrz (the game's menu > Edit container > Environment) so that nolrz matches V30, since GameNative adds nolrz only to driver names with 'gen8'; four cool-start runs an arm in A B B A order or six pairs, after an uncounted first run on each driver (chain L7.41, O12.2; research/turnip-adreno830/06)",
         "StevenMXZ's Turnip v27.0.0-R3 (tag v40), optional, also with TU_DEBUG=noconform,nolrz",
         "Outside the A/B: System (the game's menu > Edit container > Graphics > Graphics Driver Version > System), the phone's own Qualcomm driver, as Legacy's DirectX 11 fallback after a Turnip fault only"
       ],

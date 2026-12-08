@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D5.487	ok	gap-cpu-heat-budget.md section A and lines 28,31,127	none	none
+D5.488	ok	fps/notes/device-cooling-charging.md Verbatim quotes L91, claim 32	none	none
+D5.489	ok	fps/notes/device-samsung-software-levers.md claims 12,13	none	none
+D5.490	ok	fps/notes/device-cooling-charging.md claim 30	none	none
+D5.491	ok	fps/notes/gap-power-budget.md L190-205; verification power-budget-20	none	none
+D5.492	ok	fps/notes/gap-power-budget.md claim 02, table D	none	none
+D5.493	ok	fps/notes/gap-power-budget.md claim 13, table D	none	none
+D5.494	ok	research/objects/03-settings-profile.md section 8 and L59,133,134	none	none
+D6.2	ok	log3 (2026-12-01-233021 log) L155,1053,1106,1197,1255,1419; banana/patches/0006 header; build3 dossiers.json (8.5-10 submissions); research/13-banana-native/01 L38 (v0.3.12, Hokkaido)	none	none
+D6.5	ok	research/objects/01 L36-37; banana/README.md rows #629 and 0002; banana/patches/0012 header (14.4)	none	none
+D6.6	ok	research/objects/02 section 1 (L11), objects README 'About the gold flashes'	none	none
+D6.8	ok	build3 dossiers.json S10 checks (26.1-26.2, 25.9-26.2, 23.9-24.1 ms; n-table); objects README	none	none
+D6.9	ok	research/objects/01 section 2.7 L155-166	none	none
+D6.11	ok	log3 L581,680,729,775,863,1413; build3 dossiers.json F5 and its correction (cumulative 0/52/62; 7,379; 5,773 ms)	none	none
+D6.12	ok	build3 dossiers.json G1 evidence and check (15.7-20.6k, 14.0-24.5k, 33.6-76.9 Mcyc)	none	none
+D6.13	ok	research/objects/01 L35 (section 1.1), L49-54	none	none
+D6.14	ok	log3 L1423 (818.1 / 500.6); banana/patches/0007 header (603.4 of 1,285.9); 500.6/818.1=61 %, 603.4/1285.9=47 %	none	none
+D6.15	ok	research/objects/01 L37; objects/04 L94,97,99	none	none
+D6.16	ok	research/objects/02 section 2 table (ranks 1-12); log3 L160	none	none
+D6.19	wrong	banana/research/2026-12-02-build3/README.md action 9 (L942-990), sections 6, 14, 15; patch 0007 header; log3 L1423 (the 'occlusion queries per frame' line is the 300-frame line)	Row says "the 330-frame line's share of reports that read 0"; the plan (build 3 analysis, steps 6 and 14-15) and patch 0007 name the 300-frame statistics line ('occlusion queries per frame (counted, precise)', every 300 frames).	Replace "the 330-frame line's share of reports that read 0" with "the 300-frame line's share of reports that read 0" (the 'occlusion queries per frame' statistics line is the 300-frame line; no 330-frame line exists).
+D6.20	ok	build3 README sections 14-19 (L673-803)	none	none
+D6.22	ok	banana/README.md rows of 24 Nov, #697, 0003; banana/patches/0003 header; build3 dossiers.json F5 (960x540 small-target wait)	none	none
+D6.23	ok	banana/patches/0015 header (thresholds); banana/README.md Automatic settings row; chain C6.7 (keep-off stands), L6.14	none	none
+D6.25	ok	kit/manifests/oot-switch2.json results entry 2026-12-02 (build 4, 3924821d, 451 s, status 2 at 122 s, headroom 0.72, 8,036 MiB swap); logs list of research/12-fold7-heat-fix/logs (16:24 on 2 Dec, 3 Dec title warm-up, runs A, E, A2); gh run 46927129077 apk name	none	none
+D6.26	ok	gh api actions runs 46881995564, 46898457825, 46927129077, 46965997908, 47122112244, 47137741526 (success; dates 2 and 3 Dec; run logs: apk names dd6c0f4a, a68245dc, 3924821d, 8f2dcef4, 47f6b844, 5676e0fb; patch lists); .github/workflows/banana-native-f7.yml on: paths	none	none
+D6.29	ok	refs/builds/banana-f7-review tree (33846b2): src SidePanel.java L654-752, L737-750, TAB_* L71, game.tsv L228 and changes.diff hunk -203,8 +214,15 (old L210), changes-stat has no SidePanel; commit a42bdc5 exists (3 Dec)	none	none
+D6.32	ok	build3 README section 19 (L783-803) and 'Not doing' (L996-1030); dossiers.json (18-43 % at n=4-8)	none	none
+D6.33	ok	build3 README section 14 (L673-700) and Feasibility table (L182-211); dossiers.json G2/G4 (21-30 us per pass call, 36-42 ms)	none	none
+D6.34	ok	research/objects/01 section 3.7 L253	none	none
+D6.35	ok	research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log L12956,12976,12981,12959,1350 and flips lines of frames 30,091-30,765 (786.8-791.0 closed; 2,463.2-2,470.0 reports)	none	none
+D6.36	ok	build3 dossiers.json S5/S10/SL6 checks (939/140, 573/136, 763/610, 18.2, 17.2, 16.2); build3 README L617	none	none
+D6.37	ok	run E log flips lines parsed: L10745-14551 (187 lines: 21-23 %, reports 2,452-2,490, lost 110.7-123.0, regained 13.9-19.7) and L2343-10613 (155 lines: 28-53 %, lost 36.0-71.8, regained 6.9-23.3); patch 0007 header; D5.91 times	none	none
+D6.38	ok	build3 README L82, L949 (Setup), L986 (Why)	none	none
+D6.39	ok	gh api: commits 131cb0a (2026-12-04T22:30Z), 5b589ae (2026-12-05T05:51Z, build of da23822), 6be19c7 (2026-12-05T15:46Z, build of fc32452 pushed 15:43Z); their build-info.txt blobs (131cb0a: 11 picks incl. 024b2509, 14 patch commits, no 0005; 5b589ae: 15 patches incl. floor patch, no picks of #710; 6be19c7: 16 patches)	none	none

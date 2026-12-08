@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TKD1	fold	18	D5.11, D6.22, D6.43, D18.202, D18.203, D5.101 (grep 5,632 / 'background pipeline compiles')	none in the figures; the cap of 4 is on Qualcomm's driver (1 on Turnip), added from the switch row	yes
+TKD2	fold	18	D6.29, D18.20, D18.195, D18.196, D18.197, S18.12	none (the code lines re-read at the mirror on 7 Dec)	yes
+TAD16	fold	18	D18.207, D18.23, D18.30, O9.21, D18.89	the staged text credited F7 patch 0005 for Keep GPU clock up sending DM_VK_ADPF_SPAN_ANY=1; v0.3.54's own switch row says it	yes
+TLD1	fold	18	D18.89, D5.13, D18.24, D18.88, D18.91, D6.39 (grep 024b2509)	none	yes
+TLD2	fold	18	D18.89, D18.47, D5.13, D18.24	none	yes
+TLD3	fold	18	D5.202, D18.46, D18.89, D18.91, O18.10, D5.13	none; builds 3 and 4's line is D5.202 and left out	yes
+TLD4	fold	18	D18.88, D18.179, D5.13, D18.89, D18.208	the staged text gives issue 683 an Adreno 830 phone on Turnip; the source names no phone for the Donkey Kong report (the Astra is the Found-on device)	yes
+TLD7	fold	18	D18.91, B18.8, D5.27, D18.89	the staged text says the pick and patch are unused and picks.tsv has no #710 line; since 4 Dec build 5 picks it (picks.tsv lines 48-52, banana/README.md)	yes
+TLD8	hold	18	D18.91, B18.8	none	yes
+TAD22	fold	18	D18.191, D5.26, D18.201, D18.190, B18.8, D18.21	the staged text cites the public mirror for line 91; the evidence note cites the F7 export (src/android/README.md:91); the cell names neither	no: upstream packing.md and wiki read only as the evidence notes quote them
+TAD25	fold	18	D18.75, D18.28, D18.27, S18.11	none	yes
+TBD25	fold	18	D18.54, S18.14, D18.21, D18.195	none	yes
+TCD5	fold	18	D18.44, D18.148, D18.152, D18.161, D18.146, O18.2	the staged reason is read at the source (vka_pso.c at the tag) and written as a second part; run A2 of 5 Dec adds a fifth list, also 190 under M	yes
+TCD6	fold	18	D18.20, D18.180, D5.28	none	yes
+TCD9	fold	18	D18.222, D18.223 (twin TDD8), B18.6, C6.4	none	yes
+TCD11	hold	18	B18.7, D18.91, L18.36	the staged text says banana/picks.tsv does not hold 024b2509; since 4 Dec it does (build 5)	yes
+TCD19	fold	18	D18.45, D18.35, D18.38, D18.115, B18.8	none	yes
+TDD4	hold	18	D18.184, D7.61, D7.78, D7.79, D18.91	the staged text names patch 0005 as a live F7 patch; it is withdrawn (banana/withdrawn/); evidence L3 says the conflict is with report 12's governor draft, not the F7 patches	no: could also be read as a build fact (the next rebase must rework patch 0014), which would fold
+TDD15	fold	18	D20.67, D18.73, D18.27, D18.28, D18.71	none	yes
+TGD4	fold	18	D18.202, D18.203 (twin TDD3), D18.227, D18.233, D18.101, L7.8	none	yes
+TGD5	fold	18	D18.76, D18.187, L5.86	none	yes
+TGD12	hold	18	B18.7, D18.47, D5.27, D18.91	the staged text treats builds 3 and 4 (patch 0005) as the current tree; 0005 is withdrawn and build 5 picks PR #710	yes
+TKD6	fold	18	D18.233, D18.154, D5.29, D18.238, D18.228	none	yes
+TKD11	fold	18	D6.51, L6.17, D6.47, D6.49, D18.193, D5.312	none	yes
+TED3	fold	18	D18.29, L5.82, D10.188, D10.278, D5.53, O11.4	the staged text says the detection is keyed on the package name in Samsung's own database and that no manifest entry would change it; the gist says applicationId-based detection and a manual override by Samsung, and does not test the manifest	no: one 2023 developer report on another app; whether it holds on One UI 8 is unknown, and it could also be held as a lead
+TED16	fold	18	D4.13, D16.33, D10.137, D16.64	none (the GameNative figures re-read at 9b6794910 of 6 Dec, the same as the staged 4 Dec read)	yes
+THD7	fold	18	D18.95, D18.3, D18.24, D4.2, D5.26	none	no: older snapshots of a count D18.95 gives newer (782 on 4 Dec); it could instead be held as superseded
+JRD1	fold	18	D18.1, D18.241	the staged 'tested on the Mac only' is stronger than the README's 'Switch 2 builds are tested on the Mac'	yes
+JRD2	fold	18	D4.24, L4.13	none (read 7 Dec, the README still says 153 games in 0.1.11)	yes
+JRD3	fold	18	D4.24	none	no: report only; the press pages and the upstream branch were not read
+JRD4	fold	18	D4.66, D4.32, D3.73, D18.3	none	no: report only; Hokkaido's release notes were refused here (HTTP 403)
+JRD5	fold	18	B18.11, O18.6, D18.26	none	yes
+JRD6	fold	18	D18.2, D18.172	none	no: report only; the debug build was not read
+JRD7	fold	18	D18.10, D18.35	the staged line rests on a fork's README; upstream v0.3.54's own README and android README say the app tells the player and offers Prepare again or Pick pack folder	yes

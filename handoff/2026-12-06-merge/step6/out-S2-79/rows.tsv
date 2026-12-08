@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.190	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.191	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.192	wrong	src: dxvk README.md:12-26 at pin 736e80be (pin commit date 2026-12-02); expert/dxvk/01 'Installing into a Wine prefix'	The date is wrong: the pin 736e80be is dated 2 Dec 2026, not 2021 (D14.378 also says 2 Dec 2026). Rest checks out (x64 to system32, x32 to syswow64, native overrides for d3d8/d3d9/d3d10core/d3d11/dxgi; README never names ARM64).	Replace '(pin `736e80be`, 2 Dec 2021)' with '(pin `736e80be`, 2 Dec 2026)'.
+D14.193	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.194	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.195	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.196	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.197	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.198	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.199	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.200	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.201	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.202	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.203	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.204	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.205	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.206	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.207	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.208	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.209	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.210	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.211	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.212	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.213	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.214	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.215	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.216	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.217	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.218	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.219	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.220	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.221	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.222	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.223	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none
+D14.224	ok	src: dxvk src/ at pin 736e80be (d3d11/dxgi/util files, git log of cited commits); expert/dxvk/06 or 01 or upstream-dxvk/05 section cited	none	none

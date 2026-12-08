@@ -1,0 +1,30 @@
+# research/13-banana-native, link 19: the owner's titles as report 13 saw them
+
+> **Slice:** `research-13-banana-native-link19` · **Prefix:** `JW` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 0 of 2) (marked `src` or `repo`)
+
+Almost all of the section is already in the chain: Ocarina's title and version (D18.10), GTA V's route and BattlEye (D1.4, D8.2), the "just above 40 FPS" at 720p Normal on a Lenovo Y700 Gen 4 (D7.25), Reborn 3.0 of 12 Sep 2026 and its platforms (D1.16), the Dolphin route (C1.3) and the ports' ARM64 builds (D2.2, D2.11). New are two press items the report names without a page that opens here: a roster update for NFL Street Reborn on 27 Nov 2026, and an AndroidSage article and a video of 9 Sep 2026 claiming a "native GTA 5 Android port" at 58–80 fps, which the report flags as unverified and a malware risk.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 5.2 Your named titles | [13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2 | JWD1, JWD2 (Ocarina's title and version D18.10; GTA Online and BattlEye D1.4; ETA Prime's "just above 40 FPS" on a Lenovo Y700 Gen 4 D7.25; Reborn 3.0 and its platforms D1.16, L1.18; the ports' ARM64 builds D2.2, D2.11) | D18.10, D1.4, D7.25, D1.16, L1.18, C1.3, D2.2, D2.11 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- Section 5.2 credits the "just above 40 FPS" at 720p Normal to "an 8 Elite tablet" (Tom's Hardware, 21 Feb 2026); chain line D7.25 names the tablet, a Lenovo Y700 Gen 4.

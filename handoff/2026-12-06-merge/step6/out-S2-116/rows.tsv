@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+O19.10	ok	kit/f7kit/doctor.py:26 BACKEND_KEYWORDS; kit/manifests/soh-oot-n64.json:14,36; chain show O19.7 (replaced by O19.10), D19.31	none	none
+O19.11	ok	chain show D19.330, D19.331, D19.67, L19.25, D19.12	none	none
+O19.12	ok	chain show D19.80, L19.27	none	none
+O19.13	ok	src: dolphin git merge-base: 97b33a25 and 47075151 not in refs/tags/2609; chain show D19.115, L19.32	none	none
+O19.14	ok	chain show O10.6, D19.281, D19.282, D19.144, O19.27	none	none
+O19.15	ok	src: dolphin Source/Core/Core/Config/MainSettings.cpp:76-77 (20, 80); AudioCommon/Mixer.cpp:466; OpenALStream.cpp:227; WASAPIStream.cpp:226; AudioCommon.cpp:98 (OpenSLES default at 2609)	none	none
+O19.16	ok	src: dolphin 0436c9f6 not in 2609; chain show L19.40, D19.7	none	none
+O19.17	ok	src: dolphin Source/Core/Core/PowerPC/JitCommon/JitBase.h:77-79; chain show D19.191, D19.201	none	none
+O19.18	ok	src: dolphin 94070473 not in 2609; chain show D19.188, D19.200, D19.221	none	none
+O19.19	ok	src: dolphin SettingsFragmentPresenter.kt:1641,2028; PerformanceMetrics.h:60 render_times.txt; chain show D19.121, L19.47	none	none
+O19.20	ok	src: dolphin refs/tags/2609 SettingsFragmentPresenter.kt:2892,2916; 82c86221 ancestor of 2609; chain show D19.331, L19.50	none	none
+O19.21	ok	src: dolphin BooleanSetting.kt:702 OverlayStats; strings.xml:381; Statistics.cpp:104; chain show D19.55, D19.66, D19.123, D19.64	none	none
+O19.22	ok	src: mesa src/freedreno/vulkan/tu_device.cc:472,1318-1319 at the pin d6cc2dc; chain show D19.311	none	none
+O19.23	ok	chain show D19.320, L19.58	none	none
+O19.24	ok	chain show D19.313, D19.299, L19.26	none	none
+O19.25	ok	chain show L19.53, D19.40, O18.7	none	none
+O19.26	ok	src: dolphin tags (only up to 2609 present); chain show D19.2, D19.115	none	none
+O19.27	ok	chain show O19.14, D19.326, D19.366, D19.144	none	none
+D20.1	ok	verify-T1.md rows P-T1-06, S-T1 (line 55: MINIMUM_SAMPLE_COUNT line 2058); AOSP source report only	none	none
+D20.2	ok	verify-T1.md S-T1-11 second part; chain show D5.229; AOSP report only	none	none
+D20.3	wrong	verify-T1.md P-T1-05, N4; AOSP lines report only	The Source cell's fact-check link reads chain-inbox/2426-12-04-gemini-research/verification/verify-T1.md; the folder is 2026-12-04-gemini-research, so the link does not open. Facts match verify-T1 (lines 2062-2091, flag, one SKIN threshold).	Replace `../chain-inbox/2426-12-04-gemini-research/verification/verify-T1.md` with `../chain-inbox/2026-12-04-gemini-research/verification/verify-T1.md`
+D20.4	ok	verify-T1.md line 55, N5; report only	none	none
+D20.5	ok	verify-T1.md S-T1-12; banana patches 0011/0014 (overlay every 2 s, getThermalHeadroom(10), hr(mgr, 0))	none	none
+D20.6	wrong	research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt:11-18, 24-30; ...0214-...-run-a.txt:11-18; verify-T5.md B1a	The cached SKIN in dump E reads 37.6 with mStatus=0 (line 17), not 32.6; 31.7 is the fresh HAL SKIN reading (line 27). Other sensors repeat run A's values; A's cached SKIN was 45.0 status 3.	In the first sentence replace `which reads 32.6 °C with `mStatus=0`` with `which reads 37.6 °C with `mStatus=0` (the fresh HAL block reads 31.7 °C)`
+D20.7	ok	chain-inbox/2026-12-04-fold7-runs/charging-events.tsv (17 rows, recomputed); chain show D7.37	none	none
+D20.8	ok	charging-events.tsv, recomputed: all 17 within 1 µA of a multiple of 312.5; 3,940,312 µA x 4,184 mV = 16.5 W	none	none
+D20.9	ok	verify-T4.md P-T4-02; kernel source files not present locally (report only for line numbers); chain show D10.122	none	none
+D20.10	ok	verify-T4.md P-T4-01; developer docs report only	none	none
+D20.11	ok	verify-T4.md new 6 (BatteryService.java:1653-1678); report only	none	none
+D20.12	ok	charging-events.tsv rows 02:39:28-02:43:47: trapezoid 240.3 mAh recomputed; verify-T4.md P-T4-B1	none	none
+D20.13	ok	verify-T4.md P-T4-04, new 3; kernel files not local, report only; polling_time <0x0a 0x1e 0x1e 0x1e 0xe10> = 10/30/30/30/3600 s	none	none
+D20.14	ok	verify-T4.md P-T4-04; arithmetic	none	none
+D20.15	ok	verify-T7.md P-T7-01	none	none
+D20.16	ok	verify-T7.md P-T7-02	none	none
+D20.17	ok	verify-T7.md P-T7-03	none	none

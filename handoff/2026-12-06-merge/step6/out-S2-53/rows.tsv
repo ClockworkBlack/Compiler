@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.196	ok	src: mesa src/util/xmlconfig.c:1053-1057,431-443 at the pin; expert/01 section 4 (item 3)	none	none
+D12.197	ok	src: mesa src/freedreno/vulkan/00-turnip-defaults.conf at the pin; git show 642bed9eba:src/util/00-mesa-defaults.conf (turnip block, prefer_sysmem and tu_enable_softfloat32); 642bed9eba dated 25 Apr 2026	none	none
+D12.198	ok	src: mesa tu_drirc_gen.py:105-107, tu_device.cc:1789; git show 4c03db9ec8 (committed 27 May 2026), ancestor of V38 base f28352d117 (19 Oct)	none	none
+D12.199	ok	src: mesa tu_drirc_gen.py:99-101, tu_device.cc:1809; grep of conf files finds no entry; git show 103887766c (committed 8 May 2026)	none	none
+D12.200	ok	src: mesa tu_device.cc:1984, tu_knl.cc:390,453,513, tu_util.cc:134,155	none	none
+D12.201	ok	src: mesa git show 118ec7f45b1 (25 Aug 2026), cc656a6ce1e and df911094d36 (12 Nov 2026) messages; tu_device.h:748 TODO; merge-base checks against f28352d117 and 2648b205; research/turnip-adreno830/03-community-builds.md:20-28 (base dates)	none	none
+D12.202	ok	src: mesa tu_cmd_buffer.h:26-48, tu_pipeline.h enum tu_dynamic_state (13 entries, 19+13=32), tu_cmd_buffer.cc:1332 STATIC_ASSERT	none	none
+D12.203	ok	src: mesa tu_pipeline.cc:3990-4200 (tu_pipeline_builder_emit_state, keep bitset: DS/LRZ, alpha-to-coverage, line mode, patch control points)	none	none
+D12.204	ok	src: mesa tu_pipeline.cc:1571-1595 (tu_hash_shaders), 1774, 1891; D12.271 stands	none	none
+D12.205	ok	src: mesa git show f098090d620 (28 Aug 2026) diff, 481a0c40f7d (29 Sep); merge-base with f28352d117; 642bed9eba:tu_pipeline.cc:1958 (application_cache_hit = false at V30 base)	none	none
+D12.206	ok	src: mesa git show 07f3b0b45d3 (25 Nov 2026; '~30-40ns of CP time per draw', measured on A6XX); tu_pipeline.cc:4652-4658 (CHIP == A6XX only)	none	none
+D12.207	ok	src: mesa tu_pipeline.cc:335-352, ir3/ir3_compiler.c:296-305 (shared consts gen 6 only), tu_shader.cc:1512-1530, tu_device.cc:3069	none	none
+D12.208	wrong	src: mesa tu_descriptor_set.cc:77-108 (FDL6_TEX_CONST_DWORDS 16 x 4 = 64 bytes a slot), tu_descriptor_set.h:21, common/freedreno_devices.py:747-791,1566-1570 (A830 = a7xx_base + a7xx_gen3 + a8xx...); expert/mesa/06 section 10	The row says a storage buffer takes two slots '(123 bytes)'. Two slots of 64 bytes are 128 bytes; the source (expert/mesa/06 section 10) says '2 slots (128 bytes)'.	Replace '(123 bytes)' with '(128 bytes)'.
+D12.209	ok	src: mesa 00-turnip-defaults.conf (vkd3d entry and its comment), git show 39ab13b615 (19 Nov 2026), merge-base against f28352d117 and 2648b205; expert/mesa/06 section 10	none	none
+D12.210	ok	src: mesa tu_cmd_buffer.cc:6358-6367 (CHIP >= A8XX adds WAIT_FOR_ME); git show 9931034dca0 (committed 20 Apr 2026)	none	none
+D12.211	ok	src: mesa tu_cmd_buffer.cc:9479-9492 (max_fetch_size = ((1<<20)-1)*4, max(.../stride,1)); git show 14656cee8c3 and 7638039f12d (authored 2 Sep, committed 22 Oct 2026); merge-base: in 2648b205, not in f28352d117; 03-community-builds.md:20-22 (R3 base 23 Nov)	none	none
+D12.212	ok	src: mesa src/freedreno/common/freedreno_stompable_regs.h:34-83 (cases A6XX, A7XX; UNREACHABLE at 83); expert/mesa/06 section 13	none	none
+D12.213	ok	src: mesa git show 78fd465cef8 (9 Nov 2026; 'left over SP_GS_BASE or SP_HS_BASE from another deqp-vk process')	none	none
+D12.214	ok	src: mesa tu_cmd_buffer.cc:685-702 (likely(!tu_env.debug)), 425-431 (FLUSHALL, SYNCDRAW only add flags), callers at 5528, 8750	none	none
+D12.215	ok	src: mesa tu_cmd_buffer.cc:1478-1550 (use_sysmem_rendering hard rules, then autotuner), 4247-4255 (tu_cmd_render decides at the pass end); autotune default SYSMEM at tu_autotune.cc get_optimal_mode	none	none
+D12.216	partly	git log -S in mesa: 97391328a3 (28 May 2026 move), 9be2f6ea57 (29 May revert), 83ea927432 (authored 29 May, committed 29 Jun 2026 re-landing); git show 3002d77dfd (6 Apr 2026); tu_autotune.cc; freedreno_devices.py has_lrz_feedback lines 205,240,784	The conf move on 28 May (97391328a38) was reverted on 29 May (9be2f6ea57) and landed again as 83ea927432 (authored 29 May, committed 29 Jun 2026), so 'moved to Turnip's own conf on 28 May 2026' is not the move that stands. The 6 Apr date and the commit are right.	Replace 'moved to Turnip's own conf on 28 May 2026' with 'moved to Turnip's own conf by `97391328a3` (28 May 2026), reverted the next day and landed again as `83ea927432` (committed 29 Jun 2026)'.
+D12.217	ok	src: mesa tu_pass.cc:89-95 (gmem_pixels zeroed, perf_debug), tu_util.h:476-479 (perf_debug only under TU_DEBUG(PERF))	none	none
+D12.218	ok	src: mesa tu_pass.cc:1500-1516 (comment: cannot apply tu_render_pass_patch_input_gmem optimisation; patch_input_gmem = true for all slots)	none	none
+D12.219	ok	src: mesa tu_cmd_buffer.cc:3950-3973 (sysmem || load || load_stencil || store || store_stencil || LRZ image view), call sites 4077 (tiles) and 4214 (sysmem)	none	none
+D12.220	ok	src: mesa tu_cmd_buffer.cc:1478-1550 (order: SYSMEM, tiling not possible, empty render area, tessellation, disable_gmem, XFB, primitives-generated query, then TU_DEBUG(GMEM) returns false)	none	none
+D12.221	ok	src: mesa tu_cmd_buffer.cc:5640-5662 and 5726 (pipeline feedback loop), 8869-8875 (dynamic feedback loop), 10766-10769 (non-framebuffer-space barrier), 10896-10898 (predicated_binning_quirk)	none	none
+D12.222	ok	src: mesa tu_autotune.cc:1796-1880 (single-prim, FDM, MSRTSS GMEM; SIMULTANEOUS_USE and drawcall_count < 5 'Too few draws to tune' SYSMEM; then algorithm early return)	none	none
+D12.223	wrong	src: mesa tu_autotune.cc:1043-1067 (gmem_bandwidth = (gmem_bandwidth * 11 + total_draw_call_bandwidth) / 10; select_sysmem = sysmem <= gmem), DEFAULT = BANDWIDTH at :103; expert/mesa/07 section 5	The row gives GMEM's figure as '(gmem × 11 + draws) / 15'. The code divides by 10 ('The magic numbers of 11 and 10 are randomly chosen'), as expert/mesa/07 section 5 says: '(gmem*11 + draws)/10'.	Replace '(gmem × 11 + draws) / 15' with '(gmem × 11 + draws) / 10'.
+D12.224	ok	src: mesa tu_autotune.cc:998 (MIN_PROFILE_DURATION_COUNT 5), 1088-1180 (start 50, steps 5 then 1, limits 5/95 and 1/99, lock at 15 samples, 1 ms, 30 %, 30 s)	none	none
+D12.225	ok	src: mesa tu_autotune.cc:1408-1420 (10 s reap interval, MAX_RP_HISTORIES 1024, unreferenced only), 1234-1235 and 1572 (1.5 ms), tu_pass.h:25 (TU_GMEM_LAYOUT_DIVISOR_MAX = 6)	none	none
+D12.226	ok	src: mesa git show a959556e649 (committed 25 Nov 2026), src/freedreno/common/freedreno_dev_info.c:127-133, freedreno_devices.py:1575 (A830 gmem_size = 12 * 1024 * 1024)	none	none
+D12.227	ok	src: mesa tu_util.cc:361-366 (tiles_per_pipe <= 32), 509 (more than 2 tiles), tu_cmd_buffer.cc:1445-1475, 266-269 (pitch doubles; perf_debug); git show 099ba5d80e0 (28 Aug 2026)	none	none
+D12.228	ok	src: mesa tu_cmd_buffer.cc:3251-3290, 3515-3560 (reasons: disable_cb, LRZ fast clear disabled, partial LRZ fast clear, globally disabled, query running, hw binning disabled; BV/BR timestamp check), tu_tracepoints.py:138	none	none
+D12.229	ok	src: mesa tu_pass.cc:586-593 (return on has_generic_clear), freedreno_devices.py:869 (a7xx_gen3), A830 entry lists a7xx_gen3 at :1566-1570	none	none
+D12.230	ok	src: mesa tu_clear_blit.cc:5722-5762 (blit_can_resolve), 6225-6226, 6407; git show 51b547df505 (committed 3 Dec 2026). Minor grammar only: 'force' should read 'forces'	none	none

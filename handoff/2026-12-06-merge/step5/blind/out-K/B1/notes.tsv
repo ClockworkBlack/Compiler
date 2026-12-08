@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD6	hold	7	D7.41, D7.40	staged 4,302,812 µA; the cited section has no table row; charging-events.tsv line 7 and D7.41 give 4,032,812 µA	no: the cited row is missing and the staged figure matches no source
+QOD2	fold	19	D19.122, S19.4, D19.111	staged label [F7] for a method from the expert note; no phone measurement is involved	yes
+QPD20	hold	19	none	none: the line counts the notes' files and their read-when lines	yes
+QVD24	fold	19	D19.10, D19.13	staged 'they change nothing' is wrong for the Adreno: 847ac88a drops the force-max-GPU-clocks hook (adrenotools_set_turbo); subjects were shortened in the staged row	yes
+QWD21	hold	19	D19.31	none: the line says what the Android-app note does not cover and that it measured nothing	yes
+VBD4	fold	11	D14.13	staged 'enabled without a feature' is wrong: the passive extension is not explicitly enabled at device creation (dxvk_device_info.cpp 676-692)	yes
+VCD5	hold	12	HELD.tsv (VCD5, 2026-12-05)	none	yes
+VID6	fold	14	D14.32, D14.21	staged '300 s' is 300 ms (MinShowDuration 1500 / 5); 'with the state' is the VkResult code; the pipeline-library line is already in D14.32	yes
+WED4	fold	13	D13.53, D13.18	staged 'opened by GameNative's author' is not in the report's table; GameNative's file identity not checked; PR state is the report's 3 Dec read	yes (PR state report only)
+WFD10	fold	13	D13.231	none on the default, the commit or the tag; the AffectsCodeGen condition is new	yes
+TKD7	hold	10	D7.23, D5.29	staged figures 12,000 to 49,000 maps, 13,000 blocks, 28,000 maps and 43 % are not in the cited section, nor is the vka_psogate.h comment	no: the cited section does not hold the staged figures and the source is out of reach
+KZD2	hold	5	D5.6, D5.18	none on the quotation; the inference drawn from it does not follow, since the sentence allows status 3 at 0.97	no: the inference fails on the quoted sentence, so the line stays staged for the lead
+UFD7	fold	11	D11.49	staged '.bcl_data = 1' is not confirmed by the verify item; left out	yes (kernel source report only; verify item 28 confirms the lines)
+UGD13	fold	11	D11.3, D11.6	staged 'the Fold 7's 1,200 MHz bin' is not used: D11.3 says the Fold 7's bin is not read; the 1,200 MHz bin's vote is already in D11.6	yes (report only: tree not in reach; verify items 33 and 34)
+UHD4	fold	11	D11.52, D12.61	staged 'Turnip bins only above 2 tiles' is the default rule; TU_DEBUG forcebin and nobin override it (tu_util.cc 509-514)	yes (the tile counts are [inferred] arithmetic)
+TSD50	fold	5	D5.37	staged puts 'may use battery power faster' on the UK page; row 12 has it on the US and Philippines pages	yes (report only)
+TXD3	hold	18	D3.11	staged 205 pools, 343.9 MiB and 'most of the resident memory' are not in row 78; the row's own 1.8-2.4 GiB status-board figure is omitted; the row is marked not re-checked	no: the cited row does not hold the staged figures and is not re-checked
+TXD17	hold	10	D10.14	none beyond the origin: report 09's working notes, unchecked	yes
+TMD13	fold	5	D5.53	staged 'always read' is 'not read' in the note; 'hand-added runner' is the note's 'manual add to Gaming Hub'	yes
+TMD3	fold	18	none	staged DM_VK_ADPF_SPAN, 'target 50 ms' and 'no measured symptom yet' are not in the cited section; left out	yes (report only)
+TRD2	hold	7	D7.21	staged Fold 7 Genshin 47 mJ (about 4 W) is not in the source, which publishes no Fold 7 Genshin watts; 54 and 78 mJ are not in section C; the verify re-derived 20, 83 and 106 mJ only	no: a figure is wrong at its source, and the staged twins are in other batches
+UYD6	hold	8	none	none: the origin is raw report 10, with no source given	yes
+KDD4	fold	18	D18.10, D18.51	report writes 'Bananza' in its table; the full title is the report's own elsewhere (line 194)	yes (report only)
+KDD27	hold	2	none	none: the origin is raw report 10, with no source given	yes
+VWD24	hold	13	HELD.tsv (VWD24, 2026-12-05)	none: cb00d9171 is dated 19 May 2024 (subject 'IR: merge general DCE with flag DCE') and sits in tags FEX-2406 to FEX-2408, as staged; the held reason still holds	yes
+VXD32	hold	13	HELD.tsv (VXD32, 2026-12-05)	none: 5006e0249 is dated 21 Sep 2026 (in FEX-2610, FEX-2611, FEX-2611.1) and 460990876 is dated 2 Nov 2026 (in FEX-2611, FEX-2611.1), as staged	yes
+KGD6	fold	19	D19.52, D1.5	the staged launcher 3.1.40 is 3.0.40 at report 02 line 300; the step-5 Import User Data method is not folded (KGD5 corrects it)	yes (report only)
+YPD7	hold	10	D10.135, D10.159, D10.160, D10.163, O10.16	none in the figures; the staged 'init being the only writer' is the memory-maps report's section 2 wording (line 10), while D10.160 keeps Samsung's system image open	no: a repeat of four standing lines; held the line rather than fold a repeat or stretch held over four lines
+ZFD8	fold	14	D14.21	none in the dates; not folded: 'the last for Vulkan 1.1 drivers' and 'dxvk-native' in 2.0 (report only)	yes (tags and dates src; the 1.1 clause is report only and left out)
+ZID11	fold	12	D12.351 (1.4.368; 1.4.369 absent)	the staged row says 1.5.340 at b30f780c4f; the commit says 1.4.340. D12.351 lacks the three earlier updates	yes (src at the Mesa pin)
+QKL2	held	19	L19.36 (from D19.145, D19.147, D19.148, D19.62), L19.4	the staged 'is off' is firmer than L19.36's 'most likely' and [inferred]; the logic is the same	yes
+XJL1	hold	11	L10.42, D11.107, D11.3, D10.57	the staged 'only the clock now still needs Perfetto' is out of date: D11.107 reads clock_mhz and max_gpuclk over adb (5 Dec), and L10.42 says so; L10.42 has no 3 Dec read and does not name GameNative or Dolphin	no: the logic is on L10.42, but held needs every figure and name, which that one line does not carry
+XVL3	hold	5	C5.17, C5.30, L5.80, C5.16, D5.75, D5.77	run A's 21.9 fps median under the 30 cap (D5.77) and the cooler's 29-30 at status 0 (C5.16) match; 'within about 3 minutes' does not reconcile with D5.75's 01:47 (that clock's origin is not checked); 'Ocarina only from hot starts' is the FPS README's line, not a chain line	no: the figure and the README claim are not settled against one standing line

@@ -60,7 +60,7 @@ Banners' tips: "A8xx: `TU_DEBUG=sysmem` if an A830 looks glitchy, `TU_DEBUG=deck
 
 ## 3. What each driver offers on an A830
 
-From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).
+From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported **[F7-other]**. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).
 
 | | Samsung stock, Jun 2026 | Qualcomm 891.14 | Gen8 V29 / V32 | Gen8 V39 | V39 Patched | WN 1.19-p | faux123 1.2.10 |
 |---|---|---|---|---|---|---|---|
@@ -91,7 +91,7 @@ These are synthetic scenes, not games.
 ## 4. Patches that differ from Mesa on purpose
 
 - **Compute shared memory 64 KiB** (whitebelyash, in Banners' A8xx driver). Banners: "Vulkan conformance tests above 32 KiB fail on an Adreno 830; Banners-AIO keeps 32 KiB" **[doc]**.
-- **128-lane waves.** DVD's "update a8xx family configs" commit turns `supports_double_threadsize` on. Banners: "subgroup math in compute shaders (subgroupAdd, shuffle, ballot, …) returns wrong results on an Adreno 830; with Mesa's value the same tests pass and speed is unchanged" (5 Nov 2026) **[doc]**. Your probe saw 64–128 lanes on V30 **[F7]**, so V30 most likely has it on **[inferred]**.
+- **128-lane waves.** DVD's "update a8xx family configs" commit turns `supports_double_threadsize` on. Banners: "subgroup math in compute shaders (subgroupAdd, shuffle, ballot, …) returns wrong results on an Adreno 830; with Mesa's value the same tests pass and speed is unchanged" (5 Nov 2026) **[doc]**. *Added 5 Dec 2026:* the device was an AYANEO Pocket FIT Elite, and with Mesa's value 629 of the 660 passed, 20 failed (as on Mesa's own driver) and 11 were not supported (Banners' `docs/A8XX_DOUBLE_THREADSIZE.md`; [Silicon check](../adreno-830/notes/verification/silicon-architecture.verify.md), "Re-read 5 Dec 2026") **[8E]**. Your probe saw 64–128 lanes on V30 **[F7]**, so V30 most likely has it on **[inferred]**.
 - **Concurrent binning forced off** (`nocb`) in whitebelyash's stack. Upstream leaves it to the driver **[doc]**.
 - **Mesh shaders emulated with compute** (Max's WinNative series; StevenMXZ R3; V39 Patched). Banana Native measured R3's driver path against its own compute lowering on an Odin 3: 46.2 against 46.45 ms of GPU time at one Kokiri spot. That is no real gain **[8E]**.
 - **`TU_DEBUG=deck_emu`** reports a Steam Deck GPU to games that refuse unknown GPUs (Karmjit Mahil's patch, not upstream) **[doc]**.

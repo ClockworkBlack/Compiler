@@ -1,0 +1,297 @@
+diff --git a/kit/README.md b/kit/README.md
+index c6060cae..e016cdf9 100644
+--- a/kit/README.md
++++ b/kit/README.md
+@@ -91,9 +91,9 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
+ | `launch MANIFEST [--ab TEST --arm b] [--dry-run]` | Starts a game the way its manifest says |
+ | `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature; `--floor` sets the fps the floor verdict judges (default: the manifest's `targets.sustained_fps`, else the target), so a 30 cap can be judged as a 20 floor outdoors; `--minutes` is 21 by default; any external power voids the verdict and is left out of the watts; each sample logs every CPU cluster's and the GPU's ceiling and `sys.siop.level`, `MemAvailable` and swap in use, and every refresh-rate change; a minute in it saves who holds the clocks (`snapshots/*-60s.txt`), at the end Android's exit record for the app (`snapshots/exit-info.txt`); SurfaceFlinger's timestats run beside it as a second frame source (dumped every 5 minutes; the summary gives the share of presents 38 ms or longer); a run that starts at thermal status 2 or more is VOID; and the summary gives the time of the first ceiling drop and the ceilings at minutes 2, 10, 20 and 30 as a share of the top clock, each thermal-status change with its time, and for a FAIL the likely cause of FPS report 07, section 7 (hot start, policy clamp, heat, memory, the last also when MemAvailable falls under 1,200 MiB). Its summary leads with the **floor verdict** of [FPS report 07](../research/fps/07-proving-a-30-fps-floor.md), section 1: STRICT (locked 30), PRACTICAL (holds 30), FAIL or VOID (under 20 judged minutes, frames lost between polls, or on a charger), with late frames (over 37.5 ms at 30 fps) per minute; minute 1 is left out, and an interval over 1 s after it fails the verdict: a freeze, and a load or a pause looks the same in the frame data, so keep both out of minutes 2 on (*changed 4 Dec 2026, the owner's call: such gaps were left out before*). *Corrected 3 Dec 2026 (`f7kit/stats.py`, `floor_test` and `FLOOR_MIN_MINUTES`, line 80; chain D7.14):* since minute 1 is dropped, a verdict needs `--minutes 21` or more (the default since 5 Dec; the old default, 10, was always VOID); since 5 Dec the charger rule voids a run on any external power (AC, USB or wireless), charging or not, so a cable on a full battery voids it too, and a run whose first thermal reading is status 2 or more is void as well (chain D7.51). `--strict` exits 4 unless it is STRICT or PRACTICAL. `f7 report <run folder>` judges an older run the same way. *Changed 8 Dec 2026 (chain D7.43, D20.71, D20.72, D20.97; open item 5):* each frame-window overrun is kept in the run folder (`overruns.jsonl`, with its time), so `f7 report` re-judges with it (it read none before, and a run voided by lost frames came back judged; a folder captured before keeps its `summary.json` count); after 10 s with no new frame bench looks for the layer again every 10 s without counting the layer's history a second time (it added up to 127 frames again, and their times ran backwards); and a last minute that ends more than 1 s short of its end, the capture's last few seconds, is not judged (`stub_minute` names it; it counted as a whole judged minute, so 19 whole minutes and a stub read as 20) |
+ | `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill; under a cap the 1% low is left out (it can read only 30, 24 or 20: report 13) |
+-| `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision, late frames first; four runs per arm by default, as fewer names no winner ("ahead, no winner": three per arm cannot get below p = 0.10, report 13) |
+-| `heat log FILE...` | Reads a Banana Native log (the game's Share log; UTF-8, or UTF-16/32 with a byte-order mark) and gives a heat verdict: HOT, WARM, COOL or NO-DATA. It judges the start (thermal status, headroom, and from F7 build 3 the overlay's battery field: above 35 °C, or charging, is a warm start) and then every pace line, with or without a thermal status: thermal status and headroom, whose rate and forecast come from the last ten minutes of a longer log, each with the number of windows and the first line. The CPU caps (against 85 % of the overlay's top clocks) and the GPU cap (against 85 % of the top clock, 1,020 of 1,200 MHz on the Fold 7) are reported as notes, with how the capped windows split between light and open scenes, and not counted as heat: Samsung caps the app by its load as well as by heat (run E, 4 Dec 2026). Only a log with no thermal status is judged by its caps. A light scene draws under 2,000 a frame and an open one 2,000 or more (*changed 5 Dec 2026*: the split was 1,000, but light rooms such as Link's house draw 750 to 1,250 a frame in the stored logs, and the porch facing the village 3,000 to 3,500). WARM also covers the runner's own heat makers: the GPU clock floor held at its top (a build-3 floor that follows the frame is fine), slow compiles (every form the runner logs) and swapping. A frame rate below its pass mark (29 fps at a 30 target, 19.5 at 20, each frame rate cap judged on its own) is marked `[SLOW]` and does not change the verdict; `--table` adds every pace line as a table row. It also reads the pace cost line after each pace line into that window (*added 4 Dec 2026*): the replay's wait for the encoder (`encoder drain`) and for the GPU, each thread's time on a core and the pass calls (begin, end and clear: about two a render pass), so the host's frame (the replay's recording) can be split into work and waits. From Banana patch 0016 (5 Dec) the pace lines carry the battery: a note sorts each GPU cap cut by what moved with it (heat, current, both, a charger change, unclear) and guesses `current_now`'s unit by size [inferred]. A note counts the frame step's hold changes (the runner's `frame step: hold` lines) and flags one the game made by itself, which a floor verdict counts as a failed minute. `--bench RUN` adds an `f7 bench` run of the same session: its floor verdict and late frames per minute beside the heat verdict (FPS report 07, gap 9). With several files, a bad one is reported after the others. No phone needed. See [research/12-fold7-heat-fix](../research/12-fold7-heat-fix/README.md) |
+-| `heat check`, `heat wait` | Is the phone cool enough to start: thermal status 0 (not overridden), headroom 0.55 or less (`--headroom`; *changed 5 Dec 2026*, chain C5.29: runs A and A2, which passed 0.70, reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; `heat log` still calls a log's start warm only past 0.70), battery 35 °C or less (`--battery-c`), with the game closed, each CPU cluster at 85 % of its top clock or more (no pair is excused: the 1,996 / 1,958 MHz "ceiling for the app" is not fixed) and the GPU cap at its top clock (1,200 MHz on the Fold 7: the start asks more than a session's log), not charging (a wall charger that is charging, full or in an unknown state is a FIX; plugged in with charging held is a note), 8 GB of memory available and less than 4 GB in swap? The GPU cap is `max_gpuclk`, else `max_clock_mhz` (*added 5 Dec 2026*: on the Fold 7 adb refuses `gpuclk`, and read `clock_mhz`, `max_clock_mhz` and `max_gpuclk` on 5 Dec). *Changed 4 Dec 2026:* where adb gives neither, the GPU cap is judged from `thermal_pwrlevel`, the cap as a level (0 is the top clock; named in MHz from the Fold 7's step table), and `max_pwrlevel`, the user cap, is noted when above 0; in Samsung's S25+ source the level is the same heat cap as `max_gpuclk`, but that it rises as the cap falls is not yet seen on this phone, so a readable clock cap is judged instead of the level. Over 4 GB in swap, it asks you to close the other apps and wait, not to restart: a restart left 4.7 GB on 4 Dec. A reading with no thermal status, cut off before its end or empty is never cool; an overridden status is NOT JUDGED. `wait` polls until it is cool (`--max-min`), records the cooling curve, takes one dropped adb call as one unreadable reading and stops with an adb error after 3 in a row; with `--json` its progress lines go to stderr. A USB cable to the PC is only noted; for a measured session use wireless debugging and play unplugged. Each check also records the GPU's busy time per clock step (`gpu_clock_stats`, which KGSL counts only while the GPU is busy), and when an earlier check is in the session logs it prints the busy time per step since then (`GPU busy time per step since the check at …`): a check before a run and one after it give the run's clock profile. |
++| `ab MANIFEST TEST` | A/B runs with cool-downs, then a decision, late frames first; four runs per arm by default, as fewer names no winner ("ahead, no winner": three per arm cannot get below p = 0.10, report 13). The arms run in the order A B B A, continued A B B A B A A B for four an arm, so each pair holds both arms and a steady drift in the phone falls on both alike (*changed 8 Dec 2026*: it was A B A B; chain L7.41); `--shuffle` runs the same runs in a random order |
++| `heat log FILE...` | Reads a Banana Native log (the game's Share log; UTF-8, or UTF-16/32 with a byte-order mark) and gives a heat verdict: HOT, WARM, COOL or NO-DATA. It judges the start (thermal status, headroom, and from F7 build 3 the overlay's battery field: above 35 °C, or charging, is a warm start) and then every pace line, with or without a thermal status: thermal status and headroom, whose rate and forecast come from the last ten minutes of a longer log, each with the number of windows and the first line. The CPU caps (against 85 % of the overlay's top clocks) and the GPU cap (against 85 % of the top clock, 1,020 of 1,200 MHz on the Fold 7) are reported as notes, with how the capped windows split between light and open scenes, and not counted as heat: Samsung caps the app by its load as well as by heat (run E, 4 Dec 2026). Only a log with no thermal status is judged by its caps. A light scene draws under 2,000 a frame and an open one 2,000 or more (*changed 5 Dec 2026*: the split was 1,000, but light rooms such as Link's house draw 750 to 1,250 a frame in the stored logs, and the porch facing the village 3,000 to 3,500). WARM also covers the runner's own heat makers: the GPU clock floor held at its top (a build-3 floor that follows the frame is fine), slow compiles (every form the runner logs) and swapping. A warm or hot start's advice names `heat check`'s mark, headroom 0.55 or less (*changed 8 Dec 2026*: it advised 0.70; chain C5.29), while a log's start is still judged warm only past 0.70. A frame rate below its pass mark (29 fps at a 30 target, 19.5 at 20, each frame rate cap judged on its own) is marked `[SLOW]` and does not change the verdict; `--table` adds every pace line as a table row. It also reads the pace cost line after each pace line into that window (*added 4 Dec 2026*): the replay's wait for the encoder (`encoder drain`) and for the GPU, each thread's time on a core and the pass calls (begin, end and clear: about two a render pass), so the host's frame (the replay's recording) can be split into work and waits. From Banana patch 0016 (5 Dec) the pace lines carry the battery: a note sorts each GPU cap cut by what moved with it (heat, current, both, a charger change, unclear) and guesses `current_now`'s unit by size [inferred]. A note counts the frame step's hold changes (the runner's `frame step: hold` lines) and flags one the game made by itself, which a floor verdict counts as a failed minute. `--bench RUN` adds an `f7 bench` run of the same session: its floor verdict and late frames per minute beside the heat verdict (FPS report 07, gap 9). With several files, a bad one is reported after the others. No phone needed. See [research/12-fold7-heat-fix](../research/12-fold7-heat-fix/README.md) |
++| `heat check`, `heat wait` | Is the phone cool enough to start: thermal status 0 (not overridden), headroom 0.55 or less (`--headroom`; *changed 5 Dec 2026*, chain C5.29: runs A and A2, which passed 0.70, reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; `heat log` still calls a log's start warm only past 0.70, and since 8 Dec advises 0.55 from the same constant), battery 35 °C or less (`--battery-c`), with the game closed, each CPU cluster at 85 % of its top clock or more (no pair is excused: the 1,996 / 1,958 MHz "ceiling for the app" is not fixed) and the GPU cap at its top clock (1,200 MHz on the Fold 7: the start asks more than a session's log), not charging (a wall charger that is charging, full or in an unknown state is a FIX; plugged in with charging held is a note), 8 GB of memory available and less than 4 GB in swap? The GPU cap is `max_gpuclk`, else `max_clock_mhz` (*added 5 Dec 2026*: on the Fold 7 adb refuses `gpuclk`, and read `clock_mhz`, `max_clock_mhz` and `max_gpuclk` on 5 Dec). *Changed 4 Dec 2026:* where adb gives neither, the GPU cap is judged from `thermal_pwrlevel`, the cap as a level (0 is the top clock; named in MHz from the Fold 7's step table), and `max_pwrlevel`, the user cap, is noted when above 0; in Samsung's S25+ source the level is the same heat cap as `max_gpuclk`, but that it rises as the cap falls is not yet seen on this phone, so a readable clock cap is judged instead of the level. Over 4 GB in swap, it asks you to close the other apps and wait, not to restart: a restart left 4.7 GB on 4 Dec. A reading with no thermal status, cut off before its end or empty is never cool; an overridden status is NOT JUDGED. `wait` polls until it is cool (`--max-min`), records the cooling curve, takes one dropped adb call as one unreadable reading and stops with an adb error after 3 in a row; with `--json` its progress lines go to stderr. A USB cable to the PC is only noted; for a measured session use wireless debugging and play unplugged. Each check also records the GPU's busy time per clock step (`gpu_clock_stats`, which KGSL counts only while the GPU is busy), and when an earlier check is in the session logs it prints the busy time per step since then (`GPU busy time per step since the check at …`): a check before a run and one after it give the run's clock profile. |
+ | `maps log FILE...` | Reads a Banana Native log's `memory maps:` lines and map tables. It takes out the `[page size compat]` lines, which are not maps (at least 631 on the Fold 7), and gives OK (under 50 % of the limit), WATCH or DANGER (75 % or more). It also prints the maps to spare, the largest rise between two readings, refused arena blocks and a table of every reading. `--limit N` counts against N instead of the limit the log states or 65,530; `--json`. Background: [research/memory-maps](../research/memory-maps/README.md) |
+ | `maps limit [--probe FILE]` | The phone's memory-map limit. It tries `cat /proc/sys/vm/max_map_count` (most likely refused by SELinux), then runs [f7-maplimit](tools/maplimit/README.md) on the phone: `--probe` pushes it to `/data/local/tmp` first, and it stays there for later runs and for `doctor` |
+ | `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries (`report` keeps the capture's frame-window overruns, from `overruns.jsonl`, since 8 Dec 2026) |
+diff --git a/kit/f7kit/cli.py b/kit/f7kit/cli.py
+index 1d54212f..0f761194 100644
+--- a/kit/f7kit/cli.py
++++ b/kit/f7kit/cli.py
+@@ -348,15 +348,23 @@ def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
+         time.sleep(30)
+ 
+ 
++def ab_order(runs: int, shuffle: bool = False, rng: Optional[random.Random] = None) -> List[str]:
++    """The order of an A/B's runs: A B B A, continued as the Thue-Morse sequence (A B B A B A A B for four an arm), so
++    each pair holds one run of each arm and, in every block of four, a steady drift in the phone (heat, battery, swap)
++    falls on both arms alike (chain L7.41, L20.41). shuffle: the same runs in a random order."""
++    order = ["b" if bin(i).count("1") % 2 else "a" for i in range(2 * runs)]
++    if shuffle:
++        (rng or random).shuffle(order[:])
++    return order
++
++
+ def cmd_ab(args) -> int:
+     s = log.get()
+     m, path = _target(args.manifest, args.rank)
+     test = manifest.find_test(m, args.test)
+     adb = _adb(args)
+     adb.ensure_device()
+-    order = ["a", "b"] * args.runs
+-    if args.shuffle:
+-        random.shuffle(order)
++    order = ab_order(args.runs, args.shuffle)
+     s.info(f"A/B '{test['id']}' on {m['id']}: {args.runs} run(s) per arm, {args.minutes:g} min each, order {''.join(order).upper()}")
+     s.info(f"Question: {test['question']}")
+     for arm_key in ("a", "b"):
+@@ -1223,12 +1231,16 @@ def build_parser() -> argparse.ArgumentParser:
+     cp.add_argument("--b", nargs="+", required=True)
+     cp.set_defaults(func=cmd_compare)
+ 
+-    ab = sub.add_parser("ab", help="run a manifest's A/B test: alternating runs, then a decision")
++    ab = sub.add_parser("ab", help="run a manifest's A/B test: runs in the order A B B A, then a decision",
++                        description="Runs a manifest's A/B test, then a decision. The arms run in the order A B B A, "
++                                    "continued A B B A B A A B for four an arm (each pair holds both arms, and a "
++                                    "steady drift falls on both alike: chain L7.41); --shuffle runs them in a random "
++                                    "order instead.")
+     ab.add_argument("manifest")
+     ab.add_argument("test")
+     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
+                     help="runs per arm (default %(default)s: fewer names no winner, report 13)")
+-    ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
++    ab.add_argument("--shuffle", action="store_true", help="a random order instead of A B B A (A B B A B A A B for four an arm)")
+     ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
+     ab.add_argument("--cool-max-min", type=float, default=15.0)
+     ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")
+diff --git a/kit/f7kit/heatlog.py b/kit/f7kit/heatlog.py
+index 4c8a014d..9e64a19a 100644
+--- a/kit/f7kit/heatlog.py
++++ b/kit/f7kit/heatlog.py
+@@ -36,7 +36,8 @@ START_OK_STATUS = 0          # thermal status "none"
+ START_OK_HEADROOM = 0.70
+ # The mark a test session starts from (chain C5.29, 5 Dec 2026): runs A and A2 passed the 0.70 mark (a skin of 35-36 C)
+ # and still reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; 0.55 is about
+-# 31.5 C. `heat check` and `heat wait` use it by default; a runner log is still judged warm only past START_OK_HEADROOM.
++# 31.5 C. `heat check` and `heat wait` use it by default, and `heat log` advises it (since 8 Dec 2026); a runner log is
++# still judged warm only past START_OK_HEADROOM (one of the four marks chain C5.27 weighs).
+ START_TEST_HEADROOM = 0.55
+ START_HOT_STATUS = 2         # "moderate": the runner's overlay is red from here
+ START_HOT_HEADROOM = 0.85
+@@ -600,8 +601,9 @@ def analyze(parsed: Dict) -> Dict:
+                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
+             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
+         elif warm_start:
+-            aim = (f"Start at headroom {START_OK_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
+-                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_OK_HEADROOM:.2f} or less")
++            # judged warm past START_OK_HEADROOM, but advised to start at heat check's mark (one mark: chain C5.29)
++            aim = (f"Start at headroom {START_TEST_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
++                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_OK_HEADROOM:.2f} or less")
+             if warm_battery:
+                 aim += f", with the battery at {START_OK_BATTERY_C:g} C or less"
+             add(("warn", f"The phone was warm at the start: {reading}. {aim} for a fair run."))
+@@ -1069,7 +1071,7 @@ def format_report(rep: Dict, name: str = "") -> str:
+         out.append("")
+         out.append("Next: let the phone cool with the game closed (screen off, unfolded, out of its case, not charging). "
+                    "Start again only when the five-second line reads thermal 0 and a headroom of "
+-                   f"{START_OK_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
++                   f"{START_TEST_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
+     elif rep["verdict"] == "hot":
+         out.append("")
+         out.append("Next: the phone heated up during this session. Lighten the work (a 20 fps cap outdoors, Draw distance "
+diff --git a/kit/f7kit/verify.py b/kit/f7kit/verify.py
+index 4b244abf..c994df3f 100644
+--- a/kit/f7kit/verify.py
++++ b/kit/f7kit/verify.py
+@@ -372,13 +372,14 @@ def _v8(ctx: Ctx):
+ @check("V10", ["L5.9", "S18.12", "D5.115", "D5.192", "C5.14", "C5.29",
+                 "STATE: Open items (1: start at 0.55; battery 35 °C)"],
+        "The start check (`f7 heat check`, `heat wait`): ready only at thermal status 0, headroom at or under "
+-       "`--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), the "
++       "`--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), "
++       "the mark `f7 heat log` advises since 8 Dec (it still judges a log's start warm only past 0.70), the "
+        "battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, "
+        "thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is "
+        "excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all "
+        "is noted, not judged",
+        "kit/f7kit/heat.py judge, run on made-up readings at the heat arguments' --headroom default and at judge's "
+-       "own; heatlog's GPU_TOP_MHZ", "code",
++       "own; heatlog's GPU_TOP_MHZ; heatlog analyze and format_report on made-up warm and hot starts", "code",
+        against=("C5.7", "D5.43"))
+ def _v10(ctx: Ctx):
+     import inspect
+@@ -413,7 +414,19 @@ def _v10(ctx: Ctx):
+     for h, want in ((0.70, True), (0.71, False)):
+         if heat.judge(dict(base, headroom=h))["ready"] != want:
+             bad.append(f"judge() alone at headroom {h}: not as stated")
+-    return not bad, "; ".join(bad) or f"--headroom {mark}, judge() alone {own}; {len(cases) + 2} readings judged as stated"
++    # heat log: the advice after a warm and a hot start names heat check's mark; a start at 0.70 is still cool by it
++    line = "[nxlaunch] [overlay] throttle green: thermal status {}, headroom {}, CPU caps (MHz) 3532/3532 4473/4473\n"
++    logs = {"warm start (0.75)": ("0", "0.75", "warm"), "hot start (0.92)": ("2", "0.92", "hot"),
++            "start at 0.70": ("0", "0.70", "cool")}
++    for name, (st, h, verdict) in logs.items():
++        rep = heatlog.analyze(heatlog.parse(line.format(st, h)))
++        text = heatlog.format_report(rep)
++        if rep["verdict"] != verdict:
++            bad.append(f"heat log, {name}: {rep['verdict']} (the line says {verdict})")
++        if verdict != "cool" and (f"{mark:.2f} or less" not in text or "0.70 or less" in text):
++            bad.append(f"heat log, {name}: its advice does not name {mark:.2f}")
++    return not bad, "; ".join(bad) or (f"--headroom {mark}, judge() alone {own}, heat log advises {mark:.2f}; "
++                                       f"{len(cases) + 2 + len(logs)} readings judged as stated")
+ 
+ 
+ @check("V11", ["C7.6", "L7.11", "D7.14", "L7.19", "STATE: Decisions (an interval over 1 s fails a floor verdict)", "STATE: Open items (5: a verdict needs 21 minutes, the default)"],
+@@ -448,20 +461,23 @@ def _v11(ctx: Ctx):
+     return not bad, "; ".join(bad) or ", ".join(f"{k} {v}" for k, v in got.items())
+ 
+ 
+-@check("V12", ["D7.50", "STATE: Decisions (`f7 ab` runs four an arm by default)"],
++@check("V12", ["D7.50", "L20.41", "L7.41", "STATE: Decisions (`f7 ab` runs four an arm by default)"],
+        "stats.compare counts lower as better for frame-time spread, so the arm with half the spread is the one ahead; "
+        "with fewer than 4 runs in an arm it names no winner, with 4 it does; `f7 ab` runs 4 an arm by default "
+-       "(D7.42's bug, fixed in the kit merged on 6 Dec)",
++       "(D7.42's bug, fixed in the kit merged on 6 Dec), since 8 Dec in the order A B B A B A A B unless --shuffle",
+        "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block); the ab arguments' "
+-       "--runs default (cli.build_parser)", "code", against=("D7.42",))
++       "--runs default (cli.build_parser); cli.ab_order at that default", "code", against=("D7.42",))
+ def _v12(ctx: Ctx):
+     from . import cli
+     runs = lambda vals: [{"frames": {"frametime_stdev_ms": v}} for v in vals]   # noqa: E731
+     three = stats.compare(runs((2.0, 2.1, 1.9)), runs((4.0, 4.1, 3.9)), metric="frametime_stdev_ms")["decision"]
+     four = stats.compare(runs((2.0, 2.1, 1.9, 2.0)), runs((4.0, 4.1, 3.9, 4.0)), metric="frametime_stdev_ms")["decision"]
+     ab_runs = _option_default(cli.build_parser(), "ab", "runs")
+-    ok = three.startswith("A ahead, no winner") and four.startswith("A wins") and ab_runs == 4
+-    return ok, f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}"
++    order = "".join(cli.ab_order(ab_runs)).upper()
++    ok = (three.startswith("A ahead, no winner") and four.startswith("A wins") and ab_runs == 4
++          and order == "ABBABAAB")
++    return ok, (f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}, "
++                f"in the order {order}")
+ 
+ 
+ @check("V13", ["B20.2", "D7.43", "D20.78"],
+diff --git a/kit/tests/test_heat.py b/kit/tests/test_heat.py
+index 37bd325b..fee2d991 100644
+--- a/kit/tests/test_heat.py
++++ b/kit/tests/test_heat.py
+@@ -1337,5 +1337,45 @@ class GpuLevelAndSwapTest(unittest.TestCase):
+         self.assertIn("Close the other apps", msg[0])
+ 
+ 
++# ── 8 December 2026: one start mark in heat log's advice (chain D5.192, C5.29) ─────────
++
++class HeatLogAdviceTest(unittest.TestCase):
++    """`heat log` advised a start at headroom 0.70 while `heat check` wants 0.55 (chain D5.192, C5.29): its advice now
++    comes from the constant heat check uses, heatlog.START_TEST_HEADROOM. The mark it judges a log's start warm by,
++    START_OK_HEADROOM (0.70), is one of the four marks C5.27 weighs, and is left as it was."""
++
++    def test_warm_start_advises_the_test_mark(self):
++        rep, text = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
++        self.assertEqual(rep["verdict"], "warm")
++        self.assertIn("Start at headroom 0.55 or less for a fair run.", text)
++        self.assertNotIn("0.70 or less", text)
++        # the warm status line names thermal status 0 and the same mark
++        rep, text = judge(runner(steady(24, thermal=1, headroom="0.75"), overlay(status=1, headroom="0.75")))
++        self.assertIn("Start at thermal status 0 and headroom 0.55 or less", text)
++
++    def test_hot_start_next_step_advises_the_test_mark(self):
++        rep, text = judge(runner(steady(24, thermal=2, headroom="0.92"), overlay(status=2, headroom="0.92")))
++        self.assertEqual(rep["verdict"], "hot")
++        self.assertIn("a headroom of 0.55 or less", text)
++        self.assertNotIn("0.70 or less", text)
++
++    def test_advice_follows_heat_checks_constant(self):
++        # one mark: change heat check's constant and heat log's advice moves with it
++        from unittest import mock
++        self.assertEqual(cli.build_parser().parse_args(["heat", "check"]).headroom, heatlog.START_TEST_HEADROOM)
++        with mock.patch.object(heatlog, "START_TEST_HEADROOM", 0.5):
++            _, warm = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
++            _, hot = judge(runner(steady(24, thermal=2, headroom="0.92"), overlay(status=2, headroom="0.92")))
++        self.assertIn("Start at headroom 0.50 or less", warm)
++        self.assertIn("a headroom of 0.50 or less", hot)
++
++    def test_the_warm_mark_is_unchanged(self):
++        # 0.60 and 0.70 are still a cool start by the log (C5.27's decision, not this change); 0.71 is warm
++        for h, verdict in (("0.60", "cool"), ("0.70", "cool"), ("0.71", "warm")):
++            rep, _ = judge(runner(steady(24, headroom=h), overlay(headroom=h)))
++            self.assertEqual(rep["verdict"], verdict, h)
++        self.assertEqual(heatlog.START_OK_HEADROOM, 0.70)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/kit/tests/test_repeat.py b/kit/tests/test_repeat.py
+index 8d423ef0..8c66eb68 100644
+--- a/kit/tests/test_repeat.py
++++ b/kit/tests/test_repeat.py
+@@ -118,5 +118,69 @@ class RepeatCommandTest(unittest.TestCase):
+         self.assertEqual(rc, cli.EXIT_USAGE)
+ 
+ 
++class AbOrderTest(unittest.TestCase):
++    """`f7 ab` ran its arms A B A B unless --shuffle; the standing decision is A B B A or a random order (chain L7.41,
++    L20.41, D7.50). The default is now A B B A, continued as the Thue-Morse sequence (A B B A B A A B for four an arm),
++    so a steady drift in the phone (heat, battery, swap) falls on both arms alike."""
++
++    def test_default_order_is_abba(self):
++        self.assertEqual("".join(cli.ab_order(1)), "ab")
++        self.assertEqual("".join(cli.ab_order(2)), "abba")
++        self.assertEqual("".join(cli.ab_order(3)), "abbaba")
++        self.assertEqual("".join(cli.ab_order(4)), "abbabaab")
++        self.assertEqual("".join(cli.ab_order(stats.MIN_RUNS_FOR_WINNER)), "abbabaab")
++        for n in range(1, 13):
++            order = cli.ab_order(n)
++            self.assertEqual((order.count("a"), order.count("b")), (n, n), n)
++            # every pair of runs holds one of each arm
++            self.assertTrue(all({order[k], order[k + 1]} == {"a", "b"} for k in range(0, 2 * n, 2)), n)
++        # in blocks of four, each arm's mean position is the same: a linear drift cancels
++        for n in (2, 4, 6, 8):
++            order = cli.ab_order(n)
++            pos = {arm: sum(i for i, k in enumerate(order) if k == arm) for arm in "ab"}
++            self.assertEqual(pos["a"], pos["b"], n)
++
++    def test_shuffle_is_a_random_order_of_the_same_runs(self):
++        import random
++        seen = set()
++        for seed in range(20):
++            order = cli.ab_order(4, shuffle=True, rng=random.Random(seed))
++            self.assertEqual(sorted(order), ["a"] * 4 + ["b"] * 4)
++            seen.add("".join(order))
++        self.assertGreater(len(seen), 1)
++
++    def test_ab_runs_the_default_order(self):
++        # the command itself, with the phone and the bench stubbed: the arms run in the order A B B A B A A B
++        ran = []
++        m = {"id": "demo", "ab_tests": [{"id": "t", "question": "q?", "a": {"label": "one"}, "b": {"label": "two"}}]}
++
++        class Phone:
++            def ensure_device(self):
++                pass
++
++        def bench_stub(args, adb, label, out_dir, m_, path, arm_label):
++            ran.append("a" if arm_label == "one" else "b")
++            return {"frames": {"median_fps": 30.0}, "verdict": {"pass": True}, "floor": {"result": "void"}}
++
++        root = tempfile.mkdtemp()
++        out = io.StringIO()
++        with mock.patch.object(cli, "_target", lambda ref, rank=None: (m, {})), \
++                mock.patch.object(cli, "_adb", lambda args: Phone()), \
++                mock.patch.object(cli, "_bench_from_args", bench_stub), \
++                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
++            rc = cli.main(["--log-dir", root, "-q", "ab", "demo", "t", "--cool-to", "0", "--no-launch",
++                           "--settle-s", "0.01", "--yes"])
++        log.Session.current = None
++        self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
++        self.assertEqual("".join(ran), "abbabaab")
++
++    def test_help_names_the_order(self):
++        sub = next(a for a in cli.build_parser()._actions if a.dest == "func" or getattr(a, "choices", None))
++        ab = sub.choices["ab"]
++        shuffle = next(a for a in ab._actions if a.dest == "shuffle")
++        self.assertIn("A B B A", shuffle.help)
++        self.assertIn("A B B A", ab.description or ab.format_help())
++
++
+ if __name__ == "__main__":
+     unittest.main()

@@ -1,0 +1,2 @@
+cat: /proc/swaps: Permission denied
+/dev/block/loop50

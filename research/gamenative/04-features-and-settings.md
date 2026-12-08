@@ -1,6 +1,6 @@
 # 04. Every GameNative feature, and what it does on a Fold 7
 
-GameNative 1.4.1 and the 1.4.2 prerelease, read in source at `645da3f` (2 Dec 2026). Menu names are as the app shows them. In a game, the **Quick Menu** opens with the Back button or gesture; its tabs, in order, are Performance HUD, Power Control, Gamescope (only in a Gamescope session, the default on Adreno), LSFG-VK (when available), Invite (when available), Screen Effects (only outside a Gamescope session), Controller and Task Manager; the 1.4.2 prerelease adds Upscaler (NeuralScale) after Gamescope **[doc]**. *Corrected 3 Dec 2026 (`QuickMenu.kt` at v1.4.1 `14c5905`, lines 696–706, and at `f674209`, lines 720–729): the list missed Controller, and Gamescope and Screen Effects never show together.* Per-game settings are under the game's menu › **Edit container** **[doc]**. Labels as in the [README](README.md#how-sure-is-this).
+GameNative 1.4.1 and the 1.4.2 prerelease, read in source at `645da3f` (2 Dec 2026). Menu names are as the app shows them. In a game, the **Quick Menu** opens with the Back button or gesture; its tabs, in order, are Performance HUD, Power Control, Gamescope (only in a Gamescope session, the default on Adreno), LSFG-VK (when available), Invite (when available), Screen Effects (only outside a Gamescope session), Controller, Task Manager and Immersive (only in an XR session); the 1.4.2 prerelease adds Upscaler (NeuralScale) after Gamescope **[doc]**. *Corrected 3 Dec 2026 (`QuickMenu.kt` at v1.4.1 `14c5905`, lines 696–706, and at `f674209`, lines 720–729): the list missed Controller, and Gamescope and Screen Effects never show together.* Per-game settings are under the game's menu › **Edit container** **[doc]**. Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
 
@@ -84,14 +84,14 @@ Since 1.4.1, GameNative runs Chromium-based games (RPG Maker MV and MZ, Electron
 
 ## 9. What other Fold 7 owners got
 
-GameNative's public statistics for the Galaxy Z Fold7 (all model numbers merged, SM-F966U1 included), 180 days to 1 December 2026 **[F7]**, crowd telemetry, settings and conditions unknown:
+GameNative's public statistics for the Galaxy Z Fold7 (all model numbers merged, SM-F966U1 included), 180 days to 1 December 2026 **[F7-other]**, crowd telemetry, settings and conditions unknown:
 
 | | |
 |---|---|
 | Games with enough data | 1,250: 1,051 Great or Works (84%), 148 Unreliable, 51 Broken |
 | Sessions | 48,738, of which 81% "playable" (more than 60 s at 15 fps or better; "this does not mean smooth") |
 
-Some of the most-played games, with median frame rates: Skyrim Special Edition, Great, 46 fps; Fallout 4, Great, 61; Cyberpunk 2077, Great, 74% playable, 32; Monster Hunter Rise, Great, 37; Palworld, Great, 30; Resident Evil 2, Great, 49; Half-Life 2, Great, 45; Portal 2, Great, 113. Popular games rated Unreliable on the Fold 7: GTA IV (53% playable), GTA V Legacy (67%, 32 fps), Grim Dawn, Monster Hunter: World (26 fps), The Sims 4 (23%), The Witcher 3 Remastered (41%), Terraria, Hogwarts Legacy **[F7]**. The page warns that the most-played games are mostly lighter or older ones.
+Some of the most-played games, with median frame rates: Skyrim Special Edition, Great, 46 fps; Fallout 4, Great, 61; Cyberpunk 2077, Great, 74% playable, 32; Monster Hunter Rise, Great, 37; Palworld, Great, 30; Resident Evil 2, Great, 49; Half-Life 2, Great, 45; Portal 2, Great, 113. Popular games rated Unreliable on the Fold 7: GTA IV (53% playable), GTA V Legacy (67%, 32 fps), Grim Dawn, Monster Hunter: World (26 fps), The Sims 4 (23%), The Witcher 3 Remastered (41%), Terraria, Hogwarts Legacy **[F7-other]**. The page warns that the most-played games are mostly lighter or older ones.
 
 Across every device on Adreno with Turnip, GameNative's nightly worklist of 1 December rates 2,034 games: 1,027 work, 428 mixed, 272 fail on the first launch and then work, 178 probably do not work, 112 do not work, and 17 wait for ratings after a fix **[doc]**. It covers games with 20 or more ratings, and its "rendered" figures come from Adreno phones on Turnip only (the worklist's README).
 

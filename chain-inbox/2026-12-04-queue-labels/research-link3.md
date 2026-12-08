@@ -1,0 +1,32 @@
+# research, link 3: report 06's coexistence checklist, manifest example and measurement plan
+
+> **Slice:** `research-link3` · **Prefix:** `KJ` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 1 of 4) (marked `src` or `repo`)
+
+Report 06's checklist was written for both Fold 7 models; its storage squeeze (a 256 GB phone holding GTA V's 125 GB beside the Switch runners' packs) does not touch the owner's phone, which as a 16 GB model is the 1 TB one (D1.12). Its manifest example's pass rule (average 24 fps, 1 % lows 15, no kill, 20 minutes) was not taken into the kit: the kit's Ocarina manifest, re-read, targets 30 in light scenes and 20 outdoors for 30 minutes. Two app facts are new from the report only: removing a picked driver in Banana Native deletes the app's copy and returns the game to the system driver, and Anka Native installs one app per game. The measurement plan is method, overtaken by C7.8 and the kit's start check.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 6.2 Coexistence checklist (Fold 7) | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2 | KJD1, KJD2, KJD3; the pipeline cache size is held in D3.12, per-app drivers in D12.3, the key change in D18.3, RAM Plus in D10.55, its "Keep GPU clock up helps thermals" is overturned (report 12; STATE: it adds heat) | D3.12, D3.21, D12.3, D18.3, D10.55, D1.12, B4.4 |
+| 6.3 Manifest example | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.3 | KJD4; the settings it lists are held in D18.22 and D3.7 | D18.22, D3.7, C3.3 |
+| 7. Measurement plan (Fold 7) | [06-switch-2-games-natively-alongside-windows-stack](../../research/06-switch-2-games-natively-alongside-windows-stack.md), section 7 | nothing new: method only; replaced by the floor proof (C7.8) and the cool-start rule | C7.8, C7.6, C5.1 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None.

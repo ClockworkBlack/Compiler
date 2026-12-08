@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UMO2	fold	11	S11.4, S18.4, L11.55, D11.175, D18.142, UGO4	none (the staged 'Expected: under 0.5 ms' kept; L11.55's 0.33 and 2.5 ms added)	yes
+UMO3	fold	10	O11.4, L19.16, D10.259, D10.188, D10.189, O9.8	none	yes
+UFO1	fold	11	O11.1, O11.28, L12.82, D12.152, L10.17, UGO1	the staged expectation 'absent' has no read behind it: written as no basis	yes
+UFO2	hold		D11.87, D11.158, UGO2	none	yes
+UGO1	held		UFO1, O11.1, L12.82, D12.397	none	yes
+UGO2	hold		D11.87, D11.158, UFO2	none	yes
+UGO3	fold	11	L10.17, O11.2, O11.3, C5.18, D10.80	none	yes
+UGO4	held		UMO2, L11.55, S11.4	none	yes
+UGO5	hold		D10.28, D18.64, D4.11, UGD38	none	yes
+UHO1	held		D18.73, D20.67, D18.28, L10.14	none	yes
+UKO1	fold	11	L11.65, D11.240, D11.25, D11.39, O11.1, O11.7	none	yes
+TSO1	fold	10	D7.29, D7.168, D18.276, D10.268, D10.269, D10.270	staged 'as D7.29 assumes': D7.29 states the limit but no assumption about the driver's memory	yes
+TSO2	fold	7	D7.173, D7.174, L7.28, O17.11, O17.4, TQO2	staged expectation credits 'a frame or two' to the Steam Deck, whose 2022 figure is 145.9 against 31.8 ms at a 30 cap; written from D7.173 and D7.174	yes
+TSO3	fold	10	D10.274, D7.117, L10.14, O10.7, D18.73, D20.67, D18.28	the staged 'what its panel does when an app asks for 30 fps' is already read (D18.73): dropped from the question	yes
+TTO1	fold	10	D4.4, D7.12, L19.52, D10.150	the staged 'that request itself capped clocks (D4.4)': D4.4 says only that 0.2.0 asked for it; written so	yes
+TTO2	fold	10	D5.489, D5.285, O11.4, D7.28	staged how-to 'the mode GameNative logs': GameNative never reads Android's game mode, so dropped	yes
+TWO1	fold	18	D18.139, D7.10, O7.4, L7.45	none; the switch name is unchecked at its origin (said in the line)	yes
+TMO1	hold		C5.1, S5.1, O9.17, D5.31, D5.53	none	yes
+TNO1	hold		O20.23, O11.9, D7.180, L7.59, L7.13	none	yes
+TNO2	held		O20.1, D7.183, D20.7, L20.40	none	yes
+TPO1	fold	9	D5.245, D5.204, D5.53, O9.17, O20.16	none	yes
+TQO1	fold	7	D7.29, D7.136, D7.167, D7.168, D10.263, D10.268, D10.269	staged how-to `status version` (2 on, 0 off) does not exist at One UI 9's base (D7.136): corrected	yes
+TQO2	held		TSO2, D7.173, D7.174, S17.33	the staged VSync arm is not in its cited question	yes
+TRO1	held		D20.12, O20.1, D7.183, D20.7, D5.258	none	yes
+TRO2	fold	9	O9.8, S5.2, D5.462, D5.34	none	no: could be held as O9.8's arm D; folded because its expectation and readings differ
+TRO3	fold	9	D5.471, D5.447, D18.73, D20.67, D5.203	none	yes
+KFO1	fold	9	D2.65, D2.66, D11.32, D11.244, C2.7	none	yes
+KBO1	hold		D18.299, D18.279, D3.53, KBD16	none	yes
+KCO1	hold		C3.5, D12.11, D12.408, D12.389, O12.18	none	no: the answer is a code read of the pin; whether a shader past 64 KiB reaches the field unchecked was not traced
+KEO1	held		D15.21, D12.23, D12.312	none	yes
+UYO1	fold	13	D13.351, L13.75, D13.35, D13.56, D13.259, O13.1	staged 'never a SIGSYS kill' has no source: left open in the expectation	yes
+KDO1	hold		D2.61, KDD23, KDD24, KDD25, KDD26	none	yes
+UZO1	hold		D2.36, UZD35	none	no: its second half (a tracker read against D2.36) could stand alone as an open item
+KTO1	held		O9.36, L6.18, D6.52, D6.70, D6.16	the staged spot and the switch-file restart are not in objects/02 section 4.3	no: its expectation (shards on 0x80320027) differs from O9.36's (no difference); could instead fold as a refinement of O9.36

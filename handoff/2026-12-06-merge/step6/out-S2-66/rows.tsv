@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D13.145	ok	expert/fex/09 s11; fex Source/Windows/Common/Logging.cpp report	none	none
+D13.146	wrong	fex Source/Windows/Common/EnvironmentVariablesHandling.cpp; mesa tu_drirc_gen.py:99, tu_device.cc:1809; git tag --contains b7bfbc3fc; expert/fex/09 s11	The source's first tag for b7bfbc3fc is FEX-2605 (git tag --contains); the row writes FEX-2005.	Replace "FEX-2005" with "FEX-2605".
+D13.147	ok	expert/fex/09 s12; git log/tag --contains 6c58fef22, 84e127a63	none	none
+D13.148	partly	expert/fex/09 s12	Report 09 section 12 marks the marker's purpose [inferred from the offset; Wine's check was not read]; the row states it as [doc] fact.	Label: "[doc]; [inferred] (that Wine looks for it)"; or write "the gap after the DOS header where Wine most likely looks for its builtin-DLL marker".
+D13.149	ok	src: fex CMakeLists.txt:100-103; .github/workflows/wine_build/action.yml:25-41; expert/fex/09 s13	none	none
+D13.150	ok	expert/fex/09 Invariants I7	none	none
+D13.151	ok	expert/fex/09 P1, How to check; fex Windows/ARM64EC/Module.cpp:749-751	none	none
+D13.152	ok	expert/fex/09 P8; fex Windows/ARM64EC/Module.cpp:864; git show 71444c94b	none	none
+D13.153	ok	src: fex Windows/WOW64/Module.cpp:924,958; ARM64EC/Module.cpp:379,917	none	none
+D13.154	ok	src: fex CONTRIBUTING.md:1	none	none
+D13.155	ok	expert/fex/09 How to check; fex LogManager.cpp:15-45; Module.cpp:804	none	none
+D13.156	wrong	expert/fex/10 s1; find unittests/ASM 32Bit_ASM count 2552; InstructionCountCI 112 json	Report 10 section 1 says about 2,550 hand-written assembly files, and the count under unittests/ASM and unittests/32Bit_ASM at the pin is 2,552 .asm files; the row writes about 2,050.	Replace "about 2,050" with "about 2,550".
+D13.157	ok	expert/fex/10 s9; git log 31564354b (2023-09-21)	none	none
+D13.158	ok	expert/fex/10 s3; git 853ed068d	none	none
+D13.159	ok	expert/fex/10 s4; fex unittests/ASM/CMakeLists.txt:58-60	none	none
+D13.160	ok	expert/fex/10 s4	none	none
+D13.161	ok	expert/fex/10 s5; git f5935b400 (2026-08-30)	none	none
+D13.162	ok	expert/fex/10 s6; git show 68af18a41, 25d91355f	none	none
+D13.163	ok	src: fex .github/workflows ccpp.yml:23, wine_dll_artifacts.yml:56, mingw_build.yml; git ca202400f	none	none
+D13.164	ok	src: fex Scripts/ClassifyCPU.py:31-33; expert/fex/10 s8	none	none
+D13.165	ok	src: fex Config.json.in; expert/fex/10 s9	none	none
+D13.166	ok	src: fex CMakeLists.txt:39-40; wine_build/action.yml	none	none
+D13.167	ok	expert/fex/10 s9	none	none
+D13.168	ok	src: fex CPUID.cpp:1018-1052 at pin and at FEX-2611.1; git 505d2502e	none	none
+D13.169	ok	expert/fex/10 s9, P6	none	none
+D13.170	ok	expert/fex/10 s9	none	none
+D13.171	ok	expert/fex/10 s10	none	none
+D13.172	ok	expert/fex/10 s11; kit/wine/README.md:14,56	none	none
+D13.173	ok	expert/fex/10 s11; kit/manifests/gtav-legacy.json:37	none	none
+D13.174	ok	git tag, git rev-list FEX-2611..FEX-2611.1 = 7, tag dates; expert/fex/10 s12	none	none
+D13.175	ok	src: DiskCache.h at tags (30,42,43,52); expert/fex/10 s12	none	none
+D13.176	ok	src: fex .github/ISSUE_TEMPLATE/*	none	none
+D13.177	ok	expert/fex/10 s13; git 059a623b4	none	none
+D13.178	ok	expert/fex/10 Pitfalls P4	none	none
+D13.179	ok	src: fex FEXCore/Source/Interface/Core/Frontend.cpp:1162-1226,1810-1818; TypeDefines.h:9	none	none

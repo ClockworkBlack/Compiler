@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QYD10	fold	19	D19.156, L19.38, D18 Keep GPU clock up lines (chain find: no Dolphin GPU-clock line)	staged 'tag 2069' is 2609 at the source; 'no Dolphin release' narrowed to 2609 (2609b not in the clone)	yes
+QYD6	fold	19	D19.156, D19.157, L19.38, D19.7	staged '23 Oct 2026' is 23 Sep 2026 at the source and in the commit	yes
+VJD15	fold	14	D14.105, D14.106, D14.94, D14.95, D14.101	none	yes
+VTD2	fold	13	D13.18, D13.213, D13.174	none	yes
+VVD15	fold	13	D13.30, D13.199, L13.44, S17.15	none	yes
+VXD31	hold	13	HELD.tsv row of 5 Dec; chain find FEX block exit (no line)	none (the source's own comment says sub+cbnz)	yes
+QED1	fold	13	D13.111, D13.115, D13.147, L13.29	none (the report's export table omits BTCpuSimulate, which the .def has, as staged)	yes
+WID25	fold	12	D12.73, L12.15	staged wording of the gate inverted the role of has_sw_fuse; written as the code reads	yes
+WMD10	hold	12	HELD.tsv row of 5 Dec; B12.5	none	yes
+TBD17	fold	5	D5.136, D5.230, L5.75, D10.66, D10.67, D11.2	cited section 07 s.2 lacks most figures (taken from the repo's verify note); staged reads `6t` as six threads, the file does not say	no: tuner's file not re-read here (quoted in the repo's verify note); KZD33 twin of part 4 outside this batch
+TBD28	fold	5	D5.11, D11.78, L5.12	none in figures; the source copy read is commit 41b24b42, not tag-verified as v0.3.54	yes
+TGD9	fold	5	C5.2, O9.5, O11.9, L5.14	label staged [inferred], written [report] (the report's and its evidence note's own words)	yes
+KZD57	fold	20	D20.62, C20.12, L20.39 (chain find Bokhari / round-robin: none)	label staged [F7] is wrong: Nexus 9, written [other]	yes
+KZD23	fold	10	D10.95, D10.141, O10.15, O10.21, L10.28	staged PowerProfile.java lines 524-525 vs verify 495-525; third old key added from the verify	no: AOSP files not re-read here; figures from the repo's note and its verification
+JAD14	fold	7	L7.30, L7.15, L7.29, D7.5	label staged [F7] is wrong: written [inferred] (AYN Thor profile, tuner's table)	yes
+TSD20	fold	10	D7.26, D20.68, L7.23, D7.17	staged '7 Oct 2026' is 7 Sep 2026 at the source	yes
+TZD11	fold	1	C1.8, C7.3, D7.13	staged names report 01; the note says only 'the repository'	yes
+TXD10	hold	3	chain find NDVE: none; KBD15 (staged twin of the reported part)	the cited section lacks the device, driver, kills and 'no longer saved'	yes
+TXD6	fold	11	D11.44, L11.24, S11.4	none	yes
+TXD21	fold	17	D17.26, D17.61, D17.60, D7.64	none	yes
+TPD8	fold	7	D7.14, D7.9, O9.6, D20.70, D20.72	none	yes
+TQD22	fold	10	D10.168, D5.47, D5.203, D7.26	none	yes
+TRD5	fold	5	D5.134, D5.236, D5.113	none (the runtimes are in the note's Claims row 02, the derived +0.33 W in section D)	yes
+TRD6	fold	5	D5.134, D5.236	none	yes
+UXD5	fold	13	D13.78, D13.174	none against the commit; report 04 itself is contradicted (no chain line carries its claim)	yes
+KDD25	hold	18	D3.12, D3.21, D3.26	none	yes
+KJD4	fold	7	C5.4, C7.1, C7.6, D4.16, D7.9	none	yes
+KVD12	fold	18	D6.22, D6.11, L6.2, S18.8, D18.43	none found; objects/03 says '(v0.3.54; ...)' for the switch, but v0.3.54's source lacks it (objects/04 and banana/README agree: after v0.3.54)	yes
+KRD13	hold	18	D18.121, D18.105, D6.31, D7.63	the cited section lacks PR #330 and DM_VK_PRUNE_MS	yes
+KTD6	fold	6	D6.16, D6.30, D18.19	none in figures or dates; wording of the fix taken from the section	yes
+YVD6	hold	12	HELD.tsv row of 5 Dec; D12.2	none	yes
+ZDD14	fold	14	D14.15, D15.43, L14.26	staged 'VR runtimes' is from the report's summary, not section 6; left out	yes
+ZDD15	fold	14	D14.92, D14.15	none	yes

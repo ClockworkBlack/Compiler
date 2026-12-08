@@ -1,0 +1,28 @@
+staged	action	link	compared_with	discrepancy	sure
+QAD1	held	5	D5.56, D5.57, D5.251	none	yes
+QAD2	held	5	D5.58, D5.252	none	yes
+QAD3	held	5	D5.59, D5.252	none	yes
+QAD13	held	5	D5.66, D5.217	none	yes
+QAD16	held	5	D5.70, D5.218	none	yes
+QAD23	held	5	D5.216, D5.81, D5.64	none	yes
+QAD8	fold	5	D5.199, D5.62, D5.161, D5.223, D5.61	D5.199 (the chain line) has 0.76-0.80 for the 2,400-2,745 pairs; the timeline and the staged line have 0.68-0.80	yes
+TFD4	fold	5	D5.11, D5.13	none	yes
+TAD1	fold	5	D5.2, D5.7, D5.12, D5.55, O18.4	the staged '775548bf': the log reads HEAD@775548b (the chain uses both)	yes
+TAD2	fold	18	D5.48, D6.10, D18.44	none	yes
+TAD3	fold	5	D5.4, D5.11, D5.48	none	yes
+TAD4	fold	5	D5.11, D5.12	none	yes
+TAD5	fold	5	D5.11	the staged 'spans the pause': line 1271 comes after the trip to the background and the pause	yes
+TAD10	fold	5	D5.11, D5.28	the staged line names threads by role; the log's names are kept	yes
+TAD18	fold	18	D18.12, S11.4, D5.28, D4.31	none	yes
+TAD29	fold	5	D5.185, D20.50, D5.30, D5.193, D5.91, D5.92	none (the medians differ from D20.50's by rounding and selection: 28.75 against 28.8 fps, 950-1,100 against 960-1,070 draws)	yes
+TCD4	fold	5	D5.42, D5.48, D5.103, D5.104, L5.26, D5.187	staged: 1,363/1,401 to 1,555/1,689 at 0.95-0.97; the log's last line has 1,363/1,401 at 0.99	yes
+TCD7	fold	5	D5.24, L5.20, C5.7, C5.14	staged: 'green at the cool starts of 3-4 Dec'; the 3 Dec warm-up started yellow, so the source's version names runs A and E	no: the colour rule read from patch 0011's README hunk; Overlay.java at v0.3.54 not reachable here
+TCD10	fold	7	D7.33, L7.39, D7.58, D3.14	none	yes
+TCD14	fold	18	D5.103, L5.11, B5.1, S18.12	staged: four logs and three silent starts; run A2's log of 5 Dec makes five and four	yes
+KZD47	held	5	D5.239, D5.226, D5.225, D5.21, L5.54	staged: 33.4 M 'busy time times the logged clock' from 209.0 ms at 160 MHz; the log has 209.0 ms at 222 MHz, so by the logged clock the low end is 33.6 M (D5.239's 34)	no: held as D5.239 although the staged 33.4 M corner differs from its 34 M labelled-clock low end; the corner is D5.226's enclosure in time
+JAD1	held	5	D5.239, D5.226, D5.21, D5.52	as KZD47: the low end 33.4 M is a corner, not a labelled-clock product (33.6 M)	no: as KZD47
+KZD48	fold	5	D5.225, D5.5, D5.7	none	yes
+JAD2	fold	5	D5.225, D5.5, L5.54, D5.13	none	yes
+JAD3	fold	5	D5.7, D18.60, D5.5, D5.48	staged: log lines 1468-1474; the swapchain lines are 1469-1478	yes
+TMD10	fold	5	D5.51, D5.201, D5.244	none (the note's Summary says none on a foldable; its verification file is the source of the figure)	yes
+TKD3	fold	18	D18.32, D18.44, D18.52, D18.53, D18.148, D5.103, D5.104, C5.8, O18.2	none	yes

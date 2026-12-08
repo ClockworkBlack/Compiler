@@ -1,0 +1,2 @@
+source_notes	id	target_file	target_line	verdict	sources_read	why	old	new
+fixout-K14/notes.tsv	D16.104	research/STATE.md	13	accept	research/STATE.md line 13; grep of research, kit and README.md for D16.104 and WebViewScreen	STATE.md names D16.104 only in the list of lines folded ('then four more (chain D18.400, D11.276, D12.473, D16.104)'); no file outside the chain restates the line number. No change, as the fixer says.		

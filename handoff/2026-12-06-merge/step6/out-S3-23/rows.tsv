@@ -1,0 +1,33 @@
+id	verdict	sources_read	finding	fix
+D19.184	ok	expert/dolphin/03 section 6; src: dolphin Source/Core/Core/PowerPC/JitCommon/JitCache.h:121-122, JitCache.cpp:67-71, Source/Core/Core/Config/MainSettings.cpp:49 at the pin	none	none
+D19.185	ok	expert/dolphin/03 section 6; src: dolphin JitCommon/JitCache.h:193,199-200 at the pin	none	none
+D19.186	ok	expert/dolphin/03 section 6; src: dolphin JitArm64/JitArm64Cache.cpp:94-111, JitArm64/Jit.cpp:212,990 at the pin	none	none
+D19.187	ok	expert/dolphin/03 section 8; src: dolphin PowerPC/JitInterface.h:93-98, JitInterface.cpp:311-345 at the pin	none	none
+D19.188	ok	expert/dolphin/03 section 8; src: dolphin git show 94070473 (author 2026-08-09, commit 2026-08-22), merge-base --is-ancestor 94070473 refs/tags/2609 = no; JitBase.h:83,133-135	none	none
+D19.189	ok	expert/dolphin/03 section 10; src: dolphin Source/Core/Common/MemoryUtil.cpp:36-54,96-118 at the pin	none	none
+D19.191	ok	expert/dolphin/03 section 10; src: dolphin JitCommon/JitBase.h:77-81, JitBase.cpp:231-238,272,290-295 at the pin	none	none
+D19.193	ok	expert/dolphin/03 section 11; src: dolphin MainSettings.cpp:457; grep DebugModeEnabled/MAIN_ENABLE_DEBUGGING under Source/Android: no match; strings.xml:442,448-452; CommonPaths.h:71,73	none	none
+D19.194	ok	expert/dolphin/03 section 11; src: dolphin Source/Core/Common/JitRegister.cpp:32-49, MainSettings.cpp:283; git show 713dfb41 (2025-10-26), in tag 2512, not in 2509	none	none
+D19.195	ok	expert/dolphin/03 section 11; src: dolphin Source/Core/Common/Logging/Log.h:81-91, LogManager.cpp:109,236; chain show D19.240	none	none
+D19.196	ok	expert/dolphin/03 section 12; src: dolphin Jit64Common/Jit64Constants.h:23, CachedInterpreter.cpp:41; Android strings.xml:703	none	none
+D19.197	ok	expert/dolphin/03 "How to check"; src: dolphin JitArm64/Jit.h:60, CachedInterpreter.h:57, Interpreter.cpp:333, JitArm64/JitAsm.cpp:78; chain show D19.240	none	none
+D19.198	partly	expert/dolphin/03 "How to check" (L343), expert/dolphin/04 "How to check" (L291); src: dolphin Tools/run-unit-tests-android.sh; chain show D19.233	The figures and script are right, but the row says notes 03 and 04 both say the total is "probably not 0 even when every case passes"; only 03 says that. 04 L291 says only "which sums every entry's exit status, the pushed Sys/ folder included"	Replace "the expert's notes 03 and 04 "How to check" already say it is a sum, probably not 0 even when every case passes" with "the expert's notes 03 and 04 "How to check" already say it is a sum of every entry's exit status, the pushed Sys/ folder included, and 03 adds that it is probably not 0 even when every case passes"
+D19.199	ok	expert/dolphin/03 "In flux at the pin"; src: dolphin git show 083f3a7e (author 2025-06-20), b0e2a28e, 989a95a1, 4aaecbb1; merge-base: 083f3a7e and b0e2a28e in tag 2603, 989a95a1 and 4aaecbb1 first in 2606; chain show D19.387	none	none
+D19.201	ok	expert/dolphin/03 "Not covered"; src: dolphin Source/Core/Core/Core.cpp:99,218,249,628-662 (EmuThread becomes the CPU thread); JitBase.h:77-79; chain show D19.191	none	none
+D19.202	ok	expert/dolphin/04 sections 1 and 6; src: dolphin JitArm64/JitArm64_RegCache.h:20-26 at the pin	none	none
+D19.203	ok	expert/dolphin/04 section 3; src: dolphin JitArm64/Jit.cpp:60-100, JitInterface.cpp:48-79, PowerPC/PowerPC.cpp:201-225,243-248,335-342; chain show D19.95	none	none
+D19.204	ok	expert/dolphin/04 section 5; src: dolphin Source/Core/Common/Arm64Emitter.cpp:110-123, Arm64Emitter.h:1464-1470, JitArm64/Jit.cpp:1083-1093	none	none
+D19.205	ok	expert/dolphin/04 section 5; src: dolphin Source/Core/Common/Arm64Emitter.cpp:685-704; chain show D19.215	none	none
+D19.206	ok	expert/dolphin/04 section 5; src: dolphin Source/Core/Common/Arm64Emitter.h:1056-1057	none	none
+D19.207	ok	expert/dolphin/04 section 5; src: dolphin git show 596b2901 (first tag 2512), 84261cfc (first 2603), 058c7021 (2026-05-01, first 2606); all three ancestors of refs/tags/2609 (2609b not in the clone); chain show D19.1	none	none
+D19.208	ok	expert/dolphin/04 section 6; src: dolphin JitArm64/JitArm64_RegCache.cpp:441-480	none	none
+D19.209	ok	expert/dolphin/04 section 6; src: dolphin JitArm64/JitArm64_RegCache.cpp:750-790,947-956	none	none
+D19.210	ok	expert/dolphin/04 section 6; src: dolphin JitArm64/JitArm64_RegCache.h:56-59	none	none
+D19.211	ok	expert/dolphin/04 section 6; src: dolphin JitArm64/JitArm64_RegCache.h:71-82; git show 2995aa5b (author 2024-09-01, commit 2025-11-16), first tag 2512	none	none
+D19.212	ok	expert/dolphin/04 section 6; src: dolphin git show 49e9cd42 (2025-11-17, first tag 2512), da45cbe8 (2026-06-08, first tag 2609); chain show D19.1	none	none
+D19.213	ok	expert/dolphin/04 section 7; src: dolphin JitArm64/JitAsm.cpp:97-175 at the pin	none	none
+D19.214	ok	expert/dolphin/04 section 7; src: dolphin JitArm64/Jit.cpp:193-210, JitArm64/JitAsm.cpp:238-275,793,1013	none	none
+D19.215	ok	expert/dolphin/04 section 8; src: dolphin JitArm64/Jit.cpp:44-50,69-80	none	none
+D19.216	ok	expert/dolphin/04 section 8; src: dolphin JitArm64/Jit.cpp:1125-1160	none	none
+D19.217	ok	expert/dolphin/04 section 8; src: dolphin JitArm64/Jit.cpp:1091-1093	none	none
+D19.218	ok	expert/dolphin/04 section 9; src: dolphin JitArm64/JitArm64Cache.h:32-33, JitArm64Cache.cpp:70-91	none	none

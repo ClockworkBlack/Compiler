@@ -1,0 +1,24 @@
+{
+        "_comment" : "vkjson is deprecated, and will be replaced in a future release",
+        "apiVersion" : 4210688.0,
+        "deviceGroups" : 
+        [
+                {
+                        "devices" : 
+                        [
+                                0.0
+                        ],
+                        "subsetAllocation" : 0.0
+                }
+        ],
+        "devices" : 
+        [
+                {
+                        "VK_EXT_custom_border_color" : 
+                        {
+                                "customBorderColorFeaturesEXT" : 
+                                {
+                                        "customBorderColorWithoutFormat" : 0.0,
+                                        "customBorderColors" : 0.0
+                                }
+                        },

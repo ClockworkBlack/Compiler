@@ -43,7 +43,8 @@ The same labels as the rest of the repository ([FPS research](../fps/README.md))
 | Label | Meaning |
 |---|---|
 | **[F7]** | Measured or read on the owner's Galaxy Z Fold 7 |
-| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device, which the text names |
+| **[F7-other]** | Measured or read on another Galaxy Z Fold 7, which the text names |
+| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names |
 | **[other]** | Measured on different hardware, which the text names |
 | **[doc]** | Read in a specification, registry, source code, release notes, wiki or official documentation |
 | **[vendor]** | A vendor's statement about its own product |

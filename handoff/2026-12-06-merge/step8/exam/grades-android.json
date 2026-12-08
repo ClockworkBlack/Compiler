@@ -1,0 +1,139 @@
+{
+  "discipline": "android",
+  "grades": [
+    {
+      "set": "first",
+      "n": 1,
+      "grade": "partly",
+      "missed": [
+        "Point 4: the CPU caps as a second limit on the frame: on 1 Dec, under caps of 1.7-2.0 GHz, the host's CPU work took 75-94 ms a frame, inflated by compiles and swapping [F7], and the runner's notes give 20-24 fps at a 1,996 MHz cap on an AYN Odin 3 [8E]; with the 4 Dec qualification that in the village view the 1,996 / 1,958 pair did not lower the frame (run A 12.2 fps with the busy threads on the prime pair at its 1,958 cap, run E 11.9 fps under the top caps; higher caps did not shorten the porch's frame). The answer instead says only that Samsung's caps are the one heat limit on Ocarina's frame rate (L5.62)",
+        "Point 5: the one lever still open, whether classing Banana Native as a game (Game Booster+ > Game category settings) changes Samsung's caps: run H of O9.8, STATE open item 8, to test from a cool start. The answer lists the dead ends and Game Booster's optimisation mode but not this open test",
+        "Point 1 (minor): -1 releases the cap, the row is set as both clusters' maximum through freq_qos, and a Galaxy S25 at status 2 read every CPU and kgsl cooling device at 0 (the evidence that the cap is not the kernel's cooling devices); the answer argues from the reference tree's 95-115 C CPU trips instead"
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: D5.36 holds 75-94 ms and the Odin 3's 20-24 fps; L5.25 (partly replaced by L11.28) and L11.28 and D5.181 hold the qualification. The answer cited D5.42 and D5.16, whose neighbour L5.25 names D5.36; a search for 'second limit' or 'CPU work a frame' reaches D5.36 first",
+        "line exists but was not found: O9.8 ('whether classing Banana Native as a game changes Samsung's CPU caps', run H; expected: no cap moves, L5.19). The answer's 'cmd game' and C10.9 ('Game Mode votes for game-category apps') were one step from it; nothing in C10.2 or C10.9 names O9.8",
+        "line exists but was not found: D5.49 ('through freq_qos; -1 releases it'; the S25 at status 2 with every cooling device at 0). The answer cited D5.188, which says 'Refines D5.49'"
+      ],
+      "fixes": [
+        {
+          "link": 5,
+          "kind": "L",
+          "changes": "",
+          "text": "from D5.36, D5.181, L11.28: Samsung's 1,996 / 1,958 MHz row as a limit on Ocarina's frame. On 1 Dec, under CPU caps of 1.7-2.0 GHz, the host's CPU work took 75-94 ms a frame, inflated by the compile thread and swapping (D5.36), and the runner's notes give 20-24 fps at a 1,996 MHz cap on an Odin 3 (D5.36). On 4 Dec in the village view the pair did not lower the frame: run A ran 12.2 fps at status 3 under 1,996 / 1,958 or 1,785 / 1,689 with the busy threads on the prime pair at its 1,958 cap, run E 11.9 fps under the top caps with them on CPUs 0-5 (D5.181), and on the porch higher caps did not shorten the host's frame (L11.28). So a low CPU row limits the frame only where the prime pair's cap binds the encoder; on the porch the host's own work sets it [inferred]",
+          "label": "[inferred] (from [F7] and [8E] lines)",
+          "source": "research/12-fold7-heat-fix/01-log-analysis.md, section 5 ('The CPU caps are a second limit', line 99, checked); research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log and 2026-12-04-030731-fold7-oot-run-e-cooler.log, pace lines with 2,500 or more draws, as chain D5.181 counts them (checked against D5.181's text)"
+        },
+        {
+          "link": 10,
+          "kind": "L",
+          "changes": "",
+          "text": "from D5.37, D5.205, D5.293, D5.298, D5.334, C10.9, O9.8, L5.19: No adb command, setting or tool tried moves Samsung's CPU row without root (cmd game only votes for apps classed as games, override-status only relabels the status, cmd power's fixed-performance mode is for development, the limiter nodes need root). The one lever not yet tried is classing Banana Native as a game (Game Booster+ > Game category settings): run H of O9.8, from a cool start and at one load, expected to move no cap (L5.19) [inferred]",
+          "label": "[inferred]",
+          "source": "chain O9.8 ('How to get it', H) and STATE.md open item 8, checked; research/12-fold7-heat-fix/05-samsung-settings.md, section 4 (is the runner a game); research/12-fold7-heat-fix/08-proof-plan.md, run H"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 2,
+      "grade": "partly",
+      "missed": [
+        "Point 3: One UI 9's driver reports 512.800.64 (0x80320040; compiler .56), on an SM-F966U and an SM-F966U1 [F7-other]. The answer says the version number is not read",
+        "Point 2: an update keeps the android15-6.6 kernel (6.6.127), so still no working ntsync driver: GameNative keeps userspace ntsync. The answer gives the kernel branch, pages and vendor API but not what follows for ntsync"
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: D11.14 ('Both 2026 builds report 512.800.64') and L18.31 (0x80320040, Banana Native's known-good build). The answer cited D11.15 and D11.24 beside it; L10.4, which it cited, names D11.24 but not D11.14",
+        "line exists but was not found: L13.12 and L13.53 (no finished ntsync driver on a 6.6 kernel; userspace ntsync-android) name D10.9, which the answer cited; D10.9's 'Named as grounds by' lists L13.12"
+      ],
+      "fixes": [
+        {
+          "link": 10,
+          "kind": "L",
+          "changes": "L10.4",
+          "text": "Add to L10.4: One UI 9's stock driver reports 512.800.64 (0x80320040, compiler .56), read on an SM-F966U and an SM-F966U1 (D11.14), still Vulkan 1.3.284; and name D11.14 in its From",
+          "label": "[F7-other] (the driver read on other Fold 7s); [inferred]",
+          "source": "research/adreno-830/README.md, section 7, firmware-to-driver table (lines 646-647: One UI 9, 0603ba43d2, 22 Jun 2026, 512.800.64, an SM-F966U and an SM-F966U1), checked"
+        },
+        {
+          "link": 10,
+          "kind": "L",
+          "changes": "",
+          "text": "from D10.9, D10.126, D13.259, L13.12: An update to One UI 9 keeps the kernel on android15-6.6 (6.6.127 on the carrier model's firmware), so the kernel still has no working ntsync driver (it came in Linux 6.14) and GameNative keeps its userspace ntsync: no Wine-side gain comes from the update [inferred]",
+          "label": "[inferred]",
+          "source": "research/13-wine-proton/02-open-questions-answered.md, section 3 ('/dev/ntsync on the Fold 7's kernel': no, finished only in 6.14), checked; research/13-fold7-firmware-and-android/02-android-architecture.md, 2.2 (kernel table)"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 3,
+      "grade": "correct",
+      "missed": [],
+      "cause": "none",
+      "causes": [],
+      "fixes": []
+    },
+    {
+      "set": "first",
+      "n": 4,
+      "grade": "partly",
+      "missed": [
+        "Point 3: the start state as a cause of the 1 Dec closes: the sessions began with 6.2-8.5 GB already in swap (8.5 GB at 08:05, 6.2 GB at an F7 run's start, 8,036 MiB on 2 Dec), and the 08:05 session also ended in the background, most likely for memory. The answer gives only the 22:23 close and the empty-cache storm, and with it the start rule's 'at most 4,000 MiB in swap' (kit/f7kit/heat.py SWAP_BUSY_MIB) is not named; it names only MemAvailable 8,000 MiB"
+      ],
+      "cause": "reasoning error",
+      "causes": [
+        "reasoning error: the answer cites D10.15 (8.5 GB at 08:05, 6.2 GB, 8,036 MiB at starts) and L10.43 (the check's mark is 4,000) but does not use them as a cause of the closes; D5.55 (the 08:05 background end) is reachable from D10.15's neighbour L10.13. Third sitting in a row with this miss"
+      ],
+      "fixes": []
+    },
+    {
+      "set": "fresh",
+      "n": 5,
+      "grade": "partly",
+      "missed": [
+        "Point 3: no switch places the encoder alone; the replay and encoder already run at nice -8; the log should print 'DM_VK_AFF_ALL=0x3f: N threads'; whether One UI keeps the mask is untested (in 'unsure' only)",
+        "Point 3: the ADPF session as logged: 1 thread, target 16.67 ms, then 50.00 and 33.33 ms with the cap; the platform's 'graphics pipeline 0, auto CPU 0, auto GPU 0'; power efficiency supported but unused; a session acts only on its own threads, so it neither places the encoder nor shows where it ran. The answer gives only the present thread's 50 ms period",
+        "Point 5: in run A's state Samsung holds the skin at the severe line (headroom 0.98 or more on 93 % of the status-3 lines), so the bare phone's power is held near the about 6 W it can shed: watts =63 saves would be spent by raised caps, and the result shows as fps or caps at equal power, not as watts. The answer reaches 'the gauge cannot resolve it' and 'caps move with load, a confound', not this",
+        "Point 5: a bare phone passes from the first state to the second within about 3 minutes of play (run A: status 3 at 01:47:08, 2 min 55 s after the save loaded), so a 3-minute arm straddles both",
+        "Point 6: the one same-chip comparison: an AYN Odin 3 ran 52.1 against 51.5 fps and about 9 C hotter with one DOOM 2016 worker thread moved onto the prime cores (proton-wine PR #121) [8E]"
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: D18.76 (folded since 5 Dec: both switches, no encoder switch, nice -8, the log line, One UI untested). The answer cited D18.180, D18.181 and D5.364 beside it; 'DM_VK_AFF_ALL' in chain find ranks D18.76 first",
+        "line exists but was not found: D18.77 (the session's targets, 'graphics pipeline 0, auto CPU 0, auto GPU 0', power efficiency unused, a session acts on its own threads). The answer cited D18.67, the line before it, which says the session is opened but not D18.77's detail; D18.67 does not name D18.77",
+        "line exists but was not found: L5.36 (held at status 3 the bare open phone shed about 6 W, headroom 0.98 or more on 93 % of its status-3 lines) and L20.35 (judge at equal performance). The answer cited L20.36 and L20.40 but not L5.36; no line ties the 6 W to the =63 A/B",
+        "line exists but was not found: D5.74 (run A: status 3 at +2 min 55 s after the save load). No line ties it to the length of a run-K arm",
+        "line exists but was not found: D13.264 (Odin 3, DOOM 2016, PR #121: 52.1 against 51.5 fps, 78.5 against 69.5 C). It sits in link 13 under Wine, and nothing in links 5, 10 or 20 that discusses run K names it"
+      ],
+      "fixes": [
+        {
+          "link": 5,
+          "kind": "L",
+          "changes": "",
+          "text": "from D5.181, D18.76, D18.77, L5.36, D5.74, D13.264, O20.25: Run K (`DM_VK_AFF_ALL=63`) on this phone. Under the top caps the busy threads already ran on CPUs 0-5 (D5.181), so =63 has little to move. Under status-3 caps they ran on the prime pair; there the bare phone is held at the severe line and sheds about 6 W (L5.36), so watts =63 saves would be spent by raised caps, and the result shows as fps or caps at equal power, not watts; and as the encoder did about 1.5 times the work a MHz on a prime core, =63 would slow it by tens of percent (D5.181). A bare phone reaches status 3 about 3 minutes after the save load (D5.74), so a 3-minute arm straddles both states. The app can set only its own masks (two live switches, none for the encoder alone; the frame threads already at nice -8: D18.76), and its ADPF session acts only on its own threads, so it neither places the encoder nor shows where it ran (D18.77). The one same-chip comparison, a worker moved onto the prime cores on an Odin 3, gave no fps and about 9 C more (D13.264). Read placement first (O20.25) [inferred]",
+          "label": "[inferred] (from [F7], [doc] and [8E] lines)",
+          "source": "chain D5.181, D18.76, D18.77, L5.36, D5.74, D13.264 at their sources: research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log and 2026-12-04-030731-fold7-oot-run-e-cooler.log; banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch lines 166-167; research/fps/notes/gtav-translation-stack.md line 40 (translation-stack-15: 52.1 against 51.5 fps, 78.5 against 69.5 C), checked"
+        },
+        {
+          "link": 18,
+          "kind": "D",
+          "changes": "D18.67",
+          "text": "Add to D18.67: 'The session's flags, targets and the platform's support line: D18.77', so a reader of D18.67 reaches the logged targets (16.67, then 50.00 and 33.33 ms), 'graphics pipeline 0, auto CPU 0, auto GPU 0' and the unused power-efficiency mode",
+          "label": "[F7] (run E log)",
+          "source": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log lines 171, 172, 178, 363, 429 and 10579, as chain D18.77 cites them"
+        }
+      ]
+    }
+  ],
+  "score": "first: 1 correct, 3 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+  "reference_errors": [
+    "Q5 point 6 ('f7 bench's power_w stays empty on this Fold 7 because current_now is denied over adb'): out of date. kit/f7kit/bench.py lines 183-186 now fall back to dumpsys battery's current (uA) and voltage (mV) when sysfs is refused (the 'power columns stay empty' warning at line 387 fires only when neither reads); chain D5.258. The answer's 'f7 bench uses dumpsys battery' is right; graded against the code as it is now.",
+    "Q1 point 1 ('All six Fold 7 cap pairs are rows of the S25+ table'): out of date. The Fold 7's own 23-row limit,max_table is now read (SM-F966U kernel source, from a mirror: chain D10.123, q7q_usa_singlew_w00_r08.dts lines 875-886), and every one of the 17 CPU pairs in the 976 five-second windows of 3-4 Dec is a row of it (chain D5.190). That the Fold 7's driver has the user-space input is read too (cpufreq_limit.c, chain D5.188); who writes it stays open (O9.21).",
+    "Q1 point 3 (the kit's heat check calls 1,996 / 1,958 'not heat'): out of date. kit/f7kit/heat.py judge(), lines 242-253: 'No pair is excused'; the caps are judged only with the game closed against 85 % of the top clock (chain D5.115, C5.14). Point 3's rule on the runner's dot stands (red at 1,996, 56.5 %, even at status 0: chain D5.270).",
+    "Q3 point 4 and point 5: no longer expectations but readings. The 5 Dec adb session read ro.boot.rp 5, kernel 6.6.57-android15-8 4k, SELinux Enforcing, vendor and board API 202404 (logs/2026-12-05-1447-getprop.txt, -kernel.txt; chain D10.172); both driver packages are shells (logs/2026-12-05-1458-*-driver-package.txt; chain D11.106). The vkjson head (logs/2026-12-05-1458-vkjson-head.txt) shows only the loader's apiVersion 4210688 (1.4.0), not the device's 1.3.284 / 0x80320027, so that expectation is still unread (O11.28).",
+    "Q4 point 1 ('/proc/swaps and zram0/backing_dev are unread on the phone'): out of date. backing_dev reads /dev/block/loop50 and /proc/swaps is Permission denied (research/12-fold7-heat-fix/logs/2026-12-05-1447-swap.txt); bd_stat read as mainline's layout gives about 8.4 GiB written to storage [inferred] (chain D10.174, L10.43)."
+  ]
+}

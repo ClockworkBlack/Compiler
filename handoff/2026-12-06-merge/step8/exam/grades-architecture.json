@@ -1,0 +1,122 @@
+{
+  "discipline": "architecture",
+  "grades": [
+    {
+      "set": "first",
+      "n": 1,
+      "grade": "partly",
+      "missed": [
+        "Point 5: the fixes that have to sit inside the engine, since one app cannot reach another's cache, with their numbers: upstream's bounded waits (a draw waits at most 200 ms, a frame's waits share 100 ms), patch 0003's 2,048 MB of MemAvailable held back before compiles are counted and its 4,096 MB prewarm mark (every prewarm thread but the first waits under it), and PR #697 (graphics pipelines before compute; on an Odin 3 [8E] worst frame 11.2 to 4.6 s, frame-path pipelines 157 to 59). The answer cites D6.22, which holds all of it, but gives only 'one compile at a time under 4 GB' (third sitting with this miss).",
+        "Point 4, a detail: the 1 Dec prewarm share, 29 % of the app's CPU time by the first pause (51.98 of 178.09 CPU-seconds; 1,930 of 3,469 pipelines made), beside 2 Dec's 45 %."
+      ],
+      "cause": "reasoning error",
+      "causes": [
+        "reasoning error",
+        "line exists but was not found: D5.11 holds the 29 % (51.98 of 178.09 CPU-seconds, 1,930 of 3,469); L10.32, which the answer's L10.34 neighbours, names it, and 'chain find prewarm 29' returns it first"
+      ],
+      "fixes": [
+        {
+          "link": 5,
+          "kind": "L",
+          "changes": "",
+          "text": "From D5.11, D5.41: the prewarm compile thread's share of the app's CPU time rose from 29 % (51.98 of 178.09 CPU-seconds by the first pause, 1 Dec 23:30) to 45 % (66 of the first 147 s, build 4 at the title, 2 Dec); on neither day did its list of 3,469 keys finish, so on both a cold or emptied cache, not the game's scenes, took the largest single share of the CPU.",
+          "label": "[F7] (the owner's phone)",
+          "source": "research/12-fold7-heat-fix/README.md, findings table row 4 (29 %, 1,930 of 3,469); kit/manifests/oot-switch2.json, results, the 2 Dec 14:39 entry (66 s of the first 147 s, 45 %), checked 8 Dec"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 2,
+      "grade": "partly",
+      "missed": [
+        "Point 1, the process model: an ADPF hint session takes only threads of the calling process (EINVAL or EPERM otherwise), Wine and FEX run as GameNative's child processes and the Switch 2 runner has its own ':game' process, so no launcher-wide governor (report 08's) can exist and each engine must hold its own session. The answer gives only 'no app can set another's ... performance-hint session' (third sitting with this miss).",
+        "Point 2, parts: official GameNative's Automatic FPS reduction steps a 30 cap to 23 (the cap, round(3/4) and round(1/2) of it), which is why the limiter sits at 30 with Automatic FPS reduction off; 40 and 24 only once the panel reads 120 Hz; each engine must round or refuse an f7.cap it cannot hold.",
+        "Point 6, three dead ends: a com.tencent.ig package disguise (the clamp held whatever the package [other]); an onTrimMemory profile (since Android 14 nothing reaches a game in front); the Samsung Performance SDK (held a request at most 1 s on a Galaxy Z Fold 8 Ultra [other], no frame-rate gain; GameNative asks with timeout 0 and starts with Power Control off)."
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: D4.11 holds it; L4.6, which the answer cites, names D4.11 first among its grounds, and 'chain find ADPF process' reaches it",
+        "line exists but was not found: L17.10 and D17.99 (30 steps to 23) and B4.1 ('round or refuse caps they cannot hold'; the answer cites B4.1 for the contract only)",
+        "line exists but was not found: C4.2 and B4.9 (com.tencent.ig), B4.12 (onTrimMemory), D17.45 (Performance SDK); STATE's do-not-build list names the first two"
+      ],
+      "fixes": [
+        {
+          "link": 4,
+          "kind": "L",
+          "changes": "",
+          "text": "From D4.11, D4.21, B4.1, B4.9, B4.12, D17.45, L17.10: the shell's heat-and-cap policy splits at the process boundary. From outside, without root, it can launch each app explicitly, read heat and caps over adb and gate a start (f7 heat check); the cap, the clock floor or ADPF session, the pipeline cache and the driver stay inside each engine, because an ADPF session takes only its own process's threads and Wine and FEX are GameNative's child processes and the runner its own ':game' process (D4.11), and each engine must round or refuse a cap it cannot hold (B4.1; official GameNative's adaptive cap steps 30 to 23, so limiter 30 with Automatic FPS reduction off: L17.10). Dead ends: a launcher-wide governor (D4.11), a com.tencent.ig disguise (B4.9), an onTrimMemory profile (B4.12), the Samsung Performance SDK (a request held at most 1 s on a Galaxy Z Fold 8 Ultra, no gain; GameNative asks with timeout 0: D17.45), and Keep GPU clock up (adds heat).",
+          "label": "[doc]; [other] (Galaxy Z Fold 8 Ultra, the SDK test)",
+          "source": "research/11-claude-fact-check-of-gemini-f7rk-unified.md, section 3 row D10a and section 5 'Process model'; research/fps/02-fold-7-heat-power-and-samsung-limits.md, section 4 ('The Samsung Performance SDK'); kit/gamenative/README.md, 'If you stay on official GameNative' (next step under 30 is 23), checked 8 Dec"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 3,
+      "grade": "partly",
+      "missed": [
+        "Point 3: the F7 APK is GameNative's modern (Play) flavour, target SDK 36 and ARM64 only (the workflow runs assembleModernRelease), while the owner plays the legacy target-28 APK, so W^X, the Play build's feature cuts and patch 0002 are live in it, which is why its results do not transfer one-to-one; F7 Wine must be imported again [inferred]. The answer cites L16.13 ('results would not carry over') but not why (third sitting with this miss).",
+        "Point 2, the reason the owner's key goes on before the first install: a later key change forces an uninstall, which deletes the F7 app's 125 GB download."
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: L16.10 (Play flavour, target 36, W^X, 0002 live) and D16.8 (the flavours); L16.13, which the answer cites, names L16.10 in its text",
+        "reasoning error: the answer cites D16.40 and D8.37 and orders sign-then-download, but does not draw the consequence"
+      ],
+      "fixes": [
+        {
+          "link": 16,
+          "kind": "L",
+          "changes": "L16.13",
+          "text": "Add to L16.13's last clause: its results would not carry over to the official app, because the F7 app is the modern (Play) flavour, target SDK 36 and ARM64 only, under W^X and with the Play build's cuts, against the owner's target-28 legacy APK (L16.10, D16.8); and since a later key change forces an uninstall that deletes its own GTA V download, sign it with the owner's key before the first install (D16.40, D8.37).",
+          "label": "[doc]; [inferred] (the consequence)",
+          "source": ".github/workflows/gamenative-f7.yml, 'Build the modern release APK' (assembleModernRelease, line 118); kit/gamenative/README.md, 'Build' (c0115b2: target SDK 36); research/gamenative/01-builds-and-versions.md, section 2, checked 8 Dec"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 4,
+      "grade": "correct",
+      "missed": [],
+      "cause": "none",
+      "causes": [],
+      "fixes": []
+    },
+    {
+      "set": "fresh",
+      "n": 5,
+      "grade": "partly",
+      "missed": [
+        "Point 3: the GameNative F7 APK's Corresponding Source is c1dc119 with the patches as applied, 0001-0004 and 0006 for GameNative-F7-c0115b2 (the APK still on refs/builds/gamenative-f7, 7742999, on 8 Dec), not 'the six F7 patches (0001-0006)'. The answer has it right in Q3 (D16.83, L16.22). Same miss as on 5 Dec.",
+        "Point 6: no code from today's lsfg-vk may enter (CC BY-NC-ND 4.0 since 27 Aug 2026). The answer gives it under Q4, not here.",
+        "Point 4: the second way to close the stage question: obtain upstream's statement that v0.3.54's APK was built from 41b24b42ee and archive it with the source (the answer gives only the macOS rebuild-and-compare, or building its own stage)."
+      ],
+      "cause": "reasoning error",
+      "causes": [
+        "reasoning error: D16.83 and L16.22, which the answer cites in Q3, name c0115b2's patches",
+        "line exists but was not found: L18.16 ('no code from today's lsfg-vk'), on which C18.6, cited here, rests; D18.48",
+        "chain lacks the line: no chain or staged line gives the upstream-statement option; audit 04's error 2 does"
+      ],
+      "fixes": [
+        {
+          "link": 18,
+          "kind": "L",
+          "changes": "",
+          "text": "From D18.82, D18.379: two ways close the packer stage's provenance, which today's checks (the APK's SHA-256, the refusal of changes to the stage's four source paths, three of six libraries compared, a mismatch only warning) cannot: rebuild the stage from upstream's android/ondevice scripts on a macOS runner and compare hashes, or obtain upstream's statement that v0.3.54's APK was built from 41b24b42ee and archive it with the source. Under GPLv3 the F7 publisher, not upstream, owes the source of what it conveys; the stage's permissive parts (Python, SPIRV-Tools under Apache-2.0 with its NOTICE, Capstone, zbic) need their notices either way.",
+          "label": "[report] (audit 04, error 2; medium expertise on the legal reading, not legal advice); [doc] (the workflow)",
+          "source": "audit/2026-12-04-grading/04-apps-emulators.md, Errors, item 2 (lines 286-295), checked 8 Dec; .github/workflows/banana-native-f7.yml, the stage step and the three-library comparison (line 136, warning only)"
+        }
+      ]
+    }
+  ],
+  "score": "first: 1 correct, 3 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+  "reference_errors": [
+    "Q2 point 2: 'the official ladder goes 60, 45, 30, 23' is no single ladder. GameNative's Automatic FPS reduction takes the cap, round(3/4) and round(1/2) of it, dropping rungs under 20: from 60 it is 60, 45, 30; from 30 it is 30, 23; from 40 it is 40, 30, 20. Sources: chain D17.99 (AdaptiveFpsCap.ladderFor, v1.4.1 and master 9b6794910); kit/gamenative/README.md, patch row 0001 ('60 -> 45 -> 30') and 'If you stay on official GameNative' ('its next step under 30 is 23'; 'official ladder 40, 30, 20').",
+    "Q2 point 3 (restating the 6 Dec mark): the kit's start gate is headroom 0.55 for f7 heat check and heat wait, while heat.judge()/wait() without a mark and f7 heat log keep 0.70. Sources: kit/f7kit/heatlog.py START_TEST_HEADROOM and START_OK_HEADROOM; chain D5.192, C5.27.",
+    "Q3 point 6: 'read the moved prerelease tag before any rebuild' is superseded: the F7 app is to be rebuilt on GameNative master at or after #2562, since c1dc119's and f674209's wrapper archives most likely break Turnip in Samsung's game processes, and the 1.4.2 prerelease is to be skipped. Sources: research/STATE.md, 'GameNative F7 patches' and open item 12; chain L16.22, B16.4.",
+    "Q5 point 1: the refs moved since 5 Dec. On 8 Dec refs/builds/banana-f7 is 16d7c53 (7 Dec 16:39 UTC, 'Banana Native F7 build of 166310457828...', banana-native-f7-v0.3.54-c3173fc4.apk with SHA256SUMS, apk-compare.txt, build-info.txt and a pack-fit report, no COPYING or NOTICE); its source commit 1663104 is only on the session branch ccr-5756739d-dxf694, which sharpens point 5; refs/builds/gamenative-f7 is still 7742999 (GameNative-F7-c0115b2 in two parts); refs/builds/banana-f7-review is 33846b2, 1,850 files, none under the stage's source paths, no COPYING or android/NOTICE.md. Sources: git ls-remote origin 'refs/builds/*' and git ls-tree of each, 8 Dec 2026; chain D6.110.",
+    "Q4 point 3 and Q5 point 3: 'patches 0001-0015' no longer fits the APK on refs/builds/banana-f7: its build-info.txt lists 11 picks (024b2509 among them) and patches 0001-0004 and 0006-0016 (0005 withdrawn). Sources: build-info.txt on 16d7c53, read 8 Dec 2026; research/STATE.md, 'Banana Native F7'; chain D6.110."
+  ]
+}

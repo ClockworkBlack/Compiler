@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VHD16	fold	14	D14.81, D14.82, D14.145, D14.149	none	yes
+VHD17	fold	14	D14.146, D14.145, D14.82	none	yes
+VHD18	fold	14	D14.85, S14.6	none	yes
+VHD19	fold	14	D14.84	date of cc418519 added from git log	yes
+VHD21	fold	14	D14.147, D14.81, D14.184, D14.11	the staged list restates D14.147; only the alpha-to-coverage case and format emulation are new	no: most of the staged line is D14.147; a reader might call the rest held
+VHD22	fold	14	D14.80, D14.81, D14.11	none	yes
+VHD23	fold	14	D14.11, L14.31, D14.36, D14.148, D14.8	none; the compute clause moved to VHD26	yes
+VHD24	fold	14	D14.82, D14.146	the Direct3D 11 sample-count constant (staged in Belongs to) added from the same section; the compute clause moved to VHD26	yes
+VHD25	fold	14	D14.147, D14.145	none	yes
+VHD26	fold	14	D14.81, D14.82, L14.31	none	yes
+VID1	fold	14	D14.18, D14.83, D14.121, D14.80	the staged names, the 8-core split and High priority are already in D14.83, D14.121 and D14.80; folded the rest	yes
+VID3	fold	14	D14.19, D14.86, L14.6, D14.75	the staged 'a driver switch' is not in the source; left out	no: the report marks the section [inferred]; another batch's VHD14 says a feature-bit change makes old IR entries miss, which a driver update could do
+VID4	fold	14	D14.75, D14.162, D14.67, D14.33, D14.19	none; the dump-path clause left to VJD4	yes
+VID5	fold	14	D14.38, D14.55	none	yes
+VID6	fold	14	D14.32, D14.121, D14.157, D14.148	the source prints kB under 1 MiB; two staged lines already in D14.32 and D14.121 left out	yes
+VID7	fold	14	D14.67, D14.65, D14.125, D14.162	per-commit dates added from git log	yes
+VID8	fold	14	D14.20, D14.67, D14.68	the pin ffb2ce3d (29 Nov) is left to D14.67	yes
+VID9	fold	14	S14.6, D14.32, D14.70	rename commit 54746cea added from the source	yes
+VID10	fold	14	D14.177, D14.178	staged 'runs Direct3D 9 shaders in 32-bit float' narrowed to their reduced-precision math, as the flag controls	yes
+VID12	fold	14	D14.4, D14.59, D11.270, D12.402	udiv clause left to VID15; buffer clause already in D11.270	yes
+VID13	fold	14	D14.186, D14.187, D12.186	none	yes
+VID14	fold	14	D14.38, D14.55	none	yes
+VID15	fold	14	D14.186, D11.270	the source keeps a constant non-zero divisor as it is; written	yes
+VID16	fold	14	D14.4, D14.59, D14.186	none	yes
+VID17	fold	14	D14.187, D14.186	none	yes
+VJD1	fold	14	S14.6, D14.78	the source extends only arrays with possible out-of-bounds access; written	yes
+VJD2	fold	14	D14.223, D11.270, D12.402	default, range and formula already in D14.223; folded Turnip's 64, the push data and dxvk.conf's purpose	yes
+VJD3	hold	14	D14.10, D12.109, L14.18, L15.23, D15.3	none	no: could also be held as D14.10 with D12.109; either way nothing new reaches the chain
+VJD4	fold	14	D14.78, D14.33	none	yes
+VJD5	hold	14	VID15, D14.186	none	yes
+VJD6	fold	14	D14.79, D14.67, C14.4	none	no: report only; the six dxbc-spirv hashes cannot be resolved in the shallow submodule clone
+VJD7	fold	14	D14.18, D14.121, D14.83	none	yes
+VJD8	fold	14	D14.10, D14.220, D14.227, L14.18, L15.23	the maxFeatureLevel sentence already in D14.220; left out	yes
+VJD9	fold	14	D14.5, D14.14, D14.49	the Adreno 830 consequence taken from Belongs to and the report's table, labelled [inferred]	yes

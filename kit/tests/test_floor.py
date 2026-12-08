@@ -31,7 +31,58 @@ class FloorTest(unittest.TestCase):
         r = stats.floor_test(*run(31), 30)
         self.assertEqual(r["result"], "strict", r["reasons"])
         self.assertEqual(r["late_pct"], 0)
-        self.assertEqual(r["judged_minutes"], 31)
+        # 30, not 31 (changed 8 Dec 2026, chain D20.72, D20.97): run(31)'s last frame, at 1,860.015 s, is alone in
+        # minute 32, a stub, which is no longer judged; minutes 2 to 31 are
+        self.assertEqual(r["judged_minutes"], 30)
+        self.assertEqual(r["stub_minute"], {"minute": 32, "frames": 1, "seconds": 0.0})
+
+    def test_a_stub_last_minute_is_not_judged(self):
+        """D20.72's case: a capture ends on a few seconds of a minute, which must not count as a judged minute or
+        swing a minute's late share."""
+        def with_stub(minutes, stub_s=1.5):
+            times, ivs = run(minutes)                # its last frame is just past minutes * 60 s
+            t, x = times[-1], 40.0
+            while t < minutes * 60 + stub_s:        # the stub: 1.5 s of frames, its first one 40 ms (late)
+                t += x / 1000.0
+                times.append(t)
+                ivs.append(x)
+                x = 33.333
+            return times, ivs
+        t, i = with_stub(22)          # minute 1 plus 21 whole minutes, then the stub
+        self.assertEqual(sum(1 for x in i if x == 40.0), 1)
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["result"], "strict", r["reasons"])      # was practical: 'a minute had 2.2% late frames'
+        self.assertEqual(r["judged_minutes"], 21)
+        self.assertEqual(r["stub_minute"]["minute"], 23)
+        self.assertEqual(r["late_pct"], 0)
+        t, i = with_stub(20)          # minute 1 plus 19 whole minutes and a stub: 19 judged, too few
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["result"], "void", r["reasons"])        # was strict, with 20 judged
+        self.assertEqual(r["judged_minutes"], 19)
+        # a run that ends on a whole minute keeps it (V11's runs: chain D20.97)
+        times, ivs, x = [], [], 0.0
+        while x + 1 / 30 < 21 * 60:
+            x += 1 / 30
+            times.append(x)
+            ivs.append(1000 / 30)
+        r = stats.floor_test(times, ivs, 30)
+        self.assertEqual((r["result"], r["judged_minutes"]), ("strict", 20))
+        self.assertNotIn("stub_minute", r)
+
+    def test_a_freeze_that_ends_the_run_is_no_stub(self):
+        # the review of 8 Dec: 30 fps to 1,258 s, then one 1.9 s interval as the run's last frame. Its minute is
+        # whole in time, so it stays judged and the freeze fails the run (not VOID with 19 judged)
+        for last in (1259.9, 1261.0):
+            times, ivs, x = [], [], 0.0
+            while x + 1 / 30 <= 1258.0:
+                x += 1 / 30
+                times.append(x)
+                ivs.append(1000 / 30)
+            ivs.append((last - times[-1]) * 1000)
+            times.append(last)
+            r = stats.floor_test(times, ivs, 30)
+            self.assertEqual((r["result"], r["judged_minutes"]), ("fail", 20), (last, r["reasons"]))
+            self.assertNotIn("stub_minute", r)
 
     def test_two_percent_late_is_practical(self):
         r = stats.floor_test(*run(31, late_every=50), 30)

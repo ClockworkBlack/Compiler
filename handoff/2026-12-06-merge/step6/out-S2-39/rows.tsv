@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.298	ok	research/memory-maps/results/2026-12-03-maplimit-github-runner.txt:1-32; memory-maps/sources.md:20-23	none	none
+D10.299	unsure	research/fps/notes/verification/cross-memory-stability.verify.md row memory-stability-10; fps/notes/cross-memory-stability.md:253 (opened 2026-11-15); objects/01:55,317	Opened 15 Nov, S25 SM-S931W, Android 17, v0.3.25, system driver, 57,807 (earlier, aborted) and 54,975 (later) of 65,530 all check. The '7-14 fps in Gohma's dungeon where it had run 30' and 'open on 7 Dec' come only from the forge (git.eden-emu.dev, not reachable here) and are in no repository source; objects/01 line 55 says the issue was 'posted on 17 Nov'.	Keep the row; mark the 7-14 fps / 30 fps figures and 'open on 7 Dec' as read only on the forge, or drop them if the lead cannot re-read the issue.
+D10.300	unsure	research/objects/sources.md 'Samsung and the Fold 7' (lines 68-73); grep for F966W, fbc44a3bcc in research/kit/expert	objects/sources gives Android 16, 10.9 GiB for apps, inner screen 2184x1968 and PRs #216, #218, #219 (among others). The model SM-F966W, API 36, Turnip Mesa 26.2.3 `fbc44a3bcc` appear in no repository source (forge unreachable). objects/sources also says 'No Banana record gives a Fold 7's Qualcomm driver version'.	Lead to re-read PRs #216/#218/#219 on the forge for the model, API level and Turnip hash; if not confirmed drop 'SM-F966W', 'API 36' and the Mesa version/hash.
+D10.301	ok	research/pool/registry/vendor.yaml:7-15; research/pool/README.md:30	none	none
+D10.302	unsure	research/turnip-adreno830/sources.md:27 (title, Qualcomm engineer, 9 Aug sender clock, 8 Aug 20:23 UTC, archive URL 2026-August/587659); 07-watch-list.md:38	Title, Qualcomm author, 8 Aug 2026 20:23 UTC and 9 Aug (sender clock) check; watch-list confirms Linux support posted in August 2026 and that it is not for the Fold 7's Samsung kernel. 'Six-patch series', 'catalog entry' and 'device-tree nodes' are in no repository source (dri-devel archive not reachable here).	Confirm the patch count and contents at the archive, or reduce to 'a patch series'.
+D10.303	unsure	research/vulkan/09-performance-playbook.md:94,96; 11-what-it-means-for-the-fold-7.md:81-92; claims-ledger.md H-07; sources.md R2	Repository sources give: launched March 2026, free, open source promised for later in 2026, built on GFXReconstruct (and Eclipse Theia), Xclipse/Qualcomm/Arm. The exact date '9 Mar 2026', the quotation 'will become open source later this year' and 'the launch post does not say whether it profiles a retail, non-debuggable app' are not in them (Samsung post not reachable here).	Confirm date and quotation at the launch post; else write 'March 2026' and drop the quotation marks.
+M10.16	ok	kit/f7kit/doctor.py:28-66 (PROBES: 20 entries); doctor.py:4 (doctor.json)	none	none
+O10.1	ok	research/12-fold7-heat-fix/logs/2026-12-05-* (no gpudriverinfo, gpuwork or updatable_driver_all_apps read); research/13-fold7-firmware-and-android/06-open-questions-answered.md:69; chain show D10.172, D10.173, D11.106-108, D10.174	none	none
+O10.2	ok	chain show D10.174 (answers O10.2), D10.15, D10.17, C10.5, L10.13	none	none
+O10.3	partly	chain show D11.106 (answers O10.3: version 0.1.0, no libraries), L12.65, D12.49; research/13-fold7-firmware-and-android/04-coding-for-it.md:102 (4.8)	The mark 'Refined by L12.65' sits inside the quoted Was text ('...and which version Refined by L12.65.'), so it reads as part of the old question; L12.65 is also about the primaryCpuAbi test, not the version.	Move the mark outside the quotation: Was: "Whether Qualcomm's pre-release driver package on this phone holds a real driver, and which version" Refined by L12.65.
+O10.6	ok	research/12-fold7-heat-fix/logs/2026-12-05-1447-device-states.txt (6 states); chain show D18.27, D10.172, O19.14	none	none
+O10.9	partly	research/13-fold7-firmware-and-android/01-firmware.md:144, 07-verification-ledger.md:57, sources.md:23 (HTTP 520 on 2 Dec 2026 only); chain show D10.120 (portal down for maintenance on 5 Dec), D10.123, D10.124, D11.82	'HTTP 520 on 2 and 3 Dec': the sources give HTTP 520 on 2 Dec only; the maintenance notice is 5 Dec (D10.120). No source gives a 3 Dec 520.	When opensource.samsung.com answers (HTTP 520 on 2 Dec; down for maintenance on 5 Dec)
+O10.11	ok	chain show D10.174, D10.74, D10.76, D10.79, C10.13, C5.12	none	none
+O10.12	ok	chain show D10.55, S10.9, C10.5	none	none
+O10.13	ok	kit/f7kit/heat.py:54-55; kit/f7kit/bench.py:78 (SAMPLE_SCRIPT CEIL); chain show D10.101, D10.102, D10.134, D10.94, D10.91	none	none
+O10.14	wrong	chain-inbox/2026-12-04-gemini-research-2/f7_sitting.sh (exists; usage line 24-26; GET_POLICY in phase 2, line 239); chain show D10.92, L10.27	The link path reads ../chain-inbox/2026-16-04-gemini-research-2/f7_sitting.sh; the folder is 2026-12-04-gemini-research-2 (no 16th month), so the link is broken. Rest checks.	[f7_sitting.sh](../chain-inbox/2026-12-04-gemini-research-2/f7_sitting.sh)
+O10.15	ok	chain show D18.67, L10.28, D10.141, O10.21, O10.2	none	none
+O10.16	wrong	kit/f7kit/maps.py:19-21 (DEFAULT_MAX_MAP_COUNT = USHRT_MAX - 5 = 65,530); chain show D10.118, D10.119; kit/f7kit/cli.py:1391-1399	'We expect' says '61,530, Linux's default'. Linux's default is 65,530 (D10.118 and maps.py).	65,530, Linux's default, which the app's log assumes (D10.118, D10.119) [inferred]
+O10.17	ok	chain show D10.124, L5.59, L5.60	none	none
+O10.18	ok	chain show D10.120, D10.121, D10.172, D11.82, D11.107, D10.50, D11.48	none	none
+O10.19	ok	chain show O10.35 (refines O10.19), O10.9, O11.10	none	none
+O10.20	partly	chain show D11.107, D10.57, D10.94; research/13-measurement-gaps/notes/gap-gpu-clock-readers.md:12,52 (gpu_busy 0444, gpu_clock 0444, gpu_max_clock 0644)	'cpufreq_table (mode 0444)': no repository source gives that file's mode; D10.94 gives mode 0444 only for the folder's `info` file.	`info` (mode 0444) most likely readable [inferred]
+O10.21	ok	chain show O10.15, O10.31, D10.141	none	none
+O10.22	ok	chain show L7.43, O18.4	none	none
+O10.23	ok	chain show D10.174 (bd_stat read as mainline's first three fields), L10.43	none	none
+O10.24	ok	chain show D10.190, D10.136, L10.47, S10.1, S10.8, L10.7	none	none
+O10.25	ok	chain show D10.179	none	none
+O10.26	ok	research/adreno-830/notes/platform-vendor-features.md:252,379,769; chain show D10.259, L19.16, O11.4	none	none
+O10.27	ok	chain show D18.276, D7.29, D7.168, C10.1; kit/f7kit/doctor.py:60 (am memory-limiter status)	none	none
+O10.28	ok	chain show D10.274, L10.14, D18.73, D18.28	none	none
+O10.29	ok	chain show D4.4, D7.12, L19.52; chain lines D17.99/D14.368 name master 9b6794910 of 6 Dec	none	none
+O10.30	ok	chain show D5.489, D5.285; research/fps/notes/device-samsung-software-levers.md:227	none	none
+O10.31	ok	chain show O10.21, O11.12, D10.191, D10.206	none	none
+O10.32	ok	chain show D5.341, D5.342, L5.107, D20.13, D20.9, D5.35, L5.18, D10.120; q7q_usa_singlew_w00_r08.dts named in D10.123-area lines	none	none
+O10.33	ok	chain show O10.14, D10.92, L11.53, L10.27	none	none

@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D18.377	ok	BananaNative v0.3.54 GameSettings.java lines 28-31, 288 (screenWidthDp >= 600), 580 (Show N) via public mirror; research/12-fold7-heat-fix/README.md section 4 (Extra environment bullet)	none	none
+D18.378	ok	banana/pins.env HOST_TESTS (no t_fpslock); .github/workflows/banana-native-f7.yml host-tests job lines 254-293 (base and f7 runs, 'fails on the base too'); banana/patches/0015 hle_fpslock.c, tests Makefile, adds t_android_adapt only; banana-f7/README.md 'What the build's tests do not cover'	none	none
+D18.379	ok	banana/scripts/stage_from_apk.py lines 2-4; workflow line 66-67 refusal list; thermal-governor-design.md section 5	none	none
+D18.380	ok	banana/picks.tsv lines 6-13; thermal-governor-design.md section 5	none	none
+D18.381	ok	W10 evidence lines 15, 92, 157; banana/patches/0010 header lines 8,16-17 and vka_present.c hunk (every 240 presents)	none	none
+D18.382	wrong	docs/env_switches.tsv at tag v0.3.54 (public mirror Kaoz625/BananaNative): DM_VK_MAPS row; 03-runner-cool-profile.md section 6 line 110	The switch's row is line 610 of docs/env_switches.tsv, not 614 (line 614 is another switch's row). Text of the switch matches (restart, on by default, no count, no 'memory maps:' lines, no coarser blocks, no compaction).	Replace '`docs/env_switches.tsv` line 614, tag v0.3.54' with '`docs/env_switches.tsv` line 610, tag v0.3.54'.
+D18.383	ok	docs/env_switches.tsv line 687 (DM_VK_PREWARM_OVERLAP) and line 695 (PSO_SLOTS) at tag v0.3.54	none	none
+D18.384	ok	docs/env_switches.tsv lines 712 (REPLAY_NICE live, -8, -20..19, replay/encoder/completion), 790 (WORKER restart), 520 (ENC live)	none	none
+D18.385	ok	docs/env_switches.tsv line 739 (SPEC_MAPS_PCT live, 50, 0 never, frame's compiles never wait); L4 evidence 'Found by the re-check'; banana-f7/0005 patch line 432 for the log text; 50% of 65,530 = 32,765	none	none
+D18.386	ok	vka_enc.c lines 572-576 at tag v0.3.54 (G_PASS = BeginRendering, EndRendering, BeginRenderPass, EndRenderPass, ClearAttachments; ms = timed mean times every call); L4 evidence 'Found by the re-check'; log 2026-12-01 line 686 'replay up to frame 600' then 900	none	none
+D18.387	ok	W6-charging-and-battery-heat.md line 165 (lead); gist Adnan-Bacic/718eb3b4 read here: 'Last active July 11, 2023', Revisions 2, applicationId change fixed it, Play Store category app, Samsung approved removal	none	none
+D18.388	unsure	BananaNative android/app/build.gradle line 249 'targetSdk 35' (mirror, v0.3.54); GameNative app/build.gradle.kts lines 136-160 (legacy 28, modern 36; same file at master and at 9b6794910); W8 evidence lines 13, 92, 152	Figures and lines check out and the commit exists, but the date '6 Dec 2026' for 9b6794910 could not be confirmed (cited W8 reading is 'master, 2 Dec 2026').	If the date cannot be confirmed, write 'GameNative master (`9b6794910`)' without the date, or cite where the date was read.
+D18.389	ok	W8 evidence lines 44, 47 (696 then 702 on 2 Dec, tags nothing after 28 Nov); L5 evidence lines 168-169 (678)	none	none
+D18.390	wrong	seedds/nxnative README (branch main) read here: line 3 'Play your own Nintendo Switch and Switch 2 games natively on Apple silicon Macs, iPhone and iPad', line 15 'passed Mac gameplay testing', line 71 'Switch 2 builds are tested on the Mac'; 13-banana-native/01 section 1.3 line 51	Source pointer wrong: README lines 10 and 67 hold no such text (10 is blank, 67 is the Mac requirement). The quoted phrases are on lines 3, 15 and 71.	Replace 'lines 3, 10 and 67' with 'lines 3, 15 and 71'.
+D18.391	ok	igawa6/peanuts-native README (main) read here: line 4, line 39 '0.1.11 includes 153 games', line 199 'checked on an AYN Thor (Adreno 740)'; 13-banana-native/01 section 1.3 line 52	none	none
+D18.392	ok	13-banana-native/01 section 1.2 'android branch HEAD' row (87 Switch 1 titles from Peanuts Native 0.1.9) and section 1.3 line 52 (12 games 13 Nov, 87 in 0.1.9)	none	none
+D18.393	partly	13-banana-native/01 section 1.3 line 53; 07-alternatives-comparison.md line 10	Report 13 says only 'Hokkaido 0.8.0 carries Banana Native v0.3.55-preview'; it does not say it read Hokkaido's release notes or that the read was on 2 Dec (2 Dec is only the report's status date).	Replace 'by report 13's read of Hokkaido's release notes (2 Dec 2026)' with 'as report 13 states (status 2 Dec 2026)'.
+D18.394	unsure	13-banana-native/01 section 1.3 line 54 (Raphix91/BananaNative: 'Fold-aware layout with separate inner and outer screen layouts'); fork README on branch android fetched here but returned only '404: Not Found'	Report supports only separate inner and outer layouts; 'switch when the phone is folded or unfolded, with no restart' and the 'read 7 Dec 2026' README text could not be checked.	Keep only what report 13 says (separate inner and outer screen layouts), or re-read the README.
+D18.395	ok	13-banana-native/01 section 1.3 line 54 (kaminofilms OoT debug build under dev.nxnative.android.ootdebug; none an official channel)	none	none
+D18.396	ok	BananaNative v0.3.54 README.md lines 33-34 ('The app tells you if your dump is another version', 'only version 2.0 is tested'); android/README.md line 115 (Checks before a start, Prepare again, Pick pack folder)	none	none
+D18.397	ok	kit/watch/projects.json line 108 (repo Wick3dPhant0m/BananaNative, server git.eden-emu.dev); kit/manifests/oot-switch2.json line 22 (home)	none	none
+D18.398	ok	objects/sources.md line 31 (37 releases v0.2.0 to v0.3.55-preview); 13-banana-native/01 section 1.2 (v0.2.0 Nov 8; v0.3.54 and v0.3.55-preview Nov 28); chain D18.95 for 5 Dec API read	none	none
+D18.399	ok	research/pool/registry/rules.yaml lines 74-78 (signing-key: projects banana-native, kinds release/tag/pull, words, why); pool/README.md line 59 'Needs a look'	none	none
+D18.400	ok	f7 maps log on the three logs (peaks 33,247 / 32,858 / 32,887 real, 50.7 / 50.1 / 50.2 %; app counts 33,878 / 33,489 / 33,518; 631 page-size-compat lines); prewarm end lines 460, 465, 494; run A2 line 1171 = 33,250 app lines; grep 'speculative pipeline compiles' = 0 in all three	none	none
+M18.2	ok	13-banana-native/01-identity-and-history.md section 1.2 (v0.1.0 to v0.3.55-preview)	none	none
+M18.5	ok	objects/03-settings-profile.md section 1 'Set these once'	none	none
+M18.6	ok	objects/03-settings-profile.md section 6 'First run and warm-up'	none	none
+M18.7	ok	13-banana-native/05-compatibility.md section 5.1	none	none
+M18.8	ok	13-banana-native/08-troubleshooting.md section 8	none	none
+M18.10	ok	13-banana-native/design-patterns-and-engines/README.md 'What to do next, in order' (rebase, LICENSES/NOTICE, launch contract)	none	none
+M18.11	ok	banana/README.md 'Install' (line 43) and 'Signing' (line 107)	none	none
+M18.12	ok	banana/README.md 'What this build adds to v0.3.54' (line 7)	none	none
+M18.13	ok	research/adreno-830/README.md section 4.3 (lines 384-404: 30 fps vote, panel, pre-rotation, panel routes; floor)	none	none
+O18.1	ok	chain show D18.73, D20.67, D18.381, S18.11, L18.10; D18.73 text (30 Hz at 30 vote, 60 Hz at 20 vote, returns to ~120 Hz, cover screen unread)	none	none

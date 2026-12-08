@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QBD7	held	18	D18.99, D18.85	none (95 s is the log 94.8 s rounded)	yes
+QTD26	fold	19	D19.171, D19.92	staged text omits that the wait is in dual core only (source and report say so); added	yes
+QVD22	fold	19	D19.75, D19.92, L19.26	staged cites section 13; the fact is in section 14 (corrected); the compiler-thread half is D19.75 and is left out	no: the cited section number is corrected from 13 to 14, the lead should confirm the tool accepts a changed section
+QVD2	held	19	D19.75, D19.18	none	yes
+VED12	fold	14	D14.16 (none on shutdown)	staged names one swap chain; the source has the D3D11 and D3D9 swap chains (added)	yes
+VKL1	held	14	D14.61, D14.41, L14.14, D14.22, D14.141	none; the correction it asks for is already in D14.41 and D14.61	yes
+VND6	fold	14	L14.18, L15.23, C14.3	none	yes
+VQD5	fold	14	D14.41, D14.22, D14.126	the staged [inferred] match with 2.6 notes is not in the cited section 12 (it rests on expert/dxvk/11); left out	yes
+WFD3	held	13	D13.174, D13.131, D13.175	the absolute \"a monthly tag is a main commit\" fails for the old FEX-2104 tag; not folded	yes
+QCD8	held	4	D4.52, D4.23, D4.48, D4.46	none	yes
+WJD1	fold	12	D12.67, D12.226, D12.237	frozen row dates the pin 3 Jan 2026; source 3 Dec 2026 (corrected); 15d4459ec6d adds a quirk, does not move one (reworded)	yes
+JRD3	fold	18	D4.24, L4.13, D18.1	staged dates the port to the android branch of 2 Dec 2026, which is in section 1.2, not the cited 1.3; left out	yes
+JBD2	fold	5	D5.230, D5.136, D5.42, L5.75	staged opens \"Same table\" (rewritten to stand alone); the report says \"work\", the staged line says clock ratios (kept, it is the more exact)	yes
+UGD4	fold	5	D5.9, D5.8, D5.227, L5.36	none	yes
+UHD16	fold	11	D11.2, D11.3, D11.91	none	yes
+UJD10	fold	11	D12.73, C12.8, D15.23, D15.24	label [doc] in the staged row; the report and its check label it [vendor] (changed)	yes
+XOD9	fold	17	D17.1, D17.8, D17.10, D17.16, D16.14	staged opens \"Same wrapper\" (named); otherwise none	yes
+UUD4	hold	12	D12.165, D12.109	the cited section holds Turnip Gen8 lacking both extensions, not upstream offering them	yes
+TSD49	fold	7	D10.168, C7.9, D5.47	staged: not verified on One UI 8 or 9; source: One UI 9 (corrected)	yes
+TUD13	held	17	D17.50, D13.123, D17.21	none	yes
+TVD2	held	1	D8.55, D1.10	none	yes
+YCD4	held	14	D14.88, D14.28, C14.6, D7.29	none	yes
+TZD2	fold	17	D17.45, D5.205	none	yes
+UCD4	fold	18	D18.22, D18.134, L3.26	staged cites game note line 46; not readable here, and game.tsv has it near line 226; line number left out	yes
+YED4	fold	17	S17.33, D17.55, D17.32	staged \"differ only in the sliders and toggles\": the verification calls that list incomplete; the full list is written	yes
+TND17	fold	7	D5.10, D5.52, D5.210, L5.68, L5.36	staged figures 93 mJ, Genshin 47 mJ on a Fold 7, Star Rail 78, Genshin 54 and the 0.3 W rule are from the verification file, not the cited Claims (left out); Claims give Genshin 53 to 83	no: the staged line follows the verification file's corrected statement; I kept to the cited Claims section, the lead may prefer to cite the verification file and keep those figures
+KDD3	fold	2	B4.10, C4.2, D6.30	none	yes
+KQD10	hold	18	D18.4	the cited section does not hold the PR states; mergeability unverifiable here; pool says open on 6 Dec	yes
+YWD1	held	19	D19.46, D19.43, S19.12	none	yes
+ZFD9	fold	14	D14.43, D16.18, S17.8	none	yes
+TJO1	fold	10	S10.1, S10.8, L10.7, D10.43, D10.136	no expectation in the staged row (written, [inferred]); no link named (link 10 by the spine)	yes
+TDO3	fold	18	S18.3, D18.42, D18.20, D7.33	staged names TDD5 (staged, not folded) and commit 9f824c7d (in no repository report); both left out, the expectation grounded on the report and D18.42	no: rests in substance on TDD5, which is outside this batch; if TDD5 is folded the lead may name it in we expect
+JEO1	held	7	O7.3, O7.1, D5.42, D5.105, C5.14	staged expectation (same 2 GHz clamp) is overtaken by D5.105 and C5.14; O7.3 carries the newer one	yes

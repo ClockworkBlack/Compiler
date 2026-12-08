@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+KUD3	fold	18	D3.21, D18.188, D11.266	staged pipeline key, over-1 s rule and 3 s save are not in the cited section (forge not reachable): left out; the queued request confirmed by the PR's title in the source pool	yes
+KUD4	hold		D3.21, D18.188, C18.3	figures not in the cited section and not reachable (forge refused)	yes
+KUD5	fold	18	D6.9, D3.79, D6.78, D7.3	staged 'docked only as a tester option' not in the section, left out; the 0.8 coefficient found in the game note at v0.3.54	yes
+KUD6	held		D18.142, D18.21	none; origin found in the game note (v0.3.54 line 67)	yes
+KRD1	fold	18	D18.34, D6.16, D6.17, O9.35	the staged quote 'Ocarina of Time needs a few sessions before the pop-in stops' is the report's paraphrase; the wiki says 'several sessions'	yes
+KRD2	fold	18	D18.34, D6.16	the stager did not find 547 in the wiki; the wiki at v0.3.54 holds it	yes
+KRD5	held		D18.121, D18.202, D6.22, staged TKD1	none	yes
+KRD6	fold	18	D6.22, D6.58, D18.202	none	yes
+KRD13	fold	18	D18.121, D18.105	staged PR #330 and v0.3.26 as PRUNE_MS's release not readable: left out	yes
+KRD14	fold	18	D18.4, D7.158, D7.191	staged pool part 64 MB not in the section and not readable: left out	yes
+KRD15	fold	18	D18.105, D18.121, KRD13	the stager did not find the figures in memory.md; they are there at v0.3.54 (Honor PNM-N49 named as the device)	yes
+KPD1	fold	18	D18.3, D18.95, D3.6	none	yes
+KPD4	fold	18	D6.32, D18.218	none	yes
+KPD15	fold	18	S18.8, D18.20	none	yes
+KPD16	fold	18	S18.8, D18.4, D18.12	none	yes
+KPD22	fold	18	D18.35, D18.7, B18.8	staged 'Shader update available' card is not v0.3.54's wording (SHADERS.md line 205); PR #316 not readable, left out	no: the card wording at v0.3.25 could not be read; written as v0.3.54 shows it
+KPD23	fold	18	D18.35, B18.8, KPD22	none; two of the three origins found in shaders.md at v0.3.54, the grass wind fix report only	no: the grass wind flicker's fix in v0.3.25 rests on the report alone
+KQD5	fold	18	L11.24, D18.21, S18.4, S11.4	staged text implies the NaN fault stands; 01 section 3.11 says v0.2.9 fixed it (unconfirmed on a phone)	yes
+KQD7	held		staged KUD2 (batch V54); D3.21, C18.3	none	no: held as staged KUD2 of batch V54; if KUD2 does not fold, KQD7 should stay staged with it
+KQD8	hold		D18.118, D6.16	v0.3.54's wiki: with the switch off Play waits for a complete library; the report says draws stay skipped for good	yes
+KQD10	fold	18	D7.158, D6.74, D6.70, B18.8, D18.4	staged 4 Dec read and #661/#662 not mergeable not readable: written as of 2 Dec from 05 section 2	no: the 4 Dec state the stager read could not be checked; the line gives the 2 Dec state
+KQD14	hold		D18.3, D18.95	the cited section says the opposite (no maintainer answer); the stager's forge read not reachable	yes
+KQD15	fold	18	D18.95, D18.3	none	yes
+KYD2	hold		L3.25, D18.7	origin not found	yes
+KVD8	fold	18	D6.11, D6.105	none	yes
+KVD9	fold	18	D18.118, D6.11	none	yes
+KVD10	fold	18	D6.5, D18.66, D6.18, C11.13	none	yes
+KVD11	fold	18	D6.102, D6.56	none	yes
+KVD12	fold	18	D6.22, D6.57	staged 'queues every missing pipeline' not read at its origin: written in the report's words	yes
+KVD13	fold	18	D6.74, D6.107	none	yes
+KTD22	fold	18	D6.58, D6.22	merge date: staged 2 Dec, the source pool 1 Dec; written 1–2 Dec	yes
+KSD1	fold	18	D18.95, D18.3, D6.57, D6.58, C6.1	#790's date: staged 2 Dec, source pool 1 Dec	yes
+KSD3	fold	18	D6.57, D6.22, D6.58	staged 54-66 waited draws, .heavy list and the Turnip arm not readable: left out	no: the 16–36 s rests on the dossier's quote of upstream's rendering.md, not on the PR, and its device is not stated there
+KSD5	fold	18	D6.20, D6.22	none	yes

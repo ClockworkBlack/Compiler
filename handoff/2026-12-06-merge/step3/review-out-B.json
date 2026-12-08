@@ -1,0 +1,766 @@
+[
+ {
+  "id": "D23.1",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.14",
+  "adds": "the `frames.csv` columns (`present_ns`, `interval_ms`, `t_s`); the 1,000 ms gap rule (`GAP_MS`) the kit and FPS 01's hand-count snippet share; the snippet's fixed 37.5 ms late line; the kit's formula `1000 / target + 500 / refresh`, 41.7 ms at 30 fps on 60 Hz",
+  "why": "D7.14's standing part gives the late line (one target frame plus half a refresh, 37.5 ms at 30 fps on 120 Hz); the rest is in no standing line, and it agrees with D20.73"
+ },
+ {
+  "id": "D23.2",
+  "link": 6,
+  "verdict": "adds",
+  "other": "D6.23",
+  "adds": "the constants (`VKAD_WARM_HEADROOM` 0.85, `VKAD_CAP_SHARE` 0.85, `VKAD_CALM_NS` 30 s), that warm ends only on readings 0.05 under the line, the patch's own test values (967 of 1,200 MHz counts as warm, 1,100 MHz is not a cut, 0.81 keeps warm, 0.79 starts the calm time) and that warm holds the step at 20 indoors with the distance untouched",
+  "why": "D6.23 states the warm rule (headroom 0.85 or more, or the GPU cap under 85 % of the highest seen; ends after 30 s below) without the hysteresis, the constants or the test values"
+ },
+ {
+  "id": "D23.3",
+  "link": 7,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.4",
+  "link": 7,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.5",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.2",
+  "adds": "Castle Town walking at 19 fps on the fan-cooled Odin 3 and about 14.5 in Swap2-Native; Link's house in Swap2-Native on a POCO F7 Ultra at 29-31 fps cool and 15-22 in later hot runs",
+  "why": "D7.2 has the Odin 3's Castle Town market at about 22 fps standing; the walking, Swap2-Native and POCO F7 Ultra figures are in no standing line"
+ },
+ {
+  "id": "D23.6",
+  "link": 7,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.7",
+  "link": 3,
+  "verdict": "adds",
+  "other": "D3.13",
+  "adds": "a since-fixed Banana Native pacing fault near 20 fps (Orbitals 19 to 15 fps), and FPS 05's reading that it, not frame generation's measured pass (1.75-2.5 ms), is the likely cause of the reporter's '21-26 fps fell to a 14.7 base' on Banana 0.2.8",
+  "why": "D3.13 holds the report (21-26 fps; '14.7 -> 26 fps without it') and says it is not stated whether 14.7 counts rendered or shown frames; 'base' is FPS 05's word, so keep D3.13's caution when folding"
+ },
+ {
+  "id": "D23.8",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.11",
+  "adds": "the runs' set-up (draw distance 40, RAM saver Strong); MemAvailable 0.7-1.0 GiB at the arrival in the 6 killed runs, lowest 595 and 851 MiB in the 2 passing ones; PSS peaks of 7.8-8.2 GB; median fps after minute 1 at a 30 cap 20.7-26.0 (killed) and 21.8-23.6 (passed); the fix 'removes the arrival spike, not the baseline' and Qualcomm's driver 'not checked'; a 12 GB POCO owner's kill at about 19 minutes on 0.2.8",
+  "why": "D7.11 has the same Odin 2 sequence (killed in 6 of 7 runs, 2 of 2 passed with #700's switches) without these figures"
+ },
+ {
+  "id": "D23.9",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.11",
+  "adds": "why the build-3 review left #700's switches out: measured only on Turnip on a 12 GB Odin 2 in two runs, and an evicted GPU-written image comes back empty when used again (a one-frame glitch)",
+  "why": "D7.11 says #700 is not in the F7 build and D7.23 that the build carries #776 (the arena); neither gives the review's reason (C6.1 is related)"
+ },
+ {
+  "id": "D23.10",
+  "link": 5,
+  "verdict": "same",
+  "other": "D5.193",
+  "why": "Already marked 'Replaced by D5.193', and D5.193 says 'Replaces D23.10': it holds `HEADROOM_PASS` 0.90 with its comment and `CAP_FREE` 0.85, and records that `SAMSUNG_APP_CEILING_MHZ`, whose comment ours quotes, is gone. Move it as a replaced line",
+  "link_why": "own row; its replacement D5.193 is on link 5"
+ },
+ {
+  "id": "D23.11",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D17.26",
+  "adds": "the Gamescope payloads: 20261103.1 (PR #2327, the cap on the real vblank grid) and 20261103.7, which fixed a regression that let a 20 cap run at 40-50 fps on 120 Hz; and v1.4.1's further fps-limit fix (PR #2484)",
+  "why": "D17.26 holds the limiter on the panel's vsync grid under Gamescope (#2327, #2336), as does D7.17 (partly replaced); the payloads, the regression and #2484 are in neither"
+ },
+ {
+  "id": "D23.12",
+  "link": 5,
+  "verdict": "contests",
+  "other": "D5.101",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log:1244 ('background pipeline compiles: 1 at once (was 4): MemAvailable 922 MiB')",
+  "why": "Run E's MemAvailable fell to 922 MiB at its lowest, on a compile line; 1,289 MiB is only the lowest of its `[mem]` lines (D5.101, L5.33). True statement: run A's MemAvailable fell to 1,090 MiB with up to 5,190 MiB of the game in compressed swap (D5.82, D5.83); run E's to 922 MiB (1,289 MiB on the `[mem]` lines) with up to 5,167 MiB (D5.101, D5.102); no kill is noted in either run's record, the one part ours adds. Its inputs RD24 and RD37 were folded as D5.82, D5.83 and D5.101, D5.102 (chain-inbox/FOLDED.tsv:724, :736)",
+  "link_why": "own row; the runs' memory lines D5.82, D5.83, D5.101 and D5.102 are on link 5"
+ },
+ {
+  "id": "D23.13",
+  "link": 11,
+  "verdict": "same",
+  "other": "D11.89",
+  "why": "Already marked 'Partly replaced by D11.89', and D11.89 partly replaces D23.13 (the two messages) and says the old 'not readable' line came from live reads, not a fixture; the rest, `gpuclk` refused with `max_pwrlevel` and `thermal_pwrlevel` (both 0) read on 3 Dec, is D10.57's",
+  "link_why": "own row; D11.89 is on link 11"
+ },
+ {
+  "id": "D23.14",
+  "link": 5,
+  "verdict": "new",
+  "why": "D5.26 holds report 12's step (finish compiles before play) but no watt figure for the compile thread"
+ },
+ {
+  "id": "D23.15",
+  "link": 10,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.16",
+  "link": 8,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.17",
+  "link": 8,
+  "verdict": "adds",
+  "other": "D1.10",
+  "adds": "the date (10 Oct 2026) and GameNative 1.3.0; nine `SocialClubHelper.exe` processes holding about 5 GB; about 4 GB free at 1280x720; the kill about 90 s in; and that GameNative 1.4.x deploys its own stand-in, under which the helpers are unmeasured",
+  "why": "D1.10 has the same AYN Thor's 1080p sessions, 1 of 2 killed for memory with free RAM at 3.3 GB; the helpers, the 720p figure and the stand-in are in no standing line"
+ },
+ {
+  "id": "D23.18",
+  "link": 8,
+  "verdict": "adds",
+  "other": "L15.19",
+  "adds": "the older Enhanced note's stage 1, which the note marks superseded on 4 Dec: a DirectX 12 error box (ERR_GFX_D3D_NOD3D12, ERR_SYS_SYSREQ_GPU) answered with one launch on VKD3D 2.14.1 and one on '3.0.1-0', then stop",
+  "why": "L15.19 and S15.15 hold ENHANCED.md's newer retry (delete the `VKD3D_SHADER_MODEL` line and start once more), O9.4 the first start; the note's superseded stage is in no standing line"
+ },
+ {
+  "id": "D23.19",
+  "link": 8,
+  "verdict": "new",
+  "why": "D8.24 and C7.7 hold ENHANCED.md's 43 fps stop rule, not the note's stage-3 floor protocol, which the note marks superseded on 5 Dec"
+ },
+ {
+  "id": "D23.20",
+  "link": 8,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.21",
+  "link": 17,
+  "verdict": "new",
+  "link_why": "the Performance HUD is a GameNative Quick Menu setting, beside its Target FPS (D17.26); nothing in it is GTA V's"
+ },
+ {
+  "id": "D23.22",
+  "link": 16,
+  "verdict": "adds",
+  "other": "D7.10",
+  "adds": "how the counter averages (`avg_fps` the mean of once-a-second readings of the rounded rate, `fps_by_5min` the same per 5-minute block), that under Gamescope it starts at the first unbroken run of 60 published frames, and that on X11 it follows the topmost mapped renderable window",
+  "why": "D7.10 says the counter counts generated frames under Gamescope and D7.13 that it takes launcher, menu and loading frames; how it averages and starts is in neither",
+  "link_why": "the frame counter is GameNative's own code (master and v1.4.1); its run file's `fps_by_5min` is D16.26 on link 16"
+ },
+ {
+  "id": "D23.23",
+  "link": 8,
+  "verdict": "adds",
+  "other": "D7.13",
+  "adds": "the Fold 7 Enhanced row's 57 % playable, and phones that cannot run the game rating similar or better: Galaxy A07 (Mali-G57) 80 sessions, 63 %, median 42; Redmi 15 5G (Adreno 619) 14 sessions, 93 %",
+  "why": "D7.13 has the Fold 7's Enhanced row (67 sessions, median 108 FPS) and D1.8 the 'playable' rule (over 60 s at 15 fps); the share and the other phones' rows are in neither"
+ },
+ {
+  "id": "D23.24",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.11",
+  "adds": "the queue priorities at master 736e80b: `registerShader()` queues a created shader's library at Normal and binding an unfinished one re-queues it at High (`requestCompileShader()`); with tessellation or a geometry shader the combined pre-raster library is made on demand at the first draw",
+  "why": "D14.11 says each shader is compiled into a library on a worker when created and an optimised pipeline follows at low priority; the Normal and High queueing and the pre-raster case are not in it"
+ },
+ {
+  "id": "D23.25",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.11",
+  "adds": "that the fast-linked base pipeline is made only where `canCreateBasePipeline()` allows, with the optimised one queued at Low, and that where the base is refused the optimised pipeline is compiled at once on the calling (CS) thread, the stutter case",
+  "why": "D14.11 has the first draw linking a pipeline in microseconds, an optimised one following at low priority, and full compiles at first draw without libraries; the refusal path is new"
+ },
+ {
+  "id": "D23.26",
+  "link": 14,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.27",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.18",
+  "adds": "how the workers split by queue (`startWorkers()`, master): ((N-1)x5)/7 may take Normal work and ((N-1)x2)/7 also Low, the rest only High; for Wine's 8 processors 5 Normal-capable, of which 2 (`dxvk-shader-l`) also build optimised pipelines, and 3 (`dxvk-shader-h`) only hurried work",
+  "why": "D14.18 has 8 workers at the lowest priority by the same formula in 2.4.1 and 3.2; the split, read only in master, is new (O23.1 asks whether it holds in 2.4.1-gplasync)"
+ },
+ {
+  "id": "D23.28",
+  "link": 14,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.29",
+  "link": 14,
+  "verdict": "new",
+  "why": "S14.6 names `dxvk.enableGraphicsPipelineLibrary` among one-subsystem switches but not what True and False do"
+ },
+ {
+  "id": "D23.30",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.19",
+  "adds": "the state cache's history: in since 0.80 (Sep 2018), from 2.0 holding only pipelines that could not use libraries, removed by commit 57d5a1e ('Remove state cache', 5 Jun 2025), first in 2.7; and that on a driver without libraries 2.7 and later keep no pipeline across runs inside DXVK [inferred]",
+  "why": "D14.19 says the state cache was removed in 2.7 and pipelines rely on the driver's own cache, and D14.21 dates the 2.7 tag; the start, the 2.0 narrowing and the commit are new"
+ },
+ {
+  "id": "D23.31",
+  "link": 14,
+  "verdict": "adds",
+  "other": "D14.11",
+  "adds": "the forks by name (Sporif's dxvk-async for 1.x, Ph42oN's dxvk-gplasync for 2.x and 3.x), that their Direct3D DLLs differ from upstream's, which anti-cheat software inspects, and that upstream relies on libraries plus priority boosting",
+  "why": "D14.11 says the gplasync fork skips a draw whose pipeline is still compiling, and D14.12 that objects go missing for a frame or two",
+  "link_why": "DXVK's async forks: DXVK's link, of the two staged"
+ },
+ {
+  "id": "D23.32",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.65",
+  "adds": "`Meta` at the top of `LayerType` (the merged value, not a layer), that a search takes the first layer holding the key from `CurrentRun` down, and that section and key names compare case-insensitively",
+  "why": "D19.65 gives the same layer order, the files each layer holds and that the first layer holding the key wins"
+ },
+ {
+  "id": "D23.33",
+  "link": 19,
+  "verdict": "new",
+  "why": "D19.65 gives the layers' order and files, not when layers are added, removed or saved"
+ },
+ {
+  "id": "D23.34",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.35",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.36",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.37",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.38",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.39",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.18",
+  "adds": "the thread settings: `ShaderCompilerThreads` defaults to 1, and -1 means clamp(cores - 3, 1, 4); `ShaderPrecompilerThreads` defaults to -1, max(cores - 2, 1), used only with Compile Shaders Before Starting, and 1 where `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` matches; with no background-compile support compiles run on the caller",
+  "why": "D19.18 states that Compile Shaders Before Starting runs on one thread on Android; the background compile threads' default and formulas are new"
+ },
+ {
+  "id": "D23.40",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.41",
+  "link": 4,
+  "verdict": "adds",
+  "other": "D4.23",
+  "adds": "Dolphin's per-file header (a copyright line and `SPDX-License-Identifier: GPL-2.0-or-later`) and the licence counts at the pin: 2,357 GPL-2.0-or-later files under `Source/`, MIT 49, CC0-1.0 13, MPL-2.0 5, BSD-3-Clause 3, Apache-2.0 2",
+  "why": "D4.23 gives Dolphin as GPL-2.0-or-later, without the headers or the other licences in its tree"
+ },
+ {
+  "id": "D23.42",
+  "link": 4,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.43",
+  "link": 4,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.44",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.164",
+  "adds": "that the script reads `/proc/cpuinfo`, that the class picks FEX's known-failure and disabled-test lists, and that this was read in the note's text, not rechecked at the pin",
+  "why": "D13.164 states the same stop at ARMv8.4 and that a Snapdragon 8 Elite takes the ARMv8.4 test lists"
+ },
+ {
+  "id": "D23.45",
+  "link": 13,
+  "verdict": "adds",
+  "other": "D13.160",
+  "adds": "that a known failure is inverted (it fails when the harness passes, so a fix also deletes the entry), that the whole-program runner allows a flaky test five tries, and that in guest mode a test needing AVX exits 0 when FEX lacks AVX (`8f0f22cfb`, Nov 2026)",
+  "why": "D13.160 has unsupported tests counting as passes and disabled tests exiting 125 as skips"
+ },
+ {
+  "id": "D23.46",
+  "link": 12,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.47",
+  "link": 12,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.48",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D12.83",
+  "adds": "the self-checks for passes that misreport (`NIR_DEBUG=progress_validation`, `invalidate_metadata`, `clone`, `serialize`, metadata re-validation, the not-properly-reset marker), debug-only behind `#ifndef NDEBUG` on `nir_debug`",
+  "why": "D12.83 states that a release build compiles out `NIR_DEBUG`, `NIR_SKIP` and ir3's validators, and D12.98 the per-pass validation of debug builds; the named checks are new"
+ },
+ {
+  "id": "D23.49",
+  "link": 12,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.50",
+  "link": 12,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.51",
+  "link": 8,
+  "verdict": "adds",
+  "other": "S8.1",
+  "adds": "the app's own description of what Launch Steam Client is needed for: EA, Rockstar, Ubisoft and other launchers, multiplayer, some DRM and anti-cheat",
+  "why": "S8.1 already lists the Steam Types (Headless by default; Normal, Light and Ultra Light) under Launch Steam Client"
+ },
+ {
+  "id": "D23.52",
+  "link": 16,
+  "verdict": "new",
+  "why": "D16.48 (1.4.2's database step) and D8.48 (#2491's Rockstar path) are related, not the same",
+  "link_why": "GameNative 1.4.2's stores are the app's builds: link 16, of the two staged"
+ },
+ {
+  "id": "D23.53",
+  "link": 16,
+  "verdict": "new"
+ },
+ {
+  "id": "D23.54",
+  "link": 4,
+  "verdict": "new",
+  "link_why": "the expert notes' method, which serves every link; chain-inbox/2026-12-04-queue-labels/expert-link4.md:1 places it on link 4 ('how the expert notes stay correct')"
+ },
+ {
+  "id": "D23.55",
+  "link": 4,
+  "verdict": "new",
+  "link_why": "the expert notes' method, which serves every link; chain-inbox/2026-12-04-queue-labels/expert-link4.md:1 places it on link 4 ('how the expert notes stay correct')"
+ },
+ {
+  "id": "D23.56",
+  "link": 4,
+  "verdict": "new",
+  "link_why": "the expert notes' method, which serves every link; chain-inbox/2026-12-04-queue-labels/expert-link4.md:1 places it on link 4 ('how the expert notes stay correct')"
+ },
+ {
+  "id": "D23.57",
+  "link": 4,
+  "verdict": "new",
+  "link_why": "the expert notes' method, which serves every link; chain-inbox/2026-12-04-queue-labels/expert-link4.md:1 places it on link 4 ('how the expert notes stay correct')"
+ },
+ {
+  "id": "L23.1",
+  "link": 7,
+  "verdict": "contests",
+  "other": "D20.73",
+  "right": "theirs",
+  "evidence": "kit/f7kit/cli.py:269 (`refresh_hz=refresh or 120.0`; :262 takes the manifest's `refresh_hz`, 120 in every manifest, e.g. kit/manifests/oot-switch2.json:42); kit/f7kit/stats.py:83-85",
+  "why": "The kit's late line uses the rate it is given (`--refresh`, else the manifest's `refresh_hz`, else 120 Hz), not the panel's, so by default it is 37.5 ms on any panel and matches FPS 01's snippet; only with `--refresh 60` is it 41.7 ms (50.0 with `--refresh 30`), where the snippet reads more late frames. True statement: the snippet and the kit agree at the kit's default 120 Hz whatever the panel; given another rate, use the kit's line; since one run mixes 30 and 120 Hz panels, the default 37.5 ms catches a miss at either (D20.73, D20.67)"
+ },
+ {
+  "id": "L23.2",
+  "link": 5,
+  "verdict": "contests",
+  "other": "L5.37",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:785 and :787 (run E, 03:24:54 and 03:25:04: status 0 and headroom 0.77 both; GPU cap 900 then 1,200 MHz, CPU caps 2,400 / 2,438 then 3,532 / 4,473)",
+  "why": "Ours reads the 900-967 MHz GPU caps at headroom 0.76-0.80 as Samsung's heat steps beginning inside status 0; at the same status and headroom run E's caps went to their top within ten seconds when the scene changed, so the caps follow the app's load as well as heat and a skin-step table does not fit (L5.37, L5.53, L5.49). True statement: a GPU cap below 1,200 MHz at status 0 is not by itself Samsung's policy or a heat step, as the caps follow the app's load against its target (L5.37, L5.53); a GPU clock far below its cap at the title screen is normal (160 of 1,200 MHz with the floor at 0, D5.186); judge 'the top clock was left lowered' only in play",
+  "link_why": "the caps at thermal status 0 are heat's subject: link 5, of the two staged"
+ },
+ {
+  "id": "L23.3",
+  "link": 5,
+  "verdict": "contests",
+  "other": "C5.23",
+  "right": "theirs",
+  "evidence": "chain-inbox/2026-12-04-fold7-runs/timeline.tsv:785 and :787 (status 0, headroom 0.77 both; GPU cap 900 then 1,200 MHz as the scene changed)",
+  "why": "Ours places 'Samsung's GPU cut' at headroom 0.80 and CPU steps at 0.75 as one rule; C5.23 and L5.49 hold that the caps at a given headroom differ by scene (run E: 900 MHz mostly in the house at 0.75-0.80, 1,200 on the porch at 0.85-0.95), so a headroom fixes no clock. True statement: patch 0001's step at 0.80 (39 C, L5.63) sits just under the light line (0.83, D5.56, D5.57); at that headroom the caps differ by scene, so the table neither puts a GPU cut there nor argues for moving the step, which stays at 0.80 (C5.27); whether 0.80 is early for GameNative's CPU-bound load is unmeasured (O7.3)"
+ },
+ {
+  "id": "L23.4",
+  "link": 7,
+  "verdict": "contests",
+  "other": "L5.33",
+  "right": "theirs",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log:1244 ('MemAvailable 922 MiB')",
+  "why": "It rests on D23.12's figures: run E fell to 922 MiB, not 1,289 (the low of its `[mem]` lines only), inside the Odin 2's 0.7-1.0 GiB at its kills. True statement: the owner's 16 GB phone plays with as little free memory as the Odin 2 that was killed: 1,090 MiB in run A and 922 MiB in run E (1,289 on its `[mem]` lines), with about 5 GiB of the game in swap, against 0.7-1.0 GiB at the Odin 2's kills; the killers' lines differ by phone and no kill is noted in runs A and E, so this is a thin margin, not a forecast of a kill"
+ },
+ {
+  "id": "L23.5",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.33",
+  "adds": "that run E's village view at 11.8-12.3 fps, at a 20 cap, plays at roughly 0.6 of real time [inferred], as two other projects measured at 12-13 fps",
+  "why": "D7.33 says the step keeps real-time speed down to 20 fps and below 20 the game slows; D3.14 has Anka's 0.61-0.62x at 13.0-13.6 fps. The two projects are Anka and OoT Native, whose 12-13 fps runs read 0.60-0.82x (research/fps/notes/prior-ocarina.md:123), so 'about 0.6' is the low end; by D7.33's rule a 3-vsync hold at 12 fps gives 12/20 = 0.6",
+  "link_why": "the frame step and game speed (D7.33): link 7, of the two staged"
+ },
+ {
+  "id": "L23.6",
+  "link": 7,
+  "verdict": "adds",
+  "other": "L7.6",
+  "adds": "the case of GameNative's `fps_by_5min`, a mean of rounded once-a-second readings, so a 5-minute block of 29.5 fps can hide 5-10 % late frames: the Enhanced note's stage-3 pass proves no floor, and Enhanced's floor run uses `f7 bench`'s per-minute verdict",
+  "why": "L7.6 says a median or an average cannot prove a floor and the proof is a per-minute late count; ours applies it to GameNative's counter and the note's stage 3",
+  "link_why": "what proves a 30 floor: link 7, of the two staged"
+ },
+ {
+  "id": "L23.7",
+  "link": 8,
+  "verdict": "adds",
+  "other": "C15.7",
+  "adds": "that the older Enhanced note does not set the first start: its 2.14.1 against '3.0.1-0' comparison is at most a later fallback, and the shader-model line is the one DirectX 12 retry",
+  "why": "C15.7 and D8.24 give ENHANCED.md's first start (Wine 7014, Headless Steam, 1280x720, VKD3D 3.1 at 12_0) and L15.19 and S15.15 the shader-model retry; only the note's place is new"
+ },
+ {
+  "id": "L23.8",
+  "link": 8,
+  "verdict": "adds",
+  "other": "D7.13",
+  "adds": "that phones which cannot run Enhanced show the same or higher 'playable' shares, so the share cannot show that Enhanced reached gameplay on any phone",
+  "why": "D7.13 says the crowd figures count launcher, menu and loading frames and are not gameplay rates; ours adds the cross-phone argument. Its '57 to 63 %' is loose: D23.23's Redmi 15 5G reads 93 %",
+  "link_why": "own row; about GTA V Enhanced's crowd figures (link 8)"
+ },
+ {
+  "id": "L23.9",
+  "link": 14,
+  "verdict": "adds",
+  "other": "L14.5",
+  "adds": "that from DXVK 2.7 nothing DXVK-side carries optimised pipelines to the next run, so a gplasync build is the one DXVK that hides the hitch, at the price of missing objects; and that on V30 only two low-priority workers build optimised pipelines, so base pipelines (with the spec-data buffer) may stay in use for a while after a new area loads",
+  "why": "L14.5 has stutter by driver: on V30, with its interpolation property, libraries plus gplasync's skip; on Qualcomm's driver a full compile at each new state's first draw"
+ },
+ {
+  "id": "L23.10",
+  "link": 19,
+  "verdict": "adds",
+  "other": "L19.22",
+  "adds": "that a global change to a key the game INI also sets goes to `CurrentRun` and does not stick, so NFL Street's settings belong in the user game INI and an A/B edits that INI or the game's own settings screen, never the global menu",
+  "why": "L19.22 places GN7.ini in GlobalGame and the kit's GN7E69.ini in LocalGame above it, and says only the game's own switch can turn EFB access off again"
+ },
+ {
+  "id": "L23.11",
+  "link": 19,
+  "verdict": "adds",
+  "other": "D19.12",
+  "adds": "a likely source-level cause for the lost change: Dolphin writes a layer when it is destroyed or saved, and a force-stop destroys nothing (a lead until O23.2 tries it)",
+  "why": "D19.12 holds the tester's report and, in its lead-in, that ordinary items save at once since 2609a and the driver on closing (D22.18). The tester ran 2609a, so there only the driver, saved on closing, fits the mechanism; ours applies it in full to builds before 2609a, such as the installed 2603a"
+ },
+ {
+  "id": "L23.12",
+  "link": 19,
+  "verdict": "new"
+ },
+ {
+  "id": "L23.13",
+  "link": 4,
+  "verdict": "new"
+ },
+ {
+  "id": "L23.14",
+  "link": 4,
+  "verdict": "new"
+ },
+ {
+  "id": "L23.15",
+  "link": 13,
+  "verdict": "new",
+  "why": "D13.164 states the class's stop at ARMv8.4; that a passing FEX release is therefore no evidence for this phone's CPU beyond that class is in no standing line"
+ },
+ {
+  "id": "L23.16",
+  "link": 12,
+  "verdict": "adds",
+  "other": "L12.43",
+  "adds": "the route: capture the suspect shader and replay it off the phone on a debug build of the same Mesa commit",
+  "why": "L12.43 says release builds lack NIR's checks and NIR_SKIP and a real diagnosis needs a debug build of the same Mesa commit"
+ },
+ {
+  "id": "L23.17",
+  "link": 4,
+  "verdict": "new",
+  "link_why": "the expert notes' method, like D23.54-D23.56 it rests on (chain-inbox/2026-12-04-queue-labels/expert-link4.md:1); nothing in it is Turnip's"
+ },
+ {
+  "id": "L23.18",
+  "link": 11,
+  "verdict": "contests",
+  "other": "L10.37",
+  "right": "theirs",
+  "evidence": "kit/f7kit/bench.py:71 (each sample reads `/sys/class/kgsl/kgsl-3d0/clock_mhz`, whatever app is running)",
+  "why": "Ours keeps Perfetto's `power/gpu_frequency` as the no-root route for GameNative and Dolphin during play; L10.37 (with D11.89) holds that the kit needs no Perfetto track, as `f7 bench` reads `clock_mhz` over adb in every sample for any app, and Perfetto stays untried (O11.3). True statement: over adb `gpuclk` is refused but `thermal_pwrlevel`, `max_pwrlevel` and, since 5 Dec, `clock_mhz` read, so the kit logs the GPU clock in any app without root; `clock_mhz` has been read only with the phone idle (D45.11), and a read during a game is still to come (O45.3)"
+ },
+ {
+  "id": "L23.19",
+  "link": 16,
+  "verdict": "new"
+ },
+ {
+  "id": "O23.1",
+  "link": 14,
+  "verdict": "new",
+  "why": "O14.13 reads the same file at v2.4.1 for the draw-time compile path, not the worker split",
+  "link_why": "a DXVK source read (link 14)"
+ },
+ {
+  "id": "O23.2",
+  "link": 19,
+  "verdict": "new",
+  "link_why": "when Dolphin for Android saves a game setting (link 19)"
+ },
+ {
+  "id": "O23.3",
+  "link": 8,
+  "verdict": "new",
+  "link_why": "Rockstar's sign-in helpers in a GTA V start on the phone (link 8)"
+ },
+ {
+  "id": "O23.4",
+  "link": 6,
+  "verdict": "new",
+  "link_why": "F7 build 4's Automatic settings, patch 0015 (D6.23), on link 6"
+ },
+ {
+  "id": "O23.5",
+  "link": 13,
+  "verdict": "adds",
+  "other": "O13.23",
+  "adds": "asimddp, and whether the line puts this phone in FEX's ARMv8.4 class",
+  "why": "O13.23 asks for the same Features line for FlagM, FlagM2, CSSC, RPRES and AFP. The line read on 5 Dec (research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt, D45.9, still on link 45) lists asimddp, flagm, flagm2, afp and rpres and no cssc, so when D45.9 moves in it answers this item and O13.23",
+  "link_why": "FEX's view of the phone's CPU (link 13)"
+ },
+ {
+  "id": "O23.6",
+  "link": 6,
+  "verdict": "answered",
+  "other": "D18.34",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:343 ('dmsh_vk.lib: 42848 shaders, 52863 modules'); kit/manifests/oot-switch2.json:264",
+  "why": "D18.34 (and D18.80): on 1 Dec the F7 build took the pack exported from the official app, with its 42,848 shaders and no Prepare, and every phone log of 1-5 Dec reads that library with no shaders-missing line; so the pack is not code-only, rank 2 does not apply, and the item's expectation held",
+  "link_why": "the gold flash's ranks (D6.16, D6.17), link 6"
+ },
+ {
+  "id": "O23.7",
+  "link": 6,
+  "verdict": "new",
+  "why": "D6.28 holds the same `DM_VK_PUSH_AFTER_SET` A/B only as a next step if no arm comes out clean, not this item's question",
+  "link_why": "rank 3 of the gold flash (D6.16), link 6"
+ },
+ {
+  "id": "O23.8",
+  "link": 6,
+  "verdict": "new",
+  "link_why": "rank 5 of the gold flash (D6.16), link 6"
+ },
+ {
+  "id": "O23.9",
+  "link": 6,
+  "verdict": "new",
+  "link_why": "the flashes of D6.1 and D6.17, link 6"
+ },
+ {
+  "id": "D27.1",
+  "link": 3,
+  "verdict": "new",
+  "why": "D3.8 holds other distances' costs on an Adreno 840 (Auto against 100) and D7.3 the Odin 3's five settings together; these figures are in neither",
+  "link_why": "Banana Native's draw-distance cost on an Adreno 840 phone sits with D3.8 on link 3; D6.9 is the setting's effect on the picture, not its cost"
+ },
+ {
+  "id": "D27.2",
+  "link": 6,
+  "verdict": "new",
+  "why": "D6.18 lists patch 0012's four test sliders, not this stop; D7.3's foliage 35 % is one of five settings together",
+  "link_why": "F7 patch 0012 is a build 3 and 4 patch; its other sliders are D6.18 on link 6"
+ },
+ {
+  "id": "D27.3",
+  "link": 18,
+  "verdict": "new"
+ },
+ {
+  "id": "D27.4",
+  "link": 6,
+  "verdict": "adds",
+  "other": "D5.12",
+  "adds": "patch 0003's header as its reason: on that first save load two background compiles and extra prewarm threads ran at 2.4-2.8 GB available while other apps held 7.4 GB in zram; and that the header's 'lmkd closed the game' says more than the log shows",
+  "why": "D5.12 holds the 22:23 close (one 35.7 s frame, 1,554 MiB available, 2,324 MiB of the game in swap, no crash line) and D6.22 the rule; neither gives the header's reason or its figures (banana/patches/0003-Banana-Native-F7-compile-less-at-once-when-the-phone.patch:7-10)",
+  "link_why": "patch 0003's rule is D6.22 on link 6, which holds F7 builds 3 and 4's patches"
+ },
+ {
+  "id": "D27.5",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D7.11",
+  "adds": "PR #700's merge date (30 Nov 2026), its tested set (`DM_VK_IMG_PARK=30`, `DM_VK_IMG_GPU_AVAIL_MB=1536`, `DM_VK_IMG_SUPERSEDE=1`, `DM_VK_IMG_HOLD=1`, `DM_VK_IMG_UPDATE_MS=500`, with `DM_VK_IMG_DEFICIT=1` and `DM_VK_IMG_AGE=1800`), its weaker branch defaults, and that upstream has no build workflow, so a build from source only",
+  "why": "D7.11 has the Odin 2 runs that passed with #700's switches, and that #700 is unreleased and not in the F7 build; the switches and defaults are new"
+ },
+ {
+  "id": "D27.7",
+  "link": 18,
+  "verdict": "new"
+ },
+ {
+  "id": "D27.8",
+  "link": 5,
+  "verdict": "adds",
+  "other": "D5.43",
+  "adds": "the reason for the 8,000 MiB mark: on the owner's phone the game added about 6 GB after its first frame (1 Dec), the reason report 12's routine (8 GB or more after a restart) and the kit's `MEM_OK_MIB` 8000 give; and that `heat check` reads MemAvailable and swap once before a start",
+  "why": "D5.43's standing part gives the check's marks (8,000 MiB available, at most 4,000 MiB in swap); the reason is in no standing line (kit/f7kit/heat.py:40)"
+ },
+ {
+  "id": "D27.9",
+  "link": 18,
+  "verdict": "adds",
+  "other": "L7.8",
+  "adds": "what the exit reasons mean: `reason=3 (LOW_MEMORY)` is lmkd, `REASON_OTHER` with `MemoryLimiter:AnonSwap` Android 17's limiter, and `std::bad_alloc` after `memory maps: 66xxx` in Banana Native's log the map limit",
+  "why": "L7.8 and O18.4 give the command (`adb shell dumpsys activity exit-info <package>`) but not what it names"
+ },
+ {
+  "id": "D27.10",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.51",
+  "adds": "what closing gap 8 put in `f7 bench`: MemAvailable and swap in every sample, memory named as a FAIL's cause under 1,200 MiB (or on a kill), and `dumpsys activity exit-info` saved at the end (`snapshots/exit-info.txt`), untested on this firmware; and that `bench` does not query Android 17's memory limiter (`f7 doctor` reads `am memory-limiter status`)",
+  "why": "D7.51 says FPS 07 marks gap 8 closed and the floor test reads no kill; D5.195 gives `heat log`'s 2,048 MiB mark and D10.131 doctor's limiter read"
+ },
+ {
+  "id": "D27.12",
+  "link": 8,
+  "verdict": "new"
+ },
+ {
+  "id": "D27.13",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.33",
+  "adds": "the doc's raise rule: three late frames in a row raise the hold only if the last 30 frames (`FSTEP_RUN`), less the longest, are late on average, so steady 18.7 ms frames (53 fps) still go to 30; the name `FSTEP_LATE`; uncapped, Ocarina's profile sets `fps_target 60`; and that the frame step paces the presents itself ('the limiter does not wait as well')",
+  "why": "D7.33 has the late line (1.7 ms past the hold) and that runs of late frames raise the hold, read in v0.3.54's source; ours is the `android` branch's doc read on 22 Nov (O7.2 asks what that branch changed)"
+ },
+ {
+  "id": "D27.14",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D5.13",
+  "adds": "issue #683's live switch (26 Nov 2026; Android 16, Turnip Gen8 V39, Xenoblade X at a 30 cap; Ocarina 'showed the same symptom'): the floor from 100 to 0 took the GPU from 832 to 342 MHz within 5 s, GPU busy p50 9.8 to 19.4 ms, still 30.1 fps",
+  "why": "D5.13 has 832 against 342-443 MHz at 30.1 fps on the REDMAGIC Astra, and D18.88 the issue. D18.90's busy p50 (10.8-11.9 and 21.5-22.9 ms) are PR #710's own runs of about 100 s, a different measurement, so the figures differ without conflict (research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md:80-81)"
+ },
+ {
+  "id": "D27.15",
+  "link": 5,
+  "verdict": "new",
+  "why": "D7.20 (Link's house on the project's Adreno 840 phone: capped 51 to 62-64 C, uncapped up to 74 C) may be the same test, as 12 and 23 C match its rises, but this passage (frame-rate.md:607) names neither phone nor game, and its uncapped 32-38 fps is not D7.20's 37-38 cool and 27-32 hot; keep it as its own quote"
+ },
+ {
+  "id": "D27.16",
+  "link": 18,
+  "verdict": "new"
+ },
+ {
+  "id": "D27.17",
+  "link": 3,
+  "verdict": "new",
+  "why": "no standing line holds these figures; D7.20's Link's house figures (37-38 fps cool, 27-32 hot) are another passage's",
+  "link_why": "Banana Native's quoted figures on other phones, beside D3.14's game-note figures (link 3: the runner on other devices too)"
+ },
+ {
+  "id": "D27.18",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D18.73",
+  "adds": "the nx2android fork's display reconfiguration on an AYN Odin 3 when the app asked for a 20 Hz window",
+  "why": "Its second clause, that the window rate Banana Native asks for at a 20 fps hold on a Samsung panel is not documented, is answered for the Fold 7's inner screen by D18.73: at the 20 hold the runner voted 'window frame rate 20 fps' and the panel went to 60 Hz (also D20.67); fold only the Odin 3 clause",
+  "link_why": "Banana Native's window frame-rate request and the panel's answer are link 18's (D18.73, D18.28); nothing here is the phone's firmware"
+ },
+ {
+  "id": "D27.19",
+  "link": 18,
+  "verdict": "adds",
+  "other": "D3.7",
+  "adds": "the ledger's known-good drivers: an Adreno 830 on 0x80320040 (512.800.64) and an Adreno 840 on 0x8034a02c",
+  "why": "D3.7 holds the gate (from 0x80320000) and why it exists, not the known-good list"
+ },
+ {
+  "id": "D27.20",
+  "link": 11,
+  "verdict": "adds",
+  "other": "D18.17",
+  "adds": "the foliage compute rejected with -13 on the custom-loaded 891.11 and 891.14, and Banana Native's two-pass adaptation later building all 145 compute pipelines with no failures",
+  "why": "D18.17 holds the 16-49 % of draws skipped on a Kokiri path on an Adreno 840"
+ },
+ {
+  "id": "D27.21",
+  "link": 12,
+  "verdict": "adds",
+  "other": "D18.79",
+  "adds": "that Banners-Turnip's A8xx build emulates mesh shaders with compute and forces sysmem for render passes with mesh draws (a sentence only the replaced D3.15 kept), and the `DM_VK_MESH_EMU=1` rule for any game on a Turnip that advertises an emulated mesh extension, from Banana's rendering doc, not re-checked",
+  "why": "D18.79 gives the rule for Mario Kart World on R3 (`DM_VK_MESH_EMU=1` on a Turnip that advertises the mesh extension) and D12.74 that Banners-AIO emulates mesh shaders; the cache size is D3.12's"
+ },
+ {
+  "id": "L27.1",
+  "link": 7,
+  "verdict": "adds",
+  "other": "L7.8",
+  "adds": "that a `bench` run's own records put a session's end on a cause (its MemAvailable trace and the `exit-info` saved at its end), answering O18.4 for bench runs once exit-info reads on this firmware (O27.1); outside `bench` the command by hand; and that the memory limiter matters only on Android 17",
+  "why": "L7.8 already says to read exit-info after any exit",
+  "link_why": "own row; the kit's `bench` records and L7.8's exit read are link 7's"
+ },
+ {
+  "id": "L27.2",
+  "link": 18,
+  "verdict": "adds",
+  "other": "L7.8",
+  "adds": "that on the 16 GB phone none of Banana Native's automatic low-memory keys apply (MemTotal over 12 GiB), the game adds about 6 GB after its first frame and the F7 build's compile throttle starts near 4 GB available, so free memory at the start (8,000 MiB or more after a restart) is the first lever; RAM saver unmeasured here",
+  "why": "L7.8 has a restart before a session and that memory can end one on the owner's 16 GB phone, L3.18 RAM saver only if Android keeps killing the game, D5.43 the 8,000 MiB mark. Its 'throttles compiles only under about 4 GB' is loose: by D6.22 one compile runs under 4 GB available and one more per 512 MB above, so the throttle reaches past 4 GB"
+ },
+ {
+  "id": "L27.3",
+  "link": 18,
+  "verdict": "new",
+  "why": "no standing line draws it; D11.14 (One UI 9's driver reports 512.800.64), D3.7 (the gate) and C10.1 are its grounds",
+  "link_why": "own row; what Banana Native's Recommended picks after an update (D18.12, D3.7)"
+ },
+ {
+  "id": "L27.4",
+  "link": 7,
+  "verdict": "adds",
+  "other": "D7.51",
+  "adds": "what gap 8 covers (a second frame source, refresh changes and memory) and that it closed in the kit's code on 5 Dec",
+  "why": "D7.51 says FPS 07 marks gap 8 closed and partly replaces O9.6; L7.34 that no `f7 bench` run exists on the phone yet",
+  "link_why": "own row; the kit's floor-test gaps are link 7's (D7.51, L7.34)"
+ },
+ {
+  "id": "O27.1",
+  "link": 10,
+  "verdict": "adds",
+  "other": "O18.4",
+  "adds": "the precondition: whether `dumpsys activity exit-info` reads over adb on this firmware at all, with the next `f7 bench` run's `snapshots/exit-info.txt` as a route",
+  "why": "O18.4 asks why the app stopped, read with the same command by hand; no read of it on the phone is recorded",
+  "link_why": "own row; whether an adb read works on this firmware is the phone's (link 10)"
+ }
+]

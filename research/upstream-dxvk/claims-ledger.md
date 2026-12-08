@@ -44,7 +44,7 @@
 |---|---|---|---|---|
 | F-01 | The probe loaded a native `dxgi.dll` and reported Adreno 830, vendor 0x5143, 11,327 MB video and shared memory, 4,805 MB budget, 8 processors, `WRAPPER_VK_VERSION=1.3.284`, `MESA`/`TU_DEBUG`/`WRAPPER_*` variables | [F7] | G1 | primary: the probe file |
 | F-02 | 11,327 MB is three quarters of the phone's 15,102 MB | [inferred] | G1 | arithmetic |
-| F-03 | No Samsung build of Qualcomm's A830 driver lists `VK_EXT_graphics_pipeline_library` or `VK_EXT_memory_budget`; every Turnip build does; only Qualcomm 891.14 lists fragment-shader interlock; no A830 driver lists descriptor heaps or `maintenance10`; only Samsung's One UI 9 build lists present timing | [8E] | G6 | FauxVkDB lists via the Turnip research data file; not the owner's phone |
+| F-03 | No Samsung build of Qualcomm's A830 driver lists `VK_EXT_graphics_pipeline_library` or `VK_EXT_memory_budget`; every Turnip build does; only Qualcomm 891.14 lists fragment-shader interlock; no A830 driver lists descriptor heaps or `maintenance10`; only Samsung's One UI 9 build lists present timing | [8E]; [F7-other: another owner's SM-F966U] | G6 | FauxVkDB lists via the Turnip research data file; not the owner's phone |
 | F-04 | GameNative's default for an Adreno 83x is DXVK 2.4.1-gplasync with async, Turnip Gen8 V30 through the Wrapper, VKD3D 2.14.1 | [doc] | G3, G4, G6 | read in GameNative's source by earlier research |
 | F-05 | GameNative's manifest offers DXVK up to 3.1.1 and gplasync up to 2.7.1-1, all from the WCP hub's standard (non-ARM64EC) packages; no 3.2 | [doc] | F8 | primary: manifest URLs |
 | F-06 | F7 Wine sets `DXVK_LOG_LEVEL=warn` and `DXVK_LOG_PATH` for listed programs when unset | [doc] | G2 | primary: patch 0011 |

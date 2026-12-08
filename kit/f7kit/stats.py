@@ -85,6 +85,28 @@ def late_line_ms(target_fps: float, refresh_hz: float = 120.0) -> float:
     return 1000.0 / target_fps + 500.0 / refresh_hz
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> Tuple[Optional[float], Optional[float]]:
+    """The Wilson score interval of a share k / n, in per cent (95 % by default)."""
+    if n <= 0:
+        return None, None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return _r(100.0 * max(0.0, c - h), 2), _r(100.0 * min(1.0, c + h), 2)
+
+
+def late_events(intervals_ms: Sequence[float], line_ms: float) -> int:
+    """Runs of late frames: one step-up of about 30 late frames in a row is one event, not 30 (report 13)."""
+    n, prev = 0, False
+    for x in intervals_ms:
+        late = x > line_ms
+        if late and not prev:
+            n += 1
+        prev = late
+    return n
+
+
 def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_fps: Optional[float],
                refresh_hz: float = 120.0, overruns: int = 0, charging: bool = False,
                min_minutes: int = FLOOR_MIN_MINUTES) -> Dict:
@@ -100,6 +122,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     of 4 Dec 2026; report 07 had set such gaps aside as loads and pauses). The frame data cannot tell a load or a pause
     from a freeze, so a route that loads in the judged minutes fails too.
     void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
+    A last minute that ends more than 1 s short of its end (the capture's last seconds) is not judged: `stub_minute`
+    names it, with its frames and seconds (since 8 Dec 2026; it counted as a judged minute before, D20.72).
     Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
     """
     out: Dict = {"result": "void", "reasons": [], "minutes": []}
@@ -110,6 +134,7 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     on_ms, tol = 1000.0 / target_fps, 500.0 / refresh_hz
     out["late_line_ms"] = round(line, 1)
     buckets: Dict[int, List[float]] = {}
+    last_t: Dict[int, float] = {}           # each minute's last frame time
     gap_list: List[Tuple[int, float]] = []  # (minute, interval in ms) of each interval over GAP_MS after the first minute
     for t, x in zip(times_s, intervals_ms):
         if t < 60:
@@ -119,6 +144,20 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
             continue
         if x > 0:
             buckets.setdefault(int(t // 60), []).append(x)
+            last_t[int(t // 60)] = max(t, last_t.get(int(t // 60), t))
+    # A last minute that ends more than GAP_MS before its end is a stub (a capture's last few seconds), not a judged
+    # minute: its few frames could swing a minute's late share, and it would count as a whole judged minute (D20.72,
+    # D20.97). Its frames are left out like minute 1's. A whole last minute ends within GAP_MS of its end, or a gap
+    # over 1 s, which fails the floor anyway, would follow it.
+    # The capture's end is its last frame, a gap's frame included: a freeze that ends the run covers its minute and
+    # fails the floor, and must not turn that minute into a stub (a whole minute dropped, the run VOID, not FAIL).
+    t_end = max(times_s) if len(times_s) else 0.0
+    if buckets:
+        m_last = max(buckets)
+        if t_end < (m_last + 1) * 60 - GAP_MS / 1000.0:
+            stub = buckets.pop(m_last)
+            out["stub_minute"] = {"minute": m_last + 1, "frames": len(stub),
+                                  "seconds": _r(t_end - m_last * 60, 1)}
     gaps = len(gap_list)
     out["gaps_over_1s"] = gaps
     out["longest_gap_ms"] = _r(max(x for _, x in gap_list), 1) if gap_list else None
@@ -139,12 +178,20 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
                   f"{worst[1] / 1000:.1f} s, in minute {worst[0]}): a freeze fails the floor, and a load or a "
                   "pause looks the same in the frame data, so keep both out of minutes 2 on")
     if not iv:
-        out["reasons"].append("no frames after the first minute")
+        out["reasons"].append("no whole minute of frames after the first minute" if "stub_minute" in out
+                              else "no frames after the first minute")
         if freeze:
             out["reasons"].append(freeze)
         return out
     late_all = sum(1 for x in iv if x > line)
     out["late_pct"] = _r(100.0 * late_all / len(iv), 2)
+    # report 13 (research/13-measurement-gaps, finding 5): the late share's 95 % interval, and late events beside
+    # late frames, since a single step-up can fail a strict minute on its own
+    out["late_pct_95"] = list(wilson(late_all, len(iv)))
+    out["late_events"] = late_events(iv, line)
+    for m in sorted(buckets):
+        mm = next(x for x in out["minutes"] if x["minute"] == m + 1)
+        mm["late_events"] = late_events(buckets[m], line)
     out["worst_minute_late_pct"] = max(m["late_pct"] for m in out["minutes"])
     out["p99_ms"], out["p999_ms"] = _r(percentile(iv, 99)), _r(percentile(iv, 99.9))
     out["max_ms"] = _r(max(iv))
@@ -234,6 +281,12 @@ def verdict(summary: Dict, target_fps: Optional[float]) -> Dict:
 
 
 REPEAT_METRICS = ("median_fps", "low1_fps")
+MIN_RUNS_FOR_WINNER = 4   # three per arm cannot get below p = 0.10; four can (0.029): report 13, finding 6
+CAPPED_SKIP = {"low1_fps"}   # under a cap the 1 % low can read only 30, 24 or 20 (report 13, finding 6)
+
+
+def _capped(runs: List[Dict]) -> bool:
+    return any((r.get("run") or {}).get("target_fps") for r in runs)
 
 
 def repeatability(runs: List[Dict], tolerance_pct: float = 5.0, metrics: Sequence[str] = REPEAT_METRICS) -> Dict:
@@ -245,6 +298,9 @@ def repeatability(runs: List[Dict], tolerance_pct: float = 5.0, metrics: Sequenc
     """
     out: Dict = {"tolerance_pct": tolerance_pct, "runs": len(runs), "metrics": {}}
     ok = True
+    if _capped(runs):
+        metrics = [m for m in metrics if m not in CAPPED_SKIP]
+        out["skipped"] = sorted(CAPPED_SKIP)
     for metric in metrics:
         vals = [r["frames"][metric] for r in runs if r.get("frames", {}).get(metric) is not None]
         if len(vals) < 2:
@@ -274,10 +330,23 @@ def repeatability(runs: List[Dict], tolerance_pct: float = 5.0, metrics: Sequenc
     return out
 
 
+# What an A/B is judged on, the floor's late-frame share first: under a cap both arms' medians read the cap
+# (FPS 07, section 3, gap 7). late_pct comes from each run's floor block, the rest from its frames block.
+AB_METRICS = ("late_pct", "median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct")
+LOWER_IS_BETTER = {"late_pct", "frametime_stdev_ms"}
+
+
+def _run_value(r: Dict, metric: str):
+    block = r.get("floor") if metric == "late_pct" else r.get("frames")
+    return (block or {}).get(metric)
+
+
 def compare(a_runs: List[Dict], b_runs: List[Dict], metric: str = "median_fps") -> Dict:
-    """Compares two arms by their per-run values (each run's summary 'frames' block)."""
-    av = [r["frames"][metric] for r in a_runs if r.get("frames", {}).get(metric) is not None]
-    bv = [r["frames"][metric] for r in b_runs if r.get("frames", {}).get(metric) is not None]
+    """Compares two arms by their per-run values. Higher wins, except for LOWER_IS_BETTER metrics."""
+    if metric in CAPPED_SKIP and _capped(list(a_runs) + list(b_runs)):
+        return {"metric": metric, "decision": "not judged under a cap (the 1% low reads only 30, 24 or 20)"}
+    av = [_run_value(r, metric) for r in a_runs if _run_value(r, metric) is not None]
+    bv = [_run_value(r, metric) for r in b_runs if _run_value(r, metric) is not None]
     if not av or not bv:
         return {"decision": "not enough runs with frames", "a": av, "b": bv}
     am, bm = statistics.median(av), statistics.median(bv)
@@ -289,10 +358,13 @@ def compare(a_runs: List[Dict], b_runs: List[Dict], metric: str = "median_fps") 
     diff = bm - am
     pct = 100.0 * diff / am if am else 0.0
     if abs(pct) > 5 and abs(diff) > spread:
-        decision = "B wins" if diff > 0 else "A wins"
+        ahead = "B" if (diff > 0) != (metric in LOWER_IS_BETTER) else "A"
+        if min(len(av), len(bv)) >= MIN_RUNS_FOR_WINNER:
+            decision = f"{ahead} wins"
+        else:
+            decision = (f"{ahead} ahead, no winner: fewer than {MIN_RUNS_FOR_WINNER} runs per arm "
+                        "(three cannot get below p = 0.10)")
     else:
         decision = "no clear difference (within 5% or within run-to-run spread)"
-    if len(av) < 3 or len(bv) < 3:
-        decision += "; fewer than 3 runs per arm, treat as a hint"
     return {"metric": metric, "a_median": _r(am, 2), "b_median": _r(bm, 2), "diff": _r(diff, 2), "diff_pct": _r(pct, 1),
             "iqr": _r(spread, 2), "a_runs": av, "b_runs": bv, "decision": decision}

@@ -1,0 +1,19 @@
+batch	id	verdict	sources_read	finding	fix
+verify-Y15	D13.372	partly		Verifier Y15: FPREM's "written 14 Apr" should read 14–24 Apr (FEX log).	Check FPREM's dates in FEX's history at the pin and correct the line if so.
+verify-Y15	D13.372	outside		Verifier Y15: the report that states FEX-2611's `dc zva` claim (its lines 20 and 43; find it with chain sources / grep) is still uncorrected and has no STALE-FIXED.md or README corrections-log row.	Read the claim at its source; if wrong, propose the old and new text in `outside`, with its STALE-FIXED row.
+verify-Y16	D14.153	partly		Verifier Y16: the Source cell cites only upstream-dxvk/08, which misdates the pool; no edit adds the DXVK commits the line's text rests on.	Name the DXVK commits (at the pin) in the Source cell.
+verify-Y17	D14.393	unsure		Verifier Y17: GameNative commit 9b6794910 was accepted on FOLDED.tsv row ZFD10 alone; the GameNative tree is not in this container.	Confirm it if any source this container can read shows it (GitHub's raw files or API, read-only); else hold, saying what settles it.
+verify-Y19	D17.104	partly		Verifier Y19: "under Gamescope" is in no source this container holds.	Find the source or take the words out.
+verify-Y20	D18.100	partly		Verifier Y20: cites D3.11 or D7.23 without "(partly replaced)".	Write the partly replaced line as "ID (partly replaced)" (FOLDING.md).
+verify-Y20	D18.114	partly		As D18.100.	
+verify-Y20	D18.133	partly		As D18.100.	
+verify-Y20	D18.135	partly		As D18.100.	
+verify-Y20	D18.158	partly		Verifier Y20: no "Refines D18.136" note, though D18.136 is marked refined by it.	Check the pair and add the note.
+verify-Y20	D18.159	partly		As D18.158.	
+verify-Y20	D18.216	partly		Verifier Y20: gives hle_hid.c as lines 207–262, which stops before the DM_CTL: press and player log lines at 270 and 276.	Read the cited file at the pinned Banana Native commit as the chain's other reads did (refs/builds/banana-f7-review, or a mirror tied to 41b24b42ee) and correct the range.
+verify-Y20	D18.135	outside		Verifier Y20: research/fps/06 lines 26, 79 and 261 still state the cause of the 22:23 close as fact (line 134 is now 'most likely for memory [inferred]').	Propose the old and new text of each in `outside`, with a STALE-FIXED row.
+verify-Y21	D18.308	partly		Verifier Y21: the fact cell says "line 512"; line 511 alone holds the figures.	Correct it after reading the source.
+verify-Y22	D18.35	partly		Verifier Y22: after J43/J44 moved D18.379's mark, D18.35 should read "Refined by D18.380."	Check both ends and correct the mark.
+verify-Y22	D18.202	partly		Verifier Y22: likewise, D18.202 should read "Refined by D18.383."	Check both ends and correct the mark.
+verify-Y23	D19.260	partly		Verifier Y23: once J45 dropped D19.259's misplaced note, no line carries "Refines D19.60" for D19.60's "Refined by D19.260"; and D19.260's Source should read "(I3)", not "(I3, I6)".	Add the note to D19.260 and correct its Source after reading I3 and I6.
+verify-Y24	D20.24	partly		Verifier Y24: the Source cell's figures for run A's porch (6.1 / 7.7 / 4.9) do not reproduce from the logs.	Recompute them from the cited logs and correct the Source, or say why they stand.

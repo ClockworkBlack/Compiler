@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+QYD16	hold	19	—	none (note 10 section 4.5 gives 372 at 2509, 393 at 2603, 399 at 2609, 405 at the pin)	yes
+QYD17	hold	19	D19.83, D19.84 (QQD1 held for the same reason)	none: cc2db2ce first in 2603, 707d3c7a in 2609, 89799f7b (28 Nov 2026) and 126e725e in no tag, checked at the pin	yes
+QYD18	fold	19	D19.238, D19.2, D19.7, QYL1 (out-V56)	the staged line lists only f5438ce0 and a95137ad as not in tag 2609 (also 8c16ea6c, 4a70679d, 85e0ef84 are not); its Belongs to says 2609b lacks the latest checks, but note 10 section 5 lists the save-state LZO and FIFO-log bounds in 2609b	no: what 2609b carries rests on the note's reading of the progress report (the hotfix commits are not in the clone); QYL1 in out-V56 says a95137ad is master-only, which section 5 contradicts
+QYD20	fold	19	D19.15, D19.11, S19.7	none	yes
+QYD21	hold	19	D19.15, D13.324 (FEX's open-PR count, folded, which named PRs on the phone's path)	none	no: a count like D13.324's was folded for FEX; held here because #12035 has no stated bearing on the phone
+QYD22	hold	19	—	none (note 10 section 7: Simonx22 is 30 in Source/Android, 31 overall)	yes
+QYD23	held	19	D19.142, L19.35	none	yes
+QZD1	hold	19	D19.155	none: 4602199f authored 8 Mar 2026, committed 9 Mar, first tag 2606 (git tag --contains at the pin)	no: the method could be read as a method of checking an app's version and folded; its only Dolphin fact is already D19.155
+QZD2	fold	19	D19.254, D19.61	the staged line says the commit only deletes code; it adds 5 lines as well (5 insertions, 77 deletions)	yes
+QZD3	fold	19	D19.141, D19.254	none in the clone; the note's 'six days' it corrects is already fixed in the note	no: the Jit64 and FetchContent merges are left out as out of scope, which the lead may prefer to hold the whole line for
+QZD4	hold	19	QYD18 (this batch)	none: the three November merges are 4a70679d (6 Nov), 322d8b8d (5 Nov), 85e0ef84 (19 Nov) at the pin	no: a fact about Dolphin, held as NetPlay-only; could be folded instead
+QZD5	hold	19	D19.31	none	yes
+QKD22	hold	19	D19.145, D19.13	none: VulkanContext.cpp lines 936 and 958 at the pin map VK_DRIVER_ID_MESA_RADV to VENDOR_MESA and DRIVER_R600	yes
+QKD26	hold	19	D19.134, D19.135, D19.147	none: VKMain.cpp lines 142, 170, 181 at the pin	yes
+QMD13	held	19	D19.84, D19.153	none	yes
+QPD16	hold	19	D19.137, QZD8, QZD9 (this batch)	none: note 11 section 4 gives 8 Android lifecycle and 8 graphics API or driver bugs in a sample of 60	yes
+QPD18	hold	19	L19.34, D19.131, D19.155	none	yes
+QZD8	fold	19	D19.144, D19.60	the staged 'always pauses' omits the code's condition (only a running, unpaused game with no alert showing)	yes
+QZD9	fold	19	D19.60, D19.144	none	yes
+QZD10	fold	19	D19.60, D19.144	the staged 'reruns its restore path' is wider than the code (the state is loaded only when the core is uninitialised); its 'rotation' does not recreate the screen at the default landscape orientation	no: the fact is read from the code beyond what the note says; the lead may prefer held as D19.60
+QZD11	hold	19	—	none: b1e360e1 (25 Aug 2026) is an ancestor of refs/tags/2609	yes
+QZD12	hold	19	D19.37	none: 9883235c (18 Nov 2025) first in 2512, an ancestor of refs/tags/2609	no: a behaviour of the app; held because no step of the project writes through SAF
+QZD13	hold	19	—	none	yes
+QZD14	hold	19	—	none: the tags check at the pin (46369ef1 2512, 1d9e4751 2603, 17d24c62 and 3c72f4d5 none, 707d3c7a 2609)	yes
+QZD15	hold	19	D19.82	none	yes
+QZD16	hold	19	D19.134, D19.135, D19.139	none: VulkanContext.cpp lines 593, 600, 789 at the pin	yes
+QZD17	hold	19	D19.131, D19.155	none: git log --format=%B at the pin finds 0 commits with the emoji; AGENTS.md last changed 9-10 Nov 2026	yes
+QZD18	hold	19	—	none	yes
+QLD7	hold	19	D19.60, D19.13 (the facts the routes point to)	none	yes
+QPD20	hold	19	M19.1-M19.10	none	yes
+QZD19	hold	19	D19.177, QVD32 (staged elsewhere)	none: Log.h line 88 caps MAX_EFFECTIVE_LOGLEVEL at LINFO without _DEBUG or DEBUGFAST; CMakeLists.txt line 426 defines DEBUGFAST when FASTLOG	yes
+QZD20	hold	19	D19.121, D19.250, L19.30	none: strings.xml line 332 and AdvancedWidget.cpp line 290 say User/Logs/render_time.txt; PerformanceMetrics.h line 60 writes render_times.txt	no: D19.250 words the file name as the expert's reading, which the code here confirms; the lead may prefer held as D19.121
+QZD21	hold	19	—	none	yes
+KGD1	fold	19	D19.31, D19.33, D1.16, C19.6	the staged 'on the Fold 7 class of chip'; the report says 'on the Fold 7'	yes

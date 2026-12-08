@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.30	wrong	research/turnip-adreno830/03-community-builds.md sections 1 (lfdevs row), 2; turnip-adreno830/04:80	The row has lfdevs at 27.0.0-devel-20261129, i.e. 29 Nov, not 22 Nov	Replace 'lfdevs' Mesa of 22 Nov' with 'lfdevs' Mesa of 29 Nov (27.0.0-devel-20261129)'
+D12.31	ok	research/turnip-adreno830/03-community-builds.md section 1 (faux123 row)	none	none
+D12.34	wrong	research/adreno-830/README.md:239 (section 3.2; README has no section 3.7)	Source pointer 'section 3.7' does not exist; the Odin 3 line is in section 3.2	Source cell: [Adreno 830](../research/adreno-830/README.md), section 3.2
+D12.36	ok	research/adreno-830/README.md:300 (3.5); notes/verification/emulator-ecosystem.verify.md emu-eco-35 (Verdicts)	none	none
+D12.39	ok	turnip-adreno830/02 section 3.1; 03 section 1	none	none
+D12.41	ok	turnip-adreno830/02 section 3.3; adreno-830/README.md section 2 (UBWC 5)	none	none
+D12.42	ok	turnip-adreno830/04:45; 06:72; adreno-830/README.md section 3.5 (debug.mesa.tu.debug)	none	none
+D12.44	ok	turnip-adreno830/03 section 3; data/a830-vulkan-extensions-by-driver.tsv; adreno-830/README.md:246 (V30 not among FauxVkDB profiles)	none	none
+D12.47	ok	adreno-830/README.md section 3.3; notes/custom-drivers.md Q3	none	none
+D12.48	ok	adreno-830/README.md section 3.3; notes/custom-drivers.md Q3	none	none
+D12.49	ok	13-fold7-firmware-and-android/06:61; 02-android-architecture.md:64; 01-firmware.md:27	none	none
+D12.52	ok	adreno-830/notes/custom-drivers.md Q2 (Inferences and findings); turnip-adreno830/03 section 1	none	none
+D12.54	ok	vulkan/03-descriptor-heaps.md section 5; turnip-adreno830/01:83; data tsv (no descriptor_heap row)	none	none
+D12.55	ok	vulkan/04 section 5; turnip-adreno830/01:71; D12.107 via chain show	none	none
+D12.56	ok	adreno-830/README.md section 4.1	none	none
+D12.61	ok	notes/verification/custom-drivers.verify.md item 2	none	none
+D12.66	ok	custom-drivers.verify.md item 7	none	none
+D12.67	ok	custom-drivers.verify.md item 8; D12.368 via chain show	none	none
+D12.73	ok	custom-drivers.verify.md item 15	none	none
+D12.76	ok	src: mesa meson.build:9-12 at the pin; expert/mesa/01-tree-build-ci.md s1	none	none
+D12.77	ok	src: mesa src/freedreno/vulkan/msm_kgsl.h exists, include/ has no kgsl header; expert/mesa/01-tree-build-ci.md	none	none
+D12.78	ok	src: mesa include/vulkan/vulkan_core.h:64 VK_HEADER_VERSION 368	none	none
+D12.79	ok	src: mesa meson.options:208-214; src/freedreno/vulkan/meson.build:130-138	none	none
+D12.80	ok	src: mesa src/freedreno/common/freedreno_common.h:20	none	none
+D12.81	ok	src: mesa meson.build:61-64; docs/meson.rst:455-459	none	none
+D12.82	ok	src: mesa meson.build:1253-1255	none	none
+D12.83	ok	src: mesa src/compiler/nir/nir.h:68-72,5399,5578; ir3_validate.c:643; ir3_ra_validate.c:705; ir3_lower_copies_validate.c:364; ir3.h:2093-2100	none	none
+D12.84	ok	src: mesa src/util/log.h:79-83	none	none
+D12.85	ok	src: mesa meson.build:48-53; git log cb571550cc6 = 4 Feb 2026, ancestor of the pin	none	none
+D12.86	ok	src: mesa .gitlab-ci/build/gitlab-ci.yml:446-453,362-370,593; src/freedreno/ci/gitlab-ci-inc.yml:218	none	none
+D12.87	ok	src: mesa meson.options:607-614; docs/android.rst:89	none	none
+D12.88	ok	src: mesa meson.build:1962-1964; src/freedreno/vulkan/00-turnip-defaults.conf:44-48 (and the vkd3d block)	none	none
+D12.89	ok	src: mesa meson.options:272-282	none	none
+D12.90	ok	src: mesa src/freedreno/vulkan/meson.build:5-30; src/util/meson.build:294-296; tu_device.cc:2922; expert/mesa/01-tree-build-ci.md s6	none	none
+D12.91	ok	src: mesa src/freedreno/ci/gitlab-ci.yml (job names a618/a660/a702/a750 vk/angle/android; no a8xx)	none	none

@@ -52,7 +52,7 @@ Third-party Proton builds for Android also exist: The412Banner's "bionic layers 
 | Source | Newest seen | Note |
 |---|---|---|
 | GameNative's list | Turnip Gen8 V38 (4 Nov), qcom-800.64 | [03](03-components-for-the-adreno-830.md), section 1 |
-| StevenMXZ Adreno-Tools-Drivers | `v40` (23 Nov): one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov): "restore Gen8 profiles and disable A8xx concurrent binning" | Its A8xx patch set emulates mesh shaders with compute shaders **[doc]** |
+| StevenMXZ Adreno-Tools-Drivers | `v40` (23 Nov): one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov): Qualcomm driver packages for A7xx and A8xx, tagged at the repository's commit "restore Gen8 profiles and disable A8xx concurrent binning", which no Turnip release carries yet (corrected 5 Dec 2026) | Its A8xx patch set emulates mesh shaders with compute shaders **[doc]** |
 | Banners-Turnip | `v27.0.0-20261202` (2 Dec), several builds a day | Automated, "not guaranteed stable" (its own notes) **[report]** |
 | whitebelyash freedreno_turnip-CI | `tu_v32` | The A8xx "gen8" stack that the community builds are based on **[report]** |
 | Other apps | Qualcomm 800.72 in WinNative's notes | Not in GameNative's list **[report]** |

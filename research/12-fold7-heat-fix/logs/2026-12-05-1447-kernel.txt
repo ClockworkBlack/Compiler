@@ -1,0 +1,3 @@
+6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
+4096
+Enforcing

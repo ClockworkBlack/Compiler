@@ -1,0 +1,34 @@
+staged	action	link	compared_with	discrepancy	sure
+QTD2	fold	19	D10.173, L13.48, D13.23	the staged line's second sentence is outdated by D10.173 (the phone lists AFP); left out	yes
+QVD4	fold	19	D19.113, D14.150 (no chain line holds Dolphin's descriptor pools)	none	yes
+QWD9	fold	19	D19.40, B19.1, D19.53 (none holds the folder rescan)	none	yes
+QWD26	fold	19	D19.55, D19.112, D19.228, L19.20	none	yes
+QYD14	fold	19	D19.115, L19.32, L19.30	none (the texture-decoder half is held by D19.115 and left out)	yes
+QZD20	fold	19	D19.250, D19.121, L19.30	none	yes
+QZD3	fold	19	D19.141, D19.61, D19.10, D19.8	none in figures; the Jit64, cubeb and 4fb368cf parts are left out (x86-only, build tooling, held by D19.141)	yes
+VED20	hold		D14.158, D14.159, D14.30, D14.32, L14.16	none	yes
+VND26	fold	14	D14.32, D14.133, L14.9, D15.7	the frozen staged text reads `size / 010`; the source has `size / 100`	yes
+VND5	fold	14	D14.125, D14.123, D14.107, L14.34	none (the Flush half is held by D14.107 and left out)	yes
+VZD19	hold		D13.51 (HELD.tsv row of 5 Dec)	none	yes
+WED21	held		D13.60, D13.62, D13.64, L13.36	none	yes
+WMD8	hold		D12.83, D12.338, D12.98, L12.71, B12.5 (HELD.tsv row of 5 Dec)	none	yes
+NUD2	fold	8	D1.21, D8.1, D8.9, D8.10, O8.5	none	yes
+TJD4	fold	5	D5.203, D18.27, D5.44	none	yes
+TJD12	fold	5	D5.47, S5.4	staged: 'Samsung does not say what the sliders mean in MHz'; source: whether they mean MHz is unverified	yes
+TGD7	fold	5	D5.10, L5.36, D5.228, D5.9	staged 'GPU near 1,050 GHz'; the report has 1,050 MHz	yes
+KZD16	held		D20.65, D10.134, D10.102, O10.20	staged '10 s units'; the source has 10 ms	yes
+UED27	fold	10	L10.5, D7.29, D7.24	none	yes
+UHD10	fold	11	D11.2, D11.41, D5.231 (staged twin UJD16; staged XOD4)	none	no: UJD16 is a staged twin in another batch; the lead should fold only one
+UTD3	fold	19	D19.48, S19.13, L19.14, L10.18, D12.50	none	yes
+TWD13	hold		L11.28, L11.29, C5.17, L20.14, D5.36	none in figures; the reading is superseded by the phone's logs	no: held back as superseded; the lead may prefer to fold the Mac figure as history with a mark
+TND16	fold	7	L7.13, D7.20, D11.45, D11.40, D1.11	none	yes
+KCD7	fold	16	D16.23, D16.50, D16.51	staged label [doc]; the cited source is report 02, so [report]; the release note says 'Updated' where report 02 says 'rewrote'	yes
+KCD4	fold	13	D4.34, O13.6, D8.54, L13.9	staged label [doc]; the cited source is report 01, so [report]	no: the full 0.7.11 release notes were not readable here (the pool cuts them after 'EA, Ubisoft'), so the Rockstar part rests on report 01 only
+KGD4	hold		D19.33, C1.3	staged attributes the 2x–3x and PSP 2x–4x advice to Retro Game Corps; report 01 gives those as its own	yes
+ZCD10	held		D14.7, C14.2, S14.6, B14.9, D12.54	none	yes
+ZFD14	hold		D14.23, D14.39	none	yes
+QBL2	held		C8.6, D8.51, O8.7, O8.1	none	yes
+VKL3	hold		D14.61, D14.108, D14.22, L14.14, D14.41	the source shows 2.4.1 bounds its submission queue at 32; the staged line says it has no bound	yes
+TPL2	fold	5	D5.207, D11.40, D5.8, L5.77	none in the figures kept; the time-constant clause is left out (no chain ground)	yes
+XXL5	held		L7.36, O9.13, O9.40, D5.72, D5.74, D3.31, D3.28, O9.2	none	yes
+TRO1	held		O20.1, D20.12, D7.40, D7.41, D5.258, L20.40, D7.37	none	yes

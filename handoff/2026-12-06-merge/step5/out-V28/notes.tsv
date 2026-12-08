@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+LDD4	hold	12	D12.66, D12.67	none	yes
+LDD5	hold	12	—	none	yes
+LDD6	hold	12	D12.137	none	yes
+UQD1	fold	12	D12.357, D12.161, D2.43, D18.16	none (the five sources are in the same note's claim 57, not in the cited subsection)	yes
+XOD16	held	12	D12.139, L12.33, D16.20, D12.18, D12.4	none	yes
+UED3	fold	12	D12.357, D12.363, D3.42	none	yes
+UED5	fold	12	D12.47, D15.12, O12.10	none	yes
+UED6	fold	12	D12.36, S12.8, C12.7	none; the 2 Dec follow-up is a tool summary, left out	yes
+UED8	fold	12	D12.36, C12.7, L12.11	none	yes
+UED10	fold	12	C12.7, L12.11, S12.8	none	yes
+UED11	fold	12	L12.11, C12.7	none	yes
+UED16	fold	12	D12.62, D12.63	none	yes
+UED17	fold	12	C12.3, D7.140	none	yes
+XTD3	fold	12	D12.34, S12.10	none	yes
+XTD5	fold	18	D11.43, D3.42, C3.1	none	yes
+ULD2	held	15	D15.45, D15.26	none	yes
+UED21	fold	12	D11.34, D12.293	none	yes
+UED26	fold	12	L10.5, D19.35, L12.2, L16.15	the note's ACNH-Universal quote is not in the PR (fact-check); the source's version folded	yes
+UED28	fold	12	D12.96, D12.13, C12.11	none	yes
+UED29	held	12	D12.165, D12.124	none	yes
+UED30	fold	12	D12.293, D11.227	staged 'no Adreno 830 line' is wrong: 26.3.0 lists 'freedreno: Add chip-id support for A830v1'	yes
+UED32	fold	12	D15.26	none (the note's '168 changes' left out, unconfirmed)	yes
+UED35	fold	12	D12.47, D15.12, O12.10	none	yes
+UED36	fold	12	D12.31, D12.52, D12.37	none	yes
+UED37	fold	12	D11.24, D11.51, D12.63, D12.45	none	yes
+UFD12	fold	12	D12.165, D12.124, D12.47	the note's bound (18 Nov) is too late: main has it from 8 Nov	yes
+UHD12	held	11	D11.226, D11.227, D11.53, D12.290	none	no: the GMEM colour cache's 16 KiB stands in the chain only as a term of D11.53's sum
+UHD19	fold	12	D12.275, D12.9, D12.168, C12.5	none	yes
+UHD20	held	11	D11.221, D11.220, D12.9, D11.38	none	yes
+UHD22	fold	12	D12.362, D12.168	none	yes
+UHD23	fold	12	D12.275, D12.279	none; Qualcomm's quote is from its overview page, not the spec sheets	yes
+UHD30	fold	12	D12.15, B12.6, D11.36	none	yes
+UHD31	fold	12	D11.36, L11.23, D12.15	none	yes
+UJD8	fold	12	D11.39, D11.240, D11.219	none	yes

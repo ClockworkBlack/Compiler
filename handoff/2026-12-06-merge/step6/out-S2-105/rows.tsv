@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+O18.4	wrong	research/12-fold7-heat-fix/01-log-analysis.md section 8; chain D5.12, D5.104	The memory kill was not the 08:05 session of 1 Dec (it ran 19 minutes); the 1 Dec memory kill is the 22:23 session (D5.12), and 2 Dec 16:24 closed after about 85 s (D5.104)	In "We expect": "A user exit, or a memory kill like the 22:23 session of 1 Dec (D5.12) [inferred]"
+O18.6	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.7	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.8	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.9	ok	chain D10.106, D11.62; run A/E/A2 logs "present period against 50.0 ms"	none	none
+O18.10	stale	chain D6.110, D6.39; banana/picks.tsv:52	Says build 5 is not yet built and the ref holds build 4 plus 0016 on 5 Dec; D6.110: since 7 Dec refs/builds/banana-f7 holds 16d7c53, build 5 plus patch 0016, with pick 024b2509; no run logged	Needs cell: "phone, cool start, build 5 (on `refs/builds/banana-f7` since 7 Dec as 16d7c53, with patch 0016: D6.110; its `build-info.txt`: `pick 024b2509`, no 4fea1d65)"
+O18.11	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.12	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.13	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.14	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.15	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.16	partly	research/12-fold7-heat-fix/evidence/L5-the-runner-projects-own-guidance-and-device-reports.md lines 169, 175	The L5 re-check names memory.md:880 (and packing.md:404) but gives no branch or date for it; "android branch of 2 Dec 2026" is not in it (the 2 December branch remark belongs to L5-11)	Replace "on upstream's `android` branch of 2 Dec 2026" with "(no branch or date given)"; the v0.3.54 mirror read is not checkable here
+O18.17	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.18	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.19	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.20	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.21	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.22	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.23	wrong	research/objects/05-upstream-work.md section 2 table; D18.356	#619 is in no source list; the merged set is #629, #659, #660, #697, #700, #772, #776 (D18.356 names #659 and #660)	Replace "#619" with "#659"
+O18.24	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+O18.25	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.2	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.3	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.4	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.6	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.7	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.9	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.10	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.11	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.12	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.13	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.14	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.15	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.16	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none
+D19.17	ok	cited sources and chain lines read (research/adreno-830, 12-fold7-heat-fix logs, objects, Dolphin src at pin)	none	none

@@ -1,0 +1,10 @@
+# research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-06.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| UKD11 | On another owner's Galaxy Z Fold 7 with 0603ba43d2 (orbis issue #23, 4 Nov 2026, marked AI-assisted), a WebGPU cull shader gave all-zero indirect draw arguments in Brave (Chrome 156) and Samsung Internet 30, while the page worked on a moto g in Chrome 156 and in desktop Chrome 156; the fix removed function-scope arrays (quotes read in the stock-driver fact-check, row stock-driver-65). | [F7-other] (another owner's Fold 7, the orbis #23 reporter) | repo | [adreno-830/notes/stock-driver](../../../../../research/adreno-830/notes/stock-driver.md), "Driver defects reported in 2026 on Samsung's newer builds" | link 11; adds to D11.32 (the work-around) |
+| UKD4 | FauxVkDB holds ten stock Qualcomm builds for the Adreno 830 (GPU page, read 3 Dec 2026), by build date: 0fd63a2c96 (2 May 2025; a nubia NX789J on Android 15, 512.800.40), 2fbb164246 (1 Jul 2025; an AYANEO Pocket FIT Elite), e4a2ccdb56 (21 Jul 2025; a Galaxy S25 Ultra, 512.800.1, compiler .36), 4e394f1848 (30 Jan 2026; HONOR Magic V5), 208ca19915 (6 Feb 2026; POCO F7 Ultra, Xiaomi 15), 3967b80d3b (12 Feb 2026), f61dec9117 (26 Mar 2026), a97e8c1cc4 (8 May 2026; 512.800.74), b8f3a6b392 (11 Jun 2026; OnePlus 13 and 13s) and 0603ba43d2 (22 Jun 2026); the phones named are the note's (hashes, dates and decodes read in the stock-driver fact-check, rows stock-driver-07, -08, -15, -16). | [8E] (the phones named) | repo | [adreno-830/notes/stock-driver](../../../../../research/adreno-830/notes/stock-driver.md), "Stock driver builds on Adreno 830 phones, oldest first" | link 11; names D11.17's ten builds; this phone's 4316f069ec of 25 Apr 2025 is older than all of them |

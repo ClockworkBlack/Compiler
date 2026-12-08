@@ -1,0 +1,65 @@
+{
+ "D30.6>D12.244:why": "its 'only main of 17 Nov or later' is not established at the source, as the fix may be picked into 26.3.x",
+ "D30.8>D12.246:why": "it is not at the source",
+ "D30.9>D12.247:why": "it is not true at the source",
+ "D30.19>D12.253:why": "it is not at the source",
+ "D30.22>D12.256:why": "it is not true as written: no switch changes the count, but one turns prefetch off",
+ "D30.32>D12.264:why": "it is stale: the report was corrected",
+ "D30.33>D12.265:why": "its note on the report's date is stale; the 24 Nov cut-off is L12.55",
+ "D30.35>D12.267:why": "it is not at the source",
+ "O30.6>O14.1:why": "its Direct3D 9 part, held as out of scope, as no game of this project runs on Direct3D 9 (HELD.tsv, VCD6)",
+ "D34.47>D13.252:why": "FEX's Linux-mode address-space split, held as out of scope (HELD.tsv, VZD21, VZD22); the memory growth with GTA V's thread count follows from D13.252 and D13.140",
+ "D34.52>D13.111:why": "that GTA V's 32-bit helpers use libwow64fex.dll, which the source does not establish (an ARM64EC container may load wowbox64.dll for 32-bit code)",
+ "D34.59>D13.122:why": "that prog.exe:tso leaves vector and memcpy TSO off whatever their variables say, which is not true at the patch: with TSOEnabled set, the container's own VectorTSO and MemcpySetTSO take effect",
+ "D34.86>D13.154:why": "the pointer to commit 2d4f40bf7 as the pattern for a new unix-library call, which the fold left out on purpose as for FEX developers (FOLDED.tsv, WCD47); its AppConfig recipe is D13.125 and GameNative issue A's ask is B8.3",
+ "D22.19>L15.21:newfix": [
+  [
+   "source",
+   "Mesa `main`'s commit messages at the pin, checked 4 Dec 2026 (staged as WJD13)",
+   "Mesa `main`'s commit messages, checked against the pin on 4 Dec 2026 (the queue's slice `expert-mesa-link11-02`)"
+  ]
+ ],
+ "D22.19>L15.21:nomark": true,
+ "D22.19>L15.21:edits": [
+  {
+   "edit": "D12.67",
+   "column": "fact",
+   "old": "**Qualified by D22.19: two released fixes carry trailers too.**",
+   "new": "**Qualified by {NEW}: two fixes carry trailers too.**",
+   "why": "step 3 of the merge of 6 Dec 2026: what the twin D22.19 adds beyond L15.21 is the new line, and of its two fixes only 5b2db4b8e3e is released (26.3.0); baa85bd0782 is on the 26.3 staging branch (research/adreno-830/notes/verification/custom-drivers.verify.md lines 220-225), so 'released' is dropped (the second reader's follow-up, read again by the lead)"
+  }
+ ],
+ "L30.5>L15.5:edits": [
+  {
+   "edit": "L15.3",
+   "column": "therefore",
+   "old": "Refined by D10.120, L30.5.",
+   "new": "Refined by D10.120, {NEW}.",
+   "why": "step 3 of the merge of 6 Dec 2026: what the twin L30.5 adds beyond L15.5, the inference that the phone's own kernel most likely has virtual buffers, is the new line (the second reader's follow-up)"
+  }
+ ],
+ "D34.36>D13.241:edits": [
+  {
+   "edit": "D13.185",
+   "column": "fact",
+   "old": "an instruction inside a range given by volatile metadata (from the PE file, read on Wine's ARM64EC and WoW64 side) is forced on if listed and off if not, and outside such ranges the Mono hack's flag forces it on.",
+   "new": "in a decoded block that lies wholly inside a range given by volatile metadata (from the PE file, read on Wine's ARM64EC and WoW64 side) and holds a listed instruction, an instruction is forced on if listed and off if not; in every other block an instruction the Mono hack flags is forced on, and the rest follow the global options.",
+   "why": "step 3 of the merge of 6 Dec 2026: read by the lead at FEX's source at the pin efe2bb7, Core.cpp lines 582-588 (BlockInForceTSOValidRange: the whole block in one valid range and a listed instruction in it) and 680-688 (ForceEnabled or ForceDisabled only there; else FLAG_FORCE_TSO gives ForceEnabled; else NoOverride), as expert/fex/02 section 4.4 says; the fold of 5 Dec (VWD11) wrote it per range"
+  },
+  {
+   "edit": "D13.185",
+   "column": "source",
+   "old": "[expert/fex/02](../expert/fex/02-frontend-and-opcode-dispatcher.md), \"Terms\"",
+   "new": "[expert/fex/02](../expert/fex/02-frontend-and-opcode-dispatcher.md), \"Terms\" and section 4.4; FEX's `Core.cpp` at `efe2bb7`, lines 582–588 and 680–688",
+   "why": "step 3 of the merge of 6 Dec 2026: the per-block rule's sources (read by the lead at FEX's source)"
+  }
+ ],
+ "D30.13>D12.117:why": "what it adds beyond D12.117 is the new line of its sibling row D30.12 ({NEW:D30.12}) and D12.118 (the setting for vkd3d with Unreal Engine 5 and named games)",
+ "D30.13:to": [
+  "D12.117",
+  "D12.118",
+  "{NEW:D30.12}"
+ ],
+ "D30.74>D12.7:why": "press headlines whose articles nobody read; the merge is D12.7, with its git date in D12.105, and the Steam Frame item is out of scope, as the fold judged (FOLDED.tsv, WVD1)",
+ "D30.13:notes": "D12.117 holds it; what it adds is in the new line of its sibling row D30.12 ({NEW:D30.12}) and in D12.118 (the setting for vkd3d with Unreal Engine 5 and named games)"
+}

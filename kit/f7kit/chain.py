@@ -12,12 +12,15 @@ a table without this module changing.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+from . import search as wordsearch
 
 REPO_DIR = Path(__file__).resolve().parents[2]
 CHAIN_DIR = REPO_DIR / "chain"
@@ -37,8 +40,13 @@ ID = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)\b")
 RANGE = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)–[{LETTERS}]\2\.(\d+)\b")
 ROW = re.compile(rf"^\| ([{LETTERS}]\d+\.\d+) \|")
 HEADER = re.compile(r"^\| ID \|")
+# A link's pages: 05-heat.md is link 5's first page, 05-heat.2.md its second. IDs stay D5.n on every page; the
+# head page opens each continuation page and the spine opens the head page.
+PAGE = re.compile(r"^(\d\d)-([^.]+?)(?:\.(\d+))?\.md$")
 FILE_LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
-LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+LABELS = ("[F7]", "[F7-other]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+# [F7] the owner's phone only; [F7-other] another person's Fold 7, named; [8E] another 8 Elite device, not a Fold 7
+# (the owner's rule, 5 Dec 2026). Only [F7] counts as measured on this phone.
 
 # The cell that says what a line follows from, by column name.
 GROUND_COLUMNS = ("from", "rests on")
@@ -50,6 +58,9 @@ TEXT_COLUMN = {"D": "fact", "L": "therefore", "C": "conclusion", "S": "setting",
 # A citation: a link to a file, then the section by number ("section 3.2") or by its heading in quotes.
 CITATION = re.compile(r"\]\(([^)#]+\.md)\)(?:,? (?:sections? ([0-9][0-9.]*)|\"([^\"]+)\"))?")
 GONE = re.compile(r"^\W*(partly replaced|replaced|withdrawn|answered|rejected)\b", re.I)
+# A later line's mark goes at the head of a row's state cell, as `chain fold` writes it ("**Replaced by B5.4.** Was:
+# "idea: ..."): a setting's State and a build's Status are checked on the words the row was written with.
+MARK_HEAD = re.compile(r'^\*\*(?:Replaced by|Partly replaced by|Answered by|Withdrawn by) [^*]+\*\*\s*(?:Was:\s*")?')
 SETTING_STATES = ("in use", "untested", "ruled out", "unknown", "not available")
 BUILD_STATES = ("idea", "specified", "built", "run", "proven", "rejected")
 # A "no" keeps its way back: these rows must say "reopen if ..." somewhere.
@@ -61,21 +72,146 @@ FIRM_LABELS = ("[F7]", "[doc]")
 # Pages outside chain/ that restate its lines. An ID they name must be a line of the chain, and a line that no
 # longer stands must be named with its successor, or with what became of it, on the same line of text.
 OUTSIDE_STRICT = ("CLAUDE.md", "README.md", "research/STATE.md", "research/README.md")
+# STATE.md continues on topic pages beside it (research/STATE.fixes.md, research/STATE.open-items.md, ...): STATE.md is
+# loaded into every session and keeps a summary of each, the topic page is read on demand and holds the detail. They
+# restate lines as STATE.md does, so the same checks hold, and STATE.md must open each.
+STATE_FILE = "research/STATE.md"
+STATE_PAGES = "STATE.*.md"
+STATE_PAGE_BUDGET = 56 * 1024
 # Where `uses` also looks for a line's ID: every page or file that may restate a line (not the tests' fixtures).
 OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "kit/**/*.py", "banana/**/*.md",
                  "templates/**/*.json")
-# Bytes. The spine is loaded into every session; a link longer than this continues in a new link. 56 KB of link
-# text is about 18,000 tokens, so a whole link still fits in one read (raised from 48 KB on 3 Dec 2026, when the
-# source check and the desk reads filled the links).
-BUDGETS = {"README.md": 14 * 1024}
+# Bytes. A link page longer than this continues on its next page. 56 KB of link text is about 18,000 tokens, so a
+# whole page still fits in one read (raised from 48 KB on 3 Dec 2026, when the source check and the desk reads filled
+# the links).
 LINK_BUDGET = 56 * 1024
+# A page's lines are marked and re-grounded after the page is full ("Replaced by", "Refined by", a ground that changes),
+# and a line never moves to another page, so each link page keeps a reserve above its budget for those marks and edits
+# alone. New rows and new prose stay inside the budget: `chain fold` writes rows only up to the budget less its margin,
+# and `chain plan` shows a page past its budget as using its reserve. `chain check` fails a page past both.
+LINK_RESERVE = 4 * 1024
+# The spine is loaded into every session, and it grows only when a link is added: its budget is a base for its prose
+# plus an allowance a link, so each new link brings its own room, and no row of the spine's table may pass
+# SPINE_ROW_MAX (a row says the thought, because and therefore in short; the link's page says the rest). At 19 links
+# this is 14,352 bytes, the 14 KB the spine had before 5 Dec 2026.
+SPINE = "README.md"
+SPINE_BASE = 6 * 1024
+SPINE_PER_LINK = 432
+SPINE_ROW_MAX = 640
+SPINE_ROW = re.compile(r"^\| \[\d+\. ")
+# Links 21-45 held a second line of work of 4-6 Dec 2026, merged on 6 Dec. Their lines moved into the topic links
+# 1-20 that day (handoff/2026-12-06-merge/PLAN.md, step 3; the pages are in handoff/2026-12-06-merge/retired-links/),
+# and no new line goes into them: `chain fold` refuses them, and the queue guesses no section into them, so they
+# have no LINK_WORDS. Their numbers are never used again: the next new link is 46.
+RETIRED_LINKS = frozenset(range(21, 46))
+# Where the lines of retired links (and renamed staged IDs) went: old ID, new ID(s), date, where, why.
+RENUMBERED = "chain-inbox/RENUMBERED.tsv"
+
+
+def unmarked(cell: str) -> str:
+    """A state cell without the mark a later line put at its head (MARK_HEAD)."""
+    m = MARK_HEAD.match(cell)
+    return cell[m.end():] if m else cell
+
+
+def spine_budget(links: int) -> int:
+    """Bytes the spine may take when the chain has this many links."""
+    return SPINE_BASE + SPINE_PER_LINK * links
+# A link's first page opens its other pages in a '## Pages' table. That table is not counted against the page's
+# budget: a page is full when its lines fill it, and a full page must still be able to open its second page
+# (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own, which
+# grows with the link: a heading, then one row a page (its link and its Holds cell), so a link may take any number of
+# pages. Each row's Holds cell is written by the kit (Chain.holds), never by hand: `chain page --write` rewrites them.
+PAGES_HEADING = "## Pages"
+PAGES_BASE = 256
+PAGES_ROW = 224
+PAGE_ROW = re.compile(r"^\| \[(\d+)\]\(([^)]+)\) \| (.*) \|$")
+NO_LINES = "no lines yet"
+
+
+def pages_budget(pages: int) -> int:
+    """Bytes a first page's Pages table may take when its link has this many pages (the first page included)."""
+    return PAGES_BASE + PAGES_ROW * max(0, pages - 1)
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
+# How much a word counts in each cell when `find` ranks lines: a line's own text most, the cells that say where it
+# comes from least. Its own ID counts most of all, so `find D5.3` puts D5.3 first.
+SEARCH_MAIN = {"M": ("topic", "what is there"), "O": ("the missing data", "it decides")}
+SEARCH_WHERE = ("label", "source", "from", "rests on", "read")
+SEARCH_WEIGHTS = {"id": 3.0, "main": 1.0, "other": 0.6, "where": 0.3}
+# A line's search score is raised by this share of log(1 + the lines that name it as grounds), so that between
+# near-equal matches the line other reasoning rests on comes first. Set on 7 Dec 2026 against the recall benchmark
+# (chain/exam/grading/recall.json): 0.05 to 0.08 reached 47 of 52 cases and every required one; 0 and 0.04 missed
+# R23 ('flickering'), 0.1 lost R27.
+SEARCH_RESTING = 0.06
+INBOX = "chain-inbox"
+STAGED_MAIN = ("data", "fact", "what follows", "logic", "therefore", "conclusion", "the missing data", "setting",
+               "build", "topic")
+
+
+def page_of(name: str) -> Tuple[Optional[int], int]:
+    """(link number, page number) of a chain file name; (None, 1) for a page that is not a link's."""
+    m = PAGE.match(name)
+    if not m:
+        return None, 1
+    return int(m.group(1)), int(m.group(3) or 1)
+
+
+def page_key(name: str):
+    """Sort order of the chain's files: the spine and other pages first, then each link's pages in order."""
+    number, page = page_of(name)
+    return (0, 0, name) if number is None else (1, number, page)
+
+
+def next_page_name(name: str) -> str:
+    """The file name of the page after this one: 05-heat.md -> 05-heat.2.md, 05-heat.2.md -> 05-heat.3.md."""
+    m = PAGE.match(name)
+    if not m:
+        return name
+    return f"{m.group(1)}-{m.group(2)}.{int(m.group(3) or 1) + 1}.md"
+
+
+def pages_section(text: str) -> str:
+    """A page's '## Pages' section, from its heading to the next '## ' heading (or the end); '' when it has none."""
+    lines = text.splitlines(keepends=True)
+    start = next((i for i, l in enumerate(lines) if l.rstrip() == PAGES_HEADING), None)
+    if start is None:
+        return ""
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return "".join(lines[start:end])
+
+
+def counted_bytes(name: str, text: str) -> int:
+    """The bytes of a chain page that count against its budget: all of it, less a first page's Pages table."""
+    size = len(text.encode("utf-8"))
+    number, page = page_of(name)
+    if number is not None and page == 1:
+        size -= len(pages_section(text).encode("utf-8"))
+    return size
 
 
 def split_cells(line: str) -> List[str]:
     """The cells of one table row; a pipe written as \\| stays inside its cell."""
     return [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+
+
+def moved_lines(root: Optional[Path]) -> Dict[str, Dict[str, object]]:
+    """Chain lines that live on under another ID, read from chain-inbox/RENUMBERED.tsv (the merge of 6 Dec 2026 moved
+    the lines of links 21-45 into links 1-20): old ID -> {"new": the line or lines it became, "date", "why"}. The
+    staged IDs the file also renames are left out."""
+    path = Path(root or REPO_DIR) / RENUMBERED
+    out: Dict[str, Dict[str, object]] = {}
+    if not path.is_file():
+        return out
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = lines[0].split("\t") if lines else []
+    for line in lines[1:]:
+        cells = dict(zip(head, line.split("\t")))
+        old = cells.get("old_id", "")
+        if ID.fullmatch(old):
+            out[old] = {"new": [x.strip() for x in cells.get("new_id", "").split(",") if x.strip()],
+                        "date": cells.get("date", ""), "why": cells.get("why", "")}
+    return out
 
 
 def ids_in(text: str) -> List[str]:
@@ -96,6 +232,13 @@ def ids_in(text: str) -> List[str]:
 def id_key(i: str) -> Tuple[int, int, int]:
     m = ID.fullmatch(i)
     return (int(m.group(2)), LETTERS.index(m.group(1)), int(m.group(3))) if m else (10 ** 6, 0, 0)
+
+
+# Digits a fold leaves behind when it cuts a mark out of a cell ("stand.344. Refines", "granularity 2.348.362.371."):
+# a word or a closing mark followed by .NN(N) groups and a full stop, or a single digit followed by
+# three or more .NNN groups. A version (1.3.284, 0.800.39), a decimal (0.75) or a patch number after a space
+# (" .64") does not match.
+STRAY_DIGITS = re.compile(r"(?<=[A-Za-z)`'\"])\.\d{2,3}(?:\.\d{2,3})*\.(?=\s|$)|(?<![\w.])\d\.\d{2,3}(?:\.\d{2,3}){2,}\.(?=\s|$)")
 
 
 @dataclass
@@ -172,6 +315,15 @@ class Row:
         head = re.split(r"\*\*|\. ", self.state_cell.lstrip("* "), maxsplit=1)[0]
         return [i for i in ids_in(head) if i != self.id]
 
+    def search_fields(self) -> List[Tuple[str, float]]:
+        """The row's cells as (text, weight) for the word search."""
+        main = SEARCH_MAIN.get(self.kind, ()) + (TEXT_COLUMN[self.kind],)
+        out = [(self.id, SEARCH_WEIGHTS["id"])]
+        for col in self.columns[1:]:
+            part = "main" if col in main else "where" if col in SEARCH_WHERE else "other"
+            out.append((self.cells.get(col, ""), SEARCH_WEIGHTS[part]))
+        return out
+
     def as_dict(self) -> Dict:
         return {"id": self.id, "kind": KINDS[self.kind], "link": self.link, "file": self.file, "line": self.line,
                 "state": self.state, "replaced_by": self.replaced_by, "grounds": self.grounds,
@@ -181,11 +333,63 @@ class Row:
 @dataclass
 class Link:
     number: int
-    file: str
+    file: str                                   # the head page
     title: str = ""
     question: str = ""
     rests_on: str = ""
     counts: Dict[str, int] = field(default_factory=dict)
+    pages: List[str] = field(default_factory=list)      # every page, the head page first
+
+
+@dataclass
+class Staged:
+    """A line staged in chain-inbox/ for the chain: not part of it until it is read at its source and folded in."""
+    id: str
+    file: str          # relative to the repository
+    line: int
+    cells: Dict[str, str]
+
+    @property
+    def main(self) -> str:
+        """The column that says what the line says: by its name where the inbox's tables use one of the usual
+        names, else the longest cell."""
+        cols = [k for k in self.cells if k != "id"]
+        named = [k for k in STAGED_MAIN if k in self.cells]
+        return named[0] if named else max(cols, key=lambda k: len(self.cells[k]), default="")
+
+    @property
+    def text(self) -> str:
+        return self.cells.get(self.main, "")
+
+    def search_fields(self) -> List[Tuple[str, float]]:
+        out = [(self.id, SEARCH_WEIGHTS["id"])]
+        main = self.main
+        for col, cell in self.cells.items():
+            if col != "id":
+                part = "main" if col == main else "where" if col in SEARCH_WHERE + ("belongs to",) else "other"
+                out.append((cell, SEARCH_WEIGHTS[part]))
+        return out
+
+    def as_dict(self) -> Dict:
+        return {"id": self.id, "staged": True, "file": self.file, "line": self.line,
+                "cells": {k: v for k, v in self.cells.items() if k != "id"}}
+
+
+@dataclass
+class Found:
+    """What a search found. rows: the chain's lines, best first: those that hold every word, standing lines before
+    the lines that no longer stand, then those that miss one word; or, when no line holds every word, the closest.
+    every_word: whether the first rows hold every word. held: how many of the words each row holds. units: the words
+    as searched, with their forms. staged: inbox lines that hold every word, best first."""
+    rows: List[Row]
+    every_word: bool = True
+    scores: Dict[str, float] = field(default_factory=dict)
+    held: Dict[str, int] = field(default_factory=dict)
+    units: List[wordsearch.Unit] = field(default_factory=list)
+    staged: List[Staged] = field(default_factory=list)
+
+    def notes(self) -> List[str]:
+        return [n for n in (u.note() for u in self.units) if n]
 
 
 class Chain:
@@ -200,20 +404,32 @@ class Chain:
         self.parse_problems: List[str] = []
         self._users: Optional[Dict[str, List[str]]] = None
         self._outside: Optional[Dict[str, List[Tuple[str, int]]]] = None
+        self._index: Optional[wordsearch.Index] = None
+        self._staged: Optional[List[Staged]] = None
+        self._staged_index: Optional[wordsearch.Index] = None
         self._read()
 
     # ── reading ──────────────────────────────────────────────────────────────
 
     def _read(self) -> None:
-        for path in sorted(self.folder.glob("*.md")):
+        for path in sorted(self.folder.glob("*.md"), key=lambda p: page_key(p.name)):
             text = path.read_text(encoding="utf-8")
             self.texts[path.name] = text
-            number = int(path.name[:2]) if path.name[:2].isdigit() else None
-            link = Link(number, path.name) if number is not None else None
+            number, page = page_of(path.name)
+            link = None
+            if number is not None:
+                if page == 1 or number not in self.links:
+                    link = Link(number, path.name)
+                    if page != 1:
+                        self.parse_problems.append(f"{path.name}: page {page} of link {number}, whose first page "
+                                                   f"is missing")
+                else:
+                    link = self.links[number]
+                link.pages.append(path.name)
             columns: List[str] = []
             section = ""
             for n, line in enumerate(text.splitlines(), 1):
-                if link and line.startswith("# ") and not link.title:
+                if link and line.startswith("# ") and not link.title and page == 1:
                     link.title = line[2:].strip()
                 elif link and line.startswith("**Question.**"):
                     link.question = line[len("**Question.**"):].strip()
@@ -301,9 +517,7 @@ class Chain:
         return {"data": len(data), "by_label": dict(by), "gone": gone,
                 "undefined": [g for g in self.below(i) if g not in self.rows]}
 
-    def find(self, words: List[str], kinds: str = "", link: Optional[int] = None, label: str = "",
-             standing: bool = False) -> List[Row]:
-        want = [w.lower() for w in words]
+    def _pool(self, kinds: str = "", link: Optional[int] = None, label: str = "", standing: bool = False) -> List[Row]:
         out = []
         for r in self.rows.values():
             if kinds and r.kind not in kinds.upper():
@@ -314,10 +528,72 @@ class Chain:
                 continue
             if standing and not r.stands:
                 continue
-            hay = (r.id + " " + " ".join(r.cells.values())).lower()
-            if all(w in hay for w in want):
-                out.append(r)
-        return sorted(out, key=lambda r: id_key(r.id))
+            out.append(r)
+        return out
+
+    def search(self, words: Sequence[str], kinds: str = "", link: Optional[int] = None, label: str = "",
+               standing: bool = False, exact: bool = False, inbox: bool = True) -> Found:
+        """The lines that hold every word, best first, standing lines before the rest (f7kit/search.py says how a word
+        matches; a line that other lines name as grounds is raised a little, SEARCH_RESTING); then the lines that miss
+        one word. When none holds every word, the lines that hold the most words
+        first. exact: the search until 5 Dec 2026, every word as written, in ID order. inbox: also the staged lines
+        of chain-inbox/ that hold every word."""
+        pool = self._pool(kinds, link, label, standing)
+        if exact or not any(wordsearch.words(w) for w in words):
+            rows = [r for r in pool if wordsearch.substring_match(r.id + " " + " ".join(r.cells.values()), words)]
+            return Found(sorted(rows, key=lambda r: id_key(r.id)))
+        units = wordsearch.parse(list(words))
+        if self._index is None:
+            self._index = wordsearch.Index((r.id, r.search_fields()) for r in self.rows.values())
+        hits = self._index.search(units, (r.id for r in pool))
+        self.users("")                      # builds the map of lines that name each line as grounds
+        for h in hits:
+            h.score *= 1 + SEARCH_RESTING * math.log1p(len(self._users.get(h.key, ())))
+        full = [h for h in hits if h.matched == h.units]
+        # With lines that hold every word, the lines that miss one word follow them (a line can say 'fault' where the
+        # reader typed 'bug'); with none, every line that holds any word, those that hold the most first.
+        chosen = [h for h in hits if h.matched >= len(units) - 1] if full else hits
+        chosen.sort(key=lambda h: (-h.matched, 0 if self.rows[h.key].stands else 1, -h.score, id_key(h.key)))
+        found = Found([self.rows[h.key] for h in chosen], bool(full) or not hits,
+                      {h.key: h.score for h in chosen}, {h.key: h.matched for h in chosen}, units)
+        if inbox and not (kinds or link is not None or label):
+            found.staged = self.search_staged(units)
+        return found
+
+    def find(self, words: List[str], kinds: str = "", link: Optional[int] = None, label: str = "",
+             standing: bool = False, exact: bool = False) -> List[Row]:
+        """The rows of search(), without the staged lines."""
+        return self.search(words, kinds, link, label, standing, exact, inbox=False).rows
+
+    def staged(self) -> List[Staged]:
+        """Every line staged in chain-inbox/ (the files chain audit checks); none for a chain outside a repository.
+        The judge's pages and the rejected lines' pages quote staged IDs in their tables, and a row that only names a
+        line defined elsewhere defines none: neither is a staged line."""
+        if self._staged is None:
+            self._staged = []
+            folder = (self.root / INBOX) if self.root else None
+            if folder is not None and folder.is_dir():
+                from .prep import JUDGE, defining_rows  # prep reads this module: import it only when it is needed
+                for path in sorted(folder.rglob("*.md"), key=lambda p: p.parts):
+                    if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == folder / "README.md" \
+                            or path.relative_to(folder).parts[0] in (JUDGE, "rejected-data"):
+                        continue
+                    rel = path.relative_to(self.root).as_posix()
+                    # prep's "defines" flag (does the row define its ID, or name one defined elsewhere) is not a cell
+                    self._staged += [Staged(cells.get("id", ""), rel, n,
+                                            {k: v for k, v in cells.items() if k != "defines"})
+                                     for n, cells in defining_rows(path)]
+        return self._staged
+
+    def search_staged(self, units: List[wordsearch.Unit]) -> List[Staged]:
+        lines = {s.id + "@" + s.file: s for s in self.staged()}
+        if not lines:
+            return []
+        if self._staged_index is None:
+            self._staged_index = wordsearch.Index((k, s.search_fields()) for k, s in lines.items())
+        hits = [h for h in self._staged_index.search(units) if h.matched == h.units]
+        hits.sort(key=lambda h: (-h.score, h.key))
+        return [lines[h.key] for h in hits]
 
     def next_free(self, link: int) -> Dict[str, str]:
         """The next unused ID of each kind in a link."""
@@ -428,7 +704,7 @@ class Chain:
         p: List[str] = []
         if not self.root:
             return p
-        for name in OUTSIDE_STRICT:
+        for name in OUTSIDE_STRICT + tuple(self.state_pages()):
             path = self.root / name
             if not path.is_file():
                 continue
@@ -443,15 +719,22 @@ class Chain:
                         p.append(f"{name}:{n}: names {i}, which is {r.state}"
                                  + (f" (by {', '.join(r.replaced_by)})" if r.replaced_by else "")
                                  + "; name the line that stands now, or say what became of it")
-        for name, limit in OUTSIDE_BUDGETS.items():
-            path = self.root / name
-            if not path.is_file():
+        # The text as a session reads it, as for the links: a Windows checkout's CR LF line ends do not count.
+        for r in self.outside_room():
+            if r["free"] >= 0:
                 continue
-            # The text as a session reads it, as for the links: a Windows checkout's CR LF line ends do not count.
-            size = len(path.read_text(encoding="utf-8").encode("utf-8"))
-            if size > limit:
-                p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (it is loaded into every "
-                         f"session: move detail to a report or a link)")
+            if r["file"] in OUTSIDE_BUDGETS:
+                p.append(f"{r['file']} is {r['bytes']:,} bytes; its budget is {r['budget']:,} (it is loaded into every "
+                         f"session: move detail to one of its topic pages, research/{STATE_PAGES}, or a report)")
+            else:
+                p.append(f"{r['file']} is {r['bytes']:,} bytes; its budget is {r['budget']:,} (move detail to a report, "
+                         f"or a topic to a new page research/STATE.<topic>.md that STATE.md opens)")
+        state = self.root / STATE_FILE
+        if state.is_file():
+            opens = state.read_text(encoding="utf-8")
+            for name in self.state_pages():
+                if f"]({name.split('/', 1)[1]})" not in opens:
+                    p.append(f"{STATE_FILE}: does not open its topic page {name}; link it beside the summary it details")
         return p
 
     def unmapped_folders(self) -> List[str]:
@@ -469,6 +752,137 @@ class Chain:
             if not any(t == rel or t.startswith(rel + "/") for t in linked):
                 out.append(rel)
         return out
+
+    def room(self) -> List[Dict]:
+        """Each budgeted page of the chain: its bytes, its budget and what is left (the spine, every link page)."""
+        out = []
+        for name in sorted(self.texts, key=page_key):
+            limit = self.budget(name)
+            if not limit:
+                continue
+            size = counted_bytes(name, self.texts[name])
+            number, page = page_of(name)
+            out.append({"file": name, "link": number, "page": page, "bytes": size, "budget": limit,
+                        "free": limit - size})
+        return out
+
+    def budget(self, name: str) -> int:
+        """A chain page's budget in bytes: the spine's grows with the links, every link page has LINK_BUDGET; 0 for
+        a page with none."""
+        if name == SPINE:
+            return spine_budget(len(self.links))
+        return LINK_BUDGET if page_of(name)[0] is not None else 0
+
+    def state_pages(self) -> List[str]:
+        """STATE.md's topic pages, as paths from the repository's root."""
+        if not self.root or not (self.root / "research").is_dir():
+            return []
+        return sorted(f"research/{p.name}" for p in (self.root / "research").glob(STATE_PAGES))
+
+    def outside_room(self) -> List[Dict]:
+        """STATE.md and its topic pages: their bytes, their budget and what is left."""
+        out = []
+        for name, limit in list(OUTSIDE_BUDGETS.items()) + [(n, STATE_PAGE_BUDGET) for n in self.state_pages()]:
+            path = self.root / name if self.root else None
+            if path and path.is_file():
+                size = len(path.read_text(encoding="utf-8").encode("utf-8"))
+                out.append({"file": name, "bytes": size, "budget": limit, "free": limit - size})
+        return out
+
+    # ── pages ────────────────────────────────────────────────────────────────
+
+    def page_rows(self, name: str) -> List[Row]:
+        """The lines written on one page, in ID order."""
+        return sorted((r for r in self.rows.values() if r.file == name), key=lambda r: id_key(r.id))
+
+    def holds(self, name: str) -> str:
+        """What a page holds, in short: 'D5.1–D5.55 · L5.1–L5.28' (first and last ID of each kind; 'no lines')."""
+        spans = []
+        for kind in LETTERS:
+            ids = [r.id for r in self.page_rows(name) if r.kind == kind]
+            if ids:
+                spans.append(ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}")
+        return " · ".join(spans) or "no lines"
+
+    def holds_cell(self, name: str) -> str:
+        """The Holds cell of a page's row in its link's Pages table."""
+        return self.holds(name) if self.page_rows(name) else NO_LINES
+
+    def stale_holds(self, link: int) -> List[Tuple[str, str, str]]:
+        """Rows of a link's Pages table whose Holds cell is not what the page holds: (page, cell, what it holds)."""
+        out = []
+        for line in pages_section(self.texts.get(self.links[link].file, "")).splitlines():
+            m = PAGE_ROW.match(line)
+            if m and m.group(2) in self.texts and m.group(3) != self.holds_cell(m.group(2)):
+                out.append((m.group(2), m.group(3), self.holds_cell(m.group(2))))
+        return out
+
+    def synced_head(self, link: int, head: Optional[str] = None) -> str:
+        """A link's first page with every Holds cell of its Pages table rewritten from its pages."""
+        head = self.texts[self.links[link].file] if head is None else head
+        old = pages_section(head)
+        if not old:
+            return head
+        rows = [(lambda m: f"| [{m.group(1)}]({m.group(2)}) | {self.holds_cell(m.group(2))} |"
+                 if m and m.group(2) in self.texts else line)(PAGE_ROW.match(line)) for line in old.split("\n")]
+        return head.replace(old, "\n".join(rows), 1)
+
+    def sync_pages(self) -> List[str]:
+        """Rewrite every Pages table's Holds cells on disk; the first pages it changed."""
+        changed = []
+        for n, l in sorted(self.links.items()):
+            text = self.synced_head(n)
+            if text != self.texts[l.file]:
+                (self.folder / l.file).write_text(text, encoding="utf-8", newline="\n")
+                self.texts[l.file] = text
+                changed.append(l.file)
+        return changed
+
+    def new_page(self, link: int) -> Dict[str, str]:
+        """The next page of a link, not written: its file name and text, and the first page's text with the new
+        page in its Pages table. The new page carries the first page's ID tables with no lines in them, so a
+        line can be added under the columns its kind has in this link. Raises ValueError when the link's last
+        page has no line yet (use that page first)."""
+        l = self.links[link]
+        last = l.pages[-1]
+        if len(l.pages) > 1 and not self.page_rows(last):
+            raise ValueError(f"link {link}'s last page ({last}) has no line yet: use it before opening another")
+        name = next_page_name(last)
+        number = page_of(name)[1]
+        head = self.synced_head(link)
+        title = l.title.split(":", 1)[1].strip() if ":" in l.title else l.title
+        out = [f"# Link {link}, page {number}: {title}, continued", "",
+               f"Page {number} of [link {link}]({l.file}), whose first page holds the question, what the link "
+               f"rests on and the earlier lines. Lines here continue link {link}'s numbering (`python3 kit/f7.py "
+               f"chain next {link}` gives the next free IDs) and are never moved to another page.", ""]
+        lines = head.splitlines()
+        section = ""
+        for i, line in enumerate(lines):
+            if line.startswith("## "):
+                section = line
+            elif HEADER.match(line) and section and i + 1 < len(lines) and lines[i + 1].startswith("|---"):
+                out += [section, "", line, lines[i + 1], ""]
+                section = ""
+        row = f"| [{number}]({name}) | {NO_LINES} |"
+        if pages_section(head):
+            old = pages_section(head)
+            kept = old.rstrip("\n").split("\n")
+            at = max(i for i, x in enumerate(kept) if x.startswith("|"))
+            new = "\n".join(kept[:at + 1] + [row] + kept[at + 1:]) + old[len(old.rstrip("\n")):]
+            head_text = head.replace(old, new, 1)
+        else:
+            table = "\n".join([PAGES_HEADING, "", "| Page | Holds |", "|---|---|", row, "", ""])
+            at = head.find("\n## ")
+            head_text = head.rstrip("\n") + "\n\n" + table.rstrip("\n") + "\n" if at < 0 \
+                else head[:at + 1] + table + head[at + 1:]
+        return {"file": name, "text": "\n".join(out), "head": l.file, "head_text": head_text}
+
+    def write_page(self, link: int) -> str:
+        """Open a link's next page on disk and add it to the first page's Pages table; its file name."""
+        page = self.new_page(link)
+        (self.folder / page["file"]).write_text(page["text"], encoding="utf-8", newline="\n")
+        (self.folder / page["head"]).write_text(page["head_text"], encoding="utf-8", newline="\n")
+        return page["file"]
 
     # ── checks (the kit's tests run these too) ───────────────────────────────
 
@@ -489,9 +903,29 @@ class Chain:
                 p.append(f"{link.file}: no '**Question.**' line")
             if f"]({link.file})" not in spine:
                 p.append(f"README.md: the spine has no row that opens {link.file}")
+            head = self.texts.get(link.file, "")
+            for page in link.pages[1:]:
+                number = page_of(page)[1]
+                first = next((l for l in self.texts[page].splitlines() if l.startswith("# ")), "")
+                if not first.startswith(f"# Link {n}, page {number}:"):
+                    p.append(f"{page}: its first heading is not '# Link {n}, page {number}: ...'")
+                if f"]({page})" not in head:
+                    p.append(f"{link.file}: does not open its page {number} ({page}); add it to the Pages table")
+            table = pages_section(head)
+            if len(link.pages) > 1 and not table:
+                p.append(f"{link.file}: has {len(link.pages)} pages and no '## Pages' table")
+            if len(table.encode("utf-8")) > pages_budget(len(link.pages)):
+                p.append(f"{link.file}: its Pages table is {len(table.encode('utf-8')):,} bytes; it only opens the "
+                         f"other pages and may take {pages_budget(len(link.pages)):,}")
+            for page, cell, real in self.stale_holds(n):
+                p.append(f"{link.file}: its Pages table says {page} holds '{cell}', and it holds '{real}' "
+                         f"(run: chain page --write)")
+            if any(ROW.match(x) for x in table.splitlines()):
+                p.append(f"{link.file}: its Pages table holds a chain line; lines go in the link's own tables")
         for r in self.rows.values():
-            if self.links.get(r.link) is None or self.links[r.link].file != r.file:
-                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own file")
+            if self.links.get(r.link) is None or r.file not in self.links[r.link].pages:
+                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own "
+                         f"{'file' if len(self.links.get(r.link, Link(0, '')).pages) < 2 else 'pages'}")
         defined = set(self.rows)
         for name, text in self.texts.items():
             for i in ids_in(text):
@@ -501,15 +935,26 @@ class Chain:
                 if "://" not in target and not (self.folder / target).exists():
                     p.append(f"{name}: the link to {target} does not open")
         for name, text in sorted(self.texts.items()):
-            size = len(text.encode("utf-8"))
-            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
-            if limit and size > limit:
+            size = counted_bytes(name, text)
+            limit = self.budget(name)
+            if limit and size > limit + (LINK_RESERVE if page_of(name)[0] is not None else 0):
+                last = self.links[page_of(name)[0]].pages[-1] if page_of(name)[0] in self.links else name
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
-                         f"link in a new one)")
+                         f"link on a new page: {next_page_name(last)})")
+        for n, line in enumerate(spine.splitlines(), 1):
+            if SPINE_ROW.match(line) and len(line.encode("utf-8")) > SPINE_ROW_MAX:
+                p.append(f"README.md:{n}: the spine's row is {len(line.encode('utf-8')):,} bytes; a row may take "
+                         f"{SPINE_ROW_MAX:,} (say the rest on the link's own page)")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
                 p.append(f"{where} has an empty cell")
+            for v in r.cells.values():
+                m = STRAY_DIGITS.search(v)
+                if m:
+                    p.append(f"{where}: '{m.group(0).strip()}' looks like digits a fold left behind (a cut-out mark's "
+                             f"number after a word); remove them, or write the ID in full")
+                    break
             no = NO_STATES.get(r.kind, ())
             if any(r.state_cell.lower().lstrip("* ").startswith(s) for s in no) \
                     and "reopen if" not in " ".join(r.cells.values()).lower():
@@ -527,9 +972,9 @@ class Chain:
                 elif not r.grounds and r.ground_cell != "—":
                     p.append(f"{where} names no line it follows from (write — only where there is none, and say why "
                              f"in the row)")
-            if r.kind == "S" and not any(r.cells.get("state", "").lower().startswith(s) for s in SETTING_STATES):
+            if r.kind == "S" and not any(unmarked(r.cells.get("state", "")).lower().startswith(s) for s in SETTING_STATES):
                 p.append(f"{where}: its State does not start with one of: {', '.join(SETTING_STATES)}")
-            if r.kind == "B" and not any(r.cells.get("status", "").lower().lstrip("* ").startswith(s)
+            if r.kind == "B" and not any(unmarked(r.cells.get("status", "")).lower().lstrip("* ").startswith(s)
                                          for s in BUILD_STATES):
                 p.append(f"{where}: its Status does not start with one of: {', '.join(BUILD_STATES)}")
             if r.kind == "M" and not FILE_LINK.search(r.cells.get("read", "")):
@@ -582,12 +1027,12 @@ class Chain:
         out = [
             ("Settings nobody has tried, that no open item would settle",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "S"
-              and r.state_cell.lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
-            ("Conclusions with nothing measured on a Fold 7 under them, that no open item would move",
+              and unmarked(r.state_cell).lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
+            ("Conclusions with nothing measured on this phone under them, that no open item would move",
              [(r.id, why) for r, why in weak(self) if r.kind == "C" and not moved_by_open(r.id)]),
             ("Builds whose proof names no open item",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "B"
-              and r.state_cell.lower().lstrip("* ").startswith(("idea", "specified", "built"))
+              and unmarked(r.state_cell).lower().lstrip("* ").startswith(("idea", "specified", "built"))
               and not any(i.startswith("O") for i in ids_in(r.cells.get("proof", "")))]),
             ("Data nothing rests on or names",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "D" and r.id not in named_anywhere
@@ -601,7 +1046,7 @@ class Chain:
 
     def depth(self) -> List[Dict]:
         """For each link: its standing data by where it came from, its open items, and how many of its standing
-        conclusions have a Fold 7 measurement under them."""
+        conclusions have a measurement from this phone under them."""
         out = []
         for n, link in sorted(self.links.items()):
             rows = [r for r in self.rows.values() if r.link == n and r.stands]
@@ -633,6 +1078,17 @@ def one_line(r: Row, width: int = 170) -> str:
     if r.grounds:
         bits.append("from " + ", ".join(r.grounds) + ":")
     return " ".join(bits) + " " + shorten(r.text, width)
+
+
+def render_show_staged(chain: Chain, ids: List[str]) -> str:
+    """Staged lines in full: every cell, where each is staged, and what folding it in would touch."""
+    out = []
+    for i in ids:
+        for s in [s for s in chain.staged() if s.id == i]:
+            out.append(f"{s.id}  staged  {s.file}:{s.line}  (in chain-inbox/, not in the chain yet: read "
+                       f"chain-inbox/README.md, and the line's source, before relying on it)")
+            out += [f"  {col.capitalize()}: {cell}" for col, cell in s.cells.items() if col != "id"]
+    return "\n".join(out)
 
 
 def render_show(chain: Chain, ids: List[str]) -> str:
@@ -686,7 +1142,7 @@ def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170, assumed
         if not chain.evidence(i):
             out.append("No data line under it: it names no grounds, or they reach no data.")
         elif not rows:
-            out.append("Every standing data line under it was measured on a Fold 7 or read in source code.")
+            out.append("Every standing data line under it was measured on this phone or read in source code.")
         else:
             out.append(f"It assumes {len(rows)} data line(s) not measured on this phone nor read in source code:")
             out += ["  " + one_line(r, width) for r in rows]
@@ -740,7 +1196,8 @@ def render_list(chain: Chain) -> str:
     for n in sorted(chain.links):
         link = chain.links[n]
         counts = " ".join(f"{k}{link.counts[k]}" for k in LETTERS if link.counts.get(k))
-        out.append(f"{link.title}  [{counts}]  chain/{link.file}")
+        pages = f" (+{len(link.pages) - 1} page{'s' if len(link.pages) > 2 else ''})" if len(link.pages) > 1 else ""
+        out.append(f"{link.title}  [{counts}]  chain/{link.file}{pages}")
         if link.question:
             out.append("    " + shorten(link.question, 200))
     total = Counter(r.kind for r in chain.rows.values())
@@ -753,13 +1210,50 @@ def render_rows(rows: List[Row], width: int = 170) -> str:
     return "\n".join(one_line(r, width) for r in rows) or "Nothing matches."
 
 
+def render_found(found: Found, width: int = 170, limit: int = 25, staged_limit: int = 5) -> str:
+    """A search's result for the command line: how the words were widened, the lines, the staged lines."""
+    out = []
+    notes = found.notes()
+    if notes:
+        out.append("Searched for " + "; ".join(notes) + ".")
+    n = len(found.units)
+    rows = found.rows if limit <= 0 else found.rows[:limit]
+    if found.rows and not found.every_word:
+        out.append(f"No line holds every word; the closest, by how many of the {n} words each holds:")
+    last = None
+    for r in rows:
+        held = found.held.get(r.id, n)
+        if found.every_word and n and held < n and last == n:
+            out.append(f"Missing one of the {n} words:")
+        tag = f"({held}/{n}) " if not found.every_word and n else ""
+        out.append(tag + one_line(r, width))
+        last = held
+    if not found.rows:
+        out.append("No line of the chain matches.")
+    whole = sum(1 for r in found.rows if found.held.get(r.id, n) == n) if n else len(found.rows)
+    out.append("")
+    count = (f"{whole} line(s) hold every word" + (f", {len(found.rows) - whole} miss one"
+                                                    if len(found.rows) > whole else "")
+             if found.every_word else f"{len(found.rows)} line(s) hold some of the words")
+    if len(found.rows) > len(rows):
+        count += f"; the best {len(rows)} shown (--limit 0 shows all)"
+    out.append(count + ". Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
+    if found.staged:
+        shown = found.staged if staged_limit <= 0 else found.staged[:staged_limit]
+        out.append("")
+        out.append(f"Staged in chain-inbox/, not in the chain yet ({len(found.staged)}; read one in full with "
+                   f"chain show <ID>, and chain-inbox/README.md, before relying on it):")
+        out += [f"{s.id} {s.file}:{s.line}  {shorten(s.text, width)}" for s in shown]
+    return "\n".join(out)
+
+
 def render_open(chain: Chain, width: int = 170, needs: str = "", by_impact: bool = False) -> str:
     """The standing open items: how to get each, what it needs, what we expect, what it decides. With needs, only
     those whose Needs (or, without that column, How) holds the word; with by_impact, the ones that could move the
     most standing lines first."""
     rows = [r for r in chain.rows.values() if r.kind == "O" and r.stands]
     if needs:
-        rows = [r for r in rows if needs.lower() in r.cells.get("needs", r.cells.get("how to get it", "")).lower()]
+        rows = [r for r in rows if wordsearch.holds(r.cells.get("needs", r.cells.get("how to get it", "")), [needs])]
     rows.sort(key=lambda r: (-chain.impact(r), id_key(r.id)) if by_impact else id_key(r.id))
     out = []
     for r in rows:
@@ -804,19 +1298,10 @@ def section_lines(path: Path, number: str = "", heading: str = "") -> List[str]:
     return []
 
 
-def render_read(chain: Chain, i: str, limit: int = 80) -> str:
-    """A line, then only the sections its Source or Read cell cites: the evidence without opening whole reports."""
-    r = chain.get(i)
-    out = [one_line(r, 0)]
-    cites = chain.citations(r)
-    if not cites:
-        out.append("")
-        out.append("Its Source names no file that opens from here: "
-                   + (r.cells.get("source") or r.cells.get("read") or "(it has no Source cell)"))
-        return "\n".join(out)
-    for path, number, heading in cites:
-        target = chain.folder / path
-        shown = chain.shown_path(path)
+def _render_cited(out: List[str], cites: List[Tuple[Path, str, str, str]], limit: int) -> None:
+    """Each cited file's section (or, for a file that is not Markdown, its text), as (file, shown path, section
+    number, heading), after a rule naming it."""
+    for target, shown, number, heading in cites:
         where = f", section {number}" if number else (f', "{heading}"' if heading else "")
         out.append("")
         if not target.is_file():
@@ -836,6 +1321,54 @@ def render_read(chain: Chain, i: str, limit: int = 80) -> str:
         out += body[:limit] if limit > 0 else body
         if 0 < limit < len(body):
             out.append(f"… {len(body) - limit} more lines (--lines {len(body)} shows them)")
+
+
+def render_read(chain: Chain, i: str, limit: int = 80) -> str:
+    """A line, then only the sections its Source or Read cell cites: the evidence without opening whole reports."""
+    r = chain.get(i)
+    out = [one_line(r, 0)]
+    cites = chain.citations(r)
+    if not cites:
+        out.append("")
+        out.append("Its Source names no file that opens from here: "
+                   + (r.cells.get("source") or r.cells.get("read") or "(it has no Source cell)"))
+        return "\n".join(out)
+    _render_cited(out, [(chain.folder / path, chain.shown_path(path), number, heading)
+                        for path, number, heading in cites], limit)
+    return "\n".join(out)
+
+
+def render_read_staged(chain: Chain, ids: List[str], limit: int = 80) -> str:
+    """A staged line, then the sections its cells link to (links are read from its own file in chain-inbox/)."""
+    out: List[str] = []
+    for i in ids:
+        for s in [s for s in chain.staged() if s.id == i]:
+            if out:
+                out.append("")
+            out.append(f"{s.id}  staged  {s.file}:{s.line}  (not in the chain yet): {s.text}")
+            base = (chain.root / s.file).parent if chain.root else chain.folder
+            cites: List[Tuple[str, str, str]] = []
+            for col, cell in s.cells.items():
+                if col == "id":
+                    continue
+                cited = CITATION.findall(cell)
+                cites += [c for c in cited if c not in cites]
+                cites += [(t, "", "") for t in FILE_LINK.findall(cell)
+                          if "://" not in t and t not in {c[0] for c in cites}]
+            if not cites:
+                out.append("")
+                out.append("Its cells link to no file that opens from here: "
+                           + (s.cells.get("source") or s.cells.get("from") or "(it has no Source cell)"))
+                try:        # a folder that names its sources by letter says what each letter is near its top
+                    legend = [l for l in (base / Path(s.file).name).read_text(encoding="utf-8").splitlines()
+                              if l.startswith("Short source names")]
+                except OSError:
+                    legend = []
+                out += legend[:1]
+                continue
+            root = chain.root or chain.folder.parent
+            _render_cited(out, [(base / path, os.path.relpath(os.path.normpath(str(base / path)), str(root))
+                                 .replace(os.sep, "/"), number, heading) for path, number, heading in cites], limit)
     return "\n".join(out)
 
 
@@ -844,11 +1377,11 @@ def render_link(chain: Chain, n: int, width: int = 170) -> str:
     if n not in chain.links:
         raise KeyError(f"there is no link {n}")
     link = chain.links[n]
-    out = [f"{link.title}  (chain/{link.file})", f"Question: {link.question}"]
+    out = [f"{link.title}  (chain/{', chain/'.join(link.pages)})", f"Question: {link.question}"]
     if link.rests_on:
         out.append(link.rests_on.replace("**", ""))
     section = None
-    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: r.line):
+    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: (link.pages.index(r.file), r.line)):
         if r.section != section:
             section = r.section
             out += ["", f"## {section}"]
@@ -878,23 +1411,24 @@ def render_gaps(chain: Chain, width: int = 170) -> str:
 def render_depth(chain: Chain) -> str:
     """How deep each link goes: where its standing data comes from, and how many of its conclusions rest on a
     measurement from this phone."""
-    out = ["Standing data by where it came from: F7 this phone, 8E same chip, other hardware, doc source or "
-           "documentation, vendor, report, inferred, lead, — missing.", ""]
+    out = ["Standing data by where it came from: F7 this phone, F7-other another person's Fold 7, 8E same chip "
+           "(not a Fold 7), other hardware, doc source or documentation, vendor, report, inferred, lead, — missing.",
+           ""]
     total: Counter = Counter()
     for d in chain.depth():
         by = d["by_label"]
         total.update(by)
         cells = ", ".join(f"{by[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if by.get(t))
         out.append(f"{d['title']}")
-        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a Fold 7 "
-                   f"measurement {d['conclusions_on_f7']} of {d['conclusions']}")
+        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a measurement "
+                   f"from this phone {d['conclusions_on_f7']} of {d['conclusions']}")
     out.append("")
     out.append("All links: " + ", ".join(f"{total[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if total[t]))
     return "\n".join(out)
 
 
 def weak(chain: Chain) -> List[Tuple[Row, str]]:
-    """Standing conclusions, settings and builds that rest on nothing measured on a Fold 7, on a line that no
+    """Standing conclusions, settings and builds that rest on nothing measured on this phone, on a line that no
     longer stands, or on no data line at all."""
     out = []
     for r in sorted(chain.rows.values(), key=lambda r: id_key(r.id)):
@@ -906,14 +1440,15 @@ def weak(chain: Chain) -> List[Tuple[Row, str]]:
         elif not f["data"]:
             out.append((r, "no data line under it"))
         elif "[F7]" not in f["by_label"]:
-            out.append((r, "nothing under it was measured on a Fold 7 ("
+            out.append((r, "nothing under it was measured on this phone ("
                         + ", ".join(f"{v} {k}" for k, v in f["by_label"].items()) + ")"))
     return out
 
 
 def export(chain: Chain) -> str:
     return json.dumps({
-        "links": [{"number": l.number, "file": "chain/" + l.file, "title": l.title, "question": l.question,
-                   "counts": l.counts} for _, l in sorted(chain.links.items())],
+        "links": [{"number": l.number, "file": "chain/" + l.file, "pages": ["chain/" + p for p in l.pages],
+                   "title": l.title, "question": l.question, "counts": l.counts}
+                  for _, l in sorted(chain.links.items())],
         "lines": [chain.rows[i].as_dict() for i in sorted(chain.rows, key=id_key)],
     }, ensure_ascii=False, indent=1)

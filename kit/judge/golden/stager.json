@@ -1,0 +1,230 @@
+{
+ "note": "The stager's gate: 10 sections whose right staged lines are known (label and figure, or a word where the fact has no figure). The stager is shown each section with the chain lines it touches, minus 'hide' (the lines made from this very section), and must find 80 % of the expected lines. Sections G1-G7 were staged by hand on 4 Dec (chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and the RD lines of 2026-12-04-fold7-runs); G8-G10 are sections the 3 Dec audit matched to a chain line. The line numbers are where each heading stood on 4 Dec; the stager reads the section at that line.",
+ "sections": [
+  {
+   "ref": "G1",
+   "file": "research/12-fold7-heat-fix/01-log-analysis.md",
+   "heading": "4. Timeline",
+   "line": 63,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [
+      "66.5"
+     ],
+     "words": []
+    },
+    {
+     "label": "[F7]",
+     "figures": [
+      "4421"
+     ],
+     "words": []
+    },
+    {
+     "label": "[F7]",
+     "figures": [],
+     "words": [
+      "AV1"
+     ]
+    },
+    {
+     "label": "[F7]",
+     "figures": [
+      "2184"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G2",
+   "file": "research/12-fold7-heat-fix/01-log-analysis.md",
+   "heading": "6. What was making heat during the session",
+   "line": 101,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [
+      "233"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G3",
+   "file": "research/12-fold7-heat-fix/01-log-analysis.md",
+   "heading": "9. What this log cannot tell",
+   "line": 155,
+   "hide": [
+    "D5.25"
+   ],
+   "expected": [
+    {
+     "label": "—",
+     "figures": [],
+     "words": [
+      "temperature"
+     ]
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G4",
+   "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+   "heading": "Set-up",
+   "line": 5,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [
+      "57"
+     ],
+     "words": []
+    },
+    {
+     "label": "[F7]",
+     "figures": [
+      "4706"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G5",
+   "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+   "heading": "Times (local)",
+   "line": 10,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [],
+     "words": [
+      "taskbar"
+     ]
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G6",
+   "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+   "heading": "Read from the log",
+   "line": 24,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[inferred]",
+     "figures": [
+      "46"
+     ],
+     "words": []
+    },
+    {
+     "label": "[F7]",
+     "figures": [
+      "21.9"
+     ],
+     "words": []
+    },
+    {
+     "label": "[F7]",
+     "figures": [
+      "12.2"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G7",
+   "file": "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md",
+   "heading": "Set-up",
+   "line": 5,
+   "hide": [],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [
+      "0.47"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "HAD lines of chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 and RD lines"
+  },
+  {
+   "ref": "G8",
+   "file": "research/adreno-830/README.md",
+   "heading": "How fast it is, and what heat takes",
+   "line": 138,
+   "hide": [
+    "D11.45",
+    "D11.40"
+   ],
+   "expected": [
+    {
+     "label": "[8E]",
+     "figures": [
+      "52.3"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "judge golden G05 (chain D11.45)"
+  },
+  {
+   "ref": "G9",
+   "file": "research/adreno-830/README.md",
+   "heading": "Clock steps and memory bus",
+   "line": 57,
+   "hide": [
+    "D11.3",
+    "D11.4",
+    "D5.20",
+    "D11.6"
+   ],
+   "expected": [
+    {
+     "label": "[doc]",
+     "figures": [
+      "1200",
+      "160"
+     ],
+     "words": []
+    }
+   ],
+   "made_from": "judge golden G12 (chain D11.3)"
+  },
+  {
+   "ref": "G10",
+   "file": "kit/gamenative/FULL-STEAM.md",
+   "heading": "Be clear about the odds first",
+   "line": 12,
+   "hide": [
+    "D8.31"
+   ],
+   "expected": [
+    {
+     "label": "[F7]",
+     "figures": [],
+     "words": [
+      "Access Denied"
+     ]
+    }
+   ],
+   "made_from": "judge golden G01 (chain D8.31)"
+  }
+ ]
+}

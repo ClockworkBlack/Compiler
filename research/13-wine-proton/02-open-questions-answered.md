@@ -4,7 +4,7 @@
 
 > Checked on 2 December 2026 against primary sources: the projects' own git history (tags, commits, pull-request heads and submodule pointers, read with `git`), release pages, and vendor or press pages where no code exists. *Corrected 3 Dec 2026 (questions 8 and 10 below):* the readings span 2–3 December 2026 (UTC); the YurNLator tag and Mesa main at `a41b0ca` are dated 3 Dec. Nothing here was measured on the owner's Fold 7. Where this file and the raw report ([01](01-deep-research-report.md)) disagree, this file wins; where it and [STATE.md](../STATE.md) disagree, STATE.md wins.
 >
-> Labels: **[F7]** measured on the owner's Fold 7 · **[8E]** another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Labels: **[F7]** measured on the owner's Fold 7 · **[F7-other]** another Galaxy Z Fold 7, named in the text · **[8E]** another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 >
 > Dates of git tags and commits are the dates recorded in git. A GitHub release page can show a slightly later date.
 
@@ -28,7 +28,7 @@
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
 | 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC. *Corrected 3 Dec 2026 (question 16 below; chain D15.43):* Wine's own DLLs, DXVK and vkd3d-proton are ARM64X; dxvk-nvapi is ARM64EC |
-| 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main |
+| 17 | Is FEX-2612 out? | **No.** 149 commits are waiting on FEX main. *Corrected 5 Dec 2026 (chain D13.18):* true of 2 Dec only; FEX-2612 was tagged on 4 Dec; the count was 349, which no range reproduces |
 | 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2). *Corrected again 3 Dec 2026 (chain D16.46, D16.49):* five commits after `645da3f`, where the tag pointed on 2 Dec; its first target was `0c0650e`, one commit before that. The release has two APKs, the standard one and a Quest build (question 18) |
 | 19 | Kernel version and page size? | A European Fold 7 on One UI 8.5 reports kernel 6.6.98 and 4 KB pages. The owner's phone has not been read |
 | 20 | Samsung DeX with Wine apps? | Works with GameNative on a Galaxy S25 Ultra. One UI 8.0's DeX loses controller sticks when the phone's screen turns off (fixed in 8.5) |
@@ -247,7 +247,7 @@ FEX stays the choice for GTA V because Rockstar's launcher works under FEX with 
 
 ## 12. Wine 12.0 schedule
 
-**Answer (corrected 3 Dec 2026): announced. Wine 12.0-rc1 and the code freeze are set for Friday 4 Dec 2026, with a release candidate every week and the final release "likely around mid-January" 2027** [vendor: wine-devel, "Code freeze", 4 Nov 2026; chain D13.46]. *Was: "not announced; expect 12.0-rc1 on Friday 4 or 11 Dec" [inferred from precedent]. This check had looked at GitLab, Bugzilla and the news pages, not at the mailing list.*
+**Answer (corrected 3 Dec 2026): announced. Wine 12.0-rc1 and the code freeze are set for Friday 4 Dec 2026, with a release candidate every week and the final release "likely around mid-January" 2027** [vendor: wine-devel, "Code freeze", 4 Nov 2026; chain D13.46]. *Confirmed 5 Dec 2026 (chain D13.58):* the tag `wine-12.0-rc1` was made on Friday 4 Dec. *Was: "not announced; expect 12.0-rc1 on Friday 4 or 11 Dec" [inferred from precedent]. This check had looked at GitLab, Bugzilla and the news pages, not at the mailing list.*
 
 - The latest development releases are `wine-11.22` (13 Nov) and `wine-11.23` (27 Nov). Master was still taking changes on 2 Dec (`7736055`) [doc].
 - **Last year's pattern** [doc: WineHQ news]: 10.20 came on 28 Nov 2025, 11.0-rc1 a week later on 5 Dec, weekly release candidates after that, and 11.0 on 13 Jan 2026. *Added 3 Dec 2026 (chain D13.47):* the announced rc1 day held every year from 2022 to 2025, and 11.0's candidates paused for two weeks over New Year [doc: the wine-mirror tags; vendor: wine-devel].
@@ -286,6 +286,8 @@ This is a lead for the future, nothing to act on.
 
 Android kernels do not fill it [inferred], so on the Fold 7 these instructions keep the slow path.
 
+*Corrected 5 Dec 2026 (chain L13.41, replacing L13.17):* under Wine there is no slow path. FEX's Windows build, without the kernel's CPU index, hides RDTSCP and RDPID in CPUID and treats both as unimplemented instructions; the system-call path exists only in FEX's Linux build (FEX `efe2bb7`).
+
 ## 16. Which of Valve's ARM64 Proton DLLs are ARM64EC or ARM64X
 
 From Valve's Proton 11 `Makefile.in` (branch `proton_11.0`, which is tag `proton-11.0-3`) [doc]:
@@ -297,7 +299,7 @@ A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05). *Cor
 
 ## 17. FEX-2612
 
-**Answer: not out on 2 Dec 2026.** Upstream tags stop at `FEX-2611.1` (11 Nov) [doc]. Main has 349 commits since then [doc], including:
+**Answer: not out on 2 Dec 2026.** Upstream tags stop at `FEX-2611.1` (11 Nov) [doc]. Main has 149 commits since then (96 without merges; `git rev-list --count FEX-2611.1..efe2bb7`; *corrected 5 Dec 2026:* this said 349, which no range reproduces) [doc], including:
 - AVX-IFMA and AVX-VNNI-INT8/16 support;
 - "WOW64: Enable AVX support" (Jacek Caban, 21 Nov), the FEX side of Wine 11.23's 32-bit AVX change;
 - `int 0x81` and fault-free synchronous signals on WOW64;
@@ -306,6 +308,8 @@ A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05). *Cor
 - K1r0h's SHUFPS lowering.
 
 GameNative's gn series has to be rebased before the app can offer it [inferred].
+
+*Corrected 5 Dec 2026 (chain D13.18; `git ls-remote` and the tag object of github.com/FEX-Emu/FEX, read 5 Dec 2026):* true of 2 Dec only. **FEX-2612 was tagged on 4 Dec 2026 at 22:23 UTC**: an annotated tag, "FEX Release FEX-2612", on commit `76adaa0f69` ("Docs: Update for release FEX-2612"), 154 commits after FEX-2611. FEX-2611.1 (11 Nov) is a point release on its own branch, not an ancestor of FEX-2612. The tag holds "WOW64: Enable AVX support" (`5009290f7`), "Bump disk cache version" (`a5de9ccab`), K1r0h's SHUFPS lowering (#6169), AVX-IFMA and AVX-VNNI-INT8/16, and the WOW64 `int 0x81` and synchronous-signal changes [doc]. GitHub's release page could not be opened here. The rebase above still stands: no GameNative FEX build was checked for FEX-2612 [inferred].
 
 ## 18. GameNative 1.4.2
 

@@ -2,25 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 12; cited by the chain: 0; not cited: 12.
-- Sections: 267; in the chain: 0; not cited yet: 267.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 255 ready to fold in, 0 need a label first, 12 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `01-tree-build-contributing.md`: Dolphin's tree, its build, and its contribution rules
-- `02-core-threads-timing-state.md`: The core as software: the system object, threads, the scheduler, save states
-- `03-jit-infrastructure.md`: The CPU cores and the JIT's shared machinery
-- `04-jitarm64.md`: JitArm64: the ARM64 JIT's host-side machinery
-- `05-videocommon.md`: VideoCommon: the video code as software
-- `06-vulkan-backend.md`: The Vulkan back end
-- `07-android-app.md`: The Android app: Kotlin front end, JNI bridge, settings, storage, input, drivers
-- `08-config-and-game-inis.md`: Configuration: the layered settings system and game INI files
-- `09-testing-debugging-tools.md`: Testing, debugging and tools: unit tests, logs, recorders, profilers, and finding a host-side fault on a phone
-- `10-bleeding-edge-2026.md`: Dolphin in 2026: what moved, what shipped, what is open
-- `11-recipes-and-pitfalls.md`: Dolphin recipes and pitfalls: host-side changes, one exemplar each
-- `README.md`: Dolphin: index
+- Files: 12; cited by the chain: 12; not cited: 0.
+- Sections: 267; in the chain: 215; not cited yet: 52.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
 
@@ -32,26 +17,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. The zone table: which library is on which side | **not cited yet** |
-| 4. Externals | **not cited yet** |
-| 5. Data/Sys | **not cited yet** |
-| 6. The build | **not cited yet** |
-| · 6.1 CMake: requirements and the options that matter | **not cited yet** |
-| · 6.2 Presets | **not cited yet** |
-| · 6.3 Android through Gradle | **not cited yet** |
-| 7. The legal rules, and what they mean in practice | **not cited yet** |
-| 8. Coding style | **not cited yet** |
-| 9. Pull requests, commit messages and releases | **not cited yet** |
-| 10. Licences and file headers | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as QQD1 |
+| 2. Map | **not cited yet**; staged as expert-dolphin-link19-01 |
+| 3. The zone table: which library is on which side | D19.149 |
+| 4. Externals | D19.150, D19.151 |
+| 5. Data/Sys | D19.88, D19.89 |
+| 6. The build | (inside it) |
+| · 6.1 CMake: requirements and the options that matter | D19.152 |
+| · 6.2 Presets | **not cited yet**; staged as expert-dolphin-link17-01 |
+| · 6.3 Android through Gradle | D19.84, D19.153, D19.154, D19.159 |
+| 7. The legal rules, and what they mean in practice | D19.131, D19.155, D19.251 |
+| 8. Coding style | **not cited yet**; staged as QMD1 |
+| 9. Pull requests, commit messages and releases | D19.156, D19.157 |
+| 10. Licences and file headers | D4.46, D4.47 |
+| Invariants | D19.82, D19.83 |
+| Pitfalls | D19.158 |
+| How to change it | **not cited yet**; staged as QMD7 |
+| How to check | **not cited yet**; staged as QQD12 |
+| In flux at the pin | **not cited yet**; staged as QPD17 |
+| Terms | **not cited yet**; staged as expert-dolphin-link19-01 |
+| Not covered | **not cited yet**; staged as expert-dolphin-link19-01 |
 
 ### 02-core-threads-timing-state.md
 
@@ -61,60 +46,60 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Core::System and what it owns | **not cited yet** |
-| 4. Start, run, pause, stop: the state machine | **not cited yet** |
-| · 4.1 Boot sequence | **not cited yet** |
-| · 4.2 Pause, resume, frame step | **not cited yet** |
-| · 4.3 Stop and shut-down | **not cited yet** |
-| 5. Threads at run time | **not cited yet** |
-| 6. Touching state from another thread | **not cited yet** |
-| 7. Determinism as a host switch | **not cited yet** |
-| 8. CoreTiming as software | **not cited yet** |
-| 9. The throttle, the speed limit and audio: host pacing | **not cited yet** |
-| 10. Save states as a software mechanism | **not cited yet** |
-| · 10.1 PointerWrap | **not cited yet** |
-| · 10.2 The order of the top-level pass | **not cited yet** |
-| · 10.3 Saving and loading | **not cited yet** |
+| 1. The model in one screen | D19.160, D19.161 |
+| 2. Map | **not cited yet**; staged as expert-dolphin-link19-01 |
+| 3. Core::System and what it owns | D19.162 |
+| 4. Start, run, pause, stop: the state machine | (inside it) |
+| · 4.1 Boot sequence | D19.163, D19.164, D19.165 |
+| · 4.2 Pause, resume, frame step | D19.166 |
+| · 4.3 Stop and shut-down | D19.167 |
+| 5. Threads at run time | D19.90, D19.91, D19.92 |
+| 6. Touching state from another thread | D19.168 |
+| 7. Determinism as a host switch | D19.169 |
+| 8. CoreTiming as software | D19.170, D19.171 |
+| 9. The throttle, the speed limit and audio: host pacing | D19.77, D19.78, D19.79, D19.80, D19.81, D19.255 |
+| 10. Save states as a software mechanism | (inside it) |
+| · 10.1 PointerWrap | **not cited yet**; staged as QRD8 |
+| · 10.2 The order of the top-level pass | **not cited yet**; staged as expert-dolphin-link19-02 |
+| · 10.3 Saving and loading | D19.67, D19.172, D19.173, D19.174, D19.175 |
 | 11. Source/Core/Common/: what a contributor uses | **not cited yet** |
-| 12. The emulated-behaviour directories: a map only | **not cited yet** |
-| 13. The host interface | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 12. The emulated-behaviour directories: a map only | **not cited yet**; staged as QQD2 |
+| 13. The host interface | D19.176 |
+| Invariants | D19.93 |
+| Pitfalls | D19.177 |
+| How to change it | **not cited yet**; staged as QND8 |
+| How to check | D19.178, D19.179 |
+| In flux at the pin | **not cited yet**; staged as QQD14 |
+| Terms | **not cited yet**; staged as expert-dolphin-link19-02 |
+| Not covered | **not cited yet**; staged as QPD7 |
 
 ### 03-jit-infrastructure.md
 
 - **Title:** The CPU cores and the JIT's shared machinery
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.198
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. The CPU cores, and how one is chosen | **not cited yet** |
-| 4. JitBase: options, state and the settings it watches | **not cited yet** |
-| 5. The analyser as a producer of data | **not cited yet** |
-| 6. The block cache as a data structure | **not cited yet** |
-| 7. Invalidation and full clears: which event clears what | **not cited yet** |
-| 8. Assumptions that are checked at run time | **not cited yet** |
-| 9. Fastmem as a host mechanism | **not cited yet** |
-| 10. Code memory, W^X and the BLR stack guard | **not cited yet** |
-| 11. Profiling and debugging hooks | **not cited yet** |
-| 12. The cached interpreter | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.180 |
+| 2. Map | (the file as a whole) |
+| 3. The CPU cores, and how one is chosen | D19.94, D19.95, D19.96 |
+| 4. JitBase: options, state and the settings it watches | D19.97, D19.98, D19.99, D19.100 |
+| 5. The analyser as a producer of data | D19.181, D19.182 |
+| 6. The block cache as a data structure | D19.183, D19.184, D19.185, D19.186 |
+| 7. Invalidation and full clears: which event clears what | D19.101, D19.102 |
+| 8. Assumptions that are checked at run time | D19.187, D19.188 |
+| 9. Fastmem as a host mechanism | D19.103, D19.104, D19.105, D19.106 |
+| 10. Code memory, W^X and the BLR stack guard | D19.189, D19.190, D19.191 |
+| 11. Profiling and debugging hooks | D19.192, D19.193, D19.194, D19.195 |
+| 12. The cached interpreter | D19.196 |
+| Invariants | (the file as a whole) |
+| Pitfalls | D19.107 |
+| How to change it | (the file as a whole) |
+| How to check | D19.197 |
+| In flux at the pin | D19.199, D19.200 |
+| Terms | (the file as a whole) |
+| Not covered | D19.201 |
 
 ### 04-jitarm64.md
 
@@ -124,111 +109,111 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Class layout and start-up | **not cited yet** |
-| 4. The instruction table and the interpreter fallback | **not cited yet** |
-| 5. The ARM64 emitter | **not cited yet** |
-| 6. The register cache | **not cited yet** |
-| 7. Generated code: the dispatcher and the shared routines | **not cited yet** |
-| 8. Code regions and how space is reused | **not cited yet** |
-| 9. Block exits and linking | **not cited yet** |
-| 10. Fast-memory code paths and back-patching | **not cited yet** |
-| 11. Block-local optimisations as mechanisms | **not cited yet** |
-| 12. Host CPU features and the host floating-point environment | **not cited yet** |
-| 13. What the JIT tells you about host performance | **not cited yet** |
-| 14. 2025–2026 history of this directory, by theme | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.202 |
+| 2. Map | **not cited yet**; staged as expert-dolphin-link19-03 |
+| 3. Class layout and start-up | D19.203 |
+| 4. The instruction table and the interpreter fallback | D19.108, D19.109 |
+| 5. The ARM64 emitter | D19.204, D19.205, D19.206, D19.207 |
+| 6. The register cache | D19.208, D19.209, D19.210, D19.211, D19.212 |
+| 7. Generated code: the dispatcher and the shared routines | D19.213, D19.214 |
+| 8. Code regions and how space is reused | D19.215, D19.216, D19.217 |
+| 9. Block exits and linking | D19.218, D19.219 |
+| 10. Fast-memory code paths and back-patching | D19.220, D19.221, D19.222 |
+| 11. Block-local optimisations as mechanisms | D19.200, D19.223, D19.224 |
+| 12. Host CPU features and the host floating-point environment | D19.337, D19.338 |
+| 13. What the JIT tells you about host performance | D19.339 |
+| 14. 2025–2026 history of this directory, by theme | **not cited yet**; staged as QTD6 |
+| Invariants | **not cited yet**; staged as QTD7 |
+| Pitfalls | D19.340 |
+| How to change it | **not cited yet**; staged as QTD9 |
+| How to check | D19.198 |
+| In flux at the pin | **not cited yet**; staged as QSD18 |
+| Terms | **not cited yet**; staged as expert-dolphin-link19-04 |
+| Not covered | **not cited yet**; staged as expert-dolphin-link19-04 |
 
 ### 05-videocommon.md
 
 - **Title:** VideoCommon: the video code as software
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.62, D19.63, D19.64, D19.66
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Back-end selection and start-up | **not cited yet** |
-| 4. Threads, queues and where the CPU waits | **not cited yet** |
-| · 4.1 Threading modes | **not cited yet** |
-| · 4.2 AsyncRequests: the CPU thread's way in | **not cited yet** |
-| · 4.3 Where the CPU or the video thread waits | **not cited yet** |
-| 5. The abstract graphics interface | **not cited yet** |
-| · 5.1 AbstractGfx | **not cited yet** |
-| · 5.2 The resource objects | **not cited yet** |
-| · 5.3 The vertex manager contract | **not cited yet** |
-| · 5.4 Capability flags and how features are gated | **not cited yet** |
-| 6. Configuration: latching and change bits | **not cited yet** |
-| 7. Batching and draw submission | **not cited yet** |
-| 8. Shaders and pipelines | **not cited yet** |
-| · 8.1 Unique IDs | **not cited yet** |
-| · 8.2 Compilation modes | **not cited yet** |
-| · 8.3 The asynchronous compiler | **not cited yet** |
-| · 8.4 Start-up, reload and waiting | **not cited yet** |
-| · 8.5 What causes a compile stall, and what trades it | **not cited yet** |
-| 9. On-disk shader caches | **not cited yet** |
-| 10. The texture cache as a cache | **not cited yet** |
-| 11. Framebuffer copies as data paths | **not cited yet** |
-| 12. CPU access to the frame (EFB peeks and pokes) | **not cited yet** |
-| 13. Custom textures, assets and graphics mods | **not cited yet** |
-| 14. Presentation | **not cited yet** |
-| 15. Performance metrics and statistics | **not cited yet** |
-| 16. History, January 2025 to the pin | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| 3. Back-end selection and start-up | D19.341, D19.342 |
+| 4. Threads, queues and where the CPU waits | (inside it) |
+| · 4.1 Threading modes | D19.284 |
+| · 4.2 AsyncRequests: the CPU thread's way in | D19.285 |
+| · 4.3 Where the CPU or the video thread waits | D19.286, D19.287, D19.288, D19.289, D19.290 |
+| 5. The abstract graphics interface | (inside it) |
+| · 5.1 AbstractGfx | (the file as a whole) |
+| · 5.2 The resource objects | (the file as a whole) |
+| · 5.3 The vertex manager contract | D19.291 |
+| · 5.4 Capability flags and how features are gated | (the file as a whole) |
+| 6. Configuration: latching and change bits | D19.292, D19.293, D19.294 |
+| 7. Batching and draw submission | (the file as a whole) |
+| 8. Shaders and pipelines | (inside it) |
+| · 8.1 Unique IDs | D19.295 |
+| · 8.2 Compilation modes | D19.110, D19.111 |
+| · 8.3 The asynchronous compiler | D19.73, D19.74, D19.75, D19.76, D19.334 |
+| · 8.4 Start-up, reload and waiting | D19.296, D19.297 |
+| · 8.5 What causes a compile stall, and what trades it | D19.298, D19.299 |
+| 9. On-disk shader caches | D19.300, D19.301 |
+| 10. The texture cache as a cache | D19.112, D19.113, D19.114, D19.115 |
+| 11. Framebuffer copies as data paths | D19.302, D19.303, D19.304, D19.305 |
+| 12. CPU access to the frame (EFB peeks and pokes) | (the file as a whole) |
+| 13. Custom textures, assets and graphics mods | D19.116, D19.117, D19.118, D19.119 |
+| 14. Presentation | D19.306, D19.307 |
+| 15. Performance metrics and statistics | D19.120, D19.121, D19.122, D19.123, D19.333 |
+| 16. History, January 2025 to the pin | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | D19.308 |
+| How to change it | (the file as a whole) |
+| How to check | D19.335, D19.336 |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 06-vulkan-backend.md
 
 - **Title:** The Vulkan back end
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.62, D19.63, D19.66
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Start-up: library, instance, device, capabilities | **not cited yet** |
-| · 3.1 Loading the library, and a user-supplied driver on Android | **not cited yet** |
-| · 3.2 Instance and device | **not cited yet** |
-| · 3.3 The capability struct | **not cited yet** |
-| · 3.4 Identifying the driver | **not cited yet** |
-| 4. Driver workarounds (DriverDetails) | **not cited yet** |
-| · 4.1 How matching works | **not cited yet** |
-| · 4.2 Every Vulkan entry that can match on the Fold 7 | **not cited yet** |
-| · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | **not cited yet** |
-| · 4.4 Adding an entry | **not cited yet** |
-| 5. Command buffers and submission | **not cited yet** |
-| 6. When the back end submits, and why | **not cited yet** |
-| 7. State tracking and binding | **not cited yet** |
-| 8. Render passes, and what a tiled GPU pays | **not cited yet** |
-| 9. Memory: rings, staging, uploads, readbacks | **not cited yet** |
-| 10. Textures, framebuffers, pipelines | **not cited yet** |
-| 11. Shaders: GLSL to SPIR-V | **not cited yet** |
-| 12. Swap chain and presentation on Android | **not cited yet** |
-| 13. On-disk caches | **not cited yet** |
-| 14. Multithreading options and their defaults | **not cited yet** |
-| 15. Bounding box and perf queries | **not cited yet** |
-| 16. History, January 2025 to the pin | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.309, D19.310 |
+| 2. Map | (the file as a whole) |
+| 3. Start-up: library, instance, device, capabilities | (inside it) |
+| · 3.1 Loading the library, and a user-supplied driver on Android | D19.67 |
+| · 3.2 Instance and device | D19.133, D19.134, D19.135, D19.136 |
+| · 3.3 The capability struct | D19.311 |
+| · 3.4 Identifying the driver | D19.58 |
+| 4. Driver workarounds (DriverDetails) | (inside it) |
+| · 4.1 How matching works | (the file as a whole) |
+| · 4.2 Every Vulkan entry that can match on the Fold 7 | D19.137 |
+| · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | D19.59 |
+| · 4.4 Adding an entry | D19.139 |
+| 5. Command buffers and submission | D19.315 |
+| 6. When the back end submits, and why | (the file as a whole) |
+| 7. State tracking and binding | (the file as a whole) |
+| 8. Render passes, and what a tiled GPU pays | D19.316, D19.317 |
+| 9. Memory: rings, staging, uploads, readbacks | (the file as a whole) |
+| 10. Textures, framebuffers, pipelines | (the file as a whole) |
+| 11. Shaders: GLSL to SPIR-V | (the file as a whole) |
+| 12. Swap chain and presentation on Android | D19.318, D19.319, D19.320, D19.321 |
+| 13. On-disk caches | D19.322, D19.323 |
+| 14. Multithreading options and their defaults | D19.312, D19.313 |
+| 15. Bounding box and perf queries | (the file as a whole) |
+| 16. History, January 2025 to the pin | D19.324 |
+| Invariants | D19.325 |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | D19.314 |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 07-android-app.md
 
@@ -238,59 +223,59 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. The Gradle project, beyond the version table | **not cited yet** |
-| 4. Start-up and directory initialisation | **not cited yet** |
-| 5. The JNI bridge | **not cited yet** |
-| 6. Threads: who calls what | **not cited yet** |
-| 7. The emulation screen and its lifecycle | **not cited yet** |
-| 8. Settings: how an item reaches the core | **not cited yet** |
-| 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet** |
-| 10. Storage | **not cited yet** |
-| 11. Input | **not cited yet** |
-| 12. Custom GPU drivers | **not cited yet** |
-| 13. Performance-related platform integration: what is there and what is not | **not cited yet** |
-| 14. Manifest, permissions, launching from other apps, TV, analytics | **not cited yet** |
-| 15. Build, install side by side, capture logs | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as QOD10 |
+| 2. Map | **not cited yet**; staged as expert-dolphin-link17-02 |
+| 3. The Gradle project, beyond the version table | D19.264, D19.265 |
+| 4. Start-up and directory initialisation | D19.266, D19.267 |
+| 5. The JNI bridge | D19.268 |
+| 6. Threads: who calls what | D19.269, D19.270 |
+| 7. The emulation screen and its lifecycle | D19.281, D19.326, D19.327, D19.328, D19.329 |
+| 8. Settings: how an item reaches the core | D19.67, D19.70, D19.171, D19.256, D19.330, D19.331, D19.332 |
+| 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet**; staged as QOD19 |
+| 10. Storage | D19.271, D19.272, D19.273 |
+| 11. Input | D19.274 |
+| 12. Custom GPU drivers | D19.257, D19.258 |
+| 13. Performance-related platform integration: what is there and what is not | D19.275, D19.276 |
+| 14. Manifest, permissions, launching from other apps, TV, analytics | D19.277, D19.278 |
+| 15. Build, install side by side, capture logs | D19.279, D19.280 |
+| Invariants | D19.259, D19.260 |
+| Pitfalls | D19.261, D19.262 |
+| How to change it | **not cited yet**; staged as expert-dolphin-link17-02 |
+| How to check | D19.282 |
+| In flux at the pin | D19.283 |
+| Terms | **not cited yet**; staged as expert-dolphin-link19-07 |
+| Not covered | **not cited yet**; staged as QWD21 |
 
 ### 08-config-and-game-inis.md
 
 - **Title:** Configuration: the layered settings system and game INI files
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.64, D19.65
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Where the files live | **not cited yet** |
-| 4. Layers and their precedence | **not cited yet** |
-| 5. Reading, setting, and reacting to changes | **not cited yet** |
-| 6. How game INI files reach the config system | **not cited yet** |
-| · 6.1 Matching a game | **not cited yet** |
-| · 6.2 Loading | **not cited yet** |
-| · 6.3 Saving | **not cited yet** |
-| · 6.4 When the layers are loaded | **not cited yet** |
-| 7. What the tree ships for one game family: NFL Street | **not cited yet** |
-| 8. How a default for a game gets into the tree | **not cited yet** |
-| 9. Settings for host performance and host graphics | **not cited yet** |
-| 10. Settings whose effect is on emulated behaviour | **not cited yet** |
-| 11. Command line, movies, NetPlay and Android | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| 3. Where the files live | D19.343 |
+| 4. Layers and their precedence | D19.68, D19.69, D19.70, D19.71, D19.72 |
+| 5. Reading, setting, and reacting to changes | (the file as a whole) |
+| 6. How game INI files reach the config system | (inside it) |
+| · 6.1 Matching a game | D19.344 |
+| · 6.2 Loading | D19.263, D19.388 |
+| · 6.3 Saving | (the file as a whole) |
+| · 6.4 When the layers are loaded | D19.345 |
+| 7. What the tree ships for one game family: NFL Street | D19.346 |
+| 8. How a default for a game gets into the tree | D19.124 |
+| 9. Settings for host performance and host graphics | D19.90, D19.98, D19.125 |
+| 10. Settings whose effect is on emulated behaviour | D19.91, D19.347, D19.348 |
+| 11. Command line, movies, NetPlay and Android | D19.126 |
+| Invariants | (the file as a whole) |
+| Pitfalls | D19.225, D19.226 |
+| How to change it | (the file as a whole) |
+| How to check | D19.227 |
+| In flux at the pin | D19.228 |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 09-testing-debugging-tools.md
 
@@ -300,61 +285,61 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. The unit test harness (host-side) | **not cited yet** |
-| 4. What each test directory covers | **not cited yet** |
-| 5. Running the tests | **not cited yet** |
-| 6. Adding a test | **not cited yet** |
-| 7. Continuous integration and automated checks (host-side) | **not cited yet** |
-| 8. Recording and replay as software | **not cited yet** |
-| 9. Logging (host-side machinery) | **not cited yet** |
-| 10. The debugger and the GDB stub (interfaces) | **not cited yet** |
-| 11. Performance investigation on the host | **not cited yet** |
-| 12. DolphinTool, DSPTool and the scripts | **not cited yet** |
-| 13. Locating a host-side problem on the phone, layer by layer | **not cited yet** |
-| 14. Bisecting between development builds | **not cited yet** |
-| 15. Bug reports | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.229 |
+| 2. Map | **not cited yet**; staged as expert-dolphin-link19-08 |
+| 3. The unit test harness (host-side) | D19.230, D19.231 |
+| 4. What each test directory covers | D19.232 |
+| 5. Running the tests | D19.233 |
+| 6. Adding a test | D19.234 |
+| 7. Continuous integration and automated checks (host-side) | D19.235 |
+| 8. Recording and replay as software | D19.236, D19.237, D19.238 |
+| 9. Logging (host-side machinery) | D19.239, D19.240, D19.241 |
+| 10. The debugger and the GDB stub (interfaces) | D19.242 |
+| 11. Performance investigation on the host | D19.121, D19.127, D19.128 |
+| 12. DolphinTool, DSPTool and the scripts | D19.243 |
+| 13. Locating a host-side problem on the phone, layer by layer | D19.244, D19.245 |
+| 14. Bisecting between development builds | D19.246, D19.247 |
+| 15. Bug reports | D19.248 |
+| Invariants | D19.249 |
+| Pitfalls | D19.250 |
+| How to change it | **not cited yet**; staged as expert-dolphin-link17-03 |
+| How to check | D19.349 |
+| In flux at the pin | **not cited yet**; staged as QYD2 |
+| Terms | **not cited yet**; staged as expert-dolphin-link19-09 |
+| Not covered | **not cited yet**; staged as QYD3 |
 
 ### 10-bleeding-edge-2026.md
 
 - **Title:** Dolphin in 2026: what moved, what shipped, what is open
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.251
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. How releases are cut, and what the clone holds | **not cited yet** |
-| 4. By area: what changed and what is still moving | **not cited yet** |
-| · 4.1 The Android app | **not cited yet** |
-| · 4.2 Vulkan, driver workarounds and other host graphics | **not cited yet** |
-| · 4.3 The ARM64 JIT and the shared JIT code | **not cited yet** |
-| · 4.4 Video infrastructure | **not cited yet** |
-| · 4.5 The core's host-side structure | **not cited yet** |
-| · 4.6 Build system and dependencies | **not cited yet** |
-| · 4.7 The desktop user interface | **not cited yet** |
-| · 4.8 Tooling and tests | **not cited yet** |
-| · 4.9 The security wave | **not cited yet** |
-| · 4.10 Project policy | **not cited yet** |
-| 5. Per release: notable changes between tags | **not cited yet** |
-| 6. Open at the pin: pull requests that show direction | **not cited yet** |
-| 7. Who works on what (2026, non-merge commits) | **not cited yet** |
-| 8. What to watch on a recent Snapdragon phone | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.353 |
+| 2. Map | (the file as a whole) |
+| 3. How releases are cut, and what the clone holds | D19.354, D19.355, D19.356 |
+| 4. By area: what changed and what is still moving | D19.132 |
+| · 4.1 The Android app | D19.254, D19.283, D19.352, D19.357, D19.358 |
+| · 4.2 Vulkan, driver workarounds and other host graphics | D19.137, D19.138, D19.140, D19.141, D19.350 |
+| · 4.3 The ARM64 JIT and the shared JIT code | D19.359 |
+| · 4.4 Video infrastructure | D19.115 |
+| · 4.5 The core's host-side structure | (by its parent section) |
+| · 4.6 Build system and dependencies | (by its parent section) |
+| · 4.7 The desktop user interface | (by its parent section) |
+| · 4.8 Tooling and tests | (by its parent section) |
+| · 4.9 The security wave | D19.360, D19.361, D19.362 |
+| · 4.10 Project policy | D19.131, D19.155 |
+| 5. Per release: notable changes between tags | D19.351, D19.361, D19.362, D19.387 |
+| 6. Open at the pin: pull requests that show direction | D19.363 |
+| 7. Who works on what (2026, non-merge commits) | (the file as a whole) |
+| 8. What to watch on a recent Snapdragon phone | D19.142, D19.143, D19.144 |
+| Invariants | (the file as a whole) |
+| Pitfalls | D19.364 |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 11-recipes-and-pitfalls.md
 
@@ -364,27 +349,27 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| 2. Map | **not cited yet** |
-| 3. Walk-throughs of host-side changes | **not cited yet** |
-| · 3.1 A configuration setting, end to end | **not cited yet** |
-| · 3.2 A graphics driver workaround | **not cited yet** |
-| · 3.3 Using a Vulkan extension | **not cited yet** |
-| · 3.4 An Android lifecycle fix | **not cited yet** |
-| · 3.5 An Android storage or file-access fix | **not cited yet** |
-| · 3.6 A build-system or dependency update | **not cited yet** |
-| · 3.7 A unit test for a host-side utility | **not cited yet** |
-| · 3.8 A desktop UI fix | **not cited yet** |
-| 4. A taxonomy of host-side bugs, 2025–2026 | **not cited yet** |
-| 5. Checklist before handing an AI-assisted change to the owner | **not cited yet** |
-| 6. Requests an AI must decline | **not cited yet** |
-| Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
-| How to change it | **not cited yet** |
-| How to check | **not cited yet** |
-| In flux at the pin | **not cited yet** |
-| Terms | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | D19.251 |
+| 2. Map | **not cited yet**; staged as QZD10, expert-dolphin-link17-03 |
+| 3. Walk-throughs of host-side changes | (inside it) |
+| · 3.1 A configuration setting, end to end | D19.129, D19.130 |
+| · 3.2 A graphics driver workaround | D19.139, D19.145, D19.146 |
+| · 3.3 Using a Vulkan extension | D19.147, D19.148 |
+| · 3.4 An Android lifecycle fix | D19.365, D19.366 |
+| · 3.5 An Android storage or file-access fix | **not cited yet**; staged as QZD10, QZD11, QZD12 |
+| · 3.6 A build-system or dependency update | D19.84, D19.85, D19.86, D19.87 |
+| · 3.7 A unit test for a host-side utility | **not cited yet**; staged as QZD10, QZD13, QZD14 |
+| · 3.8 A desktop UI fix | **not cited yet**; staged as QZD10, expert-dolphin-link17-03 |
+| 4. A taxonomy of host-side bugs, 2025–2026 | **not cited yet**; staged as QPD16, QZD10 |
+| 5. Checklist before handing an AI-assisted change to the owner | **not cited yet**; staged as QZD10, QZD15 |
+| 6. Requests an AI must decline | D19.131, D19.132 |
+| Invariants | **not cited yet**; staged as QZD10, QZD16 |
+| Pitfalls | **not cited yet**; staged as QZD10 |
+| How to change it | **not cited yet**; staged as QZD10, expert-dolphin-link19-10 |
+| How to check | **not cited yet**; staged as QZD10, QZD15 |
+| In flux at the pin | **not cited yet**; staged as QZD10, QZD17 |
+| Terms | **not cited yet**; staged as QZD10, expert-dolphin-link19-10 |
+| Not covered | **not cited yet**; staged as QZD10, QZD18 |
 
 ### README.md
 
@@ -394,7 +379,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The files | **not cited yet** |
-| By symptom on the phone | **not cited yet** |
-| Facts that hold across the folder | **not cited yet** |
-| How these files were checked | **not cited yet** |
+| The files | **not cited yet**; staged as QPD20 |
+| By symptom on the phone | D19.60 |
+| Facts that hold across the folder | **not cited yet**; staged as QZD19, QZD20 |
+| How these files were checked | **not cited yet**; staged as QZD21 |

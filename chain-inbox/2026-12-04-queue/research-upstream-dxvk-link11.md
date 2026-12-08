@@ -1,0 +1,30 @@
+# research/upstream-dxvk, link 11: DXVK's version and feature gate, as the phone's drivers meet it
+
+> **Slice:** `research-upstream-dxvk-link11` · **Prefix:** `YY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 4 of 4)
+
+D14.1 already holds the gate; this section adds the exact log strings a reader will see on the phone, the rule that skips software drivers, and DXVK's Wine minimum. Read again in DXVK master (736e80b): the queue test asks for one family with both graphics and compute, and a CPU driver is skipped only when a hardware GPU is also present and no name or UUID filter is set.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 1. The version and feature gate | [upstream-dxvk/03](../../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1 | YYD1, YYD2, YYD3, YYD4 | D14.1, D14.2, L14.1 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None. The section's "Software (CPU) devices … are skipped too, unless the user sets a name or UUID filter" leaves out that the skip applies only when a hardware device is also present (YYD3); a precision, not a contradiction.

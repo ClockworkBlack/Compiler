@@ -1,0 +1,60 @@
+# research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
+
+> **Slice:** `research-12-fold7-heat-fix-link5-03` · **Prefix:** `TC` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines (as staged: 20 of 20) (marked `src` or `repo`)
+
+The frame step's own log line measures game speed on the phone: full speed at the title and in Link's house, but about three fifths of real time in all 12 village windows of runs A and E under the 20 cap, so where the phone cannot reach 20 fps the cap costs speed as well as frames (TCD10). In the stored 2 Dec log the clock caps walked most of their range inside thermal status 2 in 73 s (TCD4), the overlay's dot was green at the cool starts of 3–4 Dec where chain D5.24 expects red (TCD7), a live control file, `ctl.txt`, that the chain does not mention can change switches inside one session (TCD18), and the rejected governor's 20 fps hold is in build 4 after all, behind Automatic settings, with no automated test and no run on the phone (TCD15, TCD9). Most of the rest was already held (the notice's marks, the governor's rules, the iOS-only cap) or staged by neighbours (TKD3, THD6, TYD4, TAD22, TAD23). Not traced further: pull request 703 was read only through the evidence note and the source pool, the draft patch was not tried with `git am`, and the logs do not say which records make up 183 of the 190 keys each prewarm list ends short.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 3. Where the heat comes from | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 3 | TCD1, TCD2, TCD3, TCD4 (the rest is held or staged: the phone's heat table as QAD1, the clocks at status 0 as QAD8, the body's temperatures as TBD2, the render passes as TBD19 and TKD9) | D5.2, D5.8, D5.11, D5.13, D5.25, D5.32, D5.42, D5.49, C5.13 |
+| 4. The fix, in order | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 4 | TCD5, TCD6, TCD7 (step D's warm-up is staged as TKD3 and TKL1, the log overlay's switch as TKD2, the overlay's items as TAD6) | D5.18, D5.19, D5.22, D5.24, D5.28, D5.29, D5.44, D18.20, D18.44 |
+| 7. Other runners on this phone | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 7 | nothing new: GameNative's heat step at 0.80 and the reason for it are held, and the phone's own light and moderate lines are staged as QAD1 | D16.32, L5.6, C5.3 |
+| 8. Open questions | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 8 | nothing new: each question is an open item the chain holds or one that staged lines answer (the thresholds QAD1, the cool-down QAD26, the cooler QAL4, the floor's request QAD23, the outdoor GPU work XVL1, the CPU ceiling QAD8 and QAL2); question 2 is narrowed by TCL1 | O9.1, O9.2, O9.5, O9.8, D5.32, C5.13 |
+| 9. Corrections to earlier reports | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 9 | nothing new: every row is held | D5.1, D5.6, D5.13, C5.3, D16.32, D10.55, D5.51 |
+| 10. How this was checked | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 10 | TCD8 (the rest is the report's own history: method only) | D5.2, D5.7, D5.16, D7.1 |
+| To use them | [research/12-fold7-heat-fix/banana-f7/README](../../research/12-fold7-heat-fix/banana-f7/README.md), "To use them" | nothing new: steps for taking the pick and the draft patch, which the build did not follow (the pieces are staged as TLD7 and TAD23; why the draft no longer fits today's tree is TCD11) | D5.27, B18.7, B18.8 |
+| What the build's tests do not cover | [research/12-fold7-heat-fix/banana-f7/README](../../research/12-fold7-heat-fix/banana-f7/README.md), "What the build's tests do not cover" | TCD9, TCD10 (pull request 703's clock relief is staged as THD6; the source pool still lists the request as open on 4 Dec 2026) | D7.33, D18.49 |
+| First run on the phone | [research/12-fold7-heat-fix/banana-f7/README](../../research/12-fold7-heat-fix/banana-f7/README.md), "First run on the phone" | nothing new: method only, a test of the governor's host part, which is in no build (its switches are staged as XAD3 and TAD23) | B18.7, D5.27 |
+| 0. Where this stands | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 0 | TCD11 (the patch's size and its checks are staged as TAD23, the pick it rests on as TLD7 and TLL1) | D5.26, D5.27, B18.7 |
+| 1. What the governor has to fix (facts it is built on) | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 1 | TCD12 (that Android has no heat cap is staged as TYD4, the compile gate as TKD1 and TKD6) | D5.25, D7.1, D7.33, D6.10, D5.11 |
+| 2. The four parts | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 2 | nothing new: the rules are staged as TAD23, and the warm-up table is made up, as the section says; TCL4 reads the rules against run A | D5.2, D5.7, B18.7 |
+| (a) At start: a notice, never a block | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(a) At start: a notice, never a block" | TCD13, TCD14 (the warm rule is staged as XAD3, the one showing on the phone as QAD36, upstream's later pause at critical as TAD22) | D5.25, D5.27, L5.11, S18.12, D4.31 |
+| (b) In play: 30 to 20 fps through the frame step | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(b) In play: 30 to 20 fps through the frame step" | TCD15 (that Ocarina has no 15 fps cap is staged as TED14 and TEL2) | D7.33, D7.34, D7.1, D6.23 |
+| (c) Background compiles | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(c) Background compiles" | TCD16 (the gate's steps are staged as TKD1 and TKD6) | D5.11, D18.14, D6.22 |
+| The sampler | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "The sampler" | TCD17 (the cadences are staged as GD7 and TAD23) | D5.18, D5.7 |
+| 4. Switches | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 4 | TCD18, TCO1 (the nine switch names are staged as XAD3 and TAD23) | D4.31, S4.1, D6.29 |
+| 5. What must not be touched, and what else the build needs | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 5 | TCD19 | D18.35, D18.45, D18.49, B18.8 |
+| 6. Tests | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 6 | nothing new: the draft's test list is staged as TAD23 (36 checks); what the build's own tests leave out today is TCD9 | D18.49, B18.7 |
+| (a) Start notice | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), "(a) Start notice" | TCD20 (risk A5's English-only texts are in TCD13; risk A6 is overtaken: the notice was built and shown, staged as QAD36) | L5.11, S18.12 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| TCD8 | How far report 12's own check went, by its evidence index: 17 angles (six from local evidence, eleven from the web) with 12 findings each, 204 in all. A second pass that reopened every cited source left 114 confirmed and 90 corrected (44 %), none refuted and none unchecked. Most corrected, 9 of 12 each: what this repository had already said (L6), Samsung's settings on One UI 8 (W2) and chip power and the thermal budget (W5); the coolers angle (W7) had 8; only the GPU clock floor angle (L2) needed none. | [doc] | repo | [research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 10 | link 5; re-read in `research/12-fold7-heat-fix/evidence/README.md`; says how much weight report 12's first wording can bear: the chain's link 5 lines cite its corrected text |
+| TCD11 | Report 12's stored governor patch (`banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch`) no longer fits the F7 tree as written. Its own message says it applies after the pick of upstream commit `024b2509` (pull request 710), which `banana/picks.tsv` does not hold; it creates `HeatStart.java` and changes `GameActivity.java`, `vka_perf.c` and the two switch tables, all of which F7 patch 0014 now creates or changes; and its `hle_fpslock.c` hunk is already in the tree under other names through patch 0015 (TCD15). `git am` was not run for this line: that it would fail is inferred from the overlapping files. | [doc]; [inferred] (that it fails to apply) | repo | [research/12-fold7-heat-fix/banana-f7/thermal-governor-design](../../research/12-fold7-heat-fix/banana-f7/thermal-governor-design.md), section 0 | link 18; re-read in the stored patch's message and file list, `banana/picks.tsv`, `banana/patches/0014-…patch` and `banana/patches/0015-…patch`; adds to B18.7 (rejected): a reopen means rewriting the host part on today's tree, not applying the stored file; beside TAD23 and TLL1 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- README section 3 (row 3), section 4 and section 8 (question 10) say Samsung appears to hold the app's CPU near 2.0 GHz even on a cool phone. The stored logs do not bear that out: staged QAD8 and QAL2 read the top clocks at thermal status 0 on 3–4 Dec, and TCD4 reads 3,072 / 3,840 MHz at status 2 on 2 Dec.
+- README section 4 says "the overlay's dot is expected to be red even on a cool phone". It was green at the cool starts of 3–4 Dec (TCD7). Chain D5.24 carries the same inference.
+- README section 4 says "On the cover screen Advanced is folded: tap Show". The button reads "Show N", N being the number of settings in the section (TCD6).
+- README section 4, step D, says "expect several starts" and "half an hour, once". The list finished in a single start in 65.3 s on 2 Dec and has taken 3.5–4.7 s since (staged TKD3, TKL1 and QAD11).
+- The banana-f7 README says the `frame step: game time … of real time` line "must stay at 1.000". On the phone it read 0.59–0.64 under a 20 cap wherever the scene ran at about 12 fps (TCD10); 1.000 is the mark only where 20 fps is reached.
+- The design's section 0 says the draft patch "exists and applies". That was so on the picked tree of 2 Dec; on today's F7 tree it overlaps patches 0014 and 0015 and lacks its pick (TCD11).
+- The design's "(c) Background compiles" expects that with Background pipelines on "a held prewarm means pipelines are made on demand by the asynchronous threads". The one stored session whose prewarm was still running in a 3D scene shows mostly the other path: on 2 Dec 161 pipelines were made on the frame path against 1 in the background (TCD16).
+- The design's section 5 says `DM_START_HOT` is not a string in the host library ("it lives in the launcher's Java"). Patch 0014 as built names it once in `vka_perf.c`, and `banana/pins.env` lists it in `CHECK_SWITCHES`.
+- The design's risk A6, "Not compiled", is overtaken: the launcher part was built as patch 0014 and shown on the phone on 2 Dec (staged QAD36).
+- Left over in the build: patch 0014's message and the comment in its `HeatStart.java` still speak of three sessions on 1 December; STATE.md and README section 10 count four.

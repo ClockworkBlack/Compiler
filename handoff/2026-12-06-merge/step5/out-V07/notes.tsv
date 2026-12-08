@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TDD2	fold	18	D6.23, D18.200, D18.198, B18.6, D6.29	SidePanel.java lines: staged 1191-1197, design note 1194-1197 (the note's written)	yes
+TDD8	fold	18	B18.6, D6.23, D18.198, D18.200; staged TCD9	staged 'seven upstream host tests' (one is patch 0015's own); plat.h line 26 (stager) against 25 (evidence L3)	no: plat.h's line number not re-read at the tag; twin TCD9 staged in V52
+TKD12	fold	6	D6.36, D6.8, D6.5, D7.2, D6.33	the staged text says 'AYN Odin 3'; PR #629 names the Odin 3 Portal	yes
+JFD2	fold	6	D6.47, D5.366, D5.365, C5.17, L11.43	none (staged IDs JED2, TKD9 dropped from the fact)	no: an estimate resting on the same tuner table as the held JED2; folded as an estimate only
+TWD5	fold	6	D6.8, D6.5, D6.36, D7.2	note table A's 25.7-26.2 / 23.4-24.1 ms against the fact-check's and PR's 25.9-26.2 / 23.9-24.1 (verified figures written)	yes
+TPD2	fold	6	D6.9, D7.3, D5.28	none	yes
+KTD2	fold	6	D6.5, D6.13, D6.36, D6.33	none; section 1.1 rounds the reports to 1,500-1,800 a frame	yes
+KTD3	fold	6	D6.13, L6.3	none	yes
+KTD4	fold	6	D6.15, D6.5	none	yes
+KTD5	fold	6	D6.5, D6.15, D6.16	none	yes
+KTD6	fold	6	D6.2, D6.16, D3.1	none	yes
+KTD7	hold		D6.2, D6.21, B18.8, D18.4; staged KQD9	PR #620's visible text gives 128.5 MiB and 139.6 MiB; section 1.4 gives 76 MiB and 128-141 MiB; the rest unread	no: held for figures that could not be read at the source
+KTD9	fold	6	D6.2, D6.21	none	yes
+KTD11	fold	6	D6.16, D6.52, O9.36, D6.4	staged 'one push ... after each set bind'; the PR: before the first graphics push that follows a set bind (PR's version written)	yes
+KTD13	fold	6	D6.16, D6.52, C6.1	none	yes
+KTD15	fold	6	O9.36, D6.16, D6.6	staged dates and phone names partly unreadable here; written as read (#301 by its logs' dates)	yes
+KTD16	fold	6	O9.36, D6.16	none	yes
+KTD17	fold	6	D6.16, C6.5, B6.1, D6.30	fp_c5[34] values, froxel fog figures and '16 stores a module' not found in any source readable here (left out)	yes
+KTD18	fold	6	D6.16, D6.6	none	yes
+KVD6	fold	6	D6.6, D6.16, D6.22	none	yes
+KVD7	fold	6	D6.6, D6.16	staged date and Keep cave walls state not seen at the issue; written as read	yes
+KUD7	fold	6	D6.9, D6.6, D18.26	none	yes
+KUD8	fold	6	D6.6, D6.1, D6.16	none	yes
+KRD3	fold	6	D6.16, D6.17, D18.34	none	yes
+KRD9	fold	6	D6.55, D6.16	none	yes
+KRD10	fold	6	D6.16, D6.30	none	yes
+KRD11	fold	6	D6.16	none	yes
+KRD19	fold	6	D6.16	the staged device details and app version not seen at the issue; section 4.5's Adreno 740 written	yes
+KRD20	fold	6	D6.16	none	yes
+KPD2	fold	6	D6.32, D6.13	none	yes
+KPD3	fold	6	D6.13, D6.32, D6.14	none	yes
+KPD5	fold	6	D6.13, O9.36	the opener's device and the clothes watch item not seen (left out); 'Snapdragon 8 Gen 5' looks wrong for that phone	yes
+KPD6	fold	6	D6.4, D18.131, L18.31	the report (section 1.3) calls the driver Samsung's 0x80320040; the log shows a downloaded Qualcomm 842.8 reporting that version (the log's version written)	yes
+KPD7	fold	6	D6.13, D18.131	the staged 'no log in the opening post' not seen (left out)	yes

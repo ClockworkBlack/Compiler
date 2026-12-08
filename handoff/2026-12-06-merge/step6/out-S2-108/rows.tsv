@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D19.115	ok	src: dolphin git show 97b33a25, 47075151 (merges, 31 Oct 2026), 6103e4f5 ancestor of 97b33a25, f22dd867/9c60ba93 (RGBA6666, RGB565); 2609 tag f84df020 23 Sep, merges not in 2609; expert/dolphin/10 s4.4, s3 line 226; 05 s10; marks: D19.351 refines it	none	none
+D19.116	ok	expert/dolphin/05 s13; src: GraphicsSettings.cpp:69-70,133; Android strings.xml:338,340	none	none
+D19.117	ok	src: dolphin Assets/CustomAssetCache.cpp:17-23; 05 s13; 15,103 MiB x 0.5 = 7,551 MiB; 15103/1024=14.75	none	none
+D19.118	ok	src: Assets/CustomAssetLoader.cpp:17; Resources/CustomResourceManager.cpp:16-20 (resource-worker, StartWorkerThreads(1))	none	none
+D19.119	ok	expert/dolphin/05 s13; src: GraphicsSettings.cpp:133, GraphicsModGroup.cpp GetChangeCount	none	none
+D19.120	ok	expert/dolphin/05 s15; src: Core/Core.cpp:857 CountFrame; GraphicsSettings.cpp:54 (1000)	none	none
+D19.121	ok	src: VideoCommon/PerformanceTracker.cpp:183-194 (ios_base::out, setprecision(8), endl), PerformanceMetrics.h:60-61; 09 s11; strings.xml:331	none	none
+D19.122	ok	src: GraphicsSettings.cpp:45-51; strings.xml:314-317; 05 s15; D19.333 refines	none	none
+D19.123	ok	expert/dolphin/05 s15 (OverlayStats false; GraphicsSettings.cpp:59); D19.55 and D19.66 shown	none	none
+D19.124	ok	expert/dolphin/08 s8; D19.65 (GN7E69.ini is a user LocalGame file)	none	none
+D19.125	ok	src: Config/MainSettings.cpp:76-79; AudioCommon.cpp:89 GetDefaultSoundBackend; 08 s9	none	none
+D19.126	ok	expert/dolphin/08 s11	none	none
+D19.127	ok	expert/dolphin/09 s11; chain D19.192, D19.193 (DebugModeEnabled never set); strings.xml:448-452	none	none
+D19.128	ok	expert/dolphin/09 s11 (lead); D19.275 refines (profileable shell)	none	none
+D19.129	ok	expert/dolphin/11 s3.1; git show -s 99d82829 (23 Feb 2026)	none	none
+D19.130	ok	src: Android res/ has no values-xx language dir; .tx/config lists only Languages/po; 11 s3.1	none	none
+D19.131	ok	src: dolphin AGENTS.md text; git 36982a2b (10 Nov 2026), no tag contains it; 01 s7; 10 s4.10	none	none
+D19.132	ok	src: Contributing.md:30; git 12935d5b (20 Mar 2026) first in tag 2606; D19.251 refines	none	none
+D19.133	ok	src: VulkanContext.cpp:205-222 getAPIVersion; VulkanLoader.h:66 VMA_VULKAN_VERSION 1002000; 06 s3.2	none	none
+D19.134	ok	src: VKMain.cpp Initialize lines 100-181; VulkanContext.cpp:593 (InitDriverDetails), 600 (CreateDevice); 06 s3.2	none	none
+D19.135	wrong	src: VulkanContext.cpp:613-672 (SelectDeviceExtensions), 836-850 (VMA budget flag); 06 headings (no s3.8; the extension table is in s3.2); D11.19	Source cell cites 'section 3.8' of expert/dolphin/06, which does not exist (06 has s3.1 to s3.4); the extension list and the VMA budget flag are in s3.2. The facts themselves check out.	Source cell: [expert/dolphin/06](../expert/dolphin/06-vulkan-backend.md), section 3.2; Dolphin pin `44f6a703cbf2`
+D19.136	ok	src: VulkanContext.cpp:756 (device_info.pNext = nullptr), 805, 837-840; 06 s3.2	none	none
+D19.137	ok	git 4ba37f1d (authored 1 Oct 2026), merge eb236466 4 Oct; 06 s4.2; 10 s4.2 line 90 (name, 2609b change log); D19.2 and D19.379 marks	none	none
+D19.138	ok	src: DriverDetails.cpp:228-229; VulkanContext.cpp:79, 1058; git 003c61b7 (authored 16 Aug 2026, 1 line); 10 s4.2 line 89, I3; 0x80320027 > 0x802bc000	none	none
+D19.139	ok	expert/dolphin/06 s4.4; 11 s3.2; src: DriverDetails.cpp to_string cases	none	none
+D19.140	ok	git 98ca6537 (end version 1400, 9 Jan 2026), 26e58ea3 (PanicAlertFmtT, 9 Jan 2026), merge 5e95d5e7 (2 Apr 2026); 10 s4.2; D19.15	none	none
+D19.141	ok	git 4fb368cf, merge d182533d (1 Nov 2026), not an ancestor of 2609; f708ac2b diff, merge 370585aa (7 Oct 2026); fc470915 (20 Apr 2026); src VertexManagerBase.cpp:1052-1067; D19.291, D19.350 marks	none	none
+D19.142	ok	src: ShaderGenCommon.cpp:51-76; 10 s8 point 2 and I4; marks D19.300, D19.322, D19.323 refine it	none	none
+D19.143	ok	expert/dolphin/10 s8 point 3; D19.16	none	none
+D19.144	ok	git c73dde21 (29 Apr 2026), f0ef8001 (authored 24 Sep 2026, committed 19 Oct; message 'Only poll ... hotkey is mapped'); src HotkeyScheduler.cpp:72-78; 10 s8; D19.270, D19.358 marks	none	none
+D19.145	ok	git 0ace5f5d (21 Jul 2025), 59e9267e and 0d87f835 (27 Jul 2025) diffs (OS_WINDOWS to OS_ALL), merge 812c6c2e (31 Jul 2025); DriverDetails.cpp:120 D32F row Qualcomm; VulkanContext.cpp:982 VENDOR_MESA	none	none
+D19.146	ok	src: VKMain.cpp InitBackendInfo:53 calls PopulateBackendInfoFeatures, no DriverDetails::Init; 11 s3.2 (inferred)	none	none
+D19.147	wrong	src: VulkanContext.cpp:664-672; VKPipeline.cpp:381; expert/dolphin/11 headings: s3.3 is 'Using a Vulkan extension', s3.7 is 'A unit test for a host-side utility'	Source cell cites 'section 3.7' of expert/dolphin/11, which is the unit-test walk-through; the AddExtension/&& explanation and the VKPipeline.cpp chaining are in s3.3. The facts themselves check out.	Source cell: [expert/dolphin/11](../expert/dolphin/11-recipes-and-pitfalls.md), section 3.3; Dolphin pin `44f6a703cbf2`
+D19.148	ok	research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv rows depth_clamp_control (line 29) and depth_range_unrestricted (line 33); 03 s3; src: mesa tu_device.cc:335, no unrestricted entry; 11 s3.3	none	none

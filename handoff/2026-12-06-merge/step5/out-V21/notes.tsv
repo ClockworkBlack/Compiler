@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UHD37	held		D11.88, D11.7	none; D11.88 reads the values in the SM-F966U copy of the entry, not in Qualcomm master	no: held rests on D11.88 being the same entry read in the Fold 7 kernel tree rather than in Qualcomm master; fold it if the lead wants the master read on record
+UJD1	fold	11	D11.39, D12.41, D12.166, UHD36 (V20)	the staged text says read 4 Dec; the note says read 3 Dec (the slice re-read on 4 Dec); dates left out	yes
+UJD2	fold	11	D11.37, L11.20, D12.240, UHD7 (V20)	none in the part kept; the no-UBWC list is UHD7	yes
+UJD3	fold	11	D11.6, D11.8, D11.91, D11.113	staged corner groups LowSVS/SVS and NOM on 3,187 not in the source; left out	yes
+UJD4	fold	11	D11.7, D11.88	none	yes
+UJD5	fold	11	D11.7, D11.8, D11.88	the staged file name a8xx_catalog.c is not in the source for this value; left out	yes
+UJD6	fold	11	D11.7, D12.8, UHD14 (V20)	none	yes
+UJD7	fold	11	D11.88, D11.35, D11.39	none	yes
+UJD9	fold	11	D11.39, D12.240	none	yes
+UJD10	fold	11	D12.73, D15.23, UHD21 (V20)	none in the part kept	yes
+UJD13	fold	11	D11.24, L11.23, D12.15	none	yes
+UJD14	held		UHD6 (V20), L11.20	none	yes
+UJD15	held		UHD9 (V20)	none	yes
+UJD16	fold	11	D11.2, D11.3, UHD10 (V20)	the quote sits in section 1 of the note, not section 7 as cited	yes
+UJD17	fold	11	D11.58, D11.3, XOD15, TXD16 (V22)	none	yes
+UJD18	fold	11	D11.35, D11.36, D11.87, D11.88, UHD34 (V20)	the staged text says read 4 Dec; the note and fact-check say 3 Dec	yes
+UJD19	fold	11	D12.168, D12.371, D11.53, UHD13 (V20), UHD12 (V28)	none	yes
+UJD20	fold	11	D11.35, D11.36, D12.279, WID22 (V17), UJD26 (V29)	none	yes
+UJD21	fold	11	D11.35, L11.17	none	yes
+UJD22	fold	11	D10.262, D11.35, UHD11 (V20)	none in the part kept	no: press-only figure about another chip; kept as context for D11.35
+UJD23	held		UHD8 (V20), D11.27, B11.5	none	yes
+UJD25	fold	11	D11.2, D11.3, D11.46	none	yes
+XOD15	fold	11	D10.262, D11.2, D11.58, D11.46	the lane count's weakness is in section 2 Gaps; the cited section 1 Gaps holds the other two items	yes
+UKD1	fold	11	D11.58, D10.203	none	yes
+UKD2	fold	11	D11.7	none	yes
+UKD3	fold	11	D11.58	none	yes
+UKD4	fold	11	D11.17, D11.16, D11.14, D11.30	none	yes
+UKD5	fold	11	D11.25, D11.30, D11.29	none	yes
+UKD7	fold	11	D11.21, L11.10, D11.105	none	yes
+UKD9	fold	11	D11.39, D11.25, D11.22	the staged text has ETC2/EAC filtered; the source says sampled only	yes
+UKD10	fold	11	D11.32, O11.11	the staged SM-S938B is not in the source for this issue; left out	yes
+UKD11	fold	11	D11.32, D11.31, O11.11	none	yes
+UKD12	fold	11	D11.24, D11.22	none	yes
+UKD13	fold	11	D11.43	none	yes

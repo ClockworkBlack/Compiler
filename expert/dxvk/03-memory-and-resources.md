@@ -63,7 +63,7 @@ every 500 ms (dxvk-submit thread): budgets, free empty chunks, defrag pick â”€â–
 
 `getMemoryTypeMask()` reads this table; since `a7841308` (Jul 2026) a flag combination outside the table is answered by scanning the types instead of a modulo that returned a wrong mask.
 
-Why it matters on the phone: Turnip on Android adds its cached coherent type only when the kgsl kernel reports I/O-coherent write-back memory (`kgsl_is_memory_type_supported()` in Mesa `tu_knl_kgsl.cc`; its cached non-coherent type is never offered on ARM). If it is there, every `Map` the game does reads and writes cached memory: fast for the CPU, correct because the type is also coherent, and DXVK on Turnip then never writes to write-combined memory, so patches that assume HVV (host-visible VRAM) exists take the cached path. If it is not, rule 2 points the cached entry back at the uncached coherent type [lead: the memory types `vulkaninfo` lists on the phone would settle which case the Fold 7 is].
+Why it matters on the phone: Turnip on Android adds its cached coherent type only when the kgsl kernel reports I/O-coherent write-back memory (`kgsl_is_memory_type_supported()` in Mesa `tu_knl_kgsl.cc`; its cached non-coherent type is withheld only on 32-bit ARM, so a 64-bit build offers it, but DXVK's cached entry wants a coherent type and does not use it: chain D12.366). If it is there, every `Map` the game does reads and writes cached memory: fast for the CPU, correct because the type is also coherent, and DXVK on Turnip then never writes to write-combined memory, so patches that assume HVV (host-visible VRAM) exists take the cached path. If it is not, rule 2 points the cached entry back at the uncached coherent type [lead: the memory types `vulkaninfo` lists on the phone would settle which case the Fold 7 is].
 
 ### 3.3 Chunks and suballocation
 
@@ -107,7 +107,7 @@ Why it matters on the phone: Turnip on Android adds its cached coherent type onl
 - **Picking.** `pickDefragChunk()` acts only when the heap is over budget or the used pages plus a tolerance (an eighth on device-local heaps) plus one chunk are fewer than the pages held by live chunks. It marks every empty chunk dead and picks the movable live chunk with the fewest used pages.
 - **Moving.** `moveDefragChunk()` looks up each allocation's owner by its cookie in the resource map (under `m_resourceMutex`) and queues it in `DxvkRelocationList`. The CS thread drains that list in `DxvkContext::relocateQueuedResources()`, called from `endRecording()`, at most 128 resources and 16 MiB per submission: `relocateStorage()` allocates new storage, `relocateResources()` copies and swaps it, and `setSubmissionBarrier()` stops the next submission overlapping the copies.
 - **What can move.** Only allocations with `DxvkAllocationFlag::CanMove`: not host-visible, with a resource cookie, not address-locked. `DxvkBuffer::canRelocate()` and `DxvkImage::canRelocate()` also refuse mapped, stable-address and sparse resources, and the image version also refuses shared images. `lockResourceGpuAddress()` clears `CanMove` and marks the whole chunk unmovable; it is called when a front end needs a fixed GPU address (`DxvkContext::ensureBufferAddress()`, stable-address image usage).
-- **Eviction** (discrete GPUs only) demotes resources so that `DxvkResourceRef` can ask for residency later; the states are Resident, Demoted, Evicted and Promoted (`f4c74339`, Oct 2026).
+- **Eviction** (discrete GPUs only) demotes resources so that `DxvkResourceRef` can ask for residency later; the states are Resident, Demoted and Evicted (`d7251f9b`, Jun 2025, 2.7) and Promoted (`f4c74339`, Oct 2026, 3.2).
 
 ## 4. `DxvkResourceAllocation`: the storage
 
@@ -295,7 +295,7 @@ grep -A30 'Memory allocation failed' <app>_d3d11.log
 
 ## Not covered
 
-- The sparse page table, `DxvkSparsePageAllocator` and sparse binding on the sparse queue were read only in outline. Turnip reports sparse features when its kernel backend sets `has_sparse` and `has_sparse_prr` (Mesa `tu_device.cc`) [lead: which value the Android kernel backend sets]; the repository's own D3D12 probe found tiled resources working on the Fold 7 [F7] (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`, through VKD3D, not DXVK).
+- The sparse page table, `DxvkSparsePageAllocator` and sparse binding on the sparse queue were read only in outline. Turnip reports sparse features when its kernel backend sets `has_sparse` and `has_sparse_prr` (Mesa `tu_device.cc`) [lead: which value the Android kernel backend sets]; the repository's own D3D12 probe created tiled resources on the Fold 7 and mapped no tile [F7] (*corrected 5 Dec 2026, chain-inbox GRD7, GRL5: it said it found them working*) (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`, through VKD3D, not DXVK).
 - The descriptor-heap and descriptor-buffer paths (`dxvk_descriptor_heap.h`, `dxvk_descriptor_worker.*`) beyond their existence: they are not used on Turnip.
 - The D3D11 and D3D9 mapping logic (`Map`, `Lock`, `NO_OVERWRITE`, D3D9 managed resources): [06](06-d3d11-and-dxgi.md), [07](07-d3d9-and-d3d8.md).
 - The 32-bit memory-file path for unmappable memory (only on 32-bit Windows) and CUDA interop.

@@ -1,0 +1,44 @@
+# Link 18, page 6: Banana Native, the app: lineage, settings, licence, the key change, continued
+
+Page 6 of [link 18](18-banana-native.md), whose first page holds the question, what the link rests on and the earlier lines. Lines here continue link 18's numbering (`python3 kit/f7.py chain next 18` gives the next free IDs) and are never moved to another page.
+
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D18.400 | Runs A and E (4 Dec 2026) and A2 (5 Dec 2026) of Banana Native F7 build 4 on the owner's Fold 7 peaked at 33,247, 32,858 and 32,887 real memory maps (50.7, 50.1 and 50.2 % of the assumed 65,530); the app's own counts, 33,878, 33,489 and 33,518, include 631 `[page size compat]` lines that are not maps. In run A2 the app's count first passed half (32,765) at 33,250, line 1171, long after the prewarm list ended at line 494. None of the three logs has a `speculative pipeline compiles … wait` line. Refines D18.155 and D18.154: run A2 and the counts without the 631 lines of D10.135. Refines D18.155: run A2 and the real counts, without the 631 non-map lines. Refines D18.154: the 5 Dec log has no hold line either. | [F7] | [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), lines 460 and 14241; [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 465 and 11200; [run A2 log](../research/12-fold7-heat-fix/logs/2026-12-05-140215-fold7-oot-run-a2.log), lines 494, 1171 and 5854; `f7 maps log` on each; [research/12-fold7-heat-fix/evidence/L4](../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), "Open questions" |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L18.53 | D18.82, D18.379, C18.6 | Two ways close the packer stage's provenance, which today's checks (the APK's SHA-256, the refusal of changes to the stage's four source paths, three of six libraries compared, a mismatch only warning) cannot: rebuild the stage from upstream's android/ondevice scripts on a macOS runner and compare hashes, or obtain upstream's statement that v0.3.54's APK was built from 41b24b42ee and archive it with the source. Under GPLv3 the F7 publisher, not upstream, owes the source of what it conveys; the stage's permissive parts (Python, SPIRV-Tools under Apache-2.0 with its NOTICE, Capstone, zbic) need their notices either way [report: audit 04 of 4 Dec, medium expertise on the legal reading; not legal advice]. Refines C18.6: the two ways to show the copied stage's source. |
+
+## Conclusions
+
+| ID | From | Conclusion | Status |
+|---|---|---|---|
+
+## Settings: what can be changed without building anything
+
+| ID | Setting | Where | Effect | State | From |
+|---|---|---|---|---|---|
+
+## Builds: what could be made, and what would prove it
+
+| ID | Build | Rests on | Proof | Status |
+|---|---|---|---|---|
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O18.22 | How long this phone's Qualcomm driver (512.800.39) takes to compile Ocarina's first effect compute pipelines in Banana Native, and whether an effect stays missing after the 150 ms wait | In a warm-cache session, fire a Deku Seed shot once (an effect not yet used) and read the log's `not made in 150 ms (DM_VK_CS_WAIT_MS)` and `[vk] long compile` lines, and the compute-dispatch wait count in the `[nvn] pipelines up to frame N` lines | The phone | 1–4.5 s a compile, the range Banana Native's notes give for this game's compute compiles on Qualcomm drivers (D6.58), and the effect skipped after 150 ms on a v0.3.54 base (D18.333) [inferred]; the stored logs of 1–5 Dec count no compute dispatch that waited, but in places already played | Whether effects pop in on first use on this phone, and whether an effect compute seed would pay (D18.334, D18.333) |
+| O18.23 | Which of Banana Native PRs #629, #659, #660, #697, #700, #772 and #776 the first release of the new maintainers carries, and whether the still-open #620, #524, #661 and #662 come with it | Read the release notes and its tag when it appears; compare them with the F7 build's picks (it carries #629, #776, #697, the 200 ms pipeline waits with the cache save, #661 and #662) | The forge | All the PRs merged into `android` by 2 Dec (D18.356); not #620 and #524, which the forge read as not mergeable (D18.346) [inferred]. Whether the still-open #661 and #662 come is open: the objects track read #661 not mergeable after its 1 Dec rebase and #662 mergeable, while a 4 Dec forge read the repository does not keep called both not mergeable | Whether the official app catches up with the F7 build, and what the F7 build must keep carrying (D18.356, D18.346) |
+| O18.24 | Which driver object owns the `/kgsl-3d0` maps in Banana Native on the Fold 7 (Qualcomm's 512.800.39, arena on): image views (descriptors) or pipelines (shader code) | At one spot, compare the map readings across a scene that brings new images and no new pipelines, and across the prewarm's end; the 'maps outside' tables give the kgsl maps by size | the phone; a log with `DM_VK_MAPS_HIST` tables | Image views at least as much as pipelines [inferred]: in the 1 Dec log the kgsl maps rose about 0.42 for each new pipeline and about 0.7 to 1 for each new image view (D18.157, L18.39) | Whether image views or pipelines drive the kgsl maps (D18.157's open owner), and so which part an area load adds (L18.39) |
+| O18.25 | What Banana Native's prewarm costs in memory maps on the Fold 7 (F7 build, arena on) | One session with `DM_VK_PREWARM=0`, the same route, read at the same times as a session with prewarm, with `f7 maps log` | the phone | The guest block, not prewarm, as the early riser [inferred]: in the 1 Dec log the guest block grew most (D18.176), while prewarm's pipelines brought about 0.42 kgsl maps each, and their 0.63 to 0.68 arena blocks each cost no maps (D18.157, D18.158, D11.259); the guest block rose +4,136 already in the interval of prewarm and menus (lines 301 to 550, D11.258) | Whether prewarm or the guest block is the early riser on the Fold 7 (L18.41) |
+
+## Where the detail is
+
+| ID | Topic | Read | What is there |
+|---|---|---|---|

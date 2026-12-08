@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.86	ok	research/upstream-dxvk/07 s6; dxvk git 57d5a1e (author 5 Jun 2025, first v2.7)	none	none
+D14.87	ok	research/upstream-dxvk/07 s7	none	none
+D14.88	ok	src: dxvk src/dxvk/dxvk_presenter.cpp:235,832 at pin and v3.2	none	none
+D14.89	ok	src: dxvk_presenter.cpp:913-923	none	none
+D14.90	ok	src: dxvk_options.cpp:18, dxvk.conf:511, dxvk_device_info.cpp:618-664; git 1e299d06 (author 2 Sep 2026, v3.2)	none	none
+D14.91	ok	src: dxvk_device_info.cpp:343-360,1041,1104; dxvk_presenter.cpp:45; adreno-830 README:631; D11.29	none	none
+D14.92	ok	src: dxvk_device_filter.cpp:47; dxvk_device_info.cpp:1159-1163; vulkan_core.h:88; 0x80320027 decoded	none	none
+D14.93	ok	expert/dxvk/11 lines 230,232	none	none
+D14.94	ok	expert/dxvk/02 s1; src: d3d11_context_imm.h:122, d3d9_device.h:1659	none	none
+D14.95	ok	expert/dxvk/02 s1	none	none
+D14.96	ok	src: vulkan_loader.cpp:15-16	none	none
+D14.97	ok	src: dxvk_device_filter.cpp:55-77; expert/dxvk/02 s3	none	none
+D14.98	ok	src: dxvk_adapter.cpp:294; expert/dxvk/02 s3	none	none
+D14.99	ok	src: dxvk_instance.cpp:163-182	none	none
+D14.100	ok	src: dxvk_device_info.cpp:669	none	none
+D14.101	ok	src: dxvk_cs.h:15; d3d11_context.h:1205-1214	none	none
+D14.102	ok	src: dxvk_cs.h:514, dxvk_cs.cpp:130; git 508ad04f (author 31 Oct 2026, v3.2); v3.1.1 has none	none	none
+D14.103	ok	expert/dxvk/02 Dispatch and execution; src: hud/dxvk_hud_item.cpp:1231	none	none
+D14.104	ok	git 7e03c549 (18 Oct 2026, v3.2); expert/dxvk/02	none	none
+D14.105	ok	src: util_flush.cpp:15-80, util_flush.h:32	none	none
+D14.106	wrong	git 80fb7e22 (5 Feb 2025, v2.6), a1456344 (author 10 Apr 2025, committed 11 Apr, v2.7)	Commit a1456344 is dated 10 Apr 2025 (committed 11 Apr), not 14 Apr; first in v2.7 is right.	On tilers (`preferRenderPassOps`, so both Adreno drivers) the Direct3D 11 immediate context caps flushes at `ImplicitStrongHint` (`GetMaxFlushType()`), so weak hints are ignored (80fb7e22, 5 Feb 2025, first in 2.6). At each render-pass boundary a rejected request is run (a1456344, 10 Apr 2025, first in 2.7).
+D14.107	ok	git c276b56b (16 Apr 2026, v3.0); src: d3d11_context_imm.cpp:1212	none	none
+D14.108	ok	src: dxvk_limits.h:17; d3d11_context_imm.cpp:1097; git f8637768 (31 Oct 2026, v3.2)	none	none
+D14.109	ok	src: dxvk_context.cpp:6127	none	none
+D14.110	ok	src: dxvk_context.cpp:8352, dxvk_context.h:29; git 42f4963a/ef62cd9f/59eb3086 (24 Feb 2026, v3.0)	none	none
+D14.111	ok	src: dxvk_context.h:27, dxvk_context.cpp:71	none	none
+D14.112	ok	git 00299b26 (5 Feb 2025, v2.6), 8b751b0b (4 Jul 2026, v3.0.1), d92226b6 (7 Aug 2026, v3.1)	none	none
+D14.113	ok	src: dxvk_context.cpp (unifyDepthStencilAccess); expert/dxvk/02 s6.3	none	none
+D14.114	partly	src: dxvk_context.cpp:2443,4810; dxvk_device.cpp:717; mesa tu_device.cc:243; git 3321d331, ec9111c0	"which Turnip lacks" covers dynamicRenderingLocalRead too, but Turnip has it (mesa tu_device.cc:243 KHR_dynamic_rendering_local_read = true); it lacks only maintenance10 (D14.48).	...only where the device has `dynamicRenderingLocalRead` and `maintenance10` (D14.48); Turnip has the first and lacks `maintenance10`.
+D14.115	ok	src: dxvk_context.h:24-25, dxvk_context.cpp:10591	none	none
+D14.116	ok	src: dxvk_device.h:169; mesa tu_device.cc:1691-1709 at d6cc2dc	none	none
+D14.117	ok	src: dxvk_context.cpp:3110-3122	none	none
+D14.118	ok	src: dxvk_queue.cpp:55,246; dxvk_queue.h:204; git 852d454f (8 Oct 2026, v3.2)	none	none
+D14.119	ok	src: d3d11_device.cpp:58, d3d9_device.cpp:68	none	none
+D14.120	ok	src: mesa tu_device.cc:423 at d6cc2dc; dxvk_hang.cpp:146	none	none

@@ -1,0 +1,34 @@
+# research/13-measurement-gaps, link 7: worked watt estimates for Ocarina and GTA V, and the GPU-clock levers
+
+> **Slice:** `research-13-measurement-gaps-link7-01` · **Prefix:** `JE` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines (as staged: 0 of 5) (marked `src` or `repo`)
+
+The CPU-heat note's worked estimates put a heavy outdoor Ocarina scene held to 20 fps under the 2.0 GHz CPU clamp at 3.3–5.7 W for the whole phone, about a third of it CPU, and GTA V at a 30 cap at 2.2–4.3 W with the CPU near half; at 30 fps outdoors with free clocks Ocarina would need 9–13 W. All five are the note's own arithmetic on inputs already staged (the tuner's per-core table XGD12, the hot log's frame-thread times XGD16, the AYN Thor's thread profile YBD2) and none is measured; they are kept apart from those inputs because they are the only whole-phone splits by game. The GPU-clock note's lever table adds no fact; one consequence of the verification (an app with a modern target reads the clock) is staged as logic.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| D. Worked estimates (inferred; every input labelled) | [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "D. Worked estimates (inferred; every input labelled)" | JED1–JED5, JEL1; inputs staged as XGD12, XGD16, XHD2, YBD2; the compile-thread row is XHD2 added to JED2 | D7.5, D5.31 |
+| Levers | [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "Levers" | JEL2; nothing else new: a ranked list of reads and builds whose facts are JCD1–JCD25 and XJD1–XJD10 | B10.4, B11.1 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| JED2 | Estimate for a heavy outdoor Ocarina scene held to 20 fps with the CPU clamped near 2.0 GHz on the Fold 7: the frame threads' 98.3 ms of core time a frame (XGD16) fill 1.97 cores at 20 fps, plus 0.15–0.25 core of other threads; CPU 1.0 W (all on performance cores) to 1.8 W (frame threads on the prime cores), GPU 1.4–2.7 W, base 0.9–1.2 W: 3.3–5.7 W in all, CPU 20–44 %. With the compile thread still running, 3.8–6.6 W. | [inferred] | report | [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "D. Worked estimates (inferred; every input labelled)" | link 7 (and 5); adds a CPU share to C7.1's "20 outdoors"; the per-core watts are a standard-8 Elite tuner table (XGD12) |
+| JED3 | Estimate for the same outdoor scene at 30 fps with free clocks: the replay thread would need about 2.75 GHz and the encoder 3.15 GHz (45.8 and 52.5 ms of core time at about 2 GHz scaled to 33.3 ms), CPU 2.2–3.9 W, GPU 6–8 W (report 12), base 0.9–1.2 W: 9–13 W in all, CPU 20–35 %; not reachable if the 2.0 GHz clamp holds. | [inferred] | report | [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "D. Worked estimates (inferred; every input labelled)" | link 7 (and 5); beside staged XGL2 (the clamp bounds the scene at about 16–21 fps) |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| JEL1 | Against the notes' budget of about 4.5 W open (3.5–6) and 3.5 W folded (2.7–4.4) (staged TND28), Ocarina outdoors at 20 fps (3.3–5.7 W) runs from inside the folded budget to beyond it (5.7 against 4.4 W), so it cannot say whether a 30-minute session holds its cap; GTA V at 30 (2.2–4.3 W) lies at or under even the folded budget, so if the estimate holds (it is good only to a factor of about 1.5, JED4) its cap is not heat-bound; and the CPU, a third to a half of each, is as large a lever as the GPU [inferred]. | JED2, JED4, D7.5 | link 7 (C7.1, C7.3, C7.2) |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None.

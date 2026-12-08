@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+O16.8	ok	research/gamenative/06 s3; 04 s3; chain show D17.1, D17.3, L16.25, D16.66	none	none
+O16.9	ok	research/gamenative/sources.md; chain show D16.75, D1.30, C1.5	none	none
+O16.10	ok	research/upstream-dxvk/14-app-profiles.md:15, 13-configuration-reference.md:11; chain show D14.159, D14.426, D16.14	none	none
+D17.1	ok	research/gamenative/02 s2 table; sources.md #2262 (6 Nov); 01 release table (v1.4.0 5 Nov, v1.4.1 25 Nov); adreno-830/notes/translation-layers.md translation-layers-41	none	none
+D17.2	ok	research/gamenative/02 s2 table and answer-first; chain show D16.91, D17.96	none	none
+D17.8	ok	research/adreno-830/notes/verification/translation-layers.verify.md:48; adreno-830/README.md:374; gamenative/02 s2; src: dxvk git log dae35be7 (17 Nov 2025, in v3.0)	none	none
+D17.10	wrong	kit/wine/results/2026-12-02-d3d12-probe-1.txt DXGI block (line 33)	The probe reads "adapter 0: Adreno (TM) 830 ()", not 860. The rest (TU_DEBUG, VKD3D_FEATURE_LEVEL=12_0, VKD3D_SHADER_MODEL=6_0, WRAPPER_VK_VERSION=1.3.284, WRAPPER_DISABLE_PRESENT_WAIT=0) matches.	Replace "adapter 'Adreno (TM) 860 ()'" with "adapter 'Adreno (TM) 830 ()'".
+D17.13	ok	kit/wine/ENHANCED.md:11; research/adreno-830/README.md:20, 361; chain show D17.58, D15.60	none	none
+D17.16	ok	research/gamenative/02 s2 (Vulkan Version row); adreno-830/README.md s4.1 (Max Device Memory); chain show D17.73	none	none
+D17.17	ok	src: dxvk src/util/config/config.cpp:1778-1783 (split on ';' only, 'Found config env:'); research/upstream-dxvk/13-configuration-reference.md s1; adreno-830/README.md s4.2; chain show D17.66, D14.327, D14.329	none	none
+D17.19	ok	research/adreno-830/README.md:373; upstream-dxvk/13 s2 line 53 (DXVK_GPLASYNCCACHE gplasync only); chain show D14.72, D17.72	none	none
+D17.21	ok	research/gamenative/03 s3 preset table; 13-fold7-firmware-and-android/04-coding-for-it.md s4.2 lines 22-36; fps/notes/verification/gtav-translation-stack.verify.md:11	none (the 2404 advice names TSO on, vector and memcpy TSO off; that this is Intermediate's choice is the report's reading)	none
+D17.24	ok	research/gamenative/05 s1 step 6, s2, s3; 01 release table (#2555, #2558); chain show D16.46, D17.65	none	none
+D17.26	ok	research/gamenative/04 s2 table; fps/04; adreno-830/README.md:374; chain show D7.64, D17.103, D17.104	none	none
+D17.27	ok	research/gamenative/02 s4; 04 s2; fps/04 line 119 (ladder, 30 s, 3 fps, floor 20); chain show D17.86, D17.91, D17.95, D17.99, D17.100	none	none
+D17.28	ok	research/gamenative/06 answer-first and s2-s3; STALE-FIXED.md:891 (1.4.1 name 'Upload FEX code maps'); chain show D16.66, D16.67, D17.80	none	none
+D17.29	ok	research/adreno-830/notes/verification/emulator-ecosystem.verify.md lines 5, 69-70; gamenative/02 answer-first; chain show D17.90, D17.101	none	none
+D17.31	ok	research/STATE.md 'The phone' (doctor of 2 Dec read only the global setting); kit/f7kit/doctor.py:44-46; chain show D17.57, L17.16	none (replaced mark names D17.57 and L17.16, which do what the mark says)	none
+D17.38	unsure	research/upstream-dxvk/20-dxvk-on-the-fold-7.md:29; adreno-830/notes/custom-drivers.md:279 (22 DXVK, 7 VKD3D, list of 25 Nov); fps/notes/verification/gap-gtav-enhanced.verify.md (7db6dde, 4 Nov); chain show D15.41	22 DXVK and 7 VKD3D packages, the wowfix entry, no ARM64EC builds, no 3.2, and the header reads of 3.1.1 and GPLASYNC 2.7.1-1 (both x64) check out. The split 'eight on its own host, fourteen from the WCP hub' is in no readable source, and the manifest itself is not in the repository; the 'unchanged from 7db6dde to f674209' claim also rests on a git read I cannot repeat.	Either keep as is after the lead re-reads the manifest at the three commits, or drop the 8/14 split: "lists 22 DXVK packages ('DXVK 2.4.1 wowfix (ARM64 only)' among them; none of the WCP hub's ARM64EC builds, no 3.2) and seven VKD3D packages".
+D17.41	wrong	src: mesa src/freedreno/vulkan/tu_device.cc:3279 at pin d6cc2dc2e4; git show 5842099c6d, 8c3c0b99ff, f28352d117 (commit dates 17 Aug, 9 Oct, 19 Oct); git show 2ce86eedc5 (committed 4 Nov); research/adreno-830/notes/verification/custom-drivers.verify.md:215; turnip-adreno830/03 line 35	The verification reads the line at three Mesa main commits, `5842099c6d` (17 Aug), `8c3c0b99ff` (10 Oct) and `f28352d117` (19 Oct); there is no fourth and none of 15 Jul. The row's "four commits from 15 Jul to 19 Oct" is wrong. T30 (17 Aug), Rutabaga (10 Oct), and the fix `2ce86eedc5` (4 Nov) check out.	Replace "at four commits from 15 Jul to 19 Oct 2026" with "at three commits of 17 Aug, 10 Oct and 19 Oct 2026".
+D17.43	ok	research/gamenative/04 'Added 3 Dec' Gamescope's settings bullet (line 109); chain show D17.64, D17.68	none	none
+D17.45	ok	research/fps/02-fold-7-heat-power-and-samsung-limits.md:193; chain show D5.205, D17.105	none	none
+D17.46	ok	research/adreno-830/notes/translation-layers.md:52, 141, 259; chain show D17.74	none	none
+D17.47	ok	src: mesa src/vulkan/util/vk_util.c:56 at pin d6cc2dc2e4; git grep vk_get_version_override src (asahi, imagination, panfrost, virtio, kosmickrisp, nouveau; none in freedreno); custom-drivers.verify.md:53, 118	none	none
+D17.48	ok	research/gamenative/02 s5; chain show D16.80 (GameNative clone not present; line numbers report only)	none	none
+D17.49	unsure	research/adreno-830/README.md:279 and notes/custom-drivers.md:16 (nolrz for 'gen8' names); GameNative clone absent, no report found for the sysmem part	The first half (nolrz appended only when the driver version name contains 'gen8') is confirmed by the reports. The second half (extractGraphicsDriverFiles writes `sysmem` into the stored TU_DEBUG on GPUs other than Adreno 6xx and 710/720/732) is in no report I can read and the code is not available here, so I cannot settle it or the line numbers.	Lead to re-read XServerScreen.kt L6826-6837 at 14c5905 before keeping the second sentence.
+D17.50	ok	research/fps/notes/verification/gtav-translation-stack.verify.md:11; gamenative/03 s3 table	none	none
+D17.51	ok	research/gamenative/04 s4; 01 s3 (#2476); chain show D17.2 context	none	none
+D17.52	ok	research/gamenative/05 s5, s2	none	none
+D17.53	ok	research/gamenative/03 answer-first table; chain show S12.7, S17.15, S17.9, C14.4	none	none
+D17.54	ok	research/fps/notes/gtav-gamenative-state.md gamenative-state-21; gamenative/sources.md:37 (#2434, 16 Nov); gamenative/04 s2; fps/notes/gap-gtav-enhanced.md stage 2	none	none
+D17.55	ok	research/fps/04 lines 169, 241; fps/06 lines 16, 178-179; kit/manifests/gtav-legacy.json:41	none	none
+D17.56	ok	research/fps/06-memory-and-platform-stability.md:186 (section 5); chain show D10.266	none	none
+D17.57	partly	kit/f7kit/doctor.py:44-46, 195-203; research/fps/06 s5 (line 187); git log (no commit d646c78 exists)	The code description and line numbers (44-46, 195-201) are right, but commit `d646c78` does not exist in this repository (git: unknown revision); the doctor's phantom read first appears in 9364567.	Replace "commit `d646c78`" with "as merged on 6 Dec (kit/f7kit/doctor.py)" or name 9364567.

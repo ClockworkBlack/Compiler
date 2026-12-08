@@ -1,0 +1,37 @@
+# research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
+
+> **Slice:** `research-memory-maps-link18` · **Prefix:** `YR` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 8 of 12)
+
+With the F7 build's arena, the driver is no longer the largest user of memory maps on the Fold 7: at 95 s Banana Native's own guest block held 18,271 of 31,694 lines (58 %), against 3,613 kgsl maps, and the session had 34,467 real maps to spare. The arena's blocks follow image views as well as pipelines here: 0.63 to 0.68 a live pipeline while prewarm ran, then 1.13 to 1.19 after an area load. FPS 06's single range of 0.63 to 1.19 mixes those two phases. The chain holds only the Odin 3's 2.6 a pipeline and the official app's 62 % (D7.23). New: the breakdown, the remaining space, the kit's OK/WATCH/DANGER levels, and the tests that would settle the open questions.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 3. The driver's host blocks: the 2.6 figure | [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3 | YRD1, YRD2, YRD3, YRD4, YRL1 | D7.23 (2.6 a pipeline, the Odin 3 crashes), YOD1 (staged: #357's area jumps) |
+| 5. What fills the maps on the Fold 7 with the arena | [memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5 | YRD5, YRD6, YRD7, YRD8, YRL2 | D18.15 (no placed maps on this driver, line 144), YQD3 (staged: the rises) |
+| 5. The same game on other phones | [memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 5 | YRD9 | D7.23 (the Odin 3's long sessions, the S25's 57,807), YPD4 (staged: the walk) |
+| 6. What the remaining space buys | [memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 6 | YRD10, YRO1 | O9.2 (run A) |
+| 1. After every session: read the log | [memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1 | YRD11, YRD12, YRL3 | L7.8, YPL1 (staged: the count reads about 1 point high) |
+| 3. Tests that would settle the open questions | [memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 3 | YRO1, YRO2, YRO3, YRO4 | YPO1 (staged: the limit) |
+| The answer | [memory-maps/README](../../research/memory-maps/README.md), "The answer" | nothing new beyond YRD2 to YRD10 and YPD7 to YPD11 (staged): the folder's summary of the same figures | D7.23 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+| YRO4 | Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`) | Upstream only: the replay never destroys pipelines | Banana Native upstream | Whether a pipeline cache limit could also cap maps |
+
+## Corrections found
+
+- `research/fps/06-memory-and-platform-stability.md`, section 3.4: its range of 0.63 to 1.19 arena blocks a pipeline mixes two phases (0.63 to 0.68 while prewarm made pipelines; 1.13 to 1.19 after an area load), as `research/memory-maps/01-why-the-maps-fill.md` section 5 splits it. Already noted in YA (`research-fps-link11`); the memory-map track is the newer source.

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+ZBD1	fold	14	D14.14, D14.129, D14.131, D14.137	none (the caches and mappable-chunk parts are left out as already D14.129 and D14.131)	yes
+ZBD2	fold	14	D14.14, D14.129, D14.137	none	yes
+ZBD3	fold	14	D14.6, D14.127, D14.128, D14.206, D14.30	staged text also names the tiler redirect and the two per-game options; folded only the roles the chain lacks	yes
+ZBD4	hold	14	D14.131, D14.134, D14.135, D14.136, D14.205	none (report section 3 read again)	no: that the old storage lives until the GPU passes it is implied by the chain, not stated in one line
+ZBD6	fold	14	D14.269, D14.22	none	yes
+ZBD7	fold	14	D14.10, L14.18, D14.316, D15.2	none	no: slice link14-04's ZDD5 (another batch) states the same tier rules in more detail; the lead should fold only one of the two tier parts
+ZBD8	fold	14	D14.41, D14.61, D14.141, D14.208, D14.116	staged text joins the throttle figures already in D14.141; folded only what the chain lacks	yes
+ZBD10	fold	14	D14.270, S14.2, D14.157	none	yes
+ZBD11	fold	14	D14.20, D14.21, D14.68, D14.244	none	yes
+ZBD12	fold	14	D14.20, D14.67, D14.186, D14.244, D14.273	staged text joins internals and Direct3D 9 ops; folded only the back end's target and the cache's content	yes
+ZBD13	hold	14	D14.250, D14.251, D14.186	none (report section 2.1 read again)	no: ZBL2 in the same slice (another batch) rests on it, and the scratch clean-up's stated reason ('drivers often have trouble with them') is not in D14.251
+ZBD14	fold	14	D14.246, D14.59, D14.253, D14.255	staged text joins the ICB rule already in D14.246; folded only the naming	yes
+ZBD15	hold	14	D14.20, D14.272, D14.244	none (report section 3.1 read again)	yes
+ZBD16	hold	14	D14.244, D14.272, D14.255	none (report section 3.2 read again)	yes
+ZBD17	hold	14	D14.236, D14.272, D14.82, D14.235	none (report section 3.3 read again)	yes
+ZBD18	fold	14	D14.249, D14.318, D14.59, D14.246, D14.250	staged 'Intel only' for LowerSinCos: the code limits it to Intel before Xe3; folded the code's version	yes
+ZBD20	fold	14	D14.149, D14.7	none	yes
+ZBD21	fold	14	D14.253, D14.78	none	yes
+ZBD22	hold	14	D14.245	none (report section 6 read again)	yes
+ZBD23	fold	14	D14.251, D14.245, D14.10, D15.3, D11.270	staged 'since 2.7 every Direct3D 11 shader zero-initialises' is written as the 2.7 change, since 3.x's dxbc-spirv handles scratch differently (D14.251)	yes
+ZBD24	hold	14	D14.259, D14.20	D14.259's 'only the present, cursor, mip-generation, dummy fragment and HUD shaders are still GLSL' also misses Direct3D 11's composition and video-blit GLSL shaders (src/d3d11/shaders at the pin); not this line's fact	yes
+YXD7	hold	14	D14.85, D14.230, D14.185	none (report 07 section 5 read again)	yes
+YXD10	held	14	D17.3, D14.22	none	yes
+ZCD5	fold	14	D14.7, D14.32, D14.144, D14.152, D14.153	none	yes
+ZCD7	fold	14	D14.7, D14.268, D14.144, D14.145	none	yes
+ZCD10	held	14	D14.7, D14.317, C14.2	none	yes
+ZCD11	hold	14	D14.7, D12.54, B14.9	none (report 08 section 3.3 read again)	yes
+ZCD12	fold	14	S14.6, D14.317, B14.9, D14.151	none	yes
+ZCD15	fold	14	D14.142, D14.2, L14.2, D14.46	none	yes
+ZCD16	fold	14	D14.7, C14.2, D12.54, D14.268	report says 'tile-based drivers'; the comment says Turnip	no: the FEX clause is the report's [inferred] reading; folded as such
+ZCD20	hold	14	D14.302, D14.125, D14.323	staged 'latency tracker removed by 3902edbe (17 Nov 2025)': dxvk git shows 43178ea8 'Re-add latency tracker' (26 Nov 2025), the tracker in v3.0 and v3.1, removed by a248e216 (v3.2)	yes
+ZCD21	hold	14	D14.217, D14.155	none (report 09 section 7 read again)	yes
+ZCD22	hold	14	D14.217, D11.254, D4.55	none (report 09 section 7 read again)	yes
+ZDD1	fold	14	D14.284, D14.154, D14.298, D13.381	none	yes

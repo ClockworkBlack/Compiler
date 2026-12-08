@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+C7.6	ok	kit/f7kit/stats.py:80-176 (wilson, late_events, late_pct_95, FLOOR_MIN_MINUTES); chain D20.79, D11.89, D7.51, D7.14, D7.31	none	none
+C7.7	ok	kit/wine/ENHANCED.md step 5 and stop rules; research/adreno-830/README.md:359 (4.1 table, corrected 3 Dec); chain D7.32, D17.26, D17.33, D8.24, L7.15, O7.3	none	none
+C7.8	ok	research/fps/07-proving-a-30-fps-floor.md section 5 (Length, Repeats rows); chain L20.39, C20.3, L7.41	none	none
+L7.2	wrong	research/fps/02-fold-7-heat-power-and-samsung-limits.md:11 (58 fps uncapped is the result, not the share); chain D5.8 (median 51.75 %, about 52 %), D5.228	Row says "At the median 58% a 30 cap needs about 58 fps". The median retention is 52 % (D5.8); 30/0.58 would be about 52 fps, and the row's own 77 and 38 fps only fit 52 %.	Replace "At the median 58%" with "At the median 52%"
+L7.6	ok	research/fps/07-proving-a-30-fps-floor.md section 1; chain D7.9, D7.15, D7.16, D7.33, D7.14	none	none
+L7.7	ok	research/fps/05-...md:14, 130, 138; research/fps/03-...md:78 (34.148 ms p50, 1.4-3.3 ms spare); chain D7.2, D7.10, D7.33	none	none
+L7.8	ok	research/fps/06-memory-and-platform-stability.md (via chain D7.11, D7.72, D18.127, D10.55, D10.56, D5.12, D5.55)	none	none
+L7.11	ok	chain D7.14, D7.35, D7.34, D7.51, D7.53, L7.35	none	none
+L7.19	ok	research/fps/07-...md section 5 (Length, Repeats rows); chain D7.5, D7.36, D7.51, L20.39	none	none
+L7.20	ok	chain D7.6 (23.7 vs 2.8 per 1,000 is about 8.5x), D7.27, D7.32, D16.27, D7.5, L7.2, L7.28	none	none
+L7.21	ok	src: dxvk v2.5 src/dxgi/dxgi_swapchain.cpp:995-1025 (UpdateTargetFrameRate); chain D14.27, D14.62, D14.28, D14.298, D16.15, D17.17, D7.8, D7.28	none	none
+L7.22	ok	chain D5.42, D11.5, D7.12, D5.16, L5.19, L5.37, L5.53, L11.44, D11.12, D16.26	none	none
+L7.24	ok	chain D7.5, D7.22, L14.7, D11.12, L11.44	none	none
+L7.25	ok	chain D7.29, D16.5, C10.1, C5.5, D5.1, L18.26	none	none
+L7.27	ok	chain D7.30, D7.31, D7.36, D11.12, D16.26, L7.34	none	none
+L7.28	wrong	research/fps/07-proving-a-30-fps-floor.md:49 (40 cap row: 'share of frames at 25.0 +- 4.2 ms'); chain D7.36 (1000/target +- half a refresh)	Row says the 40 arm's share 'at 22.0 +- 4.2 ms'. A 40 cap is 25.0 ms per frame (1000/40), so the on-pace band is 25.0 +- 4.2 ms.	Replace "its share at 22.0 ± 4.2 ms" with "its share at 25.0 ± 4.2 ms"
+L7.29	ok	research/fps/04-gta-v-in-gamenative.md:53-58 (74-78 % of a core; 32-38 % of samples in waits/signals); chain D7.5	none	none
+L7.30	ok	chain D7.5, L7.15 (30/0.82=37, 30/0.56=54), L7.2 (about 58 fps at 52 %), L7.20, L7.24	none	none
+L7.31	partly	research/fps/04-gta-v-in-gamenative.md:58 ('32% to 38% of its samples'); chain D7.5, D13.3, D13.263, D1.9, D1.29	Row says the main thread spends 'about 38 % of its samples signalling or waiting'. The source gives 32-38 % (D7.5), so 38 % is the top of the range, not the figure. Other figures (30-31 to 40-44 fps, 20 % to 1.1 %, 64.0 % to 42.8 %, 60 fps, about 100 C) match D13.3 and D13.263.	Replace "about 38 % of its samples signalling or waiting (D7.5)" with "32-38 % of its samples signalling or waiting (D7.5)"
+L7.32	ok	chain-inbox/2026-12-04-fold7-runs/timeline.tsv (run-e, cap 30, 03:11-03:24: minute means 24.3-27.3 then 28.7-30.0; same figures in chain D7.47); chain D7.4, D7.14, D5.91-D5.93, C7.8	none	none
+L7.33	ok	banana/patches/0015 (log lines 'automatic settings: on', 'the frame step holds at most %d fps'); chain D7.48, D7.33, D7.34, D7.49, L6.14	none	none
+L7.34	ok	kit/f7kit/stats.py, bench.py (clock_mhz), cli.py; chain D7.31, D7.50, D7.51, D11.89, D11.107, D16.26; no bench run folder under research/12-fold7-heat-fix/logs	none	none
+L7.35	ok	kit/f7kit/bench.py:212, 724, 767-771 (external_power, judged_result); chain D7.51, D7.53, D7.34, D20.69	none	none
+L7.36	partly	chain D5.193, D5.195, D5.30, L20.37, O9.40/O9.13; research/fps/07 section 3 rows 1-9	The mark names C7.8 as replacing the line, but C7.8 as it now stands says nothing about report 12's test being kept beside the late-frame test (only its replaced 'Was' text did, naming C5.6). Also the 'Was' names O9.40 for run C, which O9.13 has since partly replaced (the quote is historical, so only the mark matters).	In the mark replace "C7.8, D5.193, D5.195" with "C5.6, D5.193, D5.195" (C5.6 holds report 12's proof plan), keeping the explanatory clause
+L7.37	ok	kit/f7kit/stats.py:83-85 (late_line_ms), cli.py:255-269, kit/manifests/*.json (refresh_hz 120 in all); chain D20.73, D7.57	none	none
+L7.38	ok	research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md:49 (922 MiB, corrected 5 Dec from 1,289); chain D5.213, D5.82, D7.62, L5.33	none	none
+L7.39	ok	chain D3.14 (Anka, POCO F8 Pro, 0.61-0.62 at 13.0-13.6), D3.48 (0.60-0.82 at 12-13), D5.95 (median 11.95), D7.86-D7.88 (0.586-0.639 on the phone)	none	none
+L7.40	ok	chain D16.60, D8.57, D7.15, D7.16 (5 % late at 41.7 ms gives 29.6, 10 % gives 29.3 fps)	none	none
+L7.41	ok	research/fps/07 section 5 Repeats row; chain D20.80 (0.029 for 4 v 4, 0.031 for 6 pairs, below 78 %), D7.65, D7.54, D20.79	none	none
+L7.42	ok	chain D7.72, D18.104 (Poco F9 Ultra, 16 GB), D18.105, D7.73, D7.74, D18.106, D10.145, L10.43	none	none
+L7.43	ok	kit/f7kit/bench.py:521 (exit-info snapshot); chain D18.127, D7.75, O18.4, O10.22	none	none
+L7.44	ok	research/fps/07 section 3 row 8 (closed 5 Dec); chain D7.75, D7.51, O9.6	none	none
+L7.45	ok	chain D7.10, D7.82, D7.78, D7.79, D7.80, D18.143	none	none
+L7.46	ok	chain D7.33 (0.85 of 33.3 ms = 28.3), D7.81 (FSTEP_FIT 0.95, about 31.7 ms), D4.33	none	none

@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D5.452	ok	research/fps/notes/gap-power-budget.md:206 section; verification/gap-power-budget.verify.md:22 (power-budget-48; 53%, 1.9x, 35%, 2.9x recomputed), :39	none	none
+D5.453	ok	research/fps/notes/verification/device-cooling-charging.verify.md:19 (cooling-charging-12), :49 (new finding 10)	none	none
+D5.454	ok	device-cooling-charging.verify.md:26 (cooling-charging-46), :44 (new finding 5)	none	none
+D5.455	ok	device-cooling-charging.verify.md:48 (new finding 9)	none	none
+D5.456	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md:37 (new finding 8)	none	none
+D5.457	ok	research/fps/notes/cross-pacing-measurement.md:195, :266 (claim 59); Android PowerManager reference	none	none
+D5.458	wrong	research/fps/notes/device-cooling-charging.md	research/fps/notes/device-cooling-charging.md:131 and claim 32 (line 56): PCMag/NL Tech "the 17W draw dropped to just 6W for the same game", 17 W vs 6 W; the 11 W is the difference (line 157)	... fell from 17 W to 6 W (PCMag, 8 Feb 2023, ...)
+D5.459	ok	research/fps/notes/device-fold7-thermal-envelope.md:122-129 (table); verify row 23 (line 19)	none	none
+D5.460	ok	device-fold7-thermal-envelope.md:126-129; verify.md:34 (new finding 5) and :52	none	none
+D5.461	ok	research/fps/notes/gap-power-budget.md:219-230 (Levers; 0.64 to 0.8, 25 %)	none	none
+D5.462	ok	gap-power-budget.verify.md:15 (power-budget-20), :47 (new finding 5); device-fold7-thermal-envelope.verify.md:14	none	none
+D5.463	ok	research/fps/notes/gtav-measurements.md:65 (claim 40), :176 (D. Ratios 72/65=1.11)	none	none
+D5.464	ok	research/07-closing-open-challenges-banana-anka.md:317 (section 3.5); chain-inbox verify-T1.md:55 (S1 T3: NDK "significantly faster than once per second")	none	none
+D5.465	ok	research/adreno-830/notes/performance-power-observability.md:363-364, :479-480; its verify.md:28-29	none	none
+D5.466	ok	performance-power-observability.md:481; research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md:131-137 (W5-10; Genshin, AFME)	none	none
+D5.467	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md:155-172 (table D); its verify.md:22 and :41 (cpu-heat-53)	none	none
+D5.468	ok	gap-cpu-heat-budget.md:174-181 (GTA V table); verify.md:24 (claim 54: 2.3, 2.7 to 2.8, 1.4 to 1.6, 28-59 %)	none	none
+D5.469	ok	gap-cpu-heat-budget.md:181 (free-clock row); verify.md:24	none	none
+D5.470	ok	research/12-fold7-heat-fix/evidence/L1-...:75,81 and L6-...:53,57 (Overlay.java:48,51-53); banana/patches/0011-*.patch (README quote 55-61 %, hunk @@ -95 on Overlay)	none	none
+D5.471	ok	research/12-fold7-heat-fix/evidence/W10-...:95,157 (GSMArena 2025-07-18); 05-samsung-settings.md:64 (section 5)	none	none
+D5.472	ok	evidence/W2-samsungs-settings-on-one-ui-8.md:124,126; 05-samsung-settings.md:64	none	none
+D5.473	ok	evidence/W2-...:73,77-79; 05-samsung-settings.md:74 (section 6)	none	none
+D5.474	wrong	research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md	research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md:80 and sources.md:144: guide "updated 23 Oct 2026" (24 Sep 2026 first posted); no 28 Oct anywhere	A Game Booster+ guide updated on 23 Oct 2026 says ...
+D5.475	ok	fps/notes/verification/device-fold7-thermal-envelope.verify.md:14 (row 06); evidence/W1-...:10,15; W10-...:9	none	none
+D5.476	ok	src: GoRhanHee/android_kernel_samsung_sm8750_pa2q @72b1dfeb fetched: sec_battery.h:1083; sec_battery_sysfs.c:323, 4832-4838 (range -200..900)	none	none
+D5.477	ok	same mirror @72b1dfeb: sec_battery.c:3789-3790, 10324; pa2q_kor_singlex_w00_r10.dts (0 matches for lrpts_by_batts)	none	none
+D5.478	ok	helloklf/scheduler 8GEN4 file fetched (heading "mix2 6t", prime up to 4320000, GPU up to 1100000); gap-cpu-heat-budget.md:28-29; W5-...:51,100	none	none
+D5.479	ok	research/12-fold7-heat-fix/07-power-budget.md:54-61 (section 4)	none	none
+D5.480	ok	07-power-budget.md:70; evidence/W5-...:160-161 (W5-12 and re-check)	none	none
+D5.481	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:1229,1230,1236 (only one continued line); evidence/L4-...:118-120; 08-proof-plan.md:91	none	none
+D5.482	ok	evidence/W1-the-fold-7-as-hardware.md:168 (Open questions)	none	none
+D5.483	ok	evidence/W7-coolers-fans-cases.md:186; arithmetic recomputed 205.3 vs 98.7 cm2, ratio 2.08; research/13-banana-native/03-...:15 (2184x1968)	none	none
+D5.484	ok	evidence/W7-...:186; 12-fold7-heat-fix/06-cooling-and-charging.md:47	none	none
+D5.485	ok	fps/notes/ocarina-measurements.md:33 (row 03); evidence/L5-...:96-102	none	none
+D5.486	ok	13-measurement-gaps/notes/verification/gap-error-bars.verify.md:51; Android PowerManager page fetched (guarantee and 0.75 example confirmed)	none	none

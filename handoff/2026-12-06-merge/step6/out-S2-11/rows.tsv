@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D5.174	ok	chain-inbox/2026-12-05-predictive-models/windows.tsv run-a t_s 723-848	none	none
+D5.175	ok	windows.tsv run-e t_s 203-258; timeline.tsv clocks 03:10:59-03:11:44	none	none
+D5.176	ok	windows.tsv run-a 8-620, warmup 8-410, run-e 8-213; logs/2026-12-04-run-e-notes.md Times, Set-up	none	none
+D5.177	partly	research/fps/02...md:L42, L240; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md:L16; research/14-expert-measurement-gaps/README.md:L74	The review says only "52% for stability" and "as low as 22% when the ambient temperatures were higher"; it gives no ambient values and does not say the 52 % was in cooler air (verify note: "Not on the page: ambient values, loop scores, number of runs, posture"). "Which kept 52 % in cooler air" is the lead's reading, not the source's.	Replace "which kept 52 % in cooler air" with "which scored 52 % in another run (the review gives no ambient values for either)" and add [inferred] to the label for the "same unit" reading of the two figures.
+D5.178	ok	village_analysis.py run (tables 5, 8, 9) at the pin; limiter table rows	none	none
+D5.179	ok	run E log L5322, L9891, L10650, L13462; timeline.tsv clocks; 07-power-budget.md; recomputed watts and medians	none	none
+D5.180	ok	charging-events.tsv 02:43:47-02:57:21; readings.tsv RR3, RR5, RR6; D5.34, D5.85, D5.220 via chain show; recomputed time constant (12.6 min at room 20.6)	none	none
+D5.181	ok	run A and run E logs via kit heatlog.parse (2,500+ draws), pace cost lines; gap-cpu-heat-budget.md:L35	none	none
+D5.182	ok	timeline.tsv run-e 03:25:14-03:26:34, 03:29:51-03:30:26; run E log L171, L172, L178, L10579	none	none
+D5.183	ok	run E log L10796, L11040, L10767, L10798, L10799, L10849, L10760, L10770, L10817, L12959, L10940-14549 (recomputed medians), pace lines 12994-14549; run-e-notes.md Times	none	none
+D5.184	ok	kit heat log on run E log (current kit, split at 1000 draws recomputed: 358 windows, 15.1 fps; status 0 27.1); run E log L1244, L9555; git 6def12c	none	none
+D5.185	ok	timeline.tsv run-e 03:11-03:24, cap_fps 30, 900-1200 draws (recomputed medians and per-pair table); run-e-notes.md Times	none	none
+D5.186	ok	run A log L147, L148, L506, L540, L3656, L3672; run E log L1220; D5.13, D5.50	none	none
+D5.187	ok	chain-inbox/2026-12-05-fold7-kernel-source/cpu-limiter-q7q.tsv rows 3, 10-16	none	none
+D5.188	ok	src: GoRhanHee pa2q cpufreq_limit.c (same file as the package, per README) L599-619, L750-810, L884-900, L1095-1106 (fetched read-only; the package itself is not in the repo)	none	none
+D5.189	ok	logs/2026-12-03-thermalservice.txt L11-35, 12-04 (x2) and 12-05 dumps L32-33; D10.124; audit/2026-12-05/03-kernel-source.md FKD14-15	none	none
+D5.190	ok	timeline.tsv (976 rows; all CPU pairs matched to cpu-limiter-q7q.tsv rows 0-16, none off; GPU caps = bin 5 steps 0-10); D11.82	none	none
+D5.191	ok	timeline.tsv x cpu-limiter-q7q.tsv x bin 5 (recomputed)	none	none
+D5.192	wrong	kit/f7kit/heatlog.py:L36-40, L587, L603; kit/f7kit/heat.py:L189, L431; kit/f7kit/cli.py:L1310	The date is wrong: "the merge of 6 Dec 2096"; the merge was 6 Dec 2026 (D5.193 and D5.194 write 2026). The code claims check out (START_TEST_HEADROOM 0.55 on heat check/wait; judge()/wait() and heat log keep START_OK_HEADROOM 0.70).	Replace "after the merge of 6 Dec 2096" with "after the merge of 6 Dec 2026".
+D5.193	ok	kit/f7kit/heatlog.py L36-47, L80-88, L747-756	none	none
+D5.194	ok	kit heat log on run A2 log; heatlog.parse recomputed at splits 1000 and 2000	none	none
+D5.195	ok	kit heat log on run E log (6 Dec output reproduced)	none	none
+D5.196	ok	kit heat log on run E log; run E log L1244, L9555; git b8cec32 (heatlog.py _mem_available)	none	none
+D5.197	ok	logs/2026-12-05-1447-heat-check.txt L3; heat-wait.txt L4; meminfo.txt L3, L15, L16 (swap 2,858,252 kB = 2,791 MiB = 2.73 GiB); heat.py SWAP_BUSY_MIB=4000; D5.257	none	none
+D5.198	ok	research/13-measurement-gaps/MERGE.md section 3 table (items 1-13)	none	none
+D5.199	ok	D5.62, D5.161, D5.259 via chain show; run E log L244	none	none
+D5.200	ok	research/12-fold7-heat-fix/06-cooling-and-charging.md:L25; README.md:L100	none	none
+D5.201	ok	06-cooling-and-charging.md:L83; evidence/W7-coolers-fans-cases.md W7-7, L114, L118; D5.351; D5.141	none	none
+D5.202	ok	banana/withdrawn/0005-...patch L127-133; research/fps/01-action-plan.md:L23; run A log L147	none	none
+D5.203	ok	research/fps/01-action-plan.md section 1.1 table	none	none
+D5.204	ok	research/fps/notes/device-cooling-charging.md table row 31 and note 8; fps/02 L16; fps/01 s1.1	none	none
+D5.205	ok	research/fps/01-action-plan.md:L237, L240 (section 5); fps/02 s3.1 L122, s4 L170-171, L193	none	none
+D5.206	ok	research/fps/02-fold-7-heat-power-and-samsung-limits.md s1.6 L76; D5.2 (22:23 session status 2, headroom 0.89)	none	none
+D5.207	partly	research/fps/02-fold-7-heat-power-and-samsung-limits.md:L66-68 (section 1.4)	Section 1.4 opens "The time course is not measured, on reviewers' phones or on the owner's" and "When the floor is reached is not shown"; "the mean is only 16 % above the lowest loop, so the phone spends most of the 20 minutes near its floor" is marked [inferred] there. The row presents it under [F7-other] only and calls these figures "the time course behind D5.8 and L7.13". (Figures 129.7/66.8/77.4, 16 % and the two quotes are exact.)	Add [inferred] to the label for "so the mean is only 16 % above the lowest loop: the phone spends most of the 20 minutes near its floor", and replace "The time course behind D5.8 and L7.13." with "All that is known of the time course behind D5.8 and L7.13: when the floor is reached is not shown."
+D5.208	ok	research/fps/02-fold-7-heat-power-and-samsung-limits.md s1.4 L68; D5.253, D5.75 (run A status 3 at 813 s, save load about 613 s)	none	none

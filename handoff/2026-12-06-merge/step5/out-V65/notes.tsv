@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+TBO2	fold	9	D5.321, S5.5, O9.27, D5.294, D5.415, D5.15	none	yes
+TBO3	fold	9	D5.307, D5.280, D5.440, D5.446, D5.491, L7.60, S5.2, O9.8, O20.23	staged 'D5.9's 3 to 4 W' and 'D7.37' are written against the newer D5.491 and L20.40	yes
+TBO4	fold	18	D18.195, D18.196, D18.197, D18.361, D18.186, O18.2	the log line starts '[dm] [vk] pace up to frame', so 'starts with' is written 'containing'	yes
+TCO1	fold	18	D18.216, D18.217, D18.55, L7.41	staged cites QAD39 (now D10.63, D10.64, D18.54, D18.55): written D18.55; the one-start A/B clause dropped	no: the path to ctl.txt is put together from D18.55 and D18.216, not read in the app
+TCO2	fold	9	D5.325, D5.326, D5.328, L5.89	none	yes
+TDO1	fold	18	D18.205, D18.230, D18.231, D18.232, D5.103, D5.104	staged cites QAD36: written D5.104	yes
+TDO2	fold	10	O10.21, O10.15, O11.12, D10.191, D10.206, D10.141	none	yes
+TDO3	fold	18	D18.224, D18.225, D18.42, S18.3	none	yes
+TEO1	fold	9	D5.343, D5.53, D20.11, O9.17, D5.345	staged cites HD62 (folded as D20.14, another fact): written D20.11	yes
+TEO2	fold	10	D5.341, D5.342, D10.120, D20.9, D20.13, O10.9, O10.18, L5.107	method updated to the mirror's SM-F966U package (D10.120); the 'S25 family' basis written against D20.9, D20.13	no: whether the mirror's board file holds the battery,lrp properties is not read
+JDO1	held		JAO3, D7.65, D7.113, L7.41, L7.51, D20.30, O20.6	none	yes
+JDO2	held		KZO3, D5.230, D5.467, D5.468, D5.469, O20.15	none	yes
+JDO3	fold	20	D5.232, D20.66, D13.355, D5.467, D5.468, D5.469, L5.74, C5.17, L20.40	staged decides (XGL2, CPU or GPU limits 30 fps outdoors) overtaken by C5.17; rewritten as the power split	yes
+JCO1	fold	11	O20.19, O20.22, O11.21, O11.27, L11.42, D10.169, D10.224, D11.107	decides reworded: the clock also reads over adb since 5 Dec (D11.107)	yes
+JCO2	hold		D11.12, D11.107, D11.128, D10.57, B11.1, L11.53	none	no: the 5 Dec reads do not name their path; that they went through the link rests on D11.128 and the kit's scripts
+JCO3	fold	11	D11.102, D10.33, D10.227, O11.3	none	yes
+JCO4	fold	10	O10.14, D10.92, L10.27, L11.53, C10.15	none	no: could be held as O10.14, which has the method; this adds only the failed search and the KGSL link
+JCO5	held		JBO1, L10.49, D10.220, D10.235	none	yes
+JCO6	fold	7	L7.61, D5.379, D10.228, O20.7	none	yes
+KZO1	fold	20	O20.7, O10.13, O9.21, D10.134, D10.141, L5.75, D5.31	none	no: much overlaps O20.7 and O10.13; it adds the trace-free read, the compile and GTA V threads and run K
+KZO2	fold	10	D10.102, D10.134, D10.215, O10.13, O10.15, L5.37, C5.14	JAO7's 'whether the 2 GHz ceiling held (C5.13)' is overtaken: C5.13 replaced by C5.14	yes
+KZO3	fold	20	D5.230, D5.365, D5.366, D5.467, D5.468, D5.469, D7.102, O20.15, L20.3, L20.40	none	yes
+KZO4	fold	10	D10.104, D10.208, D5.362, L5.95, D10.120, D10.123, O10.9, O10.19	method updated to the mirror's SM-F966U package (D10.120)	yes
+JAO1	hold		C11.14, L11.33, D20.39, L5.96, D5.226, D5.382, O11.22	none	yes
+JAO2	fold	7	D7.111, D7.112, D7.66, L20.24, D20.57	none	yes
+JAO3	fold	7	L7.51, L7.41, D7.65, D7.113, D20.24, D20.30, O20.6	none	no: near O20.6's purpose (a measured spread), though O20.6 measures paired differences, not repeats of one set-up
+JAO4	hold		D10.91, D20.13, L20.3, D20.11, O20.1, L20.40	none	no: the fuel gauge's own update period and the sysfs listing (`ls`) stay unread; the item could be folded as refining O20.1
+JAO5	fold	20	C20.4, L7.41, D5.37	none	no: Google's description rests on the note's own quote (claim 22), which its fact-check did not grade
+JAO6	fold	20	D5.230, D5.132, D5.133, D10.230	none	yes
+JAO7	held		KZO2, D10.134, C5.13, C5.14, L5.37	none	yes
+JEO1	held		O7.3, O7.1, D7.67, C5.14, D5.468, D5.469	staged expectation 'the same clamp' is overtaken by O7.3's 'no fixed hold'	no: O7.3 lacks the link to D5.468 and D5.469; it could instead be folded as refining O7.3
+JBO1	fold	10	L10.49, D10.220, D10.235, D10.169, O11.21	none	yes
+LCO1	hold		D18.95, D18.259, D18.172	none	no: v0.3.52 and v0.3.53 at the home are inferred from the tag history D18.95 reads, not listed by it
+UMO1	hold		D20.67, D18.28, D18.130, O10.7	none	yes

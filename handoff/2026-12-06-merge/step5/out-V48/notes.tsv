@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+NYD4	fold	15	D8.27, D4.56, L12.22	none (the README leaves the present test out; the code skips it)	yes
+XLD11	fold	15	D12.104, D12.10, D15.37, D2.34	none (the staged text already carries 02's correction of 'Mesa 26.3.0-based')	yes
+UND1	hold		D8.27, D15.5	none	yes
+ULD1	hold		D15.45, D15.44, D12.54, O15.3	the cited horizon note gives 3.2 'no date'; the changelog text is not in it	no: hold rather than fold-refine rests on the robustness detail being out of scope (the heap path never runs on Adreno)
+ULD3	held		D16.2, D12.68, O12.11, D16.46	the staged 'gaps not traceable' is wrong (horizon-40 names the pairs); the note's 15 days uses v1.4.0 on 6 Nov, the tag and D16.2 give 5 Nov (14 days)	no: held over a 15 against 14 days that comes from v1.4.0's release date (6 Nov in the note, 5 Nov in the tag); the release page was not read
+UED31	hold		D12.405, D12.88, D12.197, D12.115	none (26.3.0 by the branch point; the clone has no mesa-26.3.0 tag)	no: hold rather than fold-refine of D12.405 rests on the RDR2 entry being out of scope; 'no GTA V entry' is implied by D12.405's default, not stated
+UED9	fold	16	D11.140, D12.432, D19.28, D17.26, D17.6	none (the verification adds 'below its own minimum' and the missing version)	yes
+UED33	fold	16	D16.13, D17.48, L12.14, D1.14	the staged 'was open' written as 'not merged into master by 6 Dec' (PR page not read)	yes
+UED34	fold	16	D16.61, D8.48, D16.2	none (the archive version added from the commit)	no: D16.61 already names #2519 for Epic copies; folded only for its date, commit and version, which may be held as too small
+UFD11	fold	16	D17.54, D4.1, D16.28, D16.1	none (the commit subjects, unread in the slice, re-read in the commit)	yes
+UUD1	fold	15	D15.2, D15.3, L15.1, D14.316	none	yes
+UUD2	fold	15	D15.10, D15.18, D12.460, D12.378, L15.1	none (the subgroup size of at least 4 and the stages added from the verification)	yes
+UUD3	fold	15	D15.34, D12.378, D12.444, D12.460, D12.60	none	yes
+UUD5	fold	15	D11.247, D11.248, D11.105, D11.239, D12.405, O14.12, L15.4	the staged '12 Feb 2026' written as the dump's '02/12/26' (as D11.247 has it)	no: the nine flags were read only by the staging session (the note's claim 17 is not re-checked in its verification)
+UUD14	fold	15	D17.3, C15.4, D15.54, D15.61, L15.12	none	yes
+UUD15	held		D15.61, D15.1, C15.4	none	yes
+TUD3	fold	15	D17.33, D8.14, D15.28, C15.4	none (vkd3d-proton build 2576c0b added from the note's claim row)	yes
+TUD6	hold		D17.33	none	yes
+YBD11	fold	15	D15.61, L15.12, C15.4, O17.3, D7.140, D7.141, D7.143	the table says both titles are in GameHub; only one title names it	no: the staged line frames the note's decision table (advice); folded as the two facts under it, which a reviewer may prefer to hold as being about the note
+JGD8	hold		D14.30, D14.158, D14.262	none	no: hold as out of scope rather than fold; the profiles are faithful at the pin but concern other games only
+ZJD1	held		D15.1, D11.18	none	yes
+QBD4	fold	16	D16.54, D16.59, D16.38, O16.7, L16.22	none	no: its only addition over D16.54, D16.59 and D16.38 is the size (168 MB)
+QBD11	hold		D4.44	none	yes
+NUD3	fold	16	D1.21, D8.64, D8.66, D8.1	the staged 'acts on nothing in it' is wrong: a 200 sets titleValidated, which lets the launch delete the needs-title-activation marker	no: corrected from the staged text at the source; NUL1 (held, resting on NUD3) says the answer is 'only logged', which the code's own comment also says but the flag contradicts
+NUD4	hold		D8.64, D8.66, D1.21	the staged 'the marker was not found ... at v1.4.1' is wrong: RockstarConstants.kt line 35 defines it and PluviaMain.kt reads and deletes it	no: the reopening fits a marker rewritten each launch, but its writer (the helper archive) was not read
+KBD8	fold	16	D16.2	none (the staged [report] line made [doc] with the commit's mechanism)	yes
+KCD7	hold		D16.23, D16.50, D16.51, D17.6	the report's 'rewrote ... for Mali/PowerVR/Xclipse' is not in the commits; only a Mali OpenGL change and two archive updates are	no: hold rather than fold a corrected line (two wrapper-gamenative archive updates in v1.4.1), which D16.23 mostly holds
+UYD7	hold		D1.14	none	yes
+JVD2	fold	16	D17.54, D17.64, D16.1	none	yes
+NND8	fold	16	D4.1, D4.13, D10.60, D10.137, D16.33, D5.205	none (the cited sources list holds only a URL; the facts are in 04 section 4.5)	yes
+XLD8	fold	16	D1.14, D1.28, D16.2, D16.66, D8.48, D17.8, D17.2	#2430 is the Steam client's FEX settings overriding the preset, not a general 'FEX overrides applied correctly'; 'new rebuilds need no app update' left out (not in #2515)	yes
+NPD2	fold	16	D17.2, D1.28, D16.2	none (rebuilds 10 and 11 leaving the manifest added from #2488's subject)	yes
+JEL2	fold	16	D11.129, D11.12, D16.54, D16.35, L11.44, C11.15	the staged From's JCD4 is D11.129; the F7 app targets SDK 36, not 35, so the caveat is narrowed	no: the F7 app's SDK 36 target is newer than the SDK-35 read it rests on
+UAL1	fold	16	D17.29, D16.38, D16.39, D16.31, S17.30	the staged 'signs with the owner's own key': 51f07a6 carries CI's debug key (D16.38), c0115b2 is unsigned; both differ from the official app's signature	yes

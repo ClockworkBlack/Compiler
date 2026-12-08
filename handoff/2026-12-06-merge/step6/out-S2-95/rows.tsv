@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D18.64	ok	research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:L171	none	none
+D18.65	unreadable	banana source tree (android/app/build.gradle) is not in the repository or ~/.cache/expert-src; research/14-gemini-measurement-gaps/02-verification.md:175 says debuggable 'was not checked'; verify-T3 is off limits	source not readable here	none
+D18.66	ok	run A and run E logs L18; banana/patches 0007, 0012, 0013; audit/2026-12-05/09-gemini-pool-sample.md GD56 (vka_dev.c 128-133, no debug-utils labels; report only for upstream); D18.351	none	none
+D18.67	unreadable	run E log L171 read (period 50 ms, 2 ms); AOSP HintManagerService.java, service_contexts not available here; verify-V4 off limits	AOSP lines (644, 1850-1853, 2501-2561; service_contexts 381) and the dumpsys output claims could not be read	none
+D18.68	ok	research/14-gemini-measurement-gaps/02-verification.md section L2 (L284-)	none	none
+D18.69	ok	research/14-gemini-measurement-gaps/02-verification.md section L2	none	none
+D18.70	ok	research/13-measurement-gaps/claims-ledger.md:L72 (cpu-heat-24); 2026-12-01-233021 log L1402,1445,1465,1519,1547,1575,1591: replay 43.0-48.1, encoder 48.2-62.9, thermal 4, caps 1785/1689 and 1996/1958; D18.103	none	none
+D18.71	ok	research/12-fold7-heat-fix/logs/run E and run A logs, counted 'panel N Hz' on pace lines: E 194/182/24, A 225/176/91 with the stated ranges	none	none
+D18.72	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021 L1488 (31694, 48 %); 2026-12-03-204735-fold7-oot-title-warmup.log L432 (18 %), L501 (3286 of 3476 in 4.7 s), L511 (27 %); evidence/L4 L28, L158, L167; 32,765 = half of 65,530	none	none
+D18.73	ok	research/12-fold7-heat-fix/logs/run E L183, L369 (first vote 20), L430; run A L221, L379, L14074; recounted pace lines by vote and panel: E 194/182/24 (14+10), A 224+88 / 176+3+1; run A 22 display-refresh 120 Hz lines at the 30 vote	none	none
+D18.74	ok	banana/research/2026-12-02-build3/README.md L536-542 (4, 8, 17 ms; 8.3, 16.7, 33.3; 0.1-0.3 W, Samsung 2021 panel data)	none	none
+D18.75	wrong	banana/patches/0010 L128-143; research/adreno-830/notes/verification/platform-vendor-features.verify.md pv-74 (L69); 2026-12-01-233021 log L1466-1479 (L1444 is a pace line, not a swapchain)	'not after a swapchain made without one, line 1444': line 1444 of the 1 Dec log is a pace line. The swapchain made with no window line before it, and no vote after it, is line 1474 (surface rotation 0x2 -> 0x1); the pv-74 check says 'Only L1474 ... has none'.	Replace 'line 1444' with 'line 1474'
+D18.76	ok	banana/withdrawn/0005 patch L166-167; run A and run E logs L239 ('replay thread ...: priority -8'); dossiers.json C9 checks (vka_enc.c 469, vka_worker.c 58-72); gap-cpu-heat-budget.md L60; research/12-fold7-heat-fix/03-runner-cool-profile.md L118 and verify note (0x3f: N threads); D18.384	none	none
+D18.77	ok	research/12-fold7-heat-fix/logs/run E L171, L172, L178, L363, L376, L429, L10579 (all quoted values match); D4.11, D10.191, D18.264 marks fit	none	none
+D18.78	ok	banana/withdrawn/0005 patch header L36-47; banana/research/2026-12-02-build3/README.md L336, L341 (28.3 / 32.3 ms)	none	none
+D18.79	ok	research/fps/notes/ocarina-adreno830-driver-mesh.md L43 (52.8 vs 58.1, two hangs, Odin 3) and L170 item 2; D12.346	none	none
+D18.80	ok	kit/manifests/oot-switch2.json results, the two 1 Dec fa69b84 entries (42,848 shaders, no Prepare; 2,545 draws, 155 misses, 7.7 s, 35.7 s)	none	none
+D18.81	ok	.github/workflows/banana-native-f7.yml L154-158; .github/workflows/gamenative-f7.yml L145-150; D14.42	none	none
+D18.82	ok	banana/scripts/stage_from_apk.py L2-6, L24-25; banana-native-f7.yml L62-70, L132-137; banana/pins.env L9-16; audit/2026-12-04-grading/04-apps-emulators.md errors item 2	none	none
+D18.83	ok	research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md L25-44; audit 04 errors item 2; banana/pins.env L9-12	none	none
+D18.84	ok	D6.39 (131cb0a, 214f813, ref rebuilt by 15:46 UTC); research/STATE.md Housekeeping Privacy; commits not in the local repo, GitHub API claims report only	none	none
+D18.85	ok	research/memory-maps/03 L21 (2,236 blocks, 31,063 = 47.4 %, 18,271 guest), 01 L91 (about 4,500 maps saved), README	none	none
+D18.86	ok	research/memory-maps/01 L50 (Odin 3, driver 512.800.72), L63 (2.6 blocks)	none	none
+D18.87	ok	research/memory-maps/01 L127 (0.65/0.63/0.68; 1.13/1.19), L141 and 03 L38 (3,613 at 95 s)	none	none
+D18.88	ok	research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md L37, L80-89; audit/2026-12-05/06-upstream-build5-chain.md UD1; D18.208, D18.368 (issue text itself report only)	none	none
+D18.89	ok	evidence/L2 L37; audit 06 UD2 (merge 74d72d85, head 024b2509, merged 30 Nov); research/12-fold7-heat-fix/banana-f7/picks-line-pr710.tsv; D18.365	none	none
+D18.90	ok	research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md L81 (342 MHz, 21.5-22.9 ms; 832 MHz, 10.8-11.9 ms); audit 06 UD2 (untested list)	none	none
+D18.91	partly	banana/picks.tsv; audit/2026-12-05/06-upstream-build5-chain.md UD4 (dry run: 11 picks, 14 patches, exit 0) and 'Could not verify' L296; evidence/L2 L159	The claim that upstream's test_auto_defaults, test_env_switches and test_advanced_settings 'pass on it' is not established: audit 06 says 'I made a dry run only ... whether [they] pass' is unverified and 'Tests not run'; L2 L159 only says the PR reports the last two passing on v0.3.54's state. The ASan-runtime remark has no source I could find.	Replace the sentence 'and upstream's test_auto_defaults, test_env_switches and test_advanced_settings pass on it (4 Dec 2026). The host C tests did not run in that session (its compiler lacked the address-sanitizer runtime); the build's CI runs them.' with 'The dry run did not run upstream's tests (test_auto_defaults, test_env_switches, test_advanced_settings): whether they pass on build 5's tree is unchecked; the PR reports the last two passing on v0.3.54's state; the build's CI runs them.' and change '(4 Dec 2026)' to the dry run's date, 5 Dec 2026
+D18.92	ok	research/12-fold7-heat-fix/logs/run A and run E logs, 'sets: walk' medians recomputed: A 0.38 (492 lines, max 2.65), E 0.365 (400 lines); banana/patches/0008 (DM_VK_RD_GW default 1); research/STALE-FIXED.md L246 (OnePlus Pad 3 4.56 / 0.62); audit 06 UD5	none	none
+D18.93	ok	audit/2026-12-05/06-upstream-build5-chain.md UD6 (costs as stated); commit not available locally, report only	none	none
+D18.94	ok	audit 06 UD6 (Prefs.java:563 at v0.3.54; off by default); runs of 1-4 Dec have no DM_VK_CLASSIC_RP line (not separately grepped in all five logs)	none	none
+D18.95	ok	audit/2026-12-05/04-gemini-b-c.md BBD1 (tags, 98a9d0b, releases); D18.339, D18.398; git objects not local, report only	none	none
+D18.96	ok	audit/2026-12-05/04-gemini-b-c.md BBD3 (vka_present.c L95, L700-706 primary-ok); D18.41 context; log L183 shows 4 images	none	none
+D18.97	ok	audit 04 BBD6 (vka_auto.h at v0.3.54, three profile-gated rules); banana/picks.tsv (#776, #661 picks carry HOSTMEM_ARENA, PUSH_AFTER_SET); D18.15, D11.262; the android-branch diff is report only	none	none

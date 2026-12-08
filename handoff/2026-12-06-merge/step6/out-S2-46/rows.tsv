@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D11.220	ok	silicon-architecture.md L384,L662	none	none
+D11.221	ok	silicon-architecture.md L383,L671	none	none
+D11.222	ok	silicon-architecture.md L325	none	none
+D11.223	ok	silicon-architecture.md L397,L704,L713 (arithmetic redone)	none	none
+D11.224	ok	silicon-architecture.md L36,L374,L394,L712; verify row Summary 3	none	none
+D11.225	ok	silicon-architecture.md C73 L150,L455-456,L503,L745	none	none
+D11.226	ok	src: mesa freedreno_devices.py L747-758,L1358,L1467-1472 at pin d6cc2dc	none	none
+D11.227	ok	src: mesa freedreno_devices.py L1483-1492,L1576-1580,L1634-1654 at pin	none	none
+D11.228	ok	silicon-architecture.md L455,L750; verify C33-C34, C70, finding 10	none	none
+D11.229	wrong	silicon-architecture.md L145,L753-758; verify C66,C68	Source (silicon-architecture.md L753; C68): 'Adreno HPM, provides 18 MB of dedicated memory'; the row says 13 MB.	Replace 'provides 13 MB of dedicated memory' with 'provides 18 MB of dedicated memory'.
+D11.230	ok	silicon-architecture.md L761	none	none
+D11.231	ok	silicon-architecture.md L120,L505,Outside the repository; verify L48	none	none
+D11.232	ok	silicon-architecture.md C17,C29,L355,L396,L404	none	none
+D11.233	ok	silicon-architecture.md L886	none	none
+D11.234	ok	silicon-architecture.md L888	none	none
+D11.235	ok	silicon-architecture.md L879,L887,C17	none	none
+D11.236	ok	stock-driver.md L460-476; verify stock-driver-15,16 L36-37	none	none
+D11.237	ok	stock-driver.md L460-476	none	none
+D11.238	wrong	stock-driver.md L467; verify stock-driver-15,16,17 and finding 1 (L161)	Source (stock-driver.md L467; verify stock-driver-16, finding 1): 0fd63a2c96 has 163 extensions (Android 15, #264), not 193.	Replace '193 for 0fd63a2c96 on Android 15' with '163 for 0fd63a2c96 on Android 15'.
+D11.239	ok	stock-driver.md claim 39 L175,L524; verify L46,L174	none	none
+D11.240	ok	stock-driver.md L531-541	none	none
+D11.241	ok	stock-driver.md L538-541	none	none
+D11.242	ok	stock-driver.md L200,L287; verify stock-driver-64 L60	none	none
+D11.243	ok	stock-driver.md L287; verify L60	none	none
+D11.244	ok	stock-driver.md L201; verify stock-driver-65 L61	none	none
+D11.245	ok	stock-driver.md L172,L707	none	none
+D11.246	ok	stock-driver.md L191,L193; verify L58	none	none
+D11.247	ok	translation-layers.md L117; verify L41; S2Arm dump read (supportedOperations 703.0, driverVersion 0x80320048)	none	none
+D11.248	ok	S2Arm platform-vkjson.json (165 extensions, each name searched); translation-layers.md L119	none	none
+D11.249	ok	performance verify L77,L123-	none	none
+D11.250	ok	performance verify L20-21,L127,L196; performance-power-observability.md L743	none	none
+D11.251	ok	performance verify L97,L191	none	none
+D11.252	ok	platform-vendor-features verify L80-94	none	none
+D11.253	ok	platform-vendor-features verify L96-103; stock-driver verify L50	none	none
+D11.254	ok	platform-vendor-features verify L80,L112,L161; L65	none	none

@@ -1,0 +1,898 @@
+B11.1  build  chain/11-gpu-and-qualcomm-driver.md:150  (live)
+  Build: f7 bench: busy once a second (5 → 1 s); gpu_clock_stats, thermal_time and ifpc_count at start and end; max_pwrlevel, min_pwrlevel and thermal_pwrlevel beside max_gpuclk (bench.py, heat.py, doctor.py).
+  Rests on: D11.11, L11.5, L11.44
+  Proof: A summary with each step's share of busy time and the share at 1,050 MHz or more, agreeing with Banana Native's lines.
+  Status: built in part: heat check, heat wait and bench read thermal_pwrlevel and max_pwrlevel (4 Dec; D10.57), bench reads the clock from clock_mhz and heat check reads gpu_clock_stats (5 Dec; L11.44); busy each second, gpu_clock_stats at bench's start and end, thermal_time and ifpc_count are still an idea; whether the level follows the cap is O11.15
+  Named as grounds by: L10.42
+  Open items that would move it: O11.2, O11.15
+
+C10.1  conclusion  chain/10-phone-platform.md:122  (live)
+  From: L10.2, L10.3, L10.4, L10.5, L10.6, L10.7, L10.23, C5.5, D12.6, D10.54
+  Conclusion: **Do not update the firmware yet.** It is one-way (binary 5 to 14 for good), gives the GPU almost nothing (no new clock control), likely keeps Samsung's CPU limiter, whose row for the app moves with its load (D5.16, D10.51), empties the pipeline cache and, on a base later than One UI 9's, puts custom drivers at risk. Hold until a cool-start baseline exists (C5.5) and a GameNative release (not a prerelease) with #2520 is reported working with custom drivers on an Adreno phone on Android 17; record the phone and its driver first (O10.1). Then update as its own before-and-after step; judge heat after two days, preferably two weeks (D10.54)
+  Status: Holds; a standing decision (STATE)
+  Named as grounds by: L7.25, L10.47, S10.1, L12.2, L18.31
+  Rests on it in all: 9 lines (f7 chain uses C10.1)
+  Open items that would move it: O18.15
+
+C10.16  conclusion  chain/10-phone-platform.3.md:117  (partly replaced: see L5.33, D20.77)
+  From: L10.43
+  Conclusion: Restart before each run, as swap carried over from play (3.1 GB at A2's start) is memory and CPU work the run then pays
+  Status: **Partly replaced by L5.33, D20.77: a restart is not shown to bring swap down, as zram refills after boot.** Was: "Holds as a rule; its cost is not measured"
+  Named as grounds by: L10.38
+  Rests on it in all: 2 lines (f7 chain uses C10.16)
+
+C5.12  conclusion  chain/05-heat.md:130  (live)
+  From: L5.23, L5.24, D5.29, D18.44, D5.44, L5.12, L5.18, S10.8, D5.55
+  Conclusion: **Status 0 is not a cool start.** Before run A, and after a new install or a driver change: restart the phone (the swap refills within minutes: D5.60), unplug it and open it; let the title screen finish its warm-up (the end line `prewarm: N of M pipeline keys`); stop the game and let the phone cool until the start check passes (`f7 heat check`, or the five-second line and the overlay); then play
+  Status: Holds; run A followed it (D5.72, D5.73, D18.52, D18.53), and showed that a check at idle does not hold at the title screen (D5.71)
+  Named as grounds by: L10.38
+  Rests on it in all: 2 lines (f7 chain uses C5.12)
+  Open items that would move it: O10.11
+
+D1.1  data  chain/01-routes.md:19  (live)
+  Fact: The phone: Galaxy Z Fold 7 SM-F966U1, Snapdragon 8 Elite for Galaxy, Adreno 830, 16 GB, no root. (The reports only say "12/16 GB"; 16 GB is the 1 TB model)
+  Label: [F7]
+  Source: [STATE](../research/STATE.md), "The phone"; 01 section 6
+  Named as grounds by: L10.46
+
+D1.12  data  chain/01-routes.md:30  (live)
+  Fact: GTA V Legacy is DirectX 11 and its size is 125 GB (Steam's storage requirement, Nov 2026); Enhanced (4 Mar 2025) is DirectX 12 and 105 GB, SSD required. DXVK (DirectX 11) is the more mature path on Adreno. The Fold 7 has no microSD; 16 GB comes only with 1 TB Refined by D15.55. Refined by D1.46. Refined by D10.181. Refined by D10.185.
+  Label: [doc]
+  Source: 01 section 1, "GTA V on PC"; 01 section 6
+  Named as grounds by: L1.8, L8.17, L10.46
+  Rests on it in all: 12 lines (f7 chain uses D1.12)
+
+D10.1  data  chain/10-phone-platform.md:33  (partly replaced: see D10.172)
+  Fact: **Partly replaced by D10.172.** Was: "`f7 doctor` on the owner's phone, 2 Dec 2026: firmware and bootloader string F966U1UES5AYJ3 (binary 5, by D10.2), build BP2A.250605.031.A3, One UI 8.0 on Android 16. STATE holds the reading; the raw outputs and doctor.json stay on the Chromebook, not in the repository; `ro.boot.rp` is not read"
+  Label: [F7]
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)"; [doctor.py](../kit/f7kit/doctor.py)
+  Named as grounds by: L5.8, S5.4, B5.3, L10.1, L10.2, L10.23, L10.39, L11.7
+  Rests on it in all: 27 lines (f7 chain uses D10.1)
+
+D10.102  data  chain/10-phone-platform.2.md:54  (partly replaced: see D10.134)
+  Fact: **Partly replaced by D10.134.** Was: "Android 16's policy lets every domain, the adb shell included, read `/sys/devices/system/cpu` (label `sysfs_devices_system_cpu`: `r_dir_file(domain, sysfs_devices_system_cpu)`), which covers `scaling_max_freq`, `scaling_cur_freq`, `cpuinfo_max_freq` and `stats/time_in_state`. Untested over adb on the Fold 7 beyond `cpuinfo_max_freq`, which `f7 doctor` read"
+  Label: [doc] (LineageOS's copy of the Android 16 policy)
+  Source: [13-measurement-gaps, cpu heat note](../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), cpu-heat-29
+  Named as grounds by: L10.44
+  Open items that would move it: O10.13
+
+D10.114  data  chain/10-phone-platform.2.md:66  (live)
+  Fact: Run E's pace lines give each cluster's clock now and its cap (cpu0–5, then cpu6–7). On the porch at a 20 cap: in the fast lines (03:25:19–44) the prime pair ran at its cap (2,649–2,841 MHz) in 6 of 6 and the performance cluster at 1,152 MHz in 4 of 6; at the onset (03:25:49–03:26:09) the prime pair was still at its cap (2,841–3,283) while the replay's CPU rose to 33.9–42.8 ms; in the slow lines (03:26:14–03:41, 177) the prime pair read 1,017 MHz in 100 (43 of the 78 at status 0) with its cap at 4,473 in 142, and the performance cluster 2,745 MHz in 77 and 3,532 in 28, under its 3,532 cap. 1,017 MHz is the prime pair's lowest step (D5.48). The long-frame lines name 'vk-enc' and 'vk-replay' as the busiest threads. Each cluster has its own 12 MB L2.
+  Label: [F7] (run E); [report] (the L2s)
+  Source: [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), pace lines 10737–10816, 10854–10931 and 10940–14549 (the 'CPU MHz now/cap now/cap' field, counted) and '[longframe]' lines 10921 and 11130; [research/12-fold7-heat-fix/01-log-analysis.md](../research/12-fold7-heat-fix/01-log-analysis.md) line 24; [research/13-fold7-firmware-and-android/02-android-architecture.md](../research/13-fold7-firmware-and-android/02-android-architecture.md) line 15; [research/13-fold7-firmware-and-android/07-verification-ledger.md](../research/13-fold7-firmware-and-android/07-verification-ledger.md) line 73 (arch-02)
+  Named as grounds by: L10.35, L20.36
+
+D10.128  data  chain/10-phone-platform.2.md:80  (live)
+  Fact: In the SM-F966U kernel source (from a mirror), `/sys/kernel/gpu/` holds `gpu_busy` (0444, "N %"), `gpu_clock`, `gpu_freq_table` and `gpu_tmu` (0444), `gpu_min_clock` and `gpu_max_clock` (0644) and `gpu_info` (0660); whether the adb shell may read them is SELinux's call, as with `gpuclk`, which it may not (D10.30, L10.16). Refined by D11.93. Refined by D11.133. Refined by D11.166.
+  Label: [doc] (SM-F966U kernel source of 27 Aug 2025, from a mirror)
+  Source: `graphics-kernel/kgsl_pwrctrl.c` lines 1254–1274; `kgsl.c` lines 5136–5137 (`kernel_kobj, "gpu"`)
+  Named as grounds by: L10.36
+  Open items that would move it: O10.18
+
+D10.129  data  chain/10-phone-platform.2.md:81  (live)
+  Fact: The SM-F966U retail config (from a mirror) sets `CONFIG_SAMSUNG_PRODUCT_SHIP=y`, which compiles out KGSL's "Gpu Utilization", "Gpu Min Limit" and "Gpu Max Limit" clock-rate trace events; the `gpu_frequency` trace event (Perfetto's `power/gpu_frequency`) is outside that guard and is written at every level change. Refines D10.33: on the Fold 7's retail kernel (from a mirror) gpu_frequency is written; the limit and busy events are compiled out (D10.129).
+  Label: [doc] (SM-F966U kernel source of 27 Aug 2025, from a mirror)
+  Source: `arch/arm64/configs/oem/sun_sec.config` line 103; `graphics-kernel/kgsl_pwrctrl.c` lines 26–28, 263–267 and 1290–1316; `kgsl_trace.h` lines 26–30
+  Named as grounds by: L10.36
+  Open items that would move it: O10.18
+
+D10.134  data  chain/10-phone-platform.3.md:12  (live)
+  Fact: Over adb on the Fold 7 on 5 Dec 2026 at 14:47, game closed (after run A2, headroom 0.54), `f7 heat check` and `f7 heat wait` each printed "No CPU cluster is capped.", a line every version of the kit since 2 Dec prints only when at least one cpufreq policy's `scaling_max_freq` and `cpuinfo_max_freq` both read as numbers above 0: so the adb shell reads `scaling_max_freq` on this phone. The values were neither printed nor kept; `scaling_cur_freq`, `stats/time_in_state`, `cpufreq_limit/cpufreq_max_limit` and an app's thread stats are still untried over adb. Partly replaces D10.102: `scaling_max_freq` reads over adb (5 Dec); `scaling_cur_freq` and `stats/time_in_state` stay untried. Partly replaces D20.65: `scaling_max_freq` reads over adb (5 Dec). Refines O10.13: `scaling_max_freq` reads over adb (5 Dec, game closed); `cpufreq_max_limit` and the thread stats are still unread. Refined by D5.256.
+  Label: [F7] (the check's output); [doc] (the kit's code)
+  Source: [heat check, 5 Dec](../research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-check.txt) line 8; [heat wait, 5 Dec](../research/12-fold7-heat-fix/logs/2026-12-05-1447-heat-wait.txt) line 9; [heat.py](../kit/f7kit/heat.py), `CHECK_SCRIPT` (`@@CPU`), `parse` and `judge`, the same condition in every version since f1eecb2 (2 Dec)
+  Named as grounds by: L10.44
+  Open items that would move it: O10.34
+
+D10.135  data  chain/10-phone-platform.3.md:13  (live)
+  Fact: The limit of 65,530 memory maps per process is inferred, not read: apps are refused the read (errno 13 in the log). With 4 KiB pages and Android's 16 KB compatibility on, Banana Native's map table holds at least 631 `[page size compat]` lines that are not maps (463 of 64 KiB or less, 168 of 4 KiB or less), so its "N of 65530" reads 631 or more too high. Refines D10.119. Refines D10.118.
+  Label: [F7] (the log); [inferred] (the limit)
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), sections 1 and 4
+  Named as grounds by: L10.40, L18.26
+
+D10.139  data  chain/10-phone-platform.3.md:17  (live)
+  Fact: One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report on Galaxy S25-series phones). The owner's phone is on One UI 8.0 (D10.1)
+  Label: [8E] [report] (a press report on Galaxy S25-series phones)
+  Source: [13-wine-proton/02](../research/13-wine-proton/02-open-questions-answered.md), section 20
+  Named as grounds by: L10.39
+
+D10.141  data  chain/10-phone-platform.3.md:19  (live)
+  Fact: Stock Android 16 lets an unrooted adb shell read `/proc/stat` and any process's `task/<tid>/stat` (`/proc` is `hidepid=2` with the `readproc` group adbd grants); `dumpsys batterystats` takes `--power-profile`, `--cpu` and an unlisted `--measured-energy`; the power-stats HAL has eight energy types, `CPU_CLUSTER` but no GPU; `dumpsys performance_hint` ends with CPU and GPU headroom lines. None was tried on the Fold 7. Refines D10.101. Refines D10.95. Refines D20.65. Refined by D10.206.
+  Label: [doc]
+  Source: [13](../research/13-measurement-gaps/README.md), section 3; [13/claims-ledger](../research/13-measurement-gaps/claims-ledger.md), "The CPU side of the heat budget" (`cpu-heat-30`, `-36`, `-40`, `-43`)
+  Named as grounds by: L10.44
+  Open items that would move it: O10.21
+
+D10.155  data  chain/10-phone-platform.3.md:33  (live)
+  Fact: Of One UI's layers, Game Booster, Gaming Hub and Good Lock update through the Galaxy Store; SSRM's policy (heat and performance), the power and thermal HALs and the framework hooks come with firmware
+  Label: [inferred]
+  Source: [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.7
+  Named as grounds by: L10.41
+
+D10.159  data  chain/10-phone-platform.3.md:37  (live)
+  Fact: Linux's default is 65,535 minus 5 (`DEFAULT_MAX_MAP_COUNT = USHRT_MAX - MAPCOUNT_ELF_CORE_MARGIN`, `include/linux/mm.h`, the same in Android's 6.6 kernel), a margin for the 16-bit section count of ELF core dumps, "not a hard limit any more". The kit carries it as `KERNEL_DEFAULT_LIMIT = 65530`. Refines D7.23.
+  Label: [doc]
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), section 1; `kit/f7kit/maps.py`, line 20
+  Named as grounds by: L10.40
+
+D10.160  data  chain/10-phone-platform.3.md:38  (live)
+  Fact: `/proc/sys/vm/max_map_count` has its own SELinux type, `proc_max_map_count`; AOSP lets `init` write it; `vendor_init` may write only a few `/proc/sys/vm` files such as `page-cluster`, not this one; AOSP's `init.rc` writes other `vm` settings, not this one. Samsung's system image could; nothing published shows it does. Refines D10.89.
+  Label: [doc]; [inferred] (Samsung)
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), section 2
+  Named as grounds by: L10.40
+
+D10.161  data  chain/10-phone-platform.3.md:39  (partly replaced: see D10.90)
+  Fact: **Partly replaced by D10.90: the adb read was tried: `f7 doctor`'s read of the limit was refused on 2 Dec.** Was: "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, errno 13), as on an Honor and a Xiaomi phone. AOSP's `shell` domain reads 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused; not yet tried. Another app's `/proc/<pid>/maps` is readable only by that app or a debugger"
+  Label: [F7] (the app's refusal); [other] (Honor, Xiaomi); [doc]; [inferred] (adb)
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), section 3
+  Named as grounds by: L10.40
+
+D10.162  data  chain/10-phone-platform.3.md:40  (live)
+  Fact: Android's common kernel (`mm/pgsize_migration.c`) prints one `[page size compat]` line per 16 KiB-padded library segment on a 4 KiB kernel; "pad does not belong to the VMA tree", so it is not a map. On the Fold 7 Banana Native's map table (log line 1081) shows at least 631 (463 of 64 KiB or less, 168 of 4 KiB or less), so the feature is on. Refines D10.119. Refined by D10.294.
+  Label: [doc]; [F7]
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), section 4
+  Named as grounds by: L10.40
+
+D10.163  data  chain/10-phone-platform.3.md:41  (live)
+  Fact: The published crash points sit 30 to 746 lines above 65,530: Odin 3 66,071 and 66,084; issue #357 66,085; Pokopia 66,083; Galaxy S25 on Turnip 66,160; issue #236 (S25) 66,276; issues #265, #338 and #349 65,560 to 66,276. Refines D7.23.
+  Label: [8E]; [doc] (issues)
+  Source: [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md), section 4
+  Named as grounds by: L10.40
+
+D10.169  data  chain/10-phone-platform.3.md:47  (live)
+  Fact: Android 16 (AOSP `android16-release`): `atrace.rc` sets mode 0666 at every boot, on every build type, on the enable switches of `power/gpu_frequency`, `gpu_work_period`, `cpu_frequency`, `cpu_frequency_limits` and `clock_set_rate`; `genfs_contexts` labels those and two thermal events `debugfs_tracing`, which adb's `shell` and Perfetto may read and write on user builds (`debugfs_tracing_debug` only on userdebug and eng). Why D10.32's trace should work without root, unless Samsung relabels. Refines D11.66.
+  Label: [doc]
+  Source: [13/gaps](../research/13-measurement-gaps/claims-ledger.md), "Other ways to read the GPU clock"
+  Named as grounds by: L5.110, L10.49, L11.42
+
+D10.17  data  chain/10-phone-platform.md:49  (live)
+  Fact: The same-chip Galaxy S25+ kernel is built with `CONFIG_ZRAM_WRITEBACK=y`: zram can write pages back to storage, which would square Samsung's 'storage' with SamMobile's zram Refined by D10.125.
+  Label: [doc] (Galaxy S25+ kernel source); [inferred] (for the Fold 7)
+  Source: [firmware 06](../research/13-fold7-firmware-and-android/06-open-questions-answered.md), section 18; [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.2; `oem/sun_sec.config` line 42 in D10.50's three trees, read 3 Dec 2026
+  Named as grounds by: L10.13, L10.43, S10.9
+  Rests on it in all: 8 lines (f7 chain uses D10.17)
+
+D10.174  data  chain/10-phone-platform.3.md:52  (live)
+  Fact: `zram0`: backing device `/dev/block/loop50`, disk size 20 GiB, 2.59 GiB held as 0.70 GiB (3.7 to 1), peak 5.19 GiB; `bd_stat` has 17 numbers, whose first three read as mainline's give 2,207,232 pages (8.4 GiB) written to storage since start [inferred: Samsung's layout unread]. `/proc/swaps` refused. Partly replaces D10.74: zram0 on this phone has a backing device, `/dev/block/loop50`, read on 5 Dec. Answers O10.2: zram0's backing device is `/dev/block/loop50`, so RAM Plus is set up to write back to storage.
+  Label: [F7]
+  Source: [zram](../research/12-fold7-heat-fix/logs/2026-12-05-1458-zram.txt); [swap](../research/12-fold7-heat-fix/logs/2026-12-05-1447-swap.txt)
+  Named as grounds by: L10.43
+  Rests on it in all: 4 lines (f7 chain uses D10.174)
+
+D10.18  data  chain/10-phone-platform.md:50  (live)
+  Fact: `f7 doctor`, 2 Dec 2026: cpufreq policy0 is cpu0–5, up to 3,532 MHz; policy6 is cpu6–7, up to 4,473 MHz
+  Label: [F7]
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)"
+  Named as grounds by: L5.83, L10.11, L10.35, L18.35
+  Rests on it in all: 9 lines (f7 chain uses D10.18)
+
+D10.185  data  chain/10-phone-platform.3.md:63  (live)
+  Fact: Report 06's storage budget for a Galaxy Z Fold 7 without microSD, written for the 256 GB model: GTA V Legacy 125 GB; GameNative containers with Proton and FEX about 5–10 GB (an estimate); a Banana Native pack about 1 GB, plus 2 GB of temporary space when prepared on the phone and a 114–146 MB pipeline cache per driver; the Ocarina copy's size unmeasured. The 512 GB and 1 TB models remove the squeeze. Refines D1.12: a storage budget beside the game.
+  Label: [inferred]
+  Source: [06-switch-2-games-natively-alongside-windows-stack](../research/06-switch-2-games-natively-alongside-windows-stack.md), section 6.2
+  Named as grounds by: L10.46
+
+D10.186  data  chain/10-phone-platform.3.md:64  (live)
+  Fact: Android's low-memory killer (lmkd) ranks the app in the foreground at score 0 and cached processes at 900 and above, kills background processes first, and acts on memory-pressure stall signals; its default threshold for a complete stall is 700 ms (`ro.lmk.psi_complete_stall_ms`, AOSP lmkd README, as report 07 reads it).
+  Label: [doc]
+  Source: [07-closing-open-challenges-banana-anka](../research/07-closing-open-challenges-banana-anka.md), section 3.3
+  Named as grounds by: L10.45
+
+D10.190  data  chain/10-phone-platform.3.md:68  (live)
+  Fact: Report 12 names a One UI switch, Settings › Software update › Auto download over Wi-Fi, and advises it off while testing so that no system update arrives in the middle of a test series; none of report 12's evidence files quotes a source for the switch's name, its default or what it does on One UI 8.0, and whether it was on in the logged sessions is unread
+  Label: [lead]
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 5
+  Named as grounds by: L10.47
+
+D10.217  data  chain/10-phone-platform.3.md:95  (live)
+  Fact: Perfetto (google/perfetto main, `src/traced/probes/sys_stats/sys_stats_data_source.cc` line 435) has a GPU-frequency poll, config field `gpufreq_period_ms` (over 10 ms), that for Adreno GPUs reads exactly `/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq` and logs it in MHz Refined by D11.136.
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "Claims"
+  Named as grounds by: L10.48
+
+D10.218  data  chain/10-phone-platform.4.md:9  (live)
+  Fact: Android 16's policy (LineageOS copy of `system/sepolicy`, lineage-23.0, `private/traced_probes.te` lines 95–97) lets Perfetto's `traced_probes` read only Android's own devfreq labels (`sysfs_devfreq_dir`, `sysfs_devfreq_cur`), while Qualcomm's SM8750 reference policy (`sepolicy_vndr` `genfs_contexts` lines 77 and 158) labels `/class/devfreq` `vendor_sysfs_devfreq` and `/class/kgsl` `vendor_sysfs_kgsl`; Samsung's own policy is unread
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "Claims"
+  Named as grounds by: L10.48
+
+D10.220  data  chain/10-phone-platform.4.md:11  (live)
+  Fact: Perfetto's predefined atrace categories (google/perfetto main, `predefined_tracepoints.cc` lines 196–208, 380–381): `freq` holds `power/cpu_frequency`, `power/gpu_frequency`, `power/clock_set_rate` and `power/cpu_frequency_limits` among others; `thermal` is `thermal/thermal_temperature` and `thermal/cdev_update`. The phone's Samsung build of `traced_probes` may carry an older list
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "Claims"
+  Named as grounds by: L10.49
+
+D10.235  data  chain/10-phone-platform.4.md:26  (live)
+  Fact: Android's developer page on on-device tracing: devices on Android 9 (API 28) or later include a System Tracing app that records Perfetto traces without a computer, by category, with a Long traces option and limits for the maximum trace size and duration; the traces open in the Perfetto UI. Whether One UI 8 on the Fold 7 shows it (Developer options › System Tracing) and which categories it lists is unread
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-gpu-clock-readers](../research/13-measurement-gaps/notes/gap-gpu-clock-readers.md), "D. Without a computer"
+  Named as grounds by: L10.49
+
+D10.272  data  chain/10-phone-platform.4.md:63  (live)
+  Fact: GSMArena's Galaxy Z Fold 7 review (2025, launch firmware, method not stated): "The displays can go down to 24Hz to preserve power when the system deems necessary"; no Fold 7 mode list for One UI 9 was found (2 Dec 2026). Refines D5.471: the same review's 24 Hz floor.
+  Label: [report] (GSMArena, a Fold 7 review)
+  Source: [fps/notes/cross-pacing-measurement](../research/fps/notes/cross-pacing-measurement.md), "Claims"; [fps/notes/cross-pacing-measurement](../research/fps/notes/cross-pacing-measurement.md), "Pacing on the Fold 7 panels"
+  Named as grounds by: L10.50
+
+D10.28  data  chain/10-phone-platform.md:60  (live)
+  Fact: Readable on a retail Fold 7 without root: logcat, the tombstones in `adb bugreport`, and `dumpsys` of SurfaceFlinger, gfxinfo, thermalservice, performance_hint and device_state (refresh rates, frame statistics, thermal status, ADPF sessions, fold state)
+  Label: [doc]
+  Source: [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.7
+  Named as grounds by: L10.16, L10.44, S10.5, L12.59
+  Rests on it in all: 10 lines (f7 chain uses D10.28)
+
+D10.32  data  chain/10-phone-platform.md:64  (live)
+  Fact: A 60-second Perfetto trace needs no root: GPU frequency, GPU work periods, GPU memory, thermal temperatures and cooling-device changes, plus SurfaceFlinger's frame timeline, recorded with `adb shell perfetto` from a config sent over adb, opened at ui.perfetto.dev. A trace lists every process on the phone: never commit one Refined by D20.74. Refined by D10.251.
+  Label: [doc]
+  Source: [Adreno 830](../research/adreno-830/README.md), section 6.3
+  Named as grounds by: L10.17, L10.48, B10.4, L11.39
+  Rests on it in all: 8 lines (f7 chain uses D10.32)
+
+D10.33  data  chain/10-phone-platform.md:65  (live)
+  Fact: What such a trace cannot show: AOSP lets Perfetto record vendor events such as Qualcomm's kgsl/* only on userdebug or eng builds, so on a retail phone they are probably closed unless Samsung relabels them; no gpu.counters or gpu.renderstages source was found on any Samsung phone; FrameTimeline does not cover SurfaceView windows Refined by D10.129. Refined by D11.102. Refined by D10.227.
+  Label: [doc]
+  Source: [Adreno 830](../research/adreno-830/README.md), section 6.3
+  Named as grounds by: L10.17, L10.36
+  Rests on it in all: 7 lines (f7 chain uses D10.33)
+
+D10.4  data  chain/10-phone-platform.md:36  (live)
+  Fact: Samsung's SM-F966U1 update page: the binary rose almost every month, never by more than one step. UES2AYGG (1 Aug 2025) has 2; UES5AYJ3, the phone's, is the fourth build (27 Oct 2025, October patch, binary 5); UES9AZC8 (14 Apr 2026, 9) is the last on One UI 8.0; UESCBZH3 (1 Sep 2026, 12) the last on Android 16 (One UI 8.5 from 13 May 2026); UEUCCZIH (6 Oct 2026, 12) brought One UI 9 and Android 17; UESECZK2 (17 Nov 2026, 14) is the newest, and no December build was listed on 3 Dec Refined by D10.136. Refined by D10.154. Refined by D10.198. Refined by D10.286, D10.287.
+  Label: [doc]
+  Source: [firmware 01](../research/13-fold7-firmware-and-android/01-firmware.md), section 1.7; [Adreno 830](../research/adreno-830/README.md), section 7
+  Named as grounds by: L5.8, L10.1, L10.2, L10.3, L10.6, L10.23, L10.39, L10.41, S10.1
+  Rests on it in all: 30 lines (f7 chain uses D10.4)
+
+D10.43  data  chain/10-phone-platform.md:75  (live)
+  Fact: Fold 7 updates install in the background into the other A/B slot, and a restart switches to it (Sammy Fans, Aug 2025; report 13) Refined by D10.202.
+  Label: [report]
+  Source: [firmware 01](../research/13-fold7-firmware-and-android/01-firmware.md), sections 1.2 and 1.6
+  Named as grounds by: L10.7, L10.47
+  Rests on it in all: 17 lines (f7 chain uses D10.43)
+
+D10.51  data  chain/10-phone-platform.md:83  (live)
+  Fact: Samsung's CPU limiter (`cpufreq_limit`, board tree) has tables of 23 rows, identical in both S25 releases and the S25+, with lowest caps of 1,017.6 MHz (prime) and 748.8 (performance). All seven cap pairs logged here are its rows, uneven ones too: 960/1,017, 1,152/1,401, 1,363/1,401, 1,555/1,689, 1,785/1,689, 1,996/1,958 and 2,227/2,246 MHz (performance/prime; D5.16, D5.42). The Fold 7's board tree is unread Refined by D10.123.
+  Label: [doc] (Galaxy S25 and S25+ kernel source); [F7] (the pairs); [inferred] (for the Fold 7)
+  Source: `pa2q_kor_singlex_w00_r10.dts` lines 756–763, `pa1q_eur_openx_w00_r11.dts` 789–796; [the 1 Dec log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), `CPU MHz` lines; read 3 Dec 2026
+  Named as grounds by: L10.22, L10.33
+  Open items that would move it: O10.9
+
+D10.57  data  chain/10-phone-platform.2.md:9  (live)
+  Fact: `f7 doctor` on the Fold 7, 3 Dec 2026 20:45, over adb: the GPU's `gpuclk` is refused (Permission denied), while `max_pwrlevel` and `thermal_pwrlevel` read, both 0. Refines C11.5: the shell reads thermal_pwrlevel and max_pwrlevel; only gpuclk is refused. Refines D11.12: both levels read 0 on 3 Dec. Refines O11.2: both caps' levels read; gpuclk refused; whether the level follows the cap is O11.15. Refines O9.11: the doctor of 3 Dec read the GPU levels here and the kernel and page size (the next line).
+  Label: [F7]
+  Source: owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)
+  Named as grounds by: L10.36, L10.37, L11.30, L11.36, L11.37, L11.44, L11.53
+  Rests on it in all: 12 lines (f7 chain uses D10.57)
+
+D10.88  data  chain/10-phone-platform.2.md:40  (live)
+  Fact: Android 16's policy lets the adb shell start Perfetto (`domain_auto_trans(shell, perfetto_exec, perfetto)`), connect to traced, and read and delete traces in `/data/misc/perfetto-traces` (`allow shell perfetto_traces_data_file:file { r_file_perms unlink };`); perfetto may create files there, and `perfetto.rc` creates the folder 0773 root:shell
+  Label: [doc] (AOSP android16-release)
+  Source: msft-mirror-aosp sepolicy android16-release: shell.te lines 37, 51, 64–66; perfetto.te line 23; file_contexts line 702; google/perfetto perfetto.rc line 80; checked by [verify-V4](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md), S-prose-a2, S3
+  Named as grounds by: L11.32
+  Rests on it in all: 2 lines (f7 chain uses D10.88)
+
+D11.101  data  chain/11-gpu-and-qualcomm-driver.2.md:57  (live)
+  Fact: Same source: `max_gpuclk_show` (lines 532–542) prints in Hz the frequency of `max(thermal_pwrlevel, pmqos_max_pwrlevel)`, the slower of the thermal and PM-QoS levels; `thermal_pwrlevel_show` (374–384) prints that same `max(...)` as a level index (higher is slower). Refines D11.10: `thermal_pwrlevel` shows both caps too, despite its name. Refines D11.85.
+  Label: [doc]
+  Source: [13/gaps](../research/13-measurement-gaps/claims-ledger.md), "Other ways to read the GPU clock"
+  Named as grounds by: L10.42
+
+D11.103  data  chain/11-gpu-and-qualcomm-driver.2.md:59  (live)
+  Fact: Same source, KGSL's sysfs attributes (lines 1196–1222): read-only `temp`, `gpubusy`, `gpu_available_frequencies`, `gpu_clock_stats`, `thermal_time`, `num_pwrlevels`, `gpu_busy_percentage`, `clock_mhz`, `freq_table_mhz`; read-write `gpuclk`, `max_gpuclk`, `max_pwrlevel`, `min_pwrlevel`, `thermal_pwrlevel`, `default_pwrlevel`, `min_clock_mhz`, `max_clock_mhz`, `idle_timer`, `force_*`. The mode is the kernel's; SELinux decides who may open each. Refines D11.70.
+  Label: [doc]
+  Source: [13/gaps](../research/13-measurement-gaps/README.md), section 4
+  Named as grounds by: L10.42
+
+D11.107  data  chain/11-gpu-and-qualcomm-driver.2.md:63  (partly replaced: see D11.159)
+  Fact: **Partly replaced by D11.159.** Was: "Over adb, phone idle: `clock_mhz` 222, `max_clock_mhz` 1200, `min_clock_mhz` 160, the 15 steps 1,200–160 MHz, `max_gpuclk` 1,200,000,000, `gpu_model` `Adreno830v2`, `gpu_busy_percentage` 0 %, `temp` 33600, `throttling` 0, `thermal_time` 68381, and `gpu_clock_stats`: 15 counters summing to 3.27 h as microseconds (the time since start [inferred]), 36 % at 160 MHz, 17 % at 443, 5 % at 1,200. Only `gpuclk` has been refused (2 and 3 Dec; not tried again). Partly replaces D5.39: the GPU clock reads over adb as `clock_mhz`, so GPU clocks no longer come only from Banana Native's lines. Partly replaces D11.12: the adb shell reads the GPU's clock and cap; only `gpuclk` is refused" Refined by D11.170, D11.171, D11.172, D11.173.
+  Label: [F7]
+  Source: [kgsl reads](../research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt); [kgsl folder](../research/12-fold7-heat-fix/logs/2026-12-05-1447-kgsl.txt)
+  Named as grounds by: L7.34, L10.37, L10.42, L10.48, L11.39, L11.44, L11.46, L11.53, B11.7
+  Rests on it in all: 48 lines (f7 chain uses D11.107)
+  Open items that would move it: O11.33
+
+D11.12  data  chain/11-gpu-and-qualcomm-driver.md:45  (partly replaced: see D11.107)
+  Fact: **Partly replaced by D11.107: the adb shell reads the GPU's clock and cap as `clock_mhz` and `max_clock_mhz`; only `gpuclk` is refused.** Was: "Apps read the GPU clock and cap without root: Banana Native logged both on 1 Dec (160/160 MHz on 22 lines at status 4, 222/222 on 4). The adb shell cannot: f7 doctor (2 Dec, F966U1UES5AYJ3) found gpuclk unreadable; its max_pwrlevel and thermal_pwrlevel answers were never written down; doctor keeps every raw output in its session folder on the Chromebook, unshared. Refined by D10.57." Refined by D11.129.
+  Label: [F7]; [doc] (the kit's code)
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)"; [doctor.py](../kit/f7kit/doctor.py); [log.py](../kit/f7kit/log.py)
+  Named as grounds by: L7.22, L7.24, L7.27, L10.16, L10.48, L11.6, L11.39, L11.44, L11.46, L11.53, B11.3, B11.6, B11.7, L16.26
+  Rests on it in all: 28 lines (f7 chain uses D11.12)
+
+D11.14  data  chain/11-gpu-and-qualcomm-driver.md:47  (live)
+  Fact: Driver per Fold 7 firmware: One UI 8.0, 4316f069ec (512.800.39), on this phone and an SM-F966B; One UI 8.5, f61dec9117 of 26 Mar 2026 (compiler .50), on an SM-F966U (8.5 inferred from the log's date); One UI 9, 0603ba43d2 of 22 Jun 2026 (compiler .56), on an SM-F966U and an SM-F966U1. Both 2026 builds report 512.800.64. Refined by D10.147.
+  Label: [F7] (this phone, for 8.0); [F7-other] (the other units)
+  Source: [Adreno 830](../research/adreno-830/README.md), section 7
+  Named as grounds by: L11.7, L11.16, L11.52, L18.31
+  Rests on it in all: 10 lines (f7 chain uses D11.14)
+
+D11.3  data  chain/11-gpu-and-qualcomm-driver.md:36  (live)
+  Fact: Samsung's SM8750 kernel tree (the Galaxy S25+ source; two S25 releases agree, D11.46) gives 15 GPU steps: 1,200, 1,100, 1,050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222 and 160 MHz, starting at 222. Other bins top at 900–1,150 MHz, the standard 8 Elite at 1,100. Not read on a Fold 7. Refined by D11.122, D11.123. Refined by D11.165.
+  Label: [doc] (Galaxy S25 and S25+ kernel sources)
+  Source: [Adreno 830](../research/adreno-830/README.md), "Clock steps and memory bus"; [Silicon note](../research/adreno-830/notes/silicon-architecture.md), "Table 2"
+  Named as grounds by: L5.104, L10.22, L10.42, L11.1, L11.3, L11.51, L11.56, L11.62
+  Rests on it in all: 11 lines (f7 chain uses D11.3)
+  Open items that would move it: O10.9
+
+D11.33  data  chain/11-gpu-and-qualcomm-driver.md:66  (live)
+  Fact: A newer official driver comes only inside Samsung firmware: Samsung's GameDriver app covers only the S20 and Note 20 (last updated 2020); Qualcomm's updatable drivers are for Windows laptops, and no Qualcomm phone driver release was found (searches to 3 Dec 2026). Refined by D11.139.
+  Label: [doc]; [vendor] [report] (Qualcomm's channels)
+  Source: [Adreno 830](../research/adreno-830/README.md), section 3.1; [Wine and Proton 02](../research/13-wine-proton/02-open-questions-answered.md), section 7
+  Named as grounds by: L10.9, L11.16, S11.2, C13.4
+  Rests on it in all: 8 lines (f7 chain uses D11.33)
+
+D11.4  data  chain/11-gpu-and-qualcomm-driver.md:37  (live)
+  Fact: Every GPU clock and cap the records quote is a step of that table: 1,200, 967, 660, 607, 525, 443, 389, 342, 222 and 160 MHz (1 and 2 Dec). At status 4 on 1 Dec the cap was 160 MHz on 22 five-second lines and 222 on 4.
+  Label: [F7]
+  Source: [Adreno 830](../research/adreno-830/README.md), section 4.3; [report 12, 01](../research/12-fold7-heat-fix/01-log-analysis.md), section 8; [oot-switch2.json](../kit/manifests/oot-switch2.json)
+  Named as grounds by: L5.14, L11.1, L11.2, L11.26, L11.48, L11.55
+  Rests on it in all: 14 lines (f7 chain uses D11.4)
+
+D11.41  data  chain/11-gpu-and-qualcomm-driver.md:74  (live)
+  Fact: Aztec Normal offscreen: a Galaxy S25 (1,200 MHz part) drew 14.1 W and a Xiaomi 15 (1,100 MHz) 9.27 W, never over 9.3 W, for 279 and 274 fps. That shows two power budgets, not the top step's cost; no source gives watts per step. Refined by D11.169. Refined by D11.249.
+  Label: [8E] (Galaxy S25, Xiaomi 15); [inferred] (the reading)
+  Source: [Adreno 830](../research/adreno-830/README.md), "How fast it is"
+  Named as grounds by: L11.4
+  Rests on it in all: 2 lines (f7 chain uses D11.41)
+
+D11.42  data  chain/11-gpu-and-qualcomm-driver.md:75  (live)
+  Fact: Read-only tools: `adb shell cmd gpu vkjson` prints the driver's whole Vulkan profile (unread here); `dumpsys gpu --gpuwork` gives per-app GPU time on phones launched with Android 14 or later; Perfetto runs on retail phones, but GPU counters need a vendor producer.
+  Label: [doc]
+  Source: [Adreno 830](../research/adreno-830/README.md), section 6.3
+  Named as grounds by: L11.6, L11.35
+  Rests on it in all: 3 lines (f7 chain uses D11.42)
+
+D11.44  data  chain/11-gpu-and-qualcomm-driver.md:77  (live)
+  Fact: Qualcomm's 8 Elite brief lists AFME 2.1 frame generation, Game Super Resolution (SGSR), Adaptive Game Configuration, a post-processing accelerator and a shadow denoiser; only SGSR has a public release. Banana Native's log reads 'Upscaler sgsr1 (default)' (line 58). Refined by D11.119. Refined by D11.180.
+  Label: [vendor]; [F7] (the log line)
+  Source: [Platform check](../research/adreno-830/notes/verification/platform-vendor-features.verify.md), "Corrected statements"
+  Named as grounds by: L11.24, S11.3, S11.4
+  Rests on it in all: 5 lines (f7 chain uses D11.44)
+
+D11.5  data  chain/11-gpu-and-qualcomm-driver.md:38  (live)
+  Fact: 2 Dec, build 4, started warm and plugged in (a void test): cap 1,200 MHz for 2 min, then 525–607 MHz in menus and 342–607 in play (status 2). Light views 15–24 fps at 35–47 ms of GPU time; dense views (about 3,000 draws) 8–11 fps at 86–118 ms, at 443–607 MHz.
+  Label: [F7]
+  Source: [oot-switch2.json](../kit/manifests/oot-switch2.json), "results, 2026-12-02"
+  Named as grounds by: L5.23, L5.25, L5.57, L7.22, L7.58, L11.3, L18.11
+  Rests on it in all: 46 lines (f7 chain uses D11.5)
+
+D11.6  data  chain/11-gpu-and-qualcomm-driver.md:39  (live)
+  Fact: Memory (DDR) request per step, same files (D11.46), default (range) in MHz: 1,050–1,200 MHz 4,761 (fixed); 967 4,224 (to 4,761); 832–900 4,224 (from 2,736); 734 3,187 (2,092–4,224); 607–660 2,092 (1,555–3,187); 389–525 1,555 (547–2,092); 342 1,353 (from 547); 160–222 547 (fixed). The bus governor moves the vote only within each step's range. Refined by D11.113. Refined by D11.156. Refined by D11.214.
+  Label: [doc] (Galaxy S25 and S25+ kernel sources)
+  Source: [Adreno 830](../research/adreno-830/README.md), "Clock steps and memory bus"; [Silicon note](../research/adreno-830/notes/silicon-architecture.md), "Table 3"
+  Named as grounds by: L5.14, L5.67, L10.22, L11.1, L11.2, L11.33, L11.38, L11.48, L11.56, B11.2, L20.7
+  Rests on it in all: 17 lines (f7 chain uses D11.6)
+  Open items that would move it: O10.9, O11.2, O11.37
+
+D11.60  data  chain/11-gpu-and-qualcomm-driver.2.md:16  (live)
+  Fact: In run E (4 Dec 2026: as run A, with the Black Shark Magnetic Cooler 6 Pro), the village view from Link's porch at thermal status 1 (headroom 0.78) with every cap at its top (CPU 3,532 / 4,473, GPU 1,200 MHz): the replay's recording took 88.8 ms a frame (its own CPU 43.4 ms), GPU busy 48.5 ms (p50), 11.2 fps, 3,086 draws. 11.2 fps is 89 ms a frame: the recording's time, not the GPU's, sets the frame
+  Label: [F7]
+  Source: [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), lines 12958–12966
+  Named as grounds by: L5.37, L5.54, L10.35, L11.27, L11.29, L20.36
+  Rests on it in all: 26 lines (f7 chain uses D11.60)
+
+D11.63  data  chain/11-gpu-and-qualcomm-driver.2.md:19  (live)
+  Fact: Across run E's whole status-0 village stretch (76 pace windows, run E log lines 12994–14549, GPU cap 1,200 MHz, over 3,000 draws): encoder drain 34.1–44.0 ms a frame (median 41.3), "passes" 27.0–35.3 ms (median 33.2) in 1,814–1,832 calls, the encoder thread on a core 49.9–63.8 ms (median 61.1), GPU busy 48.3–52.1 ms, query calls 0.32–0.97 ms
+  Label: [F7]
+  Source: [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) pace and pace-cost lines 12994–14549 (re-derived); fact-check: [verify-T3](../chain-inbox/2026-12-04-gemini-research/verification/verify-T3.md), new 1
+  Named as grounds by: L6.15, L6.16, L11.31
+  Rests on it in all: 4 lines (f7 chain uses D11.63)
+
+D11.66  data  chain/11-gpu-and-qualcomm-driver.2.md:22  (live)
+  Fact: Android 16 labels the tracefs events power/gpu_frequency, power/gpu_work_period, power/cpu_frequency_limits, thermal/thermal_temperature and gpu_mem/gpu_mem_total `debugfs_tracing`, which traced_probes may enable on a user (retail) build; the catch-all tracefs label is writable only on userdebug and eng builds. An event that cannot be enabled is listed in the trace's `failed_ftrace_events`, and the trace itself does not fail Refined by D10.169.
+  Label: [doc] (AOSP android16-release, Perfetto)
+  Source: genfs_contexts lines 195, 260–262, 296–297; traced_probes.te lines 14–15, 24–29; perfetto ftrace_config_muxer.cc lines 370–375; checked by [verify-V4](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md), S-prose-a4, a5
+  Named as grounds by: L11.32
+  Rests on it in all: 2 lines (f7 chain uses D11.66)
+
+D11.67  data  chain/11-gpu-and-qualcomm-driver.2.md:23  (live)
+  Fact: Samsung's SM8750 GPU driver (Galaxy S25+ kernel source) emits power/gpu_frequency at every power-level change it makes and 0 at power-off, with the value in kHz (`gpu_freq/1000`); it also emits gpu_work_period, and gpu_mem_total only if built with CONFIG_TRACE_GPU_MEM (then one device total, pid 0). Its Adreno 830 entry lists `ADRENO_GMU_THERMAL_MITIGATION`, so cuts made inside the GMU firmware may not show in such a trace
+  Label: [doc] (Galaxy S25+ kernel source); [inferred] (the GMU point)
+  Source: kgsl_trace.h lines 26–30; kgsl_pwrctrl.c lines 268, 2410, 2501, 2511; kgsl_device.h lines 1139–1151; adreno-gpulist.h (gen8_0_0); checked by [verify-V4](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md), S-prose-a5, S2, N5
+  Named as grounds by: L10.42, L10.48, L11.32, L11.42, L11.46, L11.47
+  Rests on it in all: 7 lines (f7 chain uses D11.67)
+
+D11.68  data  chain/11-gpu-and-qualcomm-driver.2.md:24  (live)
+  Fact: Android 16's CDD makes a phone say whether it supports GPU profiling, through `graphics.gpu.profiler.support` ([7.1.4.6/H-0-1]); only if it declares support must it "report a GPU Frequency tracepoint as specified by the format: power/gpu_frequency" ([7.1.4.6/H-1-4]; [7.1.4.6/A-1-4] is the Automotive requirement) Refined by D11.115.
+  Label: [doc] (Android 16 CDD)
+  Source: source.android.com Android 16 CDD 2.2.1 and 2.5.1; msft-mirror-aosp platform.compatibility.cdd `2_2_handheld-reqs.md` lines 61–79; checked by [verify-V4](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md), S-prose-a3, S1
+  Named as grounds by: L11.32
+  Rests on it in all: 2 lines (f7 chain uses D11.68)
+  Open items that would move it: O11.27
+
+D11.69  data  chain/11-gpu-and-qualcomm-driver.2.md:25  (live)
+  Fact: Android 16's CDD 6.1 [C-0-13] requires `dumpsys gpu --gpuwork`, which sums power/gpu_work_period per app ("or display no data if the tracepoint is not supported"); Samsung's SM8750 GPU driver (Galaxy S25+ source) emits that tracepoint, GpuService parses `--gpuwork`, and the shell may call the GPU service, so per-app GPU active time should be readable over adb without a trace. Untested on the Fold 7
+  Label: [doc] (Android 16 CDD, Galaxy S25+ kernel source, AOSP)
+  Source: CDD 6.1; pa2q kgsl.c lines 1071–1080; GpuService.cpp line 224; checked by [verify-V4](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md), N2
+  Named as grounds by: L10.28, L11.32
+  Rests on it in all: 3 lines (f7 chain uses D11.69)
+
+D11.7  data  chain/11-gpu-and-qualcomm-driver.md:40  (live)
+  Fact: In GB/s at the default request (× 4 bytes × 4 channels): about 76 at 1,050–1,200 MHz, 68 at 832–967, 51 at 734, 34 at 607–660, 25 at 389–525, 22 at 342 and 9 at 160–222, a ninth of the top. 'Per channel' is the note's reading. Report 10's 85.3 GB/s, about Qualcomm's ceiling (5,300 MHz), is unverified for the Fold 7, whose memory grade is unknown. Refined by D11.215. Refined by D11.216.
+  Label: [inferred]; [vendor] (the ceiling)
+  Source: [Silicon note](../research/adreno-830/notes/silicon-architecture.md), "Table 3" and "Contradictions"
+  Named as grounds by: L11.2, L11.57, L11.60
+  Rests on it in all: 4 lines (f7 chain uses D11.7)
+
+D11.74  data  chain/11-gpu-and-qualcomm-driver.2.md:30  (live)
+  Fact: Ocarina of Time on Banana Native F7 build 4 (`3924821`), Qualcomm's driver, runs A (bare phone) and E (the cooler) of 4 Dec: run A's porch (cap 20, bare, status 3): GPU busy median 76.0 ms over 191 five-second windows, 95 % interval 74.8–81.5 ms (stationary bootstrap)
+  Label: [F7]
+  Source: [timeline](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run A rows with 3,200–3,400 draws; [derived.tsv](../chain-inbox/2026-12-05-expert-measurement-gaps/derived.tsv); checked at the source, read 5 Dec
+  Named as grounds by: L11.33
+  Rests on it in all: 2 lines (f7 chain uses D11.74)
+
+D11.75  data  chain/11-gpu-and-qualcomm-driver.2.md:31  (live)
+  Fact: Ocarina of Time on Banana Native F7 build 4 (`3924821`), Qualcomm's driver, runs A (bare phone) and E (the cooler) of 4 Dec: run E's porch at status 0 (the cooler, every cap at its top): GPU busy median 48.6 ms over 72 windows, 95 % interval 48.5–48.6 ms
+  Label: [F7]
+  Source: [timeline](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run E rows 03:35–03:41 with over 2,500 draws; [derived.tsv](../chain-inbox/2026-12-05-expert-measurement-gaps/derived.tsv); checked at the source, read 5 Dec
+  Named as grounds by: L11.33
+  Rests on it in all: 2 lines (f7 chain uses D11.75)
+
+D11.76  data  chain/11-gpu-and-qualcomm-driver.2.md:32  (live)
+  Fact: Ocarina of Time on Banana Native F7 build 4 (`3924821`), Qualcomm's driver, runs A (bare phone) and E (the cooler) of 4 Dec: the GPU clock read at each window's end at run A's porch had a median of 734 MHz and an interquartile range of 660–734 MHz; at run E's porch it was 1,200 MHz throughout
+  Label: [F7]
+  Source: [timeline](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), `gpu_mhz_now`; checked at the source, read 5 Dec
+  Named as grounds by: L11.33
+  Rests on it in all: 2 lines (f7 chain uses D11.76)
+
+D11.8  data  chain/11-gpu-and-qualcomm-driver.md:41  (live)
+  Fact: From 1,050 MHz up the memory request is at its top, so 1,100 and 1,200 MHz add clock by voltage alone. A memory performance-mode bit is set from DDR 2,736 MHz, so by default on every step from 734 MHz up; what it does is not in the source.
+  Label: [doc] (Galaxy S25+ kernel source)
+  Source: [Adreno 830](../research/adreno-830/README.md), "Clock steps and memory bus"
+  Named as grounds by: L11.4, L11.38
+  Rests on it in all: 3 lines (f7 chain uses D11.8)
+
+D11.81  data  chain/11-gpu-and-qualcomm-driver.2.md:37  (live)
+  Fact: Run E, Link's porch over Kokiri village, cap 20, Keep cave walls on: the fast and slow phases record the same frame (3,075–3,090 draws, 907–908 render passes, 10.0 submissions in 14.0 parts, about 20,433 encoder calls, about 2,466 occlusion reports and 788–789 passes closed by the split a frame). Fast (03:25:19–44, thermal 2, GPU 1,050–1,200 MHz, CPU caps 2,745 / 2,649–2,841): 17.6–18.4 fps, replay recording 54.3–56.8 ms a frame (its CPU 25.7–27.3), GPU busy p50 51.1–54.2 ms; encoder busy 39.73 ms for 20,434 calls (1.94 µs a call). Slow (line 12958, status 1, caps 3,532 / 4,473, GPU 1,200): 11.2 fps, recording 88.8 ms (its CPU 43.4), GPU 48.5 ms; encoder busy 59.84 ms for 20,433 calls (2.93 µs, ×1.51). Per call: passes 12.0–12.4 against 18.6 µs (1,820–1,821 calls), push descriptors 1.06–1.07 against 1.76, draws 0.57–0.58 against 0.97, part submits 0.23–0.26 against 0.32 ms; barriers 0.18 ms a frame in both. The replay's own draw path 2.24–3.21 against 5.92 µs a draw (resolve 0.09 → 0.15, images+pass+key 0.67–0.68 → 1.11, pipeline 0.12 → 0.20, sets 1.14–2.09 → 4.08). In both phases the frame interval equals the recording time; the GPU nearly bounds the fast frame and idles about 40 ms of the slow one.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log), pace and cost lines 10737–10817 (10759–10760, 10769–10770, 10816–10817) and 12958–12959; replay and encoder lines 10780–10781 and 11057–11058; occlusion lines 10785 and 11062; [chain-inbox/2026-12-04-fold7-runs/timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv), run-e rows 03:25:19–03:25:44
+  Named as grounds by: L10.35, L20.36
+
+D11.86  data  chain/11-gpu-and-qualcomm-driver.2.md:42  (live)
+  Fact: In the SM-F966U kernel source (from a mirror), every heat and QoS path that caps the GPU lands in one level, apart from `max_pwrlevel` and the GMU's own throttle: the cooling device sets `thermal_pwrlevel`; a write to `thermal_pwrlevel` or `max_gpuclk` (KGSL) or to `/sys/kernel/gpu/gpu_max_clock` sets a PM QoS request, which the QoS notifier turns into `pmqos_max_pwrlevel`; reading `thermal_pwrlevel` gives the larger of the two. Refines D11.10: the Fold 7's kernel (from a mirror): every path lands in one level, D11.86. Refined by D11.104.
+  Label: [doc] (SM-F966U kernel source of 27 Aug 2025, from a mirror)
+  Source: `graphics-kernel/kgsl_pwrctrl.c` lines 339–353, 504–530, 1919–1962, 1983–2008 and 1254–1274
+  Named as grounds by: L5.57, L5.60, L11.30
+  Rests on it in all: 4 lines (f7 chain uses D11.86)
+  Open items that would move it: O10.18
+
+D11.89  data  chain/11-gpu-and-qualcomm-driver.2.md:45  (live)
+  Fact: The kit's GPU clock and cap over adb, as the kit's code reads after the merge of 6 Dec 2026: `f7 bench`'s sample reads `gpuclk` and, where adb refuses it, the GPU's `clock_mhz` (in MHz), whatever app is running, GameNative's and Dolphin's too, and logs beside it the heat and user cap levels (`thermal_pwrlevel`, `max_pwrlevel`; 0 is the top step) and the ceiling `max_clock_mhz` beside the step table's top step (`caps_mhz`). `f7 heat check` reads the clock the same way and the cap from `max_gpuclk`, else `max_clock_mhz`; it judges the cap by `thermal_pwrlevel` only where adb gives neither, and leaves it to "the runner's own pace line" only where none of the three reads. `heat check` and `heat wait` read `gpu_clock_stats`; `bench` reads no clock statistics, and nothing reads `min_pwrlevel`. `f7 doctor` prints "gpuclk refused, but clock_mhz reads (…)" where `clock_mhz` reads, and only where both are refused "GPU clock not readable over adb on this firmware: bench's GPU clock column stays empty", when `bench` too warns that the GPU clock column stays empty. On this phone `f7 doctor` found `gpuclk` refused on 2 and 3 Dec (D11.12, D10.57): the kit's old 'not readable' line came from those live reads, not from a test fixture (report 13, finding 2, as corrected on 4 Dec). adb read `clock_mhz` on 5 Dec, phone idle (D11.107), not yet during a game (O11.2). Partly replaces C2.5: its Status's last sentence, the sample step's GPU clock. Partly replaces D11.90: that adb had never been tried on the GPU clock, and the test fixture. Partly replaces D11.89: the two messages. Partly replaces C7.6: a GameNative run's GPU clock. Partly replaces O9.6: its GPU clock expectation. Partly replaces D5.43: the unreadable GPU cap. Refined by D7.67. Refined by L11.44.
+  Label: [doc] (the kit's code; report 13); [F7] (D11.12, D10.57, D11.107)
+  Source: [bench.py](../kit/f7kit/bench.py), `SAMPLE_SCRIPT` (`@@GPU`, `@@GPUMHZ`, `@@GPULEVEL`, `@@CEIL`), `parse_sample` and the sampler's GPU warning; [heat.py](../kit/f7kit/heat.py), `CHECK_SCRIPT`, `parse`, `judge` and `gpu_stats`; [doctor.py](../kit/f7kit/doctor.py), the `gpu_sysfs` probe and its check; [13-measurement-gaps/README](../research/13-measurement-gaps/README.md), finding 2
+  Named as grounds by: L7.34, L10.37, L11.37, L11.39, L11.44, B11.7
+  Rests on it in all: 46 lines (f7 chain uses D11.89)
+
+D11.91  data  chain/11-gpu-and-qualcomm-driver.2.md:47  (live)
+  Fact: Galaxy S25+ kernel source (same SM8750; the 1,200 MHz bin, `qcom,sku-codes` FC_AC and FC_UNKNOWN, boot level 13): voltage corner by level: 0 1,200 MHz TURBO_L4, 1 1,100 TURBO_L3, 2 1,050 TURBO_L1, 3 967 NOM_L1, 4 900 NOM, 5 832 SVS_L2, 6 734 SVS_L1, 7 660 SVS_L0, 8 607 SVS, 9 525 LOW_SVS_L1, 10 443 LOW_SVS, 11 389 LOW_SVS_D0, 12 342 LOW_SVS_D1, 13 222 LOW_SVS_D2 (the boot level), 14 160 LOW_SVS_D3. Adaptive clock distribution (`qcom,acd-level`) is set on levels 0–11 and absent on 12–14. Re-read on 5 Dec in the GoRhanHee mirror's `sun-v2-gpu-pwrlevels.dtsi`; adds corners and ACD to D11.3 and D11.6. Refines D11.82.
+  Label: [doc]
+  Source: [adreno-830/performance-power-observability](../research/adreno-830/notes/performance-power-observability.md), "Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part)"
+  Named as grounds by: L5.67, L11.38
+  Rests on it in all: 3 lines (f7 chain uses D11.91)
+
+D12.49  data  chain/12-turnip-and-driver-loading.md:79  (live)
+  Fact: An SM-F966U's property dump (another owner's Fold 7, One UI 8.0) names two updatable driver packages, Samsung's com.samsung.gamedriver.sm8750 and Qualcomm's pre-release com.qualcomm.qti.gpudrivers.sun.api35. Both are preinstalled on a Canadian SM-F966W (Android 17), Samsung's as an empty placeholder; Qualcomm's contents unknown.
+  Label: [F7-other] (another owner's); [report] (the SM-F966W)
+  Source: [firmware 06](../research/13-fold7-firmware-and-android/06-open-questions-answered.md), section 16; [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.4
+  Named as grounds by: L10.19, L11.16, L11.45, L12.18, S12.14
+  Rests on it in all: 11 lines (f7 chain uses D12.49)
+
+D12.57  data  chain/12-turnip-and-driver-loading.md:87  (live)
+  Fact: One probe on Graphics Driver Version System would show which wrapper code runs: an adapter named 'Wrapper(…)', or shader model 5.1 without wave ops, would mean the public wrapper.
+  Label: [inferred]
+  Source: [Adreno 830](../research/adreno-830/README.md), section 4.1
+  Named as grounds by: L11.35, L12.22, S12.13, B12.2
+  Rests on it in all: 34 lines (f7 chain uses D12.57)
+
+D12.58  data  chain/12-turnip-and-driver-loading.md:88  (live)
+  Fact: Report 13's lead: if the pre-release package holds a real driver, an F7 build can try it without root; first look inside it over adb for .so files (none means a placeholder). Never commit the APK.
+  Label: [lead]
+  Source: [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.8
+  Named as grounds by: C1.11, L10.19, L11.16, L12.18, B12.1
+  Rests on it in all: 11 lines (f7 chain uses D12.58)
+
+D13.32  data  chain/13-wine-proton-fex.md:64  (live)
+  Fact: `f7 doctor` checks Android's phantom-process limit (`settings_enable_monitor_phantom_procs`, `max_phantom_processes`) and passes only when the monitor is off; otherwise it warns that Android may kill Wine's child processes and names Developer options › Disable child process restrictions as the cure. Refined by D10.131, D17.57.
+  Label: [doc]
+  Source: [doctor.py](../kit/f7kit/doctor.py)
+  Named as grounds by: L1.16, L10.45, L13.22, L17.16
+  Rests on it in all: 10 lines (f7 chain uses D13.32)
+
+D14.3  data  chain/14-dxvk.md:36  (live)
+  Fact: Qualcomm's side of the gate, from other phones: Vulkan 1.3.284 passes, every required extension is listed (maintenance5 and 6, load/store-op-none, robustness2, depth-clip enable), and three 512.800 dumps give 256 bytes of push constants and BC textures. Robustness2's feature bits are not in the dumps, and not every required core feature was checked. Turnip's source has them all; its builds report Vulkan 1.4, but through GameNative's Wrapper the probe saw 1.3.284.
+  Label: [8E] (FauxVkDB, three dumps); [F7-other] (another owner's Fold 7, One UI 9); Turnip [doc]; the unchecked rows [lead]
+  Source: [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2; [Adreno 830 notes](../research/adreno-830/notes/translation-layers.md), "Requirements: what each layer needs"
+  Named as grounds by: L11.35, L14.2, L14.25, L14.46, L14.78
+  Rests on it in all: 6 lines (f7 chain uses D14.3)
+
+D16.22  data  chain/16-gamenative-app.md:52  (live)
+  Fact: Both public wrapper sources (GameNative/mesa 43688d9, Pipetto-crypto) rename the GPU 'Wrapper(…)' and drop all subgroup operations (shader model 5.1); the probe shows neither. GameNative's download server was blocked to the report, so the phone's wrapper package was never opened. Refined by D16.93.
+  Label: [doc]
+  Source: [Adreno 830 report](../research/adreno-830/README.md), sections 4.1 and 11
+  Named as grounds by: L11.35, L12.22, L15.5, L16.18, B16.10
+  Rests on it in all: 37 lines (f7 chain uses D16.22)
+
+D17.56  data  chain/17-gamenative-settings.2.md:19  (live)
+  Fact: Android trims child processes beyond 32, a default unchanged in Android 17's source, and Wine's processes are children of GameNative. Developer options › Disable child process restrictions lifts it; AOSP stores it as a `persist.` property, so it survives a reboot, and resets it when the Developer options master switch goes off. Its name on this Android 16 firmware was not checked; a third-party page shows it on One UI 9.0. Refines S17.32. Refined by D10.266.
+  Label: [doc]; [report] (the One UI 9.0 name)
+  Source: [fps/06](../research/fps/06-memory-and-platform-stability.md), section 5
+  Named as grounds by: L10.45, L17.16
+  Rests on it in all: 5 lines (f7 chain uses D17.56)
+
+D18.114  data  chain/18-banana-native.2.md:72  (live)
+  Fact: 1 Dec sessions as the app counts lines: the official v0.3.54 without the arena stood at 33,488 (51 %) when play began, 40,705 (62 %) at most, and was killed in the background, not at the limit; the F7 build's earlier session was at 21,029 (32 %) about 30 s in, with 142 arena blocks and none refused, and closed for memory later in the save load with 626 blocks and none refused. A 19-minute and a 95-second log do not compare. Refines D7.23.
+  Label: [F7]
+  Source: [memory-maps/03](../research/memory-maps/03-the-fold-7-map-budget.md), section 4
+  Named as grounds by: L10.40
+
+D18.122  data  chain/18-banana-native.2.md:80  (live)
+  Fact: Banana Native `DM_MEM_FILEBACK` (default 1 for the `shader` kind, every game; the RAM saver sets kinds `shader,texture`): matching pools become a shared mapping of an unlinked sparse file in the app's cache folder, so the kernel drops clean pages instead of compressing them into zram. Texture pools qualify from `DM_MEM_FILEBACK_MB` (64) up, and each area load then writes what it streams to flash
+  Label: [doc]
+  Source: Banana Native v0.3.54 (41b24b42ee), `docs/env_switches.tsv`, lines 150–152; [design patterns 01](../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), "P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver"
+  Named as grounds by: L10.45, L18.29
+
+D18.160  data  chain/18-banana-native.3.md:31  (live)
+  Fact: On the owner's phone Banana Native F7 read the system driver's pipeline cache at each stored session's start: 66,505,497 bytes (stamp: 2,106 shaders) on 1 Dec 2026, 122,833,451 (3,433) in the second session of 2 Dec, 132,097,662 (3,760) at the title warm-up of 3 Dec, 132,097,662 (3,776) at run A and 132,183,275 (3,779) at run E on 4 Dec. Refines D18.56: the cache's size at each later stored start.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5; the stored logs' lines 361 (1 Dec), 358 (2 Dec), 356 (3 Dec), 357 (run A), 356 (run E)
+  Named as grounds by: L10.47, L18.50
+
+D18.161  data  chain/18-banana-native.3.md:32  (live)
+  Fact: In the same five stored starts on the owner's phone (1 Dec 2026 to run E, 4 Dec), Banana Native F7's prewarm list for the system driver held 3,469, 3,473, 3,476, 3,476 and 3,478 pipeline keys, and its long-compile list 128, 188, 195, 195 and 195 shaders.
+  Label: [F7]
+  Source: [research/12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5; the stored logs' lines 363–364 (1 Dec), 360–361 (2 Dec), 358–359 (3 Dec), 359–360 (run A), 358–359 (run E)
+  Named as grounds by: L10.47, L18.50
+
+D18.162  data  chain/18-banana-native.3.md:33  (live)
+  Fact: The owner's phone's system-driver pipeline cache for Banana Native F7 grew by 85 % from the 1 Dec 2026 start to the second session of 2 Dec, by 7.5 % to the title warm-up of 3 Dec (written by a session or save the stored logs do not show) and by under 0.1 % from then to run E on 4 Dec.
+  Label: [inferred]
+  Source: [research/12-fold7-heat-fix/03-runner-cool-profile](../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 5; the stored logs' pipeline-cache lines (1 Dec to run E)
+  Named as grounds by: L10.47, L18.50
+
+D18.32  data  chain/18-banana-native.md:61  (partly replaced: see D18.52, D18.53)
+  Fact: **Partly replaced by D18.52, D18.53.** Was: "The warm-up is unfinished: on 2 Dec the prewarm thread took 45 % of the CPU time, with 200+ slow compiles, and its list never finished (D5.41); the cable, swapping and a warm phone were not separated from it. The 1 Dec logs counted 258, 200 and 200 slow compiles (200 is the logging limit). No log shows a finished list." Refined by D5.241.
+  Label: [F7]; [inferred] (the causes)
+  Source: [manifest](../kit/manifests/oot-switch2.json), "results"
+  Named as grounds by: L10.34, L12.28, L18.11, L18.12, S18.12, B18.4, B18.7
+  Rests on it in all: 23 lines (f7 chain uses D18.32)
+
+D18.52  data  chain/18-banana-native.2.md:10  (live)
+  Fact: Banana Native F7 build 4's pipeline warm-up finished on the Fold 7: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` at the title screen on 3 Dec 2026 (warm-up log line 501), and in 3.5 s at run A's start on 4 Dec (run A log line 460). Partly replaces D18.32: the warm-up finished on 3 Dec (4.7 s) and in run A (3.5 s). Refined by D18.102. Refined by D18.148. Refined by D18.152, D18.153.
+  Label: [F7]
+  Source: [warm-up log](../research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log) line 501; [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log) line 460
+  Named as grounds by: L10.32, L18.19
+
+D18.53  data  chain/18-banana-native.2.md:11  (live)
+  Fact: No `took … ms (prewarm)` slow-compile line appears in the Fold 7's Ocarina warm-up log of 3 Dec 2026 or in runs A and E of 4 Dec Refined by D18.102.
+  Label: [F7]
+  Source: [warm-up log](../research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log); [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log); [run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log)
+  Named as grounds by: L10.32, L18.19, L18.50
+
+D2.20  data  chain/02-recompiled-ports.md:40  (partly replaced: see D11.12, D11.89)
+  Fact: **Partly replaced by D11.12, D11.89.** Was: "The readings a benchmark needs come without root: `dumpsys SurfaceFlinger`, `gfxinfo`, `thermalservice`, the CPU clocks, logcat. The GPU clock files are 'usually readable'; check per firmware". On this phone's firmware `f7 doctor` found `gpuclk` not readable over adb (2 Dec 2026), but adb reads the GPU's `clock_mhz` (5 Dec: D11.107), and `f7 bench` and `heat check` read it where `gpuclk` is refused (D11.89); the other readings stand Refined by D7.89, D7.90.
+  Label: [doc]
+  Source: 03, section 4.2
+  Named as grounds by: L2.9, L11.6
+  Rests on it in all: 8 lines (f7 chain uses D2.20)
+
+D20.39  data  chain/20-measurement.md:60  (live)
+  Fact: GPU cycles a frame (GPU ms × the GPU cap in MHz; the floor read 100 % in every play window, so the cap is the clock) change far less with the clock than GPU ms does: Link's house 25.3 k at 1,200 MHz (18 windows) against 24.3 k at 900 MHz (92) in run E and 23.6–24.5 k at 607–1,100 MHz in run A; the porch 58.3 k at 1,200 MHz (run E, 169 windows) against 55.1 k at 734 and 53.7 k at 660 MHz (run A, 92 and 76), while GPU ms nearly doubles. Cycles a frame isolate the work from the cap the cooler changes; they are not quite clock-free (about 5–8 % lower at the lower clocks)
+  Label: [F7] (the windows); [inferred] (the reading)
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv); D5.81, D5.101, D5.102; computed by checker V3; checked by [verify-V3](../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V3.md), N
+  Named as grounds by: L5.104, L11.34, L18.25, L20.10
+  Rests on it in all: 5 lines (f7 chain uses D20.39)
+
+D20.63  data  chain/20-measurement.md:84  (live)
+  Fact: GPU cycles a frame (GPU busy × GPU clock) grow with the draw count in Ocarina's three stored logs of 3–4 Dec (the title warm-up and runs A and E, Banana Native F7 build 4), pooled: a median of 1,025 draws cost 24.2 M cycles (304 windows), 1,462 draws 36.0 M (12), 2,404 draws 47.2 M (13), 3,207 draws 58.1 M (381). A straight line through the first and last bins, 8.3 M + 15.5 k cycles a draw, sits 5 M under the second bin and 1.6 M under the third
+  Label: [F7]
+  Source: [village_analysis.py](../chain-inbox/2026-12-04-sonnet-max-research-village-encoder/village_analysis.py) table 2
+  Named as grounds by: L11.34
+  Rests on it in all: 3 lines (f7 chain uses D20.63)
+
+D20.77  data  chain/20-measurement.2.md:22  (live)
+  Fact: `f7 heat check` keeps a pass mark of at most 4,000 MiB in compressed swap. Minutes after a restart of the owner's Fold 7, 4,706 MiB was there again (D5.60), and the 3-4 Dec sessions began at 2.9-3.9 GiB, so the check's old advice (restart) did not clear a fail; since the merge of 5 Dec 2026 it says close the other apps (Recents › Close all) and wait a few minutes. Refines D5.43: the swap mark's advice now says close the other apps (5 Dec).
+  Label: [F7] (the swap readings); [doc] (the kit's code)
+  Source: [2026-12-04-fold7-runs](../chain-inbox/2026-12-04-fold7-runs/data.md), D5.60, D5.82, D5.83, D5.101, D5.102
+  Named as grounds by: L11.36, L11.37
+
+D3.11  data  chain/03-ocarina-runner.md:31  (partly replaced: see D18.107, D10.166)
+  Fact: **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android's low-memory killer closed Ocarina on a 12 GB Galaxy S25 (Banana issues #236, #338), and one process reached 66,085 memory maps against the kernel's default limit of 65,530 (#357) Refined by D18.100."
+  Label: [doc]; [8E] (12 GB Galaxy S25) for the kills
+  Source: 06, section 2.2 (OoT Native, engineering notes) and sections 3.1, 3.4; 07, section 1 (Expected outcome) and section 2 (row "Memory-map exhaustion")
+  Named as grounds by: L3.8, L3.11, L3.18, L10.45
+  Rests on it in all: 8 lines (f7 chain uses D3.11)
+
+D3.21  data  chain/03-ocarina-runner.md:41  (live)
+  Fact: Banana Native v0.3.54 keeps one pipeline cache file per driver in the game's temporary folder (`vk_pipelines[-<driver>]-fp0.bin`): a custom driver, named by its folder, keeps its own, "so switching drivers leaves the system driver's cache alone". A file whose header names another vendor, device or pipeline-cache ID, as a new build of the driver does, is dropped and the run starts empty ("… is another driver's: started empty"). A file saved with another shader library, which every rebuild or shader update changes, is still read while its changed or dropped shaders, over every update it was carried across, number at most half its unchanged ones (`DM_VK_PCACHE_KEEP`, default 50); past that the run starts empty. Since 18 Nov 2026 the prewarm list of earlier runs' pipeline keys is per driver too (`vk_pipelines-system.keys` for the phone's own); it names shaders and pipeline state, not driver code, so it outlives a new build of the driver
+  Label: [doc]
+  Source: v0.3.54 (41b24b42ee): `dm/gfx/vk_android/vka_pso.c` lines 141–238 and 1005–1011, `vka_pckeep.h` lines 72–94, `vka_shader.c` line 200, `vka_fpenv.h` lines 47–58, `vka_driver.c` lines 26–29 and 129–133, read 3 Dec 2026
+  Named as grounds by: L3.25, L10.4, L10.32, L10.34, L10.47, L18.2, L18.4, L18.49, L18.50, B18.3
+  Rests on it in all: 30 lines (f7 chain uses D3.21)
+  Open items that would move it: O18.15
+
+D5.105  data  chain/05-heat.2.md:58  (live)
+  Fact: In run E (4 Dec 2026: as run A, with the Black Shark Magnetic Cooler 6 Pro), medians of the five-second lines by thermal status and frame cap: status 2 on the porch (20 cap, 89 lines) headroom 0.89, GPU cap 1,200 MHz, CPU caps 3,532 / 4,473, 11.9 fps; status 0 in Link's house in play (30 cap, 167 lines) headroom 0.77, GPU cap 900 MHz (900 on 92, 1,200 on 25, 967 on 21), CPU caps 2,400 / 2,438, 28.8 fps; status 0 on the porch (20 cap, 80 lines) headroom 0.70, every cap at its top, 12.0 fps
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L5.29, L5.37, L5.53, L5.83, C5.14, L10.33, L20.37
+  Rests on it in all: 12 lines (f7 chain uses D5.105)
+
+D5.106  data  chain/05-heat.2.md:59  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged) at thermal status 3, medians: headroom 0.98, CPU caps 1,996 / 1,958 MHz; in Link's house (30 cap, 151 lines) GPU cap 660 MHz and 21.8 fps, on the porch (20 cap, 180 lines) 734 MHz and 12.2 fps
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L5.29, L5.37, L5.53, C5.14, L10.33, L20.37
+  Rests on it in all: 12 lines (f7 chain uses D5.106)
+
+D5.11  data  chain/05-heat.md:36  (live)
+  Fact: At 23:30 one compile thread, `vk-prewarm`, had used 51.98 of the app's 178.09 CPU-seconds (29%) by the first pause, about 85 s in, more than any game thread, and took 98–99% of a core in the steady scene. It ran one compile at a time, because under 4,608 MiB was free (4,374 MiB when it began). 1,930 pipelines were made this run, against 3,469 on its list, and the list never finished. Compressed swap in use grew from 625 to 8,443 MiB (7.6 GiB more) between the first frame and about 131 s Refined by D5.260. Refined by D5.262.
+  Label: [F7] (the owner's phone)
+  Source: 12/01, section 6; log 365, 380, 384, 1229, 1487, 1521, 1533 and 1585
+  Named as grounds by: L5.5, L5.12, L5.86, L5.97, L10.32
+  Rests on it in all: 41 lines (f7 chain uses D5.11)
+
+D5.117  data  chain/05-heat.2.md:70  (live)
+  Fact: The Fold 7's thermal HAL reports itself as "ThermalHAL AIDL 3" and lists seven sensors with these Android types: AP 0 (CPU), BAT 2, SUBBAT 2, SKIN 3, USB 4, PA 5, CP 12 (modem). Its list of cooling devices is empty in all three dumps of 3–4 Dec, so Samsung's clock limits are not visible through Android's thermal API
+  Label: [F7]
+  Source: [dump 3 Dec](../research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt) lines 21–30 (`ThermalHAL AIDL 3 connected: yes`; `Current cooling devices from HAL:` followed by nothing); the same in [dump A](../research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt) and [dump E](../research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt) (re-read)
+  Named as grounds by: L11.30
+
+D5.12  data  chain/05-heat.md:37  (live)
+  Fact: Android closed the 22:23 session during its first save load from an empty pipeline cache, after one 35.7 s frame, with 1,554 MiB available and 2,324 MiB of the game in swap. The log stops without a crash or GPU-hang line; the kill came after the app went to the background Refined by D6.43.
+  Label: [F7] (the owner's phone); that memory was the cause is [inferred]
+  Source: 12/01, section 8 (row 22:23); `kit/manifests/oot-switch2.json`, the third and fifth `results` entries; build 3 analysis, item 21 and "User actions"
+  Named as grounds by: L3.18, L5.28, L7.8, L10.4, L10.32, L18.29, L19.29
+  Rests on it in all: 39 lines (f7 chain uses D5.12)
+
+D5.16  data  chain/05-heat.md:41  (live)
+  Fact: A Galaxy S25+ (SM-S936U, Android 17) running this runner logged its CPU caps at 1,996 / 1,958 MHz at thermal status 0 (headroom about 0.8): 57% and 44% of the two clusters' top clocks. On the owner's phone the 22:23 overlay read 2,227 / 2,246 MHz at status 2, and at 23:30 the 1,996 / 1,958 pair appeared at status 4 Refined by D5.206.
+  Label: [8E] (Galaxy S25+, upstream issue #145); [F7] (the owner's phone)
+  Source: 12/01, section 8 (after the ladder); W12-3; log 1444–1574
+  Named as grounds by: L5.10, L5.20, L5.65, L5.83, L7.9, L7.22, L10.3, L10.33, L18.35
+  Rests on it in all: 50 lines (f7 chain uses D5.16)
+
+D5.3  data  chain/05-heat.md:28  (partly replaced: see D5.40, D11.5)
+  Fact: **Partly replaced by D5.40, D11.5.** Was: "The GPU clock the system allowed, against the top step of 1,200 MHz: at status 2, 607–967 MHz in play (08:05) and 443–660 in menus and the save load (22:23); at status 3, 389–607 in play (08:05 and 23:20) and 660 in menus (23:20); at status 4, 160 or 222 MHz, the two lowest steps, on all 26 five-second lines (23:30). 1,200 MHz was read once, as play began at 08:05 at status 1 or 2. Status 0 has not been seen". It holds for 1 Dec; on 2 Dec a session started at status 0, its cap at 1,200 MHz for 2 minutes
+  Label: [F7] (the owner's phone)
+  Source: 12/01, section 8 (the ladder) and section 1; log 484–1590, the second `GPU MHz` number
+  Named as grounds by: L5.1, L5.2, L5.6, L5.57, L11.1, L11.2
+  Rests on it in all: 84 lines (f7 chain uses D5.3)
+
+D5.364  data  chain/05-heat.6.md:10  (live)
+  Fact: `sched_setaffinity` fails with EPERM unless the caller's effective user ID equals the target thread's real or effective user ID or it holds CAP_SYS_NICE (Linux man page), so the unrooted adb shell cannot pin another app's threads; affinity must come from inside the app (Banana Native's `DM_VK_AFF_ALL`, GameNative's Processor Affinity). Whether One UI keeps the mask is untested
+  Label: [doc]
+  Source: [research/13-measurement-gaps/notes/gap-cpu-heat-budget](../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), "C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked)"
+  Named as grounds by: L10.44
+
+D5.41  data  chain/05-heat.md:66  (live)
+  Fact: In that session the phone was at thermal status 2 from 122 s on, while the game was still at the title and menus (19 draws a frame, 2.6 ms of GPU); headroom went from 0.76 to 0.99, +0.026 a minute, and the kit's verdict for the 451 s was HOT. The prewarm compile thread had taken 66 s of the first 147 s of CPU time (45%), with 200 or more slow compiles, and its list never finished
+  Label: [F7] (the owner's phone)
+  Source: [oot-switch2.json](../kit/manifests/oot-switch2.json), "results, the 2 Dec entry, observed (first line)"
+  Named as grounds by: L5.23, L5.24, L10.34, L18.11
+  Rests on it in all: 31 lines (f7 chain uses D5.41)
+
+D5.42  data  chain/05-heat.md:67  (partly replaced: see D5.61, D5.105)
+  Fact: **Partly replaced by D5.61, D5.105: the logs give caps up to the top pair, 3,532 / 4,473 MHz, at the title screen on 3 Dec and in run E; the manifest's records still give none above 2,227 / 2,246.** Was: "Its CPU caps were 1,996 / 1,958 MHz at thermal status 0 (headroom 0.82) for the first minutes, with brief 2,227 / 2,246, then 960–1,785 MHz once hot: the record calls it the first reading on this phone of Samsung's ceiling for the app at status 0, as on a Galaxy S25+. No session record gives a CPU cap above 2,227 / 2,246 MHz (the 08:05 record gives only its lowest)"
+  Label: [F7] (the owner's phone)
+  Source: [oot-switch2.json](../kit/manifests/oot-switch2.json), "results, the 2 Dec entry, observed (second line)"; [STATE.md](../research/STATE.md), "The phone (from its own logs)"
+  Named as grounds by: L5.20, L5.22, L5.23, L5.25, L5.26, L5.44, L7.22, L10.3, L10.33
+  Rests on it in all: 71 lines (f7 chain uses D5.42)
+
+D5.471  data  chain/05-heat.7.md:27  (live)
+  Fact: On the Galaxy Z Fold 7, Settings › Display › Motion smoothness set to Standard caps the panel at 60 Hz, not at 30 (GSMArena's Fold 7 review, 18 Jul 2025: "The standard caps the refresh rate to 60Hz"); not measured on the owner's phone Refined by D10.272.
+  Label: [report] (GSMArena, a Fold 7 review)
+  Source: [research/12-fold7-heat-fix/05-samsung-settings](../research/12-fold7-heat-fix/05-samsung-settings.md), section 5
+  Named as grounds by: L10.50
+  Open items that would move it: O9.45
+
+D5.48  data  chain/05-heat.md:73  (live)
+  Fact: At 23:30 the first heat reading (log 123), before the Vulkan device (163) and frame 1 (390, 11.7 s), capped the CPU at 960 of 3,532 and 1,017 of 4,473 MHz, 27% and 23% (1,017 is the prime cores' lowest clock). All at status 4 the caps rose to 1,785 / 1,689 in the light menus as headroom fell from 1.13 to 1.09, fell back to 960 / 1,017 in the scene load (78–92 s, headroom 1.10–1.11) and reached 1,996 / 1,958 in the 3D scene; headroom 1.09 came with three pairs Refined by D5.206. Refined by D18.149.
+  Label: [F7] (the owner's phone); [report] (the lowest clock)
+  Source: 12/01, sections 1 and 3; L1-2, L1-5; W3, "Found by the re-check"; log 123, 163, 390, 484–1590
+  Named as grounds by: L5.26, L10.35
+  Rests on it in all: 34 lines (f7 chain uses D5.48)
+
+D5.60  data  chain/05-heat.2.md:13  (live)
+  Fact: On the Fold 7, 4,706 MiB was in compressed swap at the heat check at 01:28 on 4 Dec 2026, minutes after a fresh restart (before run A); zram is RAM and starts empty at boot, so the swap had refilled
+  Label: [F7]; [inferred] (refilled)
+  Source: [readings.tsv](../chain-inbox/2026-12-04-fold7-runs/readings.tsv), RR3; [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md)
+  Named as grounds by: L5.33, L10.24, L10.38, L11.36, L11.37
+  Rests on it in all: 8 lines (f7 chain uses D5.60)
+
+D5.75  data  chain/05-heat.2.md:28  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged) thermal status 3 held from 01:47 to the end of the log at 02:14, at headroom 0.94–1.03 (331 five-second lines)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L5.103, L11.28, L18.36
+  Rests on it in all: 13 lines (f7 chain uses D5.75)
+
+D5.76  data  chain/05-heat.2.md:29  (live)
+  Fact: In run A's status-3 stretch (4 Dec 2026, 01:47–02:14, bare Fold 7, 331 lines) the GPU cap ran 525–1,100 MHz, 607–734 on 287 lines; the CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 (175 lines) and 1,785 / 1,689 (106 lines)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv)
+  Named as grounds by: L7.36, L11.28
+  Rests on it in all: 13 lines (f7 chain uses D5.76)
+
+D5.77  data  chain/05-heat.2.md:30  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged), Link's house at the 30 cap, about 1,055 draws, at thermal status 3 (126 five-second lines): 21.9 fps median, GPU busy 36.0 ms a frame at a GPU cap of mostly 607–660 MHz (107 lines; 660 on 65)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows with 1,000–1,100 draws; medians)
+  Named as grounds by: L5.31, L5.103, L11.28, L18.36, L20.5, L20.12, L20.35
+  Rests on it in all: 20 lines (f7 chain uses D5.77)
+
+D5.78  data  chain/05-heat.2.md:31  (live)
+  Fact: In run A's Link's house (4 Dec 2026, bare Fold 7, status 3, 126 lines, medians) the host's frame, the replay thread's recording, took 45.5 ms: 33.0 of its own CPU, 11.3 waiting for the encoder thread, 2.1 for the GPU; the encoder thread ran 22.1 ms on a core, 13.9 of it in 576 pass calls (begin, end and clear; about 286 render passes)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows with 1,000–1,100 draws; medians)
+  Named as grounds by: L5.31, L11.28, L20.5, L20.12, L20.35
+  Rests on it in all: 18 lines (f7 chain uses D5.78)
+
+D5.79  data  chain/05-heat.2.md:32  (live)
+  Fact: In run A (4 Dec 2026: Ocarina on Banana Native F7 build 4, system driver, the bare Fold 7 open and unplugged), Link's porch facing the village at the 20 cap, about 3,250 draws, at thermal status 3 (191 five-second lines): 12.2 fps median, GPU busy 76.0 ms a frame at a GPU cap of 660–734 MHz (172 lines; 734 on 95)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows with 3,200–3,400 draws; medians)
+  Named as grounds by: L7.48, L11.27, L11.28, L18.36, L20.7
+  Rests on it in all: 16 lines (f7 chain uses D5.79)
+
+D5.80  data  chain/05-heat.2.md:33  (live)
+  Fact: In run A's porch view (4 Dec 2026, bare Fold 7, status 3, 191 lines, medians) the replay's recording took 82.1 ms: 40.8 of its own CPU, 39.2 waiting for the encoder, 1.5 for the GPU; the encoder thread ran 58.1 ms on a core, 31.8 of it in 1,869 pass calls (about 933 render passes)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-a rows with 3,200–3,400 draws; medians)
+  Named as grounds by: L11.27, L11.28, L20.7
+  Rests on it in all: 15 lines (f7 chain uses D5.80)
+
+D5.91  data  chain/05-heat.2.md:44  (live)
+  Fact: In run E (4 Dec 2026: as run A, with the Black Shark Magnetic Cooler 6 Pro), Link's house at the 30 cap, about 1,025 draws, 03:11:29–03:24:54 (162 five-second lines): thermal status 0 throughout, headroom 0.73–0.80; GPU cap 1,050–1,200 MHz to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12); CPU caps 2.0–2.7 GHz (policy 0)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:11–03:24 at cap 30)
+  Named as grounds by: L5.31, L5.34, L5.98, L5.108, L7.32, L11.28, L18.38, L20.5, L20.6, L20.12, L20.35, L20.37, L20.38
+  Rests on it in all: 29 lines (f7 chain uses D5.91)
+
+D5.92  data  chain/05-heat.2.md:45  (live)
+  Fact: In run E's Link's house (4 Dec 2026, Fold 7 with the cooler, status 0, 162 lines) Ocarina ran 28.8 fps median, 29.7 from 03:16 (107 lines; recording start to GPU end 46.0–54.2 ms)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:11–03:24 at cap 30)
+  Named as grounds by: L5.31, L5.34, L7.32, L11.28, L20.5, L20.6, L20.12, L20.35, L20.37, L20.38
+  Rests on it in all: 27 lines (f7 chain uses D5.92)
+
+D5.93  data  chain/05-heat.2.md:46  (live)
+  Fact: In run E's Link's house (4 Dec 2026, status 0, medians, then the range) GPU busy 27.0 ms a frame (21–29); the replay's recording 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 pass calls (281 render passes)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:11–03:24 at cap 30)
+  Named as grounds by: L5.31, L5.34, L7.32, L11.28, L20.5, L20.6, L20.12, L20.35, L20.37, L20.38
+  Rests on it in all: 27 lines (f7 chain uses D5.93)
+
+D5.94  data  chain/05-heat.2.md:47  (live)
+  Fact: In run E (4 Dec 2026, the Fold 7 with the cooler), Link's porch facing the village at the 20 cap, about 3,090 draws: thermal status 2 from 03:25 to 03:33 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 at 03:29:41–56), status 1 at 03:33–03:34, then status 0 from 03:34:33 to 03:41:01 (78 lines, headroom 0.68–0.74)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:25–03:41)
+  Named as grounds by: L5.44, L7.48, L11.27, L11.28, L20.7
+  Rests on it in all: 16 lines (f7 chain uses D5.94)
+
+D5.95  data  chain/05-heat.2.md:48  (live)
+  Fact: In run E's last porch stretch at status 0 (4 Dec 2026, 03:34:33–03:41:01, 78 lines) the caps were at their top: GPU 1,200 MHz on 76 lines, CPU 3,532 / 4,473 on 64 (the prime cores ran 1,017 MHz on 43; the windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283); Ocarina ran 11.95 fps median (11.3–14.7)
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:34–03:41)
+  Named as grounds by: L5.44, L11.27, L11.28, L20.7
+  Rests on it in all: 16 lines (f7 chain uses D5.95)
+
+D5.96  data  chain/05-heat.2.md:49  (live)
+  Fact: In run E's status-0 porch stretch (4 Dec 2026, 78 lines, medians) GPU busy was 48.6 ms a frame; the replay's recording 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms
+  Label: [F7]
+  Source: [timeline.tsv](../chain-inbox/2026-12-04-fold7-runs/timeline.tsv) (run-e rows 03:34–03:41)
+  Named as grounds by: L5.44, L5.108, L11.27, L11.28, L20.7
+  Rests on it in all: 17 lines (f7 chain uses D5.96)
+
+D6.10  data  chain/06-ocarina-picture-and-build.md:30  (live)
+  Fact: A hot phone compiles pipelines several times slower, so pop-in lasts longer: Banana's notes give 30–60 ms a pipeline at full clocks and 150–500 ms with the CPU thermally capped at 1 GHz (device not named). On the owner's phone at thermal status 4, with the CPU capped at 0.96–2.0 GHz, the 200 prewarm compiles it logged (the runner's logging limit) took 54–6,395 ms each (median 438 ms): one a 72 ms cache hit, the 199 cache misses 120,752 ms in all (median 453 ms). The prewarm never finished
+  Label: [doc] (Banana's `rendering.md`); [F7] (the owner's phone)
+  Source: 03, section 8 ("Clock caps"); [report 12's evidence L5](../research/12-fold7-heat-fix/evidence/L5-the-runner-projects-own-guidance-and-device-reports.md), row L5-8; [report 12's evidence L1](../research/12-fold7-heat-fix/evidence/L1-the-session-log-of-1-december-2026.md), row L1-4 and its re-check; log3, the 200 "took … ms (prewarm)" lines (recounted 3 Dec; the hit is L497), L365 (the prewarm's start, 3,469 keys) and no end line ("prewarm: N of M pipeline keys in …", `vka_pso.c`); `kit/manifests/oot-switch2.json`, results of 1 Dec (the logging limit); build 3 analysis, "The phone runs hot"
+  Named as grounds by: L6.5, L10.32, L18.22
+
+D7.17  data  chain/07-thirty-fps-floor.md:39  (partly replaced: see D7.33, D7.34)
+  Fact: **Partly replaced by D7.33, D7.34.** The refresh grid. GameNative's **FPS limiter** under Gamescope gates on the display's real vblank grid [doc]. At 120 Hz a 30 cap shows each frame for 4 refreshes (33.3 ms) and a one-refresh miss lasts 41.7 ms, a 24 fps frame; at a 40 cap a miss lasts 33.3 ms, still a 30 fps frame; at 60 Hz a 40 cap alternates 16.7 and 33.3 ms [inferred]. Banana Native's frame step counts 1/60 s vsyncs whatever the panel does [doc]. The rest held only from a 60 cap, where v0.3.54 steps back at 28.3 ms (31.7 is upstream's later value); at a 30 cap nothing steps down or back. Was, after "does": "; frames that steadily cost more than about 34.3–35.0 ms are shown for 50 ms, 20 fps [inferred, scaled from the documented 60 fps rule]; the step returns to 30 only after 30 frames within about 31.7 ms, a rule not yet run on Android [doc]. One step-down therefore costs at least about 30 frames at 50 ms, about 1.7% of that minute [inferred]"
+  Label: [doc], [inferred] (arithmetic)
+  Source: FPS 05, sections 1 and 2; FPS 07, section 1 (the limiter table)
+  Named as grounds by: L7.3, L7.6, L7.12, L7.20, L7.23, L10.50, L17.10
+  Rests on it in all: 56 lines (f7 chain uses D7.17)
+
+D7.26  data  chain/07-thirty-fps-floor.md:48  (partly replaced: see D18.27, D20.67)
+  Fact: **Partly replaced by D18.27, D20.67: Banana Native's rate was read from its own log, on both screens; GameNative's and Dolphin's are still unread.** Was: "The refresh rates the owner's phone offers, as `f7 doctor` read them on 2 Dec 2026: 120, 80, 60, 48, 30, 24 and 10 Hz. The doctor merges what it finds into one list, so it does not say which screen offers which mode or which mode is active; the rate each app gets, folded or open, is still unread"
+  Label: [F7] (the owner's phone)
+  Source: [STATE.md](../research/STATE.md), "The phone (from its own logs)"; [doctor.py](../kit/f7kit/doctor.py)
+  Named as grounds by: L7.20, L7.23, L7.37, L10.14, L10.50
+  Rests on it in all: 35 lines (f7 chain uses D7.26)
+
+L10.11  logic  chain/10-phone-platform.md:104  (partly replaced: see D10.173)
+  From: D10.18, D10.19, D10.20, D13.23, D5.31
+  Therefore: **Partly replaced by D10.173.** Was: "The CPU is two clusters: cpu0–5, six performance cores to 3,532 MHz, and cpu6–7, two prime cores to 4,473 MHz, as report 03 inferred, so run K's mask 63 (cpu0–5) keeps threads off the prime cores. The 8 Elite's flags have LRCPC, LRCPC2 and LSE2 but no LRCPC3, SVE, SME or MTE; this phone's own Features line is unread"
+  Named as grounds by: L10.35, C10.4, C10.10
+  Rests on it in all: 6 lines (f7 chain uses L10.11)
+  Open items that would move it: O10.1
+
+L10.14  logic  chain/10-phone-platform.md:107  (live)
+  From: D10.24, D7.26, D7.27, D18.27
+  Therefore: Samsung's 1–120 Hz is the panels' variable range; the doctor's seven modes (120, 80, 60, 48, 30, 24, 10 Hz, both screens merged) are those it found above 1 Hz. The rate an app gets is read only for Banana Native, in one hot session (1 Dec): the cover panel about 30 Hz after each 30 fps vote, often about 120; the inner screen 30 Hz after an unfold, then about 120 despite a fresh vote; for other apps it is unread
+  Named as grounds by: L10.50, C10.6
+  Rests on it in all: 3 lines (f7 chain uses L10.14)
+  Open items that would move it: O10.7, O10.28
+
+L10.3  logic  chain/10-phone-platform.md:96  (partly replaced: see L10.33)
+  From: D10.4, D10.8, D10.9, D10.10, D11.15, D13.28, D5.16, D5.42
+  Therefore: **Partly replaced by L10.33.** Was: "An update replaces the system side (Android 16 to 17), Android's rules and, with each One UI, the GPU driver; on the firmware read (the carrier model's for 8.5 and 9) it keeps the kernel branch android15-6.6, the 4 KB pages, the vendor API 202404 and most likely Samsung's CPU ceiling for the app: an S25+ on Android 17 reads 1,996 / 1,958 MHz at status 0 (D5.16), as this phone on 16 (D5.42)"
+  Named as grounds by: L10.9, L10.33, C10.1, C10.3
+  Rests on it in all: 16 lines (f7 chain uses L10.3)
+
+L10.4  logic  chain/10-phone-platform.md:97  (live)
+  From: D11.15, D11.26, L11.12, D18.9, D3.21, D11.24, D5.12
+  Therefore: The GPU gains almost nothing from it: One UI 9's stock driver is still a Vulkan 1.3.284 driver, adding one extension and newer shader compilers but no `VK_QCOM_queue_perf_hint`, so no new clock control (D11.24); its six new presentation extensions come from Android 17's loader; and the new driver build empties the runner's pipeline cache, so the warm-up compiles again, as in the 22:23 session Android closed, most likely for memory (D5.12) Refined by L10.32. Refined by L10.34.
+  Named as grounds by: L10.32, L10.34, C10.1
+  Rests on it in all: 12 lines (f7 chain uses L10.4)
+
+L10.7  logic  chain/10-phone-platform.md:100  (live)
+  From: D10.43
+  Therefore: Once an update is installed in the other slot, a restart boots into it, so the restart before a session (S10.8) could finish an update the owner did not mean to take [inferred]: look at Settings › Software update first
+  Named as grounds by: L10.47, C10.1, C10.5, S10.8
+  Rests on it in all: 16 lines (f7 chain uses L10.7)
+  Open items that would move it: O10.24
+
+L11.29  logic  chain/11-gpu-and-qualcomm-driver.2.md:73  (live)
+  From: D11.60, D6.33
+  Therefore: In dense views on the Fold 7 the frame is set by CPU-side recording in Qualcomm's driver (about 1,800 render-pass begins and ends a frame), not by GPU time or heat: fewer passes is the lever, and Keep cave walls' occlusion split makes most of them. Shorter draw distance helps only as far as it removes passes [inferred]
+  Named as grounds by: C5.17, L11.31, C11.13, L20.36
+  Rests on it in all: 7 lines (f7 chain uses L11.29)
+  Open items that would move it: O9.13
+
+L20.14  logic  chain/20-measurement.md:103  (live)
+  From: D20.44, D20.45, D20.46, D20.47
+  Therefore: The frame is not the slowest of three stages. The replay thread records, then waits for the encoder to drain, so their times add, less the part the encoder does while the replay thread still records: period = max(1000 / cap, R + E − V, G + c_g), with R the replay thread on a core, E the encoder on a core, V their overlap, G GPU busy and c_g = 3.7 ms (95 % 0.8–5.0). From the measured stage times this form misses the period by 2.0 % (mean absolute, 716 windows of runs A and E; in sample, as V and c_g are fitted on them); max(R, E, G) misses by 14.3 % and is 23 ms short at the cooled porch (16 fps where 12 was measured); R + E + G is 98 % over [inferred]
+  Named as grounds by: L11.34, L20.17, L20.33, L20.34, C20.5
+  Rests on it in all: 9 lines (f7 chain uses L20.14)
+
+L5.37  logic  chain/05-heat.2.md:114  (live)
+  From: D5.105, D5.106, D11.60, C5.13 (replaced)
+  Therefore: The Fold 7's clock caps for Banana Native follow the app's load against its frame target as well as heat: in run E, at status 2 and missing its 20 target on the porch, every cap was at its top, and at status 0 too while it missed it; at status 0 in Link's house, near its 30 target, the caps were lower (GPU 900, CPU 2,400 / 2,438 MHz); in run A at status 3 they were low (1,996 / 1,958). A governor fed by the app's performance hints (the pace line reports an ADPF present period) fits; a skin-step table or a fixed policy does not [inferred; mechanism open]. Partly replaces L5.20: the 1,996 / 1,958 pair is no ceiling for the app: the caps follow its load as well as heat. Partly replaces L7.22: the status-0 ceiling is not a fixed policy: the caps rose to the top when the app missed its target.
+  Named as grounds by: L5.53, L5.90, C5.14, L10.33, L18.35, L20.37
+  Rests on it in all: 10 lines (f7 chain uses L5.37)
+  Open items that would move it: O9.21, O10.34
+
+O11.6  open item  chain/11-gpu-and-qualcomm-driver.md:166  (live)
+  The missing data: Test 7: the DirectX 12 probe on the phone's own Qualcomm driver; later, Enhanced on it
+  How to get it: As kit/wine/tools/d3d12probe/README.md, set as the passing run but with Graphics Driver Version: System (keep Graphics Driver: Wrapper); rename Download/F7/d3d12-probe.txt first; read the second pass. Once Enhanced runs on Turnip (O9.4), one start on System at VKD3D Feature Level 12_0.
+  Needs: the phone and GameNative with the probe's container
+  We expect: 11_1 and shader model 6.0, tiled resources failing: no sparse aliasing in the phone's log (D15.8); 6.0 is reasoned from another 8 Elite phone's 512.800.72.
+  It decides: C11.4, L11.22: 12_0 or more makes the system driver a second option for Enhanced
+  Named as grounds by: L11.35
+
+O14.1  open item  chain/14-dxvk.md:155  (live)
+  The missing data: Does each driver pass DXVK's 53 required rows, and which of hang mode's extensions (D14.37) has each? Refined by O14.17.
+  How to get it: A Vulkan Hardware Capability Viewer report of each driver checked against data/vulkan-features.tsv (B14.2), or an info-level run on each: from 2.7, 'Skipping: …' names a missing row.
+  Needs: phone, adb; a Direct3D 11 program for DXVK's own check
+  We expect: Both pass: other phones' lists have every required extension, and the phone's log shows null descriptors. For hang mode, AMD buffer markers on Turnip only, as in those lists.
+  It decides: C14.1, C14.3, S14.6
+  Named as grounds by: L11.35, L14.51
+
+S10.1  setting  chain/10-phone-platform.md:138  (live)
+  Setting: Software update (hold)
+  Where: Settings › Software update: leave Download and install alone
+  Effect: Keeps binary 5, driver 512.800.39, the filled pipeline caches and the full recovery menu
+  State: in use: the standing decision (C5.5, C10.1)
+  From: C10.1, D10.4
+  Named as grounds by: L10.47
+  Open items that would move it: O10.24
+
+S10.8  setting  chain/10-phone-platform.md:145  (live)
+  Setting: Restart before a session Refined by D10.177.
+  Where: Restart the phone, wait two minutes and open nothing else (report 12's checklist); look at Settings › Software update first
+  Effect: Swap refills within minutes: 4,706 MiB at a check minutes after a restart on 4 Dec (D5.60), 8,036 MiB at the 2 Dec start; the start check refuses over 4,000 MiB
+  State: untested: run A began after one, with 4,706 MiB in swap (D5.60); no A/B
+  From: D10.15, D5.43, D5.44, L10.7
+  Named as grounds by: C5.12, L10.47
+  Rests on it in all: 4 lines (f7 chain uses S10.8)
+  Open items that would move it: O10.24
+
+S18.8  setting  chain/18-banana-native.md:128  (live)
+  Setting: Advanced switches, Hidden layers off Refined by L18.29. Refined by D18.341.
+  Where: Game page › Performance › Advanced: Background pipelines (restart), Instanced draws, Classic render passes, RAM saver, GPU timing, Extra environment; Fast FP16 (Turnip only; place not recorded); Hidden layers off under Game › Game options
+  Effect: Background pipelines on skips a draw whose pipeline is not built, after up to 200 ms in the F7 build (D6.22); off, a new pipeline holds the frame (D18.43). Classic and Instanced lost the GPU for a tester on Turnip; RAM saver (never Strong) only if Android keeps killing the game; Hidden layers off drops a shader's draws everywhere
+  State: unknown: no record lists them; advice: Background pipelines on for warm-ups and frame rate, off once warm for pictures; the rest off, Extra environment empty unless a test names a line
+  From: D18.20, D18.22, D18.43, D6.22
+  Named as grounds by: L3.18, L10.45
+  Rests on it in all: 5 lines (f7 chain uses S18.8)

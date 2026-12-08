@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D13.110	ok	fex Source/Tools/LinuxEmulation/LinuxSyscalls/Syscalls.h:56 at pin (// #define DEBUG_STRACE); Source/Tools/FEXServer/ArgumentLoader.cpp:20 (-f foreground); expert/fex/08 How to check:291-293	none	none
+D13.111	ok	src: fex Source/Windows/ARM64EC/libarm64ecfex.def, WOW64/libwow64fex.def; pin efe2bb7c6 2026-12-02; expert/fex/09-wine-arm64ec-and-wow64.md s1	none	none
+D13.112	ok	src: fex Source/Windows/Common/CRT/Misc.cpp:19 InitEnv; ARM64EC/Module.cpp:745-749 (LoadConfig with _environ); WOW64/Module.cpp; Source/Common/Config.cpp	none	none
+D13.113	ok	src: fex Source/Windows/ARM64EC/Module.S:56-61 (and x17, x17, #~6 // NEP + AH)	none	none
+D13.114	ok	src: fex Source/Windows/ARM64EC/Module.cpp:326-346,741-742; Module.S:144-147; git show aad2c969b (28 Sep 2026, tags FEX-2610, FEX-2611)	none	none
+D13.115	ok	src: fex libarm64ecfex.def (20 names, 4 DATA), libwow64fex.def (23 names); ARM64EC/Module.cpp:1072-1182 (After on Alloc, Free, Protect, UnmapView, ReadFile; none on MapView/MemoryDirty); Common/Priv.h:62; git dd63548cb 25 Sep 2026 FEX-2610	none	none
+D13.116	ok	src: fex Source/Windows/ARM64EC/Module.cpp:1240 (EmulatorStackSize 0x40000), 1278-1287 (EFlags 0x202, MxCsr 0x1f80, ControlWord 0x27f); 0x27f has PC bits 8-9 = 10b = 53-bit	none	none
+D13.117	ok	src: fex Source/Windows/WOW64/Module.cpp:668-682 (zero-bits (1U<<31)-1, 0x2ecd2ecd, WOW64_CPUFLAGS_SOFTWARE), 545-561 (uint32_t ReturnRAX)	none	none
+D13.118	ok	git in ~/.cache/expert-src/fex: 07a51e7f6 (20 Nov 2026; tags: FEX-2612 only; not in FEX-2611.1), af0494046 (8 Sep 2026; FEX-2610); FEX-2612 tag date 2026-12-04; expert/fex/09-wine-arm64ec-and-wow64.md s5	none	none
+D13.119	ok	src: fex Source/Common/Config.cpp:487-535 (LoadConfig), 59-71 (AppOverrides first match); FEXCore/Source/Interface/Config/Config.cpp:136-141 (LoadOrder)	none	none
+D13.120	ok	src: fex Source/Common/Config.cpp:35-83 (Config object, ERROR_AND_DIE_FMT on bad JSON, non-error if no Config section)	none	none
+D13.121	ok	src: fex Source/Common/Config.cpp:613-629 (GetHomeDirectory, +4), 671-715 (GetConfigDirectory), 719-740 (GetCacheDirectory); Source/Windows/Common/PortabilityInfo.h; Config.cpp:491-498	none	none
+D13.122	ok	src: fex FEXCore/Source/Interface/Context/Context.h:467-478; Config.json.in TSOEnabled true, VectorTSOEnabled false, MemcpySetTSOEnabled false	none	none
+D13.123	ok	src: fex Config.json.in defaults (SmallTSCScale true:149-151, VolatileMetadata true, SMCChecks MTRACK:594, HideHypervisorBit false, HalfBarrierTSOEnabled true, StrictInProcessSplitLocks false, KernelUnalignedAtomicBackpatching true, MonoHacks true); kit/wine/patches/0008 line 62 (four variables removed)	none	none
+D13.124	ok	src: fex Source/Windows/Common/Logging.cpp:42-46 (SilentLog default true returns early); no OutputLog use under Source/Windows; Config.json.in:737-745 (ExtendedVolatileMetadata only WoW64/arm64ec); ARM64EC/Module.cpp:763,807,811 (wine_get_version gate, StartupSleep)	none	none
+D13.125	ok	expert/fex/09 s6 lines 203,445 ([inferred], not tried); chain show D8.16, D13.311; src: Config.cpp:503-518	none	none
+D13.126	ok	src: fex Source/Windows/Common/TSOHandlerConfig.h:13-33	none	none
+D13.127	ok	src: fex Source/Windows/UnixLib/FEXUnixLib.cpp:30,39,48,52-70; research/fps/notes/gtav-translation-stack.md:191; research/13-wine-proton/02-open-questions-answered.md:138 (nothing shows acceptance)	none	none
+D13.128	ok	src: fex FEXCore/Source/Interface/Core/Core.cpp:582-591,680-691; FEXCore/Source/Interface/Core/OpcodeDispatcher.h:2648-2651; Source/Windows/Common/ImageTracker.cpp:43-75,185-200	none	none
+D13.129	ok	src: fex Source/Common/VolatileMetadata.h:20-49; ImageTracker.cpp:185-203; git 852e93aa7 (1 Jun 2026; tags FEX-2608, FEX-2609)	none	none
+D13.130	ok	expert/fex/09 s7 'In flight' (PR #6150 opened 22 Nov, open on 3 Dec; Odin 3 figures 280% to 52%, 45 to 58 fps); web claim not re-fetchable here: report only	none	none
+D13.131	ok	git in fex: feee41a76 (5 Nov 2026, tag FEX-2612), 0ec72ac1a (5 Nov 2026, tag FEX-2611.1, ancestor check passes); expert/fex/09 s7	none	none
+D13.132	ok	src: fex Source/Windows/ARM64EC/Module.cpp:942-945 (ForcedAssert -> NtTerminateProcess 0x42)	none	none
+D13.133	ok	src: fex Source/Windows/ARM64EC/Module.S:64,101; Module.cpp:953 (0xD4395FC0), 819-870 (comment 'We need WINE patches'); FEXCore/Source/Interface/Core/JIT/JIT.cpp:794-799; git 71444c94b (13 Nov 2026, tag FEX-2612)	none	none
+D13.134	wrong	git in fex: 5b5ac681f author and commit date 2026-11-22 ('Wow64: Implement fault-free synchronous signals'), first tag FEX-2612; expert/fex/04:220 and 09:264 also say 22 Nov. src: Source/Windows/Common/Exception.h:48-90 (mappings fine)	The line gives the date of `5b5ac681f` as 25 Nov 2026; the commit is dated 22 Nov 2026.	Replace '(`5b5ac681f`, 25 Nov 2026)' with '(`5b5ac681f`, 22 Nov 2026)'.
+D13.135	ok	src: fex Source/Windows/ARM64EC/Module.cpp:457,539,611,1003 (TODO, inside if constexpr (false)); git 18cc74cae (20 Oct 2026, tags FEX-2611, FEX-2611.1); kit/wine/README.md patch 0005 row; chain D8.19	none	none
+D13.136	ok	src: fex Source/Windows/Common/InvalidationTracker.cpp:17-18,345-347; FEXCore/Source/Interface/Core/Core.cpp:644-652; chain D8.40 (marked Refined by D13.136)	none	none
+D13.137	ok	src: fex Source/Tools/LinuxEmulation/LinuxSyscalls/SyscallsSMCTracking.cpp:137-144; chain D17.24, D13.51, D13.42	none	none
+D13.138	wrong	git in fex: 179b4423a 'Wine: Change behaviour around SMC and NtReadFile' dated 2026-09-04, tags FEX-2609, FEX-2609.1. src: Source/Windows/Common/InvalidationTracker.cpp:155-166,266-288; ARM64EC/Module.cpp:1206 (P5R.exe)	The year is wrong: '4 Sep 2326'; the commit is dated 4 Sep 2026.	Replace '(4 Sep 2326, FEX-2609)' with '(4 Sep 2026, FEX-2609)'.
+D13.139	ok	git in fex: e97b18e24 (5 Jan 2026; tags FEX-2601, FEX-2603), diff takes CodeInvalidationMutex and invalidates before reprotecting; Config.json.in:594-596 (mtrack default)	none	none
+D13.140	ok	git in fex: 154ff43d7 (29 May 2026; tags FEX-2607, FEX-2608); FEXCore/include/FEXCore/Debug/InternalThreadState.h:112 (0x400000); Source/Windows/Common/CallRetStack.h:19-30	none	none
+D13.141	ok	src: fex Source/Windows/Common/CallRetStack.h:19-20,43-50 (DefaultLocation = Base + SIZE/4, DFmt 'Call-ret stack inbalance'); Source/Windows/Common/OvercommitTracker.h:30-41	none	none
+D13.142	ok	src: fex Source/Windows/Common/CPUFeatures.cpp:96-103; Source/Windows/UnixLib/FEXUnixLib.cpp:48-49,189-192 (PR_GET_TPIDRRO_CPU 0x7F1DBB0)	none	none
+D13.143	ok	src: fex Source/Common/HostFeatures.cpp:455-480; FEXCore/Source/Interface/Core/CPUID.cpp:106,205,485; kit/wine/results/2026-12-02-d3d12-probe-1.txt:9	none	none
+D13.144	ok	src: fex Source/Windows/Common/CPUFeatures.cpp:110-141; git 5009290f7 (13 Nov 2026, tag FEX-2612)	none	none

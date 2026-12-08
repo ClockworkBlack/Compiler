@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.254	ok	expert/dolphin/10 s4.1; src: dolphin git show 847ac88a (GpuDriver.cpp, GpuDriverHelper.kt); tag 2609 GpuDriverHelper.kt:41,47; merge 6b78bcf3 (2 Dec)	none	none
+D19.255	ok	expert/dolphin/02 s9; src: dolphin Source/Core/AudioCommon/Mixer.cpp:608-622; MainSettings.cpp:78; Android strings.xml:200	none	none
+D19.256	ok	expert/dolphin/07 s8-9; src: dolphin Android BooleanSetting.kt:1002, IntSetting.kt:218, StringSetting.kt:151; strings.xml:669	none	none
+D19.257	ok	expert/dolphin/07 s12; src: dolphin DriverPackageMetadata.kt:42-44, GpuDriverHelper.kt:105-125	none	none
+D19.258	ok	expert/dolphin/07 s12; src: dolphin jni/GpuDriver.cpp:62-83, GpuDriverHelper.kt:67-85, SettingsFragment.kt:323; vulkan_core.h:77-79; research/STATE.md	none	none
+D19.259	ok	expert/dolphin/07 Invariants I6; src: dolphin Settings.kt:36-45	none	none
+D19.260	ok	expert/dolphin/07 I3, s7; src: dolphin jni/MainAndroid.cpp:463-490	none	none
+D19.261	ok	expert/dolphin/07 P7, s11; src: dolphin InputOverlay.kt:314-315; strings.xml:641,654	none	none
+D19.262	ok	expert/dolphin/07 P8; src: dolphin EmulationActivity.kt:546	none	none
+D19.263	ok	expert/dolphin/08 s6.2; src: dolphin GameConfigLoader.cpp:84-118	none	none
+D19.264	ok	expert/dolphin/07 s3; src: dolphin proguard-rules.pro:1-3 at pin, tags 2603 and 2609	none	none
+D19.265	ok	expert/dolphin/07 s3; src: dolphin app/build.gradle.kts:69-111, Log.h:88-91, CMakeLists.txt:132,426; tags 2603, 2609	none	none
+D19.266	ok	expert/dolphin/07 s4; src: dolphin DirectoryInitialization.kt:94-125,320-324	none	none
+D19.267	wrong	expert/dolphin/07 s4; src: dolphin DirectoryInitialization.kt:133-148; research/STATE.md (installed Dolphin 2603a)	The example update '2203a to 2609b' names a Dolphin version that does not exist here; the phone has Dolphin 2603a installed (research/STATE.md). The code behaviour itself checks out.	Replace 'such as 2203a to 2609b' with 'such as 2603a to 2609b'.
+D19.268	ok	expert/dolphin/07 s5; src: dolphin NativeLibrary.kt:490-530, MainAndroid.cpp:569-585	none	none
+D19.269	ok	expert/dolphin/07 s6; src: dolphin EmulationFragment.kt:254 (also tag 2609), HotkeyScheduler.cpp:38,72,240-253	none	none
+D19.270	ok	expert/dolphin/07 s6; src: dolphin git show -s 98c229ef, f0ef8001; merge-base vs tag 2609	none	none
+D19.271	ok	expert/dolphin/07 s10; src: dolphin DirectoryInitialization.kt:121-129,219; FileUtil.cpp:850-853; UICommon/GameFileCache.cpp:39	none	none
+D19.272	ok	expert/dolphin/07 s10; src: dolphin UserDataActivity.kt:328; AndroidManifest.xml:39-48; strings.xml:476	none	none
+D19.273	ok	expert/dolphin/07 s15/s10; src: dolphin MainPresenter.kt:254-255; model/GameFileCache.kt:65-80	none	none
+D19.274	ok	expert/dolphin/07 s11; src: dolphin ControllerInterface/Android/Android.cpp:89,1094	none	none
+D19.275	ok	expert/dolphin/07 s13; src: dolphin AndroidManifest.xml:52-54 at pin and tag 2609	none	none
+D19.276	ok	expert/dolphin/07 s13; src: grep of Source/Android and Source/Core (no match); Common/Thread.cpp:54,149	none	none
+D19.277	ok	expert/dolphin/07 s14; src: dolphin StartupHandler.kt:22-76; MainActivity.kt:82, TvMainActivity.kt:65	none	none
+D19.278	ok	expert/dolphin/07 s14; src: dolphin AndroidManifest.xml:33; PermissionsHandler.kt:62-84; SwitchSettingViewHolder.kt:68	none	none
+D19.279	ok	expert/dolphin/07 s15; src: dolphin ConsoleListenerDroid.cpp:40, MainAndroid.cpp:74, utils/Log.kt:14-26	none	none
+D19.280	ok	expert/dolphin/07 s15; src: dolphin LogManager.cpp:24-31,236; strings.xml:430	none	none
+D19.281	ok	expert/dolphin/07 s7; src: dolphin EmulationActivity.kt:260-263; EmulationFragment.kt:191-272	none	none
+D19.282	ok	expert/dolphin/07 'How to check' line 310	none	none
+D19.283	ok	expert/dolphin/07 'In flux at the pin'; src: dolphin git show -s 847ac88a 5e03c37c, merges 6b78bcf3 (2 Dec) and 1c5badad (29 Nov); merge-base vs tag 2609	none	none
+D19.284	ok	expert/dolphin/05 s4.1; src: dolphin MainSettings.cpp:265-280 (and tag 2609), Core.cpp:938-955, Fifo.cpp:504-526; no Android hit	none	none
+D19.285	ok	expert/dolphin/05 s4.2; src: dolphin EFBInterface.cpp:39,95,144,161; VideoBackendBase.cpp:109-141,178,282	none	none
+D19.286	ok	expert/dolphin/05 s4.3; src: dolphin GraphicsSettings.cpp:192 (also 2609), EFBInterface.cpp:26-67; Data/Sys/GameSettings/GN7.ini	none	none
+D19.287	ok	expert/dolphin/05 s4.3; src: dolphin GraphicsSettings.cpp:196,221-223; SettingsFragmentPresenter.kt:1933-1939	none	none
+D19.288	ok	expert/dolphin/05 s4.3; src: dolphin VideoBackendBase.cpp:129-181; BoundingBox.cpp:75-86	none	none

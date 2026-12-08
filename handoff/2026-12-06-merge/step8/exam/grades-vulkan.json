@@ -1,0 +1,115 @@
+{
+ "discipline": "vulkan",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "partly",
+   "missed": [
+    "Must-have 2, in part: what a whole-pipeline compile cost on this phone's driver on 1 Dec: the 199 logged cache misses took 120.8 s in all, 54-6,395 ms each, median 453 ms, longest 6.4 s [F7]. The answer gives only an Odin 3's 1-4.5 s compute pipelines [8E] (D6.58) and the prewarm thread's CPU shares (D5.11, D5.41). Everything else stands: CPU-side prewarm heat on a warm, plugged-in, swapped start; no graphics pipeline library, most likely no shader objects or pipeline binaries; cache ID per build with the key list kept; the 50 % map-limit hold; run A's warm-up, cool-down, then play; Turnip no help."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: L18.22 holds it (199 misses, 120.8 s, median 453 ms, 54-6,395 ms). L18.18, whose grounds D14.8 and D11.51 the answer cites, ends 'Refined by L18.22'; L5.12, the heat link's line on the prewarm's cost (whose ground D5.11 the answer cites), does not point to it."
+   ],
+   "fixes": [
+    {
+     "link": 5,
+     "kind": "L",
+     "changes": "L5.12",
+     "text": "Append: 'What each of those compiles costs on this driver: L18.22 (1 Dec: 199 misses, 120.8 s in all, median 453 ms, 54-6,395 ms).'",
+     "label": "",
+     "source": "chain/18-banana-native.2.md line 104 (L18.22); its source research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, the 'took ... ms (prewarm)' lines, as recounted for EL9 (chain-inbox/FOLDED.tsv)"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "partly",
+   "missed": [
+    "Must-have 5: the read's limit: vkjson or a Capability Viewer report reads the raw driver; what DXVK and VKD3D-Proton see through GameNative's Wrapper can differ (the probe saw 1.3.284 where Turnip reports 1.4), so the DirectX 12 probe (and DXVK's 'Skipping:' line) stays the check for that view. The answer says only that the probe on System (O11.6) decides Enhanced 'in practice'.",
+    "Must-have 3, in small part: VK_EXT_present_mode_fifo_latest_ready is not named among the expected absences (present timing, present_id2 and present_wait2 are)."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: L11.35 holds it word for word ('reads the raw driver ... the DirectX 12 probe on that driver (O11.6) and DXVK's own Skipping: line (O14.1) stay the checks'). O11.1, the line the answer started from, lists 'Refined by O11.25, O11.28, O11.35, O11.38' but not L11.35; a find on 'raw driver wrapper' reaches it.",
+    "reasoning error: D11.29, which the answer cites (in Q4 it lists all six loader entries, fifo_latest_ready among them), holds it; the answer's Q3 list drops one."
+   ],
+   "fixes": [
+    {
+     "link": 11,
+     "kind": "O",
+     "changes": "O11.1",
+     "text": "Append to 'It decides': 'It settles the raw driver's list only; what DXVK and VKD3D-Proton see through the Wrapper stays the probe's and DXVK's Skipping: line's to show (L11.35).'",
+     "label": "",
+     "source": "research/vulkan/11-what-it-means-for-the-fold-7.md section 1, line 26 ('This reads the raw driver. What DXVK sees through GameNative's wrapper can differ'); chain/11-gpu-and-qualcomm-driver.2.md line 79 (L11.35)"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "partly",
+   "missed": [
+    "Must-have 6: on Android 16 a native runner paces with VK_GOOGLE_display_timing or Swappy on a 33.3 ms present grid [inferred], judged by the late-frame verdict, not average fps. The answer again calls display timing 'its only pacing extension' and goes on to GTA V's limiter."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error: C11.9, which the answer cites, says 'Native runners can use display timing or Swappy for a 33.3 ms present grid, judged by late frames per minute (B18.9)'; the answer took only its first sentence. Third sitting with the same miss."
+   ],
+   "fixes": []
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "partly",
+   "missed": [
+    "Point 3, in part: the trade the lower panel rate buys: about 0.1-0.3 W saved [other: Samsung's 2021 panel data; unmeasured on the Fold 7]. The answer gives the miss costs, average and worst, but not the saving.",
+    "Point 5, in part: what follows for judging: a missed refresh at 30.01 Hz lasts about 66.6 ms, under the practical rule's count of frames 'over 66.7 ms' (stats.py: x > 66.7), so that count misses them on a 30 Hz panel; and record the panel rate with every run, keep it equal in both arms of an A/B, and do not pool minutes at 30 Hz with minutes at 120 Hz. The answer has the 37.5 ms line, the P99 50 ms failure above 1 % misses and 'one run mixes rates', but not these.",
+    "Point 2, in small part: Android's loader exposes VK_GOOGLE_display_timing only when service.sf.present_timestamp is true, and Android 16 has no present-wait or present-timing extension (the answer has both in Q4, not here).",
+    "Point 6, in small part: the game default frame rate (60 if unset) applies to GameNative only where Samsung turns the gameDefaultFrameRate flag on, unknown for One UI 8.0; the answer expects 60 Hz without that condition."
+   ],
+   "cause": "chain lacks the line",
+   "causes": [
+    "reasoning error: D18.74, which the answer cites for the 17/8/4 ms averages, holds the 0.1-0.3 W saving in the same line.",
+    "chain lacks the line: no chain or staged line holds the 66.6 ms vs 'over 66.7 ms' count, nor 'keep the panel rate equal in both arms, do not pool minutes across rates' (searched 'over 66.7', '66.6', 'pool', 'both arms panel'; D20.73 and D7.47 hold the mixed rates and the P99 failure only).",
+    "line exists but was not found: D11.28 and L11.13 hold the property gate and Android 16's lack of present wait and timing; the answer cites them in Q4 but not in Q5.",
+    "chain lacks the line: D7.27 says only 'Samsung's value is unread' (the property); no line holds the gameDefaultFrameRate flag condition or that whether One UI 8.0 turns it on is unknown (D7.130 and D10.261 give the off switch and the code path)."
+   ],
+   "fixes": [
+    {
+     "link": 20,
+     "kind": "L",
+     "changes": "",
+     "text": "From D20.73, D7.47, D7.15: on a 30 Hz panel at a 30 cap a frame that misses one refresh lasts two 30.01 Hz periods, about 66.6 ms, which the practical rule's count of frames 'over 66.7 ms' (at most 2 a minute) does not count, while P99 at most 50 ms fails above 1 % misses; at 120 Hz the same miss is a 41.7 ms frame that passes both. So a floor verdict depends on the panel rate: record the rate with every run (the pace lines' 'panel' field, or bench's refresh changes), keep it equal in both arms of an A/B, and do not pool minutes at 30 Hz with minutes at 120 Hz.",
+     "label": "[inferred]; [doc] (the kit's code)",
+     "source": "kit/f7kit/stats.py lines 118-119 (practical rules), 152 ('over_66_7': x > 66.7), 210-213 (P99 50 ms; over 66.7 a minute at most 2); kit/f7kit/bench.py lines 247, 328-334 and 807-810 (refresh_changes recorded and reported), 711 (judged on run.json's rate); audit/2026-12-04-grading/03-platform-heat-measurement.md M5 ('record the measured period each minute'); checked 8 Dec"
+    },
+    {
+     "link": 7,
+     "kind": "D",
+     "changes": "D7.27",
+     "text": "Android 16's game default frame rate for a game-category app is applied only when the flag gameDefaultFrameRate() is on, and SurfaceFlinger consults the GameManager override only when the game_default_frame_rate flag is off; whether Samsung's One UI 8.0 turns the flag on, and what ro.surface_flinger.game_default_frame_rate_override holds, is unknown. So GameNative's 60 Hz expectation (O10.7, O17.2) rests on an unread flag. Refines D7.27.",
+     "label": "[doc]",
+     "source": "research/adreno-830/notes/platform-vendor-features.md, section Q5b, lines 341-347 (FrameRateOverrideMappings flag condition; 'only when the flag gameDefaultFrameRate() is on') and its Gaps, line 378; checked 8 Dec"
+    }
+   ]
+  }
+ ],
+ "score": "first: 1 correct, 3 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q5, point 5: '`f7 bench` reads SurfaceFlinger's period but only warns once' is out of date: since commit 8cc595c3 (gap 8) bench records every change of the layer's refresh rate (refresh_changes, kit/f7kit/bench.py lines 247 and 328-331) and its report lists them ('Refresh rate changed during the run', lines 807-810); it still warns once (lines 332-334) and still judges on run.json's rate (line 711). The key's line numbers also moved: verdict rules are kit/f7kit/stats.py lines 115-119 and 192-213, the warning bench.py 332-334. Does not change the grade.",
+  "Q5, point 4: as the 5 Dec note says, 'the runner does not resend the rate after a swapchain is recreated' holds only for a swapchain made without a new window (D18.75, from research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log lines 1466-1479); the lever (resend after every swapchain) stands.",
+  "Q2, point 4: as the 5 Dec note says, the 50 % map-limit hold has never been reached in a log, and on this install the warm-up finished in one start (D18.52, D18.72; research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log line 501); 'more than one start' applies to the next empty cache."
+ ]
+}

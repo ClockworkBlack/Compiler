@@ -1,0 +1,13 @@
+# expert/dolphin, link 19: the end of the 2026 note, the recipes for host-side changes, and the folder's index
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| QZD19 | Dolphin's Android native code is built `RelWithDebInfo` (`build.gradle.kts`), and debug-level log lines exist only with `_DEBUG` or `DEBUGFAST` (`Common/Logging/Log.h`), so the Android release writes no debug-level log lines. | [doc] | src | [expert/dolphin/README](../../../../../expert/dolphin/README.md), "Facts that hold across the folder" | link 19; new: a Dolphin log from the phone carries Info level at most |
+| QZD4 | Dolphin's security fixes went on after the pin: pull request #15083 ('Netplay: zero-initialize packet-relay structs') was opened on 3 Dec 2026; three bounds fixes merged in November 2026. | [doc] | report | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), "In flux at the pin" | link 19; adds to QYD18 |
+| QZD1 | A Dolphin commit's author date does not give its release: `4602199f` (Contributing.md's LLM policy) was written on 8 Mar 2026, before tag 2603, but its first release is 2606; release membership must come from `git merge-base --is-ancestor` or `git tag --contains`. | [doc] | src | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), "Pitfalls" | link 19; the method behind every "in tag 2609" line in the Dolphin slices |
+| QZD20 | Dolphin's 'Log Render Time to File' setting says it writes `User/Logs/render_time.txt` (Android `strings.xml`, desktop `AdvancedWidget.cpp`), but the tracker writes `render_times.txt` (`VideoCommon/PerformanceMetrics.h`). | [doc] | src | [expert/dolphin/README](../../../../../expert/dolphin/README.md), "Facts that hold across the folder" | link 19; new: the file to pull from the phone for NFL Street frame times |
+| QZD3 | Merge dates in the Dolphin clone: `847ac88a` by `6b78bcf3` on 2 Dec 2026, the day before the pin; `5e03c37c` (the Android menu hotkey) by `1c5badad` on 29 Nov 2026, four days before it; `4fb368cf` (draw calls split into commit and render steps) by `d182533d` on 1 Nov; `44a1e006` (Jit64 register cache) on 25 Nov; `19018c42` (cubeb update, with `126e725e` 'CMake: Set up FetchContent for Externals') on 15 Nov. None is in tag 2609. | [doc] | src | [expert/dolphin/10](../../../../../expert/dolphin/10-bleeding-edge-2026.md), "In flux at the pin" | link 19; corrects the note's 'six days before' for `5e03c37c` |

@@ -1,0 +1,839 @@
+[
+ {
+  "ours": "D30.82",
+  "theirs": "D12.124",
+  "verdict": "ours-adds",
+  "adds": "V38's base (19 Oct) lacks the fix; R3 and a late-November Banners-AIO have it, by date [inferred].",
+  "evidence": "expert/mesa/13-recipes.md:173 (24d7df7bc96 landed 8 Nov 2026); D12.28 (V38, 19 Oct 2026); D12.29 and L12.26 (R3's base 23 Nov; a Banners-AIO of 24 Nov or later). Ours' 'AIO (Nov)' is made exact as L12.26 words it.",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "(18 Sep 2026, 26.3).",
+    "new": "(18 Sep 2026, 26.3). V38's base (19 Oct) lacks it; R3 (base 23 Nov) and a Banners-AIO of 24 Nov or later have it, by date [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the builds, by date)"
+   }
+  ]
+ },
+ {
+  "ours": "D30.83",
+  "theirs": "D12.125",
+  "verdict": "ours-adds",
+  "adds": "What the tracepoint is for here: the trace that would show what V30's concurrent binning costs (L12.4).",
+  "evidence": "expert/mesa/13-recipes.md:224 (6b0df4b01a7, landed 7 Nov 2025); D12.60 (V30 is Mesa main of 25 Apr 2026, so it has the tracepoint by date); L12.4 (V30's concurrent binning). No line in links 1-20 ties the tracepoint to V30.",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "on a Perfetto or u_trace timeline.",
+    "new": "on a Perfetto or u_trace timeline: the trace that would show what V30's concurrent binning costs (L12.4), since V30's base (Mesa main of 25 Apr 2026) postdates it [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (its use for V30)"
+   }
+  ]
+ },
+ {
+  "ours": "D30.84",
+  "theirs": "D12.178",
+  "verdict": "same",
+  "why": "Theirs states it all and adds the Mesa pin and Mesa main of 5 Dec."
+ },
+ {
+  "ours": "D30.85",
+  "theirs": "D14.14",
+  "verdict": "ours-adds",
+  "adds": "What dxvk.maxMemoryBudget does on a unified-memory phone: enforceBudget is false, so it changes only when empty chunks are freed and when defragmentation starts, and does not stop allocations. D14.14 says only 'a debug cap'; the fold (VCD2, chain-inbox/FOLDED.tsv:473) judged it already in the chain, but that effect is not stated in links 1-20.",
+  "evidence": "expert/dxvk/03-memory-and-resources.md:53 (enforceBudget only for a discrete GPU that is not UMA; on the Fold 7 the budget is never enforced at allocation time), :247 (P8: expecting dxvk.maxMemoryBudget to stop allocations on the phone is a pitfall).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "dxvk.maxMemoryBudget is a debug cap.",
+    "new": "dxvk.maxMemoryBudget is a debug cap: as `enforceBudget` is false on unified memory, it changes only when empty chunks are freed and when defragmentation starts, and does not stop allocations."
+   },
+   {
+    "column": "source",
+    "old": "section 6",
+    "new": "section 6; [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), \"Pitfalls\" (P8)"
+   }
+  ]
+ },
+ {
+  "ours": "D30.86",
+  "theirs": "D14.46",
+  "verdict": "ours-adds",
+  "adds": "When the failure happens: only when all 2,048 slots of DXVK's sampler pool are alive.",
+  "evidence": "expert/dxvk/03-memory-and-resources.md:202 (MaxSamplerCount 2048; 'When all 2048 are alive, createSampler() logs ...').",
+  "edit": {
+   "column": "fact",
+   "old": "cannot allocate a sampler it logs",
+   "new": "cannot allocate a sampler, all 2,048 slots of its sampler pool (`MaxSamplerCount`) being alive, it logs"
+  }
+ },
+ {
+  "ours": "D30.90",
+  "theirs": "D14.47",
+  "verdict": "same",
+  "why": "Theirs gives every release and commit, with dates; ours' note on D14.29, D14.42 and D2.34 is a cross-reference."
+ },
+ {
+  "ours": "D30.91",
+  "theirs": "D14.48",
+  "verdict": "same",
+  "why": "Theirs states it all, with the commit message, the pin and D12.109."
+ },
+ {
+  "ours": "D30.92",
+  "theirs": "D14.49",
+  "verdict": "same",
+  "why": "Theirs states it all, with the date and the 0 before 3.2 labelled [inferred]."
+ },
+ {
+  "ours": "D30.94",
+  "theirs": "D14.50",
+  "verdict": "same",
+  "why": "D14.50 holds the DXVK requirements; the Android-strict part is D12.136 (maintenance5/6 allowed only from API level 35, hidden at 34 or lower) and L12.32 (such a zip cannot run DXVK 2.7 or later)."
+ },
+ {
+  "ours": "L30.1",
+  "theirs": "L12.55",
+  "verdict": "same",
+  "why": "Same content, with theirs' Refines note."
+ },
+ {
+  "ours": "L30.2",
+  "theirs": "L12.56",
+  "verdict": "ours-adds",
+  "adds": "The assumption under the conclusion: that V30's fork keeps upstream's wave-size rules.",
+  "evidence": "D12.274 (ir3_should_double_threadsize() since 5c0c3a20dd, landed 10 Jul 2025, and tu_shader_key_subgroup_size()); D12.60 (V30 = Mesa main of 25 Apr 2026 plus 15 fork commits). The fold recorded the assumption (chain-inbox/FOLDED.tsv:632, WSL2) but L12.56's cell lacks it.",
+  "edit": {
+   "column": "therefore",
+   "old": "assumes 32/64 subgroups [inferred].",
+   "new": "assumes 32/64 subgroups; this assumes V30's fork keeps upstream's wave-size rules of D12.274, which predate its base [inferred]."
+  }
+ },
+ {
+  "ours": "L30.3",
+  "theirs": "L12.57",
+  "verdict": "same",
+  "why": "Same content; ours' extra ground D22.27 adds nothing."
+ },
+ {
+  "ours": "L30.4",
+  "theirs": "L12.58",
+  "verdict": "ours-adds",
+  "adds": "The tie to C12.7: a fault shows only as a glitch, hang or closed app, one more reason C12.7 keeps TU_DEBUG's switches for a seen glitch or hang.",
+  "evidence": "C12.7 (TU_DEBUG=sysmem only against glitches; flushall only past a hang). The debug build and driver comparison are in L12.54. Theirs' 'most likely ... not' is right: the fold softened ours' 'never' on purpose, as no zip's build type is read (chain-inbox/FOLDED.tsv:634, WSL4; :666, WTD13). Ours' 'each switch' is too broad: C12.7 keeps noconform and nolrz whatever the fault.",
+  "edit": {
+   "column": "therefore",
+   "old": "exits the process [inferred].",
+   "new": "exits the process; one more reason C12.7 keeps TU_DEBUG's sysmem and flushall for a seen glitch or hang [inferred]."
+  }
+ },
+ {
+  "ours": "L30.4",
+  "theirs": "L12.54",
+  "verdict": "same",
+  "why": "L12.54 holds the debug build and the driver comparison; the rest of L30.4 is in L12.58 (the pair before)."
+ },
+ {
+  "ours": "L30.5",
+  "theirs": "L15.5",
+  "verdict": "ours-adds",
+  "adds": "The inference that the phone's own kernel passes Turnip's KGSL virtual-buffer probe, read from the probe's tiled resources. L15.5 says only 'resting on Samsung's kernel', and L15.3 says 'the phone's own kernel was not read', refined by D10.120 and L30.5. The fold called it 'already in the chain' (chain-inbox/FOLDED.tsv:672, WRL2), but no line in links 1-20 states it.",
+  "evidence": "D8.27; D15.2 (tiled resources need sparse binding and residency); D15.14 and D12.250 (on KGSL both come from kgsl_is_virtual_bo_supported()); expert/mesa/08-turnip-images-formats-blits.md:190 (whether the phone's kernel passes is a [lead]: the probe's result names no driver). Once L30.5 points at L15.5, L15.3's 'Refined by ... L30.5' should name this line.",
+  "new_line": {
+   "kind": "L",
+   "link": 15,
+   "cells": {
+    "from": "D8.27, D15.2, D15.14, D12.250, L15.4, L15.5",
+    "therefore": "The DirectX 12 probe created tiled resources on the set-up recorded as Turnip Gen8 V30 (D8.27); VKD3D-Proton offers them only with sparse binding and residency (D15.2), which Turnip on KGSL offers only when `kgsl_is_virtual_bo_supported()` passes (D15.14, D12.250). So the Fold 7's own kernel most likely has virtual buffers, as far as the recorded set-up is right (L15.4); expert/mesa/08 keeps this a lead, as the probe's result names no driver [inferred]. Refines L15.5: the phone's own kernel most likely has the virtual buffers its tiled resources need."
+   }
+  }
+ },
+ {
+  "ours": "L30.6",
+  "theirs": "L15.22",
+  "verdict": "same",
+  "why": "Theirs states it all and adds the dates and that V30 has neither the raised ranges nor the option."
+ },
+ {
+  "ours": "L30.7",
+  "theirs": "L12.29",
+  "verdict": "same",
+  "why": "Theirs holds the 128 MiB range, that no switch helps and AIO/R3's 2 GiB; 'it would not act on an A8xx anyway' is L15.22, and 'a fourth difference, pending' is O12.27."
+ },
+ {
+  "ours": "L30.8",
+  "theirs": "L12.3",
+  "verdict": "same",
+  "why": "The trailer rule is L12.40 (a fix reaches 26.3.x only with Fixes:, Backport-to: or Cc: mesa-stable, else Mesa 27.0) and L12.21 (before 27.0 only a build of main)."
+ },
+ {
+  "ours": "L30.9",
+  "theirs": "L12.32",
+  "verdict": "ours-adds",
+  "adds": "The caveat: L12.32 assumes GameNative's wrapper does not re-expose the extensions a strict build filters, which is unread.",
+  "evidence": "chain-inbox/FOLDED.tsv:115 (WXL1: 'Assumes the wrapper does not re-add filtered extensions (WXO2)'); O12.14 (whether the wrapper narrows or re-exposes extensions; it decides L12.32); research/adreno-830/notes/translation-layers.md:248-250. L12.32's cell does not say it rests on this.",
+  "edit": [
+   {
+    "column": "from",
+    "old": "D12.136, D14.2, O12.1",
+    "new": "D12.136, D14.2, O12.1, O12.14"
+   },
+   {
+    "column": "therefore",
+    "old": "and the Legacy launcher run on V30 is no evidence for AIO or R3.",
+    "new": "and the Legacy launcher run on V30 is no evidence for AIO or R3. This assumes GameNative's wrapper does not re-expose the filtered extensions, which is unread (O12.14) [inferred]."
+   }
+  ]
+ },
+ {
+  "ours": "L30.10",
+  "theirs": "L12.33",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "L30.11",
+  "theirs": "L12.32",
+  "verdict": "ours-adds",
+  "adds": "Which step of C14.4's version ladder first meets each extension a strict build hides, and that a 'Skipping: Device does not support required feature' line at that step points at the Turnip build, not at DXVK. The fold judged it already in L12.32 (chain-inbox/FOLDED.tsv:508, VCL1), but L12.32 names no ladder step or log line.",
+  "evidence": "D14.50 (maintenance5 required from 2.7, maintenance6 from 3.0); D14.57 (load_store_op_none from 3.0); C14.4 (the ladder 2.4.1-gplasync, gplasync 2.7.1-1, 3.1.1, 3.2); expert/dxvk/09-vulkan-requirements-and-drivers.md:61-64 (the message, with '(extension: ...)'), :249 (logged as 'Skipping:').",
+  "new_line": {
+   "kind": "L",
+   "link": 12,
+   "cells": {
+    "from": "D14.50, D14.57, D12.136, C14.4, L12.32",
+    "therefore": "In C14.4's version ladder the step from 2.4.1-gplasync to gplasync 2.7.1-1 is the first to require `maintenance5`, and 3.1.1 the first to require `maintenance6` and load-store-op-none (both required from 3.0: D14.50, D14.57); so a DXVK log line 'Skipping: Device does not support required feature … (extension: …)' at either step points at the Turnip build (D12.136), not at the DXVK version [inferred]. Refines L12.32: which ladder step first meets each hidden extension."
+   }
+  }
+ },
+ {
+  "ours": "L30.12",
+  "theirs": "L14.10",
+  "verdict": "same",
+  "why": "Theirs holds that DXVK will not hold GTA V's memory down and the killer is the limit; Turnip's missing memory priority is D12.178, the unenforced budget D14.14 (and the new line proposed for D30.85)."
+ },
+ {
+  "ours": "L30.13",
+  "theirs": "L14.22",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours says 3.x on today's Turnip is 2.6's tiler path plus 2.5's timeline semaphores. It also brings 3.0's kept image barriers and cached mapped memory (and from 3.1 every pass recorded in a secondary command buffer), which theirs names through L14.4; 2.5's semaphores stay in L14.21. The fold corrected ours on purpose (chain-inbox/FOLDED.tsv:453, VCL3). Nothing to change.",
+  "evidence": "research/upstream-dxvk/20-dxvk-on-the-fold-7.md:70, :73, :74; D14.6; L14.4."
+ },
+ {
+  "ours": "O30.1",
+  "theirs": "O12.26",
+  "verdict": "ours-adds",
+  "adds": "That there is no basis for the size of the cost either.",
+  "evidence": "Ours' we-expect ends 'no basis for the size of the cost'; theirs gives no basis for the format only. The conditional (V30's D24S8 without UBWC only if sampled) is L12.53's, which O12.26 names. No measured UBWC cost on this phone is in the chain.",
+  "edit": {
+   "column": "we expect",
+   "old": "is unread [inferred].",
+   "new": "is unread, and there is no basis for the size of the cost [inferred]."
+  }
+ },
+ {
+  "ours": "O30.2",
+  "theirs": "O12.27",
+  "verdict": "same",
+  "why": "Same item; theirs' expectation is ours' with its grounds."
+ },
+ {
+  "ours": "O30.3",
+  "theirs": "O12.28",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects a Banners-AIO of 24 Nov to carry the first of the two fixes; a build of 24 Nov cannot hold fixes that landed on 25 Nov and 2 Dec. Theirs: R3 (base 23 Nov) and an AIO of 24 Nov lack both; builds of main from 2 Dec have both.",
+  "evidence": "expert/mesa/09-ir3-compiler.md:143 (the three sync fixes landed 25 Nov 2026), :255 (a4a7807c0c5 landed 2 Dec 2026)."
+ },
+ {
+  "ours": "O30.4",
+  "theirs": "O12.13",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects all four zips to list maintenance5/6 and AIO and R3 to keep Mesa's default level 35. Mesa's default is 35, but no source gives any zip's level, and one community builder passes 34, then 36 (D12.144). Theirs: no basis per zip.",
+  "evidence": "expert/mesa/15-turnip-on-android.md:79 (default 35), :282 (34, then 36); D12.144."
+ },
+ {
+  "ours": "O30.5",
+  "theirs": "O12.14",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects the wrapper to change the device ID and name and leave the extension list alone. V30's empty '()' suffix comes from its own build, the wrapper leaves the IDs unchanged by default (0), where the probe's ID was changed is unread (D12.142), and GameNative can pass the wrapper an extension blacklist. Theirs: the ID change is unknown.",
+  "evidence": "research/adreno-830/notes/verification/custom-drivers.verify.md:244; research/adreno-830/notes/translation-layers.md:248-250; D12.72, D12.142."
+ },
+ {
+  "ours": "O30.6",
+  "theirs": "O14.1",
+  "verdict": "ours-adds",
+  "adds": "The Direct3D 9 part: whether V30 reports vertexPipelineStoresAndAtomics, and whether DXVK's ProcessVertices() works (no 'SWVP emu unsupported' in a d3d9.log).",
+  "evidence": "True at expert/dxvk/07-d3d9-and-d3d8.md:190, but held as out of scope: no game of this project runs on Direct3D 9 (chain-inbox/HELD.tsv:149, VCD6; FOLDED.tsv:509, VCO1). maintenance5/6 are among O14.1's required rows; maintenance10 on Turnip is answered in D14.48. Nothing proposed unless the owner lifts the hold.",
+  "edit": null
+ },
+ {
+  "ours": "O30.7",
+  "theirs": "O12.17",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects no switch for extensions, only FD_DEV_FEATURES. GameNative passes the container's blacklistedExtensions to the wrapper as WRAPPER_EXTENSION_BLACKLIST, so whole extensions most likely can be hidden (theirs). Ours' FD_DEV_FEATURES detail stays in D17.15.",
+  "evidence": "research/adreno-830/notes/translation-layers.md:248; chain-inbox/FOLDED.tsv:464 (VCO2: XServerScreen.kt lines 7118-7119); D17.15."
+ },
+ {
+  "ours": "O30.8",
+  "theirs": "O12.12",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects no difference because the failures name UE5 and two games and nothing says GTA V binds more than 128 MiB. The sources name at least four games (DOOM Eternal, Ratchet and Clank: Rift Apart, Memories in Orbit, Uncharted 4) besides UE5, and silence about GTA V is no basis. Theirs: unknown, no basis.",
+  "evidence": "D12.118; expert/mesa/13-recipes.md:62-66."
+ },
+ {
+  "ours": "D34.31",
+  "theirs": "D13.236",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.32",
+  "theirs": "D13.237",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours ends 'FEX's own defaults equal GameNative's Intermediate preset'. That holds for the TSO options only: Intermediate also sets X87ReducedPrecision=1 against FEX's default false. Theirs states the equality only 'in memory ordering' (L13.49), which is right; nothing to add.",
+  "evidence": "expert/fex/01-tree-build-config.md:327 (X87ReducedPrecision default false); D17.50 (Intermediate 1/0/0/1/1/1); D13.75; L13.49."
+ },
+ {
+  "ours": "D34.33",
+  "theirs": "D13.238",
+  "verdict": "same",
+  "why": "Theirs gives the formulas, from which 'TSOEnabled off switches the other two off' follows directly."
+ },
+ {
+  "ours": "D34.34",
+  "theirs": "D13.239",
+  "verdict": "ours-adds",
+  "adds": "The consequence: a game that hands data to another thread through a stack slot is not covered even by GameNative's Stability preset.",
+  "evidence": "expert/fex/06-memory-model-tso-smc-signals.md:19 (stack (RSP) accesses always plain), :62 (IsNonTSOReg; stack memory assumed thread-private); D17.21 (Stability turns every TSO option on, none of which orders RSP accesses).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "stack memory is assumed private to its thread.",
+    "new": "stack memory is assumed private to its thread, so a game that hands data to another thread through a stack slot is not covered even by GameNative's Stability preset [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the stack-slot case)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.35",
+  "theirs": "D13.240",
+  "verdict": "same",
+  "why": "Same content; ours' 'agrees with D13.27 and B13.10' is a cross-reference."
+ },
+ {
+  "ours": "D34.36",
+  "theirs": "D13.241",
+  "verdict": "conflict",
+  "right": "ours",
+  "why": "Theirs says volatile metadata turns TSO off 'for the rest of the range it covers'; both reports and theirs' own D13.128 and D13.129 say per block: in a block that lies wholly in a valid range and holds a listed instruction, the others are forced off, and a block in the range with no listed instruction keeps the global options. The fold wrote 'range' saying the code has it so (chain-inbox/FOLDED.tsv:381, Core.cpp lines 680-688 at efe2bb7), which this review could not re-read (no FEX tree here); read those lines before applying.",
+  "evidence": "expert/fex/06-memory-model-tso-smc-signals.md:81; expert/fex/09-wine-arm64ec-and-wow64.md:230-231; D13.128.",
+  "edit": {
+   "column": "fact",
+   "old": "turns it off for the rest of the range it covers.",
+   "new": "turns it off for the other instructions of each block that lies wholly in a covered range and holds a listed one; a block in the range with no listed instruction keeps the global options (D13.128)."
+  }
+ },
+ {
+  "ours": "D34.37",
+  "theirs": "D13.242",
+  "verdict": "same",
+  "why": "Theirs states the instruction choice; that the phone's FEX most likely uses ldapur/stlur is L13.57."
+ },
+ {
+  "ours": "D34.38",
+  "theirs": "D13.243",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.39",
+  "theirs": "D13.245",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.40",
+  "theirs": "D13.246",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.41",
+  "theirs": "D13.247",
+  "verdict": "same",
+  "why": "Theirs says kernel back-patching needs FEX's downstream kernel patches; 'none known on Android' is O13.14's expectation (Android kernels carry neither prctl)."
+ },
+ {
+  "ours": "D34.42",
+  "theirs": "D13.248",
+  "verdict": "ours-adds",
+  "adds": "That on the phone FEX takes the LSE forms: the Fold 7's own CPU lists atomics. Ours rests this on D13.23, which is [8E] (the phone's line unread then), and its 'locked operations are single instructions' is too broad: LOCK NEG is a casal loop and unaligned locked accesses go to FEX's emulation (D13.245).",
+  "evidence": "research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt:1 (Features: ... atomics ...); expert/fex/06-memory-model-tso-smc-signals.md:132-142.",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "Expect bad performance\".",
+    "new": "Expect bad performance\". The Fold 7's own CPU lists `atomics` (LSE; read 5 Dec 2026), so on the phone FEX takes these LSE forms, not the exclusive loops [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [F7] (the phone's `atomics` flag); [inferred] (the forms used on the phone)"
+   },
+   {
+    "column": "source",
+    "old": "section 6",
+    "new": "section 6; [the phone's CPU read](../research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt), `Features`"
+   }
+  ]
+ },
+ {
+  "ours": "D34.43",
+  "theirs": "D13.249",
+  "verdict": "ours-adds",
+  "adds": "That with `none` not even mmap, munmap or mprotect invalidate translated code. The fold left this out as 'the report's' (chain-inbox/FOLDED.tsv:389, VZD14), but the report states it from the source; CRC32 for `full` is in D13.136.",
+  "evidence": "expert/fex/06-memory-model-tso-smc-signals.md:156 ('even mmap, munmap, mprotect and shmat do not invalidate (InvalidateCodeRangeIfNecessary checks it)').",
+  "edit": {
+   "column": "fact",
+   "old": "`none` does no checks.",
+   "new": "`none` does no checks: even `mmap`, `munmap`, `mprotect` and `shmat` do not invalidate translated code."
+  }
+ },
+ {
+  "ours": "D34.44",
+  "theirs": "D13.250",
+  "verdict": "ours-adds",
+  "adds": "The consequence of the shared lock: an invalidation waits for compiles in flight and blocks new ones, so each SMC event stalls compiles in every thread.",
+  "evidence": "expert/fex/06-memory-model-tso-smc-signals.md:182 ('so an invalidation waits for compiles in flight, and a compile cannot start in the middle of one').",
+  "edit": {
+   "column": "fact",
+   "old": "Compilation holds `CodeInvalidationMutex` shared.",
+   "new": "Compilation holds `CodeInvalidationMutex` shared, so an invalidation waits for compiles in flight and no compile can start during one: each SMC event stalls compiles in every thread."
+  }
+ },
+ {
+  "ours": "D34.45",
+  "theirs": "D13.251",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.47",
+  "theirs": "D13.252",
+  "verdict": "ours-adds",
+  "adds": "'So memory grows with GTA V's thread count', and FEX Linux mode's address-space split (a 32-bit guest gets the low 4 GiB, searched top-down from 2 GiB for MAP_32BIT; a 64-bit guest the upper half of a 48-bit or larger space).",
+  "evidence": "expert/fex/06-memory-model-tso-smc-signals.md sections 9-10 (:238-286). The memory growth follows from D13.252 itself and D13.140 (4 MiB a thread). The Linux-mode address space was held as out of scope (chain-inbox/HELD.tsv:190, :191; VZD21, VZD22), and L13.28 already says FEX reserves no half of a 48-bit space on the phone's 39-bit kernel. Nothing proposed unless the owner lifts the hold.",
+  "edit": null
+ },
+ {
+  "ours": "D34.48",
+  "theirs": "D13.253",
+  "verdict": "same",
+  "why": "Same content; ours' 'agrees with D13.57 and D7.7' is a cross-reference."
+ },
+ {
+  "ours": "D34.49",
+  "theirs": "D13.254",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.50",
+  "theirs": "D13.255",
+  "verdict": "same",
+  "why": "Same content, labelled more exactly in theirs."
+ },
+ {
+  "ours": "D34.52",
+  "theirs": "D13.111",
+  "verdict": "ours-adds",
+  "adds": "That GTA V's 64-bit programs use libarm64ecfex.dll and its 32-bit helpers libwow64fex.dll. Not at the source.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md section 1 (:9-32) names no GTA V program, and an ARM64EC container may load wowbox64.dll instead of libwow64fex.dll for 32-bit code (research/fps/notes/gtav-translation-stack.md:59), so the 32-bit half is not established. The 64-bit half follows from D17.2 (64-bit Emulator FEXCore) with D13.111. Nothing to add.",
+  "edit": null
+ },
+ {
+  "ours": "D34.53",
+  "theirs": "D13.112",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.54",
+  "theirs": "D13.113",
+  "verdict": "same",
+  "why": "The exit-stub part of D34.54 is D13.113; the lazy-AFP tie is L13.48 (D13.19)."
+ },
+ {
+  "ours": "D34.54",
+  "theirs": "D13.114",
+  "verdict": "same",
+  "why": "The system-call part of D34.54 is D13.114, with more detail."
+ },
+ {
+  "ours": "D34.54",
+  "theirs": "D13.115",
+  "verdict": "same",
+  "why": "The export counts of D34.54 are D13.115."
+ },
+ {
+  "ours": "D34.54",
+  "theirs": "D13.116",
+  "verdict": "ours-adds",
+  "adds": "What 0x27f means: x87 precision control 2, 53-bit (double) precision.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:106 (x87 control word 0x27f); expert/fex/05-flags-x87-and-vectors.md:108 (precision control 2 maps to 64-bit double); bits 8-9 of 0x27f read 2 [inferred]. Ours' 'the Windows default' is in none of the repository's sources and is left out.",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "`AMD64_ControlWord`).",
+    "new": "`AMD64_ControlWord`). 0x27f sets x87 precision control to 2, double (53-bit) precision [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (0x27f read as 53-bit precision)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.55",
+  "theirs": "D13.117",
+  "verdict": "same",
+  "why": "Same content; how 32-bit x86 code runs without 32-bit ARM is D13.30."
+ },
+ {
+  "ours": "D34.56",
+  "theirs": "D13.118",
+  "verdict": "same",
+  "why": "Theirs states it all and adds the release FEX-2612."
+ },
+ {
+  "ours": "D34.57",
+  "theirs": "D13.119",
+  "verdict": "same",
+  "why": "Theirs gives the order, later winning, from which 'variables beat every file, a per-program file beats Config.json' follows; D8.16 is standing."
+ },
+ {
+  "ours": "D34.58",
+  "theirs": "D13.121",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.59",
+  "theirs": "D13.122",
+  "verdict": "ours-adds",
+  "adds": "That patch 0009's prog.exe:tso leaves vector and memcpy TSO off whatever their variables say. Not true at the source.",
+  "evidence": "prog.exe:tso (patch 0011's addition to 0009's WINE_F7_FEX_EXACT) sets only FEX_TSOENABLED=1, and the other three 'came from a marked parent, if there is one; else they are the container's' (kit/wine/patches/0011-kernelbase-Log-graphics-libraries-and-keep-the-game-.patch:18, :233, :304), so with TSOEnabled set the container's own VectorTSO and MemcpySetTSO take effect (D13.122); plain entries get all four (0009 patch:51-57; S13.6, L13.50). Nothing to add.",
+  "edit": null
+ },
+ {
+  "ours": "D34.60",
+  "theirs": "D13.123",
+  "verdict": "ours-adds",
+  "adds": "That these defaults are what 0008's removals fall back to, unless a FEX file sets them.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:200 ('The variables that 0008 removes fall back to FEX's defaults from Config.json.in'); D13.119 (files rank above defaults); D8.16 (GameNative's per-program file and Config.json).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "`MonoHacks` true.",
+    "new": "`MonoHacks` true. The variables 0008 removes fall back to these defaults, unless a FEX file such as GameNative's per-program file or `Config.json` sets them (D13.119) [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (unless a file sets them)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.61",
+  "theirs": "D13.124",
+  "verdict": "same",
+  "why": "Theirs states the options; that no run on the phone had a FEX log is D8.18 (no FEX_* variables), with O13.14 and O13.17 still open."
+ },
+ {
+  "ours": "D34.63",
+  "theirs": "D13.126",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.64",
+  "theirs": "D13.127",
+  "verdict": "same",
+  "why": "Same content; D13.127 says nothing shows the Fold 7's kernel accepting either."
+ },
+ {
+  "ours": "D34.65",
+  "theirs": "D13.128",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.66",
+  "theirs": "D13.129",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.67",
+  "theirs": "D13.130",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Label: ours has [other]; another Snapdragon 8 Elite device is [8E] by the project's label rule, as theirs has it (the fold changed it on purpose: chain-inbox/FOLDED.tsv:205, WCD21). Ours' 'the only 8 Elite figure for relaxing TSO by range' is not at the source. The facts are otherwise the same.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:242; CLAUDE.md, working rules (labels)."
+ },
+ {
+  "ours": "D34.68",
+  "theirs": "D13.17",
+  "verdict": "ours-adds",
+  "adds": "What the PR says GameNative's FEX-2611-based build carries: a fence of plain loads before metadata-forced TSO loads, which upstream FEX lacks, so the PR's Odin 3 figures come from a build that is not upstream FEX here. The fold judged D13.17 the same fact (chain-inbox/FOLDED.tsv:314, WCD22), but D13.17 says only 'a load fence next to volatile metadata'.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:243.",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "a load fence next to volatile metadata that fixed a Counter-Strike 2 crash",
+    "new": "a load fence next to volatile metadata that fixed a Counter-Strike 2 crash (FEX PR #6150, D13.130, says GameNative's FEX-2611-based build fences plain loads before metadata-forced TSO loads, which upstream FEX lacks)"
+   },
+   {
+    "column": "source",
+    "old": "section 2",
+    "new": "section 2; [expert/fex/09](../expert/fex/09-wine-arm64ec-and-wow64.md), section 7"
+   }
+  ]
+ },
+ {
+  "ours": "D34.69",
+  "theirs": "D13.131",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.70",
+  "theirs": "D13.132",
+  "verdict": "ours-adds",
+  "adds": "The diagnosis: a game or launcher on the phone that exits with 0x42 most likely points at FEX, not at the program.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:255 (ForcedAssert: NtTerminateProcess with exit code 0x42); the diagnosis is an inference (a program can exit with 0x42 itself), so [inferred].",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "(`ForcedAssert` path, `Source/Windows/ARM64EC/Module.cpp`).",
+    "new": "(`ForcedAssert` path, `Source/Windows/ARM64EC/Module.cpp`): a game or launcher on the phone that exits with 0x42 most likely points at FEX, not at the program [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the diagnosis)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.71",
+  "theirs": "D13.133",
+  "verdict": "ours-adds",
+  "adds": "That termination by another process needs Wine patches to be captured.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:287 (\"We need WINE patches to capture this properly\"), :432 (P8).",
+  "edit": {
+   "column": "fact",
+   "old": "its comment says termination by another process is still not handled.",
+   "new": "its comment says termination by another process is still not handled (\"We need WINE patches to capture this properly\")."
+  }
+ },
+ {
+  "ours": "D34.72",
+  "theirs": "D13.134",
+  "verdict": "same",
+  "why": "Theirs states it all and adds the release FEX-2612."
+ },
+ {
+  "ours": "D34.73",
+  "theirs": "D13.135",
+  "verdict": "ours-adds",
+  "adds": "The fit with F7 Wine patch 0005's finding: on ARM64EC the debug registers Rockstar's service reads come back as zero.",
+  "evidence": "kit/wine/patches/0005-server-ntdll-Report-image-names-and-debug-registers-.patch:12-13 ('The registers still read as zero'); kit/wine/README.md:17 (patch table, 0005); D8.19 (the service reads its own debug registers).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "WoW64 has hardware breakpoints since `18cc74cae` (20 Oct 2026, FEX-2611).",
+    "new": "WoW64 has hardware breakpoints since `18cc74cae` (20 Oct 2026, FEX-2611). This fits F7 Wine patch 0005's finding that on ARM64EC the debug registers, which Rockstar's service reads (D8.19), come back as zero [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the fit with patch 0005)"
+   },
+   {
+    "column": "source",
+    "old": "section 8",
+    "new": "section 8; [kit/wine README](../kit/wine/README.md), patch table (0005)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.74",
+  "theirs": "D13.137",
+  "verdict": "ours-adds",
+  "adds": "Where the Linux-mode difference matters: only in GameNative's anti-cheat mode, which runs x86-64 Wine under FEX's Linux mode.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:308; D17.24 (Enable Anti-Cheat runs the game's 64-bit programs as x86-64 Wine under FEX); D13.51; D13.42 (other x86-64 Wine builds run under Box64).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "The two frontends differ.",
+    "new": "The two frontends differ; under GameNative only the anti-cheat mode runs FEX's Linux mode, for its x86-64 Wine (D17.24, D13.51; other x86-64 Wine runs under Box64, D13.42), so only there does this matter [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (where it matters)"
+   }
+  ]
+ },
+ {
+  "ours": "D34.75",
+  "theirs": "D13.138",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.76",
+  "theirs": "D13.139",
+  "verdict": "same",
+  "why": "Theirs holds the mtrack mechanism; that it caused D8.15's write faults is D8.40 (refined by D13.136) and L13.33."
+ },
+ {
+  "ours": "D34.77",
+  "theirs": "D13.140",
+  "verdict": "same",
+  "why": "Same content; the per-thread cost under 39 bits follows from D13.140 with D13.29."
+ },
+ {
+  "ours": "D34.78",
+  "theirs": "D13.142",
+  "verdict": "same",
+  "why": "Theirs holds the SVE and TPIDRRO facts; RDPID hidden on an Android kernel is L13.41 (with D13.203)."
+ },
+ {
+  "ours": "D34.79",
+  "theirs": "D13.143",
+  "verdict": "same",
+  "why": "Theirs holds the erratum and Oryon-1; RDRAND and RDSEED off on the phone is L13.47."
+ },
+ {
+  "ours": "D34.80",
+  "theirs": "D13.144",
+  "verdict": "same",
+  "why": "Theirs states it all and adds FEX-2612; a 2611.1-based build lacking WoW64 AVX is L13.34."
+ },
+ {
+  "ours": "D34.81",
+  "theirs": "D13.145",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.82",
+  "theirs": "D13.147",
+  "verdict": "ours-adds",
+  "adds": "The two fixes to this path and their releases: 6c58fef22 (loading through the new mechanism) first in FEX-2607, 84e127a63 (TSO through the Proton path) first in FEX-2608.",
+  "evidence": "expert/fex/09-wine-arm64ec-and-wow64.md:388 (the commits, their dates and what each fixed); expert/fex/12-recipes-and-pitfalls.md:230 (84e127a63: TSO through the legacy Proton path). The first tags are in no report: the fold read them at FEX efe2bb7 (chain-inbox/FOLDED.tsv:222, WCD39) and they agree with ours; not re-read here (no FEX tree, and GitHub access to FEX is not enabled in this session).",
+  "edit": [
+   {
+    "column": "fact",
+    "old": "The log says \"FEX: Loaded FEXUnixLib\" when it loaded.",
+    "new": "The log says \"FEX: Loaded FEXUnixLib\" when it loaded. `6c58fef22` (30 Jun 2026, first in FEX-2607) fixed loading through the new mechanism and `84e127a63` (9 Jul 2026, first in FEX-2608) TSO through the Proton path."
+   },
+   {
+    "column": "source",
+    "old": "section 12",
+    "new": "section 12; the two fixes' first tags read at FEX `efe2bb7`"
+   }
+  ]
+ },
+ {
+  "ours": "D34.83",
+  "theirs": "D13.149",
+  "verdict": "same",
+  "why": "Same content, and theirs adds that FEX builds only with Clang."
+ },
+ {
+  "ours": "D34.84",
+  "theirs": "D13.150",
+  "verdict": "same",
+  "why": "Theirs states invariant I7; why patch 0009 acts at the child's creation is L13.30."
+ },
+ {
+  "ours": "D34.85",
+  "theirs": "D13.151",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "D34.86",
+  "theirs": "D13.154",
+  "verdict": "ours-adds",
+  "adds": "The AppConfig recipe for a per-program setting, GameNative issue A's ask, and the pattern for a new unix-library call (2d4f40bf7).",
+  "evidence": "The recipe is D13.125 (chain-inbox/FOLDED.tsv:200, WCD16) and issue A is B8.3. Only the pointer to 2d4f40bf7 as the exemplar for a new unix-library call (expert/fex/09-wine-arm64ec-and-wow64.md:443) is not in links 1-20; the fold left it out on purpose as 'for FEX developers' (chain-inbox/FOLDED.tsv:229, WCD47). The owner's call; nothing proposed.",
+  "edit": null
+ },
+ {
+  "ours": "D34.87",
+  "theirs": "D13.155",
+  "verdict": "same",
+  "why": "Same content."
+ },
+ {
+  "ours": "O34.4",
+  "theirs": "O13.24",
+  "verdict": "same",
+  "why": "Same item; theirs' expectation is ours', refined by O13.22."
+ },
+ {
+  "ours": "O34.5",
+  "theirs": "O13.14",
+  "verdict": "same",
+  "why": "Same item; theirs' expectation holds ours' and more."
+ },
+ {
+  "ours": "O34.6",
+  "theirs": "O13.15",
+  "verdict": "conflict",
+  "right": "theirs",
+  "why": "Ours expects 'none in Legacy (an older tool chain)'; nothing read says which tool chain built GTA V Legacy or whether its executable carries PE volatile metadata. Theirs: no basis either way. Ours' 'it decides' (D34.65, D34.66, D34.69) maps to theirs' L13.32.",
+  "evidence": "chain-inbox/FOLDED.tsv:237 (WCO2: 'no repository file bears on it')."
+ },
+ {
+  "ours": "D45.16",
+  "theirs": "O9.19",
+  "verdict": "ours-adds",
+  "why": "Mis-paired: O9.19 is the open item D45.16 answers ('Answered by D45.16'), not its twin. Pointing D45.16 at O9.19 would lose the draw counts and leave D5.194 and D5.196, which cite D45.16 for the 2,000 split, resting on an open item. Point D45.16 at the proposed line instead (in link 5 beside D5.194 and D5.196, as link 9 has no data table); the lines that also cite it for the power read (D7.45, D20.66, D20.69, L20.40, O20.21) have L20.40 beside it.",
+  "adds": "The draws a frame per scene in the six stored Ocarina logs (light rooms 750-1,250, the porch 3,000-3,500, almost none at 1,500-2,000) and the old 1,000 split that counted the house as open. The rest of D45.16 is standing: current_now refused and dumpsys's microamps in D7.40, D7.41 and D20.7; bench's watts from dumpsys in L20.40; heat check's thermal_pwrlevel in D11.89 (L11.36).",
+  "evidence": "Recounted here from the six logs in research/12-fold7-heat-fix/logs/ with the kit's parser: of 1,020 five-second lines, 429 at 750-1,250 draws, 532 at 3,000-3,500, 4 at 1,500-1,999; kit/f7kit/heatlog.py:75-80 (HEAVY_DRAWS 2,000; 'the six stored logs have almost nothing from 1,500 to 2,000'); commit 74b4f10 (5 Dec 2026: 'heat log splits scenes at 2,000 draws').",
+  "new_line": {
+   "kind": "D",
+   "link": 5,
+   "cells": {
+    "fact": "Draws a frame in the six stored Ocarina logs (1–5 Dec 2026): Link's house and other light rooms 750–1,250, the porch facing the village 3,000–3,500, almost none from 1,500 to 2,000; `f7 heat log` split light from open at 1,000, so the house counted as open, until the kit's fix of 5 Dec (commit 74b4f10) moved the split to 2,000 (`HEAVY_DRAWS`). Refines O9.19: the draw counts behind the kit's split, carried over from D45.16.",
+    "label": "[F7] (the owner's logs); [doc] (the kit)",
+    "source": "the six Ocarina logs of 1–5 Dec in [logs](../research/12-fold7-heat-fix/logs/), five-second lines; [heatlog.py](../kit/f7kit/heatlog.py), `HEAVY_DRAWS`; commit 74b4f10"
+   }
+  }
+ }
+]

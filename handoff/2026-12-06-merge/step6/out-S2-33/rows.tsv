@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.90	wrong	run A log line 106; STATE.md Read by f7 doctor; verify-V4 S-prose-b2, b5; ls chain-inbox/	Source pointer: the folder 2026-15-04-gemini-research-2 does not exist; it is 2026-12-04-gemini-research-2. Facts check out (log line 106 errno 13, 65530 assumed).	In Source cell write ../chain-inbox/2026-12-04-gemini-research-2/verification/verify-V4.md
+D10.91	ok	verify-V4 finding 3 (shell.te l.445, RD6, gpuclk mode); D7.40, D7.41, D10.57	none	none
+D10.92	ok	verify-V5 C1, finding 1 (shell.te 428-430, 486; domain.te 177-178)	none	none
+D10.93	ok	verify-V5 finding 2, tests row; logs/2026-12-05-1458-zram.txt (mm_stat, bd_stat read, no io_stat); D10.174	none	none
+D10.94	ok	verify-V4 S-prose-b3, S8 (genfs l.126, domain.te l.205, info 0444)	none	none
+D10.95	ok	verify-V4 S6(a), finding 4; verify-V5 C2, finding 3; D10.141	none	none
+D10.96	ok	verify-V4 S5, S6(b)	none	none
+D10.97	ok	verify-V4 S4	none	none
+D10.98	ok	verify-V5 S10	none	none
+D10.99	ok	verify-V5 tests row (list-modes); D10.59	none	none
+D10.100	ok	verify-V5 S15, finding 6	none	none
+D10.101	ok	research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md cpu-heat-30; D10.141	none	none
+D10.102	ok	gap-cpu-heat-budget.md cpu-heat-29; D10.134 (partly replaces it)	none	none
+D10.103	ok	research/14-gemini-measurement-gaps/02-verification.md section C5 (report only; mainline tree not reachable)	none	none
+D10.104	ok	gap-cpu-heat-budget.verify.md cpu-heat-09 (lines 65-66, 159-160, 2.47); D5.359, D10.207, D10.229, D10.112 do what the marks say	none	none
+D10.105	ok	chain-inbox/2026-12-05-predictive-models/frame-model.json cluster_use, scene_windows (180, 74, 162), frame_model.py thresholds <=1100/<=1200; build hash 3924821d in run A log line 1	none	none
+D10.106	ok	windows.tsv recomputed: run-e t>=1640 draws>2500: 74 windows, 98.6% under cap, median 2745, 54% at 2745, quartiles 2227-2745, cap 3532 in 92%	none	none
+D10.107	unsure	report 14 README B2 line 86 and line 28 (report only; ratatoskr.run not reachable)	Report 14 B2 gives 16 steps for cpu0-5 (384 to 3,532.8 incl. 1,996.8, 2,227.2, 2,400, 2,745.6) and cpu6-7 only as 1,017.6 to 4,089.6 MHz. The row's 14 steps, the 3,801.6 and the absence of 3,840, 4,281.6 and 4,473.6 are not in the cited report (line 28 mentions 3,801.6 vs 3,840 only). Could not open the patch.	Check the 14-step count and the 4,281.6 absence at the patch; or cut them.
+D10.108	ok	report 14 README B1 line 81, refs line 180; D10.112 mark	none	none
+D10.109	unsure	report 14 README B1 line 80, refs line 189; realworldtech.com unreachable from this session	Report 14 gives only 8.7+ at 7.5+ W and Phoenix M 5.22 at 2.5 W. The extra points (8.5 at 6 W, 8 at 4 W, 6 at 2 W) are not in any source I could open.	Check the extra points at the forum post, else drop them.
+D10.110	ok	report 14 README bottom line 5 and B2; D10.19 (walt, F7-other); kernel doc not reachable (report only)	none	none
+D10.111	ok	report 14 B2 line 88; D10.275 refines (UnsupportedOperationException); report only	none	none
+D10.112	unsure	report 14 README B1 (lines 82-83, 181) and header: values are SM8650's, withdrawn per-core ratio	Report confirms the four values equal the SM8650's Cortex-X4 and A720 entries. The 2026 raise to capacity-dmips-mhz 3,591 and 2,909 with coefficients kept is not in the report and the lkml pages were unreachable.	Check 3,591 / 2,909 and the patch dates at the three lkml pages.
+D10.113	ok	chain-inbox/2026-12-04-sonnet-max-research-village-encoder/village_analysis.py output, table 6 (all waits, swap ranges, r values, rss up to 1318 MiB)	none	none
+D10.114	ok	run E log lines 10737-10816, 10854-10931, 10940-14549 parsed (6 fast, 5 onset, 177 slow; prime 1,017 in 100, 43 at status 0; cap 4,473 in 142; perf 2,745 in 77, 3,532 in 28; replay CPU 33.9-42.8); longframe 10921, 11130; 13/02 arch-02 L2 12 MB	none	none
+D10.115	ok	kit/f7kit/log.py TEXT_EXT, redact, bundle; winediag.py redact/_KEYED/_BLOB/LOGCAT_KEYWORDS; cli.py cmd_bundle; bench.py logcat -b main,system,crash,events cap 200 MB; tests/test_tools.py 99-121	none	none
+D10.116	partly	kit/f7kit/prep.py PRIVATE; test_prep.py; .github/workflows (10 files now); git (history squashed, 7cdab40 does not resolve)	A Was: quote: pointers have drifted (prep.py 138-141 is the label function; test_prep.py 17-20 is not about PRIVATE; the offset pattern is prep.py 29-41, tests test_prep.py 32-38); 'nine files' is ten now; the 38-of-399 commit count cannot be recomputed (history is a squash, 7cdab40 absent).	Source cell: prep.py lines 29-41; test_prep.py lines 32-38; note 'nine workflow files on 5 Dec, ten now'; mark the commit count as not recomputable.
+D10.117	ok	kit/f7kit/doctor.py PROBES (12 getprop keys), adb.py raw kept on failure or verbose; D10.131 (20 probes now) is the replacing line	none	none
+D10.118	partly	log run A line 106; D10.90; STATE.md; memory-maps/02 sections 1-2	Says the adb shell is 'most likely refused too' by inference, but D10.90 and STATE.md record f7 doctor's adb read failing on 2 Dec (verify-V4 S-prose-b2). The limit stays inferred.	Banana Native's log records the read of max_map_count refused (errno 13) and assumes 65,530; the adb shell's read failed too (f7 doctor, 2 Dec, D10.90), so the limit is 65,530 by inference only.
+D10.119	ok	memory-maps/02 section 4 (631 = 463 + 168, line 1081; 631/65530 = 0.96 point); D10.135, D10.162, L10.40 refine	none	none
+D10.120	ok	chain-inbox/2026-12-05-fold7-kernel-source/README.md (item, md5, SM-F966U, 27 Aug 2025, not F966U1); O10.9 (report only; zip not reachable: size, file dates unchecked)	none	none
+D10.121	ok	D10.9 (6.6.57 on One UI 8.0), D10.58; Makefile not reachable (report only)	none	none
+D10.122	unsure	kernel source not reachable; staged README holds no file list	Nine q7q board files r00-r08 fits the staged note (identical in nine revisions), but the line counts 26,434-28,153 and the camera/audio trees cannot be checked here.	Check the counts at the mirror's file list.
+D10.123	ok	chain-inbox/2026-12-05-fold7-kernel-source/cpu-limiter-q7q.tsv (23 rows 0-22; row 0 4473.6/3532.8; last 1017.6/748.8); README line 7; D10.51 marked 'Refined by D10.123'; dts and .c line numbers not reachable	none	none
+D10.124	unsure	kernel source not reachable; chain 11.2 zone gpu_cdev sys-therm-0 consistent	The channel numbers (0x44, 0x144-0x14b), names and dts line numbers cannot be checked here.	Check at q7q_usa_singlew_w00_r08.dts.

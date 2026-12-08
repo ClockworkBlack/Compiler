@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+C1.7	ok	chain L1.16 L1.7 D15.15 D17.9 L17.16 O17.12 D13.32 D8.18 L8.8; research/02-cutting-edge-fixes-build-vs-use-roadmap.md sections 3.1, 3.5, lines 14,68,120,146	none	none
+C1.9	ok	research/02-...roadmap.md section 7; D1.23 D16.53 D1.28 L12.6 D17.35 D8.27; kit/manifests/gtav-legacy.json:63-68,126-137; kit/watch/projects.json:66-82; kit/gamenative/README.md:32; kit/gamenative/patches/0003; kit/wine/ENHANCED.md step 2 item 5; research/fps/04 'What changes'	none	none
+C2.5	ok	research/03 section 4.1/4.2; research/05 section 6.2; D2.28 L2.15 D7.31 D7.9 C7.6 D11.89 D11.12 L11.6	none	none
+C2.7	ok	D2.5 D2.6 D2.29 D2.32 L2.10 L2.12 O9.9 O19.10; kit/manifests/soh-oot-n64.json:28-30	none	none
+L2.16	ok	D2.29 D2.9 D8.27 L15.6 D2.31 D2.30 D2.12 D2.22; research/05 section 8 open question 1	none	none
+L2.17	partly	D2.79 D3.36 D2.12 C2.1	D2.79 and D3.36 are the projects' own README claims [other] (Rayman Origins 60 fps on a Galaxy S23); D3.36 gives Recompia no frame rate at all, only an on-phone build time and its Turnip use. 'show the native-APK rung works' overstates that.	The ports that already ship as native Android APKs (Rayman Origins, which its README says runs at 60 fps on a Galaxy S23 [other]; Recompia, whose README gives a build time on a Snapdragon 8 Gen 3 and no frame rate [other]) suggest, on the projects' own word, that the native-APK rung can work on older Snapdragon phones; none has been run on the Fold 7, so rung 1 stays a plan here
+C3.5	ok	L3.15 L3.20 L3.22 D18.19 M3.2 D4.5 C4.2 D12.11 D12.389; research/turnip-adreno830/01-upstream-mesa.md:32; research/07 section 3.2 (line 211); grep of research/turnip-adreno830 finds no issue for the wrap	none	none
+C3.6	partly	L3.18 D5.12 D18.107 L18.29 S18.8 D4.10 D4.5; research/11 claim D16b; research/07 lines 263,279	Status says 'Android closed a session for memory on the owner's 16 GB phone, D5.12'. D5.12 labels the cause [inferred]: the log stops without a crash line and 'that memory was the cause is [inferred]'. L3.18 says 'most likely for memory'. Also 'RAM saver Strong is no longer advised (below)' points at nothing below in this row; it rests on S18.8 / L18.29.	Weakened: Android closed a session on the owner's 16 GB phone, most likely for memory (D5.12 [inferred]); RAM saver Strong is no longer advised (S18.8: never Strong; L18.29 for RAM saver in general). The 12 GB profile's `onTrimMemory` shrink was report 07's own proposal (sections 3.3 and 5); Gemini's F7RK-Unified proposed it again (D4.10; report 11, claim D16b), and report 11 rejected it, because those memory levels no longer reach an app in front (D4.5). On the do-not-build list, C4.2
+C3.8	wrong	D16.32 S16.9 D6.23 D5.87 S5.1 C5.16 O9.14 C5.3 C5.26 C5.27 D7.1	'That 0.80 is GameNative patch 0201's (D16.32)': D16.32 and kit/gamenative/patches name patch 0001 (0001-Power-control-pace-adaptive-caps...); there is no patch 0201.	That 0.80 is GameNative patch 0001's (D16.32) and its twin's in the kit (S16.9); build 4's Automatic settings still step at headroom 0.85 (D6.23). (rest of the cell unchanged)
+L3.4	ok	D3.5 L3.28; research/05 section 2.3 via D2.45/D2.46	none	none
+L3.18	ok	D3.11 (Was text) D5.12 S18.8 D18.107	none	none
+L3.20	ok	D3.1 D3.4 D3.7 D3.9 D18.13 D4.5 (22-25.6 against 18 = 1.2-1.4x; 22.7-23.3 against 12.0-12.1; 19.4-20.8 on 22 Nov)	none	none
+L3.27	ok	D3.38 D3.39 D3.40 L18.7 L3.16 D7.4 D7.33 D7.34	none	none
+L3.28	ok	D2.45 D2.46 D3.5 L3.4 C3.1	none	none
+L3.29	ok	D18.262 C3.1	none	none
+B4.1	ok	D4.26 D4.27 D4.42 C4.8 D18.50 D5.74 O9.2 O9.41 O18.7 B4.15; kit/ has no contract/ folder (idea, as stated)	none	none
+C4.3	ok	L4.1 L4.8 L4.7; research/STATE.fixes.md:24 (378 tests pass); C7.6	none	none
+C4.7	ok	L4.11 D4.22 D4.21 D4.23 D16.58; git ls-files finds no LICENSE/NOTICE/COPYING anywhere	none	none
+C4.8	ok	L4.13 D4.27 D4.42 D18.50 O18.7	none	none
+L4.16	ok	D4.42 D4.43 D4.27 D4.29 D4.67	none	none
+L4.17	ok	D4.45 (research/pool/README labels)	none	none
+L4.18	ok	D4.46 D4.47 D4.23 C4.1 (MPL-2.0 and Apache-2.0 lack texts in Dolphin LICENSES/)	none	none
+L4.19	ok	D4.48 D4.54 D4.55 B14.5; src: dxvk meson.build lines 145-157 (include/native only in the non-Windows branch), include/native/directx/README.md (LGPL v2.1)	none	none
+L4.20	ok	D4.49 D4.50 D4.51	none	none
+L4.21	ok	D4.64 D4.23 D18.37	none	none
+B5.1	ok	L5.23 D5.27 L5.11 D5.192; B5.4 (replacing line)	none	none
+B5.4	wrong	L5.23 D5.40 L5.24 C5.1 C5.27 D5.192 C5.29	Status says the 2 Dec start was 'at status 2 in 125 s'. L5.23, L5.24 and B5.1's Was text give 122 s (a 122 s start at status 2 after headroom 0.72, 8,036 MiB swap).	idea: the 2 Dec start was under the notice's marks and at status 2 in 122 s
+C5.2	ok	D5.28 D5.50 D5.202 D5.81 L5.34 L18.23 O9.16 L5.5 L5.13	none	none
+C5.3	ok	L5.6 L5.22 D5.56 D5.57 D16.32 D6.23 C5.26 C5.27	none	none
+C5.4	ok	L5.4 L5.25 L11.3 C5.17 (Partly replaces C5.4)	none	none
+C5.6	ok	L5.21 L5.16 D5.31 D5.74 L5.23	none	none
+C5.7	ok	L5.20 L5.18 L5.23 D5.43 D5.56 D5.57 C5.14 C5.29 C11.15	none	none
+C5.8	ok	L5.12 L5.24 D5.29 D18.52 D18.53	none	none
+C5.9	ok	D5.40 D5.103 D18.52 D18.400 D18.91 L18.23 D5.81 C6.1 C6.4 (run headrooms 0.70, 0.60, 0.67: D5.73 D5.88 D5.255)	none	none

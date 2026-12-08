@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D10.258	ok	research/adreno-830/notes/platform-vendor-features.md: Claims table pv-31 (L597), Q5d Cited Findings (L486)	none	none
+D10.259	ok	research/adreno-830/notes/platform-vendor-features.md: Claims table pv-40, pv-47 (L606, L613), Q5b (L357-360); verification/platform-vendor-features.verify.md: Verdicts pv-40 (L44); chain show D18.29	none	none
+D10.260	ok	research/adreno-830/notes/platform-vendor-features.md: Q3 Cited Findings, "Display" (L189) and Inferences; verification/platform-vendor-features.verify.md: Verdicts pv-54 (L54); STATE.md "Read by f7 doctor on 2 Dec" (panel modes 120-10 Hz)	none	none
+D10.261	ok	research/adreno-830/notes/platform-vendor-features.md: Q5b Cited Findings (L350), Claims table pv-71 (L637); verification/platform-vendor-features.verify.md: Verdicts pv-71 (L67, L2319-2350 @ 99b01a6); chain show D7.27	none	none
+D10.262	wrong	research/adreno-830/notes/silicon-architecture.md: Claims table C12, C13 (L89-90); Cited Findings (L318, L331-334, L349)	The brief's copyright year is wrong: the source gives the 8 Elite Platform Product Brief as "©2024" (C12, L89; L318), not 2074. Rest checks out (quote "3nm Process Technology"; TechInsights title only, date unknown, body not readable).	Fact cell: replace "(© 2074)" with "(© 2024)".
+D10.263	ok	research/fps/06-memory-and-platform-stability.md: "After every firmware update" items 1-2 (L266-271); research/fps/notes/cross-android17-platform.md: Claims android17-platform-13 (L53); verification/cross-android17-platform.verify.md: Verdicts android17-platform-13 (L18); chain show D7.136	none	none
+D10.264	ok	kit/f7kit/doctor.py L29-31 (props: twelve keys, no ro.build.id) and L60 (day_one: am memory-limiter status); research/fps/06-memory-and-platform-stability.md "After every firmware update" item 1 (CP2A prefix); chain show D10.131	none	none
+D10.265	ok	research/fps/notes/cross-memory-stability.md: Claims memory-stability-24 (L49); Verbatim quotes, A-LMKD (L92); Sources A-LMKD (L260)	none	none
+D10.266	ok	research/fps/notes/cross-memory-stability.md: Claims memory-stability-34 (L59); chain show D17.56	none	none
+D10.267	ok	research/fps/notes/cross-memory-stability.md: Claims memory-stability-38 (L63); Dead ends (L220); Sources FAST (L279)	none	none
+D10.268	ok	research/fps/notes/cross-memory-stability.md: Verbatim quotes, GIZ (L75); Sources GIZ (L262); verification/cross-memory-stability.verify.md: Verdict memory-stability-22 (L19)	none	none
+D10.269	ok	research/fps/notes/cross-memory-stability.md: Levers (L150-151); verification/cross-memory-stability.verify.md: Verdict memory-stability-22 (L19); chain show D7.136	none	none
+D10.270	ok	research/fps/notes/verification/cross-memory-stability.verify.md: "New findings", item 6 (L31)	none	none
+D10.271	ok	research/fps/notes/verification/cross-android17-platform.verify.md: "Corrections the final report needs", item 1 (L27); Verdicts android17-platform-11; chain show D7.135	none	none
+D10.272	ok	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fold 7 panels" (L89); Claims row 12 (L219); chain show D5.471, L10.50 (which sets the phone's own 10 Hz mode read against this review)	none	none
+D10.273	ok	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fold 7 panels" (L90); Claims row 13 (L220)	none	none
+D10.274	wrong	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fold 7 panels" (L91); Claims row 11 (L218); chain show O10.28	The API level is wrong: the source says "`Display.hasArrSupport()` and `getSuggestedFrameRate(int)` are API 36" (L91; Claims row 11: "`hasArrSupport()` is API 36"; O10.28 also says API 36), not API 32. Rest checks out.	Fact cell: replace "are API 32" with "are API 36".
+D10.275	ok	research/fps/notes/cross-pacing-measurement.md: "Adaptive caps" (L196); chain show D10.111	none	none
+D10.276	ok	research/fps/notes/cross-pacing-measurement.md: "Pacing on the Fold 7 panels" (L93); Claims row 16 (L223)	none	none
+D10.277	ok	research/fps/notes/verification/cross-pacing-measurement.verify.md: Verdicts row 18 (L16), "New findings" item 1 (L30); chain show D7.129	none	none
+D10.278	ok	research/fps/notes/device-cooling-charging.md: Claims row 28 (L52), summary item 7 (L13), quotes (L88-89); verification/device-cooling-charging.verify.md: cooling-charging-28 (L22)	none	none
+D10.279	ok	research/fps/notes/device-cooling-charging.md: Claims row 24 (L48), Sources (L242); chain show D5.53	none	none
+D10.280	ok	research/fps/notes/device-fold7-thermal-envelope.md: Claims row 40 (L64), quote (L85), Sources (L231)	none	none
+D10.281	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 26 (L59), quote (L106), Sources (L257)	none	none
+D10.282	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 27 (L60), Sources (L257)	none	none
+D10.283	ok	research/fps/notes/device-samsung-software-levers.md: Claims row 28 (L61); Levers row 14 (L167)	none	none
+D10.284	ok	research/fps/notes/device-samsung-software-levers.md: Claims rows 01 and 03 (L34, L36); Levers row 16 (L169); Sources (L255)	none	none
+D10.285	ok	research/fps/notes/prior-device.md: "D. Samsung software and clock controls", prior-device-48 (L94); "Claims never sourced" item 8 (L226)	none	none
+D10.286	partly	research/fps/notes/verification/cross-android17-platform.verify.md: Verdicts android17-platform-02 (L12), "Corrections" item 3 (L29); research/13-fold7-firmware-and-android/01-firmware.md section 1.7 table (L99: "UESECZK2 | 17 Nov 2026"); chain show D10.4	The samdb facts check out ("F966U1UESECZK2, released November 7, 2026 with Android 17 ... bootloader binary 14"; all 21 CSCs on CZK2; none for December among 82). But the mark "Refines D10.4: samdb's 7 Nov date for the newest build" reads as a correction of D10.4's date, while D10.4 (Samsung's own update page) gives 17 Nov 2026 for UESECZK2 (firmware 01 L99; Verizon's CZK2 also 17 Nov: D10.288). The two dates disagree and the line does not say so; the verification adds that samdb words 7 Nov as a release date.	Fact cell: after "no December build among the 82 it lists." add "Samsung's own update page dates the build 17 Nov 2026 (D10.4); samdb's 7 Nov is its own wording, unexplained." and replace the mark with "Refines D10.4: samdb's 21 regions on the build, and its date, 7 Nov, against the update page's 17 Nov."
+D10.287	ok	research/fps/notes/verification/cross-android17-platform.verify.md: Verdicts android17-platform-02 (L12); "New findings" item 7 (L39)	none	none
+D10.288	ok	research/fps/notes/verification/cross-android17-platform.verify.md: Verdicts android17-platform-03 (L13)	none	none
+D10.289	ok	research/fps/notes/verification/cross-android17-platform.verify.md: Verdicts android17-platform-28 (L22); chain show D10.150	none	none
+D10.290	ok	research/fps/notes/verification/cross-android17-platform.verify.md: "New findings (not in the researcher's notes)" item 5 (L37)	none	none
+D10.291	ok	research/memory-maps/01-why-the-maps-fill.md section 2 (L28-35); research/memory-maps/facts.json maps-merge-rules (linux-6.6 mmap.c, is_mergeable_vma())	none	none
+D10.292	ok	research/memory-maps/01-why-the-maps-fill.md section 3 (L58); research/memory-maps/facts.json maps-scudo-secondary-threshold (quote "0x10010"), maps-scudo-cache	none	none

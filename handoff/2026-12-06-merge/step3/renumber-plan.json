@@ -1,0 +1,4447 @@
+{
+ "D21.1": {
+  "to": "D16.53, D8.50",
+  "how": "same",
+  "staged": null
+ },
+ "D21.2": {
+  "to": "D8.51",
+  "how": "same",
+  "staged": null
+ },
+ "D21.3": {
+  "to": "MWD1",
+  "how": "fold",
+  "link": 16
+ },
+ "D21.4": {
+  "to": "MWD2",
+  "how": "fold",
+  "link": 10
+ },
+ "D21.5": {
+  "to": "MWD3",
+  "how": "fold",
+  "link": 18
+ },
+ "D21.6": {
+  "to": "D18.86, D18.87",
+  "how": "same",
+  "staged": null
+ },
+ "D21.7": {
+  "to": "D20.75",
+  "how": "same",
+  "staged": null
+ },
+ "D21.8": {
+  "to": "MWD4",
+  "how": "fold",
+  "link": 10
+ },
+ "D21.9": {
+  "to": "MWD5",
+  "how": "fold",
+  "link": 4
+ },
+ "D21.10": {
+  "to": "MWD6",
+  "how": "fold",
+  "link": 11
+ },
+ "D21.11": {
+  "to": "MWD7",
+  "how": "fold",
+  "link": 5
+ },
+ "D21.12": {
+  "to": "D20.76",
+  "how": "same",
+  "staged": null
+ },
+ "D21.13": {
+  "to": "MWD8",
+  "how": "fold",
+  "link": 7
+ },
+ "L21.1": {
+  "to": "L8.20",
+  "how": "same",
+  "staged": null
+ },
+ "L21.2": {
+  "to": "O8.7, C8.6",
+  "how": "same",
+  "staged": null
+ },
+ "L21.3": {
+  "to": "MWL1",
+  "how": "fold",
+  "link": 18
+ },
+ "L21.4": {
+  "to": "C10.1, D10.54, D10.4",
+  "how": "same",
+  "staged": null
+ },
+ "L21.5": {
+  "to": "L10.37",
+  "how": "same",
+  "staged": null
+ },
+ "L21.6": {
+  "to": "MWL2",
+  "how": "fold",
+  "link": 5
+ },
+ "C21.1": {
+  "to": "O8.6, B8.2",
+  "how": "same",
+  "staged": null
+ },
+ "C21.2": {
+  "to": "O8.7",
+  "how": "same",
+  "staged": null
+ },
+ "C21.3": {
+  "to": "L7.25, O10.16, B4.19",
+  "how": "same",
+  "staged": null
+ },
+ "C21.4": {
+  "to": "C10.1",
+  "how": "same",
+  "staged": null
+ },
+ "O21.1": {
+  "to": "O8.6",
+  "how": "same",
+  "staged": null
+ },
+ "O21.2": {
+  "to": "MWO1",
+  "how": "fold",
+  "link": 8
+ },
+ "O21.3": {
+  "to": "O10.16",
+  "how": "same",
+  "staged": null
+ },
+ "O21.4": {
+  "to": "MWO2",
+  "how": "fold",
+  "link": 20
+ },
+ "D22.1": {
+  "to": "MWD9",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.2": {
+  "to": "D5.16, D5.7",
+  "how": "same",
+  "staged": "WYD1"
+ },
+ "D22.3": {
+  "to": "D5.60",
+  "how": "same",
+  "staged": "QAD7"
+ },
+ "D22.4": {
+  "to": "MWD10",
+  "how": "fold",
+  "link": 6
+ },
+ "D22.5": {
+  "to": "D5.30, L20.37, D5.195, D5.76, D5.82",
+  "how": "same",
+  "staged": null
+ },
+ "D22.6": {
+  "to": "D5.72, D5.74, D18.42",
+  "how": "same",
+  "staged": "XXD6"
+ },
+ "D22.7": {
+  "to": "L5.54, D5.112",
+  "how": "same",
+  "staged": null
+ },
+ "D22.8": {
+  "to": "XLD2",
+  "how": "fold",
+  "link": 13
+ },
+ "D22.9": {
+  "to": "D13.146, D12.199",
+  "how": "same",
+  "staged": "YBD15"
+ },
+ "D22.10": {
+  "to": "YED1",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.12": {
+  "to": "VKD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.13": {
+  "to": "MWD11",
+  "how": "fold",
+  "link": 13
+ },
+ "D22.16": {
+  "to": "MWD12",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.17": {
+  "to": "MWD13",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.18": {
+  "to": "MWD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D22.24": {
+  "to": "MWD15",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.25": {
+  "to": "YDD1",
+  "how": "fold",
+  "link": 15
+ },
+ "D22.26": {
+  "to": "YDD2",
+  "how": "fold",
+  "link": 8
+ },
+ "D22.28": {
+  "to": "YND1",
+  "how": "fold",
+  "link": 17
+ },
+ "D22.29": {
+  "to": "XBD1",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.30": {
+  "to": "YGD1",
+  "how": "fold",
+  "link": 17
+ },
+ "D22.31": {
+  "to": "MWD16",
+  "how": "fold",
+  "link": 13
+ },
+ "D22.22": {
+  "to": "MWD17",
+  "how": "fold",
+  "link": 10
+ },
+ "D22.23": {
+  "to": "XLD9",
+  "how": "fold",
+  "link": 13
+ },
+ "D22.32": {
+  "to": "YOD1",
+  "how": "fold",
+  "link": 18
+ },
+ "D22.33": {
+  "to": "YOD2",
+  "how": "fold",
+  "link": 18
+ },
+ "D22.34": {
+  "to": "YTD1",
+  "how": "fold",
+  "link": 4
+ },
+ "D22.35": {
+  "to": "ZMD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.36": {
+  "to": "ZMD2",
+  "how": "fold",
+  "link": 13
+ },
+ "D22.37": {
+  "to": "ZPD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.38": {
+  "to": "ZPD2",
+  "how": "fold",
+  "link": 15
+ },
+ "D22.39": {
+  "to": "XCD1",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.40": {
+  "to": "XCD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.41": {
+  "to": "XKD1",
+  "how": "fold",
+  "link": 10
+ },
+ "D22.42": {
+  "to": "XKD2",
+  "how": "fold",
+  "link": 10
+ },
+ "D22.43": {
+  "to": "XND1",
+  "how": "fold",
+  "link": 11
+ },
+ "D22.44": {
+  "to": "XSD1",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.45": {
+  "to": "XSD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.46": {
+  "to": "YJD1",
+  "how": "fold",
+  "link": 17
+ },
+ "D22.47": {
+  "to": "YJD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.48": {
+  "to": "YJD3",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.49": {
+  "to": "VPD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.50": {
+  "to": "VPD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.51": {
+  "to": "VPD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.52": {
+  "to": "VPD4",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.53": {
+  "to": "VPD5",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.54": {
+  "to": "VPD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.55": {
+  "to": "VPD7",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.56": {
+  "to": "VPD8",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.57": {
+  "to": "VPD9",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.58": {
+  "to": "VPD11",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.59": {
+  "to": "VPD12",
+  "how": "fold",
+  "link": 12
+ },
+ "D22.60": {
+  "to": "VPD13",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.61": {
+  "to": "VPD14",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.62": {
+  "to": "VPD15",
+  "how": "fold",
+  "link": 14
+ },
+ "D22.63": {
+  "to": "XUD1",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.64": {
+  "to": "XUD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.65": {
+  "to": "XUD3",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.66": {
+  "to": "XUD4",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.67": {
+  "to": "XUD5",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.68": {
+  "to": "XUD6",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.69": {
+  "to": "XUD7",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.70": {
+  "to": "XUD8",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.71": {
+  "to": "XUD10",
+  "how": "fold",
+  "link": 7
+ },
+ "D22.72": {
+  "to": "XUD12",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.73": {
+  "to": "XUD13",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.74": {
+  "to": "XUD14",
+  "how": "fold",
+  "link": 5
+ },
+ "D22.75": {
+  "to": "XUD15",
+  "how": "fold",
+  "link": 7
+ },
+ "L22.1": {
+  "to": "MWL3",
+  "how": "fold",
+  "link": 5
+ },
+ "L22.2": {
+  "to": "MWL4",
+  "how": "fold",
+  "link": 10
+ },
+ "L22.3": {
+  "to": "MWL5",
+  "how": "fold",
+  "link": 6
+ },
+ "L22.4": {
+  "to": "MWL6",
+  "how": "fold",
+  "link": 7
+ },
+ "L22.5": {
+  "to": "MWL7",
+  "how": "fold",
+  "link": 12
+ },
+ "L22.6": {
+  "to": "MWL8",
+  "how": "fold",
+  "link": 13
+ },
+ "L22.7": {
+  "to": "L13.41",
+  "how": "same",
+  "staged": null
+ },
+ "L22.8": {
+  "to": "XQL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L22.9": {
+  "to": "XBL1",
+  "how": "fold",
+  "link": 12
+ },
+ "L22.10": {
+  "to": "MWL9",
+  "how": "fold",
+  "link": 13
+ },
+ "L22.11": {
+  "to": "YTL1",
+  "how": "fold",
+  "link": 4
+ },
+ "L22.12": {
+  "to": "XCL1",
+  "how": "fold",
+  "link": 5
+ },
+ "L22.13": {
+  "to": "XKL1",
+  "how": "fold",
+  "link": 10
+ },
+ "L22.14": {
+  "to": "XNL1",
+  "how": "fold",
+  "link": 11
+ },
+ "L22.15": {
+  "to": "XNL2",
+  "how": "fold",
+  "link": 5
+ },
+ "L22.16": {
+  "to": "XSL1",
+  "how": "fold",
+  "link": 12
+ },
+ "L22.17": {
+  "to": "VPL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L22.18": {
+  "to": "VPL2",
+  "how": "fold",
+  "link": 14
+ },
+ "L22.19": {
+  "to": "VPL3",
+  "how": "fold",
+  "link": 14
+ },
+ "L22.20": {
+  "to": "XUL3",
+  "how": "fold",
+  "link": 5
+ },
+ "C22.1": {
+  "to": "MWC1",
+  "how": "fold",
+  "link": 5
+ },
+ "C22.2": {
+  "to": "MWC2",
+  "how": "fold",
+  "link": 6
+ },
+ "C22.3": {
+  "to": "MWC3",
+  "how": "fold",
+  "link": 12
+ },
+ "O22.2": {
+  "to": "WGO1",
+  "how": "fold",
+  "link": 13
+ },
+ "O22.3": {
+  "to": "WJO1",
+  "how": "fold",
+  "link": 12
+ },
+ "O22.4": {
+  "to": "XZO1",
+  "how": "fold",
+  "link": 17
+ },
+ "O22.6": {
+  "to": "YNO1",
+  "how": "fold",
+  "link": 17
+ },
+ "O22.7": {
+  "to": "VPO1",
+  "how": "fold",
+  "link": 14
+ },
+ "O22.8": {
+  "to": "XUO1",
+  "how": "fold",
+  "link": 20
+ },
+ "D23.1": {
+  "to": "XWD1",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.2": {
+  "to": "XWD2",
+  "how": "fold",
+  "link": 6
+ },
+ "D23.3": {
+  "to": "XWD3",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.4": {
+  "to": "XWD4",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.5": {
+  "to": "XWD5",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.6": {
+  "to": "XWD6",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.7": {
+  "to": "XXD1",
+  "how": "fold",
+  "link": 3
+ },
+ "D23.8": {
+  "to": "XXD2",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.9": {
+  "to": "XXD3",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.10": {
+  "to": "D5.193",
+  "how": "same",
+  "staged": null
+ },
+ "D23.11": {
+  "to": "XXD5",
+  "how": "fold",
+  "link": 7
+ },
+ "D23.12": {
+  "to": "MWD18",
+  "how": "fold",
+  "link": 5
+ },
+ "D23.13": {
+  "to": "D11.89",
+  "how": "same",
+  "staged": null
+ },
+ "D23.14": {
+  "to": "XHD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D23.15": {
+  "to": "XHD3",
+  "how": "fold",
+  "link": 10
+ },
+ "D23.16": {
+  "to": "XYD1",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.17": {
+  "to": "XYD3",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.18": {
+  "to": "XYD4",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.19": {
+  "to": "XYD5",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.20": {
+  "to": "XYD6",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.21": {
+  "to": "XYD7",
+  "how": "fold",
+  "link": 17
+ },
+ "D23.22": {
+  "to": "XYD8",
+  "how": "fold",
+  "link": 16
+ },
+ "D23.23": {
+  "to": "XYD9",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.24": {
+  "to": "YXD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.25": {
+  "to": "YXD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.26": {
+  "to": "YXD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.27": {
+  "to": "YXD4",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.28": {
+  "to": "YXD5",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.29": {
+  "to": "YXD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.30": {
+  "to": "YXD8",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.31": {
+  "to": "YXD9",
+  "how": "fold",
+  "link": 14
+ },
+ "D23.32": {
+  "to": "QHD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.33": {
+  "to": "QHD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.34": {
+  "to": "QHD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.35": {
+  "to": "QHD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.36": {
+  "to": "QHD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.37": {
+  "to": "QGD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.38": {
+  "to": "QGD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.39": {
+  "to": "QGD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.40": {
+  "to": "QGD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D23.41": {
+  "to": "QID1",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.42": {
+  "to": "QID3",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.43": {
+  "to": "VAD1",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.44": {
+  "to": "VRD1",
+  "how": "fold",
+  "link": 13
+ },
+ "D23.45": {
+  "to": "VRD2",
+  "how": "fold",
+  "link": 13
+ },
+ "D23.46": {
+  "to": "WHD1",
+  "how": "fold",
+  "link": 12
+ },
+ "D23.47": {
+  "to": "WHD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D23.48": {
+  "to": "WHD3",
+  "how": "fold",
+  "link": 12
+ },
+ "D23.49": {
+  "to": "WHD5",
+  "how": "fold",
+  "link": 12
+ },
+ "D23.50": {
+  "to": "WHD7",
+  "how": "fold",
+  "link": 12
+ },
+ "D23.51": {
+  "to": "YHD1",
+  "how": "fold",
+  "link": 8
+ },
+ "D23.52": {
+  "to": "YHD2",
+  "how": "fold",
+  "link": 16
+ },
+ "D23.53": {
+  "to": "YHD3",
+  "how": "fold",
+  "link": 16
+ },
+ "D23.54": {
+  "to": "QCD1",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.55": {
+  "to": "QCD3",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.56": {
+  "to": "QCD5",
+  "how": "fold",
+  "link": 4
+ },
+ "D23.57": {
+  "to": "QCD7",
+  "how": "fold",
+  "link": 4
+ },
+ "L23.1": {
+  "to": "XWL3",
+  "how": "fold",
+  "link": 7
+ },
+ "L23.2": {
+  "to": "XWL4",
+  "how": "fold",
+  "link": 5
+ },
+ "L23.3": {
+  "to": "XWL6",
+  "how": "fold",
+  "link": 5
+ },
+ "L23.4": {
+  "to": "XXL1",
+  "how": "fold",
+  "link": 7
+ },
+ "L23.5": {
+  "to": "XXL4",
+  "how": "fold",
+  "link": 7
+ },
+ "L23.6": {
+  "to": "XYL1",
+  "how": "fold",
+  "link": 7
+ },
+ "L23.7": {
+  "to": "XYL2",
+  "how": "fold",
+  "link": 8
+ },
+ "L23.8": {
+  "to": "MWL10",
+  "how": "fold",
+  "link": 8
+ },
+ "L23.9": {
+  "to": "YXL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L23.10": {
+  "to": "QHL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L23.11": {
+  "to": "QHL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L23.12": {
+  "to": "QGL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L23.13": {
+  "to": "QIL1",
+  "how": "fold",
+  "link": 4
+ },
+ "L23.14": {
+  "to": "VAL1",
+  "how": "fold",
+  "link": 4
+ },
+ "L23.15": {
+  "to": "VRL1",
+  "how": "fold",
+  "link": 13
+ },
+ "L23.16": {
+  "to": "WHL1",
+  "how": "fold",
+  "link": 12
+ },
+ "L23.17": {
+  "to": "QCL1",
+  "how": "fold",
+  "link": 4
+ },
+ "L23.18": {
+  "to": "XHL1",
+  "how": "fold",
+  "link": 11
+ },
+ "L23.19": {
+  "to": "YHL1",
+  "how": "fold",
+  "link": 16
+ },
+ "O23.1": {
+  "to": "YXO1",
+  "how": "fold",
+  "link": 14
+ },
+ "O23.2": {
+  "to": "QHO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O23.3": {
+  "to": "XYO1",
+  "how": "fold",
+  "link": 8
+ },
+ "O23.4": {
+  "to": "XWO1",
+  "how": "fold",
+  "link": 9
+ },
+ "O23.5": {
+  "to": "VRO1",
+  "how": "fold",
+  "link": 13
+ },
+ "O23.6": {
+  "to": "YSO1",
+  "how": "fold",
+  "link": 9
+ },
+ "O23.7": {
+  "to": "YSO2",
+  "how": "fold",
+  "link": 9
+ },
+ "O23.8": {
+  "to": "YSO3",
+  "how": "fold",
+  "link": 9
+ },
+ "O23.9": {
+  "to": "YSO4",
+  "how": "fold",
+  "link": 9
+ },
+ "D24.1": {
+  "to": "D10.57, D10.59",
+  "how": "same",
+  "staged": null
+ },
+ "D24.2": {
+  "to": "D10.61, D10.62",
+  "how": "same",
+  "staged": null
+ },
+ "D24.3": {
+  "to": "MWD19",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.4": {
+  "to": "QAD10",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.5": {
+  "to": "QAD11",
+  "how": "fold",
+  "link": 18
+ },
+ "D24.6": {
+  "to": "QAD12",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.7": {
+  "to": "D5.67, D5.68",
+  "how": "same",
+  "staged": "QAD14"
+ },
+ "D24.8": {
+  "to": "QAD15",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.9": {
+  "to": "QAD17",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.10": {
+  "to": "QAD18",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.11": {
+  "to": "D5.75, D5.76",
+  "how": "same",
+  "staged": "QAD20"
+ },
+ "D24.12": {
+  "to": "D5.77, D5.78, D5.79, D5.80",
+  "how": "same",
+  "staged": null
+ },
+ "D24.13": {
+  "to": "QAD24",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.14": {
+  "to": "QAD25",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.15": {
+  "to": "D5.85, D5.159",
+  "how": "same",
+  "staged": "QAD26"
+ },
+ "D24.16": {
+  "to": "D5.87, D5.91",
+  "how": "same",
+  "staged": "QAD27"
+ },
+ "D24.17": {
+  "to": "QAD28",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.18": {
+  "to": "D5.89, D5.90",
+  "how": "same",
+  "staged": "QAD29"
+ },
+ "D24.19": {
+  "to": "D5.91, D5.92, D5.93",
+  "how": "same",
+  "staged": "QAD30"
+ },
+ "D24.20": {
+  "to": "D5.94, D5.95, D5.96",
+  "how": "same",
+  "staged": "QAD31"
+ },
+ "D24.21": {
+  "to": "D5.97",
+  "how": "same",
+  "staged": "QAD32"
+ },
+ "D24.22": {
+  "to": "D5.98, D5.99, D5.100, D20.41",
+  "how": "same",
+  "staged": "QAD33"
+ },
+ "D24.23": {
+  "to": "QAD35",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.24": {
+  "to": "D5.103, D5.104",
+  "how": "same",
+  "staged": "QAD36"
+ },
+ "D24.25": {
+  "to": "",
+  "how": "not moved",
+  "why": "unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD39 is held for that reason (HELD.tsv)"
+ },
+ "D24.26": {
+  "to": "",
+  "how": "not moved",
+  "why": "unverifiable: its only source, the owner's chat on 4 Dec, is not stored; the same fact staged as RD40 is held for that reason (HELD.tsv)"
+ },
+ "D24.27": {
+  "to": "D10.63, D10.64, D18.54, D18.55",
+  "how": "same",
+  "staged": "QAD39"
+ },
+ "D24.28": {
+  "to": "XGD1",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.29": {
+  "to": "XGD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.30": {
+  "to": "XGD16",
+  "how": "fold",
+  "link": 18
+ },
+ "D24.31": {
+  "to": "XGD4",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.32": {
+  "to": "XGD5",
+  "how": "fold",
+  "link": 20
+ },
+ "D24.33": {
+  "to": "XGD6",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.34": {
+  "to": "XGD8",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.35": {
+  "to": "XGD9",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.36": {
+  "to": "XGD10",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.37": {
+  "to": "D20.62, L20.28",
+  "how": "same",
+  "staged": "XGD11"
+ },
+ "D24.38": {
+  "to": "XGD12",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.39": {
+  "to": "D10.104",
+  "how": "same",
+  "staged": "XGD13"
+ },
+ "D24.40": {
+  "to": "XGD14",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.41": {
+  "to": "XGD15",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.42": {
+  "to": "XGD17",
+  "how": "fold",
+  "link": 10
+ },
+ "D24.43": {
+  "to": "XVD1",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.44": {
+  "to": "XVD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.45": {
+  "to": "XVD3",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.46": {
+  "to": "XVD4",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.47": {
+  "to": "XVD5",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.48": {
+  "to": "XVD6",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.49": {
+  "to": "XVD7",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.50": {
+  "to": "XVD8",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.51": {
+  "to": "XVD9",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.52": {
+  "to": "XVD10",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.53": {
+  "to": "XVD11",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.54": {
+  "to": "XVD12",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.55": {
+  "to": "XVD13",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.56": {
+  "to": "XVD14",
+  "how": "fold",
+  "link": 7
+ },
+ "D24.57": {
+  "to": "XVD15",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.58": {
+  "to": "QJD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D24.59": {
+  "to": "QJD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D24.60": {
+  "to": "QJD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D24.61": {
+  "to": "QJD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D24.62": {
+  "to": "QJD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D24.64": {
+  "to": "WYD2",
+  "how": "fold",
+  "link": 5
+ },
+ "D24.65": {
+  "to": "WYD4",
+  "how": "fold",
+  "link": 10
+ },
+ "D24.66": {
+  "to": "XMD1",
+  "how": "fold",
+  "link": 11
+ },
+ "D24.67": {
+  "to": "XMD2",
+  "how": "fold",
+  "link": 11
+ },
+ "D24.68": {
+  "to": "XMD3",
+  "how": "fold",
+  "link": 10
+ },
+ "D24.69": {
+  "to": "ZGD1",
+  "how": "fold",
+  "link": 11
+ },
+ "L24.1": {
+  "to": "QAL1",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.2": {
+  "to": "L20.7, L11.34, D20.39, C20.6",
+  "how": "same",
+  "staged": "QAL5"
+ },
+ "L24.3": {
+  "to": "QAL7",
+  "how": "fold",
+  "link": 18
+ },
+ "L24.4": {
+  "to": "MWL11",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.5": {
+  "to": "MWL12",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.6": {
+  "to": "XGL3",
+  "how": "fold",
+  "link": 7
+ },
+ "L24.7": {
+  "to": "L5.54, D5.112, L11.34",
+  "how": "same",
+  "staged": "XGL1"
+ },
+ "L24.8": {
+  "to": "XGL2",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.9": {
+  "to": "XGL4",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.10": {
+  "to": "QJL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L24.11": {
+  "to": "WYL1",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.12": {
+  "to": "XML1",
+  "how": "fold",
+  "link": 5
+ },
+ "L24.13": {
+  "to": "ZGL1",
+  "how": "fold",
+  "link": 5
+ },
+ "O24.1": {
+  "to": "O9.14",
+  "how": "same",
+  "staged": "QAO1"
+ },
+ "O24.2": {
+  "to": "XGO2",
+  "how": "fold",
+  "link": 10
+ },
+ "O24.3": {
+  "to": "XGO3",
+  "how": "fold",
+  "link": 18
+ },
+ "O24.4": {
+  "to": "QJO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O24.5": {
+  "to": "WYO1",
+  "how": "fold",
+  "link": 9
+ },
+ "D25.1": {
+  "to": "XZD1",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.2": {
+  "to": "XZD2",
+  "how": "fold",
+  "link": 20
+ },
+ "D25.3": {
+  "to": "XZD3",
+  "how": "fold",
+  "link": 20
+ },
+ "D25.4": {
+  "to": "XZD4",
+  "how": "fold",
+  "link": 5
+ },
+ "D25.5": {
+  "to": "XZD5",
+  "how": "fold",
+  "link": 5
+ },
+ "D25.6": {
+  "to": "XZD6",
+  "how": "fold",
+  "link": 5
+ },
+ "D25.7": {
+  "to": "XZD7",
+  "how": "fold",
+  "link": 5
+ },
+ "D25.8": {
+  "to": "XZD8",
+  "how": "fold",
+  "link": 17
+ },
+ "D25.9": {
+  "to": "MWD20",
+  "how": "fold",
+  "link": 7
+ },
+ "D25.10": {
+  "to": "XZD10",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.11": {
+  "to": "XZD11",
+  "how": "fold",
+  "link": 7
+ },
+ "D25.12": {
+  "to": "XZD12",
+  "how": "fold",
+  "link": 7
+ },
+ "D25.13": {
+  "to": "XZD13",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.14": {
+  "to": "XZD14",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.15": {
+  "to": "XZD15",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.16": {
+  "to": "XZD27",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.17": {
+  "to": "XZD16",
+  "how": "fold",
+  "link": 17
+ },
+ "D25.18": {
+  "to": "XZD18",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.19": {
+  "to": "XZD19",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.20": {
+  "to": "XZD21",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.21": {
+  "to": "XZD22",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.22": {
+  "to": "XZD23",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.23": {
+  "to": "XZD24",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.24": {
+  "to": "XZD17",
+  "how": "fold",
+  "link": 17
+ },
+ "D25.25": {
+  "to": "XZD25",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.26": {
+  "to": "XZD26",
+  "how": "fold",
+  "link": 11
+ },
+ "D25.27": {
+  "to": "XFD1",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.28": {
+  "to": "XFD2",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.29": {
+  "to": "XFD3",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.30": {
+  "to": "XFD4",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.31": {
+  "to": "XFD5",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.32": {
+  "to": "XFD6",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.33": {
+  "to": "D16.30",
+  "how": "same",
+  "staged": "XFD7"
+ },
+ "D25.34": {
+  "to": "XFD8",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.35": {
+  "to": "XFD9",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.36": {
+  "to": "YPD1",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.37": {
+  "to": "YPD2",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.38": {
+  "to": "YPD3",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.39": {
+  "to": "YPD4",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.40": {
+  "to": "YPD6",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.41": {
+  "to": "YPD8",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.42": {
+  "to": "YPD9",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.43": {
+  "to": "YPD10",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.44": {
+  "to": "YPD11",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.45": {
+  "to": "YPD12",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.46": {
+  "to": "YPD13",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.47": {
+  "to": "YPD14",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.48": {
+  "to": "YPD15",
+  "how": "fold",
+  "link": 18
+ },
+ "D25.49": {
+  "to": "QMD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.50": {
+  "to": "QMD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.53": {
+  "to": "QMD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.54": {
+  "to": "QMD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.55": {
+  "to": "QMD9",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.56": {
+  "to": "QMD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D25.57": {
+  "to": "ZHD1",
+  "how": "fold",
+  "link": 12
+ },
+ "D25.58": {
+  "to": "ZHD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D25.59": {
+  "to": "ZHD5",
+  "how": "fold",
+  "link": 12
+ },
+ "D25.60": {
+  "to": "ZHD3",
+  "how": "fold",
+  "link": 12
+ },
+ "D25.61": {
+  "to": "ZHD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D25.62": {
+  "to": "MWD21",
+  "how": "fold",
+  "link": 14
+ },
+ "D25.63": {
+  "to": "ZHD7",
+  "how": "fold",
+  "link": 14
+ },
+ "D25.64": {
+  "to": "ZHD11",
+  "how": "fold",
+  "link": 15
+ },
+ "D25.65": {
+  "to": "ZHD8",
+  "how": "fold",
+  "link": 12
+ },
+ "D25.66": {
+  "to": "ZHD9",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.67": {
+  "to": "ZHD10",
+  "how": "fold",
+  "link": 10
+ },
+ "D25.68": {
+  "to": "ZOD2",
+  "how": "fold",
+  "link": 15
+ },
+ "D25.69": {
+  "to": "ZOD1",
+  "how": "fold",
+  "link": 15
+ },
+ "D25.70": {
+  "to": "XRD4",
+  "how": "fold",
+  "link": 17
+ },
+ "D25.71": {
+  "to": "XRD3",
+  "how": "fold",
+  "link": 15
+ },
+ "D25.72": {
+  "to": "XRD1",
+  "how": "fold",
+  "link": 15
+ },
+ "D25.73": {
+  "to": "XRD2",
+  "how": "fold",
+  "link": 17
+ },
+ "D25.74": {
+  "to": "VSD1",
+  "how": "fold",
+  "link": 13
+ },
+ "D25.75": {
+  "to": "VSD2",
+  "how": "fold",
+  "link": 13
+ },
+ "D25.76": {
+  "to": "YMD1",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.77": {
+  "to": "YMD2",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.78": {
+  "to": "YMD3",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.79": {
+  "to": "YMD4",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.80": {
+  "to": "YMD5",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.81": {
+  "to": "YMD6",
+  "how": "fold",
+  "link": 16
+ },
+ "D25.82": {
+  "to": "D11.34",
+  "how": "same",
+  "staged": "YMD7"
+ },
+ "D25.83": {
+  "to": "YMD8",
+  "how": "fold",
+  "link": 16
+ },
+ "L25.1": {
+  "to": "XZL1",
+  "how": "fold",
+  "link": 17
+ },
+ "L25.2": {
+  "to": "XZL2",
+  "how": "fold",
+  "link": 7
+ },
+ "L25.3": {
+  "to": "YPL1",
+  "how": "fold",
+  "link": 10
+ },
+ "L25.4": {
+  "to": "ZHL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L25.5": {
+  "to": "QML1",
+  "how": "fold",
+  "link": 19
+ },
+ "L25.6": {
+  "to": "VSL1",
+  "how": "fold",
+  "link": 13
+ },
+ "L25.7": {
+  "to": "XRL1",
+  "how": "fold",
+  "link": 15
+ },
+ "L25.8": {
+  "to": "XFL2",
+  "how": "fold",
+  "link": 10
+ },
+ "L25.9": {
+  "to": "XFL1",
+  "how": "fold",
+  "link": 16
+ },
+ "L25.10": {
+  "to": "YML1",
+  "how": "fold",
+  "link": 16
+ },
+ "O25.1": {
+  "to": "YMO1",
+  "how": "fold",
+  "link": 16
+ },
+ "O25.2": {
+  "to": "VSO1",
+  "how": "fold",
+  "link": 13
+ },
+ "O25.3": {
+  "to": "ZHO1",
+  "how": "fold",
+  "link": 14
+ },
+ "D26.1": {
+  "to": "QND1",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.2": {
+  "to": "QND2",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.3": {
+  "to": "QND3",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.4": {
+  "to": "QND4",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.5": {
+  "to": "QND5",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.6": {
+  "to": "QND7",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.7": {
+  "to": "QND9",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.8": {
+  "to": "QND10",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.9": {
+  "to": "QND11",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.10": {
+  "to": "QND12",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.11": {
+  "to": "QND13",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.12": {
+  "to": "QND14",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.13": {
+  "to": "QND15",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.14": {
+  "to": "QND16",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.15": {
+  "to": "QND17",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.16": {
+  "to": "QND18",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.17": {
+  "to": "QND19",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.18": {
+  "to": "QND20",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.19": {
+  "to": "QND21",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.21": {
+  "to": "QND24",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.22": {
+  "to": "QND26",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.23": {
+  "to": "QND27",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.24": {
+  "to": "QND28",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.25": {
+  "to": "QND29",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.26": {
+  "to": "QND30",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.27": {
+  "to": "QND31",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.28": {
+  "to": "QND32",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.29": {
+  "to": "QND33",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.30": {
+  "to": "QND34",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.31": {
+  "to": "QND35",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.32": {
+  "to": "QND36",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.33": {
+  "to": "QND37",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.34": {
+  "to": "QND38",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.35": {
+  "to": "QND39",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.37": {
+  "to": "QND40",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.38": {
+  "to": "QND42",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.39": {
+  "to": "QPD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.41": {
+  "to": "QPD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.42": {
+  "to": "QPD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.43": {
+  "to": "QPD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.44": {
+  "to": "QPD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.45": {
+  "to": "QPD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.46": {
+  "to": "QPD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.47": {
+  "to": "QPD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.48": {
+  "to": "QPD19",
+  "how": "fold",
+  "link": 19
+ },
+ "D26.49": {
+  "to": "XED1",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.50": {
+  "to": "XED2",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.51": {
+  "to": "XED3",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.52": {
+  "to": "XED5",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.53": {
+  "to": "XED6",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.54": {
+  "to": "XED8",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.55": {
+  "to": "XED9",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.56": {
+  "to": "XED10",
+  "how": "fold",
+  "link": 18
+ },
+ "D26.57": {
+  "to": "XED11",
+  "how": "fold",
+  "link": 18
+ },
+ "L26.1": {
+  "to": "QNL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.2": {
+  "to": "QNL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.3": {
+  "to": "QNL3",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.4": {
+  "to": "QPL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.5": {
+  "to": "MWL13",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.6": {
+  "to": "MWL14",
+  "how": "fold",
+  "link": 19
+ },
+ "L26.7": {
+  "to": "XEL1",
+  "how": "fold",
+  "link": 18
+ },
+ "L26.8": {
+  "to": "XEL2",
+  "how": "fold",
+  "link": 18
+ },
+ "O26.1": {
+  "to": "O19.9",
+  "how": "same",
+  "staged": "QNO1"
+ },
+ "O26.2": {
+  "to": "QPO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O26.3": {
+  "to": "XEO1",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.1": {
+  "to": "YFD1",
+  "how": "fold",
+  "link": 3
+ },
+ "D27.2": {
+  "to": "YFD2",
+  "how": "fold",
+  "link": 6
+ },
+ "D27.3": {
+  "to": "YFD3",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.4": {
+  "to": "YFD5",
+  "how": "fold",
+  "link": 6
+ },
+ "D27.5": {
+  "to": "YFD6",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.7": {
+  "to": "YFD8",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.8": {
+  "to": "YFD9",
+  "how": "fold",
+  "link": 5
+ },
+ "D27.9": {
+  "to": "YFD10",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.10": {
+  "to": "YFD11",
+  "how": "fold",
+  "link": 7
+ },
+ "D27.12": {
+  "to": "YFD13",
+  "how": "fold",
+  "link": 8
+ },
+ "D27.13": {
+  "to": "YFD14",
+  "how": "fold",
+  "link": 7
+ },
+ "D27.14": {
+  "to": "YFD15",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.15": {
+  "to": "YFD16",
+  "how": "fold",
+  "link": 5
+ },
+ "D27.16": {
+  "to": "YFD17",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.17": {
+  "to": "YFD18",
+  "how": "fold",
+  "link": 3
+ },
+ "D27.18": {
+  "to": "YFD19",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.19": {
+  "to": "YFD20",
+  "how": "fold",
+  "link": 18
+ },
+ "D27.20": {
+  "to": "YFD21",
+  "how": "fold",
+  "link": 11
+ },
+ "D27.21": {
+  "to": "YFD22",
+  "how": "fold",
+  "link": 12
+ },
+ "L27.1": {
+  "to": "MWL15",
+  "how": "fold",
+  "link": 7
+ },
+ "L27.2": {
+  "to": "YFL2",
+  "how": "fold",
+  "link": 18
+ },
+ "L27.3": {
+  "to": "MWL16",
+  "how": "fold",
+  "link": 18
+ },
+ "L27.4": {
+  "to": "MWL17",
+  "how": "fold",
+  "link": 7
+ },
+ "O27.1": {
+  "to": "MWO3",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.1": {
+  "to": "YAD1",
+  "how": "fold",
+  "link": 3
+ },
+ "D28.2": {
+  "to": "YAD2",
+  "how": "fold",
+  "link": 3
+ },
+ "D28.3": {
+  "to": "YAD3",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.4": {
+  "to": "YAD4",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.5": {
+  "to": "YAD5",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.6": {
+  "to": "MWD22",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.7": {
+  "to": "YAD6",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.8": {
+  "to": "YAD7",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.9": {
+  "to": "YAD9",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.10": {
+  "to": "YAD10",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.11": {
+  "to": "YAD11",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.12": {
+  "to": "YAD12",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.13": {
+  "to": "YAD13",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.14": {
+  "to": "YAD14",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.15": {
+  "to": "YAD15",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.16": {
+  "to": "YAD16",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.17": {
+  "to": "YAD17",
+  "how": "fold",
+  "link": 3
+ },
+ "D28.18": {
+  "to": "YAD18",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.19": {
+  "to": "YAD19",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.20": {
+  "to": "YAD20",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.21": {
+  "to": "YAD21",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.22": {
+  "to": "YAD22",
+  "how": "fold",
+  "link": 3
+ },
+ "D28.23": {
+  "to": "YAD23",
+  "how": "fold",
+  "link": 16
+ },
+ "D28.24": {
+  "to": "YAD24",
+  "how": "fold",
+  "link": 17
+ },
+ "D28.25": {
+  "to": "YAD25",
+  "how": "fold",
+  "link": 17
+ },
+ "D28.26": {
+  "to": "YAD26",
+  "how": "fold",
+  "link": 16
+ },
+ "D28.27": {
+  "to": "YAD27",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.28": {
+  "to": "YAD28",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.29": {
+  "to": "YAD29",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.30": {
+  "to": "YAD30",
+  "how": "fold",
+  "link": 17
+ },
+ "D28.31": {
+  "to": "YAD31",
+  "how": "fold",
+  "link": 7
+ },
+ "D28.32": {
+  "to": "YAD32",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.33": {
+  "to": "YAD33",
+  "how": "fold",
+  "link": 3
+ },
+ "D28.34": {
+  "to": "YAD34",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.35": {
+  "to": "D16.5",
+  "how": "same",
+  "staged": "YAD35"
+ },
+ "D28.36": {
+  "to": "QKD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.37": {
+  "to": "QKD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.38": {
+  "to": "QKD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.39": {
+  "to": "QKD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.40": {
+  "to": "D19.62",
+  "how": "same",
+  "staged": "QKD6"
+ },
+ "D28.41": {
+  "to": "QKD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.42": {
+  "to": "QKD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.43": {
+  "to": "QKD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.44": {
+  "to": "QKD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.45": {
+  "to": "QKD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.46": {
+  "to": "QKD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.47": {
+  "to": "QKD18",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.48": {
+  "to": "QKD19",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.49": {
+  "to": "QKD21",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.50": {
+  "to": "QKD23",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.51": {
+  "to": "QKD24",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.52": {
+  "to": "QKD25",
+  "how": "fold",
+  "link": 19
+ },
+ "D28.53": {
+  "to": "D15.8",
+  "how": "same",
+  "staged": "WZD1"
+ },
+ "D28.54": {
+  "to": "WZD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.55": {
+  "to": "WZD3",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.56": {
+  "to": "ZID1",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.57": {
+  "to": "ZID2",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.58": {
+  "to": "ZID3",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.59": {
+  "to": "ZID4",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.60": {
+  "to": "ZID5",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.61": {
+  "to": "ZID7",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.62": {
+  "to": "ZID8",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.63": {
+  "to": "ZID10",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.64": {
+  "to": "ZID12",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.65": {
+  "to": "ZJD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D28.66": {
+  "to": "ZJD3",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.67": {
+  "to": "ZJD5",
+  "how": "fold",
+  "link": 14
+ },
+ "D28.68": {
+  "to": "ZJD6",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.69": {
+  "to": "D11.67",
+  "how": "same",
+  "staged": "XJD1"
+ },
+ "D28.70": {
+  "to": "XJD2",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.71": {
+  "to": "D10.129",
+  "how": "same",
+  "staged": "XJD3"
+ },
+ "D28.72": {
+  "to": "XJD4",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.73": {
+  "to": "XJD5",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.74": {
+  "to": "XJD9",
+  "how": "fold",
+  "link": 11
+ },
+ "D28.75": {
+  "to": "XJD6",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.76": {
+  "to": "D11.68",
+  "how": "same",
+  "staged": "XJD7"
+ },
+ "D28.77": {
+  "to": "XJD8",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.78": {
+  "to": "XJD10",
+  "how": "fold",
+  "link": 10
+ },
+ "D28.79": {
+  "to": "YUD1",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.80": {
+  "to": "YUD2",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.81": {
+  "to": "D12.173",
+  "how": "same",
+  "staged": "YUD3"
+ },
+ "D28.82": {
+  "to": "YUD4",
+  "how": "fold",
+  "link": 12
+ },
+ "D28.83": {
+  "to": "XDD1",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.84": {
+  "to": "XDD2",
+  "how": "fold",
+  "link": 18
+ },
+ "D28.85": {
+  "to": "XDD3",
+  "how": "fold",
+  "link": 18
+ },
+ "L28.1": {
+  "to": "MWL18",
+  "how": "fold",
+  "link": 7
+ },
+ "L28.2": {
+  "to": "MWL19",
+  "how": "fold",
+  "link": 7
+ },
+ "L28.3": {
+  "to": "MWL20",
+  "how": "fold",
+  "link": 18
+ },
+ "L28.4": {
+  "to": "MWL21",
+  "how": "fold",
+  "link": 19
+ },
+ "L28.5": {
+  "to": "MWL22",
+  "how": "fold",
+  "link": 19
+ },
+ "L28.6": {
+  "to": "MWL23",
+  "how": "fold",
+  "link": 19
+ },
+ "L28.7": {
+  "to": "WZL1",
+  "how": "fold",
+  "link": 11
+ },
+ "L28.8": {
+  "to": "ZIL1",
+  "how": "fold",
+  "link": 11
+ },
+ "L28.9": {
+  "to": "ZJL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L28.10": {
+  "to": "MWL24",
+  "how": "fold",
+  "link": 10
+ },
+ "L28.11": {
+  "to": "XJL2",
+  "how": "fold",
+  "link": 11
+ },
+ "L28.12": {
+  "to": "YUL1",
+  "how": "fold",
+  "link": 12
+ },
+ "L28.13": {
+  "to": "XDL1",
+  "how": "fold",
+  "link": 18
+ },
+ "O28.1": {
+  "to": "YAO1",
+  "how": "fold",
+  "link": 7
+ },
+ "O28.2": {
+  "to": "QKO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O28.3": {
+  "to": "QKO2",
+  "how": "fold",
+  "link": 11
+ },
+ "O28.4": {
+  "to": "WZO1",
+  "how": "fold",
+  "link": 12
+ },
+ "O28.5": {
+  "to": "ZIO1",
+  "how": "fold",
+  "link": 11
+ },
+ "O28.6": {
+  "to": "XJO1",
+  "how": "fold",
+  "link": 11
+ },
+ "D30.41": {
+  "to": "MWD23",
+  "how": "fold",
+  "link": 12
+ },
+ "D30.79": {
+  "to": "WVD8",
+  "how": "fold",
+  "link": 12
+ },
+ "D30.87": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D30.88": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D30.89": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D30.93": {
+  "to": "VCD10",
+  "how": "fold",
+  "link": 14
+ },
+ "D30.95": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D34.1": {
+  "to": "XAD1",
+  "how": "fold",
+  "link": 1
+ },
+ "D34.2": {
+  "to": "XAD2",
+  "how": "fold",
+  "link": 1
+ },
+ "D34.3": {
+  "to": "XAD3",
+  "how": "fold",
+  "link": 5
+ },
+ "D34.4": {
+  "to": "XAD4",
+  "how": "fold",
+  "link": 6
+ },
+ "D34.5": {
+  "to": "MWD24",
+  "how": "fold",
+  "link": 12
+ },
+ "D34.6": {
+  "to": "XAD5",
+  "how": "fold",
+  "link": 12
+ },
+ "D34.7": {
+  "to": "XAD6",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.8": {
+  "to": "XAD7",
+  "how": "fold",
+  "link": 16
+ },
+ "D34.9": {
+  "to": "XAD8",
+  "how": "fold",
+  "link": 17
+ },
+ "D34.10": {
+  "to": "XAD9",
+  "how": "fold",
+  "link": 17
+ },
+ "D34.11": {
+  "to": "XAD10",
+  "how": "fold",
+  "link": 12
+ },
+ "D34.12": {
+  "to": "YLD1",
+  "how": "fold",
+  "link": 12
+ },
+ "D34.13": {
+  "to": "YLD2",
+  "how": "fold",
+  "link": 16
+ },
+ "D34.14": {
+  "to": "YLD3",
+  "how": "fold",
+  "link": 17
+ },
+ "D34.15": {
+  "to": "YLD4",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.16": {
+  "to": "YLD5",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.17": {
+  "to": "YLD6",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.18": {
+  "to": "L13.29",
+  "how": "same",
+  "staged": "VUD1"
+ },
+ "D34.19": {
+  "to": "VUD2",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.20": {
+  "to": "VUD4",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.21": {
+  "to": "VUD5",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.22": {
+  "to": "VUD6",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.23": {
+  "to": "D13.125",
+  "how": "same",
+  "staged": "VUD7"
+ },
+ "D34.24": {
+  "to": "D13.121",
+  "how": "same",
+  "staged": "VUD8"
+ },
+ "D34.25": {
+  "to": "VUD10",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.26": {
+  "to": "VUD11",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.27": {
+  "to": "D13.75",
+  "how": "same",
+  "staged": "VUD12"
+ },
+ "D34.28": {
+  "to": "VUD13",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.29": {
+  "to": "VUD14",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.30": {
+  "to": "VUD15",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.46": {
+  "to": "VZD17",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.51": {
+  "to": "VZD23",
+  "how": "fold",
+  "link": 13
+ },
+ "D34.62": {
+  "to": "D8.49",
+  "how": "same",
+  "staged": "WCD15"
+ },
+ "L34.1": {
+  "to": "XAL1",
+  "how": "fold",
+  "link": 7
+ },
+ "L34.2": {
+  "to": "C5.27",
+  "how": "same",
+  "staged": null
+ },
+ "L34.3": {
+  "to": "MWL25",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.4": {
+  "to": "YLL1",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.5": {
+  "to": "VUL1",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.6": {
+  "to": "MWL26",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.7": {
+  "to": "MWL27",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.8": {
+  "to": "L13.49",
+  "how": "same",
+  "staged": null
+ },
+ "L34.9": {
+  "to": "L13.50",
+  "how": "same",
+  "staged": null
+ },
+ "L34.10": {
+  "to": "MWL28",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.11": {
+  "to": "L13.52",
+  "how": "same",
+  "staged": null
+ },
+ "L34.12": {
+  "to": "L13.30",
+  "how": "same",
+  "staged": null
+ },
+ "L34.13": {
+  "to": "MWL29",
+  "how": "fold",
+  "link": 13
+ },
+ "L34.14": {
+  "to": "L13.32",
+  "how": "same",
+  "staged": null
+ },
+ "L34.15": {
+  "to": "L13.33",
+  "how": "same",
+  "staged": null
+ },
+ "L34.16": {
+  "to": "L13.34",
+  "how": "same",
+  "staged": null
+ },
+ "O34.1": {
+  "to": "XAO1",
+  "how": "fold",
+  "link": 16
+ },
+ "O34.2": {
+  "to": "YLO1",
+  "how": "fold",
+  "link": 13
+ },
+ "O34.3": {
+  "to": "VUO1",
+  "how": "fold",
+  "link": 13
+ },
+ "D38.1": {
+  "to": "VFD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.2": {
+  "to": "VFD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.3": {
+  "to": "VFD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.4": {
+  "to": "VFD4",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.5": {
+  "to": "VFD5",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.6": {
+  "to": "VFD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.7": {
+  "to": "VFD7",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.8": {
+  "to": "VFD8",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.9": {
+  "to": "VFD10",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.10": {
+  "to": "VFD11",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.11": {
+  "to": "VFD12",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.12": {
+  "to": "VFD13",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.13": {
+  "to": "VFD14",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.14": {
+  "to": "VFD15",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.15": {
+  "to": "VFD16",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.16": {
+  "to": "VFD17",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.17": {
+  "to": "VFD18",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.18": {
+  "to": "VFD19",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.19": {
+  "to": "VFD20",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.20": {
+  "to": "VFD21",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.21": {
+  "to": "VFD22",
+  "how": "fold",
+  "link": 12
+ },
+ "D38.22": {
+  "to": "VFD23",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.23": {
+  "to": "VFD25",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.24": {
+  "to": "VFD26",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.25": {
+  "to": "VFD27",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.26": {
+  "to": "VFD28",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.27": {
+  "to": "VFD29",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.28": {
+  "to": "VFD30",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.29": {
+  "to": "VFD31",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.30": {
+  "to": "VFD32",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.31": {
+  "to": "VFD33",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.32": {
+  "to": "VFD34",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.33": {
+  "to": "VGD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.34": {
+  "to": "VGD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.35": {
+  "to": "VGD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.36": {
+  "to": "VGD4",
+  "how": "fold",
+  "link": 12
+ },
+ "D38.37": {
+  "to": "VGD5",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.38": {
+  "to": "VGD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.39": {
+  "to": "VGD7",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.40": {
+  "to": "VGD8",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.41": {
+  "to": "VGD9",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.42": {
+  "to": "VGD10",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.43": {
+  "to": "VGD11",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.44": {
+  "to": "VGD12",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.45": {
+  "to": "VGD13",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.46": {
+  "to": "VGD14",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.47": {
+  "to": "VGD15",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.48": {
+  "to": "VGD16",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.49": {
+  "to": "VGD17",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.50": {
+  "to": "VGD18",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.51": {
+  "to": "VGD19",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.52": {
+  "to": "VGD20",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.53": {
+  "to": "VGD21",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.54": {
+  "to": "ZCD1",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.55": {
+  "to": "ZCD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.56": {
+  "to": "ZCD3",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.57": {
+  "to": "ZCD4",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.58": {
+  "to": "ZCD6",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.59": {
+  "to": "ZCD8",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.60": {
+  "to": "ZCD9",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.61": {
+  "to": "ZCD13",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.62": {
+  "to": "ZCD14",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.63": {
+  "to": "ZCD17",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.64": {
+  "to": "ZCD18",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.65": {
+  "to": "ZCD19",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.66": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D38.67": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D38.68": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "D38.69": {
+  "to": "ZED9",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.70": {
+  "to": "ZED10",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.71": {
+  "to": "ZED11",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.72": {
+  "to": "D14.30",
+  "how": "same",
+  "staged": "ZED12"
+ },
+ "D38.73": {
+  "to": "ZED15",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.74": {
+  "to": "ZED16",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.75": {
+  "to": "ZED18",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.76": {
+  "to": "YCD1",
+  "how": "fold",
+  "link": 17
+ },
+ "D38.77": {
+  "to": "YCD2",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.78": {
+  "to": "ZND1",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.79": {
+  "to": "ZND2",
+  "how": "fold",
+  "link": 12
+ },
+ "D38.80": {
+  "to": "ZND3",
+  "how": "fold",
+  "link": 14
+ },
+ "D38.81": {
+  "to": "ZND4",
+  "how": "fold",
+  "link": 11
+ },
+ "L38.1": {
+  "to": "VFL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.2": {
+  "to": "VFL2",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.3": {
+  "to": "VFL3",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.4": {
+  "to": "VFL4",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.5": {
+  "to": "VGL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.6": {
+  "to": "VGL2",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.7": {
+  "to": "VGL3",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.8": {
+  "to": "VGL4",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.9": {
+  "to": "ZCL1",
+  "how": "fold",
+  "link": 14
+ },
+ "L38.10": {
+  "to": "",
+  "how": "not moved",
+  "why": "out of scope: DXVK's Direct3D 9 and 8; no game of this project runs on either (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin), as VCD4-VCD6 and VCD12 were held on 5 Dec"
+ },
+ "O38.1": {
+  "to": "VFO1",
+  "how": "fold",
+  "link": 14
+ },
+ "O38.2": {
+  "to": "VFO2",
+  "how": "fold",
+  "link": 14
+ },
+ "O38.3": {
+  "to": "VGO1",
+  "how": "fold",
+  "link": 14
+ },
+ "O38.4": {
+  "to": "ZCO1",
+  "how": "fold",
+  "link": 14
+ },
+ "O38.5": {
+  "to": "ZEO1",
+  "how": "fold",
+  "link": 16
+ },
+ "D42.1": {
+  "to": "QQD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.2": {
+  "to": "QQD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.3": {
+  "to": "QQD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.4": {
+  "to": "QQD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.5": {
+  "to": "QQD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.6": {
+  "to": "QQD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.7": {
+  "to": "QQD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.8": {
+  "to": "QQD9",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.9": {
+  "to": "QQD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.10": {
+  "to": "QQD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.11": {
+  "to": "QQD12",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.12": {
+  "to": "QQD13",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.13": {
+  "to": "QQD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.14": {
+  "to": "QQD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.15": {
+  "to": "QQD16",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.16": {
+  "to": "QQD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.17": {
+  "to": "QQD18",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.18": {
+  "to": "QRD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.19": {
+  "to": "QRD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.20": {
+  "to": "QRD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.21": {
+  "to": "QRD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.22": {
+  "to": "QRD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.23": {
+  "to": "QRD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.24": {
+  "to": "QRD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.25": {
+  "to": "QRD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.26": {
+  "to": "QRD9",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.27": {
+  "to": "QRD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.28": {
+  "to": "QRD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.29": {
+  "to": "QRD12",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.30": {
+  "to": "QRD13",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.31": {
+  "to": "QRD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.32": {
+  "to": "QRD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.33": {
+  "to": "QRD16",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.34": {
+  "to": "QRD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.35": {
+  "to": "QSD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.36": {
+  "to": "QSD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.37": {
+  "to": "QSD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.38": {
+  "to": "QSD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.39": {
+  "to": "QSD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.40": {
+  "to": "QSD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.41": {
+  "to": "QSD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.42": {
+  "to": "QSD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.43": {
+  "to": "QSD9",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.44": {
+  "to": "QSD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.45": {
+  "to": "QSD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.46": {
+  "to": "QSD12",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.47": {
+  "to": "QSD13",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.48": {
+  "to": "QSD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.49": {
+  "to": "QSD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.50": {
+  "to": "QSD16",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.51": {
+  "to": "QSD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.52": {
+  "to": "QSD18",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.53": {
+  "to": "QSD19",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.54": {
+  "to": "QSD20",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.55": {
+  "to": "QSD21",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.56": {
+  "to": "QSD22",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.57": {
+  "to": "QSD23",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.58": {
+  "to": "QSD24",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.59": {
+  "to": "QSD25",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.60": {
+  "to": "QSD26",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.61": {
+  "to": "QSD27",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.62": {
+  "to": "QSD28",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.63": {
+  "to": "QSD29",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.64": {
+  "to": "QSD30",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.65": {
+  "to": "QSD31",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.66": {
+  "to": "QSD32",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.67": {
+  "to": "QSD33",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.68": {
+  "to": "QSD34",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.69": {
+  "to": "QSD35",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.70": {
+  "to": "QSD36",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.71": {
+  "to": "QSD37",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.72": {
+  "to": "QSD38",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.73": {
+  "to": "QSD39",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.74": {
+  "to": "QSD40",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.75": {
+  "to": "QSD41",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.76": {
+  "to": "QSD42",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.77": {
+  "to": "QXD1",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.78": {
+  "to": "QXD2",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.79": {
+  "to": "QXD3",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.80": {
+  "to": "QXD4",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.81": {
+  "to": "QXD5",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.82": {
+  "to": "QXD6",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.83": {
+  "to": "QXD7",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.84": {
+  "to": "QXD8",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.85": {
+  "to": "QXD9",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.86": {
+  "to": "QXD10",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.87": {
+  "to": "QXD11",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.88": {
+  "to": "QXD12",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.89": {
+  "to": "QXD13",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.90": {
+  "to": "QXD14",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.91": {
+  "to": "QXD15",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.92": {
+  "to": "QXD16",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.93": {
+  "to": "QXD17",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.94": {
+  "to": "QXD18",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.95": {
+  "to": "QXD19",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.96": {
+  "to": "QXD20",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.97": {
+  "to": "QXD21",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.98": {
+  "to": "QXD22",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.99": {
+  "to": "QXD23",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.100": {
+  "to": "QXD24",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.101": {
+  "to": "QXD25",
+  "how": "fold",
+  "link": 19
+ },
+ "D42.102": {
+  "to": "QXD26",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.1": {
+  "to": "QQL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.2": {
+  "to": "QRL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.3": {
+  "to": "QRL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.4": {
+  "to": "QSL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.5": {
+  "to": "QSL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.6": {
+  "to": "QSL3",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.7": {
+  "to": "QSL4",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.8": {
+  "to": "MWL30",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.9": {
+  "to": "QXL1",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.10": {
+  "to": "QXL2",
+  "how": "fold",
+  "link": 19
+ },
+ "L42.11": {
+  "to": "QXL3",
+  "how": "fold",
+  "link": 19
+ },
+ "O42.1": {
+  "to": "MWO4",
+  "how": "fold",
+  "link": 19
+ },
+ "O42.2": {
+  "to": "QRO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O42.3": {
+  "to": "QSO1",
+  "how": "fold",
+  "link": 19
+ },
+ "O42.4": {
+  "to": "QSO3",
+  "how": "fold",
+  "link": 19
+ },
+ "O42.5": {
+  "to": "QXO1",
+  "how": "fold",
+  "link": 19
+ },
+ "D45.1": {
+  "to": "MWD25",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.2": {
+  "to": "MWD26",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.3": {
+  "to": "MWD27",
+  "how": "fold",
+  "link": 18
+ },
+ "D45.4": {
+  "to": "MWD28",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.5": {
+  "to": "MWD29",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.6": {
+  "to": "MWD30",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.7": {
+  "to": "MWD31",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.8": {
+  "to": "MWD32",
+  "how": "fold",
+  "link": 10
+ },
+ "D45.9": {
+  "to": "MWD33",
+  "how": "fold",
+  "link": 10
+ },
+ "D45.10": {
+  "to": "MWD34",
+  "how": "fold",
+  "link": 11
+ },
+ "D45.11": {
+  "to": "MWD35",
+  "how": "fold",
+  "link": 11
+ },
+ "D45.12": {
+  "to": "MWD36",
+  "how": "fold",
+  "link": 11
+ },
+ "D45.13": {
+  "to": "MWD37",
+  "how": "fold",
+  "link": 10
+ },
+ "D45.14": {
+  "to": "MWD38",
+  "how": "fold",
+  "link": 5
+ },
+ "D45.15": {
+  "to": "MWD39",
+  "how": "fold",
+  "link": 11
+ },
+ "D45.16": {
+  "to": "MWD40",
+  "how": "fold",
+  "link": 5
+ },
+ "L45.1": {
+  "to": "L5.63",
+  "how": "same",
+  "staged": null
+ },
+ "L45.2": {
+  "to": "MWL31",
+  "how": "fold",
+  "link": 5
+ },
+ "L45.3": {
+  "to": "MWL32",
+  "how": "fold",
+  "link": 11
+ },
+ "L45.4": {
+  "to": "MWL33",
+  "how": "fold",
+  "link": 5
+ },
+ "L45.5": {
+  "to": "MWL34",
+  "how": "fold",
+  "link": 11
+ },
+ "L45.6": {
+  "to": "MWL35",
+  "how": "fold",
+  "link": 11
+ },
+ "L45.7": {
+  "to": "MWL36",
+  "how": "fold",
+  "link": 10
+ },
+ "L45.8": {
+  "to": "MWL37",
+  "how": "fold",
+  "link": 5
+ },
+ "C45.1": {
+  "to": "MWC4",
+  "how": "fold",
+  "link": 5
+ },
+ "C45.2": {
+  "to": "MWC5",
+  "how": "fold",
+  "link": 5
+ },
+ "C45.3": {
+  "to": "MWC6",
+  "how": "fold",
+  "link": 11
+ },
+ "C45.4": {
+  "to": "MWC7",
+  "how": "fold",
+  "link": 11
+ },
+ "C45.5": {
+  "to": "MWC8",
+  "how": "fold",
+  "link": 10
+ },
+ "O45.1": {
+  "to": "MWO5",
+  "how": "fold",
+  "link": 9
+ },
+ "O45.2": {
+  "to": "MWO6",
+  "how": "fold",
+  "link": 9
+ },
+ "O45.3": {
+  "to": "O11.2",
+  "how": "same",
+  "staged": null
+ },
+ "O45.4": {
+  "to": "MWO7",
+  "how": "fold",
+  "link": 11
+ },
+ "O45.5": {
+  "to": "MWO8",
+  "how": "fold",
+  "link": 10
+ }
+}

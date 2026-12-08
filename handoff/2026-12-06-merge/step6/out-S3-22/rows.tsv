@@ -1,0 +1,34 @@
+id	verdict	sources_read	finding	fix
+D19.149	ok	expert/dolphin/01-tree-build-contributing.md §3 (zone table rows Core/, HW/, IOS/, PowerPC/, DSP, HLE/Boot, VideoBackends, AudioCommon, InputCommon, UICommon, Source/Android/)	none	none
+D19.151	ok	expert/dolphin/01 §4 Externals; src: dolphin Externals/cubeb/CMakeLists.txt:14 at the pin; Source/Core/AudioCommon/AudioCommon.cpp:89-92 (Android default BACKEND_OPENSLES)	none	none
+D19.152	ok	expert/dolphin/01 §6.1; src: dolphin CMakeLists.txt:105,115,142-147,229,454 at the pin	none	none
+D19.153	ok	expert/dolphin/01 §6.3; src: dolphin Source/Android/app/build.gradle.kts:10,11,40,41,122 at the pin; chain show D19.352	none	none
+D19.155	ok	expert/dolphin/01 §7; expert/dolphin/10 §4.10; src: git log 4602199f (author 2026-03-08), 46db2fde (author 2026-11-09); git tag --contains: 4602199f not in 2603, in 2606	none	none
+D19.156	ok	expert/dolphin/01 §9; src: dolphin CMake/ScmRevGen.cmake:36-37; git tag (12 tags as listed); chain show D19.354	none	none
+D19.157	ok	expert/dolphin/01 §9 (GitHub tags page read 3 Dec 2026); chain show D19.7, D19.355	none	none
+D19.158	ok	expert/dolphin/01 §9 and Pitfalls P4; src: git log 2609 on the pinned clone prints "warning: refname '2609' is ambiguous"	none	none
+D19.159	partly	expert/dolphin/01 "How to check" and §6.3; src: dolphin Tools/run-unit-tests-android.sh:8 (DEVICE_DIR="/data/local/tmp/dolphin-emu-tests")	True at the tree, but the cited section "How to check" names only the script; the device path /data/local/tmp/dolphin-emu-tests is in section 6.3 ("run on a device with Tools/run-unit-tests-android.sh, which pushes each test binary to /data/local/tmp/dolphin-emu-tests over adb")	Source: [expert/dolphin/01](../expert/dolphin/01-tree-build-contributing.md), section 6.3 and "How to check"
+D19.160	ok	expert/dolphin/02 §1; src: dolphin Source/Core/Core/Core.h:33-40	none	none
+D19.161	ok	expert/dolphin/02 §1 and §4.1; src: Core.cpp:325,327,524; git log 6416b0a6 (author 2025-10-25)	none	none
+D19.162	ok	expert/dolphin/02 §3; src: Source/Core/Core/System.cpp:119-121; git log f9c3f06f (2026-03-14)	none	none
+D19.163	ok	expert/dolphin/02 §4.1 step 2; src: Core.cpp:240-241; chain show D19.17	none	none
+D19.164	ok	expert/dolphin/02 §4.1 steps 3-4; src: Core.cpp:338 (InstallExceptionHandler after rename at 325/327)	none	none
+D19.165	ok	expert/dolphin/02 §4.1; src: Core.cpp:513,555,575,578,583,590,646	none	none
+D19.166	ok	expert/dolphin/02 §4.2; src: Source/Core/Core/HW/CPU.cpp:228-235,251; Core.cpp:878	none	none
+D19.167	ok	expert/dolphin/02 §4.3 and Pitfalls P3; src: git log 0436c9f6 (2026-11-03, subject as quoted); git tag --contains 0436c9f6 empty; chain find (O19.16 still open)	none	none
+D19.168	ok	expert/dolphin/02 §6 table; src: git log 201aa659 (2026-02-03, "Core: Make RunOnCPUThread always non-blocking.")	none	none
+D19.169	partly	expert/dolphin/02 §7 and "How to check"; src: Core.cpp:938-960, BootManager.cpp:161, CoreTiming.cpp:293	True at the tree, but the cited section 7 holds neither the log line (it is in "How to check") nor the boot-time log: "every boot logs it" rests on Core.cpp:946 (`if (new_want_determinism != s_wants_determinism \|\| initial)`) and BootManager.cpp:161 (`UpdateWantDeterminism(system, /*initial*/ true)`), which the report does not state	Source: [expert/dolphin/02](../expert/dolphin/02-core-threads-timing-state.md), section 7 and "How to check"; src: dolphin `Source/Core/Core/Core.cpp` `UpdateWantDeterminism()` and `BootManager.cpp` (`initial` true) at the pin 44f6a703
+D19.170	ok	expert/dolphin/02 §8; src: CoreTiming.cpp:37	none	none
+D19.171	ok	expert/dolphin/02 §8; expert/dolphin/07 §8 (line 168) and §9 table; src: MainSettings.cpp:67,229; SettingsFragmentPresenter.kt:1208-1218; chain show D19.289	none	none
+D19.172	ok	expert/dolphin/02 §10.3 item 4; src: State.cpp:729	none	none
+D19.173	ok	expert/dolphin/02 §10.3; src: git show refs/tags/{2512,2603,2606,2609}:Source/Core/Core/State.cpp = 175, 177, 191, 192; pin State.cpp:102 (192, PR 14646); chain show D19.1	none	none
+D19.174	ok	expert/dolphin/02 §10.3; src: State.h:23 (NUM_STATES 10), State.cpp:429,480 (110/100),892	none	none
+D19.175	ok	expert/dolphin/02 §10.3 items 3-4; src: State.cpp:211,217-219	none	none
+D19.176	ok	expert/dolphin/02 §13; src: Source/Android/jni/MainAndroid.cpp:120-127	none	none
+D19.177	ok	expert/dolphin/02 Pitfalls P8; src: Common/Logging/Log.h:89-91, Common/Assert.h:28,48; chain show D19.265	none	none
+D19.178	ok	expert/dolphin/02 "How to check"; src: Core.cpp:237-238 (INFO_LOG_FMT BOOT)	none	none
+D19.179	ok	expert/dolphin/02 "How to check"; src: CoreTiming.cpp:485 (DEBUG_LOG_FMT); chain show D19.78	none	none
+D19.180	ok	expert/dolphin/03 §1 ("Three things decide host performance here")	none	none
+D19.181	ok	expert/dolphin/03 §5; src: PPCAnalyst.cpp:42; JitArm64/Jit.cpp:111-113; Jit64/Jit.cpp:1350-1354	none	none
+D19.182	ok	expert/dolphin/03 §5 ("Why the liveness masks matter"); src: JitArm64/Jit.cpp:1430-1441	none	none
+D19.183	ok	expert/dolphin/03 §6 and Invariants I1; src: JitCommon/JitCache.h:41,43,48,148	none	none

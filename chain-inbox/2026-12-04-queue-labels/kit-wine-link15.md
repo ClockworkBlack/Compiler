@@ -1,0 +1,30 @@
+# kit/wine, link 15: running the DirectX 12 probe in GameNative
+
+> **Slice:** `kit-wine-link15` · **Prefix:** `NY` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 3 of 4) (marked `src` or `repo`)
+
+The probe's code shows that `/quiet` skips the present test too, which the README does not say: a quiet run gives no presentation result. The rest is where the probe's files land: its report in `Download/F7`, and, on F7 Wine 7014, vkd3d-proton's and DXVK's warnings for the probe itself, because patch 0011 lists `f7d3d12probe.exe` beside the two GTA V programs (D8.41 names only those). The custom-game route is the README's own, not checked in GameNative's code.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| Run it in GameNative | [d3d12probe README](../../kit/wine/tools/d3d12probe/README.md), "Run it in GameNative" | NYD1, NYD2, NYD3, NYD4 | D8.27 (60 presents a second), D8.41, S15.12 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- The README says `/quiet` skips the window and the summary box. The code also skips the present test in a quiet run (`if (!quiet) present_test( &present );`), so a scripted run reports no presentation result. Staged as NYD4.

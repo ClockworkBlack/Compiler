@@ -2,7 +2,7 @@
 
 Notes for the Adreno 830 report, researched 3 December 2026. Scope: Qualcomm's game features (SGSR, AFME and the rest), Samsung's GPU-related settings, Android 16's GPU-related APIs, the Vulkan presentation path (pre-rotation, present modes, frame pacing) and ANGLE.
 
-Every claim comes from one of three places: a source opened in this session, a file in this repository, or the phone's own 1 December log. Each carries a grade from the FPS research: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred or unverified-lead.
+Every claim comes from one of three places: a source opened in this session, a file in this repository, or the phone's own 1 December log. Each carries a grade from the FPS research: measured-fold7 (the owner's phone), measured-fold7-other (another Fold 7, named), measured-same-soc (not a Fold 7), measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred or unverified-lead.
 
 **The phone.**
 - SM-F966U1, Android 16 (SDK 36), Snapdragon 8 Elite for Galaxy, Adreno 830.
@@ -294,7 +294,7 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
   - returns "ENOTSUP if API or requested params is unsupported";
   - each call does "at least one synchronous binder transaction that can take more than 1ms. So it's not recommended to call or wait for this on critical threads."
 - **On another Samsung,** `dumpsys performance_hint` read "Hint Session Support: false" — repository, [levers row 04](../../fps/notes/device-samsung-software-levers.md) (Tab S8 Ultra, One UI 8; GitHub issue of 28 Sep 2026).
-- **Banana Native's own switches** — repository, [banana/patches/0005](../../../banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) (switch-table context lines):
+- **Banana Native's own switches** — repository, [banana/withdrawn/0005](../../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) (switch-table context lines):
   - `DM_VK_ADPF_GPU`: "ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)";
   - `DM_VK_ADPF_PIPELINE`: "the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)".
 
@@ -638,7 +638,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | pv-72 | `ANativeWindow_setFrameRate` is "Same as ANativeWindow_setFrameRateWithChangeStrategy(window, frameRate, compatibility, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)"; ALWAYS: "Change the frame rate even if the transition is going to be non-seamless" | 2 strategies; ALWAYS from API 31 | read-in-source-or-docs | https://developer.android.com/ndk/reference/group/a-native-window | undated, read 3 Dec 2026 | Android NDK |
 | pv-73 | "22 cover-screen pace lines, 17 near 30 Hz, 5 near 120 Hz; all 4 inner-screen lines 120.02-120.05 Hz" | 17 of 22 near 30 Hz (cover); 0 of 4 (inner) | measured-fold7 | repository research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md (re-count of the 1 Dec log) | 2 Dec 2026 | Fold 7, Banana Native F7, FIXED_SOURCE vote |
 | pv-74 | "The returns to about 120 Hz come with window, rotation and unfold events"; the runner "does not resend the rate after a swapchain is recreated"; "Touch is not established as the cause, and a controller is not a fix" | — | inferred | repository banana/research/2026-12-02-build3/dossiers.json H10–H12 | 2 Dec 2026 | analysis of three Fold 7 Banana Native logs of 1 Dec 2026 and the runner's code |
-| pv-75 | Banana Native's ADPF switches: `DM_VK_ADPF_GPU` carries the frame's GPU time "when the platform has `AWorkDuration`"; `DM_VK_ADPF_PIPELINE`: "a session the platform refuses as one is made plainly" | — | read-in-source-or-docs | repository banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch (switch table) | 2 Dec 2026 (repository) | Banana Native F7 runner |
+| pv-75 | Banana Native's ADPF switches: `DM_VK_ADPF_GPU` carries the frame's GPU time "when the platform has `AWorkDuration`"; `DM_VK_ADPF_PIPELINE`: "a session the platform refuses as one is made plainly" | — | read-in-source-or-docs | repository banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch (switch table) | 2 Dec 2026 (repository) | Banana Native F7 runner |
 | pv-76 | Samsung's Good Lock moderator: One UI 8.5's per-game CPU and GPU settings replace "게임 부스터 GPU 설정 켜기" (Turn on Game Booster GPU settings; translation mine) | — | vendor-statement | repository W2-5 (https://community.samsung.com/kr/conversations/good-lock/one-ui-8-5-good-lock-%EC%86%8C%EA%B0%9C/r1_36606559) | 21 Jan 2026 | Samsung Good Lock team, One UI 8.5 |
 
 ## Inventory table

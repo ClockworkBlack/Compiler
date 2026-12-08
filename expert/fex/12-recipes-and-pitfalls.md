@@ -118,7 +118,7 @@ Lessons:
 
 The message is "Required for Denuvo?" [log]. The diff has two parts:
 1. A new entry in `FEXCore/Source/Interface/Config/Config.json.in` with `Type`, `Default` and `Desc`.
-2. In `CPUIDEmu::SetupHostHybridFlag()`, `FEX_CONFIG_OPT(HideHybrid, HIDEHYBRID)` reads the option. When it is set, the function clears `Hybrid` and gives every core the MIDR of core 0.
+2. In `CPUIDEmu::SetupHostHybridFlag()`, `FEX_CONFIG_OPT(HideHybrid, HIDEHYBRID)` reads the option. When it is set, the function clears `Hybrid` and gives every core the product name of core 0's MIDR (each core keeps its own MIDR in `PerCPUData`).
 
 Nothing else was needed: the generator makes the loaders, the environment-variable form and the FEXConfig entry ([01](01-tree-build-config.md) section 5).
 

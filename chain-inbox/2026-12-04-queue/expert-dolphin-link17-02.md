@@ -1,0 +1,53 @@
+# expert/dolphin, link 19 (queued under link 17, part 2): Dolphin's driver loading, thread settings, the Android app's lifecycle and settings, and the config layers
+
+> **Slice:** `expert-dolphin-link17-02` · **Prefix:** `QO` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 6 data lines (as staged: 20 of 28) (src)
+
+How Dolphin for Android loads a driver, saves a setting and survives a fold, re-read at the pinned tree (`44f6a703cbf2`, 3 Dec 2026). All lines belong to link 19 (Dolphin), not to link 17. The key finding: ordinary settings save at once (since `82c86221`, 29 Oct 2025, so in 2609a and 2609b), but choosing a GPU Driver writes `DriverLibName` without that save, so the choice reaches the INI only when the settings screen closes with Back; this confirms, at the source, the half of the Odin 3 tester's report about the driver that chain D19.12 left unchecked, and contradicts the half about the backend. Also new: folding or unfolding the Fold 7 recreates Dolphin's game screen with the emulation paused and resumed, not restarted; Dolphin's GPU Driver dialog shows the phone's system driver as "0.800.39", not 512.800.39; and since 2 Dec master no longer checks the GPU kernel device for custom drivers.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| How to check | [expert/dolphin/05](../../expert/dolphin/05-videocommon.md), "How to check" | QOD1, QOD2 | QND39–QND42 (slice `expert-dolphin-link17-01`) |
+| 3.1 Loading the library, and a user-supplied driver on Android | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1 | QOD3–QOD6 | D19.10, D19.13 (custom drivers only through Vulkan), D19.35 (libadrenotools 8fae8ce) |
+| 14. Multithreading options and their defaults | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14 | QOD7, QOD8 | QND28 (ShaderCompilationMode default); QGD4, QGD5, QGD8 (slice `expert-dolphin-link1`: the thread counts, restated here) |
+| How to check | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), "How to check" | QOD9 | — |
+| 1. The model in one screen | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 1 | QOD10 | — |
+| 2. Map | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 2 | nothing new: a file map of the Android app; the files that matter here are cited in the other lines | — |
+| 7. The emulation screen and its lifecycle | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7 | QOD11–QOD14 | D19.51 (the screens' rotation, Banana Native); QLD6 (slice `expert-dolphin-link12`: no `configChanges`, restated in QOD11) |
+| 8. Settings: how an item reaches the core | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8 | QOD15–QOD18 | D19.8 (menu paths), D19.12 (the tester's save report) |
+| 9. The settings screens, with the keys behind the performance-relevant items | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 9 | QOD19 | D19.9, S19.1–S19.8 (paths and keys) |
+| 12. Custom GPU drivers | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12 | QOD20, QOD21 | D19.10, D19.11 (meta.json, minApi) |
+| Invariants | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "Invariants" | QOD22 | — |
+| Pitfalls | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "Pitfalls" | QOD23, QOD24 | — |
+| How to change it | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "How to change it" | nothing new: steps for adding an Android setting or fixing the lifecycle; no setting or figure for the Fold 7 | — |
+| 1. The model in one screen | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 1 | QOD25 | D19.53 (game INI file names); QHD1, QHD2 (slice `expert-dolphin-link3`: the layer order, restated in QOD25) |
+| 2. Map | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 2 | nothing new: a file map; the 1,887 shipped game INIs are QND1 | — |
+| 5. Reading, setting, and reacting to changes | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 5 | QOD26 | QND7 (boot-time copies) |
+| 6.2 Loading | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.2 | QOD27, QOD28 | D19.17 (`GFXBackend` under `[Core]` honoured), D19.37 (the kit's `[Video_Settings]` keys) |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| QOD4 | `GFX [Settings] DriverLibName` defaults to empty (`GraphicsSettings.cpp`); the folders are `GPUDrivers/Extracted`, `Tmp` and `FileRedirect` in the app's files folder, the hook folder is the APK's native library folder (`DirectoryInitialization.kt`, `FileUtil.cpp`); the unused `GPU_DRIVERS` macro spells "GpuDrivers" | [doc] | src | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1 | link 19 |
+| QOD5 | `847ac88a` (27 Nov 2026, "Android: Allow custom drivers regardless of GPU vendor", merged in `6b78bcf3` on 2 Dec, pull request 15071) removed the KGSL and Mali device checks: on master any arm64 device on API 28 or later is offered the GPU Driver item | [doc] | src | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1 | link 19: updates D19.10 for releases after 2609b; 2609b keeps the Adreno kernel-device check |
+| QOD6 | Dolphin's libadrenotools is a submodule not in the pinned checkout; its search and hook behaviour is unread there | [lead] | report | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1 | link 19: D19.35 holds the submodule commit |
+| QOD10 | Dolphin for Android is one process with one native library (`libmain.so`); the emulation runs on a thread named "NativeEmulation" that outlives the activity | [doc] | report | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 1 | link 19 |
+| QOD17 | A Kotlin setting's read returns the Kotlin default when no layer holds the key (`NativeConfig.cpp` `Get()`), so a Kotlin default that differs from C++ shows one value while the core uses another; `MAIN_CPU_THREAD`'s Kotlin default is true, matching C++ on Android | [doc] | src | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8 | link 19 |
+| QOD28 | Patch and code sections (`[OnFrame]`, `[ActionReplay]`, `[Gecko]` and their `_Enabled` forms) are read by other code and change emulated behaviour | [doc] | report | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.2 | link 19 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+- Chain D19.12 says the Odin 3 tester's "only saved the backend and driver when I left settings with Back" is "Not checked in source". At the pin the driver choice is indeed saved only when the settings screen closes (QOD16), but the backend, like every ordinary item, saves at once since `82c86221` (29 Oct 2025), which is in 2609a (QOD15). Half confirmed, half contradicted (D19.12 is older).
+- Chain D19.10's Adreno kernel-device condition holds for 2609b only: master dropped it on 2 Dec 2026 (QOD5). Not a contradiction of D19.10, an update for later releases.

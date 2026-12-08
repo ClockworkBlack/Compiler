@@ -346,7 +346,7 @@ Both tables compare v2.4.1 with the pin. Options that came and went in between a
 ### Two settings the owner's notes use, read against 2.4.1
 
 - **Memory.** Report 04 sets `DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048` [F7: `research/fps/04-gta-v-in-gamenative.md`]. In 2.4.1 and at the pin, `dxgi.maxDeviceMemory` only lowers the memory size DXGI reports to the game (`DxgiAdapter` in `src/dxgi/dxgi_adapter.cpp`, "Some games are silly and need their memory limited"). It caps nothing in DXVK's allocator. The allocator's own cap, `dxvk.maxMemoryBudget`, came in 2.7 (`6a785068`), works only with `VK_EXT_memory_budget` (`DxvkMemoryAllocator::updateMemoryHeapBudgets()`), and `dxvk.conf` calls it "*only* intended to be a debug option". So on 2.4.1 the setting helps only if GTA V sizes its streaming from the reported number [inferred].
-- **Frame rate.** The container's DXVK frame-rate field sets `DXVK_FRAME_RATE` [doc: report 04, table row "DX Wrapper"]. 2.4.1 reads it; 3.0 and later do not (`dae35be7`). Moving the container to a 3.x DXVK silently drops that limit.
+- **Frame rate.** `DXVK_FRAME_RATE` cannot cap the game in GameNative 1.4.1: no screen sets its frame-rate key, and GameNative removes the variable before launch, a typed value included [doc: `research/gamenative/04-features-and-settings.md`, "DXVK's log"; `research/adreno-830/README.md`, section 4.2] (report 04's "DX Wrapper" row, which said the field sets it, is older). 2.4.1 reads the variable; 3.0 and later do not (`dae35be7`). The cap is GameNative's FPS limiter; `DXVK_CONFIG=dxgi.maxFrameRate=30` is the fallback on every version ([chain link 14](../../chain/14-dxvk.md), C14.5).
 
 ### The gplasync fork [web]
 

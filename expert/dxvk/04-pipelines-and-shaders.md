@@ -279,7 +279,7 @@ DXVK's pipeline code has no tiler branch: the paths are chosen by features alone
 | Cache working | log lines "Found cache file:" or "Created cache file:", then "Cache: N shaders (… MB)" on the second run | N grows between runs; no "Discarding old cache" |
 | Cache hits per shader | `DXVK_LOG_LEVEL=debug`: "Shader cache hit:" and "Shader cache miss:" | hits on the second run |
 | Early conversion | debug log "Early compile:" | rare after loading screens |
-| Background compiles | `DXVK_HUD=compiler` ("Compiling shaders..."; a percentage once work has run for 300 ms, `MinShowDuration / 5`), `DXVK_HUD=pipelines` ("Graphics pipelines", "Graphics shaders", "Compute shaders") | "Graphics pipelines" stops growing in a static scene |
+| Background compiles | `DXVK_HUD=compiler` ("Compiling shaders..."; a percentage once work has run for 300 ms, `MinShowDuration / 5`, with under half of the queued jobs done), `DXVK_HUD=pipelines` ("Graphics pipelines", "Graphics shaders", "Compute shaders") | "Graphics pipelines" stops growing in a static scene |
 | A failing pipeline | log "DxvkGraphicsPipeline: Failed to compile pipeline:" followed by `logPipelineState()` output | none |
 | Shader source and SPIR-V | `DXVK_SHADER_DUMP_PATH=<dir>`: `<name>.dxbc` (D3D11 input) and `<name>.spv` (unlinked SPIR-V, P3) | files appear as shaders are converted |
 | Base against optimised | `dxvk.enableGraphicsPipelineLibrary = True` (base only) and `False` (optimised only) in `dxvk.conf` | identical images |

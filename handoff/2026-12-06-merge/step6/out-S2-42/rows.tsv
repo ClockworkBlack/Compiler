@@ -1,0 +1,35 @@
+id	verdict	sources_read	finding	fix
+D11.81	ok	run-e log L10759-60,10769-70,10780-81,10785,10816-17,11057-58,11062,12958-59,12976-77 recomputed per-call figures; timeline.tsv run-e rows 03:25:14-49 and L12958; log L57 settings (cap 20, Keep cave walls on)	none	none
+D11.82	ok	audit/2026-12-05/03-kernel-source.md FKD6 (sun-v2-gpu.dtsi 9-13; pwrlevels 26-31, 901-1097); research/adreno-830/notes/silicon-architecture.md Table 2; package itself not on disk, report only	none	none
+D11.83	ok	research/12-fold7-heat-fix/logs/*.log (GPU MHz lines); audit FKD7/FKD19 (all 15 steps logged, every cap a bin-5 step)	none	none
+D11.84	ok	audit/2026-12-05/03-kernel-source.md F1, F8, FKL6; research/adreno-830/notes/verification/performance-power-observability.verify.md:218 (78 C, 8 C hysteresis, 95 C, states); package not on disk, report only	none	none
+D11.85	ok	audit FKD11 (kgsl_pwrctrl.c 90-120, 339-392, 1204-1206, 1983-2008 hold), F10	none	none
+D11.86	ok	audit FKD16 and F10 (kgsl_pwrctrl.c 339-353, 374-383, 394-420, 532-542; max_pwrlevel and GMU throttle separate); FKD17 (1254-1274)	none	none
+D11.87	ok	audit FKD21 (adreno-gpulist.h 2902-2919, 2963-2995; hfi.h 50-82; hfi.c 2218-2243); perf-power-obs-29 verify row; units later settled in D11.276 (tenths of a degree, percent of original clock) via chain show	none	none
+D11.88	ok	audit FKD22; perf-power-obs-27 verify row; silicon-architecture.md:631 (uche_gmem_alignment = SZ_64M); chain show D11.163	none	none
+D11.89	ok	kit/f7kit/bench.py:70-80,155-170,382; heat.py:17-24,56-61,146-152,259-283; doctor.py:215-231; grep min_pwrlevel in kit: no reader; research/13-measurement-gaps/README.md:20; STALE-FIXED.md:252	none	none
+D11.90	ok	research/13-measurement-gaps/README.md:20 (as corrected); STALE-FIXED.md:252,444 (the replaced claim); chain show D11.12	none	none
+D11.91	ok	research/adreno-830/notes/performance-power-observability.md:488-510 (level, clock, corner, ACD yes on 0-11, no on 12-14)	none	none
+D11.92	ok	research/adreno-830/notes/performance-power-observability.md:666-672 (Contradictions with the repository, NBC-F7 row)	none	none
+D11.93	ok	performance-power-observability.md:683 ('No statement ... The S25+ source has neither'); perf-power-obs-41 verify row	none	none
+D11.94	ok	src: mesa include/vulkan/vulkan_core.h:20453-20457,20487-20492 at d6cc2dc; git log -S: eff4c00112 2026-04-03 'vulkan: update spec to 1.4.348'; research/vulkan/09 line 86, vulkan/02 lines 96,198	none	none
+D11.95	ok	research/fps/06-memory-and-platform-stability.md:236-239 (section 6.5)	none	none
+D11.96	ok	research/fps/notes/prior-ocarina.md:179 (row prior-ocarina-98, section 9); chain show D18.17	none	none
+D11.97	ok	src: mesa src/vulkan/registry/vk.xml counted with python: 482 supported=vulkan (153 EXT,151 KHR,67 NV,24 AMD,21 QCOM,16 ARM,6 GOOGLE,6 VALVE); vulkan_core.h:64 VK_HEADER_VERSION 368; research/vulkan/01 line 114 (483)	none	none
+D11.98	ok	src: mesa vulkan_core.h:27071-27090, 1479-1480; vk.xml:32380 (number 675, device, spec 1); no throttle_hint in src/freedreno/vulkan; research/vulkan/02 line 46	none	none
+D11.99	ok	research/vulkan/01-vulkan-in-december-2026.md section 6 (Conformance)	none	none
+D11.100	ok	src: mesa vulkan_core.h:171,18660-18663; vk.xml:25270 (depends list); research/vulkan/04 line 65; chain show D14.28, D11.29	none	none
+D11.101	ok	audit FKD16/F10 (kgsl_pwrctrl.c 374-383, 532-542); research/13-measurement-gaps/claims-ledger.md gpu-clock-17	none	none
+D11.102	ok	claims-ledger.md gpu-clock-14; audit FKD18 (kgsl_pwrctrl.c 1919-1962, 1983-2008 region)	none	none
+D11.103	ok	performance-power-observability.md:388 (perf-power-obs-35) and verify row 51	none	none
+D11.104	ok	research/13-measurement-gaps/notes/verification/gap-gpu-clock-readers.verify.md:22 (0644, line 1258); perf-power-obs-41 (gpu_info 0660); gpu_info line 1263 not separately seen	none	none
+D11.105	ok	research/vulkan/09-performance-playbook.md:70 (section 5); labels as chain D11.245	none	none
+D11.106	wrong	research/12-fold7-heat-fix/logs/2026-12-05-1458-samsung-driver-package.txt (-rw-r--r-- 13101 ... GameDriver-SM8750.apk; versionName 16.0.00.0, minSdk 36, primaryCpuAbi null); ...-1458-qualcomm-driver-package.txt (8503, 0.1.0, minSdk 35); 1447-getprop.txt:21-22	Samsung's package size is 13,101 bytes, not 13,501 (the log lists 13101)	Replace '13,501 bytes' with '13,101 bytes'
+D11.107	ok	research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt (all values; gpu_clock_stats sum recomputed: 3.27 h, 36.2 % at 160, 17.0 % at 443, 5.2 % at 1,200); 1447-kgsl.txt	none	none
+D11.108	ok	logs/2026-12-05-1447-perfetto.txt (only android.gpu.memory); 1447-driver-files.txt:56 (libgpudataproducer.so, in an unlabelled listing that looks like /vendor/lib64)	none	none
+D11.109	partly	logs/2026-12-05-1458-vkjson-head.txt: apiVersion 4210688 = 0x405000 = Vulkan 1.4.0 ok; the file is 820 bytes long and nothing in the repository says 400 bytes were read	'the 400 bytes read' does not match the saved file (820 bytes)	Replace 'beyond the 400 bytes read' with 'beyond the 820 bytes saved'
+D11.110	ok	research/adreno-830/notes/verification/horizon.verify.md:63 (horizon-53): nine extensions, 1.4.362 4 Sep to 1.4.369 20 Nov, one SEC header item in 1.4.367	none	none
+D11.111	ok	research/pool/projects/khronosgroup-vulkan-docs.md:9 (v1.4.370); research/pool/data/projects.json:16596,16643 (change log of 4 Dec 2026)	none	none
+D11.112	ok	logs/2026-12-01-233021-fold7-oot-banana-f7.log:301; grep over all 6 stored logs: 128 lines, all 'kept after vkUnmapMemory 0 of 0'; adreno-830/notes/stock-driver.md:527	none	none
+D11.113	ok	performance-power-observability.verify.md:41 (perf-power-obs-25: kgsl_pwrscale.c 485-489, 493-498 quotes)	none	none
+D11.114	wrong	performance-power-observability.md:177 and verify row perf-power-obs-28 (adreno_gen8_gmu.c 928-940): 'XOCLK1 0x13 (25% throttle) XOCLK2 0x17 (58% throttle) XOCLK3 0x19 (75% throttle)'	The second step is 58 % throttle, not 51 %	Replace '"(51% throttle)"' with '"(58% throttle)"'

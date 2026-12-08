@@ -85,7 +85,7 @@ In an ARM64EC process, native ARM64EC code and x86-64 code share one address spa
 
 ## 4. The translator interface: every export
 
-Wine's loader calls these by name. The `.def` files are the source of truth for the names, and `BTInterface.h` in each module gives the signatures. Each notification has a "before" and an "after" call (`BOOL After`). FEX takes `ThreadCreationMutex` before the system call and releases it after.
+Wine's loader calls these by name. The `.def` files are the source of truth for the names, and `BTInterface.h` in each module gives the signatures. The allocation, protection, free, unmap and read-file notifications each have a "before" and an "after" call (`BOOL After`); the map-view and memory-dirty ones, and WOW64's process-execute-flags one, take no `BOOL After`. FEX takes `ThreadCreationMutex` before the system call and releases it after.
 
 **ARM64EC (`Source/Windows/ARM64EC/libarm64ecfex.def`, 20 exports).**
 
@@ -185,15 +185,15 @@ The environment is a copy of the PEB's `ProcessParameters->Environment`, taken b
 
 **Why a child process or a service may not see its parent's settings.** From the code:
 1. FEX's only per-process input is the Windows environment block that the new process received, plus files chosen by its own executable name. There is no other channel from parent to child [src: `LoadConfig()` reads only files, `FEX_APP_CONFIG` and the environment].
-2. A process whose creator passes it a new environment block therefore starts on whatever `FEX_*` variables that block holds, and on FEX's defaults for the rest.
-3. Wine's `services.exe` builds a fresh environment for each service. This repository's `kit/wine/patches/0006-services-Pass-the-FEX_-emulator-settings-on-to-the-s.patch` says it "kept only a few FEX variables", so services ran on FEX defaults, for example SMC checks by memory tracking.
+2. A process whose creator passes it a new environment block therefore starts on whatever `FEX_*` variables that block holds, and on the files it finds, then FEX's defaults, for the rest.
+3. Wine's `services.exe` builds a fresh environment for each service. This repository's `kit/wine/patches/0006-services-Pass-the-FEX_-emulator-settings-on-to-the-s.patch` says it "kept only a few FEX variables": the three that locate FEX's configuration files (`FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION`, `FEX_APP_CONFIG`) [doc: `kit/wine/README.md`, patch 0006, read in Wine's services.c]. So a service loses the parent's other `FEX_*` variables but still finds Config.json and its own per-program file; it does not fall back to FEX's defaults where those files set a value. GameNative 1.4.1 writes such a file for RockstarService.exe with Stability's values [doc: `kit/wine/README.md`, read in GameNative's code, not measured]. What it did lose was the Denuvo preset's `FEX_SMCCHECKS=full`, so it checked for SMC by memory tracking alone (`full` keeps that tracking and adds a per-instruction check, P4).
 4. The same environment also carries `WINEHOMEDIR`, `LOCALAPPDATA` and `FEX_APP_CONFIG_LOCATION`. A process that lacks them looks for its JSON files somewhere else, ending at "." [inferred from `GetHomeDirectory()`; not seen on the phone].
 
 **What this repository's Wine patches do about it** [F7] (`kit/wine/README.md`, `kit/wine/patches/`):
 
 | Patch | What it changes | Result on the Fold 7 |
 |---|---|---|
-| 0006 | `services.exe` copies every `FEX_*` variable of its own environment into each service's | Needed: before it, the Rockstar service ran at FEX defaults, at about 450 ms per message against the launcher's roughly 500 ms limit |
+| 0006 | `services.exe` copies every `FEX_*` variable of its own environment into each service's | In the working build, need untested. Before it the Rockstar service lacked the container's `FEX_*` variables but most likely had Stability's values from GameNative's per-program file; it spent about 450 ms per message (traced) against the launcher's roughly 500 ms limit, yet with 0006 in (7011) the Denuvo preset still failed: the blocker was the launcher's own memory ordering (0009) |
 | 0008 (`kit/wine/patches/0008-services-Run-services-under-the-emulator-s-most-exac.patch`) | Services get `FEX_TSOENABLED`, `FEX_VECTORTSOENABLED`, `FEX_MEMCPYSETTSOENABLED` and `FEX_HALFBARRIERTSOENABLED` = 1, `FEX_X87REDUCEDPRECISION=0` and `FEX_MULTIBLOCK=0`. It removes `FEX_SMALLTSCSCALE`, `FEX_VOLATILEMETADATA`, `FEX_SMCCHECKS` and `FEX_HIDEHYPERVISORBIT`. `WINE_F7_SERVICE_FEX=inherit` turns it off | The reason for it, 7011: the Stability preset made the service answer; Denuvo, and Performance plus `FEX_MULTIBLOCK=0`, did not. 7012: Performance plus the four TSO variables made it answer |
 | 0009 (`kit/wine/patches/0009-kernelbase-Give-chosen-programs-the-emulator-s-exact.patch`) | When kernelbase builds a new process's parameters, programs named in `WINE_F7_FEX_EXACT` get the four TSO variables, and their children get them removed again (marker `WINE_F7_FEX_EXACT_SET`). From 7014, `prog.exe:tso` gives only `FEX_TSOENABLED=1` | 7013: the Rockstar launcher worked with the container on Performance |
 
@@ -202,7 +202,7 @@ The environment is a copy of the PEB's `ProcessParameters->Environment`, taken b
 
 **An alternative that needs no Wine patch** [inferred, not tried on the phone]: a file RockstarService.exe.json in the `AppConfig` folder of the config directory. It applies to that executable whoever starts it, provided the process finds the same config directory (item 4 above).
 
-**Per-application TSO at the variable level.** `UpdateAtomicTSOEmulationConfig()` in `FEXCore/Source/Interface/Context/Context.h` enables vector TSO only when both `TSOEnabled` and `VectorTSOEnabled` are set, and memcpy TSO only with `TSOEnabled` and `MemcpySetTSOEnabled`. `FEX_VECTORTSOENABLED=1` alone does nothing.
+**Per-application TSO at the variable level.** `UpdateAtomicTSOEmulationConfig()` in `FEXCore/Source/Interface/Context/Context.h` enables vector TSO only when both `TSOEnabled` and `VectorTSOEnabled` are set, and memcpy TSO only with `TSOEnabled` and `MemcpySetTSOEnabled`. `FEX_VECTORTSOENABLED=1` does nothing while `TSOEnabled` (default true) is off or hardware TSO is in use.
 
 ## 7. TSO on Windows
 
@@ -304,7 +304,7 @@ The whole of steps 3–9 runs inside `ScopedCallbackDisable`, which sets `InSysc
 - The constructor disables page tracking only for `CONFIG_SMC_NONE`. `mtrack` (the default) and `full` both write-protect.
 - `full` adds, in `GenerateIR()`, a CRC32 check of each instruction's bytes before it runs (`_ValidateCode`).
 - So under FEX's code at the pin, `FEX_SMCCHECKS=full` does not remove the write faults; it adds checks on top of them.
-- This contradicts `kit/wine/README.md`, which says the Denuvo preset's `full` "avoids those faults". In the 7011 run [F7] the Denuvo preset did not make the service answer either [inferred; whether GameNative's 2611-gn build differs is a lead: read its `InvalidationTracker.cpp`].
+- `kit/wine/README.md` once said the Denuvo preset's `full` "avoids those faults"; it now says `full` keeps them (5 Dec 2026; chain D13.136, L13.33). In the 7011 run [F7] the Denuvo preset did not make the service answer either [inferred; whether GameNative's 2611-gn build differs is a lead: read its `InvalidationTracker.cpp`, chain O13.16].
 - On Linux, `SyscallsSMCTracking.cpp` `MarkGuestExecutableRange()` returns unless the mode is mtrack, so `full` there means checks without faults. The two frontends differ.
 
 **Mono.**
@@ -426,7 +426,7 @@ The whole of steps 3–9 runs inside `ScopedCallbackDisable`, which sets `InSysc
 - **P2.** `FEX_VOLATILEMETADATA=0` did nothing in FEX-2611; it is wired up from `feee41a76` on main and `0ec72ac1a` in FEX-2611.1 [log].
 - **P3.** Extended-volatile-metadata ranges without listed instructions relax nothing at the pin in an image that has no PE volatile metadata (section 7); a test that expects them to relax TSO will see no change. In an image that does have PE metadata they widen its valid ranges, which can turn TSO off for unlisted instructions in blocks that hold a listed one.
 - **P4.** `FEX_SMCCHECKS=full` on Windows keeps the write faults and adds per-instruction checks (section 9); it is the slowest SMC mode, not a fault-free one.
-- **P5.** A service started by `services.exe` runs at FEX defaults unless its environment carries `FEX_*` variables: [F7] `kit/wine/README.md`, patch 0006.
+- **P5.** A service started by `services.exe` gets none of its parent's `FEX_*` variables except the three that locate the config files, so it runs on Config.json and its per-program file, not on the container's variables (not on FEX's bare defaults either, where those files set a value): [F7] `kit/wine/README.md`, patch 0006.
 - **P6.** Holding locks across a blocking `NtReadFile` hung a PhysX installer; the locking variant is now reserved for `P5R.exe` (`179b4423a`) [log].
 - **P7.** Invalidation in the "before" free callback fails for cross-process frees, because the memory is already gone. It is done after the free (`2faf2eb5b`) [log].
 - **P8.** `NtTerminateProcess` under Wine sends SIGQUIT to every thread, and a thread that dies while holding a FEX mutex hangs the rest. `71444c94b` suspends them first; termination by another process is still unhandled [log].

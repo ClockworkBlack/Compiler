@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+VND29	hold		D14.206, D14.222, D14.263	none	yes
+VND30	fold	14	D14.34, D14.340, D14.263, D14.75, D14.240, D14.33	the staged text credits the DXVK_SHADER_CACHE=0 bisect rule to AGENTS.md; it is the report's advice (expert/dxvk/04 P5); the reproducer/tick-box parts already stand and are not repeated	yes
+VOD1	hold		D14.264, D14.330	none	yes
+VOD2	fold	14	D14.159, D14.330, D14.328	none (the replacing commit 02d97846 added from the report section 5)	yes
+VOD3	hold		D14.340, D14.74, D14.34	none	yes
+VOD4	held		D14.87, D17.19, D14.72, D14.69, D14.19, D14.86, L14.13, D14.68, D14.244	none	yes
+VOD5	hold		D14.21, D14.125	none	yes
+VOD6	fold	14	D14.21, D14.41, D14.307, D14.61	the staged text calls bdf4cb76 and d4f25c81 the staging throttling; at the source they remove d3d11.maxDynamicImageBufferSize and d3d11.maxImplicitDiscardSize	yes
+VOD7	fold	14	D14.5, D14.21, D14.112, D14.70, D14.106, D14.22	none	yes
+VOD8	fold	14	D14.23, D14.34, D14.165	none	yes
+VOD9	fold	14	D14.86, D14.19, D14.70, D14.106, D14.126, D14.8	the staged text credits budget enforcement and eviction to 6a785068; that commit adds dxvk.maxMemoryBudget, the enforcement is from the release notes	yes
+VOD10	hold		D14.6, D14.127, D14.107, D14.210, D14.211, D14.59, D14.4	none	no: the hashes and author dates could instead be folded as a refinement of D14.59 (which has no hash for its 3.0 lowering)
+VOD11	hold		D14.47, D14.64, D14.112, D14.37, D14.125, D14.190	none	yes
+VOD12	held		D14.49, D14.63, D14.13	none	no: D14.49 paraphrases the code comment ('15-year old Intel IGP' as 'a very old Intel GPU'); if the quoted figure counts, fold as a refinement of D14.49
+VOD13	hold		D14.21, D14.28, D14.47, D14.302, D14.126	none	yes
+VOD14	fold	14	D14.302, D14.335, D14.58, D14.26, D14.62, L14.13, D14.1	none	yes
+VOD15	fold	14	D14.125, D14.123, D14.243	none	yes
+VOD16	hold		D14.7, B14.9, D14.151	none	no: could fold as a pending upstream change touching B14.9, if open pull requests are in scope
+VOD18	fold	14	D14.93, D14.34, D14.165	none	yes
+VOD19	hold		D14.47, D14.188, D14.189, D14.190	none	yes
+VPD10	fold	14	D14.30, D14.331, D14.159, D14.330, D14.328	none	yes
+VQD1	hold		D14.302, D14.26	none	yes
+VQD2	held		D14.102, D14.16	the staged clause on SyncFrameLatency and staging throttling as the only bounds before 3.2 is not in the cited section	yes
+VQD3	fold	14	D14.16, D14.102, D14.125	none (its 736e80be half is VOD15, folded in this file)	yes
+VQD4	hold		D14.264	the 228 fix-like subjects were not reproduced exactly (221 to 256 depending on the grep pattern)	yes
+VQD5	fold	14	D14.41, D14.23, D14.21	none	yes
+VQD6	fold	14	D14.182, D14.41	none	yes
+WJD21	fold	14	D14.2, D14.50, D14.57, D14.3, D12.381, D12.382	none	yes
+XLD3	held		D14.65, D14.21	none	yes
+UED7	fold	14	D14.28, D12.107, D11.100, S15.9	the staged text says VKD3D-Proton's log; the note and its verification say only 'the log'	yes
+XTD7	fold	14	C14.4, D14.22, D12.167, C15.2	none	yes
+UUD11	held		D14.20, D14.21, D14.244	none	yes
+UUD12	fold	14	D14.21, D14.208, D14.28	none	yes
+XOD14	fold	14	D14.273, D14.55, D14.242, D14.19, D16.16	the staged text appends 'dxvk' to DXVK_SHADER_CACHE_PATH and has the hash cover the path from the parent folder; the code does neither (D14.273, D14.55); only the no-path warning is folded	no: XOL2 (batch V37) rests on this line's wrong 'path from its parent folder' reading; the fold keeps only the warning

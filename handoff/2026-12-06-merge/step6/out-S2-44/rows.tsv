@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D11.150	ok	research/adreno-830/notes/performance-power-observability.md Benchmark tables, Claims perf-power-obs-05; verification/performance-power-observability.verify.md row 05	none	none
+D11.151	ok	research/adreno-830/notes/performance-power-observability.md Cited Findings (Geekerwan), Claims perf-power-obs-10; verification/performance-power-observability.verify.md row 10 (Beebom QRD)	none	none
+D11.152	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Cited Findings (Adreno 840 quote), Claims perf-power-obs-16; D11.162 shown by f7 chain	none	none
+D11.153	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Cited Findings (helloklf line, 13 clocks counted); chain D11.107, D5.478	none	none
+D11.154	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (FLOOR 5000, MIN_BUSY 1000); verification/performance-power-observability.verify.md row 20 (31-46, 391-395)	none	none
+D11.155	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (ca-jump); verification/performance-power-observability.verify.md row 23 (588-610); chain D11.48	none	none
+D11.156	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (fast_bus_hint, 80/95 %); verification/performance-power-observability.verify.md row 26 (119-125); chain D11.6, D11.113	none	none
+D11.157	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (gpubw_mon constants, fast hint rule); verification/performance-power-observability.verify.md rows 24, 26	none	none
+D11.158	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (therm_profile_8_0_0); verification/performance-power-observability.verify.md rows 27, 29 (2902-2920); chain D11.87, D11.276	none	none
+D11.159	ok	research/adreno-830/notes/performance-power-observability.md Reading the GPU Cited Findings (clock_times, time_in_pwrlevel to kgsl_gpu_stat); verification/performance-power-observability.verify.md row 38; chain D11.11, L11.44, D11.107, C11.15 marks	none	none
+D11.160	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency Gaps and Unverified leads; line 4 (researched 3 Dec 2026)	none	none
+D11.161	ok	research/adreno-830/notes/performance-power-observability.md Claims perf-power-obs-07, Benchmark tables; verification/performance-power-observability.verify.md row 07 and Further findings 10; 1987/2255 = 11.9 %	none	none
+D11.162	ok	research/adreno-830/notes/performance-power-observability.md Claims perf-power-obs-16 (2025-09-25), Power and efficiency Cited Findings	none	none
+D11.163	ok	research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings (feature list, 14 counted); verification/performance-power-observability.verify.md row 27; chain D11.88	none	none
+D11.164	ok	verification/performance-power-observability.verify.md rows 25 (acv_perfmode_ddr_freq 2736) and 27; research/adreno-830/notes/performance-power-observability.md DCVS Cited Findings; chain D11.88	none	none
+D11.165	wrong	verification/performance-power-observability.verify.md rows 33, 34: bin 5 L3 '967 MHz NOM_L1 ... ddr 4224 [4224-4761]'; bin 3 967 MHz 'ddr 4761 [4761-4761]'; chain D11.3, D11.6 (967 MHz 4,224 to 4,761)	The 1,200 MHz bin votes 4,224 MHz (allowed up to 4,761) at 967 MHz, not 4,824 MHz; 4,824 is in no source.	... the 1,200 MHz bin (bin 5, the Fold 7's 15 steps) votes 4,224 MHz, allowed up to 4,761, at 967 MHz.
+D11.166	ok	verification/performance-power-observability.verify.md row 42 (kgsl_pwrctrl.c 1151-1156, mode 0660); chain D10.128	none	none
+D11.167	ok	verification/performance-power-observability.verify.md row 49 and Further findings 3 (GpuWork.cpp 433-434, 481, 121-122; GpuWork.h 111); chain D10.31	none	none
+D11.168	ok	research/adreno-830/notes/performance-power-observability.md Benchmark tables; verification/performance-power-observability.verify.md row 08; chain D11.147	none	none
+D11.169	ok	research/adreno-830/notes/performance-power-observability.md Power and efficiency table; verification/performance-power-observability.verify.md rows 01, 04, 05, 12, 13	none	none
+D11.170	ok	verification/performance-power-observability.verify.md row 56; research/adreno-830/notes/performance-power-observability.md Claims perf-power-obs-56	none	none
+D11.171	ok	verification/performance-power-observability.verify.md row 40 (kgsl_pwrctrl.c 1043-1066; sun-gpu.dtsi 62-63)	none	none
+D11.172	ok	verification/performance-power-observability.verify.md row 22 (governor_msm_adreno_tz.c 143)	none	none
+D11.173	ok	verification/performance-power-observability.verify.md row 43 (adreno_sysfs.c 438)	none	none
+D11.174	ok	research/adreno-830/notes/platform-vendor-features.md Q1 Cited Findings; verification/platform-vendor-features.verify.md row pv-59; chain L11.24	none	none
+D11.175	ok	research/adreno-830/notes/platform-vendor-features.md Q1 Cited Findings; verification/platform-vendor-features.verify.md row pv-60 (threshold 8 values, outputs); chain S11.4	none	none
+D11.176	ok	verification/platform-vendor-features.verify.md row pv-60 and Further findings 10; research/adreno-830/notes/platform-vendor-features.md Q1 Gaps (no Adreno 830 timing)	none	none
+D11.177	ok	research/adreno-830/notes/platform-vendor-features.md Q1 Cited Findings; verification/platform-vendor-features.verify.md row pv-61	none	none
+D11.178	ok	research/adreno-830/notes/platform-vendor-features.md Q1 Cited Findings (Eden); row pv-62	none	none
+D11.179	ok	verification/platform-vendor-features.verify.md row pv-54 (Rev A fee sentence, Rev D none, part numbers, 4.47 GHz); chain S11.3	none	none
+D11.180	ok	verification/platform-vendor-features.verify.md rows pv-54, pv-55; research/adreno-830/notes/platform-vendor-features.md Q2 Cited Findings; chain D11.44	none	none
+D11.181	ok	research/adreno-830/notes/platform-vendor-features.md Q2 Cited Findings (Android Authority 18 Nov 2024); row pv-57; chain D10.168	none	none
+D11.182	ok	research/adreno-830/notes/platform-vendor-features.md Q3 Cited Findings (Vulkan version line)	none	none
+D11.183	ok	verification/platform-vendor-features.verify.md row pv-58 (HEAD 2f29921da145, licences); research/adreno-830/notes/platform-vendor-features.md Q3 Cited Findings	none	none
+D11.184	partly	verification/platform-vendor-features.verify.md row pv-13 (system_health.h L383-399); research/adreno-830/notes/platform-vendor-features.md Q5a lines 295, 304; system_health.h not local, so lines 352-355 (CPU) and 383-386 unchecked	Section pointer wrong: the 1 ms binder-transaction quote sits under Q5a's Cited Findings (the GPU headroom entry), Inferences only holds the advice; the lazy-initialisation sentence is in verify row pv-13, not the note.	Replace 'under Inferences' with 'under Cited Findings'; keep the verify row pv-13.

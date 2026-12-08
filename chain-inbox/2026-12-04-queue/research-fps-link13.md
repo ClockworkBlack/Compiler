@@ -1,0 +1,37 @@
+# research/fps, link 13: GTA V's container, the stack's levers and the translation stack's open questions
+
+> **Slice:** `research-fps-link13` · **Prefix:** `YB` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 4 of 17)
+
+Links 13, 14 and 17 already hold the container defaults, the measured costs of ntsync, Multiblock and TSO, and the corrected DXVK and VKD3D facts; these sections add the measured levers the chain lacks (thread readings, pinning, the Sleep(0) throttle, an ARM64EC DXVK) and two source reads that answer an open question of the translation note: upstream FEX names the 8 Elite's cores Oryon-1 and turns off their broken RNDRRS, and since FEX-2605 FEX's ARM64EC side tells Turnip to map uncached memory as cached-coherent, an option Turnip gained on 1 May 2026, the day V30 was built, so whether V30 has it is open and confounds a V30 against newer-Turnip A/B.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 3.1 Which edition | [fps/01](../../research/fps/01-action-plan.md), section 3.1 | YBD1 | D8.10, D8.9, L8.10, D8.48, C8.3 |
+| 3.2 Container and launcher | [fps/01](../../research/fps/01-action-plan.md), section 3.2 | YBD4 | D17.2, D17.25, L17.9, D17.29, D7.7, D7.6, D17.27, D1.10, D17.16, S14.4, D14.43, D7.10, D13.32 |
+| 2. What limits the frame rate | [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2 | YBD2, YBD3 | D7.5, D1.9 |
+| 5. Stack settings | [fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5 | YBD5, YBD6, YBD7, YBD8, YBD9, YBD10 | D7.7, D7.39, D13.5, L13.20, D17.21, D17.16, D17.8, L14.13, C14.5, D15.20, D17.24, D1.9 |
+| Decision table | [fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), "Decision table" | YBD11 | D15.28, D15.37, D15.39, L15.9, D17.24, C13.10, D1.10, D17.25 |
+| Levers | [fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), "Levers" | YBD12, YBD13 | D16.5, D17.27, D17.45, O17.9, D17.28, D17.29, S17.6, D17.43, C12.3, D15.41, D7.10, D16.3 |
+| Open questions | [fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), "Open questions" | YBD14, YBD15, YBD16, YBD17, YBL1, YBO1, YBO2, YBO3 | D13.5, D17.23, O13.1, D15.20, D15.41, D14.1, D17.16, D15.37, D15.39 |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| YBD16 | Upstream FEX's `DiskCache` option ("Enables disk caching for code blocks") defaults to false (`FEXCore/Source/Interface/Config/Config.json.in`), with DiskCachePath, DiskCacheMemorySize and other sub-options beside it; whether `FEX_DISKCACHE=1` works in GameNative's FEX 2611-gn-13 ARM64EC containers, and whether it collides with GameNative's own code cache, is open. | [doc] | src | [fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), "Open questions", question 7; FEX at `efe2bb7` | link 13; bears on S17.29 (Use FEX code caches) |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None. (The sections' own dated corrections already agree with the chain.)

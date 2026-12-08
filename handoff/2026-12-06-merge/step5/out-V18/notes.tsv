@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+XHD1	held	11	D11.89, D11.12, D10.57, C11.5	staged line numbers and message text are the 4 Dec kit's; D11.89 has the current ones	yes
+JCD1	fold	11	D10.30, D11.70, D11.12, D11.103	none	yes
+JCD2	fold	11	D10.30, D10.57, D11.107, D11.103	none; the clause on this phone's reads is added from D10.57 and D11.107	yes
+JCD3	fold	11	D10.30, D10.57, D11.107, O11.2	staged 'line 165' for the perfcounter label is not in the cited section; left out	yes
+JCD4	fold	11	D11.12, D11.70, D10.30	the verification's line numbers (W12 140, log analysis 135) are 142 and 139 in the files now	yes
+JCD5	fold	11	D11.11, B11.1, D11.89, D11.107	the read is on bench.py line 70 now (note: 55; slice: 59)	yes
+JCD6	fold	11	D11.10, D11.84, D11.49, L11.30, O11.2	staged line range 1964-1979 and 2019; the note gives 1964-2030	yes
+JCD7	fold	11	D5.19, D11.67, D11.107	none	yes
+JCD8	fold	11	D10.128, D11.104, D11.93, O10.20	staged lines 1255-1262; the note gives 1255-1263 (modes already in D10.128, left out)	yes
+JCD9	fold	11	D10.211, D11.10, O11.2, O10.20	none	yes
+JCD10	fold	11	D10.220, D11.10, D11.84, D10.58	staged lines 162-179; the note gives 167-180	yes
+JAD7	fold	11	D10.217, D10.218, L10.48, D11.66	the /sys/class/devfreq/ path is the stager's read of Perfetto main, not in the note	no: the devfreq path could not be read at Perfetto here
+JBD7	held	11	D10.222	none	yes
+JBD10	fold	11	L11.5, C11.5, D5.13, D5.272, D11.12	the source offers the 26 lines as support; D5.13 shows the runner's floor set the clock to the cap there, so the fold says the log does not test it	yes
+JAD27	held	11	D5.374, L11.3, L11.27	none; D5.374 lacks only '100 MHz steps, 49 pairs' (edit proposed)	yes
+NPD3	fold	11	D11.33	32.0.181.0 is in 02 section 7, not the cited sources section; that section is added to the source	yes
+WZD4	fold	12	D12.66, D12.69, D12.368, D12.312, D12.10	staged 'seven tu/kgsl commits'; Mesa has 13 landed on 8 Oct	yes
+UED12	fold	11	D11.45	none (the note says 'Geekbench'; the fact-check gives version 7, as staged)	yes
+UED14	hold	11	D11.43	the cited note says SLOW; the staged line says FAST from PPSSPP's source, unreachable here	no: hold, the origin cannot be read here
+UED15	hold	11	D11.43	the cited note predates the change the line reports; the origin is unreachable here	no: hold, the origin cannot be read here
+UED18	fold	11	D11.35, D11.34	none	no: about newer silicon, not this phone; folded under the scope rule's 'when in doubt, fold'
+UED19	fold	11	D11.35	staged 'on the Extreme its new matrix cores run' is the note's reading; the quote itself names no chip, so the fold says the note places them	no: about newer silicon, not this phone; folded under the scope rule's 'when in doubt, fold'
+UED20	fold	11	D11.35	none	no: about newer silicon, not this phone; folded under the scope rule's 'when in doubt, fold'
+UED38	fold	11	D11.77, D11.29, D14.10, D12.55	none	yes
+UQD2	fold	11	B11.4, D11.44, L11.24, S11.4, D3.42	staged quotes and filter list are not in the cited section, which has 'Optimized for Adreno devices'; folded in the section's words	yes
+UFD13	held	11	B11.7, C11.1, O11.28	staged doctor.py line 140; the parse is on line 151 now	yes
+UFD1	fold	11	D5.391, D5.386, D11.40, D11.45, D5.302	staged '20-loop' not in the cited rows; left out	yes
+UFD2	fold	11	D11.40, D11.92, D5.406	none	yes
+ULD7	fold	11	D11.40, D11.92, D5.406, D5.386	none	no: twin of staged UGD21, outside this batch; fold only one
+ULD8	fold	11	D11.45, D5.385, D5.391	none; the stress shares already in D5.385 are left out	no: overlaps staged UGD1, outside this batch
+ULD9	fold	11	D5.386, D11.45	staged '1,100 MHz GPU' is an inference in the note; labelled so	yes
+ULD10	fold	11	D5.465, D5.133	none	yes
+ULD11	fold	11	D5.360, D5.9	none	yes
+ULD12	fold	11	D5.478, D5.136, D11.107, D11.3	staged label [doc]; the chain labels this tuner's file [report]	yes

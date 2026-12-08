@@ -42,14 +42,25 @@ PROBES: List[Tuple[str, str]] = [
     ("thermal", "dumpsys thermalservice"),
     ("battery", "dumpsys battery"),
     ("phantom", "echo monitor=$(settings get global settings_enable_monitor_phantom_procs); "
-                "echo max=$(device_config get activity_manager max_phantom_processes)"),
+                "echo max=$(device_config get activity_manager max_phantom_processes); "
+                "echo flag=$(getprop persist.sys.fflag.override.settings_enable_monitor_phantom_procs)"),
     ("samsung_perf_sdk", "ls -l /system/lib64/libperfsdk.performance.samsung.so 2>&1; "
                          "grep -h perfsdk /system/etc/public.libraries*.txt 2>&1"),
     ("gpu_sysfs", "cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
-                  "cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1"),
+                  "cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; "
+                  "for f in clock_mhz max_clock_mhz temp gpu_model; do "
+                  "echo \"@@$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done"),
     ("packages", "pm list packages"),
     ("storage", "df -h /data 2>&1 | tail -n 1"),
-    ("game_mode", "cmd game list-modes app.gamenative 2>&1"),
+    # FPS 07, section 4, reads 5: each back end's game modes (Android's own cap needs the game category)
+    ("game_mode", "for p in app.gamenative dev.bananative.android dev.nxnative.android.f7 org.dolphinemu.dolphinemu; "
+                  "do echo \"@@$p\"; cmd game list-modes $p 2>&1; done"),
+    # FPS 07, section 4, reads 2, 4, 6 and 7: the memory limiter, the game frame-rate override, Samsung's SIOP
+    # level and who holds the clocks (a policy clamp shows here; com.sec.android.sdhms on a Tab S8 Ultra [other])
+    ("day_one", "echo @@limiter; am memory-limiter status 2>&1 | head -n 20; "
+                "echo @@override; getprop ro.surface_flinger.game_default_frame_rate_override; "
+                "echo @@siop; getprop sys.siop.level; "
+                "echo @@holders; dumpsys vendor.perfservice 2>&1 | grep -i -E 'sdhms|client|pkg|lock' | head -n 40"),
     ("performance_hint", "dumpsys performance_hint 2>&1 | head -n 200"),
 ]
 
@@ -181,10 +192,13 @@ def run(adb: Adb) -> Dict:
            + ("" if has_threshold else " (no skin SEVERE threshold: the bench headroom column will stay empty)"))
     bat = thermal.parse_battery(raw["battery"])
     rep["battery"] = bat
-    ph = dict(re.findall(r"(monitor|max)=(\S*)", raw["phantom"]))
+    ph = dict(re.findall(r"(monitor|max|flag)=(\S*)", raw["phantom"]))
     rep["phantom"] = ph
-    if ph.get("monitor") in ("false",):
-        _check(checks, "ok", "phantom", "phantom-process monitoring is off")
+    # Developer options > 'Disable child process restrictions' writes the persist.sys.fflag.override property
+    # (Android 14 and later), not the global setting, which then reads null (chain O17.12)
+    if ph.get("monitor") == "false" or ph.get("flag") == "false":
+        _check(checks, "ok", "phantom", "phantom-process monitoring is off"
+               + (" (Developer options' flag)" if ph.get("flag") == "false" else ""))
     else:
         _check(checks, "warn", "phantom", "Android may kill Wine's child processes (phantom-process limit): turn on "
                "Developer options > 'Disable child process restrictions', or run "
@@ -195,10 +209,34 @@ def run(adb: Adb) -> Dict:
            "Samsung Performance SDK library present: GameNative's power control can use it if the app declares it "
            "(kit patch 0002)" if rep["samsung_perf_sdk"] else "Samsung Performance SDK library not found")
     gs = raw["gpu_sysfs"]
-    rep["gpu_sysfs_readable"] = bool(re.search(r"^\d+\s*$", gs, re.M)) and "denied" not in gs.splitlines()[0]
-    _check(checks, "ok" if rep["gpu_sysfs_readable"] else "info", "gpu_sysfs",
-           "GPU clock readable over adb" if rep["gpu_sysfs_readable"] else
-           "GPU clock not readable over adb on this firmware: bench GPU columns stay empty")
+    # The three cat answers by file (the @@ lines after them are read below)
+    kgsl = thermal.parse_sysfs_values("\n".join(ln for ln in gs.splitlines() if not ln.startswith("@@")),
+                                      ("gpuclk", "max_pwrlevel", "thermal_pwrlevel"))
+    rep["gpu_sysfs_readable"] = kgsl["gpuclk"] is not None
+    # Each answer is kept: the doctor run of 2 Dec 2026 recorded only that gpuclk was refused (chain D11.12)
+    rep["gpu_heat_level"], rep["gpu_user_level"] = kgsl["thermal_pwrlevel"], kgsl["max_pwrlevel"]
+    # gpuclk is refused on F966U1UES5AYJ3, while clock_mhz, max_clock_mhz, temp and gpu_model read (5 Dec 2026,
+    # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt).
+    mhz = dict(re.findall(r"^@@(\w+) (.*)$", gs, re.M))
+    rep["gpu_mhz_files"] = {k: v.strip() for k, v in mhz.items() if re.fullmatch(r"[\w. %-]+", v.strip())
+                            and "denied" not in v and "No such" not in v}
+    mhz_ok = "clock_mhz" in rep["gpu_mhz_files"]
+    if rep["gpu_sysfs_readable"]:
+        msg = "GPU clock readable over adb"
+    elif mhz_ok:
+        msg = ("gpuclk refused, but clock_mhz reads (" + ", ".join(f"{k} {v}" for k, v in rep["gpu_mhz_files"].items())
+               + "): bench and heat check read the GPU clock from it")
+    else:
+        msg = "GPU clock not readable over adb on this firmware: bench's GPU clock column stays empty"
+    _check(checks, "ok" if rep["gpu_sysfs_readable"] or mhz_ok else "info", "gpu_sysfs", msg)
+    if rep["gpu_heat_level"] is not None:
+        _check(checks, "ok", "gpu_levels",
+               f"GPU cap levels readable over adb: thermal_pwrlevel {rep['gpu_heat_level']}, max_pwrlevel "
+               + ("not readable" if rep["gpu_user_level"] is None else str(rep["gpu_user_level"]))
+               + " (0 is the top clock): heat check and bench log the GPU's heat cap as a level")
+    else:
+        _check(checks, "info", "gpu_levels", "GPU cap level (thermal_pwrlevel) not readable over adb: heat check and "
+               "bench cannot see the GPU's heat cap; the runner's own pace line shows it")
     pkgs = sorted(ln.split(":", 1)[1].strip() for ln in raw["packages"].splitlines() if ln.startswith("package:"))
     found = {}
     for pkg in pkgs:
@@ -225,6 +263,25 @@ def run(adb: Adb) -> Dict:
         if free_gb < 150:
             _check(checks, "info", "storage", f"{free_gb:.0f} GB free (GTA V needs about 105-125 GB)")
     rep["game_mode"] = raw["game_mode"].strip()[:300]
+    modes = {}
+    for block in re.split(r"^@@", raw["game_mode"], flags=re.M)[1:]:
+        pkg, _, body = block.partition("\n")
+        if pkg.strip() in found:
+            modes[pkg.strip()] = " ".join(body.split())[:200]
+    rep["game_modes"] = modes
+    for pkg, body in modes.items():
+        _check(checks, "info", "game_mode", f"{pkg}: {body or 'no answer'}")
+    day = dict(re.findall(r"^@@(\w+)\n(.*?)(?=^@@|\Z)", raw.get("day_one", ""), re.M | re.S))
+    rep["memory_limiter"] = " ".join(day.get("limiter", "").split())[:300] or None
+    rep["frame_rate_override"] = day.get("override", "").strip() or None
+    siop = day.get("siop", "").strip()
+    rep["siop_level"] = int(siop) if siop.lstrip("-").isdigit() else None
+    holders = [ln.strip() for ln in day.get("holders", "").splitlines() if ln.strip()]
+    rep["clock_holders"] = holders[:40]
+    rep["sdhms_holds"] = any("sdhms" in ln for ln in holders)
+    _check(checks, "info", "day_one", f"memory limiter: {rep['memory_limiter'] or 'no answer'}; game frame-rate "
+           f"override: {rep['frame_rate_override'] or 'unset'}; SIOP level {rep['siop_level'] if rep['siop_level'] is not None else 'unread'}"
+           + ("; Samsung's SSRM (com.sec.android.sdhms) holds a perf lock: a policy clamp" if rep["sdhms_holds"] else ""))
     ph_ = parse_performance_hint(raw["performance_hint"])
     rep["performance_hint"] = ph_
     if ph_["hal_support"] is False:

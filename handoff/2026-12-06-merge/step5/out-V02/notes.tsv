@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UZD18	fold	2	D2.4, D2.2	none	yes
+UZD19	fold	2	D2.4, L2.6, D2.11	the staged note on the workflow file not being found is the stager's, left out of the fact	yes
+UZD20	fold	2	D2.4, L2.6	none	yes
+UZD21	fold	2	D2.14, L2.7	none	yes
+UZD22	fold	2	L2.7, D2.31	none	yes
+UZD23	fold	2	L2.7, D2.2	none	yes
+UZD24	fold	2	D2.14, L2.7	none	yes
+UZD26	fold	2	D2.21, L2.10	none	yes
+UZD27	fold	2	D2.29, L2.10, C2.8	staged 'build everything on the player's own machine' paraphrases the source; fact written from the source's words	yes
+KHD1	fold	2	D2.2, D19.45, D2.6	none	yes
+KHD2	fold	2	D2.2, D2.4, D2.29	none	yes
+KHD3	fold	2	D2.23, C2.3	none	yes
+KFD5	fold	2	C2.3, D2.23	staged read date 5 Dec; re-read 7 Dec and the 'no Android build' detail added from the README	yes
+KFD6	fold	2	D2.5, D2.29, C2.7	staged 'untried on any phone' not checkable; replaced by 'no run on the Fold 7 is recorded'; the AI-written, unendorsed status added from both sources	yes
+KFD7	fold	2	D11.32, O11.11, C2.7	none	yes
+KFD8	fold	2	D2.21, D18.172, D18.2, D2.23	none	yes
+UZD29	fold	2	D2.15, C2.8	none	yes
+UZD30	fold	2	D2.15, D3.5	none	yes
+KDD5	held		UZD30, D3.5	none	yes
+KDD1	fold	2	D3.5, D2.15, D2.21	none	yes
+KCD27	fold	2	D3.5, D17.62	staged text lacked the table's 'Vulkan 1.2'; added from the source	yes
+KDD2	fold	2	D3.5	none	yes
+KDD3	fold	2	B4.10, C4.2, D3.5	none	yes
+KDD6	fold	2	D3.5	the date, licence and requirements are in section 2.2, not section 1; source extended	yes
+UZD32	fold	2	D2.15, D3.5, C2.8	none	yes
+TWD8	fold	2	D3.5, C1.10, D2.25	none	yes
+TWD16	fold	2	D2.16, D3.33, D3.14, L7.48	staged clause on game speed, stand-ins and Banana's patch is from section 5, about other runners; left out	yes
+UZD33	fold	2	D1.17, D2.11, D2.8	none (the staged read date 4 Dec; re-read 7 Dec)	yes
+UZD34	fold	2	D2.2, D2.12, C2.1	staged lacked the README's 19.5:9, full resolution and 'next: measure it' on the 10C; added	yes
+UZD35	hold		UZD5 (staged), D1.17	none	yes
+KDD24	hold		D2.15, D3.5	none	yes
+KDD27	held		KHD2	none	yes
+ZED1	hold		D14.30, D14.157	none	yes
+ZED8	hold		D14.30	none	yes

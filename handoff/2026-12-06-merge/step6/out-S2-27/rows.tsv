@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D7.150	unsure	research/fps/notes/prior-ocarina.md section 7 (row 76); research/memory-maps/sources.md:85, facts.json:735; research/07 lines 101, 254	Cited section 7 holds only 66,085 maps and 'scudo about 32k, kgsl 9k'; the figures 49,707 outside the guest block, 12,604 anonymous maps and 3,774 placed memory appear in no file outside chain and staging (grep of research, kit, expert, banana). Arithmetic is consistent (12,604+3,774=16,378=66,085-49,707) but the source cannot be found	Point the Source cell at the file that holds the 49,707 / 12,604 / 3,774 split, or drop those three figures
+D7.151	unsure	research/memory-maps/sources.md:85 and facts.json:735 (14,060 scudo, 9,069 kgsl, 3,360 dma-buf); research/07:101,254 (about 32k)	14,060, 9,069 and 3,360 check; 'about 32,000 maps in all' is report 07's 'about 32k'. The 1,025 MiB, 73 KB a block and 239 MiB figures are in no readable source; cited prior-ocarina section 7 lacks them	Source cell should name memory-maps/sources.md for the three counts; cite or drop 1,025 MiB, 73 KB and 239 MiB
+D7.152	unsure	prior-ocarina.md row 76 (16,704 kgsl maps in #265); research/07:201; memory-maps/02:72 (65,560 to 66,276); ocarina-measurements.md:196 (NP06J Adreno 840)	16,704 /dev/kgsl maps and Adreno 840 check; 30,764 guest-block maps, 'of 65,560 counted', v0.3.20 and 0.3.22 for #265, and 'merge fixed 14 Nov 2026, untried on phones' appear in no readable source (cited section 7 does not hold them)	Cite the source of 30,764, the 14 Nov merge and the versions, or drop them
+D7.153	ok	research/fps/notes/verification/cross-framegen-upscaling.verify.md New findings 1 (frame-rate.md entry 2026-11-17)	none	none
+D7.154	wrong	ocarina-measurements.verify.md:31 (row 53); ocarina-measurements.md:14,33,83 (Fold 8 is Adreno 840)	Chip named Adreno 880; the notes give the Galaxy Z Fold 8 as Snapdragon 8 Elite Gen 5 (Adreno 840); no source says 880	Banana Native issue #58 (Galaxy Z Fold 8, Adreno 840, Banana 0.2.5) ... and label [other] (Galaxy Z Fold 8, Adreno 840)
+D7.155	ok	ocarina-measurements.verify.md:31 (row 53, F/issues/264)	none	none
+D7.156	ok	ocarina-measurements.verify.md:37 (new finding 2), :32	none	none
+D7.157	ok	ocarina-measurements.verify.md:32, :37	none	none
+D7.158	ok	cross-memory-stability.verify.md rows memory-stability-04, -02; new finding 3; D18.274 shown	none	none
+D7.159	ok	cross-memory-stability.verify.md new finding 5, row 22	none	none
+D7.160	ok	gtav-gamenative-state.md:96-122 table	none	none
+D7.161	ok	gtav-measurements.md:128	none	none
+D7.162	ok	thermal-governor-design.md:29-30; W8 W8-4; W4 W4-3	none	none
+D7.163	ok	research/06 section 6.3 (validation pass); kit/manifests/oot-switch2.json:147-151	none	none
+D7.164	ok	research/11 section 8 lines 207-211	none	none
+D7.165	ok	research/fps/04 section 6 line 177	none	none
+D7.166	ok	cross-framegen-upscaling.md 'Latency arithmetic' lines 160-168 and claim 39	none	none
+D7.167	ok	cross-memory-stability.md table C; verify row memory-stability-20	none	none
+D7.168	ok	cross-memory-stability.md table C; verify row -20 and new finding 6	none	none
+D7.169	ok	cross-memory-stability.md section C; verify row -20	none	none
+D7.170	ok	cross-pacing-measurement.md:22-37; verify rows 06, 51	none	none
+D7.171	ok	cross-pacing-measurement.verify.md row 06	none	none
+D7.172	ok	cross-pacing-measurement.verify.md row 06 (31 May 2020, update 10 Aug 2022); .md:28	none	none
+D7.173	ok	cross-pacing-measurement.md:104-106	none	none
+D7.174	ok	cross-pacing-measurement.md:107,111-121	none	none
+D7.175	ok	cross-pacing-measurement.md:170, claim 55	none	none
+D7.176	ok	cross-pacing-measurement.md:171, claim 56	none	none
+D7.177	unsure	cross-pacing-measurement.md:173,264 (claim 57: master, read 2 Dec 2026), :178 (claim 58); chain D16.60	The cited note records PowerManager.kt on master read 2 Dec 2026 and the stride only as 'frameSampleStride = LSFG multiplier'; the tag v1.4.1, lines 95-100 and 556-559, the quoted 'so frame stats stay in base units' and 'the same on master of 6 Dec 2026' are in no readable source (GameNative source not present offline)	Cite where the tag-v1.4.1 line numbers and the 6 Dec re-read were taken, or say 'master, read 2 Dec 2026'
+D7.178	ok	device-fold7-thermal-envelope.md:186 'Dead ends'; verify new finding 7	none	none
+D7.179	ok	device-fold7-thermal-envelope.verify.md new finding 7 and row 30	none	none
+D7.180	ok	gap-power-budget.md claims 03, 26, 28 (recomputed: 1.09 W + 21.4 mJ; 3.65/2.37 = 1.54)	none	none
+D7.181	wrong	gap-power-budget.verify.md row power-budget-32; gap-power-budget.md:56,125	Row says the overlay showed 44.3 W; Wccftech and both notes say 48.3 W (24.1 W is half of it)	... GameHub's overlay showed a 48.3 W peak but 'was reporting a faulty reading that doubled the displayed wattage'; the peak was 24.1 W, half the overlay figure, not a second measurement.
+D7.182	ok	gap-power-budget.md claim 41 (line 65)	none	none
+D7.183	ok	gap-power-budget.md claim 42 (line 66); chain D7.41, D20.11	none	none
+D7.184	ok	gap-power-budget.verify.md rows 31 (arithmetic re-run), notes claim 02; 4400 mAh x 3.88 V = 17.07 Wh	none	none

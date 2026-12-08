@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.335	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.336	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.337	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.338	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.339	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.340	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.341	partly	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	`vulkan_core.h` line 64 is `#define VK_HEADER_VERSION 368`; line 69 is VK_MAKE_VERSION, not the header version	replace "its lines 69 and 18656" with "its lines 64 and 18656"
+D12.342	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.343	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.344	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.345	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.346	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.347	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.348	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.349	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.350	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.351	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.352	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.353	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.354	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.355	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.356	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.357	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.358	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.359	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.360	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.361	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.362	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.363	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.364	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.365	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.366	wrong	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	`tu_knl_kgsl.cc`: `device->has_cached_coherent_memory = kgsl_is_memory_type_supported(` is at line 2205 (file has 2289 lines; line 2505 does not exist)	replace "`tu_knl_kgsl.cc` line 2505" with "`tu_knl_kgsl.cc` line 2205"
+D12.367	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.368	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none
+D12.369	ok	src: mesa/dxvk at pin (tu_device.cc, nir.h, freedreno_devices.py, vulkan_core.h, git log) and cited reports	none	none

@@ -1,0 +1,1059 @@
+[
+ {
+  "n": 1,
+  "ours": "D22.14",
+  "theirs": "D12.107",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "landed 11 Nov 2026, main only, not on the 26.3 staging branch",
+    "new": "landed 11 Nov 2026, main only, queued for Mesa 27.0, not on the 26.3 staging branch"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/12:69-71 lists `e4415d24616` under 'Queued for 27.0 (on `main` only, unless picked)', and :95 says 'on KGSL only since `e4415d24616` (27.0)', '27.0 builds only'."
+ },
+ {
+  "n": 2,
+  "ours": "D22.19",
+  "theirs": "L15.21",
+  "decision": "fix",
+  "edits": [],
+  "new_line": {
+   "kind": "D",
+   "link": 12,
+   "cells": {
+    "fact": "Two of main's Oct–Nov 2026 A8xx and KGSL fixes do carry a `Fixes:` trailer and were picked for release: `5b2db4b8e3e` (A8XX buffer descriptors, the 1 GiB fix) into 26.3.0 (D12.10), and the KGSL wait-any repair `baa85bd0782` (21 Nov, !46332, repairing `9dea49d1`) onto the 26.3 staging branch for 26.3.2 (D12.66). Refines D12.67: its 'only a VPC typo fix has a stable trailer' holds for the fixes in no 26.3 ref, not for these two.",
+    "label": "[doc]",
+    "source": "[expert/mesa/12](../expert/mesa/12-bleeding-edge-2026.md), section 4; [Custom check](../research/adreno-830/notes/verification/custom-drivers.verify.md), \"D12.66\"; Mesa `main`'s commit messages at the pin, checked 4 Dec 2026 (staged as WJD13)"
+   }
+  },
+  "why": "Both trailers hold: `5b2db4b8e3e` 'has a `Fixes:` and was picked into 26.3.0' (expert/mesa/12:81, :203; 14:171), and `baa85bd0782`'s rests on the staged source check WJD13 (chain-inbox/STAGED.json:45398, 'checked 4 Dec against the pin'), now named in Source; but `baa85bd0782` is only picked onto staging/26.3, unreleased (custom-drivers.verify.md:220-221), so 'holds for the fixes not yet released' contradicted the line and now reads 'in no 26.3 ref' (verify.md:222, :225). D12.67's lead 'Qualified by D22.19: two released fixes carry trailers too' should then name the new line and drop 'released'."
+ },
+ {
+  "n": 3,
+  "ours": "D22.27",
+  "theirs": "D17.48",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "and has it stripped on other brands.",
+    "new": "and has it stripped on other brands (#2379)."
+   }
+  ],
+  "new_line": null,
+  "why": "research/gamenative/02:81: '... and drops it on other brands (#2379) **[doc]**'."
+ },
+ {
+  "n": 4,
+  "ours": "D30.3",
+  "theirs": "D14.52",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "whenever supported (`d3d11_device.cpp`).",
+    "new": "whenever supported (`d3d11_device.cpp`). With that format list, most typeless Direct3D 11 textures keep UBWC on the A830 (D12.241) [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (UBWC kept)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/08:97 supports the inference ('so on A830 most typeless D3D11 textures keep UBWC [inferred]'), but inserted where proposed it left the sentence's 'and enables `customBorderColorWithoutFormat`' hanging on the textures; it now follows the whole sentence as its own."
+ },
+ {
+  "n": 5,
+  "ours": "D30.7",
+  "theirs": "D12.245",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "although the per-format query offers 8× on A7XX and later for formats of 64 bits or less.",
+    "new": "although the per-format query offers 8× on A7XX and later for formats of 64 bits or less. An application that sizes MSAA from the device limits therefore does not use 8× [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (8× unused)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/08:132: 'so an application that sizes MSAA from the limits does not use 8x [inferred]'; as its own sentence it no longer reads as following from the per-format query's 8×."
+ },
+ {
+  "n": 6,
+  "ours": "D30.12",
+  "theirs": "D12.117",
+  "decision": "apply",
+  "edits": [],
+  "new_line": {
+   "kind": "D",
+   "cells": {
+    "fact": "Mesa's `a8xx_base` (`freedreno_devices.py`, d6cc2dc) also sets `max_texel_buffer_range_elements` to 2^29 - 1, the D3D12 value (2^27 before A8XX), raised by the same `652864e385f` 'tu/a8xx: Set real storage/texel buffer size limits' (10 Jun 2026), so V30 most likely still reports 2^27 texel elements [inferred]. Turnip's texel-buffer twin of the SSBO option, drirc `tu_enable_texel_buffer_emulation`, likewise exists only for generation 7 and earlier (report 08), and the SSBO option's reader asserts that generation (`assert(fd_dev_gen(&device->dev_id) <= 7)`, report 13). Refines D12.117: the texel-buffer limit and option, and the generation-7 assert.",
+    "label": "[doc]; [inferred] (V30)",
+    "source": "[expert/mesa/08](../expert/mesa/08-turnip-images-formats-blits.md), section 9; [expert/mesa/10](../expert/mesa/10-adreno-hardware-generations.md), section 4; [expert/mesa/13](../expert/mesa/13-recipes.md), section 4; [Custom note](../research/adreno-830/notes/custom-drivers.md), \"Q1\""
+   }
+  },
+  "why": "expert/mesa/10:69 (`max_texel_buffer_range_elements = (1 << 29) - 1` in `a8xx_base`), 08:189 ('`1 << 27` before A8XX'; the emulation 'exists only for generation 7 and earlier'), 13:79 (the `<= 7` assert), custom-drivers.md:55 and FOLDED.tsv:629 (`652864e385f` committed 10 Jun, after V30's base) support every part. D12.117 holds only the storage limit, although FOLDED.tsv:653 and :660 say it holds both."
+ },
+ {
+  "n": 7,
+  "ours": "D30.14",
+  "theirs": "D12.118",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`00-turnip-defaults.conf` turns it on for vkd3d-proton games that report Unreal Engine 5 (`a799b0baca9`, 22 Oct 2026, main)",
+    "new": "`00-turnip-defaults.conf` (Mesa d6cc2dc) turns it on for vkd3d-proton games that report Unreal Engine 5 (`a799b0baca9`, 22 Oct 2026, main, accepting 'some collateral damage', as vkd3d-proton cannot always tell UE4 from UE5)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:82: `a799b0baca9` extended the emulation to all Unreal Engine 5 titles, 'accepting \"some collateral damage\" because vkd3d-proton cannot always tell UE4 from UE5'; the pin is the one the fold read (FOLDED.tsv:42)."
+ },
+ {
+  "n": 8,
+  "ours": "D30.16",
+  "theirs": "D12.251",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "since `c22e4022a86` (merged 23 Apr 2026).",
+    "new": "since `c22e4022a86` (merged 23 Apr 2026), so V30 (Mesa main of 25 Apr 2026, D12.60) and every later build have it [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (V30, by date)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/08:191 dates `c22e4022a86` 23 Apr 2026, two days before V30's base (D12.60: Mesa main of 25 Apr 2026); the inference is labelled."
+ },
+ {
+  "n": 9,
+  "ours": "D30.17",
+  "theirs": "D12.115",
+  "decision": "apply",
+  "edits": [],
+  "new_line": {
+   "kind": "D",
+   "cells": {
+    "fact": "Mesa Turnip's samplers use the hardware's fixed border-colour constants when the sampler's format is known or drirc sets `tu_enable_fast_border_color_for_undefined_formats`, which the defaults turn on for DXVK and vkd3d-proton because they 'never sample [D24S8] with border color'; `tu_use_tex_coord_round_nearest_even_mode` (on for both) gives D3D's coordinate rounding instead of Vulkan's truncation. Refines D12.115: why the two DXVK and vkd3d entries are set.",
+    "label": "[doc]",
+    "source": "[expert/mesa/08](../expert/mesa/08-turnip-images-formats-blits.md), section 10"
+   }
+  },
+  "why": "expert/mesa/08:197 and :202 (section 10) give both conditions, the quote 'never sample [D24S8] with border color' and the rounding option, as written."
+ },
+ {
+  "n": 10,
+  "ours": "D30.23",
+  "theirs": "D12.83",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "ir3's validators (`ir3_validate()`, `ir3_ra_validate()`)",
+    "new": "ir3's validators (`ir3_validate()`, which runs after each pass that made progress, `ir3_ra_validate()` and the copy-lowering validator `ir3_lower_copies_validate()`)"
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/01](../expert/mesa/01-tree-build-ci.md), section 4",
+    "new": "[expert/mesa/01](../expert/mesa/01-tree-build-ci.md), section 4; [expert/mesa/09](../expert/mesa/09-ir3-compiler.md), sections 3 and 6"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:77 (`IR3_PASS()` prints the IR after a pass that made progress and runs `ir3_validate()`) and :118 (`ir3_lower_copies_validate()`, compiled out under `NDEBUG`); 01:99 names 'the copy-lowering validator'."
+ },
+ {
+  "n": 11,
+  "ours": "D30.23",
+  "theirs": "D12.83",
+  "decision": "reject",
+  "edits": [],
+  "new_line": null,
+  "why": "Duplicate of item 10 (the same pair D30.23 and D12.83, byte-identical edits); applied after item 10 its 'old' text no longer exists."
+ },
+ {
+  "n": 12,
+  "ours": "D30.26",
+  "theirs": "D12.262",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`RA_SHARED_SIZE` 8 vec4;",
+    "new": "`RA_SHARED_SIZE` 8 vec4 (in `ir3.h`, `r0.x` to `r47.w` are the general registers, `r48.x` to `r55.w` the shared ones, and non-GPR registers such as `a0.x` and `p0.x` lie above);"
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), section 6",
+    "new": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), sections 4 and 6"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:90 (section 4) gives the register naming in `ir3.h` as written."
+ },
+ {
+  "n": 13,
+  "ours": "D30.27",
+  "theirs": "D12.259",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "and no compiler code emits it at the pin `d6cc2dc2e495`.",
+    "new": "and no compiler code emits it at the pin `d6cc2dc2e495`; as merge request 38450 predates the A830's own support (17 Feb 2026, D12.7), every Turnip in use here, V30 included, has the encodings [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (every Turnip in use)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:102 dates merge request 38450 8 Dec 2025, before the A830's own support (17 Feb 2026, D12.7) and V30's base (D12.60), so the inference holds; 'as it predates' followed 'no compiler code emits it', so 'it' is now named."
+ },
+ {
+  "n": 14,
+  "ours": "D30.31",
+  "theirs": "D12.263",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "builds its compiler only for `gpu_id` 630.",
+    "new": "builds its compiler only for `gpu_id` 630, so it does not check A8xx delays [inferred]; report 09 calls the A6xx numbers conservative: at worst they cost some speed, not correctness [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (no A8xx test; the cost)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:258 (P4: the delay test 'creates its compiler for `gpu_id = 630`', and an A7xx or A8xx change 'passes `ir3_delay_test` without being checked [inferred]') and :141 ('the conservative A6xx numbers') support both inferences; 'never correctness' is now 'at worst some speed, not correctness', the reading of :141's 'conservative', and is credited to report 09."
+ },
+ {
+  "n": 15,
+  "ours": "D30.43",
+  "theirs": "D12.275",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "and compute wave reconvergence points for fragment and compute shaders.",
+    "new": "and compute wave reconvergence points for fragment and compute shaders; Mesa's `freedreno_dev_info.h` says dual-wave dispatch 'replaces THREAD128 (supports_double_threadsize) on newer devices'."
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), section 10",
+    "new": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), section 10; [Silicon check](../research/adreno-830/notes/verification/silicon-architecture.verify.md), \"Verdicts\" (C18)"
+   }
+  ],
+  "new_line": null,
+  "why": "research/adreno-830/notes/verification/silicon-architecture.verify.md:39 (C18) quotes `freedreno_dev_info.h`: 'Dual-wave dispatch replaces THREAD128 (supports_double_threadsize) on newer devices'."
+ },
+ {
+  "n": 16,
+  "ours": "D30.46",
+  "theirs": "D12.278",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "The quirks section itself landed 23 Sep 2026 (`a3c6dff67a6`).",
+    "new": "The quirks section itself landed 23 Sep 2026 (`a3c6dff67a6`), and older `*_quirk` properties have been moved into it since, so whatever workarounds V30 (Mesa main of 25 Apr 2026) has use the older `*_quirk` names [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (V30's names)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:202 (the section landed 23 Sep 2026 and 'older `*_quirk` properties were converted to it') and 10:276 (more moved on 2 Dec 2026, `15d4459ec6d`); V30's base is 25 Apr (D12.60), and the inference is labelled."
+ },
+ {
+  "n": 17,
+  "ours": "D30.47",
+  "theirs": "D12.279",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "with a table comment that it \"is possibly also needed for a830\".",
+    "new": "with a table comment that it \"is possibly also needed for a830\", an open upstream TODO; `FD_DEV_FEATURES=has_fs_tex_prefetch=0` turns it off for one run, the test if a texture fault appears [inferred]."
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), section 12",
+    "new": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), section 12; [expert/mesa/10](../expert/mesa/10-adreno-hardware-generations.md), section 3 and \"In flux at the pin\""
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the test)"
+   }
+  ],
+  "new_line": null,
+  "why": "The override is in expert/mesa/10:54 and :266 (`FD_DEV_FEATURES=has_fs_tex_prefetch=0`), and 'open' comes from 10:273 ('In flux at the pin': 'open questions in the table') and turnip-adreno830/01:58 ('One open TODO'); the source now names both parts of report 10 that hold them."
+ },
+ {
+  "n": 18,
+  "ours": "D30.50",
+  "theirs": "D12.282",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "breaking it gives page faults with no waves running.",
+    "new": "breaking it gives page faults with no waves running, a fault class a Turnip older than D12.270's guard (`cd6564aba7d`, 26 Aug 2026) can show [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (older builds)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/09:159: `cd6564aba7d` (landed 26 Aug 2026) guards an early preamble that 'may execute even when no waves are launched'; D12.270 places the guard after V30's base, and the inference is labelled."
+ },
+ {
+  "n": 19,
+  "ours": "D30.51",
+  "theirs": "D12.283",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "(landed 24 Mar 2026)",
+    "new": "(landed 24 Mar 2026, before V30's base of 25 Apr, so V30 has it by date [inferred])"
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (V30, by date)"
+   }
+  ],
+  "new_line": null,
+  "why": "The 24 Mar 2026 date is the fold's git read (FOLDED.tsv:595, WSD26: `b2a44da9e94` committed 2026-03-24; expert/mesa/09:255 gives none), a month before V30's base (D12.60); the inference is labelled."
+ },
+ {
+  "n": 20,
+  "ours": "D30.53",
+  "theirs": "D12.284",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "that is VK_KHR_pipeline_executable_properties.",
+    "new": "that is VK_KHR_pipeline_executable_properties, so any Vulkan tool that reads pipeline executable statistics can collect them, `MaxWaves` included, with no root needed on the phone [inferred]."
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), \"How to check\"",
+    "new": "[expert/mesa/09](../expert/mesa/09-ir3-compiler.md), \"How to check\"; [expert/mesa/13](../expert/mesa/13-recipes.md), section 10"
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (no root needed)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:214 supports the tool ('So any Vulkan tool that reads pipeline executable statistics can collect them'), but `MaxWaves` is 'Max Waves Per Core' (13:214), not waves per shader; the statistic is now named, and the label says what is inferred."
+ },
+ {
+  "n": 21,
+  "ours": "D30.54",
+  "theirs": "D12.168",
+  "decision": "apply",
+  "edits": [],
+  "new_line": {
+   "kind": "D",
+   "cells": {
+    "fact": "Mesa's Adreno 830 entry at d6cc2dc (`freedreno_devices.py`) applies the templates `[a7xx_base, a7xx_gen3, a8xx_base, a8xx_gen1, a8xx_vpc_cache_lg]` in order, a later one overriding an earlier, and sets tiles of at most 16416 × 16384, 32 VSC pipes, 4096 fibers per SP and `reg_size_vec4` 96; a KGSL chip id with no exact entry, such as a revision-1 A830's 0x44050000 (D11.46), would still match the fuse-wildcard entry 0xffff44050000 and so get the same entry [inferred]. Refines D12.168: the entry's template list and other sizes, and how a revision-1 chip would match.",
+    "label": "[doc]; [inferred] (revision 1)",
+    "source": "[expert/mesa/10](../expert/mesa/10-adreno-hardware-generations.md), sections 3, 4 and 6"
+   }
+  },
+  "why": "expert/mesa/10:60 (the template list, applied in order, later overriding earlier), :125 (the sizes), :52 (a KGSL id with no exact entry 'can still match a fuse-wildcard entry such as `0xffff44050000`') and D11.46 (revision 1 is 0x44050000) support every part."
+ },
+ {
+  "n": 22,
+  "ours": "D30.57",
+  "theirs": "D12.133",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "runs Turnip's KGSL back end.",
+    "new": "runs Turnip's KGSL back end (`tu_knl_kgsl_load()`). Because the loader finds the HAL module in a `vulkan.*` library, libadrenotools (D12.2) must hook the loader's opening of `vulkan.` names to load a package [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the hook)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:14-27 supports both the loader's name and the hook (Android's loader looks for `HMI` in a `vulkan.*` library and libadrenotools hooks its opening of 'vulkan.' names), but 'which is why' made the KGSL back end the reason for the hook; the reason is now the loader's library lookup."
+ },
+ {
+  "n": 23,
+  "ours": "D30.58",
+  "theirs": "D12.134",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`-Dandroid-stub=true` links against stub Android libraries;",
+    "new": "`-Dandroid-stub=true` links against stub Android libraries, so `u_gralloc` has no IMapper 4/5 back end;"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:80: 'With the stub, `dep_android_mapper4` and `dep_android_ui` stay `null_dep`, so u_gralloc has no IMapper 4/5 back end'; the fold left it out as unchecked (FOLDED.tsv:58, WXD2), but the cited section states it."
+ },
+ {
+  "n": 24,
+  "ours": "D30.61",
+  "theirs": "D12.137",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "which Turnip offers whenever a gralloc back end exists (`has_gralloc`).",
+    "new": "which Turnip offers whenever a gralloc back end exists (`has_gralloc`); Mesa's fallback gralloc always succeeds, so `has_gralloc` is true on any phone, and the SnapAlloc fault of D12.38 lies on this native-buffer import path [inferred]."
+   },
+   {
+    "column": "source",
+    "old": "[expert/mesa/15](../expert/mesa/15-turnip-on-android.md), section 6",
+    "new": "[expert/mesa/15](../expert/mesa/15-turnip-on-android.md), section 6; [Turnip 02](../research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md), section 3.1"
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the SnapAlloc path)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:199 ('The fallback always succeeds, so `has_gralloc` is true on any phone') and turnip-adreno830/02:42 (SnapAlloc handles carry no marker Mesa's fallback reader recognises, so Turnip picks its own layout for the imported image) support it; 'so it is offered' had an unclear subject and now says `has_gralloc` is true."
+ },
+ {
+  "n": 25,
+  "ours": "D30.64",
+  "theirs": "D12.140",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "so the built-in confs are read",
+    "new": "so the built-in confs are read (`parseStaticConfig()`)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:243: '`driParseConfigFiles()` runs `parseStaticConfig()` over the confs compiled in'."
+ },
+ {
+  "n": 26,
+  "ours": "D30.65",
+  "theirs": "D12.141",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "plus its own subfolder",
+    "new": "plus its own subfolder (`mesa_shader_cache` for the default multi-file cache)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:237: 'each plus `mesa_shader_cache` (multi-file is the default)'."
+ },
+ {
+  "n": 27,
+  "ours": "D30.68",
+  "theirs": "D12.144",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "and writes a `meta.json` with `\"minApi\": 28`.",
+    "new": "and writes a `meta.json` with `\"minApi\": 28`; the later 36 should win, so its packages keep `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none` (D12.136) [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (36 wins)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:282 ('passed twice (34, then 36; the later value should win [inferred])') and D12.136 (from level 35 Android allows `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none`) support it; D12.136 names three extensions, so the third is added."
+ },
+ {
+  "n": 28,
+  "ours": "D30.69",
+  "theirs": "D12.145",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "Turnip's KGSL back end silently dropped `KGSL_MEMFLAGS_FORCE_32BIT` (bit 32 in a 32-bit flags field), so the firmware rollover workaround never applied on KGSL, until `df911094d36` (landed 12 Nov 2026",
+    "new": "Turnip's KGSL back end (`kgsl_bo_init()`) silently dropped `KGSL_MEMFLAGS_FORCE_32BIT` (bit 32 in a 32-bit flags field), so the firmware rollover workaround never applied on KGSL, until `df911094d36` (written 5 Nov, landed 12 Nov 2026"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:151 and :307 (P6): '`kgsl_bo_init()` silently lost `KGSL_MEMFLAGS_FORCE_32BIT` until `df911094d36` (written 5 Nov, landed 12 Nov 2026)'."
+ },
+ {
+  "n": 29,
+  "ours": "D30.70",
+  "theirs": "D12.146",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "that line and libadrenotools' fall-back message tell which driver an app loaded.",
+    "new": "that line and libadrenotools' fall-back message tell which driver an app loaded, and Mesa's 'Using ... gralloc ...' line which gralloc back end Turnip chose ('Using fallback gralloc implementation' alone means the fallback)."
+   },
+   {
+    "column": "fact",
+    "old": "at info level when it starts on KGSL (`tu_knl.cc` line 390, Mesa d6cc2dc)",
+    "new": "at info level when it starts on KGSL with `TU_DEBUG=startup` (`tu_knl.cc` line 390, Mesa d6cc2dc; D12.200)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/15:323 supports the gralloc line ('\"Using QCOM gralloc ...\" / \"Using fallback gralloc implementation\" alone = which gralloc'); the same block (:319-322), 05:411 and D12.200 show the KGSL line appears with `TU_DEBUG=startup`, which D12.146 left out, so a second edit adds it."
+ },
+ {
+  "n": 30,
+  "ours": "D30.74",
+  "theirs": "D12.7",
+  "decision": "reject",
+  "edits": [],
+  "new_line": null,
+  "why": "Accurate to expert/mesa/12:192-196, but these are press headlines with the articles unread: the merge is already D12.7, with the git date in D12.105, the Steam Frame item is out of scope as the fold judged (FOLDED.tsv:301, WVD1), and no line cites D30.74; not worth adding."
+ },
+ {
+  "n": 31,
+  "ours": "D30.75",
+  "theirs": "D12.116",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "(`bin/pick/core.py`)",
+    "new": "(`resolve_nomination()`, `bin/pick/core.py`)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/12:81 ('`resolve_nomination()` in `bin/pick/core.py` never nominates them') and :203 (P2)."
+ },
+ {
+  "n": 32,
+  "ours": "D30.77",
+  "theirs": "D12.120",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "(`application_name_match`, a regular expression)",
+    "new": "(`application_name_match`, a regular expression; under DXVK and vkd3d-proton the `.exe` name)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:70: 'under DXVK and vkd3d-proton that is the `.exe` name'."
+ },
+ {
+  "n": 33,
+  "ours": "D30.80",
+  "theirs": "D12.122",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "'tu: gen8 descriptor support').",
+    "new": "'tu: gen8 descriptor support'), after V30's base (Mesa main of 25 Apr 2026), so V30 most likely writes it in the wrong unit unless its fork carries the fix [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (V30, by date)"
+   }
+  ],
+  "new_line": null,
+  "why": "`7ea5e51c8a3` was committed 2 Sep 2026 (FOLDED.tsv:46, WVD9; expert/mesa/13:167 gives the bit unit), after V30's base of 25 Apr (D12.60); the condition on V30's fork is stated and the inference labelled."
+ },
+ {
+  "n": 34,
+  "ours": "D30.81",
+  "theirs": "D12.123",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "turns it on for every DXVK and vkd3d engine.",
+    "new": "turns it on for every DXVK and vkd3d engine; V30 (Mesa main of 25 Apr 2026) postdates it, so has it [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (V30, by date)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:175: `e1fd5a4a573` landed 20 Mar 2026, before V30's base of 25 Apr (D12.60); the inference is labelled."
+ },
+ {
+  "n": 35,
+  "ours": "D30.82",
+  "theirs": "D12.124",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "(18 Sep 2026, 26.3).",
+    "new": "(18 Sep 2026, 26.3). V38's base (19 Oct) lacks the fix; R3 (base 23 Nov) and a Banners-AIO of 24 Nov or later have it, by date [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the builds, by date)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:173 (`24d7df7bc96` landed 8 Nov 2026), D12.28 (V38's base 19 Oct), D12.29 and L12.26 (R3's base 23 Nov; a Banners-AIO of 24 Nov or later) support the dates; 'lacks it' could be read as the quad-control exposure just named, so it now says 'the fix'."
+ },
+ {
+  "n": 36,
+  "ours": "D30.83",
+  "theirs": "D12.125",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "on a Perfetto or u_trace timeline.",
+    "new": "on a Perfetto or u_trace timeline: the trace that would show what V30's concurrent binning costs (L12.4), since V30's base (Mesa main of 25 Apr 2026) postdates it [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (its use for V30)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/mesa/13:224 (`6b0df4b01a7`, landed 7 Nov 2025, 'Makes easy to spot' the concurrent-binning sync points) predates V30's base (D12.60), and L12.4 is V30's concurrent binning; the inference is labelled."
+ },
+ {
+  "n": 37,
+  "ours": "D30.85",
+  "theirs": "D14.14",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "dxvk.maxMemoryBudget is a debug cap.",
+    "new": "dxvk.maxMemoryBudget is a debug cap: as `enforceBudget` is false on unified memory, it affects only when empty chunks are freed and when defragmentation starts, and does not stop allocations."
+   },
+   {
+    "column": "source",
+    "old": "section 6",
+    "new": "section 6; [expert/dxvk/03](../expert/dxvk/03-memory-and-resources.md), \"Pitfalls\" (P8)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/dxvk/03:53 (`enforceBudget` only on a discrete GPU that is not UMA) and :247 (P8: on UMA the cap 'changes only when empty chunks are freed and when defragmentation starts') support it; 'it changes only when' could read as the cap itself changing, so it now says 'affects only when'."
+ },
+ {
+  "n": 38,
+  "ours": "D30.86",
+  "theirs": "D14.46",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "cannot allocate a sampler it logs",
+    "new": "cannot allocate a sampler, all 2,048 slots of its sampler pool (`MaxSamplerCount`) being alive, it logs"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/dxvk/03:202: `MaxSamplerCount` 2048; 'When all 2048 are alive, `createSampler()` logs ...'."
+ },
+ {
+  "n": 39,
+  "ours": "L30.2",
+  "theirs": "L12.56",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "therefore",
+    "old": "assumes 32/64 subgroups [inferred].",
+    "new": "assumes 32/64 subgroups; this assumes V30's fork keeps upstream's wave-size rules of D12.274, which predate its base [inferred]."
+   }
+  ],
+  "new_line": null,
+  "why": "D12.274 (`ir3_should_double_threadsize()` since `5c0c3a20dd`, landed 10 Jul 2025) and D12.60 (V30 = Mesa main of 25 Apr 2026 plus 15 fork commits) support it; the fold recorded this assumption (FOLDED.tsv:632, WSL2) but L12.56's cell lacks it."
+ },
+ {
+  "n": 40,
+  "ours": "L30.4",
+  "theirs": "L12.58",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "therefore",
+    "old": "exits the process [inferred].",
+    "new": "exits the process; one more reason C12.7 keeps TU_DEBUG's sysmem and flushall for a seen glitch or hang [inferred]."
+   }
+  ],
+  "new_line": null,
+  "why": "C12.7 keeps `TU_DEBUG=sysmem` against glitches and `flushall` past a hang, so a fault seen only as a glitch, hang or closed app is one more reason for it; L12.58's 'most likely ... not' stays, as the fold softened it on purpose (FOLDED.tsv:634, WSL4)."
+ },
+ {
+  "n": 41,
+  "ours": "L30.5",
+  "theirs": "L15.5",
+  "decision": "apply",
+  "edits": [],
+  "new_line": {
+   "kind": "L",
+   "link": 15,
+   "cells": {
+    "from": "D8.27, D15.2, D15.14, D12.250, L15.4, L15.5",
+    "therefore": "The DirectX 12 probe created tiled resources on the set-up recorded as Turnip Gen8 V30 (D8.27); VKD3D-Proton offers them only with sparse binding and residency (D15.2), which Turnip on KGSL offers only when `kgsl_is_virtual_bo_supported()` passes (D15.14, D12.250). So the Fold 7's own kernel most likely has virtual buffers, as far as the recorded set-up is right (L15.4); expert/mesa/08 keeps this a lead, as the probe's result names no driver [inferred]. Refines L15.5: the phone's own kernel most likely has the virtual buffers its tiled resources need."
+   }
+  },
+  "why": "D8.27 (tiled resources created), D15.2 (they need sparse binding and residency), D15.14 and D12.250 (on KGSL both come from `kgsl_is_virtual_bo_supported()`) and expert/mesa/08:190 (a [lead], as the probe names no driver) support the hedged inference. L15.3's 'Refined by ... L30.5' should then name the new line."
+ },
+ {
+  "n": 42,
+  "ours": "L30.9",
+  "theirs": "L12.32",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "from",
+    "old": "D12.136, D14.2, O12.1",
+    "new": "D12.136, D14.2, O12.1, O12.14"
+   },
+   {
+    "column": "therefore",
+    "old": "and the Legacy launcher run on V30 is no evidence for AIO or R3.",
+    "new": "and the Legacy launcher run on V30 is no evidence for AIO or R3. This assumes GameNative's wrapper does not re-expose the filtered extensions, which is unread (O12.14) [inferred]."
+   }
+  ],
+  "new_line": null,
+  "why": "FOLDED.tsv:115 (WXL1: 'Assumes the wrapper does not re-add filtered extensions (WXO2)') and O12.14 (whether the wrapper narrows or re-exposes extensions; it decides L12.32) support the caveat, which L12.32's cell lacks."
+ },
+ {
+  "n": 43,
+  "ours": "L30.11",
+  "theirs": "L12.32",
+  "decision": "apply",
+  "edits": [],
+  "new_line": {
+   "kind": "L",
+   "link": 12,
+   "cells": {
+    "from": "D14.50, D14.57, D12.136, C14.4, L12.32",
+    "therefore": "In C14.4's version ladder the step from 2.4.1-gplasync to gplasync 2.7.1-1 is the first to require `maintenance5`, and 3.1.1 the first to require `maintenance6` and load-store-op-none (both required from 3.0: D14.50, D14.57); so a DXVK log line 'Skipping: Device does not support required feature … (extension: …)' at either step points at the Turnip build (D12.136), not at the DXVK version [inferred]. Refines L12.32: which ladder step first meets each hidden extension."
+   }
+  },
+  "why": "D14.50 (`maintenance5` required from 2.7, `maintenance6` from 3.0), D14.57 (load-store-op-none from 3.0), C14.4's ladder (2.4.1-gplasync, gplasync 2.7.1-1, 3.1.1, 3.2) and expert/dxvk/09:61-64, :249 (the 'Skipping:' line with '(extension: ...)') support each step; L12.32 names no step of the ladder (the fold's 'already in L12.32', FOLDED.tsv:508, misses this)."
+ },
+ {
+  "n": 44,
+  "ours": "O30.1",
+  "theirs": "O12.26",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "we expect",
+    "old": "is unread [inferred].",
+    "new": "is unread, and there is no basis for the size of the cost [inferred]."
+   }
+  ],
+  "new_line": null,
+  "why": "Ours' we-expect ends 'no basis for the size of the cost', and no chain line or report gives a UBWC cost measured on this phone; O12.26 says there is no basis only for the format."
+ },
+ {
+  "n": 45,
+  "ours": "D34.34",
+  "theirs": "D13.239",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "stack memory is assumed private to its thread.",
+    "new": "stack memory is assumed private to its thread, so a game that hands data to another thread through a stack slot is not covered even by GameNative's Stability preset [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the stack-slot case)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/06:19 (stack accesses through RSP always plain), :62 (`IsNonTSOReg`: stack memory assumed thread-private), fex/02:373 (P9: 'A guest that publishes data through a stack slot read by another thread is not covered, even with ForceTSO metadata') and D17.21 (Stability's TSO options) support the labelled inference."
+ },
+ {
+  "n": 46,
+  "ours": "D34.36",
+  "theirs": "D13.241",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "forces TSO on the listed instructions and turns it off for the rest of the range it covers.",
+    "new": "forces TSO on the listed instructions and off for all others, but only in a block that lies wholly in a covered range and holds a listed instruction; other blocks follow the global options and the Mono hack (D13.128)."
+   }
+  ],
+  "new_line": null,
+  "why": "Settled per block: expert/fex/02:272 (`BlockInForceTSOValidRange`: only when the whole block lies in one valid range and holds a listed instruction; other blocks get `NoOverride`), fex/09:226-231, fex/06:81, fex/11:107 and the chain's own D13.128 agree, while no file quotes Core.cpp 680-688: the fold's 'the rest of the range ... as the code has it' (FOLDED.tsv:381) is unquoted. D13.185 has the same 'range' wording (fold note FOLDED.tsv:325) and should be fixed alike."
+ },
+ {
+  "n": 47,
+  "ours": "D34.42",
+  "theirs": "D13.248",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "Expect bad performance\".",
+    "new": "Expect bad performance\". The Fold 7's own CPU lists `atomics` (LSE; read 5 Dec 2026), so on the phone FEX takes these LSE forms, not the exclusive loops [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [F7] (the phone's `atomics` flag); [inferred] (the forms used on the phone)"
+   },
+   {
+    "column": "source",
+    "old": "section 6",
+    "new": "section 6; [the phone's CPU read](../research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt), `Features`"
+   }
+  ],
+  "new_line": null,
+  "why": "research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt:1 lists `atomics` among the phone's CPU features, and expert/fex/06:132-142 has FEX take the LSE forms when `SupportsAtomics` (FEAT_LSE) is set; the label marks the [F7] read and the inference."
+ },
+ {
+  "n": 48,
+  "ours": "D34.43",
+  "theirs": "D13.249",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`none` does no checks.",
+    "new": "`none` does no checks; in FEX's Linux mode even `mmap`, `munmap`, `mprotect` and `shmat` then do not invalidate translated code (`InvalidateCodeRangeIfNecessary` checks the mode)."
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/06:156 ('nothing; even `mmap`, `munmap`, `mprotect` and `shmat` do not invalidate (`InvalidateCodeRangeIfNecessary` checks it)') supports it, but :44 and :186 place those calls in FEX's Linux system-call layer (`SyscallsSMCTracking.cpp`, `GuestMmap` and the rest), so the addition is now limited to Linux mode."
+ },
+ {
+  "n": 49,
+  "ours": "D34.44",
+  "theirs": "D13.250",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "Compilation holds `CodeInvalidationMutex` shared.",
+    "new": "Compilation holds `CodeInvalidationMutex` shared, so an invalidation waits for compiles in flight and no compile can start during one: each SMC event stalls compiles in every thread while it runs [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the stall in every thread)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/06:182 ('so an invalidation waits for compiles in flight, and a compile cannot start in the middle of one') supports the first part; 'each SMC event stalls compiles in every thread' goes beyond it (it follows as every SMC fault invalidates under that lock, fex/09:300, D13.250), so it is now labelled [inferred]."
+ },
+ {
+  "n": 50,
+  "ours": "D34.54",
+  "theirs": "D13.116",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`AMD64_ControlWord`).",
+    "new": "`AMD64_ControlWord`). 0x27f sets x87 precision control to 2, double (53-bit) precision [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (0x27f read as 53-bit precision)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:106 (x87 control word 0x27f), fex/05:108 (precision control 2 maps to 64-bit double) and :144 ('24- or 53-bit precision'); bits 8-9 of 0x27f read 2, and the reading is labelled."
+ },
+ {
+  "n": 51,
+  "ours": "D34.60",
+  "theirs": "D13.123",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "`MonoHacks` true.",
+    "new": "`MonoHacks` true. The variables 0008 removes fall back to these defaults, unless a FEX file such as GameNative's per-program file or `Config.json` sets them (D13.119) [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (unless a file sets them)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:200 ('The variables that 0008 removes fall back to FEX's defaults from `Config.json.in`'), D13.119 (FEX's files rank above the defaults) and D8.16 (GameNative's per-program file) support the labelled condition."
+ },
+ {
+  "n": 52,
+  "ours": "D34.68",
+  "theirs": "D13.17",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "a load fence next to volatile metadata that fixed a Counter-Strike 2 crash",
+    "new": "a load fence next to volatile metadata that fixed a Counter-Strike 2 crash (FEX PR #6150, D13.130, says GameNative's FEX-2611-based build fences plain loads before metadata-forced TSO loads, which upstream FEX lacks)"
+   },
+   {
+    "column": "source",
+    "old": "section 2",
+    "new": "section 2; [expert/fex/09](../expert/fex/09-wine-arm64ec-and-wow64.md), section 7"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:243 (section 7): PR #6150 (:240) says GameNative's FEX-2611-based build 'also carries a downstream patch that fences plain loads before metadata-forced TSO loads', which upstream does not have; it names what D13.17 calls a load fence, and the added source is that section."
+ },
+ {
+  "n": 53,
+  "ours": "D34.70",
+  "theirs": "D13.132",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "(`ForcedAssert` path, `Source/Windows/ARM64EC/Module.cpp`).",
+    "new": "(`ForcedAssert` path, `Source/Windows/ARM64EC/Module.cpp`). A game or launcher on the phone that exits with code 0x42 therefore suggests a FEX assertion, though a program can also exit with 0x42 itself [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the diagnosis)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:255 ('The PC is `ForcedAssert`: `NtTerminateProcess` with exit code 0x42') supports the fact, and the diagnosis is the staged line's (WCD24); 'most likely' had no basis, as a program can exit with 0x42 itself, so the diagnosis now says so, labelled."
+ },
+ {
+  "n": 54,
+  "ours": "D34.71",
+  "theirs": "D13.133",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "its comment says termination by another process is still not handled.",
+    "new": "its comment says termination by another process is still not handled (\"We need WINE patches to capture this properly\")."
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:287: `SuspendAllThreads()`'s comment says another process's termination sends SIGQUIT without warning and 'We need WINE patches to capture this properly'; P8 (:432) agrees it is still unhandled."
+ },
+ {
+  "n": 55,
+  "ours": "D34.73",
+  "theirs": "D13.135",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "WoW64 has hardware breakpoints since `18cc74cae` (20 Oct 2026, FEX-2611).",
+    "new": "WoW64 has hardware breakpoints since `18cc74cae` (20 Oct 2026, FEX-2611). This fits F7 Wine patch 0005's finding that on ARM64EC the debug registers, which Rockstar's service reads (D8.19), come back as zero [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (the fit with patch 0005)"
+   },
+   {
+    "column": "source",
+    "old": "section 8",
+    "new": "section 8; [kit/wine README](../kit/wine/README.md), patch table (0005)"
+   }
+  ],
+  "new_line": null,
+  "why": "kit/wine/patches/0005-server-ntdll-Report-image-names-and-debug-registers-.patch:11-13 ('On ARM64EC, NtGetContextThread() dropped CONTEXT_DEBUG_REGISTERS ... The registers still read as zero'), kit/wine/README.md:17 ('the registers read as zero') and D8.19 (the service reads its own debug registers) support the labelled fit; the README link opens from chain/."
+ },
+ {
+  "n": 56,
+  "ours": "D34.74",
+  "theirs": "D13.137",
+  "decision": "apply",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "The two frontends differ.",
+    "new": "The two frontends differ; under GameNative only the anti-cheat mode runs FEX's Linux mode, for its x86-64 Wine (D17.24, D13.51; other x86-64 Wine runs under Box64, D13.42), so only there does this matter [inferred]."
+   },
+   {
+    "column": "label",
+    "old": "[doc]",
+    "new": "[doc]; [inferred] (where it matters)"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/08:9 says a normal GameNative container runs none of FEX's Linux layer and the anti-cheat mode is the exception (x86-64 Wine under FEX's Linux mode; research/gamenative/05:19), and D13.42 puts other x86-64 Wine under Box64; the scope is labelled."
+ },
+ {
+  "n": 57,
+  "ours": "D34.82",
+  "theirs": "D13.147",
+  "decision": "fix",
+  "edits": [
+   {
+    "column": "fact",
+    "old": "The log says \"FEX: Loaded FEXUnixLib\" when it loaded.",
+    "new": "The log says \"FEX: Loaded FEXUnixLib\" when it loaded. `6c58fef22` (30 Jun 2026, first in FEX-2607) fixed loading through the new mechanism and `84e127a63` (9 Jul 2026, first in FEX-2608) TSO through the legacy Proton path."
+   },
+   {
+    "column": "source",
+    "old": "section 12",
+    "new": "section 12; [expert/fex/11](../expert/fex/11-bleeding-edge-2026.md), section 4; the two fixes' first tags read at FEX `efe2bb7`"
+   }
+  ],
+  "new_line": null,
+  "why": "expert/fex/09:388 gives both commits, their dates and what each fixed, and fex/12:230 and fex/11:89 call the second 'TSO ... through the legacy Proton path', so 'legacy' is added; the first tags are the fold's read at FEX `efe2bb7` (FOLDED.tsv:222), borne out by fex/11 section 4 (FEX-2607 tagged 2 Jul, FEX-2608 4 Aug with that fix, :254-276), now in Source."
+ },
+ {
+  "n": 58,
+  "ours": "D45.16",
+  "theirs": "O9.19",
+  "decision": "fix",
+  "edits": [],
+  "new_line": {
+   "kind": "D",
+   "link": 5,
+   "cells": {
+    "fact": "Draws a frame in the six stored Ocarina logs (1–5 Dec 2026): of their 1,020 five-second windows at 100 draws or more, 429 are at 750–1,250, Link's house among them (about 1,055 in run A, 1,025 in run E), 532 at 3,000–3,500, the porch facing the village among them (about 3,250 in run A, 3,090 in run E), and 4 from 1,500 to 1,999. `f7 heat log` split light from open at 1,000, so the house counted as open in runs A and E, until the kit's fix of 5 Dec (commit 74b4f10) moved the split to 2,000 (`HEAVY_DRAWS`). Refines O9.19: the draw counts behind the kit's split, carried over from D45.16 and recounted.",
+    "label": "[F7] (the owner's logs and run notes); [doc] (the kit)",
+    "source": "the six Ocarina logs of 1–5 Dec in [logs](../research/12-fold7-heat-fix/logs/), five-second lines, counted with the kit's parser on 6 Dec 2026; [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md) and [run E's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md), the views' draws; [heatlog.py](../kit/f7kit/heatlog.py), `HEAVY_DRAWS`; commit 74b4f10"
+   }
+  },
+  "why": "Recounted with the kit's parser: of the six logs' 1,020 five-second windows at 100 draws or more, 429 are at 750-1,250, 532 at 3,000-3,500 and 4 at 1,500-1,999; heatlog.py:75-80 and commit 74b4f10 (5 Dec, 1000 to 2000) confirm the split, and the run notes give the house (about 1,055 and 1,025) and the porch (about 3,250 and 3,090). 'So the house counted as open' held only in runs A and E (in run A2, 79 windows at 950-999 draws counted as light even at 1,000: D5.194) and 'other light rooms' is in no log, so both are made exact; D45.16 should then point here, its power read staying in D7.40, D7.41, D20.7 and L20.40."
+ }
+]

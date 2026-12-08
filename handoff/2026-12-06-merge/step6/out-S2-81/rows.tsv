@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D14.260	ok	src: dxvk src/util/thread.cpp:45-52 and thread.h:372 at the pin; expert/dxvk/01 "Threads and locks"	none	none
+D14.261	partly	src: dxvk src/util/log/log.cpp:52-53 at the pin	The code's prefixes are "trace: ", "debug: ", "info:  ", "warn:  ", "err:   " (padded to seven characters). The row quotes 'info: ', 'warn: ' and 'err: ' with one space, which are 6, 6 and 5 characters, contradicting its own "padded to seven characters".	Each line DXVK logs starts with its level, padded to seven characters: 'trace: ', 'debug: ', 'info:  ', 'warn:  ' or 'err:   ' (two spaces after info and warn, three after err)
+D14.262	ok	src: dxvk src/util/config/config.cpp:1744-1782 at the pin	none	none
+D14.263	ok	src: dxvk .github/ISSUE_TEMPLATE/config.yml:1, bug_report.yml:8,27	none	none
+D14.264	ok	src: dxvk .github/workflows/artifacts.yml:3, test-build-windows.yml:3	none	none
+D14.265	partly	src: dxvk src/util/log/log.cpp:52-53 (prefix "info:  "); expert/dxvk/01 line 267 greps 'info:  (DXVK|Vulkan)'	The row writes the filter as 'info: DXVK' and 'info: Vulkan' with one space while saying "two spaces"; the source prefix is "info:  " (two spaces), so a filter with one space matches nothing.	filtered for lines starting 'info:  DXVK' or 'info:  Vulkan' (two spaces after the colon: the prefix is padded)
+D14.266	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.267	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.268	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.269	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.270	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.271	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.272	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.273	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.274	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.275	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.276	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.277	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.278	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.279	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.280	wrong	src: dxvk src/dxvk/dxvk_presenter.cpp:82-190 (acquireNextImage); src/d3d11/d3d11_swapchain.cpp; expert/dxvk/08 section 3 step 3	"Direct3D 16" does not exist; the path is D3D11SwapChain::PresentImage() calling Presenter::acquireNextImage(), so it is Direct3D 11.	DXVK's Direct3D 11 `Present` (pin 736e80b) waits in `Presenter::acquireNextImage()` ... (rest unchanged)
+D14.281	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.282	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.283	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.284	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.285	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.286	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.287	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.288	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.289	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.290	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.291	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.292	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.293	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none
+D14.294	ok	src: dxvk at the pin (736e80be) and expert/dxvk/0x note, section named in the row	none	none

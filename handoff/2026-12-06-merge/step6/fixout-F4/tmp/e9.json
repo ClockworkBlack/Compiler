@@ -1,0 +1,3 @@
+[
+{"edit":"C8.6","column":"conclusion","old":"Next is route C (replace `steam.cfg` so the client updates itself), then route B (patch 0005, with GTA V downloaded again in the F7 app).","new":"Route C (replace `steam.cfg` so the client updates itself) ran on 3 Dec and stopped at its web helper (D8.51); next is its restart with GPU acceleration disabled (O8.7), then route B (patch 0005, with GTA V downloaded again in the F7 app).","why":"D8.51 and kit/gamenative/FULL-STEAM.md 'Result of C (3 December)': 'Next: the dialog's own Restart Steam with GPU Acceleration disabled' (O8.7, O8.8); the Status cell already records route C's run"}
+]

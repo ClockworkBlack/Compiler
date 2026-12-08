@@ -1,0 +1,1298 @@
+{
+"YRD1": [
+"YRD1",
+"Vulkan host-memory callbacks (`VkAllocationCallbacks`) carry a scope (command, object, cache, device, instance); Qualcomm's driver sends its object-scope blocks through the callbacks the app gives the device, which is how Banana Native counts them (`DM_VK_HOSTMEM=1`) and places them (the arena).",
+"[doc]; [8E] (the driver's behaviour, on the Odin 3)",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `research/memory-maps/facts.json`, `maps-vulkan-scopes`",
+"link 18 and link 11"
+],
+"YRD2": [
+"YRD2",
+"At the Castle Town gate on an AYN Odin 3 (driver 512.800.72, `0x80320048`): 2,629 object-scope blocks of 64 KiB or more (308.5 MiB), 253 cache-scope and 24 instance-scope, 2,906 in all, for 997 live pipelines; 2,629 / 997 = 2.64. Of 400 sampled blocks 95 % began with zeros and 2 % with SPIR-V, so they are not obviously copies of shader code.",
+"[8E] (AYN Odin 3)",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-driver-blocks-per-pipeline`, `maps-driver-blocks-content`",
+"link 18; the counts behind D7.23's \"about 2.6\""
+],
+"YRD3": [
+"YRD3",
+"Android's allocator, Scudo (AndroidNormalConfig, 64-bit), serves up to 65,536 bytes from its primary allocator (largest class 0x10010 with a 16-byte header), which adds no maps; larger requests go to the secondary allocator, which maps each block between two no-access guard pages (three entries alone, about two in a dense run) and keeps at most 32 freed blocks of up to 2 MiB for reuse.",
+"[doc]",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-scudo-secondary-threshold`, `maps-scudo-cache`",
+"link 18 and link 10"
+],
+"YRD4": [
+"YRD4",
+"The Odin 3's crash session, prewarm off: 5,197 pipelines, 10,438 `scudo:secondary` blocks (947 MiB), 10,004 `---p` guard maps of 4 KiB or less and 7,757 of 64 KiB or less, in all about 28,000 of its 66,084 maps, about 5.4 a pipeline. On Turnip, compile storms held 27,000 blocks, about 54,000 maps.",
+"[8E] (AYN Odin 3; Turnip, device as upstream reports)",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-maps-per-pipeline-noarena`",
+"link 18 and link 12 (Turnip)"
+],
+"YRD5": [
+"YRD5",
+"The Fold 7 at 95 s (line 1488, 31,694 lines, 631 not maps, so 31,063 real, 47 %): guest block 18,271 (4,188 placed maps in 4,052 segments and 14,083 anonymous pieces); dma-buf outside it at least 4,044 (3,174 of 64 KiB or less, 663 up to 1 MiB, 207 up to 16 MiB); `/kgsl-3d0` 3,613 (2,878 of 64 KiB or less, 78.3 MiB); files and libraries 1,771, unchanged from line 384; `---p` at least 1,682 (1,896 MiB reserved); `scudo:secondary` at least 310. The guest block grew most, +7,156 between lines 550 and 888.",
+"[F7]",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `facts.json`, `maps-fold7-breakdown-end`, `maps-guest-block-largest`",
+"link 18"
+],
+"YRD6": [
+"YRD6",
+"Banana Native coarsens its write tracking by its own count: blocks of 64 KiB from 40 % of the limit, 256 KiB (and speculative compiles held) from 50 %, 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 %. The Fold 7's log shows the first step at 41 % (\"in blocks of 64 KiB from now on (684 regions protected so far)\").",
+"[doc]; [F7]",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `kit/f7kit/maps.py`, `BANANA_LEVELS`, lines 27\u201333",
+"link 18"
+],
+"YRD7": [
+"YRD7",
+"At the end the log counts 4,172 live memory allocations, 4,188 placed maps in the guest block and at least 4,044 dma-buf maps outside it: each guest allocation is very likely mapped twice, once by Banana Native at its guest address and once by the driver. The driver does not advertise placed maps (line 144), so newer drivers may differ.",
+"[F7]; [inferred] (the reading)",
+"report",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5",
+"link 18 and link 11; with D18.15"
+],
+"YRD8": [
+"YRD8",
+"kgsl maps on the Fold 7: +668 for +1,582 pipelines (lines 301\u2192550, about 0.42 a pipeline), +1,682 for +1,674 views (888\u21921077, about 1 a view), +945 for +1,318 views (1077\u21921488, about 0.7 a view); which driver object owns them is not proven. Live arena blocks per live pipeline: 0.65, 0.63 and 0.68 at lines 453, 550 and 888 (prewarm), 1.13 and 1.19 at 1077 and 1488 (+829 blocks with +46 pipelines, images +869, views +1,674). Not comparable with the Odin 3's 2.6: the arena counts 64 KiB to 1 MiB blocks of every scope, the 2.6 object-scope blocks of 64 KiB or more, the drivers differ (.39 against .72), and the Fold 7's pipelines mostly came from the cache.",
+"[F7]",
+"repo",
+"[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 5; `facts.json`, `maps-kgsl-fold7`, `maps-arena-blocks-per-pipeline-fold7`",
+"link 18 and link 11"
+],
+"YRD9": [
+"YRD9",
+"Other phones: the Odin 3 (512.800.72, a test build) with prewarm on and 7,563 keys was at 52,284 maps (80 %) two minutes after loading, outcome not stated; a Galaxy S25 (system driver, v0.3.25, Android 17, uncapped) logged 57,807 (88 %) last and aborted with `std::bad_alloc`.",
+"[8E]",
+"report",
+"[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 5",
+"link 18; the prewarm figure is new beside D7.23"
+],
+"YRD10": [
+"YRD10",
+"At line 1488 the session had 34,467 real maps to spare (65,530 \u2212 31,063): about 7 area loads like line 1077's (about 4,500 each), or 3 rises like the largest (8,955); the rest of the prewarm list (3,469 keys; 1,875 pipelines live) under 1,000 kgsl maps; the same play without the arena about +4,500 at line 1488, still under 75 %. From 14 s to 95 s the count rose about 250 maps a second, which would reach the limit within three minutes if it went on; it cannot, as prewarm ends and the guest block slowed after the 40 % step, by an amount not measured.",
+"[inferred] (from [F7] counts)",
+"report",
+"[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 6",
+"link 18"
+],
+"YRD11": [
+"YRD11",
+"`python3 kit/f7.py maps log <file>` prints OK, WATCH or DANGER from real maps against 65,530 (or the log's own limit, or `--limit N`): OK under 32,765 (50 %), WATCH 32,765 to 49,147, DANGER 49,148 or more (75 %), exiting with code 4 on DANGER; it takes out `[page size compat]` lines and says whether the arena refused blocks. At DANGER: save and restart the game, keep the log. In WATCH in the first minutes, prewarm is the likely cause: `DM_VK_PREWARM=0` under Extra environment.",
+"[doc]",
+"repo",
+"[memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1; `kit/f7kit/maps.py` line 196; `kit/f7kit/cli.py` lines 20 and 931",
+"link 18 and link 9"
+],
+"YRD12": [
+"YRD12",
+"Counting the maps costs Banana Native 16 ms at 6,000 maps and 63 to 99 ms at 27,000 to 32,000 (the `read in \u2026 ms` part of each line); its `vk-maps` thread was among the busiest threads of two long frames, 54 of 318 ms at frame 377 and 136 of 383 ms at frame 1662. It does not cause the long frames but competes with them when the phone is hot [inferred].",
+"[F7]; [inferred]",
+"report",
+"[memory-maps/04](../../research/memory-maps/04-what-to-watch-and-measure.md), section 1",
+"link 18 and link 7"
+],
+"YRL1": [
+"YRL1",
+"Without the arena the driver's blocks cost about 5 maps a pipeline (2.6 blocks times about 2 maps), and the Odin 3's crash session fits (5.4); since the replay never destroys pipelines, the count only grows. So the official app's long sessions meet the limit, and the arena is what keeps the F7 build away from it.",
+"YRD2, YRD3, YRD4, YPD1 (staged), D7.23",
+"link 18"
+],
+"YRL2": [
+"YRL2",
+"On the Fold 7 with the arena, the driver's blocks and kgsl maps follow image views as well as pipelines (0.63 to 0.68 blocks a pipeline in prewarm, 1.13 to 1.19 after an area load), which fits the Odin 3's block jumps at area changes (YOD1). A single \"0.63 to 1.19 blocks a pipeline\" (FPS 06, 3.4) mixes the two phases.",
+"YRD8, YOD1 (staged), YQD4 (staged)",
+"link 18 and link 11"
+],
+"YRL3": [
+"YRL3",
+"The guest block, Banana Native's own, is the largest and fastest-growing part with the arena (YRD5), so the remaining risk is a long session with many area loads; the 30-minute session decides whether the Fold 7 needs anything beyond the arena.",
+"YRD5, YRD10, YQL1 (staged)",
+"link 18"
+],
+"YRO1": [
+"YRO1",
+"Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
+"One 30-minute session on the F7 build from a cool start (it can be run A, O9.2), log shared and read with `f7 maps log`; in a session past 75 % (about 49,000 real maps) note which group grew, whether the arena refused blocks and whether prewarm still ran",
+"The phone, a cool start",
+"Whether the Fold 7 needs anything beyond the arena"
+],
+"YRO2": [
+"YRO2",
+"Who owns the `/kgsl-3d0` maps (`maps-open-kgsl-owner`)",
+"At one spot, compare readings across a scene with new images and no new pipelines, and across the prewarm's end; the `maps outside` tables give kgsl by size",
+"The phone; a log with `DM_VK_MAPS_HIST` tables",
+"Whether image views (descriptors) or pipelines (shader code) drive them"
+],
+"YRO3": [
+"YRO3",
+"What prewarm costs in maps on the Fold 7",
+"One session with `DM_VK_PREWARM=0`, the same route, read at the same times",
+"The phone",
+"Whether prewarm or the guest block is the early riser"
+],
+"YRO4": [
+"YRO4",
+"Whether destroying a pipeline frees its driver blocks (`maps-open-destroy-frees`)",
+"Upstream only: the replay never destroys pipelines",
+"Banana Native upstream",
+"Whether a pipeline cache limit could also cap maps"
+],
+"ZPD1": [
+"ZPD1",
+"DXVK master (736e80b) `DxvkDevice::canUseGraphicsPipelineLibrary()` (`dxvk_device.cpp` lines 113\u2013120) needs the pipeline-library feature, the `graphicsPipelineLibraryIndependentInterpolationDecoration` property, and `dxvk.enableGraphicsPipelineLibrary` not set to False; Turnip at Mesa main (d6cc2dc) sets that property true (`tu_device.cc` line 1472).",
+"[doc]",
+"src",
+"[vulkan/05-shaders-spirv-slang-hlsl](../../research/vulkan/05-shaders-spirv-slang-hlsl.md), section 6",
+"link 14 and link 12; holds D14.11's stutter rule on Turnip at the code level (whether GameNative's V30 sets the property too is not read); on the stock driver, without pipeline libraries (D11.24), every new state compiles in full at its first draw"
+],
+"ZPD2": [
+"ZPD2",
+"vkd3d-proton 3.0 runs FSR 4 in D3D12 games by mapping AMD's matrix intrinsics to `VK_KHR_cooperative_matrix` with FP8, exposed by default only where FP8 is native (RDNA4); AMD's FSR SDK 2.4 (29 Oct 2026) brought Vulkan frame generation to parity with DirectX 12 on desktop.",
+"[doc]",
+"report",
+"[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), section 8",
+"link 18 and link 15; out of reach on the Fold 7: neither Adreno 830 driver offers cooperative matrices (D11.24); the floor rule for frame generation stands"
+],
+"JWD1": [
+"JWD1",
+"NFL Street Reborn got a roster update on 27 Nov 2026, after version 3.0 of 12 Sep 2026 (report 13, from the project's site; the page is not named)",
+"[report]",
+"report",
+"[13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2",
+"link 19; adds to D1.16 (Reborn 3.0) and D19.26 (the team's blog of the same day): the image `f7 nfl prepare` patches may need the newest roster"
+],
+"JWD2": [
+"JWD2",
+"An AndroidSage article (9 Sep 2026) and a YouTube video claim a \"native GTA 5 Android port\" reaching 58\u201380 fps on Snapdragon 8 Elite phones (devices not named); report 13 found no official source and flags such APKs as a common malware vector",
+"[report]",
+"report",
+"[13-banana-native/05](../../research/13-banana-native/05-compatibility.md), section 5.2",
+"link 1; adds to D1.18 (Take-Two stopped a native GTA V Android port in September 2026): the 58\u201380 fps is no evidence for any route"
+],
+"UPD1": [
+"UPD1",
+"On an AYN Odin 3 Portal Max (Adreno 830, fan), Sonic Colors showed about 29 fps while Dolphin's speed readout said 100 %, so the game ran at full speed at its own 30 fps (ATN, 30 Nov 2026).",
+"[8E] (AYN Odin 3 Portal Max)",
+"repo",
+"[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"What the Fold 7 can use\"",
+"link 19; supports B19.5's use of the speed percentage over the frame counter; quote read in the emulator fact-check, emu-eco-17"
+],
+"UPD2": [
+"UPD2",
+"Dolphin's colour work-around (PR #14899) entered master in merge `eb236466` on 4 Oct 2026, which `git describe` names 2609-57: a development build numbered 2609-57 or later carries it; master at the pin (`44f6a703`, 3 Dec 2026) is 2609-336.",
+"[doc]",
+"src",
+"[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"What the Fold 7 can use\"",
+"link 19; adds to D19.2 and S19.1 (a development build as an alternative to 2609b); counted in the pinned Dolphin tree"
+],
+"UPD3": [
+"UPD3",
+"Android 16's Game Mode downscale (`cmd game set --downscale R`) is a window-manager compatibility scale, `return new CompatScale(1f / scalingFactor);` (GameManagerService.java line 963, android16-release), read at the app's next start; an app can opt out with the meta-data `com.android.graphics.intervention.wm.allowDownscale`.",
+"[doc]",
+"repo",
+"[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
+"link 7; adds to D7.28 (the other Game Mode intervention); source lines quoted in the platform fact-check, pv-41 (android16-release at 99b01a6)"
+],
+"UPD4": [
+"UPD4",
+"Google's Game Mode page claims \"Enabling resize can result in a reduction of up to 30% of GPU and 10% of overall system power usage\" (page last updated 26 Feb 2026); no device or method is given.",
+"[vendor] (Google)",
+"repo",
+"[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
+"link 7; for apps that set their own render size (Banana Native, GameNative) downscale shrinks only the final pass (UPL1); quote read in the platform fact-check, pv-44"
+],
+"UPD5": [
+"UPD5",
+"In Android 16, when an app with the game category comes to the front and no other game is, GameManagerService logs \"Game power mode ON (first game in foreground)\", sets the power HAL's `Mode.GAME` and applies the game default frame rate; non-game apps return early (lines 2319\u20132350, android16-release).",
+"[doc]",
+"repo",
+"[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
+"link 10; adds to D7.27 and D18.29 (what the category switches on besides `cmd game`); quoted in the platform fact-check, pv-71; what Samsung's power HAL does with `Mode.GAME` is unread"
+],
+"UPD6": [
+"UPD6",
+"Android 16 has no Game Mode ANGLE intervention: GameManagerService's `updateUseAngle` reads \"TODO (b/188475576): Nothing to do yet.\" (lines 1682\u20131684, android16-release).",
+"[doc]",
+"repo",
+"[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
+"link 19; adds to O19.6 (per-app ANGLE goes through Developer options, not Game Mode); quoted in the platform fact-check, pv-38"
+],
+"UPD7": [
+"UPD7",
+"In Android 16 `android:isGame` only sets the deprecated `FLAG_IS_GAME`; the category comes from `appCategory`, and when that is undefined from `FallbackCategoryProvider.getFallbackCategory`, then the installer's category override (PackageInfoUtils lines 413\u2013414 and 513\u2013514); AOSP's fallback list names only `com.android.printspooler`.",
+"[doc]",
+"repo",
+"[adreno-830/notes/platform-vendor-features](../../research/adreno-830/notes/platform-vendor-features.md), \"Q5b. The Game Mode API and adb shell cmd game\", under Cited Findings",
+"link 19; adds to D19.56 and D18.29: Dolphin can still be a game if a store or Samsung's own list gives it the category; read in the platform fact-check (pv-46 to pv-48 and its further finding 4)"
+],
+"UPL1": [
+"UPL1",
+"Unless Samsung or the installer gives it the category, Dolphin (isGame only) gets none of Game Mode: `cmd game` refuses it, and Android sends it neither the GAME power mode nor the game default frame rate; GameNative and Banana Native get both when in front. Downscale would shrink only their final presentation pass, as both set their own render size, so Google's up-to-30 % GPU saving does not carry over to them.",
+"UPD3, UPD4, UPD5, UPD7, D18.29, D19.56",
+"link 19 (O11.4)"
+],
+"KGD1": [
+"KGD1",
+"Report 01: the original NFL Street 1\u20133 (2004\u20132006) play well on the Fold 7 class of chip through NetherSX2 or ARMSX2 (PS2), Dolphin (GameCube) or PPSSPP (PSP), from discs the owner dumps; no device or frame rate is given for these games.",
+"[report]",
+"report",
+"[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), \"TL;DR\"",
+"link 19; adds to D19.33 (PPSSPP and ARMSX2 on an AYN Odin 3 Portal) and D19.31 (no NFL Street run on any Android device)"
+],
+"KGD2": [
+"KGD2",
+"Report 01's launch options for GTA V Legacy, one per line in `commandline.txt` in the game folder: `-width 1280`, `-height 720`, `-ignoreDifferentVideoCard`; `-DX10` forces the lighter DirectX 10 mode at a visual cost (to be tested against DirectX 11); Enhanced takes none of the DX10/DX11 options. Long-standing switches, not checked against the current build.",
+"[report]",
+"report",
+"[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
+"link 17; adds to D1.20 and S17.33 (1280x720 is checked each session); `-DX10` is an untried A/B; the `-frameLimit` removal is staged as UCD5"
+],
+"KGD3": [
+"KGD3",
+"Rockstar's policy on mods, as report 01 cites it: Take-Two \"generally will not take legal action\" against single-player, non-commercial mods, so texture-downscaling mods (OpenIV) are a single-player-only option with a small to moderate memory gain (the gain is the report's estimate).",
+"[vendor] (Rockstar)",
+"report",
+"[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
+"link 1; adds to D1.18 (Take-Two's enforcement targets ports, not single-player mods)"
+],
+"KGD4": [
+"KGD4",
+"Retro Game Corps' Android emulator advice, as report 01 cites it: ARMSX2 as the main PS2 emulator with NetherSX2 kept for games that run better there; Vulkan on Snapdragon 8 Gen 2, Gen 3 and 8 Elite; 2x\u20133x internal resolution easy on an 8 Elite; PSP games at 2x\u20134x in PPSSPP. No device, game or frame rate named.",
+"[report]",
+"report",
+"[01-windows-pc-games-on-galaxy-z-fold-7](../../research/01-windows-pc-games-on-galaxy-z-fold-7.md), section 5",
+"link 19; adds to D19.33"
+],
+"KGD5": [
+"KGD5",
+"Dolphin for Android's Import User Data (master `44f6a703`, 3 Dec 2026: `UserDataActivity.kt` `importUserData`, string `user_data_import_warning`) accepts only a zip that holds `Config/Dolphin.ini`, warns \"All existing user data will be deleted!\", deletes every file in the user directory and the game-list cache, unpacks the zip and restarts the app. It cannot add a lone `Load/Textures/GN7E69` folder.",
+"[doc]",
+"src",
+"[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
+"link 19; corrects report 02's step 5 and report 03's B11 (see Corrections); adds to D19.37 and S19.8 (where the textures must land)"
+],
+"KGD6": [
+"KGD6",
+"Report 02's route to the patched image: dump the owner's own US GameCube NFL Street 2 with a homebrew-enabled Wii (for example CleanRip), install Reborn's Windows launcher 3.0.40 on a PC, Mac or Steam Deck, run its first-time setup, confirm current rosters on the splash, then copy the launcher's patched image and `User/Textures/GN7E69` to the phone; after each roster update run the PC launcher again and copy both again.",
+"[report]",
+"report",
+"[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
+"link 19; adds to D1.5 and D19.52 (`f7 nfl prepare` takes that image and folder)"
+],
+"KGD7": [
+"KGD7",
+"The ImRetroidGaming guide (17 Jan 2026, pre-3.0 Reborn), as report 02 reads it: with PlayStation button icons the mod itself swaps Square and Circle; a Bluetooth controller is mapped in Dolphin.",
+"[report]",
+"report",
+"[02-cutting-edge-fixes-build-vs-use-roadmap](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 5.3",
+"link 19; adds to D1.5"
+],
+"KGD8": [
+"KGD8",
+"Mesa commit `1da50a1b94` (\"tu/kgsl: Correctly merge timestamps and sync files\", authored 1 Oct 2026, merged 8 Oct with MR 44838; in the 26.3 branch point) says it fixes two cases: merging timestamps from different queues, and merging a timestamp with a sync file. It names no Dolphin crash and no first frame, which report 10 claims for it.",
+"[doc]",
+"src",
+"[research/10](../../research/10-gemini-fact-check-of-research-archive.md), \"2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod)\"",
+"link 12; the commit is staged as part of the KGSL sync rework (WJD15, WID18); for Dolphin only D19.13 applies (Turnip only through the GPU Driver item)"
+],
+"KGD9": [
+"KGD9",
+"Report 11's grades for its targets on a bare 16 GB Fold 7 over 20\u201330 minutes: GTA V Legacy 30 \"extrapolated\"; Ocarina 30 in light scenes \"measured elsewhere (Adreno 830 and 840 phones)\" and 20 outdoors \"extrapolated from 17\u201326 fps logs\"; NFL Street 60 and Ship of Harkinian 60 \"unknown (not measured)\".",
+"[inferred]",
+"report",
+"[research/11](../../research/11-claude-fact-check-of-gemini-f7rk-unified.md), section 8",
+"link 7; agrees with C7.1, C7.3, C7.4 and C19.6 (none proven on this phone)"
+],
+"KGL1": [
+"KGL1",
+"To bring Reborn's textures into Dolphin on the phone, use a file manager with Storage Access Framework access (or Dolphin's own file provider) into the user directory's `Load/Textures/GN7E69`, or first Export User Data, add the folder to that zip and import it; never import a zip of the textures alone, which Dolphin refuses, nor any zip without a fresh export, which wipes saves and settings.",
+"KGD5, D19.37, S19.8",
+"link 19 (S19.8)"
+],
+"QQD1": [
+"QQD1",
+"Dolphin builds every platform from one root `CMakeLists.txt`; on Android Gradle calls it and packages `libmain.so`. C++23; releases are named YYMM with a letter for a hotfix",
+"[doc]",
+"report",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 1",
+"link 19"
+],
+"QQD2": [
+"QQD2",
+"The expert zone table splits Dolphin into host-side code (Vulkan and OpenGL back ends, AudioCommon, InputCommon, UICommon, the Android app, config) and emulated behaviour (`HW/`, `IOS/`, `PowerPC/` including the JIT infrastructure, DSP, HLE, Boot); `MemTools.cpp` counts as emulated",
+"[inferred]",
+"report",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 3",
+"link 19: a Dolphin fault on the Fold 7 in the JIT or the DSP is diagnose-only for a session"
+],
+"QQD3": [
+"QQD3",
+"`.gitmodules` lists 33 submodules (libadrenotools among them); the pinned clone has none checked out",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 4",
+"link 19: QOD6"
+],
+"QQD4": [
+"QQD4",
+"Dolphin's cubeb is fetched at configure time and built with `USE_AAUDIO` forced off (\"Requires Android >= 8.0 and we target 7.0\", `Externals/cubeb/CMakeLists.txt`); the Android default sound back end is OpenSL ES",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 4",
+"link 19: on the Fold 7 Dolphin's audio never takes AAudio's low-latency path; with QJD11"
+],
+"QQD5": [
+"QQD5",
+"The arm64 build adds `-march=armv8-a+crc` (the CRC32 texture hash, QND30); `ENABLE_SDL` defaults off on Android and `USE_DISCORD_PRESENCE` is forced to 0; `USE_UPNP` is on",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 6.1",
+"link 19"
+],
+"QQD6": [
+"QQD6",
+"Dolphin's Android build at the pin: `compileSdk` and `targetSdk` 37, NDK `30.0.15729638`, `jniLibs.useLegacyPackaging = true` (`build.gradle.kts`)",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 6.3",
+"link 19: targetSdk 37 is above the Fold 7's Android 16 (SDK 36); the app still installs (minSdk 24, QMD13)"
+],
+"QQD7": [
+"QQD7",
+"The debug build type adds `.debug` to the application id (`org.dolphinemu.dolphinemu.debug`, label \"Dolphin Debug\"), so it installs beside the release app with its own external files folder, user folder and settings [inferred for the folders]",
+"[doc]",
+"report",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 6.3 and \"Pitfalls\" (P7)",
+"link 19: the kit's NFL Street push (B19.1) targets `org.dolphinemu.dolphinemu`; a debug build needs its own push"
+],
+"QQD8": [
+"QQD8",
+"Dolphin's AI rules came in two commits: `Contributing.md`'s generative-AI section (`4602199f`, 8 Mar 2026) and `AGENTS.md` (`46db2fde`, 9 Nov 2026, \"Add AGENTS.md.\")",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 7",
+"link 19: QPD17 gives the merge"
+],
+"QQD9": [
+"QQD9",
+"At the pin `CMake/ScmRevGen.cmake` says `DOLPHIN_VERSION_MAJOR` \"2609\", `MINOR` \"0\"; the clone's tags run 2407 to 2609 with 2503a and 2506a, and no 2603a, 2606a, 2609a or 2609b: hotfix tags are made on release-prep branches",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 9",
+"link 19: any \"read at 2609b\" claim (D19.9, D19.10, D19.13) needs that tag fetched; QOO1, QPO1"
+],
+"QQD10": [
+"QQD10",
+"GitHub's tags page (read 3 Dec 2026 by the expert) dates 2609a 8 Oct 2026 and 2609b 8 Nov 2026 (\"Second hotfix for 2609\")",
+"[doc]",
+"report",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 9",
+"link 19: matches D19.7 (8 Nov in UTC)"
+],
+"QQD11": [
+"QQD11",
+"Some Dolphin tag names are also valid abbreviated hashes, so `git log 2609` warns \"refname is ambiguous\"; use `refs/tags/2609`",
+"[doc]",
+"report",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), \"Pitfalls\" (P4)",
+"link 19: for QOO1 and QPO1"
+],
+"QQD12": [
+"QQD12",
+"Dolphin's C++ unit tests run on a phone with `Tools/run-unit-tests-android.sh`, which pushes each test binary to `/data/local/tmp/dolphin-emu-tests` over adb",
+"[doc]",
+"src",
+"[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), \"How to check\"",
+"link 19: a way to run `PageFaultTest` on the Fold 7 without root [inferred]"
+],
+"QQD13": [
+"QQD13",
+"`Core::State` has five values (`Uninitialized`, `Paused`, `Running`, `Stopping`, `Starting`); config callbacks may run on any thread; Dolphin's save state is one LZ4-compressed buffer versioned by `STATE_VERSION`",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 1",
+"link 19"
+],
+"QQD14": [
+"QQD14",
+"Since `6416b0a6` (25 Oct 2025) the emulation thread spawns the video thread in dual core and becomes the CPU thread itself; it starts as \"Emuthread - Starting\" and renames itself \"CPU thread\" (dual core) or \"CPU-GPU thread\" (single core) (`Core.cpp`)",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 1",
+"link 19: the names to find in `top -H` (QNL3)"
+],
+"QQD15": [
+"QQD15",
+"`System::Initialize()` copies `MAIN_CPU_THREAD`, `MAIN_MMU`, `MAIN_PAUSE_ON_PANIC` and the memory size at boot; `PerformanceMetrics` moved into `System` in `f9c3f06f` (14 Mar 2026)",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 3",
+"link 19: QND7"
+],
+"QQD16": [
+"QQD16",
+"`Core::Init()` repopulates the back-end info \"in case a GameINI overrides the video backend setting\" before starting the emulation thread",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 4.1",
+"link 19: confirms D19.17's mechanism at master"
+],
+"QQD17": [
+"QQD17",
+"Boot order on the emulation thread: config check, controllers, movie, sound stream, `HW::Init()`, video (the video thread starts the back end and the emulation thread waits for it), DSP, boot in interpreter mode, then the JIT per `MAIN_CPU_CORE`, then the CPU loop; the fault handler is installed at `CpuThread()` start",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 4.1",
+"link 19"
+],
+"QQD18": [
+"QQD18",
+"Each start-up step holds a `Common::ScopeGuard`, so shut-down runs in reverse order and a failed boot unwinds only what started; `BootManager::RestoreConfig()` runs only after the hardware has shut down",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 4.1",
+"link 19"
+],
+"QQL1": [
+"QQL1",
+"Several chain lines read Dolphin \"at 2609b\" (D19.9, D19.10, D19.13); the expert clone cannot show 2609b, since its hotfix tags live on release-prep branches. Those lines rest on the Adreno 830 report's own reading, not on the expert pin, and any new 2609b claim needs `refs/tags/2609b` fetched into a separate clone",
+"QQD9, QQD11, D19.7",
+"link 19"
+],
+"QQO1": [
+"QQO1",
+"Dolphin's audio latency on the Fold 7 through OpenSL ES at the default 80 ms buffer and 20 ms latency",
+"Play NFL Street with Show Speed on and listen for crackle; `adb shell dumpsys media.audio_flinger` during play shows the track's buffer",
+"phone",
+"whether `AudioBufferSize` needs changing in GN7E69.ini"
+],
+"QRD1": [
+"QRD1",
+"A pause stops Dolphin's \"adjacent systems\" too: `RunAdjacentSystems(false)` stops the FIFO and the sound stream; frame step waits for the video thread's queue to empty (\"This hurts the performance a little\")",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 4.2",
+"link 19"
+],
+"QRD2": [
+"QRD2",
+"A stop that arrived while a game was still booting overwrote the `PowerDown` state and hung Dolphin until `0436c9f6` (3 Nov 2026, \"CPU: Fix quickly-stopped games hanging Dolphin\")",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 4.3",
+"link 19: the fix is on master after the 2609 tag; whether 2609b carries it is unread [inferred: not in 2609b's hotfix list, QPD13]. Backing out of NFL Street right after launch may hang 2609b"
+],
+"QRD3": [
+"QRD3",
+"`Core::RunOnCPUThread()` no longer waits for its job (since `201aa659`, 3 Feb 2026) but still pauses the CPU thread briefly; save and load run through it",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 6",
+"link 19"
+],
+"QRD4": [
+"QRD4",
+"Determinism is on only while a movie or NetPlay runs; a change logs \"Want determinism <- true/false\" (NOTICE, COMMON) and clears the JIT cache; an off-thread event while it is on logs \"This is likely to cause a desync\" (`Core.cpp`, `CoreTiming.cpp`)",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 7",
+"link 19: never set in a plain NFL Street session"
+],
+"QRD5": [
+"QRD5",
+"Dolphin runs the emulated CPU in slices of at most `MAX_SLICE_LENGTH` = 20000 cycles (`CoreTiming.cpp`); `Advance()` at each slice checks config changes, runs due events and re-sets the slice",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 8",
+"link 19"
+],
+"QRD6": [
+"QRD6",
+"`Core/SyncOnSkipIdle` defaults to true (`MainSettings.cpp`): when the CPU idles, Dolphin first flushes the GPU; Android's \"Synchronize GPU Thread\" maps one three-way choice onto `SyncGPU` and `SyncOnSkipIdle`",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 8; [07](../../expert/dolphin/07-android-app.md), section 8",
+"link 19"
+],
+"QRD7": [
+"QRD7",
+"Dolphin rejects a save state whose `STATE_VERSION` is not its own (`loaded_version != STATE_VERSION`, `State.cpp`); there is no migration",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 10.3",
+"link 19"
+],
+"QRD8": [
+"QRD8",
+"`STATE_VERSION` at each tag: 175 at 2512, 177 at 2603, 191 at 2606, 192 at 2609 and at the pin (\"Last changed in PR 14646\")",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 10.3 (read with `git show refs/tags/<tag>:Source/Core/Core/State.cpp`)",
+"link 19: the installed 2603a (S19.1) writes 177, 2609b reads only 192 [inferred: hotfixes keep their release's version]"
+],
+"QRD9": [
+"QRD9",
+"Save states live in `StateSaves/<GameID>.s01` to `.s10` (`NUM_STATES` 10), with `lastState.sav` as the undo backup; the buffer is sized at 110 % of the last state, then LZ4-compressed on the \"Savestate Worker\" thread",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 10.3",
+"link 19"
+],
+"QRD10": [
+"QRD10",
+"Loading a state is refused during NetPlay and in RetroAchievements hardcore mode, and a state from another game ID is rejected",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 10.3",
+"link 19"
+],
+"QRD11": [
+"QRD11",
+"On Android `Host_Message(WMUserJobDispatch)` sets `s_update_main_frame_event` for the `Run()` loop, and `WMUserStop` queues `Core::Stop` as a host job (`MainAndroid.cpp`)",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), section 13",
+"link 19"
+],
+"QRD12": [
+"QRD12",
+"An Android build (RelWithDebInfo without `FASTLOG`) compiles out debug-level logs and `DEBUG_ASSERT`",
+"[doc]",
+"report",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), \"Pitfalls\" (P8)",
+"link 19: QRD14's line never shows in a release APK"
+],
+"QRD13": [
+"QRD13",
+"Dolphin's boot log (type BOOT, Info): \"Starting core = GameCube mode\" and \"CPU Thread separate = Yes\" or \"No\" (`Core.cpp`)",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), \"How to check\"",
+"link 19: the log line that proves dual core on in a session (QND3)"
+],
+"QRD14": [
+"QRD14",
+"\"Core can not keep up with timings! [relaxing timings by \u2026 us]\" is a DEBUG-level line (`CoreTiming.cpp`)",
+"[doc]",
+"src",
+"[expert/dolphin/02](../../expert/dolphin/02-core-threads-timing-state.md), \"How to check\"",
+"link 19: not available on the phone's release build (QRD12); use the speed overlay"
+],
+"QRD15": [
+"QRD15",
+"The expert names three things that decide Dolphin's JIT speed: whether the JIT runs at all (it can fall back to the interpreter), whether fastmem is on, and how often the code cache is cleared",
+"[inferred]",
+"report",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 1",
+"link 19: QND10, QND16, QND18 give the checks"
+],
+"QRD16": [
+"QRD16",
+"Dolphin's analyser follows at most `BRANCH_FOLLOWING_THRESHOLD` (2) unconditional branches per block (`PPCAnalyst.cpp`); JitArm64 sets `OPTION_CONDITIONAL_CONTINUE`, `OPTION_CARRY_MERGE` and `OPTION_BRANCH_FOLLOW` (`JitArm64/Jit.cpp`) and never the branch-merge or cror-merge options Jit64 uses",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 5",
+"link 19"
+],
+"QRD17": [
+"QRD17",
+"The analyser's liveness masks decide register flushes in `DoJit()`, so a wrong mask is a correctness bug; they are emulated behaviour and no place for experiments",
+"[doc]",
+"report",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 5",
+"link 19"
+],
+"QRL1": [
+"QRL1",
+"Before updating Dolphin from 2603a to 2609b for NFL Street, save in the game to the memory card; the 2603a save states (version 177) will be refused by 2609b (version 192), so a session that relies on a state must start from an in-game save",
+"QRD7, QRD8, S19.1, QND8",
+"link 19: S19.1"
+],
+"QRL2": [
+"QRL2",
+"In 2609b, leaving NFL Street while it is still loading may hang Dolphin (fixed on master on 3 Nov); in a test, wait for the title screen before backing out, and treat a hang there as the known bug, not as a Fold 7 fault",
+"QRD2",
+"link 19: O19.2"
+],
+"QRO1": [
+"QRO1",
+"Whether 2609b holds `0436c9f6`",
+"Read 2609b's commits on GitHub (the tag's history), or a Dolphin clone with `refs/tags/2609b`",
+"a PC",
+"QRL2"
+],
+"QSD1": [
+"QSD1",
+"A Dolphin JIT block is found only by the same guest effective address, `feature_flags` (MSR DR, MSR IR and the performance-monitor bit) and physical address (`JitBlock` in `Source/Core/Core/PowerPC/JitCommon/JitCache.h`); code that changes MSR DR or IR without updating `feature_flags` and the memory base runs a block compiled for the other mode.",
+"[doc]",
+"report",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 6",
+"link 19; new: JIT background for reading NFL Street crash logs in Dolphin 2609b"
+],
+"QSD2": [
+"QSD2",
+"Dolphin's large JIT entry-points map reserves `FAST_BLOCK_MAP_SIZE` = 0x10'0000'0000 bytes (64 GiB of address space) as a lazily backed anonymous mapping on Android, used when `[Core] LargeEntryPointsMap` is true (the default) on 64-bit builds; if it cannot be created the 0x10000-entry fallback map is used and the dispatcher must compare tags and call C++ `Dispatch()` on a miss (`JitCache.h`, `MainSettings.cpp` at master `44f6a703`).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 6",
+"link 19; new: Dolphin's virtual-memory footprint on the Fold 7 is large in address space, not in RAM"
+],
+"QSD3": [
+"QSD3",
+"Dolphin invalidates JIT blocks by 256-byte ranges (`BLOCK_RANGE_SIZE` = 0x100 in `JitCache.h`) and keeps a `valid_block` bit per 32 bytes of the 4 GiB guest space for a quick \"no block here\" test.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 6",
+"link 19; new"
+],
+"QSD4": [
+"QSD4",
+"On ARM64, destroying a JIT block overwrites only its first instruction with `BRK #0x123` and queues its host ranges for reuse at the next `Jit()` call, because the CPU may still be inside the block (`JitArm64BlockCache::WriteDestroyBlock()`, `JitArm64Cache.cpp`).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 6",
+"link 19; new: a crash on `BRK #0x123` in a phone log means a destroyed block was entered"
+],
+"QSD5": [
+"QSD5",
+"Dolphin's JIT compiles some blocks on three guesses with an entry check, `JitInterface::ExceptionType` `FIFOWrite`, `PairedQuantize` and `SpeculativeConstants`; a failed check marks the guest address and recompiles that block without the guess, and the mark survives the recompile (`CompileExceptionCheck()` with `forced = true`).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 8",
+"link 19; new: one-off recompiles early in a game are expected, not a fault"
+],
+"QSD6": [
+"QSD6",
+"The three address sets became `LazyMemoryRegionBitSet`s of `INSTRUCTION_BIT_SET_SIZE` = 2^32 / 4 bits in Dolphin commit `94070473` (authored 9 Aug 2026, committed 22 Aug 2026); that commit is not an ancestor of tag 2609, so release 2609, and 2609b unless the fix was picked onto its branch, still uses `std::unordered_set`s.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 8",
+"link 19; refines D19.7: what the notes call current at the pin is newer than the 2609b release the phone is to get"
+],
+"QSD7": [
+"QSD7",
+"On Linux and Android, Dolphin maps JIT code memory once as `PROT_READ \\| PROT_WRITE \\| PROT_EXEC` (`Common::AllocateExecutableMemory()`, `Source/Core/Common/MemoryUtil.cpp`); the W^X scope only toggles `pthread_jit_write_protect_np()` on macOS ARM and elsewhere only counts nesting.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 10",
+"link 19; new: Dolphin needs a writable-executable mapping, which Android 16 still gives an app (D10.x on the sandbox)"
+],
+"QSD8": [
+"QSD8",
+"Dolphin's ARM64 instruction-cache flush (`ARM64XEmitter::FlushIcacheSection()`, `Source/Core/Common/Arm64Emitter.cpp`) reads `ctr_el0` on every call and keeps the smallest line size seen, because line sizes 'can vary between cores on big.LITTLE architectures', instead of the compiler's `__clear_cache`.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 10",
+"link 19; new: relevant on the 8 Elite's two core types"
+],
+"QSD9": [
+"QSD9",
+"Dolphin's BLR optimisation read-protects a `GUARD_SIZE` = 64 KiB guard at `GUARD_OFFSET` = `SAFE_STACK_SIZE` (256 KiB) \u2212 64 KiB above the CPU thread's stack base and needs `MIN_UNSAFE_STACK_SIZE` = 192 KiB below it, else it panics 'Stack is too small for BLR optimization'; a fault in the guard logs 'BLR cache disabled due to excessive BL in the emulated program.' under POWERPC and clears the whole JIT cache (`JitBase.h`, `JitBase.cpp`).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 10",
+"link 19; new: two logcat strings to look for in a first NFL Street session"
+],
+"QSD10": [
+"QSD10",
+"Dolphin's JIT block profiling runs only when both `JitEnableProfiling` and `DebugModeEnabled` are on (`IsProfilingEnabled()` in `JitBase.h`); commit `31ba2af9` (18 Sep 2025, in release 2609) added the debugging half because profiling alone crashed at game start.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 11",
+"link 19; new"
+],
+"QSD11": [
+"QSD11",
+"Dolphin for Android exposes Config \u203a Debug \u203a Jit Profiling with 'Enable Jit Block Profiling' and 'Write Jit Block Log Dump' (dump to the user folder's Dump/Debug/JitBlocks/<game ID>.txt), but no Android settings code sets `DebugModeEnabled` (no match in `Source/Android/app/src/main/java`), so on the phone the dump's run columns read '-' unless `[Interface] DebugModeEnabled = True` is written into Dolphin.ini another way.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 11",
+"link 19; new: a per-block CPU profile of NFL Street needs adb write access to Dolphin's folder (D19.40)"
+],
+"QSD12": [
+"QSD12",
+"Dolphin writes a Linux perf map `<dir>/perf-<pid>.map` only if `[Core] PerfMapDir` (default empty) is set or `PERF_BUILDID_DIR` is in the environment, then in `/tmp`, which does not exist on Android (`Common::JitRegister::Init()`, `MAIN_PERF_MAP_DIR`); the map is unbuffered and append-only for the session. OProfile support was removed by `713dfb41` (Oct 2025).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 11",
+"link 19; new"
+],
+"QSD13": [
+"QSD13",
+"Dolphin release builds cap logging at `LINFO` unless `_DEBUG` or `DEBUGFAST` is defined (`MAX_EFFECTIVE_LOGLEVEL`, `Source/Core/Common/Logging/Log.h`), so the JIT's debug traces print nothing in a normal Android build; JIT messages use log type `DYNA_REC`, shown as 'JIT'.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 11",
+"link 19; new: a release APK's logcat holds warnings and info only"
+],
+"QSD14": [
+"QSD14",
+"Dolphin's Cached Interpreter writes callback records into a non-executable 128 MiB region (`CODE_SIZE` in `Jit64Common/Jit64Constants.h`), uses no fastmem and no block linking, and is the 'slower' choice on ARM64 Android; a fault that goes away on it but stays on the plain Interpreter is not a JIT fault (the note's reasoning).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), section 12",
+"link 19; new: the first split test if NFL Street misbehaves"
+],
+"QSD15": [
+"QSD15",
+"Dolphin names the active CPU core `JITARM64`, `Cached Interpreter` or `Interpreter64` (`GetName()` in `JitArm64/Jit.h`, `CachedInterpreter.h`, `Interpreter.cpp`), and JitArm64 logs 'Dispatcher is <address>' at warning level from `GenerateAsm()` (`JitAsm.cpp`), so a logcat shows which core started.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), \"How to check\"",
+"link 19; new"
+],
+"QSD16": [
+"QSD16",
+"Dolphin's unit tests run on an Android device through `Tools/run-unit-tests-android.sh`, which pushes each binary to `/data/local/tmp/dolphin-emu-tests` over adb and prints 'Total failed tests: N', where N is the sum of the exit statuses of everything pushed, not a count of failing cases (see QXD9 in `expert-dolphin-link19-08`).",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), \"How to check\"",
+"link 19; new"
+],
+"QSD17": [
+"QSD17",
+"Dolphin's page-table fastmem: host mappings for page-table translation (`083f3a7e`, Jun 2025) and the combining of guest pages into larger host pages (`b0e2a28e`) are in release 2603, while its off switch (`989a95a1`, an INI-only setting) and the Android Config \u203a Debug item 'Disable Page Table Fastmem' (`4aaecbb1`) arrive in 2606. So the installed 2603a has the mechanism with no switch, and 2609b has both.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), \"In flux at the pin\"",
+"link 19; refines D19.1 (2603a installed) and C19.1 (update to 2609b)"
+],
+"QSD18": [
+"QSD18",
+"JIT commits newer than release 2609 that the notes treat as current: `94070473` (lazy bit sets), `4c9019d6` (per-block vectors in `m_fault_to_handler`, committed 3 Oct 2026), `819553ea` (smaller `FixupBranch`), `ffc28790` ('Invalidate instruction block cache only with dcbf', committed 28 Oct 2026) and `69b75fed` (analyser-driven branch following, authored Dec 2025, committed 19 Oct 2026); none is an ancestor of tag 2609.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), \"In flux at the pin\"",
+"link 19; refines D19.7: read 2609b's behaviour in the 2609 tree, not at the pin"
+],
+"QSD19": [
+"QSD19",
+"Dolphin runs the emulated CPU on `s_emu_thread`, a `std::thread` created in `Core::Init()` (`Source/Core/Core/Core.cpp`) with no stack size set (in dual-core mode the video work goes to a second `std::thread`), so its stack is the platform default; the size on Android was not read, so whether the 448 KiB the BLR guard of QSD9 needs (256 KiB safe part plus 192 KiB) is there on the phone is unknown.",
+"[doc]",
+"src",
+"[expert/dolphin/03](../../expert/dolphin/03-jit-infrastructure.md), \"Not covered\"",
+"link 19; missing data, see QSO1"
+],
+"QSD20": [
+"QSD20",
+"JitArm64 reserves host X29 as `PPC_REG` (`&ppcState`) and X28 as `MEM_REG` (the guest memory base), and passes the next guest PC to the dispatcher in W26 `DISPATCHER_PC` (`JitArm64_RegCache.h`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 1",
+"link 19; new: what a JIT crash dump's registers mean"
+],
+"QSD21": [
+"QSD21",
+"`JitArm64::Init()` runs `CheckValidity()`, `InitFastmemArena()`, `RefreshConfig()`, allocates the code space, sets gather-pipe optimisation, block linking and optimisation on, initialises the register and block caches, `InitBLROptimization()` and generates the asm routines; if any step fails, `JitInterface::InitJitCore()` drops the JIT and the default core is tried.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 3",
+"link 19; new: a log 'CPU core \u2026 not available' means Dolphin fell back"
+],
+"QSD22": [
+"QSD22",
+"Dolphin's ARM64 emitter does not crash on overflow: `Write32()` past `m_code_end` sets `m_write_failed`, `DoJit()` returns false and `Jit()` logs 'flushing code caches, please report if this happens a lot', clears the whole cache and retries once (`Jit.cpp`). Poisoned code memory is `BRK #0` = `0xD4200000` (`ARM64CodeBlock::PoisonMemory()`, `Arm64Emitter.h`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 5",
+"link 19; new: that log line, repeated, marks code space running out"
+],
+"QSD23": [
+"QSD23",
+"JitArm64 branch reach: `B`/`BL` \u00b1128 MiB (26 bits), `B.cond`/`CBZ`/`CBNZ` \u00b11 MiB (19 bits), `TBZ`/`TBNZ` \u00b132 KiB (14 bits); `SetJumpTarget()` asserts the range.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 5",
+"link 19; new: why the code regions are laid out as QSD33 says"
+],
+"QSD24": [
+"QSD24",
+"Dolphin's ARM64 ABI masks: `CALLER_SAVED_GPRS` = `0x4007FFFF` (X0\u2013X18 and X30), `CALLER_SAVED_FPRS` = `0xFFFF00FF` (all but Q8\u2013Q15) (`Arm64Emitter.h`); `ABI_CallFunction()` saves nothing itself, the caller pushes what it uses.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 5",
+"link 19; new"
+],
+"QSD25": [
+"QSD25",
+"Emitter encoding fixes and the first release holding each: `84261cfc` (Q bit of vector SHL/URSHR) in 2603; `596b2901` (missing ORR pattern in `MOVI2RImpl()`) in 2512; `058c7021` (`MSRUpdated()` gave `TBZ` a `LogicalImm` mask instead of a bit index) in 2606. All three are in 2609b.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 5",
+"link 19; refines D19.1: the installed 2603a lacks the `058c7021` fix"
+],
+"QSD26": [
+"QSD26",
+"JitArm64's GPR allocation order is W27 down to W19 (callee-saved first), then W17 down to W0, then W30; W18 (the platform register) is never allocated, X28 and X29 are reserved, and W26 (`DISPATCHER_PC`) is allocatable (`Arm64GPRCache::GetAllocationOrder()`, `JitArm64_RegCache.cpp`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 6",
+"link 19; new"
+],
+"QSD27": [
+"QSD27",
+"JitArm64's FPR allocation order is Q8\u2013Q15, then Q16\u2013Q31, then Q7 down to Q0; Q8\u2013Q15 are callee-saved only in their low 64 bits, so a register whose top half is in use is still reported as caller-saved (`Arm64FPRCache::GetCallerSavedUsed()`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 6",
+"link 19; new"
+],
+"QSD28": [
+"QSD28",
+"`static_assert`s in `JitArm64_RegCache.h` fix the ppcState layout the JIT relies on: `PPCSTATE_OFF_SPR(1023) <= 16380` (32-bit `LDR` reach) and `xer_ca`, `xer_so_ov` below 4096 (`STRB` reach).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 6",
+"link 19; new"
+],
+"QSD29": [
+"QSD29",
+"JitArm64's register cache has three flush modes: `Full` (write back and empty), `MaintainState` (write back, keep the mapping, for side exits) and `Undirty` (write back, keep in registers; skips 32-bit FPR forms); since `2995aa5b` (Sep 2024) known constants live only in the constant-propagation object, not in the register cache.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 6",
+"link 19; new"
+],
+"QSD30": [
+"QSD30",
+"Register-cache bug fixes and their first release: `49e9cd42` (`subfcx` read a constant after binding for write, which the `2995aa5b` assert turned into panic alerts) in 2512; `da45cbe8` (uninitialised register in `dcbx`) in 2609. The installed 2603a lacks `da45cbe8`.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 6",
+"link 19; adds to C19.1: one more JIT fix that 2609b has and 2603a lacks"
+],
+"QSD31": [
+"QSD31",
+"JitArm64's dispatcher with the large map indexes it by `(feature_flags << 33) \\| (pc << 1)` and branches to the entry if non-zero; with the fallback map it compares `effectiveAddress` and `feature_flags` with one `LDP` and calls `JitBase::Dispatch()` on a miss; with no block it calls `JitTrampoline` to compile (`GenerateAsm()`, `JitAsm.cpp`).",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 7",
+"link 19; new"
+],
+"QSD32": [
+"QSD32",
+"JitArm64's shared routines (`fres`, `frsqrte`, `cdts`, `cstd`, `fprf_single`, `fprf_double`, the quantized load and store tables) sit at the start of `m_near_code_1` and are registered for perf as `JIT_Dispatcher`, `JIT_fres`, `JIT_QuantizedLoad` and so on.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 7",
+"link 19; new"
+],
+"QSD33": [
+"QSD33",
+"JitArm64 allocates `TOTAL_CODE_SIZE` = 256 MiB as one region: two near-code and two far-code regions of 64 MiB each (`NEAR_CODE_SIZE`, `FAR_CODE_SIZE` in `JitArm64/Jit.cpp`), laid out far 0, near 0, near 1, far 1 so every pair reaches within `B`'s \u00b1128 MiB; far code is as large as near code because ARM64 emits far code for the slow path of every load and store.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 8",
+"link 19; new: Dolphin's JIT holds up to 256 MiB of code memory in the phone's RAM"
+],
+"QSD34": [
+"QSD34",
+"JitArm64 prefers region pair 1 while its smaller largest free range is at least 1 MiB ('This improves cache friendliness', `SetEmitterStateToFreeCodeRegion()`), else the pair with more room.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 8",
+"link 19; new"
+],
+"QSD35": [
+"QSD35",
+"If a full JIT cache clear and retry still finds no code space, Dolphin shows 'JIT failed to find code space after a cache clear. This should never happen.' and calls `exit(-1)` (`JitArm64::Jit()`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 8",
+"link 19; new: a crash cause with a known message"
+],
+"QSD36": [
+"QSD36",
+"Every JitArm64 exit to a known address ends in a link stub of exactly `BLOCK_LINK_SIZE` = 3 instructions (12 bytes, `JitArm64Cache.h`), padded with `BRK #101`; once linked it jumps straight to the next block while the downcount is positive and otherwise to its far-code tail and `do_timing`.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 9",
+"link 19; new"
+],
+"QSD37": [
+"QSD37",
+"With the BLR optimisation on, a guest call pushes {host return address, guest return PC \\| feature_flags << 32} on the host stack, and a guest return `RET`s straight back when the pair matches; otherwise it resets the stack and goes to the dispatcher (`WriteExit()`, `WriteBLRExit()`).",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 9",
+"link 19; new"
+],
+"QSD38": [
+"QSD38",
+"JitArm64's memory accesses take one of three modes (`MemAccessMode`: `AlwaysSlowAccess`, `AlwaysFastAccess`, `Auto`); Accurate CPU Cache forces `AlwaysSlowAccess`. With fastmem a fault overwrites the fast access with `BL slow_access_code` and `NOP`s, and the patch stays until the block is recompiled (`HandleFastmemFault()`, `JitArm64_BackPatch.cpp`).",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 10",
+"link 19; new: Accurate CPU Cache is a slow setting on the phone"
+],
+"QSD39": [
+"QSD39",
+"JitArm64 keeps its back-patch table `m_fault_to_handler` as a `std::map` keyed by block entry with `std::greater` (`JitArm64/Jit.h`); one vector per block since `4c9019d6` (master only, not in 2609), one entry per access before.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 10",
+"link 19; refines QSD18"
+],
+"QSD40": [
+"QSD40",
+"Because the patched `BL` overwrites X30, JitArm64's `SafeLoadToReg()` locks W1 and W30 (and W0 with memcheck or no fastmem) and `SafeStoreFromReg()` locks W1, W2 and W30 (and W0 without fastmem) before binding guest registers (`JitArm64_LoadStore.cpp`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 10",
+"link 19; new"
+],
+"QSD41": [
+"QSD41",
+"JitArm64 skips the handler of a guest instruction whose result constant propagation fully knows, records the constant and emits only side outputs (carry, overflow, CR0); constant propagation is off when the 'JIT Register Cache Off' debug switch is on (`bJITRegisterCacheOff`).",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 11",
+"link 19; new"
+],
+"QSD42": [
+"QSD42",
+"JitArm64 treats block inputs that look like gather-pipe or MMIO addresses as constants behind an entry check (`IntializeSpeculativeConstants()`, misspelt so in `JitArm64/Jit.h`), and keeps the guest carry in the host carry flag between adjacent integer instructions (`js.carryFlag`).",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 11",
+"link 19; new"
+],
+"QSL1": [
+"QSL1",
+"The expert notes describe Dolphin master, not the release the phone gets: five JIT changes they present as current are not in tag 2609, and 2603a lacks fixes that 2609b has. Diagnose the phone's Dolphin against the 2609 tree, and count the JIT fixes as one more reason for the update C19.1 already asks.",
+"QSD6, QSD17, QSD18, QSD25, QSD30, D19.1, D19.7, C19.1",
+"link 19"
+],
+"QSL2": [
+"QSL2",
+"A JIT full clear rewrites all 256 MiB of code memory and recompiles every block, so a stutter right after a JIT-setting change or a code-space flush is expected; repeated 'flushing code caches' lines in a session's logcat would point at code space, not heat, as a cause of NFL Street hitches.",
+"QSD22, QSD33, QSD9",
+"link 19; adds to O19.3: read the logcat with the bench run"
+],
+"QSL3": [
+"QSL3",
+"If NFL Street shows a fault in Dolphin, a session on the Cached Interpreter separates a JIT fault from an emulation fault, and the core's name and 'Dispatcher is' line in logcat confirm which core ran.",
+"QSD14, QSD15",
+"link 19"
+],
+"QSL4": [
+"QSL4",
+"A per-block CPU profile of NFL Street on the phone needs `DebugModeEnabled` written into Dolphin.ini, which the Android menus cannot set; that depends on the same adb write access to Dolphin's folder that D19.40 lists as untested.",
+"QSD10, QSD11, D19.40",
+"link 19"
+],
+"QSO1": [
+"QSO1",
+"Whether Dolphin's BLR stack guard fits the Android CPU thread's stack on the phone",
+"Start any game in Dolphin 2609b with `adb logcat` running and search for 'Stack is too small for BLR optimization' and 'BLR cache disabled'",
+"adb, Dolphin 2609b, any GameCube image",
+"Whether the BLR optimisation is active on the phone, or a panic and slower returns"
+],
+"QSO2": [
+"QSO2",
+"The Fold 7 kernel's page size, which sets whether Dolphin's page-table fastmem takes its large-page path (`HostPageType::LargePages`)",
+"`adb shell getconf PAGE_SIZE` (the doctor prints it, D10.12)",
+"adb",
+"Which page-table fastmem path 2609b uses on this phone"
+],
+"QSO3": [
+"QSO3",
+"Whether the 2609b hotfix branch picked up any of the post-2609 JIT commits (`94070473`, `4c9019d6`, `ffc28790`)",
+"Fetch tag 2609b into the Dolphin clone and run `git merge-base --is-ancestor <commit> 2609b` for each",
+"the network, a Dolphin clone",
+"Whether QSD6, QSD18 and QSD39 hold for the phone's release"
+],
+"QTD1": [
+"QTD1",
+"Dolphin's ARM64 CPU detection (`CPUInfo::Detect()`, `Source/Core/Common/ArmCPUDetect.cpp`) reads AES, CRC32, SHA1 and SHA2 from `AT_HWCAP` and `bAFP` from `AT_HWCAP2` (`HWCAP2_AFP`, when the headers define it) on Linux and Android; at master `44f6a703` only `bAFP` changes JitArm64's code, at one site in `JitArm64_FloatingPoint.cpp` and one in `JitAsm.cpp`.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
+"link 19; new: the only CPU feature on the 8 Elite that changes Dolphin's generated code"
+],
+"QTD2": [
+"QTD2",
+"Without FEAT_AFP, the first request for non-IEEE floating-point mode makes Dolphin log 'Non-IEEE mode was requested, but host CPU is not known to support FEAT_AFP' once (`Source/Core/Common/ArmFPURoundMode.cpp`). Whether the Snapdragon 8 Elite reports `HWCAP2_AFP` under Android 16 was not read.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
+"link 19; new, see QTO1"
+],
+"QTD3": [
+"QTD3",
+"Dolphin's host FPCR is per thread: `PowerPC::RoundingModeUpdated()` asserts it runs on the CPU thread, and in single-core mode `FifoManager::RunGpuOnCpu()` saves the CPU thread's SIMD state, loads the default for video work and restores it afterwards (`Source/Core/VideoCommon/Fifo.cpp`).",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 12",
+"link 19; new"
+],
+"QTD4": [
+"QTD4",
+"JitArm64's code-space warnings, all under `DYNA_REC` in `JitArm64/Jit.cpp`: 'flushing code caches, please report if this happens a lot', 'Failed to find free memory region in near code regions.' / 'far code regions.', 'JIT ran out of space in near code region during code generation.' / 'far code region'.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 13",
+"link 19; new: strings to search a phone logcat for"
+],
+"QTD5": [
+"QTD5",
+"Dolphin's fault handler on Linux and Android catches `SIGSEGV` only (plus `SIGBUS` on Apple) (`EMM::InstallExceptionHandler()`, `Source/Core/Core/MemTools.cpp`), so a crash on a JIT `BRK` (0xD4200000 poison or padding, `BRK #0x123` a destroyed block, `BRK #101` stub padding) gives no 'Unhandled fault' dump and goes to the system's crash handling.",
+"[doc]",
+"src",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 13",
+"link 19; new: a Dolphin crash with no 'Unhandled fault' line may still be in JIT code"
+],
+"QTD6": [
+"QTD6",
+"About 100 commits touched Dolphin's `Source/Core/Core/PowerPC/JitArm64/` from 1 Jan 2025 to the pin, mostly by JosJuice, then Sintendo and Martino Fontana; the host-side themes are the register cache and constants, the code-cache data structures, the emitter and the cost of debug features, and the rest (integer and floating-point handlers) is emulated behaviour.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), section 14",
+"link 19; new: who to ask upstream about a JIT crash"
+],
+"QTD7": [
+"QTD7",
+"JitArm64 invariants that a crash can break: a link stub is exactly `BLOCK_LINK_SIZE` bytes with a call stub's `BL` last; nothing between `DoDownCount()` and the stub may change flags; every block entry is in near code; X30 holds no guest value across an `Auto` fastmem access; `HasWriteFailed()` is checked for both emitters before a block is finalised.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"Invariants\"",
+"link 19; new"
+],
+"QTD8": [
+"QTD8",
+"Dolphin settings that move JIT work to the interpreter or the slow memory path, and so must be at their defaults before a speed measurement: each JIT-off debug switch, Float Exceptions, Divide-by-Zero Exceptions, Accurate CPU Cache and any memory watchpoint.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"Pitfalls\"",
+"link 19; adds to O19.3: check these are off before the 60 fps run"
+],
+"QTD9": [
+"QTD9",
+"`Arm64EmitterTest` is built only on ARM64 hosts (`Source/UnitTests/Common/CMakeLists.txt`), and `PowerPCTest`'s ARM64 sources are `ConvertSingleDouble.cpp`, `FPRF.cpp`, `Fres.cpp`, `Frsqrte.cpp` and `MovI2R.cpp`.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"How to change it\"",
+"link 19; new"
+],
+"QTD10": [
+"QTD10",
+"Dolphin for Android's CPU core is chosen at Config \u203a Advanced \u203a CPU Options \u203a CPU Core, where the cached interpreter is listed as 'Cached Interpreter (slower)'.",
+"[doc]",
+"report",
+"[expert/dolphin/04](../../expert/dolphin/04-jitarm64.md), \"How to check\"",
+"link 19; adds a menu path to D19.8"
+],
+"QTD11": [
+"QTD11",
+"Dolphin's graphics code reads `g_ActiveConfig`, a copy of the UI's `g_Config` taken once per frame by `CheckForConfigChanges()`, so a settings change takes effect at the next frame boundary, and the frame boundary is the XFB copy, not the present.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 1",
+"link 19; new"
+],
+"QTD12": [
+"QTD12",
+"Dolphin keys pipelines by plain structs compared with `memcmp` (UIDs); a missing pipeline is compiled on the video thread, or by worker threads whose results are taken only at frame end.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 1",
+"link 19; new: background to S19.4 (shader compilation mode)"
+],
+"QTD13": [
+"QTD13",
+"Dolphin's arm64 code in VideoCommon beyond the CPU JIT: a vertex-loader JIT (`VertexLoaderARM64.cpp`) and an ARM64 texture decoder (`TextureDecoder_ARM64.cpp`).",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 2",
+"link 19; new"
+],
+"QTD14": [
+"QTD14",
+"Dolphin's back-end list (`VideoBackendBase::GetAvailableBackends()`) is Vulkan, OpenGL, Software, Null after the Windows ones, and on Android OpenGL is moved to the front with the comment 'we prefer OpenGL over Vulkan due to OpenGL supporting more features'; the first entry is the default. Commit `f708ac2b` (31 Aug 2026), which makes Linux prefer Vulkan, is not in tag 2609.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
+"link 19; agrees with D19.16 (OpenGL first on Android; the comment is master-only)"
+],
+"QTD15": [
+"QTD15",
+"Dolphin for Android's default for Dolphin.ini `Core/GFXBackend` is the first back end in that list (`NativeLibrary.GetDefaultGraphicsBackendConfigName()`, `Source/Android/jni/MainAndroid.cpp`), so a fresh install runs `OGL` until Vulkan is chosen.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
+"link 19; agrees with D19.16, L19.3"
+],
+"QTD16": [
+"QTD16",
+"Dolphin's capability probe (`PopulateBackendInfo()`) runs only while no game runs, resets `g_backend_info` before the back end fills it, and `VerifyValidity()` then resets MSAA to 1 when the mode is not offered and stereo to off without geometry shaders.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 3",
+"link 19; new: an unsupported MSAA value falls back silently"
+],
+"QTD17": [
+"QTD17",
+"Dolphin's dual core (Dolphin.ini `Core/CPUThread`) defaults to true only on Android ('Currently enabled by default on Android because the performance boost is really needed', `DEFAULT_CPU_THREAD` in `MainSettings.cpp`) and false elsewhere; in dual core a thread named 'Video thread' runs `FifoManager::RunGpuLoop()`.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.1",
+"link 19; new: NFL Street on the phone runs CPU and video on two threads by default"
+],
+"QTD18": [
+"QTD18",
+"In Dolphin's single-core mode the CPU thread, renamed 'CPU-GPU thread', runs video in slots of `GPU_TIME_SLOT_SIZE` = 1000 ticks from the CoreTiming event `SyncGPUCallback` (`Source/Core/VideoCommon/Fifo.cpp`).",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.1",
+"link 19; new"
+],
+"QTD19": [
+"QTD19",
+"Dolphin's `Core/GPUDeterminismMode` defaults to \"auto\" (`MainSettings.cpp`), which uses the deterministic GPU thread only when a movie or NetPlay wants determinism; \"fake-completion\" always uses it and \"none\" never; it applies only in dual core.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.1",
+"link 19; new"
+],
+"QTD20": [
+"QTD20",
+"Dolphin's video loop (`RunGpuLoop()`) wakes at least every 100 ms (`WaitYield(std::chrono::milliseconds(100), \u2026)` in `Fifo.cpp`), runs queued requests, and once the FIFO is empty flushes the current batch and refreshes the EFB peek cache.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.1",
+"link 19; new"
+],
+"QTD21": [
+"QTD21",
+"Dolphin's CPU thread reaches the video thread through `AsyncRequests`: a single-producer queue in dual core, run at once on the caller in single core (`SetPassthrough(!system.IsDualCoreMode())`); `PullEvents()` first flushes the current batch, so every request also ends a draw batch.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.2",
+"link 19; new"
+],
+"QTD22": [
+"QTD22",
+"The blocking `AsyncRequests` are EFB colour and depth peeks, bounding-box reads, perf-query results that are not flushed and save states; the swap and EFB pokes do not block.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.2",
+"link 19; new"
+],
+"QTD23": [
+"QTD23",
+"Dolphin's EFB access defaults: `Hacks/EFBAccessEnable` false (CPU peeks return 0) and `Hacks/EFBAccessTileSize` 64 (`GraphicsSettings.cpp`); with access on, a peek that misses the tile cache is a blocking readback that waits for the GPU.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
+"link 19; refines D19.55 and L19.5: GN7.ini's EFB access on makes each missed peek a CPU wait on the GPU"
+],
+"QTD24": [
+"QTD24",
+"Dolphin's `Hacks/BBoxEnable` and `GameSpecific/PerfQueriesEnable` both default to false (`GraphicsSettings.cpp`); when a game's INI turns one on, each read is a blocking request plus a back-end readback.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
+"link 19; new"
+],
+"QTD25": [
+"QTD25",
+"Dolphin's EFB-copy defaults: `Hacks/EFBToTextureEnable` true (copies stay in textures, not written to emulated RAM) and `Hacks/DeferEFBCopies` true (`GraphicsSettings.cpp`); a copy to RAM written at once, or a deferred one flushed, makes the video thread wait.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
+"link 19; new"
+],
+"QTD26": [
+"QTD26",
+"Dolphin's GPU sync defaults: `Core/SyncGPU` false, `SyncGpuMaxDistance` 200000, `SyncGpuMinDistance` \u2212200000, `SyncGpuOverclock` 1.0 (`MainSettings.cpp`); only with SyncGPU on does the CPU thread wait once it leads by the maximum distance.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
+"link 19; new"
+],
+"QTD27": [
+"QTD27",
+"Dolphin's presentation settings `Core/RushFramePresentation` and `Core/SmoothEarlyPresentation` both default to false (`MainSettings.cpp`); the video thread sleeps in `Presenter::Present()` until the intended present time, and a change of host config or MSAA makes it wait for GPU idle and reload shaders.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 4.3",
+"link 19; new"
+],
+"QTD28": [
+"QTD28",
+"Dolphin calls `CreateShaderFromSource()` and `CreatePipeline()` also on 'AsyncShaderCompiler Worker' threads, so every back-end factory must be thread-safe; only the OpenGL back end overrides `CreateAsyncShaderCompiler()` (`OGLGfx.cpp`) and reports background compiling only without `BUG_SHARED_CONTEXT_SHADER_COMPILATION`.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.1",
+"link 19; new: on OpenGL, background shader compiling depends on a driver-bug flag"
+],
+"QTD29": [
+"QTD29",
+"When `BindBackbuffer()` returns false (no back buffer), Dolphin draws nothing but must still call `PresentBackbuffer()` 'to reset any per-frame resources' (`AbstractGfx.h`).",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.1",
+"link 19; new"
+],
+"QTD30": [
+"QTD30",
+"Dolphin's `AbstractGfx::OnConfigChanged()` waits for the GPU and unbinds the pipeline on `CONFIG_CHANGE_BIT_HOST_CONFIG` or `CONFIG_CHANGE_BIT_MULTISAMPLES`, because pipelines are about to be destroyed.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.1",
+"link 19; new: an MSAA change mid-game costs a GPU idle and a shader reload"
+],
+"QTD31": [
+"QTD31",
+"Dolphin's staging textures are `Readback`, `Upload` or `Mutable`; `Map()` does not synchronise, so a copy must be followed by `Flush()`, which 'may cause a command buffer flush' (`AbstractStagingTexture`, `TextureConfig.h`).",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.2",
+"link 19; new: why each readback can submit work early on a tiled GPU"
+],
+"QTD32": [
+"QTD32",
+"Dolphin's `PortableVertexDeclaration` is zero-filled in its constructor because `==` and `<` are `memcmp`, and it is hashed with Fletcher-32; `AbstractPipelineConfig` usages are `GX`, `GXUber` and `Utility`.",
+"[doc]",
+"report",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.2",
+"link 19; new"
+],
+"QTD33": [
+"QTD33",
+"Dolphin commit `4fb368cf` (authored 4 Oct 2026, committed 31 Oct 2026) split committing a vertex batch from binding and drawing it in `VertexManagerBase`; it is not in tag 2609, so 2609b keeps the older one-step draw path.",
+"[doc]",
+"src",
+"[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 5.3",
+"link 19; refines D19.7: the pin's VideoCommon differs from 2609b here"
+],
+"QTL1": [
+"QTL1",
+"Every CPU-side wait on Dolphin's video thread is off by default; GN7.ini turns EFB access on for NFL Street 2 from 2606, so this game carries blocking peeks that a default game does not, and on the tiled Adreno 830 each missed peek can also flush a command buffer early. If NFL Street stalls in places, EFB peeks are the first suspect, and the Skip EFB Access A/B is the test.",
+"QTD22, QTD23, QTD31, D19.55, L19.5",
+"link 19; adds to O19.2"
+],
+"QTL2": [
+"QTL2",
+"Dual core is on by default on Android, so NFL Street's emulated CPU and its video work run on two threads; a speed figure from the phone is bound by the slower of the two, and a cap from either thread can look like a GPU limit.",
+"QTD17, QTD21",
+"link 19; adds to L19.11 (CPU or driver limits)"
+],
+"QTL3": [
+"QTL3",
+"The pin's VideoCommon differs from 2609b in more places than the JIT (`f708ac2b`, `4fb368cf`), so the expert notes' line-by-line claims need the 2609 tree when they are used to explain a 2609b log.",
+"QTD14, QTD33, D19.7",
+"link 19"
+],
+"QTO1": [
+"QTO1",
+"Whether the Snapdragon 8 Elite reports FEAT_AFP to apps under Android 16",
+"`adb shell cat /proc/cpuinfo` and look for `afp` in the Features line, or search a Dolphin logcat for the FEAT_AFP warning of QTD2",
+"adb",
+"Which of JitArm64's two floating-point code paths runs on the phone"
+]
+}

@@ -1,0 +1,452 @@
+diff --git a/kit/README.md b/kit/README.md
+index c934a17..c6060ca 100644
+--- a/kit/README.md
++++ b/kit/README.md
+@@ -89,14 +89,14 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
+ | `library list/show/set/remove/shortcuts` | Your games and how each launches; `shortcuts` reads store ids from GameNative's home-screen shortcuts |
+ | `manifests`, `validate` | Lists and checks the manifests |
+ | `launch MANIFEST [--ab TEST --arm b] [--dry-run]` | Starts a game the way its manifest says |
+-| `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature; `--floor` sets the fps the floor verdict judges (default: the manifest's `targets.sustained_fps`, else the target), so a 30 cap can be judged as a 20 floor outdoors; `--minutes` is 21 by default; any external power voids the verdict and is left out of the watts; each sample logs every CPU cluster's and the GPU's ceiling and `sys.siop.level`, `MemAvailable` and swap in use, and every refresh-rate change; a minute in it saves who holds the clocks (`snapshots/*-60s.txt`), at the end Android's exit record for the app (`snapshots/exit-info.txt`); SurfaceFlinger's timestats run beside it as a second frame source (dumped every 5 minutes; the summary gives the share of presents 38 ms or longer); a run that starts at thermal status 2 or more is VOID; and the summary gives the time of the first ceiling drop and the ceilings at minutes 2, 10, 20 and 30 as a share of the top clock, each thermal-status change with its time, and for a FAIL the likely cause of FPS report 07, section 7 (hot start, policy clamp, heat, memory, the last also when MemAvailable falls under 1,200 MiB). Its summary leads with the **floor verdict** of [FPS report 07](../research/fps/07-proving-a-30-fps-floor.md), section 1: STRICT (locked 30), PRACTICAL (holds 30), FAIL or VOID (under 20 judged minutes, frames lost between polls, or on a charger), with late frames (over 37.5 ms at 30 fps) per minute; minute 1 is left out, and an interval over 1 s after it fails the verdict: a freeze, and a load or a pause looks the same in the frame data, so keep both out of minutes 2 on (*changed 4 Dec 2026, the owner's call: such gaps were left out before*). *Corrected 3 Dec 2026 (`f7kit/stats.py`, `floor_test` and `FLOOR_MIN_MINUTES`, line 80; chain D7.14):* since minute 1 is dropped, a verdict needs `--minutes 21` or more (the default since 5 Dec; the old default, 10, was always VOID); since 5 Dec the charger rule voids a run on any external power (AC, USB or wireless), charging or not, so a cable on a full battery voids it too, and a run whose first thermal reading is status 2 or more is void as well (chain D7.51). `--strict` exits 4 unless it is STRICT or PRACTICAL. `f7 report <run folder>` judges an older run the same way |
++| `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature; `--floor` sets the fps the floor verdict judges (default: the manifest's `targets.sustained_fps`, else the target), so a 30 cap can be judged as a 20 floor outdoors; `--minutes` is 21 by default; any external power voids the verdict and is left out of the watts; each sample logs every CPU cluster's and the GPU's ceiling and `sys.siop.level`, `MemAvailable` and swap in use, and every refresh-rate change; a minute in it saves who holds the clocks (`snapshots/*-60s.txt`), at the end Android's exit record for the app (`snapshots/exit-info.txt`); SurfaceFlinger's timestats run beside it as a second frame source (dumped every 5 minutes; the summary gives the share of presents 38 ms or longer); a run that starts at thermal status 2 or more is VOID; and the summary gives the time of the first ceiling drop and the ceilings at minutes 2, 10, 20 and 30 as a share of the top clock, each thermal-status change with its time, and for a FAIL the likely cause of FPS report 07, section 7 (hot start, policy clamp, heat, memory, the last also when MemAvailable falls under 1,200 MiB). Its summary leads with the **floor verdict** of [FPS report 07](../research/fps/07-proving-a-30-fps-floor.md), section 1: STRICT (locked 30), PRACTICAL (holds 30), FAIL or VOID (under 20 judged minutes, frames lost between polls, or on a charger), with late frames (over 37.5 ms at 30 fps) per minute; minute 1 is left out, and an interval over 1 s after it fails the verdict: a freeze, and a load or a pause looks the same in the frame data, so keep both out of minutes 2 on (*changed 4 Dec 2026, the owner's call: such gaps were left out before*). *Corrected 3 Dec 2026 (`f7kit/stats.py`, `floor_test` and `FLOOR_MIN_MINUTES`, line 80; chain D7.14):* since minute 1 is dropped, a verdict needs `--minutes 21` or more (the default since 5 Dec; the old default, 10, was always VOID); since 5 Dec the charger rule voids a run on any external power (AC, USB or wireless), charging or not, so a cable on a full battery voids it too, and a run whose first thermal reading is status 2 or more is void as well (chain D7.51). `--strict` exits 4 unless it is STRICT or PRACTICAL. `f7 report <run folder>` judges an older run the same way. *Changed 8 Dec 2026 (chain D7.43, D20.71, D20.72, D20.97; open item 5):* each frame-window overrun is kept in the run folder (`overruns.jsonl`, with its time), so `f7 report` re-judges with it (it read none before, and a run voided by lost frames came back judged; a folder captured before keeps its `summary.json` count); after 10 s with no new frame bench looks for the layer again every 10 s without counting the layer's history a second time (it added up to 127 frames again, and their times ran backwards); and a last minute that ends more than 1 s short of its end, the capture's last few seconds, is not judged (`stub_minute` names it; it counted as a whole judged minute, so 19 whole minutes and a stub read as 20) |
+ | `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill; under a cap the 1% low is left out (it can read only 30, 24 or 20: report 13) |
+ | `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision, late frames first; four runs per arm by default, as fewer names no winner ("ahead, no winner": three per arm cannot get below p = 0.10, report 13) |
+ | `heat log FILE...` | Reads a Banana Native log (the game's Share log; UTF-8, or UTF-16/32 with a byte-order mark) and gives a heat verdict: HOT, WARM, COOL or NO-DATA. It judges the start (thermal status, headroom, and from F7 build 3 the overlay's battery field: above 35 °C, or charging, is a warm start) and then every pace line, with or without a thermal status: thermal status and headroom, whose rate and forecast come from the last ten minutes of a longer log, each with the number of windows and the first line. The CPU caps (against 85 % of the overlay's top clocks) and the GPU cap (against 85 % of the top clock, 1,020 of 1,200 MHz on the Fold 7) are reported as notes, with how the capped windows split between light and open scenes, and not counted as heat: Samsung caps the app by its load as well as by heat (run E, 4 Dec 2026). Only a log with no thermal status is judged by its caps. A light scene draws under 2,000 a frame and an open one 2,000 or more (*changed 5 Dec 2026*: the split was 1,000, but light rooms such as Link's house draw 750 to 1,250 a frame in the stored logs, and the porch facing the village 3,000 to 3,500). WARM also covers the runner's own heat makers: the GPU clock floor held at its top (a build-3 floor that follows the frame is fine), slow compiles (every form the runner logs) and swapping. A frame rate below its pass mark (29 fps at a 30 target, 19.5 at 20, each frame rate cap judged on its own) is marked `[SLOW]` and does not change the verdict; `--table` adds every pace line as a table row. It also reads the pace cost line after each pace line into that window (*added 4 Dec 2026*): the replay's wait for the encoder (`encoder drain`) and for the GPU, each thread's time on a core and the pass calls (begin, end and clear: about two a render pass), so the host's frame (the replay's recording) can be split into work and waits. From Banana patch 0016 (5 Dec) the pace lines carry the battery: a note sorts each GPU cap cut by what moved with it (heat, current, both, a charger change, unclear) and guesses `current_now`'s unit by size [inferred]. A note counts the frame step's hold changes (the runner's `frame step: hold` lines) and flags one the game made by itself, which a floor verdict counts as a failed minute. `--bench RUN` adds an `f7 bench` run of the same session: its floor verdict and late frames per minute beside the heat verdict (FPS report 07, gap 9). With several files, a bad one is reported after the others. No phone needed. See [research/12-fold7-heat-fix](../research/12-fold7-heat-fix/README.md) |
+ | `heat check`, `heat wait` | Is the phone cool enough to start: thermal status 0 (not overridden), headroom 0.55 or less (`--headroom`; *changed 5 Dec 2026*, chain C5.29: runs A and A2, which passed 0.70, reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; `heat log` still calls a log's start warm only past 0.70), battery 35 °C or less (`--battery-c`), with the game closed, each CPU cluster at 85 % of its top clock or more (no pair is excused: the 1,996 / 1,958 MHz "ceiling for the app" is not fixed) and the GPU cap at its top clock (1,200 MHz on the Fold 7: the start asks more than a session's log), not charging (a wall charger that is charging, full or in an unknown state is a FIX; plugged in with charging held is a note), 8 GB of memory available and less than 4 GB in swap? The GPU cap is `max_gpuclk`, else `max_clock_mhz` (*added 5 Dec 2026*: on the Fold 7 adb refuses `gpuclk`, and read `clock_mhz`, `max_clock_mhz` and `max_gpuclk` on 5 Dec). *Changed 4 Dec 2026:* where adb gives neither, the GPU cap is judged from `thermal_pwrlevel`, the cap as a level (0 is the top clock; named in MHz from the Fold 7's step table), and `max_pwrlevel`, the user cap, is noted when above 0; in Samsung's S25+ source the level is the same heat cap as `max_gpuclk`, but that it rises as the cap falls is not yet seen on this phone, so a readable clock cap is judged instead of the level. Over 4 GB in swap, it asks you to close the other apps and wait, not to restart: a restart left 4.7 GB on 4 Dec. A reading with no thermal status, cut off before its end or empty is never cool; an overridden status is NOT JUDGED. `wait` polls until it is cool (`--max-min`), records the cooling curve, takes one dropped adb call as one unreadable reading and stops with an adb error after 3 in a row; with `--json` its progress lines go to stderr. A USB cable to the PC is only noted; for a measured session use wireless debugging and play unplugged. Each check also records the GPU's busy time per clock step (`gpu_clock_stats`, which KGSL counts only while the GPU is busy), and when an earlier check is in the session logs it prints the busy time per step since then (`GPU busy time per step since the check at …`): a check before a run and one after it give the run's clock profile. |
+ | `maps log FILE...` | Reads a Banana Native log's `memory maps:` lines and map tables. It takes out the `[page size compat]` lines, which are not maps (at least 631 on the Fold 7), and gives OK (under 50 % of the limit), WATCH or DANGER (75 % or more). It also prints the maps to spare, the largest rise between two readings, refused arena blocks and a table of every reading. `--limit N` counts against N instead of the limit the log states or 65,530; `--json`. Background: [research/memory-maps](../research/memory-maps/README.md) |
+ | `maps limit [--probe FILE]` | The phone's memory-map limit. It tries `cat /proc/sys/vm/max_map_count` (most likely refused by SELinux), then runs [f7-maplimit](tools/maplimit/README.md) on the phone: `--probe` pushes it to `/data/local/tmp` first, and it stays there for later runs and for `doctor` |
+-| `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries |
++| `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries (`report` keeps the capture's frame-window overruns, from `overruns.jsonl`, since 8 Dec 2026) |
+ | `ladder show / simulate RUN` | Shows a cap ladder, or replays a run through the patched cap logic |
+ | `watch` | Checks tracked projects for new releases and triages them |
+ | `nfl check / prepare / push` | NFL Street Reborn helper for Dolphin |
+@@ -118,7 +118,7 @@ Every command writes a session folder (default `~/.f7kit/logs/`, or `$F7_LOG_DIR
+ | `errors.log` | Full tracebacks |
+ | `raw/` | Raw outputs: always for failed adb calls and for `doctor`'s probes; for every call with `-v` |
+ 
+-A bench run adds `bench/<label>/` with `frames.csv` (every frame's present time and interval), `samples.jsonl` (every 5 s: skin, CPU, GPU and battery temperature, approximate thermal headroom, thermal status, CPU and GPU clocks, GPU load, battery power; *added 5 Dec 2026:* each CPU cluster's and the GPU's ceiling, `sys.siop.level`, `MemAvailable`, swap in use and whether external power is on) and the same data flattened in `samples.csv` (one column per CPU cluster), `events.jsonl` (crashes, ANRs, low-memory and phantom-process kills, GPU faults, thermal changes, cap changes, Samsung SDK and launch lines, Wine `err:` lines, runner warnings, each marked when it concerns the game), the full `logcat.txt`, `dumpsys` snapshots at the start and end, and `summary.md`. *Corrected 3 Dec 2026 ([Adreno 830 report](../research/adreno-830/README.md), section 6.2; [STATE.md](../research/STATE.md), "The phone"):* the GPU load is only the last completed 1-s busy window, shared by every reader, so 5-s samples see at most one second in five (`--sample-s 1` sees far more; each sample's own adb time comes on top of the wait). On the owner's phone adb may not read `gpuclk` (`f7 doctor`, 2 Dec), but it reads `clock_mhz` and `gpu_busy_percentage` (5 Dec), and bench falls back to `clock_mhz`, so the GPU clock column is filled there too (*corrected 5 Dec 2026*); Banana Native's own five-second lines carry the GPU clock as well. *Added 4 Dec 2026:* each sample also holds the GPU's cap levels, `gpu_heat_level` (`thermal_pwrlevel`) and `gpu_user_level` (`max_pwrlevel`), both readable over adb on the Fold 7 on 3 Dec, with `gpu_heat_cap_mhz` from the Fold 7's step table; the summary gives the highest level, the share of samples above 0 and the lowest cap in MHz. This works for any app, GameNative and Dolphin included; that the level rises as the cap falls is not yet seen on this phone. While it runs it prints a progress line every 30 s and warns at once when the game crashes or is killed.
++A bench run adds `bench/<label>/` with `frames.csv` (every frame's present time and interval), `samples.jsonl` (every 5 s: skin, CPU, GPU and battery temperature, approximate thermal headroom, thermal status, CPU and GPU clocks, GPU load, battery power; *added 5 Dec 2026:* each CPU cluster's and the GPU's ceiling, `sys.siop.level`, `MemAvailable`, swap in use and whether external power is on) and the same data flattened in `samples.csv` (one column per CPU cluster), `overruns.jsonl` (each frame-window overrun, with its time since the start; *added 8 Dec 2026*), `events.jsonl` (crashes, ANRs, low-memory and phantom-process kills, GPU faults, thermal changes, cap changes, Samsung SDK and launch lines, Wine `err:` lines, runner warnings, each marked when it concerns the game), the full `logcat.txt`, `dumpsys` snapshots at the start and end, and `summary.md`. *Corrected 3 Dec 2026 ([Adreno 830 report](../research/adreno-830/README.md), section 6.2; [STATE.md](../research/STATE.md), "The phone"):* the GPU load is only the last completed 1-s busy window, shared by every reader, so 5-s samples see at most one second in five (`--sample-s 1` sees far more; each sample's own adb time comes on top of the wait). On the owner's phone adb may not read `gpuclk` (`f7 doctor`, 2 Dec), but it reads `clock_mhz` and `gpu_busy_percentage` (5 Dec), and bench falls back to `clock_mhz`, so the GPU clock column is filled there too (*corrected 5 Dec 2026*); Banana Native's own five-second lines carry the GPU clock as well. *Added 4 Dec 2026:* each sample also holds the GPU's cap levels, `gpu_heat_level` (`thermal_pwrlevel`) and `gpu_user_level` (`max_pwrlevel`), both readable over adb on the Fold 7 on 3 Dec, with `gpu_heat_cap_mhz` from the Fold 7's step table; the summary gives the highest level, the share of samples above 0 and the lowest cap in MHz. This works for any app, GameNative and Dolphin included; that the level rises as the cap falls is not yet seen on this phone. While it runs it prints a progress line every 30 s and warns at once when the game crashes or is killed.
+ 
+ To share logs for troubleshooting:
+ 
+diff --git a/kit/f7kit/bench.py b/kit/f7kit/bench.py
+index a89c25c..0163b1d 100644
+--- a/kit/f7kit/bench.py
++++ b/kit/f7kit/bench.py
+@@ -244,6 +244,7 @@ class Bench:
+         self.gpu_steps = None                         # the GPU's clock steps, for a phone the kit knows (the Fold 7)
+         self.warnings: List[str] = []
+         self.overruns = 0
++        self._overruns_fh = None                      # overruns.jsonl: each overrun with its time, in the run folder
+         self.refresh_changes: List[List[float]] = []   # [seconds, Hz] each time the layer's period changes (gap 8)
+         self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
+         self._flips_last: Optional[Tuple[float, int]] = None
+@@ -336,6 +337,10 @@ class Bench:
+             if last_ts is not None and ts and ts[0] > last_ts and len(ts) >= 120:
+                 self.overruns += 1  # the 128-frame window moved past us: an unknown number of frames lost
+                 self.s.debug("frame window overrun: polling slower than the layer's 128-frame history")
++                if self._overruns_fh is not None:   # kept in the run folder, so `f7 report` re-judges with it (D7.43)
++                    self._overruns_fh.write(json.dumps({"t": round(time.time() - self.start_wall, 1),
++                                                        "frames_in_window": len(ts)}) + "\n")
++                    self._overruns_fh.flush()
+                 prev = None
+             else:
+                 prev = last_ts
+@@ -352,7 +357,7 @@ class Bench:
+                 last_ts = new[-1]
+             else:
+                 idle_polls += 1
+-                if idle_polls == 10:
++                if idle_polls % 10 == 0:            # every 10 polls with no new frame, look for the layer again
+                     scr = self.screen_fps(10)
+                     if scr is not None and scr < 1:
+                         why = "the whole screen is static too, so the game is not drawing (menu, launcher, paused or loading)"
+@@ -361,11 +366,18 @@ class Bench:
+                                "(an overlay, or the game moved to a new surface)")
+                     else:
+                         why = "the game is paused, loading, or its surface changed"
+-                    self.s.warn(f"no new frames on the measured layer for about 10 s: {why}; looking for the layer again")
+-                    self.s.record("bench.idle", layer=self.layer, screen_fps=scr)
++                    msg = (f"no new frames on the measured layer for about {idle_polls * self.poll_s:g} s: {why}; "
++                           "looking for the layer again")
++                    if idle_polls == 10:
++                        self.s.warn(msg)
++                    else:
++                        self.s.debug(msg)
++                    self.s.record("bench.idle", layer=self.layer, screen_fps=scr, idle_polls=idle_polls)
+                     try:
++                        # last_ts is kept: SurfaceFlinger's present times share one clock across layers, so only
++                        # frames after the last one counted are new. Resetting it took the layer's whole history
++                        # (up to 127 frames) as new again, a second time, with t_s running backwards (D20.71).
+                         self.layer = self.find_layer()
+-                        last_ts = None
+                     except AdbError as e:
+                         self.s.warn(str(e))
+             self.stop.wait(max(0.05, self.poll_s - (time.monotonic() - t_poll)))
+@@ -477,6 +489,7 @@ class Bench:
+         writer = csv.writer(frames_fh)
+         writer.writerow(["present_ns", "interval_ms", "t_s"])
+         samples_fh = open(os.path.join(self.out, "samples.jsonl"), "w", encoding="utf-8")
++        self._overruns_fh = open(os.path.join(self.out, "overruns.jsonl"), "w", encoding="utf-8")
+         threads = [threading.Thread(target=self._frames_loop, args=(writer,), name="frames", daemon=True),
+                    threading.Thread(target=self._sample_loop, args=(samples_fh,), name="samples", daemon=True)]
+         if self.use_logcat:
+@@ -514,6 +527,7 @@ class Bench:
+             t.join(timeout=10)
+         frames_fh.close()
+         samples_fh.close()
++        self._overruns_fh.close()
+         for name, cmd in (("thermal-end", "dumpsys thermalservice"), ("battery-end", "dumpsys battery"),
+                           ("meminfo-end", f"dumpsys meminfo {quote(self.package)}"),
+                           ("dropbox", "dumpsys dropbox 2>&1 | tail -n 60"),
+@@ -699,6 +713,18 @@ def classify(floor: Dict, thermal: Dict, events: Dict, samples: List[Dict]) -> L
+     return out
+ 
+ 
++def read_overruns(out_dir: str) -> int:
++    """The frame-window overruns a capture counted: overruns.jsonl's lines, else an older summary.json's count."""
++    path = os.path.join(out_dir, "overruns.jsonl")
++    if os.path.isfile(path):
++        return len(_read_jsonl(path))
++    try:
++        with open(os.path.join(out_dir, "summary.json"), encoding="utf-8") as fh:
++            return int(json.load(fh).get("overrun") or 0)
++    except (OSError, ValueError, AttributeError):
++        return 0
++
++
+ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
+     """(Re)computes summary.json and summary.md from a run folder's files."""
+     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
+@@ -760,6 +786,11 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
+     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),
+                "thermal": th, "events": dict(rel), "events_all": dict(allk)}
+     summary.update(extra or {})
++    if "overruns" not in (extra or {}):
++        # `f7 report`: the capture's overrun count, from the run folder, so a verdict voided by lost frames stays
++        # void (D7.43). overruns.jsonl holds one line an overrun (since 8 Dec 2026); an older folder has only the
++        # count its capture wrote into summary.json.
++        summary["overruns"] = read_overruns(out_dir)
+     summary["verdict"] = stats.verdict(summary, target)
+     # the floor is judged against --floor when it differs from the cap (a 30 cap judged as a 20 floor, FPS 07 gap 2)
+     floor_fps = meta.get("floor_fps") or target
+diff --git a/kit/f7kit/stats.py b/kit/f7kit/stats.py
+index 80b1ad5..dcaa7da 100644
+--- a/kit/f7kit/stats.py
++++ b/kit/f7kit/stats.py
+@@ -122,6 +122,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
+     of 4 Dec 2026; report 07 had set such gaps aside as loads and pauses). The frame data cannot tell a load or a pause
+     from a freeze, so a route that loads in the judged minutes fails too.
+     void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
++    A last minute that ends more than 1 s short of its end (the capture's last seconds) is not judged: `stub_minute`
++    names it, with its frames and seconds (since 8 Dec 2026; it counted as a judged minute before, D20.72).
+     Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
+     """
+     out: Dict = {"result": "void", "reasons": [], "minutes": []}
+@@ -132,6 +134,7 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
+     on_ms, tol = 1000.0 / target_fps, 500.0 / refresh_hz
+     out["late_line_ms"] = round(line, 1)
+     buckets: Dict[int, List[float]] = {}
++    last_t: Dict[int, float] = {}           # each minute's last frame time
+     gap_list: List[Tuple[int, float]] = []  # (minute, interval in ms) of each interval over GAP_MS after the first minute
+     for t, x in zip(times_s, intervals_ms):
+         if t < 60:
+@@ -141,6 +144,17 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
+             continue
+         if x > 0:
+             buckets.setdefault(int(t // 60), []).append(x)
++            last_t[int(t // 60)] = max(t, last_t.get(int(t // 60), t))
++    # A last minute that ends more than GAP_MS before its end is a stub (a capture's last few seconds), not a judged
++    # minute: its few frames could swing a minute's late share, and it would count as a whole judged minute (D20.72,
++    # D20.97). Its frames are left out like minute 1's. A whole last minute ends within GAP_MS of its end, or a gap
++    # over 1 s, which fails the floor anyway, would follow it.
++    if buckets:
++        m_last = max(buckets)
++        if last_t[m_last] < (m_last + 1) * 60 + GAP_MS / 1000.0:
++            stub = buckets.pop(m_last)
++            out["stub_minute"] = {"minute": m_last + 1, "frames": len(stub),
++                                  "seconds": _r(last_t[m_last] - m_last * 60, 1)}
+     gaps = len(gap_list)
+     out["gaps_over_1s"] = gaps
+     out["longest_gap_ms"] = _r(max(x for _, x in gap_list), 1) if gap_list else None
+@@ -161,7 +175,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
+                   f"{worst[1] / 1000:.1f} s, in minute {worst[0]}): a freeze fails the floor, and a load or a "
+                   "pause looks the same in the frame data, so keep both out of minutes 2 on")
+     if not iv:
+-        out["reasons"].append("no frames after the first minute")
++        out["reasons"].append("no whole minute of frames after the first minute" if "stub_minute" in out
++                              else "no frames after the first minute")
+         if freeze:
+             out["reasons"].append(freeze)
+         return out
+diff --git a/kit/f7kit/verify.py b/kit/f7kit/verify.py
+index 2738a2f..a104680 100644
+--- a/kit/f7kit/verify.py
++++ b/kit/f7kit/verify.py
+@@ -464,18 +464,48 @@ def _v12(ctx: Ctx):
+     return ok, f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}"
+ 
+ 
+-@check("V13", ["D7.43"],
+-       "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict "
+-       "voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
+-       "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir", "code")
++@check("V13", ["B20.2"],
++       "f7 report re-judges a run folder with the overruns its capture counted (overruns.jsonl, one line an "
++       "overrun with its time; an older folder's summary.json count), so a 22-minute folder with 3 overruns stays "
++       "VOID and a clean one STRICT (D7.43's bug, fixed in the kit on 8 Dec 2026)",
++       "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir, run on made-up run folders", "code",
++       against=("D7.43", "D20.78"))
+ def _v13(ctx: Ctx):
+-    cli = ctx.text("kit/f7kit/cli.py")
+-    body = cli.split("def cmd_report", 1)[-1].split("\ndef ", 1)[0]
+-    calls = re.findall(r"summarise_dir\(([^)]*)\)", body)
+-    bench = ctx.text("kit/f7kit/bench.py")
+-    reads = "summary.get(\"overruns\")" in bench.split("def summarise_dir", 1)[-1]
+-    ok = bool(calls) and all("extra" not in c for c in calls) and reads
+-    return ok, f"cmd_report calls summarise_dir({'; '.join(calls)}); summarise_dir reads overruns only from extra"
++    import argparse
++    import contextlib
++    import io
++    import json
++    import tempfile
++    from . import cli
++
++    def folder(base: str, overruns: Optional[int], old_count: Optional[int]) -> str:
++        path = os.path.join(base, f"run-{overruns}-{old_count}")
++        os.makedirs(path)
++        with open(os.path.join(path, "run.json"), "w", encoding="utf-8") as fh:
++            json.dump({"target_fps": 30, "refresh_hz": 120.0}, fh)
++        with open(os.path.join(path, "frames.csv"), "w", encoding="utf-8") as fh:
++            fh.write("present_ns,interval_ms,t_s\n")
++            fh.writelines(f"{k},33.333,{k / 30:.3f}\n" for k in range(1, 22 * 60 * 30))
++        if overruns is not None:
++            with open(os.path.join(path, "overruns.jsonl"), "w", encoding="utf-8") as fh:
++                fh.writelines(json.dumps({"t": 100.0 + k}) + "\n" for k in range(overruns))
++        if old_count is not None:
++            with open(os.path.join(path, "summary.json"), "w", encoding="utf-8") as fh:
++                json.dump({"overruns": old_count}, fh)
++        return path
++
++    got = {}
++    with tempfile.TemporaryDirectory(prefix="f7-v13-") as base:
++        for name, (n, old) in {"3 overruns": (3, None), "none": (0, None), "an older folder's 2": (None, 2)}.items():
++            path = folder(base, n, old)
++            with contextlib.redirect_stdout(io.StringIO()):
++                cli.cmd_report(argparse.Namespace(run_dir=path))
++            with open(os.path.join(path, "summary.json"), encoding="utf-8") as fh:
++                sm = json.load(fh)
++            got[name] = (sm.get("overruns"), sm["floor"]["result"])
++    want = {"3 overruns": (3, "void"), "none": (0, "strict"), "an older folder's 2": (2, "void")}
++    bad = [f"{k}: {got[k]} (the claim says {v})" for k, v in want.items() if got[k] != v]
++    return not bad, "; ".join(bad) or ", ".join(f"{k}: {v[0]} kept, {v[1]}" for k, v in got.items())
+ 
+ 
+ @check("V14", ["D7.44"],
+diff --git a/kit/tests/test_bench_run.py b/kit/tests/test_bench_run.py
+index 52e9a8e..69577de 100644
+--- a/kit/tests/test_bench_run.py
++++ b/kit/tests/test_bench_run.py
+@@ -1,5 +1,8 @@
+ """Runs the whole bench loop for a few seconds against a simulated phone."""
+ 
++import argparse
++import contextlib
++import csv
+ import io
+ import json
+ import os
+@@ -9,7 +12,7 @@ import unittest
+ 
+ from helpers import FIXTURES
+ 
+-from f7kit import bench, log
++from f7kit import bench, cli, log
+ 
+ LIST = "SurfaceView[app.gamenative/app.gamenative.MainActivity](BLAST)#4514\nStatusBar#120\n"
+ 
+@@ -83,6 +86,136 @@ class Fold7Phone(FakePhone):
+         return super().shell(cmd, timeout, check, label)
+ 
+ 
++class ScriptedPhone(FakePhone):
++    """A phone on a virtual clock: each frame poll (`sf.latency`) moves it on by `step(poll)` seconds, drawing 30 fps
++    through that span when `draws(poll)`; the layer keeps its last 127 presents, as SurfaceFlinger does. Probes
++    (`sf.probe`) read the history without moving the clock. After `stop_after` polls it stops the bench."""
++
++    def __init__(self, draws, step=lambda poll: 1.0, stop_after=None):
++        super().__init__()
++        self.draws, self.step, self.stop_after = draws, step, stop_after
++        self.polls, self.vt, self.next_frame, self.drawn = 0, 0.0, 0, []
++        self.bench = None
++
++    def _history(self):
++        return "8333333\n" + "".join(f"{f - 50000}\t{f}\t{f - 20000}\n" for f in self.drawn[-127:])
++
++    def shell(self, cmd, timeout=None, check=False, label="adb.shell"):
++        if "--latency" in cmd and label == "sf.latency":
++            self.polls += 1
++            end = self.vt + self.step(self.polls)
++            if self.draws(self.polls):          # frame k at k / 30 s, counted in whole frames
++                self.next_frame = max(self.next_frame, round(self.vt * 30))
++                while self.next_frame < round(end * 30):
++                    self.drawn.append(int(1e9 + self.next_frame * 1e9 / 30))
++                    self.next_frame += 1
++            self.vt = end
++            if self.stop_after and self.polls >= self.stop_after and self.bench is not None:
++                self.bench.stop.set()
++            return self._history()
++        if "--latency" in cmd:
++            return self._history()
++        return super().shell(cmd, timeout, check, label)
++
++
++class CaptureLoopTest(unittest.TestCase):
++    """B20.2's scripted SurfaceFlinger: the capture loop's idle and overrun branches (chain D20.71, D7.43)."""
++
++    def setUp(self):
++        self.s = log.Session("bench-test", root=tempfile.mkdtemp(), quiet=True)
++
++    def tearDown(self):
++        self.s.close("ok", 0)
++
++    def test_a_pause_adds_no_frame_twice(self):
++        # 3 s drawn, a 25-poll pause, 4 s drawn: 210 frames, so 209 intervals (the 4 Dec grading's case, D20.71)
++        phone = ScriptedPhone(draws=lambda p: p <= 3 or p >= 29, stop_after=32)
++        b = bench.Bench(phone, "app.gamenative", self.s.path("bench", "pause"), minutes=1, target_fps=30,
++                        poll_s=0.0, logcat=False)
++        b.layer = b.find_layer()
++        phone.bench = b
++        out = io.StringIO()
++        b._frames_loop(csv.writer(out))
++        self.assertEqual(len(phone.drawn), 210)
++        self.assertEqual(len(b.frames), 209)
++        present = [t for t, _ in b.frames]
++        self.assertEqual(present, sorted(set(present)))           # no frame twice, and time never runs backwards
++        self.assertEqual(sum(1 for _, iv in b.frames if iv > 1000), 1)   # the pause itself is one long interval
++        self.assertEqual(b.overruns, 0)
++
++    def test_report_keeps_the_captures_overruns(self):
++        # poll 3 moves the clock 6 s on: 180 new frames, past the layer's 127-frame history, so one overrun
++        phone = ScriptedPhone(draws=lambda p: True, step=lambda p: 6.0 if p == 3 else 0.5)
++        out_dir = self.s.path("bench", "overrun")
++        b = bench.Bench(phone, "app.gamenative", out_dir, minutes=0.03, label="overrun", target_fps=30,
++                        sample_s=0.5, progress_s=10.0, poll_s=0.05, logcat=False)
++        sm = b.run()
++        self.assertGreaterEqual(sm["overruns"], 1)
++        with open(os.path.join(out_dir, "overruns.jsonl"), encoding="utf-8") as fh:
++            kept = [json.loads(ln) for ln in fh if ln.strip()]
++        self.assertEqual(len(kept), sm["overruns"])
++        self.assertTrue(all("t" in k for k in kept))
++        with contextlib.redirect_stdout(io.StringIO()) as md:
++            cli.cmd_report(argparse.Namespace(run_dir=out_dir))
++        with open(os.path.join(out_dir, "summary.json"), encoding="utf-8") as fh:
++            again = json.load(fh)
++        self.assertEqual(again["overruns"], sm["overruns"])     # was 0: report read no overruns (the verdict: ReportTest)
++        self.assertIn("Frame window overruns", md.getvalue())
++
++
++def write_folder(path, minutes=22, overruns=None, old_summary_overruns=None):
++    """A run folder as a capture leaves it: run.json, frames.csv of a clean 30 fps run, no samples."""
++    os.makedirs(path, exist_ok=True)
++    with open(os.path.join(path, "run.json"), "w", encoding="utf-8") as fh:
++        json.dump({"label": "x", "package": "app.gamenative", "target_fps": 30, "refresh_hz": 120.0}, fh)
++    with open(os.path.join(path, "frames.csv"), "w", newline="", encoding="utf-8") as fh:
++        w = csv.writer(fh)
++        w.writerow(["present_ns", "interval_ms", "t_s"])
++        t = 0.0
++        while t + 1 / 30 < minutes * 60:
++            t += 1 / 30
++            w.writerow([int(t * 1e9), "33.333", f"{t:.3f}"])
++    if overruns is not None:
++        with open(os.path.join(path, "overruns.jsonl"), "w", encoding="utf-8") as fh:
++            fh.writelines(json.dumps({"t": 100.0 + k, "frames_in_window": 127}) + "\n" for k in range(overruns))
++    if old_summary_overruns is not None:
++        with open(os.path.join(path, "summary.json"), "w", encoding="utf-8") as fh:
++            json.dump({"overruns": old_summary_overruns}, fh)
++
++
++class ReportTest(unittest.TestCase):
++    """`f7 report` re-judges a folder with the overruns its capture counted (chain D7.43; B20.2's '3-overrun
++    folder VOID under f7 report')."""
++
++    def report(self, path):
++        with contextlib.redirect_stdout(io.StringIO()):
++            cli.cmd_report(argparse.Namespace(run_dir=path))
++        with open(os.path.join(path, "summary.json"), encoding="utf-8") as fh:
++            return json.load(fh)
++
++    def test_a_3_overrun_folder_stays_void(self):
++        d = os.path.join(tempfile.mkdtemp(), "run")
++        write_folder(d, overruns=3)
++        self.assertEqual(bench.summarise_dir(d, extra={"overruns": 3})["floor"]["result"], "void")   # at capture
++        sm = self.report(d)
++        self.assertEqual((sm["overruns"], sm["floor"]["result"]), (3, "void"))
++        self.assertIn("3 frame window overrun(s): frames were lost between polls", sm["floor"]["reasons"])
++
++    def test_a_clean_folder_stays_strict(self):
++        d = os.path.join(tempfile.mkdtemp(), "run")
++        write_folder(d, overruns=0)
++        sm = self.report(d)
++        self.assertEqual((sm["overruns"], sm["floor"]["result"]), (0, "strict"))
++
++    def test_an_older_folder_keeps_its_summarys_count(self):
++        # captured before overruns.jsonl existed: only summary.json holds the count
++        d = os.path.join(tempfile.mkdtemp(), "run")
++        write_folder(d, old_summary_overruns=2)
++        sm = self.report(d)
++        self.assertEqual((sm["overruns"], sm["floor"]["result"]), (2, "void"))
++        self.assertEqual(self.report(d)["overruns"], 2)            # and again: the rewritten summary keeps it
++
++
+ class BenchRunTest(unittest.TestCase):
+     def test_gpu_heat_cap_level_is_logged_where_the_clock_is_not(self):
+         root = tempfile.mkdtemp()
+diff --git a/kit/tests/test_floor.py b/kit/tests/test_floor.py
+index 4ae23e2..5eb0f8b 100644
+--- a/kit/tests/test_floor.py
++++ b/kit/tests/test_floor.py
+@@ -31,7 +31,43 @@ class FloorTest(unittest.TestCase):
+         r = stats.floor_test(*run(31), 30)
+         self.assertEqual(r["result"], "strict", r["reasons"])
+         self.assertEqual(r["late_pct"], 0)
+-        self.assertEqual(r["judged_minutes"], 31)
++        # 30, not 31 (changed 8 Dec 2026, chain D20.72, D20.97): run(31)'s last frame, at 1,860.015 s, is alone in
++        # minute 32, a stub, which is no longer judged; minutes 2 to 31 are
++        self.assertEqual(r["judged_minutes"], 30)
++        self.assertEqual(r["stub_minute"], {"minute": 32, "frames": 1, "seconds": 0.0})
++
++    def test_a_stub_last_minute_is_not_judged(self):
++        """D20.72's case: a capture ends on a few seconds of a minute, which must not count as a judged minute or
++        swing a minute's late share."""
++        def with_stub(minutes, stub_s=1.5):
++            times, ivs = run(minutes)                # its last frame is just past minutes * 60 s
++            t, x = times[-1], 40.0
++            while t < minutes * 60 + stub_s:        # the stub: 1.5 s of frames, its first one 40 ms (late)
++                t += x / 1000.0
++                times.append(t)
++                ivs.append(x)
++                x = 33.333
++            return times, ivs
++        t, i = with_stub(22)          # minute 1 plus 21 whole minutes, then the stub
++        self.assertEqual(sum(1 for x in i if x == 40.0), 1)
++        r = stats.floor_test(t, i, 30)
++        self.assertEqual(r["result"], "strict", r["reasons"])      # was practical: 'a minute had 2.2% late frames'
++        self.assertEqual(r["judged_minutes"], 21)
++        self.assertEqual(r["stub_minute"]["minute"], 23)
++        self.assertEqual(r["late_pct"], 0)
++        t, i = with_stub(20)          # minute 1 plus 19 whole minutes and a stub: 19 judged, too few
++        r = stats.floor_test(t, i, 30)
++        self.assertEqual(r["result"], "void", r["reasons"])        # was strict, with 20 judged
++        self.assertEqual(r["judged_minutes"], 19)
++        # a run that ends on a whole minute keeps it (V11's runs: chain D20.97)
++        times, ivs, x = [], [], 0.0
++        while x + 1 / 30 < 21 * 60:
++            x += 1 / 30
++            times.append(x)
++            ivs.append(1000 / 30)
++        r = stats.floor_test(times, ivs, 30)
++        self.assertEqual((r["result"], r["judged_minutes"]), ("strict", 20))
++        self.assertNotIn("stub_minute", r)
+ 
+     def test_two_percent_late_is_practical(self):
+         r = stats.floor_test(*run(31, late_every=50), 30)

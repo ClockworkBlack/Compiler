@@ -1,0 +1,4 @@
+[
+{"edit":"B8.2","column":"proof","old":"At the F7 app's first start (O8.2):","new":"At the rerun with logcat (O8.6; its first run, 3 Dec, answered *CancellationException* instead: D16.53):","why":"0004 had its first run on 3 Dec (D16.53; kit/gamenative/README.md, 0004's first run); O8.6, the rerun with logcat, names B8.2 as what it decides; O8.2 is route B (patch 0005)"},
+{"edit":"O8.2","column":"the missing data","old":"It would also be the first run of any GameNative F7 patch","new":"It would also be the first run of patch 0005 (patch 0004 ran once on 3 Dec: D16.53)","why":"D16.53: patch 0004 had its first run on the owner's Fold 7 on 3 Dec, so route B would no longer be the first run of any F7 patch"}
+]

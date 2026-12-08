@@ -1,6 +1,6 @@
 # Vulkan 01: where the API stands in December 2026
 
-> Compiled on 2 December 2026. Part of the [Vulkan research folder](README.md). Labels: **[doc]** read in a specification, registry, release notes or official documentation · **[vendor]** a company's statement about its own product · **[report]** a user report without a stated method · **[other]** measured on hardware other than a Fold 7 · **[F7]** measured on the owner's Fold 7 · **[inferred]** reasoning from sourced facts, with the working shown · **[lead]** unverified. Sources: [sources.md](sources.md).
+> Compiled on 2 December 2026. Part of the [Vulkan research folder](README.md). Labels: **[doc]** read in a specification, registry, release notes or official documentation · **[vendor]** a company's statement about its own product · **[report]** a user report without a stated method · **[other]** measured on hardware other than a Fold 7 · **[F7]** measured on the owner's Fold 7 · **[F7-other]** measured on another Fold 7, named in the text · **[inferred]** reasoning from sourced facts, with the working shown · **[lead]** unverified. Sources: [sources.md](sources.md).
 
 ## The short version
 

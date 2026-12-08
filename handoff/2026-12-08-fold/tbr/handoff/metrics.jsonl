@@ -1,0 +1,1 @@
+{"event": "init", "plan_pct": {"_read_at": "2026-12-08T01:26:31.690000+00:00", "five_hour": 77.0, "seven_day": 20.0}, "requests": 312, "session": "13de11cf-6d17-55dc-bfb2-eae5304885d2", "spent_tokens": 56217302, "spent_usd": 21.5298, "spent_weighted": 5643806, "ts": "2026-12-08T01:39:02+00:00"}

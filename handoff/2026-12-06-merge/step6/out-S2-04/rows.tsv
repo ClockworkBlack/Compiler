@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D3.34	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.35	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.36	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.37	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.38	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.39	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.40	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.41	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.42	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.43	partly	AnkaNative README main (live) lines 45, 56-57, 116, 132-133; research/05 section 2.3 only says "Android may close the game after a long session"	Content matches the README, but the Source cell cites only report 05 section 2.3, which has neither the RAM saver menu path, the 9.6 GB nor the 2 GB of writes per area load	Add to the Source cell: the README of `EddizEge/AnkaNative` (Anka Native 0.3.0), main, read 7 Dec 2026, "Install" and "Settings" (RAM saver); [research/06](../research/06-switch-2-games-natively-alongside-windows-stack.md), section 2.2 (9.6 GB).
+D3.44	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.45	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.46	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.47	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.48	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.49	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.50	wrong	research/fps README of AnkaNative main (live read 7 Dec 2026); research/06 section 3.3	date typo: "read 7 Dec 2326"; the README was read 7 Dec 2026	Replace "read 7 Dec 2326" with "read 7 Dec 2026".
+D3.51	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.52	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.53	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.54	partly	research/07 section 3.8 (line 410)	Label [doc] but the only source is report 07, which names no document for "Anka's step 5"; the row states the filtering as fact	Change the label to [report] (and write "report 07 says Anka Native filters ...").
+D3.55	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.56	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.57	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.58	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.59	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.60	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.61	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.62	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.63	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.64	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.65	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.66	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.67	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none
+D3.68	ok	report/README/evidence sections cited; live READMEs of DroidPlay Core, AnkaNative, Recompia (7 Dec); chain show of rests-on lines	none	none

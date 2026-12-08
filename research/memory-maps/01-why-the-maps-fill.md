@@ -82,7 +82,7 @@ Upstream PR #776 (`DM_VK_HOSTMEM_ARENA`, merged 1 December 2026, in no release y
 - smaller and larger blocks stay with malloc; when the range is full, malloc is used and the block is counted as *refused*;
 - it is on by default for driver ID 8, Qualcomm's.
 
-On the Odin 3, a 3-minute walk ended at 30,069 maps with the arena, against 36,825 without; 19.0 against 19.1 fps [8E]. A 25-hour session with the arena ended at 45,498 maps after 185,000 frames, with 10,632 blocks, and no map crash [8E] (`maps-arena-long-session`).
+On the Odin 3, a 3-minute walk ended at 30,069 maps with the arena, against 36,825 without; 19.0 against 19.1 fps [8E]. A 25-hour session with the arena ("suspended in between", upstream says, so the 185,000 frames are about 2.7 hours of play at 19 fps [inferred]) ended at 45,498 maps after 185,000 frames, with 10,632 blocks, and no map crash [8E] (`maps-arena-long-session`).
 
 On the Fold 7 (F7 build, 1 December, 23:30), the log reads at the end [F7] (`maps-arena-fold7`):
 

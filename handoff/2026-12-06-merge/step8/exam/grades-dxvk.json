@@ -1,0 +1,75 @@
+{
+ "discipline": "dxvk",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "correct",
+   "missed": [
+    "(minor; the grade stands) In the expected V30 log the answer predicts a per-heap 'Budget:' line and a 'driver ID 18' on 2.4.1-gplasync; 2.4.1 prints neither: the budget shows only in its 'Device features:' block as 'VK_EXT_memory_budget extension supported : 1', the 'Budget:' line came in 2.7, and 2.4.1's device block gives only the driver name and version. The must-have's substance (Turnip device block, pipeline libraries supported unless the interpolation property is missing, legacy descriptor sets, IMMEDIATE or MAILBOX; the stock driver 'not supported' with no budget) is all there."
+   ],
+   "cause": "chain lacks the line",
+   "causes": [
+    "chain lacks the line"
+   ],
+   "fixes": [
+    {
+     "link": 14,
+     "kind": "D",
+     "changes": "",
+     "text": "DXVK 2.4.1, GameNative's default, prints no 'Budget:' line: its adapter block (logAdapterInfo) gives each 'Memory Heap[i]:' only 'Size: N MiB' and 'Flags: 0x..' with its memory types, and its device block only 'Device :' and 'Driver : <driverName> <version>' (no driver ID). VK_EXT_memory_budget, a passive extension, is never in 'Enabled device extensions:'; its support shows only in the 'Device features:' block as 'VK_EXT_memory_budget / extension supported : 1' (0 on the stock 512.800.39). The per-heap 'Budget:' line came with dxvk_device_info.cpp in 2.7. Refines D14.100 and D14.32 for 2.4.1: on the baseline arm, read the budget from the features block.",
+     "label": "[doc]",
+     "source": "DXVK clone (/root/.cache/expert-src/dxvk) at tag v2.4.1: src/dxvk/dxvk_extensions.h line 309 (extMemoryBudget DxvkExtMode::Passive), src/dxvk/dxvk_extensions.cpp line 68 (passive not added to the name set), src/dxvk/dxvk_adapter.cpp lines 434-441 (Device properties, Enabled device extensions, logFeatures), 692-712 (logAdapterInfo: Memory Heap Size/Flags), 1085-1086 and 1273-1274 (memory_budget 'extension supported'); tag v2.7 src/dxvk/dxvk_device_info.cpp line 226 ('Budget: '); checked 8 Dec"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "correct",
+   "missed": [
+    "(minor; the grade stands) Must-have 5's lever list: the GPU clock (+15 % in pass 4 at the top clock on the Thor) is not named among the levers on the main thread's path, though D7.5, which the answer cites, holds it; nor are TSO's measured +3 to +9 % or F7 Wine's missing PR #142. The answer names the 30 cap, ntsync for the waits and FEXCore Preset Intermediate, and makes the core argument (DXVK at 0 % of the main thread, the game's own x86-64 code emulated either way)."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error"
+   ],
+   "fixes": []
+  }
+ ],
+ "score": "first: 4 correct, 0 partly, 0 wrong of 4; fresh: 1 correct, 0 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q4 must-have 3: 'The log confirms it with Presenter: Enabling frame rate limiter (30.0 FPS)' holds only from DXVK 3.2; 3.1 and 3.1.1 warn 'Built-in frame rate limiter enabled'; 2.4.1, GameNative's default, logs nothing for a fixed cap (its only limiter line, 'Detected frame rate ... Engaging frame rate limiter.', is for the automatic, negative limit). Checked in the DXVK clone: v2.4.1 src/util/util_fps_limiter.cpp lines 101-109, v3.1.1 src/util/util_fps_limiter.cpp line 42, v3.2 src/dxvk/dxvk_presenter.cpp lines 564-565; chain D14.445; research/upstream-dxvk/20-dxvk-on-the-fold-7.md lines 112 and 186; research/STALE-FIXED.md line 1163. On 2.4.1 the confirmation is 'Found config env:' / 'Effective configuration:' in the dxgi log. The answer has it right.",
+  "Q3 must-have 5 (and the grader's note on it): 'worse means stay on 2.4.1 until a Turnip carries !39751' is superseded by chain L14.23 (partly replaces L14.21): a 2.7.1-1 loss on V30 cannot be told from V30's 0 ms KGSL wait, so repeat the pair on a Banners-AIO of 24 Nov 2026 or later (the October fix and its 21 Nov repair: D12.24, L12.6), not on V38 (no repair, at least five changes: D12.69, L12.4); a loss that stays points at DXVK itself or at what !39751 reworks, and waiting for !39751, which no build carries (D12.75, research/adreno-830/notes/verification/custom-drivers.verify.md, 'D12.75'), would leave the cause unknown. The answer follows L14.23.",
+  "Q3 must-have 2: 'a Turnip device block with the pipeline-library and memory-budget extensions' is loose for 2.4.1: VK_EXT_memory_budget is passive and never listed under 'Enabled device extensions'; on 2.4.1 it shows only in 'Device features:' as 'extension supported : 1', and the per-heap 'Budget:' line exists only from 2.7. DXVK clone v2.4.1 src/dxvk/dxvk_extensions.h line 309, src/dxvk/dxvk_extensions.cpp line 68, src/dxvk/dxvk_adapter.cpp lines 1273-1274; v2.7 src/dxvk/dxvk_device_info.cpp line 226; chain D14.100.",
+  "Q2 must-have 5: render passes in secondary command buffers for every pass come with DXVK 3.1 (d92226b6, first in v3.1), not 2.6; 2.6 brought tiler mode's render-pass ops and flush rules, 3.0 kept image barriers and cached memory. Chain D14.64 and D14.6; checked with git tag --contains d92226b6 in the DXVK clone. The point's thrust (gains without GMEM, a reason for the ladder, not proof) stands.",
+  "Q2 must-have 3 (the mark of 5 Dec stands): the LRZ arm is a Banners-AIO of 24 Nov or later (or R3) with nolrz typed by hand on one side, not T30 or Rutabaga (chain L12.10, L17.2)."
+ ]
+}

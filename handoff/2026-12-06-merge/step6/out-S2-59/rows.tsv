@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D12.405	ok	src: mesa src/freedreno/vulkan/tu_device.cc:1790-1845 at the pin; expert/mesa/05 s3	none	none
+D12.406	ok	src: mesa tu_cmd_buffer.cc:163-185 (tu_clone_trace_range) at the pin; expert/mesa/05 s10	none	none
+D12.407	ok	expert/mesa/10 s3 (FD_DEV_FEATURES), P2	none	none
+D12.408	ok	expert/mesa/10 s6, s7; git 791d6d0fafe (landed 24 Nov 2026); src: tu_clear_blit.cc	none	none
+D12.409	ok	src: mesa tu_device.cc:214-227,284-285; tu_knl_kgsl.cc:2093; no ray-tracing-pipeline extension in tu_device.cc	none	none
+D12.410	ok	git a3c6dff67a6 (A 28 Jul, C 23 Sep 2026); src: freedreno_devices.py _quirk properties; expert/mesa/10 s7	none	none
+D12.411	ok	git 36109534948 (A 23 Feb, C 20 Mar 2026, Fixes: 9da2ebf09c0), 9da2ebf09c0 (A 14 Feb, C 17 Feb); expert/mesa/10 P3	none	none
+D12.412	ok	src: freedreno_devices.py:1598; git 15d4459ec6d (2 Dec 2026); expert/mesa/10 In flux	none	none
+D12.413	ok	src: mesa src/vulkan/runtime/vk_device.c:448, vk_queue.c:137, vk_sync.c:311; expert/mesa/11 s10	none	none
+D12.414	ok	src: mesa tu_cs.h:18; expert/mesa/11 s10	none	none
+D12.415	ok	src: tu_device.cc:2677-2691; src/freedreno/ci/deqp-freedreno-a750-vk.toml:79-90	none	none
+D12.416	ok	expert/mesa/11 s10 (crash dumps)	none	none
+D12.417	ok	src: mesa docs/release-calendar.csv:1-11; expert/mesa/12 s1	none	none
+D12.418	ok	git df911094d36, cc656a6ce1e (C 12 Nov 2026, trailers Assisted-by only), 118ec7f45b1 (C 25 Aug); 26.3-branchpoint not an ancestor; expert/mesa/12 s4	none	none
+D12.419	wrong	git 5b2db4b8e3e (C 4 Nov 2026, Fixes: f448ad3adf7, MR 45930); expert/mesa/12 s4 for the pick hashes (report only; picks not in the tree)	`4 Nov 2626` is a typo: commit 5b2db4b8e3e was written and landed on 4 Nov 2026 (git log; expert/mesa/12 s4 gives no 2626).	D12.419: replace `landed 4 Nov 2626` with `landed 4 Nov 2026`.
+D12.420	ok	git log src/freedreno/ 1 Oct-30 Nov 2026, Fixes: trailers filtered for A8xx/gen8/A830/KGSL; expert/mesa/12 s4	none	none
+D12.421	ok	git f23e88108d4 (16 Mar), 75fad9e2c4e (2 Apr), 7395ae7494d (22 May), 9f955af118d (24 Jul); expert/mesa/12 s7	none	none
+D12.422	ok	git 9dea49d1334, 1da50a1b940, e984ef294ea (8 Oct), baa85bd0782 (21 Nov), a1e9f888421 (22 Oct), e4415d24616 (11 Nov), b10b47de3d9 (20 Nov), 458b5869369 (23 Nov); expert/mesa/12 s7	none	none
+D12.423	ok	research/adreno-830/notes/custom-drivers.md:119,184,287,441 (custom-drivers-41, -57)	none	none
+D12.424	wrong	research/adreno-830/notes/emulator-ecosystem.md:103 (emu-eco-27), 243-248, 457 (heldgames guide dated 2026-11-16)	The heldgames Eden guide is dated 16 Nov 2026 (emulator-ecosystem.md:103 emu-eco-27 `2026-11-16`; line 245 `(16 Nov 2026)`; line 457), not 19 Nov.	D12.424: replace `A heldgames guide to Eden (19 Nov 2026)` with `A heldgames guide to Eden (16 Nov 2026)`.
+D12.425	ok	emulator-ecosystem.md:109 (emu-eco-33); verification/horizon.verify.md:66,148	none	none
+D12.426	ok	emulator-ecosystem.md:41,111,284; verification/emulator-ecosystem.verify.md:37	none	none
+D12.427	ok	emulator-ecosystem.md:113 (emu-eco-37), 294-298	none	none
+D12.428	ok	emulator-ecosystem.md:117 (emu-eco-41), 306	none	none
+D12.429	ok	emulator-ecosystem.md:118 (emu-eco-42)	none	none
+D12.430	ok	emulator-ecosystem.md:126 (emu-eco-50), 347	none	none
+D12.431	ok	emulator-ecosystem.md:130 (emu-eco-54), 310	none	none
+D12.432	ok	emulator-ecosystem.md:39,105 (emu-eco-29), 73	none	none
+D12.433	ok	research/adreno-830/notes/horizon.md:55,70 (horizon-06), 209	none	none
+D12.434	ok	horizon.md:87 (horizon-23), 276-279; verification/horizon.verify.md:35,136; chain D12.466	none	none
+D12.435	ok	horizon.md:87; verification/horizon.verify.md:35,86,222	none	none
+D12.436	ok	src: mesa docs/release-calendar.csv:1-11; expert/mesa/12 s1	none	none
+D12.437	ok	mesa 26.3.0.rst lines 1691,1782,2801,3706,6423; git 60829baf81 (C 24 Jul), ae2dbaf0da (15 Oct), 9a219af524 (23 Oct); .ci-farms/qualcomm present	none	none
+D12.438	ok	horizon.md:98 (horizon-34), 305	none	none
+D12.439	ok	horizon.md:110 (horizon-46); verification/horizon.verify.md:56	none	none

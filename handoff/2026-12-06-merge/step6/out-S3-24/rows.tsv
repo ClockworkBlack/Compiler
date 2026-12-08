@@ -1,0 +1,32 @@
+id	verdict	sources_read	finding	fix
+D19.219	ok	expert/dolphin/04 section 9; src: dolphin Source/Core/Core/PowerPC/JitArm64/Jit.cpp:525-543 (feature_flags << 32 push), WriteBLRExit at the pin	none	none
+D19.220	ok	expert/dolphin/04 section 10; src: dolphin JitArm64/Jit.h:233-237 (MemAccessMode), JitArm64_BackPatch.cpp:63-64 (accurate cache forces AlwaysSlowAccess), :355-363 (BL, NOP, erase) at the pin	none	none
+D19.221	ok	expert/dolphin/04 section 10; src: dolphin JitArm64/Jit.h:403 (std::map<const u8*, std::vector<FastmemArea>, std::greater<const u8*>>); git: 4c9019d6 committed 2026-10-03, no tag contains it (tag 2609 2026-09-23)	none	none
+D19.223	ok	expert/dolphin/04 section 11; src: dolphin JitArm64/Jit.cpp:1384-1417 (bJITRegisterCacheOff, ComputeCarry, GenerateConstantOverflow, ComputeRC0); DolphinQt/MenuBar.cpp:1058 ("JIT Register Cache Off")	none	none
+D19.224	ok	expert/dolphin/04 section 11; src: dolphin JitArm64/Jit.h:313 (IntializeSpeculativeConstants); JitCommon/JitBase.h:117 (js.carryFlag)	none	none
+D19.225	ok	expert/dolphin/08 "Pitfalls" P1, P6; src: dolphin Common/Config/Config.h:90-97 (GetUncached value_or default); Core/ConfigLoaders/GameConfigLoader.cpp:154 (WARN_LOG CORE); chain show D19.65, B19.1	none	none
+D19.227	ok	expert/dolphin/08 "How to check"; src: dolphin Core/ConfigManager.cpp:279 (NOTICE CORE "Active title"); Common/Config/Config.cpp:185-199 (GetLayerName, GetActiveLayerForConfig); Android/jni/Config/NativeConfig.cpp:156-161 (isOverridden); chain show D19.65	none	none
+D19.228	ok	expert/dolphin/08 "In flux at the pin"; git at the pin: git log --no-merges --since=2026-01-01 -- Data/Sys/GameSettings/ = 81; newest non-merge 542cce7a (2026-11-14), 7ef155db (2026-11-13), no tag contains either; chain show D19.55	none	none
+D19.229	ok	expert/dolphin/09 section 1 (and section 9); chain show D19.279, D19.280	none	none
+D19.230	ok	expert/dolphin/09 section 3; src: dolphin Source/UnitTests/CMakeLists.txt:7 (EXCLUDE_FROM_ALL); CMakeLists.txt:113 (ENABLE_TESTS ON)	none	none
+D19.231	ok	expert/dolphin/09 section 3; src: dolphin Source/UnitTests/Common/CMakeLists.txt:27-30, Source/UnitTests/Core/CMakeLists.txt:21-29	none	none
+D19.232	ok	expert/dolphin/09 section 4; src: dolphin Source/Android/app/src/ (main only); Source/Android/app/build.gradle.kts:50 (testInstrumentationRunner)	none	none
+D19.233	ok	expert/dolphin/09 section 5; src: dolphin Tools/run-unit-tests-android.sh (whole script); chain show D19.349	none	none
+D19.234	ok	expert/dolphin/09 section 6; git at the pin: 3c72f4d5 2026-10-19, 52d5313e 2026-11-04 (author and committer), no tag contains either	none	none
+D19.235	ok	expert/dolphin/09 section 7; src: dolphin tree root (no .github/), Readme.md:3 (dolphin.ci), Contributing.md:49 (clang-format 19.1), Tools/lint.sh	none	none
+D19.236	ok	expert/dolphin/09 section 8; src: dolphin Core/FifoPlayer/FifoDataFile.cpp:19-21; Core/Boot/Boot.cpp:668 (NOTICE BOOT "Booting DFF: {}")	none	none
+D19.237	ok	expert/dolphin/09 section 8; src: dolphin Android utils/FileBrowserHelper.kt:39 (dff); strings.xml:511 (Open File); no FifoRecorder under Source/Android	none	none
+D19.238	ok	expert/dolphin/09 section 8; src: dolphin Core/Movie.h:145 (static_assert 256); git: a95137ad committed 2026-11-05 (authored 11-01), no tag contains it; chain show D19.360, D19.361, D19.362	none	none
+D19.239	ok	expert/dolphin/09 section 9; src: dolphin Common/Logging/Log.h:81-91; CMakeLists.txt:132 (FASTLOG OFF)	none	none
+D19.240	ok	expert/dolphin/09 section 9; src: dolphin Common/Logging/LogManager.cpp:24-31, 163, 187; SettingsFragmentPresenter.kt:2312; chain show D19.61, O19.8	none	none
+D19.241	ok	expert/dolphin/09 section 9 (table, Cost); git: d02fc5f4 committed 2026-11-08, no tag contains it	none	none
+D19.242	ok	expert/dolphin/09 section 10; src: dolphin Core/Config/MainSettings.cpp:352-353; Core/Core.cpp:362-374 (IsHardcoreModeActive); no GDB key under Source/Android	none	none
+D19.243	ok	expert/dolphin/09 section 12; src: dolphin Readme.md:122 (convert, verify, header, extract); chain show D19.52	none	none
+D19.244	ok	expert/dolphin/09 section 13; src: dolphin Android/jni/MainAndroid.cpp:74, 455; VideoCommon/ShaderCache.cpp:273 (INFO); chain show D19.335	none	none
+D19.245	ok	expert/dolphin/09 section 13 (thermal row); chain show C5.1	none	none
+D19.246	ok	expert/dolphin/09 section 14; src: dolphin Source/Android/app/build.gradle.kts:195-211; git rev-list --first-parent --count HEAD = 1491 (x2+1 = 2983)	none	none
+D19.247	ok	expert/dolphin/09 section 14; src: dolphin CMake/ScmRevGen.cmake:10; build.gradle.kts:85 (applicationIdSuffix .debug)	none	none
+D19.248	ok	expert/dolphin/09 section 15; src: dolphin DolphinQt/MenuBar.cpp:687	none	none
+D19.249	ok	expert/dolphin/09 "Invariants" I4, I5, I7, I9; src: FifoDataFile.cpp:19-21, 242	none	none
+D19.250	ok	expert/dolphin/09 "Pitfalls" P5, P6, P10; src: dolphin Android res/values/strings.xml:332 ("render_time.txt"); VideoCommon/PerformanceMetrics.h:60 ("render_times.txt")	none	none
+D19.252	ok	research/fps/notes/device-cooling-charging.md, "Claims" row 29 (L53: quote, gsmarena newscomm-66964, 2025-03-17, reader comment)	none	none

@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D7.185	ok	research/fps/notes/gap-power-budget.md section C (L143-157), verify.md rows power-budget-31, -25, finding 1, -03	none	none
+D7.186	ok	kit/README.md L49, L151; gap-power-budget.md Levers (L223); chain show S7.1	none	none
+D7.187	wrong	raw tarikbc/gtav-android docs/how-it-works/PERFORMANCE.md 'New thermal paste' (L72-79) and table L35; research/fps/notes/gtav-measurements.md claim 21	Row says '190 Hz'; the source says 'display at 120 Hz'. Other figures (13 Oct run, paste 11 Oct, 52.4 vs 55.4, 45.7 vs 48.7, 85.7/88 vs 88.1/90, clocks at maximum) match.	Replace '190 Hz' with '120 Hz' (display at 120 Hz).
+D7.188	ok	research/fps/notes/gtav-measurements.md claim 24 and section D; verify.md gtav-measurements-24 (arithmetic 1.8/4.2=0.43, 2.7/4.2=0.64)	none	none
+D7.189	ok	research/fps/notes/gtav-measurements.md claim 16, section D L177; gap-power-budget.md L236; verify.md power-budget-32, finding 8	none	none
+D7.190	ok	research/01 section 4 table (29 Nov: S25 Ultra 194/56%/59, Odin 3 412/58%/57); gtav-measurements.md claim 07 (193 at 1 Dec); prior-gtav.md L319 item 3	none	none
+D7.191	ok	raw mamcjr/Swap2-Native main dm/games/0400486024DEC000/README.md L48; prior-ocarina.md prior-ocarina-44, 'Claims never sourced' row 4	none	none
+D7.192	ok	kit/f7kit/bench.py L223-226, L246, L337; prior-device.md prior-device-91/93 and Inconsistencies item 10	none	none
+D7.193	ok	kit/f7kit/stats.py L19, L36-47; prior-device-92	none	none
+D7.194	ok	kit/f7kit/bench.py L726-730, L742; kit/f7kit/stats.py L257-259; prior-device-96	none	none
+D7.195	ok	research/objects/01-symptoms-causes-fixes.md section 4.3 L318	none	none
+D7.196	ok	research/objects/03-settings-profile.md L123 (section 7); fps/notes/ocarina-banana-state.md banana-state-21; raw Kaoz625/BananaNative tag v0.3.54 dm/games/0400486024DEC000/README.md measured paragraph	none	none
+D7.197	ok	research/fps/04-gta-v-in-gamenative.md section 2 L53-63	none	none
+D7.198	ok	research/fps/04-gta-v-in-gamenative.md section 2 L65	none	none
+M7.1	ok	research/fps/05-frame-pacing-frame-generation-upscaling.md section 2 L43-78; chain show D20.68	none	none
+O7.1	ok	chain show D7.12, D5.42, D7.67, O7.3; kit/f7kit/heat.py (heat check reads caps)	none	none
+O7.2	unsure	grep of research/, expert/, kit/, banana/ and research/pool for f906fa0, 41b24b42 diff, vka_present, +144/+187/+1,020: nothing; Kaoz625/BananaNative compare via GitHub API refused (no access in this session). 41b24b42ee as v0.3.54 mirror is confirmed (research/objects/03 L17)	The commit f906fa0, the three files and their line counts (+144, +187, +1,020) are in no source I can open; row also cites no source.	Add a Source note giving where f906fa0 and the diffstat were read, or mark 'report only'.
+O7.3	ok	chain show D5.42, D5.105, D7.67, D7.12, L5.37, C5.14, O9.21, C7.7, L7.15	none	none
+O7.4	ok	research/fps/notes/verification/cross-framegen-upscaling.verify.md framegen-upscaling-10 (test devices Lenovo Legion Y700 Gen 5 and Xiaomi phone, 8 Elite Gen 5, Android 17); chain show D7.79, L7.45	none	none
+O7.5	ok	chain show D7.173, D7.174	none	none
+O7.6	ok	chain show D7.136, D10.263, D7.29, D10.268, D7.168	none	none
+O7.7	ok	chain show D10.228, D5.379, L7.61	none	none
+O7.8	ok	chain show D20.57 (lag-1 0.82-0.95 and 0.55)	none	none
+O7.9	ok	chain show D7.65, D7.113, D20.30, D20.24, L7.51, L7.41	none	none
+D8.1	ok	kit/gamenative/README.md L72-74 ('What is established'); kit/gamenative/upstream-report-gta5-activation.md issue B (L78-93)	none	none
+D8.12	ok	kit/wine/ENHANCED.md L5, L9-14; research/fps/04-gta-v-in-gamenative.md section 8 L210; chain show D15.37-D15.39	none	none
+D8.16	ok	kit/wine/README.md L18 (patch 0006 row); expert/fex/09 L189, L197; research/gamenative/03 preset table L77; raw GameNative v1.4.1 FEXCoreManager.java L28-47 and BionicProgramLauncherComponent.java L309-310, L486, FEXCoreManager L68	none	none
+D8.40	partly	kit/wine/README.md patch table rows 0001-0012 and 'What the phone has shown' (L18-33 region)	Source cell reads 'its patch table, rows 0007, 0006, 0007': row 0007 is named twice and row 0004 (the 7013 'off unless asked for' statement) is missing; the facts in the Fact cell match the README.	Source cell: replace 'rows 0007, 0006, 0007' with 'rows 0004, 0006, 0007'.
+D8.41	ok	kit/wine/README.md L125 (Package 7014) and patch rows 0010-0012; kit/wine/ENHANCED.md L23	none	none
+D8.49	ok	kit/wine/patches/0006-*.patch L7-9; expert/fex/09 L189, L196-197, L429; audit/2026-12-05/05-grading-exam.md F6 (commit 312ec05 not in this checkout, recorded there)	none	none
+D8.50	ok	kit/gamenative/patches/0004-show-steam-cd-key.patch L36-48, L79-85, L122-129; audit/2026-12-04-grading/04-apps-emulators.md L72-78; kit/tools/steam-cdkey/README.md L25; kit/gamenative/README.md L24; raw JavaSteam master AsyncJob.kt L28 (var timeout)	none	none
+D8.51	ok	kit/gamenative/FULL-STEAM.md L22-23, L52-53 (route C, 3 Dec: manifest 1769731672, updater 29 Jan 2026, steamwebhelper message)	none	none
+D8.52	ok	raw GameNative at 4e1ccf5: FEXCoreManager.java APP_CONFIG_EXE_NAMES (holds the three Rockstar names, no Launcher.exe), RockstarHelperDeployment.kt L25-26 (rgscstub.exe as Launcher.exe), WineUtils.java L181 (SocialClubHelper.exe overrides)	none	none
+D8.53	ok	research/fps/notes/gap-gtav-enhanced.md L19, claims 12, 20-22	none	none
+D8.54	ok	research/fps/06-memory-and-platform-stability.md section 4.2 L169	none	none

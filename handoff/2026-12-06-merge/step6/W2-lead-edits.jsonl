@@ -1,0 +1,5 @@
+{"edit": "L10.25", "column": "from", "old": "D10.77, D10.15", "new": "D10.77, D10.15, D10.174", "why": "lead, from verifier V6: the edited text cites D10.174's zram read of 5 Dec"}
+{"edit": "L19.35", "column": "from", "old": "D19.142, D19.138, D19.2", "new": "D19.142, D19.138, D19.2, D19.323", "why": "lead, from verifier V9: the edited text rests on D19.323; its one-sided 'Refined by D19.323' mark is dropped, as D19.323 refines D19.142, not L19.35"}
+{"edit": "L5.88", "column": "therefore", "old": "two measured cool-downs", "new": "three measured cool-downs", "why": "lead, from verifier V5: with run A2's cool-down (D5.256) added by G02's edits there are three"}
+{"edit": "L20.34", "column": "therefore", "old": "that the dense view is bound", "new": "that the view is bound", "why": "lead, from verifier V8: after G12's edit the sentence covers the light scene too"}
+{"edit": "L14.73", "column": "from", "old": "D14.22, L14.15", "new": "D14.22, L14.15, ZQD2", "why": "lead, from fixer G09: the new line grounds the edit that takes 'no dxbc-spirv scratch cleanup' out of L14.73"}

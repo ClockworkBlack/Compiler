@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D7.115	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md:L47,L21	none	none
+D7.116	ok	research/13-measurement-gaps/notes/gap-error-bars.md:L77	none	none
+D7.117	wrong	research/adreno-830/notes/platform-vendor-features.md Q5c (L381-443; Takeaway "Android 15's adaptive refresh rate ..."; Cited Findings "Starting in Android 15")	Row says "Android 11's adaptive refresh rate"; the source says Android 15 ("Starting in Android 15, with the adaptive refresh rate (ARR) feature ...").	Replace "Android 11's adaptive refresh rate (ARR)" with "Android 15's adaptive refresh rate (ARR)".
+D7.118	ok	research/adreno-830/notes/platform-vendor-features.md Q5b Cited Findings (L336-337, L360); verify pv-41	none	none
+D7.119	ok	platform-vendor-features.md Q5b (L352); verify pv-44 (Last updated 2026-02-26)	none	none
+D7.120	ok	research/fps/notes/cross-pacing-measurement.md:L92,L221	none	none
+D7.121	ok	cross-pacing-measurement.md:L95	none	none
+D7.122	ok	cross-pacing-measurement.md:L96; verify.md row 18 and new finding 1	none	none
+D7.123	ok	cross-pacing-measurement.md:L200	none	none
+D7.124	ok	research/fps/notes/verification/device-samsung-software-levers.verify.md:L31	none	none
+D7.125	ok	research/fps/notes/device-fold7-thermal-envelope.md:L59 (claim 35)	none	none
+D7.126	ok	device-fold7-thermal-envelope.md:L59, L36	none	none
+D7.127	ok	device-fold7-thermal-envelope.md:L59, L36, L99	none	none
+D7.128	partly	device-samsung-software-levers.md:L55; cross-pacing-measurement.verify.md:L16,L30 (read 2 Dec 2026); WritableNamespaces.java not fetchable here (report only)	Date: the sources say the allowlist was read 2 Dec 2026 ("main branch read 2026-12-02"); no source records a 4 Dec read (the pool only link-checked it on 4 Dec). The eleven names match the verify file. Lines 36-46 not checkable.	Change "read 4 and 7 Dec 2026" to "read 2 and 7 Dec 2026" (and keep the 2 Dec cell text).
+D7.129	ok	device-samsung-software-levers.md:L55; verify.md new finding 1	none	none
+D7.130	ok	device-samsung-software-levers.md:L51; cross-pacing-measurement.verify.md:L33	none	none
+D7.131	ok	device-samsung-software-levers.md:L58; cross-pacing-measurement.verify.md row 18	none	none
+D7.132	ok	research/fps/notes/gtav-gamenative-state.md:L129-143	none	none
+D7.133	ok	gtav-gamenative-state.md:L129-150	none	none
+D7.134	ok	gtav-measurements.md table A; gtav-measurements.verify.md new finding 8	none	none
+D7.135	ok	research/fps/notes/verification/cross-android17-platform.verify.md:L17,L27	none	none
+D7.136	ok	cross-android17-platform.verify.md:L18,L35	none	none
+D7.137	ok	cross-android17-platform.verify.md:L17,L36	none	none
+D7.138	ok	gtav-measurements.md:L30, claim 05; table A	none	none
+D7.139	ok	gtav-measurements.md:L36	none	none
+D7.140	ok	gtav-measurements.md:L37, L145	none	none
+D7.141	ok	gtav-measurements.md:L38	none	none
+D7.142	ok	gtav-measurements.md:L39	none	none
+D7.143	ok	gtav-measurements.md:L40	none	none
+D7.144	ok	gtav-measurements.md:L54, L49	none	none
+D7.145	unsure	gtav-measurements.md:L58 (claim 33: "every 5 s" only); GameNative source and the TESTING.md guide are not in the repo or trees (report only)	The every-5-s line is supported, but "every tenth 500 ms sample", the file lines 30-34 and 252-254, master 9b6794910, the fps/p95/slow format and the guide quote "shows whether the game draws" (lines 69-71) cannot be checked here.	none (needs a read of GameNative at 9b6794910 and v1.4.1)
+D7.146	ok	gtav-measurements.md:L68	none	none
+D7.147	wrong	research/fps/notes/prior-gtav.md:L84	Row says "21 Jun 2726"; the source says 21 Jun 2026.	Replace "21 Jun 2726" with "21 Jun 2026".
+D7.148	ok	gtav-gamenative-state.md:L55; gtav-gamenative-state.verify.md:L19	none	none
+D7.149	ok	gtav-measurements.md Dead ends	none	none

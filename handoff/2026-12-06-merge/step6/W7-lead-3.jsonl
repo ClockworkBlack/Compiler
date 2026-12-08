@@ -1,0 +1,1 @@
+{"edit": "O11.2", "column": "it decides", "old": "C11.5, L11.1, L11.6, B11.1:", "new": "C11.5 (partly replaced), L11.1, L11.6 (replaced), B11.1:", "why": "verifier W11 (add row): FOLDING asks for 'ID (replaced)' and 'ID (partly replaced)' on a line that names them"}

@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+UED13	fold	5	D5.8, D5.209, D1.11	staged 'launch-period review' undated; verify file dates it 16 Jul 2025	yes
+UGD2	fold	5	D5.8, D11.45, D5.9	none (the note's own mislabel left out as a note matter)	yes
+UGD9	fold	11	D11.6, D11.9, D11.48, D5.3	none	yes
+UGD22	fold	5	D11.40, D11.92, L5.77	staged calls 28 Feb 2025 the Magic7 Pro's review; it is the S25 Ultra review where it is a comparison phone	yes
+TSD28	fold	5	D5.51, D7.55, S5.1	staged says the 10 minutes is with the Peltier cooler; the page and the note's claim 04 say bare (passive)	yes
+TSD30	fold	5	D5.8, D5.51, D5.137	none	yes
+TSD31	fold	5	D1.11, D5.8	none	yes
+TSD32	fold	5	D5.8, D1.11	none	yes
+TSD33	fold	5	D5.207, D11.40, D5.8	none	yes
+TSD34	fold	5	D5.8, D5.207, L5.3	staged conclusion overstated; the verify file finds the chamber as cause and 'time, not floor' unestablished	yes
+TSD35	fold	5	D5.207, L7.13, D5.8	staged modelled curve 98/78/69/66.8 fps; the verify file's rerun gives 97.9/77.6/69.5/66.9 and calls the fit unstable	yes
+TSD36	fold	5	D5.209, D5.113	none (a search summary gives the Razr Fold about 35 °C in the second article)	yes
+TSD37	fold	5	D5.8, D11.92, D11.40	staged calls 6,126 a best loop; it is Notebookcheck's single run	yes
+TSD38	fold	5	D5.9, D11.45, D7.2	none	yes
+TSD39	fold	5	D5.235, D5.9, D5.209	none	yes
+TSD43	fold	5	D5.210, D5.9, D7.21	none	yes
+TSD44	fold	5	D5.203, D5.113	staged names T3 too (not re-read; left out)	yes
+TSD55	fold	5	D5.246, D5.53, D5.35	none	yes
+TSD56	fold	5	D5.37, D7.12, D4.4	none	yes
+TSD57	fold	5	D7.12, D4.4	none (the table's third row added)	yes
+TTD1	fold	5	O11.9, D5.52, D5.210	none (label changed from [report] to a dash, as a missing-data line)	yes
+TTD2	fold	5	D5.210, D7.21	none	yes
+TTD8	fold	5	D5.53, D5.238, D1.11	none (15 W wireless added from the re-opened reviews)	yes
+TTD19	fold	5	D5.8, D11.92, D11.40	none	yes
+TTD20	fold	5	D5.8, D1.11	none	yes
+TTD21	fold	5	D5.8, D1.11, D5.114	staged a lead from a search summary; the page, opened here, confirms it	yes
+TTD22	fold	5	D1.11, D5.8	staged a lead; the page, opened here, confirms it	yes
+TTD23	fold	5	D5.200, D5.114	staged a lead; the page, opened here, confirms it	yes
+TTD24	fold	5	D5.8, D5.137, D5.157	none	yes
+TTD25	fold	5	D5.8, D7.21	none	yes
+TTD26	fold	5	D5.8, D1.11	none	yes
+TTD27	fold	5	D5.51, D7.55, L11.18	none	yes
+TTD28	fold	5	D5.15, D5.46, S5.5	none	yes
+TTD30	fold	5	D7.12, D5.234, D4.4	none (GPU ceiling and 'not ablated' added from the same comment)	yes

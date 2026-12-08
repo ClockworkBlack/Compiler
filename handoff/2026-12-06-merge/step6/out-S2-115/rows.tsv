@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D19.358	wrong	expert/dolphin/10-bleeding-edge-2026.md s4.1,4.5; src: dolphin git merge-base --is-ancestor c73dde21 at tags 2603 (no), 2606 (yes), 2609 (yes); expert/dolphin/10-bleeding-edge-2026.md line 42 (hotfix tags)	'2604b' is not a Dolphin release: the hotfixes are 2603a, 2606a, 2609a and 2609b (expert note lines 12, 42; no 2604b tag exists, and no chain line mentions it). Rest checks (c73dde21 29 Apr 2026; in 2606, not in 2603).	Replace 'and later, 2604b among them,' with 'and later, 2606a among them,' (2606a is cut from 2606, so it holds the commit [inferred])
+D19.359	ok	src: dolphin git log --no-merges per tag window on JitArm64/ (38,14,3,4,7 at pin); merge 44a1e006 dated 25 Nov 2026; expert/dolphin/10 s4.3	none	none
+D19.360	ok	src: dolphin git tag --contains for ad7e7935,a3a58341,00626b26,da1aad51,21f12fdc,aabea5b1 (all in 2609); dates 4 Jun-1 Aug 2026; expert/dolphin/10 s4.9	none	none
+D19.361	ok	src: dolphin git show/tag --contains: 8c16ea6c,f5438ce0,9b4d5a54,4a70679d,a95137ad,322d8b8d,85e0ef84 in no tag, dates 3 Oct-19 Nov 2026; expert/dolphin/10 s4.9, s5	none	none
+D19.362	ok	expert/dolphin/10 s5 (2609b: 4a70679d, 322d8b8d; 7 Nov per report); no 2609b in clone, so the inference stands	none	none
+D19.363	ok	expert/dolphin/10 s6 table (15076, 14483, 13495, 15032 titles and opened dates)	none	none
+D19.364	ok	src: dolphin git show --stat 847ac88a (3 files, 5 insertions, 77 deletions; 27 Nov 2026); VulkanLoader.cpp SupportsCustomDriver now API>=28 (arm64)	none	none
+D19.365	ok	src: dolphin git show 480968f0 (24 Apr 2026, message), git tag --contains: 2609; merge e2ab15aa; expert/dolphin/11 s3.4	none	none
+D19.366	ok	src: dolphin EmulationFragment.kt run() lines 191-197; EmulationActivity.kt onSaveInstanceState (isChangingConfigurations)	none	none
+D19.367	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md lines 26-33 (TL;DR), line 30; research/README.md row 01 dated 30 Nov	none	none
+D19.368	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md lines 269-275 (Retro Game Corps only in text, not in Sources)	none	none
+D19.369	ok	research/01-windows-pc-games-on-galaxy-z-fold-7.md lines 93-97 (release table)	none	none
+D19.370	wrong	src: dolphin Source/Android/.../UserDataActivity.kt lines 231-250 (isDolphinUserDataBackup, deleteChildrenRecursively, game list cache delete, exitProcess); res/values/strings.xml lines 478-479; research/02 s5.3	Source pointer 'strings.xml lines 478–439' is not a range: the two strings (user_data_import_warning, user_data_import_invalid_file) are at lines 478-479 at the pin. Rest checks.	Replace 'lines 478–439' with 'lines 478–479'
+D19.371	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md s5.3 steps 1-5, 11	none	none
+D19.372	ok	research/02-cutting-edge-fixes-build-vs-use-roadmap.md line 293 (ImRetroidGaming, 17 Jan 2026, pre-3.0) and s5.3 step 10	none	none
+D19.373	ok	research/13-banana-native/05-compatibility.md line 31 (s5.2: roster update 27 Nov 2026, 3.0 on 12 Sep 2026); research/01-windows-pc-games-on-galaxy-z-fold-7.md line 87 (Thanksgiving update)	none	none
+D19.374	ok	research/13-measurement-gaps/notes/gap-cpu-heat-budget.md line 85 (cpu-heat-58), line 287; chain D19.90	none	none
+D19.375	ok	src: dolphin strings.xml lines 937-949 at pin and 935-947 at 2609 (checked 942/935); research/adreno-830/notes/custom-drivers.md line 583-589	none	none
+D19.376	partly	research/adreno-830/notes/custom-drivers.md lines 193, 319, 484, 586-588	'its builds do not know the A8xx' is the note's inference (line 484 '[inferred]'; it rests on the builds predating gen8), but the row's label is [doc] only. minApi 27 and newest 12 Oct 2025 check out.	Label cell: '[doc]; [inferred] (that its builds do not know the A8xx)'
+D19.377	ok	research/adreno-830/notes/emulator-ecosystem.md line 201; verification/emulator-ecosystem.verify.md emu-eco-11 (commit 9b06d75bb2, 494.0/676.0/800.70, upper bound, three devices not named)	none	none
+D19.378	ok	research/adreno-830/notes/emulator-ecosystem.md line 94 (emu-eco-18), line 215	none	none
+D19.379	ok	src: dolphin git describe eb236466 = 2609-57-geb236466 (4 Oct 2026); pin = 2609-336; emulator-ecosystem.md line 82	none	none
+D19.380	partly	src: aosp-mirror GameManagerService.java at 99b01a6 (read-only web): 1681 annotation, 1682 method, 1683-1684 TODO, 1685 closing brace; research/adreno-830/notes/verification/platform-vendor-features.verify.md pv-38 (L1682-1684)	Line range is off: the method runs 1681-1685 including its annotation and brace (the note and its check give the TODO at 1682-1684); '1681–1684' fits neither.	Replace '(the method, lines 1681–1684, android16-release at 99b01a6)' with '(the method, lines 1682–1685, android16-release at 99b01a6)'
+D19.381	ok	research/adreno-830/notes/horizon.md line 93 (horizon-29) and line 284 (s3 Cited Findings)	none	none
+D19.382	ok	research/adreno-830/notes/platform-vendor-features.md line 591 (pv-25); verification pv-25 ('Last updated 2026-12-01 UTC')	none	none
+D19.383	ok	src: dolphin git grep -i of the five names at 44f6a703 and refs/tags/2609: no match; platform-vendor-features.md Q5a Gaps	none	none
+D19.384	ok	aosp GraphicsEnvironment.java at 99b01a6 (read-only web): queryAngleChoice 406-499, size mismatch returns DEFAULT at 446, allowlist behind enableAngleAllowList, setupAngle skips when ro.hardware.egl is ANGLE (569-571); platform-vendor-features.md Q6	none	none
+D19.385	ok	aosp GraphicsEnvironment.java at 99b01a6 lines 675-680 setupAngleFromSystem 'System ANGLE always exists'; Q6	none	none
+D19.386	ok	aosp GraphicsEnvironment.java at 99b01a6 lines 528-535 getAngleDebugPackage; Q6	none	none
+D19.387	ok	src: dolphin git show f509481c (17 Mar 2026, G3F.ini), 989a95a1 (17 Mar 2026), 4aaecbb1 (author 3 Apr, committer 18 Apr 2026; tags 2606, 2609); expert/dolphin/10 line 42, 192	none	none
+D19.388	ok	src: dolphin Source/Core/Core/ConfigLoaders/GameConfigLoader.cpp lines 81-101; expert/dolphin/08 s6.2	none	none
+O19.2	ok	kit/manifests/nfl-street-reborn.json ab_tests (resolution, driver); kit/f7kit/cli.py lines 1170, 1198, 1231 (--minutes default 21, --shuffle); stats.py line 80; chain S19.2, S19.3, S19.6, D19.28, L19.9, D7.52, D7.51, L7.34, L7.41, C7.8	none	none
+O19.7	ok	kit/manifests/soh-oot-n64.json (target 60 fps, 30 min; settings); chain O19.10 (Replaced-by target does replace it), C19.7, C2.7	none	none
+O19.8	ok	src: mesa tu_device.cc lines 1332-1333 (chip >= 7 gives 1.4) at d6cc2dc; dolphin VulkanContext.cpp line 216 (WARN HOST_GPU 'Using Vulkan 1.{}, supported'); chain D19.240, D19.280, D19.54, D14.3, D19.58	none	none
+O19.9	ok	kit/f7kit/bench.py lines 214, 754-755 (mem_available_mib, mem_available_min_mib); kit/f7kit/cli.py line 970 (heat log needs Banana Native logs); chain L19.29, S19.8	none	none

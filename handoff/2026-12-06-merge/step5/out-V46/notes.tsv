@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+ZED2	hold	14	HELD.tsv row of 6 Dec; chain find sm3, forceSamplerTypeSpecConstants, Max Payne 3 (no hit)	none	yes
+ZED3	hold	14	HELD.tsv row of 6 Dec; chain find fixed-function ubershader (none outside Direct3D 9 holds)	none	yes
+ZED4	hold	14	VKD19, VLD1, VLD2 (held 7 Dec); D14.141 (4 MiB Direct3D 9 staging buffer)	none	yes
+ZED5	hold	14	VLD3, VCD12, VKD18 (held); D14.177	none	yes
+ZED7	hold	14	VLD5 (held); chain find d3d8 (no Direct3D 8 line beyond counts)	none	yes
+JGD3	hold	14	chain find d3d9_device (no hit)	none	yes
+JGD4	hold	14	VKD21 (held); ZBD24 (staged)	none	yes
+JGD5	hold	14	chain find YUY2, NV12 (no Direct3D 11 twin)	none	yes
+JGD6	hold	14	chain find D3D9On12 (no hit)	none	yes
+JGD7	hold	14	chain find enumerateByDisplays (no hit)	none	yes
+JGD9	hold	14	D14.30, D14.330 (profile table); ZED13 (held here)	none	yes
+ZED13	hold	14	D14.330, D14.222, D14.158	report's counts differ from a recount at the pin in 4 of 11 categories (by 1-2)	no: my recount is a keyword match over config.cpp and may itself be off by one; either way the line cannot be confirmed as written
+ZDD16	hold	14	D14.107, D14.210, D14.211, D14.106, D14.6	Belongs to says a 2.6+ behaviour; it is 3.0 (c276b56b)	yes
+ZDD7	hold	14	D14.201, D14.257, D14.212, D14.106, D14.33	none	no: 'cheap with RestoreContextState = FALSE' is a cost the chain does not state; I read it as developer advice, not a behaviour of running the games
+ZDD2	held	14	D14.288, D14.309, D14.298, D14.157, D14.305, D14.26, D14.62	none	yes
+ZDD4	held	14	D14.316, D14.10, L14.18, D14.220	none	yes
+ZDD17	held	14	D14.15, D15.30, D14.330, D14.158; ZDD20 (folded here)	none	yes
+ZDD3	fold	14	D14.213, D14.197, D14.215, D14.257, D14.315	none (cut to the new parts)	yes
+ZDD5	fold	14	D14.10, D14.226, D14.316, D15.2, D12.47, L14.18	none	yes
+ZDD6	fold	14	D14.290, D14.220, D14.197, D14.216, D14.26	staged text gives no cases; the commit's cases written from the diff	yes
+ZDD8	fold	14	D14.140, D14.131, D14.205, D14.207, D14.209, D14.141	none	yes
+ZDD9	fold	14	D14.205, D14.206, D14.207 (buffers only)	staged text and report omit the over-1 MiB DIRECT case (116d488f, v2.5) present at the pin	yes
+ZDD10	fold	14	D14.208, D14.141, D14.61, D14.41, D14.95, D14.116	none	yes
+ZDD11	fold	14	D14.52, D14.2, D12.237	none	yes
+ZDD12	fold	14	D14.146, D14.4, D12.211, O12.23	Belongs to conflates multi-draw-indirect with VK_EXT_multi_draw (not carried into the fact)	yes
+ZDD13	fold	14	D14.210, D14.211, D14.213	none	yes
+ZDD14	fold	14	D14.194, D13.378, D14.197, C15.6	none	yes
+ZDD15	fold	14	D14.215	none	yes
+ZDD18	fold	14	D14.219, D14.13, D14.63, D14.15, L14.9, D12.56	report says 'never an exact power of two above 4 GiB'; the code edits exact multiples of 4 GiB, as the staged line says	yes
+ZDD19	fold	14	D14.219, D14.1, D14.13, D14.49	staged says NVIDIA's version reads as 1999.99; source: 35.0.1999.99, public 999.99	yes
+ZDD20	fold	14	S14.8, D14.15, D14.177, D14.227, D14.60, D13.377	none	yes
+ZDD21	fold	14	D14.294, D14.218, D14.284	report and staged: modes sorted by refresh rate since 2.5; that is Direct3D 9 (f74b2cd6); DXGI sorts by width, height, refresh rate	yes
+ZDD22	fold	14	D14.224, D14.63, D14.26, D14.217, D14.155, S14.3, S14.4, S14.7, S14.8	none	yes
+ZED14	fold	14	D14.38, B14.7, D14.55, D14.155, S14.7	none	yes

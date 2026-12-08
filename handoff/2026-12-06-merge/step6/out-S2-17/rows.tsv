@@ -1,0 +1,36 @@
+id	verdict	sources_read	finding	fix
+D5.382	ok	research/13-measurement-gaps/notes/verification/gap-error-bars.verify.md:L45	none	none
+D5.383	unsure	research/14-gemini-measurement-gaps/01-gemini-report-as-received.md:L93 (the claim, mThermalLevel in dumpsys power, confirmed)	AOSP PowerManagerService.java lines 269 and 271 are not in the repo and cannot be opened here; the claim about shutdown reasons is unchecked	none
+D5.384	ok	research/fps/notes/device-fold7-thermal-envelope.md row 13, L37, L98; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 9 (Sogi dated 2025-07-16)	none	none
+D5.385	ok	research/adreno-830/notes/performance-power-observability.md:L357; verify L23, L131	none	none
+D5.386	ok	performance-power-observability.md:L47, L58, L358; verify L24 (68.4 %)	none	none
+D5.387	partly	research/fps/notes/device-cooling-charging.md:L28, L80	The note's verbatim GSMArena quote is only 'holds up for a good 10 minutes before it gets thermally saturated'; the line's 'seems to hold up ... and gives way to thermal-throttling' is not in any source in the repo	Replace the quoted phrase with: 'holds up for a good 10 minutes before it gets thermally saturated'
+D5.388	ok	research/fps/notes/device-fold7-thermal-envelope.md row 05 L29; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 26	none	none
+D5.389	ok	research/fps/notes/device-fold7-thermal-envelope.md row 08 L32, L210	none	none
+D5.390	wrong	research/fps/notes/device-fold7-thermal-envelope.md L14 and L38 (Razr 60 Ultra 5,910 / 3,787)	Source gives the Razr 60 Ultra lowest loop as 3,787, not 3,187; 3,787 / 5,910 = 64.1 %, so 3,187 contradicts the 64.1 % in the same line	'... went from 5,910 best to 3,787 lowest loop (64.1 %).'
+D5.391	ok	research/fps/notes/device-fold7-thermal-envelope.md rows 09, 22 L33, L46; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claims 09, 23	none	none
+D5.392	ok	research/fps/notes/device-fold7-thermal-envelope.md L47, L124-129; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 23 (room 20.9 C)	none	none
+D5.393	ok	research/fps/notes/device-fold7-thermal-envelope.md L52, L124-129; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 28 and finding 5	none	none
+D5.394	ok	research/fps/notes/device-fold7-thermal-envelope.md row 18 L42, L104; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 18	none	none
+D5.395	wrong	research/fps/notes/device-fold7-thermal-envelope.md L40, L110; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 29	Source gives UL's Unlimited Wild Life Extreme median 5,897 as 35 fps (4,957 = 30 fps), not 39 fps	'... 5,897 (35 fps) Unlimited ...'
+D5.396	ok	research/fps/notes/device-fold7-thermal-envelope.md row 27 L51 (8.0 Ah x 3.87 V / 2.42 h = 12.8 W)	none	none
+D5.397	ok	research/fps/notes/device-fold7-thermal-envelope.md row 32 L56, L150	none	none
+D5.398	ok	research/fps/notes/device-fold7-thermal-envelope.md row 36 L60 (7 % x 4.4 Ah x 3.88 V / 0.5 h = 2.4 W); D5.9 via chain show	none	none
+D5.399	ok	research/fps/notes/device-fold7-thermal-envelope.md row 39 L63, row 12 L36; research/fps/notes/verification/device-fold7-thermal-envelope.verify.md claim 12	none	none
+D5.400	ok	research/fps/notes/verification/device-samsung-software-levers.verify.md:L21 (levers-39)	none	none
+D5.401	ok	research/fps/notes/device-samsung-software-levers.md:L76	none	none
+D5.402	ok	device-samsung-software-levers.md:L38, L120-126	none	none
+D5.403	ok	research/fps/notes/gap-power-budget.md:L254-L256; verify section 4 last bullet; D5.282 via chain show	none	none
+D5.404	partly	gap-power-budget.md:L255, L297; verify:L55	Round-ups dated 30 Nov 2026 exist (one Sina article), but the verify note lists the AI-written Sina round-ups as dated 2026-08-28 and 2026-09-13; 'dated 30 Nov 2026' for all is too narrow	'Chinese-language AI-generated round-ups (dated 28 Aug to 30 Nov 2026) that quote Fold 7 game watts attach MyDrivers' two figures ...'
+D5.405	unsure	research/fps/notes/prior-device.md:L37, section A L28-L40	Only 25 W wired is in the cited section; 15 W wireless and the Trusted Reviews/HotHardware pages (read 7 Dec) are not in the repo and could not be opened	none
+D5.406	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md finding 9	none	none
+D5.407	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md finding 6	none	none
+D5.408	unsure	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 11 (leads not opened)	43.5 % and 51.8 % match item 11; the review date 14 Aug 2026 is in no repo source	none
+D5.409	unsure	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 12	71 % vs 45.4 % match; the 75.5 % Solar Bay and 78 % Steel Nomad Light figures and 14 May 2026 are not in any repo source	none
+D5.410	unsure	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 13; research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md:L103	25 Oct 2026, 51.4 %, 95 to 113 F match; best loop 7,047 and lowest 3,626 are in no repo source (ratio is consistent with 51.4 %)	none
+D5.411	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md finding 9 and item 19	none	none
+D5.412	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 21	none	none
+D5.413	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 17	none	none
+D5.414	ok	research/fps/notes/verification/device-fold7-thermal-envelope.verify.md item 18 and claim 26 (6,613/5,085 = 76.9 %; 127.4 F = 53.0 C; 104.1 F = 40.1 C)	none	none
+D5.415	ok	research/fps/notes/verification/device-samsung-software-levers.verify.md:L19 (levers-29)	none	none
+D5.416	ok	device-samsung-software-levers.verify.md:L12-L13 (levers-06, -07)	none	none

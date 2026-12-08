@@ -1,0 +1,12 @@
+# expert/dolphin, link 19: Dolphin for Android's start-up, JNI, threads, storage, input, platform hooks and launch; where its config files live and how a game's INI is matched
+
+> A frozen copy of the rows below, taken on 6 Dec 2026 so that folds running at the same time do not move them. The slice's meta block and notes are in `chain-inbox/2026-12-04-queue/expert-dolphin-link19-07.md`.
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| QWD21 | The Android-app note did not cover the OpenGL ES path (`EGLHelper.kt`), libadrenotools or the input-mapping dialogs, and measured nothing on a Fold 7; its fold and unfold sequence is read from the code. | [doc] | report | [expert/dolphin/07](../../../../../expert/dolphin/07-android-app.md), "Not covered" | link 19; agrees with D19.31 |
+| QWD1 | Dolphin for Android sets its user directory to the app's external files directory (`getExternalFilesDir(null)`), or the legacy `dolphin-emu` folder at the root of external storage when legacy storage is allowed, write access is granted, the app folder is empty and the old folder exists (`preferLegacyUserDirectory()`, `DirectoryInitialization.kt`). | [doc] | report | [expert/dolphin/07](../../../../../expert/dolphin/07-android-app.md), section 4 | link 19; refines D19.40 (where the kit's `f7 nfl push` must write) |
+| QWD9 | Dolphin for Android adds game folders through the Storage Access Framework with a persisted read-only grant, and a rescan removes a folder that does not exist at that moment from the saved ISO paths (`GameFileCache.getFolderPaths(true)`), so the games disappear until the folder is added again. | [doc] | report | [expert/dolphin/07](../../../../../expert/dolphin/07-android-app.md), section 10 | link 19; new: a removed or unready SD card loses the NFL Street folder entry |
+| QWD26 | Dolphin's shipped NFL Street files at master: GNN.ini (GNNE69, GNNP69, NFL Street) sets `SafeTextureCacheColorSamples = 512` (default 128) and `ImmediateXFBEnable = False`; GN7.ini (GN7E69, GN7P69, NFL Street 2) sets `EFBAccessEnable = True` and `ImmediateXFBEnable = False`; there is no G.ini, no six-character or revision file for these IDs, and no file names NFL Street Reborn. | [doc] | src | [expert/dolphin/08](../../../../../expert/dolphin/08-config-and-game-inis.md), section 7 | link 19; agrees with D19.55; adds that GN7.ini, unlike GNN.ini, leaves the texture-cache samples at 128 |

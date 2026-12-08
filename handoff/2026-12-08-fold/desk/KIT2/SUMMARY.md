@@ -1,0 +1,10 @@
+# KIT2 summary (8 Dec 2026)
+
+- **Changed (commit `5cb5301b`):** `f7 heat log`'s advice (warm start, both forms; the Next line after a hot start) names `heatlog.START_TEST_HEADROOM`, 0.55, the mark `heat check` uses; the warm judgement stays at 0.70 (C5.27's call). `f7 ab` runs A B B A B A A B by default (`cli.ab_order`, Thue-Morse), `--shuffle` a random order; `--help` and `kit/README.md` say so. `verify` V10 and V12 check both.
+- **Tests:** 8 new (`HeatLogAdviceTest`, `AbOrderTest`); 7 failed before the change (MEASURED; the 8th pins the unchanged 0.70 mark). Full run's last line: `FAILED (failures=1)` of 394 tests (MEASURED): `test_verify`'s V30 test count, which STATE.fixes.md gives as 386 until the orchestrator applies `STATE-EDITS.md` item 1.
+- **`chain verify`:** 19 pass, 1 fail (V30, same cause), 3 skipped (MEASURED).
+- **Reviewer (opus, high) on `review.diff`:** found both plants, 2 of 2 (MEASURED): `shuffle(order[:])` in `ab_order` and the 0.70 mark left in the status-above-0 warm advice.
+- **Real findings, applied:** V10 never tried a warm start at status 1 (it passed with plant 2 in place; now it fails on it, MEASURED); V12 now checks `--shuffle` (20 seeds); the help test finds the subparsers by type. Its note that D5.192 and C5.27 need edits is in `decisions.jsonl`.
+- **Decisions (`decisions.jsonl`), dry run's last line:** `Would write (add --write): 0 folded in (), 0 already in the chain, 0 held back, 6 edits, 0 pages opened, 0 problems` (MEASURED). Edits: D5.192, C5.27, D7.50 (two), L20.41 (two). STATE text proposed in `STATE-EDITS.md`.
+- **Budget:** 5-hour window 87 % used before the reviewer and 87 % at the end, weekly 23 % (MEASURED, the probe); the reviewer used about 126k tokens (MEASURED, its usage line).
+- **Left for the orchestrator:** `research/12-fold7-heat-fix/02-start-cool-checklist.md`, which `heat log`'s Next line points to, still gives 0.70 as the start mark (lines 10, 52, 66; MEASURED, read): fix it to 0.55 with a STALE-FIXED row and the folder's `chain index --write`. The four heat marks are unchanged, as asked.

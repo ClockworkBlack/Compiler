@@ -1,0 +1,5 @@
+# Checkers' scratch (their own scripts and read-only copies of upstream files) stays out of the repository from wave 4 on.
+out-W4-*/tmp/
+fixout-*/tmp/
+verify-*/tmp/
+out-S*/tmp/

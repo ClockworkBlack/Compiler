@@ -1,0 +1,49 @@
+# expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
+
+> **Slice:** `expert-fex-link13-13` · **Prefix:** `WG` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 5 data lines (as staged: 10 of 13)
+
+These sections classify 176 FEX fixes of 2025–2026 and give the checklists for a private FEX patch and for the facts of an upstream report the owner writes. The most useful fact for the phone is in the folder's index and was re-read in FEX's source: FEX converts every boolean option from text with `strtoull`, so a value written as `true` reads as false; any `FEX_*` variable or FEX JSON value in a GameNative container must be `1` or `0`. The taxonomy adds that Wine hides FEX's Windows-module mistakes inside its own handlers, so they tend to look like slowness rather than crashes, and that 14 of 21 Windows-module fixes are from May 2026 or later.
+
+## Sections read
+
+| Section | Source | Staged as | Already in the chain |
+|---|---|---|---|
+| 3.10 A syscall fix: 32-bit ftruncate (c7b6231cd, 26 Feb 2026) | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 3.10 | nothing new: a Linux-mode syscall fix (FEX-2603), off the phone's Wine path; its lesson on widths is WGD3 | — |
+| 4. A taxonomy of real fixes, 2025–2026 | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 4 | WGD1, WGD2, WGD3, WGL1 | D8.15 |
+| 5. Checklist: a private FEX patch for the owner's build | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 5 | WGD4 | — |
+| 6. Checklist: the facts for an upstream bug report the owner writes | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 6 | WGD5 | — |
+| Invariants | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "Invariants" | nothing new: its five invariants restate WFD11, WFD13, WFD16 (`expert-fex-link13-12`) and FEX's AI rule | — |
+| Pitfalls | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "Pitfalls" | WGD6 | — |
+| How to change it | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "How to change it" | nothing new: how to refresh the note | — |
+| How to check | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "How to check" | nothing new: `git show` and the test files of section 3, read in `expert-fex-link13-12` | — |
+| In flux at the pin | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "In flux at the pin" | nothing new: the synchronous-fault rework and MinGW tests are WCD26, WDD8 | — |
+| Terms | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "Terms" | nothing new: a glossary | — |
+| Not covered | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "Not covered" | nothing new: review culture and pre-2025 fixes, no phone fact | — |
+| The files | [expert/fex/README](../../expert/fex/README.md), "The files" | WGD7 | D13.16 |
+| By symptom on the phone | [expert/fex/README](../../expert/fex/README.md), "By symptom on the phone" | WGD8, WGL2, WGO1 | — |
+| Facts that hold across the folder | [expert/fex/README](../../expert/fex/README.md), "Facts that hold across the folder" | WGD9, WGD10, WGD11 | — |
+| How these files were checked | [expert/fex/README](../../expert/fex/README.md), "How these files were checked" | WGD12, WGD13 | — |
+
+## Data
+
+| ID | Data | Label | Checked | Source | Belongs to |
+|---|---|---|---|---|---|
+| WGD1 | Of FEX's 356 non-merge commits from 1 Jan 2025 to the pin `efe2bb7c6` whose title contains "fix", 264 remain after build, format, CI, typo, warning and test-only titles are removed, and 176 sort into fourteen classes: Windows modules 21, operand size and prefixes 20, Linux syscalls 20, vectors 18, x87 15, caches 14, JIT internals 13, address space 11, CPUID 11, TSO and atomics 8, SMC 7, signals 6, flags 6, thunks 6. Fixes titled without "fix" are not counted. | [inferred] (the classification); [doc] (the 356) | src | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 4 | link 13; where FEX faults have clustered |
+| WGD6 | FEX pitfall: a private patch written for 2025 FEX can build at the pin and still be wrong if it lacks the `AffectsCodeGen` field or predates the November 2026 synchronous-fault path. | [inferred] | report | [expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), "Pitfalls" | link 13 |
+| WGD8 | FEX converts every integer and boolean option from text with `strtoull` (`FEXCore::StrConv::Conv`, `FEXCore/Source/Common/StringConv.h`), and its JSON loader reads option values as text (`json_getValue` in `Source/Common/Config.cpp`), so a value written `true` reads as 0, false; only `1` turns a boolean option on. | [doc] | src | [expert/fex/README](../../expert/fex/README.md), "By symptom on the phone" | link 13 (link 17); a `FEX_TSOENABLED=true` typed in a container, or a FEX file with `true`, silently turns the option off |
+| WGD12 | Each file of `expert/fex/` was written from the pinned FEX tree (`efe2bb7c6`) and then checked claim by claim by an independent second reader; file 05 had a second full pass. Statements not read in the source carry [inferred], [lead], [web], [doc] or [F7]. | [doc] | repo | [expert/fex/README](../../expert/fex/README.md), "How these files were checked" | link 13; why expert/fex lines enter the chain as [doc] |
+| WGD13 | Two statements in `expert/fex/` about the phone's runs are older than the chain: file 09 section 6 says the Rockstar service ran on FEX defaults before patch 0006 (overturned by D8.16, L8.9), and the folder's claim that `FEX_SMCCHECKS=full` keeps write faults contradicts `kit/wine/README.md` (FEX's source agrees with the folder). The second reading did not catch the first. | [inferred] | repo | [expert/fex/README](../../expert/fex/README.md), "How these files were checked" | link 13 (link 8); see `expert-fex-link13-09`'s corrections |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+
+## Corrections found
+
+None in these sections against their sources. Two older statements elsewhere in `expert/fex/` are listed in WGD13 and corrected in `expert-fex-link13-09`.

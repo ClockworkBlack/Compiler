@@ -1,0 +1,35 @@
+staged	action	link	compared_with	discrepancy	sure
+JAD20	fold	7	D7.66, D7.14, D7.15, D7.52	staged line numbers 129/161 in stats.py are now 151/190: dropped	yes
+JAD21	fold	7	D7.66, D7.15, D7.33, D7.34, L20.24	source's gloss 'm = 30 (one Banana Native step-up)' dropped: no step-up at a 30 cap (D7.33)	yes
+JAD23	fold	7	D7.65, D7.50, L7.41, D20.30	none	yes
+JAD24	fold	7	D7.50, D7.51, D7.54, D7.65, D20.76	staged sentence on cli.py running compare() on low1_fps is stale: the kit skips it under a cap since the merge; replaced by the current rule	no: twin of KZD52 (batch T12), which rounds the same rates (5, 19, 50 %): the lead keeps one
+JAD25	fold	7	D7.65, D20.43, D20.80, L20.41	'present' rule is now the old rule (D7.50)	yes
+KZD58	fold	7	D7.30, D7.51, D7.54	none	yes
+JBD3	fold	7	D7.15, D7.66, D20.79, L20.24	none	no: twin of KZD53 (batch T12), the same Wilson limits: the lead keeps one
+JBD4	fold	7	D7.30, D7.51, D7.50	none	no: overlaps KZD50 (batch T12), which holds the 18 frames and the five-minute interval: the lead keeps one
+UHD2	fold	7	D7.27, D7.28, D18.27, L11.13	none	yes
+UPD3	fold	7	D7.28, D10.36, M5.3	none	yes
+UPD4	fold	7	D7.28, D10.36	none	yes
+TSD22	fold	7	D7.27, D5.203	none	yes
+TSD24	fold	7	L11.13, D18.30, C11.9, B18.9	staged clause on the runners left out (D18.30 is firmer for Banana Native)	yes
+TSD25	fold	7	D7.28, S11.6, C7.9	staged downscale savings not in the cited note (UPD4 holds them); 50/20 % claim is in the note's 'Adaptive caps', not the cited section; device_config route caveat added from the fact-check	yes
+JAD22	fold	20	D20.20, L7.41, L20.39	none	yes
+KZD55	held	20	JAD22, D20.20	none	yes
+KZD56	fold	20	D20.62, D20.30	staged venue 'ASPLOS 2009' not in the source: dropped	yes
+JBD5	fold	20	D20.80, L7.41, C7.8	none	yes
+JBD6	fold	20	D20.43, D20.80, D5.5	none	no: twin of KZD49 (batch T12), which holds these ranks and more (17 readings, Hoefler and Belli): the lead keeps one
+LAD4	fold	20	D20.20, D20.33	the √2 and the quote are in report 13's note and its fact-check, not in report 14's E1: both added to the source	yes
+LAD5	fold	20	C20.12, L20.23, D20.55, L20.27	the arch package's details are in report 13's note, not report 14's E1: note added to the source	yes
+JED1	fold	5	D5.214, D5.230, D5.232, D18.103	total's low end 1.0 W (fact-check), not 1.2 W	yes
+JED4	fold	5	D7.5, D5.230, C7.3, C5.14	2.7–2.9 cores and 1.65 W corrected to the fact-check's 2.7–2.8 and 1.6 W	yes
+JED5	fold	5	D7.5, D5.230, C7.3	none	yes
+JED2	hold	5	C5.17, L11.28, D5.96, C5.14, L5.74	premise (20 fps at the clamp) unreachable per the fact-check and the phone	no: an estimate that could be folded with a caveat; held as its premise is overturned
+JED3	hold	5	D5.96, L11.28, L11.31, L5.74	clock-scaling premise contradicted by run E	yes
+KZD54	hold	7	D7.33, D7.34, D7.66, JAD21	premise (step-up of 30 frames at a 30 cap) overturned by FPS 07's correction	yes
+LCD5	hold	7	D20.43, D20.80, L20.39	none	yes
+JAL2	fold	7	L7.2, D5.228, D7.56	none	yes
+JAL5	fold	7	B10.4, O11.3, D10.32	'recipe A's trace' written as the 30-minute low-overhead Perfetto trace (section A's title)	no: rests on JAD6 and JAD9 of batch T08, not decided here
+JAL6	fold	7	L7.19, L7.41, D20.30, L20.25, O20.6	none	yes
+UHL3	fold	7	D7.27, D7.28, D18.27	none	yes
+KZL2	hold	7	D7.50, D7.51, L7.41, L20.39, JAL6	its first step is done in the kit; five per arm contests L7.41	yes
+JEL1	hold	7	C7.1, C7.2, C7.3, C5.17	none	yes
