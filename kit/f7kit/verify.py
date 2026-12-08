@@ -464,18 +464,48 @@ def _v12(ctx: Ctx):
     return ok, f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}"
 
 
-@check("V13", ["D7.43"],
-       "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict "
-       "voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
-       "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir", "code")
+@check("V13", ["B20.2"],
+       "f7 report re-judges a run folder with the overruns its capture counted (overruns.jsonl, one line an "
+       "overrun with its time; an older folder's summary.json count), so a 22-minute folder with 3 overruns stays "
+       "VOID and a clean one STRICT (D7.43's bug, fixed in the kit on 8 Dec 2026)",
+       "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir, run on made-up run folders", "code",
+       against=("D7.43", "D20.78"))
 def _v13(ctx: Ctx):
-    cli = ctx.text("kit/f7kit/cli.py")
-    body = cli.split("def cmd_report", 1)[-1].split("\ndef ", 1)[0]
-    calls = re.findall(r"summarise_dir\(([^)]*)\)", body)
-    bench = ctx.text("kit/f7kit/bench.py")
-    reads = "summary.get(\"overruns\")" in bench.split("def summarise_dir", 1)[-1]
-    ok = bool(calls) and all("extra" not in c for c in calls) and reads
-    return ok, f"cmd_report calls summarise_dir({'; '.join(calls)}); summarise_dir reads overruns only from extra"
+    import argparse
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from . import cli
+
+    def folder(base: str, overruns: Optional[int], old_count: Optional[int]) -> str:
+        path = os.path.join(base, f"run-{overruns}-{old_count}")
+        os.makedirs(path)
+        with open(os.path.join(path, "run.json"), "w", encoding="utf-8") as fh:
+            json.dump({"target_fps": 30, "refresh_hz": 120.0}, fh)
+        with open(os.path.join(path, "frames.csv"), "w", encoding="utf-8") as fh:
+            fh.write("present_ns,interval_ms,t_s\n")
+            fh.writelines(f"{k},33.333,{k / 30:.3f}\n" for k in range(1, 22 * 60 * 30))
+        if overruns is not None:
+            with open(os.path.join(path, "overruns.jsonl"), "w", encoding="utf-8") as fh:
+                fh.writelines(json.dumps({"t": 100.0 + k}) + "\n" for k in range(overruns))
+        if old_count is not None:
+            with open(os.path.join(path, "summary.json"), "w", encoding="utf-8") as fh:
+                json.dump({"overruns": old_count}, fh)
+        return path
+
+    got = {}
+    with tempfile.TemporaryDirectory(prefix="f7-v13-") as base:
+        for name, (n, old) in {"3 overruns": (3, None), "none": (0, None), "an older folder's 2": (None, 2)}.items():
+            path = folder(base, n, old)
+            with contextlib.redirect_stdout(io.StringIO()):
+                cli.cmd_report(argparse.Namespace(run_dir=path))
+            with open(os.path.join(path, "summary.json"), encoding="utf-8") as fh:
+                sm = json.load(fh)
+            got[name] = (sm.get("overruns"), sm["floor"]["result"])
+    want = {"3 overruns": (3, "void"), "none": (0, "strict"), "an older folder's 2": (2, "void")}
+    bad = [f"{k}: {got[k]} (the claim says {v})" for k, v in want.items() if got[k] != v]
+    return not bad, "; ".join(bad) or ", ".join(f"{k}: {v[0]} kept, {v[1]}" for k, v in got.items())
 
 
 @check("V14", ["D7.44"],

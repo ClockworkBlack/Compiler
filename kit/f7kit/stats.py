@@ -122,6 +122,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     of 4 Dec 2026; report 07 had set such gaps aside as loads and pauses). The frame data cannot tell a load or a pause
     from a freeze, so a route that loads in the judged minutes fails too.
     void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
+    A last minute that ends more than 1 s short of its end (the capture's last seconds) is not judged: `stub_minute`
+    names it, with its frames and seconds (since 8 Dec 2026; it counted as a judged minute before, D20.72).
     Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
     """
     out: Dict = {"result": "void", "reasons": [], "minutes": []}
@@ -132,6 +134,7 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     on_ms, tol = 1000.0 / target_fps, 500.0 / refresh_hz
     out["late_line_ms"] = round(line, 1)
     buckets: Dict[int, List[float]] = {}
+    last_t: Dict[int, float] = {}           # each minute's last frame time
     gap_list: List[Tuple[int, float]] = []  # (minute, interval in ms) of each interval over GAP_MS after the first minute
     for t, x in zip(times_s, intervals_ms):
         if t < 60:
@@ -141,6 +144,17 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
             continue
         if x > 0:
             buckets.setdefault(int(t // 60), []).append(x)
+            last_t[int(t // 60)] = max(t, last_t.get(int(t // 60), t))
+    # A last minute that ends more than GAP_MS before its end is a stub (a capture's last few seconds), not a judged
+    # minute: its few frames could swing a minute's late share, and it would count as a whole judged minute (D20.72,
+    # D20.97). Its frames are left out like minute 1's. A whole last minute ends within GAP_MS of its end, or a gap
+    # over 1 s, which fails the floor anyway, would follow it.
+    if buckets:
+        m_last = max(buckets)
+        if last_t[m_last] < (m_last + 1) * 60 - GAP_MS / 1000.0:
+            stub = buckets.pop(m_last)
+            out["stub_minute"] = {"minute": m_last + 1, "frames": len(stub),
+                                  "seconds": _r(last_t[m_last] - m_last * 60, 1)}
     gaps = len(gap_list)
     out["gaps_over_1s"] = gaps
     out["longest_gap_ms"] = _r(max(x for _, x in gap_list), 1) if gap_list else None
@@ -161,7 +175,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
                   f"{worst[1] / 1000:.1f} s, in minute {worst[0]}): a freeze fails the floor, and a load or a "
                   "pause looks the same in the frame data, so keep both out of minutes 2 on")
     if not iv:
-        out["reasons"].append("no frames after the first minute")
+        out["reasons"].append("no whole minute of frames after the first minute" if "stub_minute" in out
+                              else "no frames after the first minute")
         if freeze:
             out["reasons"].append(freeze)
         return out

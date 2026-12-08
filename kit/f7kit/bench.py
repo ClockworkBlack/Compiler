@@ -244,6 +244,7 @@ class Bench:
         self.gpu_steps = None                         # the GPU's clock steps, for a phone the kit knows (the Fold 7)
         self.warnings: List[str] = []
         self.overruns = 0
+        self._overruns_fh = None                      # overruns.jsonl: each overrun with its time, in the run folder
         self.refresh_changes: List[List[float]] = []   # [seconds, Hz] each time the layer's period changes (gap 8)
         self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
         self._flips_last: Optional[Tuple[float, int]] = None
@@ -336,6 +337,10 @@ class Bench:
             if last_ts is not None and ts and ts[0] > last_ts and len(ts) >= 120:
                 self.overruns += 1  # the 128-frame window moved past us: an unknown number of frames lost
                 self.s.debug("frame window overrun: polling slower than the layer's 128-frame history")
+                if self._overruns_fh is not None:   # kept in the run folder, so `f7 report` re-judges with it (D7.43)
+                    self._overruns_fh.write(json.dumps({"t": round(time.time() - self.start_wall, 1),
+                                                        "frames_in_window": len(ts)}) + "\n")
+                    self._overruns_fh.flush()
                 prev = None
             else:
                 prev = last_ts
@@ -352,7 +357,7 @@ class Bench:
                 last_ts = new[-1]
             else:
                 idle_polls += 1
-                if idle_polls == 10:
+                if idle_polls % 10 == 0:            # every 10 polls with no new frame, look for the layer again
                     scr = self.screen_fps(10)
                     if scr is not None and scr < 1:
                         why = "the whole screen is static too, so the game is not drawing (menu, launcher, paused or loading)"
@@ -361,11 +366,18 @@ class Bench:
                                "(an overlay, or the game moved to a new surface)")
                     else:
                         why = "the game is paused, loading, or its surface changed"
-                    self.s.warn(f"no new frames on the measured layer for about 10 s: {why}; looking for the layer again")
-                    self.s.record("bench.idle", layer=self.layer, screen_fps=scr)
+                    msg = (f"no new frames on the measured layer for about {idle_polls * self.poll_s:g} s: {why}; "
+                           "looking for the layer again")
+                    if idle_polls == 10:
+                        self.s.warn(msg)
+                    else:
+                        self.s.debug(msg)
+                    self.s.record("bench.idle", layer=self.layer, screen_fps=scr, idle_polls=idle_polls)
                     try:
+                        # last_ts is kept: SurfaceFlinger's present times share one clock across layers, so only
+                        # frames after the last one counted are new. Resetting it took the layer's whole history
+                        # (up to 127 frames) as new again, a second time, with t_s running backwards (D20.71).
                         self.layer = self.find_layer()
-                        last_ts = None
                     except AdbError as e:
                         self.s.warn(str(e))
             self.stop.wait(max(0.05, self.poll_s - (time.monotonic() - t_poll)))
@@ -477,6 +489,7 @@ class Bench:
         writer = csv.writer(frames_fh)
         writer.writerow(["present_ns", "interval_ms", "t_s"])
         samples_fh = open(os.path.join(self.out, "samples.jsonl"), "w", encoding="utf-8")
+        self._overruns_fh = open(os.path.join(self.out, "overruns.jsonl"), "w", encoding="utf-8")
         threads = [threading.Thread(target=self._frames_loop, args=(writer,), name="frames", daemon=True),
                    threading.Thread(target=self._sample_loop, args=(samples_fh,), name="samples", daemon=True)]
         if self.use_logcat:
@@ -514,6 +527,7 @@ class Bench:
             t.join(timeout=10)
         frames_fh.close()
         samples_fh.close()
+        self._overruns_fh.close()
         for name, cmd in (("thermal-end", "dumpsys thermalservice"), ("battery-end", "dumpsys battery"),
                           ("meminfo-end", f"dumpsys meminfo {quote(self.package)}"),
                           ("dropbox", "dumpsys dropbox 2>&1 | tail -n 60"),
@@ -699,6 +713,18 @@ def classify(floor: Dict, thermal: Dict, events: Dict, samples: List[Dict]) -> L
     return out
 
 
+def read_overruns(out_dir: str) -> int:
+    """The frame-window overruns a capture counted: overruns.jsonl's lines, else an older summary.json's count."""
+    path = os.path.join(out_dir, "overruns.jsonl")
+    if os.path.isfile(path):
+        return len(_read_jsonl(path))
+    try:
+        with open(os.path.join(out_dir, "summary.json"), encoding="utf-8") as fh:
+            return int(json.load(fh).get("overruns") or 0)
+    except (OSError, ValueError, AttributeError):
+        return 0
+
+
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     """(Re)computes summary.json and summary.md from a run folder's files."""
     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
@@ -760,6 +786,11 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),
                "thermal": th, "events": dict(rel), "events_all": dict(allk)}
     summary.update(extra or {})
+    if "overruns" not in (extra or {}):
+        # `f7 report`: the capture's overrun count, from the run folder, so a verdict voided by lost frames stays
+        # void (D7.43). overruns.jsonl holds one line an overrun (since 8 Dec 2026); an older folder has only the
+        # count its capture wrote into summary.json.
+        summary["overruns"] = read_overruns(out_dir)
     summary["verdict"] = stats.verdict(summary, target)
     # the floor is judged against --floor when it differs from the cap (a 30 cap judged as a 20 floor, FPS 07 gap 2)
     floor_fps = meta.get("floor_fps") or target
