@@ -3597,8 +3597,8 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 127,
-   "nothing to fold in": 21
+   "needs a label": 56,
+   "nothing to fold in": 7
   },
   "kit/wine": {
    "ready": 0,
@@ -3607,7 +3607,7 @@
   },
   "kit/gamenative": {
    "ready": 0,
-   "needs a label": 3,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "kit/manifests": {
@@ -3626,9 +3626,9 @@
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
-   "ready": 2,
-   "needs a label": 124,
-   "nothing to fold in": 18
+   "ready": 0,
+   "needs a label": 83,
+   "nothing to fold in": 11
   },
   "research/13-banana-native": {
    "ready": 9,
@@ -3656,14 +3656,14 @@
    "nothing to fold in": 4
   },
   "research/adreno-830": {
-   "ready": 39,
-   "needs a label": 179,
-   "nothing to fold in": 54
+   "ready": 36,
+   "needs a label": 128,
+   "nothing to fold in": 43
   },
   "research/fps": {
-   "ready": 99,
-   "needs a label": 207,
-   "nothing to fold in": 42
+   "ready": 87,
+   "needs a label": 197,
+   "nothing to fold in": 40
   },
   "research/gamenative": {
    "ready": 25,
@@ -3677,21 +3677,21 @@
   },
   "research/objects": {
    "ready": 1,
-   "needs a label": 68,
-   "nothing to fold in": 9
+   "needs a label": 58,
+   "nothing to fold in": 6
   },
   "research/turnip-adreno830": {
-   "ready": 16,
+   "ready": 14,
    "needs a label": 12,
    "nothing to fold in": 2
   },
   "research/upstream-dxvk": {
-   "ready": 128,
-   "needs a label": 22,
-   "nothing to fold in": 8
+   "ready": 118,
+   "needs a label": 21,
+   "nothing to fold in": 7
   },
   "research/vulkan": {
-   "ready": 80,
+   "ready": 69,
    "needs a label": 9,
    "nothing to fold in": 2
   },
@@ -3717,11 +3717,6 @@
   },
   "chain-inbox/2026-12-08-adreno-830": {
    "ready": 3,
-   "needs a label": 1,
-   "nothing to fold in": 0
-  },
-  "chain-inbox/2026-12-08-audit-queue": {
-   "ready": 2,
    "needs a label": 1,
    "nothing to fold in": 0
   },

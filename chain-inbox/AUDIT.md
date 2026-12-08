@@ -148,32 +148,31 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 127 | 21 |
+| research | 7 | 56 | 7 |
 | kit/wine | 0 | 3 | 0 |
-| kit/gamenative | 0 | 3 | 0 |
+| kit/gamenative | 0 | 0 | 0 |
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 6 | 1 |
 | expert | 10 | 29 | 2 |
-| research/12-fold7-heat-fix | 2 | 124 | 18 |
+| research/12-fold7-heat-fix | 0 | 83 | 11 |
 | research/13-banana-native | 9 | 15 | 8 |
 | research/13-fold7-firmware-and-android | 10 | 8 | 3 |
 | research/13-measurement-gaps | 6 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 12 | 4 |
-| research/adreno-830 | 39 | 179 | 54 |
-| research/fps | 99 | 207 | 42 |
+| research/adreno-830 | 36 | 128 | 43 |
+| research/fps | 87 | 197 | 40 |
 | research/gamenative | 25 | 9 | 2 |
 | research/memory-maps | 23 | 8 | 3 |
-| research/objects | 1 | 68 | 9 |
-| research/turnip-adreno830 | 16 | 12 | 2 |
-| research/upstream-dxvk | 128 | 22 | 8 |
-| research/vulkan | 80 | 9 | 2 |
+| research/objects | 1 | 58 | 6 |
+| research/turnip-adreno830 | 14 | 12 | 2 |
+| research/upstream-dxvk | 118 | 21 | 7 |
+| research/vulkan | 69 | 9 | 2 |
 | expert/dolphin | 255 | 0 | 12 |
 | expert/dxvk | 269 | 0 | 11 |
 | expert/fex | 247 | 0 | 8 |
 | expert/mesa | 294 | 0 | 2 |
 | chain-inbox/2026-12-08-adreno-830 | 3 | 1 | 0 |
-| chain-inbox/2026-12-08-audit-queue | 2 | 1 | 0 |
 | chain-inbox/2026-12-08-expert-dolphin | 3 | 1 | 0 |
 | chain-inbox/2026-12-08-expert-dxvk | 2 | 2 | 0 |
 | chain-inbox/2026-12-08-expert-fex | 4 | 0 | 0 |
@@ -182,4 +181,4 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | chain-inbox/2026-12-08-upstream-dxvk | 1 | 3 | 0 |
 | chain-inbox/2026-12-08-vulkan | 2 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1559 | 917 | 225 |
+| all | 1517 | 729 | 187 |
