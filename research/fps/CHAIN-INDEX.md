@@ -2,17 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 24; not cited: 22.
-- Sections: 494; in the chain: 170; not cited yet: 324.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 87 ready to fold in, 197 need a label first, 40 hold nothing to fold in.
+- Files: 46; cited by the chain: 26; not cited: 20.
+- Sections: 494; in the chain: 185; not cited yet: 309.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 75 ready to fold in, 197 need a label first, 37 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-action-plan.md`: FPS research 01: action plan for holding 30 fps
 - `README.md`: FPS research: holding at least 30 fps on a Galaxy Z Fold 7
 - `notes/README.md`: Working notes behind the FPS research
-- `notes/cross-framegen-upscaling.md`: Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
 - `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
 - `notes/cross-pacing-measurement.md`: Frame pacing and measurement: what "holding 30 fps" means, where to cap, how to prove it without root
 - `notes/device-cooling-charging.md`: External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
@@ -47,18 +45,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Start cool, then read the phone once | **not cited yet** |
 | · 1.1 Every session: start cool | **not cited yet** |
 | · 1.2 Once: read the phone | **not cited yet** |
-| 2. Ocarina of Time in Banana Native | **not cited yet** |
+| 2. Ocarina of Time in Banana Native | (inside it) |
 | · 2.1 Build | **not cited yet** |
 | · 2.2 Settings | **not cited yet** |
-| · 2.3 What to expect | **not cited yet** |
+| · 2.3 What to expect | D7.51 |
 | · 2.4 When outdoor scenes miss | **not cited yet** |
 | · 2.5 Session survival | **not cited yet** |
-| 3. GTA V in GameNative | **not cited yet** |
+| 3. GTA V in GameNative | (inside it) |
 | · 3.1 Which edition | **not cited yet** |
 | · 3.2 Container and launcher | **not cited yet** |
 | · 3.3 In the game | **not cited yet** |
 | · 3.4 What to expect | **not cited yet** |
-| · 3.5 Experiments, in order | **not cited yet** |
+| · 3.5 Experiments, in order | D7.50 |
 | · 3.6 Enhanced: the short test | **not cited yet** |
 | 4. When the floor breaks | **not cited yet** |
 | 5. Not worth the time | **not cited yet** |
@@ -77,17 +75,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1.1 Cooling hardware | D5.8 |
 | · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
 | · 1.3 What the owner's phone allowed on 1 December | D7.12 |
-| · 1.4 The time course | **not cited yet** |
+| · 1.4 The time course | D5.90 |
 | · 1.5 The temperature ceiling | **not cited yet** |
 | · 1.6 CPU: the data conflict | **not cited yet** |
-| · 1.7 The watt budget | **not cited yet** |
+| · 1.7 The watt budget | D5.91 |
 | 2. The headroom rule | **not cited yet** |
 | 3. Heat or policy: Samsung's clock clamp | (inside it) |
 | · 3.1 What was measured, and what did not lift it | D4.4 |
 | · 3.2 Telling policy from heat on the owner's phone | **not cited yet** |
 | 4. Software switches | D5.47, D17.45 |
 | 5. Coolers | D5.51 |
-| 6. Charging | D5.53 |
+| 6. Charging | D5.53, D5.89 |
 | 7. Passive measures and posture | **not cited yet** |
 | What changes against the earlier reports | **not cited yet** |
 | Open questions and what would settle them | **not cited yet** |
@@ -104,18 +102,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Bottom line | **not cited yet** |
 | 1. Where the project stands | D18.2, D18.3, D18.4, D18.24 |
 | 2. How the frame rate works in this game | D7.1, D7.20 |
-| 3. What has been measured on this chip | **not cited yet** |
+| 3. What has been measured on this chip | (inside it) |
 | · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | **not cited yet** |
-| · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | **not cited yet** |
-| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet** |
-| · 3.4 Thermal records, and how short they are | **not cited yet** |
+| · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | D7.52 |
+| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | D5.92, D7.46 |
+| · 3.4 Thermal records, and how short they are | D5.93, D7.48 |
 | 4. Why outdoor scenes sit at 20 | D3.20 |
 | 5. The levers, ranked | D7.3, D18.12 |
 | 6. Driver | D18.13, D18.17, D18.18 |
 | 7. Heat and clocks | D7.12, D18.23 |
 | 8. Session survival in brief | D7.11, D7.23 |
 | 9. Other runners as a plan B | M3.5 |
-| 10. What to expect on a Fold 7, scene by scene | **not cited yet** |
+| 10. What to expect on a Fold 7, scene by scene | D5.93 |
 | What changes against the earlier reports | **not cited yet** |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
@@ -155,9 +153,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Refresh rate: which mode the panel is really in | D7.18, D7.27, M7.1 |
 | 3. Where to cap, per stack | D7.1, D7.19, D7.20, D7.32 |
 | 4. Adaptive caps | **not cited yet** |
-| 5. Frame generation | D7.10 |
-| 6. Upscaling and resolution | **not cited yet** |
-| 7. Counting frames honestly | **not cited yet** |
+| 5. Frame generation | D7.10, D7.47, D7.48, D18.58 |
+| 6. Upscaling and resolution | D7.46, D18.57 |
+| 7. Counting frames honestly | D7.49 |
 | What changes against the earlier reports | **not cited yet** |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
@@ -209,7 +207,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Bottom line | **not cited yet** |
 | 1. The definition | D7.9, D7.15, D7.16, D7.17 |
-| 2. Tools without root | **not cited yet** |
+| 2. Tools without root | D7.49, D7.50 |
 | 3. The kit today | D7.14, D7.35, D7.36, D7.37 |
 | 4. Day-one reads | **not cited yet** |
 | 5. The run protocol | **not cited yet** |
@@ -311,7 +309,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet** |
 | Verdict per stack | **not cited yet** |
-| Claims | **not cited yet** |
+| Claims | D7.47, D18.57, D18.58 |
 | Verbatim quotes (25 words or fewer) | **not cited yet** |
 | Measurement tables | **not cited yet** |
 | · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet** |

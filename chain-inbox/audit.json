@@ -3661,9 +3661,9 @@
    "nothing to fold in": 43
   },
   "research/fps": {
-   "ready": 87,
+   "ready": 75,
    "needs a label": 197,
-   "nothing to fold in": 40
+   "nothing to fold in": 37
   },
   "research/gamenative": {
    "ready": 25,
@@ -3706,9 +3706,9 @@
    "nothing to fold in": 11
   },
   "expert/fex": {
-   "ready": 247,
+   "ready": 244,
    "needs a label": 0,
-   "nothing to fold in": 8
+   "nothing to fold in": 7
   },
   "expert/mesa": {
    "ready": 294,

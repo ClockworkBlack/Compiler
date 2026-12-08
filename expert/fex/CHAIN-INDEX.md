@@ -2,20 +2,18 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 255; in the chain: 0; not cited yet: 255.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 247 ready to fold in, 0 need a label first, 8 hold nothing to fold in.
+- Files: 13; cited by the chain: 2; not cited: 11.
+- Sections: 255; in the chain: 4; not cited yet: 251.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 244 ready to fold in, 0 need a label first, 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `01-tree-build-config.md`: FEX: the source tree, the build and the configuration system
-- `02-frontend-and-opcode-dispatcher.md`: FEX: the front end (decoder) and the opcode dispatcher
 - `03-ir-and-passes.md`: FEX: the IR, its emitter and the pass pipeline
 - `04-arm64-jit-backend.md`: FEX's ARM64 back end: from IR to host code, the dispatcher and the block caches
 - `05-flags-x87-and-vectors.md`: FEX flags, x87 and vectors: EFLAGS on NZCV, the two x87 engines, SSE to AVX2, and what CPUID tells the guest
 - `06-memory-model-tso-smc-signals.md`: FEX memory model, self-modifying code and signals: TSO, atomics, invalidation, faults, threads
-- `07-code-cache-and-performance.md`: FEX code caches and performance: what is cached, what it costs, how to measure
 - `08-linux-usermode.md`: FEX on Linux: the loader, the server, system calls, files, threads and thunks
 - `09-wine-arm64ec-and-wow64.md`: FEX under Wine: the ARM64EC and WOW64 modules
 - `10-testing-and-debugging.md`: FEX testing and debugging: the suites, the switches, and how to corner a bug
@@ -70,10 +68,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Decoding | **not cited yet** |
+| 3. Decoding | (inside it) |
 | · 3.1 The tables | **not cited yet** |
 | · 3.2 One instruction: DecodeInstructionImpl() | **not cited yet** |
-| · 3.3 Blocks and multiblocks: DecodeLoop() | **not cited yet** |
+| · 3.3 Blocks and multiblocks: DecodeLoop() | D7.53 |
 | 4. The opcode dispatcher | **not cited yet** |
 | · 4.1 The translation loop | **not cited yet** |
 | · 4.2 The register cache and block boundaries | **not cited yet** |
@@ -206,7 +204,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
+| 1. The model in one screen | D7.53 |
 | 2. Map | **not cited yet** |
 | 3. The compile path and where the caches sit | **not cited yet** |
 | 4. The disk cache | **not cited yet** |
@@ -218,7 +216,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. The AOT code cache and code maps | **not cited yet** |
 | 6. Lookup, linking and indirect branches | **not cited yet** |
 | 7. Other costs the code makes visible | **not cited yet** |
-| 8. Profiling facilities | **not cited yet** |
+| 8. Profiling facilities | D7.54 |
 | 9. Options that trade accuracy for speed | **not cited yet** |
 | 10. Judging a code-generation change | **not cited yet** |
 | 11. What is specific to the phone's CPU family | **not cited yet** |
