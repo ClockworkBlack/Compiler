@@ -23,7 +23,7 @@ Written 8 Dec 2026 from GameNative's code at `c1dc119`. **Nothing here has run o
    ```
 6. Open GameNative F7. GTA V Enhanced should show as installed (the app looks in that folder for the game's "download complete" marker). Its container is new, so the F7 defaults apply to it by themselves.
 
-**Or into the official app** (where the DirectX 12 probe passed on 2 Dec and Rockstar's launcher has run): in step 5 use `app.gamenative` in place of `app.gamenative.f7` in both lines, after opening the official app once.
+**Recommended: into the official app** ([OFFICIAL-APP-ROUTE.md](OFFICIAL-APP-ROUTE.md); where the DirectX 12 probe passed on 2 Dec and Rockstar's launcher has run): in step 5 use `app.gamenative` in place of `app.gamenative.f7` in both lines, after opening the official app once.
 
 ## What is not certain
 

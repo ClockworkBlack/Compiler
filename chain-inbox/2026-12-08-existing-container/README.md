@@ -30,3 +30,14 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX7 | Enhanced's first start is not assured in the F7 app: its DirectX 12 probe failed there (OD4, untraced), its Steam route is unproven (GX5), and X11 is a guess. The official app has the passed probe and a working launcher. A download can be carried across with GX6 and adb (kit/gamenative/KEEP-THE-DOWNLOAD.md), untested. | GX5, GX6, OD4, D8.27 | Links 9, 16 (C16.4) |
+
+## Licence of GameNative's closed parts (8 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX8 | GameNative's notices: `steamhost`, `rgschost` (the Rockstar stand-in) and the other launcher helpers are downloaded at run time, are proprietary with all rights reserved, and each refuses to run outside `app.gamenative`; `libsteambootstrap.so` (Bionic Steam), `libkgslshim.so` and `libredirect.so` are proprietary files inside the repository and the APK. The rest is GPL-3.0, and the notices describe building without the closed files. | [doc] | GameNative `c1dc119`, `THIRD_PARTY_NOTICES` | Link 16 (D16.31), link 4 |
+| GX9 | The F7 APKs on the public ref `refs/builds/gamenative-f7` carry `libsteambootstrap.so`, `libkgslshim.so` and `redirect.tzst` unchanged; the notices grant no right to pass them on. | [inferred] | GX8; the workflow builds the repository as it is | Link 16; an owner decision |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX10 | The legal option closest to GameNative's solution is the official app itself: move the download into it (GX6), carry the settings with Export config and Import config (in v1.4.1), keep Gamescope and Headless there. An F7 build under the official package name is not offered. | GX8, GX6, D8.27 | Links 9, 16 (C16.4) |

@@ -1863,6 +1863,27 @@
    "notes": []
   },
   {
+   "id": "GX8",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX9",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX10",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -3731,7 +3752,7 @@
   },
   "kit/gamenative": {
    "ready": 0,
-   "needs a label": 5,
+   "needs a label": 9,
    "nothing to fold in": 0
   },
   "kit/manifests": {
@@ -3860,7 +3881,7 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-08-existing-container": {
-   "ready": 2,
+   "ready": 3,
    "needs a label": 0,
    "nothing to fold in": 0
   },
