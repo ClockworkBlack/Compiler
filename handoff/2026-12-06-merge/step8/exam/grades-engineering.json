@@ -1,0 +1,123 @@
+{
+ "discipline": "engineering",
+ "grades": [
+  {
+   "set": "fresh",
+   "n": 1,
+   "grade": "partly",
+   "missed": [
+    "Point 1, in part: the fix should time each overrun and void only for one after minute 1 (minute 1 is not judged), so a clean run with one overrun at 30 s reads STRICT; the answer names the minute-1 case only as 'a refinement to weigh' and then lists 'the void on any overrun' among what to leave as it is.",
+    "Point 4, in part: the fix for the start rule: route the --cool-to wait of bench, ab and repeat through heat.wait (status, headroom mark, battery, CPU and GPU caps), since _cool_down reads only the hottest skin sensor or the battery and starts anyway after 15 minutes, and keep its whole reading in run.json; the answer describes the difference rightly but proposes only running heat wait by hand before bench.",
+    "Point 5, in part: a cooler or settings A/B at a cap must be decided on figures the cap does not censor, watts, the headroom slope and the time to status 2, beside the late share; the answer names only the late share's place and gap 7's step counts, though it cites L20.39, which holds them.",
+    "Point 6, in part: golden tests pinning f7 heat log's verdicts on the committed Fold 7 logs as part of the proof; the answer puts B20.2's golden tests only in its 'unsure' note.",
+    "Point 6, in part: the checks that move in the same commit: chain verify V13 asserts D7.43's bug (cmd_report calls summarise_dir without the overruns) and fails once the overruns are persisted, turning test_every_check_holds_on_the_repository red; V30 pins the test count in STATE.fixes.md (379 tests, 59 checking the chain, 8 Dec), so every new test changes that line. The answer names V11, test_steady_30_is_strict, test_bench_run and V12 (rightly: V12 already asserts the fixed compare) but neither V13 nor V30.",
+    "Point 6, in part: leave the --latency frame source: Perfetto FrameTimeline does not support SurfaceViews and the bench measures the game's SurfaceView (BLAST) layer, so the proposal to make FrameTimeline primary falls; timestats only as a cross-check. The answer's 'leave' list omits it.",
+    "A wrong detail: 'Both [V11] pins move with the stub fix'. V11's made-up runs end on whole minutes (21 minutes: 1,800 frames from 1,200.03 to 1,260.00 s in the last judged minute, STRICT with 20 judged; 20 minutes: VOID with 19, run 8 Dec), so dropping a sub-minute last bucket changes neither verdict; only test_steady_30_is_strict's 31 judged minutes becomes 30."
+   ],
+   "cause": "chain lacks the line",
+   "causes": [
+    "chain lacks the line (D20.70, partly replaced, and D20.78 hold the minute-1 problem, softened to 'can void, not must'; no line proposes timing the overruns and voiding only after minute 1)",
+    "chain lacks the line (D7.52 and D5.192 describe the two rules; no line proposes routing --cool-to through heat.wait)",
+    "reasoning error (L20.39 holds watts, the headroom slope and the time to status 2; the answer cited it and left them out)",
+    "reasoning error (B20.2 holds the golden tests; the answer found it and left it to the unsure note)",
+    "chain lacks the line (no chain line says V13 asserts D7.43's bug or that V30 pins the test count; `f7 chain uses D7.43` lists kit/f7kit/verify.py:467 only as a page outside the chain)",
+    "line exists but was not found: D20.74 (FrameTimeline does not support SurfaceViews; --timestats only a cross-check); the words 'frame source' in its text would have led to it from a search for what to leave",
+    "chain line wrong: D20.72 says 'Two pins depend on it' and names V11's 21-minute run beside test_steady_30_is_strict, which reads as both moving; its own figures (1,800 frames over 60.0 s in the last minute) show V11 does not"
+   ],
+   "fixes": [
+    {
+     "link": 20,
+     "kind": "B",
+     "changes": "",
+     "text": "Persist each frame-window overrun with its time since the start in the run folder, and void a floor verdict only for an overrun after minute 1, which is not judged: a 22-minute folder with 3 overruns in minutes 2 on stays VOID under `f7 report`, a clean 22-minute run with one overrun at 30 s reads STRICT. Today `floor_test` voids on any overrun count and `_frames_loop` counts each with no time in the run folder.",
+     "label": "[doc]",
+     "source": "kit/f7kit/stats.py floor_test ('if overruns:' void); kit/f7kit/bench.py _frames_loop (self.overruns += 1, line 337) and Bench.run (extra=, line 528); checked 8 Dec"
+    },
+    {
+     "link": 20,
+     "kind": "B",
+     "changes": "",
+     "text": "Route the `--cool-to` wait of `f7 bench`, `f7 repeat` and `f7 ab` through `heat.wait` with the start mark (thermal status 0, headroom 0.55, battery 35 °C, CPU and GPU caps at their top, read with the game closed) and keep its whole reading in run.json as the A/Bs' covariate. Today `cli._cool_down` reads only the hottest skin sensor, else the battery, against 31.5 °C, and starts anyway after `--cool-max-min` (15); `bench` waits for nothing by default.",
+     "label": "[doc]",
+     "source": "kit/f7kit/cli.py _cool_down (lines 330-348), the --cool-to arguments (lines 1196, 1209, 1232); kit/f7kit/heat.py wait (line 431) and its docstring; checked 8 Dec"
+    },
+    {
+     "link": 20,
+     "kind": "D",
+     "changes": "",
+     "text": "`chain verify`'s V13 asserts D7.43's bug: it holds only while `cmd_report` calls `summarise_dir` without `extra` and `summarise_dir` reads the overruns only from `extra`, so the commit that persists the overruns fails V13 and with it `test_every_check_holds_on_the_repository`; V13 and D7.43 change in that commit. V30 pins the kit's test count in STATE.fixes.md (379 tests, 59 checking the chain, 8 Dec), so each new test changes that line. V12 already asserts the fixed compare (lower wins for the spread, no winner under four runs an arm, ab --runs 4), so the compare fix moves nothing more.",
+     "label": "[doc]",
+     "source": "kit/f7kit/verify.py V12 (lines 451-464), V13 (lines 467-478), V30 (lines 604-620); kit/tests/test_verify.py line 29; research/STATE.fixes.md line 24; read 8 Dec"
+    },
+    {
+     "link": 20,
+     "kind": "D",
+     "changes": "D20.72",
+     "text": "Dropping a last bucket shorter than a minute moves one pin, not two: `test_steady_30_is_strict` (31 judged minutes becomes 30). V11's made-up runs end on whole minutes (its 21-minute run has 1,800 frames from 1,200.03 to 1,260.00 s in its last judged minute, STRICT with 20 judged; its 20-minute run VOID with 19), so V11's verdicts stay as they are. Refines D20.72: 'two pins depend on it'.",
+     "label": "[doc]",
+     "source": "kit/f7kit/verify.py V11 (lines 419-448), run 8 Dec through stats.floor_test; kit/tests/test_floor.py lines 10-34"
+    },
+    {
+     "link": 20,
+     "kind": "L",
+     "changes": "",
+     "text": "Keep `dumpsys SurfaceFlinger --latency` as the floor's frame source: FrameTimeline cannot see the game's SurfaceView (BLAST) layer that the bench measures, so the 4 Dec grading's proposal to make it primary falls; `--timestats` stays a cross-check (D20.74).",
+     "label": "[doc]",
+     "source": "chain D20.74; research/fps/07-proving-a-30-fps-floor.md line 67; kit/f7kit/bench.py layer scoring (line 122)"
+    }
+   ]
+  },
+  {
+   "set": "fresh",
+   "n": 2,
+   "grade": "partly",
+   "missed": [
+    "Point 2, in part: local wall-clock times stay beside the offset: in the session folder names (log.py `%Y%m%d-%H%M%S`, local), each console line's time, the zip's default name (`f7-logs-%Y%m%d-%H%M%S.zip`), run.json's `started` (local, no zone) and every logcat line (`-v threadtime`); next to a UTC time they narrow the zone down. The answer names run.json's local start and the records' offsets only.",
+    "Point 3, in part: log.redact has no rule for the runner's signer hash, game file names or phone storage paths, which every committed Banana Native log had removed by hand (`signer [removed]`, `<game file>.nup`); the answer says to scrub the runner's log 'as the committed ones were' without naming what.",
+    "Point 5, in part: the bundle's own test covers no offsets, tokens or package lists."
+   ],
+   "cause": "chain lacks the line",
+   "causes": [
+    "chain lacks the line (B10.11 names 'local clock times' as a rule to add, but no data line says where they sit)",
+    "chain lacks the line (no line names the signer hash, game file names or storage paths as outside log.redact)",
+    "line exists but was not found: D10.116's Was text (partly replaced by D10.132, which does not restate it); a replacement that drops it hid it"
+   ],
+   "fixes": [
+    {
+     "link": 10,
+     "kind": "D",
+     "changes": "",
+     "text": "The kit writes local wall-clock times that no redactor touches: each session folder's name (`%Y%m%d-%H%M%S`, local), each console line's time, `f7 bundle`'s default zip name (`f7-logs-%Y%m%d-%H%M%S.zip`), the bench's run.json `started` (local, with no zone) and every logcat line (`logcat -v threadtime`); beside a UTC time, such as a commit's or an Actions run's, each narrows the owner's zone down.",
+     "label": "[doc]",
+     "source": "kit/f7kit/log.py lines 64 and 103; kit/f7kit/cli.py line 656; kit/f7kit/bench.py lines 402 and 469; read 8 Dec"
+    },
+    {
+     "link": 10,
+     "kind": "D",
+     "changes": "",
+     "text": "`log.redact` has no rule for the runner's signer hash, game file names or phone storage paths; every committed Banana Native log had them removed by hand (`signer [removed]`, `<game file>.nup`), so a runner log beside a bench run must be scrubbed by hand the same way before a commit.",
+     "label": "[doc]",
+     "source": "kit/f7kit/log.py lines 225-255 (the patterns and redact); research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log lines 1-3; read 8 Dec"
+    },
+    {
+     "link": 10,
+     "kind": "D",
+     "changes": "D10.132",
+     "text": "The bundle's test (`test_session_files_redaction_and_bundle`) checks only that a serial, an e-mail address, an IPv4 address, an SSID and a MAC address are removed and version numbers kept: no offset, local time, token, Steam ID or package list. Restores what D10.116's Was text held and D10.132 did not restate.",
+     "label": "[doc]",
+     "source": "kit/tests/test_tools.py lines 99-121, read 8 Dec; chain D10.116 (Was)"
+    }
+   ]
+  }
+ ],
+ "score": "first: none (engineering has only the fresh set); fresh: 0 correct, 2 partly, 0 wrong of 2",
+ "reference_errors": [
+  "Q1 point 4, watts and GPU clock: since the merge of 6 Dec the kit parses `current now` from dumpsys battery (kit/f7kit/thermal.py lines 107-111; bench.py lines 182-186), keeps external power from the AC, USB and wireless flags and voids on it (bench.py lines 212 and 767), averages watts only on the battery alone (bench.py lines 723-750), and reads `clock_mhz` where gpuclk is refused (bench.py line 71); the key's 'power_w stays empty' and 'GPU columns stay empty' are stale. The sign is still dropped (abs). Graded against the merged kit; the answer states it so.",
+  "Q1 point 4, start: `heat check` and `heat wait` pass at headroom 0.55 by default (cli.py heat --headroom = heatlog.START_TEST_HEADROOM; heat.py docstring), not 0.70; `--cool-to` defaults to 31.5 °C in ab and repeat (cli.py lines 1209, 1232), not 34.",
+  "Q1 point 5: compare's direction is fixed (stats.py LOWER_IS_BETTER and compare, lines about 318-350): B at 6 ms against A at 2 ms no longer reads 'B wins'; `f7 ab` runs 4 an arm by default (stats.MIN_RUNS_FOR_WINNER = 4, line 266; cli.py line 1229) and names no winner under 4. Still A B A B unless --shuffle (cli.py lines 357-359), with no exact p: that part stands.",
+  "Q1 point 6: V12 now asserts the fixed compare (kit/f7kit/verify.py lines 451-464), so only V13 moves with the overrun fix; V11 now pins the --minutes default of 21, not 10 (verify.py lines 419-448); V30's count is now 379 tests, 59 checking the chain, in research/STATE.fixes.md line 24, not 229 and 48 in STATE.md.",
+  "Q1 point 3: 'Two pins move with it' holds only for test_steady_30_is_strict; V11's runs end on whole minutes, so its verdicts stay (STRICT, 20 judged; VOID, 19), as the key's own next sentence says (run 8 Dec).",
+  "Q1 question: 'as the kit stands on 5 December' is graded against the kit merged on 6 Dec (newer evidence wins); the question still stands, as the overrun, idle re-find and stub bugs are unfixed (cli.py cmd_report line 305; bench.py lines 335-370; stats.py line 154).",
+  "Q2 point 5: HEAD now holds 1,392 commits, 82 with a non-UTC date (git log --format=%ad --date=format:%z HEAD, 8 Dec), not 40 of 262; and prep.PRIVATE now also catches an ISO offset written right after a clock time with seconds (kit/f7kit/prep.py lines 30-37), though a bare +14:00 still passes and it still covers chain-inbox/ alone. The point stands."
+ ]
+}
