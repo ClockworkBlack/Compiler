@@ -1,3 +1,4 @@
 id	verdict	sources_read	finding	fix
 D18.99	ok	research/memory-maps/03-the-fold-7-map-budget.md:L21 (section 1 table, row 1488), L93, L100; research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L1,L1488,L1490	none	none
 D18.102	ok	research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log:L501 (no "took ... (prewarm)" line); research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log:L460 (none either); chain show D18.52, D18.53	none	none
+D18.103	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L1401-L1402,L1444-L1445,L1464-L1465,L1518-L1519,L1546-L1547,L1574-L1575,L1590-L1591 (caps 1785/1689 at 1401,1546,1590; 1996/1958 at the other four); research/13-measurement-gaps/claims-ledger.md:L72 cpu-heat-24; chain show D18.70, D6.46, D6.47	none	none

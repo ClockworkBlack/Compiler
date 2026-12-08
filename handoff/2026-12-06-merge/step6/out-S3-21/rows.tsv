@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D19.80	ok	expert/dolphin/02 section 9 (throttle step 5, settings table); src: dolphin Source/Core/Core/Config/MainSettings.cpp:243-251, Source/Core/Core/CoreTiming.cpp:410-421 at the pin	none	none
