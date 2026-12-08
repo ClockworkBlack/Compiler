@@ -136,6 +136,38 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Seeing why a launch fails, and GTA V's settings: patch 0009 (8 Dec 2026)
+
+Only in the side-by-side app. Not yet run on the phone.
+
+**Where to look after a black screen.**
+- **Settings › Debug › F7 launch trace.** It shows every step of the last launch, the command, the exit codes, the reason the session ended, and the last 200 lines the game printed. **Save** writes it as one file to send. The subtitle shows the last failure.
+- **Download/F7 in the Files app:**
+  - `launch-trace.txt` is the steps, with seconds since Play;
+  - `guest-output.txt` is everything Wine, FEX, gamescope, DXVK and VKD3D-Proton print;
+  - `gamenative-f7-logcat.txt` is the app's own log;
+  - the `.prev.txt` files are the launch before.
+- A failed launch now shows a message on screen, where it used to show only a hidden log line.
+
+**What the trace answers.** Whether the gamescope payload and its files are there, whether the gamescope DRM daemon started (its return code was ignored before), the exact command, the environment with tokens hidden, and whether the process ended with a code and how fast.
+
+**Switched on at first start:** Settings › Debug › Enable Wine Debug Logs, and the performance overlay.
+
+**A new GTA V container (Enhanced 3240220 or Legacy 271590) starts with:**
+- 1280x720;
+- Wrapper with Turnip Gen8 V30;
+- DXVK 2.4.1-gplasync;
+- VKD3D 3.1 if installed, at feature level 12_0 (Enhanced uses VKD3D);
+- Wine proton-11.0-2-arm64ec-7014 if installed, else the default;
+- FEX Intermediate;
+- *Launch Steam Client* on with *Steam Type* Normal, because Headless runs only in the official app;
+- FPS limiter 30;
+- `DXVK_LOG_LEVEL=info` and VKD3D warnings.
+
+The trace's `F7 GTA V defaults` line says what was set and what was missing. A container made before this build keeps its settings: delete it, or set them by hand.
+
+**What an app cannot set:** Developer options › Disable child process restrictions. Turn it on yourself.
+
 ## Downloads in the background: patch 0006
 
 **The problem.** A download in GameNative slows to a crawl once the screen turns off or another app is in front, on Wi-Fi and on mobile data. GameNative downloads in a foreground service but never holds a wake lock: it does not even declare the `WAKE_LOCK` permission, although a comment in its `GameDownloadService.kt` says the queue holds one. With the screen off the CPU sleeps between network packets, and the download's work (fetching, unpacking, decrypting, checking and writing the files) stops with it. Upstream GameNative still has no wake lock (checked on 3 Dec 2026).
