@@ -47,6 +47,6 @@
   {"file": "research/10-gemini-fact-check-of-research-archive.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 3, "line": 154, "lines_with_figures": 6, "links": [12, 19], "section": "Sequential Execution Roadmap", "sources": 0, "staged_as": ["UYD8", "XZD16"], "status": "staged", "words": 370},
   {"file": "research/10-gemini-fact-check-of-research-archive.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 163, "lines_with_figures": 93, "links": [10, 13], "section": "Works cited", "sources": 89, "staged_as": ["research-link10"], "status": "staged", "words": 1166},
   {"file": "research/STATE.history.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 2, "links": [], "section": "The history", "sources": 2, "status": "needs a label", "words": 509},
-  {"file": "research/STATE.open-items.md", "file_labels": ["[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [13, 16], "section": "Open items, in order", "sources": 4, "staged_as": ["EYL10"], "status": "staged", "words": 2374}
+  {"file": "research/STATE.open-items.md", "file_labels": ["[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [16, 13], "section": "Open items, in order", "sources": 4, "staged_as": ["EYL10"], "status": "staged", "words": 2504}
  ]
 }
