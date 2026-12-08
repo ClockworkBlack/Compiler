@@ -13,14 +13,14 @@
 ```
 
 - **Then, not committed, edited by the build:** @MODIFIED@
-- **The tree as built** is git tree `@TREE@`, which `source/gamenative-f7-src.tar.xz` holds (as commit `@SRC_COMMIT@`, dated like the upstream commit, so the same tree gives the same archive). The submodules the build checked out are in it at their own commits:
+- **The tree as built** is git tree `@TREE@`, which `source/gamenative-f7-src.tar.xz` holds (as commit `@SRC_COMMIT@`, with no parent and dated like the upstream commit, so the same tree gives the same archive with the same xz), except the legacy flavours, `app/src/legacy/` and `app/src/legacyXr/`: this build compiles the modern flavour only, and those folders hold GPU driver packages, which this repository does not carry. They are in upstream's commit. The submodules the build checked out are in the archive at their own commits; `app/src/main/cpp/extras/adrenotools` and `app/src/main/cpp/lsfg-vk-android` are not checked out by the build and are empty folders in it:
 
 ```
 @SUBMODULES@
 ```
 
 - **The recipe:** `kit/gamenative/` and `.github/workflows/gamenative-f7.yml` of `@REPO@` at commit `@SHA@`, built by run @RUN_URL@.
-- **Prebuilt parts:** the tree carries prebuilt archives and libraries under `app/src/*/assets/` and `app/src/main/jniLibs/`, which this build packs as they are and does not compile. They are in `source/` as upstream ships them; `THIRD_PARTY_NOTICES` names the main ones and upstream's offer of their source. It lists `libredirect.so` as proprietary, all rights reserved by GameNative's maintainers, with no source offered.
+- **Prebuilt parts:** the tree carries prebuilt archives and libraries under `app/src/main/assets/`, `app/src/modern/assets/`, `app/src/main/jniLibs/`, `app/src/modern/jniLibs/` and `app/src/main/lib/`, which this build packs as they are and does not compile. They are in `source/` as upstream ships them; `THIRD_PARTY_NOTICES` names the main ones and upstream's offer of their source. It lists four closed parts, with no source offered: `libredirect.so` (proprietary, all rights reserved by GameNative's maintainers), `libsteambootstrap.so` and `libkgslshim.so` (source withheld), and Samsung's Performance SDK, `app/src/main/lib/perfsdk-v1.0.0.jar` (Samsung's licence; "verify your right to redistribute the SDK").
 
 ## The archives
 

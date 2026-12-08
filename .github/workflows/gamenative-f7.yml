@@ -135,8 +135,10 @@ jobs:
         if: ${{ inputs.build_apk }}
         # The APK's Corresponding Source travels with it: the tree it was compiled from (upstream, the kit's patches
         # and the side-by-side edits, which are not committed), the submodules the build checked out, and the recipe
-        # (kit/gamenative/ and this workflow). The tree gets a commit dated like the upstream commit, and xz runs on
-        # one thread, so the same tree gives the same bytes.
+        # (kit/gamenative/ and this workflow). The legacy flavours (app/src/legacy, app/src/legacyXr) are left out:
+        # this build compiles the modern flavour only, and they hold GPU driver packages, which this public repository
+        # must not carry (CLAUDE.md). The tree gets a commit of its own with no parent, dated like the upstream commit,
+        # and xz runs on one thread, so the same tree gives the same bytes with the same xz.
         run: |
           set -o pipefail
           mkdir -p out/source
@@ -145,13 +147,18 @@ jobs:
           git -C gn add -u
           T="$(git -C gn log -1 --format=%ct "$UP")"
           GIT_AUTHOR_DATE="$T +0000" GIT_COMMITTER_DATE="$T +0000" git -C gn -c user.name=gamenative-f7 \
-            -c user.email=gamenative-f7@users.noreply.github.com commit-tree "$(git -C gn write-tree)" -p HEAD \
+            -c user.email=gamenative-f7@users.noreply.github.com commit-tree "$(git -C gn write-tree)" \
             -m "GameNative F7: the tree as built" > src-commit.txt
-          git -C gn archive --format=tar --prefix=gn/ "$(cat src-commit.txt)" > src.tar
+          git -C gn archive --format=tar --prefix=gn/ "$(cat src-commit.txt)" -- . \
+            ':(exclude)app/src/legacy' ':(exclude)app/src/legacyXr' > src.tar
           git -C gn submodule foreach --quiet --recursive \
             'git archive --format=tar --prefix="gn/$displaypath/" HEAD > "$GITHUB_WORKSPACE/sub.tar" && tar -Af "$GITHUB_WORKSPACE/src.tar" "$GITHUB_WORKSPACE/sub.tar" && echo "$sha1 $displaypath"' \
             | tee submodules.txt
           rm -f sub.tar
+          # No GPU driver package may reach the public ref: stop if one is in the archive.
+          if tar -tf src.tar | grep -i -E '(adpkg|SD8Elite|graphics_driver/|turnip|vulkan\.adreno)'; then
+            echo "::error::the source archive holds a GPU driver package (listed above): exclude its folder"; exit 1
+          fi
           xz -9 -T1 < src.tar > out/source/gamenative-f7-src.tar.xz && rm src.tar
           git -C compiler archive --format=tar.gz --prefix=compiler/ HEAD kit/gamenative .github/workflows/gamenative-f7.yml \
             > out/source/gamenative-f7-recipe.tar.gz
@@ -168,9 +175,10 @@ jobs:
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          # SOURCE.md says GPL version 3 or any later version: stop if the pinned tree's LICENSE says otherwise.
-          if ! grep -q 'Version 3, 29 June 2007' gn/LICENSE || ! grep -q '(at your option) any later version' gn/LICENSE; then
-            echo "::error::gn/LICENSE is not the GPL version 3 with an 'any later version' notice: read it and change kit/gamenative/ci/SOURCE.md"; exit 1
+          # SOURCE.md says GPL version 3 or any later version, as the notice filled in at the end of LICENSE does
+          # (c1dc119's LICENSE). Any other LICENSE stops the build until someone reads it and updates SOURCE.md.
+          if [ "$(sha256sum < gn/LICENSE | cut -d' ' -f1)" != c8264e42ef8f1b8f6e9d7086bbf778472e2bc636018437d5821f6ee76f411ed1 ]; then
+            echo "::error::gn/LICENSE differs from c1dc119's: read it and update kit/gamenative/ci/SOURCE.md and this check"; exit 1
           fi
           cp gn/LICENSE out/LICENSE && cp gn/LICENSE out/COPYING && cp gn/THIRD_PARTY_NOTICES out/THIRD_PARTY_NOTICES
           UP="$(head -1 upstream.txt | cut -d' ' -f1)"
