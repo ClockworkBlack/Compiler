@@ -13,3 +13,11 @@ D14.273	ok	expert/dxvk/04 section 4 'Files and path' (L94-98); src: dxvk src/dxv
 D14.274	ok	expert/dxvk/04 section 4 'Opening', 'Corruption' (L100,106); src: dxvk src/dxvk/dxvk_shader_cache.cpp:55-67,142,162 at the pin; chain show D14.75	none	none
 D14.275	ok	expert/dxvk/04 section 4 'Writing' (L108); src: dxvk src/dxvk/dxvk_shader_cache.cpp:475-516 (small_vector of 32) at the pin; git log 9fbbc689 (first v3.0), 788b37e1 (2026-06-28, first v3.0.1)	none	none
 D14.276	ok	expert/dxvk/04 section 4 'Key', 'Lifetime' (L102,110) and section 3's LowerConstantArrays row (L80); src: dxvk src/dxvk/dxvk_device.cpp:39 at the pin; chain show D14.75	none	none
+D14.277	ok	expert/dxvk/08 section 1 (L8-21) and section 3 steps 6-7 (L50-51)	none	none
+D14.278	ok	expert/dxvk/08 section 1 (L22); src: dxvk src/dxvk/dxvk_presenter.cpp:2134,2157-2159 (in runFrameThread) at the pin	none	none
+D14.279	ok	expert/dxvk/08 section 3 step 1 (L45); src: dxvk src/dxgi/dxgi_swapchain.cpp:348 at the pin	none	none
+D14.281	ok	expert/dxvk/08 section 3 'What it costs' (L55); chain show D14.118	none	none
+D14.282	ok	expert/dxvk/08 section 4 (L61-66); src: dxvk src/dxvk/dxvk_swapchain_blitter.cpp:352, src/dxvk/shaders/dxvk_color_space.glsl:6 at the pin; git log 9c4ee211 (2026-09-02, first v3.1.1)	none	none
+D14.283	ok	expert/dxvk/08 section 4 'sRGB view and HUD composition' (L67); src: dxvk src/dxvk/dxvk_swapchain_blitter.cpp:64-69,841-851 at the pin	none	none
+D14.284	ok	expert/dxvk/08 section 5 'Fullscreen and occlusion' (L76); src: dxvk src/wsi/win32/wsi_window_win32.cpp:319-324, src/dxvk/dxvk_options.cpp:26 at the pin	none	none
+D14.285	ok	expert/dxvk/08 section 5 'When the window disappears' (L79); src: dxvk src/dxvk/dxvk_presenter.cpp:107-109,131-133,343-345,2173-2178 at the pin	none	none

@@ -1,3 +1,5 @@
 id	verdict	sources_read	finding	fix
 D19.80	ok	expert/dolphin/02 section 9 (throttle step 5, settings table); src: dolphin Source/Core/Core/Config/MainSettings.cpp:243-251, Source/Core/Core/CoreTiming.cpp:410-421 at the pin	none	none
 D19.81	ok	expert/dolphin/02 section 9 (step 1, table); src: dolphin git log 16260040 (2025-10-27), b1020186 (merge 2026-01-30), Source/Core/Core/CoreTiming.cpp:145-165,447-451, Source/Core/AudioCommon/Mixer.cpp:74-76 at the pin	none	none
+D19.82	ok	expert/dolphin/01 Invariants I1-I2, section 10; src: dolphin Tools/lint.sh:21-22, Source/.clang-format; 28 Source/ .cpp/.h/.kt/.java files without SPDX counted at the pin	none	none
+D19.83	ok	expert/dolphin/01 Invariants I3-I4, section 6.3; src: dolphin Source/Android/app/build.gradle.kts:92-93, Source/Android/jni/CMakeLists.txt:70-75, Data/Sys/GameSettings/GN7.ini at the pin	none	none

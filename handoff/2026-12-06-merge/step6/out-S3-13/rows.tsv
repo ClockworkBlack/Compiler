@@ -2,3 +2,33 @@ id	verdict	sources_read	finding	fix
 D14.190	ok	expert/dxvk/06 section 11 ("Swap-chain layers"); src: dxvk git show 9370ef15 (8 Aug 2026, v3.1~37), 1f1dfc65, 7046b43a (revert), c6f453f7 (v3.2~28); src/dxgi/dxgi_swapchain_dispatcher.h:19 at the pin	none	none
 D14.191	ok	expert/dxvk/06 section 11 ("Factory"); src: dxvk src/dxgi/dxgi_factory.cpp:269-298 at the pin	none	none
 D14.193	ok	expert/dxvk/01 section 3 "Installing into a Wine prefix"; src: dxvk src/vulkan/vulkan_loader.cpp:15-16,39; src/dxvk/dxvk_instance.cpp:195 at the pin; git 4d0d4558 (18 Jan 2023, v2.1~11); chain show D14.96	none	none
+D14.194	ok	research/upstream-dxvk/05 section 8 "Shared resources and interop"; chain show D14.358 (refines D14.194)	none	none
+D14.196	ok	expert/dxvk/06 section 3 ("Shader creation is validated"); src: dxvk src/d3d11/d3d11_device.cpp:2146-2229 (inner coverage, viewport/layer, stencil ref, fp64, sparse residency TIER_2 warnings and E_INVALIDARG), src/d3d11/d3d11_features.cpp:40-41 (doubles = shaderFloat64 && shaderInt64) at the pin	none	none
+D14.197	ok	expert/dxvk/06 section 3 "Identity"; src: dxvk src/d3d11/d3d11_device.cpp:3799-3890 (D3D11DXGIDevice::QueryInterface, ID3D11Debug -> E_NOINTERFACE) at the pin; chain show D14.39	none	none
+D14.198	ok	expert/dxvk/06 section 4 "Lazy binding", "Redundancy filtering"; src: dxvk git f2ab76c8 (author 19 Feb 2025, v2.6~125); chain show D14.16	none	none
+D14.199	ok	expert/dxvk/06 section 4 "Draw batching", "Render targets"; chain show D14.111	none	none
+D14.200	ok	expert/dxvk/06 section 5 table; src: dxvk src/d3d11/d3d11_context_def.cpp:35-140,220-238 at the pin	none	none
+D14.201	ok	expert/dxvk/06 section 5 "Replay"; chain show D14.106	none	none
+D14.202	ok	expert/dxvk/06 section 6 "Lifetime"; src: dxvk git 5c68150f (10 Dec 2025, v3.0~511); chain show D14.143	none	none
+D14.203	ok	expert/dxvk/06 sections 6 and 14; src: dxvk src/d3d11/d3d11_options.cpp:21-23,35; src/d3d11/d3d11_sampler.cpp:28-42 at the pin	none	none
+D14.204	ok	expert/dxvk/06 section 6 "Rasteriser"; src: dxvk git ef3ef871 (20 Oct 2026, v3.2~118), 1c284449 (author 10 Nov 2026, v3.2~50)	none	none
+D14.205	ok	expert/dxvk/06 section 7 table; src: dxvk D3D11Buffer::GetMemoryFlags() in src/d3d11/d3d11_buffer.cpp at the pin; chain show D14.30	none	none
+D14.206	ok	expert/dxvk/06 sections 7 and 14; src: dxvk src/d3d11/d3d11_options.cpp:9,37-54; src/util/config/config.cpp:386-389 at the pin; chain show D14.384	none	none
+D14.207	ok	expert/dxvk/06 section 7 MapBuffer and WaitForResource; src: dxvk src/d3d11/d3d11_context_imm.cpp:385-420; src/d3d11/d3d11_initializer.h:30 at the pin; chain show D14.131	none	none
+D14.208	ok	expert/dxvk/06 section 7 "Initial data", "Throttling"; src: dxvk src/d3d11/d3d11_initializer.h:27,30 at the pin; chain show D14.103, D14.353	none	none
+D14.209	ok	expert/dxvk/06 section 7 UpdateSubresource; src: dxvk src/d3d11/d3d11_context.cpp:5594-5614; src/d3d11/d3d11_context.h:78 at the pin	none	none
+D14.210	ok	expert/dxvk/06 section 8 table; src: dxvk src/d3d11/d3d11_context_imm.cpp:98-103,155-160; src/d3d11/d3d11_query.h:64-81; git show c276b56b and 6fd968e9; chain show D14.107	none	none
+D14.211	ok	expert/dxvk/06 section 8 table and section 14; src: dxvk git 6fd968e9 (5 Oct 2026, v3.2~197) diff; src/d3d11/d3d11_context_imm.cpp:1212-1221 at the pin	none	none
+D14.212	ok	expert/dxvk/06 section 8 "Multithread protection"; src: dxvk src/d3d11/d3d11_context_imm.cpp:23; d3d11_options.cpp:26 at the pin	none	none
+D14.213	ok	expert/dxvk/06 section 9; src: dxvk src/d3d11/d3d11_context.cpp:2702-2705 at the pin	none	none
+D14.214	ok	expert/dxvk/06 section 9; src: dxvk src/d3d11/d3d11_context.cpp:2724-2731 at the pin; chain show D14.38	none	none
+D14.215	ok	expert/dxvk/06 section 10 "Video"; src: dxvk src/d3d11/d3d11_device.cpp:3284-3294 at the pin; chain show D14.359	none	none
+D14.216	ok	expert/dxvk/06 section 10 "Annotations"; src: dxvk src/d3d11/d3d11_annotation.cpp:78-79,116-117 at the pin; chain show D14.99	none	none
+D14.217	ok	expert/dxvk/06 section 11 "Colour space and HDR"; src: dxvk src/dxgi/dxgi_options.cpp:172-194,238-245 at the pin; chain show D14.155	none	none
+D14.218	ok	expert/dxvk/06 section 11; src: dxvk src/dxgi/dxgi_output.cpp:178-179,464-491 at the pin	none	none
+D14.219	ok	expert/dxvk/06 section 12; src: dxvk src/dxgi/dxgi_adapter.cpp:137-153,300-317,479-484 at the pin; chain show D14.49, D14.360, D14.361	none	none
+D14.220	ok	expert/dxvk/06 sections 3 and 14; src: dxvk src/d3d11/d3d11_device.cpp:2012-2032 at the pin	none	none
+D14.221	ok	expert/dxvk/06 section 14; src: dxvk src/d3d11/d3d11_options.cpp:25; d3d11_texture.cpp:70; d3d11_context.cpp:923 at the pin	none	none
+D14.222	ok	expert/dxvk/06 section 14; src: dxvk src/util/config/config.cpp at the pin (counted: cachedDynamicResources 23, hideNvidiaGpu 13, customVendorId 13, next dxgi.maxFrameRate 8)	none	none
+D14.223	ok	expert/dxvk/06 sections 9 and 14; src: dxvk src/d3d11/d3d11_options.h:43-47; src/d3d11/d3d11_context.cpp (maxTessFactor push data, lines 52-67 of the HS setup) at the pin; chain show D14.252	none	none
+D14.224	ok	expert/dxvk/06 section 14; src: dxvk src/d3d11/d3d11_options.cpp:28; src/dxgi/dxgi_options.cpp:217; src/dxgi/dxgi_swapchain.cpp:357-358 at the pin; chain show S14.7, D14.365	none	none
