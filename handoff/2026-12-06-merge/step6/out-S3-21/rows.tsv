@@ -25,3 +25,5 @@ D19.103	ok	expert/dolphin/03 section 9 ("The arena"); src: dolphin Source/Core/C
 D19.104	ok	expert/dolphin/03 section 9 ("The handler"); src: dolphin Source/Core/Core/MemTools.cpp:266-325 at the pin; chain show D19.339	none	none
 D19.105	ok	expert/dolphin/03 section 9 ("Page-table fastmem"); src: dolphin git show 083f3a7e (author 2025-06-20), b0e2a28e (author 2025-12-28), 989a95a1 (2026-03-17), 4aaecbb1 (author 2026-04-03), Source/Android/app/build.gradle.kts:110 at the pin	none	none
 D19.107	ok	expert/dolphin/03 Pitfalls P6, section 9; src: dolphin Source/Core/Core/PowerPC/JitInterface.cpp:100-103 at the pin	none	none
+D19.108	ok	expert/dolphin/04 section 4 (tables, FallBackToInterpreter paragraph)	none	none
+D19.109	ok	expert/dolphin/04 section 4 (other FALLBACK_IF conditions, [inferred]); chain show D19.340	none	none
