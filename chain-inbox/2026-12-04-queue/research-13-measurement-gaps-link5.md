@@ -31,7 +31,6 @@ The fourth 1 Dec log's eleven heavy windows contradict D5.5: the windows marked 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| XGO1 | Whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone | `adb shell 'cat /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq; dumpsys thermalservice \| grep -m 1 "Thermal Status"'` idle, then 30 s after the game is in front; 1996800 and 1958400 at status 0 confirm the ceiling | The phone, cool | XGL2: whether the CPU or the GPU limits Ocarina outdoors |
 
 ## Corrections found
 

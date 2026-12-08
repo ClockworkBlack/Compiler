@@ -35,7 +35,6 @@ Read again in the stored 1 Dec 2026 log, the eleven heavy windows sort by camera
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JAO1 | How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found) | One cool-start Banana Native F7 session that passes through two or three GPU caps in one scene, read from its pace lines | The phone, cool | Whether the 1/clock projection (XGD2, JAL1) holds, and its error's sign (JAD26) |
 | JAO4 | Whether the Fold 7 exposes `current_avg`, the gauge's update period and the standard deviation of `current_now` at 1 s in a capped game (the gauge part is unknown) | `adb shell ls /sys/class/power_supply/battery/`; `f7 bench --sample-s 1` for 5 minutes | The phone, adb | Whether 1-second watt samples carry more than 5-second ones |
 
 ## Corrections found

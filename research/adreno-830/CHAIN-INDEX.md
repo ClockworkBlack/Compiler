@@ -197,7 +197,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as UED18 |
 | Claims | D10.242, D10.243, D10.244, D10.245, D10.246, D11.110, D11.141, D11.142, D11.143, D11.144, D12.433, D12.434, D12.435, D12.436, D12.437, D12.438, D12.439, D12.440, D12.441, D12.442, D12.443, D16.79, D16.80, D16.81 |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
-| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1 |
+| Forward look, to about March 2027 | **not cited yet**; staged as UED5 |
 | 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
 | · Takeaway | **not cited yet**; staged as UED18 |
 | · Cited Findings | **not cited yet**; staged as UED18 |

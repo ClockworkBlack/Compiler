@@ -1,6 +1,6 @@
 # expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
 
-> **Slice:** `expert-link14` · **Prefix:** `QF` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 3 data lines (as staged: 10 of 12) (src)
+> **Slice:** `expert-link14` · **Prefix:** `QF` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines (as staged: 10 of 12) (src)
 
 DXVK's own rules for AI help, re-read in the pinned tree, and the precise form of DXVK's driver gate. The point that matters on the Fold 7: the gate asks for Vulkan 1.3, but three of its required extensions (`VK_KHR_maintenance5`, `VK_KHR_maintenance6`, `VK_KHR_load_store_op_none`) sit at Android API level 35 in Mesa's allow list, and Mesa's `android-strict` option is on by default, so a strict Turnip built for level 34 or lower hides them and cannot run DXVK at the pin (or any DXVK since 2.7, which made maintenance5 required). The invariants section restates facts staged in `expert-link12` or held in the chain.
 
@@ -18,7 +18,6 @@ DXVK's own rules for AI help, re-read in the pinned tree, and the precise form o
 |---|---|---|---|---|---|
 | QFD5 | The expert rule for this repository: a session may triage, reproduce, bisect and write a patch the owner understands for DXVK, keeping commit messages short and about why; it must not open or draft an upstream issue or pull request | [inferred] | report | [expert/00-ai-rules](../../expert/00-ai-rules.md), "DXVK" | link 14: governs any DXVK patch for GameNative's packages |
 | QFD6 | DXVK at the pin refuses a device below Vulkan 1.3 in `DxvkDeviceCapabilities::checkDeviceCompatibility()` with "Device does not support Vulkan 1.3" (`DxvkVulkanApiVersion` is `VK_API_VERSION_1_3`, `src/dxvk/dxvk_instance.h`), then one without a graphics queue, then one missing a required row of `getFeatureList()` (53 rows end in `true` in `src/dxvk/dxvk_device_info.cpp`) | [doc] | src | [expert/01](../../expert/01-stack-on-the-fold7.md), section 7 | link 14: held as D14.1, D14.2; the count of 53 re-read at the pin |
-| QFD9 | Mesa's meson option `android-strict` defaults to true (`meson.options`); with it, each KHR extension is exposed only when `ANDROID_API_LEVEL` (set from `-Dplatform-sdk-version`) reaches its entry in `ALLOWED_ANDROID_VERSION` (`src/vulkan/util/vk_extensions.py`, `c_android_condition()`); `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none` are at 35 | [doc] | src | [expert/01](../../expert/01-stack-on-the-fold7.md), section 7 | link 12: a Turnip built strict for SDK 34 or lower fails DXVK's gate on the Fold 7; most fork builds turn strict off or target a newer SDK [inferred] |
 
 ## Logic
 

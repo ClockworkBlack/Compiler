@@ -55,7 +55,6 @@ These sections describe how FEX (upstream main at the pin `efe2bb7`, FEX-2611 + 
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| VWO2 | Whether any GameNative FEXCore preset sets `X87ReducedPrecision` | Read GameNative's preset table at `14c5905` (v1.4.1) for `FEX_X87REDUCEDPRECISION` | desk | Whether x87 code in the game runs at reduced precision by default (VWD22) |
 
 ## Corrections found
 

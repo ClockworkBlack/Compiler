@@ -1,6 +1,6 @@
 # expert/dxvk, link 12: what DXVK expects of Turnip: memory, Direct3D 9 paths, required extensions and the watch list
 
-> **Slice:** `expert-dxvk-link12` · **Prefix:** `VC` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 4 of 4 data lines (as staged: 11 of 12)
+> **Slice:** `expert-dxvk-link12` · **Prefix:** `VC` · **Sections:** 7 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 3 data lines (as staged: 11 of 12)
 
 > **Folded into the chain on 6 Dec 2026:** VCD1 to VCD12 are chain D30.84 to D30.95; VCL1 to VCL3 are L12.32, L12.73, L14.10, L14.22; VCO1 is O14.1 and VCO2 is O12.17. VCD9 is folded without its commit date (21 Oct 2026), which the report does not give; VCD10 gains the issue's driver, Adreno 840 and close date from the report's table. Sections that staged nothing new are cited from M30.6.
 
@@ -25,7 +25,6 @@ These sections tie DXVK's behaviour to what Turnip offers, checked in DXVK (pin 
 | VCD4 | DXVK's Direct3D 9 `d3d9.floatEmulation=auto` picks the strict emulation only on drivers with `hasMulz` (RADV, NVK, AMD's open driver 2.0.316 or later, and at the pin Nvidia 565.57.1 or later); Turnip and Qualcomm's driver get `Enabled`, the faster emulation, in 2.4.1 and at the pin alike. | [doc] | src | [expert/dxvk/07](../../expert/dxvk/07-d3d9-and-d3d8.md), section 6 | link 12, link 14; new: a Direct3D 9 game on either Adreno driver runs with the non-strict float rule |
 | VCD5 | Turnip reports `VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU` (`tu_device.cc`), so with `d3d9.deviceLocalConstantBuffers` at Auto DXVK's Direct3D 9 writes shader constants to one host-visible buffer that the GPU reads directly, with no copy to device-local memory. | [doc] | src | [expert/dxvk/07](../../expert/dxvk/07-d3d9-and-d3d8.md), section 6 | link 12, link 14; new; the phone's Turnip fork is assumed to report the same type [inferred] |
 | VCD6 | DXVK's `ProcessVertices()` needs `vertexPipelineStoresAndAtomics` (2.4.1 also `shaderInt8`); without it it logs 'D3D9DeviceEx::ProcessVertices: SWVP emu unsupported (vertexPipelineStoresAndAtomics)' and writes nothing; upstream Turnip sets that feature true always and `geometryShader` on every chip but A702, so on Turnip it takes the geometry-shader path. | [doc] | src | [expert/dxvk/07](../../expert/dxvk/07-d3d9-and-d3d8.md), section 10 | link 12, link 14; new |
-| VCD12 | DXVK's Direct3D 9 reports any GPU not from Nvidia, AMD or Intel as an AMD Radeon RX 6700 XT only since `d121ec5d` (first in 2.7); 2.4.1 passes the real vendor ID through. | [doc] | src | [expert/dxvk/README](../../expert/dxvk/README.md), "By symptom on the phone" | link 12, link 14; qualifies the index's symptom row for GameNative's default 2.4.1-gplasync (D14.22) |
 
 ## Logic
 

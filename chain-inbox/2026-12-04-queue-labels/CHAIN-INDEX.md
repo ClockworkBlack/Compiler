@@ -162,7 +162,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 14: the stack note's map, how to check which layer ran, and what was moving at the pin
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 0 data, 1 logic, 0 open items (not in the chain yet)
 
 ### expert-link19.md
 
@@ -386,7 +386,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: the fact-checks of the error-bars and CPU-heat notes, and the GPU-clock trace recipe
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7-01.md
 
@@ -440,16 +440,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link10-02.md
 
 - **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 9 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -727,9 +727,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link12.md
 
 - **Title:** research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan
-- **Labels used:** [doc] [report] [lead]
+- **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-link13-01.md
 

@@ -2594,27 +2594,6 @@
    "from": ""
   },
   {
-   "id": "QBD11",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) re-reads every cited project, pull request, page and feed and commits what changed; its daily run stays off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/pool/README.md`",
-   "belongs_to": "link 16 (housekeeping): an owner step",
-   "links": [
-    16
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QGD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -5204,32 +5183,6 @@
    "from": ""
   },
   {
-   "id": "VCD12",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:28",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D14.22: compare before folding in"
-   ],
-   "text": "DXVK's Direct3D 9 reports any GPU not from Nvidia, AMD or Intel as an AMD Radeon RX 6700 XT only since `d121ec5d` (first in 2.7); 2.4.1 passes the real vendor ID through.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/dxvk/README](../../expert/dxvk/README.md), \"By symptom on the phone\"",
-   "belongs_to": "link 12, link 14; qualifies the index's symptom row for GameNative's default 2.4.1-gplasync (D14.22)",
-   "links": [
-    12,
-    14
-   ],
-   "touches": [
-    "D14.22"
-   ],
-   "from": ""
-  },
-  {
    "id": "VDD4",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -7242,23 +7195,6 @@
    "from": ""
   },
   {
-   "id": "VWO2",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:58",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether any GameNative FEXCore preset sets `X87ReducedPrecision`",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "desk"
-  },
-  {
    "id": "VXD2",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -8313,52 +8249,10 @@
    "from": ""
   },
   {
-   "id": "QCD2",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link0.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "no link named"
-   ],
-   "text": "The expert notes' labels: `[src]` (read at the pin, with a path and symbol), `[log]` (git history, with a hash), `[doc]` (project documentation), `[web]` (another page, with its date), `[F7]`, `[other]`, `[inferred]`, `[lead]`. `[src]`, `[log]` and `[web]` are finer splits of the FPS research's `[doc]`",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/CONVENTIONS](../../expert/CONVENTIONS.md), section 2",
-   "belongs_to": "no link: method; maps every expert `[src]`, `[log]`, `[web]` to the chain's `[doc]` when folded",
-   "links": [],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QCD4",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link0.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "no link named"
-   ],
-   "text": "The expert notes cite a path and a symbol, never a line number; `expert/tools/check_anchors.py` reports a code span of the form `file.ext:NN` as an error (\"line numbers rot\")",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/CONVENTIONS](../../expert/CONVENTIONS.md), section 2; `expert/tools/check_anchors.py`, `check_file()`",
-   "belongs_to": "no link: method; an expert anchor survives a pin move; a chain Source cell to an expert note should cite its section, not a line",
-   "links": [],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "QCD8",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link0.md:22",
+   "where": "chain-inbox/2026-12-04-queue/expert-link0.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -8392,27 +8286,6 @@
    "belongs_to": "link 13: which FEX module a crash names tells 64-bit from 32-bit code (the Rockstar launcher's helpers)",
    "links": [
     13
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "QED8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link13.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "In Mesa (pin `d6cc2dc2e495`) `tu_override_uncached_as_cache_coherent` is a drirc option, default false (\"Only useful under x86 emulation where memory accesses tend to be atomic\", `src/freedreno/vulkan/tu_drirc_gen.py`). When it is on and the device has cached-coherent memory, `tu_device.cc` records `preferred_uncached_as_cached_index`, and `tu_knl.cc` allocates each request whose flags are DEVICE_LOCAL, HOST_VISIBLE and HOST_COHERENT without HOST_CACHED as that cached-coherent type",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 5",
-   "belongs_to": "link 12: DXVK's and VKD3D's upload buffers become CPU-cached under FEX",
-   "links": [
-    12
    ],
    "touches": [],
    "from": ""
@@ -8462,48 +8335,6 @@
     "D14.1",
     "D14.2"
    ],
-   "from": ""
-  },
-  {
-   "id": "QFD9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-link14.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Mesa's meson option `android-strict` defaults to true (`meson.options`); with it, each KHR extension is exposed only when `ANDROID_API_LEVEL` (set from `-Dplatform-sdk-version`) reaches its entry in `ALLOWED_ANDROID_VERSION` (`src/vulkan/util/vk_extensions.py`, `c_android_condition()`); `VK_KHR_maintenance5`, `VK_KHR_maintenance6` and `VK_KHR_load_store_op_none` are at 35",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 7",
-   "belongs_to": "link 12: a Turnip built strict for SDK 34 or lower fails DXVK's gate on the Fold 7; most fork builds turn strict off or target a newer SDK [inferred]",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
-   "id": "WID9",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link11-01.md:29",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's `tu_bo_init_new_explicit_iova()` (`tu_knl.cc`) swaps an uncached memory request for the cached-coherent type when the drirc option `tu_override_uncached_as_cache_coherent` set `preferred_uncached_as_cached_index`.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
-   "belongs_to": "link 12; the consumer of FEX's variable (WCD38)",
-   "links": [
-    12
-   ],
-   "touches": [],
    "from": ""
   },
   {
@@ -9728,31 +9559,10 @@
    "from": ""
   },
   {
-   "id": "WOD8",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "drirc `tu_emulate_second_queue`, set by `00-turnip-defaults.conf` for the engine \"android framework\", exposes a second graphics queue that shares the first's kernel context (`vk_queue_set_emulated()`).",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 6",
-   "belongs_to": "link 12: applies only when Android's own framework uses Turnip, not in GameNative",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "WOD18",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:36",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9773,7 +9583,7 @@
    "id": "WOD22",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:37",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9794,7 +9604,7 @@
    "id": "WOD23",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -9815,7 +9625,7 @@
    "id": "WOD24",
    "kind": "D",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:40",
+   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link12-05.md:39",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -10084,27 +9894,6 @@
    "from": ""
   },
   {
-   "id": "WHD6",
-   "kind": "D",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/expert-mesa-link2.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Turnip's `ir3_nir_lower_io()` (`src/freedreno/ir3/ir3_nir.c`) lowers shader inputs and outputs with `nir_lower_io_lower_64bit_to_32 \\| nir_lower_io_use_interpolated_input_intrinsics`, so 64-bit varyings become 32-bit pairs and fragment inputs become `load_interpolated_input` with a `nir_io_semantics` slot.",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), section 10",
-   "belongs_to": "link 12",
-   "links": [
-    12
-   ],
-   "touches": [],
-   "from": ""
-  },
-  {
    "id": "XGD3",
    "kind": "D",
    "folder": "2026-12-04-queue",
@@ -10128,23 +9917,6 @@
     "D7.14"
    ],
    "from": ""
-  },
-  {
-   "id": "XGO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md:34",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, cool"
   },
   {
    "id": "XLL2",
@@ -10345,33 +10117,10 @@
    "from": ""
   },
   {
-   "id": "YRO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "names lines that no longer stand: O9.2"
-   ],
-   "text": "Whether the arena holds for 30 minutes on this driver (`maps-open-long-session`)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    9
-   ],
-   "touches": [
-    "O9.2"
-   ],
-   "from": "The phone, a cool start"
-  },
-  {
    "id": "YRO4",
    "kind": "O",
    "folder": "2026-12-04-queue",
-   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:34",
+   "where": "chain-inbox/2026-12-04-queue/research-memory-maps-link18.md:33",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -11663,27 +11412,6 @@
    "from": "JMD1, QED6, C14.4"
   },
   {
-   "id": "JMO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/expert-link14-01.md:30",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "The machine type (x86-64 or ARM64EC) of the `d3d11.dll` and `dxgi.dll` in each DXVK package GameNative offers, 2.4.1-gplasync first",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    14
-   ],
-   "touches": [
-    "C14.4"
-   ],
-   "from": "the phone or the component archive; a pc"
-  },
-  {
    "id": "NUD4",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -12240,27 +11968,10 @@
    "from": "KZD51, KZD52, KZD55, D7.30, L7.28"
   },
   {
-   "id": "JAO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "How Ocarina's GPU frame time scales with the Adreno 830's clock and bus steps (no study of Adreno frame time against clock was found)",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
-   "from": "The phone, cool"
-  },
-  {
    "id": "JAO4",
    "kind": "O",
    "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:39",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-02.md:38",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -12422,53 +12133,6 @@
     "D18.2"
    ],
    "from": "LAD1, LAD2, D18.2"
-  },
-  {
-   "id": "ULD1",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D15.26, O15.3: compare before folding in"
-   ],
-   "text": "VKD3D-Proton's tag v3.2 exists: its `CHANGELOG.md` at ref `v3.2` (raw file of HansKristian-Work/vkd3d-proton, opened 4 Dec 2026; release date not readable from here) opens with \"## 3.2\": \"Descriptor heap now default … across the board\", the old descriptor-buffer path kept \"behind a `VKD3D_CONFIG=no_descriptor_heap` flag\", descriptor-heap robustness on by default, and the dxil-spirv control-flow structurizer \"completely rewritten\". The horizon note of 3 Dec gave 3.2 \"no date\".",
-   "labels": [
-    "[doc]"
-   ],
-   "label": "[doc]",
-   "source": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Forward look, to about March 2027\"",
-   "belongs_to": "link 15; adds to D15.26 (3.1 as the last \"stable\" release) and answers part of O15.3 (a build with the flipped heap default now exists; whether GameNative offers it is unread); contradicts the forward look's \"no date\" (newer)",
-   "links": [
-    15
-   ],
-   "touches": [
-    "D15.26",
-    "O15.3"
-   ],
-   "from": ""
-  },
-  {
-   "id": "UMO1",
-   "kind": "O",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-02.md:35",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "text": "Which panel rate a 20 fps vote gives on this phone: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the doctor's modes (120, 80, 60, 48, 30, 24, 10) [inferred]",
-   "labels": [],
-   "label": "",
-   "source": "",
-   "belongs_to": "",
-   "links": [
-    18
-   ],
-   "touches": [
-    "D18.28"
-   ],
-   "from": "the phone, a 20 cap session"
   },
   {
    "id": "UED14",
@@ -13571,32 +13235,6 @@
    ],
    "touches": [
     "L12.9"
-   ],
-   "from": ""
-  },
-  {
-   "id": "KED8",
-   "kind": "D",
-   "folder": "2026-12-04-queue-labels",
-   "where": "chain-inbox/2026-12-04-queue-labels/research-link12.md:26",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches L3.15: compare before folding in"
-   ],
-   "text": "A translator fix branch (`oot30-xlate`) cut a GPU probe from 158 to 53 ms on Turnip (report 07, labelled measured; runner and device not named, needs the branch's notes)",
-   "labels": [
-    "[lead]"
-   ],
-   "label": "[lead]",
-   "source": "[07-closing-open-challenges-banana-anka](../../research/07-closing-open-challenges-banana-anka.md), section 2",
-   "belongs_to": "link 12; with L3.15 (Turnip about 20 % behind here)",
-   "links": [
-    3,
-    12
-   ],
-   "touches": [
-    "L3.15"
    ],
    "from": ""
   },

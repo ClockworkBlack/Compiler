@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1140; pass: 1140; fail: 0.
-- Lines that touch an existing chain line (compare them first): 188.
+- Staged lines: 1123; pass: 1123; fail: 0.
+- Lines that touch an existing chain line (compare them first): 185.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -41,7 +41,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | QYD3 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-09.md:36` | touches D19.31: compare before folding in |
 | QZD5 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:37` | touches D19.31: compare before folding in |
 | QZD16 | `chain-inbox/2026-12-04-queue/expert-dolphin-link19-10.md:43` | touches D19.14: compare before folding in |
-| VCD12 | `chain-inbox/2026-12-04-queue/expert-dxvk-link12.md:28` | touches D14.22: compare before folding in |
 | VDD4 | `chain-inbox/2026-12-04-queue/expert-dxvk-link13.md:18` | touches D2.34: compare before folding in |
 | VED1 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:36` | touches D14.39: compare before folding in |
 | VED3 | `chain-inbox/2026-12-04-queue/expert-dxvk-link14-01.md:37` | touches B14.5: compare before folding in |
@@ -144,7 +143,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KZD31 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:29` | names lines that no longer stand: O7.1; touches O7.1: compare before folding in |
 | KZD54 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link5-01.md:30` | touches D7.15: compare before folding in |
 | JED2 | `chain-inbox/2026-12-04-queue-labels/research-13-measurement-gaps-link7-01.md:18` | touches C7.1: compare before folding in |
-| ULD1 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link10-01.md:36` | touches D15.26, O15.3: compare before folding in |
 | UED14 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:34` | touches D11.43: compare before folding in |
 | UED15 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-01.md:35` | touches D11.43: compare before folding in |
 | UJD11 | `chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-05.md:34` | touches D12.15: compare before folding in |
@@ -174,7 +172,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | KCD20 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:29` | touches D12.10, D12.12: compare before folding in |
 | KCD21 | `chain-inbox/2026-12-04-queue-labels/research-link11-01.md:30` | touches D12.46: compare before folding in |
 | KED5 | `chain-inbox/2026-12-04-queue-labels/research-link12.md:25` | touches L12.9: compare before folding in |
-| KED8 | `chain-inbox/2026-12-04-queue-labels/research-link12.md:26` | touches L3.15: compare before folding in |
 | UYD2 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:28` | touches D10.20, D13.23: compare before folding in |
 | UYD3 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:29` | touches D13.42: compare before folding in |
 | UYD5 | `chain-inbox/2026-12-04-queue-labels/research-link13-02.md:31` | touches D13.35: compare before folding in |

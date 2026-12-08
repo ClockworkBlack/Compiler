@@ -21,5 +21,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Data | **not cited yet**; staged as QBD1, QBD11 |
+| Data | **not cited yet**; staged as QBD1 |
 | Open items | **not cited yet** |

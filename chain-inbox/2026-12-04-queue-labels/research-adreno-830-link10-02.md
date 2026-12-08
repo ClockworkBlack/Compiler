@@ -32,7 +32,6 @@ The newest facts here come from Qualcomm's own KGSL tree, read again at its sour
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| UMO1 | Which panel rate a 20 fps vote gives on this phone: 20, 40, 60 or 120 Hz. Expected: 60 or 120 Hz, as 20 Hz is not among the doctor's modes (120, 80, 60, 48, 30, 24, 10) [inferred] | One Banana Native F7 session at the 20 cap, cool start; read patch 0010's live panel line, or Developer options › Show refresh rate | the phone, a 20 cap session | whether a 20 cap frame waits on an even refresh; with YFD19 and D18.28 |
 
 ## Corrections found
 

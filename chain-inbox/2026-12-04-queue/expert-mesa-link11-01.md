@@ -1,6 +1,6 @@
 # expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
 
-> **Slice:** `expert-mesa-link11-01` · **Prefix:** `WI` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines (as staged: 17 of 27)
+> **Slice:** `expert-mesa-link11-01` · **Prefix:** `WI` · **Sections:** 13 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 17 of 27)
 
 These sections describe how upstream Turnip (Mesa main at `d6cc2dc2e4`, 3 Dec 2026) runs on Qualcomm's KGSL kernel driver, the path GameNative's Turnip takes on the Fold 7, and how the Adreno 830 is identified and described. Most of it belongs to link 12 (Turnip) rather than link 11 (Qualcomm's driver), and two findings tighten chain lines from the source: Turnip's heap is 75 % of RAM with no address-space cap on KGSL, which gives exactly D12.56's 11,327 MiB from the phone's 15,103 MiB; and Turnip reports the KGSL chip id as `deviceID`, so the probe's "device 0x0001" (D11.47) is the low half of 0x44050001, the revision-2 id of D11.46. A builds-window finding for link 12: Mesa main from 25 Aug to 12 Nov 2026 ran on KGSL without a working 4 GiB IB1-rollover workaround, which covers the bases of Turnip Gen8 V38 and V39.
 
@@ -26,7 +26,6 @@ These sections describe how upstream Turnip (Mesa main at `d6cc2dc2e4`, 3 Dec 20
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| WID9 | Turnip's `tu_bo_init_new_explicit_iova()` (`tu_knl.cc`) swaps an uncached memory request for the cached-coherent type when the drirc option `tu_override_uncached_as_cache_coherent` set `preferred_uncached_as_cached_index`. | [doc] | report | [expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5 | link 12; the consumer of FEX's variable (WCD38) |
 
 ## Logic
 

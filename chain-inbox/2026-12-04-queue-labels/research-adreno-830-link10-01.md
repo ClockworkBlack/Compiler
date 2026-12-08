@@ -1,6 +1,6 @@
 # research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
 
-> **Slice:** `research-adreno-830-link10-01` · **Prefix:** `UL` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines (as staged: 19 of 23) (marked `src` or `repo`)
+> **Slice:** `research-adreno-830-link10-01` · **Prefix:** `UL` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines (as staged: 19 of 23) (marked `src` or `repo`)
 
 The most important finding is newer than the notes: VKD3D-Proton's tag v3.2 now exists (its changelog at that ref was opened on 4 Dec 2026), with descriptor heaps on by default and a per-sample shading fix that "massively improved performance on Turnip in some edge cases", where the horizon note of 3 Dec still gave 3.2 "no date". Most of these 20 sections restate facts the chain already holds (links 10, 11, 18 and 19 took the platform note and the horizon in on 3 Dec) or that the earlier slice UE staged from the horizon's Claims. What is new here: the Notebookcheck short-run scores of the Fold 7 review unit, the Galaxy S25 Ultra and the Honor Magic7 Pro (read again in the performance fact-check), the 8 Elite tuner's GPU step list, Android API facts on frame-rate strategy, producer throttling, ADPF and the game category, and the one transitional swapchain after the 1 Dec unfold (read in the stored log). Four lines could be checked only in the notes.
 
@@ -33,7 +33,6 @@ The most important finding is newer than the notes: VKD3D-Proton's tag v3.2 now 
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| ULD1 | VKD3D-Proton's tag v3.2 exists: its `CHANGELOG.md` at ref `v3.2` (raw file of HansKristian-Work/vkd3d-proton, opened 4 Dec 2026; release date not readable from here) opens with "## 3.2": "Descriptor heap now default … across the board", the old descriptor-buffer path kept "behind a `VKD3D_CONFIG=no_descriptor_heap` flag", descriptor-heap robustness on by default, and the dxil-spirv control-flow structurizer "completely rewritten". The horizon note of 3 Dec gave 3.2 "no date". | [doc] | src | [adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), "Forward look, to about March 2027" | link 15; adds to D15.26 (3.1 as the last "stable" release) and answers part of O15.3 (a build with the flipped heap default now exists; whether GameNative offers it is unread); contradicts the forward look's "no date" (newer) |
 
 ## Logic
 

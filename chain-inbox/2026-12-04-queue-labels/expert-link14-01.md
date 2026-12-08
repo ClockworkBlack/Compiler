@@ -27,7 +27,6 @@ Most important: the DXVK log line that names the build's target CPU ("Build:") c
 
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
-| JMO1 | The machine type (x86-64 or ARM64EC) of the `d3d11.dll` and `dxgi.dll` in each DXVK package GameNative offers, 2.4.1-gplasync first | Read the PE header of each DLL from the container's system folders, or from GameNative's downloaded component archive, on a pc (`file` or `objdump -f`). Expected: x86-64 for 2.4.1-gplasync, as on the AYN Thor (QED4) | the phone or the component archive; a pc | whether a DXVK A/B (C14.4) also changes what FEX translates |
 
 ## Corrections found
 

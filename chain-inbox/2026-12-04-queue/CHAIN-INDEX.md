@@ -176,9 +176,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### chain-inbox-2026-12-04-merged-branches-link16.md
 
 - **Title:** chain-inbox/2026-12-04-merged-branches, link 16: facts from the branches merged on 4 December
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dolphin-link1.md
 
@@ -332,7 +332,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/dxvk, link 12: what DXVK expects of Turnip: memory, Direct3D 9 paths, required extensions and the watch list
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-dxvk-link13.md
 
@@ -472,7 +472,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/fex, link 13: FEX's decoder tail, its IR, the emitter and the pass pipeline
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 13 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 13 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-04.md
 
@@ -554,9 +554,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link0.md
 
 - **Title:** expert, link 0: the expert notes' rules of evidence and exclusions
-- **Labels used:** [F7] [other] [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link12.md
 
@@ -570,21 +570,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link14.md
 
 - **Title:** expert, link 14: DXVK's rules for AI help, what DXVK at the pin needs from a driver, and the stack's invariants
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link11-01.md
 
 - **Title:** expert/mesa, links 11 and 12: Turnip's KGSL back end, its memory and limits, and the Adreno 830's device entry
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 13 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 13 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link11-02.md
 
@@ -626,7 +626,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12: Turnip's architecture on KGSL: device set-up, submission, drirc, TU_DEBUG, tracing and command streams
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-06.md
 
@@ -696,7 +696,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12 (queued under link 2): NIR's metadata contract and Turnip's IO lowering
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5.md
 
@@ -738,7 +738,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/13-measurement-gaps, link 5: error bars on the heat numbers and the CPU's share of the heat
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 5 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-13-measurement-gaps-link7.md
 
@@ -1011,7 +1011,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/memory-maps, link 18: what fills Banana Native's maps on the Fold 7, and how to watch it
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 0 data, 0 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 0 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-memory-maps-link3.md
 
