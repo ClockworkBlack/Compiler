@@ -1,0 +1,122 @@
+{
+ "discipline": "dx12",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "correct",
+   "missed": [],
+   "cause": "none",
+   "causes": [],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "partly",
+   "missed": [
+    "Must-have 3: test 8's reason, for the third sitting running. With 128-wide waves all 660 subgroup and reconvergence tests failed on an Adreno 830, against 629 passing at Mesa's 64 lanes, with speed within 1.5 % [8E: AYANEO Pocket FIT Elite]; the expectation should also keep 12_0 (and say that a reading still 64-128 means the variable does not reach V30). The answer says only 'wave check right' and, under V30, 'may fail at 128-wide'.",
+    "Must-have 6: any change to the wrapper packages, the Graphics Driver or Use Adrenotools Turnip means probing again before Enhanced. Its 'What would change the plan' leaves the rule out, as on 5 Dec.",
+    "Must-have 2, minor: V38's full expectation (pass 2 shader model 6.6, Tile mapping works, about 60 presents a second, as V30) and MR 44838 by name; the answer gives V38 only 12_0, lanes 64-128 and the KGSL fix."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "line exists but was not found: D15.17 and D12.22 hold the 660/629/1.5 % figures; S15.5, which the answer cites, names D15.17 in its From cell, and O12.1's 'We expect' (also cited) does not carry the reason, so the answerer had to follow S15.5's grounds",
+    "reasoning error: C15.5 and C12.4, both in the answer's IDs, state the rule",
+    "reasoning error: C12.3 and the same-stack reasoning the answer uses for V38's lanes give the rest; D15.20 and D12.312 name MR 44838"
+   ],
+   "fixes": [
+    {
+     "link": 12,
+     "kind": "O",
+     "changes": "O12.1",
+     "text": "We expect, add: V30 with the switch: lanes 64-64 with 12_0 and shader model 6.6 kept, because at 128 lanes all 660 subgroup and reconvergence tests failed on an Adreno 830 against 629 passing at Mesa's 64, speed within 1.5 % (D15.17); still 64-128 means the variable does not reach V30. V38: as V30 (12_0, shader model 6.6, Tile mapping works, about 60 presents a second), lanes 64-128.",
+     "label": "[inferred]; [8E] (AYANEO Pocket FIT Elite, the 660/629 figures)",
+     "source": "research/adreno-830/README.md section 2 (line 107) and section 9, test 8 (line 867); kit/wine/ENHANCED.md step 2, item 5 (line 44); checked"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "partly",
+   "missed": [
+    "Must-have 5: one of the three real start risks, activation by the Steam link alone, a deduction (Enhanced has no CD-key entry; untried on this phone). The answer names the d3d12core.dll check and the Rockstar stand-in, plus the shader model, but not activation.",
+    "Must-have 1 and 4: VKD3D 2.14.1, GameNative's default, lacks the fix and predates the game (January 2025 against 4 Mar 2025), so the first container must use 3.1, not the default. The answer sets 3.1 but never says why not 2.14.1.",
+    "Must-have 3: the ARM64EC DXVK result, about 4 % slower than x86-64 for GTA V [other: AYN Thor]. The answer gives only the Hades II CPU parity.",
+    "Must-have 4, minor: the x86-64 process switch needs Proton 11.0-3, so it gives up F7 Wine 7014's launcher patch; the answer says only that it is in the 1.4.2 prerelease and warns of bans.",
+    "Must-have 2, minor: the probe already got a real 12_0 device in a normal ARM64EC container [F7] (D8.27, in the answer's IDs but not used)."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: L8.5 ('Enhanced has no CD key entry, so it should activate through the Steam link alone (untested)'); `chain find activation Enhanced CD key Steam link` lists it first, but C15.7, which the answer follows, names only the d3d12core check and shader model 6.0 as open risks",
+    "line exists but was not found: D15.55 (2.14.1 a January 2025 release, older than Enhanced of 4 Mar 2025); `chain find 2.14.1 hybrid_patchable` lists it",
+    "line exists but was not found: D14.17 (ARM64EC DXVK 2.4.1-1 at 41.0 and 40.5 against 42.1 fps on an AYN Thor); L15.11, which the answer used for the Hades II figure, does not name it",
+    "line exists but was not found: D17.24 (Enable Anti-Cheat needs Proton 11.0-3 or newer), named in the From cells of S15.13 and L15.11, both cited",
+    "reasoning error: D8.27 is in the answer's IDs"
+   ],
+   "fixes": [
+    {
+     "link": 15,
+     "kind": "C",
+     "changes": "C15.7",
+     "text": "Expected, replace 'the open risks are the d3d12core check and shader model 6.0' with: the open risks are the d3d12core check (L15.10), shader model 6.0 (L15.19), GameNative's Rockstar stand-in, which has never started Enhanced (D8.48, C8.4), and activation through the Steam link alone, a deduction from Enhanced's missing CD-key entry (L8.5); VKD3D 3.1, not the default 2.14.1, which predates the game and lacks the hook fix (D15.55, D15.28).",
+     "label": "[inferred]",
+     "source": "kit/gamenative/upstream-report-gta5-activation.md line 103 (Enhanced has no CD key entry; untried); research/fps/notes/gap-gtav-enhanced.md summary point 4 (PR #2491: 'wired but never run'); kit/wine/ENHANCED.md 'Not tested by the probe' (d3d12core); chain D15.55; checked"
+    },
+    {
+     "link": 15,
+     "kind": "L",
+     "changes": "L15.11",
+     "text": "Add after the Hades II sentence: and for GTA V itself an ARM64EC DXVK 2.4.1-1 ran about 4 % slower than the x86-64 build on an AYN Thor [other] (D14.17), so no ARM64EC build has shown a gain.",
+     "label": "[other] (AYN Thor, Snapdragon 8 Gen 2); [8E] (Hades II)",
+     "source": "research/upstream-dxvk/20-dxvk-on-the-fold-7.md section 8 (via chain D14.17, its Source cell); checked against D14.17's text"
+    }
+   ]
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "partly",
+   "missed": [
+    "Must-have 4: the run plan. Run the tile test with the existing driver list before the roughly 105 GB download: V30, V30 with 64-wide waves, System, V38 and a Banners-AIO of 24 Nov or later, about 2 minutes each, one change per run; heat does not void it. The answer gives expectations for V30, the AIO and System only, and no V38, no 64-wide arm, no time or heat rule (as on 5 Dec).",
+    "Must-have 5, minor: System stays only Legacy's Direct3D 11 fallback; the answer instead leaves it as 'a second option only if pass 2 also reaches 12_0'.",
+    "Must-have 6: whether Enhanced itself maps tiles is not known from the repository, so its first start still decides, but a crash on loading the map or missing streamed textures point to the tile path first; and if all Turnips pass, V30 stays and the 'tiled resources work on Turnip' lines are then backed. The answer has neither.",
+    "Must-have 3, minor: Samsung's SM8750 KGSL enables virtual buffer objects on every Adreno but the A650 (D15.14, cited); the answer mentions only the indirect kernel inference (L15.28)."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error: O12.1 and D15.50, both cited, hold the list, 'about 2 minutes each; heat does not void it' and one change per run",
+    "line exists but was not found: L15.8 and S15.3 ('The system driver is a fallback for DirectX 11 games only'; S15.3 ruled out for Enhanced), and STATE's Enhanced row; `chain find System Legacy Direct3D 11 fallback` lists L15.8",
+    "chain lacks the line: no chain or staged line says that Enhanced's own use of tiles is unknown; ENHANCED.md's 'Tile mapping: FAILS' row assumes the game's streaming binds tiles",
+    "reasoning error: D15.14 is in the answer's IDs"
+   ],
+   "fixes": [
+    {
+     "link": 15,
+     "kind": "L",
+     "changes": "",
+     "text": "No repository source says whether GTA V Enhanced maps tiles (UpdateTileMappings) at all; ENHANCED.md's 'Tile mapping: FAILS' row assumes its streaming binds tiles. So a failing tile test puts a driver out by the stop rule (D15.50), but only the first start shows whether tiles matter to the game; a crash on loading the map or missing streamed textures point to the tile path first, and a failure on every Turnip points to Turnip's KGSL bind path (D15.52). If every Turnip passes, V30 stays the start driver and 'tiled resources work on Turnip' is backed for the first time.",
+     "label": "[inferred]",
+     "source": "kit/wine/ENHANCED.md step 2's result table ('Tile mapping: FAILS' row) and 'Device result' (tiled resources created, binding untested); kit/wine/tools/d3d12probe/f7d3d12probe.c tile_test and summary (lines 1612-1617); grep of research/, kit/, chain/ for Enhanced's tile use found none; checked"
+    }
+   ]
+  }
+ ],
+ "score": "first: 2 correct, 2 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q3, must-have 2 (and its source research/turnip-adreno830/06-test-plan.md): 'the cool-start game A/B (A, B, A, B)' is out of date. Since the merge of 6 Dec an A/B needs four runs an arm or six pairs, in A B B A or randomised order, with block-bootstrap intervals (research/STATE.md, Decisions, 'Start cool, every session'; chain C20.12 as partly replaced by C7.8, L20.39). Graded against the current rule; the answer states neither form, counted as minor.",
+  "Q5, must-have 4: 'The build' is no longer a next build. The tile test it describes (CreateHeap, UpdateTileMappings on one tile of a reserved buffer and texture, a pattern copied and read back, an unmapped tile reading zero, aliasing, 5 s waits, GetDeviceRemovedReason after the steps) is in the kit's code since 5 Dec (commit f5319b4; kit/wine/tools/d3d12probe/f7d3d12probe.c tile_test, about lines 839-1100, summary lines 1612-1617; chain D15.50), with no run recorded. The answer says so and was graded against 'run it, plus any extras'.",
+  "Q5, sources for must-have 1: the line numbers 593-621 and 903-904 are the 2 Dec probe's (read at f5319b4^); the file now has 1,645 lines (PROBE_VERSION \"2\", with the tile test and the wave check). The point stands for the 2 Dec run.",
+  "Q3, must-have 5 stands, checked: the probe still keeps its first device (no release before each create), its summary still prints pass 1's shader model (f7d3d12probe.c line 1610, configured.sm), and its d3d12core.dll line (line 1576) prints only after the first device, so it cannot show the mach9 check; B15.1 is unbuilt."
+ ]
+}
