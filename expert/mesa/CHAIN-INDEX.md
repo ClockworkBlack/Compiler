@@ -292,7 +292,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. The register database | D12.288 |
 | 9. Packets | D12.289 |
 | 10. Concepts the driver code assumes | D12.290, D12.291 |
-| 11. Tools around the driver | D12.292 |
+| 11. Tools around the driver | D12.292, D12.510 |
 | 12. The A8xx bring-up, by date | D12.293 |
 | Invariants | D12.294 |
 | Pitfalls | D12.411 |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 13; cited by the chain: 12; not cited: 1.
-- Sections: 280; in the chain: 155; not cited yet: 125.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 280; in the chain: 164; not cited yet: 116.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 116 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -309,28 +309,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Configuration, logs, debugging and testing in DXVK
 - **Labels used:** [other] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D14.266
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D14.326 |
-| 2. Map | **not cited yet**; staged as expert-dxvk-link14-10 |
+| 2. Map | (the file as a whole) |
 | 3. Where options come from, and who wins | D14.327, D14.328 |
 | 4. Syntax and value types | D14.329 |
 | 5. Built-in application profiles | D14.330, D14.331, D14.435 |
 | 6. Every environment variable DXVK reads | D14.63, D14.332 |
 | 7. The option reference | D11.270, D14.333, D14.334, D14.335 |
 | 8. Logs | D14.336, D14.337, D14.338, D14.339 |
-| 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |
+| 9. Debug modes and tools | (the file as a whole) |
 | 10. Debugging method under DXVK's rules | D14.425 |
-| 11. Testing: what exists, and how changes are checked | **not cited yet**; staged as VOD1 |
-| Invariants | **not cited yet**; staged as expert-dxvk-link14-11 |
+| 11. Testing: what exists, and how changes are checked | (the file as a whole) |
+| Invariants | (the file as a whole) |
 | Pitfalls | D14.426 |
-| How to change it | **not cited yet**; staged as expert-dxvk-link14-11 |
-| How to check | **not cited yet**; staged as expert-dxvk-link14-11 |
-| In flux at the pin | **not cited yet**; staged as VOD3 |
-| Terms | **not cited yet**; staged as expert-dxvk-link14-11 |
-| Not covered | **not cited yet**; staged as expert-dxvk-link14-11 |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 11-bleeding-edge-2026.md
 

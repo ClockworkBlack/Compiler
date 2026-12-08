@@ -109,7 +109,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet**; staged as research-fps-link17 |
-| 1. Where things stand | D1.14, D16.8, D16.63 |
+| 1. Where things stand | D1.14, D16.8, D16.63, D17.79 |
 | 2. What limits the frame rate | D7.197, D7.198, D13.364 |
 | 3. What has been measured | D7.38, D13.363 |
 | 4. The cap: 30 against 40 | D17.27 |
@@ -367,8 +367,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D5.274, D5.426 |
-| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430, D5.490, D10.278, D10.279, D19.252 |
-| Verbatim quotes | D5.387, D5.488 |
+| Claims | D5.423, D5.424, D5.425, D5.427, D5.428, D5.429, D5.430, D5.488, D5.490, D10.278, D10.279, D19.252 |
+| Verbatim quotes | D5.387 |
 | Measurement tables | (inside it) |
 | · Cooler against no cooler (3DMark stress tests) | D5.431 |
 | · Temperatures with a strong cooler (maker-published, creator-run) | (the file as a whole) |
@@ -455,13 +455,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445, D5.446, D5.447, D5.448, D7.180, D7.181, D7.182, D7.183 |
+| Claims | D5.437, D5.438, D5.439, D5.440, D5.441, D5.442, D5.443, D5.444, D5.445, D5.446, D5.447, D5.448, D5.492, D7.180, D7.181, D7.182, D7.183 |
 | Verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · A. Measured watts (and watts derived from measured runtimes) | (the file as a whole) |
 | · B. Heat balance from Notebookcheck's surface grids (inferred) | D5.449, D5.450 |
 | · C. Energy per frame (inferred) | D7.184, D7.185 |
-| · D. Display share (measured and derived) | D5.492, D5.493 |
+| · D. Display share (measured and derived) | D5.493 |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
 | Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491 |
 | Rule for the first five minutes of a capped run (inferred) | D5.451, D5.452 |

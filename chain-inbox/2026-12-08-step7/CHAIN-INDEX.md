@@ -9,13 +9,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ## Files no chain line cites
 
-- `research-step7.md`: Step 7's corrections: two new data lines (links 19 and 20)
+- `research-step7.md`: Step 7's corrections: three new data lines (links 12, 19 and 20)
 
 ## Files
 
 ### research-step7.md
 
-- **Title:** Step 7's corrections: two new data lines (links 19 and 20)
+- **Title:** Step 7's corrections: three new data lines (links 12, 19 and 20)
 - **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)

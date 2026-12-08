@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 211; not cited yet: 56.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 55 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 215; not cited yet: 52.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 51 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -25,7 +25,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. The build | (inside it) |
 | · 6.1 CMake: requirements and the options that matter | D19.152 |
 | · 6.2 Presets | **not cited yet**; staged as expert-dolphin-link17-01 |
-| · 6.3 Android through Gradle | D19.153, D19.154 |
+| · 6.3 Android through Gradle | D19.84, D19.153, D19.154, D19.159 |
 | 7. The legal rules, and what they mean in practice | D19.131, D19.155, D19.251 |
 | 8. Coding style | **not cited yet**; staged as QMD1 |
 | 9. Pull requests, commit messages and releases | D19.156, D19.157 |
@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Invariants | D19.82, D19.83 |
 | Pitfalls | D19.158 |
 | How to change it | **not cited yet**; staged as QMD7 |
-| How to check | D19.159 |
+| How to check | **not cited yet**; staged as QQD12 |
 | In flux at the pin | **not cited yet**; staged as QPD17 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-01 |
 | Not covered | **not cited yet**; staged as expert-dolphin-link19-01 |
@@ -77,12 +77,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** The CPU cores and the JIT's shared machinery
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.198
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D19.180 |
-| 2. Map | **not cited yet**; staged as QND18 |
+| 2. Map | (the file as a whole) |
 | 3. The CPU cores, and how one is chosen | D19.94, D19.95, D19.96 |
 | 4. JitBase: options, state and the settings it watches | D19.97, D19.98, D19.99, D19.100 |
 | 5. The analyser as a producer of data | D19.181, D19.182 |
@@ -93,12 +93,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 10. Code memory, W^X and the BLR stack guard | D19.189, D19.190, D19.191 |
 | 11. Profiling and debugging hooks | D19.192, D19.193, D19.194, D19.195 |
 | 12. The cached interpreter | D19.196 |
-| Invariants | **not cited yet**; staged as QND22 |
+| Invariants | (the file as a whole) |
 | Pitfalls | D19.107 |
-| How to change it | **not cited yet**; staged as QND25 |
-| How to check | D19.197, D19.198 |
+| How to change it | (the file as a whole) |
+| How to check | D19.197 |
 | In flux at the pin | D19.199, D19.200 |
-| Terms | **not cited yet**; staged as expert-dolphin-link19-03 |
+| Terms | (the file as a whole) |
 | Not covered | D19.201 |
 
 ### 04-jitarm64.md
@@ -126,7 +126,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Invariants | **not cited yet**; staged as QTD7 |
 | Pitfalls | D19.340 |
 | How to change it | **not cited yet**; staged as QTD9 |
-| How to check | **not cited yet**; staged as QTD10 |
+| How to check | D19.198 |
 | In flux at the pin | **not cited yet**; staged as QSD18 |
 | Terms | **not cited yet**; staged as expert-dolphin-link19-04 |
 | Not covered | **not cited yet**; staged as expert-dolphin-link19-04 |
@@ -320,7 +320,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | (the file as a whole) |
 | 3. How releases are cut, and what the clone holds | D19.354, D19.355, D19.356 |
 | 4. By area: what changed and what is still moving | D19.132 |
-| · 4.1 The Android app | D19.254, D19.352, D19.357, D19.358 |
+| · 4.1 The Android app | D19.254, D19.283, D19.352, D19.357, D19.358 |
 | · 4.2 Vulkan, driver workarounds and other host graphics | D19.137, D19.138, D19.140, D19.141, D19.350 |
 | · 4.3 The ARM64 JIT and the shared JIT code | D19.359 |
 | · 4.4 Video infrastructure | D19.115 |

@@ -3,7 +3,7 @@
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
   "slices": 283,
-  "sections": 2483,
+  "sections": 2484,
   "data": 486,
   "logic": 37,
   "open": 21,
@@ -66971,15 +66971,16 @@
    "file": "chain-inbox/2026-12-08-step7/research-step7.md",
    "slice": "research-step7",
    "prefix": "ZX",
-   "title": "Step 7's corrections: two new data lines (links 19 and 20)",
+   "title": "Step 7's corrections: three new data lines (links 12, 19 and 20)",
    "sections": [
     {
      "section": "Step 7's new lines",
      "source": [
       {
-       "file": "handoff/2026-12-06-merge/step6/verify-W10/verdicts.tsv",
+       "file": "handoff/2026-12-06-merge/step6/STEP-7.md",
        "section": "",
-       "heading": ""
+       "heading": "The lead's write",
+       "found_at_line": 16
       }
      ],
      "staged_as": [
@@ -66990,6 +66991,25 @@
      "already_in_chain": [
       "D19.362",
       "L20.20"
+     ]
+    },
+    {
+     "section": "Step 7's corrections for a full page",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/STEP-7.md",
+       "section": "",
+       "heading": "Groups K21–K23",
+       "found_at_line": 28
+      }
+     ],
+     "staged_as": [
+      "ZXD3"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D12.286",
+      "D12.292"
      ]
     }
    ],

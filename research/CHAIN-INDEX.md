@@ -64,7 +64,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
-| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | D1.30, D1.31 |
+| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | D1.30, D1.31, D17.71 |
 | · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | (the file as a whole) |
 | · 3.4 Thermal management | (the file as a whole) |
 | · 3.5 Test matrix to work through | (the file as a whole) |
@@ -73,7 +73,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.2 ARM64EC | (the file as a whole) |
 | · 4.3 Memory ordering (TSO) | (the file as a whole) |
 | · 4.4 Persistent caches / ahead-of-time translation | D13.342 |
-| · 4.5 Android-side tuning without root | D17.71 |
+| · 4.5 Android-side tuning without root | (the file as a whole) |
 | · 4.6 Game-side CPU load | (the file as a whole) |
 | · 4.7 Realistic ceiling | (the file as a whole) |
 | 5. NFL Street Reborn on the Fold 7 | (inside it) |

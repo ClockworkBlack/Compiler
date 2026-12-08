@@ -569,7 +569,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.36, D11.52, D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.191, D11.192, D11.195, D11.196, D11.198, D11.209, D12.275 |
+| Verdicts | D11.36, D11.52, D11.185, D11.186, D11.187, D11.188, D11.189, D11.190, D11.191, D11.192, D11.195, D11.196, D11.198, D11.209, D12.275, D15.15 |
 | Cross-note questions | D12.507, D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
 | Re-read 5 Dec 2026 | (the file as a whole) |

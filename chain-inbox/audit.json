@@ -25143,13 +25143,13 @@
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 55,
+   "staged": 51,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 125,
+   "staged": 116,
    "nothing to fold in": 0
   },
   "expert/fex": {
@@ -25667,7 +25667,7 @@
    "marked": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "378 tests, 58 in test_chain, test_search and test_verify; STATE.md says 378 and 58"
+   "detail": "379 tests, 59 in test_chain, test_search and test_verify; STATE.md says 379 and 59"
   },
   {
    "id": "V40",
