@@ -356,7 +356,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
-| V30 | pass | STATE: Kit (the number of tests) | - | 403 tests, 59 in test_chain, test_search and test_verify; STATE.md says 403 and 59 |
+| V30 | pass | STATE: Kit (the number of tests) | - | 418 tests, 59 in test_chain, test_search and test_verify; STATE.md says 418 and 59 |
 | V40 | skip | D16.38, L16.22, D16.54, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | D18.63, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 | V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 5 plus patch 0016) | - | needs the network (--refs) |
@@ -370,27 +370,28 @@ Staged lines, by what the evidence says of them:
 
 | Folder | Ready | Needs a label | Staged | Nothing |
 |---|---|---|---|---|
-| research | 0 | 1 | 38 | 6 |
+| research | 1 | 3 | 20 | 2 |
 | kit/wine | 0 | 0 | 0 | 0 |
 | kit/gamenative | 0 | 3 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
 | research/pool | 0 | 0 | 0 | 0 |
 | expert | 0 | 0 | 19 | 2 |
-| research/12-fold7-heat-fix | 0 | 0 | 33 | 4 |
+| research/12-fold7-heat-fix | 6 | 5 | 33 | 6 |
 | research/13-banana-native | 0 | 0 | 10 | 8 |
 | research/13-fold7-firmware-and-android | 0 | 0 | 6 | 3 |
 | research/13-measurement-gaps | 0 | 0 | 21 | 3 |
 | research/13-wine-proton | 0 | 0 | 5 | 3 |
-| research/14-expert-measurement-gaps | 0 | 0 | 0 | 0 |
+| research/14-expert-measurement-gaps | 3 | 3 | 0 | 2 |
 | research/14-gemini-measurement-gaps | 0 | 0 | 21 | 1 |
+| research/15-gemini-platform-and-observability | 0 | 0 | 0 | 0 |
 | research/adreno-830 | 0 | 0 | 35 | 4 |
-| research/fps | 0 | 0 | 84 | 10 |
+| research/fps | 0 | 0 | 81 | 10 |
 | research/gamenative | 0 | 0 | 8 | 1 |
 | research/memory-maps | 0 | 0 | 5 | 3 |
-| research/objects | 0 | 0 | 17 | 5 |
+| research/objects | 0 | 0 | 16 | 4 |
 | research/turnip-adreno830 | 0 | 0 | 21 | 2 |
 | research/upstream-dxvk | 0 | 0 | 58 | 4 |
-| research/vulkan | 0 | 0 | 50 | 2 |
+| research/vulkan | 0 | 0 | 48 | 2 |
 | expert/dolphin | 0 | 0 | 48 | 1 |
 | expert/dxvk | 0 | 0 | 116 | 0 |
 | expert/fex | 0 | 0 | 65 | 0 |
@@ -427,4 +428,4 @@ Staged lines, by what the evidence says of them:
 | chain-inbox/2026-12-08-exam | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-08-step7 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 4 | 787 | 273 |
+| all | 10 | 14 | 763 | 272 |

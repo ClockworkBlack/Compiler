@@ -142,7 +142,7 @@
     "https://github.com/whitebelyash/mesa-tu8"
    ],
    "links": [],
-   "chain_cites_url": false
+   "chain_cites_url": true
   },
   {
    "id": "PD12",
@@ -777,7 +777,7 @@
    "links": [
     11
    ],
-   "chain_cites_url": false
+   "chain_cites_url": true
   },
   {
    "id": "PD59",
@@ -1462,7 +1462,7 @@
     "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2"
    ],
    "links": [],
-   "chain_cites_url": false
+   "chain_cites_url": true
   },
   {
    "id": "PD110",
@@ -3125,7 +3125,7 @@
     "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846"
    ],
    "links": [],
-   "chain_cites_url": false
+   "chain_cites_url": true
   },
   {
    "id": "PD234",
