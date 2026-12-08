@@ -30,7 +30,8 @@ PRIVATE = {
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
     "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
     "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/|/storage/emulated/\d/(?!Download/F7))"),
-    "device serial": re.compile(r"\b(R[A-Z0-9]{10}|serialno[=:]\s*\w+)\b", re.I),
+    # A Samsung serial is upper case with a digit in it (R5CX...); "robustness2" must not match.
+    "device serial": re.compile(r"\b(R(?=[A-Z0-9]*\d)[A-Z0-9]{10}|(?i:serialno)[=:]\s*\w+)\b"),
 }
 
 

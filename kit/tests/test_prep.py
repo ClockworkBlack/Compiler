@@ -19,6 +19,8 @@ class PrepTest(unittest.TestCase):
         self.assertTrue(prep.PRIVATE["e-mail address"].search("someone@example.com"))
         self.assertFalse(prep.PRIVATE["time zone"].search("15 steps from 1,200 MHz"))
         self.assertTrue(prep.STAGED_ID.match("PD12") and not prep.STAGED_ID.match("D5.3"))
+        self.assertTrue(prep.PRIVATE["device serial"].search("adb -s R5CX12AB34Z shell"))
+        self.assertFalse(prep.PRIVATE["device serial"].search("robustness2 and swapchain"))
 
 
 if __name__ == "__main__":
