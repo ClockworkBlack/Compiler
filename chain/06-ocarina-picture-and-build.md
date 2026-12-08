@@ -12,7 +12,8 @@ Checked line by line on 3 December against those files, the build 3 analysis's J
 
 | Page | Holds |
 |---|---|
-| [2](06-ocarina-picture-and-build.2.md) | D6.45–D6.110 · L6.15–L6.22 · C6.7 |
+| [2](06-ocarina-picture-and-build.2.md) | D6.45–D6.111 · L6.15–L6.22 · C6.7 |
+| [3](06-ocarina-picture-and-build.3.md) | no lines yet |
 
 ## Data
 

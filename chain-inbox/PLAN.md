@@ -25,7 +25,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.6.md` | 57,864 | 57,344 | -520 | **full** |
 | `05-heat.7.md` | 41,971 | 57,344 | 15,373 |  |
 | `06-ocarina-picture-and-build.md` | 58,516 | 57,344 | -1,172 | **full** |
-| `06-ocarina-picture-and-build.2.md` | 47,480 | 57,344 | 9,864 |  |
+| `06-ocarina-picture-and-build.2.md` | 48,210 | 57,344 | 9,134 |  |
+| `06-ocarina-picture-and-build.3.md` | 874 | 57,344 | 56,470 |  |
 | `07-thirty-fps-floor.md` | 61,115 | 57,344 | -3,771 | **full** |
 | `07-thirty-fps-floor.2.md` | 60,665 | 57,344 | -3,321 | **full** |
 | `07-thirty-fps-floor.3.md` | 59,644 | 57,344 | -2,300 | **full** |
@@ -80,8 +81,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `20-measurement.md` | 57,985 | 57,344 | -641 | **full** |
 | `20-measurement.2.md` | 59,391 | 57,344 | -2,047 | **full** |
 | `20-measurement.3.md` | 11,121 | 57,344 | 46,223 |  |
-| `research/STATE.md` | 31,358 | 32,768 | 1,410 | **full** |
-| `research/STATE.fixes.md` | 9,013 | 57,344 | 48,331 |  |
+| `research/STATE.md` | 31,418 | 32,768 | 1,350 | **full** |
+| `research/STATE.fixes.md` | 9,113 | 57,344 | 48,231 |  |
 | `research/STATE.history.md` | 6,545 | 57,344 | 50,799 |  |
 | `research/STATE.open-items.md` | 17,985 | 57,344 | 39,359 |  |
 
@@ -96,7 +97,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 3 | 13 | 11 · 2 · 0 | 2026-12-04-queue-labels (12), 2026-12-04-queue (1) | 31,214 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, L3.23, L3.25 … |
 | 4 | 4 | 3 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1) | 37,570 B | - | D4.2, D4.14, C4.2, B4.10 |
 | 5 | 39 | 16 · 16 · 5 | 2026-12-04-queue-labels (17), 2026-12-04-gemini-research (7), 2026-12-04-queue (5) | -1,067 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
-| 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 8,692 B | - | D6.2, C6.2 |
+| 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 64,432 B | - | D6.2, C6.2 |
 | 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 43,528 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
 | 8 | 12 | 10 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), pool (1) | 30,499 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9 |
 | 9 | 6 | 2 · 4 · 0 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1), 2026-12-05-expert-measurement-gaps (1) | 6,237 B | - | O9.2, O9.5, O9.6 |

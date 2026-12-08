@@ -1229,3 +1229,4 @@ The fold of the 5 Dec phone reads and of GameNative's release ([FR](../handoff/2
 | `chain/20-measurement.md` (D20.6) and `chain/05-heat.4.md` (D5.252) | the thermal service's "Cached temperatures" can be about 90 minutes stale; it "repeats one stale moment across reads" | Its six non-skin entries were the same after run A, after run E and on 5 Dec, so at least 36 hours old, while its SKIN entry moves (D20.98 refines both). Fixed 8 Dec |
 | `research/STATE.md` and `research/STATE.open-items.md` (open item 12) | "skip the prerelease; install a later 1.4.2" (no release yet) | GameNative released v1.4.2 on 7 Dec (`5e5103b`), with #2562 (chain D16.108, L16.29). Fixed 8 Dec |
 
+| `research/STATE.md` and `research/STATE.fixes.md` (Banana Native F7; the hand-over ref) | `refs/builds/banana-f7` "since 7 Dec, 16:39 UTC" holds `16d7c53` | Rebuilt with the same base, picks and patches on 8 Dec, 07:04 UTC, as `47cfc84` (chain D6.111). Fixed 8 Dec |
