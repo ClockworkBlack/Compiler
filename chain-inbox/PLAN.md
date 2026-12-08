@@ -27,7 +27,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `06-ocarina-picture-and-build.md` | 58,516 | 57,344 | -1,172 | **full** |
 | `06-ocarina-picture-and-build.2.md` | 47,480 | 57,344 | 9,864 |  |
 | `07-thirty-fps-floor.md` | 61,115 | 57,344 | -3,771 | **full** |
-| `07-thirty-fps-floor.2.md` | 59,649 | 57,344 | -2,305 | **full** |
+| `07-thirty-fps-floor.2.md` | 59,886 | 57,344 | -2,542 | **full** |
 | `07-thirty-fps-floor.3.md` | 59,644 | 57,344 | -2,300 | **full** |
 | `07-thirty-fps-floor.4.md` | 4,424 | 57,344 | 52,920 |  |
 | `08-gta-v-on-the-phone.md` | 58,967 | 57,344 | -1,623 | **full** |
@@ -78,12 +78,12 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `19-dolphin-and-native-ports.4.md` | 58,237 | 57,344 | -893 | **full** |
 | `19-dolphin-and-native-ports.5.md` | 27,999 | 57,344 | 29,345 |  |
 | `20-measurement.md` | 57,966 | 57,344 | -622 | **full** |
-| `20-measurement.2.md` | 58,733 | 57,344 | -1,389 | **full** |
-| `20-measurement.3.md` | 9,629 | 57,344 | 47,715 |  |
-| `research/STATE.md` | 29,810 | 32,768 | 2,958 |  |
-| `research/STATE.fixes.md` | 8,158 | 57,344 | 49,186 |  |
+| `20-measurement.2.md` | 59,337 | 57,344 | -1,993 | **full** |
+| `20-measurement.3.md` | 9,889 | 57,344 | 47,455 |  |
+| `research/STATE.md` | 29,824 | 32,768 | 2,944 |  |
+| `research/STATE.fixes.md` | 8,464 | 57,344 | 48,880 |  |
 | `research/STATE.history.md` | 4,104 | 57,344 | 53,240 |  |
-| `research/STATE.open-items.md` | 14,674 | 57,344 | 42,670 |  |
+| `research/STATE.open-items.md` | 14,905 | 57,344 | 42,439 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
 
@@ -97,7 +97,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 4 | 4 | 3 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1) | 37,590 B | - | D4.2, D4.14, C4.2, B4.10 |
 | 5 | 41 | 16 · 18 · 5 | 2026-12-04-queue-labels (17), 2026-12-04-gemini-research (7), 2026-12-04-queue (5) | -915 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
 | 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 8,692 B | - | D6.2, C6.2 |
-| 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 44,544 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
+| 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 44,307 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
 | 8 | 12 | 10 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), pool (1) | 30,519 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9 |
 | 9 | 7 | 2 · 5 · 0 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1), 2026-12-05-expert-measurement-gaps (1) | 6,237 B | - | O9.1, O9.2, O9.5, O9.6 |
 | 10 | 20 | 13 · 7 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 43,629 B | - | D10.14, D10.17, D10.19, D10.20, D10.38, D10.51, D10.55, C10.1 … |
@@ -110,7 +110,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 17 | 6 | 6 · 0 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (1), pool (1) | 12,704 B | - | D17.33, S17.29 |
 | 18 | 38 | 29 · 7 · 2 | 2026-12-04-queue-labels (27), pool (10), 2026-12-04-queue (1) | 35,563 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
 | 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 20,162 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
-| 20 | 0 | 0 · 0 · 0 | - | 45,704 B | - | - |
+| 20 | 0 | 0 · 0 · 0 | - | 44,840 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 

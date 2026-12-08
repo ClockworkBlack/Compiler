@@ -464,12 +464,12 @@ def _v12(ctx: Ctx):
     return ok, f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}"
 
 
-@check("V13", ["B20.2"],
+@check("V13", ["B20.2", "D7.43", "D20.78"],
        "f7 report re-judges a run folder with the overruns its capture counted (overruns.jsonl, one line an "
        "overrun with its time; an older folder's summary.json count), so a 22-minute folder with 3 overruns stays "
        "VOID and a clean one STRICT (D7.43's bug, fixed in the kit on 8 Dec 2026)",
        "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir, run on made-up run folders", "code",
-       against=("D7.43", "D20.78"))
+       )
 def _v13(ctx: Ctx):
     import argparse
     import contextlib

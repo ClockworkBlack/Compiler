@@ -25185,13 +25185,15 @@
    "status": "pass",
    "kind": "code",
    "guards": [
-    "D7.43"
+    "B20.2",
+    "D7.43",
+    "D20.78"
    ],
    "against": [],
    "marked": [],
-   "claim": "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
-   "evidence": "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir",
-   "detail": "cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra"
+   "claim": "f7 report re-judges a run folder with the overruns its capture counted (overruns.jsonl, one line an overrun with its time; an older folder's summary.json count), so a 22-minute folder with 3 overruns stays VOID and a clean one STRICT (D7.43's bug, fixed in the kit on 8 Dec 2026)",
+   "evidence": "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir, run on made-up run folders",
+   "detail": "3 overruns: 3 kept, void, none: 0 kept, strict, an older folder's 2: 2 kept, void"
   },
   {
    "id": "V14",
@@ -25311,7 +25313,7 @@
    "marked": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "379 tests, 59 in test_chain, test_search and test_verify; STATE.md says 379 and 59"
+   "detail": "386 tests, 59 in test_chain, test_search and test_verify; STATE.md says 386 and 59"
   },
   {
    "id": "V40",
