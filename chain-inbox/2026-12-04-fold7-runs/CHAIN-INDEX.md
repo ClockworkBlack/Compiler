@@ -32,13 +32,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
 - **Labels used:** none
-- **Cited as a whole by:** D5.65, D5.66, D5.67, D5.68, D5.88, D5.180, D5.217, D7.41, D20.7, D20.8, D20.12
+- **Cited as a whole by:** D5.65, D5.66, D5.67, D5.68, D5.69, D5.88, D5.180, D5.217, D7.41, D20.7, D20.8, D20.12
 
 ### data.md
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D5.212, D5.213, D5.257, D5.258, D20.77
+- **Cited as a whole by:** D5.212, D5.213, D5.258, D20.77
 
 | Section | Chain lines |
 |---|---|
@@ -71,10 +71,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
 - **Labels used:** none
-- **Cited as a whole by:** D5.60, D5.69, D5.70, D5.71, D5.84, D5.85, D5.98, D5.100, D5.119, D5.144, D5.159, D5.160, D5.180, D5.218, D5.219, D5.223, D5.224, D20.41
+- **Cited as a whole by:** D5.60, D5.69, D5.70, D5.71, D5.84, D5.85, D5.98, D5.100, D5.119, D5.144, D5.159, D5.160, D5.180, D5.218, D5.219, D5.223, D5.224, D5.257, D20.41
 
 ### timeline.tsv
 
 - **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	span_ms_p50	recording_ms	replay_c
 - **Labels used:** none
-- **Cited as a whole by:** D5.61, D5.62, D5.63, D5.64, D5.71, D5.73, D5.74, D5.75, D5.76, D5.77, D5.78, D5.79, D5.80, D5.81, D5.91, D5.92, D5.93, D5.94, D5.95, D5.96, D5.105, D5.106, D5.119, D5.123, D5.129, D5.158, D5.161, D5.165, D5.166, D5.179, D5.182, D5.185, D5.199, D5.215, D5.216, D5.219, D6.40, D7.47, D11.74, D11.75, D11.76, D11.81, D20.24, D20.35, D20.36, D20.37, D20.38, D20.39, D20.73
+- **Cited as a whole by:** D5.61, D5.62, D5.63, D5.64, D5.71, D5.73, D5.74, D5.75, D5.76, D5.77, D5.78, D5.79, D5.80, D5.81, D5.91, D5.92, D5.93, D5.94, D5.95, D5.96, D5.105, D5.106, D5.119, D5.123, D5.129, D5.158, D5.161, D5.165, D5.166, D5.179, D5.182, D5.185, D5.199, D5.215, D5.216, D5.219, D5.266, D5.267, D6.40, D7.47, D11.74, D11.75, D11.76, D11.81, D20.24, D20.35, D20.36, D20.37, D20.38, D20.39, D20.73

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 12; cited by the chain: 12; not cited: 0.
-- Sections: 267; in the chain: 204; not cited yet: 63.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 62 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Sections: 267; in the chain: 211; not cited yet: 56.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 55 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -26,7 +26,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 6.1 CMake: requirements and the options that matter | D19.152 |
 | · 6.2 Presets | **not cited yet**; staged as expert-dolphin-link17-01 |
 | · 6.3 Android through Gradle | D19.153, D19.154 |
-| 7. The legal rules, and what they mean in practice | D19.131, D19.155 |
+| 7. The legal rules, and what they mean in practice | D19.131, D19.155, D19.251 |
 | 8. Coding style | **not cited yet**; staged as QMD1 |
 | 9. Pull requests, commit messages and releases | D19.156, D19.157 |
 | 10. Licences and file headers | D4.46, D4.47 |
@@ -312,12 +312,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Dolphin in 2026: what moved, what shipped, what is open
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.251
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D19.353 |
-| 2. Map | **not cited yet**; staged as expert-dolphin-link19-09 |
+| 2. Map | (the file as a whole) |
 | 3. How releases are cut, and what the clone holds | D19.354, D19.355, D19.356 |
 | 4. By area: what changed and what is still moving | D19.132 |
 | · 4.1 The Android app | D19.254, D19.352, D19.357, D19.358 |
@@ -332,14 +332,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.10 Project policy | D19.131, D19.155 |
 | 5. Per release: notable changes between tags | D19.351, D19.361, D19.362, D19.387 |
 | 6. Open at the pin: pull requests that show direction | D19.363 |
-| 7. Who works on what (2026, non-merge commits) | **not cited yet**; staged as QYD22 |
+| 7. Who works on what (2026, non-merge commits) | (the file as a whole) |
 | 8. What to watch on a recent Snapdragon phone | D19.142, D19.143, D19.144 |
-| Invariants | **not cited yet**; staged as QYD23 |
+| Invariants | (the file as a whole) |
 | Pitfalls | D19.364 |
-| How to check | **not cited yet**; staged as expert-dolphin-link19-10 |
-| In flux at the pin | **not cited yet**; staged as QZD3, QZD4 |
-| Terms | **not cited yet**; staged as expert-dolphin-link19-10 |
-| Not covered | **not cited yet**; staged as QZD5 |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 11-recipes-and-pitfalls.md
 

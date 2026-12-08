@@ -2,8 +2,8 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 282,
-  "sections": 2482,
+  "slices": 283,
+  "sections": 2483,
   "data": 486,
   "logic": 37,
   "open": 21,
@@ -66962,6 +66962,34 @@
      "nothing_new": false,
      "already_in_chain": [
       "D6.39"
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "file": "chain-inbox/2026-12-08-step7/research-step7.md",
+   "slice": "research-step7",
+   "prefix": "ZX",
+   "title": "Step 7's corrections: two new data lines (links 19 and 20)",
+   "sections": [
+    {
+     "section": "Step 7's new lines",
+     "source": [
+      {
+       "file": "handoff/2026-12-06-merge/step6/verify-W10/verdicts.tsv",
+       "section": "",
+       "heading": ""
+      }
+     ],
+     "staged_as": [
+      "ZXD1",
+      "ZXD2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D19.362",
+      "L20.20"
      ]
     }
    ],

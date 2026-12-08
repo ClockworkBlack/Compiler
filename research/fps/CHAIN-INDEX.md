@@ -519,7 +519,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V settings, files and launch options ranked by the CPU and GPU work they remove
 - **Labels used:** none
-- **Cited as a whole by:** D7.22, D14.53, D14.447, D17.102
+- **Cited as a whole by:** D7.22, D14.53, D14.60, D14.447, D17.102
 
 | Section | Chain lines |
 |---|---|
@@ -594,14 +594,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | D18.288 |
-| Claims | D3.71, D3.72, D4.31 |
+| Claims | D3.69, D3.71, D3.72, D4.31 |
 | Short verbatim quotes | D3.70 |
 | Measurement tables | (inside it) |
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | D6.62 |
 | · B. Lever effects | D18.289 |
 | · C. Sibling runners on Adreno 830 | D3.64, D3.65, D3.66, D3.67 |
 | Every frame-rate or pacing setting (exact names) | D3.62, D3.63, D18.290, D18.291 |
-| Levers | D3.69, D6.63, D18.296, D18.297 |
+| Levers | D6.63, D18.296, D18.297 |
 | Contradictions with the earlier reports | (the file as a whole) |
 | Dead ends | D18.292, D18.293 |
 | Open questions | D18.130 |
@@ -885,7 +885,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: Adreno 830 drivers on the Fold 7 and the mesh-shader problem
 - **Labels used:** none
-- **Cited as a whole by:** D3.20, D11.262
+- **Cited as a whole by:** D3.20, D6.89, D11.262
 
 | Section | Chain lines |
 |---|---|

@@ -58,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** JSON object: `model`, `play_windows`, `scene_windows`, `scene_medians`, `cluster_use`, `parameters`, `derived`, `validation`
 - **Labels used:** none
-- **Cited as a whole by:** D10.105, D20.46, D20.47, D20.48
+- **Cited as a whole by:** D10.105, D20.46, D20.47, D20.48, D20.94
 
 ### frame-validation.tsv
 
@@ -120,4 +120,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 1017 lines; first: run	cooler	log_line	t_s	window_s	frame	frames	thermal	headroom	fps	cap_fps	interval	interv
 - **Labels used:** none
-- **Cited as a whole by:** D5.171, D5.172, D5.173, D5.174, D5.175, D5.176, D10.105, D10.106, D20.44, D20.45, D20.49, D20.50, D20.51, D20.52, D20.53
+- **Cited as a whole by:** D5.171, D5.172, D5.173, D5.174, D5.175, D5.176, D10.105, D10.106, D20.44, D20.45, D20.49, D20.50, D20.51, D20.52, D20.53, D20.94

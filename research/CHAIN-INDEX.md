@@ -69,10 +69,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 Thermal management | (the file as a whole) |
 | · 3.5 Test matrix to work through | (the file as a whole) |
 | 4. CPU translation ("translation of the simulation") | (inside it) |
-| · 4.1 State of the art (late 2026) | D13.341, D13.347, D13.371 |
+| · 4.1 State of the art (late 2026) | D13.341, D13.343, D13.347, D13.371 |
 | · 4.2 ARM64EC | (the file as a whole) |
 | · 4.3 Memory ordering (TSO) | (the file as a whole) |
-| · 4.4 Persistent caches / ahead-of-time translation | D13.342, D13.343 |
+| · 4.4 Persistent caches / ahead-of-time translation | D13.342 |
 | · 4.5 Android-side tuning without root | D17.71 |
 | · 4.6 Game-side CPU load | (the file as a whole) |
 | · 4.7 Realistic ceiling | (the file as a whole) |
@@ -168,7 +168,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The Ocarina of Time recompile: what it actually is | (inside it) |
 | · 2.1 The premise, corrected | **not cited yet**; staged as research-link2 |
 | · 2.2 OoT: Recompiled (N64), the N64Recomp worked example | D2.29 |
-| · 2.3 The Switch 2 remake recompiles | D2.45, D2.46, D3.43, D3.44 |
+| · 2.3 The Switch 2 remake recompiles | D2.45, D2.46, D2.72, D3.43, D3.44 |
 | 3. The release landscape: what a new recompile ships | (inside it) |
 | · 3.1 Build-artifact survey | D2.50, D2.51, D2.52, D2.53, D2.54 |
 | · 3.2 Upstream Android status of shared components | D2.55, D2.56 |
@@ -235,7 +235,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | D18.250, D18.251 |
 | 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
-| · 3.1 Geometry and mesh shaders | D6.2, D18.218 |
+| · 3.1 Geometry and mesh shaders | D3.74, D6.2, D18.218 |
 | · 3.2 Driver path | D3.55, D12.389 |
 | · 3.3 Memory on 12 GB | D3.52, D3.53, D10.186, D10.187, D18.246, D18.247 |
 | · 3.4 Shaders, pipelines and Prepare | D18.243, D18.244 |

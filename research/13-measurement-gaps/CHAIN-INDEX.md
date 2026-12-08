@@ -149,14 +149,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
 - **Labels used:** none
-- **Cited as a whole by:** D5.214, D5.478, D10.101, D10.104, D10.206
+- **Cited as a whole by:** D5.214, D5.356, D5.478, D10.101, D10.104, D10.206
 
 | Section | Chain lines |
 |---|---|
 | 1. Verdicts | D5.365, D5.366, D5.467, D5.468, D5.469, D10.229, D10.230, D10.231 |
 | 2. Statements as the final report should carry them | (the file as a whole) |
 | 3. New findings | D5.380, D5.381, D10.232, D10.233, D10.234 |
-| 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
+| 4. Pages to keep out of the report, and leads not opened | D5.355 |
 
 ### notes/verification/gap-error-bars.verify.md
 

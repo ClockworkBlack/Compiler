@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| How they were checked | D4.36, D16.37, D16.38, D16.58 |
+| How they were checked | D4.36, D16.34, D16.37, D16.38, D16.58 |
 | Build | (by its parent section) |
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, D8.62, D8.63, D8.64, M8.4 |
