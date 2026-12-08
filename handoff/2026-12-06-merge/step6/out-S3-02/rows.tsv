@@ -16,3 +16,5 @@ O9.19	ok	kit/f7kit/heatlog.py L80 (HEAVY_DRAWS now 2000), bench.py L76, L183-185
 O9.20	ok	chain show L5.35 (battery 15-19 °C under the cooler, room 20.6), L5.72, D5.145 (dew point 12.6 °C at 60 %, 14.9 at 70 %, room 20.6), S5.1	none	none
 O9.21	ok	banana/withdrawn/0005 patch L166-167 (DM_VK_AFF_ALL, DM_VK_AFF_REPLAY: live masks) and the env table's DM_VK_ADPF row ('0 (Android, restart, on) no ADPF performance hint session'); STATE (policy0 cpu0-5, policy6 cpu6-7: masks 63 and 192); chain show D11.81 (passes 12.0-12.4 against 18.6 µs a call), D11.78, D5.105, D5.106, L5.37, C5.14	none	none
 O9.22	ok	chain show L5.36 (run A's play 5.5-7 W, 'about 6 W drawn in play'; run E about 8.5 W), D5.9, D5.10	none	none
+O9.23	ok	chain-inbox/2026-12-04-gemini-research/verification/verify-T1.md S-T1-10, S1 T2 (the grep of both floating_feature.xml files; siop_q7q_sm8750 Gemini's guess); verify-V2.md K9 and prose test (1); chain show D5.121, C5.20, O9.29	none	none
+O9.25	ok	chain show D5.120 (0.1 °C units; lines of Jan 2024 and Nov 2024; none from One UI 8 or a Fold 7), D5.156, C5.20	none	none
