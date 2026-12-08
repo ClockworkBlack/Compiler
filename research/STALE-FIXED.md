@@ -2,6 +2,22 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the Gemini round on platform rules and tracing (report 15)
+
+The two raw Gemini reports of 8 Dec, checked claim by claim at their sources ([part 1](15-gemini-platform-and-observability/03-fact-check-security-and-gplv3.md), [part 2](15-gemini-platform-and-observability/04-fact-check-adreno-830-profiling.md)), folded into the chain.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/04b-what-to-build-continued.md` D4.42 | Developer verification "for sideloaded apps" began on 30 Sep 2026; adb installs exempt "from the waiting period" | Only installs from seven stores in four countries; sideloads not yet; adb installs need no verification at all; marked partly replaced by D4.44 |
+| `research/STATE.md`, "Sideloading" | The same as D4.42 (chain D4.42) | Stores only, adb needs none (chain D4.44) |
+| `chain/04b-what-to-build-continued.md` D4.43 | Only a signature-level permission limits a broadcast to apps signed with one key | `signature\|knownSigner` and a shared sender identity check other keys without sharing one; marked partly replaced by D4.45 |
+| `chain/04-what-to-build.md` D4.24 | An app that calls GameNative's launch on Android 11+ lists `app.gamenative` under `<queries>` | Needed only to look it up or use its service, not to start its activity or send it a broadcast; marked partly replaced by D4.46 |
+| `chain/04-what-to-build.md` D4.29, B4.2 | Install through sessions "with update ownership since Android 14"; pin each engine's certificate | Ownership only prompts and never touches adb (D4.50); pin the certificate history and its newest entry (D4.49, L4.18); a v3.1 lineage needs apksigner, as `sign_apk_v2.py` writes v2 only (D18.64) |
+| `chain/18-banana-native.md` D18.39 | "No signing key has to be disclosed" [inferred] | [doc], FSF FAQ #GiveUpKeys; a dated §5(a) notice is due too; marked partly replaced by D18.61 |
+| `chain/18-banana-native.md` B18.1, C18.6 | The packer stage's "pinned third-party sources or at least their exact versions" | Their source (L18.21); an uploaded archive, not GitHub's automatic one (D18.63) |
+| `chain/18-banana-native.md` L18.16; `research/STATE.md` item 11 | The source duty attaches to a future release | Most likely already due: the APK is public on `refs/builds/banana-f7` and as an Actions artifact (D18.62, L18.22); marked partly replaced by L18.21, L18.22 |
+<!-- part 2 -->
+
 ## Stale statements fixed on 8 December 2026: the research folded in (step 5)
 
 The expert notes on Mesa, FEX, DXVK and Dolphin, and the research on the Adreno 830, Vulkan, upstream DXVK and frame rates, staged on 8 Dec as `chain-inbox/2026-12-08-*` and folded into links 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18 and 19, overturned these. Where each staged line went: [the fold-in record](../audit/2026-12-08-fold-in/README.md).
