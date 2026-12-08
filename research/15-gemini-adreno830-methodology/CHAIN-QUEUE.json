@@ -1,0 +1,15 @@
+{
+ "folder": "research/15-gemini-adreno830-methodology",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 17, "lines_with_figures": 53, "links": [12, 11], "section": "1. Executive summary", "sources": 4, "status": "needs a label", "words": 692},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 90, "lines_with_figures": 158, "links": [11, 12], "section": "2a. Frame time against core clock, memory bandwidth and fixed latency", "sources": 9, "status": "needs a label", "words": 2028},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 318, "lines_with_figures": 117, "links": [12, 11], "section": "2b. Turnip against Qualcomm's driver 512.800.39 on the same chip", "sources": 3, "status": "needs a label", "words": 1651},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 495, "lines_with_figures": 135, "links": [5, 13], "section": "2c. The \"+35 %\" semaphore claim, crossover design and power", "sources": 5, "status": "needs a label", "words": 2044},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 686, "lines_with_figures": 51, "links": [11, 12], "section": "3. Worked example (synthetic numbers, labelled [illustration])", "sources": 0, "status": "needs a label", "words": 721},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 764, "lines_with_figures": 34, "links": [5, 12], "section": "4. Checklist for any future A/B", "sources": 1, "status": "needs a label", "words": 447},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 816, "lines_with_figures": 238, "links": [11, 12], "section": "5. Table of every source", "sources": 80, "status": "needs a label", "words": 1583},
+  {"file": "research/15-gemini-adreno830-methodology/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 1207, "lines_with_figures": 147, "links": [11, 12], "section": "Works cited", "sources": 103, "status": "needs a label", "words": 1043}
+ ]
+}

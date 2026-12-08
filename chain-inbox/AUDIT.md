@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 413; pass: 413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 462; pass: 462; fail: 0.
+- Lines that touch an existing chain line (compare them first): 30.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -24,6 +24,22 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| GD1 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:7` | touches D11.3: compare before folding in |
+| GD2 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:8` | touches D11.6, D11.8: compare before folding in |
+| GD3 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:9` | touches D11.6: compare before folding in |
+| GD5 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:11` | touches D11.37, D11.52: compare before folding in |
+| GD6 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:12` | touches D15.15, L14.4: compare before folding in |
+| GD7 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:13` | touches S17.20: compare before folding in |
+| GD8 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:14` | touches D12.60, D12.67: compare before folding in |
+| GD9 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:15` | touches O12.1: compare before folding in |
+| GD10 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:16` | touches D12.22: compare before folding in |
+| GD11 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:17` | touches D3.21, L14.6: compare before folding in |
+| GD12 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:18` | touches D14.21: compare before folding in |
+| GD14 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:20` | touches D7.14: compare before folding in |
+| GD15 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:21` | touches D12.46, D15.15: compare before folding in |
+| GD18 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:24` | touches L12.10: compare before folding in |
+| GD19 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:25` | touches D10.32, D10.33: compare before folding in |
+| GD21 | `chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:27` | touches D5.43: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
@@ -45,6 +61,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/13-measurement-gaps | 9 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 10 | 4 |
+| research/15-gemini-adreno830-methodology | 0 | 8 | 0 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -60,5 +77,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
+| chain-inbox/2026-12-08-gemini-adreno830-methodology | 1 | 9 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1553 | 926 | 228 |

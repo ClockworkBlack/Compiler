@@ -1160,6 +1160,381 @@
    "notes": []
   },
   {
+   "id": "GD1",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD2",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.6, D11.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD3",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD4",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD5",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.37, D11.52: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD6",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.15, L14.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD7",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S17.20: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD8",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.60, D12.67: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD9",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O12.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD10",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.22: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD11",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D3.21, L14.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD12",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD13",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD14",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD15",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.46, D15.15: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD16",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD17",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD18",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L12.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD19",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.32, D10.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD20",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD21",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.43: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD22",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD23",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD24",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD25",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD26",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/data.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL1",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL2",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL3",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL4",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL5",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL6",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL7",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL8",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL9",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL10",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL11",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL12",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL13",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GC1",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GC2",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GC3",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GC4",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GC5",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/logic-and-conclusions.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO1",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/open.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO2",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/open.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO3",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/open.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO4",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/open.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO5",
+   "where": "chain-inbox/2026-12-08-gemini-adreno830-methodology/open.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -3076,6 +3451,11 @@
    "needs a label": 10,
    "nothing to fold in": 4
   },
+  "research/15-gemini-adreno830-methodology": {
+   "ready": 0,
+   "needs a label": 8,
+   "nothing to fold in": 0
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -3149,6 +3529,11 @@
   "chain-inbox/2026-12-05-expert-measurement-gaps": {
    "ready": 2,
    "needs a label": 2,
+   "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-08-gemini-adreno830-methodology": {
+   "ready": 1,
+   "needs a label": 9,
    "nothing to fold in": 2
   },
   "chain-inbox/pool": {

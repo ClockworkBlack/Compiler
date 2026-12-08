@@ -1,0 +1,11 @@
+# Open items: Gemini's Adreno 830 methodology report, checked (8 Dec)
+
+Staged, not in the chain. Every command here is untested on the Fold 7. Several items ride on reads the chain already plans (O9.1, O11.3, staged XO7 and XO8); these lines say only what report 15 adds.
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| GO1 | Whether the phone declares the GPU profiler, and which Perfetto GPU sources it offers | `adb shell getprop graphics.gpu.profiler.support`, then `adb shell perfetto --query > perfetto-query.txt` (O11.3, in the same session); never commit the output | adb | The property is empty or false and no `gpu.renderstages` source is listed, as on the Samsung phones D10.33 looked at; `power/gpu_frequency` may still be traceable as a plain ftrace event | Whether report 15's "one thing to measure" (GPU frequency and render stages in one trace) is possible without root (GL8) |
+| GO2 | Whether the DDR frequency can be read during a run | The same Perfetto query, and a 10-second trace with `linux.sys_stats` devfreq polling if a DDR devfreq node is listed | adb | Not readable on a retail build [lead] | Whether f_mem can be measured for the three-term fit (GL1); if not, only the fixed-vote pairs of GL1 can separate core from memory |
+| GO3 | The timestamp period of the phone's own driver | The Vulkan Hardware Capability Viewer report of 512.800.39 (open item 1 of STATE), `limits.timestampPeriod` | The app | 52.083 ns, as on Turnip | Whether timestamp queries give comparable GPU times on both drivers (GL12) |
+| GO4 | Whether GameNative's Turnip shader cache is written, and where | After a game start on Turnip, look in the container's files for a `mesa_shader_cache` folder (GameNative's file manager or the container export), and compare the second start's compile lines with the first | A Turnip game start | The folder exists and the second start compiles less | Whether report 15's cold-cache worry applies to GameNative at all (GL7) |
+| GO5 | Whether fixed performance mode holds a GPU step on this phone | `adb shell cmd power set-fixed-performance-mode-enabled true` before a Banana Native session, the clock read from its five-second lines, then `false` | adb, a cool start | No lock, as on the Pixel 8a (GD20) | Whether XO8 can use it to hold a middle step (GL13) |
