@@ -2,6 +2,18 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the runs of 3–4 Dec folded into the chain (links 20–22)
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (The phone; open items 1 and 8) | Samsung holds Banana Native's CPU at about 2.0 GHz at thermal status 0: "policy, not heat" (chain C5.13); the light, moderate and critical heat lines unread | The CPU caps follow the skin's headroom inside status 0: 3,532 / 4,473 MHz below about 0.73, the 2.0 GHz pair near 0.80 (chain C20.4, which replaces C5.13); the heat table is read: 40, 42, 45, 47 °C (chain D20.1) |
+| `chain/05-heat.md` (C5.12) | Restart the phone: "it empties the swap" | A restart left 4.7 GiB in swap (chain D20.7, C20.1) |
+| `research/STATE.md` (the Ocarina row; honest targets) and `chain/` L11.3, C11.6, C5.4, L5.25 | On a cool phone the dense views would run about 20 fps (GPU time scaled by 1/f; the CPU at Samsung's ceiling) | At status 0 with every clock at its top the village ran 12 fps: 48.6 ms of GPU (α 0.86, not 1/f) and an encoder thread at about 60 ms a frame (chain L20.5, L20.8, C20.3) |
+| `research/STATE.md` (GameNative F7 patches) and `chain/16-gamenative-app.md` (C16.9) | None of the five F7 patches has run on the phone; Show CD key would show Steam's `Fail` | 0004 ran on 3 Dec and Steam did not answer (*CancellationException*; chain D22.1, L22.1) |
+| `research/STATE.md` (Legacy row; open item 7) | Route C next | Route C ran on 3 Dec: the client updated itself, then stopped at its web helper (chain D22.2); next with GPU acceleration disabled (O22.2) |
+| `research/14-expert-measurement-gaps/README.md` | Read first the staged lines in `chain-inbox/2026-12-05-expert-measurement-gaps`; derive.py there | Links 20 and 21 of the chain; derive.py and derived.tsv moved beside the report, and the runs' tables to `research/12-fold7-heat-fix/runs-2026-12-04/` (both reproduce their outputs byte for byte) |
+| `research/STATE.md` (Housekeeping, Privacy) | Listed the seven commits of 2 December whose dates carry the local UTC offset | Moved here to keep STATE.md in its budget: `58fd6ce`, `a0699bb`, `cbb6557`, `98bd5c1`, `7a93032`, `094f5cd`, `dc62082`, besides those of 30 November and 1 December |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

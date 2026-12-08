@@ -367,6 +367,10 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | The 1 December log's two GPU clock steps give the same full-clock frame time (about 40 ms, about 20 fps), "which is the log's own check" | 12 | 13 | No such check: windows marked 160 MHz read 210–305 ms and those marked 222 MHz read 209–346 ms, and the clock is one reading at the end of each window. Outer bound 28–64 ms at full clock (16–36 fps); 38–47 ms if the label lags one window. A lead; report 12's text is not yet edited |
 | Perfetto is not usable for these games | FPS 07 | 13 | Only its frame-timing source is not. Android 16 opens the `power/gpu_frequency` event to adb on retail builds and Qualcomm's driver for this chip sends it (Galaxy S25+ kernel source), so the GPU clock is very probably readable for any app. Untested on the Fold 7 |
 | This firmware does not let adb read the GPU clock | kit | 13 | Never tested on the phone; the line came from a test fixture. Banana Native, an ordinary app, reads the clock and its cap there |
+| Report 12's "about 20 fps at full clock" for the dense views of Ocarina | 12 | Chain link 20 (run E, 4 Dec) | At 1,200 MHz and status 0 the village ran 12 fps: 48.6 ms of GPU and an encoder thread at about 60 ms a frame (chain C20.3); less work a frame, not cooling, is the lever |
+| GPU time follows the clock by 1/f (chain L11.3), or α 0.91 (0.77–1.05), and the encoder would fall to 45.8 ms with more CPU clock | 12, 14 | Chain links 20 and 21 (windows of runs A and E, 5 Dec) | α 0.86 (0.83–0.98) at the porch; the encoder stayed at 58–61 ms as the caps rose 1.8× (chain L20.5, L20.9) |
+| Samsung holds Banana Native's CPU near 2.0 GHz at thermal status 0: policy, not heat | 12 (chain C5.13) | Chain link 20 | The caps follow the skin's headroom; rested, the app got 3,532 / 4,473 MHz (chain C20.4) |
+| Per-core watts for the Oryon cores (a prime core 2.3× the energy per unit of work) | 13, 14 | Chain link 21 (sources re-read 5 Dec) | No figure survives: the patch's values are the SM8650's, the forum's points name no clock or phone (chain L21.6) |
 
 ## Ground rules
 

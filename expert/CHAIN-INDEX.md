@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 0; not cited: 7.
-- Sections: 41; in the chain: 0; not cited yet: 41.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 10 ready to fold in, 29 need a label first, 2 hold nothing to fold in.
+- Files: 7; cited by the chain: 1; not cited: 6.
+- Sections: 41; in the chain: 3; not cited yet: 38.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 10 ready to fold in, 26 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -14,7 +14,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `01-stack-on-the-fold7.md`: How the four projects meet on the owner's phone
 - `CHANGELOG.md`: Changes to the expert files
 - `CONVENTIONS.md`: How the expert files are written
-- `README.md`: Expert notes on Mesa, FEX, DXVK and Dolphin
 - `REFRESH.md`: Keeping the expert files current
 - `pins.json`: JSON object: `_comment`, `verified_on`, `projects`
 
@@ -89,13 +88,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Expert notes on Mesa, FEX, DXVK and Dolphin
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** M21.5
 
 | Section | Chain lines |
 |---|---|
-| What Claude may do in each project | **not cited yet** |
-| How it stays correct | **not cited yet** |
-| For an AI session: start here | **not cited yet** |
+| What Claude may do in each project | (the file as a whole) |
+| How it stays correct | (the file as a whole) |
+| For an AI session: start here | (the file as a whole) |
 
 ### REFRESH.md
 

@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 44; cited by the chain: 14; not cited: 30.
-- Sections: 175; in the chain: 29; not cited yet: 146.
+- Files: 48; cited by the chain: 21; not cited: 27.
+- Sections: 177; in the chain: 31; not cited yet: 146.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 128 need a label first, 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -27,17 +27,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
-- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
-- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log`: Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-03-204735-fold7-oot-title-warmup.log`: Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
-- `logs/2026-12-03-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-013335-fold7-oot-run-a.log`: Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-04-0214-thermalservice-after-run-a.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`: Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- `runs-2026-12-04/charging-events.tsv`: Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+- `runs-2026-12-04/readings.tsv`: Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
+- `runs-2026-12-04/timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
 - `sources.md`: Sources
 
 ## Files
@@ -474,13 +471,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.47
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log
 
 - **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.47
 
 ### logs/2026-12-03-204735-fold7-oot-title-warmup.log
 
@@ -492,13 +489,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.5
 
 ### logs/2026-12-03-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.1
 
 ### logs/2026-12-04-013335-fold7-oot-run-a.log
 
@@ -510,7 +507,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.1
 
 ### logs/2026-12-04-030731-fold7-oot-run-e-cooler.log
 
@@ -522,7 +519,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.1
 
 ### logs/2026-12-04-run-a-notes.md
 
@@ -550,6 +547,35 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Read from the log | **not cited yet** |
 | After | **not cited yet** |
 | Also stored | **not cited yet** |
+
+### runs-2026-12-04/README.md
+
+- **Title:** The Fold 7 runs of 3–4 December 2026: the tables
+- **Labels used:** [F7]
+- **Cited as a whole by:** M20.1
+
+| Section | Chain lines |
+|---|---|
+| The evening in five lines | (the file as a whole) |
+| Where each staged line went (folded in on 8 Dec 2026) | (the file as a whole) |
+
+### runs-2026-12-04/charging-events.tsv
+
+- **Title:** Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/readings.tsv
+
+- **Title:** Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/timeline.tsv
+
+- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
+- **Labels used:** none
+- **Cited as a whole by:** no line
 
 ### sources.md
 

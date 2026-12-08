@@ -2,18 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 9; cited by the chain: 0; not cited: 9.
-- Sections: 37; in the chain: 0; not cited yet: 37.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 25 ready to fold in, 9 need a label first, 3 hold nothing to fold in.
+- Files: 9; cited by the chain: 4; not cited: 5.
+- Sections: 37; in the chain: 9; not cited yet: 28.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 19 ready to fold in, 7 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-why-the-maps-fill.md`: 01 Why the maps fill
-- `02-the-fold-7-limit.md`: 02 The Fold 7's limit
-- `03-the-fold-7-map-budget.md`: 03 The Fold 7's map budget
 - `04-what-to-watch-and-measure.md`: 04 What to watch and measure
-- `README.md`: Memory maps: what fills them, and the Fold 7's limit
 - `facts.json`: JSON object: `schema`, `topic`, `title`, `updated`, `phone`, `how_to_read`, `labels`, `statuses`, `sources`, `facts`
 - `results/2026-12-03-maplimit-github-runner.txt`: Text, 32 lines; first: f7-maplimit in the Kit tests workflow on GitHub's runner (ubuntu-latest, x86-64), 3 Decemb
 - `results/2026-12-03-maplimit-linux-test-machine.txt`: Text, 52 lines; first: f7-maplimit on this repository's Linux test machine (a cloud VM, x86-64), 3 December 2026.
@@ -32,7 +28,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | In short | **not cited yet** |
 | 1. What the kernel counts | **not cited yet** |
 | 2. When two neighbours merge | **not cited yet** |
-| 3. The driver's host blocks: the 2.6 figure | **not cited yet** |
+| 3. The driver's host blocks: the 2.6 figure | D20.52 |
 | 4. The fix the F7 build carries: the driver arena | **not cited yet** |
 | 5. What fills the maps on the Fold 7 with the arena | **not cited yet** |
 | 6. What each part costs, and what removes it | **not cited yet** |
@@ -48,10 +44,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The answer | **not cited yet** |
 | 1. Where 65,530 comes from | **not cited yet** |
 | 2. Who may change it on Android | **not cited yet** |
-| 3. Why nobody can read it | **not cited yet** |
-| 4. Lines that are not maps | **not cited yet** |
+| 3. Why nobody can read it | D20.49 |
+| 4. Lines that are not maps | D20.50 |
 | 5. What happens at the limit | **not cited yet** |
-| 6. How to measure it: f7-maplimit | **not cited yet** |
+| 6. How to measure it: f7-maplimit | D20.53 |
 | 7. What could change it | **not cited yet** |
 
 ### 03-the-fold-7-map-budget.md
@@ -62,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The six readings | **not cited yet** |
+| 1. The six readings | D20.51 |
 | 2. What the 31,694 lines were at the end | **not cited yet** |
 | 3. What each new thing costs, on this phone | **not cited yet** |
 | 4. The other Fold 7 sessions of 1 December | **not cited yet** |
@@ -86,14 +82,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Memory maps: what fills them, and the Fold 7's limit
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** M20.4
 
 | Section | Chain lines |
 |---|---|
-| The answer | **not cited yet** |
-| What to do | **not cited yet** |
-| Files | **not cited yet** |
-| How this folder fits the repository | **not cited yet** |
+| The answer | (the file as a whole) |
+| What to do | (the file as a whole) |
+| Files | (the file as a whole) |
+| How this folder fits the repository | (the file as a whole) |
 
 ### facts.json
 

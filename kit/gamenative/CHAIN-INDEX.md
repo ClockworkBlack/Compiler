@@ -17,7 +17,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V Legacy: start it once through Valve's full Steam client, on the phone
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** M22.1
 
 | Section | Chain lines |
 |---|---|
@@ -25,7 +25,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What the logging run showed (Fold 7, 2 December) | D8.28, D8.29, D8.30, D8.33, M8.1, D16.41 |
 | Two ways past it | M8.2 |
 | · A. No build: wait longer (tried 3 December: stuck) | D8.32 |
-| · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35 |
+| · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35, D22.2 |
 | · B. The build: GameNative patch 0005 | D8.36, D8.37, M16.7 |
 | The one-time start (C or B) | D8.38 |
 
@@ -33,11 +33,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GameNative patches (F7 build)
 - **Labels used:** none
-- **Cited as a whole by:** D4.17, D4.36
+- **Cited as a whole by:** D4.17, D4.36, M22.2
 
 | Section | Chain lines |
 |---|---|
-| How they were checked | D4.36, D16.37 |
+| How they were checked | D4.36, D16.37, D22.1 |
 | Build | (by its parent section) |
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |

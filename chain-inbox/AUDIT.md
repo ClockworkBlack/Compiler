@@ -2,53 +2,30 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 413; pass: 413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 265; pass: 265; fail: 0.
+- Lines that touch an existing chain line (compare them first): 0.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
-
-## Touches the chain
-
-| ID | Where | Notes |
-|---|---|---|
-| MD1 | `chain-inbox/2026-12-04-merged-branches/README.md:11` | touches B8.2, D16.34, D8.46: compare before folding in |
-| MD2 | `chain-inbox/2026-12-04-merged-branches/README.md:12` | touches C8.6: compare before folding in |
-| MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |
-| MD11 | `chain-inbox/2026-12-04-merged-branches/README.md:21` | touches D5.5, D7.2: compare before folding in |
-| MD12 | `chain-inbox/2026-12-04-merged-branches/README.md:22` | touches C7.6: compare before folding in |
-| XD4 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:10` | touches D7.33: compare before folding in |
-| XD6 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:12` | touches D7.33: compare before folding in |
-| XD7 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:13` | touches D18.27: compare before folding in |
-| XD11 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:17` | touches C5.13: compare before folding in |
-| XD16 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:22` | touches D10.51: compare before folding in |
-| XD24 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:30` | touches D7.37: compare before folding in |
-| XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
-| XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
-| XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
-
-## Local clock times (allowed alone; never beside a public CI time)
-
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`)
 
 ## The queue (sections no chain line cites yet)
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 7 | 124 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
-| research/pool | 1 | 5 | 0 |
-| expert | 10 | 29 | 2 |
+| research/pool | 1 | 4 | 0 |
+| expert | 10 | 26 | 2 |
 | research/12-fold7-heat-fix | 2 | 128 | 16 |
 | research/13-banana-native | 9 | 15 | 8 |
 | research/13-fold7-firmware-and-android | 10 | 8 | 3 |
-| research/13-measurement-gaps | 9 | 56 | 10 |
+| research/13-measurement-gaps | 4 | 50 | 9 |
 | research/13-wine-proton | 9 | 6 | 3 |
-| research/14-expert-measurement-gaps | 8 | 10 | 4 |
+| research/14-expert-measurement-gaps | 0 | 0 | 0 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
-| research/memory-maps | 25 | 9 | 3 |
+| research/memory-maps | 19 | 7 | 2 |
 | research/objects | 1 | 68 | 9 |
 | research/turnip-adreno830 | 16 | 12 | 2 |
 | research/upstream-dxvk | 128 | 22 | 8 |
@@ -57,8 +34,5 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | expert/dxvk | 269 | 0 | 11 |
 | expert/fex | 247 | 0 | 8 |
 | expert/mesa | 294 | 0 | 2 |
-| chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
-| chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
-| chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1524 | 880 | 216 |
