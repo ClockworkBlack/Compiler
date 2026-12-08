@@ -1,6 +1,63 @@
 {
  "staged": [
   {
+   "id": "GAD7",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.47: compare before folding in"
+   ]
+  },
+  {
+   "id": "GBD8",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "GCD7",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.48: compare before folding in"
+   ]
+  },
+  {
+   "id": "GCD8",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.48: compare before folding in"
+   ]
+  },
+  {
+   "id": "GAO1",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GBO1",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GBO2",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1858,7 +1915,7 @@
  ],
  "queue": {
   "research": {
-   "ready": 7,
+   "ready": 8,
    "needs a label": 57,
    "nothing to fold in": 7
   },
@@ -1919,7 +1976,7 @@
   },
   "research/15-gemini-platform-and-observability": {
    "ready": 11,
-   "needs a label": 7,
+   "needs a label": 9,
    "nothing to fold in": 0
   },
   "research/adreno-830": {
@@ -1981,6 +2038,11 @@
    "ready": 266,
    "needs a label": 0,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-08-gemini-security": {
+   "ready": 1,
+   "needs a label": 2,
+   "nothing to fold in": 1
   },
   "chain-inbox/pool": {
    "ready": 0,
