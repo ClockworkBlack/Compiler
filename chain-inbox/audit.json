@@ -25015,8 +25015,8 @@
  ],
  "queue": {
   "research": {
-   "ready": 0,
-   "needs a label": 2,
+   "ready": 1,
+   "needs a label": 1,
    "staged": 37,
    "nothing to fold in": 6
   },
