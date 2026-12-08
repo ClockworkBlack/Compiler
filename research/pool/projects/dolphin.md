@@ -57,7 +57,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#14616](https://github.com/dolphin-emu/dolphin/pull/14616) “Allow the GBA core to load a GBC boot ROM” · open 13 Nov 2026 · matches "Android"
 - [#12035](https://github.com/dolphin-emu/dolphin/pull/12035) “Add closed-loop latency control for Vulkan vsync” · open 13 Nov 2026 · matches heat
 - [#15010](https://github.com/dolphin-emu/dolphin/pull/15010) “GBA touchscreen buttons and initial scaling” · open 11 Nov 2026 · matches "Android"
-- [#14807](https://github.com/dolphin-emu/dolphin/pull/14807) “Android: Add per-game touch overlay layouts” · closed 8 Nov 2026 · matches "Android"
 
 ## Code the research quotes
 

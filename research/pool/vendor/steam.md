@@ -43,6 +43,8 @@ What Steam lists for each game: the publisher's own announcements are [vendor]; 
 
 *Why it matters:* An Enhanced update can change what the first start needs (kit/wine/ENHANCED.md, STATE open item 3).
 
+- 8 Dec 2026 [lead] [Steam Global Top Sellers for week of 1 Dec — 8 December 2026](https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1851095567591510) · SteamDB
+  - Warhammer 40,000: Dawn of War IV ; \* Cyberpunk 2077 ; \* Red Dead Redemption 2 ; \* DRAGON QUEST MONSTERS: The Withered World ; \* EA SPORTS FC™ 27 ; \* Steam Deck ; \* HUNGER ; \* Warhammer 40,000: Darktide ; \* Grand Theft Auto V Enhanced ; \* Dirt Town ; \* excluding free to play games View top 100 on …
 - 4 Dec 2026 [vendor] [Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577383) · Community Announcements
   - Get ready for the most wonderful time of the year in Southern San Andreas. December 3–9: Warm up with a showcase of Los Santos’ clandestine side as FIB Files are awarding 2X GTA$ and RP while Operation Paper Trail and Money Laundering Missions are dishing out 3X GTA$ and RP. December 10–16: Take …
 - 1 Dec 2026 [lead] [Steam Global Top Sellers for week of 24 Nov — 1 December 2026](https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1850460853003699) · SteamDB

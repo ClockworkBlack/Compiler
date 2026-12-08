@@ -6,16 +6,16 @@ Pages the research relies on, read on their tier's schedule. A change lists the 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, last change 7 Dec 2026
+- **gn-gtav-legacy-fold7** “Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative” [report] · checked daily · opens, last change 8 Dec 2026
   - GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
   - *Why:* Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
 
-- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,252 games tested” [report] · checked daily · opens, last change 7 Dec 2026
+- **gn-fold7** “Will GameNative run on the Samsung Galaxy Z Fold7? 1,251 games tested” [report] · checked daily · opens, last change 8 Dec 2026
   - GameNative's compatibility reports for every game on the Galaxy Z Fold 7
   - https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
 
-- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices” [report] · checked daily · opens, last change 7 Dec 2026
+- **gn-gtav-enhanced** “Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices” [report] · checked daily · opens, last change 8 Dec 2026
   - GameNative's compatibility reports for GTA V Enhanced, all devices
   - *Why:* Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
   - https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/

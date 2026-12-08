@@ -1,6 +1,413 @@
 {
  "events": [
   {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#767",
+   "section": "merged",
+   "title": "**Banana Native** merged #767 “Reclaim unstarted guest threads and validate scheduler back-off” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/767"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#768",
+   "section": "merged",
+   "title": "**Banana Native** merged #768 “Prepare: recover interrupted and multi-pass rewrites” (1 Dec 2026) [doc] · matches \"thermal\", \"heat\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/768"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#769",
+   "section": "merged",
+   "title": "**Banana Native** merged #769 “Shaders: port engine readers, Vulkan support, and Prepare cache checks” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/769"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#770",
+   "section": "merged",
+   "title": "**Banana Native** merged #770 “Prepare: refresh cooldown controls and detect failed rewrite workers” (1 Dec 2026) [doc] · matches \"thermal\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/770"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#771",
+   "section": "merged",
+   "title": "**Banana Native** merged #771 “Runtime: complete the Peanuts font, legacy SDK, allocator, and pool ports” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/771"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#773",
+   "section": "merged",
+   "title": "**Banana Native** merged #773 “Prepare: reuse shader scans across updates and parallelize Windows x18 scans” (1 Dec 2026) [doc] · matches \"thermal\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/773"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#774",
+   "section": "merged",
+   "title": "**Banana Native** merged #774 “Reject cross-mount renames and clean save-sync fixtures without a shell” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/774"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#775",
+   "section": "merged",
+   "title": "**Banana Native** merged #775 “Preserve Unreal allocator constructor stores after installing the host allocator” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/775"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#778",
+   "section": "merged",
+   "title": "**Banana Native** merged #778 “Super Mario Galaxy 1 and 2 on Android: the 1.2.0 updates' builds, bring-up status” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/778"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#779",
+   "section": "merged",
+   "title": "**Banana Native** merged #779 “Check Android shader translator sources inside tools.zip” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/779"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#780",
+   "section": "merged",
+   "title": "**Banana Native** merged #780 “Decode compressed shader archives during Android Prepare” (1 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/780"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:banana-native:#880",
+   "section": "merged",
+   "title": "**Banana Native** merged #880 “Bind Android acquire fences to the presents they track” (8 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/880"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "match:banana-native:#878",
+   "section": "issue",
+   "title": "**Banana Native** #878 “Donkey Kong Bananza on Adreno 830: 42 -\\> 58 fps with two runtime switches and a decor-distance overlay” (open, 8 Dec 2026) [report] · matches adreno-830, \"Adreno 830\", \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/878"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "match:banana-native:#879",
+   "section": "issue",
+   "title": "**Banana Native** #879 “GPU breadcrumbs: cover the present's command buffers” (open, 8 Dec 2026) [report] · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/879"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "commit:banana-native:ec7612a9f0f3",
+   "section": "commit",
+   "title": "**Banana Native** commit ec7612a9f0f3 “Frame generation: keep the part of a refresh between present times” (8 Dec 2026) [doc] · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/ec7612a9f0f36a24590adddcdd6966c464ff65cb"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "commit:banana-native:2c4edc88af98",
+   "section": "commit",
+   "title": "**Banana Native** commit 2c4edc88af98 “Frame generation: check the display mode again when the rate changes” (8 Dec 2026) [doc] · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2c4edc88af98d0ec0da547148cc8820be38d6feb"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "commit:banana-native:64159838d676",
+   "section": "commit",
+   "title": "**Banana Native** commit 64159838d676 “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' …” (8 Dec 2026) [doc] · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/64159838d676097e3f5b982d75edf06f3013ce79"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `android` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android/README.md:df65868ace6c",
+   "section": "file",
+   "title": "**Banana Native** `android/README.md` (android) changed: “Merge pull request 'Keep player values out of the launcher's \\[adv\\], env, build and arg log lines' …” (7 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/verification/cross-android17-platform.verify.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/README.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android/TESTING.md:6c9c2cf04a4b",
+   "section": "file",
+   "title": "**Banana Native** `android/TESTING.md` (android) changed: “Test runs: the stall watchdog counts no stall while a library applet waits for the player” (5 Dec 2026) [doc]. Quoted in research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/TESTING.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/GameActivity.java:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/GameActivity.java` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/Prefs.java:7f1c9c0eefc7",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/Prefs.java` (android) changed: “vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL” (5 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Prefs.java"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/Readiness.java:c69a1df611e5",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/Readiness.java` (android) changed: “launcher: keep player values out of the \\[adv\\], env, build and arg log lines” (6 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Readiness.java"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/games/0400486024DEC000:07ee0427805c",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/0400486024DEC000` (android) changed: “Merge pull request 'Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip' …” (7 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/games/0400486024DEC000/README.md:07ee0427805c",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/0400486024DEC000/README.md` (android) changed: “Merge pull request 'Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip' …” (7 Dec 2026) [doc]. Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/games/README.md:19856c6c932a",
+   "section": "file",
+   "title": "**Banana Native** `dm/games/README.md` (android) changed: “hle\\_fpslock: a mode pair row needs both setters' gates” (7 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_memu.c:eb967f5def43",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_memu.c` (android) changed: “Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip” (6 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_memu.c"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_present.c:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_present.c` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_present.c"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_tex.c:caf9f7198839",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_tex.c` (android) changed: “Find a texture cache prune's texture IDs in one registry pass” (6 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_worker.c:62691c0db518",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_worker.c` (android) changed: “Bind Android acquire fences to the presents they track” (8 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_worker.c"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/advanced_settings.tsv:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `docs/advanced_settings.tsv` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/agents/symptoms.md:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `docs/agents/symptoms.md` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/env_switches.tsv:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `docs/env_switches.tsv` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/reference/frame-rate.md:64159838d676",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/frame-rate.md` (android) changed: “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on …” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-pacing-measurement.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/reference/memory.md:caf9f7198839",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/memory.md` (android) changed: “Find a texture cache prune's texture IDs in one registry pass” (6 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/reference/rendering.md:df65868ace6c",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/rendering.md` (android) changed: “Merge pull request 'Keep player values out of the launcher's \\[adv\\], env, build and arg log lines' …” (7 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/reference/services.md:6c9c2cf04a4b",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/services.md` (android) changed: “Test runs: the stall watchdog counts no stall while a library applet waits for the player” (5 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:banana-native:android:docs/reference/shaders.md:eb967f5def43",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/shaders.md` (android) changed: “Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip” (6 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2496",
+   "section": "merged",
+   "title": "**GameNative** merged #2496 “Steam: never treat the install root as a game folder” (24 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2496"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2492",
+   "section": "merged",
+   "title": "**GameNative** merged #2492 “HTML5: Wendy Quest no longer hangs on the load screen” (25 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2492"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2494",
+   "section": "merged",
+   "title": "**GameNative** merged #2494 “HTML5: tilemap seams on Mali, more Get AI help diagnostics” (25 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2494"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2500",
+   "section": "merged",
+   "title": "**GameNative** merged #2500 “Optimize: a declined fps hold moves on to the next step” (25 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2500"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2504",
+   "section": "merged",
+   "title": "**GameNative** merged #2504 “Optimize: a session too short to judge gives no verdict” (25 Nov 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2504"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2588",
+   "section": "merged",
+   "title": "**GameNative** merged #2588 “Epic: ask to accept pending terms at sign-in and before launch” (8 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2588"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2590",
+   "section": "look",
+   "title": "**GameNative** merged #2590 “Proton 11.0-3 rebuild 2 in the manifest and the default for new containers” (8 Dec 2026) [doc] · matches windows-arm, \"arm64ec\" https://github.com/utkarshdalal/GameNative/pull/2590",
+   "why": "Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:gamenative:#2591",
+   "section": "merged",
+   "title": "**GameNative** merged #2591 “x64 guest runtime 20261208” (8 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2591"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:app/build.gradle.kts:5e5103b20d92",
+   "section": "file",
+   "title": "**GameNative** `app/build.gradle.kts` (master) changed: “bumped version code again for google play (#2582)” (7 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/build.gradle.kts"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/PrefManager.kt:bb82c34c35fc",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/PrefManager.kt` (master) changed: “Fix four main-thread stalls reported as ANRs (#2578)” (6 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/04-gta-v-in-gamenative.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt:24d3c3645ab6",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt` (master) changed: “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly (#2579)” (6 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/utils/ContainerUtils.kt:08dcfa27b1e3",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/utils/ContainerUtils.kt` (master) changed: “Proton 11.0-3 rebuild 2 in the manifest and the default for new containers (#2590)” (8 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-gamenative-state.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:app/src/main/res/values/strings.xml:bc55a73a9633",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/res/values/strings.xml` (master) changed: “Epic: ask to accept pending terms at sign-in and before launch (#2588)” (8 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/custom-drivers.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "file:gamenative:master:manifest.json:08dcfa27b1e3",
+   "section": "file",
+   "title": "**GameNative** `manifest.json` (master) changed: “Proton 11.0-3 rebuild 2 in the manifest and the default for new containers (#2590)” (8 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md, research/upstream-dxvk/sources.md. https://github.com/utkarshdalal/GameNative/blob/master/manifest.json"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "release:proton-wine:proton-11.0-3-20261208",
+   "section": "look",
+   "title": "**GameNative proton-wine** released **proton-11.0-3-20261208** “Proton Wine 11.0-3 (proton-11.0-3-20261208)” (8 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261208",
+   "why": "F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+  },
+  {
+   "date": "2026-12-08",
+   "id": "merged:proton-wine:#164",
+   "section": "merged",
+   "title": "**GameNative proton-wine** merged #164 “android: reserve the part of a fixed reservation that fits below the host address limit” (8 Dec 2026) [doc] · matches \"arm64ec\" https://github.com/GameNative/proton-wine/pull/164"
+  },
+  {
+   "date": "2026-12-08",
+   "detail": [
+    "added: From sessions in the 180 days up to December 8, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,112 of 4,597 sessions ( 68% ) were playable.",
+    "added: - Grand Theft Auto V Legacy is rated Great or Works on 87 of 176 devices with enough data (49%); it is Unreliable on 84 and Broken on 5. Grand Theft Auto V Legacy on every device",
+    "added: - On the Samsung Galaxy Z Fold7, 1,043 of 1,251 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 49 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "removed: From sessions in the 180 days up to December 7, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,098 of 4,583 sessions ( 68% ) were playable.",
+    "removed: - Grand Theft Auto V Legacy is rated Great or Works on 86 of 175 devices with enough data (49%); it is Unreliable on 84 and Broken on 5. Grand Theft Auto V Legacy on every device",
+    "removed: - On the Samsung Galaxy Z Fold7, 1,047 of 1,252 games with enough data (84%) are rated Great or Works; 156 are Unreliable and 49 are Broken. All games on the Samsung Galaxy Z Fold7"
+   ],
+   "id": "page:gn-gtav-legacy-fold7:2563b26222de4bb4",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (4 lines added, 4 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+  },
+  {
+   "date": "2026-12-08",
+   "detail": [
+    "added: On the Samsung Galaxy Z Fold7, 1,043 of 1,251 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 49 are Broken.",
+    "added: Based on 50,029 play sessions in the 180 days up to December 8, 2026, of which 40,668 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 208 in total.",
+    "added: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 145 of 265 sessions playable ( 55% )",
+    "added: - Grim Dawn ! Unreliable · 123 of 191 sessions playable ( 64% )",
+    "added: - Astral Party ! Unreliable · 82 of 164 sessions playable ( 50% )",
+    "added: - Project Zomboid ! Unreliable · 53 of 125 sessions playable ( 42% )",
+    "added: - BALL x PIT ✔ Great",
+    "removed: On the Samsung Galaxy Z Fold7, 1,047 of 1,252 games with enough data (84%) are rated Great or Works; 156 are Unreliable and 49 are Broken.",
+    "removed: Based on 49,710 play sessions in the 180 days up to December 7, 2026, of which 40,408 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 205 in total.",
+    "removed: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 135 of 252 sessions playable ( 54% )",
+    "removed: - Grim Dawn ! Unreliable · 121 of 189 sessions playable ( 64% )",
+    "removed: - Astral Party ! Unreliable · 81 of 162 sessions playable ( 50% )",
+    "removed: - Project Zomboid ! Unreliable · 47 of 114 sessions playable ( 41% )",
+    "removed: - BALL x PIT ✔ Great",
+    "… and 76 more lines"
+   ],
+   "id": "page:gn-fold7:d5c49981445d7bcb",
+   "section": "look",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,251 games tested** changed (46 lines added, 46 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs)."
+  },
+  {
+   "date": "2026-12-08",
+   "detail": [
+    "added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 56 of 167 devices with enough data (34%); it is Unreliable on 105 and Broken on 6.",
+    "added: Based on 7,895 play sessions in the 180 days up to December 8, 2026, of which 4,153 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: ## Grand Theft Auto V Enhanced by device (167)",
+    "added: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 425 \\| 59% \\| 57 \\|",
+    "added: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 229 \\| 47% \\| 49 \\|",
+    "added: \\| POCO X7 Pro · Mali-G720 \\| Unreliable \\| 210 \\| 46% \\| 45 \\|",
+    "added: \\| Samsung Galaxy S25 Ultra · Adreno 830 \\| Unreliable \\| 204 \\| 58% \\| 58 \\|",
+    "added: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 144 \\| 57% \\| 57 \\|",
+    "removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 56 of 168 devices with enough data (33%); it is Unreliable on 106 and Broken on 6.",
+    "removed: Based on 7,885 play sessions in the 180 days up to December 7, 2026, of which 4,142 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: ## Grand Theft Auto V Enhanced by device (168)",
+    "removed: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 426 \\| 59% \\| 57 \\|",
+    "removed: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 231 \\| 47% \\| 49 \\|",
+    "removed: \\| POCO X7 Pro · Mali-G720 \\| Unreliable \\| 211 \\| 45% \\| 45 \\|",
+    "removed: \\| Samsung Galaxy S25 Ultra · Adreno 830 \\| Unreliable \\| 202 \\| 58% \\| 58 \\|",
+    "removed: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 138 \\| 55% \\| 57 \\|",
+    "… and 35 more lines"
+   ],
+   "id": "page:gn-gtav-enhanced:867040d186babca6",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices** changed (25 lines added, 26 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3."
+  },
+  {
+   "date": "2026-12-08",
+   "id": "news:phoronix|https://www.phoronix.com/news/DXVK-3.2.1",
+   "section": "news",
+   "title": "Phoronix: “DXVK 3.2.1 Released To Workaround NVIDIA Driver Issue On Blackwell” (8 Dec 2026) [lead] · translation https://www.phoronix.com/news/DXVK-3.2.1"
+  },
+  {
+   "date": "2026-12-08",
+   "id": "news:gamingonlinux|https://www.gamingonlinux.com/2026/12/dxvk-3-2-1-brings-improvements-for-dawn-of-war-4-dayz-warhammer-40k-darktide-and-more/",
+   "section": "news",
+   "title": "GamingOnLinux: “DXVK 3.2.1 brings improvements for Dawn of War 4, DayZ, Warhammer 40k: Darktide and more” (8 Dec 2026) [lead] · translation https://www.gamingonlinux.com/2026/12/dxvk-3-2-1-brings-improvements-for-dawn-of-war-4-dayz-warhammer-40k-darktide-and-more/"
+  },
+  {
    "date": "2026-12-07",
    "id": "item:banana-native:#845:merged:2026-12-07",
    "section": "look",

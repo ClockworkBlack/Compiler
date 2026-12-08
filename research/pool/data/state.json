@@ -13,11 +13,11 @@
    "url": "https://www.androidauthority.com/feed/"
   }
  ],
- "last_run": "2026-12-07T23:16:31+00:00",
- "rendered": "2026-12-07T23:17:50+00:00",
+ "last_run": "2026-12-08T21:34:34+00:00",
+ "rendered": "2026-12-08T21:37:13+00:00",
  "sources": {
   "feed:9to5google": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "feed:android-developers-blog": {
@@ -33,23 +33,23 @@
    "status": "ok"
   },
   "feed:gamingonlinux": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "feed:phoronix": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "feed:sammyfans": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "feed:xda": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "fw:sm-f966u1": {
-   "last_ok": "2026-12-07T23:16:19+00:00",
+   "last_ok": "2026-12-08T21:34:21+00:00",
    "status": "ok"
   },
   "links:9to5google.com": {
@@ -2117,7 +2117,7 @@
    "status": "ok"
   },
   "p:banana-native": {
-   "last_ok": "2026-12-07T23:16:21+00:00",
+   "last_ok": "2026-12-08T21:34:24+00:00",
    "status": "ok"
   },
   "p:banners-turnip": {
@@ -2329,7 +2329,7 @@
    "status": "ok"
   },
   "p:gamenative": {
-   "last_ok": "2026-12-07T23:16:22+00:00",
+   "last_ok": "2026-12-08T21:34:24+00:00",
    "status": "ok"
   },
   "p:gamenative-fex": {
@@ -2768,7 +2768,7 @@
    "status": "ok"
   },
   "p:proton-wine": {
-   "last_ok": "2026-12-07T23:16:22+00:00",
+   "last_ok": "2026-12-08T21:34:24+00:00",
    "status": "ok"
   },
   "p:ptitseb-box64": {
@@ -3160,11 +3160,11 @@
    "status": "ok"
   },
   "page:gn-fold7": {
-   "last_ok": "2026-12-07T23:16:22+00:00",
+   "last_ok": "2026-12-08T21:34:24+00:00",
    "status": "ok"
   },
   "page:gn-gtav-enhanced": {
-   "last_ok": "2026-12-07T23:16:22+00:00",
+   "last_ok": "2026-12-08T21:34:24+00:00",
    "status": "ok"
   },
   "page:gn-gtav-legacy": {
@@ -3172,7 +3172,7 @@
    "status": "ok"
   },
   "page:gn-gtav-legacy-fold7": {
-   "last_ok": "2026-12-07T23:16:22+00:00",
+   "last_ok": "2026-12-08T21:34:25+00:00",
    "status": "ok"
   },
   "page:lossless-scaling-lsfg3": {
@@ -3232,11 +3232,11 @@
    "status": "ok"
   },
   "steam:gtav-enhanced": {
-   "last_ok": "2026-12-07T23:16:31+00:00",
+   "last_ok": "2026-12-08T21:34:34+00:00",
    "status": "ok"
   },
   "steam:gtav-legacy": {
-   "last_ok": "2026-12-07T23:16:31+00:00",
+   "last_ok": "2026-12-08T21:34:34+00:00",
    "status": "ok"
   }
  }

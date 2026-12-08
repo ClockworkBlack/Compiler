@@ -69,6 +69,18 @@
    "title": "GE-Proton 11-15 out with DXVK v3.2 and numerous bug fixes for Windows games on SteamOS / Linux",
    "url": "https://www.gamingonlinux.com/2026/11/ge-proton-11-15-out-with-dxvk-v3-2-and-numerous-bug-fixes-for-windows-games-on-steamos-linux/"
   },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/dxvk-3-2-1-brings-improvements-for-dawn-of-war-4-dayz-warhammer-40k-darktide-and-more/": {
+   "date": "2026-12-08",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "DXVK 3.2.1 brings improvements for Dawn of War 4, DayZ, Warhammer 40k: Darktide and more",
+   "url": "https://www.gamingonlinux.com/2026/12/dxvk-3-2-1-brings-improvements-for-dawn-of-war-4-dayz-warhammer-40k-darktide-and-more/"
+  },
   "gamingonlinux|https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/": {
    "date": "2026-12-05",
    "feed": "gamingonlinux",
@@ -128,6 +140,18 @@
    "site": "Phoronix",
    "title": "D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games",
    "url": "https://www.phoronix.com/news/D7VK-2.5-Released"
+  },
+  "phoronix|https://www.phoronix.com/news/DXVK-3.2.1": {
+   "date": "2026-12-08",
+   "feed": "phoronix",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "Phoronix",
+   "title": "DXVK 3.2.1 Released To Workaround NVIDIA Driver Issue On Blackwell",
+   "url": "https://www.phoronix.com/news/DXVK-3.2.1"
   },
   "phoronix|https://www.phoronix.com/news/VKD3D-Proton-3.2": {
    "date": "2026-12-04",
