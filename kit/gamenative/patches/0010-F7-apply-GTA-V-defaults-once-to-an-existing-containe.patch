@@ -1,16 +1,16 @@
-From af205b3b868c9097d210b7729ad5d2029dbd0c87 Mon Sep 17 00:00:00 2001
+From 46af6ddce1df65825422fbf536de18161a1ed448 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Tue, 8 Dec 2026 22:15:38 +0000
+Date: Tue, 8 Dec 2026 23:31:03 +0000
 Subject: [PATCH] F7: apply GTA V defaults once to an existing container,
  keeping its files
 
 ---
- .../main/java/app/gamenative/f7/F7Defaults.kt | 34 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Defaults.kt | 42 +++++++++++++++++++
  .../app/gamenative/utils/ContainerUtils.kt    |  2 +-
- 2 files changed, 35 insertions(+), 1 deletion(-)
+ 2 files changed, 43 insertions(+), 1 deletion(-)
 
 diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
-index e984ebe4f..928e61054 100644
+index e984ebe4f..188471aeb 100644
 --- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
 @@ -2,6 +2,7 @@ package app.gamenative.f7
@@ -21,10 +21,18 @@ index e984ebe4f..928e61054 100644
  import com.winlator.container.Container
  import com.winlator.container.ContainerData
  import com.winlator.contents.ContentProfile
-@@ -64,6 +65,11 @@ object F7Defaults {
+@@ -64,6 +65,19 @@ object F7Defaults {
                  put("DXVK_LOG_LEVEL", "info")
                  put("VKD3D_DEBUG", "warn")
                  put("VKD3D_SHADER_DEBUG", "warn")
++                // A container-wide override that hands Direct3D to Wine's own DLLs (set for the launcher on 7013)
++                // also takes DXVK and VKD3D-Proton from the game (chain O9.10). Wine 7014's patch 0010 gives the
++                // launcher Wine's Direct3D by itself, so the line can go there. Untested on the phone.
++                val overrides = get("WINEDLLOVERRIDES")
++                if (wine == F7_WINE && overrides.contains(Regex("dxgi|d3d1[012]|d3d9"))) {
++                    notes += "removed WINEDLLOVERRIDES=$overrides"
++                    remove("WINEDLLOVERRIDES")
++                }
 +                // The probe reached shader model 6.6 without GameNative's 6_0 line (chain D8.27, L15.19).
 +                if (gameId == GTA_V_ENHANCED && has("VKD3D_SHADER_MODEL")) {
 +                    notes += "removed VKD3D_SHADER_MODEL=${get("VKD3D_SHADER_MODEL")}"
@@ -33,7 +41,7 @@ index e984ebe4f..928e61054 100644
              }
  
              container.putExtra("fpsLimiterEnabled", true)
-@@ -77,6 +83,9 @@ object F7Defaults {
+@@ -77,6 +91,9 @@ object F7Defaults {
                  dxwrapper = if (gameId == GTA_V_ENHANCED) "vkd3d" else data.dxwrapper,
                  dxwrapperConfig = dx.toString(),
                  fexcorePreset = "INTERMEDIATE",
@@ -43,7 +51,7 @@ index e984ebe4f..928e61054 100644
                  // GameNative's headless Steam host runs only in the official app; the F7 app uses Valve's client.
                  launchRealSteam = true,
                  launchBionicSteam = false,
-@@ -90,4 +99,29 @@ object F7Defaults {
+@@ -90,4 +107,29 @@ object F7Defaults {
              data
          }
      }

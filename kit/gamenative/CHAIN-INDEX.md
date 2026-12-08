@@ -2,13 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 3; cited by the chain: 2; not cited: 1.
-- Sections: 17; in the chain: 14; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- Files: 4; cited by the chain: 2; not cited: 2.
+- Sections: 19; in the chain: 14; not cited yet: 5.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 5 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `KEEP-THE-DOWNLOAD.md`: Keeping GTA V Enhanced's download through the F7 app's one uninstall
 - `upstream-report-gta5-activation.md`: Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
 ## Files
@@ -28,6 +29,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35 |
 | · B. The build: GameNative patch 0005 | D8.36, D8.37, M16.7 |
 | The one-time start (C or B) | D8.38 |
+
+### KEEP-THE-DOWNLOAD.md
+
+- **Title:** Keeping GTA V Enhanced's download through the F7 app's one uninstall
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Steps | **not cited yet** |
+| What is not certain | **not cited yet** |
 
 ### README.md
 
