@@ -1,0 +1,266 @@
+ours_id	action	merged_id	note
+D1.2	edit	D1.2	citations made links
+D1.3	edit	D1.3	citations made links
+D1.4	edit	D1.4	citations made links
+D1.6	edit	D1.6	citations made links
+D1.7	edit	D1.7	citations made links
+D1.8	edit	D1.8	ported; merged onto BASE's [F7-other] label
+D1.9	edit	D1.9	citations made links
+D1.12	edit	D1.12	citations made links
+D1.16	edit	D1.16	citations made links
+D1.17	edit	D1.17	citations made links
+D1.18	edit	D1.18	ported
+D1.19	edit	D1.19	citations made links
+D1.29	new	D1.47	Xbox Cloud Gaming of the console GTA V; BASE D1.3 has only GTA VI
+L1.1	edit	L1.1	ported
+L1.4	edit	L1.4	ported
+L1.17	edit	L1.17	ported
+C1.3	edit	C1.3	ported
+C1.10	edit	C1.10	ported; D1.29 written D1.47
+C1.11	edit	C1.11	ported
+D2.1	edit	D2.1	citations made links
+D2.2	edit	D2.2	citations made links
+D2.3	edit	D2.3	citations made links
+D2.4	edit	D2.4	citations made links
+D2.5	edit	D2.5	citations made links
+D2.6	edit	D2.6	citations made links
+D2.7	edit	D2.7	citations made links
+D2.8	edit	D2.8	citations made links
+D2.9	new	D2.80	the AVX-to-NEON correction and FEX hiding RDRAND/RDSEED ported as D2.80 (D2.9 is a BASE "Was" quote); SVE off is BASE D13.222, D10.173; D2.9 marked Refined by D2.80
+D2.10	edit	D2.10	ported
+D2.11	edit	D2.11	citations made links
+D2.12	edit	D2.12	citations made links
+D2.13	edit	D2.13	citations made links
+D2.14	edit	D2.14	citations made links
+D2.15	edit	D2.15	citations made links
+D2.16	edit	D2.16	citations made links
+D2.17	edit	D2.17	citations made links
+D2.18	edit	D2.18	citations made links
+D2.20	edit	D2.20	citations made links
+D2.21	edit	D2.21	citations made links
+D2.26	edit	D2.26	citations made links
+D2.31	same	D2.31	BASE's D2.31 already names RT64's needs
+L2.15	edit	L2.15	ported
+L2.16	edit	L2.16	ported; merged onto BASE's L15.6 addition
+C2.1	edit	C2.1	ported
+C2.3	edit	C2.3	ported
+C2.8	edit	C2.8	ported
+C2.9	edit	C2.9	ported
+D3.1	edit	D3.1	citations made links
+D3.2	edit	D3.2	citations made links
+D3.3	edit	D3.3	citations made links
+D3.4	edit	D3.4	citations made links
+D3.5	edit	D3.5	citations made links
+D3.7	edit	D3.7	citations made links
+D3.8	edit	D3.8	citations made links
+D3.9	edit	D3.9	citations made links
+D3.10	edit	D3.10	citations made links
+D3.11	same	D18.107, D10.166	BASE partly replaced D3.11 with the same correction
+D3.12	edit	D3.12	citations made links
+D3.13	edit	D3.13	citations made links
+D3.14	edit	D3.14	citations made links
+D3.15	edit	D3.15	citations made links
+D3.16	edit	D3.16	citations made links
+D3.17	edit	D3.17	citations made links
+D3.18	edit	D3.18	citations made links
+D3.19	edit	D3.19	ported; kept BASE's Refined-by marks
+L3.6	edit	L3.6	ported; D18.57 as placeholder
+L3.18	same	D18.107	BASE marks it partly replaced by D18.107
+L3.20	same	L3.20	BASE made the same edit
+L3.22	edit	L3.22	ported
+C3.7	edit	C3.7	ported
+D4.1	edit	D4.1	citations made links
+D4.2	edit	D4.2	ported
+D4.5	edit	D4.5	citations made links
+D4.6	edit	D4.6	citations made links
+D4.7	edit	D4.7	citations made links
+D4.8	edit	D4.8	citations made links
+D4.9	edit	D4.9	citations made links
+D4.10	edit	D4.10	citations made links
+D4.11	edit	D4.11	citations made links
+D4.12	edit	D4.12	citations made links
+D4.14	edit	D4.14	citations made links
+D4.15	edit	D4.15	citations made links
+D4.16	edit	D4.16	citations made links
+D4.27	same	D4.42	BASE marks it partly replaced by D4.42 (broadcasts)
+D4.29	edit	D4.29	ported; mark names D4.71 (ours D4.43)
+D4.38	edit	D4.38	citations made links
+D4.40	edit	D4.40	citations made links
+D4.42	same	D10.149	developer verification, adb exempt
+D4.43	new	D4.71	signing rule and adb external folder ported; the broadcast half is BASE D4.42; F7 ref D18.52 written as BASE D18.55
+L4.8	edit	L4.8	ported
+L4.15	edit	L4.15	ported
+C4.4	edit	C4.4	ported; D8.49, D16.51, L16.22 as placeholders
+B4.2	edit	B4.2	ported; D4.43 written D4.71
+D5.1	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.2	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.3	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.4	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.5	same	D5.5, D5.225, L5.54	BASE has all eleven windows
+D5.6	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.7	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.9	same	D5.491, D5.227	FPS 02's 3-6 W is in BASE D5.491
+D5.10	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.11	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.12	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.13	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.14	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.16	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.17	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.18	same	D20.2	first call returns the current value
+D5.19	dropped		statuses 5 and 6 named; 05-heat.md is 3 bytes from its hard limit; BASE D5.56 names the emergency and shutdown lines
+D5.20	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.21	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.22	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.23	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.24	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.25	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.26	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.28	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.29	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.30	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.31	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.32	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.33	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.34	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.35	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.36	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.37	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.38	same	D5.38	BASE marks it partly replaced by D5.56, D5.57
+D5.48	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.49	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.52	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.53	dropped		citation form only; 05-heat.md is 3 bytes from its hard limit
+D5.56	same	D5.56, D5.57, D5.58	
+D5.57	same	D5.59	
+D5.58	same	D5.61, D5.62	
+D5.59	same	D5.63, D5.64	
+D5.60	conflict-base-wins	D5.60	same 4,706 MiB; ours read it as "a restart does not empty the swap", BASE as zram emptied at boot and refilled within minutes (zram is RAM): BASE is right
+D5.61	same	D5.71	
+D5.62	same	D5.65, D5.66, D5.67, D5.68	
+D5.63	same	D5.69, D5.70	
+D5.64	same	D5.72, D5.73, D5.74	
+D5.65	same	D5.75, D5.76, D5.86	
+D5.66	same	D5.77, D5.78	
+D5.67	same	D5.79, D5.80	
+D5.68	conflict-base-wins	D5.82, D5.83, D5.101, D5.102	run E low: ours 1,289 MiB (the [mem] lines), BASE 922 MiB on a pipeline-compile line, same log; BASE reads more lines
+D5.69	same	D5.84, D5.85	
+D5.70	same	D5.87, D5.89, D5.90	BASE omits the model code BR62 only
+D5.71	same	D5.88	
+D5.72	same	D5.91, D5.92, D5.93	
+D5.73	same	D5.94, D5.95, D5.96	
+D5.74	same	D5.97, D5.98, D5.99, D5.100	
+D5.75	same	D5.224	
+D5.76	dropped		BASE holds this fact staged as RD40 and QAD38, kept out as unverifiable: the printed manual is known only from photos that are not stored (chain-inbox/HELD.tsv)
+D5.77	dropped		BASE holds this fact staged as RD39 and QAD37, kept out as unverifiable and out of scope: the package dump is not stored (chain-inbox/HELD.tsv)
+D5.78	same	O9.15, O9.20, O20.10	a missing-data line; each gap is an open item in BASE
+D5.79	same	D5.81	
+D5.80	same	D5.103, D5.104	
+D5.81	same	D20.55	stationary bootstrap, same figures
+D5.82	new	D5.495	host_cpu_ms 95 % intervals; BASE has the medians (D5.80, D5.96)
+D5.83	same	D5.107, D5.108, L5.36	run A part in D5.107; run E slope in D5.108
+D5.84	same	D10.104, D10.109, D10.112, D5.369	
+D5.85	same	D10.56, D20.18	
+D5.86	same	D20.62	
+D5.87	same	D18.185, L5.84	
+D5.88	new	D5.496	trimmed to what BASE lacks (room 5 %/C, inner vs cover screen, reviewers' 0.38 W); brightness cost is BASE D5.236; label for reviewers' phones written [F7-other]
+D5.89	same	D5.204	
+D5.90	same	D5.207, D5.208, D5.209	
+D5.91	same	D5.210	
+D5.92	same	D5.208, D5.234	
+D5.93	same	D5.240	
+L5.4	conflict-base-wins	L5.36	ours adds FPS 02's 3-6 W; BASE marks L5.4 partly replaced by L5.36: the bare phone shed about 6 W at status 3 (4 Dec run A, newer than the estimates)
+L5.20	same	L5.37	BASE marks it partly replaced by L5.37
+L5.22	same	L5.22	BASE edited it the same way (D5.56, D5.57)
+L5.25	same	L11.28	BASE marks it partly replaced by L11.28
+L5.27	same	L5.27	BASE rewrote it with run E (L5.31, L11.28)
+L5.29	conflict-base-wins	L5.29, L5.37, L5.40, C5.23	ours: cuts follow skin headroom from 38 C; BASE (all 500 status-0 lines, run E porch at status 2 with top caps, run A2 of 5 Dec): caps follow the app's load as well as heat, and differ by scene at one headroom
+L5.30	conflict-base-wins	L5.44, L5.37	ours: the 2.0 GHz pair is a warm skin's step; BASE: not policy, and the caps follow load and heat (newer: 5 Dec reading)
+L5.31	conflict-base-wins	L5.30	ours: a 0.70 start buys about a minute; BASE: 10-35 s (status 1 at +10 s, 2 at +35 s), same log, BASE exact
+L5.32	same	L5.31	
+L5.33	same	L5.32	
+L5.34	same	L5.33	
+L5.35	same	L5.35	
+L5.36	same	L5.34	
+L5.37	same	L11.28, L5.111	the encoder took as long at the top caps; BASE adds the replay thread
+L5.38	same	L11.28, L5.111	
+L5.39	same	L5.73, L5.108	
+L5.40	same	L20.27	
+L5.41	same	L20.28	
+L5.42	same	D10.112, O20.26	
+L5.43	same	D10.56, C5.18	
+L5.44	same	D5.240, D5.208	
+L5.45	same	D5.204, O9.17	
+L5.46	same	D5.210, L5.68	
+C5.2	same	C5.2, L5.84	BASE's status waits on O9.16; the Fold 8 floor figures are L5.84
+C5.3	same	C5.26, C5.27	BASE marks it partly replaced
+C5.4	same	C5.17	BASE marks it partly replaced by C5.17
+C5.5	new	L5.117	05-heat.md has no room: the v1.4.2 status update went in as L5.117 on page 7
+C5.6	same	C5.6	BASE updated it with runs A and E
+C5.7	same	C5.14, C5.29	BASE marks it partly replaced
+C5.8	same	C5.8	BASE updated it (warm-up finished)
+C5.9	same	L18.23, D18.91	BASE marks it partly replaced
+C5.12	conflict-base-wins	C5.12	ours: a restart does not empty the swap; BASE: the swap refills within minutes (zram is RAM)
+C5.13	conflict-base-wins	C5.14	both mark C5.13 replaced; ours by C5.17, BASE by C5.14 (and C5.28): BASE's replacement stands
+C5.14	conflict-base-wins	C5.15, C5.29	ours keeps 0.70 as cool enough; BASE C5.29 (run A2, 5 Dec, newer) starts at 0.55: 0.70 is not a cool start
+C5.15	same	C5.16	
+C5.16	same	C5.17	
+C5.17	conflict-base-wins	C5.28, C5.23, L5.37	ours: read the CPU pair as a skin sign; BASE (5 Dec): caps follow the app's load as well as heat and differ by scene
+C5.18	same	C5.18	
+C5.19	same	C5.17, L11.29	
+C5.20	same	C20.11	
+C5.21	same	C20.13	
+S5.1	same	S5.1	BASE updated it with run E (magnetic sheet, Intelligent mode)
+S5.2	same	S5.2, L5.88, O9.44	BASE has "in use: open; folded untested"
+S5.6	same	S5.2, O9.44, D5.306	
+S5.7	new	S5.6	what to set and write down each run (brightness, posture, room)
+B5.4	new	B5.5	heat check and bench read the CPU caps, SIOP level, brightness; refuse a USB-cable start; BASE B5.4 is the notice, O20.21 lists the cpufreq_limit gap
+B5.5	new	B5.6	log the headroom thresholds at each start; BASE D18.192 has the API only
+D6.1	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.3	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.4	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.5	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.6	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.7	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.8	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.9	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.11	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.12	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.13	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.14	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.15	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.18	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.19	same	D6.19	BASE made the same correction (5 Dec)
+D6.20	same	D6.20	BASE made the same correction
+D6.23	dropped		citation form only; kept 06-ocarina-picture-and-build.md's last 2.3 KB of reserve for marks
+D6.28	edit	D6.28	ported; D6.34 written D6.112
+D6.31	edit	D6.31	ported
+D6.34	new	D6.112	late constants, objects 02 section 4.6
+L6.4	edit	L6.4	ported
+L6.7	edit	L6.7	ported; D6.34 written D6.112
+L6.8	edit	L6.8	ported
+C6.1	same	C6.1	BASE's status is newer (run A2, 5 Dec)
+C6.4	same	C6.4	BASE's status is newer (run A2, build 5)
+B6.1	edit	B6.1	ported: the hold's 10 % rule, GPU busy at the still camera, fps within the baselines' spread (D7.30)
+O9.1	same	O9.1	BASE answered it by D5.56, D5.57
+O9.2	same	O9.2	BASE answered it by D5.74
+O9.3	edit	O9.3	ported
+O9.4	edit	O9.4	ported; L7.38, O7.2, O13.11 as placeholders
+O9.5	same	O9.5, O9.16, L20.26, L5.84	the equivalence margin is L20.26, the Fold 8 floor L5.84
+O9.6	conflict-base-wins	O9.6	BASE rewrote it after the 6 Dec kit merge (partly replaced by D11.89, D7.51); the double count ours warns of was fixed 8 Dec (D20.71); FEX counters are O13.22, O13.24
+O9.8	same	O9.8	BASE marks it partly answered
+O9.9	edit	O9.9	ported; O19.8, L19.25, C19.10 as placeholders; "falls as the skin warms (C5.17)" rewritten to BASE's "follows the skin and the app's load (L5.37)"
+O9.10	edit	O9.10	ported; O13.13 as placeholder
+O9.11	same	O9.11	BASE marks it partly answered by D10.172, D11.106, D11.107, D10.174
+O9.13	same	O9.13	
+O9.14	same	O9.14	
+O9.15	same	O9.15	
+O9.16	same	O9.17	
+O9.17	same	O9.18	
+O9.18	same	O9.20	
+O9.19	same	O9.21, O20.7	
+O9.20	same	O20.14, O20.9	
+O9.21	same	O9.22, O20.10, O20.16	
+O9.22	same	O20.6, L20.25	
+O9.23	same	O20.17	
+O9.24	same	O20.18	
