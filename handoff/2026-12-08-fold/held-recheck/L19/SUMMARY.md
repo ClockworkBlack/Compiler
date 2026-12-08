@@ -1,0 +1,10 @@
+# L19: the re-check of the held lines (8 Dec)
+
+- **Decisions (118):** 0 fold, 0 held, 118 hold. No chain line or open item added since 7 Dec rests on or asks about any of them: D19.390, D19.391, L19.67, L19.68 and link 19's open items (O19.12, O19.15, O19.20, O19.21, O19.23–O19.26). Every chain line a 7 Dec reason names still stands.
+- **7 Dec reasons overturned: 1.** QPD5's reason said to fold its twin QTD14 instead. QTD14 was itself kept staged, so QPD5 now holds on D19.16 and D19.141. The other 117 reasons hold; their notes now give the chain IDs that the staged lines they name became (QUD4 is D19.292, for example).
+- **Flag for the orchestrator:** 30 reasons say a chain line holds the fact and the staged line adds only code names. FOLDING.md's "held" (same_as) could fit these. I kept them as hold to match the 7 Dec decider's line: exactly the same fact is held, the same fact plus details is hold.
+- **Verifier** (Opus, high; 20 holds, QPD5 among them; `verdicts.tsv`): 17 accept, 3 amend, 0 reject. **Plants found: 2 of 2** (QUD6's figure, QJD10's chain ID). It says it also diffed the copy against `decisions.jsonl`, so this score tests it less than a blind read would.
+- **Real amends: 1.** QPD5's wording "the comment is master's, kept by f708ac2b" is now "master's, not in tag 2609; f708ac2b kept OpenGL first on Android", as D19.141 says. Applied after reading D19.141 and HELD.tsv.
+- **What was read:** every staged row and its 7 Dec reason, and every named chain line, checked by script for marks. Two cited sections were read for QPD5 (08 §9, 05 §3). Upstream code was not re-read: there is no Dolphin clone here, so the pin checks are 7 Dec's.
+- **Dry run, last line:** `would write (add --write): 0 folded in (), 0 already in the chain, 118 held back, 0 edits, 0 pages opened, 0 problems`
+- **Budget:** 5-hour window 82 % at start, 83 % before the verifier and 83 % at the end (MEASURED, `token_counter.py limits --probe`); weekly 22 % (MEASURED). Verifier: 141,754 subagent tokens, 21 tool calls, 114 s (MEASURED, its hand-back).

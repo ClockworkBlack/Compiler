@@ -48,3 +48,13 @@ Do not widen the project's scope to make a line fit. "Out of scope" stays out un
   - If a push fails on the network, retry it up to 4 times with backoff.
 - The repository is public. Put no personal details, home paths, storage paths, serials or time zones in your files.
 - Finish with one commit and push. Your last message names `SUMMARY.md`'s path and its counts.
+
+## The children (opened 8 Dec 02:09–02:10 UTC by resume 26)
+
+| Group | Lines | Session |
+|---|---|---|
+| L12 | 103 | session_01XRAVDSpoZ5rpPpaykHhU41 |
+| L13 | 89 | session_01XRAVDT2MLQ4sak1npznaCe |
+| L14 | 107 | session_01XRAVDQ42TeFZZY54oZLNmm |
+| L19 | 118 | session_01XRAVDRKc6y9LUYe8jxwE3A |
+| REST | 127 | session_01XRAVDR7xsgXpGy2aaVbfxF |
