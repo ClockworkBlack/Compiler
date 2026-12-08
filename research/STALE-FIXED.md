@@ -2,6 +2,55 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the research folded in (step 5)
+
+The expert notes on Mesa, FEX, DXVK and Dolphin, and the research on the Adreno 830, Vulkan, upstream DXVK and frame rates, staged on 8 Dec as `chain-inbox/2026-12-08-*` and folded into links 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18 and 19, overturned these. Where each staged line went: [the fold-in record](../audit/2026-12-08-fold-in/README.md).
+
+| File | Said | Now |
+|---|---|---|
+| `chain/10-phone-platform.md` L10.16 | The other two KGSL results are unrecorded | Recorded on 3 Dec: `max_pwrlevel` 0 and `thermal_pwrlevel` 0 (D10.57, L11.30) |
+| `chain/10-phone-platform.md` B10.6 | A replay A/B logs GPU time per frame (no word on how) | Time whole frames or submissions, never render passes: on this tiler a timestamp inside a pass times one tile (D11.70, L11.38) |
+| `chain/11-gpu-and-qualcomm-driver.md` D11.12 | `max_pwrlevel` and `thermal_pwrlevel` answers never written down | Written down 3 Dec, both 0; marked partly replaced by D10.57 |
+| `chain/11-gpu-and-qualcomm-driver.md` C11.5 and "How it works" | The shell cannot read the GPU clock; only gpuclk was tried | Not the clock, but the caps, as levels (L11.30); three files were tried on 3 Dec, the rest untried (L11.31) |
+| `chain/11-gpu-and-qualcomm-driver.md` O11.2 | Expect the rest refused too; read the 2 Dec raw file for both cap answers | A mix, file by file; the two levels read on 3 Dec (D10.57, L11.31) |
+| `chain/11b-gpu-and-qualcomm-driver-continued.md` ("Where the sources disagree") | Can the shell read the GPU clock: the other KGSL files open (O11.2) | The two levels read (D10.57, L11.30) |
+| `chain/11-gpu-and-qualcomm-driver.md` O11.5 | Hold the phone each way and note the transform | Set Dolphin's Screen Orientation During Emulation to Landscape, then Reverse Landscape; the grip does not turn Dolphin's picture (D19.77, L19.27) |
+| `chain/12-turnip-and-driver-loading.md` ("How it works"), L12.4 | V30 differs from current Mesa in three testable ways | In at least six, by date: also the lost-wait fix, the rollover workaround and the 1 GiB buffer fix (L12.25) |
+| `chain/12-turnip-and-driver-loading.md` D12.55 | Turnip has had present timing since Mesa 26.1; present wait not in adrenotools apps | On KGSL only from Mesa main of 6 Nov 2026; GameNative's wrapper offers present wait itself (D12.83, D12.95) |
+| `chain/12-turnip-and-driver-loading.md` L12.10 | AIO and R3 have the 4 Nov LRZ fix, so the LRZ arm is one of them | At 720p the fix most likely never applies; pick them for source and date (L12.30) |
+| `chain/12-turnip-and-driver-loading.md` L12.23 | Present timing needs Android 17; adrenotools apps get no present wait | Also a Turnip from Mesa main of 6 Nov 2026; the wrapper may offer present wait (L12.26, L12.34) |
+| `chain/14-dxvk.md` D14.26 | n caps at n, -n only while the game runs clearly faster | From DXVK 3.2 the sign is ignored and -n is a plain cap; dxvk.maxFrameRate exists only from 3.0 (D14.52) |
+| `chain/14-dxvk.md` D14.27; `chain/07-thirty-fps-floor.md` L7.21 | With VSync on, each image is shown n times at sync interval n ("VSync Half presents each frame twice") | Only in 2.4.1; from 2.5 sync interval 2 presents once and limits to half the refresh Wine reports (D14.53) |
+| `chain/14-dxvk.md` S14.4 | Games are told 2 GB, so a streaming game budgets less | Only DXGI's adapter description says 2 GB; QueryVideoMemoryInfo's budget is unchanged, so its effect on GTA V is unknown (D14.58, L14.26, O14.12) |
+| `chain/14-dxvk.md` L14.21, C14.4 | After a 2.7.1-1 loss bisect with gplasync 2.5.3-1, then 2.6.2-1 | 2.6.2-1 first, as one arm splits 2.5–2.6 from 2.7; tilerMode off before either; a defragmentation switch for glitches (L14.22) |
+| `chain/14-dxvk.md` L14.16 | From 3.0 tiler mode caches mapped memory anyway | Only if Turnip offers a cached coherent type on this phone's kernel (L14.29, O14.11) |
+| `chain/14-dxvk.md` D14.3 | Turnip's source has every required extension | A build made strict for an Android level below 35 hides maintenance5 and 6 and load/store-op-none (D12.92) |
+| `chain/14-dxvk.md` C14.6 | Present timing out of reach for DXVK | Also for VKD3D-Proton's Direct3D 12 pacing (L15.23) |
+| `chain/15-vkd3d-proton.md` D15.22 | V30 cannot have the 1 GiB descriptor fix from upstream | It also most likely carries the bug itself, as old as gen8 support (D15.47, L15.21) |
+| `chain/08-gta-v-on-the-phone.md` D8.40 | Without 0006 the service lacked Denuvo's `FEX_SMCCHECKS=full`, "the source of D8.15's write faults" (implying `full` removes them) | Marked partly replaced by D13.68: under Wine `full` keeps the write faults and adds a check before every instruction |
+| `chain/08-gta-v-on-the-phone.md` L8.9 | "Its write faults were not the blocker either: with Denuvo's SMC setting passed on (0006) it still failed" | Marked partly replaced by L8.22: the 7011 run did not test the faults; 7013 carries the point |
+| `chain/13-wine-proton-fex.md` L13.13 | Android kernels lack the Asahi interface | FEX asks through its own prctl and falls back silently (D13.62); Oryon keeps the `ldapur` forms (D13.64) |
+| `chain/17-gamenative-settings.md` O17.5 | No basis for fast-yield, fex-cache or cores | fex-cache has a basis in FEX's code (D17.49): split out as O17.11 |
+| `chain/17-gamenative-settings.md` S17.5 | BCn Emulation auto keeps its cache, with no compute decoder on Adreno | Auto emulates nothing on either driver here, so it and its cache change nothing (D17.51, L17.19) |
+| `chain/17-gamenative-settings.md` D17.21 | The presets' TSO and Multiblock values only | Also x87: Intermediate and Performance turn reduced precision on, Stability and Compatibility off (D17.50) |
+| `chain/19-dolphin-and-native-ports.md` C19.4, L19.7, "How it works" | Play Dolphin on the inner screen, held the way that needs no turn | Inner screen, with Screen Orientation During Emulation on whichever of Landscape and Reverse Landscape reads 0x1; the grip does not turn Dolphin's picture (L19.27; L19.7 marked partly replaced) |
+| `chain/19-dolphin-and-native-ports.md` S19.9 | "Screen and grip"; Where: "How the phone is held" | Screen and direction; Where: Settings › Config › Interface › Screen Orientation During Emulation |
+| `chain/19-dolphin-and-native-ports.md` O19.2, O19.3 | `f7 bench ... --target 60` | `--target <rate>`, the game's own rate from O19.8 (L19.23) |
+| `chain/07-thirty-fps-floor.md` C7.4 | Read NFL Street 2's own rate (O9.9) | Read FPS, VPS and % Speed once (O19.8): Dolphin presents only new frames, so the target is the game's own rate at 100 % speed (L19.23) |
+| `chain/07-thirty-fps-floor.md` D7.10 | No figure exists for frame generation's cost on an Adreno 830 | No LSFG figure; Native FG (open PR #572) cost 4.6–4.7 ms a generated frame on a OnePlus Pad 3 (D7.47); marked partly replaced |
+| `chain/07-thirty-fps-floor.md` L7.16 | A 30 outdoors needs the distance settings "or a lower render scale" | Render scale helped only a cool phone in another runner, and in Banana Native it is already spent (D7.46, L7.36); marked partly replaced |
+| `kit/wine/README.md` ("Seventh run"; patch 0006's row) | Denuvo's `FEX_SMCCHECKS=full` avoids the service's write faults | Under Wine it keeps them and adds a CRC32 check before every instruction (D13.68, L8.22); dated notes added |
+| `expert/fex/09-wine-arm64ec-and-wow64.md` (section 6, patch table) | 0006: "Needed" | No run showed 0006 needed (D8.40, C8.5, L8.22); dated note added |
+| `research/adreno-830/README.md` (section 4.4); `research/adreno-830/notes/platform-vendor-features.md` (finding 2, its summary) | Play Dolphin on the inner screen, held the way that needs no turn | The direction is Dolphin's Screen Orientation During Emulation setting, not the grip (L19.27, C19.4); dated notes added |
+| `research/fps/01-action-plan.md` (2.3, Kokiri village); `research/fps/03-ocarina-of-time-in-banana-native.md` (section 10, Kokiri village) | 20 fps from a cool start, bare or with a cooler | 12 bare from 0.70 (status 3), 11.8–12.3 cooled at status 0 with every clock at its top (D5.64, D5.73, L7.41); dated notes added |
+| `research/fps/03-ocarina-of-time-in-banana-native.md` (3.1); `research/fps/02-fold-7-heat-power-and-samsung-limits.md` (section 2, limit 2) | Gameplay is GPU-bound; the headroom rule judges a scene by its GPU rate | The host CPU took 33–44 ms a frame on 4 Dec (D5.66, D5.73): judge against the CPU lines too (L7.41, C7.12); dated notes added |
+| `research/fps/05-frame-pacing-frame-generation-upscaling.md` (section 7); `research/fps/07-proving-a-30-fps-floor.md` (section 2) | Whether GameNative can export its run file was not read | Export last run metrics saves it, and `f7 report FILE` reads it (D16.26, D7.49); dated notes added |
+| `research/STATE.md` (Banana Native F7 build 4) | It has run once, the 2 Dec warm start, so no verdict | Run A (4 Dec) ran on it with Automatic settings off (D5.64) |
+| `research/STATE.md` (Vulkan) | Vulkan 1.3.284 "with most 1.4 features" | 14 of the 16 extensions 1.4 made core on One UI 9's list; no A830 driver is a 1.4 one: plan on 1.3 (L11.36, L11.37) |
+| `research/STATE.md` (F7 Wine) | GameNative's own FEX file for the service gives exact ordering (form unchecked) | It writes "1" and "0", the form FEX reads (D13.70, L17.17) |
+| `research/STATE.md` (Kit) | 183 tests pass (23 check the chain) | 224 pass (24 check the chain), 8 Dec |
+| `research/STATE.md` (open item 3) | DXVK ladder: gplasync 2.7.1-1, plain 2.7.1, plain 3.1.1, then 3.2; bisect after a loss | Plus the imported standard gplasync 3.1.1-1 without pipeline libraries, no gplasync 3.2, and the bisect's order: tilerMode off, 2.6.2-1, then 2.5.3-1 (C14.4, L14.22, L14.23) |
+
 ## Stale statements fixed on 8 December 2026: the 3 Dec audit's fix queue
 
 The audit's fix queue, items 5, 7–13, 16, 18 and 19 (prepared as exact edits on 8 Dec, read again at each line before folding), overturned these; see [the audit](../audit/2026-12-03/README.md), "Fix queue, in order".

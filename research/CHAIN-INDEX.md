@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 13; not cited: 1.
-- Sections: 249; in the chain: 179; not cited yet: 70.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 7 ready to fold in, 56 need a label first, 7 hold nothing to fold in.
+- Sections: 250; in the chain: 179; not cited yet: 71.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 7 ready to fold in, 57 need a label first, 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -354,6 +354,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
+| Stale statements fixed on 8 December 2026: the research folded in (step 5) | **not cited yet** |
 | Stale statements fixed on 8 December 2026: the 3 Dec audit's fix queue | **not cited yet** |
 | Stale statements fixed on 8 December 2026: the source pool's digest of 4–7 December | **not cited yet** |
 | Stale statements fixed on 8 December 2026: error bars, and the branches merged on 4 December | **not cited yet** |

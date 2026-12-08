@@ -25,7 +25,7 @@
 4. **NFL Street Reborn (Dolphin): 2609b or newer, Vulkan, system driver first.**
    - 2609b is the first release that works around Qualcomm's colour-shader miscompile on drivers from 512.700 on, which covers the phone's 512.800.39 **[doc]** ([Emulators check] 01–08).
    - The kit's per-game `GFXBackend = Vulkan` line is honoured **[doc]**. Keep **Skip EFB Access from CPU** off for this game.
-   - Play on the inner screen, held the way that needs no turn: Dolphin never pre-rotates **[doc]** ([Platform check] pv-23, finding 2).
+   - Play on the inner screen, held the way that needs no turn: Dolphin never pre-rotates **[doc]** ([Platform check] pv-23, finding 2). *Corrected 8 Dec 2026 (chain L19.27, C19.4):* the grip does not choose the direction: set Dolphin's Settings › Config › Interface › Screen Orientation During Emulation to the landscape that needs no turn; holding the phone the other way does not turn Dolphin's picture.
 5. **Ship of Harkinian: OpenGL ES 3.0 only.** No driver choice applies. If it opens black, delete `imgui.ini` and keep MSAA at 1 **[doc]** ([Emulators check] 49).
 
 ### The five things that matter most
