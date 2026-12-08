@@ -103,3 +103,6 @@ Resume 21, 7 Dec 23:45 UTC: step 7's checks are done. Row 10 (MEASURED): 103 Son
 
 --- 2026-12-07T23:48:39+00:00 ---
 Lead, resume 22, 23:50 UTC: setup restored except the prompt hook and auto-archive (the auto-mode check refused that command; old chats not archived). Plan reading 23:46 UTC: 5-hour 33 %, weekly 9 % (MEASURED, probe). Row 11: 20 Opus/high fixers K01-K20 for flagged-S.tsv's 384 rows (19-20 each, link order) launched 23:47 UTC. The handover's point (c), a second look at the 26 missed-plant batches' ok rows, runs as its own wave instead of inside the fix groups: 796 rows (822 ok less the 26 plants) in batches S3-01..26, Opus/high checkers (BRIEF-S3.md, no plants), with the verifiers, then fixers for what they flag. ESTIMATED: fixers 13, verifiers 6.5, second look 17 five-hour points.
+
+--- 2026-12-07T23:59:56+00:00 ---
+Lead, resume 22, 00:02 UTC: row 11 measured (TOKEN-ALLOCATION.md): an Opus/high fixer about 0.5 five-hour points on Ultra (33 % to 43 % for 20, MEASURED); sizing from now on: 0.5 points an Opus agent. Waves now overlap to keep 20 agents running: verifiers W01-W10 and second-look checkers S3-01..10 launched from 23:58 UTC as fixers finished; S3-11..26 follow as slots free (ESTIMATED end about 61 % five-hour). Row 12 is the verifiers plus the second look together, read at the end.
