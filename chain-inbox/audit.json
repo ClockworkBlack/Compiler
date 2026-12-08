@@ -3686,12 +3686,12 @@
    "nothing to fold in": 2
   },
   "research/upstream-dxvk": {
-   "ready": 118,
+   "ready": 110,
    "needs a label": 21,
    "nothing to fold in": 7
   },
   "research/vulkan": {
-   "ready": 69,
+   "ready": 68,
    "needs a label": 9,
    "nothing to fold in": 2
   },
@@ -3701,9 +3701,9 @@
    "nothing to fold in": 9
   },
   "expert/dxvk": {
-   "ready": 269,
+   "ready": 245,
    "needs a label": 0,
-   "nothing to fold in": 11
+   "nothing to fold in": 8
   },
   "expert/fex": {
    "ready": 230,
@@ -3711,7 +3711,7 @@
    "nothing to fold in": 5
   },
   "expert/mesa": {
-   "ready": 294,
+   "ready": 289,
    "needs a label": 0,
    "nothing to fold in": 2
   },
