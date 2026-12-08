@@ -25,3 +25,4 @@ O9.31	ok	logs/2026-12-04-013335-fold7-oot-run-a.log L17352 (last pace line, head
 O9.32	ok	chain-inbox/2026-12-05-predictive-models/predictions.tsv KP48 (0.66-0.73, 10 minutes, bare title screen); chain show D5.176 (0.69-0.71; run E 0.61-0.65 then 0.68-0.69), C5.24, C5.7 (0.70), C5.29, D5.192 (0.55 set on 5 Dec)	none	none
 O9.33	ok	chain show C5.25, C5.23 (each open on O9.33)	none	none
 O9.34	ok	banana/patches/0015 header L28 and L229-248 ('[vk] automatic settings:' lines); chain show L6.14 (holds 20 where 29-30), D6.41 (cap share 0.85), D6.23 (Settings › Display › Automatic settings), D5.105 (run E house: GPU cap 900 on 92 lines, 967 on 21, 1,200 on 25)	none	none
+O9.35	ok	chain show D18.34, D18.80 (the pack exported from the official app held 42,848 shaders), D18.148 (warm-up of 3 Dec finished at the title screen), D6.17 (rank 2 code-only pack)	none	none
