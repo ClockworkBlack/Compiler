@@ -10,7 +10,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - *Over budget:* move a paragraph's detail to its topic page, report or link and keep a pointer; do not squeeze words.
 - *Headings and bold lead-ins:* keep them as they are, with no dates in them: chain lines and staged lines cite them by name (`f7 chain check` and `chain inbox --check` find a broken one).
 
-**Last updated:** 8 December 2026, the merge's step 7 (synthesis): the marks the folds asked for, this page and its topic pages, STALE-FIXED.md and the README corrections log, the spine, and the exam's third sitting ([its record](../handoff/2026-12-06-merge/step8/README.md)). Before it, step 6's two full checks of the 4,924 lines changed since 3 Dec (new: chain D12.510, D19.389, D20.94). Every earlier update and its record: [STATE.history.md](STATE.history.md). 544 staged lines wait in [chain-inbox/](../chain-inbox/README.md); [PLAN.md](../chain-inbox/PLAN.md) says per link.
+**Last updated:** 8 December 2026, the merge's step 7 (synthesis): the marks the folds asked for, this page and its topic pages, STALE-FIXED.md and the README corrections log, the spine, and the exam's third sitting ([its record](../handoff/2026-12-06-merge/step8/README.md)). Before it, step 6's two full checks of the 4,924 lines changed since 3 Dec (new: chain D12.510, D19.389, D20.94). Every earlier update and its record: [STATE.history.md](STATE.history.md). 1,001 staged lines wait in [chain-inbox/](../chain-inbox/README.md) (55 of them the exam's of 8 Dec); [PLAN.md](../chain-inbox/PLAN.md) says per link.
 
 ## The phone (from its own logs)
 

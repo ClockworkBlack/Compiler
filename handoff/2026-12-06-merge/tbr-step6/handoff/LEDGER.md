@@ -14,3 +14,4 @@ step | status | spend | files | time
 6 | started | - | - | 2026-12-07T17:28:04+00:00
 6 | done | MEASURED: resumes 15-20, see TOKEN-ALLOCATION.md rows 1-6 | /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-4.md | 2026-12-07T23:05:55+00:00
 7 | done | MEASURED 5-hour 60%->64%, weekly 16%->17% (resume 23 to 00:44 UTC) | /home/user/Compiler/handoff/2026-12-06-merge/step6/STEP-7.md, handoff/handovers.json | 2026-12-08T00:46:47+00:00
+8 | done | MEASURED 5-hour 75%->77%, 3 agents 765,931 notice tokens | /home/user/Compiler/handoff/2026-12-06-merge/step8/README.md, /home/user/Compiler/chain/exam/README.md, /home/user/Compiler/chain-inbox/2026-12-08-exam/README.md, TOKEN-ALLOCATION.md | 2026-12-08T01:27:01+00:00

@@ -14,3 +14,7 @@
 /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-4.md
 /home/user/Compiler/handoff/2026-12-06-merge/step6/STEP-7.md
 handoff/handovers.json
+/home/user/Compiler/handoff/2026-12-06-merge/step8/README.md
+/home/user/Compiler/chain/exam/README.md
+/home/user/Compiler/chain-inbox/2026-12-08-exam/README.md
+TOKEN-ALLOCATION.md

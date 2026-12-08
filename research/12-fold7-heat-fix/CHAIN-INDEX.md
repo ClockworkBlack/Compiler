@@ -144,7 +144,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Rules for every run | D18.373, D18.374 |
 | 2. Readings to take once | **not cited yet**; staged as HD72 |
 | 3. The pass test | D5.319, D5.320 |
-| 4. The runs, in order | **not cited yet**; staged as QAD18 |
+| 4. The runs, in order | **not cited yet**; staged as EXL2, EYL10, QAD18 |
 | 5. With a PC | D5.44 |
 | 6. Without a PC | D5.321, D5.481, D18.195, D18.196, D18.197 |
 | 7. Results go here | **not cited yet**; staged as research-12-fold7-heat-fix-link5-02 |
