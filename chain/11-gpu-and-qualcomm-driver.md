@@ -15,7 +15,7 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 | [2](11-gpu-and-qualcomm-driver.2.md) | D11.53–D11.109 · L11.27–L11.40 · C11.13–C11.14 · B11.7 · O11.14–O11.24 |
 | [3](11-gpu-and-qualcomm-driver.3.md) | D11.110–D11.178 · L11.41–L11.52 · C11.15–C11.16 · O11.25–O11.28 |
 | [4](11-gpu-and-qualcomm-driver.4.md) | D11.179–D11.268 · L11.53–L11.62 |
-| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.286 · L11.63–L11.72 · O11.29–O11.43 |
+| [5](11-gpu-and-qualcomm-driver.5.md) | D11.269–D11.294 · L11.63–L11.76 · O11.29–O11.43 |
 
 ## How it works
 
@@ -120,10 +120,10 @@ Written on 3 December 2026 from the readers' extracts and checked line by line a
 | ID | From | Conclusion | Status |
 |---|---|---|---|
 | C11.1 | L11.15, L11.8, L11.7 | Record the phone's driver before any update: test 1's lines, `cmd gpu vkjson` and a Vulkan Hardware Capability Viewer report saved as a file. Until then, claims beyond the log's lines are the One UI 9 build's. | Holds; not done (O11.1) |
-| C11.2 | L11.14, L11.12, L11.17, L11.19, C5.5 | The GPU gives no reason to update to One UI 8.5 or 9: hold the update until a cool-start baseline exists and test 1 is done. | Holds (supports C5.5) |
+| C11.2 | L11.14, L11.12, L11.17, L11.19, C5.5 | The GPU gives no reason to update to One UI 8.5 or 9: hold the update until a cool-start baseline exists and test 1 is done. Refined by L11.75. | Holds (supports C5.5) |
 | C11.3 | L11.9, L11.10, L11.11, L11.25 | 512.800.39 is a Vulkan 1.3.284 driver with most 1.4 features. The phone's log shows it lacks sparse aliasing, pipeline libraries, mesh shaders, placed maps, a clock hint and a memory budget; its other gaps are read on the One UI 9 build. Refined by L11.70. | Holds for the log's lines; Provisional for the rest until O11.1 |
 | C11.4 | L11.21, L11.22 | Drivers per app: Banana Native and Dolphin on the system driver; GTA V on Turnip, with the system driver only as Legacy's fallback; Enhanced not on the system driver. | Holds; the 11_1 reading is Unproven until O11.6 |
-| C11.5 | L11.5, L11.6 (replaced) | On this firmware the shell's gpuclk is refused, so for now the GPU clock comes only from apps' own logs; for a GameNative run the kit has none. A clock at its cap is a heat sign only with the runner's floor off; busy needs 1-second samples or deltas. Refined by D10.57. | Partly replaced by C11.15: its first sentence (only `gpuclk` is refused; the shell reads the clock as `clock_mhz`); its second holds |
+| C11.5 | L11.5, L11.6 (replaced) | On this firmware the shell's gpuclk is refused, so for now the GPU clock comes only from apps' own logs; for a GameNative run the kit has none. A clock at its cap is a heat sign only with the runner's floor off; busy needs 1-second samples or deltas. Refined by D10.57. Refined by L11.73. | Partly replaced by C11.15: its first sentence (only `gpuclk` is refused; the shell reads the clock as `clock_mhz`); its second holds |
 | C11.6 | L11.1, L11.2, L11.3, L11.26 | The 15 steps and their memory requests apply to this phone: a hot phone's GPU asks for less bandwidth with its clock, a ninth at 160–222 MHz. Scaled to 1,200 MHz, build 4's session fits 30 fps in light views and 20 in dense ones. | **Partly replaced by C5.17: dense views ran about 12 fps at 1,200 MHz, set by the host, not 20.** The first sentence holds: the phone reads the 15 steps and Adreno830v2 (D11.107), as does the Fold 7's package from a mirror (D11.82); the memory requests are from the Galaxy S25 and S25+ sources (D11.6). Was: "Provisional but stronger: the table (three Samsung releases agree, L11.26) until O11.2 or O11.10 reads the Fold 7's own; the frame rates until run A (O9.2)" |
 | C11.7 | L11.7 | Identify a driver build by hash, date and compiler; a Galaxy S25 log on One UI 8.0 is another build's. | Holds |
 | C11.8 | L11.16 (partly replaced), L11.17, L11.45 | A newer official Qualcomm driver comes only inside Samsung firmware, and nothing announced changes the 830; the updatable-driver slots are a lead, not a route. Refined by C11.16. Refined by L11.71. | Holds: on this firmware both updatable driver packages are shells with no libraries (D11.106, C11.16) |

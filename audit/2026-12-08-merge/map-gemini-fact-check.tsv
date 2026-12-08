@@ -1,0 +1,83 @@
+ours_id	action	merged_id	note
+D4.44	new	D4.72	Developer verification from Google's pages; refines BASE D10.149 (which already had stores-only and adb exempt)
+D4.45	new	D4.73	knownSigner and shared sender identity; refines BASE D4.42
+D4.46	new	D4.74	<queries> not needed for activity start or broadcast; partly replaces BASE D4.43 and D4.24's aside
+D4.47	new	D4.75	stopped apps, cached apps, 10 s; refines BASE D4.67 (which held the stopped-package flag)
+D4.48	new	D4.76	Android 16 update rule in code; refines BASE D4.71
+D4.49	new	D4.77	certificate history APIs
+D4.50	new	D4.78	update ownership prompts only; target-SDK floor; partly replaces D4.29
+L4.16	new	L4.23	launch engines explicitly; a broadcast is a hint
+L4.17	new	L4.24	key check across keys only between owner-built apps
+L4.18	new	L4.25	pin the history and its newest entry
+L4.19	new	L4.26	owner's adb route untouched
+D7.55	new	D7.204	--latency 127 rows or 64 with deprecate_frame_tracker; refines BASE D7.202, D20.42
+D7.56	same	D7.68	BASE D7.68 holds timestats' fields, bins, cumulative dump and the 37.5 ms edge; the BLAST-layer and package-name details not copied
+D7.57	new	D7.205	timestats cleared at each statsd pull; partly replaces BASE D7.68 ("cumulative")
+D7.58	same	D7.52	BASE D7.52: bench, repeat and ab run 21 minutes by default (merge of 6 Dec); fps/07 row 2 already says so
+L7.43	new	L7.75	timestats as lossless count; rewritten for BASE's gap 8 closed (D7.51)
+O7.3	new	O7.11	--latency rows and timestats over a session
+D10.69	new	D20.99	Perfetto v59.2; placed in link 20 beside BASE D20.58 (v59.1, read 5 Dec), which it refines
+D10.70	new	D10.311	gfxinfo framestats are HWUI's; refines D10.28
+D11.71	same	D10.169	BASE D10.169 (genfs labels, shell and Perfetto on user builds), D11.66, D10.227 (kgsl closed); atrace remark and blob date not copied
+D11.72	new	D11.287	GMU-made steps stamped late; refines BASE D11.67
+D11.73	same	D10.217	BASE D10.217 (gpufreq_period_ms reads devfreq/cur_freq), D10.219 (thermal poll), D11.136 (policy expected to refuse)
+D11.74	new	D11.288	CTS GPU profiling test
+D11.75	new	D11.289	perfetto --query output; no counter IDs
+D11.76	new	D11.290	Android 17 stock 830 driver still 1.3.284 [8E]
+D11.77	new	D11.291	Android 17 loader present timing; refines D11.29, D11.252
+D11.78	new	D11.292	Android 16 display timing reports; refines D11.28
+D11.79	new	D11.293	CapsViewer upload contents
+D11.80	new	D11.294	CapsViewer versions and crash issue #281
+L11.39	new	L11.73	trace step times; adds clock_mhz (D11.107) as the check
+L11.40	new	L11.74	rewritten: the phone already has libgpudataproducer.so and --query lists no counter source (BASE D11.108, [F7] 5 Dec), so only the property is left
+L11.41	new	L11.75	Android 17 driver still 1.3: strengthens L11.71, C11.2
+L11.42	new	L11.76	saving a CapsViewer report sends nothing
+O11.17	same	O11.17	BASE O11.17 (profiler property, perfetto --query, power rails) and O11.27; the library half answered by BASE D11.108 (5 Dec, phone)
+D12.96	new	D12.516	Wrapper drops display timing, no present timing; refines BASE D16.94
+D12.97	same	D12.137	BASE D12.137 (TU_USE_WSI_PLATFORM, Android loader builds the swapchain) and D12.107 (has_gpu_timestamp from e4415d24616)
+D14.67	new	D14.451	DXVK logs enabled, not supported, features
+D14.68	new	D14.452	robustness2 bits at 1 on 512.800.13 via wrapper; partly replaces D14.3
+L14.30	new	L14.84	read bufferDeviceAddress row as DXVK's choice
+L15.24	new	L15.36	no present timing behind GameNative's Wrapper; partly replaces L12.26 (mark not written on L12.26: page 12.2 has 10 bytes left)
+D18.59	new	D18.404	§6(d) and FSF FAQ on complete exact source; refines BASE D18.68 (6(d)), D18.69 (6(b))
+D18.60	new	D18.405	§8 termination and cure
+D18.61	new	D18.406	§5(a), §5(d), #GiveUpKeys; refines BASE D18.83 (which already said no signing key is owed)
+D18.62	new	D18.407	F7 APK public on the ref and as an artifact; refines BASE D18.63, D18.81
+D18.63	new	D18.408	GitHub archive and asset limits
+D18.64	new	D18.409	sign_apk_v2.py writes v2 only; target SDK 35
+L18.20	new	L18.54	new team's key is a new app
+L18.21	new	L18.55	packer libraries' source; reconciled with the owner's pointer route of 8 Dec (B18.1, B18.14): the switch source_archive on is the safer form, the owner's call. BASE L18.21 (a different line) is cited
+L18.22	new	L18.56	public copies most likely convey now; the take-down option dropped, as the owner decided on 8 Dec the hand-overs stay public (B18.14)
+O18.11	new	O18.27	upstream §7 terms and licence screen
+D4.24	edit	D4.24	marked partly replaced by D4.74 with the <queries> aside
+D4.29	edit	D4.29	D4.77, D4.78 added to its mark
+B4.2	edit	B4.2	history pin (L4.25), update ownership (D4.78), apksigner (D18.409), new-app pin (L18.54)
+D4.42	edit	D10.149	ours D4.42 = BASE D10.149; marked Refined by D4.72 (BASE already said adb installs are exempt)
+D4.43	edit	D4.71	ours D4.43 = BASE D4.71 (signing) and D4.42 (broadcast half); marked Refined by D4.76; D4.42 Refined by D4.73
+D7.14	dropped		BASE D7.14 is already partly replaced by D20.70, D20.72, D7.51, D7.52, and D7.52 holds the 21-minute default
+D7.49	edit	D7.202	marked Refined by D7.204
+L7.38	edit	L7.68	the 8 Dec sentence added with D7.204, D7.68, O7.11, L7.75
+O7.2	edit	O7.10	the 8 Dec sentence added (64-frame window; O7.11)
+O9.6	edit	O9.6	the 8 Dec sentence added (D7.205, O7.11, D10.311)
+D10.28	edit	D10.28	Refined by D10.311 (page full: short mark)
+D10.33	edit	D10.33	Refined by L11.74; the kgsl and FrameTimeline checks are BASE D10.227, D20.74
+D10.66	edit	D20.58	ours D10.66 (ODPM) = BASE D20.59; its Perfetto version is BASE D20.58, marked Refined by D20.99
+C11.2	edit	C11.2	Refined by L11.75 (page 11 full: short mark)
+C11.5	edit	C11.5	Refined by L11.73 (short mark); BASE C11.15 already has clock_mhz over adb
+O11.1	edit	O11.38	CapsViewer 4.14, saved report sends nothing (L11.76), in O11.38's how; O11.17's two reads are BASE O11.17, O11.27
+O11.2	dropped		devfreq poll: BASE O11.2 sits on a full page; BASE D10.217 and D11.136 already hold the devfreq poll and its policy doubt
+O11.3	edit	O11.17	the --query point went to BASE O11.17 (Refined by L11.74); BASE O11.3 on a full page
+D11.54	edit	D11.67	ours D11.54 = BASE D10.32/D10.170; the gpu_frequency emission line is BASE D11.67, marked Refined by D11.287
+D11.58	dropped		its AOSP part is BASE D10.169 and D10.227, already read at source
+L11.37	edit	L11.71	D11.290 and the 8 Dec sentence added
+D12.83	dropped		BASE D12.107 already read e4415d24616 at the Mesa pin; D12.97 maps to BASE D12.137
+D12.95	edit	D16.94	Refined by D12.516
+L12.26	dropped		its edit not written: page 12.2 has 10 bytes left; L15.36 says it partly replaces L12.26 (the Wrapper has no present timing, read at source 8 Dec)
+D14.3	edit	D14.3	Refined by D14.452 (page full: short mark; D14.452 says it partly replaces D14.3)
+C14.6	edit	C14.6	Refined by L15.36
+L15.23	edit	L15.35	D12.516 and the 8 Dec sentence added
+D18.39	edit	D18.39	Refined by D18.406
+L18.16	edit	L18.16	Refined by L18.55, L18.56
+C18.5	edit	C18.5	L18.54 added to its grounds
+C18.6	conflict-base-wins	C18.6	NEW rewrote it toward a full archive and the public copies; the owner's pointer route of 8 Dec stands; only Refined by L18.55, L18.56 added
+B18.1	conflict-base-wins	B18.1	NEW rewrote it (archive of the packer libraries' source, uploaded asset, dated §5(a) notice, or APK off the public places); the owner's pointer route of 8 Dec (source_archive switch, hand-overs public) outranks it; the §5(a) notice and §7 check live in D18.406, O18.27

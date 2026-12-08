@@ -16,7 +16,7 @@ Drafted on 3 December 2026 and checked line by line at its sources that day, the
 | [3](12-turnip-and-driver-loading.3.md) | D12.190–D12.298 · L12.38–L12.47 · O12.17–O12.22 |
 | [4](12-turnip-and-driver-loading.4.md) | D12.299–D12.370 · L12.48–L12.67 · O12.23–O12.32 |
 | [5](12-turnip-and-driver-loading.5.md) | D12.371–D12.468 · L12.68–L12.82 · C12.13 · O12.33–O12.34 |
-| [6](12-turnip-and-driver-loading.6.md) | D12.469–D12.515 · L12.83–L12.87 · O12.35–O12.36 |
+| [6](12-turnip-and-driver-loading.6.md) | D12.469–D12.516 · L12.83–L12.87 · O12.35–O12.36 |
 
 ## How it works
 

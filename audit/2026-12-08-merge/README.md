@@ -15,6 +15,7 @@ Both lines grew from the same commit, `95fce4bb` (7 Dec). The larger line had fo
 | Chain, links 13, 14, 19 | 19 new lines, 27 edits; 108 already there; 8 conflicts, 5 to ours | [report](report-links-13-14-19.md), [map](map-links-13-14-19.tsv) |
 | STATE.md and its topic pages | One page under its 32 KB budget; 29 facts from our line added; phone and GPU reads moved to the new [STATE.phone.md](../../research/STATE.phone.md); STALE-FIXED.md and the corrections log joined | [state-compare.md](state-compare.md) |
 | Kit, research and audit files | 18 files added, 20 merged by content; the kit's start check before `f7 ab` and `f7 repeat`, `f7 report FILE`, the Enhanced manifest and `winediag`, the source pool's new code; our continuation-file scheme dropped | [files-and-kit.md](files-and-kit.md) |
+| The Gemini fact-check (old branch, after `c7e9806c`, to `1b697777`) | 44 new lines, 25 edits; 6 already there; 2 conflicts to the base (the owner's pointer route) | [report](report-gemini-fact-check.md), [map](map-gemini-fact-check.tsv) |
 | Other branches | None holds unique content; the 8 Dec code reads (`chain-inbox/2026-12-08-code-reads/`) staged, not folded | [branches.md](branches.md) |
 
 The maps have one row per changed line of ours: `same` (the base held the fact; the ID it has there), `new` (the ID it took), `edit`, `conflict-*`, `dropped` (with the reason, mostly a full page or a wording change only). Every mark of ours in the moved documents (the fold-in record, the staged measurement gaps, the 3 Dec audit) was rewritten to the merged IDs from these maps.
@@ -29,6 +30,5 @@ The maps have one row per changed line of ours: `same` (the base held the fact; 
 - **Ours won:** the DXVK order, one change a step with its bisect (C14.12, L14.80–L14.83), and Dolphin's picture direction coming from its Screen Orientation setting, not the grip (L19.72).
 
 ## Still to do
-- The Gemini fact-check of `research/15-gemini-platform-and-observability/`, still running on the old branch, folds in here once it is pushed (it was told to report its final commit).
 - `chain-inbox/2026-12-08-code-reads/` is staged, not folded; its prefixes `GD` and `TD` clash with staged IDs in `FOLDED.tsv` and need new ones first. Two of its lines touch the DXVK ladder (gplasync's async default; DXVK 3.2.1 tagged 8 Dec).
 - B13.1's "a blank version_code builds 7015" was not ported, as the base's Wine workflow lacks that change; see [files-and-kit.md](files-and-kit.md) for the workflow's state.

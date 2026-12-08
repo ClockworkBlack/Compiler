@@ -2,6 +2,30 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the Gemini round on platform rules and tracing (report 15)
+
+The two raw Gemini reports of 8 Dec, checked claim by claim at their sources ([part 1](15-gemini-platform-and-observability/03-fact-check-security-and-gplv3.md), [part 2](15-gemini-platform-and-observability/04-fact-check-adreno-830-profiling.md)), folded into the chain on the other line of work and ported by the merge of 8 Dec (the IDs below are the merged chain's; the map: [map-gemini-fact-check.tsv](../audit/2026-12-08-merge/map-gemini-fact-check.tsv)).
+
+| File | Said | Now |
+|---|---|---|
+| `chain/10-phone-platform.3.md` D10.149 | Developer verification "for sideloaded apps" began on 30 Sep 2026 | Only installs from seven stores in four countries; sideloads not yet; adb installs need no verification at all (D4.72, which refines it) |
+| `research/STATE.md`, "Sideloading" | Verification for sideloaded apps; adb installs exempt "from its wait" | Stores only, adb needs none (chain D10.149, D4.72) |
+| `chain/04-what-to-build.2.md` D4.42 | Only a signature-level permission limits a broadcast to apps signed with one key | `signature\|knownSigner` and a shared sender identity check other keys without sharing one (D4.73) |
+| `chain/04-what-to-build.2.md` D4.43; `chain/04-what-to-build.md` D4.24 | A sender should declare its target in `<queries>`; an app that calls GameNative's launch on Android 11+ lists it under `<queries>` | Needed only to look it up or use its service, not to start its activity or send it a broadcast; both marked partly replaced by D4.74 |
+| `chain/04-what-to-build.md` D4.29, B4.2 | Install through sessions "with update ownership since Android 14"; pin each engine's certificate | Ownership only prompts and never touches adb (D4.78); pin the certificate history and its newest entry (D4.77, L4.25); a v3.1 lineage needs apksigner, as `sign_apk_v2.py` writes v2 only (D18.409) |
+| `chain/18-banana-native.md` D18.39 | "No signing key has to be disclosed" [inferred] | [doc], FSF FAQ #GiveUpKeys; a dated §5(a) notice is due too (D18.406) |
+| `chain/18-banana-native.md` L18.16, C18.6 | The source duty: the exact tree and the stage's exact versions | Complete source would hold the packer libraries' own source; with the owner's pointer route, **source_archive** on is the safer form, the owner's call (L18.55); the public copies most likely convey already (D18.407, L18.56) |
+| `chain/20-measurement.md` D20.58 | Perfetto's newest release is v59.1 (read 5 Dec) | v59.2 (4 Dec 2026); v59.0 was never released (D20.99) |
+| `chain/07-thirty-fps-floor.4.md` D7.202; `chain/20-measurement.md` D20.42 | `--latency` keeps the last 127 presents of a layer | 127 only while the fixed flag `deprecate_frame_tracker` is off; with it on, FrameTimeline's last 64 (D7.204; One UI 8's value unread) |
+| `chain/07-thirty-fps-floor.2.md` D7.68 | Timestats is cumulative: dump every 5 minutes and subtract | Cleared at every statsd pull, so cumulative only between pulls (D7.205; O7.11 checks it) |
+| `chain/11-gpu-and-qualcomm-driver.2.md` D11.67 | KGSL sends the event at every clock change (timing implied exact) | Every step is sent, but GMU-made steps are stamped when the kernel reads them (D11.287, L11.73) |
+| `chain/12-turnip-and-driver-loading.2.md` L12.26 | A Turnip on a base after the KGSL timestamp read could give present timing on Android 17 | Not for GameNative's games: the Wrapper has no present timing and drops display timing (D12.516, L15.36; the mark is on L15.36, page 12.2 being full) |
+| `research/STATE.md` (GameNative's drivers) | No Turnip in GameNative's list can offer present timing (L12.26) | The Wrapper drops display timing and has no present timing, so no Turnip can pace GTA V (L15.36) |
+| `chain/14-dxvk.md` D14.3 | Robustness2's feature bits are not in the dumps | One DXVK log on 512.800.13, through a wrapper, shows them at 1 (D14.452) |
+| `chain/10-phone-platform.md` D10.28 | gfxinfo gives frame statistics | Only of Android's UI renderer, not of a Vulkan game's SurfaceView (D10.311) |
+| `chain/10-phone-platform.md` D10.33 | No gpu.counters source found (read as none) | An empty source list does not rule counters out: Android's own test starts the vendor producer first, and the phone has the library (D11.288, D11.108, L11.74) |
+| `chain/11-gpu-and-qualcomm-driver.5.md` O11.38 | A capability viewer report, saved as a file | In CapsViewer 4.14; a saved report sends nothing, an upload goes over plain HTTP (D11.293, L11.76) |
+
 ## Stale statements fixed on 8 December 2026: the merge of the two lineages (STATE)
 
 The two lineages that grew from `95fce4bb` (7 Dec) were merged on 8 Dec: this tree is the base, and the other lineage (`c7e9806c`) was ported onto it. These are the statements on the STATE pages where one side was stale; each fact's verdict, with its evidence and date: [the comparison](../audit/2026-12-08-merge/state-compare.md). The other lineage's own tables of 8 Dec follow it. The other lineage's new chain IDs stand as placeholders until the merge's mapping tables turn them into this tree's IDs.
