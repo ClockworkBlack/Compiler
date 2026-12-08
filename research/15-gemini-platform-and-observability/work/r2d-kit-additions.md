@@ -2,7 +2,7 @@
 
 Report 02 (raw Gemini), section d (lines 863–1025) and "Explicit Assumptions" (lines 1470–1493), checked at the primary sources on 8 Dec 2026. Nothing was run on the phone.
 
-**Result first.** 26 claims: 11 confirmed, 11 partly, 1 wrong, 2 not found, 1 unverifiable here. **None of the five additions is new to the project.** Rank 1 (a thermalservice poll) is already in the kit: `f7 bench --sample-s 1` does it. Rank 2 (SurfaceFlinger timestats) is FPS 07's gap 8, not yet coded. Ranks 3 and 4 (the Perfetto checks) are O11.3 and B10.4. Rank 5 (a VulkanCapsViewer report) is open item 1. Two findings matter most:
+**Result first.** 29 claims: 11 confirmed, 16 partly, 1 wrong, 1 not found; one half-claim (Samsung keeping AOSP's trace labels, row 17) is unverifiable here. **None of the five additions is new to the project.** Rank 1 (a thermalservice poll) is already in the kit: `f7 bench --sample-s 1` does it. Rank 2 (SurfaceFlinger timestats) is FPS 07's gap 8, not yet coded. Ranks 3 and 4 (the Perfetto checks) are O11.3 and B10.4. Rank 5 (a VulkanCapsViewer report) is open item 1. Two findings matter most:
 
 - **`perfetto --query` does not print GPU counter IDs.** Its text output lists producers (with their process IDs, user IDs and names), data source names and categories. The counter list is only in `--query-raw`, as protobuf bytes. Its privacy is "low", not "none".
 - **Android's own stats collector clears the timestats layer data each time it pulls it.** So a timestats dump covers only the time since the last `-clear` or the last pull, whichever came later. Any kit code must check that `totalFrames` only grows between dumps.
@@ -41,7 +41,7 @@ Two more corrections: the Fold 7's sensor names, which the report could not find
 | 28 | Assumption 4: apps load Turnip through `adrenotools_open_libvulkan(…, ADRENOTOOLS_DRIVER_CUSTOM, …)`, which loads `/system/lib64/libvulkan.so` first (1484–1488) | **confirmed** (the library); unverifiable here which call each app makes | [libadrenotools `src/driver.cpp`](https://github.com/bylaws/libadrenotools/blob/master/src/driver.cpp), line 93: `return linkernsbypass_namespace_dlopen_unique("/system/lib64/libvulkan.so", tmpLibDir, dlopenFlags, hookNs);`. `driver.h` declares the function and `ADRENOTOOLS_DRIVER_CUSTOM`. Which call GameNative makes is another batch's topic | D12.3 |
 | 29 | Assumption 5: the flags `sparseResidencyImage3D: 0`, `sparseResidencyAliased: 0` and `graphicsPipelineLibrary: 0` come from neighbouring 800.x logs, pending a check on the phone (1489–1493) | **partly**: superseded | The phone's own driver log of 1 Dec already reads "image3D 0 aliased 0" (D15.8, [F7]) and shows no pipeline libraries (D11.13, L11.9). For these flags the assumption is no longer needed | D15.8, D11.13, L11.9 |
 
-Verdict count over the 26 rows judged (rows 6, 16 and 28 are counted under their main verdict, and the rows that merge sources count once): confirmed 11 (1, 3, 5, 8, 11, 16, 22, 25, 27, 28, and 17 for AOSP), partly 11 (4, 6, 7, 9, 12, 13, 15, 18, 19, 20, 21, 23, 24, 26 and 29, with the trivial repeats merged), wrong 1 (14), not found 2 (row 2's two citations), unverifiable here 1 (row 17's Samsung half).
+Verdict count, row by row: confirmed 11 (rows 1, 3, 5, 8, 11, 16, 17 for AOSP, 22, 25, 27, 28); partly 16 (4, 6, 7, 9, 10, 12, 13, 15, 18, 19, 20, 21, 23, 24, 26, 29); wrong 1 (14); not found 1 (2); unverifiable here: the Samsung half of row 17.
 
 ## What this changes in the chain
 
