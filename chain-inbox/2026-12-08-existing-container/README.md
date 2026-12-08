@@ -13,3 +13,9 @@ Staged, not in the chain.
 | ID | The missing data | How to get it | Needs | It decides |
 |---|---|---|---|---|
 | GX3 | Does Enhanced start in the F7 app with the migrated container (X11, no shader-model line)? | Open the game once; send `Download/F7/launch-trace.txt` | The owner's run | Whether the F7 app can play, or only the official app |
+
+## Signing (8 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX4 | Build 19's APK signer certificate is "Android Debug", dated at the build (SHA-256 `1b2b0b62…`), not the repository keystore's (`cae54be4…`), although the log said it used that keystore. So builds 17–19 each have their own key and none installs over another. Fix: Gradle init script pins the debug signing config; a workflow step compares the APK's signer to the keystore. | [F7] | APK signing block read 8 Dec 2026; run 48174621033 log | Link 16 (D16.38) |

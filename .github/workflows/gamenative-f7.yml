@@ -99,6 +99,26 @@ jobs:
             mkdir -p ~/.android && cp ../compiler/kit/gamenative/f7-debug.keystore ~/.android/debug.keystore
             echo "Using the repository's F7 debug keystore"
           fi
+          # Gradle's debug signing config must point at THAT file. On 8 Dec 2026 build 19 was signed with a key
+          # generated during the build (certificate dated at the build), not this keystore, so the app could not
+          # update. An init script pins the path, and the step after the build checks the signer.
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/f7-sign.gradle <<'GRADLE'
+          allprojects {
+            plugins.withId('com.android.application') {
+              android {
+                signingConfigs {
+                  debug {
+                    storeFile = file(System.getProperty('user.home') + '/.android/debug.keystore')
+                    storePassword 'android'
+                    keyAlias 'androiddebugkey'
+                    keyPassword 'android'
+                  }
+                }
+              }
+            }
+          }
+          GRADLE
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --install "build-tools;34.0.0" > /dev/null
@@ -127,6 +147,15 @@ jobs:
           mkdir -p ../out && cp app/build/outputs/apk/modern/release/*.apk ../out/
           cd ../out && for f in *.apk; do mv "$f" "GameNative-F7-$(git -C ../gn rev-parse --short HEAD)-$f"; done
           sha256sum *.apk | tee SHA256SUMS
+      - name: Check the APK is signed with the F7 keystore (an update needs the same key)
+        if: ${{ inputs.build_apk }}
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          WANT="$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sed -n 's/^ *SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
+          GOT="$("$BT/apksigner" verify --print-certs out/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          echo "keystore $WANT"; echo "apk      $GOT"
+          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "::error::the APK is not signed with the F7 keystore"; exit 1; }
+          echo "Signer SHA-256: $GOT" | tee -a upstream.txt
       - name: Check what Android will see when it installs the APK
         if: ${{ inputs.build_apk }}
         env:
