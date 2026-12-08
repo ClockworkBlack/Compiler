@@ -120,7 +120,7 @@ Page 2 of [link 18](18-banana-native.md), whose first page holds the question, w
 
 | ID | Build | Rests on | Proof | Status |
 |---|---|---|---|---|
-| B18.14 | Before the next push under banana/ or the next GameNative F7 run: COPYING and a SOURCE.md in each hand-over commit of both workflows, naming the upstream commit, picks.tsv, the patches and the workflow at this repository's commit, and where the stage came from; or the hand-over, artifacts included, moved off the public repository. Then B18.1 for both F7 apps, the stage's source included | D18.63, D18.39, D4.23, B18.1, D18.81, D18.82, D18.84 | git ls-tree of both refs shows COPYING and SOURCE.md | idea |
+| B18.14 | Before the next push under banana/ or the next GameNative F7 run: COPYING and a SOURCE.md in each hand-over commit of both workflows, naming the upstream commit, picks.tsv, the patches and the workflow at this repository's commit, and where the stage came from; or the hand-over, artifacts included, moved off the public repository. Then B18.1 for both F7 apps, the stage's source included | D18.63, D18.39, D4.23, B18.1, D18.81, D18.82, D18.84 | git ls-tree of both refs shows COPYING and SOURCE.md | specified for Banana Native F7 only: COPYING, SOURCE.md and the source archives in its hand-over, prepared in handoff/2026-12-08-fold/desk/ITEM11, not pushed; GameNative F7's hand-over not yet |
 
 ## Open items: the data still missing
 
