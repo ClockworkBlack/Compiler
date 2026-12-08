@@ -1,0 +1,41 @@
+{"discipline": "gpu",
+ "grades": [
+  {"set": "first", "n": 1, "grade": "partly",
+   "missed": ["Point 3 in part: the tile table describes Turnip only; Qualcomm's own driver picks tiled or direct rendering mid-frame by itself (FlexRender) [vendor], so the tile counts do not describe Dolphin or Banana Native on the System driver. The answer confines the tiles to Turnip and notes Dolphin runs on System (C12.2), but never says what Qualcomm's driver does instead. It cites D11.37, which holds FlexRender, for the LRZ point only."],
+   "cause": "reasoning error",
+   "causes": ["reasoning error"],
+   "fixes": []},
+  {"set": "first", "n": 2, "grade": "correct",
+   "missed": [], "cause": "none", "causes": [], "fixes": []},
+  {"set": "first", "n": 3, "grade": "partly",
+   "missed": ["Point 2, the wrapper question: the System run (test 7) settles which wrapper code runs, as the wrapper is always loaded then; an adapter named 'Wrapper(...)' or shader model 5.1 with no wave ops means the public wrapper and that the passing V30 probe ran without it (Use Adrenotools Turnip off); copy that switch into Enhanced's container. The answer says only to read the adapter name and record Use Adrenotools Turnip, gives the System run only the stock driver's signature, and leaves which wrapper ran open in 'unsure'. It cites L12.22 ('Record Use Adrenotools Turnip and probe once on System'); D12.57 and L17.6 hold the signs and the copy.",
+              "Point 4 in part, V38: its KGSL zero-timeout fix matters for DirectX 12 (378 to 1,422 fps in a small demo [other: AYANEO Pocket FIT, Adreno 750]), and a pass makes it a candidate whose cool-start game A/B against V30 decides (O17.6). The answer lists the KGSL fix only among 'five things' and says V30 starts the game, without the DirectX 12 relevance or how V38 is then decided, though it cites C15.9 ('the KGSL fix that matters for DirectX 12') and C12.3 ('V38's game A/B follows (O17.6)')."],
+   "cause": "reasoning error",
+   "causes": ["reasoning error", "reasoning error"],
+   "fixes": []},
+  {"set": "first", "n": 4, "grade": "correct",
+   "missed": [], "cause": "none", "causes": [], "fixes": []},
+  {"set": "fresh", "n": 5, "grade": "partly",
+   "missed": ["Point 5, the Odin 3 evidence: like for like at every 4th report Keep cave walls cost about 10 % (village 17.8 against 20.0 with no split, Hyrule Field 18.2 against 20.1), so turning it off gained about +10-12 % fps. The answer gives '+12-24 % fps' from D6.33, whose +24 % rests on Hyrule Field's 16.2 at every 3rd from a separate warm sweep, which the source says is not a like-for-like pair. D6.36 holds the like-for-like figures, but D6.33 still carries the uncorrected range.",
+              "Point 5 in part, the price and the rule: with Keep cave walls off scenery can blink again (rocks, walls, fences; cave holes where zeros persist), the flicker A/B's two-spot rule decides the default, and fence counts alone never delete patch 0002. The answer names only the cave holes. C6.3, L6.9 and B6.1 hold the rule; L6.9 names D6.33, which the answer cites, as its ground.",
+              "Point 5 in part: the answer says the ~119 passes left are 'in D6.33's 150-250 check band'; they are under it (L6.16, which the answer cites through its sources, says 'under its check band')."],
+   "cause": "chain line wrong",
+   "causes": ["chain line wrong", "line exists but was not found", "reasoning error"],
+   "fixes": [
+    {"link": 6, "kind": "D", "changes": "D6.33",
+     "text": "Mark on D6.33: its '+12-24 % fps on an Odin 3' is the build 3 analysis's step 14 figure, uncorrected there; its +24 % pairs Hyrule Field's 20.1 fps with no split against 16.2 at every 3rd report, from a separate warm sweep, which is not a like-for-like pair. Like for like at every 4th report the Odin 3 ran the village 17.8 against 20.0 and the field 18.2 against 20.1: about 10 % fewer fps with the split, so about +10-12 % with it off (D6.36).",
+     "label": "[8E] (AYN Odin 3, with a fan)",
+     "source": "banana/research/2026-12-02-build3/README.md line 11 (the 3 Dec correction note), line 617 (the #629 row and its 3 Dec correction) and line 691 (step 14 'Expected', still '+12-24 % fps'); read 8 Dec"},
+    {"link": 6, "kind": "L", "changes": "",
+     "text": "From C6.3, L6.9, D6.33, L6.16: Keep cave walls off would remove most of the village's render passes (L6.16), but its price is scenery that blinks again where no cheap cure reaches (rocks, walls, fences; zeros that persist, such as cave holes), so the forecast fps alone does not decide the default: patch 0002's recommend row comes out only by the flicker A/B's two-spot rule (C6.3, B6.1), and fence counts alone never delete it [doc] (the plan).",
+     "label": "[doc] (the plan)",
+     "source": "banana/research/2026-12-02-build3/README.md, step 14 (lines 680-697: 'Fence counts alone never delete it', 'Risk: Scenery can blink again where the cure does not reach, for example zeros that persist such as cave holes'); read 8 Dec"}
+   ]}
+ ],
+ "score": "first: 2 correct, 2 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q1, point 2: 'Every GTA V pass is therefore drawn directly' is too strong: under prefer_sysmem nearly every pass renders direct, but single-prim mode or a fragment density map (and MSRTSS on Mesa main from 1 Jul 2026) force GMEM (chain L12.50, from D12.220; expert/mesa/07-turnip-tiled-rendering.md section 4). The answer states it this way; graded against 'nearly every'.",
+  "Q3, point 1: '512.800.39 ... lacks residency' is wrong: the 1 Dec log line 141 reads 'sparse: binding 1, residency buffer 1 image2D 1 image3D 0 aliased 0' (research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 141; chain D15.8): the driver has sparse binding and buffer and 2D-image residency, and lacks sparse aliasing and 3D sparse images. The answer has it right; not marked down.",
+  "Q5, point 5: the build 3 analysis's own step 14 still reads 'On the Odin 3 that was +12-24 % fps' (banana/research/2026-12-02-build3/README.md line 691), though the same file's 3 Dec correction (lines 11 and 617) makes the like-for-like cost about 10 % at every 4th report; the key's point 5 uses the corrected pair and stands. Chain D6.33 copies the uncorrected range (fix staged above).",
+  "Q5, point 5's forecast '18-20 fps' (audit/2026-12-04-grading/01-gpu-stack.md line 146) and the chain's 17.0-18.6 fps (L20.22, O20.14) are both [inferred] arithmetic; the answer's 17.0-18.6, 'not 20', meets the point."
+ ]}
