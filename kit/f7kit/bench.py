@@ -728,6 +728,55 @@ def read_overruns(out_dir: str) -> int:
         return 0
 
 
+# The files a capture writes into its run folder: none of them is the app's own log
+KIT_FILES = {"frames.csv", "samples.jsonl", "samples.csv", "events.jsonl", "overruns.jsonl", "run.json",
+             "summary.json", "summary.md"}
+
+
+def frame_steps(out_dir: str) -> Dict:
+    """The frame step's step-downs a run took, from the app's own log in its run folder (FPS 07, section 3, gap 7).
+
+    The app's log is Banana Native's Share log, copied into the run folder: the first file there, by name, that
+    `heat log` reads as a runner log (an `[nxlaunch]` or `[dm]` line; logcat.txt last). A step-down is a
+    `frame step: hold A → B` line that raised the hold by itself (heatlog.own_steps). Its time is the game's clock
+    from the newest `[longframe]` line before it, so the minutes count from the game's start, not the capture's.
+    Returns {"app_log": file name or None, "steps": count or None, "first_step_min": minutes or None}; with no app
+    log, steps is None, never 0."""
+    out: Dict = {"app_log": None, "steps": None, "first_step_min": None}
+    try:
+        names = sorted(os.listdir(out_dir), key=lambda n: (n == "logcat.txt", n))
+    except OSError:
+        return out
+    for name in names:
+        path = os.path.join(out_dir, name)
+        if name in KIT_FILES or not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "rb") as fh:
+                parsed = heatlog.parse(heatlog.decode(fh.read()))
+        except OSError:
+            continue
+        if not parsed["runner_log"]:
+            continue
+        steps = heatlog.own_steps(parsed.get("holds", []))
+        out.update(app_log=name, steps=len(steps))
+        if steps and steps[0]["at_s"] is not None:
+            out["first_step_min"] = round(steps[0]["at_s"] / 60.0, 1)
+        return out
+    return out
+
+
+def format_frame_steps(fs: Optional[Dict]) -> str:
+    """One run's step-downs in words: "no app log", "0", or "2, the first at 7.3 min" ("at ? min" when no
+    `[longframe]` line came before it)."""
+    if not fs or fs.get("steps") is None:
+        return "no app log"
+    if not fs["steps"]:
+        return "0"
+    first = fs.get("first_step_min")
+    return f"{fs['steps']}, the first at {first:g} min" if first is not None else f"{fs['steps']}, the first at ? min"
+
+
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     """(Re)computes summary.json and summary.md from a run folder's files."""
     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
@@ -810,6 +859,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         with open(ts_path, encoding="utf-8", errors="replace") as fh:
             summary["timestats"] = timestats_summary(fh.read(), meta.get("package") or "", meta.get("layer"))
     summary["causes"] = classify(summary["floor"], th, dict(rel), samples)
+    summary["frame_steps"] = frame_steps(out_dir)
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
@@ -865,6 +915,11 @@ def render_md(sm: Dict) -> str:
               f"All highlighted log events: {sm.get('events_all') or 'none'}"]
     if sm.get("overruns"):
         lines.append(f"Frame window overruns (frames lost between polls): {sm['overruns']}")
+    fs = sm.get("frame_steps")
+    if fs is not None:
+        lines.append(f"Frame step-downs the game took by itself: {format_frame_steps(fs)}"
+                     + (f" (from {fs['app_log']}, minutes on the game's clock)" if fs.get("app_log") else
+                        " (copy the game's Share log into the run folder and run 'f7 report' again)"))
     if sm.get("warnings"):
         lines.append(f"Warnings: {', '.join(sm['warnings'])}")
     if sm.get("per_minute"):

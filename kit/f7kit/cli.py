@@ -318,11 +318,21 @@ def _load_summaries(dirs: List[str]) -> List[Dict]:
     return out
 
 
+def steps_lines(dirs: Dict[str, List[str]]) -> List[str]:
+    """Each arm's frame step-downs and minutes to the first, run by run, read now from the app's log in each run
+    folder (bench.frame_steps), so a Share log copied in after the run counts (FPS 07, section 3, gap 7)."""
+    return [f"- Frame step-downs, {arm.upper()}: "
+            + "; ".join(f"run {i}: {bench.format_frame_steps(bench.frame_steps(d))}" for i, d in enumerate(ds, 1))
+            for arm, ds in dirs.items()]
+
+
 def cmd_compare(args) -> int:
     a, b = _load_summaries(args.a), _load_summaries(args.b)
     for metric in stats.AB_METRICS:
         r = stats.compare(a, b, metric)
         print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
+    for line in steps_lines({"a": args.a, "b": args.b}):
+        print(line)
     log.get().record("compare", a=args.a, b=args.b)
     return EXIT_OK
 
@@ -372,6 +382,7 @@ def cmd_ab(args) -> int:
         if arm.get("in_app"):
             s.info(f"Arm {arm_key.upper()} ({arm['label']}) is set in the app: {arm['in_app']}")
     runs: Dict[str, List[Dict]] = {"a": [], "b": []}
+    dirs: Dict[str, List[str]] = {"a": [], "b": []}
     for i, key in enumerate(order, 1):
         arm = test[key]
         s.info(f"--- run {i}/{len(order)}: arm {key.upper()} ({arm['label']})")
@@ -394,6 +405,7 @@ def cmd_ab(args) -> int:
         out_dir = s.path("ab", test["id"], re.sub(r"[^A-Za-z0-9._-]+", "_", label))
         sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"])
         runs[key].append(sm)
+        dirs[key].append(out_dir)
         f = sm["frames"]
         s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
                f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}")
@@ -405,6 +417,10 @@ def cmd_ab(args) -> int:
     for arm in ("a", "b"):
         verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
         lines.append(f"- Floor verdicts, {arm.upper()}: " + ", ".join(verdicts))
+    lines += steps_lines(dirs)
+    if any(bench.frame_steps(d)["app_log"] is None for ds in dirs.values() for d in ds):
+        lines.append("- For the step-downs, copy each run's Share log (the game's menu) into its run folder, then run "
+                     "'f7 compare --a A-FOLDERS --b B-FOLDERS'.")
     for metric in stats.AB_METRICS:
         r = stats.compare(runs["a"], runs["b"], metric)
         results[metric] = r
@@ -985,9 +1001,7 @@ def cmd_heat(args) -> int:
                 bad.append(f"{path}: cannot be read as a log ({e.strerror or e})")
                 continue
             # a log saved as UTF-16 or UTF-32 (some editors and share targets): decoded by its byte-order mark
-            enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
-                                          (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
-            parsed = heatlog.parse(raw.decode(enc, errors="replace"))
+            parsed = heatlog.parse(heatlog.decode(raw))
             if not parsed["runner_log"]:       # not one "[nxlaunch]" or "[dm]" line: some other file
                 bad.append(f"{path}: this does not look like a Banana Native log (it has no [nxlaunch] and no [dm] "
                            "line). Use the file from the game's Share log.")
@@ -1226,7 +1240,10 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("run_dir")
     r.set_defaults(func=cmd_report)
 
-    cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...")
+    cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...",
+                        description="Compares two arms' run folders, metric by metric, then gives each run's frame "
+                                    "step-downs and the minutes to its first, from the game's Share log copied into "
+                                    "its run folder ('no app log' where there is none).")
     cp.add_argument("--a", nargs="+", required=True)
     cp.add_argument("--b", nargs="+", required=True)
     cp.set_defaults(func=cmd_compare)
@@ -1235,7 +1252,9 @@ def build_parser() -> argparse.ArgumentParser:
                         description="Runs a manifest's A/B test, then a decision. The arms run in the order A B B A, "
                                     "continued A B B A B A A B for four an arm (each pair holds both arms, and a "
                                     "steady drift falls on both alike: chain L7.41); --shuffle runs them in a random "
-                                    "order instead.")
+                                    "order instead. Its summary gives each run's frame step-downs and the minutes "
+                                    "to its first, from the game's Share log in the run folder ('no app log' where "
+                                    "there is none: copy the logs in, then run 'f7 compare').")
     ab.add_argument("manifest")
     ab.add_argument("test")
     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,

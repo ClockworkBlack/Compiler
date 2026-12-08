@@ -254,6 +254,20 @@ def pass_mark(target: float) -> float:
     return PASS_FPS.get(target, round(PASS_SHARE * target, 1))
 
 
+def decode(raw: bytes) -> str:
+    """A log's text: UTF-8, or UTF-16/32 by its byte-order mark (some editors and share targets save so)."""
+    enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+                                  (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
+    return raw.decode(enc, errors="replace")
+
+
+def own_steps(holds: List[Dict]) -> List[Dict]:
+    """The frame step's step-downs the game took by itself: a `frame step: hold A → B` line that raised the hold
+    (B > A: fewer frames a second) for any reason but a change of the frame rate cap. A floor verdict counts such a
+    step as a failed minute (FPS 07, section 3, gaps 7 and 9)."""
+    return [h for h in holds if h["to"] > h["from"] and not h["why"].startswith("the cap changed")]
+
+
 def parse(text: str) -> Dict:
     """Everything the heat verdict needs from one log."""
     out: Dict = {"pace": [], "overlay": [], "pipelines": [], "facts": {}, "lines": 0, "runner_log": False}
@@ -533,7 +547,7 @@ def analyze(parsed: Dict) -> Dict:
     holds = parsed.get("holds", [])
     if holds:
         by_cap = [h for h in holds if h["why"].startswith("the cap changed")]
-        own_raise = [h for h in holds if h["to"] > h["from"] and h not in by_cap]
+        own_raise = own_steps(holds)
         text = (f"The frame step changed its hold {len(holds)} time{'s' if len(holds) != 1 else ''} "
                 f"({len(by_cap)} with a change of the frame rate cap)")
         if own_raise:
