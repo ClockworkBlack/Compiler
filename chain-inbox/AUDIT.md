@@ -37,7 +37,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
-| research/pool | 1 | 5 | 0 |
+| research/pool | 1 | 6 | 1 |
 | expert | 10 | 29 | 2 |
 | research/12-fold7-heat-fix | 2 | 128 | 16 |
 | research/13-banana-native | 9 | 15 | 8 |
@@ -61,4 +61,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1552 | 910 | 227 |

@@ -3038,8 +3038,8 @@
   },
   "research/pool": {
    "ready": 1,
-   "needs a label": 5,
-   "nothing to fold in": 0
+   "needs a label": 6,
+   "nothing to fold in": 1
   },
   "expert": {
    "ready": 10,
