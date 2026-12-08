@@ -12,3 +12,4 @@ O18.17	ok	research/fps/notes/cross-framegen-upscaling.md:L9,L43,L141-142,L211; c
 O18.18	ok	chain show D18.195, D18.196, D18.197, D18.186, D18.361	none	none
 O18.20	ok	banana/patches/0014-Banana-Native-F7-a-notice-at-a-start-on-a-warm-phone.patch:L17-19,L44-51,L83,L101-103; 2 Dec log (14 pace windows, background close) and digest; chain show D5.104, D18.230, D18.231, D18.205, S18.12	none	none
 O18.21	ok	chain show D18.224, D18.225, S18.3; banana/research/2026-12-02-build3/dossiers.json:L3165 (9f824c7d in #612)	none	none
+O18.22	ok	research/objects/01-symptoms-causes-fixes.md:L122-123 (section 2.3); research/objects/04-test-and-diagnosis.md:L38; logs of 1-5 Dec: all 442 [nvn] pipelines lines read "compute dispatches that waited for their pipeline 0"; chain show D6.58, D18.333, D18.334	none	none
