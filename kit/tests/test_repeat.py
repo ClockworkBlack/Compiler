@@ -118,5 +118,70 @@ class RepeatCommandTest(unittest.TestCase):
         self.assertEqual(rc, cli.EXIT_USAGE)
 
 
+class AbOrderTest(unittest.TestCase):
+    """`f7 ab` ran its arms A B A B unless --shuffle; the standing decision is A B B A or a random order (chain L7.41,
+    L20.41, D7.50). The default is now A B B A, continued as the Thue-Morse sequence (A B B A B A A B for four an arm),
+    so a steady drift in the phone (heat, battery, swap) falls on both arms alike."""
+
+    def test_default_order_is_abba(self):
+        self.assertEqual("".join(cli.ab_order(1)), "ab")
+        self.assertEqual("".join(cli.ab_order(2)), "abba")
+        self.assertEqual("".join(cli.ab_order(3)), "abbaba")
+        self.assertEqual("".join(cli.ab_order(4)), "abbabaab")
+        self.assertEqual("".join(cli.ab_order(stats.MIN_RUNS_FOR_WINNER)), "abbabaab")
+        for n in range(1, 13):
+            order = cli.ab_order(n)
+            self.assertEqual((order.count("a"), order.count("b")), (n, n), n)
+            # every pair of runs holds one of each arm
+            self.assertTrue(all({order[k], order[k + 1]} == {"a", "b"} for k in range(0, 2 * n, 2)), n)
+        # in blocks of four, each arm's mean position is the same: a linear drift cancels
+        for n in (2, 4, 6, 8):
+            order = cli.ab_order(n)
+            pos = {arm: sum(i for i, k in enumerate(order) if k == arm) for arm in "ab"}
+            self.assertEqual(pos["a"], pos["b"], n)
+
+    def test_shuffle_is_a_random_order_of_the_same_runs(self):
+        import random
+        seen = set()
+        for seed in range(20):
+            order = cli.ab_order(4, shuffle=True, rng=random.Random(seed))
+            self.assertEqual(sorted(order), ["a"] * 4 + ["b"] * 4)
+            seen.add("".join(order))
+        self.assertGreater(len(seen), 1)
+
+    def test_ab_runs_the_default_order(self):
+        # the command itself, with the phone and the bench stubbed: the arms run in the order A B B A B A A B
+        ran = []
+        m = {"id": "demo", "ab_tests": [{"id": "t", "question": "q?", "a": {"label": "one"}, "b": {"label": "two"}}]}
+
+        class Phone:
+            def ensure_device(self):
+                pass
+
+        def bench_stub(args, adb, label, out_dir, m_, path, arm_label):
+            ran.append("a" if arm_label == "one" else "b")
+            return {"frames": {"median_fps": 30.0}, "verdict": {"pass": True}, "floor": {"result": "void"}}
+
+        root = tempfile.mkdtemp()
+        out = io.StringIO()
+        with mock.patch.object(cli, "_target", lambda ref, rank=None: (m, {})), \
+                mock.patch.object(cli, "_adb", lambda args: Phone()), \
+                mock.patch.object(cli, "_bench_from_args", bench_stub), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            rc = cli.main(["--log-dir", root, "-q", "ab", "demo", "t", "--cool-to", "0", "--no-launch",
+                           "--settle-s", "0.01", "--yes"])
+        log.Session.current = None
+        self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
+        self.assertEqual("".join(ran), "abbabaab")
+
+    def test_help_names_the_order(self):
+        import argparse
+        sub = next(a for a in cli.build_parser()._actions if isinstance(a, argparse._SubParsersAction))
+        ab = sub.choices["ab"]
+        shuffle = next(a for a in ab._actions if a.dest == "shuffle")
+        self.assertIn("A B B A", shuffle.help)
+        self.assertIn("A B B A", ab.description or ab.format_help())
+
+
 if __name__ == "__main__":
     unittest.main()

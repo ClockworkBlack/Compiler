@@ -348,15 +348,23 @@ def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
         time.sleep(30)
 
 
+def ab_order(runs: int, shuffle: bool = False, rng: Optional[random.Random] = None) -> List[str]:
+    """The order of an A/B's runs: A B B A, continued as the Thue-Morse sequence (A B B A B A A B for four an arm), so
+    each pair holds one run of each arm and, in every block of four, a steady drift in the phone (heat, battery, swap)
+    falls on both arms alike (chain L7.41, L20.41). shuffle: the same runs in a random order."""
+    order = ["b" if bin(i).count("1") % 2 else "a" for i in range(2 * runs)]
+    if shuffle:
+        (rng or random).shuffle(order)
+    return order
+
+
 def cmd_ab(args) -> int:
     s = log.get()
     m, path = _target(args.manifest, args.rank)
     test = manifest.find_test(m, args.test)
     adb = _adb(args)
     adb.ensure_device()
-    order = ["a", "b"] * args.runs
-    if args.shuffle:
-        random.shuffle(order)
+    order = ab_order(args.runs, args.shuffle)
     s.info(f"A/B '{test['id']}' on {m['id']}: {args.runs} run(s) per arm, {args.minutes:g} min each, order {''.join(order).upper()}")
     s.info(f"Question: {test['question']}")
     for arm_key in ("a", "b"):
@@ -1223,12 +1231,16 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("--b", nargs="+", required=True)
     cp.set_defaults(func=cmd_compare)
 
-    ab = sub.add_parser("ab", help="run a manifest's A/B test: alternating runs, then a decision")
+    ab = sub.add_parser("ab", help="run a manifest's A/B test: runs in the order A B B A, then a decision",
+                        description="Runs a manifest's A/B test, then a decision. The arms run in the order A B B A, "
+                                    "continued A B B A B A A B for four an arm (each pair holds both arms, and a "
+                                    "steady drift falls on both alike: chain L7.41); --shuffle runs them in a random "
+                                    "order instead.")
     ab.add_argument("manifest")
     ab.add_argument("test")
     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
                     help="runs per arm (default %(default)s: fewer names no winner, report 13)")
-    ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
+    ab.add_argument("--shuffle", action="store_true", help="a random order instead of A B B A (A B B A B A A B for four an arm)")
     ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
     ab.add_argument("--cool-max-min", type=float, default=15.0)
     ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")

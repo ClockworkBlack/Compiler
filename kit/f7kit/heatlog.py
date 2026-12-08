@@ -36,7 +36,8 @@ START_OK_STATUS = 0          # thermal status "none"
 START_OK_HEADROOM = 0.70
 # The mark a test session starts from (chain C5.29, 5 Dec 2026): runs A and A2 passed the 0.70 mark (a skin of 35-36 C)
 # and still reached moderate within a minute of the save load and severe about 3 and 5 minutes after it; 0.55 is about
-# 31.5 C. `heat check` and `heat wait` use it by default; a runner log is still judged warm only past START_OK_HEADROOM.
+# 31.5 C. `heat check` and `heat wait` use it by default, and `heat log` advises it (since 8 Dec 2026); a runner log is
+# still judged warm only past START_OK_HEADROOM (one of the four marks chain C5.27 weighs).
 START_TEST_HEADROOM = 0.55
 START_HOT_STATUS = 2         # "moderate": the runner's overlay is red from here
 START_HOT_HEADROOM = 0.85
@@ -600,8 +601,9 @@ def analyze(parsed: Dict) -> Dict:
                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
         elif warm_start:
-            aim = (f"Start at headroom {START_OK_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
-                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_OK_HEADROOM:.2f} or less")
+            # judged warm past START_OK_HEADROOM, but advised to start at heat check's mark (one mark: chain C5.29)
+            aim = (f"Start at headroom {START_TEST_HEADROOM:.2f} or less" if start_status <= START_OK_STATUS
+                   else f"Start at thermal status {START_OK_STATUS} and headroom {START_TEST_HEADROOM:.2f} or less")
             if warm_battery:
                 aim += f", with the battery at {START_OK_BATTERY_C:g} C or less"
             add(("warn", f"The phone was warm at the start: {reading}. {aim} for a fair run."))
@@ -1069,7 +1071,7 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append("")
         out.append("Next: let the phone cool with the game closed (screen off, unfolded, out of its case, not charging). "
                    "Start again only when the five-second line reads thermal 0 and a headroom of "
-                   f"{START_OK_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
+                   f"{START_TEST_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
     elif rep["verdict"] == "hot":
         out.append("")
         out.append("Next: the phone heated up during this session. Lighten the work (a 20 fps cap outdoors, Draw distance "

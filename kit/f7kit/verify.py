@@ -372,13 +372,14 @@ def _v8(ctx: Ctx):
 @check("V10", ["L5.9", "S18.12", "D5.115", "D5.192", "C5.14", "C5.29",
                 "STATE: Open items (1: start at 0.55; battery 35 °C)"],
        "The start check (`f7 heat check`, `heat wait`): ready only at thermal status 0, headroom at or under "
-       "`--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), the "
+       "`--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), "
+       "the mark `f7 heat log` advises since 8 Dec (it still judges a log's start warm only past 0.70), the "
        "battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, "
        "thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is "
        "excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all "
        "is noted, not judged",
        "kit/f7kit/heat.py judge, run on made-up readings at the heat arguments' --headroom default and at judge's "
-       "own; heatlog's GPU_TOP_MHZ", "code",
+       "own; heatlog's GPU_TOP_MHZ; heatlog analyze and format_report on made-up warm and hot starts", "code",
        against=("C5.7", "D5.43"))
 def _v10(ctx: Ctx):
     import inspect
@@ -413,7 +414,19 @@ def _v10(ctx: Ctx):
     for h, want in ((0.70, True), (0.71, False)):
         if heat.judge(dict(base, headroom=h))["ready"] != want:
             bad.append(f"judge() alone at headroom {h}: not as stated")
-    return not bad, "; ".join(bad) or f"--headroom {mark}, judge() alone {own}; {len(cases) + 2} readings judged as stated"
+    # heat log: the advice after a warm and a hot start names heat check's mark; a start at 0.70 is still cool by it
+    line = "[nxlaunch] [overlay] throttle green: thermal status {}, headroom {}, CPU caps (MHz) 3532/3532 4473/4473\n"
+    logs = {"warm start (0.75)": ("0", "0.75", "warm"), "warm start at status 1 (0.75)": ("1", "0.75", "warm"),
+            "hot start (0.92)": ("2", "0.92", "hot"), "start at 0.70": ("0", "0.70", "cool")}
+    for name, (st, h, verdict) in logs.items():
+        rep = heatlog.analyze(heatlog.parse(line.format(st, h)))
+        text = heatlog.format_report(rep)
+        if rep["verdict"] != verdict:
+            bad.append(f"heat log, {name}: {rep['verdict']} (the line says {verdict})")
+        if verdict != "cool" and (f"{mark:.2f} or less" not in text or "0.70 or less" in text):
+            bad.append(f"heat log, {name}: its advice does not name {mark:.2f}")
+    return not bad, "; ".join(bad) or (f"--headroom {mark}, judge() alone {own}, heat log advises {mark:.2f}; "
+                                       f"{len(cases) + 2 + len(logs)} readings judged as stated")
 
 
 @check("V11", ["C7.6", "L7.11", "D7.14", "L7.19", "STATE: Decisions (an interval over 1 s fails a floor verdict)", "STATE: Open items (5: a verdict needs 21 minutes, the default)"],
@@ -448,20 +461,26 @@ def _v11(ctx: Ctx):
     return not bad, "; ".join(bad) or ", ".join(f"{k} {v}" for k, v in got.items())
 
 
-@check("V12", ["D7.50", "STATE: Decisions (`f7 ab` runs four an arm by default)"],
+@check("V12", ["D7.50", "L20.41", "L7.41", "STATE: Decisions (`f7 ab` runs four an arm by default)"],
        "stats.compare counts lower as better for frame-time spread, so the arm with half the spread is the one ahead; "
        "with fewer than 4 runs in an arm it names no winner, with 4 it does; `f7 ab` runs 4 an arm by default "
-       "(D7.42's bug, fixed in the kit merged on 6 Dec)",
+       "(D7.42's bug, fixed in the kit merged on 6 Dec), since 8 Dec in the order A B B A B A A B unless --shuffle",
        "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block); the ab arguments' "
-       "--runs default (cli.build_parser)", "code", against=("D7.42",))
+       "--runs default (cli.build_parser); cli.ab_order at that default, and shuffled with 20 seeds", "code", against=("D7.42",))
 def _v12(ctx: Ctx):
     from . import cli
     runs = lambda vals: [{"frames": {"frametime_stdev_ms": v}} for v in vals]   # noqa: E731
     three = stats.compare(runs((2.0, 2.1, 1.9)), runs((4.0, 4.1, 3.9)), metric="frametime_stdev_ms")["decision"]
     four = stats.compare(runs((2.0, 2.1, 1.9, 2.0)), runs((4.0, 4.1, 3.9, 4.0)), metric="frametime_stdev_ms")["decision"]
     ab_runs = _option_default(cli.build_parser(), "ab", "runs")
-    ok = three.startswith("A ahead, no winner") and four.startswith("A wins") and ab_runs == 4
-    return ok, f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}"
+    order = "".join(cli.ab_order(ab_runs)).upper()
+    import random
+    shuffled = {"".join(cli.ab_order(ab_runs, shuffle=True, rng=random.Random(seed))).upper() for seed in range(20)}
+    same_runs = all(sorted(o) == sorted(order) for o in shuffled)
+    ok = (three.startswith("A ahead, no winner") and four.startswith("A wins") and ab_runs == 4
+          and order == "ABBABAAB" and same_runs and len(shuffled) > 1)
+    return ok, (f"B's spread twice A's: three runs an arm '{three}'; four '{four}'; ab --runs defaults to {ab_runs}, "
+                f"in the order {order}; --shuffle gave {len(shuffled)} orders of the same runs in 20 seeds")
 
 
 @check("V13", ["B20.2", "D7.43", "D20.78"],

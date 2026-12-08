@@ -1337,5 +1337,46 @@ class GpuLevelAndSwapTest(unittest.TestCase):
         self.assertIn("Close the other apps", msg[0])
 
 
+# ── 8 December 2026: one start mark in heat log's advice (chain D5.192, C5.29) ─────────
+
+class HeatLogAdviceTest(unittest.TestCase):
+    """`heat log` advised a start at headroom 0.70 while `heat check` wants 0.55 (chain D5.192, C5.29): its advice now
+    comes from the constant heat check uses, heatlog.START_TEST_HEADROOM. The mark it judges a log's start warm by,
+    START_OK_HEADROOM (0.70), is one of the four marks C5.27 weighs, and is left as it was."""
+
+    def test_warm_start_advises_the_test_mark(self):
+        rep, text = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
+        self.assertEqual(rep["verdict"], "warm")
+        self.assertIn("Start at headroom 0.55 or less for a fair run.", text)
+        self.assertNotIn("0.70 or less", text)
+        # the warm status line names thermal status 0 and the same mark
+        rep, text = judge(runner(steady(24, thermal=1, headroom="0.75"), overlay(status=1, headroom="0.75")))
+        self.assertIn("Start at thermal status 0 and headroom 0.55 or less", text)
+        self.assertNotIn("0.70 or less", text)
+
+    def test_hot_start_next_step_advises_the_test_mark(self):
+        rep, text = judge(runner(steady(24, thermal=2, headroom="0.92"), overlay(status=2, headroom="0.92")))
+        self.assertEqual(rep["verdict"], "hot")
+        self.assertIn("a headroom of 0.55 or less", text)
+        self.assertNotIn("0.70 or less", text)
+
+    def test_advice_follows_heat_checks_constant(self):
+        # one mark: change heat check's constant and heat log's advice moves with it
+        from unittest import mock
+        self.assertEqual(cli.build_parser().parse_args(["heat", "check"]).headroom, heatlog.START_TEST_HEADROOM)
+        with mock.patch.object(heatlog, "START_TEST_HEADROOM", 0.5):
+            _, warm = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
+            _, hot = judge(runner(steady(24, thermal=2, headroom="0.92"), overlay(status=2, headroom="0.92")))
+        self.assertIn("Start at headroom 0.50 or less", warm)
+        self.assertIn("a headroom of 0.50 or less", hot)
+
+    def test_the_warm_mark_is_unchanged(self):
+        # 0.60 and 0.70 are still a cool start by the log (C5.27's decision, not this change); 0.71 is warm
+        for h, verdict in (("0.60", "cool"), ("0.70", "cool"), ("0.71", "warm")):
+            rep, _ = judge(runner(steady(24, headroom=h), overlay(headroom=h)))
+            self.assertEqual(rep["verdict"], verdict, h)
+        self.assertEqual(heatlog.START_OK_HEADROOM, 0.70)
+
+
 if __name__ == "__main__":
     unittest.main()
