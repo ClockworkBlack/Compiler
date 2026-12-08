@@ -19356,6 +19356,547 @@
    "from": ""
   },
   {
+   "id": "GED5",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B10.4, D10.32: compare before folding in"
+   ],
+   "text": "`android.gpu.memory` is GpuService's Perfetto source, not Perfetto's: it writes each process's GPU memory once, at the trace's start, from a BPF map on `gpu_mem/gpu_mem_total`; the ftrace event gives the changes. Trace processor's `android_gpu_memory_per_process` table reads the result. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2a](../../research/15-gemini-platform-and-observability/work/r2a-perfetto.md), row 11; [GpuMemTracer.h](https://github.com/LineageOS/android_frameworks_native/blob/2856362fe39c39ccb836f307ead0f2b056960e40/services/gpuservice/tracing/include/tracing/GpuMemTracer.h) line 69",
+   "belongs_to": "link 10; adds to D10.32. Not folded: no chain line moves (B10.4's config already records both sources)",
+   "links": [
+    10
+   ],
+   "touches": [
+    "B10.4",
+    "D10.32"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GFD5",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.14, D12.44: compare before folding in"
+   ],
+   "text": "Mesa main `2fef7cf` (8 Dec 2026): Turnip reports Vulkan 1.4.(header) on A7xx and newer (1.4.370 today) and always lists KHR_pipeline_library, EXT_graphics_pipeline_library, EXT_descriptor_buffer, EXT_memory_budget, KHR_push_descriptor, EXT_mutable_descriptor_type and EXT_extended_dynamic_state3; no EXT_mesh_shader, EXT_fragment_shader_interlock, EXT_descriptor_heap or KHR_ray_tracing_pipeline. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2b](../../research/15-gemini-platform-and-observability/work/r2b-driver-diffs.md), row 7; [tu_device.cc](https://github.com/chaotic-cx/mesa-mirror/blob/2fef7cf79188f5e0dae6b7f118e7c5c0cd0fcf57/src/freedreno/vulkan/tu_device.cc) lines 139, 276–378, 1332–1334",
+   "belongs_to": "link 12; confirms D12.14 and D12.44 in Mesa's tree. Not folded: no chain line moves",
+   "links": [
+    12
+   ],
+   "touches": [
+    "D12.14",
+    "D12.44"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GFD6",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.12, D8.27: compare before folding in"
+   ],
+   "text": "Turnip on KGSL (Mesa main): sparseBinding = `kgsl_is_virtual_bo_supported()`; residency buffer, aliased and shaderResourceResidency follow it, shaderResourceMinLod is always true, image2D also needs `ubwc_all_formats_compatible`, and sparseResidencyImage3D is never set. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2b](../../research/15-gemini-platform-and-observability/work/r2b-driver-diffs.md), \"What this changes in the chain\"; `tu_device.cc` lines 500–509, `tu_knl_kgsl.cc` lines 2209–2211",
+   "belongs_to": "link 15; confirms D15.12 in source. Not folded: the probe already showed tiled resources on V30 (D8.27), so no line moves",
+   "links": [
+    8,
+    15
+   ],
+   "touches": [
+    "D15.12",
+    "D8.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GFD10",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.24, L12.15: compare before folding in"
+   ],
+   "text": "Droid-Deck/Drivers: tag DD-Turnip-v1.4.0 is `3e36512` (7 Dec 2026); its Mesa-main reference `f53fafe` is dated 7 Dec 2026; its mesh-shader emulation patch targets Linux only, so no Android DD-Turnip has mesh shaders. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2b](../../research/15-gemini-platform-and-observability/work/r2b-driver-diffs.md), rows 9–10; [Droid-Deck/Drivers](https://github.com/Droid-Deck/Drivers) `patches/series.json`",
+   "belongs_to": "link 12; consistent with L12.15 and D15.24. Not folded: no chain line moves",
+   "links": [
+    12,
+    15
+   ],
+   "touches": [
+    "D15.24",
+    "L12.15"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GFD11",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ],
+   "text": "Android's global GPU debug-layer settings load layers only into the app named in `gpu_debug_app`, and only if it is debuggable, runs on a userdebug build, or declares `com.android.graphics.injectLayers.enable`; VulkanCapsViewer's manifest declares no such meta-data. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2b](../../research/15-gemini-platform-and-observability/work/r2b-driver-diffs.md), row 21; [validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer)",
+   "belongs_to": "link 4 (D4.21; another session's link: proposed in the fact-check's section 7). Duplicate of GGD13 and GHD7",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GGD5",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.2: compare before folding in"
+   ],
+   "text": "libadrenotools (master `8fae8ce`, 10 Sep 2024): `adrenotools_open_libvulkan` (driver.cpp lines 19–94) returns a private copy of `/system/lib64/libvulkan.so` (line 93), and its hook swaps any library named `vulkan.*` that the loader opens for the custom driver (hook_impl.cpp lines 38–140); if a Vulkan driver is already loaded in the process (\"skiavk generally\") the hooks are not applied (lines 125–126). Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2c](../../research/15-gemini-platform-and-observability/work/r2c-display-timing.md), rows 1, 3–5; [libadrenotools](https://github.com/bylaws/libadrenotools/blob/8fae8ce254dfc1344527e05301e43f37dea2df80/src/driver.cpp)",
+   "belongs_to": "link 12; confirms D12.2 at source. Not folded: no chain line moves",
+   "links": [
+    12
+   ],
+   "touches": [
+    "D12.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GGD7",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.28: compare before folding in"
+   ],
+   "text": "`VK_EXT_present_timing` entered the Vulkan spec in 1.4.335, dated 28 Nov 2025, and depends on `VK_KHR_swapchain`, `VK_KHR_present_id2`, `VK_KHR_get_surface_capabilities2` and `VK_KHR_calibrated_timestamps`. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2c](../../research/15-gemini-platform-and-observability/work/r2c-display-timing.md), row 10; [Vulkan-Docs ChangeLog](https://github.com/KhronosGroup/Vulkan-Docs/blob/ec77e84a2a1d5c56f4fead970a1db9150ec39d1b/ChangeLog.adoc) lines 1715, 1757",
+   "belongs_to": "link 14; adds to D14.28. Not folded: D14.28 gives no date, so no line moves",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GGD12",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.191: compare before folding in"
+   ],
+   "text": "`APerformanceHint_setNativeSurfaces` and `ASessionCreationConfig_setUseAutoTiming` are API 36 NDK calls, with `APerformanceHint_isFeatureSupported` to ask first; this phone reports surface binding and auto timing unsupported (D10.191). Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2c](../../research/15-gemini-platform-and-observability/work/r2c-display-timing.md), row 14; [LineageOS frameworks_base](https://github.com/LineageOS/android_frameworks_base) lineage-23.2 `native/android/libandroid.map.txt` lines 418, 419, 433",
+   "belongs_to": "link 11; adds to D10.191. Not folded: the phone's own log already answers it",
+   "links": [
+    10,
+    11
+   ],
+   "touches": [
+    "D10.191"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GGD13",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ],
+   "text": "Android loads debug Vulkan layers into an app only if the app is dumpable (debuggable, or opted in with `com.android.graphics.injectLayers.enable`) or the build is debuggable, and `enable_gpu_debug_layers` is set and `gpu_debug_app` names the package; `/data/local/debug/vulkan` is searched under the same test. No target-SDK check. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2c](../../research/15-gemini-platform-and-observability/work/r2c-display-timing.md), row 16; lineage-23.2 `libs/graphicsenv/GraphicsEnv.cpp` lines 210–219",
+   "belongs_to": "link 4; confirms D4.21 at source. Not folded: link 4 is another session's (proposed in the fact-check's section 7)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GHD1",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.56: compare before folding in"
+   ],
+   "text": "The phone's `dumpsys thermalservice` names seven sensors: AP (type 0, CPU), BAT and SUBBAT (2), CP (12, modem), PA (5), SKIN (3), USB (4). It has no GPU sensor, no hinge sensor and no cooling devices, and the HAL line reads `ThermalHAL AIDL 3  connected: yes`. Re-read in the committed dump, not new data",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[2026-12-03-thermalservice.txt](../../research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt), lines 12–32; [R2d](../../research/15-gemini-platform-and-observability/work/r2d-kit-additions.md), row 6",
+   "belongs_to": "link 5; adds to D5.56. Not folded: link 5 is another session's (proposed in the fact-check's section 7)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.56"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GHD4",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.32: compare before folding in"
+   ],
+   "text": "`/system/bin/trace_redactor` is in AOSP's policy, but only `system_server` transitions into it (for ProfilingService), and it keeps one named package (`<input> <output> <package name>`). No rule lets adb's shell use it. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2d](../../research/15-gemini-platform-and-observability/work/r2d-kit-additions.md), row 19; system/sepolicy `private/trace_redactor.te`, `private/system_server.te` (LineageOS lineage-23.0)",
+   "belongs_to": "link 10; adds to D10.32. Not folded: the rule stays \"never commit a trace\", so no line moves",
+   "links": [
+    10
+   ],
+   "touches": [
+    "D10.32"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GHD7",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Layer injection without root needs, for that one app: the manifest meta-data `com.android.graphics.injectLayers.enable` (target SDK 30 or higher, per Android's guide), `enable_gpu_debug_layers 1`, `gpu_debug_app` = its package, and `gpu_debug_layers`. The settings persist across reboots; the meta-data also makes the process dumpable. Checked at source",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[R2d](../../research/15-gemini-platform-and-observability/work/r2d-kit-additions.md), row 23; [validation layers](https://developer.android.com/ndk/guides/graphics/validation-layer)",
+   "belongs_to": "link 12 (no line yet). Duplicate of GGD13; not folded: no chain line moves",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "GEL3",
+   "kind": "L",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:68",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The F7 builds are the project's own APKs, so a measuring build could be marked debuggable or carry `com.android.graphics.injectLayers.enable`, the gate Android checks for Vulkan layers and AGI's stated need; whether Qualcomm's driver then gives render stages is unknown [lead]",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "links 18 and 16 (another session's: proposed in the fact-check's section 7)",
+   "links": [
+    11,
+    18
+   ],
+   "touches": [
+    "D11.42"
+   ],
+   "from": "GGD13, D11.42"
+  },
+  {
+   "id": "GHL2",
+   "kind": "L",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The report's five additions are already in the kit or the plan: 1 is `f7 bench --sample-s 1`; 2 is FPS 07 gap 8 (O9.6); 3 is O11.3; 4 is B10.4, O9.21 and O9.22; 5 is open item 1, or `cmd gpu vkjson` (D11.42). What the check adds are its corrections, not new work [inferred]",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "no chain line moves",
+   "links": [
+    9,
+    10,
+    11
+   ],
+   "touches": [
+    "B10.4",
+    "D11.42",
+    "O11.3",
+    "O9.21",
+    "O9.22",
+    "O9.6"
+   ],
+   "from": "GHD3, GHD4, D11.42"
+  },
+  {
+   "id": "GFO1",
+   "kind": "O",
+   "folder": "2026-12-08-gemini-profiling",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "gpuinfo.org reports of the Adreno 830 and 840: report IDs for 512.800.64, 512.891.7 and any SM-F966; whether 512.842.19 is Vulkan 1.4; whether 891.7 lists ray-tracing pipelines. We expect: Samsung 830 builds end at .64 and stay 1.3.284 (D11.14), the Adreno 840 builds show 1.4.29x–1.4.30x, and 891.7 lacks ray-tracing pipelines while 891.14 has them (D15.24)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    11,
+    15
+   ],
+   "touches": [
+    "D11.14",
+    "D15.24",
+    "O11.7"
+   ],
+   "from": "gpuinfo.org reachable"
+  },
+  {
+   "id": "GAD7",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.75: compare before folding in"
+   ],
+   "text": "Android 16: ordered-broadcast priority holds only within one app process, and priorities are clamped to (SYSTEM_LOW_PRIORITY + 1, SYSTEM_HIGH_PRIORITY − 1). Android 16 hardens intent redirection (an intent nested in another intent's extras) by default, with `Intent.removeLaunchSecurityProtection()` as the opt-out. Checked at source. Not folded: the shell sends no ordered broadcasts and nests no intents, so no chain line moves",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "https://developer.android.com/about/versions/16/behavior-changes-all (4 Dec 2026); [batch A](../../research/15-gemini-platform-and-observability/work/r1a-broadcasts-ipc.md), row 10",
+   "belongs_to": "link 4; adds to D4.75 only if the shell ever uses ordered broadcasts",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.75"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GBD8",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.2: compare before folding in"
+   ],
+   "text": "APK Signature Scheme v4: an ordinary app cannot use incremental installs (`setDataLoaderParams` needs INSTALL_PACKAGES and USE_INSTALLER_V2, both system-only). `adb install --incremental` does use a v4 `.idsig` file beside the APK, \"only supported on certain devices\". Checked at source. Not folded: B4.2 never planned v4, so no chain line moves",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "AOSP android16-qpr1-release PackageInstaller.java L3478–3490, DataLoaderService.java L55 and L217; https://developer.android.com/tools/adb; [batch B](../../research/15-gemini-platform-and-observability/work/r1b-pinning-signing.md), row 3",
+   "belongs_to": "link 4; B4.2 (nothing to add)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "B4.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GCD7",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.48: compare before folding in"
+   ],
+   "text": "FSF licence list: \"Creative Commons NonCommercial, any version\" and \"Noderivatives, any version\" each \"does not qualify as free\" (listed as documentation licences); CC BY-SA 4.0 \"is one-way compatible with the GNU GPL version 3\"; \"like all CC licenses, it should not be used on software\". Checked in a copy of the list (revision of 8 Apr 2025). Not folded: it confirms D18.48 and moves nothing",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "FSF \"Various Licenses and Comments about Them\", #CC-BY-NC, #CC-BY-ND, #ccbysa; [batch C](../../research/15-gemini-platform-and-observability/work/r1c-gplv3.md), row 23",
+   "belongs_to": "link 18; confirms D18.48",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.48"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GCD8",
+   "kind": "D",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.48: compare before folding in"
+   ],
+   "text": "CC BY-NC-ND 4.0 grants only \"reproduce and Share the Licensed Material … for NonCommercial purposes only\" and \"produce and reproduce, but not Share, Adapted Material\" (§2(a)(1)(A)–(B)); GPLv3 §12: if a licence and another obligation cannot both be met, \"you may not convey it at all\". Checked at source. Not folded: it gives D18.48's \"no code from today's lsfg-vk\" its clauses, and moves nothing",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "CC BY-NC-ND 4.0 and GPLv3 (SPDX texts); [batch C](../../research/15-gemini-platform-and-observability/work/r1c-gplv3.md), row 24",
+   "belongs_to": "link 18; confirms D18.48",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.48"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GAO1",
+   "kind": "O",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "On this phone (Samsung's Android 16 build): does a `setPackage()` broadcast with `FLAG_INCLUDE_STOPPED_PACKAGES` reach a manifest receiver of a force-stopped app, and is the same broadcast without the flag dropped? Expected: yes and yes, from AOSP's Android 16 source; Samsung's build is unread. Not folded: worth running only if the shell ever relies on broadcasts (L4.23 says it should not)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.75",
+    "L4.23"
+   ],
+   "from": "adb; two small test APKs"
+  },
+  {
+   "id": "GBO1",
+   "kind": "O",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Does the phone's Android 16 firmware enforce target SDK 33 (the source) or 34 (Google's page) for updates with no prompt? Expected: 33, as the firmware is a June 2025 build like `android16-release`. Not folded: only a shell that installs engines would need it",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.78"
+   ],
+   "from": "a shell build"
+  },
+  {
+   "id": "GBO2",
+   "kind": "O",
+   "folder": "2026-12-08-gemini-security",
+   "where": "chain-inbox/2026-12-08-gemini-security/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The v3.2 page (Android 17's post-quantum signing block `0x70e1c89f`, ML-DSA-65/87) as written. Not folded: it changes nothing on Android 16, and no update is planned (STATE)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.76"
+   ],
+   "from": "network access"
+  },
+  {
    "id": "PD1",
    "kind": "D",
    "folder": "pool",
@@ -26179,8 +26720,8 @@
    "nothing to fold in": 1
   },
   "research/15-gemini-platform-and-observability": {
-   "ready": 0,
-   "needs a label": 0,
+   "ready": 6,
+   "needs a label": 6,
    "staged": 0,
    "nothing to fold in": 0
   },
@@ -26435,6 +26976,18 @@
    "needs a label": 0,
    "staged": 0,
    "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-08-gemini-profiling": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 4
+  },
+  "chain-inbox/2026-12-08-gemini-security": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 4
   },
   "chain-inbox/2026-12-08-step7": {
    "ready": 0,
