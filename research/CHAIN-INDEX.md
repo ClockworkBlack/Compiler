@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 17; cited by the chain: 13; not cited: 4.
 - Sections: 268; in the chain: 222; not cited yet: 46.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 1 ready to fold in, 2 need a label first, 37 staged in `chain-inbox/` (read, waiting to be folded in), 6 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 38 staged in `chain-inbox/` (read, waiting to be folded in), 6 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -433,4 +433,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Open items, in order | **not cited yet** |
+| Open items, in order | **not cited yet**; staged as EYL10 |

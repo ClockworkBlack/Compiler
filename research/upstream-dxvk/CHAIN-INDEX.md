@@ -406,7 +406,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as research-upstream-dxvk-link14-06 |
+| The short version | **not cited yet**; staged as EYL19, research-upstream-dxvk-link14-06 |
 | 1. What is running now | D2.22, D14.15, D16.18, M16.14, D17.3, D17.4 |
 | 2. What DXVK decides when it meets these drivers | D14.3, D14.4, D14.7, D14.9, D14.28, M14.3 |
 | 3. Tiler mode: what changes on the phone | D14.6 |

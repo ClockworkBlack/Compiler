@@ -48,6 +48,6 @@
   {"file": "research/10-gemini-fact-check-of-research-archive.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 163, "lines_with_figures": 93, "links": [10, 13], "section": "Works cited", "sources": 89, "staged_as": ["research-link10"], "status": "staged", "words": 1166},
   {"file": "research/STATE.fixes.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 12, "links": [16, 13], "section": "Fixes, and whether they work", "sources": 0, "status": "needs a label", "words": 1251},
   {"file": "research/STATE.history.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 5, "lines_with_figures": 1, "links": [], "section": "The history", "sources": 1, "status": "needs a label", "words": 448},
-  {"file": "research/STATE.open-items.md", "file_labels": ["[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [13, 16], "section": "Open items, in order", "sources": 4, "status": "ready", "words": 2218}
+  {"file": "research/STATE.open-items.md", "file_labels": ["[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 5, "lines_with_figures": 17, "links": [13, 16], "section": "Open items, in order", "sources": 4, "staged_as": ["EYL10"], "status": "staged", "words": 2218}
  ]
 }
