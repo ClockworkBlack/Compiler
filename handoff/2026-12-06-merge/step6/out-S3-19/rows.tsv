@@ -7,3 +7,6 @@ O18.11	partly	run E log research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-
 O18.12	ok	chain show D11.159, D5.226, L5.54, D5.112, L11.34	none	none
 O18.13	ok	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L144, 2026-12-04-013335-fold7-oot-run-a.log:L144; chain show D18.15, D11.19, D3.4, D18.123, D12.367; src: mesa git log -S map_memory_placed -- src/freedreno/vulkan (present at the shallow boundary, 2024-06-01); research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv:L162	none	none
 O18.14	ok	chain show L18.35, D18.180, D18.181, D5.31, O9.41; research/fps/notes/ocarina-banana-state.md:L183	none	none
+O18.15	ok	run A log:L460,L2717; run E log:L465,L1390; run A2 log:L494,L1171; 1 Dec log:L1492 (31694, 48 %); chain show D18.385, D18.361, D18.72, D18.154, D18.400, S18.12, O18.2, L18.50	none	none
+O18.17	ok	research/fps/notes/cross-framegen-upscaling.md:L9,L43,L141-142,L211; chain show D18.139, D7.10, O7.4	none	none
+O18.18	ok	chain show D18.195, D18.196, D18.197, D18.186, D18.361	none	none

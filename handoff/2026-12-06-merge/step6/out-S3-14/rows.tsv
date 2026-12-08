@@ -21,3 +21,12 @@ D14.282	ok	expert/dxvk/08 section 4 (L61-66); src: dxvk src/dxvk/dxvk_swapchain_
 D14.283	ok	expert/dxvk/08 section 4 'sRGB view and HUD composition' (L67); src: dxvk src/dxvk/dxvk_swapchain_blitter.cpp:64-69,841-851 at the pin	none	none
 D14.284	ok	expert/dxvk/08 section 5 'Fullscreen and occlusion' (L76); src: dxvk src/wsi/win32/wsi_window_win32.cpp:319-324, src/dxvk/dxvk_options.cpp:26 at the pin	none	none
 D14.285	ok	expert/dxvk/08 section 5 'When the window disappears' (L79); src: dxvk src/dxvk/dxvk_presenter.cpp:107-109,131-133,343-345,2173-2178 at the pin	none	none
+D14.286	ok	expert/dxvk/08 section 6 'Tearing flags are ignored' (L101); chain show D14.27	none	none
+D14.287	ok	expert/dxvk/08 section 6 'Image count' (L103)	none	none
+D14.288	ok	expert/dxvk/08 section 6 'Dynamic present modes' (L102); git log 85d52ccb (author 2023-05-29, first v2.3)	none	none
+D14.289	ok	expert/dxvk/08 section 6 'Fixed swap chain fields' (L104); src: dxvk src/dxvk/dxvk_presenter.cpp:883,1020 at the pin; git log 2e65d208 (first v3.1); src: mesa src/vulkan/wsi/wsi_common_x11.c:852 at d6cc2dc (the only currentTransform assignment); chain show D14.156	none	none
+D14.290	ok	expert/dxvk/08 section 7 (L112-114); src: dxvk src/d3d11/d3d11_swapchain.cpp:726-738, src/d3d11/d3d11_device.h:913, src/d3d11/d3d11_swapchain.h:149, src/d3d9/d3d9_device.h:214 at the pin; chain show D14.26	none	none
+D14.291	ok	expert/dxvk/08 section 7 (L115-116); chain show S14.7	none	none
+D14.292	ok	expert/dxvk/08 section 8 'The sign is ignored' (L131); src: dxvk src/dxgi/dxgi_swapchain.cpp:1100-1101, dxvk.conf:87-90 at the pin; chain show D14.38	none	none
+D14.293	ok	expert/dxvk/08 section 8 table (L122-129); src: dxvk src/dxgi/dxgi_options.cpp:215-216, src/d3d9/d3d9_options.cpp:45-46, src/dxgi/dxgi_swapchain.cpp:1072-1111 at the pin; chain show D14.26	none	none
+D14.294	partly	expert/dxvk/08 section 8 table (L124) and section 11 'Under Wine' (L188); src: dxvk src/dxgi/dxgi_swapchain.cpp:1079-1089, src/wsi/win32/wsi_monitor_win32.cpp:196,213-216 at the pin; git log 89ebabd8 (author 2024-10-02, first v2.5); chain show D14.62, D14.364	All true, but the cited section 8 gives only wsi::getCurrentDisplayMode(), 'read only when the interval changes' and '89ebabd8 [log], v2.5': the Wine half ('Display modes come from EnumDisplaySettingsW with ENUM_CURRENT_SETTINGS ... whatever Wine reports for the window's monitor') is in section 11, which the Source cell does not name.	Source: [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), sections 8 and 11
