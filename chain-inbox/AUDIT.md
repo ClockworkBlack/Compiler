@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1140; pass: 1140; fail: 0.
-- Lines that touch an existing chain line (compare them first): 188.
+- Staged lines: 1168; pass: 1168; fail: 0.
+- Lines that touch an existing chain line (compare them first): 190.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -199,6 +199,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | JGD8 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:33` | touches D14.30: compare before folding in |
 | JGD9 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:34` | touches D14.30: compare before folding in |
 | FRD19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
+| EYD1 | `chain-inbox/2026-12-08-exam/exam-part2.md:45` | touches D7.27: compare before folding in |
+| EYD2 | `chain-inbox/2026-12-08-exam/exam-part2.md:46` | touches D13.35, S13.4: compare before folding in |
 
 ## The judge's verdicts (AI, beside the checks above)
 
@@ -315,7 +317,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 | Folder | Ready | Needs a label | Staged | Nothing |
 |---|---|---|---|---|
-| research | 1 | 2 | 37 | 6 |
+| research | 0 | 2 | 38 | 6 |
 | kit/wine | 0 | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
@@ -340,7 +342,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | expert/dxvk | 0 | 0 | 116 | 0 |
 | expert/fex | 0 | 0 | 65 | 0 |
 | expert/mesa | 0 | 0 | 124 | 0 |
-| chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 1 | 7 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 25 |
 | chain-inbox/2026-12-04-gemini-research-2 | 0 | 0 | 0 | 31 |
@@ -367,6 +369,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-07-desk-answers | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-maps | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-08-exam | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-08-step7 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 1 | 2 | 788 | 242 |
+| all | 0 | 2 | 790 | 241 |
