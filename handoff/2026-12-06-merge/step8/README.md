@@ -20,4 +20,11 @@ Five corrections-log rows (the render passes and mesh draws, DXVK's limiter log 
 
 ## (e) The exam
 
-See [exam/](exam/PROMPTS.md).
+The third sitting (8 Dec), both sets in all fourteen disciplines, by hand: 14 Opus/high answerers from the chain alone, then 14 Opus/high graders at the sources ([exam/PROMPTS.md](exam/PROMPTS.md), [exam/GRADER.md](exam/GRADER.md); answers-K.json and grades-K.json there). MEASURED from the grade files:
+
+| Set | Correct | Partly | Wrong | 5 Dec |
+|---|---|---|---|---|
+| The first set's 52 | 25 | 27 | 0 | 23, 29, 0 |
+| The fresh set's 15 | 4 | 11 | 0 | 0, 15, 0 (about 5 expected after the fold-in) |
+
+Causes of the missed points (per point): reasoning error 71, line exists but was not found 53, chain lacks the line 14, chain line wrong 5. The graders wrote 55 fixes and 68 reference errors in the keys. Not yet done (the next session): the record in chain/exam/ (grading files, its README table, recall.json), the fixes staged in chain-inbox/, and the exam score sentences in chain/README.md and CLAUDE.md.
