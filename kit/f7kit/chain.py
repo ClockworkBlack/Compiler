@@ -36,6 +36,10 @@ LETTERS = "".join(KINDS)
 ID = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)\b")
 RANGE = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)–[{LETTERS}]\2\.(\d+)\b")
 ROW = re.compile(rf"^\| ([{LETTERS}]\d+\.\d+) \|")
+# A link's own file is NN-name.md; a link that outgrows its budget continues in NNb-name.md, NNc-name.md and so on.
+# A continuation belongs to its link: it holds more lines of the same kinds, numbered on from the link's highest ID
+# (f7 chain next N), and has a budget of its own.
+LINK_FILE = re.compile(r"^(\d{2})([b-z]?)-.+\.md$")
 HEADER = re.compile(r"^\| ID \|")
 FILE_LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
 LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
@@ -186,6 +190,8 @@ class Link:
     question: str = ""
     rests_on: str = ""
     counts: Dict[str, int] = field(default_factory=dict)
+    # the link's own file first, then its continuations in order (05b-..., 05c-...)
+    files: List[str] = field(default_factory=list)
 
 
 class Chain:
@@ -205,20 +211,42 @@ class Chain:
     # ── reading ──────────────────────────────────────────────────────────────
 
     def _read(self) -> None:
-        for path in sorted(self.folder.glob("*.md")):
+        # The link's own file before its continuations, whatever the file system's order.
+        def order(path: Path) -> Tuple[int, str, str]:
+            m = LINK_FILE.match(path.name)
+            return (int(m.group(1)), m.group(2), path.name) if m else (-1, "", path.name)
+
+        for path in sorted(self.folder.glob("*.md"), key=order):
             text = path.read_text(encoding="utf-8")
             self.texts[path.name] = text
-            number = int(path.name[:2]) if path.name[:2].isdigit() else None
-            link = Link(number, path.name) if number is not None else None
+            m = LINK_FILE.match(path.name)
+            number = int(m.group(1)) if m else None
+            continued = bool(m and m.group(2))
+            link: Optional[Link] = None
+            if number is not None:
+                if continued:
+                    link = self.links.get(number)
+                    if link is None:
+                        self.parse_problems.append(f"{path.name}: a continuation of link {number}, which has no "
+                                                   f"file of its own ({number:02d}-name.md)")
+                        link = self.links[number] = Link(number, path.name)
+                    link.files.append(path.name)
+                else:
+                    if number in self.links:
+                        self.parse_problems.append(f"{path.name}: link {number} has two files of its own (also "
+                                                   f"{self.links[number].file})")
+                    link = Link(number, path.name, files=[path.name])
+                    self.links[number] = link
+            own = link if link and not continued else None
             columns: List[str] = []
             section = ""
             for n, line in enumerate(text.splitlines(), 1):
-                if link and line.startswith("# ") and not link.title:
-                    link.title = line[2:].strip()
-                elif link and line.startswith("**Question.**"):
-                    link.question = line[len("**Question.**"):].strip()
-                elif link and line.startswith("**Rests on:**"):
-                    link.rests_on = line.strip()
+                if own and line.startswith("# ") and not own.title:
+                    own.title = line[2:].strip()
+                elif own and line.startswith("**Question.**"):
+                    own.question = line[len("**Question.**"):].strip()
+                elif own and line.startswith("**Rests on:**"):
+                    own.rests_on = line.strip()
                 if line.startswith("## "):
                     section = line[3:].strip()
                 elif HEADER.match(line):
@@ -238,8 +266,12 @@ class Chain:
                 self.rows[row.id] = row
                 if link:
                     link.counts[row.kind] = link.counts.get(row.kind, 0) + 1
-            if link:
-                self.links[number] = link
+
+    def file_order(self, r: "Row") -> Tuple[int, int]:
+        """Where a line sits in its link: which of the link's files, then the line number."""
+        link = self.links.get(r.link)
+        files = link.files if link else []
+        return (files.index(r.file) if r.file in files else len(files), r.line)
 
     # ── the graph ────────────────────────────────────────────────────────────
 
@@ -489,9 +521,18 @@ class Chain:
                 p.append(f"{link.file}: no '**Question.**' line")
             if f"]({link.file})" not in spine:
                 p.append(f"README.md: the spine has no row that opens {link.file}")
+            for more in link.files[1:]:
+                text = self.texts.get(more, "")
+                first = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), "")
+                if not first.startswith(f"Link {n}, continued"):
+                    p.append(f"{more}: its first heading is not '# Link {n}, continued: ...'")
+                if f"]({link.file})" not in text:
+                    p.append(f"{more}: it does not link back to its link's own file, {link.file}")
+                if f"]({more})" not in self.texts.get(link.file, ""):
+                    p.append(f"{link.file}: it does not link to its continuation {more}")
         for r in self.rows.values():
-            if self.links.get(r.link) is None or self.links[r.link].file != r.file:
-                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own file")
+            if self.links.get(r.link) is None or r.file not in self.links[r.link].files:
+                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own file or a continuation of it")
         defined = set(self.rows)
         for name, text in self.texts.items():
             for i in ids_in(text):
@@ -502,10 +543,10 @@ class Chain:
                     p.append(f"{name}: the link to {target} does not open")
         for name, text in sorted(self.texts.items()):
             size = len(text.encode("utf-8"))
-            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            limit = BUDGETS.get(name, LINK_BUDGET if LINK_FILE.match(name) else 0)
             if limit and size > limit:
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
-                         f"link in a new one)")
+                         f"link in a continuation file, NNb-name.md)")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
@@ -740,7 +781,7 @@ def render_list(chain: Chain) -> str:
     for n in sorted(chain.links):
         link = chain.links[n]
         counts = " ".join(f"{k}{link.counts[k]}" for k in LETTERS if link.counts.get(k))
-        out.append(f"{link.title}  [{counts}]  chain/{link.file}")
+        out.append(f"{link.title}  [{counts}]  " + ", ".join("chain/" + f for f in link.files))
         if link.question:
             out.append("    " + shorten(link.question, 200))
     total = Counter(r.kind for r in chain.rows.values())
@@ -844,11 +885,11 @@ def render_link(chain: Chain, n: int, width: int = 170) -> str:
     if n not in chain.links:
         raise KeyError(f"there is no link {n}")
     link = chain.links[n]
-    out = [f"{link.title}  (chain/{link.file})", f"Question: {link.question}"]
+    out = [f"{link.title}  (" + ", ".join("chain/" + f for f in link.files) + ")", f"Question: {link.question}"]
     if link.rests_on:
         out.append(link.rests_on.replace("**", ""))
     section = None
-    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: r.line):
+    for r in sorted((r for r in chain.rows.values() if r.link == n), key=chain.file_order):
         if r.section != section:
             section = r.section
             out += ["", f"## {section}"]
@@ -913,7 +954,7 @@ def weak(chain: Chain) -> List[Tuple[Row, str]]:
 
 def export(chain: Chain) -> str:
     return json.dumps({
-        "links": [{"number": l.number, "file": "chain/" + l.file, "title": l.title, "question": l.question,
-                   "counts": l.counts} for _, l in sorted(chain.links.items())],
+        "links": [{"number": l.number, "file": "chain/" + l.file, "files": ["chain/" + f for f in l.files],
+                   "title": l.title, "question": l.question, "counts": l.counts} for _, l in sorted(chain.links.items())],
         "lines": [chain.rows[i].as_dict() for i in sorted(chain.rows, key=id_key)],
     }, ensure_ascii=False, indent=1)

@@ -163,25 +163,9 @@ Drafted on 3 December 2026 from the DXVK track (DXVK master 736e80b; checked onl
 - **Would a game on Qualcomm's driver plan for 11 GB?** No, about 15,100 MB; 11,327 MB is Turnip's heap (D11.19, L14.9). File 20's section 6 now carries the correction.
 - **In which order should newer versions be tried?** File 20's, one change per step (D14.25, L14.15), as the manifest (B14.3) and STATE's open item 3 now have; a jump to 3.2 would change the version and the async model at once (O14.6).
 
-## Where the detail is
+## Continued
 
-| ID | Topic | Read | What is there |
-|---|---|---|---|
-| M14.1 | The DXVK track: findings and chapters | [DXVK README](../research/upstream-dxvk/README.md), "The findings that matter most" | Eight findings for the phone, chapters 01 to 22 and the pinned commits. |
-| M14.2 | What DXVK needs from a GPU | [DXVK 03](../research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 2 | The gate and the 53 required features with their use; the optional ones and what each loses (3); the per-driver table (7). |
-| M14.3 | DXVK's decisions per Adreno driver | [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2 | Each decision for Turnip and for Qualcomm's driver, with its place in DXVK's code; section 4 has pacing and the cap. |
-| M14.4 | Which DXVK for GTA V | [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 7 | Each version from 2.4.1-gplasync to 3.2, why 2.5 may be the break point, and the A/B order. |
-| M14.5 | Reading DXVK's log on the phone | [DXVK 20](../research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 9 | The three steps, the table of log lines and the HUD string. |
-| M14.6 | Every DXVK option and variable | [DXVK 13](../research/upstream-dxvk/13-configuration-reference.md), section 3 | How configuration is resolved; the 24 variables, 111 options, HUD items and removed options. |
-| M14.7 | Required and optional Vulkan rows | [DXVK feature table](../research/upstream-dxvk/data/vulkan-features.tsv) | 170 rows marked required (53) or optional (117), to check a driver's list against. |
-| M14.8 | Debugging and measuring DXVK | [DXVK 17](../research/upstream-dxvk/17-debugging-and-profiling.md), section 1 | Logging, the HUD as a profiler, DXVK_DEBUG and hang mode, reproducibility, reporting upstream. |
-| M14.9 | Every built-in app profile | [DXVK 14a](../research/upstream-dxvk/14a-app-profile-list.md), "D3D11" | All 258 profiles by API with their exact option strings; GTA V's is under Direct3D 11. |
-| M14.10 | DXVK in the Adreno 830 report | [Adreno 830 report](../research/adreno-830/README.md), section 4.2 | Why Turnip for Legacy, the cap, DXVK_CONFIG in GameNative, DXVK 3.x as an experiment, the cache paths. |
-| M14.11 | Which A830 driver lists which extension | [A830 lists](../research/turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv) | FauxVkDB's lists for two stock builds, 891.14 and the Turnip builds, from other phones. |
-| M14.12 | DXVK 3.x as the Vulkan track reads it | [Vulkan 07](../research/vulkan/07-translation-layers.md), section 2 | What DXVK 3.x's code requires, its releases (section 1) and what it means for the Fold 7 (section 8). |
-| M14.13 | GameNative's DXVK list | [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), section 4 | The DXVK versions GameNative offers an Adreno 830, with its corrected 'needs Vulkan 1.4' note (D14.1). |
-| M14.14 | The phone's own driver lines | [Banana Native log, 1 Dec](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), "lines 141-164 and 368" | The system driver's identity, features, pipeline-library and memory lines. |
-| M14.15 | ARM64EC and ARM64X DXVK builds | [DXVK 15](../research/upstream-dxvk/15-build-packaging-native-arm64x.md), section 4 | The cross files, packaging flags and CI jobs, and what the 3.2 release and its CI artifact hold (O14.9's answer). |
+This link continues in [14b-dxvk-continued.md](14b-dxvk-continued.md): its map (the M lines) and every line added from 8 December 2026, numbered on from this file's. Read the two files as one.
 
 ## Changed by later links
 

@@ -138,11 +138,9 @@ The exam then partly replaced D7.1 and D7.17 by D7.33 and D7.34 (no step at a 30
 |---|---|---|---|---|---|
 | O7.1 | Does Samsung hold GameNative's CPU ceiling near 2.0 GHz from a cool start, as it held Banana Native's at thermal status 0? | At GTA V's first start (O9.4), cool and unplugged: `f7 heat check`, then with the game in front read `adb shell cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq` every few seconds for two minutes (the caps `f7 heat check` reads; not yet recorded over adb on this phone), beside `f7 bench`, which logs only the current clocks | phone, adb, cool start, game running | Held near 2.0 GHz [inferred]: on this phone Samsung held Banana Native at 1,996 / 1,958 MHz at status 0 (D5.42), and on a tablet a launcher at 62% within 14 s (D7.12); whether the policy keys on the app, its category or its load is unread | C7.7, L7.15, C7.3: whether GTA V's main thread gets the top clocks at all; a held ceiling makes the 43 fps stop rule harder to pass |
 
-## Where the detail is
+## Continued
 
-| ID | Topic | Read | What is there |
-|---|---|---|---|
-| M7.1 | Reading the panel's rate with a game in front | [FPS 05](../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 2 | The three adb reads (the modes, Android's game default, the refresh period of the game's layer) and the table of which caps pace evenly at 120 and at 60 Hz |
+This link continues in [07b-thirty-fps-floor-continued.md](07b-thirty-fps-floor-continued.md): its map (the M lines) and every line added from 8 December 2026, numbered on from this file's. Read the two files as one.
 
 ## Changed by later links
 

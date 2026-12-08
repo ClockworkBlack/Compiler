@@ -137,14 +137,9 @@
 | B5.2 | Let `f7 doctor` print every skin threshold (light, moderate, severe, critical) with its headroom value, not SEVERE alone | D5.38, D10.12 | One doctor run on the phone prints the four lines, which closes O9.1's thresholds | idea |
 | B5.3 | Keep each `f7 doctor` reading in the repository in a cleaned form (thresholds, kernel, page size, free storage), without the package list, the serial or anything personal | D5.38, D5.39, D10.1, D10.12 | The next doctor run's lines can be checked at a file in the repository, not only at one line of STATE.md | idea: the repository's privacy rule applies |
 
-## Where the detail is
+## Continued
 
-| ID | Topic | Read | What is there |
-|---|---|---|---|
-| M5.1 | The clip-on cooler: placement, condensation and power | [Banana Native 03](../research/13-banana-native/03-fold7-hardware-thermals-oneui.md), section 3.5 | The cooler's listed specifications, why the rugged case must come off, which modes avoid condensation, and its own power supply |
-| M5.2 | The kit's heat commands | [README.md](../kit/README.md), "Commands" | `heat check`, `heat wait` and `heat log`: what each asks for and what it prints |
-| M5.3 | Android's own levers without root, and what not to touch | [Adreno 830 report](../research/adreno-830/README.md), section 5.2 | Game Mode's downscale and Samsung's switches; section 5.3 lists the settings to leave alone |
-| M5.4 | Samsung's CPU limiter | [W3](../research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md) | The vote table (W3-2), the S25 at 0 (W3-1), the dead ends without root (W3-5 to W3-12) |
+This link continues in [05b-heat-continued.md](05b-heat-continued.md): its map (the M lines) and every line added from 8 December 2026, numbered on from this file's. Read the two files as one.
 
 ## Changed by later links
 

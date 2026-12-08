@@ -49,13 +49,17 @@ class ChainTest(unittest.TestCase):
     def test_links_are_numbered_and_in_the_spine(self):
         names = [f.name for f in self.files]
         self.assertIn("README.md", names)
-        numbers = sorted(int(n[:2]) for n in names if n[:2].isdigit())
+        own = [n for n in names if re.match(r"\d{2}-", n)]              # a link's own file; NNb-... continues it
+        numbers = sorted(int(n[:2]) for n in own)
         self.assertGreaterEqual(len(numbers), 9)
         self.assertEqual(numbers, list(range(1, len(numbers) + 1)), "a link number is missing or used twice")
-        spine = self.text[CHAIN / "README.md"]
         for n in names:
-            if n[:2].isdigit():
-                self.assertIn(f"]({n})", spine, f"the spine in README.md has no row for {n}")
+            m = re.match(r"(\d{2})[b-z]-", n)
+            if m:
+                self.assertIn(int(m.group(1)), numbers, f"{n} continues a link that has no file of its own")
+        spine = self.text[CHAIN / "README.md"]
+        for n in own:
+            self.assertIn(f"]({n})", spine, f"the spine in README.md has no row for {n}")
 
     def test_each_id_is_defined_once(self):
         defs = self.definitions()
@@ -276,6 +280,49 @@ class ChainReaderTest(unittest.TestCase):
         self.assertIn("B2.1: a 'no' keeps its way back", faults("02-two.md", "| idea |", "| rejected: too slow |"))
         self.assertNotIn("way back", faults("02-two.md", "| idea |", "| rejected: too slow; reopen if it gets faster |"))
         self.assertIn("S2.1: a 'no' keeps its way back", faults("02-two.md", "untested: never run", "ruled out: hot"))
+
+    def test_a_link_continues_in_a_file_of_its_own(self):
+        """A full link continues in NNb-name.md: its lines belong to the link, number on from it, and the file has a
+        budget of its own."""
+        more = ("# Link 2, continued: two\n\nMore lines of [link 2](02-two.md).\n\n## Data\n\n"
+                "| ID | Fact | Label | Source |\n|---|---|---|---|\n"
+                "| D2.1 | The cap held a 30 floor | [F7] | [notes](notes.md), section 2.1 |\n")
+        c = fixture({"02-two.md": ("| C1.2, S2.1 |\n", "| C1.2, S2.1 |\n\nContinued in [02b](02b-two-continued.md).\n")})
+        (c.folder / "02b-two-continued.md").write_text(more, encoding="utf-8")
+        c = chain.Chain(c.folder)
+        self.assertEqual(c.check(), [])
+        self.assertEqual(c.links[2].files, ["02-two.md", "02b-two-continued.md"])
+        self.assertEqual(c.get("D2.1").link, 2)
+        self.assertEqual(c.next_free(2)["D"], "D2.2")
+        self.assertEqual(c.next_free(2)["S"], "S2.2")
+        self.assertEqual(c.links[2].counts["D"], 1)
+        self.assertEqual(c.links[2].title, "Link 2: two")           # the continuation does not rename its link
+        shown = chain.render_link(c, 2)
+        self.assertLess(shown.index("S2.1"), shown.index("D2.1"))   # the link's own file first, then the continuation
+        self.assertIn("02b-two-continued.md", chain.render_list(c))
+        self.assertIn("chain/02b-two-continued.md", chain.export(c))
+        # each file has its own budget
+        old = chain.LINK_BUDGET
+        try:
+            chain.LINK_BUDGET = 260
+            faults = "\n".join(c.check())
+            self.assertIn("02-two.md is ", faults)
+            self.assertNotIn("02b-two-continued.md is ", faults)
+        finally:
+            chain.LINK_BUDGET = old
+        # a duplicate across the two files, a missing back-link, a missing forward link, a bad heading
+        (c.folder / "02b-two-continued.md").write_text(more.replace("D2.1 |", "S2.1 |"), encoding="utf-8")
+        self.assertIn("S2.1 is defined twice", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02b-two-continued.md").write_text(more.replace("(02-two.md)", ""), encoding="utf-8")
+        self.assertIn("does not link back", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02b-two-continued.md").write_text(more.replace("Link 2, continued", "Link 2b"), encoding="utf-8")
+        self.assertIn("is not '# Link 2, continued", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02b-two-continued.md").write_text(more, encoding="utf-8")
+        two = (c.folder / "02-two.md").read_text(encoding="utf-8")
+        (c.folder / "02-two.md").write_text(two.replace("(02b-two-continued.md)", ""), encoding="utf-8")
+        self.assertIn("does not link to its continuation", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02-two.md").unlink()
+        self.assertIn("which has no file of its own", "\n".join(chain.Chain(c.folder).check()))
 
     def test_budgets(self):
         old = chain.LINK_BUDGET

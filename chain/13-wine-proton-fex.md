@@ -174,26 +174,9 @@ Drafted on 3 Dec 2026 from readers' extracts and checked line by line at the sou
 - **Does `WINEESYNC=1` do anything?** D13.56, D1.10. The FPS note has ntsync off fall back to esync; GameNative's 11.0-2 and 11.0-3 have none, so it falls back to the wineserver. The AYN Thor's 5.7 fps turned off an esync that was active (D1.10).
 - **What form does `WINE_SLEEP0_THROTTLE` take?** D13.6, L13.20. Report 13 credits the switch to the merged PR #119; the FPS note's A/B value `100,50` and its figure come from PR #143, a closed draft. Only the name's presence is shown: read #119's code before an A/B.
 
-## Where the detail is
+## Continued
 
-| ID | Topic | Read | What is there |
-|---|---|---|---|
-| M13.1 | Verdict and to-do list | [Wine README](../research/13-wine-proton/README.md), section 1 | Bottom line; 2, the steps; 3, its corrections to the raw report. |
-| M13.2 | Newest versions, 2 Dec | [Wine README](../research/13-wine-proton/README.md), section 4 | Each layer's newest version; front-ends in 02, section 8. |
-| M13.3 | Twenty questions answered | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), "Answers at a glance" | One table; each row's number is its section. |
-| M13.4 | Base, PRs, dry run | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 9 | #142 and #122 file by file, tag against head, the dry run. |
-| M13.5 | GameNative's FEX series | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 2 | The gn builds, tags gn-5 to gn-13, patches 0001–0024. |
-| M13.6 | ntsync on this phone | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 3 | Kernels, Wine without `/dev/ntsync`, adb commands. |
-| M13.7 | TSO; lazy AFP, RDPID, FEX-2612 | [Wine 02](../research/13-wine-proton/02-open-questions-answered.md), section 6 | Hardware TSO; 15 and 17, lazy AFP, RDPID, FEX-2612. |
-| M13.8 | The error-433 search | [Wine 03](../research/13-wine-proton/03-error-433-upstream-and-default-build.md), "Where it was looked for" | Each tracker and branch searched; related items; drafts. |
-| M13.9 | Three packages compared | [Wine 03](../research/13-wine-proton/03-error-433-upstream-and-default-build.md), "The package itself" | Sizes, hashes, version codes, switch names. |
-| M13.10 | Git objects | [report 13](../research/13-wine-proton/sources.md), "Read directly from git" | Tags, commits, PR heads; what could not be read. |
-| M13.11 | GameNative's Wine and FEX | [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), section 2 | Its Proton builds and what they add; 3, FEX and presets. |
-| M13.12 | The anti-cheat mode | [GameNative 05](../research/gamenative/05-anti-cheat-mode.md), section 1 | How it works, needs, the 3 Dec change (D13.49), limits. |
-| M13.13 | Kernel, pages, sandbox | [firmware 02](../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.2 | Kernels per One UI, pages, addresses; 2.8, the sandbox. |
-| M13.14 | The CPU for FEX | [firmware 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.2 | oryon-1, the flags, FEX 2404's TSO advice, Oryon 3. |
-| M13.15 | F7 Wine's patches and runs | [kit/wine README](../kit/wine/README.md), "Device results" | Each package's run; above, patches and install steps. |
-| M13.16 | The raw report's advice | [Wine 01](../research/13-wine-proton/01-deep-research-report.md), "Recommendations" | Raw, corrections marked; 02 wins. |
+This link continues in [13b-wine-proton-fex-continued.md](13b-wine-proton-fex-continued.md): its map (the M lines) and every line added from 8 December 2026, numbered on from this file's. Read the two files as one.
 
 ## Changed by later links
 
