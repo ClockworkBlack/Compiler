@@ -1,4 +1,5 @@
 69cc5d916a0deea14e33663b0df13086cfb191019500153917664a3aa42d3fce  /home/user/Compiler/handoff/2026-12-06-merge/step6/BRIEF.md
+914f3a7f8b284dc0a46309e3e6ed4bf1dbb9c0953d1ee23fe0330776c4e2dbd7  /home/user/Compiler/handoff/2026-12-06-merge/step6/STEP-7.md
 6c63065277538b81c682c1490c7f728637ed87da9b2e8cc8bb67725330841fbc  /home/user/Compiler/handoff/2026-12-06-merge/step6/W1-final-edits.jsonl
 76d085776b02d57d6af43bb0baba2266e4538dd76e599b88d9bd1c387d5d0c0e  /home/user/Compiler/handoff/2026-12-06-merge/step6/W2-final-edits.jsonl
 f215b94be8b12d4577c7ef1b43378e32e064ebc96ef1d0448e9ec7e6881776b4  /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-final-edits.jsonl
@@ -12,18 +13,18 @@ c84b55a5061bb2d6ef4b164dcc362bd1c241adbceda8b4d3df080312c3be0e27  /home/user/Com
 36d459345aa40fbff40051f931fd4feb9b080ec4ff20e15222e39cacfa8e2a28  /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W1.json
 a3ca28de4ba40713e811d8d4b8ba4b67fa5f5bb40aa02da23f116509788d186d  /home/user/Compiler/handoff/2026-12-06-merge/step6/plants-W3.json
 c62df48c480adc546dd47e55772d2cc8eb46c17045d71fae8f27246b675e5a64  /home/user/Compiler/handoff/2026-12-06-merge/step6/score.py
-d68c4792044e4ec8d2cb2d7d5043d499d1c23592dba0e5d5f60d6ffd54e898b1  handoff/ARTIFACTS.txt
+ef52296e2f7277c52eba40707143ec9f6e12ad5ceb7453c5af2337b62c6fdcdc  handoff/ARTIFACTS.txt
 969aa0cc85e16e65d3ee4922bdb5379773469cac4d182171ebeae6c8caa1efdb  handoff/BUDGET.json
-971b9d04562da0ee65b94ec76d92810ce57a054bfa071394a69c483451aaec63  handoff/HANDOFF.md
-fc3fb47f6a728351a3d4febbb66f9da6a422e7d45bc70ccba54ab1437b77a8d0  handoff/LEDGER.md
+8f1805cf61d76fca9cef2975f8db6f818edf62cfbf1aca9c2c59c1090ca5dcaf  handoff/HANDOFF.md
+d0ff1fb773933ffe6a99d2596740652504775bf67293b89b7648ab95106528a7  handoff/LEDGER.md
 c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df  handoff/MODE
 3a9842890e59598b8d3fe58a2260edc96f7f2cde283a5b3ae7903482cffd5cd7  handoff/PLAN.md
 660855e325df5a3ec0229b4935d1c3b839a15ab398f7d9639ca381064c478757  handoff/ROOT
-81649abe8edc614ba92bc555fda2fb4fc8e616233a5eaa5d8311d438f623c4b4  handoff/SEALED
+41c8d80497aab0c6cebdcd25a4c50350af16d5a83f1b6a34b84e0a2b50275051  handoff/SEALED
 13127de3ca097d83619b33efd6d36749fef7123a8a773a78c06d5ee1a7e69e48  handoff/checks/step-1.txt
 d3ae9664523c531de5760c6713ebd950b913582a8333b62a30dea80341f62f6d  handoff/context/decisions.md
 0896db6cb7787410f2880387c36484890d721f8961360d9cd09380c624221baa  handoff/context/request.md
-fd9bd28776f040e2615d0af280b5ca420e0828cb305467598c6c65f100e55eb5  handoff/handovers.json
+9489b3eb9c7d4550943f830e5116db42194faba34aa8e35414231588e51b08ad  handoff/handovers.json
 274ab6b955c0d5eb33181e93e0dfe9b5d956ebda722ec6cbaf6366c816fa2843  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-6.md
 e026d93370ab42bc731bfd89bf9e6e585cf33a8be21be5a45ab3a0cb4e60a39f  handoff/handovers/2026-12-07-merge-step-6-the-rest-of-the-wave-4-fixe-7.md
 ffba967e398b9edf48e0244b52e1a5cc90c20e05ee19895187f2cdcc2c1e1a50  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-1.md
@@ -35,4 +36,5 @@ b48a4f44991fc3e6c7272169523ce7d0df94174749c01dbb31f20c1e2d591778  handoff/handov
 efa9d11ffd5c657d858fea7aff8127308ddd72a7e880a3dd10f839a80d56ab15  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-5.md
 9156bcda3847c545f869ff478c525272fe2c080acb28212b435f6316528cdfe6  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-8.md
 ec228e823d7eb4c78999cc1eb845aa77a2de8d52c872c7d9a1a336cc2b5a8252  handoff/handovers/2026-12-07-merge-step-6-two-full-checks-of-the-chan-9.md
-b0c8b3ea76e97d221be262eca6d61ec49793e7353333d7705b2854e9058614a1  handoff/metrics.jsonl
+99bef8e42250e3a7b953424a20bc9802754c79a38f704101511f96080632d28b  handoff/handovers/2026-12-08-merge-step-6-two-full-checks-of-the-chan-12.md
+372a3c8238fa1d67a37b227828ca85d6b7907e55a1a0931412fb3f8e5e7fcc3c  handoff/metrics.jsonl

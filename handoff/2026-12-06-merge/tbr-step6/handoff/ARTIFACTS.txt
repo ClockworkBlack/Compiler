@@ -12,3 +12,5 @@
 /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-final-edits.jsonl
 /home/user/Compiler/handoff/2026-12-06-merge/step6/W3-new-lines.jsonl
 /home/user/Compiler/handoff/2026-12-06-merge/step6/WAVE-4.md
+/home/user/Compiler/handoff/2026-12-06-merge/step6/STEP-7.md
+handoff/handovers.json
