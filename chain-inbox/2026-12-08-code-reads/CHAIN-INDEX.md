@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 0; not cited: 7.
-- Sections: 32; in the chain: 0; not cited yet: 32.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-08-code-reads`): 9 ready to fold in, 21 need a label first, 2 hold nothing to fold in.
+- Sections: 33; in the chain: 0; not cited yet: 33.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-08-code-reads`): 10 ready to fold in, 21 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -34,8 +34,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### enhanced-container-screens.md
 
 - **Title:** The owner's Enhanced container, read from its settings screens (8 Dec 2026)
-- **Labels used:** [F7] [doc]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| The probe in the F7 app (8 Dec 2026) | **not cited yet** |
 
 ### link11-gpu.md
 

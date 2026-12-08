@@ -1187,6 +1187,22 @@
    ]
   },
   {
+   "id": "OD4",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.31, D8.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "OL1",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "GD1",
    "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:33",
    "ok": true,
@@ -3766,7 +3782,7 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-08-code-reads": {
-   "ready": 9,
+   "ready": 10,
    "needs a label": 21,
    "nothing to fold in": 2
   },
