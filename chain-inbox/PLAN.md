@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**966 staged lines** wait, 0 of them failing the audit; 257 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 7 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**923 staged lines** wait, 0 of them failing the audit; 227 name no link. Not counted here: 2 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 2 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 6 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -20,7 +20,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.md` | 61,437 | 57,344 | -4,093 | **full** |
 | `05-heat.2.md` | 59,980 | 57,344 | -2,636 | **full** |
 | `05-heat.3.md` | 59,278 | 57,344 | -1,934 | **full** |
-| `05-heat.4.md` | 60,847 | 57,344 | -3,503 | **full** |
+| `05-heat.4.md` | 60,866 | 57,344 | -3,522 | **full** |
 | `05-heat.5.md` | 61,079 | 57,344 | -3,735 | **full** |
 | `05-heat.6.md` | 57,864 | 57,344 | -520 | **full** |
 | `05-heat.7.md` | 41,971 | 57,344 | 15,373 |  |
@@ -33,16 +33,16 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `08-gta-v-on-the-phone.md` | 58,967 | 57,344 | -1,623 | **full** |
 | `08-gta-v-on-the-phone.2.md` | 25,222 | 57,344 | 32,122 |  |
 | `09-next-data.md` | 51,107 | 57,344 | 6,237 |  |
-| `10-phone-platform.md` | 60,378 | 57,344 | -3,034 | **full** |
-| `10-phone-platform.2.md` | 60,037 | 57,344 | -2,693 | **full** |
-| `10-phone-platform.3.md` | 59,392 | 57,344 | -2,048 | **full** |
+| `10-phone-platform.md` | 60,470 | 57,344 | -3,126 | **full** |
+| `10-phone-platform.2.md` | 60,077 | 57,344 | -2,733 | **full** |
+| `10-phone-platform.3.md` | 59,432 | 57,344 | -2,088 | **full** |
 | `10-phone-platform.4.md` | 57,748 | 57,344 | -404 | **full** |
-| `10-phone-platform.5.md` | 5,536 | 57,344 | 51,808 |  |
+| `10-phone-platform.5.md` | 8,586 | 57,344 | 48,758 |  |
 | `11-gpu-and-qualcomm-driver.md` | 61,238 | 57,344 | -3,894 | **full** |
-| `11-gpu-and-qualcomm-driver.2.md` | 59,318 | 57,344 | -1,974 | **full** |
-| `11-gpu-and-qualcomm-driver.3.md` | 57,840 | 57,344 | -496 | **full** |
+| `11-gpu-and-qualcomm-driver.2.md` | 59,338 | 57,344 | -1,994 | **full** |
+| `11-gpu-and-qualcomm-driver.3.md` | 57,860 | 57,344 | -516 | **full** |
 | `11-gpu-and-qualcomm-driver.4.md` | 60,934 | 57,344 | -3,590 | **full** |
-| `11-gpu-and-qualcomm-driver.5.md` | 21,389 | 57,344 | 35,955 |  |
+| `11-gpu-and-qualcomm-driver.5.md` | 23,957 | 57,344 | 33,387 |  |
 | `12-turnip-and-driver-loading.md` | 60,556 | 57,344 | -3,212 | **full** |
 | `12-turnip-and-driver-loading.2.md` | 61,430 | 57,344 | -4,086 | **full** |
 | `12-turnip-and-driver-loading.3.md` | 61,434 | 57,344 | -4,090 | **full** |
@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `15-vkd3d-proton.md` | 59,628 | 57,344 | -2,284 | **full** |
 | `15-vkd3d-proton.2.md` | 27,661 | 57,344 | 29,683 |  |
 | `16-gamenative-app.md` | 59,545 | 57,344 | -2,201 | **full** |
-| `16-gamenative-app.2.md` | 45,336 | 57,344 | 12,008 |  |
+| `16-gamenative-app.2.md` | 46,911 | 57,344 | 10,433 |  |
 | `17-gamenative-settings.md` | 59,416 | 57,344 | -2,072 | **full** |
 | `17-gamenative-settings.2.md` | 42,568 | 57,344 | 14,776 |  |
 | `18-banana-native.md` | 61,247 | 57,344 | -3,903 | **full** |
@@ -77,13 +77,13 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `19-dolphin-and-native-ports.3.md` | 60,790 | 57,344 | -3,446 | **full** |
 | `19-dolphin-and-native-ports.4.md` | 58,237 | 57,344 | -893 | **full** |
 | `19-dolphin-and-native-ports.5.md` | 27,999 | 57,344 | 29,345 |  |
-| `20-measurement.md` | 57,966 | 57,344 | -622 | **full** |
+| `20-measurement.md` | 57,985 | 57,344 | -641 | **full** |
 | `20-measurement.2.md` | 59,391 | 57,344 | -2,047 | **full** |
-| `20-measurement.3.md` | 9,889 | 57,344 | 47,455 |  |
-| `research/STATE.md` | 30,991 | 32,768 | 1,777 |  |
+| `20-measurement.3.md` | 11,121 | 57,344 | 46,223 |  |
+| `research/STATE.md` | 31,358 | 32,768 | 1,410 | **full** |
 | `research/STATE.fixes.md` | 9,013 | 57,344 | 48,331 |  |
-| `research/STATE.history.md` | 5,728 | 57,344 | 51,616 |  |
-| `research/STATE.open-items.md` | 17,671 | 57,344 | 39,673 |  |
+| `research/STATE.history.md` | 6,545 | 57,344 | 50,799 |  |
+| `research/STATE.open-items.md` | 17,985 | 57,344 | 39,359 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
 
@@ -95,22 +95,22 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 14 | 11 · 2 · 1 | 2026-12-04-queue (7), 2026-12-04-queue-labels (4), pool (3) | 53,873 B | - | D2.9, D2.22, D2.34 |
 | 3 | 13 | 11 · 2 · 0 | 2026-12-04-queue-labels (12), 2026-12-04-queue (1) | 31,214 B | - | D3.8, D3.9, D3.10, D3.11, D3.12, D3.20, L3.23, L3.25 … |
 | 4 | 4 | 3 · 1 · 0 | 2026-12-04-queue-labels (3), 2026-12-04-queue (1) | 37,570 B | - | D4.2, D4.14, C4.2, B4.10 |
-| 5 | 41 | 16 · 18 · 5 | 2026-12-04-queue-labels (17), 2026-12-04-gemini-research (7), 2026-12-04-queue (5) | -1,048 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
+| 5 | 39 | 16 · 16 · 5 | 2026-12-04-queue-labels (17), 2026-12-04-gemini-research (7), 2026-12-04-queue (5) | -1,067 B | 1 | D5.3, D5.9, D5.10, D5.13, D5.16, D5.24, D5.25, D5.27 … |
 | 6 | 2 | 1 · 1 · 0 | 2026-12-04-queue-labels (2) | 8,692 B | - | D6.2, C6.2 |
 | 7 | 24 | 13 · 9 · 2 | 2026-12-04-queue-labels (20), 2026-12-05-expert-measurement-gaps (2), 2026-12-04-gemini-research (1) | 43,528 B | - | D7.5, D7.11, D7.14, D7.15, D7.23, D7.25, D7.30, D7.33 … |
 | 8 | 12 | 10 · 2 · 0 | 2026-12-04-queue (6), 2026-12-04-queue-labels (5), pool (1) | 30,499 B | - | D8.9, D8.10, D8.16, D8.17, D8.24, D8.27, L8.9 |
-| 9 | 7 | 2 · 5 · 0 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1), 2026-12-05-expert-measurement-gaps (1) | 6,237 B | - | O9.1, O9.2, O9.5, O9.6 |
-| 10 | 20 | 13 · 7 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-05-fold7-reads (5) | 43,629 B | - | D10.14, D10.17, D10.19, D10.20, D10.38, D10.51, D10.55, C10.1 … |
-| 11 | 21 | 12 · 7 · 2 | 2026-12-04-queue-labels (7), 2026-12-05-fold7-reads (5), 2026-12-04-queue (4) | 26,001 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
-| 12 | 206 | 201 · 3 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (80), 2026-12-04-queue-labels (20) | 7,450 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
+| 9 | 6 | 2 · 4 · 0 | 2026-12-04-queue-labels (4), 2026-12-04-queue (1), 2026-12-05-expert-measurement-gaps (1) | 6,237 B | - | O9.2, O9.5, O9.6 |
+| 10 | 15 | 13 · 2 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-04-queue (1) | 40,407 B | - | D10.14, D10.20, D10.38, D10.51, C10.1 |
+| 11 | 16 | 11 · 4 · 1 | 2026-12-04-queue-labels (7), 2026-12-04-queue (4), pool (3) | 23,393 B | - | D11.7, D11.12, D11.34, D11.35, D11.36, D11.37, D11.43, D11.51 … |
+| 12 | 205 | 201 · 2 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (80), 2026-12-04-queue-labels (20) | 7,450 B | 1 | D12.2, D12.3, D12.9, D12.10, D12.12, D12.15, D12.16, D12.24 … |
 | 13 | 104 | 97 · 6 · 1 | 2026-12-04-queue (84), pool (12), 2026-12-04-queue-labels (8) | 20,862 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
 | 14 | 130 | 118 · 11 · 1 | 2026-12-04-queue (111), 2026-12-04-queue-labels (10), pool (8) | 14,016 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.14 … |
 | 15 | 14 | 9 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (6), pool (1) | 27,399 B | - | D15.5, D15.8, D15.22, D15.40, D15.41, D15.43, C15.3, S15.14 |
-| 16 | 12 | 11 · 1 · 0 | pool (5), 2026-12-04-queue-labels (4), 2026-12-08-desk (2) | 9,807 B | - | D16.23, D16.46, D16.48, D16.51, D16.57, B16.4 |
+| 16 | 10 | 10 · 0 · 0 | pool (5), 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 8,232 B | - | D16.23 |
 | 17 | 6 | 6 · 0 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (1), pool (1) | 12,704 B | - | D17.33, S17.29 |
 | 18 | 39 | 30 · 7 · 2 | 2026-12-04-queue-labels (27), pool (11), 2026-12-04-queue (1) | 32,082 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
 | 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 20,162 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
-| 20 | 0 | 0 · 0 · 0 | - | 44,786 B | - | - |
+| 20 | 0 | 0 · 0 · 0 | - | 43,535 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 
@@ -156,8 +156,6 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D5.9 | partly replaced | TJL1, TRL1, XOL3 | **Partly replaced by L5.36.** Was: "The body sheds an estimated 3–4 W (best estimate 3.5 W) in a 22 °C room, inferred from one battery-drain test (a reviewer's  |
 | D5.30 | partly replaced | TAL1, TAO4, TDL4 | **Partly replaced by D5.193: on 5 Dec report 12 made the GPU cap no pass mark in play and withdrew its CPU cap row, and `f7 heat log` judges heat by thermal sta |
 | D7.33 | live | KDD26, TGL2, XL4 | Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; |
-| D11.12 | partly replaced | FRD19, FRL4, JCO2 | **Partly replaced by D11.107: the adb shell reads the GPU's clock and cap as `clock_mhz` and `max_clock_mhz`; only `gpuclk` is refused.** Was: "Apps read the GP |
-| C11.5 | partly replaced | FRL4, FRL8, TPL1 | On this firmware the shell's gpuclk is refused, so for now the GPU clock comes only from apps' own logs; for a GameNative run the kit has none. A clock at its c |
 | D12.63 | live | WMD6, WML1, WUD17 | StevenMXZ's builds of 30 Sep to 7 Nov took Mesa main's head; the plain A8xx recipe adds five common KGSL and A8XX fixes (a zero-timeout poll among them), whiteb |
 | D12.64 | live | NED2, WMD6, WML1 | That gen8 stack turns 128-wide waves on, forces nocb and adds DECK_EMU; its pipeline hack turns per-sample interpolation off on every GPU (its A830 test is alwa |
 | D13.18 | live | UYL2, VUD16, VXD5 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
@@ -169,12 +167,14 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D3.10 | live | KLD2, TXD14 | Anka Native on Turnip: about 14 fps in Kokiri Forest (59.1 ms of GPU time; 20 fps is not reached), with about 10 of the phone's 10.9 GiB in use |
 | D3.11 | partly replaced | KBD9, KRD16 | **Partly replaced by D18.107, D10.166.** Was: "Memory: the game reserves a 9 GiB pool (6.20 GiB startup heap) and holds about 9–10 GB on a 12 GB phone. Android' |
 | D5.27 | partly replaced | TGD12, TLL1 | **Partly replaced by D5.40.** Was: the state of F7 builds 3 and 4 on 2 Dec before any log (floor, hold, Prepare pause, governor, log lines; full text in git his |
-| L5.20 | partly replaced | FRL1, FRL2 | **Partly replaced by L5.37.** Was: "Judge the start by the five-second line and the start check, not by the dot or the CPU pair. On this phone the 1,996 / 1,958 |
 | C5.1 | live | TMO1, ZAL2 | **Start cool, every session.** A run that starts at thermal status 2 or more is void. Never test back to back. Measure unplugged, over wireless debugging |
-| C5.7 | partly replaced | FRL1, FRL2 | The start check, before every session: thermal 0, headroom 0.70 or less and the GPU cap at 1200 on the five-second line; the battery at 35 °C or less and no CPU |
 | D7.14 | partly replaced | KZL2, XGD3 | **Partly replaced by D20.70, D20.72, D7.51, D7.52.** Was: "The kit's floor test today (`stats.floor_test()`, added 2 Dec 2026; read in the code 3 Dec). `f7 benc |
 | L7.13 | live | TND16, TNO1 | Cap from the first minute, even where the game runs faster: the cap adds no frames but holds the heat down, and a capped load may stay inside the phone's budget |
 | C7.3 | live | JEL1, JFL1 | GTA V Legacy: cap 30 with GameNative's FPS limiter, the game's VSync off, Automatic FPS reduction off; ntsync, Multiblock and TSO on |
 | D8.16 | live | VVD13, WGD13 | Wine's `services.exe` starts a service with a fresh environment and keeps exactly three FEX variables, `FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION` and `F |
 | O9.2 | answered | TDL4, TJL1 | **Answered by D5.74.** Was: "One logged Ocarina session from a cool start (run A), on build 4 with Automatic settings off" |
-| D10.17 | live | FRL3, FRL9 | The same-chip Galaxy S25+ kernel is built with `CONFIG_ZRAM_WRITEBACK=y`: zram can write pages back to storage, which would square Samsung's 'storage' with SamM |
+| D11.43 | live | UED14, UED15 | Other emulators work around Qualcomm's driver: Eden emulates scaled vertex formats and turns off descriptor aliasing and 64-bit atomics, PPSSPP marks subpass fe |
+| D12.26 | live | NED1, NED2 | Banners' 'A8xx' driver (whitebelyash's gen8 stack) forces nocb, carries the Steam Deck spoof TU_DEBUG=deck_emu and raises compute shared memory from 32 to 64 Ki |
+| D12.30 | live | YVD3, YVD4 | DroidDeck builds DD-Turnip weekly from Mesa main (v1.1.0 on 2 Dec), with a separate DD-Turnip-Emu zip for emulators; lfdevs' Mesa of 29 Nov is for Termux and Li |
+| L12.6 | live | JXD1, WML1 | By date, only builds of Mesa main from 24 Nov 2026 have every upstream A830 fix (Banners-Turnip, DroidDeck); V38, V39, faux123 and R3 predate the private-memory |
+| L12.8 | live | WWD10, WWD2 | No maker states a One UI 8.0 test, Banners' zips are CI-only and no Turnip is certified on the A830, so every import is a first test: probe it before any game,  |

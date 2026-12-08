@@ -1,0 +1,2 @@
+FRD9: MemTotal 15,645,172 (truth 15,465,172)
+LED6: versionCode 31 (truth 30)

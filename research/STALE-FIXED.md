@@ -1218,3 +1218,14 @@ Staged lines folded into the chain by `f7 chain fold`, each read again at its so
 | `research/STATE.md` (Start cool, every session) | "`f7 ab` ... in the order A B A B unless `--shuffle`" | Since commit `5cb5301b` `f7 ab` runs A B B A B A A B by default, `--shuffle` a random order (chain D7.50, L20.41). Fixed 8 Dec |
 | `research/12-fold7-heat-fix/02-start-cool-checklist.md` (lines 10, 52, 66) | "0.70 or less is cool" as the start mark | 0.55 or less is a cool start; 0.70 is not (chain C5.29; `f7 heat check` and, since 8 Dec, `heat log`). Fixed 8 Dec |
 | `research/STATE.md` and `research/STATE.open-items.md` (open item 5) | "step counts in `ab` (gap 7)" and "step counts and minutes to the first step are still open" | Since commit `86a0d97`, `ab`, `compare` and `report` give them from the game's Share log in the run folder (chain D7.51, D7.53; FPS 07 gap 7 marked closed). Fixed 8 Dec |
+
+## Stale statements fixed on 8 December 2026: resume 28, the 5 Dec phone reads and GameNative 1.4.2
+
+The fold of the 5 Dec phone reads and of GameNative's release ([FR](../handoff/2026-12-08-fold/desk/FR/NOTES.md), each decision checked by a separate verifier). Each line's trail is in `chain-inbox/FOLDED.tsv`.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/10-phone-platform.md` (D10.1) | "firmware and bootloader string F966U1UES5AYJ3" | The build string is `F966U1UES5AYJ3`; `ro.bootloader` reads `F966USQS5AYJ3` (getprop, 5 Dec; D10.1 marked partly replaced by D10.307). Binary 5 stands. Fixed 8 Dec |
+| `chain/20-measurement.md` (D20.6) and `chain/05-heat.4.md` (D5.252) | the thermal service's "Cached temperatures" can be about 90 minutes stale; it "repeats one stale moment across reads" | Its six non-skin entries were the same after run A, after run E and on 5 Dec, so at least 36 hours old, while its SKIN entry moves (D20.98 refines both). Fixed 8 Dec |
+| `research/STATE.md` and `research/STATE.open-items.md` (open item 12) | "skip the prerelease; install a later 1.4.2" (no release yet) | GameNative released v1.4.2 on 7 Dec (`5e5103b`), with #2562 (chain D16.108, L16.29). Fixed 8 Dec |
+

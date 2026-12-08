@@ -1,0 +1,46 @@
+staged	verdict	what
+FRD1	amend	fact: 'the kernel's version string ends in the same `F966USQS5AYJ3`' is wrong: it reads `6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k` (logs/2026-12-05-1447-kernel.txt:1), so write 'holds the same F966USQS5AYJ3'. Rest checked: ro.bootloader F966USQS5AYJ3 (getprop.txt:5), ro.boot.rp 5 (:4), protected_vm.supported true (:23); [F7]; D10.1's existing head is 'Partly replaced by D10.172', so the second 'partly replaced' appends cleanly; D10.197 is [F7-other] for the property, so 'refined' fits; not in chain (D10.172 has neither). Note: doctor printed ro.boot.bootloader first (doctor.py:118), which was not read on 5 Dec; on Samsung it normally equals ro.bootloader, so the partial mark stands
+FRD2	accept	D10.172 holds the kernel string, 4096 and Enforcing (kernel.txt:1-3)
+FRD3	accept	D10.173 holds every flag drawn out and the absent lrcpc3/sve/sme/mte and cites cpu.txt for the full Features line (cpu.txt:1). Flag, incidental: the staged full flag string and `sve2` are not written in D10.173 (in its cited file)
+FRD4	accept	D10.173: 0x51, 0x001, oryon (cpu.txt:2-3, getprop.txt:24); policy0/policy6 are D10.18's
+FRD5	accept	D10.172: ro.hardware.egl adreno, persist.graphics.egl empty (getprop.txt:19-20); the gfx.driver props are D11.106's, as checked says
+FRD6	accept	D11.106 holds both packages and Qualcomm's /vendor/app path. Flag, incidental: Samsung's path /system/priv-app/GameDriver-SM8750/ (driver-packages.txt:2) is not in D11.106; 'sizes unread' superseded by FRD22
+FRD7	amend	mark note on D11.108: 'the whole list of Qualcomm's driver files' overclaims: lines 49-61 of logs/2026-12-05-1447-driver-files.txt are a name-filtered list (report 13 file 06 line 43: `ls /vendor/lib64 | grep -i -e llvm -e adreno -e gsl`), and the fact itself lists a subset of it; write 'the list of Qualcomm's driver files (names, filtered)'. Fact cells checked: egl lines 1-8, vulkan.adreno.so line 48, lines 49-61 (adreno_app_profiles and adreno_utils included); [F7]; not in chain (no chain line names vulkan.adreno.so or libllvm-*)
+FRD8	accept	D10.174: loop50 and /proc/swaps refused (swap.txt:1-2)
+FRD9	amend	fact: 'MemTotal 15,645,172 kB' is wrong (digits swapped): logs/2026-12-05-1447-meminfo.txt:1 reads 15465172 kB, as D10.61 (3 Dec) and STATE's 15,103 MiB; with the wrong figure the '(as on 3 Dec, D10.61)' is also false. Other figures checked: MemAvailable 7,371,256 (:3, 7,198 MiB), SwapTotal/Free (:15-16, 2,858,252 in use), zram0 834,792 (:53), RbinTotal 409,600 (:47, 400 MiB), GpuTotal 314,088 (:54, 307 MiB)
+FRD10	amend	held is right (D11.107 cites kgsl.txt; every staged name is in it), but checked's '(60 names, ...)' is wrong: logs/2026-12-05-1447-kgsl.txt has 65 names (65 lines, 65 words). Flag, incidental: popp, ifpc_count, preemption, pwrscale, perfcounter not written in D11.107
+FRD11	accept	D11.108: android.gpu.memory only (perfetto.txt:1-2)
+FRD12	accept	D10.172 holds /dev/gunyah present and cites gunyah.txt; the mode crw-rw-rw- 10,122 (gunyah.txt:1) is incidental
+FRD13	accept	D10.172 holds the six states (device-states.txt:2-7); identifiers 0-5 and app_accessible=true are incidental, in the cited file
+FRD14	accept	every version code matches logs/2026-12-05-1447-mainline.txt lines 3, 11, 17, 19, 22, 25, 33; 46 entries; [F7]; O10.5 stays open, 'refined' fits; not in chain (no chain line cites the file)
+FRD15	accept	figures match thermalservice.txt:11-18 (cached) and :22-30 (HAL, empty cooling list), and dumps A and E lines 11-18 (six identical non-skin entries; SKIN 45.0, 37.6, 37.9); 02:14 on 4 Dec to 14:47 on 5 Dec is 36.5 h; 3 Dec block differs (AP 49.7, SKIN 39.8: 2026-12-03-thermalservice.txt:13,18). Marks fit (D5.252 already 'Partly replaced by D5.59: ...', so 'refined' avoids the note run-in). Minor in checked: 'can be 90 minutes stale' is D20.6's wording; D20.41 says only 'can be stale'
+FRD16	accept	D10.134 (headroom 0.54, no CPU capped), D5.197 (7,197/7,171 MiB, one fix), D5.256 (skin 31.1-31.3, instant pass). Flag: the staged 'battery 28.0 °C' (heat-check.txt:7, heat-wait.txt:8) is in no chain line; checked's 'sits beside the HAL's BAT 27.9 in FRD15's fold' is a different reading (the HAL's BAT sensor), not the same figure
+FRD17	accept	D5.256 holds 14:27 at 0.98, 34.0 at 14:35, 31.1-31.3 and 0.54 at 14:47; A2 log line 9990 'thermal 3, headroom 0.98' confirmed. The staged 0.63 and the 10/13 °C drops are arithmetic on those
+FRD18	accept	vulkan.txt is 0 bytes; D11.109 holds the retry
+FRD19	accept	kgsl-reads.txt:1-13 match; D11.107 holds the values. Flag, incidental: num_pwrlevels 15 (:13) and gpubusy '0 0' (:7) not written in D11.107
+FRD20	accept	sum 11,785,247,534 = 3.27 h as us and every share re-derived (kgsl-reads.txt:5); D11.107 holds sum and three main shares, D11.159 the corrected reading. Flag, incidental: the 734/660/900/222 shares not in D11.107
+FRD21	accept	temp 33600 (kgsl-reads.txt:9), thermal_time 68381 (:11), SKIN 31.3 and AP 28.6 (thermalservice.txt:27,23); 2.3 and 5.0 °C, 11 minutes, ~31 min after A2's 14:27 stop all check; unit [inferred] right (notes/performance-power-observability.md:393 'unit ... not checked'); no chain line gives 33.6 °C
+FRD22	accept	D11.106 holds sizes 8,503/13,101, versions, minSdk, primaryCpuAbi null; source dates '2022-01-01 00:00 (UTC)' (qualcomm-driver-package.txt:3, samsung:3) confirm the staged 2021-12-31 is a local rendering, rightly not folded. Flag, incidental: versionCode and targetSdk not in D11.106
+FRD23	accept	zram.txt:1-2: mm_stat third field 781,197,312 B = 762,888 kB = 0.73 GiB; bd_stat 17 fields, 0 / 17,728 (69 MiB) / 2,207,232 (8.42 GiB); 834,792 vs 762,888 kB is 8.6 % under ('9 %'); labels [inferred] right; marks fit; memory used and bd_reads not in chain
+FRD24	accept	vkjson-head.txt:3 apiVersion 4210688 = 1.4.0; D11.109 holds it
+FRL1	accept	L5.63 holds 0.55/0.70/0.80/0.85 as 31.5/36/39/40.5 °C; 31.3 = 0.54 is D5.256; 34.0 = 0.63 is (34-15)/30, arithmetic on D5.251/D5.256. Staged 'the check's 0.70' is the pre-merge kit (D5.192)
+FRL2	accept	L5.79 holds the same runs and marks (moderate = status 2, severe = status 3; run E's 29 °C = 0.47)
+FRL3	accept	L10.43: write-back set up; the staged 'unread' part answered by D10.174
+FRL4	accept	L11.44 (partly replaced by D11.159); the staged 'the kit reads only gpuclk' is pre-D11.89
+FRL5	accept	L11.45; the sizes are D11.106's
+FRL7	accept	L11.26 holds Adreno830v2 and revision 2. Flag: the staged '(test 1 of the Adreno 830 report is done)' is not in L11.26 and is wrong: test 1 also needs ro.boot.bootloader and a full `cmd gpu vkjson` (research/adreno-830/README.md:777-791), which O11.28 keeps open; so holding without it is correct
+FRL8	accept	L11.44 holds two-read profile; D11.107 the shares. Staged '443 MHz the lowest cap seen in run A2' checks (A2 log: GPU MHz caps down to 443, twice) but is not in L11.44 (incidental)
+FRL9	accept	L10.43 holds 8.4 GiB written [inferred]; 2.6 GiB at 3.7:1 in D10.174
+FRL6	accept	D10.173 holds part 0x001 read on 5 Dec [F7]
+FRO1	accept	answered: D11.107 holds the reads, none denied; remainder is O11.2
+FRO2	accept	answered by D10.174; Samsung's layout is O10.23
+FRO3	accept	answered by D11.106 (8,503 bytes, no lib folder)
+FRO4	accept	O11.28 holds the same open part ('past its first 400 bytes, identifiers left out'; expects 1.3.284 and 512.800.39)
+FRO5	accept	O10.11 logs MemAvailable after a restart. Flag: the staged expectation 'about 8-9 GB' is not in O10.11's We expect; D10.61's 9,021,800 kB = 8,810 MiB is checked
+FRO6	accept	O11.2 asks for two reads 60 s apart during a game and both units
+FRO7	accept	D11.89 holds the kit change; heat.py:58-60 (gpu_clock_stats, temp, clock_mhz) and bench.py:70 (gpu_busy_percentage) confirmed
+FRO8	accept	no open item asks for gpuclk again (O10.20's open part and O10.14's policy route differ); gpuclk refused 2-3 Dec (D11.12, D10.57); heat.py:56 and :60 read gpuclk and clock_mhz in one call. Minor: it is `doctor` that prints 'gpuclk refused, but clock_mhz reads' (doctor.py:227); heat check prints no gpuclk line as such
+S10.4 (edit)	accept	S10.4's State holds 'the version is unread' once; the new text (ART 373041800, mainline.txt:25, one read, not beside a test) is right and justified by FRD14; O10.5 rightly stays open
+LED6	amend	fact: '`versionCode` 31' is wrong: `git show v1.4.2:app/build.gradle.kts` line 76 reads `versionCode = 30` (as chain-inbox/2026-12-08-desk/README.md:42 and the staged LED6 at desk-licence.md:22 give). Rest checked in the clone: v1.4.2 = 5e5103b20d92..., 7 Dec 2026, '#2582' subject; versionName 1.4.2 (line 77); f674209 has 28; PluviaDatabase.kt line 75 version = 31; f674209 and all six commits are ancestors, 16 commits after f674209; [doc]; refined mark on D16.57 fits; v1.4.2 not yet in chain
+LEL2	accept	follows from LED6 (#2562 in it), STATE open item 12/D16.51 (the reason to skip the prerelease) and D16.48 (database 31); marked [inferred]. Notes: with versionCode 30 > 28, a return to 1.4.1 is now also refused as a downgrade, so D16.48's 'versionCode being the same' no longer applies, but 'one-way' still holds; 'after saves are backed up' adds to open item 12; 'may be rebased on v1.4.2' meets B16.4's base condition, but whether 0001-0006 apply there is untried (B16.4 tried 41de9fd)
+PD265	accept	same release as LED6, folded in this run; LED6 carries more

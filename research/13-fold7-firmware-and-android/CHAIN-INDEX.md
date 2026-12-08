@@ -94,7 +94,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 06 Open questions, answered
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.280
 
 | Section | Chain lines |
 |---|---|

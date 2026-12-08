@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 60; not cited: 6.
+- Files: 66; cited by the chain: 61; not cited: 5.
 - Sections: 175; in the chain: 138; not cited yet: 37.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 33 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -13,7 +13,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `banana-f7/picks-line-pr710.tsv`: Table (tab-separated), 7 lines; first: # PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor i
 - `evidence/README.md`: Evidence
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
-- `logs/2026-12-05-1447-mainline.txt`: Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
 
 ## Files
@@ -486,7 +485,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.84, D5.117, D5.118, D5.119, D5.155, D5.156, D5.166, D5.222, D20.6, D20.41
+- **Cited as a whole by:** D5.84, D5.117, D5.118, D5.119, D5.155, D5.156, D5.166, D5.222, D20.6, D20.41, D20.98
 
 ### logs/2026-12-04-030731-fold7-oot-run-e-cooler.log
 
@@ -498,7 +497,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.98, D5.117, D5.143, D5.155, D5.156, D20.6, D20.41
+- **Cited as a whole by:** D5.98, D5.117, D5.143, D5.155, D5.156, D20.6, D20.41, D20.98
 
 ### logs/2026-12-04-run-a-notes.md
 
@@ -549,7 +548,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 61 lines; first: /vendor/lib64/egl:
 - **Labels used:** none
-- **Cited as a whole by:** D11.108
+- **Cited as a whole by:** D11.108, D11.280
 
 ### logs/2026-12-05-1447-driver-packages.txt
 
@@ -561,7 +560,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 24 lines; first: ro.build.display.id=BP2A.250605.031.A3.F966U1UES5AYJ3
 - **Labels used:** none
-- **Cited as a whole by:** D10.172, D10.173
+- **Cited as a whole by:** D10.172, D10.173, D10.307
 
 ### logs/2026-12-05-1447-gunyah.txt
 
@@ -585,7 +584,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 3 lines; first: 6.6.57-android15-8-31566393-abogkiF966USQS5AYJ3-4k
 - **Labels used:** none
-- **Cited as a whole by:** D10.172, D19.106
+- **Cited as a whole by:** D10.172, D10.307, D19.106
 
 ### logs/2026-12-05-1447-kgsl.txt
 
@@ -597,13 +596,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 46 lines; first: package:com.google.android.neuralnetworks versionCode:373040040
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.309
 
 ### logs/2026-12-05-1447-meminfo.txt
 
 - **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
 - **Labels used:** none
-- **Cited as a whole by:** D5.197
+- **Cited as a whole by:** D5.197, D10.308
 
 ### logs/2026-12-05-1447-perfetto.txt
 
@@ -621,7 +620,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** D5.251, D5.252
+- **Cited as a whole by:** D5.251, D5.252, D11.281, D20.98
 
 ### logs/2026-12-05-1447-vulkan.txt
 
@@ -633,7 +632,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 13 lines; first: clock_mhz: 222
 - **Labels used:** none
-- **Cited as a whole by:** D11.107
+- **Cited as a whole by:** D11.107, D11.281
 
 ### logs/2026-12-05-1458-qualcomm-driver-package.txt
 
@@ -657,7 +656,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - **Labels used:** none
-- **Cited as a whole by:** D10.174
+- **Cited as a whole by:** D10.174, D10.310
 
 ### sources.md
 

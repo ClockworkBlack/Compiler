@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1160; pass: 1160; fail: 0.
-- Lines that touch an existing chain line (compare them first): 186.
+- Staged lines: 1117; pass: 1117; fail: 0.
+- Lines that touch an existing chain line (compare them first): 184.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -195,8 +195,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | JGD2 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:27` | names lines that no longer stand: B14.9; touches B14.9, D14.7: compare before folding in |
 | JGD8 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:33` | touches D14.30: compare before folding in |
 | JGD9 | `chain-inbox/2026-12-04-queue-labels/research-upstream-dxvk-link14-07.md:34` | touches D14.30: compare before folding in |
-| FRD19 | `chain-inbox/2026-12-05-fold7-reads/data.md:25` | no link named; touches D11.12: compare before folding in |
-| LED6 | `chain-inbox/2026-12-08-desk/desk-licence.md:22` | touches B16.4, D16.46, D16.48, D16.57: compare before folding in |
 
 ## The judge's verdicts (AI, beside the checks above)
 
@@ -304,10 +302,6 @@ Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): none;
 - held: none;
 - unproven while their check fails or cannot run: none.
-
-## Local clock times (allowed alone; never beside a public CI time)
-
-FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 ## The queue (sections no chain line cites yet)
 

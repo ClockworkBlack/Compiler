@@ -23,13 +23,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### data.md
 
 - **Title:** Data: the Fold 7 reads of 5 December 2026
-- **Labels used:** [F7] [inferred]
+- **Labels used:** [F7]
 - **Cited as a whole by:** D5.256
 
 ### logic-and-open.md
 
 - **Title:** Logic and open items: the Fold 7 reads of 5 December 2026
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

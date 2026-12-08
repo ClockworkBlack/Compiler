@@ -19,13 +19,11 @@ GameNative's licence is GPL-3.0-or-later by its own LICENSE notice, and every Ga
 
 | ID | Data | Label | Checked | Source | Belongs to |
 |---|---|---|---|---|---|
-| LED6 | GameNative released **v1.4.2** on 7 Dec 2026: the tag `v1.4.2` is commit `5e5103b20d92ba77490221592fa3bbcdd0bc09a7` (7 Dec 2026, "bumped version code again for google play (#2582)"), `versionName` 1.4.2, `versionCode` 30 (the prerelease `f674209` has 28), database version 31 (as the prerelease, D16.48). It descends from the prerelease's `f674209` (16 commits later) and holds all six master commits of 4–5 Dec (D16.57), #2562 `27468b6` ("Wrapper driver: custom drivers load again on Samsung and Xiaomi") among them. Its release assets and their SHA-256 were not read (GitHub's API refused this session). | [doc] | src | [this folder's README](README.md), "GameNative v1.4.2, read 8 Dec": `git ls-remote` tags, `git merge-base --is-ancestor` and `app/build.gradle.kts` lines 76–77 and `app/src/main/java/app/gamenative/db/PluviaDatabase.kt` line 75 at `v1.4.2`, read 8 Dec 2026 by resume 28; [the pool's finding](../pool/README.md) PD265 | link 16; adds to D16.46, D16.57, B16.4; STATE open item 12 |
 
 ## Logic
 
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
-| LEL2 | [inferred] The release 1.4.2 meets open item 12's condition for "a later 1.4.2": it holds #2562, the lack of which was the reason to skip the prerelease (D16.51), so on this phone Turnip should load in it again as in 1.4.1 (test 6 checks it). It stays one-way from 1.4.1 (database 31, D16.48): install it only between GTA V tests, after saves are backed up. The F7 app may be rebased on `v1.4.2` (B16.4 asks for a base at or after #2562) | LED6, D16.48, D16.51, B16.4 | link 16; STATE open item 12 |
 
 ## Open items
 
