@@ -32,7 +32,7 @@ git commit -m "Banana Native F7: licence files, and the source beside each APK (
 git push
 ```
 
-2. On GitHub: **Actions › Banana Native F7 build**: the run the push started. It needs the same time as before plus the archive step: xz on the tree took __XZ_TIME__ on this session's machine (MEASURED, one run), and a runner's time may differ.
+2. On GitHub: **Actions › Banana Native F7 build**: the run the push started. It needs the same time as before plus the archive step: xz on the tree took 333 s (about 5.5 minutes, with a second xz running beside it) on this session's machine (MEASURED, one run), and a runner's time may differ.
 3. When it has passed: `git fetch origin refs/builds/banana-f7 && git ls-tree -r --name-only FETCH_HEAD` lists `COPYING`, `SOURCE.md` and `source/...` (chain B18.14's proof). Read `build-info.txt` there before signing, as always.
 
 ## What that push starts, and what it costs
@@ -40,7 +40,7 @@ git push
 - **All three jobs run:** the build, the review export and the host tests, because the push changes `banana/` and the workflow (any branch).
 - **`refs/builds/banana-f7` is overwritten.** Today it holds build 5 with patch 0016 (`16d7c53`, 7 Dec; STATE "Fixes"), never run on the phone. The new build has the same pins, picks and patches, so it should be the same build with the licence files added (ESTIMATED: Gradle builds are not checked to be byte-identical). Without the `F7_DEBUG_KEYSTORE_B64` secret it gets a new signing key, as every run does.
 - **`refs/builds/banana-f7-review` is overwritten** by the same push (a review export, unchanged).
-- **Size:** the tree's archive is __XZ_MB__ MB (MEASURED on the v0.3.54 tree, xz -9), so each build adds about 100 MB to the hand-over ref and to the run artifact (ESTIMATED), in three parts. A session that fetches the ref to sign the APK downloads that too.
+- **Size:** the tree's archive is 95.6 MB (MEASURED on the v0.3.54 tree, xz -9), so each build adds about 100 MB to the hand-over ref and to the run artifact (ESTIMATED), in three parts. A session that fetches the ref to sign the APK downloads that too.
 
 ## Your calls before the push
 
