@@ -168,7 +168,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | research/turnip-adreno830 | 14 | 12 | 2 |
 | research/upstream-dxvk | 118 | 21 | 7 |
 | research/vulkan | 69 | 9 | 2 |
-| expert/dolphin | 255 | 0 | 12 |
+| expert/dolphin | 226 | 0 | 9 |
 | expert/dxvk | 269 | 0 | 11 |
 | expert/fex | 247 | 0 | 8 |
 | expert/mesa | 294 | 0 | 2 |
@@ -181,4 +181,4 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | chain-inbox/2026-12-08-upstream-dxvk | 1 | 3 | 0 |
 | chain-inbox/2026-12-08-vulkan | 2 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1517 | 729 | 187 |
+| all | 1488 | 729 | 184 |
