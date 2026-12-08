@@ -34,6 +34,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-05-kit-caps](2026-12-05-kit-caps/README.md) | What the kit's start check and log reader do since the CPU pass mark went (5 Dec) | Staged; read in the code and checked by `chain verify` V10. Fold in with GRD5 and GRL3 |
 | [2026-12-05-probe-tiles](2026-12-05-probe-tiles/README.md) | The DirectX 12 probe's tile test (5 Dec) and the stop rule that uses it | Staged; read in the code and checked by `chain verify` V15. Not yet run on the phone: replace it by the run's result |
 | [2026-12-05-wave-and-battery-tests](2026-12-05-wave-and-battery-tests/README.md) | The probe's wave check (wave operations checked on each driver) and Banana patch 0016 (the battery on the pace line), with `f7 heat log`'s cap sort: desk facts and two open items | Staged; built 5 Dec, nothing run on the phone |
+| [2026-12-08-desk](2026-12-08-desk/README.md) | Resume 26's desk lines on the F7 apps' licence and source archives (ITEM11, GNLIC), and GameNative's closed launcher helpers, which refuse to run outside `app.gamenative` (LED, LEL IDs) | Staged 8 Dec; LED1, LED2 and LED4 read again at their sources, LED3 as measured by GNLIC |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 
