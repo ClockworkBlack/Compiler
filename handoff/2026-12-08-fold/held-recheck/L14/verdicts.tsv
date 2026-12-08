@@ -1,0 +1,21 @@
+item	verdict	fix	source read
+VED1	accept		expert-dxvk-link14-01.md:36; D14.192, D13.374, D14.39; dxvk 736e80be meson_options.txt (5 enable_), meson.build (cpp_std=c++17), top-level tree (no test folder)
+VED20	accept		expert-dxvk-link14-01.md:46; D14.74, D14.158 (partly replaced by D14.330, log line stands); dxvk 736e80be src/util/config/config.cpp:22 g_profiles
+VHD10	accept		expert-dxvk-link14-04.md:38; FOLDED.tsv VED7 -> D14.259 (7 Dec)
+VHD15	accept		expert-dxvk-link14-04.md:39; dxvk 736e80be src/dxvk/dxvk_limits.h:22-25 (256/32/40/16); D14.1, D14.3
+VJD5	accept		expert-dxvk-link14-06.md:37; dxbc-spirv ffb2ce3d ir/passes/ir_pass_arithmetic.h:29, .cpp:169-172 (eUDiv/eUMod lowered unconditionally, option never read); FOLDED.tsv VID15 -> D14.248
+VKD17	accept		expert-dxvk-link14-07.md:36; HELD.tsv VCD4-VCD6, VCD12, ZEL1, ZED1
+VKL3	amend	7 Dec reason holds: wrong at its source: DXVK v2.4.1 already bounds queued submissions, as its submission queue waits once 32 command buffers are queued (`src/dxvk/dxvk_queue.cpp` line 33, `MaxNumQueuedCommandBuffers = 32` in `dxvk_limits.h`, read at the v2.4.1 tag), so 'no bound on queued submissions' does not hold; and it counts 3.2's raise of the in-flight staging limit, a loosening, as a cap 2.4.1 lacks. Re-checked 8 Dec: D14.445 (dxvk-queue retires submissions) adds nothing that rescues it.	expert-dxvk-link14-07.md:46; dxvk v2.4.1 src/dxvk/dxvk_limits.h:15 (MaxNumQueuedCommandBuffers = 32), src/dxvk/dxvk_queue.cpp:33; D14.61 (VKD3), D14.445; HELD.tsv VKL3 (32)
+VLD4	accept		expert-dxvk-link14-08.md:39; HELD.tsv VCD4-VCD6, VCD12, ZEL1, ZED1; dxvk be844abf first in v3.2
+VLD7	accept		expert-dxvk-link14-08.md:42; expert-dxvk-link12.md:27 (VCD6, the same fact); HELD.tsv VCD6
+VND20	accept		expert-dxvk-link14-10.md:38; D14.154, D14.170, D14.86, D14.19; dxvk dae35be7 (17 Nov 2025, v3.0); 736e80be src/dxvk/dxvk_presenter.cpp:52, 307-308
+VQD1	accept		expert-dxvk-link14-13.md:31; dxvk efeb15ed (11 Feb 2025, first in v2.6); D14.302, D14.26
+QFD5	accept		expert-link14.md:19; expert/00-ai-rules.md section DXVK (table 'What this means for a Claude session'); FOLDED.tsv QFD1 -> D14.340, QFD3 -> D14.341; D14.74, D14.183
+QFD6	accept		expert-link14.md:20; D14.1, D14.173; dxvk 736e80be src/dxvk/dxvk_instance.h:12, dxvk_device_info.cpp:779, 835 (53 rows end in true)
+ZAD24	accept		research-upstream-dxvk-link14-01.md:45; D14.23
+ZAD25	accept		research-upstream-dxvk-link14-01.md:46; D14.129, D14.131, D14.132; dxvk 736e80be dxvk_allocator.h:28, 225, 233 (64 KiB >> 8 = 256 B), dxvk_memory.h:1183-1184
+ZAL1	amend	7 Dec reason holds: not correct as written: it rests on ZAD8's single-queue-family reading, which D12.469 corrected (Turnip at the Mesa pin d6cc2dc also has a sparse-only family when the device has sparse support, tu_sparse_queue_family_properties in tu_device.cc), so that Enhanced's tiled resources add sparse binds to the one rendering queue depends on which family VKD3D-Proton picks, unread; its DXVK clauses already stand as L14.35 (uploads and initial data on the graphics queue, no second queue on Turnip) and D15.52 (sparse binds serialise the queues). Re-checked 8 Dec: which queue family VKD3D-Proton takes for sparse binds is still unread (D12.469, D15.52 stand; no newer line).	research-upstream-dxvk-link14-01.md:52; D12.469 (sparse-only family exists with sparse support), D12.455, L14.35, D15.52; FOLDED.tsv ZAD8 -> D12.469; HELD.tsv ZAL1 ('also has'); chain find: no newer line
+ZCD20	accept		research-upstream-dxvk-link14-03.md:39; D14.302; dxvk 3902edbe (17 Nov 2025), 43178ea8 (26 Nov 2025, 'Re-add latency tracker'), a248e216 (first in v3.2)
+ZDD16	accept		research-upstream-dxvk-link14-04.md:37; D14.107 (partly replaced, stands), D14.211; dxvk c276b56b first in v3.0; v2.7/v2.7.1 d3d11_context_imm.cpp lack m_hasPendingUnresolvedPass
+ZDL1	accept		research-upstream-dxvk-link14-04.md:43; dxvk c276b56b (authored 16 Apr, committed 20 Apr 2026; first in v3.0); v2.6, v2.7, v2.7.1 d3d11_context_imm.cpp (no m_hasPendingUnresolvedPass; Flush() always flushes); L14.34, D14.107, D14.211
+ZFD19	accept		research-upstream-dxvk-link14-06.md:36; research/upstream-dxvk/sources.md 'How sources were weighed'

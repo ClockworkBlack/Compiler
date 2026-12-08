@@ -1,0 +1,21 @@
+item	verdict	fix	source read
+QGD6	accept		expert-dolphin-link1.md:20; HELD.tsv 7 Dec; step5/final-V57 (QGD6) and final-V59 (QUD37 held there); expert/dolphin/05 s5.4 and s8.3 (8.3 does not name the Vulkan flag; line 440 notes only); D19.73; L19.67/D19.110 rest on queueing, not on the flag
+QMD4	accept		expert-dolphin-link16.md:20; HELD.tsv; D19.246 (formula, 1,491 commits); expert/dolphin/01 Invariants; notes only for build.gradle.kts
+QND23	accept		expert-dolphin-link17-01.md:38; HELD.tsv; expert/dolphin/03 s11 line 281 and Pitfalls P1 line 322; D19.192, D19.193; JitBase.h line 207 notes only
+QOD4	accept		expert-dolphin-link17-02.md:33; HELD.tsv; expert/dolphin/06 s3.1 lines 92-93; D19.61, D19.67; O19.20 (saving of the choice, rests on D19.331 path)
+QPD4	accept		expert-dolphin-link17-03.md:33; HELD.tsv; expert/dolphin/08 s9 CPUThread row; D19.90 (Jul 2025), D19.226 (27 Jul 2025, in 2509)
+QPD5	amend	Decision hold stands; one wording fix in the reason: 'the 'prefer OpenGL' comment is master's, kept by f708ac2b' -> 'the 'prefer OpenGL' comment is master's, added by f708ac2b (not in tag 2609), which kept OpenGL first on Android': the 7 Dec check (git log -S) found the comment added by f708ac2b; D19.141 says f708ac2b kept OpenGL first, not the comment	expert-dolphin-link17-03.md:34; HELD.tsv (deferred to QTD14); step5/final-V57 QPD5 checked cell; expert/dolphin/08 s9 GFXBackend row ('OGL' first, no wording); expert/dolphin/05 s3 (the wording); D19.16, D19.141; HELD.tsv QTD14
+QTD14	accept		expert-dolphin-link19-04.md:43; HELD.tsv; expert/dolphin/05 s3 (list order, 31 Aug 2026); D19.16, D19.141; lines 202-229 notes only
+QTD18	accept		expert-dolphin-link19-04.md:45; HELD.tsv; expert/dolphin/05 s4.1 table (single core, 1000 ticks); D19.90 (dual core default on Android)
+QUD6	amend	Index buffer size wrong: 'index 16 MiB' -> 'index 8 MiB' (staged row, HELD.tsv 7 Dec reason and expert/dolphin/05 s7 all give 8 MiB); decision hold stands	expert-dolphin-link19-05.md:37; HELD.tsv; expert/dolphin/05 s7 'Buffers' (vertex 48, index 8, uniform 64, texel 16 MiB); D19.66; O19.21
+QUD29	accept		expert-dolphin-link19-05.md:46; HELD.tsv; expert/dolphin/05 Pitfalls P2, P3, P6, P7 and History; tag membership (2506 vs 2509) notes only, no clone
+QUD33	accept		expert-dolphin-link19-05.md:49; HELD.tsv; expert/dolphin/06 s1 line 23; D19.92 (VK submission thread), D19.133 (API 1.2)
+QVD24	accept		expert-dolphin-link19-06.md:47; HELD.tsv; expert/dolphin/06 s3.1 line 97 and History line 381; D19.254, D19.67, D19.61, D19.10
+QYD5	accept		expert-dolphin-link19-09.md:37; HELD.tsv; expert/dolphin/10 s1 line 13 (934, 583, Android 132); recount 937-939 / 135 notes only, no clone
+QYD15	accept		expert-dolphin-link19-09.md:39; HELD.tsv; expert/dolphin/10 s4.5 line 122, expert/dolphin/02; D19.161, D19.168, D19.144
+QYD16	accept		expert-dolphin-link19-09.md:40; HELD.tsv; expert/dolphin/10 s4.5 line 127 (399 at 2609, 405 at the pin)
+QZD15	accept		expert-dolphin-link19-10.md:42; HELD.tsv; D19.82 (clang-format 19.1); expert/dolphin/11 s5 not reread beyond the row; lint.sh notes only
+QZD19	accept		expert-dolphin-link19-10.md:46; HELD.tsv; expert/dolphin/README line 37; expert/dolphin/02 line 213 and P8; D19.177; Log.h line 88 and build.gradle.kts line 111 notes only
+QJD10	amend	Wrong chain ID, three times: 'D19.79' -> 'D19.77'. D19.77 holds the throttle and 'Pausing and loading a save state reset it, so resuming does not catch up'; D19.79 is the [Core] defaults line (EmulationSpeed, MaxFallback ...). HELD.tsv's 7 Dec reason names D19.77. Decision hold stands	expert-dolphin-link5.md:21; HELD.tsv; expert/dolphin/02 s9 line 161; D19.77, D19.79 read in chain/19-*.md
+UPD7	accept		research-adreno-830-link19-01.md:24; HELD.tsv; D10.259 (fallback list, installer override, lines 413-414 and 513-514), D18.29, D19.56
+NSD6	accept		research-pool-link10.md:21; HELD.tsv (NSD2-NSD5 held 7 Dec); research/pool/README 'What it reads' line 44; D4.44, D10.301, D19.26
