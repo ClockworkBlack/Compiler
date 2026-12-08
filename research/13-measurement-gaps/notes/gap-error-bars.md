@@ -150,7 +150,7 @@ Each row: where the number is, what went in, what limits it, and what can be sai
 | True late share at which the strict rule fails by chance less than 1 run in 15 | 0.5% or below | claim 39 |
 | Sessions per arm before an exact rank test can reach p below 0.05 two-sided | 4 and 4 (0.029); 3 and 5 (0.036) | 2 / C(8,4) = 2/70; 2 / C(8,3) = 2/56 |
 | Pairs (A and B on the same day) for a paired sign-flip test | 6 (0.031) | 2 / 2^6 |
-| Passing sessions to claim "fails fewer than 1 session in 4" | 10 (upper limit 26%) | 1 − 0.05^(1/10) |
+| Passing sessions to claim "fails fewer than 1 session in 4" | 11 (upper limit 24%; 10 leave it at 26%) | 1 − 0.05^(1/11) |
 | Readings before any distribution-free 95% interval for a median exists | 6 | 1 − 2 x 0.5^6 = 96.9% |
 
 ### C. Which unit to count

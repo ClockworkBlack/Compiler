@@ -37,5 +37,5 @@ The most important finding is the phone's own: texture pool reads do report on t
 
 ## Corrections found
 
-- `research/objects/01-symptoms-causes-fixes.md`, section 1.3 (and 03 section 3, "Galaxy S25 logs on `0x80320040` report no graphics pipeline libraries [M, issues #183 and #248]"): #183's log ran a downloaded Qualcomm 842.8 driver that reports version `0x80320040`, not Samsung's system driver, and #248's opening post has no log. The "no pipeline libraries" line in #183 is that custom driver's.
+- `research/objects/01-symptoms-causes-fixes.md`, section 1.3 (and 03 section 3, "Galaxy S25 logs on `0x80320040` report no graphics pipeline libraries [M, issues #183 and #248]"): *corrected 8 Dec 2026 (step 7; chain D6.89):* #183's log asked for a downloaded Qualcomm 842.8 driver, but the driver that ran reports `0x80320040` (512.800.64, build `0603ba43d2`, Vulkan 1.3.284), Samsung's system driver, so the report is right and the "no pipeline libraries" line in #183 is the system driver's; #248's opening post has no log.
 - `research/objects/01-symptoms-causes-fixes.md`, section 4.1: "The owner's Fold 7 log on `0x80320027` has only the first line (one readback, 0 IDs), which cannot tell" is overtaken by the logs of 2 and 4 Dec (KPD19): reporting works on this driver.

@@ -31,7 +31,7 @@ The owner's answers, 7 Dec: **the whole queue** as the budget (about 28 plan poi
 | V06 | 25 | 6 | 3 | 1 (LCL1) | JAL3 folded; KCD10 held as D3.62 (twin); TGD6 refines D3.74 |
 | V07 | 34 | 0 | 1 | 0 | KTL2 folded from PR #661's ranges; TKD12 cut to what D6.36 lacks |
 
-- **Corrections to standing lines:** D2.77 (STALE-FIXED records it). KPD6 corrects `research/objects/01` section 1.3: issue #183's log ran a downloaded Qualcomm 842.8, not Samsung's driver (the report itself is not edited).
+- **Corrections to standing lines:** D2.77 (STALE-FIXED records it). *Corrected 8 Dec 2026 (step 7; chain D6.89):* this said KPD6 corrects `research/objects/01` section 1.3 (issue #183's log running a downloaded Qualcomm 842.8); it does not: the driver that ran reports `0x80320040`, Samsung's 512.800.64 (build `0603ba43d2`, Vulkan 1.3.284), so the 842.8 asked for did not load and the report was right.
 - **Agents' reads on the web:** the READMEs of RaymanOriginsRecomp, quiver-launcher, oot-recompiled-web, tarikbc/gtav-android, Anka Native and Recompia, DroidPlay Core's game note, the tuner's file and Banana Native's forge. The lead read again the ones behind every gate flag; each matched.
 - **Shared scratch:** the agents shared one scratch folder and one overwrote another's helper; every batch's decision file was checked to hold only its own 34 lines (none foreign, none missing).
 

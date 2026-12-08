@@ -161,7 +161,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
 - **`856fb1e63`**, "Snapdragon X2 Elite fixes" (19 Apr; merge `59755ec11`, #5426) [log]:
   - RNDRRS still broken on that CPU;
   - fault-granularity checks done with loads;
-  - Oryon product names added to CPUID. Its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1".
+  - the "Oryon-3" product name added to CPUID ("Oryon-1", part 0x001, has been there since `5f0427c25`, 3 May 2024). Its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1".
 
   So FEX names any Qualcomm (implementer 0x51) part 0x001 core "Oryon-1" (`FEXCore/Source/Interface/Core/CPUID.cpp`) [src]. The errata and the `dc zva` choice that follow from this are in [07](07-code-cache-and-performance.md) section 11.
 - **Random numbers.** `1405755a3` (#5968, Sep): a software fallback for RDRAND and RDSEED. `184c9522e` (#5935): 3DNow! re-enabled after its fixes [log]. Open PR #6195 would use the software fallback on Oryon for RDSEED only (section 7) [web].
