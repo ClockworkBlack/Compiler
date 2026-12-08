@@ -151,7 +151,7 @@ jobs:
         if: ${{ inputs.build_apk }}
         run: |
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          WANT="$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sed -n 's/^ *SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
+          WANT="$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
           GOT="$("$BT/apksigner" verify --print-certs out/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
           echo "keystore $WANT"; echo "apk      $GOT"
           [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "::error::the APK is not signed with the F7 keystore"; exit 1; }
