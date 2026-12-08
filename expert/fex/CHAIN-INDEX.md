@@ -2,24 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 255; in the chain: 0; not cited yet: 255.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 247 ready to fold in, 0 need a label first, 8 hold nothing to fold in.
+- Files: 13; cited by the chain: 8; not cited: 5.
+- Sections: 255; in the chain: 20; not cited yet: 235.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 230 ready to fold in, 0 need a label first, 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-tree-build-config.md`: FEX: the source tree, the build and the configuration system
-- `02-frontend-and-opcode-dispatcher.md`: FEX: the front end (decoder) and the opcode dispatcher
 - `03-ir-and-passes.md`: FEX: the IR, its emitter and the pass pipeline
 - `04-arm64-jit-backend.md`: FEX's ARM64 back end: from IR to host code, the dispatcher and the block caches
-- `05-flags-x87-and-vectors.md`: FEX flags, x87 and vectors: EFLAGS on NZCV, the two x87 engines, SSE to AVX2, and what CPUID tells the guest
-- `06-memory-model-tso-smc-signals.md`: FEX memory model, self-modifying code and signals: TSO, atomics, invalidation, faults, threads
-- `07-code-cache-and-performance.md`: FEX code caches and performance: what is cached, what it costs, how to measure
 - `08-linux-usermode.md`: FEX on Linux: the loader, the server, system calls, files, threads and thunks
-- `09-wine-arm64ec-and-wow64.md`: FEX under Wine: the ARM64EC and WOW64 modules
-- `10-testing-and-debugging.md`: FEX testing and debugging: the suites, the switches, and how to corner a bug
-- `11-bleeding-edge-2026.md`: FEX in 2026: what landed, what is open, and what a FEX-2611 build lacks
 - `12-recipes-and-pitfalls.md`: How FEX's developers make changes, and the bugs they fix
 - `README.md`: FEX: index
 
@@ -43,11 +35,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Windows modules (ARM64EC and WOW64) | **not cited yet** |
 | · 3.4 What is generated at build time | **not cited yet** |
 | 4. Memory allocation rules | **not cited yet** |
-| 5. The configuration system | **not cited yet** |
+| 5. The configuration system | (inside it) |
 | · 5.1 Declaring an option | **not cited yet** |
 | · 5.2 Layers and precedence | **not cited yet** |
 | · 5.3 Where the files live | **not cited yet** |
-| · 5.4 How values are parsed | **not cited yet** |
+| · 5.4 How values are parsed | D17.47 |
 | · 5.5 Every option at the pin | **not cited yet** |
 | 6. Host feature detection | **not cited yet** |
 | 7. The core's public interface | **not cited yet** |
@@ -70,10 +62,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Decoding | **not cited yet** |
+| 3. Decoding | (inside it) |
 | · 3.1 The tables | **not cited yet** |
 | · 3.2 One instruction: DecodeInstructionImpl() | **not cited yet** |
-| · 3.3 Blocks and multiblocks: DecodeLoop() | **not cited yet** |
+| · 3.3 Blocks and multiblocks: DecodeLoop() | D7.53 |
 | 4. The opcode dispatcher | **not cited yet** |
 | · 4.1 The translation loop | **not cited yet** |
 | · 4.2 The register cache and block boundaries | **not cited yet** |
@@ -159,8 +151,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet** |
 | 3. The carry inversion | **not cited yet** |
 | 4. Parity, auxiliary carry and the flag extensions | **not cited yet** |
-| 5. x87: two engines, chosen at decode time | **not cited yet** |
-| 6. SSE, AVX and AVX2: NEON, SVE256 or 128-bit pairs | **not cited yet** |
+| 5. x87: two engines, chosen at decode time | D17.48 |
+| 6. SSE, AVX and AVX2: NEON, SVE256 or 128-bit pairs | D13.73 |
 | 7. MXCSR, FPCR, NaN and denormals | **not cited yet** |
 | 8. Crypto, bit manipulation and other extensions | **not cited yet** |
 | 9. What CPUID tells the guest | **not cited yet** |
@@ -183,8 +175,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. TSO: the options and what each controls | **not cited yet** |
-| 4. TSO: the generated code | **not cited yet** |
-| 5. Unaligned atomics: fault and back-patch | **not cited yet** |
+| 4. TSO: the generated code | D13.63 |
+| 5. Unaligned atomics: fault and back-patch | D13.65 |
 | 6. LOCK-prefixed instructions and other atomics | **not cited yet** |
 | 7. Self-modifying code | **not cited yet** |
 | 8. Faults and signals in generated code | **not cited yet** |
@@ -206,22 +198,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
+| 1. The model in one screen | D7.53, D17.49 |
 | 2. Map | **not cited yet** |
 | 3. The compile path and where the caches sit | **not cited yet** |
-| 4. The disk cache | **not cited yet** |
-| · 4.1 Buckets: what invalidates everything at once | **not cited yet** |
+| 4. The disk cache | (inside it) |
+| · 4.1 Buckets: what invalidates everything at once | D17.49 |
 | · 4.2 Keys: what identifies one block | **not cited yet** |
 | · 4.3 Hits: relocation and patching | **not cited yet** |
 | · 4.4 Stores: what is not cached | **not cited yet** |
 | · 4.5 Memory, mapping and Wine | **not cited yet** |
-| 5. The AOT code cache and code maps | **not cited yet** |
+| 5. The AOT code cache and code maps | D13.71 |
 | 6. Lookup, linking and indirect branches | **not cited yet** |
 | 7. Other costs the code makes visible | **not cited yet** |
-| 8. Profiling facilities | **not cited yet** |
+| 8. Profiling facilities | D7.54 |
 | 9. Options that trade accuracy for speed | **not cited yet** |
 | 10. Judging a code-generation change | **not cited yet** |
-| 11. What is specific to the phone's CPU family | **not cited yet** |
+| 11. What is specific to the phone's CPU family | D13.64 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to change it | **not cited yet** |
@@ -271,10 +263,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. ARM64EC: one process, two instruction sets | **not cited yet** |
 | 4. The translator interface: every export | **not cited yet** |
 | 5. WOW64: running 32-bit threads | **not cited yet** |
-| 6. Configuration under Wine | **not cited yet** |
-| 7. TSO on Windows | **not cited yet** |
+| 6. Configuration under Wine | D13.62, D13.69 |
+| 7. TSO on Windows | D13.62, D13.66, D13.67 |
 | 8. Exceptions, contexts, suspension | **not cited yet** |
-| 9. Self-modifying code and image tracking | **not cited yet** |
+| 9. Self-modifying code and image tracking | D13.68 |
 | 10. Memory | **not cited yet** |
 | 11. CPU features, statistics and logging | **not cited yet** |
 | 12. The unix-side library and wine_builtin.bin | **not cited yet** |
@@ -303,7 +295,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Whole-program and external suites | **not cited yet** |
 | 7. The runners: known failures, disabled tests, flakes | **not cited yet** |
 | 8. CI: workflows and hosts | **not cited yet** |
-| 9. The debugging switches | **not cited yet** |
+| 9. The debugging switches | D13.74 |
 | 10. Locating a bug by layer | **not cited yet** |
 | 11. Debugging under Wine on the phone | **not cited yet** |
 | 12. Bisecting between monthly releases | **not cited yet** |
@@ -339,9 +331,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.10 Debugging features in the core | **not cited yet** |
 | · 3.11 Removals | **not cited yet** |
 | 4. The monthly releases | **not cited yet** |
-| 5. From FEX-2611 to the pin | **not cited yet** |
+| 5. From FEX-2611 to the pin | D13.72 |
 | 6. The launcher's own build of FEX-2611 | **not cited yet** |
-| 7. Open at the pin | **not cited yet** |
+| 7. Open at the pin | D13.75 |
 | 8. Who works on what | **not cited yet** |
 | 9. What to watch on the phone's path | **not cited yet** |
 | Invariants | **not cited yet** |

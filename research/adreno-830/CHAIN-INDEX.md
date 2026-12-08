@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 218; not cited yet: 207.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 36 ready to fold in, 128 need a label first, 43 hold nothing to fold in.
+- Sections: 425; in the chain: 219; not cited yet: 206.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 36 ready to fold in, 127 need a label first, 43 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -455,7 +455,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet** |
-| Claims | **not cited yet** |
+| Claims | D17.51 |
 | Requirements: what each layer needs, and what each driver offers | D14.3, D14.45 |
 | WRAPPER_ variables | **not cited yet** |
 | What the Fold 7 can use | **not cited yet** |
