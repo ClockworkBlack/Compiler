@@ -104,7 +104,8 @@
     "from_session_id": "session_01XRAVDPheNXdZPrY4a4MakN",
     "opened_status": "UNKNOWN",
     "opened_checked_at": "2026-12-07T22:50:36",
-    "opened_why": "status 'session_status_running' is not one this skill knows: treat as not yet open, check again once"
+    "opened_why": "status 'session_status_running' is not one this skill knows: treat as not yet open, check again once",
+    "archived": "2026-12-08T00:15:20"
   },
   {
     "n": 10,
@@ -115,7 +116,8 @@
     "effort": "high",
     "time": "2026-12-07T23:19:51",
     "session_id": "session_01XRAVDReWQyBR8xPF4QKW76",
-    "from_session_id": "session_01XRAVDPehm47eHTZrCVTfZh"
+    "from_session_id": "session_01XRAVDPehm47eHTZrCVTfZh",
+    "archived": "2026-12-08T00:15:20"
   },
   {
     "n": 11,
@@ -129,7 +131,8 @@
     "from_session_id": "session_01XRAVDReWQyBR8xPF4QKW76",
     "opened_status": "OPEN",
     "opened_checked_at": "2026-12-07T23:45:15",
-    "opened_why": "status running"
+    "opened_why": "status running",
+    "archived": "2026-12-08T00:15:20"
   },
   {
     "n": 12,
