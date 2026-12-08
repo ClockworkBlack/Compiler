@@ -5,9 +5,9 @@ name: GameNative F7 build
 # official app. Without it, the APK installs as app.gamenative, the same package as the official app, so it
 # can only replace it: read kit/gamenative/README.md before installing.
 #
-# Optional repository secret F7_DEBUG_KEYSTORE_B64: a base64 debug keystore (store and key
-# password "android", alias "androiddebugkey"). With it, every build is signed with the same key
-# and installs as an update; without it, each run makes a new key.
+# Signing: every build uses one debug key, so a new build installs over the last one. A repository
+# secret F7_DEBUG_KEYSTORE_B64 (a base64 keystore) wins if set; otherwise kit/gamenative/f7-debug.keystore
+# is used (store and key password "android", alias "androiddebugkey"). That file is public on purpose.
 
 on:
   workflow_dispatch:
@@ -94,7 +94,10 @@ jobs:
             mkdir -p ~/.android && echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
             echo "Using the saved debug keystore"
           else
-            echo "::warning::No F7_DEBUG_KEYSTORE_B64 secret: this APK gets a new signing key and will not update an earlier F7 build"
+            # No secret: use the F7 debug key kept in the repository, so every build is signed the
+            # same way and installs as an update. It is public and protects nothing (see the README).
+            mkdir -p ~/.android && cp ../compiler/kit/gamenative/f7-debug.keystore ~/.android/debug.keystore
+            echo "Using the repository's F7 debug keystore"
           fi
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"

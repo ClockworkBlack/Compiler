@@ -31,7 +31,7 @@ GitHub → Actions → **GameNative F7 build** → Run workflow. The APK is in t
 
 **Built and signed on 2 December 2026:** `GameNative-F7-3686bc9` (run 46927910156, patches 0001–0004 on `c1dc119`, heat step at 0.80), signed with the owner's key (the same key as Banana Native F7), side by side as `app.gamenative.f7`. Not yet run on the phone.
 
-To keep the same signing key between builds (so a new build installs as an update), make a debug keystore once and save it as the repository secret `F7_DEBUG_KEYSTORE_B64`:
+**Signing (from 8 Dec 2026).** Builds are signed with `kit/gamenative/f7-debug.keystore` (store and key password `android`, alias `androiddebugkey`), kept in this public repository at the owner's word. Anyone can read it, so it only keeps one build installing over the next; it proves nothing about who made an APK. Check an APK's SHA-256 against the build's `SHA256SUMS`. The first build with it is signed with a key no earlier F7 build had, so the installed GameNative F7 must be uninstalled first (that deletes its containers and downloads, and not the official app's). The uploaded `lightdecoder` release key was not used and must never be committed. A repository secret `F7_DEBUG_KEYSTORE_B64` still overrides the file. To keep the same key with a secret instead, make a keystore once and save it as that secret:
 
 ```sh
 keytool -genkeypair -keystore f7-debug.keystore -storepass android -alias androiddebugkey -keypass android \
