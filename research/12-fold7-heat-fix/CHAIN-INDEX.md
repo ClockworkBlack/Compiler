@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 44; cited by the chain: 14; not cited: 30.
-- Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 128 need a label first, 16 hold nothing to fold in.
+- Files: 51; cited by the chain: 26; not cited: 25.
+- Sections: 188; in the chain: 44; not cited yet: 144.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 124 need a label first, 18 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -27,17 +27,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
-- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log`: Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-204735-fold7-oot-title-warmup.log`: Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
-- `logs/2026-12-03-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-013335-fold7-oot-run-a.log`: Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-04-0214-thermalservice-after-run-a.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`: Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
-- `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- `runs-2026-12-04/README.md`: Fold 7 runs of 3–4 December 2026, staged for the chain
+- `runs-2026-12-04/logic-and-conclusions.md`: Logic, conclusions and what they change in the chain
+- `runs-2026-12-04/open.md`: Open items after the 4 December runs
 - `sources.md`: Sources
 
 ## Files
@@ -474,7 +469,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.80
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log
 
@@ -486,25 +481,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.51
 
 ### logs/2026-12-03-meminfo.txt
 
 - **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.58
 
 ### logs/2026-12-03-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.56
 
 ### logs/2026-12-04-013335-fold7-oot-run-a.log
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.64, D18.51
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -516,7 +511,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.71
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
@@ -528,28 +523,92 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.61, D5.64
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet** |
-| Times (local) | **not cited yet** |
-| Read from the log | **not cited yet** |
-| After | **not cited yet** |
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
+| Read from the log | (the file as a whole) |
+| After | (the file as a whole) |
 
 ### logs/2026-12-04-run-e-notes.md
 
 - **Title:** Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - **Labels used:** none
+- **Cited as a whole by:** D5.70
+
+| Section | Chain lines |
+|---|---|
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
+| Read from the log | (the file as a whole) |
+| After | (the file as a whole) |
+| Also stored | (the file as a whole) |
+
+### runs-2026-12-04/README.md
+
+- **Title:** Fold 7 runs of 3–4 December 2026, staged for the chain
+- **Labels used:** [F7] [vendor] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet** |
-| Times (local) | **not cited yet** |
-| Read from the log | **not cited yet** |
-| After | **not cited yet** |
-| Also stored | **not cited yet** |
+| Where these lines went | **not cited yet** |
+| Files | **not cited yet** |
+| Labels | **not cited yet** |
+| The evening in five lines | **not cited yet** |
+
+### runs-2026-12-04/charging-events.tsv
+
+- **Title:** Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+- **Labels used:** none
+- **Cited as a whole by:** D5.62
+
+### runs-2026-12-04/data.md
+
+- **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
+- **Labels used:** [F7] [vendor]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| The phone's own heat table and platform | D5.56, D5.57, D5.60, D10.57, D10.58, D10.59 |
+| The clocks against headroom, at thermal status 0 | D5.58, D5.59 |
+| Warm-up, charging and rest | D5.61, D5.62, D5.63, D18.51 |
+| Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | D5.64, D5.65, D5.66, D5.67, D5.68, D5.69, D5.79 |
+| Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | D5.68, D5.70, D5.71, D5.72, D5.73, D5.74, D5.75, D5.79 |
+| Other | D5.76, D5.77, D5.78, D5.80, D10.60, D18.52 |
+
+### runs-2026-12-04/logic-and-conclusions.md
+
+- **Title:** Logic, conclusions and what they change in the chain
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Logic | **not cited yet** |
+| Conclusions | **not cited yet** |
+| What this changes in the chain (for the session that merges it) | **not cited yet** |
+
+### runs-2026-12-04/open.md
+
+- **Title:** Open items after the 4 December runs
+- **Labels used:** [inferred]
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/readings.tsv
+
+- **Title:** Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
+- **Labels used:** none
+- **Cited as a whole by:** D5.60, D5.63, D5.69, D5.74
+
+### runs-2026-12-04/timeline.tsv
+
+- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
+- **Labels used:** none
+- **Cited as a whole by:** D5.58, D5.59, D5.65, D5.66, D5.67, D5.72, D5.73, D5.79
 
 ### sources.md
 

@@ -2,9 +2,9 @@
 
 The measurements of one evening on the owner's phone: the phone's own heat table, a finished warm-up, the charging and rest readings, run A (bare phone) and run E (with the Black Shark Magnetic Cooler 6 Pro). Written in the chain's format so a session on the chain's branch can fold them in line by line.
 
-## Why a staging folder
+## Where these lines went
 
-The chain (`chain/`) lives on branch `ccr-6bbf6e39-nm2dsy`; this session works on `ccr-8e486208-ohvg1t`. The IDs here use an R prefix (RD data, RL logic, RC conclusions, RO open items) so they cannot collide with the chain's own. When they are folded in, each RD line becomes a D line of the link named in [logic-and-conclusions.md](logic-and-conclusions.md) ("What this changes"), with a new ID of that link; never renumber an existing chain ID.
+Staged in `chain-inbox/` on 4 December with an R prefix (RD data, RL logic, RC conclusions, RO open items), and folded into the chain on 8 December 2026. The files here are now the long form the chain cites; the table "Folded into the chain" at the end gives each R line's chain ID.
 
 ## Files
 
@@ -18,7 +18,7 @@ The chain (`chain/`) lives on branch `ccr-6bbf6e39-nm2dsy`; this session works o
 | [charging-events.tsv](charging-events.tsv) | The battery events of the 02:39–02:57 charge and rest | analysis |
 | [make_timeline.py](make_timeline.py) | Rebuilds `timeline.tsv` from the stored logs | checking |
 
-The logs, the thermal dumps and the owner's notes are in [research/12-fold7-heat-fix/logs/](../../research/12-fold7-heat-fix/logs/) (signer ID and game file path removed).
+The logs, the thermal dumps and the owner's notes are in [research/12-fold7-heat-fix/logs/](../logs/) (signer ID and game file path removed).
 
 ## Labels
 

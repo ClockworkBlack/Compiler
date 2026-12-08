@@ -1,6 +1,6 @@
 # Logic, conclusions and what they change in the chain
 
-Staged for the chain (see [README.md](README.md)). The data IDs are in [data.md](data.md). Chain IDs (C5.13, O9.1 and so on) are the lines of `chain/` on branch `ccr-6bbf6e39-nm2dsy` as read on 3–4 December.
+The long form of the 3–4 December runs (see [README.md](README.md)); folded into the chain on 8 December. The data IDs are in [data.md](data.md). Chain IDs (C5.13, O9.1 and so on) are the lines of `chain/` on branch `ccr-6bbf6e39-nm2dsy` as read on 3–4 December.
 
 ## Logic
 

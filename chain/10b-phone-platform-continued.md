@@ -2,6 +2,15 @@
 
 The rest of [link 10](10-phone-platform.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 10 and number on from that file's (`python3 kit/f7.py chain next 10`); the two files are one link, read in order. `f7 chain link 10` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D10.57 | `f7 doctor`, 3 Dec: kernel `6.6.57-android15-8` with 4 KB pages (page size 4096); the GPU's `gpuclk` refused (Permission denied), its `max_pwrlevel` (0) and `thermal_pwrlevel` (0) readable over adb; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "heat table and platform" |
+| D10.58 | `/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB (about 20 GiB) with 4.1 GiB in use, one `zram0` line; `/proc/swaps` refused (Permission denied) | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "heat table and platform"; [meminfo](../research/12-fold7-heat-fix/logs/2026-12-03-meminfo.txt) |
+| D10.59 | Over adb `/sys/class/power_supply/battery/current_now` is refused, but `dumpsys battery` prints `current now` (4,032,812 µA while charging) and, per event, `current_avg`, voltage and temperature | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "heat table and platform" |
+| D10.60 | Wireless debugging switched itself off several times in one night; `adb pair` followed by `adb connect` lists the phone twice, and the kit then refuses to pick one | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "Other" |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

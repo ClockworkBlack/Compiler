@@ -2,6 +2,25 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the phone's runs of 3–4 December
+
+The phone's own heat table, run A and run E (chain D5.56–D5.80, [the runs' long form](12-fold7-heat-fix/runs-2026-12-04/README.md)) overturned these.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/05-heat.md` C5.13; `research/STATE.md` (the phone; open item 8) | Samsung holds Banana Native's CPU at about 2.0 GHz even at thermal status 0: "policy, not heat", so a cool start buys GPU clock, not CPU clock | The pair is the step of a warm skin (headroom about 0.80); below 0.73 the app got the top clocks, 3,532 / 4,473 MHz (D5.58). C5.13 replaced by C5.17; L5.20, L5.27 marked |
+| `chain/05-heat.md` C5.12 | Restart the phone "(it empties the swap)" | A restart left 4,706 MiB in swap (D5.60) |
+| `chain/05-heat.md` D5.38, L5.22, C5.3; `research/STATE.md` (open item 1) | The light, moderate and critical heat lines are unread | Read: 40, 42, 45, 47 °C (D5.56); Samsung's cuts begin near 38 °C, inside status 0 (L5.29) |
+| `chain/11-gpu-and-qualcomm-driver.md` C11.5; `research/STATE.md` (the doctor line) | Nothing of the GPU is readable over adb on this firmware | `gpuclk` is refused, but `thermal_pwrlevel` and `max_pwrlevel` read (D10.57) |
+| `chain/11-gpu-and-qualcomm-driver.md` L11.3, C11.6 | GPU time following the clock is unchecked | Checked for the dense view: 48.5 ms at 1,200 MHz against 46.5 scaled (L11.27) |
+| `chain/09-next-data.md` O9.1, O9.2, O9.5, O9.8 | Open, with their predictions | O9.1, O9.2 answered, O9.5 and O9.8 partly; graded in link 9's record of predictions |
+| `chain/05-heat.md` S5.1; `research/STATE.md` (the phone) | The cooler is untested; needs its own ring plate; "low mode first" | Ran once in Intelligent mode on its magnetic sheet; its modes are Overclocking (default), Intelligent, Silent, Custom (D5.70, D5.76) |
+| `research/STATE.md` (the Ocarina row) | No cool-start result yet; next is run A | Runs A and E are in; next is run C (O9.13) |
+
+## Privacy
+
+Moved from STATE.md's Housekeeping on 8 December 2026. On 2 December evening every branch's history was rewritten and force-pushed to remove the 23:30 Ocarina log's dump file name, signer fingerprint and time zone; older commit hashes changed. Owner, on GitHub (Claude sessions cannot write tags): delete the prerelease `f7-proton-11.0-2-arm64ec-7014-run46` and its tag, which point at an old commit, so a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head. Not covered (found 3 Dec): the local UTC offset in the dates of the commits of 30 November and 1 December, of seven of 2 December (`58fd6ce`, `a0699bb`, `cbb6557`, `98bd5c1`, `7a93032`, `094f5cd`, `dc62082`) and in the `Date:` lines of 16 patch files (in history only: the files read UTC now). New ones read UTC since 3 Dec; changing history takes another rewrite and force-push, the owner's call. Local times written next to public Actions times also narrow the zone down.
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

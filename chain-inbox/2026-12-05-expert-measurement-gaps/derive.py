@@ -1,6 +1,6 @@
 """Derived numbers, with error bars, from the 3-4 Dec runs' five-second windows.
 
-Reads ../2026-12-04-fold7-runs/timeline.tsv and writes derived.tsv beside this file.
+Reads ../../research/12-fold7-heat-fix/runs-2026-12-04/timeline.tsv and writes derived.tsv beside this file.
 Run from the repository root:  python3 chain-inbox/2026-12-05-expert-measurement-gaps/derive.py
 
 Method (no AI, no network):
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-TIMELINE = HERE.parent / "2026-12-04-fold7-runs" / "timeline.tsv"
+TIMELINE = HERE.parents[1] / "research" / "12-fold7-heat-fix" / "runs-2026-12-04" / "timeline.tsv"
 OUT = HERE / "derived.tsv"
 B = 10_000
 RNG = np.random.default_rng(20261205)

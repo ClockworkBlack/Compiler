@@ -2,6 +2,19 @@
 
 The rest of [link 18](18-banana-native.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 18 and number on from that file's (`python3 kit/f7.py chain next 18`); the two files are one link, read in order. `f7 chain link 18` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D18.51 | The pipeline warm-up finished on this install: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A, 4 Dec); no `took … ms (prewarm)` line in either | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "Warm-up, charging and rest"; [warm-up log](../research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log), line 501; [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), line 460 |
+| D18.52 | The game page's Share log sends only the newest log; older logs are read with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/` | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "Other" |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L18.19 | D18.51 | The warm-up is done on this install: compiles were not a heat source in runs A and E, and stay out of later runs until the cache is lost (a new driver build, a reinstall) |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

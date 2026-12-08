@@ -15,7 +15,7 @@ The three gaps the [3 Dec audit](../../audit/2026-12-03/README.md) named (error 
 | [data.md](data.md) | XD1–XD30: the phone's figures, checked again in the logs, and the outside sources |
 | [logic-and-conclusions.md](logic-and-conclusions.md) | XL1–XL18, XC1–XC6, and what each changes when folded in |
 | [open.md](open.md) | XO1–XO10, each with what we expect |
-| [derive.py](derive.py) | Computes every interval from [the runs' windows](../2026-12-04-fold7-runs/timeline.tsv) (stationary bootstrap, automatic block length, fixed seed). Run from the repository root |
+| [derive.py](derive.py) | Computes every interval from [the runs' windows](../../research/12-fold7-heat-fix/runs-2026-12-04/timeline.tsv) (stationary bootstrap, automatic block length, fixed seed). Run from the repository root |
 | [derived.tsv](derived.tsv) | Its output |
 
 The long form is the [research report](../../research/14-expert-measurement-gaps/README.md). Where it and these lines disagree, these win: the report worked from summaries and could not open the repository.

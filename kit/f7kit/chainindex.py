@@ -81,7 +81,7 @@ FOLDER_LINKS: Dict[str, Tuple[int, ...]] = {
     "research/gamenative": (16, 17), "research/memory-maps": (10,), "research/objects": (6,),
     "research/turnip-adreno830": (12,), "research/upstream-dxvk": (14,), "research/vulkan": (11,),
     "expert/dolphin": (19,), "expert/dxvk": (14,), "expert/fex": (13,), "expert/mesa": (12,),
-    "kit/wine": (8, 13), "kit/gamenative": (16,), "chain-inbox/2026-12-04-fold7-runs": (5,),
+    "kit/wine": (8, 13), "kit/gamenative": (16,), "research/12-fold7-heat-fix/runs-2026-12-04": (5,),
 }
 
 

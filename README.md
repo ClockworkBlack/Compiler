@@ -367,6 +367,7 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | The 1 December log's two GPU clock steps give the same full-clock frame time (about 40 ms, about 20 fps), "which is the log's own check" | 12 | 13 | No such check: windows marked 160 MHz read 210–305 ms and those marked 222 MHz read 209–346 ms, and the clock is one reading at the end of each window. Outer bound 28–64 ms at full clock (16–36 fps); 38–47 ms if the label lags one window. A lead; report 12's text is not yet edited |
 | Perfetto is not usable for these games | FPS 07 | 13 | Only its frame-timing source is not. Android 16 opens the `power/gpu_frequency` event to adb on retail builds and Qualcomm's driver for this chip sends it (Galaxy S25+ kernel source), so the GPU clock is very probably readable for any app. Untested on the Fold 7 |
 | This firmware does not let adb read the GPU clock | kit | 13 | Never tested on the phone; the line came from a test fixture. Banana Native, an ordinary app, reads the clock and its cap there |
+| Samsung holds Banana Native's CPU near 2.0 GHz even at thermal status 0 (policy, not heat); a cool start buys GPU clock only | 12 (01, section 8); the 2 Dec session record | The phone's runs of 3–4 Dec ([research/12-fold7-heat-fix/runs-2026-12-04](research/12-fold7-heat-fix/runs-2026-12-04/README.md)); chain D5.58, L5.30 (8 Dec) | The 1,996 / 1,958 MHz pair is the step of a warm skin (headroom about 0.80): below 0.73 the app got 3,532 / 4,473 MHz. Gate on headroom; a cool start buys CPU clock too (chain C5.17) |
 
 ## Ground rules
 

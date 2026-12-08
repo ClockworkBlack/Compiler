@@ -2,6 +2,12 @@
 
 The rest of [link 11](11-gpu-and-qualcomm-driver.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 11 and number on from that file's (`python3 kit/f7.py chain next 11`); the two files are one link, read in order. `f7 chain link 11` shows both.
 
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L11.27 | D5.67, D5.73, L11.3 | The village view is limited by work, not heat: at status 0 with every clock at its top it still ran 12 fps, with 48.5 ms of GPU and about 43 ms of host CPU a frame. Run A's 76 ms at 734 MHz scales to 46.5 ms at 1,200, which the cool measurement confirms: on this phone GPU time follows the clock, as L11.3 assumed |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |
