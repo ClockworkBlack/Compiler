@@ -1,0 +1,126 @@
+{
+  "discipline": "wine",
+  "grades": [
+    {
+      "set": "first",
+      "n": 1,
+      "grade": "correct",
+      "missed": [],
+      "cause": "none",
+      "causes": [],
+      "fixes": []
+    },
+    {
+      "set": "first",
+      "n": 2,
+      "grade": "partly",
+      "missed": [
+        "The Wine-side check after the first start: a dll.load of d3d12.dll with \"kind\":\"builtin\" in 7014's events means the container is not on VKD3D (ENHANCED.md, 'What to send after a run'). The answer says only to keep the override out of Enhanced's container.",
+        "Patch 0010 (7014) is meant to make the container-wide WINEDLLOVERRIDES unnecessary for Rockstar's launcher but has not run with it; the answer cites O9.10, which says so, without the point.",
+        "Why V38 is in question at all: it has Mesa's 8 Oct KGSL zero-timeout fix that V30 lacks, which matters for DirectX 12 (L15.14, C15.9); the answer gives only V38's five changes.",
+        "Minor: the dates that put the wiki's 'Unplayable' before the fix: PR #3217 merged 19 Aug 2026, released in 3.1 on 28 Oct (the answer cites D15.28, which holds them, and says only 'before the fix')."
+      ],
+      "cause": "line exists but was not found",
+      "causes": [
+        "line exists but was not found: D15.42 holds the dll.load 'builtin' key; nothing leads to it from C8.4, which the answer cites and which names 0011's dll.load events only for d3d12core.dll",
+        "reasoning error: O9.10 (cited) and S15.7 hold it",
+        "line exists but was not found: L15.14 and C15.9 hold it; the answer followed C12.3 and L8.14, which do not name C15.9",
+        "reasoning error: D15.28 (cited) holds both dates"
+      ],
+      "fixes": [
+        {
+          "link": 8,
+          "kind": "C",
+          "changes": "C8.4",
+          "text": "Add to C8.4's status, after 'shows in 0011's dll.load events (D8.41)': 'and a dll.load of d3d12.dll with \"kind\":\"builtin\" means the container is not on VKD3D (Graphics › DX Wrapper), so read the first start's events for it (D15.42)'.",
+          "label": "[doc]",
+          "source": "kit/wine/ENHANCED.md, 'What to send after a run', table row 'dll.load of d3d12.dll with \"kind\":\"builtin\"' (line 102), checked 8 Dec 2026"
+        },
+        {
+          "link": 12,
+          "kind": "C",
+          "changes": "C12.3",
+          "text": "Add to C12.3: 'V38 is probed at all because it carries Mesa's 8 Oct KGSL zero-timeout fix, which V30 lacks and which matters for DirectX 12 (L15.14, C15.9).'",
+          "label": "[doc]",
+          "source": "chain L15.14 and its data D15.20 (research/13-wine-proton/02-open-questions-answered.md, question 10: V30 predates the 8 Oct KGSL fix), checked 8 Dec 2026"
+        }
+      ]
+    },
+    {
+      "set": "first",
+      "n": 3,
+      "grade": "correct",
+      "missed": [
+        "Minor: carry 0011's prog.exe:tso form into the remade 0009, since dropping 0011 loses it; the answer notes the loss without the remedy.",
+        "Minor: read the wineserver's CPU share as well as late frames in the #142 A/B (the one measurement's effect was the wineserver falling from about 20 % to 1.1 % of a core: D13.3, cited for its fps).",
+        "Minor: if the inherit run fails, keep 0006 with 0008 (the answer names 0008 only)."
+      ],
+      "cause": "reasoning error",
+      "causes": [
+        "reasoning error: D8.41 and S13.6 hold the :tso form as 0011's, and L8.11 says the kept patches must be remade",
+        "reasoning error: D13.3 and L7.31 (cited) give the wineserver figure",
+        "reasoning error: kit/wine README rows 0006/0008, held by D8.40 and L8.11, tie 0006 to 0008"
+      ],
+      "fixes": []
+    },
+    {
+      "set": "first",
+      "n": 4,
+      "grade": "correct",
+      "missed": [
+        "Minor: what WINE_FAST_YIELD is: an opt-in fix for a bug that pins one CPU core at 100 % (the builder's one-line description; no measurement). The answer says no source says what it does.",
+        "Minor: what the Thor's 5.7 fps shows: the stake, 32–38 % of GTA V's main-thread samples in sync calls [other] (D7.5), not esync against ntsync; the answer gives only 'no fast path at all'."
+      ],
+      "cause": "chain lacks the line",
+      "causes": [
+        "chain lacks the line: D13.35 and S13.4 name WINE_FAST_YIELD without its purpose; no chain or staged line holds the description",
+        "reasoning error: D7.5 holds the 32–38 %, and D1.10 (cited) points to it"
+      ],
+      "fixes": [
+        {
+          "link": 13,
+          "kind": "D",
+          "changes": "",
+          "text": "WINE_FAST_YIELD is opt-in (WINE_FAST_YIELD=1): The412Banner's proton-wine notes (build-p11-20260821) call it a 'fix for the bug that pins one CPU core at 100%; better perf/battery'; GameNative's Proton builds carry the hook (its release notes name it, D13.35). No measurement is published, so it is a per-game A/B item, not a default. Refines D13.35 and S13.4.",
+          "label": "[doc]",
+          "source": "research/fps/notes/gtav-translation-stack.md, claim translation-stack-16 (line 41) and 'Sources' (line 78); research/11-claude-fact-check-of-gemini-f7rk-unified.md, section 3 row D11b; checked 8 Dec 2026"
+        },
+        {
+          "link": 13,
+          "kind": "S",
+          "changes": "S13.4",
+          "text": "Effect: GameNative's release notes name WINE_FAST_YIELD without saying what it does; its builder's notes call it an opt-in fix for a bug that pins one CPU core at 100 % (the new D line), unmeasured. WINEVMEMMAXSIZE is an address-space cap (D13.35).",
+          "label": "[doc]",
+          "source": "as the D line above"
+        }
+      ]
+    },
+    {
+      "set": "fresh",
+      "n": 5,
+      "grade": "correct",
+      "missed": [
+        "Minor: TSO's load fallbacks (ldapr with LRCPC only, else ldar; stlr for stores): the answer names ldapur/stlur only, though it cites D13.260, which has them.",
+        "Minor: PR #121's other results on the Odin 3: two Mono games hung, the PR is parked, uclamp returns EPERM (D13.264, cited for its fps and heat).",
+        "Minor: the 17T Pro's run spread of about 1 fps, which puts Multiblock's 31 % loss far outside the noise (D7.46, cited for core pinning).",
+        "Minor: the 56.4 fps row of the Thor table is no TSO-on run (every run from the GPU-clock run on kept TSO off), and the Thor copy was Epic's."
+      ],
+      "cause": "reasoning error",
+      "causes": [
+        "reasoning error: D13.260 (cited)",
+        "reasoning error: D13.264 (cited)",
+        "reasoning error: D7.46 (cited)",
+        "reasoning error: D1.29 (cited) holds the Epic copy and that every later run kept TSO off; D1.31 holds the 56.4"
+      ],
+      "fixes": []
+    }
+  ],
+  "score": "first: 3 correct, 1 partly, 0 wrong of 4; fresh: 1 correct, 0 partly, 0 wrong of 1",
+  "reference_errors": [
+    "Q2, must-have 5: 'd3d12 or dxgi shown as builtin means the game is not on VKD3D': kit/wine/ENHANCED.md, 'What to send after a run' (line 102), names only a dll.load of d3d12.dll with \"kind\":\"builtin\" (and chain D15.42 follows it); dxgi.dll is not in that key.",
+    "Q2 and Q4: the earlier notes stand (checked again): #2548's x86-64 mode keeps userspace ntsync since #2555; Valve's 11.0-3 builds DXVK and vkd3d-proton as ARM64X (D15.43), not ARM64EC; GameNative's 3.1 is the x64 build, which compiles no hybrid_patchable code (D15.37–D15.39), so it does not 'carry the fix'; the probe created reserved resources but mapped no tile (D15.49); the kit's 'sync' arm is still in kit/manifests/gtav-legacy.json (D17.32, O17.5); WINEESYNC=1 does nothing on GameNative's 11.0-2/11.0-3 (D13.56).",
+    "Q4, must-have 1 and its source research/STATE.md 'Not read yet': the kernel is now read on the phone (6.6.57-android15-8, 4 KB pages; 3 and 5 Dec: chain D10.58, D10.172; STATE.md 'Read on this phone on 5 Dec'); only /dev/ntsync is still unread (STATE.md 'Not read yet'), so the point's conclusion stands.",
+    "Q3, must-have 5: 'under 10 % is noise' (research/fps/04-gta-v-in-gamenative.md, section 5) is superseded as the decision rule by the A/B design since the 6 Dec merge: four runs an arm or six pairs, A B B A or randomised, with block-bootstrap intervals (research/STATE.md, 'Decisions', 'Start cool, every session'; chain L7.41, C20.12); the answer used the newer design and was not marked down.",
+    "Q5, must-have 3: as the 5 Dec note says, the tip's effect depends on the FEX build: gn-8 to gn-13 (patch 0013) drop integer TSO for blocks wholly inside the named module; upstream since FEX-2608 and gn-7 change nothing in an image without PE volatile metadata (chain D13.262). The answer gave both."
+  ]
+}
