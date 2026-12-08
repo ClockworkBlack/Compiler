@@ -16,7 +16,16 @@ The two raw Gemini reports of 8 Dec, checked claim by claim at their sources ([p
 | `chain/18-banana-native.md` D18.39 | "No signing key has to be disclosed" [inferred] | [doc], FSF FAQ #GiveUpKeys; a dated §5(a) notice is due too; marked partly replaced by D18.61 |
 | `chain/18-banana-native.md` B18.1, C18.6 | The packer stage's "pinned third-party sources or at least their exact versions" | Their source (L18.21); an uploaded archive, not GitHub's automatic one (D18.63) |
 | `chain/18-banana-native.md` L18.16; `research/STATE.md` item 11 | The source duty attaches to a future release | Most likely already due: the APK is public on `refs/builds/banana-f7` and as an Actions artifact (D18.62, L18.22); marked partly replaced by L18.21, L18.22 |
-<!-- part 2 -->
+| `chain/10b-phone-platform-continued.md` D10.66 | Perfetto's newest release is v59.1 (23 Oct 2026) | v59.2 (4 Dec 2026); v59.0 was never released (D10.69) |
+| `chain/07b-thirty-fps-floor-continued.md` D7.49 | `--latency` keeps the last 127 presents of a layer | 127 only while the fixed flag `deprecate_frame_tracker` is off; with it on, FrameTimeline's last 64 (D7.55; One UI 8's value unread) |
+| `chain/07-thirty-fps-floor.md` D7.14 | The default 10 minutes is void | The kit runs 21 minutes by default since `ef7a5f7` (D7.58) |
+| `research/fps/07-proving-a-30-fps-floor.md` section 3, row 2 | `--minutes` defaults to 10; still defaults to 10 | 21 by default since commit `ef7a5f7` (chain D7.58) |
+| `research/STATE.md` open item 5 | `--minutes` still 10 | 21 by default (chain D7.58) |
+| `chain/11b-gpu-and-qualcomm-driver-continued.md` D11.54 | KGSL sends the event at every clock change (timing implied exact) | Every step is sent, but GMU-made steps are stamped when the kernel reads them (D11.72, L11.39) |
+| `chain/12b-turnip-and-driver-loading-continued.md` L12.26 | A Mesa-main Turnip of 6 Nov on could give present timing on Android 17 | Not for GameNative's games: the Wrapper has no present timing and drops display timing (D12.96, L15.24) |
+| `chain/14-dxvk.md` D14.3 | Robustness2's feature bits are not in the dumps | One DXVK log on 512.800.13, through a wrapper, shows them at 1 (D14.68) |
+| `chain/10-phone-platform.md` D10.28 | gfxinfo gives frame statistics | Only of Android's UI renderer, not of a Vulkan game's SurfaceView (D10.70) |
+| `chain/10-phone-platform.md` D10.33 | No gpu.counters source found (read as none) | An empty source list does not rule counters out: CTS starts the vendor producer first (D11.74, L11.40) |
 
 ## Stale statements fixed on 8 December 2026: the research folded in (step 5)
 
