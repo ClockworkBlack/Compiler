@@ -4,12 +4,11 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 
 ## What is here
 
+Folded on 8 December 2026 and gone from here: the phone's runs of 3–4 Dec (now [research/12-fold7-heat-fix/runs-2026-12-04](../research/12-fold7-heat-fix/runs-2026-12-04/README.md)), the expert pass on the measurement gaps (now [research/14-expert-measurement-gaps/staged-2026-12-05](../research/14-expert-measurement-gaps/staged-2026-12-05/README.md)) and the facts of the branches merged on 4 Dec (checked at their sources and folded into links 5, 7, 8, 10, 11, 16 and 18).
+
 | Folder | Holds | State |
 |---|---|---|
-| [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
-| [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
-| [2026-12-05-expert-measurement-gaps](2026-12-05-expert-measurement-gaps/README.md) | Error bars, the CPU side of the heat budget and measuring on the phone, from report 14 and the 3–4 Dec windows ([derive.py](2026-12-05-expert-measurement-gaps/derive.py)) | Staged; phone lines checked in the logs, outside lines mostly read in the report only |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

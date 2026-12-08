@@ -2,6 +2,18 @@
 
 The rest of [link 16](16-gamenative-app.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 16 and number on from that file's (`python3 kit/f7.py chain next 16`); the two files are one link, read in order. `f7 chain link 16` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D16.51 | GameNative-F7-c0115b2 (run 47146998748, 3 Dec): patches 0001–0004 and 0006 on c1dc119, not 0005, as app.gamenative.f7, target SDK 36, 168 MB, on refs/builds/gamenative-f7 in two parts; the install check beside the official app passed; signed only with CI's debug key; not run on the phone. Patch 0006 holds a partial wake lock (the CPU only) while a store's download transfers, as the app declared no WAKE_LOCK and downloads crawled with the screen off: checked every 30 s, each hold expiring after 10 minutes, let go after 20 minutes without progress | [doc] | [GameNative patches](../kit/gamenative/README.md), "Build"; the same, "Downloads in the background: patch 0006"; [patch 0006](../kit/gamenative/patches/0006-Keep-the-CPU-awake-while-a-download-transfers.patch) |
+
+## Builds: what could be made, and what would prove it
+
+| ID | Build | Rests on | Proof | Status |
+|---|---|---|---|---|
+| B16.12 | GameNative-F7-c0115b2: 0001–0004 and 0006 on c1dc119 (3 Dec), without 0005 | D16.51, D16.38 | Signed and installed, a long download (Enhanced, about 105 GB) keeps its speed with the screen off, and the wake lock is let go when it ends | built: signed only with CI's debug key; not run. Route B needs 0005 as well (B16.3) |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

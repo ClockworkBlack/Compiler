@@ -25,7 +25,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What the logging run showed (Fold 7, 2 December) | D8.28, D8.29, D8.30, D8.33, M8.1, D16.41 |
 | Two ways past it | M8.2 |
 | · A. No build: wait longer (tried 3 December: stuck) | D8.32 |
-| · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35 |
+| · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35, D8.50 |
 | · B. The build: GameNative patch 0005 | D8.36, D8.37, M16.7 |
 | The one-time start (C or B) | D8.38 |
 
@@ -37,7 +37,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| How they were checked | D4.36, D16.37 |
+| How they were checked | D4.36, D8.49, D16.37 |
 | Build | (by its parent section) |
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |

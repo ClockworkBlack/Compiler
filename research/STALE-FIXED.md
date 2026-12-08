@@ -2,6 +2,19 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: error bars, and the branches merged on 4 December
+
+The expert pass on the measurement gaps ([its long form](14-expert-measurement-gaps/staged-2026-12-05/README.md); chain D11.53, L11.28, C5.19) and the merged branches' facts, read again at their sources (chain D8.49, D8.50, D16.51), overturned these.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/11b-gpu-and-qualcomm-driver-continued.md` L11.27; `chain/11-gpu-and-qualcomm-driver.md` L11.3, C11.6; this file's row of the runs of 3–4 Dec | The cool porch "confirms" that GPU time follows the clock as 1/clock; build 4's session fits 20 fps in dense views | α 0.86 (0.83–0.98): 1/f predicts 45.1 ms against 48.6 measured, and scaled times read up to 15 % short; dense views need about 42–52 ms at 1,200 MHz, and the porch ran 12 fps, held by the encoder (L11.28, C11.13, C5.19) |
+| `chain/05b-heat-continued.md` C5.16, `chain/05-heat.md` C5.4; `research/STATE.md` (the Ocarina row, open item 8) | Outdoors needs less GPU work a frame (draw distance, shadows); 48.5 ms of GPU and 43 ms of CPU at the porch | At status 0 the encoder's 60 ms on a core, not the GPU's 48.6 ms, is over the 20 cap's 50 ms; less encoder work first, mostly render passes (C5.19, L7.30, L7.31) |
+| `chain/09-next-data.md` (the record of predictions) | The GPU work outdoors "held": 38–45 ms predicted, 48.5 measured | Held in size, 8 % over the range, as 1/f reads short (L11.28) |
+| `chain/08-gta-v-on-the-phone.md` B8.2; `chain/16-gamenative-app.md` C16.9, B16.2 | Show CD key (0004) has never run; none of the F7 patches has run | It ran on 3 Dec in GameNative-F7-3686bc9: *CancellationException*, Steam did not answer within 10 s (D8.49; why: O8.4) |
+| `chain/08-gta-v-on-the-phone.md` C8.6, O8.1 | Routes C and B are untested | Route C ran on 3 Dec: the client updated itself and runs, but stops at *steamwebhelper is not responding* (D8.50, L8.20) |
+| `chain/09-next-data.md` O9.13, O9.5 | Run C: 25–30 ms of GPU means 20 fps holds; run B: "same fps either way" can be read as no effect | 20 fps also needs the encoder under 50 ms (L7.30, L11.29); "no difference" needs an equivalence margin, else "inconclusive" (L7.34) |
+
 ## Stale statements fixed on 8 December 2026: the phone's runs of 3–4 December
 
 The phone's own heat table, run A and run E (chain D5.56–D5.80, [the runs' long form](12-fold7-heat-fix/runs-2026-12-04/README.md)) overturned these.

@@ -2,15 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 0; not cited: 11.
-- Sections: 75; in the chain: 0; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 9 ready to fold in, 56 need a label first, 10 hold nothing to fold in.
+- Files: 11; cited by the chain: 1; not cited: 10.
+- Sections: 75; in the chain: 3; not cited yet: 72.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 6 ready to fold in, 56 need a label first, 10 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `MERGE.md`: Merging report 13: how the chain works, what is already wired in, what is left
-- `README.md`: Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
 - `claims-ledger.md`: Report 13: claims ledger
 - `notes/README.md`: Working notes behind report 13
 - `notes/gap-cpu-heat-budget.md`: The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
@@ -45,10 +44,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | **not cited yet** |
+| 1. Bottom line | D7.43 |
 | 2. Error bars: what to change in how numbers are stated | **not cited yet** |
-| 3. The CPU side of the heat budget | **not cited yet** |
-| 4. Reading the GPU clock | **not cited yet** |
+| 3. The CPU side of the heat budget | D5.84 |
+| 4. Reading the GPU clock | D11.54 |
 | 5. What this changes | **not cited yet** |
 | 6. Limits | **not cited yet** |
 | 7. Files in this folder | **not cited yet** |

@@ -2,7 +2,7 @@
 
 Written 4–5 December 2026 by a research agent from a brief built on this repository; the agent could not open the repository itself and worked from the brief's summaries of the 3–4 Dec runs. It follows [Report 13](../13-measurement-gaps/README.md) and answers the three gaps the [3 Dec audit](../../audit/2026-12-03/README.md) named.
 
-**Read first:** the staged lines in [chain-inbox/2026-12-05-expert-measurement-gaps](../../chain-inbox/2026-12-05-expert-measurement-gaps/README.md). They were checked against the phone's logs and windows, and they overrule this report where they differ:
+**Read first:** the staged lines in [staged-2026-12-05](staged-2026-12-05/README.md) (staged in `chain-inbox/` on 5 Dec, folded into the chain on 8 Dec). They were checked against the phone's logs and windows, and they overrule this report where they differ:
 
 - α is 0.86 (95 % 0.83–0.98) from the windows, not 0.91 (0.77–1.05) as below;
 - the encoder did **not** speed up with more CPU clock (58 ms in run A, 61 ms in run E), so the prediction of 45.8 ms at the top cap and the "raise its clock" fix below are not supported;
@@ -49,7 +49,7 @@ The report's own staged tables were rewritten there and are not repeated here.
 | Figure from another device | x_F7 = x_other·k | Add a device-transfer term; the one controlled same-model study found up to 10 % in performance, 12 % in energy (ISPASS 2019) |
 
 ### A2. Autocorrelated windows
-The method to use (now in [derive.py](../../chain-inbox/2026-12-05-expert-measurement-gaps/derive.py)): a stationary bootstrap (Politis–Romano) with the block length of Politis–White (2004) as corrected by Patton–Politis–White (2009), 10,000 resamples, percentile interval on the median; cross-check with a Newey–West standard error on the mean of log GPU time. The report's own table used σ ≈ IQR/1.349 and an assumed ρ = 0.9; its figures are superseded by [derived.tsv](../../chain-inbox/2026-12-05-expert-measurement-gaps/derived.tsv).
+The method to use (now in [derive.py](staged-2026-12-05/derive.py)): a stationary bootstrap (Politis–Romano) with the block length of Politis–White (2004) as corrected by Patton–Politis–White (2009), 10,000 resamples, percentile interval on the median; cross-check with a Newey–West standard error on the mean of log GPU time. The report's own table used σ ≈ IQR/1.349 and an assumed ρ = 0.9; its figures are superseded by [derived.tsv](staged-2026-12-05/derived.tsv).
 
 ### A3. Quantised metrics
 | Metric | Quantum | Rule |

@@ -2,11 +2,32 @@
 
 The rest of [link 11](11-gpu-and-qualcomm-driver.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 11 and number on from that file's (`python3 kit/f7.py chain next 11`); the two files are one link, read in order. `f7 chain link 11` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D11.53 | The window intervals behind runs A and E's GPU times (stationary block bootstrap over the five-second windows, 95 %): the porch at the 20 cap read 76.0 ms of GPU busy in run A (74.8–81.5, 191 windows; the window clock's median 734 MHz, quartiles 660–734) and 48.6 ms in run E at status 0 (48.5–48.6, 72 windows; 1,200 MHz throughout); Link's house 36.0 ms in run A (35.9–38.6, 127 windows; median 660 MHz) and 27.0 ms in run E (25.1–27.1, 155 windows; median 900 MHz). Draws a frame: about 3,240 and 3,080 at the porch, 1,055 and 1,022 in the house | [F7] (the owner's phone) | [expert gaps](../research/14-expert-measurement-gaps/staged-2026-12-05/data.md), "The phone's figures" (XD1–XD3); [derived.tsv](../research/14-expert-measurement-gaps/staged-2026-12-05/derived.tsv), written by [derive.py](../research/14-expert-measurement-gaps/staged-2026-12-05/derive.py) from the [timeline](../research/12-fold7-heat-fix/runs-2026-12-04/timeline.tsv); checked at the source 5 Dec |
+| D11.54 | Report 13 (measurement gaps, 4 Dec): Android 16 opens the kernel's `power/gpu_frequency` trace event to adb on retail builds, and Qualcomm's KGSL in the Galaxy S25+ kernel source sends it at every clock change, so a Perfetto trace would most likely give the GPU clock for any app, GameNative and Dolphin included. It gives the clock now, not the cap, and 0 while the GPU sleeps; Perfetto's maintainers guarantee such events only on Pixels, and one older Qualcomm phone lacked it. Untested on this phone | [doc] (Android 16 source; Galaxy S25+ kernel source); [inferred] (for this phone) | [report 13, measurement gaps](../research/13-measurement-gaps/README.md), section 4; the same, section 1 (points 1–3) |
+
 ## Logic
 
 | ID | From | Therefore |
 |---|---|---|
-| L11.27 | D5.67, D5.73, L11.3 | The village view is limited by work, not heat: at status 0 with every clock at its top it still ran 12 fps, with 48.5 ms of GPU and about 43 ms of host CPU a frame. Run A's 76 ms at 734 MHz scales to 46.5 ms at 1,200, which the cool measurement confirms: on this phone GPU time follows the clock, as L11.3 assumed |
+| L11.27 | D5.67, D5.73, L11.3 | **Partly replaced by L11.28** (8 Dec): GPU time follows the clock, but more slowly than 1/f: α 0.86 (95 % 0.83–0.98); 1/f predicts 45.1 ms (44.3–48.0) against 48.6 measured, so "confirms" was too strong. The rest stands: the village view is limited by work, not heat. Was: "The village view is limited by work, not heat: at status 0 with every clock at its top it still ran 12 fps, with 48.5 ms of GPU and about 43 ms of host CPU a frame. Run A's 76 ms at 734 MHz scales to 46.5 ms at 1,200, which the cool measurement confirms: on this phone GPU time follows the clock, as L11.3 assumed" |
+| L11.28 | D11.53, D5.67, D5.73, L11.3, D11.6 | GPU time follows the clock, but more slowly than 1/f. With time ∝ clock^−α and each run's clock taken as the harmonic mean of its windows, α = 0.86 at the porch (95 % 0.83–0.98) and 0.81 in the house (0.72–1.06); per draw, as run E drew about 5 % fewer, 0.76 and 0.72. At α = 1 run A's porch predicts 45.1 ms at 1,200 MHz (44.3–48.0); run E measured 48.6, just outside, so L11.27's "confirms" was too strong. A GPU step also moves the memory vote (D11.6: 3,187 MHz at 734, 4,761 at 1,200), so α mixes core and memory clock. Scaled with α 0.86 instead of 1, L11.3's 2 Dec times from 443–607 MHz rise by about 10–15 %: dense views about 42–52 ms and light ones about 14–20 ms at 1,200 MHz, and run E's 48.6 sits inside [inferred] |
+| L11.29 | D11.53, L11.28, O9.13 | A two-point fit, the house (27.0 ms at 900 MHz, about 21.1 ms at 1,200 by α 0.86, for 1,022 draws) and the porch (48.6 ms for 3,084 draws), gives GPU time ≈ 7.5 ms + 0.0133 ms a draw at 1,200 MHz. Run C's expected 25–30 ms of GPU (O9.13) would need about 1,300–1,700 draws, a cut of 45–58 %. The two scenes differ in pixels and passes, so this is a lead to test, not a forecast [inferred] |
+
+## Conclusions
+
+| ID | From | Conclusion | Status |
+|---|---|---|---|
+| C11.13 | L11.28, D11.53 | Scale GPU times between clocks as time ∝ clock^−0.86, not 1/clock, and carry the range (porch 0.83–0.98, house 0.72–1.06): a time scaled up from a low clock by 1/f reads up to about 15 % short | Holds (two scenes of the 4 Dec runs, 8 Dec); how much of α is the memory clock is O11.14 |
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O11.14 | GPU time at two clocks that ask for the same memory speed | Two GPU steps from 1,050 MHz up, which both ask for 4,761 MHz of memory (D11.6), at the same spot, cool phone, cooler on, the GPU held at each step in turn | a way to hold the GPU at a chosen step (the app's clock floor is the only candidate); phone, cooler, cool start | α nearer 1 than 0.86, as the memory clock no longer moves with the core [inferred] | C11.13, L11.28: how much of α is memory-bound |
 
 ## Where the detail is
 

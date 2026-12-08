@@ -2,6 +2,25 @@
 
 The rest of [link 8](08-gta-v-on-the-phone.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 8 and number on from that file's (`python3 kit/f7.py chain next 8`); the two files are one link, read in order. `f7 chain link 8` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D8.49 | Show CD key (patch 0004) ran on the phone on 3 Dec, in GameNative-F7-3686bc9 (the only F7 APK signed by then), and answered *Could not get the CD key: CancellationException*. JavaSteam cancels a request Steam has not answered within 10 s (`AsyncJobSingle.setFailed` on timeout); a refusal would read `Fail`. So Steam did not answer the app, and the run says nothing about the key; why (the app not signed in at that moment, or Steam ignoring this client) is unknown | [F7] (the owner's phone); [doc] (JavaSteam's timeout, read in its `gamenative-latest` branch) | [GameNative patches](../kit/gamenative/README.md), "How they were checked" (added 3 Dec) |
+| D8.50 | Route C, 3 Dec: with `steam.cfg` replaced, Valve's December 2022 client updated itself to manifest version 1769731672 (updater built 29 January 2026), restarted with the same `-applaunch 271590` arguments, verified its files and was still running 2½ minutes later, but showed *steamwebhelper, a critical Steam component, is not responding*; `content_log.txt` and `gameprocess_log.txt` got no new lines, so it reached neither the download nor the launch. Likely, not confirmed: the new client waits on its web interface, perhaps for a sign-in that GameNative's automatic sign-in, made for the 2022 client, does not give | [F7] (the owner's phone; the logs are not stored); [inferred] (the reason) | [FULL-STEAM.md](../kit/gamenative/FULL-STEAM.md), "C. No build" (its result of 3 December) |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L8.20 | D8.50, L8.17, O8.1 | Route C got the update but not the launch: a current Valve client runs under F7 Wine 7013, which answers half of O8.1, but it stops at its web helper before any download, so whether it gets the CDN auth token is still unknown. Next is the dialog's own *Restart Steam with GPU Acceleration disabled*, and a sign-in by hand if a window asks, before route B [inferred] |
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O8.4 | Why Steam did not answer Show CD key | Show CD key again in the F7 app with `adb logcat` running, filtered for CD key, LegacyGameKey, AsyncJob and logged; look for `CD key request failed for app 271590` | phone, adb, the F7 app | The app was not yet signed in to Steam at that moment, as JavaSteam cancels only unanswered requests (D8.49); signed in, `Fail`, as `steam-cdkey` got (D8.10) [inferred] | B8.2: whether 0004 can show a key at all; its dialog should then say Steam did not answer, and wait longer |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

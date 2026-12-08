@@ -481,7 +481,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D18.51
+- **Cited as a whole by:** D10.62, D18.51
 
 ### logs/2026-12-03-meminfo.txt
 
@@ -499,7 +499,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.64, D18.51
+- **Cited as a whole by:** D5.64, D5.83, D7.41, D18.51
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
@@ -511,7 +511,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D5.71
+- **Cited as a whole by:** D5.71, D5.83, D7.40, D7.41, D10.61
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
@@ -608,7 +608,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
 - **Labels used:** none
-- **Cited as a whole by:** D5.58, D5.59, D5.65, D5.66, D5.67, D5.72, D5.73, D5.79
+- **Cited as a whole by:** D5.58, D5.59, D5.65, D5.66, D5.67, D5.72, D5.73, D5.79, D10.62, D11.53
 
 ### sources.md
 

@@ -8,12 +8,19 @@ The rest of [link 18](18-banana-native.md), whose own file reached its budget on
 |---|---|---|---|
 | D18.51 | The pipeline warm-up finished on this install: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A, 4 Dec); no `took … ms (prewarm)` line in either | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "Warm-up, charging and rest"; [warm-up log](../research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log), line 501; [run A log](../research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log), line 460 |
 | D18.52 | The game page's Share log sends only the newest log; older logs are read with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/` | [F7] (the owner's phone) | [4 Dec runs](../research/12-fold7-heat-fix/runs-2026-12-04/data.md), "Other" |
+| D18.53 | The memory-map budget in the stored 1 Dec 23:30 session (F7 test build `775548b`, the arena on, started at thermal status 4): at 95 s 31,694 lines, 31,063 real maps once the 631 pad lines are out (47.4 % of 65,530), 18,271 of the lines inside the game's guest block and 3,613 `/kgsl-3d0` maps; the arena held 2,236 blocks and had refused none, at about two maps a block about 4,500 maps saved [inferred]; one area load cost about 4,500 maps in 7 s. Arena blocks a live pipeline: 0.63–0.68 while prewarm built pipelines, 1.13–1.19 after an area load. D7.23's "about 2.6 a pipeline" is an AYN Odin 3's count of object-scope blocks on driver 512.800.72, measured another way. Which driver object owns the kgsl maps is open | [F7] (the owner's phone); [8E] (AYN Odin 3); [inferred] (the maps saved) | [memory-maps 03](../research/memory-maps/03-the-fold-7-map-budget.md), section 1; the same, section 3; [memory-maps 01](../research/memory-maps/01-why-the-maps-fill.md), section 4; the same, section 5 |
 
 ## Logic
 
 | ID | From | Therefore |
 |---|---|---|
 | L18.19 | D18.51 | The warm-up is done on this install: compiles were not a heat source in runs A and E, and stay out of later runs until the cache is lost (a new driver build, a reinstall) |
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O18.9 | Which threads Banana Native puts in its ADPF hint session | Log the thread IDs at the session's creation in an F7 build | an F7 build change | Unknown: the pace lines show the session's target (`ADPF present period against 50.0 ms`), not its threads; an encoder outside it would get no help from the power HAL (D4.11) [inferred] | C5.19: whether the power HAL can raise the encoder's cluster at all |
 
 ## Where the detail is
 

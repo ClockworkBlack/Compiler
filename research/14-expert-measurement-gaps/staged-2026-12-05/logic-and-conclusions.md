@@ -1,6 +1,6 @@
 # Logic and conclusions: expert pass on the measurement gaps (5 Dec)
 
-Staged, not in the chain. Where these lines disagree with the [research report](../../research/14-expert-measurement-gaps/README.md), these win: they were computed from the phone's windows, the report from summaries.
+Staged on 5 Dec; folded into the chain on 8 Dec (see the README's table "Folded into the chain"). Where these lines disagree with the [research report](../README.md), these win: they were computed from the phone's windows, the report from summaries.
 
 ## Logic
 
