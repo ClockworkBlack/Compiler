@@ -1,0 +1,4 @@
+id	verdict	sources_read	finding	fix
+O14.25	ok	src: dxvk src/dxvk/dxvk_pipemanager.cpp:120,131-133 (dxvk-shader-h/n/l, set_priority(Lowest)) and src/util/thread.cpp:48 at the pin; chain show D14.260, L14.54, L14.8	none	none
+O14.26	ok	src: dxvk src/dxvk/dxvk_shader_cache.cpp:475-518 (runWriter, small_vector capacity 32, drain on full or stop) and :613-668 (LOCALAPPDATA/dxvk, <hash>.dxvk.bin) at the pin; chain show D14.275, L14.55, L14.6	none	none
+O14.27	ok	src: dxvk src/dxvk/dxvk_shader.cpp:279-301 (compiledBefore from m_compiledOnce, per object) and src/dxvk/hud/dxvk_hud.cpp:58-61 (compiler, pipelines) at the pin; chain show D14.185, D14.239, L14.60, L14.6, O14.5, D12.60	none	none
