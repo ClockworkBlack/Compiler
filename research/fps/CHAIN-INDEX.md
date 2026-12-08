@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 44; not cited: 2.
-- Sections: 494; in the chain: 400; not cited yet: 94.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 84 staged in `chain-inbox/` (read, waiting to be folded in), 10 hold nothing to fold in.
+- Sections: 494; in the chain: 403; not cited yet: 91.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 81 staged in `chain-inbox/` (read, waiting to be folded in), 10 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -30,7 +30,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Ocarina of Time in Banana Native | (inside it) |
 | · 2.1 Build | **not cited yet**; staged as research-fps-link18 |
 | · 2.2 Settings | D3.28, D6.42, D18.124 |
-| · 2.3 What to expect | **not cited yet**; staged as XWL1 |
+| · 2.3 What to expect | D7.203 |
 | · 2.4 When outdoor scenes miss | **not cited yet**; staged as research-fps-link5-01 |
 | · 2.5 Session survival | **not cited yet**; staged as RD5 |
 | 3. GTA V in GameNative | (inside it) |
@@ -87,7 +87,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. What has been measured on this chip | (inside it) |
 | · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | D5.239 |
 | · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | D3.30 |
-| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet**; staged as research-fps-link18 |
+| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | D7.201 |
 | · 3.4 Thermal records, and how short they are | D5.240 |
 | 4. Why outdoor scenes sit at 20 | D3.20 |
 | 5. The levers, ranked | D18.12 |
@@ -136,8 +136,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Where to cap, per stack | D7.32 |
 | 4. Adaptive caps | D6.41 |
 | 5. Frame generation | D7.61 |
-| 6. Upscaling and resolution | D18.267, D18.268 |
-| 7. Counting frames honestly | **not cited yet**; staged as research-fps-link7-02 |
+| 6. Upscaling and resolution | D7.201, D18.267, D18.268 |
+| 7. Counting frames honestly | D7.202 |
 | What changes against the earlier reports | D3.27 |
 | Open questions and what would settle them | **not cited yet**; staged as TQO2 |
 | Sources | **not cited yet** |
@@ -189,7 +189,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Bottom line | (the file as a whole) |
 | 1. The definition | D5.193, D20.64 |
-| 2. Tools without root | D5.241, D7.68, D7.69, D7.70 |
+| 2. Tools without root | D5.241, D7.68, D7.69, D7.70, D7.202 |
 | 3. The kit today | D7.35, D7.36, D7.37, D7.51, D7.75 |
 | 4. Day-one reads | D20.81 |
 | 5. The run protocol | D5.242, D7.71 |
@@ -463,7 +463,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · C. Energy per frame (inferred) | D7.184, D7.185 |
 | · D. Display share (measured and derived) | D5.493 |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
-| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491 |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.491, D5.496 |
 | Rule for the first five minutes of a capped run (inferred) | D5.451, D5.452 |
 | Levers | D5.461, D5.462, D7.186 |
 | Contradictions with the earlier reports | (the file as a whole) |

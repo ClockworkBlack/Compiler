@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 14; not cited: 0.
-- Sections: 111; in the chain: 59; not cited yet: 52.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 50 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 61; not cited yet: 50.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 48 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -18,8 +18,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D11.26 |
-| 1. Versions and how to read them | D12.350, D12.351 |
-| 2. What Vulkan 1.4 guarantees | **not cited yet**; staged as ZID1 |
+| 1. Versions and how to read them | D11.285, D12.350, D12.351 |
+| 2. What Vulkan 1.4 guarantees | D11.284 |
 | 3. Roadmap milestones: the "you can rely on this" lists | D12.352 |
 | 4. Direction: replacing subsystems instead of patching them | **not cited yet**; staged as research-vulkan-link11-01 |
 | 5. Deprecations and removals | D11.97 |
@@ -39,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Synchronization, queues and memory | D11.98, D12.354 |
 | 3. Shaders, pipelines and debugging | D12.471 |
 | 4. Presentation and frame pacing | **not cited yet**; staged as research-vulkan-link11-01 |
-| 5. Mobile and tile-based GPUs | D11.94, D12.355 |
+| 5. Mobile and tile-based GPUs | D11.94, D11.286, D12.355 |
 | 6. Ray tracing and very large geometry | **not cited yet**; staged as research-vulkan-link11-01 |
 | 7. Machine learning and new number types | **not cited yet**; staged as research-vulkan-link11-01 |
 | 8. Video | **not cited yet**; staged as research-vulkan-link11-01 |
@@ -142,10 +142,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as research-vulkan-link11-02 |
-| 1. Android's Vulkan platform in 2026 | D7.29 |
+| The short version | D11.283 |
+| 1. Android's Vulkan platform in 2026 | D7.29, D11.283 |
 | 2. The Adreno 830 as a Vulkan target | D11.24, D11.278, M11.8 |
-| 3. Qualcomm's extensions, explained | D12.356 |
+| 3. Qualcomm's extensions, explained | D11.286, D12.356 |
 | 4. Turnip on the Adreno 830 | **not cited yet**; staged as research-vulkan-link11-02 |
 | 5. What comes next on Snapdragon | **not cited yet**; staged as research-vulkan-link11-03 |
 | 6. What it means for the Fold 7 | **not cited yet**; staged as research-vulkan-link11-03 |

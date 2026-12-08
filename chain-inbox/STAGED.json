@@ -33606,7 +33606,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "The GPU and its drivers",
-       "found_at_line": 33
+       "found_at_line": 34
       }
      ],
      "staged_as": [
@@ -33688,7 +33688,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 659
+       "found_at_line": 809
       }
      ],
      "staged_as": [
@@ -33754,7 +33754,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 1044
+       "found_at_line": 1194
       }
      ],
      "staged_as": [
@@ -33797,7 +33797,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 866
+       "found_at_line": 1016
       }
      ],
      "staged_as": [],
@@ -33863,7 +33863,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 1024
+       "found_at_line": 1174
       }
      ],
      "staged_as": [
@@ -33892,7 +33892,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 618
+       "found_at_line": 768
       }
      ],
      "staged_as": [
@@ -33968,7 +33968,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 618
+       "found_at_line": 768
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -34578,7 +34578,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "How far to trust each line",
-       "found_at_line": 48
+       "found_at_line": 64
       }
      ],
      "staged_as": [
@@ -59868,7 +59868,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Open items, in order",
-       "found_at_line": 83
+       "found_at_line": 84
       }
      ],
      "staged_as": [],
@@ -61419,7 +61419,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 605
+       "found_at_line": 755
       }
      ],
      "staged_as": [],
@@ -61438,7 +61438,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Decisions already made (do not reopen without new evidence)",
-       "found_at_line": 60
+       "found_at_line": 61
       }
      ],
      "staged_as": [],
@@ -61996,7 +61996,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 651
+       "found_at_line": 801
       }
      ],
      "staged_as": [],
@@ -62010,7 +62010,7 @@
        "file": "research/STATE.md",
        "section": "",
        "heading": "Housekeeping",
-       "found_at_line": 105
+       "found_at_line": 106
       }
      ],
      "staged_as": [],
@@ -63911,7 +63911,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "Needs a look",
-       "found_at_line": 59
+       "found_at_line": 75
       }
      ],
      "staged_as": [
@@ -63956,7 +63956,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "Folders",
-       "found_at_line": 71
+       "found_at_line": 87
       }
      ],
      "staged_as": [
@@ -63972,7 +63972,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "Change what it reads",
-       "found_at_line": 85
+       "found_at_line": 102
       }
      ],
      "staged_as": [
@@ -64046,7 +64046,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "Folders",
-       "found_at_line": 71
+       "found_at_line": 87
       }
      ],
      "source_text": "[pool/README](../../research/pool/README.md), \"Folders\"",
@@ -64070,7 +64070,7 @@
        "file": "research/pool/README.md",
        "section": "",
        "heading": "Change what it reads",
-       "found_at_line": 85
+       "found_at_line": 102
       }
      ],
      "source_text": "[pool/README](../../research/pool/README.md), \"Change what it reads\"",
@@ -64094,7 +64094,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "staged_as": [
@@ -64202,7 +64202,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 476
+       "found_at_line": 626
       }
      ],
      "staged_as": [],
@@ -64216,7 +64216,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 1095
+       "found_at_line": 1245
       }
      ],
      "staged_as": [
@@ -64276,7 +64276,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -64302,7 +64302,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -64328,7 +64328,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -64354,7 +64354,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -64380,7 +64380,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 397
+       "found_at_line": 547
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -66927,7 +66927,7 @@
        "file": "kit/gamenative/README.md",
        "section": "",
        "heading": "Before installing",
-       "found_at_line": 42
+       "found_at_line": 44
       }
      ],
      "staged_as": [
@@ -67153,7 +67153,7 @@
        "file": "kit/wine/ENHANCED.md",
        "section": "",
        "heading": "Device result",
-       "found_at_line": 54
+       "found_at_line": 55
       }
      ],
      "staged_as": [
@@ -67423,7 +67423,7 @@
        "file": "kit/gamenative/FULL-STEAM.md",
        "section": "",
        "heading": "Status (3 December 2026)",
-       "found_at_line": 7
+       "found_at_line": 9
       }
      ],
      "staged_as": [
@@ -67859,7 +67859,7 @@
        "file": "chain-inbox/README.md",
        "section": "",
        "heading": "Folding in: the protocol",
-       "found_at_line": 92
+       "found_at_line": 94
       }
      ],
      "staged_as": [
@@ -67942,7 +67942,7 @@
        "file": "kit/wine/ENHANCED.md",
        "section": "",
        "heading": "What to send after a run",
-       "found_at_line": 95
+       "found_at_line": 109
       }
      ],
      "staged_as": [

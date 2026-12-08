@@ -12,7 +12,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### ENHANCED.md
 
 - **Title:** GTA V Enhanced on the Fold 7 (DirectX 12)
-- **Labels used:** none
+- **Labels used:** [other] [report] [inferred]
 - **Cited as a whole by:** D15.50, D16.27
 
 | Section | Chain lines |

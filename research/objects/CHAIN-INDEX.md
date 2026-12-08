@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 7; cited by the chain: 7; not cited: 0.
-- Sections: 93; in the chain: 71; not cited yet: 22.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 17 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Sections: 93; in the chain: 73; not cited yet: 20.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 16 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -73,7 +73,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.3 Rank 3: Qualcomm's push-descriptor fault (PR #661) | **not cited yet**; staged as KTD11 |
 | · 4.4 Rank 4: a 3D texture read as a 2D array (#267) | D6.55, D6.101 |
 | · 4.5 Rank 5: the lightmap layer read as layer 0 | D6.56, D6.95, D6.102 |
-| · 4.6 Candidates from other runners, not yet seen on Banana | D6.100 |
+| · 4.6 Candidates from other runners, not yet seen on Banana | D6.100, D6.112 |
 | 5. Ruled out | D18.345 |
 | 6. What has to happen upstream | **not cited yet**; staged as research-objects-link6-02 |
 | 7. Open questions | **not cited yet**; staged as YSO1 |
@@ -119,7 +119,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 05. Upstream work: what has to change in Banana Native
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D6.112
 
 | Section | Chain lines |
 |---|---|
@@ -127,8 +127,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Fixed, but waiting for a release | D18.346, D18.356, D18.357, D18.358 |
 | 3. Changes still needed | D6.109, D18.355 |
 | 4. What we can do from here | D18.397 |
-| 5. What other runners of this game found, and Banana's status | **not cited yet**; staged as KPD11 |
-| Sources | **not cited yet** |
+| 5. What other runners of this game found, and Banana's status | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### README.md
 

@@ -206,7 +206,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. GMEM allocation and tile layout | D11.53, D11.54, D12.226 |
 | 7. Binning, the visibility stream and concurrent binning | D12.227, D12.228 |
 | 8. Loads, stores, clears and resolves | D12.229, D12.230, D12.231, D14.51 |
-| 9. LRZ | D12.232, D12.233, D12.309 |
+| 9. LRZ | D12.232, D12.233, D12.309, D12.514 |
 | 10. Secondaries, suspend/resume and DXVK's render passes | D12.234 |
 | 11. Queries across tiles | **not cited yet**; staged as WQD23 |
 | 12. Fragment density maps, multiview and input attachments | **not cited yet**; staged as WQD4 |
@@ -312,7 +312,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as WTD12 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-10 |
-| 3. How options are read, and when | D12.295, D12.296, D12.297 |
+| 3. How options are read, and when | D12.295, D12.296, D12.297, D12.515 |
 | 4. Where messages go, and what a release build hides | D12.298 |
 | 5. Mesa-wide and runtime switches that matter for a Vulkan driver | D12.299, D12.300, D12.301 |
 | 6. TU_DEBUG as an isolation tool | D12.302 |
@@ -320,7 +320,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Shaders: dump, replace, bisect, and the caches in the way | D12.304 |
 | 9. Command-stream capture: rd files and the decode tools | D12.305, D12.306 |
 | 10. Faults, hangs and device loss | D12.413, D12.414, D12.415, D12.416 |
-| 11. Performance: u_trace, Perfetto, counters and autotune | D12.307, D12.308 |
+| 11. Performance: u_trace, Perfetto, counters and autotune | D12.307, D12.308, D12.515 |
 | 12. Tests | D12.99, D12.100, D12.474, D12.491 |
 | 13. Bisecting a driver package on a phone | D12.101 |
 | 14. RenderDoc, validation and capture replay | D12.102 |

@@ -258,7 +258,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Reading the GPU without root over adb | D10.249, D10.253, D11.103, D11.159, D16.82 |
+| Reading the GPU without root over adb | D10.249, D10.253, D11.103, D11.159, D11.282, D16.82 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |

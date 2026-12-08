@@ -24,7 +24,7 @@ The Enable ANGLE controller was also read on android.googlesource.com's own `and
    - Banana Native matches the surface's rotation on every swapchain in the log, pre-rotating whenever a turn is needed [measured-fold7].
    - Dolphin's Vulkan backend asks for the identity transform whenever it is offered, and Android always offers it [read-in-source-or-docs]. So Dolphin never pre-rotates, and on the cover screen its frames are turned by the display processor or by an extra GPU composition pass.
    - Google says an app cannot know whether that turn is free. On a Pixel 4 XL the compositor pass caused "1-3ms hits to frametimes" [measured-other-device: Pixel 4 XL, Google's figure].
-   - What to do now: play Dolphin on the inner screen, held the way that needs no turn. *Corrected 8 Dec 2026 (chain {{ours:L19.27}}, C19.4):* with Dolphin's Settings › Config › Interface › Screen Orientation During Emulation on the landscape that needs no turn; holding the phone the other way does not turn Dolphin's picture. Check with `adb shell dumpsys gpu --gpustats` (field `falsePrerotation`).
+   - What to do now: play Dolphin on the inner screen, held the way that needs no turn. *Corrected 8 Dec 2026 (chain L19.72, C19.4):* with Dolphin's Settings › Config › Interface › Screen Orientation During Emulation on the landscape that needs no turn; holding the phone the other way does not turn Dolphin's picture. Check with `adb shell dumpsys gpu --gpustats` (field `falsePrerotation`).
 
 2. **The app's own frame-rate vote can take the panel to 30 Hz, but it does not hold** [measured-fold7].
    - Banana Native's 30 fps `ANativeWindow_setFrameRate` vote took the cover panel from 120.63 Hz to 30.17 Hz in the 1 December log.
@@ -684,7 +684,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 
 **Now, no build needed:**
 
-1. **Dolphin: play on the inner screen,** the way round that needs no turn. *Corrected 8 Dec 2026 (chain {{ours:L19.27}}):* the way round is Dolphin's Screen Orientation During Emulation setting, not the grip.
+1. **Dolphin: play on the inner screen,** the way round that needs no turn. *Corrected 8 Dec 2026 (chain L19.72):* the way round is Dolphin's Screen Orientation During Emulation setting, not the grip.
    - To see which way that is: `adb shell dumpsys gpu --gpustats`, look for `appPackageName = org.dolphinemu.dolphinemu`, then `falsePrerotation`.
    - It reads 1 if Dolphin was ever drawn needing a turn since the last restart. That clearing on restart is inferred: the stats live in a service's memory.
 2. **Dolphin on the cover screen: try Game Booster+'s PreTransform** for Dolphin (Good Lock › Game Booster+ › GPU settings; the exact One UI 8.0 path was not seen). Then read `falsePrerotation` and Dolphin's own frame time. Untested; may restart the game.
