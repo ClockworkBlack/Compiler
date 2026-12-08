@@ -1,0 +1,43 @@
+# Staged from research/vulkan (8 December 2026)
+
+The Vulkan track (`research/vulkan/`), for links 11 (GPU and Qualcomm driver) first, then 15 (VKD3D-Proton), 17 (GameNative's settings) and 12 (Turnip); link 14's DXVK facts from this folder are already in the chain. About 55 of the folder's 80 ready sections were read; most restate lines the chain already holds (D11.24, D11.26, D11.29, D12.55, D14.1–D14.21, D15.1, D15.25), so 8 data lines, 5 logic lines, 6 changes and 1 open item are staged, with the prefix VK.
+
+### Data
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| VKD1 | Android 16 supports Vulkan 1.4: its loader loads 1.4 drivers and the 1.4 conformance tests are part of certification. Google plans to require 1.4 only of new chips, through the Android 17 profile (VPA17); the Fold 7's chip is not new. | [doc]; read in the report only (Google's Vulkanised 2025 slides, checked by the track: claims ledger A-01) | [Vulkan 08](../../research/vulkan/08-android-and-adreno.md), "The short version" | link 11; adds to D11.26, L11.17, C11.8 |
+| VKD2 | Vulkan 1.4 (3 Dec 2024) made 16 extensions core, among them host image copy, pipeline robustness, push descriptors, maintenance5 and 6, load/store-op-none and dynamic-rendering local read, and also requires push descriptors, scalar block layout, 8 render targets at 8K and 'streaming transfers'. | [doc]; read in the report only | [Vulkan 01](../../research/vulkan/01-vulkan-in-december-2026.md), section 2 | link 11; adds to L11.9, C11.3 |
+| VKD3 | At 1.4's launch (Dec 2024) Qualcomm had a 1.4-conformant development driver, and Samsung said it would bring 1.4 to Galaxy devices. Two years on, every shipping Qualcomm driver seen on an Adreno 830, One UI 9's included, still reports 1.3 (D11.26). | [vendor]; read in the report only | [Vulkan 01](../../research/vulkan/01-vulkan-in-december-2026.md), section 2 | link 11; adds to L11.17, C11.8 |
+| VKD4 | Qualcomm 891.14's '1.3.351' names no specification: Vulkan 1.3 ended at 1.3.302 (Nov 2024) and 1.4.351 is of May 2026, so 891.14 is still a Vulkan 1.3 driver, built on 2026 headers. Community Turnips report 1.4.368 or similar. | [inferred] (from the specification's version list; 891.14's number from other A830 phones) | [Vulkan 01](../../research/vulkan/01-vulkan-in-december-2026.md), section 1 | link 11; adds to D11.27, L11.25 |
+| VKD5 | VKD3D-Proton 3.0.1 (6 May 2026) uses VK_EXT_present_timing to pace a Direct3D 12 game that presents with a sync interval above 1 (30 fps on a 60 Hz display, for example); DXVK 3.2 also uses the timing feedback for DXGI's frame statistics. | [doc]; read in the report only | [Vulkan 04](../../research/vulkan/04-presentation-and-frame-pacing.md), section 6 | link 15; adds to C14.6, O14.10 |
+| VKD6 | The probe's container (2 Dec) ran with WRAPPER_EMULATE_BCN=3, WRAPPER_USE_BCN_CACHE=1, WRAPPER_BCN_GPU=0 and WRAPPER_ASTC_BLOCK=8x8. Vulkan 09 leaves open whether BC texture emulation runs on this phone and what it costs, though both Adreno drivers decode BC natively (D11.39). | [F7]; checked in the probe file (lines 20–32) | [Vulkan 09](../../research/vulkan/09-performance-playbook.md), section 6 | link 17; adds to D17.1, D17.10, S17.5 |
+| VKD7 | VK_SEC_throttle_hint, a Samsung extension (registry number 675, spec 1.4.350, 1 May 2026), is a hint per queue submission, DEFAULT, LOW or HIGH, chained to VkSubmitInfo behind one feature bit (throttleHint). No proposal document says what a driver does with it. | [doc]; checked at source (vk.xml, Vulkan-Docs main, read 8 Dec 2026) | [Vulkan 02](../../research/vulkan/02-new-extensions-2025-2026.md), section 2 | link 11; adds to D11.19, L11.11, O11.1 |
+| VKD8 | On a tiler a timestamp written inside a render pass times one tile or almost nothing; VK_QCOM_elapsed_timer_query (May 2026) sums a timer over all tiles. The One UI 9 list for the Adreno 830 lacks it (Vulkan 08, section 3). | [doc]; read in the report only | [Vulkan 02](../../research/vulkan/02-new-extensions-2025-2026.md), section 5 | link 11; adds to B10.6, O11.13 |
+
+### Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| VKL1 | 'Most of 1.4' made exact: of the 16 extensions 1.4 made core, One UI 9's list (Vulkan 08, section 2) shows 14; host image copy and pipeline robustness are the two missing. The phone's own .39 list is unread, so these two are the first to look for when it is (O11.1). | VKD2, D11.24, D11.18, L11.9 | link 11; sharpens L11.9, C11.3 |
+| VKL2 | No Qualcomm driver for the 830 is a 1.4 driver, stock or loaded by an app, and Android does not force one: 1.4 is planned only for new chips, and Samsung's 2024 promise has not reached the 830 in two years. Plan on Vulkan 1.3 for this phone's life; a 1.4 build would be news, not an expectation. | VKD1, VKD3, VKD4, D11.26, D11.27, L11.17 | link 11; adds to C11.8, C11.2 |
+| VKL3 | Enhanced gets no present-grid pacing either: VKD3D-Proton's pacing at sync interval 2 needs VK_EXT_present_timing, which Android 16's loader does not add (D11.28, D11.29) and Turnip under adrenotools does not get (D12.55), and the game's VSync stays off (C7.3). So for Direct3D 12, as for DXVK (C14.6), the 30 cap stays GameNative's FPS limiter; VKD3D_FRAME_RATE is removed before launch (D15.32, D17.8). | VKD5, D11.28, D11.29, D12.55, C7.3, D15.32, D17.8, C14.6 | link 15; extends C14.6 to Direct3D 12 |
+| VKL4 | Vulkan 09's open BC question has an answer outside this folder: in the wrapper's code, mode 3 (auto) turns emulation off for Turnip always, and for Qualcomm's driver from 512.530 when it has native BC ([Adreno 830 translation-layers note](../../research/adreno-830/notes/translation-layers.md), rows translation-layers-40 and -41, read in the note only). .39 is 512.800 with native BC (D11.39), so on either driver here the probe's BCn variables did nothing, and BCn Emulation, its cache, Transcoder and Quality are no lever and no cost. | VKD6, D11.39, D17.1 | link 17; adds to S17.5 |
+| VKL5 | Any GPU-time comparison on this phone (the replay A/B, Qualcomm against Turnip) must time whole frames or whole submissions; a split by render pass from timestamps inside passes would be wrong on this tiler, and the driver has no elapsed-timer query to fix it. | VKD8, B10.6, O11.13 | link 11; adds to B10.6, O11.13 |
+
+### Changes to existing lines
+
+| Chain line | Change | From |
+|---|---|---|
+| D11.27 | Add: '1.3.351' is a Vulkan 1.3 driver on 2026 headers, not a step toward 1.4. | VKD4 |
+| C11.8 | Add: no 830 driver, stock or app-loaded, is a 1.4 driver, and Android requires 1.4 only of new chips; a 1.4 driver for this phone is not to be expected. | VKL2 |
+| C14.6 | Widen to Direct3D 12: VKD3D-Proton 3.0.1's present-timing pacing is out of reach on this phone for the same reasons (Android 16, VSync off, no Mesa window system under adrenotools). | VKL3 |
+| S17.5 (and D17.1) | Add the meaning of auto: no BC emulation on Turnip, nor on Qualcomm's driver from 512.530 with native BC, so on this phone the BCn settings change nothing. Fold with the Adreno 830 note's rows 40–41. | VKD6, VKL4 |
+| L12.23 (and D12.55) | Check before relying on 'adrenotools apps get no present wait': GameNative's wrapper offers KHR_present_wait wherever timeline semaphores exist (Adreno 830 translation-layers note, row translation-layers-38; wrapper source at its head of 3 Dec, which may differ from the packages GameNative ships), and the probe had WRAPPER_DISABLE_PRESENT_WAIT=0 (D17.10). True for bare adrenotools; possibly not for DXVK behind the Wrapper. No effect on GTA V while its VSync is off (L17.4). | VKD6 (the probe's wrapper variables) |
+| O11.1 | Add to what to look for in the phone's Vulkan list: VK_EXT_host_image_copy, VK_EXT_pipeline_robustness (VKL1) and VK_SEC_throttle_hint (VKO1). | VKL1, VKD7 |
+
+### Open items
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| VKO1 | Does any Fold 7 driver list VK_SEC_throttle_hint, and, if so, what does a LOW hint do to the GPU's clock and heat? | Search the phone's Vulkan list (O11.1: `adb shell cmd gpu vkjson` or the Capability Viewer report) and FauxVkDB's One UI 9 reports for the name; if listed, an F7 Banana Native build that marks its submissions LOW, as a cool-start A/B | O11.1's read; then a build and the phone | Not on .39: the extension was registered in May 2026, a year after this April 2025 build [inferred]. One UI 9's June 2026 build is unknown; a Samsung (SEC) extension is likelier on Samsung's own Xclipse GPUs than on Qualcomm's driver [inferred] | Whether a per-submission throttle hint is a no-root heat lever for native runners, beside the missing VK_QCOM_queue_perf_hint (D11.19), or stays off the table |

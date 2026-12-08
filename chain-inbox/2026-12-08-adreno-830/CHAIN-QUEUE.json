@@ -1,0 +1,11 @@
+{
+ "folder": "chain-inbox/2026-12-08-adreno-830",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "chain-inbox/2026-12-08-adreno-830/README.md", "file_labels": ["[F7]", "[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[8E]": 1, "[F7]": 1, "[doc]": 11, "[inferred]": 3, "[report]": 1}, "level": 3, "line": 5, "lines_with_figures": 14, "links": [11, 5], "section": "Data", "sources": 14, "status": "ready", "words": 1281},
+  {"file": "chain-inbox/2026-12-08-adreno-830/README.md", "file_labels": ["[F7]", "[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 8}, "level": 3, "line": 24, "lines_with_figures": 11, "links": [12, 5], "section": "Logic", "sources": 0, "status": "ready", "words": 877},
+  {"file": "chain-inbox/2026-12-08-adreno-830/README.md", "file_labels": ["[F7]", "[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 3, "line": 40, "lines_with_figures": 9, "links": [10, 5], "section": "Changes to existing lines", "sources": 0, "status": "needs a label", "words": 386},
+  {"file": "chain-inbox/2026-12-08-adreno-830/README.md", "file_labels": ["[F7]", "[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 3, "line": 54, "lines_with_figures": 1, "links": [16], "section": "Open items", "sources": 0, "status": "ready", "words": 130}
+ ]
+}

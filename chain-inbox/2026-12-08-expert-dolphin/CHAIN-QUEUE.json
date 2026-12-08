@@ -1,0 +1,11 @@
+{
+ "folder": "chain-inbox/2026-12-08-expert-dolphin",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "chain-inbox/2026-12-08-expert-dolphin/README.md", "file_labels": ["[doc]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 22, "[inferred]": 4}, "level": 2, "line": 10, "lines_with_figures": 26, "links": [19, 17], "section": "Data", "sources": 26, "status": "ready", "words": 2282},
+  {"file": "chain-inbox/2026-12-08-expert-dolphin/README.md", "file_labels": ["[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 41, "lines_with_figures": 9, "links": [19, 5], "section": "Logic", "sources": 0, "status": "ready", "words": 831},
+  {"file": "chain-inbox/2026-12-08-expert-dolphin/README.md", "file_labels": ["[doc]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 55, "lines_with_figures": 12, "links": [19, 17], "section": "Changes to existing lines", "sources": 0, "status": "needs a label", "words": 545},
+  {"file": "chain-inbox/2026-12-08-expert-dolphin/README.md", "file_labels": ["[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 72, "lines_with_figures": 2, "links": [19, 17], "section": "Open items", "sources": 0, "status": "ready", "words": 245}
+ ]
+}
