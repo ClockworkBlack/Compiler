@@ -65,6 +65,17 @@ class ChainTest(unittest.TestCase):
                 head = next(f for f in names if chain.page_of(f) == (number, 1))
                 self.assertIn(f"]({n})", self.text[CHAIN / head], f"{head} does not open its page {n}")
 
+    def test_no_stray_digits_from_a_fold(self):
+        """A fold that cuts a mark out of a cell can leave its number behind ("stand.344. Refines"): chain check
+        names it; versions, decimals and IDs pass (step 7, 8 Dec: nine such lines were found by hand)."""
+        stray = ["stand.344. Refines", "copy.56.245. Refines", "granularity 2.348.362.371. Refines",
+                 "(D12.7).472. Refines", "`formats`.197.370. Refines"]
+        fine = ["both .64. Only", "Vulkan 1.3.284. It", "0.75–0.80. The", "1.0.110.3150, the", "D12.344. Refines",
+                "512.800.39. Then", "as 0.800.39. The", "Mesa 26.0.12. It", "×1.43. At"]
+        self.assertTrue(all(chain.STRAY_DIGITS.search(x) for x in stray))
+        self.assertFalse(any(chain.STRAY_DIGITS.search(x) for x in fine))
+        self.assertFalse([p for p in chain.Chain().check() if "digits a fold left" in p])
+
     def test_each_id_is_defined_once(self):
         defs = self.definitions()
         twice = sorted({d for d in defs if defs.count(d) > 1})

@@ -234,6 +234,13 @@ def id_key(i: str) -> Tuple[int, int, int]:
     return (int(m.group(2)), LETTERS.index(m.group(1)), int(m.group(3))) if m else (10 ** 6, 0, 0)
 
 
+# Digits a fold leaves behind when it cuts a mark out of a cell ("stand.344. Refines", "granularity 2.348.362.371."):
+# a word or a closing mark followed by .NN(N) groups and a full stop, or a single digit followed by
+# three or more .NNN groups. A version (1.3.284, 0.800.39), a decimal (0.75) or a patch number after a space
+# (" .64") does not match.
+STRAY_DIGITS = re.compile(r"(?<=[A-Za-z)`'\"])\.\d{2,3}(?:\.\d{2,3})*\.(?=\s|$)|(?<![\w.])\d\.\d{2,3}(?:\.\d{2,3}){2,}\.(?=\s|$)")
+
+
 @dataclass
 class Row:
     id: str
@@ -942,6 +949,12 @@ class Chain:
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
                 p.append(f"{where} has an empty cell")
+            for v in r.cells.values():
+                m = STRAY_DIGITS.search(v)
+                if m:
+                    p.append(f"{where}: '{m.group(0).strip()}' looks like digits a fold left behind (a cut-out mark's "
+                             f"number after a word); remove them, or write the ID in full")
+                    break
             no = NO_STATES.get(r.kind, ())
             if any(r.state_cell.lower().lstrip("* ").startswith(s) for s in no) \
                     and "reopen if" not in " ".join(r.cells.values()).lower():
