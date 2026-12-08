@@ -314,7 +314,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 |---|---|---|---|---|
 | research | 0 | 1 | 38 | 6 |
 | kit/wine | 0 | 0 | 0 | 0 |
-| kit/gamenative | 0 | 0 | 1 | 0 |
+| kit/gamenative | 0 | 3 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
 | research/pool | 0 | 0 | 0 | 0 |
 | expert | 0 | 0 | 19 | 2 |
@@ -367,4 +367,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-08-exam | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-08-step7 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 1 | 790 | 241 |
+| all | 0 | 4 | 790 | 241 |
