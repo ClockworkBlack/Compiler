@@ -1,0 +1,254 @@
+ours_id	action	merged_id	note
+D7.40	conflict-base-wins	D20.54	Same porch figures (12.2 / 11.9 fps, GPU -36 %) in D20.54; interval lines in D20.56; panel rates in D20.67, D20.73. Our reading that the rates sit on whole refreshes is overruled by the predictive-models pass of 5 Dec (D20.53, L20.21: windows hold 57-72 frames, long frames no nearer refresh multiples than chance), newer analysis of the same logs
+D7.41	same	D20.52	Encoder by call at the cooled porch; the 58 vs 61 ms medians in L20.19
+D7.42	same	D20.57	Same autocorrelation and block lengths
+D7.43	same	D7.65	Report 13 arithmetic: D7.65, D7.66, D7.108-D7.114, D20.80; its proposals D20.76
+D7.44	same	D20.61	Perfetto battery sign
+D7.45	new	D7.200	7 Dec telemetry; label [F7] (other owners) written [F7-other]; Refines D7.13, D7.190
+D7.46	new	D7.201	S25 Edge warm render-scale run (12 Nov); added BASE D5.420 (Fold 8, same test) and D3.67 (0.8.14 50 % release note)
+D7.47	same	D18.138	Native FG cost on Adreno 830
+D7.48	same	D7.80	Spirit Temple 57-59 shown vs 19-23 rendered
+D7.49	new	D7.202	Trimmed to what BASE lacks: f7 report FILE reads the exported run file; the ring and overruns are D7.69, D7.192, D20.78
+D7.50	same	D7.70	GTA V benchmark arguments, pass 4, 10 % high on the Thor; D7.165
+D7.51	new	D7.203	FPS 01 clock line 760-830 MHz, 31 ms rule
+D7.52	same	D3.30	POCO F7 Ultra figures; Odin 3 Castle Town walking 19 fps in D7.60
+D7.53	same	D13.61	FEX compile path; code buffer clear D13.82; DynamicL1Cache/DisableL2Cache D13.294; disk cache pruning D13.64
+D7.54	same	D13.215	ProfileStats; GameNative reader O13.22
+L7.29	conflict-base-wins	L20.21	BASE: rates are not shown to sit on whole refreshes (newer analysis, 5 Dec); our advice to report a frame parts first is C20.10
+L7.30	same	L20.14	Frame-period model, porch stage times (L20.19, C20.6)
+L7.31	same	L20.22	Keep cave walls forecast for the encoder
+L7.32	same	L20.23	Autocorrelation and effective sample size
+L7.33	same	L20.24	Late frames come in runs; minute is the unit
+L7.34	same	L20.25	Sign-flip minimum, 9 pairs; equivalence in L20.26
+L7.35	same	L20.29	Bypass charging is its own arm
+L7.36	new	L7.67	Resolution no lever; edited to weigh BASE D3.67 (0.8.14 50 % held about 30 warm, release note) and D5.420; D18.57 cited as D18.141, D3.63
+L7.37	same	L7.45	Frame generation off for any floor; D18.138 and D7.79 are in BASE
+L7.38	new	L7.68	Enhanced cold reading from the exported run file, not f7 bench
+L7.39	new	L7.69	Benchmark on pass 4 frame times; the 37 fps stop line now carried by L7.73
+L7.40	new	L7.70	Link's house checks the clock line
+L7.41	new	L7.71	The FPS study's cool-start forecast fails outdoors
+L7.42	new	L7.72	FEX compile stalls look like late frames; cites BASE D13.61, D13.82, D13.64, D13.294, D13.215
+C7.10	same	C20.10	Report a frame's parts first
+C7.11	same	C20.12	Block bootstrap and sample sizes (C20.12 already partly replaced by C7.8)
+C7.12	new	C7.10	Forecast a scene against every line it must clear
+O7.2	new	O7.10	Bench overruns at 120 presented fps
+D8.49	same	D16.53	Show CD key CancellationException on 3 Dec; JavaSteam timeout in D8.50
+D8.50	same	D8.51	Route C, steamwebhelper; D8.65
+D8.51	new	D8.80	Enhanced telemetry to 5 and 6 Dec (83, 120 sessions); label written [F7-other]; Refines D8.59, D8.69
+L8.20	same	C8.6	Route C got the update, not the launch: BASE C8.6 (edited) and O8.7, O8.8
+L8.21	new	L8.26	GameNative has started Enhanced for other owners; Refines L8.23; partly replaces D8.48 (marked)
+L8.22	same	L13.33	Denuvo full keeps the write faults; BASE L8.9 already rests on L13.33
+O8.4	same	O8.6	Why Steam did not answer Show CD key
+D10.57	same	D10.57	Same ID, same fact in BASE (gpuclk refused, pwrlevels read); kernel D10.58, game modes D10.59, libperfsdk D10.60
+D10.58	same	D10.61	meminfo 3 Dec; swap D10.62; /proc/swaps refused D10.90
+D10.59	same	D7.41	dumpsys battery current now; sysfs refused D7.40
+D10.60	same	D10.63	Wireless debugging off; adb pair twice D10.64
+D10.61	same	D10.106	2,745 under 3,532 at the cooled porch; D10.114
+D10.62	same	D10.67	Prime caps 4,281 / 4,473 are Galaxy steps
+D10.63	same	D10.107	CQ8725S table
+D10.64	same	D10.110	schedutil
+D10.65	same	D10.111	getCpuHeadroom / getGpuHeadroom
+D10.66	same	D20.59	ODPM; Perfetto v59.1 in D20.58
+D10.67	same	D20.60	Wattson SM8750
+D10.68	same	D10.135	Map limit inferred; 631 pad lines
+L10.24	same	L10.30	Galaxy prime steps not in the CQ8725S table
+L10.25	same	L10.17	CPU side without root via Perfetto: L10.17 with O20.7, O20.10, O20.15, D20.59, D20.60
+O10.11	same	O20.15	Wattson per thread
+O10.12	same	O10.16	Real memory-map limit with f7-maplimit
+D16.51	same	D16.54	c0115b2 build; D16.59, D16.83
+D16.52	same	D16.108	The release (tag, versionCode, #2562) is D16.108; what it lacks (the 16 commits, no sync change, the release notes) is ported as new line D16.109
+D16.53	same	D16.51	#2562 quote and 20261204 archives; CI dependency check not ported (detail)
+D16.54	same	D16.51	readelf of the bundled archives; at 5e5103b implied by D16.108 holding 27468b6
+D16.55	same	D16.108	versionCode 30 and database 31 are D16.108; what it lacks (release workflow unchanged, APK hash unread) is ported as new line D16.110
+D16.56	new	D16.111	Gamescope payload 20261205.1
+D16.57	new	D16.112	All six patches apply at 5e5103b (8 Dec)
+L16.22	same	L16.4	Pre-#2562 APKs fail on Samsung: L16.4 with L16.29 (skip the prerelease)
+L16.23	new	L16.30	versionCode 30 makes the move one-way twice over
+C16.12	new	C16.12	Build the F7 app on 5e5103b, needed; C16.2 marked partly replaced
+B16.12	new	B16.12	c0115b2 build line (BASE had its facts, no B line)
+O16.7	new	O16.11	SHA-256 and signers of gamenative-v1.4.2.apk
+D17.46	new	D17.106	#2567 upscaler Automatic mode and NPU check
+D17.47	same	D13.283	strtoull; SMCCHECKS forms D13.284, D13.266
+D17.48	same	D13.191	X87ReducedPrecision; once per decoder D13.219
+D17.49	same	D13.62	Disk cache keys; format bump prune D13.64; home dir D13.121
+D17.50	same	D17.50	Same ID, same fact in BASE (preset table with x87)
+D17.51	same	D17.46	BCn auto emulates nothing; probe variables D17.67
+L17.15	new	L17.20	Use FEX code caches ignore the preset; refs to our D13.70, D13.71 as placeholders
+L17.16	same	L13.77	Preset change moves x87 too
+L17.17	new	L17.21	Type FEX variables as 1 or 0
+L17.18	new	L17.22	startup on the TU_DEBUG line checks the nocb routes
+L17.19	same	L17.17	BCn emulation off on both drivers here
+S17.34	same	S17.30	Auto-apply known config
+S17.35	new	S17.34	FEX_HOSTFEATURES=disableavx; added L13.46 (not a clean AVX test)
+S17.36	new	S17.35	FEX_DISKCACHE=1 arm; added L13.26
+O17.11	new	O17.16	fex-cache arm with an expectation; Refines O17.5
+O17.12	new	O17.17	Hide AVX arm; expectation notes L13.46
+D18.51	same	D18.52	Warm-up finished; D18.102
+D18.52	same	D18.54	Share log sends only the newest log; D18.373, D18.374
+D18.53	same	D18.99	Map budget 1 Dec; D18.174, D18.85, D18.136
+D18.54	new	D18.403	#846 and #845 merged 7 Dec (titles only)
+D18.55	same	D18.82	Packer stage copied from the official APK
+D18.56	same	D18.83	GPLv3 Corresponding Source duties; quotes not repeated
+D18.57	same	D18.141	Resolution presets and dynamic resolution; D3.8, D3.63, D18.142, D18.272
+D18.58	same	D7.79	#703 ADPF halving; D7.61
+L18.19	same	L18.19	Same ID, same logic in BASE (warm-up done); L18.27
+O18.9	same	O18.9	Same ID, same open item in BASE
+O18.10	new	O18.26	Read #846 and #845; edited: patch 0005 was replaced by PR #710 on 4 Dec (D18.46), newer
+D7.1	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.3	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.9	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.10	edit	D7.10	Marked Refined by D18.138 (our D7.47); our LSFG-wording rewrite not copied
+D7.11	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.12	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.13	edit	D7.13	Marked Refined by D7.200, D8.80 (our D7.45, D8.51); BASE already relabelled [F7-other]
+D7.14	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.15	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.16	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.17	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.18	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.19	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.20	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.23	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.24	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D7.31	dropped		Quote wording only; page 1 at its reserve
+L7.1	dropped		Light-scene margin wording (34.1 ms over the period, CPU and GPU); page 1 at its reserve; the frame-period model C20.5, L20.14 says the frame is not GPU-only
+L7.7	edit	L7.7	35.0 ms line corrected to the 33.3 ms slot and the next refresh
+L7.11	same	L7.35	BASE replaced L7.11 by L7.35; the audit's interval list and minimum frame count are in the kit fixes of 8 Dec (D20.72, D20.97)
+L7.15	edit	L7.15	Marked Refined by L7.73, which carries the 37 fps stop line (audit 04)
+L7.16	edit	L7.16	Marked Refined by L7.67 (render scale) and L7.74 (670-700 MHz clock line)
+L7.19	same	L7.19	BASE partly replaced by D7.51; heat check and cool-down by hand in D7.52
+L7.21	same	L7.21	BASE carries the DXVK 2.5 presentation change (D14.62)
+L7.22	same	L7.22	BASE partly replaced by L5.37, L5.53, L11.44
+L7.25	edit	L7.25	Marked Refined by D16.108 (v1.4.2 released)
+L7.28	same	L7.28	BASE rewrote it on L7.34, L20.40
+C7.1	same	C7.1	Both sides folded the 4 Dec runs; BASE status rests on C5.17, C20.6
+C7.4	edit	C7.4	Marked Refined by {{ours:L19.23}} (read NFL Street 2's own rate first); full text not copied, page 1 at its reserve
+C7.5	dropped		Ground L7.37 maps to L7.45, which BASE already has; page 1 at its reserve
+C7.7	edit	C7.7	Marked Refined by L7.73, L7.68, L7.69 (37 fps stop, exported run file, pass 4)
+O7.1	same	O7.3	BASE replaced O7.1 by O7.3
+D8.1	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.2	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.3	dropped		WINEDEBUG detail of the third run; BASE D8.62, D8.63 hold it
+D8.4	dropped		Quote moved only
+D8.5	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.6	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.7	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.8	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.9	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.11	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.12	same	D8.12	BASE has the same mark
+D8.15	edit	D8.15	Marked Refined by {{ours:D13.68}}, {{ours:D13.76}}
+D8.16	edit	D8.16	Marked Refined by {{ours:D13.70}}
+D8.17	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.18	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.19	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.20	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.21	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.22	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.24	dropped		Step 5 fallback and 43 fps basis: BASE D8.56, L8.22 and L7.73
+D8.25	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.27	edit	D8.27	Marked Refined by {{ours:D12.72}} (adapter string fits V30)
+D8.40	same	D8.40	BASE marked Refined by D13.136, D13.290 (Denuvo full keeps the faults)
+D8.45	dropped		Source cell made a link only (cosmetic); first page at its reserve
+D8.48	edit	D8.48	Marked Partly replaced by D8.80, L8.26
+L8.9	same	L8.9	BASE rewrote it on L13.33
+L8.14	dropped		Extra citations D12.72, D12.56 only
+C8.2	same	C8.2	BASE partly replaced by D13.256-D13.258 (Wine 12.0-rc1, code freeze)
+C8.4	edit	C8.4	Marked Refined by L8.26
+C8.6	same	C8.6	BASE made the same route C update
+B8.1	same	B8.1	BASE O8.2 and L16.22 say rebuild at or after #2562
+B8.2	same	B8.2	BASE made the same update (ran once, CancellationException)
+O8.1	same	O8.1	BASE marked it partly answered (D8.51, D8.65; O8.7)
+O8.2	same	O8.2	BASE made the same update
+D10.30	same	D10.30	BASE partly replaced by D10.57
+D10.48	edit	D10.48	Marked Partly replaced by D10.55 (README corrected 3 Dec: leave RAM Plus at its default); ours had a full Replaced by, softened so nothing resting on it breaks
+L10.2	edit	L10.2	Added: a build of the same binary can be reflashed
+L10.3	same	L10.3	BASE partly replaced by L10.33
+L10.5	edit	L10.5	Marked Refined by D16.108
+L10.13	same	L10.13	BASE partly replaced by L10.43
+L10.16	same	L10.16	BASE partly replaced by L11.44
+C10.1	edit	C10.1	Marked Refined by D16.108 (v1.4.2 is the release with #2520); BASE rewrote the rest
+C10.3	edit	C10.3	Marked Refined by D10.58 (kernel and page size read)
+S10.1	edit	S10.1	Marked Refined by D10.190, O10.24 (Auto download over Wi-Fi); our wording not copied
+S10.9	same	S10.9	BASE partly replaced by L10.43
+B10.6	edit	B10.6	Marked Refined by {{ours:D11.70}} (time whole frames, not passes)
+B10.10	edit	B10.10	Marked Refined by {{ours:D13.60}} (wine-12.0-rc1)
+O10.2	same	O10.2	BASE answered by D10.174
+D16.2	edit	D16.2	Marked Refined by D16.108
+D16.5	dropped		Prerelease vs v1.4.2 wording; D16.108 holds the release
+D16.23	same	D16.23	BASE made the same update on D16.51
+D16.35	edit	D16.35	Marked Refined by D16.112
+D16.42	same	D16.42	BASE partly replaced by D10.1, D10.60
+D16.45	dropped		Covered by L16.29
+D16.46	edit	D16.46	Marked Refined by D16.110, O16.11
+D16.48	edit	D16.48	Marked Refined by L16.30 (versionCode 30)
+L16.2	dropped		Covered by L16.29
+L16.4	same	L16.4	BASE rewrote it on D16.51 (#2562); our Replaced by not needed
+L16.10	dropped		Resizability wording only
+L16.12	edit	L16.12	Marked Refined by D16.112
+L16.13	same	L16.13	BASE rewrote it; L16.22 (BASE) holds the rebuild
+L16.19	edit	L16.19	Marked Refined by D16.111 (payload 20261205.1)
+L16.20	dropped		Covered by L16.29, C16.12
+L16.21	edit	L16.21	Marked Refined by L16.29, L16.30
+C16.1	edit	C16.1	Marked Refined by L16.30, O16.11
+C16.2	edit	C16.2	Marked Partly replaced by C16.12 (ours: Replaced)
+C16.3	same	C16.3	BASE made the same change (#2562)
+C16.8	same	C16.8	BASE L16.22 holds the rebuild with 0005
+C16.9	same	C16.9	BASE partly replaced by D16.53
+C16.10	edit	C16.10	Marked Refined by D16.109, {{ours:D12.76}}
+S16.1	edit	S16.1	Marked Refined by L16.29, L16.30
+S16.2	edit	S16.2	Marked Refined by C16.12 (5e5103b); BASE had moved it to 41de9fd
+B16.1	edit	B16.1	Marked Refined by C16.12, D16.112
+B16.2	same	B16.2	BASE made the same update
+B16.3	same	B16.3	BASE made the same update
+B16.4	conflict-base-wins	B16.4	Ours rejected B16.4 for a 5e5103b build; BASE B16.4 already reads "rebase at or after #2562", which 5e5103b meets (C16.12), so kept as specified
+B16.6	dropped		Minor scope words
+O16.1	edit	O16.1	Added the cap:ladder step (Target FPS 40, Automatic FPS reduction on); the rest BASE already has
+O16.2	edit	O16.2	Marked Refined by O16.11
+O16.3	edit	O16.3	Marked Refined by D16.112, C16.12
+O16.4	dropped		Minor procedure words
+O16.5	same	O16.5	BASE answered it by D16.51
+D17.1	edit	D17.1	Marked Refined by {{ours:D12.76}} (1.4.2 keeps V30)
+D17.2	edit	D17.2	Marked Refined by {{ours:D12.76}}
+D17.6	dropped		Citations only
+D17.16	dropped		Vulkan Version 1.3.0 before the query ends: minor; page 1 tight
+D17.17	same	D17.17	BASE refined by D14.327, D14.329 (DXVK_CONFIG)
+D17.21	same	D17.21	BASE refined by D17.50
+D17.24	edit	D17.24	Marked Refined by D16.109
+D17.44	dropped		Import config applies when the GPU matches: detail
+L17.1	edit	L17.1	Marked Refined by S17.30 (Auto-apply known config)
+L17.8	edit	L17.8	Marked Refined by D16.108
+L17.12	edit	L17.12	Marked Refined by {{ours:L14.24}}
+L17.14	edit	L17.14	Marked Refined by L13.25 (code-map capture at every launch)
+C17.1	edit	C17.1	Status: Legacy container still in its launcher-diagnosis state
+C17.7	edit	C17.7	Marked Refined by D17.106, L13.25
+S17.5	edit	S17.5	Marked Refined by L17.17
+S17.6	edit	S17.6	State: Gamescope for the probe; Legacy container unknown
+S17.17	dropped		"from 1.4.2" wording
+S17.28	dropped		"(path unverified)" note
+S17.31	dropped		"(path unverified)" note
+O17.2	conflict-base-wins	O17.2	Ours merged it into O16.4; BASE extended it with D20.68's adb reads (newer), kept
+O17.5	edit	O17.5	Marked Refined by O17.16
+O17.6	edit	O17.6	Added: never a kit launch for a driver arm (D8.47)
+O17.8	dropped		Noexec drive detail; BASE refined by O17.13
+O17.9	same	O17.9	BASE rewrote it (target 28, no declaration needed)
+O17.10	edit	O17.10	Added the Legacy container settings to read
+D18.1	dropped		Wording; page 1 at its reserve
+D18.7	same	D18.7	BASE refined by D18.115, D18.163, D18.164 (pack sizes)
+D18.13	same	D18.13	BASE made the same correction
+D18.15	same	D18.15	BASE refined by D18.97, D18.101
+D18.17	same	D18.17	BASE refined by D11.96, D7.99, D7.100
+D18.30	dropped		Citation only
+D18.39	same	D18.39	BASE refined by D18.83
+D18.40	same	D2.67	The 6 Nov DMCA notices and the fork network are BASE D2.67
+D18.41	same	D18.41	BASE rewrote it (surface transform)
+D18.45	same	D18.45	BASE made the same update
+L18.3	same	L18.3	BASE made the same correction
+L18.16	conflict-base-wins	L18.16	Ours: source archive with the upstream tree in this repository's own release; BASE B18.1 records the owner's choice of 8 Dec (pointer route), kept
+C18.6	conflict-base-wins	C18.6	As L18.16; BASE refined by L18.53
+S18.2	same	S18.2	BASE made the same correction
+S18.4	edit	S18.4	Marked Refined by D18.141
+S18.9	edit	S18.9	Marked Refined by D7.79 (ADPF halving)
+S18.12	same	S18.12	BASE made the same update
+B18.1	conflict-base-wins	B18.1	BASE records the owner's choice of 8 Dec (pointer route, archive only by hand); ours asked for the upstream tree in the release
+O18.2	edit	O18.2	Marked Refined by D18.52 (the warm-up finished 3 Dec)

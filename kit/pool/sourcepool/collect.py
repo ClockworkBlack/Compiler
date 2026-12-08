@@ -8,6 +8,7 @@ One OpenCrawl source per thing to read, each pinned to one of this package's ada
   fw:<id>         vendor.py  Samsung's firmware listing for a model
   steam:<id>      vendor.py  Steam's news for a game
   links:<host>    web.py     every other page the research cites on that site: does it still open
+  wayback:<id>    wayback.py what the Internet Archive's Wayback Machine holds of a watched page
 
 OpenCrawl decides what is due from each source's tier (settings.yaml cadence_days), runs due sources concurrently
 inside the time budget and records progress in the work folder, so a run that runs out of time resumes next time.
@@ -22,14 +23,14 @@ from pathlib import Path
 from opencrawl import channels, config as oc_config
 from opencrawl.scheduler import Progress, due, run_sources
 
-from . import forge, vendor, web
+from . import forge, vendor, wayback, web
 from .forge import item_key
 from .paths import Paths
 from .registry import Project, Registry
 
 # The adapters the sources below are pinned to; importing their modules registered them with OpenCrawl.
 ADAPTERS = (forge.GITHUB, forge.FORGEJO, forge.GITLAB, web.PAGEWATCH, web.NEWSFEED, web.LINKS, vendor.FIRMWARE,
-            vendor.STEAMNEWS)
+            vendor.STEAMNEWS, wayback.WAYBACK_ADAPTER)
 
 # What is read for each tier (a project's `tags: true` adds tags).
 COLLECT = {
@@ -124,9 +125,22 @@ def sources(reg: Registry) -> list[dict]:
         out.append({"id": f"steam:{st.id}", "url": f"https://store.steampowered.com/news/app/{st.appid}",
                     "tier": st.tier, "channel": "api", "endpoint": f"steamnews:{st.id}",
                     "pool": {"base": steam, "appid": st.appid, "name": st.name}})
+    out += wayback_sources(reg)
     if reg.settings.get("link_check", True):
         out += link_sources(reg)
     return out
+
+
+def wayback_sources(reg: Registry) -> list[dict]:
+    """One source per watched page (never a by_hand page: see wayback.py)."""
+    wb = reg.settings.get("wayback") or {}
+    if not wb.get("enabled", True):
+        return []
+    base = str((reg.settings.get("api_overrides") or {}).get("wayback") or wayback.WAYBACK).rstrip("/")
+    return [{"id": f"wayback:{pg.id}", "url": f"{base}/cdx/search/cdx", "tier": str(wb.get("tier", "b")),
+             "channel": "api", "endpoint": f"wayback:{pg.id}",
+             "pool": {"base": base, "page_url": pg.url, "label": pg.label, "captures": int(wb.get("captures", 10))}}
+            for pg in reg.pages if not reg.refused(pg.url)]
 
 
 def opencrawl_config(reg: Registry, paths: Paths) -> dict:

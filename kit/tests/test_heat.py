@@ -889,11 +889,38 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertEqual([heatlog.gpu_level_mhz(n, steps) for n in (0, 6, 8, 14, 15)], [1200, 734, 607, 160, None])
         self.assertIsNone(heatlog.gpu_steps_for_model("SM-S937U"))
 
-    def test_usb_cable_is_a_note_not_a_blocker(self):
-        r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB always charges a little
+    def test_a_charging_usb_cable_is_a_fix(self):
+        # audit of 3 Dec 2026, fix queue item 6: a USB cable that charges is a FIX, like a wall charger
+        r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB, charging
+        v = heat.judge(r)
+        self.assertTrue(v["cool"])
+        self.assertFalse(v["ready"])
+        self.assertTrue(v["power_fix"])
+        self.assertTrue(any(f.startswith("A USB cable is charging the phone") and "wireless debugging" in f
+                            for f in v["fix"]))
+        self.assertIn("COOL, but fix this first", heat.render(r, v))
+        full = heat.judge(heat.parse(phone(charge_status=5, usb="true")))
+        self.assertTrue(any("tops the full battery up" in f for f in full["fix"]))
+        # a cable in that does not charge (a weak port, or a charge limit): a note
+        for held in (3, 4):
+            v = heat.judge(heat.parse(phone(charge_status=held, usb="true")))
+            self.assertTrue(v["ready"], held)
+            self.assertFalse(v["power_fix"])
+            self.assertIn("not charging the phone", " ".join(v["note"]))
+        self.assertFalse(heat.judge(heat.parse(phone()))["power_fix"])
+
+    def test_screen_and_siop_are_recorded_not_judged(self):
+        extra = "@@SCREEN\nbrightness 128\nmode 1\n@@SIOP\nsiop 2\n@@END\n"
+        r = heat.parse(phone().replace("@@END\n", extra))
+        self.assertEqual((r["screen_brightness"], r["adaptive_brightness"], r["siop_level"]), (128, True, "2"))
         v = heat.judge(r)
         self.assertTrue(v["ready"])
-        self.assertIn("USB port", " ".join(v["note"]))
+        self.assertTrue(any(n.startswith("Screen brightness 128 (of 255), Adaptive brightness on") for n in v["note"]))
+        self.assertTrue(any(n.startswith("Samsung's heat manager level (sys.siop.level): 2.") for n in v["note"]))
+        r = heat.parse(phone().replace("@@END\n", "@@SCREEN\nbrightness Exception\nmode 0\n@@SIOP\nsiop \n@@END\n"))
+        self.assertEqual((r["screen_brightness"], r["adaptive_brightness"], r["siop_level"]), (None, False, None))
+        self.assertIn("@@SCREEN", heat.CHECK_SCRIPT)
+        self.assertIn("sys.siop.level", heat.CHECK_SCRIPT)
 
     def test_charge_limit_holding_is_a_note(self):
         v = heat.judge(heat.parse(phone(charge_status=4, ac="true")))        # plugged in, not charging

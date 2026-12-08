@@ -172,6 +172,110 @@ pages:
     tier: c
     about: Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
 
+  # ---------------------------------------------------------------- Expert gaps (audit of 3 Dec 2026)
+  # Added 8 Dec 2026 to close the audit's four coverage gaps: Samsung's kernel source, AOSP's thermal and
+  # frame-timing code, Qualcomm's driver notes, and the measurement literature (the last is feeds.yaml `arxiv-*`).
+  # Every page below is an official source (Google's AOSP, Android and Perfetto documentation; Qualcomm's own
+  # documentation and kernel tree) and was opened by the pool's own link check on 4-5 Dec 2026 (data/links.json:
+  # HTTP 200, robots.txt allowing it), except where `about` says "same site and form": those sit on a site and
+  # path form the check opened, and the first run confirms them (pages/README.md shows any that fail).
+  # Samsung's kernel source site asks crawlers not to read it: see by_hand `samsung-opensource-kernel`.
+
+  # AOSP: the thermal service, the performance-hint service and SurfaceFlinger's frame timing (the code itself)
+  - id: aosp-thermal-manager
+    url: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/power/ThermalManagerService.java
+    label: doc
+    tier: b
+    about: AOSP's ThermalManagerService (thermal status, headroom and its forecast), main branch
+    why: "Headroom and status thresholds set the cool-start rule and GameNative patch 0001's heat step at 0.80 (chain C5.3, O9.1). A change in how headroom is computed changes what those numbers mean."
+
+  - id: aosp-hint-manager
+    url: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/power/hint/HintManagerService.java
+    label: doc
+    tier: c
+    about: AOSP's HintManagerService (ADPF performance hints), main branch; same site and form as the opened android16-release copy
+    why: "ADPF hints are how an app asks for CPU clock without root (chain D4.21). A change can move Samsung's CPU cap question (chain C5.13, O7.1)."
+
+  - id: aosp-game-manager
+    url: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/app/GameManagerService.java
+    label: doc
+    tier: c
+    about: AOSP's GameManagerService (game modes and interventions, FPS throttling), main branch
+    why: "Which apps Android treats as games, and what game mode changes (adreno-830 test 4, chain D18.29)."
+
+  - id: aosp-surfaceflinger-frametracker
+    url: https://android.googlesource.com/platform/frameworks/native/+/refs/heads/main/services/surfaceflinger/FrameTracker.cpp
+    label: doc
+    tier: c
+    about: SurfaceFlinger's FrameTracker (present-fence timing that frame statistics read), main branch
+    why: "A second frame source for the floor test (open item 5, gap 8; chain O9.6) reads these timestamps."
+
+  - id: aosp-frame-pacing-doc
+    url: https://source.android.com/docs/core/graphics/frame-pacing
+    label: doc
+    tier: c
+    about: Android's frame pacing documentation for device makers
+
+  - id: android-frame-pacing
+    url: https://developer.android.com/games/sdk/frame-pacing
+    label: doc
+    tier: c
+    about: The Android Frame Pacing library (Swappy) for games
+    why: "How 30 fps is paced on a 120 Hz panel (chain C11.9, B18.9)."
+
+  - id: android-adpf-overview
+    url: https://developer.android.com/games/optimize/adpf
+    label: doc
+    tier: c
+    about: Android's Dynamic Performance Framework for games (performance hints, thermal API, game mode)
+
+  - id: android-fps-throttling
+    url: https://developer.android.com/games/optimize/adpf/gamemode/fps-throttling
+    label: doc
+    tier: c
+    about: Android's game mode FPS throttling intervention
+
+  # Perfetto: the trace tool for GPU frequency and frame timing on a phone without root
+  - id: perfetto-gpu
+    url: https://perfetto.dev/docs/data-sources/gpu
+    label: doc
+    tier: c
+    about: Perfetto's GPU data sources (frequency, counters, render stages)
+    why: "Perfetto's GPU frequency is the untried route to GPU clocks over adb (chain C11.5, O11.3)."
+
+  - id: perfetto-frametimeline
+    url: https://perfetto.dev/docs/data-sources/frametimeline
+    label: doc
+    tier: c
+    about: Perfetto's FrameTimeline (expected against actual frame times, janky frames)
+
+  # Qualcomm: its own Adreno documentation and the Adreno kernel driver (KGSL) at CodeLinaro
+  - id: qcom-adreno-best-practices
+    url: https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/mobile_best_practices.md
+    label: vendor
+    tier: c
+    about: Qualcomm's Adreno GPU developer guide, mobile best practices
+    why: "Qualcomm's own word on the Adreno driver's behaviour; a new note may explain the system driver's results (chain link 11)."
+
+  - id: qcom-adreno-overview
+    url: https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/overview.md
+    label: vendor
+    tier: c
+    about: Qualcomm's Adreno GPU developer guide, overview (the guide's revision shows here)
+
+  - id: qcom-adreno-spec-sheets
+    url: https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/spec_sheets.md
+    label: vendor
+    tier: c
+    about: Qualcomm's Adreno GPU spec sheets (feature lists per GPU)
+
+  - id: qcom-kgsl-kernel
+    url: https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/graphics-kernel
+    label: doc
+    tier: b
+    about: Qualcomm's Adreno kernel driver (KGSL) at CodeLinaro, the project page (its newest commit and branches)
+    why: "The GPU clock floor and power levels come from this driver (chain D11.50). Its raw files are closed to crawlers (robots.txt), so the project page is what is watched."
+
 # Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
 # never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
 by_hand:
@@ -190,3 +294,9 @@ by_hand:
     url: https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
     label: vendor
     about: Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
+
+  - id: samsung-opensource-kernel
+    url: https://opensource.samsung.com/uploadSearch?searchValue=SM-F966U1
+    label: vendor
+    about: Samsung Open Source, kernel and platform source packages for SM-F966U1 (the Fold 7's own package is unread, chain O10.9)
+    why: "The site asks crawlers not to read it (robots.txt, pool link check 4-5 Dec 2026). Check it when vendor/firmware.md shows a new build: each build gets its own source package."

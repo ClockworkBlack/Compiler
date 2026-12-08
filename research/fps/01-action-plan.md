@@ -120,7 +120,7 @@ The game shows 60, 30 or 20 fps; the same frame step applies to the other Banana
 | Light scenes | – | official app, morning: median 29.7; F7 build at status 3: 14.7–17.9 | 30, unproven |
 | Deku Tree B1, a Kokiri path, the forest exit | 30 fps at 24–26 ms of GPU | no log by scene | 30; 20 once the GPU cap falls below about 760–830 MHz |
 | Kokiri standing spot | 30.2 fps, 1.4–3.3 ms to spare | no log by scene | 30, thin margin |
-| Kokiri village | 20.0 fps | F7 build at status 3: 7.4–8.6 in dense views | 20 |
+| Kokiri village | 20.0 fps | F7 build at status 3: 7.4–8.6 in dense views | 20. *Corrected 8 Dec 2026 (chain {{ours:L7.41}}):* on 4 Dec the porch facing the village ran 11.8–12.3 fps at the 20 cap at thermal status 0, cooled, with every clock at its top: the host CPU (42–44 ms) and the encoder (about 60 ms) miss the 50 ms slot ({{ours:D5.73}}, {{ours:C7.12}}) |
 | Hyrule Field; Castle Town market | 20.1; 22 fps | no log | 20 or lower |
 | Open scenes, area not recorded | – | official app, morning: median 17.7 | 20 |
 

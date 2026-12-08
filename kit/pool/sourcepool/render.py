@@ -111,7 +111,8 @@ def digest_md(reg: Registry, events: list[dict], state: dict, projects: dict, ha
          if by_hand or reg.by_hand else "") +
         ". Folders: [projects/](projects/README.md) · "
         "[pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · "
-        "[links/](links/README.md)" + (" · [history/](history/)" if has_history else "") + " · [data/](data/).",
+        "[links/](links/README.md) · [archive/](archive/README.md)" + (" · [history/](history/)" if has_history else "") +
+        " · [data/](data/).",
     ]
     failing = [f for f in state.get("failing") or [] if not f["id"].startswith("links:")]
     if failing:
@@ -353,6 +354,47 @@ def pages_md(reg: Registry, pages: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def archive_md(reg: Registry, archive: dict, pages: dict) -> str:
+    """archive/README.md: the tracker of what the pool and the Wayback Machine hold of each watched page."""
+    rows = (archive or {}).get("pages") or {}
+    lines = ["# Page archive and tracker", "", GENERATED, "",
+             "Every watched page's text, kept so a change can always be shown line by line: the pool's own "
+             "readings in `pages/<id>/YYYY-MM-DD.txt` (one per day the text changed, the newest "
+             f"{int((reg.settings.get('keep') or {}).get('page_versions', 30))} kept; older ones stay in git "
+             "history) and the Internet Archive's Wayback Machine's newest copy in `pages/<id>/wayback-YYYY-MM-DD.txt`. "
+             "When the earlier text is missing, a change is compared with the newest version here, else with the "
+             "Wayback Machine's copy, and the digest says which.", "",
+             "The Wayback Machine is asked weekly what it holds of each page (its CDX server): how many recent "
+             "captures with different content, the newest and the oldest. It is never asked about pages on sites "
+             "that refuse automated reading (`by_hand`, `refused_hosts`): reading them through an archive would get "
+             "around the refusal. When each source was last read is in [../data/state.json](../data/state.json) "
+             "(`page:<id>`, `wayback:<id>`).", "",
+             "A copy here is what the page said, not a measurement: it keeps the page's own label.", "",
+             "| Page | Label | Pool's versions | Last change | Wayback captures | Newest capture | Oldest capture | "
+             "Wayback copy | Copy matches pool's latest |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for pg in reg.pages:
+        e = rows.get(pg.id) or {}
+        wb = e.get("wayback") or {}
+        n = e.get("versions", 0)
+        ours = f"{n} ({nice(e['first_version'])} to {nice(e['last_version'])})" if n > 1 else \
+               (f"1 ({nice(e['first_version'])})" if n == 1 else "none yet")
+        status = wb.get("status")
+        caps = "not asked yet" if not status else ("none" if status == "none" else str(wb.get("captures", 0)))
+        copy = {None: "–", "ok": f"kept ({nice(wb.get('copy_of'))})", "robots": "refused (robots.txt)",
+                "blocked": "refused (bot check)", "empty": "no text", "too large": "too large"}.get(
+                    wb.get("copy"), str(wb.get("copy")))
+        match = {True: "yes", False: "no"}.get(wb.get("matches_latest"), "–")
+        lines.append(f"| [{pg.id}]({pg.url}) | [{pg.label}] | {ours} | "
+                     f"{nice(e['last_change']) if e.get('last_change') else '–'} | {caps} | "
+                     f"{nice(wb['newest']) if wb.get('newest') else '–'} | "
+                     f"{nice(wb['oldest']) if wb.get('oldest') else '–'} | {copy} | {match} |")
+    if reg.by_hand:
+        lines += ["", "Not tracked (their sites ask crawlers not to read them): " +
+                  ", ".join(f"[{pg.id}]({pg.url})" for pg in reg.by_hand) + "."]
+    return "\n".join(lines) + "\n"
+
+
 def news_month_md(month: str, items: list[dict]) -> str:
     t = dt.date.fromisoformat(month + "-01")
     lines = [f"# News, {t.strftime('%B')} {t.year}", "", GENERATED, "",
@@ -539,6 +581,7 @@ def render(paths: Paths, reg: Registry, now: dt.datetime | None = None, log=prin
     ev = Events((prev["events"] or {}).get("events") or [], today)
     projects = build.build_projects(reg, recs, (prev["projects"] or {}).get("projects") or {}, ev, now)
     pages = build.build_pages(reg, recs, (prev["pages"] or {}).get("pages") or {}, ev, paths)
+    archive = build.build_archive(reg, recs, prev["archive"] or {}, pages, paths)
     vendor = build.build_vendor(reg, recs, prev["vendor"] or {}, ev)
     news = build.build_news(reg, recs, prev["news"] or {}, ev, now)
     links = build.build_links(reg, recs, prev["links"] or {}, ev)
@@ -559,7 +602,7 @@ def render(paths: Paths, reg: Registry, now: dt.datetime | None = None, log=prin
         changed.append(str(path.relative_to(paths.pool)))
     data = paths.data
     for name, obj in (("projects", {"projects": projects}), ("pages", {"pages": pages}), ("vendor", vendor),
-                      ("news", news), ("links", links), ("events", {"events": current})):
+                      ("news", news), ("links", links), ("archive", archive), ("events", {"events": current})):
         if build.write_json(data / f"{name}.json", obj):
             changed.append(f"data/{name}.json")
     build.write_json(data / "state.json", {"rendered": now.isoformat(), **state})
@@ -574,6 +617,7 @@ def render(paths: Paths, reg: Registry, now: dt.datetime | None = None, log=prin
             old.unlink()
             changed.append(f"projects/{old.name} (removed)")
     put("pages/README.md", pages_md(reg, pages))
+    put("archive/README.md", archive_md(reg, archive, pages))
     by_month: dict[str, list[dict]] = {}
     for item in (news.get("items") or {}).values():
         if item.get("date"):

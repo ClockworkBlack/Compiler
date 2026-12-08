@@ -35,6 +35,22 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(cfg["screenSize"], "1280x720")
         self.assertIn("STEAM app 271590", desc)
 
+    def test_enhanced_manifest_launches_the_probed_set_up(self):
+        # kit/wine/ENHANCED.md, step 4: Steam app 3240220, Turnip Gen8 V30 at 1280x720, -nobattleye, no environment
+        m = manifest.load("gtav-enhanced")
+        path = manifest.pick_path(m, 3)
+        args, desc = manifest.launch_args(m, path)
+        cfg = json.loads(args[args.index("container_config") + 1])
+        self.assertEqual(cfg, {"screenSize": "1280x720", "graphicsDriver": "Wrapper",
+                               "graphicsDriverVersion": "Turnip Gen8 V30", "execArgs": "-nobattleye"})
+        self.assertNotIn("envVars", cfg)                  # no WINEDLLOVERRIDES, no STEAMHOST_LAUNCH_PARAMS
+        self.assertIn("STEAM app 3240220", desc)
+        self.assertEqual((path["frame_pacing"]["user_cap"], m["targets"]["sustained_fps"]), (30, 30))
+        settings = " ".join(path["settings_in_app"])
+        for needle in ("VKD3D Feature Level 12_0", "VKD3D Version 3.1", "proton-11.0-2-arm64ec-7014",
+                       "FEXCore Preset Intermediate", "FPS limiter"):
+            self.assertIn(needle, settings)
+
     def test_placeholder_launch_is_refused(self):
         m = manifest.load("oot-switch2")
         with self.assertRaises(manifest.ManifestError):

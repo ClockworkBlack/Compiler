@@ -29,6 +29,7 @@ Optional: GitHub answers 1,000 requests an hour for the workflow's own token, so
 | The news feeds in [registry/feeds.yaml](registry/feeds.yaml), only items with our words | daily or weekly | [news/](news/README.md) |
 | Samsung's firmware listing for SM-F966U1, and Steam's news for GTA V Legacy and Enhanced | daily | [vendor/](vendor/README.md) |
 | Every other page the research cites (about 930): does it still open | monthly | [links/](links/README.md) |
+| What the Internet Archive's Wayback Machine holds of each watched page: its newest captures, its oldest, and its newest copy | weekly | [archive/](archive/README.md) |
 
 It reads what the sources publish about themselves: release lists, pull request states, page text, feed headlines. It never downloads a release, an APK, firmware or a game file.
 
@@ -44,6 +45,21 @@ It reads what the sources publish about themselves: release lists, pull request 
 NFL Street Reborn's site sometimes answers with a bot check (it did on the third check, not on the second): the pool then leaves it alone for a week and tries again.
 
 The pool never tries to get past a refusal: the whole sites are in registry/settings.yaml `refused_hosts`, single pages in `by_hand` in registry/pages.yaml.
+
+## Page history
+
+Until 8 December 2026 a page's earlier text lived only in the work folder (the Actions cache), so when that was lost a change could only say "the earlier text was not kept". Now every new text of a watched page is committed to [archive/](archive/README.md), and a change is compared with, in order: the work folder's copy, the newest committed version, or the Wayback Machine's newest copy (the digest then says "against the Wayback Machine's copy of" a date). The Wayback Machine is asked only about pages in `pages`, never about `by_hand` pages or refused sites: reading them through an archive would get around their refusal. Its capture lists come from its documented CDX server; a copy's text is read like any page, robots.txt included.
+
+## Sources added for the audit's expert gaps (8 December 2026)
+
+The audit of 3 December found four things no source covered. Each is now watched, from official sources only:
+
+- **AOSP's thermal and frame-timing code:** the ThermalManagerService, HintManagerService, GameManagerService and SurfaceFlinger FrameTracker source files on android.googlesource.com, Android's frame pacing and ADPF pages, and Perfetto's GPU and FrameTimeline pages; Perfetto's releases (projects.yaml `perfetto`).
+- **Qualcomm's driver notes:** Qualcomm's Adreno developer guide (best practices, overview, spec sheets) on docs.qualcomm.com, and its Adreno kernel driver (KGSL) project at CodeLinaro.
+- **The measurement literature:** four arXiv searches (thermal throttling on phones, mobile GPU clock scaling, benchmarking method on phones, frame time in mobile games), newest first, as [report].
+- **Samsung's kernel source:** opensource.samsung.com asks crawlers not to read it, so it is listed under "Check by hand" in [pages/](pages/README.md), to open when a new firmware build appears.
+
+Every page but three was opened by the pool's own link check on 4–5 December (HTTP 200, robots.txt allowing it); the three on the same site and address form (the main-branch HintManagerService and GameManagerService views, the arXiv API) are confirmed by the first run.
 
 ## How far to trust each line
 
@@ -78,6 +94,7 @@ The other sections list the rest: merges, quoted code that changed, pages that c
 | [news/](news/README.md) | Matching news, one file a month |
 | [vendor/](vendor/README.md) | Firmware listings and Steam news |
 | [links/](links/README.md) | Cited pages that no longer open or moved, citations of look-alike copies, old addresses, quoted code that left its branch |
+| [archive/](archive/README.md) | Every watched page's text, one file per day it changed (`pages/<id>/YYYY-MM-DD.txt`), the Wayback Machine's newest copy beside it, and the tracker of what the pool and the Wayback Machine each hold |
 | history/ | Days older than the digest keeps (appears after the first 45 days) |
 | [data/](data) | The same facts as JSON, for scripts and Claude sessions; `data/state.json` says when it last ran and what each source answered |
 | [registry/](registry) | What to read and why. **The only files here to edit by hand**; everything else is written by the pipeline |

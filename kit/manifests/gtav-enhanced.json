@@ -1,0 +1,125 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "gtav-enhanced",
+  "title": "Grand Theft Auto V Enhanced (story mode, DirectX 12)",
+  "category": "store_pc",
+  "status": "untested-on-fold7",
+  "user_supplied": [
+    {
+      "kind": "install",
+      "note": "Steam app 3240220, part of the same purchase as Legacy; about 105 GB, downloaded in GameNative (Library > Grand Theft Auto V Enhanced > Install) on Wi-Fi with the phone on the charger. Steam lists no CD key for it, so Rockstar should activate it from the Steam link alone (untested)"
+    }
+  ],
+  "paths": [
+    {
+      "rank": 3,
+      "kind": "gamenative-x64",
+      "backend": "gamenative",
+      "status": "primary",
+      "app": {
+        "package": "app.gamenative",
+        "min_version": "1.4.1",
+        "note": "Keep 1.4.1 for the GTA V tests (chain C16.1); 1.4.2 only between GTA V tests (STATE.md, open item 12)"
+      },
+      "launch": {
+        "game_source": "STEAM",
+        "app_id": 3240220,
+        "note": "Steam app 3240220 is GTA V Enhanced. GameNative's own Rockstar stand-in signs in and starts the game; if it does not, the fallback is Rockstar's own launcher through STEAMHOST_LAUNCH_PARAMS (kit/wine/ENHANCED.md, after step 5), which needs open item 6's launcher run on 7014 first"
+      },
+      "container": {
+        "screenSize": "1280x720",
+        "graphicsDriver": "Wrapper",
+        "graphicsDriverVersion": "Turnip Gen8 V30",
+        "execArgs": "-nobattleye"
+      },
+      "env": {},
+      "settings_in_app": [
+        "Before the first start: Developer options > Disable child process restrictions on, and the five settings chain C17.5 lists read and written down (kit/wine/ENHANCED.md)",
+        "The game's menu > Edit container > General: Launch Steam Client on, Steam Type Headless; Wine Version proton-11.0-2-arm64ec-7014 (F7 Wine); Screen Size 1280x720 (16:9); Exec Arguments -nobattleye (Rockstar's switch for story mode without BattlEye; untested for Enhanced)",
+        "Graphics: DX Wrapper VKD3D; VKD3D Version 3.1 (GameNative's default 2.14.1 predates the game); VKD3D Feature Level 12_0, never 12_1 or 12_2 (chain C15.3); Graphics Driver Wrapper; Graphics Driver Version Turnip Gen8 V30, the driver the DirectX 12 probe passed on (2 Dec 2026; chain D8.27, C12.3). Leave Upscaling Resolution Disabled",
+        "Emulation: FEXCore Preset Intermediate (the container's default)",
+        "Environment: nothing. No STEAMHOST_LAUNCH_PARAMS (the stand-in starts the game) and no WINEDLLOVERRIDES (it would take DXVK and VKD3D-Proton from the game). If the game stops with a shader or DirectX 12 error, delete GameNative's VKD3D_SHADER_MODEL=6_0 line and start once more (chain L15.19, S15.15)",
+        "Settings > Emulation: Upload FEX code maps off (Upload FEX code data in later builds), and Enable Anti-Cheat off in 1.4.2 (chain L13.23)",
+        "In the game: the lowest quality steps; Enable Ray Tracing, Frame Scaling, frame generation, VSync and Frame Limit off",
+        "FPS limiter (the in-session quick menu): off only for the first five-minute cold reading of uncapped city driving from a cool start (kit/wine/ENHANCED.md, step 5); after that 30 from the first minute, Automatic FPS reduction off",
+        "Stop rules (ENHANCED.md, step 5): at most three launches; stop at a launcher or activation failure with no setting to fix it, at two crashes or kills in one session, or when the uncapped reading stays under about 43 fps (a 30 fps floor needs about 30 / 0.7). Enhanced needs no code: if a code screen appears, close it and send the logs"
+      ],
+      "frame_pacing": {
+        "refresh_hz": 120,
+        "user_cap": 30,
+        "adaptive_cap": false,
+        "note": "Cap 30 with GameNative's FPS limiter, adaptive off, as for Legacy; the one uncapped reading comes first and is judged by hand, not by the floor test. The floor test after a pass runs 25 to 30 minutes (f7 bench --manifest gtav-enhanced --target 30, 21 minutes at the least)"
+      },
+      "driver_order": [
+        "Turnip Gen8 V30 (GameNative's default for Adreno 830-839): starts the game (chain C12.3)",
+        "Before the first start, the DirectX 12 probe on each of V30, V30 with FD_DEV_FEATURES=supports_double_threadsize=0, System, Turnip Gen8 V38 and a Banners-AIO of 24 Nov 2026 or later (kit/wine/ENHANCED.md, step 2, item 5): a driver that fails pass 2's 12_0 or the tiled buffer and texture lines is out",
+        "After a first start: the driver A/B of research/turnip-adreno830/06, V30 against that Banners-AIO with nolrz set the same on both (chain O12.2); V38's own A/B after it (O17.6). System is no option for Enhanced: Qualcomm's driver lacks sparse aliasing, so VKD3D-Proton would most likely stop at 11_1 (untested; chain C15.2)"
+      ],
+      "driver_order_note": "Every launch the kit makes from this path (f7 ab, f7 repeat, f7 bench --launch) sets Turnip Gen8 V30 and Exec Arguments -nobattleye for that start (chain D8.47, L8.19). So start a driver arm other than V30 by hand: f7 bench without --launch, or f7 ab with --no-launch",
+      "observability": {
+        "logcat_patterns": [
+          "PowerTuner (cap changes)",
+          "IntentLaunchManager (the launch override)",
+          "err: lines from Wine",
+          "f7diag: events from F7 Wine 7014 (process.start with fex_tso and vkd3d_fl, dll.load, msgbox.show)"
+        ],
+        "device_logs": "Download/F7: wine-events.log (dll.load: each graphics library and whether it is Wine's own or native; msgbox.show: GTA V's fatal errors such as ERR_GFX_D3D_NOD3D12), vkd3d-GTA5_Enhanced.log, GTA5_Enhanced_dxgi.log. Read them with f7 winediag collect, then analyze. After the run, the game's menu > Export last run metrics, read with f7 report <file>"
+      }
+    },
+    {
+      "rank": 5,
+      "kind": "stream",
+      "backend": "moonlight",
+      "status": "fallback",
+      "launch": {
+        "package": "com.limelight"
+      },
+      "settings_in_app": [
+        "Stream from your PC at 60 fps until the GameNative route has worked on the phone"
+      ],
+      "frame_pacing": {
+        "refresh_hz": 120,
+        "user_cap": 60
+      }
+    }
+  ],
+  "ab_tests": [
+    {
+      "id": "driver",
+      "question": "Turnip Gen8 V30 or a Banners-AIO Turnip of 24 Nov 2026 or later, once Enhanced runs (chain O12.2)?",
+      "a": {
+        "label": "Turnip Gen8 V30"
+      },
+      "b": {
+        "label": "Banners-AIO",
+        "in_app": "Settings > Emulation > Driver Manager > Import ZIP from device, then the game's menu > Edit container > Graphics > Graphics Driver Version: the Banners-AIO; Environment: TU_DEBUG=noconform,nolrz so nolrz matches V30"
+      },
+      "note": "Only after a first start on V30 and only between drivers that passed the probe. The kit's launch sets V30, so run this test with --no-launch and start each arm by hand. One uncounted warm-up per new driver, then counted runs from cool starts (f7 ab's start check refuses a warm one)."
+    }
+  ],
+  "targets": {
+    "sustained_fps": 30,
+    "minutes": 30,
+    "grade": "no basis yet: Enhanced has never started in GameNative on any phone, and it needs more CPU than Legacy (about 8-9 W against 3 W on a Steam Deck at a 40 fps target; FPS research 04, section 8)",
+    "cold_reading": "five minutes of uncapped city driving from a cool start; under about 43 fps means a 30 fps floor is out of reach"
+  },
+  "known_issues": [
+    "never launched on the phone; the DirectX 12 probe passed on Wine 7014 and Turnip Gen8 V30 (2 Dec 2026): feature level 12_0 real, shader model 6.6 without GameNative's override, tiled resources, no ray tracing or mesh shaders",
+    "the probe cannot show whether d3d12core.dll loads before the game checks for it, the check that stopped Enhanced on a Mac stack (ERR_GFX_D3D_NOD3D12)",
+    "GameNative's Rockstar stand-in is listed as never run with Enhanced, and failed in the only GameNative Enhanced report found (audit of 3 Dec 2026, file 05)",
+    "GTA Online needs BattlEye and does not run under Wine: story mode only"
+  ],
+  "evidence": [
+    {
+      "claim": "The DirectX 12 probe reached 12_0 and shader model 6.6 on Turnip Gen8 V30 with Wine 7014",
+      "source": "kit/wine/results/2026-12-02-d3d12-probe-1.txt; chain D8.27",
+      "grade": "measured on the Fold 7"
+    },
+    {
+      "claim": "Container settings: VKD3D 3.1, Feature Level 12_0, Turnip Gen8 V30, Intermediate, -nobattleye, no environment lines",
+      "source": "kit/wine/ENHANCED.md, step 4",
+      "grade": "protocol"
+    }
+  ],
+  "results": []
+}

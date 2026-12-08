@@ -2,7 +2,7 @@
 
 Written 4–5 December 2026 by a research agent from a brief built on this repository; the agent could not open the repository itself and worked from the brief's summaries of the 3–4 Dec runs. It follows [Report 13](../13-measurement-gaps/README.md) and answers the three gaps the [3 Dec audit](../../audit/2026-12-03/README.md) named.
 
-**Read first:** the staged lines in [chain-inbox/2026-12-05-expert-measurement-gaps](../../chain-inbox/2026-12-05-expert-measurement-gaps/README.md). They were checked against the phone's logs and windows, and they overrule this report where they differ:
+**Read first:** the staged lines in [chain-inbox/2026-12-05-expert-measurement-gaps](../../chain-inbox/2026-12-05-expert-measurement-gaps/README.md) (a full copy, every line kept and with where each was folded on the line of work merged on 8 Dec, in [staged-2026-12-05](staged-2026-12-05/README.md)). They were checked against the phone's logs and windows, and they overrule this report where they differ:
 
 - α is 0.86 (95 % 0.83–0.98) from the windows, not 0.91 (0.77–1.05) as below;
 - the encoder did **not** speed up with more CPU clock (58 ms in run A, 61 ms in run E), so the prediction of 45.8 ms at the top cap and the "raise its clock" fix below are not supported;

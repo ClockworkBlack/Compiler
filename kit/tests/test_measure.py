@@ -183,6 +183,30 @@ class BenchParseTest(unittest.TestCase):
         self.assertEqual((sm["thermal"]["power_w_avg"], sm["thermal"]["power_samples_skipped"]), (6.0, 1))
         self.assertIn("the phone was on external power during the run", sm["floor"]["reasons"])
         self.assertTrue(os.path.isfile(os.path.join(d, "summary.md")))
+        # a run that started warm (f7 ab or f7 repeat with --start-check void), and the screen context
+        with open(os.path.join(d, "run.json"), "w") as fh:
+            json.dump({"label": "t", "package": "app.gamenative", "target_fps": 30, "refresh_hz": 120, "minutes": 2,
+                       "start_context": {"screen_brightness": 128, "adaptive_brightness": False, "siop_level": 0},
+                       "start_check": {"thermal_status": 2, "headroom": 0.91},
+                       "start_void": "Thermal status 2 (moderate): wait for 0 (none)."}, fh)
+        sm = bench.summarise_dir(d)
+        self.assertEqual(sm["floor"]["result"], "void")
+        self.assertIn("the run started warm (the start check failed: Thermal status 2 (moderate): wait for 0 (none).)",
+                      sm["floor"]["reasons"])
+        with open(os.path.join(d, "summary.md"), encoding="utf-8") as fh:
+            md = fh.read()
+        self.assertIn("start brightness 128 (adaptive off), sys.siop.level 0; end not read", md)
+        self.assertIn("- Start check: thermal status 2, headroom 0.91", md)
+        self.assertIn("**This run started warm and does not count:**", md)
+
+    def test_screen_and_siop_context(self):
+        c = bench.parse_context("brightness 128\nbrightness_mode 1\nsiop 2\n")
+        self.assertEqual(c, {"screen_brightness": 128, "adaptive_brightness": True, "siop_level": 2})
+        c = bench.parse_context("brightness Exception\nbrightness_mode 0\nsiop \n")
+        self.assertEqual(c, {"screen_brightness": None, "adaptive_brightness": False, "siop_level": None})
+        self.assertEqual(bench._context_text(None), "not read")
+        self.assertEqual(bench._context_text({"screen_brightness": 128, "adaptive_brightness": True, "siop_level": 2}),
+                         "brightness 128 (adaptive on), sys.siop.level 2")
 
 
 class LadderTest(unittest.TestCase):

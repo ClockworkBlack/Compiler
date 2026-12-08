@@ -69,9 +69,10 @@ jobs:
       POOL_WORK: ${{ github.workspace }}/.pool-work
       GITHUB_TOKEN: ${{ github.token }}
       # one project per forge (GitHub, a GitHub mirror, two Forgejo servers), every watched page and feed, the
-      # vendor channels, and the link check on four sites (one with a bot check, one whose robots.txt says no)
+      # vendor channels, the Wayback Machine for three pages, and the link check on four sites (one with a bot
+      # check, one whose robots.txt says no)
       SMOKE: >-
-        p:banana-native,p:gamenative,p:wine,p:magicbeandev-longshot,page:*,feed:*,fw:*,steam:*,links:docs.mesa3d.org,links:en.wikipedia.org,links:nflstreetreborn.com,links:support.rockstargames.com
+        p:banana-native,p:gamenative,p:wine,p:magicbeandev-longshot,page:*,feed:*,fw:*,steam:*,wayback:gn-gtav-enhanced,wayback:fex-wiki-gtav-enhanced,wayback:aosp-thermal-manager,links:docs.mesa3d.org,links:en.wikipedia.org,links:nflstreetreborn.com,links:support.rockstargames.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -29,6 +29,7 @@ It was made for GTA V Legacy's *Activation Required*: on the Fold 7, Rockstar's 
 
 1. On GitHub: **Actions** > **F7 proton-wine build** > **Run workflow**, defaults as they are. The first build took about an hour; with the build cache, the later ones checked took 7 to 9 minutes.
 2. The run's page lists the artifact **proton-11.0-2-arm64ec-7001**: a zip holding the `.wcp`, `build-info.txt` and `SHA256SUMS`. With **publish_release** ticked, the `.wcp` is also attached to a prerelease of this repository, which downloads on the phone directly.
+3. *Added 8 Dec 2026 (audit of 3 Dec, fix 16):* for the rebuild with PR #142, set `base_ref` to `63a44331fa731813d55cea5f5e914c5995e4033b`, leave `version_code` blank and tick **publish_release**: the package is then **proton-11.0-2-arm64ec-7015**, a new name, so a container can never switch Wine without its Wine Version field changing (the workflow refuses 7001–7014 on that base; with the old base, blank still gives 7001).
 
 The workflow first checks the SHA-256 code on an ARM64 runner, then builds Wine with GameNative's own scripts and toolchains, checks that the patched code is in the DLLs, and packages it the way GameNative's releases are packaged. The package is not stored in this repository.
 

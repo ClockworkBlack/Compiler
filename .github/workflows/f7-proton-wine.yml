@@ -19,8 +19,9 @@ on:
         description: "GameNative/proton-wine commit the patches apply to (tag proton-11.0-2-20261120)"
         default: "a23e5548d1e4d8073f2a5a7ce5722cce05c4fda2"
       version_code:
-        description: "versionCode in profile.json: the package installs as proton-11.0-2-arm64ec-<this>"
-        default: "7001"
+        description: "versionCode in profile.json: the package installs as proton-11.0-2-arm64ec-<this>. Leave blank: 7015 when base_ref is 63a44331fa (the PR #142 rebuild), else 7001"
+        required: false
+        default: ""
       prefix_pack_ref:
         description: "GameNative/bionic-prefix-files commit to take prefixPack-arm64ec-11.txz from"
         default: "6286ac456e4a8376e053ce1ce4f565bd37cc4af4"
@@ -34,6 +35,9 @@ permissions:
 
 env:
   BASE_REF: ${{ inputs.base_ref || 'a23e5548d1e4d8073f2a5a7ce5722cce05c4fda2' }}
+  # A blank version_code keeps the old default (7001) on the old base, and gives the PR #142 rebuild
+  # on 63a44331fa a new number (7015), so it never installs under an earlier F7 build's name.
+  VERSION_CODE: ${{ inputs.version_code || (startsWith(inputs.base_ref, '63a44331fa') && '7015') || '7001' }}
 
 jobs:
   sha256-armv8:
@@ -142,16 +146,25 @@ jobs:
           retention-days: 30
 
   build:
-    name: Build proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp
+    name: Build proton-11.0-2-arm64ec-${{ inputs.version_code || (startsWith(inputs.base_ref, '63a44331fa') && '7015') || '7001' }}.wcp
     if: github.event_name == 'workflow_dispatch'
     needs: sha256-armv8
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:
-      VERSION_CODE: ${{ inputs.version_code }}
       PREFIX_PACK_REF: ${{ inputs.prefix_pack_ref }}
       PROTON_VERSION: "11.0-2"
     steps:
+      - name: Refuse an earlier F7 build's number on the PR #142 base
+        run: |
+          echo "base $BASE_REF, version_code $VERSION_CODE"
+          case "$BASE_REF" in 63a44331fa*)
+            if [ "$VERSION_CODE" -ge 7001 ] && [ "$VERSION_CODE" -le 7014 ]; then
+              echo "::error::7001-7014 are builds on a23e5548d1; give the 63a44331fa rebuild 7015 or a later free number (leave version_code blank for 7015)"
+              exit 1
+            fi;;
+          esac
+
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" \
@@ -406,7 +419,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: proton-11.0-2-arm64ec-${{ inputs.version_code }}
+          name: proton-11.0-2-arm64ec-${{ env.VERSION_CODE }}
       - uses: actions/download-artifact@v4
         with:
           name: f7d3d12probe
@@ -414,9 +427,9 @@ jobs:
       - name: Create the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: f7-proton-11.0-2-arm64ec-${{ inputs.version_code }}-run${{ github.run_number }}
+          TAG: f7-proton-11.0-2-arm64ec-${{ env.VERSION_CODE }}-run${{ github.run_number }}
         run: |
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
+            --title "F7 Proton 11.0-2 arm64ec $VERSION_CODE (test build)" \
             --notes-file build-info.txt \
-            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe
+            "proton-11.0-2-arm64ec-$VERSION_CODE.wcp" SHA256SUMS probe/f7d3d12probe.exe

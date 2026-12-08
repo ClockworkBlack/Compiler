@@ -44,6 +44,8 @@ class PrepTest(unittest.TestCase):
         self.assertFalse(prep.PRIVATE["e-mail address"].search("vendor.samsung.hardware.thermal@1.0 and health@2.1-service"))
         self.assertFalse(prep.PRIVATE["device serial"].search("Reproducibility Guidelines; recommended"))
         self.assertTrue(prep.PRIVATE["device serial"].search("serial R5CX12AB34C"))
+        self.assertTrue(prep.PRIVATE["device serial"].search("adb -s R5CX12AB34Z shell"))
+        self.assertFalse(prep.PRIVATE["device serial"].search("robustness2 and swapchain"))
         self.assertFalse(prep.PRIVATE["time zone"].search('SSRM "PST … (W:15)"'))
         self.assertFalse(prep.PRIVATE["home or temp path"].search("/data/local/tmp/dolphin and /tmp/perf-1.map"))
         self.assertTrue(prep.PRIVATE["home or temp path"].search("/home/user/x"))

@@ -17,7 +17,7 @@ from .paths import Paths
 from .registry import Project, Registry
 from .textmatch import haystack
 
-DATA_FILES = ("projects", "pages", "vendor", "news", "links", "events", "state")
+DATA_FILES = ("projects", "pages", "vendor", "news", "links", "events", "state", "archive")
 MAX_LIST = 30
 DIFF_LINES = 8
 
@@ -375,9 +375,50 @@ def build_projects(reg, recs_by_source, prev_all: dict, ev: Events, now) -> dict
 
 
 # ---------------------------------------------------------------------------------------------- watched pages
+VERSION_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}\.txt$")
+WAYBACK_NAME = re.compile(r"^wayback-\d{4}-\d{2}-\d{2}\.txt$")
+
+
+def page_dir(paths: Paths, pid: str) -> Path:
+    return paths.archive / "pages" / pid
+
+
+def versions(paths: Paths, pid: str, wayback: bool = False) -> list[Path]:
+    """The committed copies of a page's text, oldest first: the pool's own readings (YYYY-MM-DD.txt, one per day
+    the text changed) or the Wayback Machine's (wayback-YYYY-MM-DD.txt)."""
+    d = page_dir(paths, pid)
+    rx = WAYBACK_NAME if wayback else VERSION_NAME
+    return sorted(p for p in d.glob("*.txt") if rx.match(p.name)) if d.is_dir() else []
+
+
+def _keep_newest(files: list[Path], keep: int) -> None:
+    for old in files[: max(0, len(files) - max(1, keep))]:
+        old.unlink()
+
+
+def save_version(paths: Paths, pid: str, day: str, text: str, keep: int) -> bool:
+    """Commit today's text of a page as its newest version, unless the newest version already holds it."""
+    have = versions(paths, pid)
+    if have and have[-1].read_text(encoding="utf-8", errors="replace") == text:
+        return False
+    d = page_dir(paths, pid)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{day}.txt").write_text(text, encoding="utf-8")
+    _keep_newest(versions(paths, pid), keep)
+    return True
+
+
 def build_pages(reg, recs_by_source, prev_all: dict, ev: Events, paths: Paths) -> dict:
+    """The watched pages. Each change is compared with the text it replaced, taken from (in order) the work
+    folder's snapshot, the newest committed version in archive/pages/<id>/, or the Wayback Machine's newest
+    capture (labelled as such). Every new text is committed there as a version, so the comparison survives a lost
+    work folder."""
+    from .web import text_hash
+    from .wayback import ts_day
+
     out = {}
     paths.snapshots.mkdir(parents=True, exist_ok=True)
+    keep = int((reg.settings.get("keep") or {}).get("page_versions", 30))
     for pg in reg.pages:
         prev = prev_all.get(pg.id) or {}
         rec = next(iter(recs_by_source.get(f"page:{pg.id}", [])), None)
@@ -395,28 +436,91 @@ def build_pages(reg, recs_by_source, prev_all: dict, ev: Events, paths: Paths) -
             entry["hash"] = m.get("hash")
             if prev.get("read") and prev.get("hash") and prev["hash"] != m.get("hash"):
                 entry["changed"] = ev.today
-                detail, hits = [], []
+                earlier, against = None, ""
                 if snap.exists():
-                    added, removed = diff_lines(snap.read_text(encoding="utf-8", errors="replace"), rec["text"])
+                    earlier = snap.read_text(encoding="utf-8", errors="replace")
+                else:
+                    ours = versions(paths, pg.id)
+                    if ours:
+                        earlier = ours[-1].read_text(encoding="utf-8", errors="replace")
+                        if text_hash(earlier) != prev["hash"]:
+                            against = f"the pool's copy of {nice(ours[-1].stem)}"
+                    else:
+                        wb = next(iter(recs_by_source.get(f"wayback:{pg.id}", [])), None)
+                        wm = (wb or {}).get("meta") or {}
+                        if wb and wm.get("text_status") == "ok" and wb.get("text") and wm.get("hash") != m.get("hash"):
+                            earlier = wb["text"]
+                            against = f"the Wayback Machine's copy of {nice(ts_day(wm.get('text_ts', '')))}"
+                detail, hits = [], []
+                if earlier is not None:
+                    added, removed = diff_lines(earlier, rec["text"])
                     detail = [f"added: {q(x, 200)}" for x in added[:DIFF_LINES]] + \
                              [f"removed: {q(x, 200)}" for x in removed[:DIFF_LINES]]
                     more = len(added) + len(removed) - len(detail)
                     if more > 0:
                         detail.append(f"… and {more} more lines")
                     hits = rules_for(reg, "page", "", "\n".join(added + removed))
-                    summary = f"{len(added)} lines added, {len(removed)} removed"
+                    summary = f"{len(added)} lines added, {len(removed)} removed" + \
+                              (f", against {against}" if against else "")
                 else:
                     summary = "the earlier text was not kept, so no line comparison"
                 ev.add(f"page:{pg.id}:{m.get('hash')}", "look" if hits else "page",
                        f"**{q(entry['title'] or pg.id, 120)}** changed ({summary}) {label} {pg.url}", detail=detail,
                        why=" ".join(x for x in (why_of(hits), pg.why if hits else "") if x))
             snap.write_text(rec["text"] or "", encoding="utf-8")
+            if rec["text"]:
+                save_version(paths, pg.id, entry["changed"] or ev.today, rec["text"], keep)
         elif m.get("status") == "gone" and prev.get("read") and prev.get("status") != "gone":
             ev.add(f"pagegone:{pg.id}:{ev.today}", "page",
                    f"**{q(entry['title'] or pg.id, 120)}** no longer opens (HTTP {m.get('http')}) {label} {pg.url}",
                    why=pg.why)
         out[pg.id] = {k: v for k, v in entry.items() if v not in (None, "")}
     return out
+
+
+# ---------------------------------------------------------------------------------------------- the archive tracker
+def build_archive(reg, recs_by_source, prev: dict, pages: dict, paths: Paths) -> dict:
+    """The tracker: for every watched page, what the pool itself has kept (versions in archive/pages/<id>/) and what
+    the Wayback Machine holds (its newest captures, its oldest, whether its newest copy matches the pool's latest
+    text). Also commits the Wayback Machine's newest copy beside the pool's own versions. No read times: those
+    change every run and live in data/state.json, so a quiet run changes nothing here."""
+    from .wayback import ts_day
+
+    wb_set = reg.settings.get("wayback") or {}
+    keep_copies = int(wb_set.get("keep_copies", 3))
+    prev_pages = (prev or {}).get("pages") or {}
+    out = {}
+    for pg in reg.pages:
+        old = prev_pages.get(pg.id) or {}
+        ours = versions(paths, pg.id)
+        entry = {"url": pg.url, "label": pg.label, "versions": len(ours),
+                 "first_version": ours[0].stem if ours else None, "last_version": ours[-1].stem if ours else None,
+                 "last_change": (pages.get(pg.id) or {}).get("changed")}
+        rec = next(iter(recs_by_source.get(f"wayback:{pg.id}", [])), None)
+        if rec is None:
+            wb = dict(old.get("wayback") or {})
+        else:
+            m = rec["meta"]
+            caps = m.get("captures") or []
+            wb = {"status": m.get("status"), "captures": len(caps),
+                  "newest": ts_day(caps[0]["ts"]) if caps else None,
+                  "oldest": ts_day(m.get("first", "")) or None,
+                  "copy": m.get("text_status"), "copy_of": ts_day(m.get("text_ts", "")) or None,
+                  "copy_hash": m.get("hash")}
+            if m.get("text_status") == "ok" and rec.get("text") and wb["copy_of"]:
+                d = page_dir(paths, pg.id)
+                f = d / f"wayback-{wb['copy_of']}.txt"
+                if not f.exists():
+                    d.mkdir(parents=True, exist_ok=True)
+                    f.write_text(rec["text"], encoding="utf-8")
+                    _keep_newest(versions(paths, pg.id, wayback=True), keep_copies)
+        page_hash = (pages.get(pg.id) or {}).get("hash")
+        if wb.get("copy_hash") and page_hash:
+            wb["matches_latest"] = wb["copy_hash"] == page_hash
+        entry["wayback"] = {k: v for k, v in wb.items() if v not in (None, "")}
+        entry["wayback_copies"] = [p.stem.removeprefix("wayback-") for p in versions(paths, pg.id, wayback=True)]
+        out[pg.id] = {k: v for k, v in entry.items() if v not in (None, "", [])}
+    return {"pages": out}
 
 
 # ---------------------------------------------------------------------------------------------- vendor channels

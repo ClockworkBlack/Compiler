@@ -100,8 +100,9 @@ def events_from_texts(texts: Iterable[str]) -> List[Dict]:
     return out
 
 
-_DETAIL_ORDER = ("reason", "file", "path", "target_pid", "ms", "result", "status", "code", "module", "offset",
-                 "message", "parent_pid", "image", "cmdline", "dll_overrides", "build")
+_DETAIL_ORDER = ("reason", "name", "kind", "at_start", "caption", "text", "file", "path", "target_pid", "ms", "result",
+                 "status", "code", "module", "offset", "message", "parent_pid", "image", "cmdline", "dll_overrides",
+                 "fex_tso", "vkd3d_fl", "build")
 
 
 def describe_event(ev: Dict, width: int = 160) -> str:
@@ -157,6 +158,137 @@ def code_name(value) -> str:
     except ValueError:
         return ""
     return _CODES.get(n & 0xFFFFFFFF, "")
+
+
+# ── GTA V: which game, its graphics libraries, its message boxes, FEX's memory ordering ──
+
+LEGACY_EXE, ENHANCED_EXE = "GTA5.exe", "GTA5_Enhanced.exe"
+GAME_EXES = (LEGACY_EXE, ENHANCED_EXE, "f7d3d12probe.exe")
+_GAME_RX = re.compile(r"(?i)\b(gta5_enhanced\.exe|gta5\.exe)")
+
+
+def _exe_name(ev: Dict) -> str:
+    return os.path.basename(str(ev.get("exe") or "").replace("\\", "/"))
+
+
+def _games_started(events: List[Dict], gameprocess: str) -> List[str]:
+    """GTA V's executables seen starting, in the events (process.start) or Steam's process log."""
+    seen: List[str] = []
+    for ev in events:
+        if ev.get("ev") == "process.start":
+            for text in (_exe_name(ev), str(ev.get("image") or "")):
+                m = _GAME_RX.search(text)
+                if m:
+                    name = ENHANCED_EXE if "enhanced" in m.group(1).lower() else LEGACY_EXE
+                    if name not in seen:
+                        seen.append(name)
+    for m in _GAME_RX.finditer(gameprocess or ""):
+        name = ENHANCED_EXE if "enhanced" in m.group(1).lower() else LEGACY_EXE
+        if name not in seen:
+            seen.append(name)
+    return seen
+
+
+def _graphics_findings(events: List[Dict]) -> List[Dict]:
+    """Patch 0011's dll.load events (F7 Wine 7014): which graphics libraries each game process loaded, Wine's own
+    (builtin) or native (DXVK, VKD3D-Proton), and when d3d12core.dll came against d3d12.dll. No event marks the
+    creation of the first device, so the order is between the two libraries only (audit of 3 Dec 2026, file 05)."""
+    out: List[Dict] = []
+    loads = [e for e in events if e.get("ev") == "dll.load"]
+    if not loads:
+        return out
+    by_proc: Dict[Tuple, List[Dict]] = {}
+    for e in loads:
+        by_proc.setdefault((_exe_name(e), e.get("pid")), []).append(e)
+    for (exe, pid), evs in by_proc.items():
+        if exe.lower() not in [g.lower() for g in GAME_EXES]:
+            continue
+        names = {}
+        for e in evs:
+            names.setdefault(str(e.get("name", "")).lower(), e)
+        listed = ", ".join(f"{e.get('name')} ({e.get('kind')})" for e in list(names.values())[:12])
+        out.append(_finding("info", f"Graphics libraries {exe}[{pid}] loaded: {listed}"))
+        d3d12 = names.get("d3d12.dll")
+        core = names.get("d3d12core.dll")
+        if d3d12 and d3d12.get("kind") == "builtin":
+            out.append(_finding(
+                "error", f"{exe} loaded Wine's own d3d12.dll, not VKD3D-Proton's",
+                f"{d3d12.get('path') or ''}".strip(),
+                "The container is not on VKD3D: the game's menu > Edit container > Graphics > DX Wrapper VKD3D, "
+                "VKD3D Version 3.1, VKD3D Feature Level 12_0."))
+        elif d3d12:
+            out.append(_finding("ok", f"{exe} loaded VKD3D-Proton's d3d12.dll (native)", str(d3d12.get("path") or "")))
+        if d3d12 or exe == ENHANCED_EXE:
+            if core is None:
+                out.append(_finding(
+                    "info", f"{exe} never loaded d3d12core.dll in these events",
+                    "VKD3D-Proton loads it with the first device; on one Mac stack Enhanced looked for it first and "
+                    "stopped with ERR_GFX_D3D_NOD3D12 (kit/wine/ENHANCED.md, 'Not tested by the probe')."))
+            else:
+                when = ("when the program started (it imports it)" if core.get("at_start") is True else
+                        f"at {core.get('t')}, after d3d12.dll (at {d3d12.get('t')})" if d3d12 and
+                        str(core.get("t", "")) >= str(d3d12.get("t", "")) else
+                        f"at {core.get('t')}, before d3d12.dll" if d3d12 else f"at {core.get('t')}")
+                out.append(_finding("info", f"{exe} loaded d3d12core.dll {when} ({core.get('kind')})",
+                                    "No event marks the first device, so this is the order of the libraries only."))
+        dxgi = names.get("dxgi.dll")
+        if dxgi and dxgi.get("kind") == "builtin":
+            out.append(_finding("warn", f"{exe} loaded Wine's own dxgi.dll, not DXVK's",
+                                "A container-wide WINEDLLOVERRIDES (as the launcher once needed) takes DXVK and "
+                                "VKD3D-Proton from the game.",
+                                "Remove WINEDLLOVERRIDES from the game's Environment; Wine 7014's patch 0010 gives "
+                                "the launcher Wine's Direct3D by itself."))
+    return out
+
+
+def _msgbox_findings(events: List[Dict]) -> List[Dict]:
+    """Patch 0012's msgbox.show events: GTA V reports its fatal errors in a message box."""
+    out: List[Dict] = []
+    for e in [e for e in events if e.get("ev") == "msgbox.show"][:6]:
+        caption, text = str(e.get("caption") or ""), str(e.get("text") or "")
+        shown = (f"'{caption}': " if caption else "") + (text[:300] if text else "(no text)")
+        if "ERR_GFX_D3D_NOD3D12" in text or "NOD3D12" in caption:
+            out.append(_finding(
+                "error", f"{_exe_name(e)} showed ERR_GFX_D3D_NOD3D12: it got no DirectX 12 device", shown,
+                "Read the dll.load lines above: whether d3d12.dll was VKD3D-Proton's (native) and whether "
+                "d3d12core.dll loaded; then check DX Wrapper VKD3D and VKD3D Feature Level 12_0."))
+        elif re.search(r"\bERR_[A-Z0-9_]+", text):
+            out.append(_finding("error", f"{_exe_name(e)} showed a fatal error: "
+                                         f"{re.search(r'ERR_[A-Z0-9_]+', text).group(0)}", shown))
+        else:
+            out.append(_finding("warn", f"{_exe_name(e)} showed a message box", shown))
+    return out
+
+
+def _fex_findings(events: List[Dict]) -> List[Dict]:
+    """process.start's fex_tso (patch 0009 and later): FEX's TSO memory ordering per program. Empty means the
+    container's preset decides (Intermediate keeps TSO on; Performance turns it off)."""
+    out: List[Dict] = []
+    seen: Dict[str, str] = {}
+    levels: Dict[str, str] = {}
+    for e in events:
+        if e.get("ev") != "process.start" or "fex_tso" not in e:
+            continue
+        exe = _exe_name(e)
+        seen.setdefault(exe, str(e.get("fex_tso") or ""))
+        if e.get("vkd3d_fl"):
+            levels.setdefault(exe, str(e["vkd3d_fl"]))
+    if seen:
+        shown = ", ".join(f"{exe} {('TSO ' + v) if v else 'the preset'}" for exe, v in list(seen.items())[:10])
+        out.append(_finding("info", "FEX memory ordering by program (fex_tso)", shown + ". 1 is exact ordering (TSO); "
+                            "'the preset' means the container's FEXCore Preset decides."))
+        for exe in (LEGACY_EXE, ENHANCED_EXE):
+            if seen.get(exe) == "0":
+                out.append(_finding("warn", f"{exe} ran with FEX's TSO off",
+                                    "A random crash on a fast preset points here.",
+                                    "FEXCore Preset Intermediate (Edit container > Emulation), or "
+                                    f"WINE_F7_FEX_EXACT=Launcher.exe,RockstarService.exe,{exe}:tso"))
+    for exe, fl in levels.items():
+        if exe in (ENHANCED_EXE, "f7d3d12probe.exe") and fl not in ("12_0", "12.0"):
+            out.append(_finding("warn", f"{exe} ran with VKD3D_FEATURE_LEVEL {fl}",
+                                "12_1 claims rasterizer-ordered views and 12_2 ray tracing that Turnip does not have.",
+                                "Edit container > Graphics > VKD3D Feature Level 12_0 (chain C15.3)."))
+    return out
 
 
 # ── reading logs ─────────────────────────────────────────────────────────────
@@ -258,8 +390,9 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
         findings.append(_finding(
             "warn", "No F7 events in these files",
             "Either the container still runs another Wine version, or the events went somewhere not collected.",
-            "In GameNative, open the game's container settings and check that Wine version is "
-            "proton-11.0-2-arm64ec-7001. Run collect again right after the problem, so logcat still has it."))
+            "In GameNative, open the game's container settings and check that Wine Version is an F7 Wine build "
+            "(proton-11.0-2-arm64ec-7014, the current one). Run collect again right after the problem, so logcat "
+            "still has it."))
 
     # Image names (the Rockstar service's check of the launcher)
     fixed = [e for e in events if e.get("ev") == "image_name.drive_case_fixed"]
@@ -338,11 +471,16 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
             findings.append(_finding("error", f"{os.path.basename(m.group(1))} {m.group(2)} ended with {code} "
                                               f"({code_name(code & 0xFFFFFFFF) or hex(code & 0xFFFFFFFF)})"))
     gameprocess = joined("gameprocess")
-    if gameprocess:
-        if re.search(r"(?i)\bgta5\.exe", gameprocess):
-            findings.append(_finding("ok", "GTA5.exe was started"))
-        elif re.search(r"(?i)launcher\.exe", gameprocess):
-            findings.append(_finding("info", "Steam's process log shows the Rockstar launcher but no GTA5.exe"))
+    started = _games_started(events, gameprocess)
+    for exe in started:
+        findings.append(_finding("ok", f"{exe} was started" + (" (GTA V Enhanced)" if exe == ENHANCED_EXE else
+                                                                " (GTA V Legacy)" if exe == LEGACY_EXE else "")))
+    if gameprocess and not started and re.search(r"(?i)launcher\.exe|playgtav\.exe", gameprocess):
+        findings.append(_finding("info", "Steam's process log shows the Rockstar launcher but no game: neither "
+                                         f"{LEGACY_EXE} nor {ENHANCED_EXE} was started"))
+    findings += _graphics_findings(events)
+    findings += _msgbox_findings(events)
+    findings += _fex_findings(events)
 
     # Wine's own output (logcat or wine_debug.log)
     wine_text = joined("wine") + "\n" + joined("logcat")

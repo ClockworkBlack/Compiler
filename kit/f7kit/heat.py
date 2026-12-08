@@ -61,6 +61,10 @@ CHECK_SCRIPT = (
     "echo @@GPULEVEL; cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
     "echo @@MODEL; getprop ro.product.model; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
+    # recorded, not judged: they change a run's heat without being heat (audit of 3 Dec 2026, fix queue item 6)
+    "echo @@SCREEN; echo \"brightness $(settings get system screen_brightness 2>&1)\"; "
+    "echo \"mode $(settings get system screen_brightness_mode 2>&1)\"; "
+    "echo @@SIOP; echo \"siop $(getprop sys.siop.level 2>&1)\"; "
     "echo @@END"
 )
 
@@ -161,6 +165,8 @@ def parse(text: str) -> Dict:
     usb = bool(bat.get("usb_powered"))
     powered_read = any(k in bat for k in ("ac_powered", "usb_powered", "wireless_powered"))
     body = [k for k in ("THERMAL", "HEADROOM", "BATTERY", "CPU", "GPU", "MEM") if sec.get(k, "").strip()]
+    scr = _named(sec.get("SCREEN", ""))
+    siop = (_named(sec.get("SIOP", "")).get("siop") or "").strip()
     return {
         "complete": "END" in sec, "empty": not body,
         "thermal_status": th.get("status"), "status_override": bool(th.get("status_override")),
@@ -183,7 +189,24 @@ def parse(text: str) -> Dict:
         "model": model,
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
+        "screen_brightness": _int_or_none(scr.get("brightness")),
+        "adaptive_brightness": {"1": True, "0": False}.get(scr.get("mode") or ""),
+        "siop_level": siop if re.fullmatch(r"-?\d+", siop) else None,
     }
+
+
+def _named(text: str) -> Dict[str, Optional[str]]:
+    """'name value' lines (a value adb refused prints an error, kept as text)."""
+    out: Dict[str, Optional[str]] = {}
+    for ln in (text or "").splitlines():
+        name, _, value = ln.strip().partition(" ")
+        if name:
+            out[name] = value.strip() or None
+    return out
+
+
+def _int_or_none(v: Optional[str]) -> Optional[int]:
+    return int(v) if v is not None and re.fullmatch(r"-?\d+", v) else None
 
 
 def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float = BATTERY_OK_C) -> Dict:
@@ -196,7 +219,7 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         fix.append("No reading came back from the phone (adb printed nothing it could use): check the connection "
                    "with adb devices, then run heat check again.")
         return {"ready": False, "cool": False, "read": False, "clocks_only": False, "empty": True,
-                "wait": wait, "fix": fix, "note": note, "ok": ok}
+                "power_fix": [], "wait": wait, "fix": fix, "note": note, "ok": ok}
     if not r.get("complete", True):
         fix.append("The reading was cut off before its end (the adb connection may have dropped): run heat check again.")
     override = bool(r.get("status_override"))
@@ -287,6 +310,7 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         note.append(f"A user cap holds the GPU at level {ulvl}" + (f" ({umhz} MHz)" if umhz else "")
                     + " (max_pwrlevel): not heat, and cooling does not lift it; the GPU's ceiling is the lower of the two caps.")
     power, status = r.get("power"), r.get("charge_status")
+    fixes_before_power = len(fix)
     if power is None:
         note.append("The charger state was not read (no battery section in the reading).")
     elif power == "wireless":
@@ -302,9 +326,16 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
                    "Unplug it, or use a charge limit or Pause USB PD charging so the phone runs on the charger.")
     elif power == "charger":
         fix.append("Plugged into a charger, and the charging state is not known: unplug it for the session.")
+    elif power == "usb" and status in (3, 4):
+        note.append("A USB cable is in, but it is not charging the phone: fine for play. For a measured session use "
+                    "wireless debugging and take the cable out (power readings are not valid with it in).")
     elif power == "usb":
-        note.append("Powered from a USB port (this cable): it charges slowly and adds a little heat. For a measured "
-                    "session use wireless debugging and play unplugged.")
+        # a USB cable that charges is a FIX, like a wall charger (audit of 3 Dec 2026, fix queue item 6)
+        what = {2: "is charging the phone", 5: "tops the full battery up now and then"}.get(
+            status, "may be charging the phone (its state is not known)")
+        fix.append(f"A USB cable {what}: that heats the half that holds the chip, and the 2 Dec start was plugged in "
+                   "this way. Take the cable out and use wireless debugging (adb pair, then adb connect).")
+    power_fix = fix[fixes_before_power:]          # the charger and cable FIXes: f7 ab and f7 repeat gate on them
     m = r.get("mem_available_mib")
     if m is not None and m < MEM_OK_MIB:
         fix.append(f"Only {m} MiB of memory is available: restart the phone or close other apps (aim for {MEM_OK_MIB} or more).")
@@ -317,6 +348,19 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
                    "(on 4 Dec it was back at 4,706 MiB minutes after one). Close the other apps (Recents › Close all), "
                    "wait a few minutes and check again: on 4 Dec that brought it to 3,610 MiB. Leave RAM Plus at its default: "
                    "turning it off is a test of its own, one change per run.")
+    # Recorded, not judged: they change a run's heat without being heat (report 12: the screen is about 0.9 to 1.5 W).
+    bright, adaptive = r.get("screen_brightness"), r.get("adaptive_brightness")
+    if bright is not None or adaptive is not None:
+        level_text = f"Screen brightness {bright} (of 255)" if bright is not None else "Screen brightness not read"
+        if adaptive:
+            note.append(level_text + ", Adaptive brightness on: for a measured run turn it off (Settings › Display), "
+                        "set the slider near the middle and keep it the same for every run.")
+        else:
+            note.append(level_text + (", Adaptive brightness off" if adaptive is False else "")
+                        + ": keep it the same for every run you compare.")
+    if r.get("siop_level") is not None:
+        note.append(f"Samsung's heat manager level (sys.siop.level): {r['siop_level']}. Recorded beside the run; what "
+                    "each level means on this phone is not known yet.")
     # Cool needs a whole reading: the thermal status (not a tester's override) and at least one of headroom or
     # battery temperature.
     was_read = st is not None and not override and (h is not None or b is not None) and r.get("complete", True)
@@ -324,7 +368,7 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     wait += clocks
     cool = not wait and was_read
     return {"ready": cool and not fix, "cool": cool, "read": was_read, "clocks_only": clocks_only,
-            "override": override, "wait": wait, "fix": fix, "note": note, "ok": ok}
+            "override": override, "power_fix": power_fix, "wait": wait, "fix": fix, "note": note, "ok": ok}
 
 
 def render(r: Dict, v: Dict) -> str:

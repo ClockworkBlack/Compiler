@@ -17,8 +17,9 @@ The owner's guide (what it reads, labels, how to turn it on) is [research/pool/R
    | `fw:<id>` | `vendor.py` `fota` | Samsung's `version.xml` for the model and region |
    | `steam:<id>` | `vendor.py` `steamnews` | Steam's `GetNewsForApp` for the game |
    | `links:<host>` | `web.py` `links` | each cited page on that site: opens, moved, gone, refused |
+   | `wayback:<page id>` | `wayback.py` `wayback` | the Wayback Machine's newest captures of a watched page (CDX server), its oldest, and the text of its newest copy |
 
-3. **Render.** `build.py` builds the state from the database and compares it with the **committed** `research/pool/data/*.json`, not with the database. A source read for the first time is a baseline; only what differs becomes an event. So a lost work folder (a new runner, an expired cache) never re-announces old news and never hides a change. `render.py` writes the digest, the project pages, pages, news, vendor, links and history. Generated files depend only on what the sources say, never on the time of the run, so a quiet run changes nothing but `data/state.json`.
+3. **Render.** `build.py` builds the state from the database and compares it with the **committed** `research/pool/data/*.json`, not with the database. A source read for the first time is a baseline; only what differs becomes an event. So a lost work folder (a new runner, an expired cache) never re-announces old news and never hides a change. `render.py` writes the digest, the project pages, pages, news, vendor, links and history. Generated files depend only on what the sources say, never on the time of the run, so a quiet run changes nothing but `data/state.json`. Every new text of a watched page is committed to `research/pool/archive/pages/<id>/` (one file per day it changed, `keep.page_versions` kept), so a lost work folder never loses the earlier text; with no committed version either, the Wayback Machine's newest copy stands in, labelled as such. `archive/README.md` tracks what the pool and the Wayback Machine hold of each page.
 
 ## Commands
 
@@ -49,7 +50,7 @@ The work folder is `kit/pool/.work` (or `$POOL_WORK`): OpenCrawl's database, `pr
 cd kit/pool/tests && python -m unittest -v
 ```
 
-Offline. `test_pipeline.py` runs the real pipeline, OpenCrawl included, against a local fake web (`fakeweb.py`) that plays GitHub, Forgejo, GitLab, Samsung's firmware server, Steam, a news feed, a watched page and cited pages, four times: a baseline, every kind of change at once, a run with no change (no event, no file changes), and a run after the work folder is deleted (still no event). `test_units.py` covers matching, citation classes, the registry's checks, the parsers and the change helpers, and loads the real registry. They pass on OpenCrawl 1.0 (the pinned commit) and on 1.1 (branch `ccr-2105ada8-diemwh`).
+Offline. `test_pipeline.py` runs the real pipeline, OpenCrawl included, against a local fake web (`fakeweb.py`) that plays GitHub, Forgejo, GitLab, Samsung's firmware server, Steam, a news feed, a watched page and cited pages, six times: a baseline, every kind of change at once, a run with no change (no event, no file changes), a run after the work folder is deleted (still no event), a page change after the work folder is lost (compared with the committed version) and one after the committed versions are lost too (compared with a fake Wayback Machine's copy). `test_units.py` covers matching, citation classes, the registry's checks, the parsers and the change helpers, and loads the real registry. They pass on OpenCrawl 1.0 (the pinned commit) and on 1.1 (branch `ccr-2105ada8-diemwh`).
 
 ## Rules the code keeps
 

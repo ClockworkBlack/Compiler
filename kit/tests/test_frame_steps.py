@@ -115,7 +115,7 @@ class AbStepsTest(unittest.TestCase):
                 mock.patch.object(cli, "_adb", lambda args: Phone()), \
                 mock.patch.object(cli, "_bench_from_args", bench_stub), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            rc = cli.main(["--log-dir", root, "-q", "ab", "demo", "t", "--runs", "2", "--cool-to", "0",
+            rc = cli.main(["--log-dir", root, "-q", "ab", "demo", "t", "--runs", "2", "--cool-to", "0", "--start-check", "off",
                            "--no-launch", "--settle-s", "0.01", "--yes"])
         log.Session.current = None
         self.assertEqual(rc, cli.EXIT_OK, out.getvalue())

@@ -15,6 +15,8 @@ back ends' own log lines. Everything is written as it arrives, so a crash or Ctr
   logcat.txt      the full log of the run (main, system, crash and events buffers)
   snapshots/      dumpsys and getprop outputs at the start and the end, who holds the clocks a minute in,
                   SurfaceFlinger's timestats every 5 minutes and Android's exit record for the app
+                  (the screen brightness, Adaptive brightness and sys.siop.level at the start and the end go into
+                  run.json too)
   summary.json/.md  the statistics, per-minute table, verdict and any warnings
 """
 
@@ -82,6 +84,28 @@ SAMPLE_SCRIPT = (
     "echo @@MEM; grep -E 'MemAvailable|SwapFree|SwapTotal' /proc/meminfo 2>&1; "   # FPS 07, section 3, gap 8
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
+
+
+# Read at the start and the end of a run: the screen changes a run's heat without being heat (report 12: about 0.9 to
+# 1.5 W between 200 nits and the manual maximum), and the audit of 3 Dec 2026 found no run recorded it. Samsung's heat
+# manager level is read here too, beside the per-sample level, so the start and the end stand in run.json.
+CONTEXT_SCRIPT = ("echo \"brightness $(settings get system screen_brightness 2>&1)\"; "
+                  "echo \"brightness_mode $(settings get system screen_brightness_mode 2>&1)\"; "
+                  "echo \"siop $(getprop sys.siop.level 2>&1)\"")
+
+
+def parse_context(text: str) -> Dict:
+    """CONTEXT_SCRIPT's output: screen brightness (0-255), whether Adaptive brightness is on, and Samsung's heat
+    manager level; None for what was not readable."""
+    vals = {}
+    for ln in (text or "").splitlines():
+        k, _, v = ln.strip().partition(" ")
+        vals[k] = v.strip()
+    num = lambda v: int(v) if v and re.fullmatch(r"-?\d+", v) else None    # noqa: E731
+    mode = num(vals.get("brightness_mode"))
+    return {"screen_brightness": num(vals.get("brightness")),
+            "adaptive_brightness": None if mode is None else mode == 1,
+            "siop_level": num(vals.get("siop"))}
 
 
 def parse_latency(text: str) -> Tuple[Optional[int], List[int]]:
@@ -472,6 +496,11 @@ class Bench:
         if self.severe_c is None:
             self.warn_once("severe", "no skin SEVERE threshold in dumpsys thermalservice: headroom column stays empty")
         self.snapshot("battery-start", "dumpsys battery")
+        try:
+            context0 = parse_context(self.snapshot("context-start", CONTEXT_SCRIPT))
+        except AdbError as e:
+            s.warn(f"start snapshot context failed: {e}")
+            context0 = {}
         self.snapshot("meminfo-start", f"dumpsys meminfo {quote(self.package)}")
         pkg = self.snapshot("package", f"dumpsys package {quote(self.package)} | grep -E 'userId=|appId=|versionName|versionCode'")
         m = re.search(r"(?:userId|appId)=(\d+)", pkg)
@@ -481,7 +510,8 @@ class Bench:
         if not self.layer:
             self.layer = self.find_layer()
         run_meta = dict(self.meta, label=self.label, package=self.package, layer=self.layer, minutes=self.minutes,
-                        target_fps=self.target, refresh_hz=self.refresh, started=time.strftime("%Y-%m-%d %H:%M:%S"))
+                        target_fps=self.target, refresh_hz=self.refresh, started=time.strftime("%Y-%m-%d %H:%M:%S"),
+                        start_context=context0)
         with open(os.path.join(self.out, "run.json"), "w", encoding="utf-8") as fh:
             json.dump(run_meta, fh, indent=2)
         try:
@@ -542,6 +572,14 @@ class Bench:
                 self.snapshot(name, cmd)
             except AdbError as e:
                 s.warn(f"end snapshot {name} failed: {e}")
+        try:
+            context1 = parse_context(self.snapshot("context-end", CONTEXT_SCRIPT))
+        except AdbError as e:
+            s.warn(f"end snapshot context failed: {e}")
+            context1 = {}
+        run_meta["end_context"] = context1
+        with open(os.path.join(self.out, "run.json"), "w", encoding="utf-8") as fh:
+            json.dump(run_meta, fh, indent=2)
         summary = summarise_dir(self.out, extra={"overruns": self.overruns, "warnings": self.warnings,
                                                  "refresh_changes": self.refresh_changes,
                                                  "stopped_by_user": stopped_by_user})
@@ -847,7 +885,8 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     # the floor is judged against --floor when it differs from the cap (a 30 cap judged as a 20 floor, FPS 07 gap 2)
     floor_fps = meta.get("floor_fps") or target
     summary["floor"] = stats.floor_test(times, ivs, floor_fps, refresh, overruns=int(summary.get("overruns") or 0),
-                                        charging=any(s.get("charging") or s.get("external_power") for s in samples))
+                                        charging=any(s.get("charging") or s.get("external_power") for s in samples),
+                                        warm_start=meta.get("start_void"))
     # a run that starts at thermal status 2 or more is void (STATE.md, "Decisions already made"; FPS 07 gap 4)
     st0 = next((smp.get("thermal_status") for smp in samples if smp.get("thermal_status") is not None), None)
     if st0 is not None and st0 >= 2 and summary["floor"].get("result") != "void":
@@ -867,6 +906,24 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     return summary
 
 
+def _context_text(c: Optional[Dict]) -> str:
+    if not c:
+        return "not read"
+    parts = [f"brightness {c['screen_brightness'] if c.get('screen_brightness') is not None else '?'}"
+             + {True: " (adaptive on)", False: " (adaptive off)"}.get(c.get("adaptive_brightness"), "")]
+    parts.append(f"sys.siop.level {c['siop_level'] if c.get('siop_level') is not None else '?'}")
+    return ", ".join(parts)
+
+
+def _start_text(st: Dict) -> str:
+    bits = []
+    for key, label, fmt in (("thermal_status", "thermal status", "{}"), ("headroom", "headroom", "{:.2f}"),
+                            ("battery_c", "battery", "{:.1f} C"), ("minutes_waited", "waited", "{:g} min")):
+        if st.get(key) is not None:
+            bits.append(f"{label} " + fmt.format(st[key]))
+    return ", ".join(bits) or "read nothing"
+
+
 def render_md(sm: Dict) -> str:
     r, f, th = sm["run"], sm["frames"], sm["thermal"]
     v = sm["verdict"]
@@ -878,6 +935,15 @@ def render_md(sm: Dict) -> str:
         + f"display {r.get('refresh_hz')} Hz",
         f"- Layer: `{r.get('layer')}`",
         f"- Manifest: {r.get('manifest') or '-'}; variant: {r.get('variant') or '-'}",
+    ]
+    if r.get("start_context") is not None or r.get("end_context") is not None:
+        lines.append(f"- Screen and Samsung's heat level: start {_context_text(r.get('start_context'))}; "
+                     f"end {_context_text(r.get('end_context'))}")
+    if r.get("start_check"):
+        lines.append(f"- Start check: {_start_text(r['start_check'])}")
+    if r.get("start_void"):
+        lines.append(f"- **This run started warm and does not count:** {r['start_void']}")
+    lines += [
         "",
         f"**Floor (late-frame test): {(sm.get('floor') or {}).get('result', 'void').upper()}.** "
         + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",

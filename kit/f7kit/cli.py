@@ -13,7 +13,7 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, fold, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
+from . import (__version__, bench, chain, chainindex, fold, inbox, plan, prep, classify, doctor, gnrun, heat, heatlog, importer, ladder,
                library, log,
                manifest, maps,
                nfl, recall, routes, sources, stats, thermal, verify, watch, winediag)
@@ -249,12 +249,13 @@ def manifest_floor(m: Optional[Dict]) -> Optional[float]:
 
 
 def _bench_from_args(args, adb: Adb, label: str, out_dir: str, m: Optional[Dict] = None,
-                     path: Optional[Dict] = None, arm_label: Optional[str] = None) -> Dict:
+                     path: Optional[Dict] = None, arm_label: Optional[str] = None,
+                     extra_meta: Optional[Dict] = None) -> Dict:
     pkg = args.package
     target = args.target
     refresh = args.refresh
     floor = getattr(args, "floor", None)
-    meta = {"manifest": m.get("id") if m else None, "variant": arm_label}
+    meta = dict({"manifest": m.get("id") if m else None, "variant": arm_label}, **(extra_meta or {}))
     if m and path:
         pkg = pkg or manifest.bench_package(m, path)
         fp = path.get("frame_pacing", {})
@@ -302,6 +303,22 @@ def cmd_bench(args) -> int:
 
 
 def cmd_report(args) -> int:
+    """A bench run folder: its summary again. A file: GameNative's exported run file (Export last run metrics)."""
+    if os.path.isfile(args.run_dir):
+        try:
+            run = gnrun.parse(_read_text(args.run_dir))
+        except gnrun.RunFileError as e:
+            raise ManifestError(f"{args.run_dir}: {e}") from e
+        rep = gnrun.analyze(run, args.target)
+        log.get().record("report.gamenative", file=os.path.basename(args.run_dir), verdict=rep["verdict"],
+                         fields=rep["fields"])
+        if args.json:
+            _print_json(rep)
+        else:
+            print(gnrun.format_report(rep, os.path.basename(args.run_dir)), end="")
+        return EXIT_FAIL if rep["verdict"] == "hot" else EXIT_OK
+    if not os.path.isdir(args.run_dir):
+        raise ManifestError(f"{args.run_dir}: no such run folder or file")
     sm = bench.summarise_dir(args.run_dir)
     print(bench.render_md(sm))
     return EXIT_OK
@@ -344,7 +361,8 @@ def cmd_compare(args) -> int:
     return EXIT_OK
 
 
-def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
+def _cool_down(adb: Adb, to_c: float, max_min: float,
+               then: str = "starting anyway (runs will not be equal)") -> Optional[float]:
     s = log.get()
     t_end = time.time() + max_min * 60
     while True:
@@ -359,10 +377,61 @@ def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
             s.info(f"phone at {t:.1f} C: starting")
             return t
         if time.time() > t_end:
-            s.warn(f"still at {t:.1f} C after {max_min:g} min: starting anyway (runs will not be equal)")
+            s.warn(f"still at {t:.1f} C after {max_min:g} min: {then}")
             return t
         s.info(f"cooling: {t:.1f} C, waiting for {to_c:g} C (leave the phone screen-off on a table)")
         time.sleep(30)
+
+
+class StartRefused(Exception):
+    """A counted run was not started: the phone failed the start check (f7 ab, f7 repeat)."""
+
+
+def _start_gate(adb: Adb, args, what: str) -> Dict:
+    """The start check before each counted run of f7 ab and f7 repeat (fix queue item 14 of the audit of 3 Dec 2026):
+    after --cool-to's wait, if any, wait up to --cool-max-min for heat check's rules (thermal status 0, headroom 0.55,
+    battery, clock caps) and no charging, then start. A phone still warm, or charging, is not started anyway: with
+    --start-check stop (the default) the series stops here; with void the run goes ahead marked VOID and is left out
+    of the decision; off skips the check. Memory and swap are reported, not gated: a restart did not empty the swap
+    on the Fold 7."""
+    mode = getattr(args, "start_check", "stop")
+    if mode == "off":
+        return {"void": None, "start": None}
+    s = log.get()
+    if getattr(args, "cool_to", 0):
+        _cool_down(adb, args.cool_to, args.cool_max_min, then="the start check decides")
+    s.info(f"{what}: start check (up to {args.cool_max_min:g} min)")
+    res = heat.wait(adb, args.cool_max_min, headroom_ok=heatlog.START_TEST_HEADROOM, battery_ok_c=heat.BATTERY_OK_C)
+    r, v = res["reading"], res["verdict"]
+    start = {"checked": True, "minutes_waited": res["minutes"]}
+    for key in ("thermal_status", "headroom", "battery_c", "power", "charge_status", "cpu_caps", "gpu_cap_mhz",
+                "gpu_heat_level", "screen_brightness", "adaptive_brightness", "siop_level", "mem_available_mib",
+                "swap_used_mib"):
+        if r.get(key) is not None:
+            start[key] = r[key]
+    reasons: List[str] = []
+    if r.get("status_override"):
+        reasons.append("the thermal status is overridden (adb shell cmd thermalservice reset)")
+    elif not v["read"]:
+        reasons.append("no full reading came back from the phone")
+    elif not v["cool"]:
+        reasons += v["wait"]
+    reasons += v.get("power_fix") or []
+    for item in v["fix"]:
+        if item not in reasons and not item.startswith("The thermal status is overridden"):
+            s.warn(f"{what}: {item}")
+    if not reasons:
+        s.info(f"{what}: the start check passed")
+        return {"void": None, "start": start}
+    why = " ".join(reasons)
+    start["failed"] = why
+    if mode == "void":
+        s.warn(f"{what}: the start check failed after {res['minutes']:g} min: {why} The run goes ahead marked VOID "
+               "and does not count.")
+        return {"void": why, "start": start}
+    raise StartRefused(f"{what} was not started: the start check failed after {res['minutes']:g} min: {why} Let the "
+                       "phone cool with the game closed (screen off, unfolded, unplugged) and run the command again; "
+                       "--start-check void measures it anyway as a run that does not count.")
 
 
 def ab_order(runs: int, shuffle: bool = False, rng: Optional[random.Random] = None) -> List[str]:
@@ -391,11 +460,17 @@ def cmd_ab(args) -> int:
     runs: Dict[str, List[Dict]] = {"a": [], "b": []}
     dirs: Dict[str, List[str]] = {"a": [], "b": []}
     numbers: Dict[str, List[int]] = {"a": [], "b": []}
+    voided: List[str] = []
+    stopped = None
     for i, key in enumerate(order, 1):
         arm = test[key]
         s.info(f"--- run {i}/{len(order)}: arm {key.upper()} ({arm['label']})")
-        if args.cool_to:
-            _cool_down(adb, args.cool_to, args.cool_max_min)
+        try:
+            gate = _start_gate(adb, args, f"Run {i} (arm {key.upper()})")
+        except StartRefused as e:
+            stopped = str(e)
+            s.error(stopped)
+            break
         if arm.get("in_app"):
             _ask(args, f"Set arm {key.upper()} in the app: {arm['in_app']}. Press Enter when done... ")
         if args.force_stop and path.get("backend") == "gamenative":
@@ -411,17 +486,27 @@ def cmd_ab(args) -> int:
             _ask(args, "Get to the test scene, then press Enter to start measuring... ")
         label = f"{test['id']}-{key}{i}-{arm['label']}"
         out_dir = s.path("ab", test["id"], re.sub(r"[^A-Za-z0-9._-]+", "_", label))
-        sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"])
-        runs[key].append(sm)
-        dirs[key].append(out_dir)
-        numbers[key].append(i)
+        extra = {"start_check": gate["start"], "start_void": gate["void"]} if gate["start"] else None
+        sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"], **({"extra_meta": extra} if extra else {}))
+        if gate["void"]:
+            voided.append(f"run {i} (arm {key.upper()}): {gate['void']}")
+        else:
+            runs[key].append(sm)
+            dirs[key].append(out_dir)
+            numbers[key].append(i)
         f = sm["frames"]
         s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
-               f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}")
+               f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}"
+               + (" (VOID: started warm, not counted)" if gate["void"] else ""))
         if i < len(order):
             _ask(args, "Exit the game completely (so the next launch applies its settings), then press Enter... ")
     lines = [f"# A/B {test['id']} on {m['id']}", "", test["question"], "",
              f"A = {test['a']['label']}, B = {test['b']['label']}; {args.runs} run(s) each, {args.minutes:g} min.", ""]
+    if stopped:
+        lines += [f"**Stopped:** {stopped}", ""]
+    if voided:
+        lines += ["Left out, started warm (VOID): " + "; ".join(voided), ""]
+    lines += [f"Counted runs: A {len(runs['a'])}, B {len(runs['b'])}.", ""]
     results = {}
     for arm in ("a", "b"):
         verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
@@ -442,10 +527,11 @@ def cmd_ab(args) -> int:
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(md)
     with open(s.path("ab", test["id"], "ab-summary.json"), "w", encoding="utf-8") as fh:
-        json.dump({"test": test, "results": results, "frame_steps": steps}, fh, indent=2, default=str)
+        json.dump({"test": test, "results": results, "frame_steps": steps, "void": voided, "stopped": stopped}, fh,
+                  indent=2, default=str)
     print("\n" + md)
     s.artifact("A/B summary", out)
-    return EXIT_OK
+    return EXIT_FAIL if stopped else EXIT_OK
 
 
 def cmd_repeat(args) -> int:
@@ -467,10 +553,18 @@ def cmd_repeat(args) -> int:
            f"tolerance {args.tolerance:g}%")
     s.info("Use the same scene, settings and connection for every run: wireless debugging, unplugged (a USB cable charges the phone and adds heat).")
     runs: List[Dict] = []
-    starts: List[Optional[float]] = []
+    starts: List[Optional[Dict]] = []
+    voided: List[str] = []
+    stopped = None
     for i in range(1, args.runs + 1):
         s.info(f"--- run {i}/{args.runs}")
-        starts.append(_cool_down(adb, args.cool_to, args.cool_max_min) if args.cool_to else None)
+        try:
+            gate = _start_gate(adb, args, f"Run {i}")
+        except StartRefused as e:
+            stopped = str(e)
+            s.error(stopped)
+            break
+        starts.append(gate["start"])
         if m and not args.no_launch:
             try:
                 _launch(adb, m, path, arm, False, args.gn_package)
@@ -481,24 +575,40 @@ def cmd_repeat(args) -> int:
         else:
             _ask(args, "Get to the test scene, then press Enter to start measuring... ")
         out_dir = s.path("repeat", name, f"run{i}")
-        sm = _bench_from_args(args, adb, f"{name}-run{i}", out_dir, m, path, arm["label"] if arm else None)
-        runs.append(sm)
+        extra = {"start_check": gate["start"], "start_void": gate["void"]} if gate["start"] else None
+        sm = _bench_from_args(args, adb, f"{name}-run{i}", out_dir, m, path, arm["label"] if arm else None,
+                              **({"extra_meta": extra} if extra else {}))
+        if gate["void"]:
+            voided.append(f"run {i}: {gate['void']}")
+        else:
+            runs.append(sm)
         f = sm["frames"]
         s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
-               f"skin {sm['thermal'].get('skin_start_c')} -> {sm['thermal'].get('skin_end_c')} C")
+               f"skin {sm['thermal'].get('skin_start_c')} -> {sm['thermal'].get('skin_end_c')} C"
+               + (" (VOID: started warm, not counted)" if gate["void"] else ""))
         if i < args.runs:
             _ask(args, "Exit the game completely, then press Enter... ")
     r = stats.repeatability(runs, args.tolerance)
-    r["start_temps_c"] = starts
+    r["starts"] = starts
+    r["void"] = voided
+    r["stopped"] = stopped
     lines = [f"# Repeatability: {name}", "",
-             f"{len(runs)} runs of {args.minutes:g} min, tolerance {args.tolerance:g}%.", ""]
+             f"{len(runs)} counted runs of {args.minutes:g} min, tolerance {args.tolerance:g}%.", ""]
+    if stopped:
+        lines += [f"**Stopped:** {stopped}", ""]
+    if voided:
+        lines += ["Left out, started warm (VOID): " + "; ".join(voided), ""]
     for metric, v in r["metrics"].items():
         lines.append(f"- {metric}: {v['values']} -> spread {v['spread_pct']}% "
                      f"{'PASS' if v['pass'] else 'FAIL'}")
     if r["runs_with_crash_or_kill"]:
         lines.append(f"- {r['runs_with_crash_or_kill']} run(s) crashed or were killed")
-    if any(t is not None for t in starts):
-        lines.append(f"- start temperatures (C): {starts}")
+    checked = [st for st in starts if st]
+    if checked:
+        lines.append("- starts: " + "; ".join(
+            f"thermal {st.get('thermal_status', '?')}, headroom "
+            + (f"{st['headroom']:.2f}" if st.get("headroom") is not None else "?")
+            + (f", battery {st['battery_c']:.1f} C" if st.get("battery_c") is not None else "") for st in checked))
     lines += ["", f"**{'PASS' if r['pass'] else 'FAIL'}**: {r['decision']}"]
     md = "\n".join(lines) + "\n"
     out = s.path("repeat", name, "repeat-summary.md")
@@ -508,7 +618,7 @@ def cmd_repeat(args) -> int:
         json.dump(r, fh, indent=2, default=str)
     print("\n" + md)
     s.artifact("repeatability summary", out)
-    return EXIT_FAIL if (args.strict and not r["pass"]) else EXIT_OK
+    return EXIT_FAIL if (stopped or (args.strict and not r["pass"])) else EXIT_OK
 
 
 def cmd_ladder(args) -> int:
@@ -1231,6 +1341,16 @@ def build_parser() -> argparse.ArgumentParser:
     bench_opts(b)
     b.set_defaults(func=cmd_bench)
 
+    def start_opts(x):
+        x.add_argument("--start-check", choices=("stop", "void", "off"), default="stop",
+                       help="before each run, heat check's start rules (thermal status 0, headroom 0.55, battery, clock "
+                            "caps, not charging), waiting up to --cool-max-min: stop (default) ends the series at a "
+                            "run that would start warm; void runs it but leaves it out of the decision; off skips it")
+        x.add_argument("--cool-to", type=float, default=31.5,
+                       help="first wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on "
+                            "the Fold 7: chain C5.29), then the start check decides; 0 = no such wait")
+        x.add_argument("--cool-max-min", type=float, default=15.0, help="how long each wait may take (minutes)")
+
     rp = sub.add_parser("repeat", help="run one unchanged setup several times and check the runs agree within 5%%")
     rp.add_argument("--package")
     rp.add_argument("--manifest")
@@ -1238,16 +1358,17 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--arm", choices=("a", "b"), default="a")
     rp.add_argument("--runs", type=int, default=2)
     rp.add_argument("--tolerance", type=float, default=5.0, help="largest allowed spread between runs, in percent")
-    rp.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
-    rp.add_argument("--cool-max-min", type=float, default=15.0)
+    start_opts(rp)
     rp.add_argument("--no-launch", action="store_true", help="you start the game yourself")
     rp.add_argument("--label")
     rp.add_argument("--strict", action="store_true", help="exit 4 when the runs do not agree")
     bench_opts(rp)
     rp.set_defaults(func=cmd_repeat)
 
-    r = sub.add_parser("report", help="recompute a run folder's summary")
-    r.add_argument("run_dir")
+    r = sub.add_parser("report", help="recompute a run folder's summary, or read GameNative's exported run file")
+    r.add_argument("run_dir", help="a bench run folder, or the JSON (or CSV) from GameNative's Export last run metrics")
+    r.add_argument("--target", type=float, help="run file: the target fps (default: the file's FPS limiter)")
+    r.add_argument("--json", action="store_true", help="run file: print the findings as JSON")
     r.set_defaults(func=cmd_report)
 
     cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...",
@@ -1270,8 +1391,7 @@ def build_parser() -> argparse.ArgumentParser:
     ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
                     help="runs per arm (default %(default)s: fewer names no winner, report 13)")
     ab.add_argument("--shuffle", action="store_true", help="a random order instead of A B B A (A B B A B A A B for four an arm)")
-    ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C5.29); 0 = no wait")
-    ab.add_argument("--cool-max-min", type=float, default=15.0)
+    start_opts(ab)
     ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")
     ab.add_argument("--no-launch", action="store_true", help="you start the game yourself")
     ab.add_argument("--package")
