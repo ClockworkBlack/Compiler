@@ -53,3 +53,15 @@ Give each change a test that fails before it, run the tests and `chain verify`, 
 ## Child KIT3: step counts and minutes to the first step in `ab` and `compare` (added 8 Dec, 03:12 UTC)
 
 This is open item 5's gap 7 (`research/fps/07-proving-a-30-fps-floor.md`, section 3, gap 7; `research/STATE.open-items.md` item 5: "step counts and minutes to the first step are still open"). Read the gap, the chain lines on frame steps (`python3 kit/f7.py chain find frame step`; Banana Native's `frame step:` lines, which `heat log` already counts), and the kit's `ab`, `compare` and `heat log` code. Then make `f7 ab` and `f7 compare` report, for each arm, the step-downs a run took and the minutes to its first one, read from the app's log when the run folder holds it. When no log is there, say "no app log", never 0. Give each change a test that fails before it. Use the reviewer method of ITEM5 (`review.diff` with two planted bugs). Put the chain and STATE edits in `handoff/2026-12-08-fold/desk/KIT3/` (`decisions.jsonl`, dry-run only, plus `STATE-EDITS.md`), with `SUMMARY.md`, and follow "Both" above. The kit had 394 tests before this change: say the new count in `STATE-EDITS.md`.
+
+## Child GNLIC: GameNative F7's hand-over with its licence and source (added 8 Dec, 03:31 UTC)
+
+This is open item 11's uncovered half (`handoff/2026-12-08-fold/desk/ITEM11/SUMMARY.md`: "GameNative F7's hand-over not yet"; chain B18.14, D18.63, D18.81). `.github/workflows/gamenative-f7.yml` runs only on `workflow_dispatch`, so a push of it starts no build. Check that first. If anything would start it on a push, stop and prepare a patch file instead, as ITEM11 did.
+
+Make the workflow put these beside the APK, both in the hand-over ref (`refs/builds/gamenative-f7`) and in the run artifact:
+- GameNative's licence text, copied from the pinned upstream tree, with its SPDX name checked at the source;
+- a `COPYING`;
+- a `SOURCE.md` naming the exact upstream commit and the F7 patches applied;
+- a source archive of the exact tree that was built.
+
+Reuse ITEM11's `workflow.patch` approach and its `SOURCE.md` template where they fit. Do not dispatch the workflow, and do not touch `refs/builds/*`. Test the new steps locally, as ITEM11 did (`git apply --check`, the YAML parses, the archive step on the pinned tree, or on a small stand-in if the tree is too large; say which, MEASURED). Use a verifier subagent on a copy with two planted errors, as in ITEM11. Put the chain edits (B18.14's status, and the GameNative lines that D18.63 and D18.81 name) in `handoff/2026-12-08-fold/desk/GNLIC/decisions.jsonl`, dry-run only, with `STATE-EDITS.md` and `SUMMARY.md`, and follow "Both" above. The owner's limits: stop at 97 % of the 5-hour window, and launch no agent at 95 % or more.
