@@ -25142,9 +25142,9 @@
     "C5.7",
     "D5.43"
    ],
-   "claim": "The start check (`f7 heat check`, `heat wait`): ready only at thermal status 0, headroom at or under `--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), the battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all is noted, not judged",
-   "evidence": "kit/f7kit/heat.py judge, run on made-up readings at the heat arguments' --headroom default and at judge's own; heatlog's GPU_TOP_MHZ",
-   "detail": "--headroom 0.55, judge() alone 0.7; 13 readings judged as stated"
+   "claim": "The start check (`f7 heat check`, `heat wait`): ready only at thermal status 0, headroom at or under `--headroom`, 0.55 by default since the merge of 6 Dec (`heat.judge()` called without a mark keeps 0.70), the mark `f7 heat log` advises since 8 Dec (it still judges a log's start warm only past 0.70), the battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all is noted, not judged",
+   "evidence": "kit/f7kit/heat.py judge, run on made-up readings at the heat arguments' --headroom default and at judge's own; heatlog's GPU_TOP_MHZ; heatlog analyze and format_report on made-up warm and hot starts",
+   "detail": "--headroom 0.55, judge() alone 0.7, heat log advises 0.55; 17 readings judged as stated"
   },
   {
    "id": "V11",
@@ -25170,15 +25170,17 @@
    "kind": "code",
    "guards": [
     "D7.50",
+    "L20.41",
+    "L7.41",
     "STATE: Decisions (`f7 ab` runs four an arm by default)"
    ],
    "against": [],
    "marked": [
     "D7.42"
    ],
-   "claim": "stats.compare counts lower as better for frame-time spread, so the arm with half the spread is the one ahead; with fewer than 4 runs in an arm it names no winner, with 4 it does; `f7 ab` runs 4 an arm by default (D7.42's bug, fixed in the kit merged on 6 Dec)",
-   "evidence": "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block); the ab arguments' --runs default (cli.build_parser)",
-   "detail": "B's spread twice A's: three runs an arm 'A ahead, no winner: fewer than 4 runs per arm (three cannot get below p = 0.10)'; four 'A wins'; ab --runs defaults to 4"
+   "claim": "stats.compare counts lower as better for frame-time spread, so the arm with half the spread is the one ahead; with fewer than 4 runs in an arm it names no winner, with 4 it does; `f7 ab` runs 4 an arm by default (D7.42's bug, fixed in the kit merged on 6 Dec), since 8 Dec in the order A B B A B A A B unless --shuffle",
+   "evidence": "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block); the ab arguments' --runs default (cli.build_parser); cli.ab_order at that default, and shuffled with 20 seeds",
+   "detail": "B's spread twice A's: three runs an arm 'A ahead, no winner: fewer than 4 runs per arm (three cannot get below p = 0.10)'; four 'A wins'; ab --runs defaults to 4, in the order ABBABAAB; --shuffle gave 18 orders of the same runs in 20 seeds"
   },
   {
    "id": "V13",
@@ -25313,7 +25315,7 @@
    "marked": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "386 tests, 59 in test_chain, test_search and test_verify; STATE.md says 386 and 59"
+   "detail": "394 tests, 59 in test_chain, test_search and test_verify; STATE.md says 394 and 59"
   },
   {
    "id": "V40",

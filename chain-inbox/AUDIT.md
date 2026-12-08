@@ -283,9 +283,9 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V6 | pass | D5.16, D5.3, STATE: The phone (CPU cap 1,996 / 1,958) | - | 26 lines at status 4; GPU caps [160, 222] |
 | V7 | pass | D18.44, C6.6, STATE: Ocarina (its row: the warm-up's end line) | - | prewarm: 3286 of 3476 in 4.7 s |
 | V8 | pass | D8.27, D14.15, C15.1, STATE: GTA V Enhanced (its row: 12_0, shader model 6.6), STATE: DXVK on this phone | - | as stated |
-| V10 | pass | L5.9, S18.12, D5.115, D5.192, C5.14, C5.29, STATE: Open items (1: start at 0.55; battery 35 °C) | - (marked in the chain: C5.7, D5.43) | --headroom 0.55, judge() alone 0.7; 13 readings judged as stated |
+| V10 | pass | L5.9, S18.12, D5.115, D5.192, C5.14, C5.29, STATE: Open items (1: start at 0.55; battery 35 °C) | - (marked in the chain: C5.7, D5.43) | --headroom 0.55, judge() alone 0.7, heat log advises 0.55; 17 readings judged as stated |
 | V11 | pass | C7.6, L7.11, D7.14, L7.19, STATE: Decisions (an interval over 1 s fails a floor verdict), STATE: Open items (5: a verdict needs 21 minutes, the default) | - | freeze in minute 2 fail, freeze in minute 1 strict, 21 minutes strict, 20 minutes void, the default strict |
-| V12 | pass | D7.50, STATE: Decisions (`f7 ab` runs four an arm by default) | - (marked in the chain: D7.42) | B's spread twice A's: three runs an arm 'A ahead, no winner: fewer than 4 runs per arm (three cannot get below p = 0.10)'; four 'A wins'; ab --runs defaults to 4 |
+| V12 | pass | D7.50, L20.41, L7.41, STATE: Decisions (`f7 ab` runs four an arm by default) | - (marked in the chain: D7.42) | B's spread twice A's: three runs an arm 'A ahead, no winner: fewer than 4 runs per arm (three cannot get below p = 0.10)'; four 'A wins'; ab --runs defaults to 4, in the order ABBABAAB; --shuffle gave 18 orders of the same runs in 20 seeds |
 | V13 | pass | B20.2, D7.43, D20.78 | - | 3 overruns: 3 kept, void, none: 0 kept, strict, an older folder's 2: 2 kept, void |
 | V14 | pass | D7.44 | - | _now() wrote the offset +14:00 in a zone 14 hours ahead |
 | V15 | pass | D15.49, L15.23, O12.1, D15.50, STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped) | - (marked in the chain: C15.1, L14.18) | 2 Dec run: no tile test; the probe maps tiles 3 times and reads an unmapped one |
@@ -294,7 +294,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
-| V30 | pass | STATE: Kit (the number of tests) | - | 386 tests, 59 in test_chain, test_search and test_verify; STATE.md says 386 and 59 |
+| V30 | pass | STATE: Kit (the number of tests) | - | 394 tests, 59 in test_chain, test_search and test_verify; STATE.md says 394 and 59 |
 | V40 | skip | D16.38, L16.22, D16.54, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | D18.63, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 | V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 5 plus patch 0016) | - | needs the network (--refs) |

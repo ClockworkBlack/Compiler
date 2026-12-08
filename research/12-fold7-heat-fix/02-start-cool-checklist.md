@@ -7,7 +7,7 @@ The 1 December session failed before it began: the phone was at thermal status 4
 Three terms used below:
 
 - **Thermal status** is Android's heat level: 0 none, 1 light, 2 moderate, 3 severe, 4 critical.
-- **Headroom** is Android's skin-temperature gauge. 1.0 is where severe throttling starts, and 0.1 is about 3 °C. 0.70 or less is cool.
+- **Headroom** is Android's skin-temperature gauge. 1.0 is where severe throttling starts, and 0.1 is about 3 °C. 0.55 (about 31.5 °C) or less is a cool start; 0.70, the old mark, is not (chain C5.29).
 - **The five-second line** is the summary the runner writes to its log every five seconds. It ends with `thermal N, headroom H; CPU MHz …; GPU MHz now/cap`.
 
 ## Why the start matters so much
@@ -49,7 +49,7 @@ Start the game and stop at the title screen. Two things are on screen:
 | Reading | Where | Start | Do not start |
 |---|---|---|---|
 | `thermal` | the five-second line | 0 | 1 or more |
-| `headroom` | the five-second line | 0.70 or less | above 0.70 |
+| `headroom` | the five-second line | 0.55 or less | above 0.55 |
 | `GPU MHz`, second number | the five-second line | 1200 | anything lower |
 | Battery temperature | the overlay | 35 °C or less | above 35 °C |
 | CPU lines | the overlay | `CPU 2.0/3.5` and `2.0/4.5 GHz`, or higher first numbers | a first number of 1.8, 1.7 or less (1,785 / 1,689 MHz in the log) |
@@ -63,7 +63,7 @@ Two cautions about this phone:
 
 The 35 °C battery mark is a test-lab habit (Chromium's performance lab starts a run only at 35 °C or less), not a Samsung or Android limit. Once the phone's rested values are known ([08-proof-plan.md](08-proof-plan.md), section 2), adjust it.
 
-With a computer the same check is `python3 kit/f7.py heat check`, and `heat wait` waits until it passes. It reads thermal status 0, headroom 0.70 or less, battery 35 °C or less, no GPU clock cap, no CPU pair below 1,996 / 1,958 MHz, not on a charger, and 8 GB of memory available. *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GRD5, GRL3, CPD1; `chain verify` V1, V10):* it no longer passes the 1,996 / 1,958 pair: with the game closed every CPU cluster must be at 85 % of its top clock or more. Run it before starting the game for the cleanest reading.
+With a computer the same check is `python3 kit/f7.py heat check`, and `heat wait` waits until it passes. It reads thermal status 0, headroom 0.55 or less, battery 35 °C or less, no GPU clock cap, no CPU pair below 1,996 / 1,958 MHz, not on a charger, and 8 GB of memory available. *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GRD5, GRL3, CPD1; `chain verify` V1, V10):* it no longer passes the 1,996 / 1,958 pair: with the game closed every CPU cluster must be at 85 % of its top clock or more. Run it before starting the game for the cleanest reading.
 
 Two other gauges on the phone:
 
