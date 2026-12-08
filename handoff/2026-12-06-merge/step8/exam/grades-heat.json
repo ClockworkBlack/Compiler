@@ -1,0 +1,108 @@
+{
+ "discipline": "heat",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "correct",
+   "missed": [
+    "Minor, not counted (point 4): why the runner can only ask for 'highest': the system driver lacks VK_QCOM_queue_perf_hint ('not on this device', log 146) and KGSL offers 'highest clock only' (147); the answer says only that it asked KGSL for the highest allowed level.",
+    "Minor, not counted (point 2): the start pair 960 / 1,017 MHz as 27 % and 23 % of the top clocks (the pair itself is given)."
+   ],
+   "cause": "none",
+   "causes": [
+    "line exists but was not found: D11.19 holds both log lines; 'highest clock only' in D5.13's text ('this kernel takes only \"highest\"') could have led to it by its words 'perf hint'",
+    "reasoning error"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "correct",
+   "missed": [
+    "Minor, not counted (point 5): how 0.80 gets settled on GameNative itself: a cool-start GameNative run read through the game's menu › Export last run metrics (thermal status at each change, refresh rate, charging), beside the late-frame test; the answer settles it through O9.33, O9.21, O7.3 and the cap A/B but never names the run file.",
+    "Minor, not counted (point 3): the Xiaomi 17T Pro's uncapped arm, 5.3 frames over 50 ms per 1,000 (the answer gives 23.7 against the 30 cap's 2.8 only)."
+   ],
+   "cause": "none",
+   "causes": [
+    "line exists but was not found: C16.6, D16.26 and O16.4 hold Export last run metrics; L7.23 names D16.26 among its grounds and O17.2 reads the refresh rate from the run file, so `chain trace L7.23` or a find on 'run file' would have reached it",
+    "reasoning error (D7.6, which the answer cites, holds the uncapped figure)"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "correct",
+   "missed": [
+    "Minor, not counted (point 4): the size of a cooler's gain measured elsewhere, about x1.0 to x1.43, one run each and none on a foldable (a clip-on Peltier x1.43 on a Galaxy S24 FE); the answer cites D5.51 for 'never pre-chill' and gives these figures only in its Q4 answer, not as a reason in its expectation here.",
+    "Minor, not counted (point 1): a run that starts at thermal status 2 or more is void (the answer gives the 0.55 start mark, which is stricter)."
+   ],
+   "cause": "none",
+   "causes": [
+    "reasoning error (D5.51, cited, holds it)",
+    "reasoning error (C5.14 and research/STATE.md 'Decisions already made' hold it)"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "correct",
+   "missed": [
+    "Minor, not counted (point 4): the one readable bypass test on this chip family, a OnePlus 13 [8E]: +4.8 % average frame rate (92.3 against 88.1 fps, BGMI, 30 minutes each, single runs) and the same 80 fps floor; the answer argues bypass from its conditions, the chip-half heat and the unplugged rule, and cites only leads (D5.454, D5.458)."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: D5.204 (and D5.245) hold it; D5.204 says it 'adds a figure to D5.53', but D5.53's own 'Refined by' list (D5.238, D5.247, D5.338, D5.339, D5.345, D5.425, D10.188, D10.189, D10.279), which the answer followed, does not name D5.204, so reading D5.53 does not lead to it"
+   ],
+   "fixes": [
+    {
+     "link": 5,
+     "kind": "D",
+     "changes": "D5.53",
+     "text": "Append to D5.53's marks: 'Refined by D5.204, D5.245.' (D5.204: on a OnePlus 13 bypass charging gave +4.8 % average frame rate, 92.3 against 88.1 fps, BGMI, 30 minutes each, single runs, and the same 80 fps floor: the one readable bypass test on this chip family; bypass is no frame-rate lever)",
+     "label": "[8E] (OnePlus 13)",
+     "source": "chain/05-heat.4.md D5.204 (its 'Adds a figure to D5.53'); research/fps/02-fold-7-heat-power-and-samsung-limits.md, bottom line and section 6; research/fps/01-action-plan.md section 1.1; checked 8 Dec"
+    }
+   ]
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "correct",
+   "missed": [
+    "Minor, not counted (point 6): the energy a frame the heat fix's targets allow, about 0.08 J at 2.5 W and 30 fps and about 0.18 J at 3.5 W and 20 fps, against about 0.3 J (house) and 0.75 J (porch) measured in run E; the answer says the targets are far below the draw and gives D7.184's 110-165 mJ under a 4.5 W budget instead.",
+    "Minor, not counted (point 6): why the 3-4 W budget was low, about 1.7 times under the 6 W measured: it rested on bar-phone literature (3.5 W; 2.2-3.8 W at a 45 C skin limit), one reviewer's battery drain and a model that gave unfolding little (3-4 W open against 3.3 W folded).",
+    "Minor, not counted (point 5): the title screen alone moved headroom off the 0.69 start check (0.72-0.74 on the title before falling to 0.70); the answer gives L5.51 in its Q3 answer but not here.",
+    "Minor, not counted (point 1): the cached peaks in the dump after run A (SKIN 45.0 C, AP 50.3 C) beside the current SKIN 42.0 and AP 43.0."
+   ],
+   "cause": "none",
+   "causes": [
+    "chain lacks the line (no chain line turns the 2.5 W and 3.5 W targets into J a frame and sets them against D5.179's measured 0.3 and 0.75 J)",
+    "reasoning error (D5.9, cited, holds the basis; L5.36 holds 6 W against 3.5 W)",
+    "reasoning error (L5.51 holds it; the answer found it for Q3)",
+    "line exists but was not found: a find on 'cached' or 'AP 50.3' (the 2026-12-04-0214 thermalservice dump)"
+   ],
+   "fixes": [
+    {
+     "link": 5,
+     "kind": "L",
+     "changes": "",
+     "text": "From D5.52 (partly replaced), D5.179, L5.36: report 12's targets allow the whole phone about 0.08 J a frame in light scenes (2.5 W at 30 fps) and about 0.18 J outdoors (3.5 W at 20 fps); run E measured about 0.3 J a frame in Link's house and about 0.75 J on the porch facing the village, so no setting that still renders the game meets either target, and the bare open phone's about 6 W at its severe set point buys about 20 fps in the house at 0.3 J a frame, run A's 21.9 fps [inferred]",
+     "label": "[inferred] (from [F7] readings)",
+     "source": "research/12-fold7-heat-fix/07-power-budget.md line 92 (targets 2.5 W light, 3.5 W outdoors); chain D5.179 (run E log lines 5322, 9891, 10650, 13462); audit/2026-12-04-grading/03-platform-heat-measurement.md line 201 (H1: 0.29-0.31 J a house frame, 6 W holds 20-23 fps); checked 8 Dec"
+    }
+   ]
+  }
+ ],
+ "score": "first: 4 correct, 0 partly, 0 wrong of 4; fresh: 1 correct, 0 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q3 point 2's three arms (still air, desk fan, the Peltier) and point 1's 'run C bare, the cooler after a failing C' are overtaken by the folded plan: O9.13 (run C with the cooler on, AC off, Draw distance Short; arm 2 Keep cave walls off) and O9.14 / O20.6 (a clean bare-against-cooled A/B from one rested start, AB BA BA AB over four nights); graded against chain/09-next-data.md O9.13, O9.14 and chain/20-measurement.md O20.6. A fan stays unmeasured (research/STATE.md open item 8) but is no arm of the plan.",
+  "Q5 point 5 'the title screen alone raised headroom from 0.69 to 0.72-0.74' is loose: run A's title-screen lines read 0.78 at launch, 0.71-0.74 from 01:35 to 01:39, then fell to 0.69-0.70 by 01:43 before the save (chain-inbox/2026-12-04-fold7-runs/timeline.tsv run-a rows 01:33-01:44; research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md line 15); the 0.69 is the heat check before launch (notes line 7). Chain L5.51 says run A's title 'fell to 0.69-0.71 ... and was still falling'. No grade changed.",
+  "Q1 point 4's '607-660 MHz at about 2.7 ms of GPU work in the 23:20 menus' stands (chain D5.50), and is now also measured on 4 Dec: 1,100/1,100 MHz on 3.3 ms and 1,200/1,200 on 1.1 ms under the floor (chain D5.186; run A log lines 3656, 3672; run E log line 1220). Q1's log-148 '0 contexts' is not the route used: line 147 names the queue's own kernel context (D5.186).",
+  "Q5 point 3 and the 5 Dec marks re-checked on timeline.tsv (8 Dec): 331 status-3 lines 01:47:08-02:14:46, headroom 0.94-1.03, 309 at 0.98 or more; GPU cap 660 x143, 734 x100, 607 x44, 832 x23, 900 x13; CPU 1,996/1,958 x175, 1,785/1,689 x106; the rising and falling transitions as point 2 gives them. They hold.",
+  "All the 5 Dec exam fixes for heat (ED1-ED4, EL1-EL4, EO1) are now folded (chain-inbox/FOLDED.tsv: D5.179, D5.180, L7.30, L5.53, L20.35, L5.36, D5.75/D5.76, L20.37, O9.8), so the key's 'staged, not yet folded' notes on Q2, Q3 and Q5 are out of date."
+ ]
+}
