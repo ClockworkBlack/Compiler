@@ -22,6 +22,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | research/13-measurement-gaps | 6 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 12 | 4 |
+| research/15-gemini-platform-and-observability | 0 | 0 | 0 |
 | research/adreno-830 | 34 | 111 | 39 |
 | research/fps | 75 | 197 | 37 |
 | research/gamenative | 25 | 9 | 2 |
