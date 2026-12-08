@@ -1,0 +1,121 @@
+{
+ "discipline": "turnip",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "partly",
+   "missed": [
+    "Point 1 in part, the hardware feature the 128 stands in for: V30's supports_double_threadsize = True turns back on THREAD128, the double-wave mode that upstream's A8xx entry replaces with dual-wave dispatch (a8xx_base: has_dual_wave_dispatch = True; Mesa's header: dual-wave dispatch 'replaces THREAD128 (supports_double_threadsize) on newer devices'). The answer names the double-threadsize mode and says upstream allows it only on A6xx/A7xx, but not that the A8xx has replaced it with dual-wave dispatch, which the question asks for directly."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: D12.275 and D12.446 hold it (dual-wave dispatch replaces THREAD128; a8xx_base sets has_dual_wave_dispatch). No line names D12.275 as grounds; D12.319 and L12.63, which the answer cites, do not point to it. 'chain find THREAD128' or 'dual-wave' reaches both; D12.272 and D12.274, which the answer cites, sit beside D12.275 on page 3 of link 12."
+   ],
+   "fixes": [
+    {
+     "link": 12,
+     "kind": "L",
+     "changes": "",
+     "text": "From D12.319, D12.275, D12.446, D12.22: V30's 128 lanes come from setting supports_double_threadsize (THREAD128) on a8xx_base, the mode that upstream's A8xx entry replaces with dual-wave dispatch (has_dual_wave_dispatch = True; Mesa's header: it 'replaces THREAD128 (supports_double_threadsize) on newer devices'). So V30 claims a wave mode the A8xx's own Mesa entry no longer uses, which fits the wrong subgroup results at 128 on an 8 Elite (D12.22) [inferred].",
+     "label": "[doc]; [inferred] (the fit)",
+     "source": "research/adreno-830/README.md, section 2 'Waves, registers and compute', first two bullets (checked); expert/mesa/09-ir3-compiler.md, section 10, 'A8xx has no double wave size' (line 173, checked)"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "partly",
+   "missed": [
+    "Point 4, no GPU reason to update: One UI 9's six new presentation extensions (present_mode_fifo_latest_ready, present_timing, present_id, present_id2, present_wait2, swapchain_maintenance1) come from Android 17's Vulkan loader for any driver, shown by one Qualcomm build (a97e8c1cc4, 512.800.74) listing none of them on two Android 16 phones and all six on an Android 17 phone [8E]; the driver itself adds one extension and a newer compiler and no feature, limit or format. The answer says only that the driver stays Vulkan 1.3.284 with no VK_QCOM_queue_perf_hint."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error: L10.4, which the answer cites, says 'its six new presentation extensions come from Android 17's loader' and names L11.12 ('the driver adds one extension and a compiler, and no feature, limit or format'; from D11.29, D11.30); the answer dropped that part."
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "partly",
+   "missed": [
+    "Point 1 in part, how to read the probe: read pass 2's highest feature level and shader model; the 'create at' lines and pass 1's 12_0 are not tests. The answer gives the must lines but not which pass to read.",
+    "Point 4 in part, the System run's reading: on Graphics Driver System an adapter named 'Wrapper(…)', or shader model 5.1 without wave ops, would show the public wrapper code; a pass-through gives about 11_1 and shader model 6.0. The answer runs System 'to see what the Wrapper and System give' and expects only 11_1 and 64 lanes.",
+    "Point 4 in part, the ray-tracing fuse: check each new driver's adapter name for the ' (raytracing disabled)' suffix (V30's source adds it when KGSL reports the fuse off). The answer does not name it.",
+    "Point 5 in part, tests 12 and 13: V30 with nocb added (test 12; only by an untested route, as GameNative's TU_DEBUG list lacks nocb) run beside V38's game A/B (test 13) tells binning from the KGSL wait. The answer plans V38's game A/B (O17.6) but no V30-with-nocb arm."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error: O12.1, which the answer cites, says to read 'pass 2's feature level' (C15.5 holds the full rule).",
+    "reasoning error: L12.22 and S12.13, which the answer cites, say the public wrappers 'would rename the GPU and drop wave operations' and rest on D12.57 (Wrapper(…) or shader model 5.1 means the public wrapper).",
+    "reasoning error: O12.1, which the answer cites, says to read the adapter name 'the fuse, D12.73'.",
+    "line exists but was not found: L12.62 holds it (V30 with nocb, test 12, beside V38's A/B, test 13, tells binning from the KGSL wait), but no line names L12.62, and O17.6 and O12.2, which the answer cites, do not point to it; 'chain find nocb V30' reaches it."
+   ],
+   "fixes": [
+    {
+     "link": 17,
+     "kind": "O",
+     "changes": "O17.6",
+     "text": "Refined by L12.62: run V30 with nocb added (test 12; GameNative's TU_DEBUG list lacks nocb, so only by an untested route of D17.44, as O17.7 plans) beside V38's game A/B, so a V38 gain can be split between binning and its KGSL wait.",
+     "label": "[doc] (the test plan); [inferred]",
+     "source": "research/adreno-830/README.md, section 9.3, tests 12 and 13 (corrected 3 Dec; lines 920 and 927, checked)"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "partly",
+   "missed": [
+    "Point 5 in part, TU_DEBUG=sysmem's cost: it is untried on this phone and draws without tiles, moving more data, so it costs bandwidth, power and heat; for DXVK and VKD3D-Proton, which Turnip already draws mostly in direct (sysmem) mode, its effect is likely small. The answer lists sysmem as step 3 'only for tile-shaped glitches' with no cost or test state."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: S12.8 holds it ('sysmem draws without tiles and moves more data, so more power and heat'; 'untested here'), and D12.61 holds DXVK and vkd3d getting prefer_sysmem. C12.7, which the answer cites, says only 'no switch has been measured on this phone' and does not name S12.8; S12.8 rests on L12.11, which the answer cites ('chain uses L12.11' lists it)."
+   ],
+   "fixes": [
+    {
+     "link": 12,
+     "kind": "C",
+     "changes": "C12.7",
+     "text": "Refined by S12.8: TU_DEBUG=sysmem is untried on this phone and costs bandwidth, power and heat, as it draws without tiles; for DXVK and VKD3D-Proton, which V30 already sends mostly to sysmem (D12.61), its effect is likely small [inferred].",
+     "label": "[report] (the tips); [doc] (V30's prefer_sysmem); [inferred] (the cost and the small effect)",
+     "source": "research/gamenative/02-what-gamenative-sets-on-a-fold-7.md, section 5 (line 84: 'Neither has been tried on the owner's phone', checked); research/turnip-adreno830/06-test-plan.md, section 2 (line 60, sysmem once, checked); chain D12.61 source (custom-drivers.verify.md, 'D12.61')"
+    }
+   ]
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "partly",
+   "missed": [
+    "Point 5 in part, why the phone's own Qualcomm driver is no way out: besides the missing sparse aliasing (11_1), DXVK's pipeline libraries (the stutter fix) need Turnip, as Samsung's builds of Qualcomm's driver do not list the extension (512.800.39's own log has none). The answer gives the log line and the 11_1 reason only."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: L14.3 and C14.3 hold it ('Only Turnip gives it pipeline libraries, a live memory budget ...'), as does STATE.md, 'DXVK on this phone'. D11.80, which the answer cites for the zero-timeout log line, does not point to them; 'chain find pipeline libraries Qualcomm' reaches C14.3 first."
+   ],
+   "fixes": [
+    {
+     "link": 11,
+     "kind": "L",
+     "changes": "",
+     "text": "From D11.80, D15.8, L14.3: the phone's own driver answers a zero-timeout fence query at once, so it has none of V30's stall, but it is no way out for either GTA V: VKD3D-Proton would most likely stop at 11_1 without sparse aliasing, and DXVK loses its pipeline libraries (more first-draw stutter) and the memory budget, so it stays Legacy's Direct3D 11 fallback [inferred].",
+     "label": "[F7] (the log line); [doc] (DXVK's code); [inferred]",
+     "source": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 162 (checked); research/upstream-dxvk/20-dxvk-on-the-fold-7.md, lines 10, 49 and 62 (checked); research/STATE.md, 'DXVK on this phone'"
+    }
+   ]
+  }
+ ],
+ "score": "first: 0 correct, 4 partly, 0 wrong of 4; fresh: 0 correct, 1 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q2 point 2: 'one new archive failed to load a driver [report], hence the Found no drivers check (test 6)' is out of date: the 20261127 archives (#2520, in c1dc119 and the 1.4.2 prerelease) list libandroid.so, which Samsung and Xiaomi game processes cannot load, and #2562 (27468b6, 4 Dec, on master) rebuilds them without it (chain D16.51; research/adreno-830/README.md, section 9.2 test 6 note and line 43). The answer's version is the newer one; graded against it.",
+  "Q2 point 5: the cache counts are the 1 Dec log's; the 3-4 Dec logs read 3,476 keys plus 195 long compiles (grader's note of 5 Dec). The answer gives the measured cost (199 misses, 120,752 ms, 1 Dec log) instead of the counts; counted as met.",
+  "Q3 point 1: the tiled must line is now the probe's 'Tile mapping: works' (probe version 2, 5 Dec), not 'tiled buffer and texture ok' (chain D15.50; kit/wine/ENHANCED.md step 2); the present rate is not a must (grader's note). Graded against D15.50.",
+  "Q3 point 4 and Q1 point 4: a Banners-AIO or R3 most likely reads lanes 32-64, not 64-64 (grader's note of 5 Dec; chain D12.74, O12.1); and the 'Turnip' name prefix is only on builds of Mesa main from 30 Nov (grader's note). The answers state both rightly.",
+  "Q3 point 5: 'A, B, A, B' and 'f7 ab still uses medians' are out of date: an A/B needs four runs an arm or six pairs in A B B A or randomised order, with block-bootstrap intervals; since 6 Dec f7 ab runs four an arm by default and names no winner with fewer, in the order A B A B unless --shuffle (research/STATE.md, 'Start cool, every session'; chain O12.2, L7.41, D7.50). The answer states the newer rule; graded against it.",
+  "Q3 point 3: 'Its KGSL gain cannot show in the vsync-capped present test' is the examiner's inference; the present rate of 60 a second most likely shows GameNative's FPS limiter (chain D7.32, D16.27), and no source ties it to the KGSL wait. Not graded."
+ ]
+}

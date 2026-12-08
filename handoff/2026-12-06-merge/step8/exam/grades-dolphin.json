@@ -1,0 +1,135 @@
+{
+ "discipline": "dolphin",
+ "grades": [
+  {
+   "set": "first",
+   "n": 1,
+   "grade": "correct",
+   "missed": [
+    "Minor: how the fix works. Dolphin's work-around uses the konst lookup table to provide the 0 at runtime instead of a literal Zero colour input, which avoids the miscompile (2609b DriverDetails.h lines 347-353). The answer names only 'a shader-generator change in PixelShaderGen.cpp'.",
+    "Minor: the pull request's per-mode statement is given only by inference: Specialized 'the colors will always be wrong', Hybrid 'only when in Specialized mode' (once the specialised pipelines take over), Exclusive Ubershaders 'never presents this issue'. The answer says Specialized shaders are the miscompiled ones and Exclusive was the old cure, but not when Hybrid goes wrong."
+   ],
+   "cause": "chain lacks the line",
+   "causes": [
+    "chain lacks the line",
+    "chain lacks the line"
+   ],
+   "fixes": [
+    {
+     "link": 19,
+     "kind": "D",
+     "changes": "",
+     "text": "Dolphin 2609b's BUG_BROKEN_TEV_COLOR_ZERO comment (DriverDetails.h lines 347-353): 'Some Qualcomm Android drivers miscompile specialized TEV pixel shaders when color input A or B is Zero. Use the konst lookup table to provide 0 at runtime and avoid the miscompile.' Started 700 (0x802bc000 for Vulkan), ended -1. Refines D19.2 and D19.137: the work-around feeds the 0 through the konst table at runtime instead of a literal Zero input.",
+     "label": "[doc]",
+     "source": "research/adreno-830/notes/verification/emulator-ecosystem.verify.md, row emu-eco-02 (2609b DriverDetails.h at 3a5b3743), checked"
+    },
+    {
+     "link": 19,
+     "kind": "D",
+     "changes": "",
+     "text": "Dolphin PR #14899 (merged as eb23646, 4 Oct 2026) on the miscompile by shader compilation mode: 'Using Specialized compilation, the colors will always be wrong in an effected game'; 'Using Hybrid, it happens only when in Specialized mode' (once the specialised pipelines replace the uber ones); 'Using Exclusive Ubershaders never presents this issue'; 'Using a newer mesa turnip driver fixes the issue (obviously only on Vulkan)'. Refines D19.110 and S19.4: without 2609b's work-around Hybrid is wrong once its specialised pipelines are built.",
+     "label": "[doc]",
+     "source": "research/adreno-830/notes/verification/emulator-ecosystem.verify.md, row emu-eco-03 (PR #14899 quotes), checked"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 2,
+   "grade": "partly",
+   "missed": [
+    "The Vulkan route appears only in the unsure note and without Plume's needs: a Vulkan RT64 build would skip VKD3D-Proton on either rung, as Plume asks only Vulkan 1.2 and VK_KHR_swapchain; whether OoT: Recompiled can select it is report 05's open question 1. L2.16 (cited) holds it in full, D2.31 (cited) the needs. Missed on 5 Dec as well.",
+    "Ship of Harkinian: frame interpolation to 120 only after a steady 30-minute run at 60 (kit/manifests/soh-oot-n64.json rank 1). S19.12 (cited) holds it; the unsure note even says the cap against interpolation 'is not set in the chain'. Missed on 3 and 5 Dec as well."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": []
+  },
+  {
+   "set": "first",
+   "n": 3,
+   "grade": "partly",
+   "missed": [
+    "Why the update matters beyond the colours: 2603a lacks the Vulkan driverVersion fetch, and its GN7.ini lacks the EFB access line (first in 2606), so Skip EFB Access from CPU shows on and the custom character portraits break. The answer only checks that the switch shows off. C19.1, S19.1 and S19.7 (C19.1 cited) hold it; missed on 3 and 5 Dec as well.",
+    "Test 4's expected result: 'is not of game type', since Dolphin declares only the old isGame and no game category, so no Game Mode levers, GAME power mode or 60 Hz game default. The answer schedules test 4 with no expectation; O11.4 (cited), C19.9, L19.16 and D10.99 hold it. Missed on 5 Dec as well.",
+    "The fallbacks if a 3.0-patched image will not start: a pre-3.0 image and packs (reported working), Moonlight from the PC (the manifest's rank 5), or Reborn's Xbox Dev Mode build. The answer says only that the route is in doubt (O19.4, C19.5).",
+    "If PR #14819 is merged, or a 2612 release appears, redo the system-driver baseline (the phone's driver would lose five work-arounds, the 24-bit depth substitute among them). The answer has no such rule."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error",
+    "line exists but was not found: D1.5 (pre-3.0 packs work), D19.27 (Dev Mode build), L1.18 and D19.41 (Moonlight, rank 5) hold the pieces, but no line puts them together as O19.4's fallback; C19.5's status names D1.5 and D19.27 and would have led there",
+    "line exists but was not found: L19.19 and L19.61 ('#14819', '2612'); C19.3, which the answer cites, names L19.19 in its From cell"
+   ],
+   "fixes": [
+    {
+     "link": 19,
+     "kind": "L",
+     "changes": "",
+     "text": "From D1.5, D19.27, L1.18, D19.41, O19.4: if an image patched with Reborn 3.0 does not start in stock Dolphin 2609b or newer, the phone has three ways left: a pre-3.0 image and packs, reported working in stock Dolphin for Android (D1.5); 3.0 played on the PC and streamed with Moonlight, the manifest's rank 5 (D19.41, L1.18); or Reborn's Xbox Dev Mode build once announced (D19.27). The test plan (O19.2, O19.3) then runs on whichever starts.",
+     "label": "[inferred]",
+     "source": "research/03-running-recompiled-ports-and-open-questions.md B6 (line 286: pre-3.0 packs worked in stock Android Dolphin); research/adreno-830/README.md section 4.4 'Reborn itself' (Dev Mode build); kit/manifests/nfl-street-reborn.json rank 5 (moonlight, 'stream it with Moonlight'), checked"
+    },
+    {
+     "link": 19,
+     "kind": "O",
+     "changes": "O19.2",
+     "text": "Add to O19.2's 'Open items that would move it': a Dolphin release that carries PR #14819 (open on 3 Nov and in the pool of 6 Dec), or the 2612 release due now, voids the system-driver baseline: read its Qualcomm entries and run the baseline arm again there, depth first (L19.19, L19.61).",
+     "label": "[inferred]",
+     "source": "research/adreno-830/README.md section 4.4 'A pending change'; research/pool/projects/dolphin.md (#14819 open, 3 Nov 2026), checked"
+    }
+   ]
+  },
+  {
+   "set": "first",
+   "n": 4,
+   "grade": "partly",
+   "missed": [
+    "Running Reborn's PC launcher in GameNative is rejected: it would put Dolphin's x86-64 JIT under FEX, a JIT translated by a JIT (report 02 section 5.4). L1.14 holds it; the answer cites C1.3, which rests on L1.14, but not the point. Missed on 5 Dec as well.",
+    "Moonlight for online play: C1.3 (cited) says 'online only by streaming from the PC', and the manifest has Moonlight as rank 5. The answer says only that online play needs the launcher.",
+    "Minor: the heat argument against 'a clean 60' is given only as 'the fan-cooled same-chip figures bound only the first minutes'; that a bare Fold 7 keeps about half its cold GPU speed, and that the Super Mario Galaxy pair changed backend, driver and maybe resolution on a fan-cooled handheld, are left out (C19.6, L19.9, D19.29, all but D19.29 cited)."
+   ],
+   "cause": "line exists but was not found",
+   "causes": [
+    "line exists but was not found: L1.14 ('running Reborn's Windows launcher in GameNative would put Dolphin's JIT under a second JIT'); C1.3, cited, names it in its From cell, and 'chain find Reborn launcher GameNative' returns it first",
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": [
+    {
+     "link": 19,
+     "kind": "L",
+     "changes": "L19.17",
+     "text": "Append to L19.17: 'Nor can the phone run Reborn's PC launcher and fork in GameNative: that would put Dolphin's x86-64 JIT under FEX, a JIT translated by a JIT, rejected in L1.14.'",
+     "label": "[inferred]",
+     "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md section 5.4 (line 314: 'Running the Windows launcher inside GameNative/Winlator ... a JIT is translated by a JIT ... Not recommended'), checked"
+    }
+   ]
+  },
+  {
+   "set": "fresh",
+   "n": 5,
+   "grade": "correct",
+   "missed": [
+    "Minor: what to measure does not say that 60 fps has no basis yet (no GN7E69 measurement on any 8 Elite); L19.23 (cited) says 'which has no basis yet (C19.6)'. Missed on 5 Dec as well.",
+    "Minor: EFBAccessTileSize 0 makes one tile of the whole EFB (D19.64, cited), and the GN7.ini line's commit 939b6d95 (D19.55, cited), are left out."
+   ],
+   "cause": "reasoning error",
+   "causes": [
+    "reasoning error",
+    "reasoning error"
+   ],
+   "fixes": []
+  }
+ ],
+ "score": "first: 1 correct, 3 partly, 0 wrong of 4; fresh: 1 correct, 0 partly, 0 wrong of 1",
+ "reference_errors": [
+  "Q5 point 1, 'which switch can change it': 'the global switch, in the Base layer ... cannot turn access off for this game' is narrowed, not overturned. Android writes global settings with LAYER_BASE_OR_CURRENT: Base when Base is the key's active layer, else CurrentRun. With GN7.ini holding the key, a change from the in-game menu (the global settings) goes to CurrentRun, the top layer, so it does turn access off for that run, unsaved; with no game running it goes to Base, which GN7.ini still overrides. Sources: expert/dolphin/08-config-and-game-inis.md line 102 (SetBaseOrCurrent); expert/dolphin/07-android-app.md lines 163 and 286 (P8); chain D19.70, L19.24. The answer states it this way and was not marked down.",
+  "Q3 point 4 labels the reviewers' Fold 7s '[F7, review units]'; by the ground rule of 5 Dec (STATE.md, Housekeeping; CLAUDE.md working rules) another person's Fold 7 is [F7-other]. Chain D5.8 and the answer use [F7-other]. Not counted against the answer.",
+  "Q3 point 5's PR #14819 rule still stands: the pull request is open (research/pool/projects/dolphin.md, pool run of 6 Dec 2026), and chain L19.61 adds that a 2612 release is due now."
+ ]
+}
