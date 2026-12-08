@@ -19,5 +19,16 @@
     "effort": "medium",
     "time": "2026-12-08T04:08:44",
     "session_id": null
+  },
+  {
+    "n": 3,
+    "name": "Compiler \u00b7 resume 3 \u00b7 Fold the exam's 55 staged fixes (2026-12-\u2026 \u00b7 sonnet/medium",
+    "path": "/home/user/Compiler/handoff/2026-12-08-fold/tbr/handoff/handovers/2026-12-08-fold-the-exam-s-55-staged-fixes-2026-12--3.md",
+    "format": "document",
+    "model": "sonnet",
+    "effort": "medium",
+    "time": "2026-12-08T06:36:27",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDQsYDBEfzVqPKntacA"
   }
 ]
