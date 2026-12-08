@@ -1,0 +1,91 @@
+From af205b3b868c9097d210b7729ad5d2029dbd0c87 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 22:15:38 +0000
+Subject: [PATCH] F7: apply GTA V defaults once to an existing container,
+ keeping its files
+
+---
+ .../main/java/app/gamenative/f7/F7Defaults.kt | 34 +++++++++++++++++++
+ .../app/gamenative/utils/ContainerUtils.kt    |  2 +-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index e984ebe4f..928e61054 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -2,6 +2,7 @@ package app.gamenative.f7
+ 
+ import android.content.Context
+ import app.gamenative.PrefManager
++import app.gamenative.utils.ContainerUtils
+ import com.winlator.container.Container
+ import com.winlator.container.ContainerData
+ import com.winlator.contents.ContentProfile
+@@ -64,6 +65,11 @@ object F7Defaults {
+                 put("DXVK_LOG_LEVEL", "info")
+                 put("VKD3D_DEBUG", "warn")
+                 put("VKD3D_SHADER_DEBUG", "warn")
++                // The probe reached shader model 6.6 without GameNative's 6_0 line (chain D8.27, L15.19).
++                if (gameId == GTA_V_ENHANCED && has("VKD3D_SHADER_MODEL")) {
++                    notes += "removed VKD3D_SHADER_MODEL=${get("VKD3D_SHADER_MODEL")}"
++                    remove("VKD3D_SHADER_MODEL")
++                }
+             }
+ 
+             container.putExtra("fpsLimiterEnabled", true)
+@@ -77,6 +83,9 @@ object F7Defaults {
+                 dxwrapper = if (gameId == GTA_V_ENHANCED) "vkd3d" else data.dxwrapper,
+                 dxwrapperConfig = dx.toString(),
+                 fexcorePreset = "INTERMEDIATE",
++                // Gamescope failed before Wine started in this app; X11 started Wine (chain-inbox OD4). Untested for the game.
++                displayServer = Container.DISPLAY_SERVER_X11,
++                execArgs = if (gameId == GTA_V_ENHANCED && data.execArgs.isBlank()) "-nobattleye" else data.execArgs,
+                 // GameNative's headless Steam host runs only in the official app; the F7 app uses Valve's client.
+                 launchRealSteam = true,
+                 launchBionicSteam = false,
+@@ -90,4 +99,29 @@ object F7Defaults {
+             data
+         }
+     }
++
++    /**
++     * Once per existing GTA V container (F7 build only): apply [forGtaV] in place. Keeps the game's files
++     * and the Wine prefix; only the container's settings change, and the old values go to the trace.
++     */
++    @JvmStatic
++    fun migrateExisting(context: Context, appId: String, container: Container) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            if (ContainerUtils.extractGameSourceFromContainerId(appId) != app.gamenative.data.GameSource.STEAM) return
++            val gameId = ContainerUtils.extractGameIdFromContainerId(appId)
++            if (gameId != GTA_V_ENHANCED && gameId != GTA_V_LEGACY) return
++            if (container.getExtra("f7GtaDefaultsV1") == "true") return
++            val old = ContainerUtils.toContainerData(container)
++            F7Trace.step(
++                "F7 GTA V defaults: existing container",
++                "game=$gameId before: wine=${old.wineVersion} driver=${old.graphicsDriver} ${old.graphicsDriverConfig} " +
++                    "dx=${old.dxwrapper} ${old.dxwrapperConfig} display=${old.displayServer} screen=${old.screenSize} " +
++                    "fex=${old.fexcorePreset} steamType=${old.steamType} execArgs=${old.execArgs} env=${old.envVars}",
++            )
++            val updated = forGtaV(context, gameId, container, old)
++            container.putExtra("f7GtaDefaultsV1", "true")
++            ContainerUtils.applyToContainer(context, container, updated)
++        }.onFailure { Timber.w(it, "F7 GTA V defaults not applied to the existing container") }
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+index 0542aeab3..7464e11d8 100644
+--- a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
++++ b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+@@ -1413,7 +1413,7 @@ object ContainerUtils {
+         val containerManager = ContainerManager(context)
+ 
+         val container = if (containerManager.hasContainer(appId)) {
+-            containerManager.getContainerById(appId)
++            containerManager.getContainerById(appId).also { app.gamenative.f7.F7Defaults.migrateExisting(context, appId, it) }
+         } else {
+             createOrReuseContainer(context, appId)
+         }
+-- 
+2.43.0
+

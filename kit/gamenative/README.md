@@ -164,7 +164,7 @@ Only in the side-by-side app. Not yet run on the phone.
 - FPS limiter 30;
 - `DXVK_LOG_LEVEL=info` and VKD3D warnings.
 
-The trace's `F7 GTA V defaults` line says what was set and what was missing. A container made before this build keeps its settings: delete it, or set them by hand.
+The trace's `F7 GTA V defaults` line says what was set and what was missing. **Patch 0010 (8 Dec 2026): an existing GTA V container keeps its download.** The first time the F7 app opens a container for GTA V Enhanced (3240220) or Legacy (271590) after this build, it applies the same list in place, once (container extra `f7GtaDefaultsV1`). It never touches the game's folder or the Wine prefix, and the trace's `F7 GTA V defaults: existing container` line records the old values. Added to the list for Enhanced: the `VKD3D_SHADER_MODEL` line is removed (the probe reached 6.6 without it: chain D8.27, S15.15), **Display Server** goes to X11 (Gamescope failed before Wine started in this app: chain-inbox OD4) and **Exec Arguments** gets `-nobattleye` if empty. All untested on the phone. Not baked in, so by hand: Developer options › Disable child process restrictions; sign in to Rockstar yourself.
 
 **What an app cannot set:** Developer options › Disable child process restrictions. Turn it on yourself.
 
