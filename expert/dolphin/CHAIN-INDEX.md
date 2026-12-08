@@ -2,25 +2,17 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 12; cited by the chain: 0; not cited: 12.
-- Sections: 267; in the chain: 0; not cited yet: 267.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 255 ready to fold in, 0 need a label first, 12 hold nothing to fold in.
+- Files: 12; cited by the chain: 8; not cited: 4.
+- Sections: 267; in the chain: 32; not cited yet: 235.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 226 ready to fold in, 0 need a label first, 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `01-tree-build-contributing.md`: Dolphin's tree, its build, and its contribution rules
-- `02-core-threads-timing-state.md`: The core as software: the system object, threads, the scheduler, save states
 - `03-jit-infrastructure.md`: The CPU cores and the JIT's shared machinery
-- `04-jitarm64.md`: JitArm64: the ARM64 JIT's host-side machinery
-- `05-videocommon.md`: VideoCommon: the video code as software
-- `06-vulkan-backend.md`: The Vulkan back end
-- `07-android-app.md`: The Android app: Kotlin front end, JNI bridge, settings, storage, input, drivers
 - `08-config-and-game-inis.md`: Configuration: the layered settings system and game INI files
-- `09-testing-debugging-tools.md`: Testing, debugging and tools: unit tests, logs, recorders, profilers, and finding a host-side fault on a phone
-- `10-bleeding-edge-2026.md`: Dolphin in 2026: what moved, what shipped, what is open
 - `11-recipes-and-pitfalls.md`: Dolphin recipes and pitfalls: host-side changes, one exemplar each
-- `README.md`: Dolphin: index
 
 ## Files
 
@@ -68,15 +60,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.1 Boot sequence | **not cited yet** |
 | · 4.2 Pause, resume, frame step | **not cited yet** |
 | · 4.3 Stop and shut-down | **not cited yet** |
-| 5. Threads at run time | **not cited yet** |
+| 5. Threads at run time | D19.59 |
 | 6. Touching state from another thread | **not cited yet** |
 | 7. Determinism as a host switch | **not cited yet** |
 | 8. CoreTiming as software | **not cited yet** |
-| 9. The throttle, the speed limit and audio: host pacing | **not cited yet** |
-| 10. Save states as a software mechanism | **not cited yet** |
+| 9. The throttle, the speed limit and audio: host pacing | D19.61 |
+| 10. Save states as a software mechanism | (inside it) |
 | · 10.1 PointerWrap | **not cited yet** |
 | · 10.2 The order of the top-level pass | **not cited yet** |
-| · 10.3 Saving and loading | **not cited yet** |
+| · 10.3 Saving and loading | D19.80 |
 | 11. Source/Core/Common/: what a contributor uses | **not cited yet** |
 | 12. The emulated-behaviour directories: a map only | **not cited yet** |
 | 13. The host interface | **not cited yet** |
@@ -135,11 +127,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Block exits and linking | **not cited yet** |
 | 10. Fast-memory code paths and back-patching | **not cited yet** |
 | 11. Block-local optimisations as mechanisms | **not cited yet** |
-| 12. Host CPU features and the host floating-point environment | **not cited yet** |
+| 12. Host CPU features and the host floating-point environment | D19.81 |
 | 13. What the JIT tells you about host performance | **not cited yet** |
 | 14. 2025–2026 history of this directory, by theme | **not cited yet** |
 | Invariants | **not cited yet** |
-| Pitfalls | **not cited yet** |
+| Pitfalls | D19.82 |
 | How to change it | **not cited yet** |
 | How to check | **not cited yet** |
 | In flux at the pin | **not cited yet** |
@@ -168,19 +160,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5.4 Capability flags and how features are gated | **not cited yet** |
 | 6. Configuration: latching and change bits | **not cited yet** |
 | 7. Batching and draw submission | **not cited yet** |
-| 8. Shaders and pipelines | **not cited yet** |
+| 8. Shaders and pipelines | (inside it) |
 | · 8.1 Unique IDs | **not cited yet** |
 | · 8.2 Compilation modes | **not cited yet** |
-| · 8.3 The asynchronous compiler | **not cited yet** |
+| · 8.3 The asynchronous compiler | D19.68 |
 | · 8.4 Start-up, reload and waiting | **not cited yet** |
-| · 8.5 What causes a compile stall, and what trades it | **not cited yet** |
+| · 8.5 What causes a compile stall, and what trades it | D19.69 |
 | 9. On-disk shader caches | **not cited yet** |
 | 10. The texture cache as a cache | **not cited yet** |
-| 11. Framebuffer copies as data paths | **not cited yet** |
-| 12. CPU access to the frame (EFB peeks and pokes) | **not cited yet** |
+| 11. Framebuffer copies as data paths | D19.63 |
+| 12. CPU access to the frame (EFB peeks and pokes) | D19.65 |
 | 13. Custom textures, assets and graphics mods | **not cited yet** |
 | 14. Presentation | **not cited yet** |
-| 15. Performance metrics and statistics | **not cited yet** |
+| 15. Performance metrics and statistics | D19.62 |
 | 16. History, January 2025 to the pin | **not cited yet** |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
@@ -200,25 +192,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Start-up: library, instance, device, capabilities | **not cited yet** |
-| · 3.1 Loading the library, and a user-supplied driver on Android | **not cited yet** |
+| 3. Start-up: library, instance, device, capabilities | (inside it) |
+| · 3.1 Loading the library, and a user-supplied driver on Android | D19.73 |
 | · 3.2 Instance and device | **not cited yet** |
 | · 3.3 The capability struct | **not cited yet** |
-| · 3.4 Identifying the driver | **not cited yet** |
+| · 3.4 Identifying the driver | D19.74 |
 | 4. Driver workarounds (DriverDetails) | **not cited yet** |
 | · 4.1 How matching works | **not cited yet** |
 | · 4.2 Every Vulkan entry that can match on the Fold 7 | **not cited yet** |
 | · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | **not cited yet** |
 | · 4.4 Adding an entry | **not cited yet** |
 | 5. Command buffers and submission | **not cited yet** |
-| 6. When the back end submits, and why | **not cited yet** |
+| 6. When the back end submits, and why | D19.66 |
 | 7. State tracking and binding | **not cited yet** |
-| 8. Render passes, and what a tiled GPU pays | **not cited yet** |
+| 8. Render passes, and what a tiled GPU pays | D19.67 |
 | 9. Memory: rings, staging, uploads, readbacks | **not cited yet** |
 | 10. Textures, framebuffers, pipelines | **not cited yet** |
 | 11. Shaders: GLSL to SPIR-V | **not cited yet** |
 | 12. Swap chain and presentation on Android | **not cited yet** |
-| 13. On-disk caches | **not cited yet** |
+| 13. On-disk caches | D19.70 |
 | 14. Multithreading options and their defaults | **not cited yet** |
 | 15. Bounding box and perf queries | **not cited yet** |
 | 16. History, January 2025 to the pin | **not cited yet** |
@@ -244,13 +236,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Start-up and directory initialisation | **not cited yet** |
 | 5. The JNI bridge | **not cited yet** |
 | 6. Threads: who calls what | **not cited yet** |
-| 7. The emulation screen and its lifecycle | **not cited yet** |
-| 8. Settings: how an item reaches the core | **not cited yet** |
+| 7. The emulation screen and its lifecycle | D19.77, D19.78 |
+| 8. Settings: how an item reaches the core | D19.79 |
 | 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet** |
-| 10. Storage | **not cited yet** |
+| 10. Storage | D19.71 |
 | 11. Input | **not cited yet** |
-| 12. Custom GPU drivers | **not cited yet** |
-| 13. Performance-related platform integration: what is there and what is not | **not cited yet** |
+| 12. Custom GPU drivers | D19.75 |
+| 13. Performance-related platform integration: what is there and what is not | D19.60 |
 | 14. Manifest, permissions, launching from other apps, TV, analytics | **not cited yet** |
 | 15. Build, install side by side, capture logs | **not cited yet** |
 | Invariants | **not cited yet** |
@@ -308,11 +300,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Adding a test | **not cited yet** |
 | 7. Continuous integration and automated checks (host-side) | **not cited yet** |
 | 8. Recording and replay as software | **not cited yet** |
-| 9. Logging (host-side machinery) | **not cited yet** |
+| 9. Logging (host-side machinery) | D19.76 |
 | 10. The debugger and the GDB stub (interfaces) | **not cited yet** |
-| 11. Performance investigation on the host | **not cited yet** |
+| 11. Performance investigation on the host | D19.64 |
 | 12. DolphinTool, DSPTool and the scripts | **not cited yet** |
-| 13. Locating a host-side problem on the phone, layer by layer | **not cited yet** |
+| 13. Locating a host-side problem on the phone, layer by layer | D19.83 |
 | 14. Bisecting between development builds | **not cited yet** |
 | 15. Bug reports | **not cited yet** |
 | Invariants | **not cited yet** |
@@ -331,7 +323,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
+| 1. The model in one screen | D19.84 |
 | 2. Map | **not cited yet** |
 | 3. How releases are cut, and what the clone holds | **not cited yet** |
 | 4. By area: what changed and what is still moving | **not cited yet** |
@@ -348,7 +340,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Per release: notable changes between tags | **not cited yet** |
 | 6. Open at the pin: pull requests that show direction | **not cited yet** |
 | 7. Who works on what (2026, non-merge commits) | **not cited yet** |
-| 8. What to watch on a recent Snapdragon phone | **not cited yet** |
+| 8. What to watch on a recent Snapdragon phone | D19.72 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to check | **not cited yet** |
@@ -390,11 +382,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Dolphin: index
 - **Labels used:** [F7] [doc] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** M19.12
 
 | Section | Chain lines |
 |---|---|
-| The files | **not cited yet** |
-| By symptom on the phone | **not cited yet** |
-| Facts that hold across the folder | **not cited yet** |
-| How these files were checked | **not cited yet** |
+| The files | (the file as a whole) |
+| By symptom on the phone | (the file as a whole) |
+| Facts that hold across the folder | (the file as a whole) |
+| How these files were checked | (the file as a whole) |
