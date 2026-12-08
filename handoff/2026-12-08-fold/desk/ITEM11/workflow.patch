@@ -1,0 +1,82 @@
+--- a/.github/workflows/banana-native-f7.yml
++++ b/.github/workflows/banana-native-f7.yml
+@@ -87,6 +87,27 @@
+         working-directory: bn
+         run: |
+           if [ -f scripts/fetch_online_deps.py ]; then python3 scripts/fetch_online_deps.py 2>&1 | tee ../logs/online-deps.log; else echo "none in this release"; fi
++      - name: Source archives of the exact tree (GPL-3.0-or-later, banana/NOTICE.md)
++        # The APK's Corresponding Source travels with it: the tree it is compiled from (the base, the picks and the
++        # patches: bn's HEAD), anything the steps above added to that tree, and the recipe (banana/ and this workflow).
++        # git archive stamps the commit's time and xz runs on one thread, so the same tree gives the same bytes.
++        run: |
++          mkdir -p out/source
++          git -C bn archive --format=tar --prefix=bn/ HEAD | xz -9 -T1 > out/source/banana-native-f7-src.tar.xz
++          git -C bn ls-files --others --exclude=local.properties > extra.txt
++          if [ -s extra.txt ]; then
++            tar -C bn --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$(git -C bn log -1 --format=%ct)" \
++              --transform 's,^,bn/,' -T extra.txt -cf - | xz -9 -T1 > out/source/banana-native-f7-src-extra.tar.xz
++            echo "::notice::$(wc -l < extra.txt) files outside git are in banana-native-f7-src-extra.tar.xz"
++          fi
++          git -C compiler archive --format=tar.gz --prefix=compiler/ HEAD banana .github/workflows/banana-native-f7.yml \
++            > out/source/banana-f7-recipe.tar.gz
++          cd out/source && sha256sum ./*.tar.* | sed 's, \./, ,' | tee SHA256SUMS
++          # GitHub refuses a file over 100 MB in a push: an archive over 45 MiB goes into the hand-over in parts.
++          for f in ./*.tar.*; do
++            if [ "$(stat -c %s "$f")" -gt $((45 * 1024 * 1024)) ]; then split -b 45M -d -a 2 "$f" "$f.part" && rm "$f"; fi
++          done
++          ls -l
+       - name: Signing key
+         env:
+           KEYSTORE_B64: ${{ secrets.F7_DEBUG_KEYSTORE_B64 }}
+@@ -143,11 +164,50 @@
+             python3 -I compiler/banana/scripts/check_pack_fit.py official.apk out/*.apk --game "$g" | tee "out/pack-fit-$g.txt"
+           done
+ 
++      - name: COPYING and SOURCE.md beside the APK (banana/NOTICE.md)
++        env:
++          REPO: ${{ github.repository }}
++          SHA: ${{ github.sha }}
++          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
++        run: |
++          cp compiler/banana/COPYING out/COPYING
++          git -C bn log --reverse --format='%h %s' "$BASE_COMMIT"..HEAD > applied.txt
++          python3 -I - compiler/banana/SOURCE.md out/SOURCE.md <<'EOF'
++          import glob, os, re, subprocess, sys
++          src, dst = sys.argv[1], sys.argv[2]
++          text = open(src, encoding="utf-8").read()
++          if text.startswith("<!--"):
++              text = text.split("\n", 1)[1]   # the template's own comment
++          what = {"banana-native-f7-src.tar.xz": "the exact tree the APK was compiled from (`bn/`)",
++                  "banana-native-f7-src-extra.tar.xz": "files the steps before the build added to that tree, outside git (`bn/`)",
++                  "banana-f7-recipe.tar.gz": "`banana/` and the workflow at the build's commit (`compiler/`)"}
++          rows = []
++          for line in open("out/source/SHA256SUMS", encoding="utf-8"):
++              digest, name = line.split()
++              parts = sorted(os.path.basename(p) for p in glob.glob(f"out/source/{name}.part*"))
++              shown = f"`{name}`" + (f", in {len(parts)} parts (`{parts[0]}` to `{parts[-1]}`)" if parts else "")
++              rows.append(f"| {shown} | {what.get(name, '')} | `{digest}` |")
++          head = subprocess.run(["git", "-C", "bn", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
++          apk = [os.path.basename(p) for p in glob.glob("out/*.apk")]
++          fields = {"APK": apk[0] if len(apk) == 1 else ", ".join(apk), "HEAD": head,
++                    "APPLIED": open("applied.txt", encoding="utf-8").read().rstrip("\n") or "(none)",
++                    "SOURCE_TABLE": "\n".join(rows)}
++          for k in ("BASE_TAG", "BASE_COMMIT", "BANANA_REPO", "OFFICIAL_APK_URL", "OFFICIAL_APK_SHA256", "REPO", "SHA", "RUN_URL"):
++              fields[k] = os.environ[k]
++          text = re.sub(r"@([A-Z_]+)@", lambda m: fields.get(m.group(1), m.group(0)), text)
++          left = sorted(set(re.findall(r"@[A-Z_]+@", text)))
++          if left:
++              sys.exit(f"SOURCE.md: no value for {' '.join(left)}")
++          open(dst, "w", encoding="utf-8").write(text)
++          EOF
++          cat out/SOURCE.md
+       - name: Hand the APK over for signing (refs/builds/banana-f7)
+         # The signing key stays off GitHub: the APK goes to a ref outside branches and tags, where the
+-        # session that holds the key fetches it, signs it and hands it to the owner.
++        # session that holds the key fetches it, signs it and hands it to the owner. COPYING, SOURCE.md and
++        # source/ go with it (GPL-3.0-or-later: banana/NOTICE.md).
+         run: |
+           rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt out/apk-compare.txt out/pack-fit-*.txt handover/
++          cp out/COPYING out/SOURCE.md handover/ && cp -r out/source handover/source
+           cd handover && git init -q && git add . \
+             && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 build of ${{ github.sha }}"
+           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7
