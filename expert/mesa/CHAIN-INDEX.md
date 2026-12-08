@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 0; not cited: 16.
-- Sections: 296; in the chain: 0; not cited yet: 296.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 294 ready to fold in, 0 need a label first, 2 hold nothing to fold in.
+- Files: 16; cited by the chain: 4; not cited: 12.
+- Sections: 296; in the chain: 5; not cited yet: 291.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 289 ready to fold in, 0 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -13,17 +13,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `02-contributing-and-style.md`: Contributing to Mesa: style, commit messages, review and merging, for Turnip, ir3, NIR and the Vulkan runtime
 - `03-nir.md`: NIR: the shared shader IR, its passes and how Turnip drives it
 - `04-vulkan-runtime.md`: The common Vulkan runtime under Turnip: objects, dispatch, state, queues, caches and WSI
-- `05-turnip-architecture.md`: Turnip's architecture: objects, kernel back ends, memory, submission, options and tracing
 - `06-turnip-command-stream-and-state.md`: Turnip's command streams and state: tu_cs, draw states, dirty bits, pipelines, shaders and descriptors
 - `07-turnip-tiled-rendering.md`: Turnip's tiled rendering: render passes, GMEM against sysmem, binning, LRZ
 - `08-turnip-images-formats-blits.md`: Turnip's images, formats, clears and blits
 - `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
 - `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
 - `11-debugging-and-testing.md`: Debugging and testing Turnip and its compilers
-- `12-bleeding-edge-2026.md`: Mesa in 2026: what changed, what is moving, what is missing
 - `13-recipes.md`: Recipes: the common Turnip and ir3 changes, step by step
-- `14-pitfalls-and-review-checklist.md`: Turnip and ir3 bugs, counted: a taxonomy and two checklists
-- `15-turnip-on-android.md`: Turnip on Android: the build, the two ways in, KGSL, buffers, options and packages
 - `README.md`: Mesa: index
 
 ## Files
@@ -163,8 +159,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · msm and virtio, briefly | **not cited yet** |
 | 5. Buffer objects and memory | **not cited yet** |
 | 6. Queue submission, end to end | **not cited yet** |
-| 7. Features and properties | **not cited yet** |
-| 8. drirc: per-application options | **not cited yet** |
+| 7. Features and properties | D15.48 |
+| 8. drirc: per-application options | D15.48 |
 | 9. TU_DEBUG and the other variables | **not cited yet** |
 | 10. Tracing: u_trace, perfetto and RMV | **not cited yet** |
 | 11. One source, three generations | **not cited yet** |
@@ -358,7 +354,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. The release train, and what each release brought Turnip | **not cited yet** |
-| 4. Adreno 8xx at the pin | **not cited yet** |
+| 4. Adreno 8xx at the pin | D15.47 |
 | 5. Features: what Turnip has, and what it lacks | **not cited yet** |
 | 6. Tiling, the autotuner and LRZ in 2026 | **not cited yet** |
 | 7. The KGSL back end in 2026 | **not cited yet** |
@@ -417,7 +413,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. The taxonomy, counted | **not cited yet** |
 | 4. Turnip's classes, with lessons | **not cited yet** |
 | 5. ir3's classes, with lessons | **not cited yet** |
-| 6. The common, register and layout classes | **not cited yet** |
+| 6. The common, register and layout classes | D15.47 |
 | 7. What the trailers themselves get wrong | **not cited yet** |
 | 8. Before you hand over a patch | **not cited yet** |
 | 9. Reviewing someone else's Turnip or ir3 patch | **not cited yet** |
@@ -440,7 +436,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. Building for Android with the NDK | **not cited yet** |
-| 4. The Android allow list: why a package can hide KHR extensions | **not cited yet** |
+| 4. The Android allow list: why a package can hide KHR extensions | D14.3 |
 | 5. The KGSL back end, from the Android side | **not cited yet** |
 | 6. Window-system integration and buffers on Android | **not cited yet** |
 | 7. libadrenotools: how a package is loaded without root [web] | **not cited yet** |

@@ -166,12 +166,12 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | research/memory-maps | 23 | 8 | 3 |
 | research/objects | 1 | 58 | 6 |
 | research/turnip-adreno830 | 14 | 12 | 2 |
-| research/upstream-dxvk | 118 | 21 | 7 |
-| research/vulkan | 69 | 9 | 2 |
+| research/upstream-dxvk | 110 | 21 | 7 |
+| research/vulkan | 68 | 9 | 2 |
 | expert/dolphin | 226 | 0 | 9 |
-| expert/dxvk | 269 | 0 | 11 |
+| expert/dxvk | 245 | 0 | 8 |
 | expert/fex | 230 | 0 | 5 |
-| expert/mesa | 294 | 0 | 2 |
+| expert/mesa | 289 | 0 | 2 |
 | chain-inbox/2026-12-08-adreno-830 | 3 | 1 | 0 |
 | chain-inbox/2026-12-08-expert-dolphin | 3 | 1 | 0 |
 | chain-inbox/2026-12-08-expert-dxvk | 2 | 2 | 0 |
@@ -181,4 +181,4 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | chain-inbox/2026-12-08-upstream-dxvk | 1 | 3 | 0 |
 | chain-inbox/2026-12-08-vulkan | 2 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1459 | 728 | 178 |
+| all | 1421 | 728 | 175 |

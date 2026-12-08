@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 11; not cited: 3.
-- Sections: 111; in the chain: 31; not cited yet: 80.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 69 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
+- Sections: 111; in the chain: 32; not cited yet: 79.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 68 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -84,7 +84,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Present IDs, waits and swapchain fixes | **not cited yet** |
 | 4. VK_EXT_present_timing in detail | **not cited yet** |
 | 5. Who supports present timing | D11.30, D12.55 |
-| 6. Translation layers | **not cited yet** |
+| 6. Translation layers | D15.49 |
 | 7. Android specifics | D18.30 |
 | 8. Upscaling and frame generation on Vulkan | **not cited yet** |
 | 9. What it means for the Fold 7 | **not cited yet** |

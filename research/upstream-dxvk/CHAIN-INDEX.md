@@ -2,15 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 35; cited by the chain: 23; not cited: 12.
-- Sections: 228; in the chain: 82; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 118 ready to fold in, 21 need a label first, 7 hold nothing to fold in.
+- Files: 35; cited by the chain: 24; not cited: 11.
+- Sections: 228; in the chain: 90; not cited yet: 138.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 110 ready to fold in, 21 need a label first, 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `02-architecture-overview.md`: DXVK 02: architecture overview
-- `08-descriptors-and-binding-model.md`: DXVK 08: descriptors and the three binding models (legacy sets, descriptor buffers, descriptor heaps)
 - `12-d3d9-and-d3d8.md`: DXVK 12: the D3D9 and D3D8 implementations
 - `22-glossary.md`: DXVK 22: glossary
 - `data/app-profiles.tsv`: Table (tab-separated), 259 lines; first: list	section	line	game	regex	options
@@ -117,7 +116,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | **not cited yet** |
 | 1. The allocator's building blocks | **not cited yet** |
-| 2. Picking memory types | **not cited yet** |
+| 2. Picking memory types | D14.60 |
 | 3. Renaming, relocation and stable addresses | **not cited yet** |
 | 4. Budget, defragmentation and eviction | D14.14 |
 | 5. Images: layouts, views and usage | **not cited yet** |
@@ -161,10 +160,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The short version | D14.11 |
 | 1. Objects | **not cited yet** |
 | 2. The GPL path step by step | **not cited yet** |
-| 3. When the fast path is refused | **not cited yet** |
+| 3. When the fast path is refused | D14.64 |
 | 4. Worker threads and priorities | D14.18 |
-| 5. Memory and lifetime | **not cited yet** |
-| 6. The state cache, 2018–2025 | **not cited yet** |
+| 5. Memory and lifetime | D14.65 |
+| 6. The state cache, 2018–2025 | D14.50 |
 | 7. Why upstream has no async, and what the forks do | **not cited yet** |
 | 8. Practical rules | **not cited yet** |
 
@@ -176,7 +175,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | D14.63 |
 | 1. What D3D asks for | **not cited yet** |
 | 2. Set layout | **not cited yet** |
 | 3. The three models | **not cited yet** |
@@ -286,7 +285,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 d3d9. (also used by D3D8) | (by its parent section) |
 | · 3.5 d3d8. | (by its parent section) |
 | · 3.6 Options that no longer exist (seen in old guides) | (by its parent section) |
-| 4. The HUD | **not cited yet** |
+| 4. The HUD | D14.54 |
 | 5. Ready-made snippets | **not cited yet** |
 
 ### 14-app-profiles.md
@@ -396,7 +395,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Asynchronous shader compilation | D17.19 |
 | 4. DXVK-Sarek (older GPUs) | **not cited yet** |
 | 5. D7VK (Direct3D 7, 6, 5 and 3) | **not cited yet** |
-| 6. Android packaging | **not cited yet** |
+| 6. Android packaging | D14.66 |
 | 7. Neighbours that DXVK works with | D15.32 |
 | 8. Choosing between upstream and a fork | **not cited yet** |
 
@@ -464,7 +463,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | History and project | **not cited yet** |
 | Core behaviour | D14.5, D14.13 |
 | On the Fold 7 | D14.35 |
-| Ecosystem | **not cited yet** |
+| Ecosystem | D14.66 |
 | Observations about upstream (not reported anywhere; filing is the owner's call) | D14.38 |
 | Corrections made while writing | **not cited yet** |
 | Earlier repository claims this folder changes | **not cited yet** |
