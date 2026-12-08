@@ -9,6 +9,7 @@ Two corrections the step 7 fixers found are new facts, not edits: Dolphin 2609b'
 | Section | Source | Staged as | Already in the chain |
 |---|---|---|---|
 | Step 7's new lines | [verify-W10](../../handoff/2026-12-06-merge/step6/verify-W10/verdicts.tsv) | ZXD1, ZXD2 | D19.362, L20.20 |
+| Step 7's corrections for a full page | [verify-W11](../../handoff/2026-12-06-merge/step6/verify-W11/verdicts.tsv) | ZXD3 | D12.286, D12.292 |
 
 ## Data
 

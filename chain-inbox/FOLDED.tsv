@@ -4702,3 +4702,4 @@ ZVD2	D19.388	2026-12-07	src: a step 6 wave 4 fixer's new line (handoff/2026-12-0
 ZWD1	D6.110	2026-12-07	repo: git ls-remote and git show 16d7c53:build-info.txt read by the lead, 7 Dec 2026 (11 'pick' lines, 15 patch lines); first found by verifier Y19
 ZXD1	D19.389	2026-12-08	src: step 7 fixer K19 (Dolphin tags 2609, 2609a, 2609b fetched read-only, 7 Dec 2026), verified by W10 (8 Dec 2026): every commit, count and claim reproduces
 ZXD2	D20.94	2026-12-08	src: step 7 fixer K20 (run A's windows.tsv, frame-model.json and log), verified by W10 at the log and the fit (8 Dec 2026)
+ZXD3	D12.510	2026-12-08	src: step 7 fixers K22 and K21, verified by W11 (8 Dec 2026); written as a new line by the lead for page room

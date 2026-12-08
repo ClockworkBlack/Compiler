@@ -4,6 +4,7 @@ Newest first. Add a line whenever a pin moves or a statement is corrected, so a 
 
 | Date | File | What changed |
 |---|---|---|
+| 8 Dec 2026 | fex/12 | Section 3.4, item 2: `HideHybrid` gives every core the product name of core 0's MIDR; each core keeps its own MIDR in `PerCPUData`. Step 7's fixes (chain D13.298) |
 | 7 Dec 2026 | 01-stack-on-the-fold7.md | Section 4, item 4: `PROP_NAME_MAX` is 128 in a build for API level 26 or more (`os_misc.c`; Mesa's default level is 35), so a long `debug.mesa.*` name is cut short only in a level-25 build. Step 7's fixes (chain D12.180) |
 | 7 Dec 2026 | mesa/07 | Section 1: the `prefer_sysmem` entry moved into `00-turnip-defaults.conf` with `85ac866f5e` (28 May 2026), not `97391328a38`, which was reverted; the file went to `src/freedreno/vulkan/` with `83ea927432` (29 Jun 2026). Step 7's fixes (chain D12.216) |
 | 7 Dec 2026 | fex/11 | Section 3.9: `856fb1e63` added only the "Oryon-3" name (part 0x002); "Oryon-1" for part 0x001 has been in CPUID since `5f0427c25` (3 May 2024, FEX-2406). Step 7's fixes (chain D13.315) |
