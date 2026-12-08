@@ -4,7 +4,7 @@ The third sitting of the exam ([chain/exam/](../../chain/exam/README.md)), after
 
 | Slice | Disciplines | Prefix |
 |---|---|---|
-| [exam-part1](exam-part1.md) | android, architecture, dolphin, dx12, dxvk, engineering | TA |
-| [exam-part2](exam-part2.md) | gamenative, gpu, heat, measurement, switch, turnip, vulkan, wine | TB |
+| [exam-part1](exam-part1.md) | android, architecture, dolphin, dx12, dxvk, engineering | EX |
+| [exam-part2](exam-part2.md) | gamenative, gpu, heat, measurement, switch, turnip, vulkan, wine | EY |
 
 Fold them in by the protocol in [chain-inbox/README.md](../README.md). Each line's "Belongs to" names the question and the cause of the miss it came from; the graders' own files are in `handoff/2026-12-06-merge/step8/exam/` (grades-*.json).
