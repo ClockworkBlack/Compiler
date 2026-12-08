@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 6. What the examiner read: r
 
 **Score on 5 December 2026:** first set 4 correct of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 4 correct of 4; fresh set 1 correct of 1
+
 ## Q1 (mechanism)
 
 The DirectX 12 probe of 2 December ran in GameNative on the Wrapper with Turnip Gen8 V30 and loaded a native dxgi.dll. It printed video memory 11,327 MB, shared 11,327 MB and a local memory budget of 4,805 MB, with the system at 15,102 MB total and 5,334 MB free. Explain each figure down to the code that produced it. What do the figures prove about which Vulkan driver actually ran? What would a game see on the phone's own Qualcomm driver? And what does DXVK do, and not do, with these numbers during a GTA V session?
@@ -39,6 +41,8 @@ The grader's fix went to links 14, 17 (folded in on 3 Dec; each link's check not
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
+
 ## Q2 (cross-discipline)
 
 GameNative's default for GTA V Legacy on this phone is DXVK 2.4.1-gplasync on Turnip Gen8 V30 through the Wrapper, with TU_DEBUG=noconform,nolrz. How much of DXVK's 'tiler path', and of the Adreno 830's 12 MiB tile memory (GMEM), actually works for GTA V on that set-up, and why? Use the answer to predict the planned tests: concurrent binning off on V30, LRZ on (with T30 or Rutabaga), and V38 against V30. What would a DXVK version change add on the tiler side?
@@ -69,6 +73,8 @@ GameNative's default for GTA V Legacy on this phone is DXVK 2.4.1-gplasync on Tu
 The grader's fix went to links 11, 14, 15, 17, 19 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q3 (next build or test)
 
@@ -110,6 +116,14 @@ Missed:
 
 - (minor; the grade stands) Must-have 5, one trigger: a 'Skipping:' line (DXVK 2.7 and later refusing the adapter at its gate) means fixing the set-up before a rung is judged. The answer treats only a driver fallback that way, though it notes itself that 'Skipping:' exists from 2.7. D14.1, L14.1, O14.1 and D14.32 hold it.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: chain lacks the line.
+
+Missed:
+
+- (minor; the grade stands) In the expected V30 log the answer predicts a per-heap 'Budget:' line and a 'driver ID 18' on 2.4.1-gplasync; 2.4.1 prints neither: the budget shows only in its 'Device features:' block as 'VK_EXT_memory_budget extension supported : 1', the 'Budget:' line came in 2.7, and 2.4.1's device block gives only the driver name and version. The must-have's substance (Turnip device block, pipeline libraries supported unless the interpolation property is missing, legacy descriptor sets, IMMEDIATE or MAILBOX; the stock driver 'not supported' with no budget) is all there.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q4 (trap)
 
 As a backup to GameNative's limiter, the owner proposes three steps. First, set the container's DXVK frame-rate field to 30 while GTA V Legacy is on DXVK 2.4.1-gplasync, since only DXVK 3.0 removed DXVK_FRAME_RATE. Second, type VKD3D_FRAME_RATE=30 into Enhanced's container, since vkd3d-proton kept that variable. Third, move later to DXVK 3.2 for its present-timing pacing. Which of these works on this phone, and what should be done instead?
@@ -142,6 +156,8 @@ As a backup to GameNative's limiter, the owner proposes three steps. First, set 
 The grader's fix went to link 17 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q5 (trap)
 
@@ -180,6 +196,12 @@ Missed:
 
 The grader's fixes are staged as ED25, ED26, EL15, EC2 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- (minor; the grade stands) Must-have 5's lever list: the GPU clock (+15 % in pass 4 at the top clock on the Thor) is not named among the levers on the main thread's path, though D7.5, which the answer cites, holds it; nor are TSO's measured +3 to +9 % or F7 Wine's missing PR #142. The answer names the 30 cap, ntsync for the waits and FEXCore Preset Intermediate, and makes the core argument (DXVK at 0 % of the main thread, the game's own x86-64 code emulated either way).
+
 ## The grader's notes on the examiner's reference
 
 - Q3, must-have 5 and the reference's 'What changes the plan': 'V38's KGSL fix (MR 44838) is not expected to close the gap, because DXVK was not throttled by the zero-timeout wait.' This does not follow for DXVK 2.5+. The 'not throttled' result was measured with DXVK 2.4.1 gplasync, and the report explains it by DXVK 'not signalling a timeline per submit the same way' (research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-28 and note 4). From 2.5 on, every submission signals and waits on a timeline semaphore (research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 7). The sources leave the question open. File 20, section 7: the October KGSL fixes 'may or may not close the gap ... Nobody has measured it on an A830 [lead]'. research/turnip-adreno830/04-what-to-use-in-each-app.md, 'DXVK and VKD3D on Turnip': 'Whether the October KGSL fixes remove the gap is untested [lead]'. The clause should say that whether V38's fix helps 2.5+ is untested, and that the re-test gate is a Turnip carrying !39751. Chain L14.14's last sentence generalises in the same way.
@@ -187,6 +209,11 @@ The grader's fixes are staged as ED25, ED26, EL15, EC2 in [chain-inbox/2026-12-0
 - Graded 5 Dec: Q4 (the question's first step) and must-have 1: GameNative 1.4.1 and f674209 have no DXVK frame-rate field at all; the stored 'framerate' key defaults to 0 and no container screen sets it, though Environment > + offers the name DXVK_FRAME_RATE (research/gamenative/04-features-and-settings.md, line 108; research/fps/notes/gtav-translation-stack.md, summary item 7, correction of 3 Dec; chain D17.42, D17.8; STATE open item 3). The point's effect stands (no DXVK_FRAME_RATE reaches any DXVK version, the removal covers typed values too); the answer says so. Question stands.
 - Graded 5 Dec: Q5 must-have 1: 'about 38 %' signalling or waiting is the author's prose; the author's own per-call table gives about 32 % (NtWaitForSingleObject 41 %, NtReleaseSemaphore 26 %, NtSetEvent 12 % of the 40.3 % in ntdll), and the module split (58.7 / 40.3 / 0 %, render thread 13.7 % D3D11) was taken in the pinned run with the GPU at its top clock and, by the author's later note, with TSO off (research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-07, corrections 1 and 3; chain D7.5 reads 32–38 %). Grading unchanged; the answer's 32–38 % is right.
 - Graded 5 Dec: Q5 must-have 3: the hub's ARM64EC builds also include DXVK-ARM64EC/dxvk-arm64ec-3.1.1.wcp, header-read as ARM64EC on 3 Dec (research/13-wine-proton/02-open-questions-answered.md, 'The header reads (D15.41)'; chain D15.41): the build O14.8 pairs with GameNative's listed x86-64 3.1.1. The point's list (3.2, gplasync 3.1.1-1, Sarek 1.14.1) is the hub page as read on 2 Dec (research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 8). The point stands.
+- Graded 8 Dec: Q4 must-have 3: 'The log confirms it with Presenter: Enabling frame rate limiter (30.0 FPS)' holds only from DXVK 3.2; 3.1 and 3.1.1 warn 'Built-in frame rate limiter enabled'; 2.4.1, GameNative's default, logs nothing for a fixed cap (its only limiter line, 'Detected frame rate ... Engaging frame rate limiter.', is for the automatic, negative limit). Checked in the DXVK clone: v2.4.1 src/util/util_fps_limiter.cpp lines 101-109, v3.1.1 src/util/util_fps_limiter.cpp line 42, v3.2 src/dxvk/dxvk_presenter.cpp lines 564-565; chain D14.445; research/upstream-dxvk/20-dxvk-on-the-fold-7.md lines 112 and 186; research/STALE-FIXED.md line 1163. On 2.4.1 the confirmation is 'Found config env:' / 'Effective configuration:' in the dxgi log. The answer has it right.
+- Graded 8 Dec: Q3 must-have 5 (and the grader's note on it): 'worse means stay on 2.4.1 until a Turnip carries !39751' is superseded by chain L14.23 (partly replaces L14.21): a 2.7.1-1 loss on V30 cannot be told from V30's 0 ms KGSL wait, so repeat the pair on a Banners-AIO of 24 Nov 2026 or later (the October fix and its 21 Nov repair: D12.24, L12.6), not on V38 (no repair, at least five changes: D12.69, L12.4); a loss that stays points at DXVK itself or at what !39751 reworks, and waiting for !39751, which no build carries (D12.75, research/adreno-830/notes/verification/custom-drivers.verify.md, 'D12.75'), would leave the cause unknown. The answer follows L14.23.
+- Graded 8 Dec: Q3 must-have 2: 'a Turnip device block with the pipeline-library and memory-budget extensions' is loose for 2.4.1: VK_EXT_memory_budget is passive and never listed under 'Enabled device extensions'; on 2.4.1 it shows only in 'Device features:' as 'extension supported : 1', and the per-heap 'Budget:' line exists only from 2.7. DXVK clone v2.4.1 src/dxvk/dxvk_extensions.h line 309, src/dxvk/dxvk_extensions.cpp line 68, src/dxvk/dxvk_adapter.cpp lines 1273-1274; v2.7 src/dxvk/dxvk_device_info.cpp line 226; chain D14.100.
+- Graded 8 Dec: Q2 must-have 5: render passes in secondary command buffers for every pass come with DXVK 3.1 (d92226b6, first in v3.1), not 2.6; 2.6 brought tiler mode's render-pass ops and flush rules, 3.0 kept image barriers and cached memory. Chain D14.64 and D14.6; checked with git tag --contains d92226b6 in the DXVK clone. The point's thrust (gains without GMEM, a reason for the ladder, not proof) stands.
+- Graded 8 Dec: Q2 must-have 3 (the mark of 5 Dec stands): the LRZ arm is a Banners-AIO of 24 Nov or later (or R3) with nolrz typed by hand on one side, not T30 or Rutabaga (chain L12.10, L17.2).
 
 ## Marked 5 December 2026: what newer evidence overturns
 

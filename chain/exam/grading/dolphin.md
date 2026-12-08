@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 13. What the examiner read: 
 
 **Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 correct of 1
+
 ## Q1 (mechanism)
 
 On the owner's Fold 7, whose Qualcomm driver reports 0x80320027, Dolphin 2609b applies a colour-shader workaround. The Dolphin installed on the phone (2603a) does not, and neither does 2609a. Explain the mechanism: - What is the bug? - How does Dolphin decide that this phone's driver is affected, on each backend? - Why could 2609a not apply the workaround even on Vulkan? - What does each shader compilation mode do about the bug, and at what cost? - What changes in Dolphin's driver handling when a Turnip A8xx is loaded through the GPU Driver item? - How strong is the evidence that this phone shows the bug at all?
@@ -33,6 +35,15 @@ On the owner's Fold 7, whose Qualcomm driver reports 0x80320027, Dolphin 2609b a
 **Graded 3 Dec:** correct; cause of the misses: none.
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Minor: how the fix works. Dolphin's work-around uses the konst lookup table to provide the 0 at runtime instead of a literal Zero colour input, which avoids the miscompile (2609b DriverDetails.h lines 347-353). The answer names only 'a shader-generator change in PixelShaderGen.cpp'.
+- Minor: the pull request's per-mode statement is given only by inference: Specialized 'the colors will always be wrong', Hybrid 'only when in Specialized mode' (once the specialised pipelines take over), Exclusive Ubershaders 'never presents this issue'. The answer says Specialized shaders are the miscompiled ones and Exclusive was the old cure, but not when Hybrid goes wrong.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q2 (cross-discipline)
 
@@ -82,6 +93,13 @@ Missed:
 
 The grader's fixes are staged as EL30, EC5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- The Vulkan route appears only in the unsure note and without Plume's needs: a Vulkan RT64 build would skip VKD3D-Proton on either rung, as Plume asks only Vulkan 1.2 and VK_KHR_swapchain; whether OoT: Recompiled can select it is report 05's open question 1. L2.16 (cited) holds it in full, D2.31 (cited) the needs. Missed on 5 Dec as well.
+- Ship of Harkinian: frame interpolation to 120 only after a steady 30-minute run at 60 (kit/manifests/soh-oot-n64.json rank 1). S19.12 (cited) holds it; the unsure note even says the cap against interpolation 'is not set in the chain'. Missed on 3 and 5 Dec as well.
+
 ## Q3 (next build or test)
 
 Goal: decide whether NFL Street Reborn can hold 60 fps for a full 30-minute session on the bare Fold 7 in Dolphin, and at which resolution and with which driver. Answer: 1. What are the next tests, in order, with their exact set-up and measuring rules? 2. What do you expect before running them, and why? Give labelled numbers. 3. Which results would change the plan?
@@ -122,6 +140,17 @@ Missed:
 - Why the update matters beyond the colours: 2603a lacks the Vulkan driverVersion fetch, and its GN7.ini lacks the EFB access line (first in 2606), so Skip EFB Access from CPU shows on and the custom character portraits break. The answer only checks that the switch shows off. S19.1, S19.7 and C19.1, all cited, hold the EFB reason, and L19.1 under C19.1 the fetch (the portrait reason was missed on 3 Dec as well).
 - Test 4's expected result: 'is not of game type', since Dolphin declares only the old isGame and no game category, so no Game Mode levers, GAME power mode or 60 Hz game default. The answer schedules the command but gives no expectation, though O11.4 and C19.9, both cited, hold it (D19.56, L19.16).
 - Moonlight is missing from the fallbacks if a 3.0 image will not start (a pre-3.0 image, Moonlight from the PC, or the Dev Mode build): the answer names the other two; C1.3, cited, says 'online only by streaming from the PC', and the kit's manifest has Moonlight as rank 5.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Why the update matters beyond the colours: 2603a lacks the Vulkan driverVersion fetch, and its GN7.ini lacks the EFB access line (first in 2606), so Skip EFB Access from CPU shows on and the custom character portraits break. The answer only checks that the switch shows off. C19.1, S19.1 and S19.7 (C19.1 cited) hold it; missed on 3 and 5 Dec as well.
+- Test 4's expected result: 'is not of game type', since Dolphin declares only the old isGame and no game category, so no Game Mode levers, GAME power mode or 60 Hz game default. The answer schedules test 4 with no expectation; O11.4 (cited), C19.9, L19.16 and D10.99 hold it. Missed on 5 Dec as well.
+- The fallbacks if a 3.0-patched image will not start: a pre-3.0 image and packs (reported working), Moonlight from the PC (the manifest's rank 5), or Reborn's Xbox Dev Mode build. The answer says only that the route is in doubt (O19.4, C19.5). (line exists but was not found)
+- If PR #14819 is merged, or a 2612 release appears, redo the system-driver baseline (the phone's driver would lose five work-arounds, the 24-bit depth substitute among them). The answer has no such rule. (line exists but was not found)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q4 (trap)
 
@@ -168,6 +197,16 @@ Missed:
 
 - Running Reborn's PC launcher in GameNative is rejected, as it would put Dolphin's JIT under FEX, a second JIT (report 02 section 5.4). L1.14, which the answer cites for another purpose, holds it.
 - Minor: the Super Mario Galaxy pair came from a fan-cooled, plugged-in Odin 3 Portal Max. The answer gives its backend, driver and resolution confounds, and the heat argument from L19.9, but not the cooling of that pair (D19.29's label, cited).
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Running Reborn's PC launcher in GameNative is rejected: it would put Dolphin's x86-64 JIT under FEX, a JIT translated by a JIT (report 02 section 5.4). L1.14 holds it; the answer cites C1.3, which rests on L1.14, but not the point. Missed on 5 Dec as well.
+- Moonlight for online play: C1.3 (cited) says 'online only by streaming from the PC', and the manifest has Moonlight as rank 5. The answer says only that online play needs the launcher. (reasoning error)
+- Minor: the heat argument against 'a clean 60' is given only as 'the fan-cooled same-chip figures bound only the first minutes'; that a bare Fold 7 keeps about half its cold GPU speed, and that the Super Mario Galaxy pair changed backend, driver and maybe resolution on a fan-cooled handheld, are left out (C19.6, L19.9, D19.29, all but D19.29 cited). (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q5 (mechanism)
 
@@ -263,6 +302,13 @@ Missed:
 
 The grader's fixes are staged as ED59, ED60, ED61, ED62, EL31, ED63, EL32 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: what to measure does not say that 60 fps has no basis yet (no GN7E69 measurement on any 8 Elite); L19.23 (cited) says 'which has no basis yet (C19.6)'. Missed on 5 Dec as well.
+- Minor: EFBAccessTileSize 0 makes one tile of the whole EFB (D19.64, cited), and the GN7.ini line's commit 939b6d95 (D19.55, cited), are left out.
+
 ## The grader's notes on the examiner's reference
 
 - Q3: 'The --minutes 10 that f7 nfl prepare prints gives a void verdict' is out of date. Since commit 2db6792 (3 Dec 2026, 16:30 UTC), kit/f7kit/nfl.py step 5 (lines 122–123) prints 'f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 30'. The advice to measure 30 minutes stands; only the claim about what nfl.py prints is stale.
@@ -273,6 +319,9 @@ The grader's fixes are staged as ED59, ED60, ED61, ED62, EL31, ED63, EL32 in [ch
 - Graded 5 Dec: Q3 point 3: 'then a Turnip A8xx' is out of date. Since commit e4c676e (3 Dec 2026) the kit's driver arm is 'a current Turnip', a Banners-AIO of 24 Nov 2026 or later or StevenMXZ's R3, not Banners' zip named 'A8xx', which raises compute shared memory to 64 KiB and fails conformance on an Adreno 830. Sources: kit/manifests/nfl-street-reborn.json ab_tests 'driver' and its note (lines 38-41); kit/f7kit/nfl.py lines 120-122; chain D19.57, S12.10, S19.3. Q1's wording ('a Turnip A8xx') has the same staleness, but Q1 stands: Dolphin treats every Turnip alike.
 - Graded 5 Dec: The grader's note on Q3 says FPS 07 section 5 asks only 15-20 minutes for an A/B; that row was corrected on 3 Dec: each arm judged on late frames needs --minutes 21 or more (15-20 gives a void floor verdict) and a verdict 30 (research/fps/07-proving-a-30-fps-floor.md section 5, 'Length and exclusions'; chain O19.2). The answer's 21 per arm and 30 at the winner meet it; the point's 30 per arm is stricter than needed.
 - Graded 5 Dec: Q2 point 3 ('tiled resources tier 2 [F7]') is narrowed, not overturned, by newer evidence: the probe creates a reserved buffer and texture and never calls UpdateTileMappings, CopyTileMappings or GetResourceTiling, so tier 2 is the reported tier with creation only, not bound tiles (kit/wine/tools/d3d12probe/f7d3d12probe.c lines 598-618; staged GRD7 and GRL5, held by chain verify). The answer says so; not counted against it.
+- Graded 8 Dec: Q5 point 1, 'which switch can change it': 'the global switch, in the Base layer ... cannot turn access off for this game' is narrowed, not overturned. Android writes global settings with LAYER_BASE_OR_CURRENT: Base when Base is the key's active layer, else CurrentRun. With GN7.ini holding the key, a change from the in-game menu (the global settings) goes to CurrentRun, the top layer, so it does turn access off for that run, unsaved; with no game running it goes to Base, which GN7.ini still overrides. Sources: expert/dolphin/08-config-and-game-inis.md line 102 (SetBaseOrCurrent); expert/dolphin/07-android-app.md lines 163 and 286 (P8); chain D19.70, L19.24. The answer states it this way and was not marked down.
+- Graded 8 Dec: Q3 point 4 labels the reviewers' Fold 7s '[F7, review units]'; by the ground rule of 5 Dec (STATE.md, Housekeeping; CLAUDE.md working rules) another person's Fold 7 is [F7-other]. Chain D5.8 and the answer use [F7-other]. Not counted against the answer.
+- Graded 8 Dec: Q3 point 5's PR #14819 rule still stands: the pull request is open (research/pool/projects/dolphin.md, pool run of 6 Dec 2026), and chain L19.61 adds that a 2612 release is due now.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

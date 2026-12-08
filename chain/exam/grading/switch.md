@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 10. What the examiner read: 
 
 **Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 The owner's three Banana Native F7 sessions of 1 December logged two kinds of lost draws on the Fold 7. The unproven fence flicker is a separate matter. Name both losses and explain each down to the driver and the code path, with the counts each log recorded. Then explain three things: why a lost draw in Kokiri Forest can look sky-coloured or 'gold' instead of simply missing, and how sure that link is; what the F7 builds changed for each loss, and at what cost; and which log readings would make you back out the arena change.
@@ -42,6 +44,8 @@ Missed:
 The grader's fix went to links 6, 18 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -88,6 +92,14 @@ Missed:
 - Slip, not a must-have: among the cases 'with no floor at all' the answer again lists the Odin 3 start stuck at 20 after a menu that Keep GPU clock up cured; D18.23, which it cites, says that start had the floor on, under a cap that ADPF reports moved. (reasoning error)
 
 The grader's fixes are staged as ED36 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 6 (minor): 'Keep GPU clock up stays off' as advice in what patch 0005 cannot fix; the answer names Keep GPU clock up only as an off switch of the automatic floor, not as a setting to keep off (STATE, Decisions, Ocarina: 'Keep GPU clock up off (it adds heat)').
+- Point 5 (minor): power is unmeasured on the Fold 7, and for scale only the REDMAGIC Astra's 832 against 342-443 MHz at 30.1 fps [8E]. The answer says the saving is unmeasured (unsure) but gives no Astra figure though it cites D18.90 and D18.128.
+- Point 6 (minor): the prewarm took about 45 % of the CPU in the 2 Dec build-4 session; the answer names the prewarm, the cable and swapping but no share. (line exists but was not found)
 
 ## Q3 (next build or test)
 
@@ -136,6 +148,14 @@ Missed:
 
 The grader's fixes are staged as ED37, ED38, ED39 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 6 (minor): whatever cure is adopted must keep the official pack fitting (no shader, translator, rewriter or packer change; check_pack_fit.py). D6.32 holds it and was cited.
+- Point 4 (minor): the figures that rule out splits of 4-8 (at every 4th report a stump lost in 11 of 48 screenshots, canopy pieces in 15 of 80). D6.15 holds them and was cited.
+- Point 4 (minor): for a resend or LRZ cure, 'lost ... a frame' within 10 % of the walls-on arm (the answer: 'lost near 0'); since the 5 Dec correction the recording decides, so this is wording, not substance.
+
 ## Q4 (trap)
 
 Ocarina's mesh-shader fallback takes a large share of the GPU frame, and the repository says different things about mesh shaders on the Fold 7's Adreno 830. Which driver gives Ocarina native, hardware mesh shading on this phone? Would switching Banana Native F7 to it recover that cost for run A and the flicker A/B? What should the owner set?
@@ -183,6 +203,17 @@ Missed:
 - Point 4 (minor): Gemini's Fold7-Turnip would also only emulate mesh shaders through compute; D4.39 says so and was cited, but the answer calls it only a lead.
 
 The grader's fixes are staged as ED40 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 3: Turnip lost every Ocarina comparison on this chip with its pairs: Castle Town 8.4 against 18.8 fps (Banners-AIO, Odin 3 [8E]); Kokiri's heaviest view 12.0-12.1 against 22.7-23.3 fps (V39 against 891.14, POCO F7 Ultra [8E]); the wiki's 1.5-2x refined to about 1.2x, 1.9x and 1.14x. The answer gives only 'about 20 % slower' (Kokiri S1) and one mesh program's 19.2 against 2.1 ms; D18.13 holds the rest and was cited. (reasoning error)
+- Point 4: Gemini's proposed Fold7-Turnip would also only emulate mesh shaders through compute (its 'Wave32/Mesh' patch is WinNative's compute emulation, as in R3). Not in the answer.
+- Point 5: Turnip compiles one background pipeline at a time against up to four on Qualcomm's driver (a slower warm-up, beyond the empty cache). D18.19 holds it and was cited. (reasoning error)
+- Point 5: later, a driver speed A/B only with Qualcomm's 891.14 or 891.17 from a cool start, not Turnip. Not in the answer.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q5 (cross-discipline)
 
@@ -262,6 +293,17 @@ Missed:
 
 The grader's fixes are staged as ED41, ED42, ED43, ED44, EL24, EL25, EO11 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 2: the evidence for the order of events. The replay's CPU reached 33.9 ms and, five seconds later, 40.8 ms with the caps still 2,745 / 2,841 and headroom flat at 0.94; the caps rose after (prime to 3,072 ten seconds after the 33.9 ms line, 3,072 / 3,840 after 25 s, the tops 3,532 / 4,473 only after 40 s, so the answer has the tops 15 s early); at the same 2,745 / 2,841 pair about four minutes later the replay needed 40.1-45.6 ms; one ADPF session (1 thread) reports its work with GPU time against a 50.00 ms target at the 20 cap. The answer has the order and the governor reading, not this evidence.
+- Point 3: memory and compiles ruled out: the process 920 against 908 MiB resident, 5,052 against 5,058 MiB in swap, no change across the onset; no pipeline being made at the onset; preempted switches 0 to 6 and 11. The answer's ruled-out list has more work, heat, core waits and the GPU, not memory or compiles.
+- Point 4 (minor): the two clusters have separate 12 MB L2 caches. D10.114 holds it and was cited. (reasoning error)
+- Point 5 (minor): proof-plan item K (DM_VK_AFF_ALL=63) may cost this view a third of its frame rate, not 6-30 %. L20.36 holds it and was cited. (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q3, Conditions: 'Stop at a red overlay dot' is out of date. It comes from banana/research/2026-12-02-build3/README.md, User actions 9, line 981. research/12-fold7-heat-fix/02-start-cool-checklist.md says 'Do not go by the dot': the 2.0 GHz CPU ceiling is 57 % of the top clock, so the dot is red on this phone even when it is cool. STATE.md and kit/manifests/oot-switch2.json record 1,996 / 1,958 MHz at thermal status 0 on 2 Dec, and chain D5.24, L5.20 and C5.7 agree. The start rule is f7 heat check plus the five-second line. Not a must-have; the answer handled it correctly.
@@ -273,6 +315,10 @@ The grader's fixes are staged as ED41, ED42, ED43, ED44, EL24, EL25, EO11 in [ch
 - Graded 5 Dec: Q5, point 1, precision (the point stands): not every timed draw-path step rose ×1.6–2: sets rose ×2.0–3.6 (1.14–2.09 → 4.08 µs; their driver segments 0.07–1.00 → 2.26). Of the encoder's classes, part submits rose ×1.23–1.39 and queries ×2.3–2.5 (0.17–0.18 → 0.42 ms a frame over 4,939–4,952 calls). Over all six fast pace lines GPU busy read 51.1–54.2 ms at end-of-window GPU samples of 1,050–1,200 MHz, line 10805 reading 52.1 ms at 1,200/1,200, so 'GPU time follows the clock' holds only roughly. Source: research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, lines 10737–10817 and 12958–12959.
 - Graded 5 Dec: Q5, point 3, a limit (the point stands): 'memory ruled out' rests on the [mem] totals (lines 10796, 11040). The long-frame lines agree, with about the same page faults a frame (slow: median 1.5 major and 15,966 minor over 130 lines; the fast phase has only one long frame, 3 and 17,305), but a few slow ones spiked (200 and 102 major at lines 11802–11803, about 03:29, the minute the cooler likely slid and the AC came on). Source: research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, the '[longframe]' lines 10799 and 10940–14549; research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md, 'Times'.
 - Graded 5 Dec: Q2, point 5 (stands for the clock): the pace lines are still the only reading of the GPU clock now (gpuclk: Permission denied), but the 3 Dec doctor read max_pwrlevel and thermal_pwrlevel over adb, so the KGSL heat path's cap is readable from the shell as a step index. Sources: staged RD4 (chain-inbox/2026-12-04-fold7-runs/data.md line 14; its raw doctor files are not stored); audit/2026-12-04-grading/01-gpu-stack.md, error 3. The answer used it.
+- Graded 8 Dec: Q2, point 5: 'Whether the floor holds is unproven (0 libraries hooked, L148)' is out of date. The 4 Dec runs show it held (run A log lines 506 and 540: 342/1200 and 160/1200 MHz at floor 0 %; line 3656: 1100/1100 MHz on 3.3 ms of GPU at floor 100 %; run E line 1220), and line 148's 'added to 0' is the expected reading on the system driver, whose contexts already carry KGSL_CONTEXT_PWR_CONSTRAINT (chain D5.186, D18.177, D18.178; Banana Native v0.3.54 docs/reference/frame-rate.md lines 561-566). Also, patch 0005 was withdrawn on 4 Dec (in play its floor sat at 100 % and bought nothing; build 5 takes PR #710's floor: research/STATE.md, 'Fixes', Banana Native F7; chain L18.23, D18.91). The question still stands as a mechanism question.
+- Graded 8 Dec: Q3, point 1: the start conditions are out of date beyond the 5 Dec mark: a cool start is now headroom 0.55 or lower (chain C5.29, provisional; research/STATE.md, Ocarina row), not 0.70, and the flicker A/B now comes after run C and the clean cooler A/B (research/STATE.md, open item 2), not 'after run A'. The answer used the current conditions.
+- Graded 8 Dec: Q5, point 2: 'The kit's heatlog reads it the other way ("Below this pair is heat"; "A cooler phone gets higher caps"), as do heat.py's start rule (no cluster below 1,996 / 1,958 MHz) and the proof plan's "a lower pair is heat"' is out of date. kit/f7kit/heatlog.py lines 81-88 now report caps 'not judged' (CAPS_NOT_HEAT), kit/f7kit/heat.py lines 242-243 excuse no pair and read caps only with the game closed, and research/12-fold7-heat-fix/08-proof-plan.md line 45 marks the rule withdrawn (corrected 5 Dec). The answer stated the current kit (chain D5.115, D5.192, C5.14).
+- Graded 8 Dec: Q5, point 4: 'x1.5 is more than the 6-30 % the project assumes a performance core costs' is out of date as a premise: chain L5.75 (the 6-30 %) is partly replaced by D5.181, which reads from runs A and E that a prime core did about 1.5 times a performance core's work a MHz; L10.35 notes that this reading assumes the same placement, so it does not prove it. The answer gave this current reading.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

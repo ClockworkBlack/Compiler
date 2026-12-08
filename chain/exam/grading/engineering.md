@@ -6,6 +6,8 @@ Questions: [questions-2.md](../questions-2.md), section 14. This discipline has 
 
 **Score on 5 December 2026:** fresh set 2 partly of 2
 
+**Score on 8 December 2026:** fresh set 2 partly of 2
+
 ## Q1 (next build or test)
 
 The project's first frame-level floor verdict is to come from `f7 bench --target 30` on Ocarina in Banana Native F7 (one light scene, a cool start, unplugged over wireless adb, at least 21 minutes), judged by `floor_test` in `kit/f7kit/stats.py` and re-read later with `f7 report`; cooler and settings A/Bs are to follow through `f7 ab` and `f7 compare`. As the kit stands on 5 December, what must change in its capture, verdict and A/B code before that run and before the first A/B, in what order, and how is each change proven? For each change, name the failure, the numbers a test reproduces today and the output expected after the fix. Say what this phone's adb access forces on the bench (battery current, GPU clock, panel rate), how the start rule of `f7 heat wait` differs from the `--cool-to` wait of `bench`, `ab` and `repeat`, which of the repository's own checks and tests must change in the same commit as the fixes, and what you would deliberately leave as it is.
@@ -55,6 +57,20 @@ Missed:
 
 The grader's fixes are staged as ED64, ED65, ED66, ED67, EL33, EB2, ED68 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 1, in part: the fix should time each overrun and void only for one after minute 1 (minute 1 is not judged), so a clean run with one overrun at 30 s reads STRICT; the answer names the minute-1 case only as 'a refinement to weigh' and then lists 'the void on any overrun' among what to leave as it is.
+- Point 4, in part: the fix for the start rule: route the --cool-to wait of bench, ab and repeat through heat.wait (status, headroom mark, battery, CPU and GPU caps), since _cool_down reads only the hottest skin sensor or the battery and starts anyway after 15 minutes, and keep its whole reading in run.json; the answer describes the difference rightly but proposes only running heat wait by hand before bench.
+- Point 5, in part: a cooler or settings A/B at a cap must be decided on figures the cap does not censor, watts, the headroom slope and the time to status 2, beside the late share; the answer names only the late share's place and gap 7's step counts, though it cites L20.39, which holds them. (reasoning error)
+- Point 6, in part: golden tests pinning f7 heat log's verdicts on the committed Fold 7 logs as part of the proof; the answer puts B20.2's golden tests only in its 'unsure' note. (reasoning error)
+- Point 6, in part: the checks that move in the same commit: chain verify V13 asserts D7.43's bug (cmd_report calls summarise_dir without the overruns) and fails once the overruns are persisted, turning test_every_check_holds_on_the_repository red; V30 pins the test count in STATE.fixes.md (379 tests, 59 checking the chain, 8 Dec), so every new test changes that line. The answer names V11, test_steady_30_is_strict, test_bench_run and V12 (rightly: V12 already asserts the fixed compare) but neither V13 nor V30.
+- Point 6, in part: leave the --latency frame source: Perfetto FrameTimeline does not support SurfaceViews and the bench measures the game's SurfaceView (BLAST) layer, so the proposal to make FrameTimeline primary falls; timestats only as a cross-check. The answer's 'leave' list omits it. (line exists but was not found)
+- A wrong detail: 'Both [V11] pins move with the stub fix'. V11's made-up runs end on whole minutes (21 minutes: 1,800 frames from 1,200.03 to 1,260.00 s in the last judged minute, STRICT with 20 judged; 20 minutes: VOID with 19, run 8 Dec), so dropping a sub-minute last bucket changes neither verdict; only test_steady_30_is_strict's 31 judged minutes becomes 30. (chain line wrong)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q2 (trap)
 
 STATE's open item 1 says `python3 kit/f7.py bundle` zips the 2 December doctor session "with personal details taken out", and the kit's README says a bundle has e-mail, IP and MAC addresses, Wi-Fi and account names, serials and the home path removed. The owner plans to bundle that doctor session together with the session of the first `f7 bench` floor run and attach the zip to a public GitHub issue, then commit the bench run's folder (run.json, frames.csv, samples.jsonl, events.jsonl, logcat.txt, snapshots/, summary.md), with Banana Native's shared log beside it, to `research/12-fold7-heat-fix/logs/` so the chain can cite it. Is that safe as the kit stands on 5 December? Say what the bundle's redaction removes and what it leaves, pointing to the code that decides; what the committed folder would carry; which of these leaks the repository's own checks and workflows would catch before or after a commit; and what must happen before anything is attached or committed.
@@ -95,8 +111,25 @@ Missed:
 
 The grader's fixes are staged as ED69, ED70, EB3, ED71 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 2, in part: local wall-clock times stay beside the offset: in the session folder names (log.py `%Y%m%d-%H%M%S`, local), each console line's time, the zip's default name (`f7-logs-%Y%m%d-%H%M%S.zip`), run.json's `started` (local, no zone) and every logcat line (`-v threadtime`); next to a UTC time they narrow the zone down. The answer names run.json's local start and the records' offsets only.
+- Point 3, in part: log.redact has no rule for the runner's signer hash, game file names or phone storage paths, which every committed Banana Native log had removed by hand (`signer [removed]`, `<game file>.nup`); the answer says to scrub the runner's log 'as the committed ones were' without naming what.
+- Point 5, in part: the bundle's own test covers no offsets, tokens or package lists. (line exists but was not found)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Graded 5 Dec: Q2 point 5: '40 of the 262 commits on HEAD' - HEAD now holds 265 commits (the exam commits of 5 Dec), still 40 with a non-UTC date (git log --format=%ad --date=format:%z HEAD, 5 Dec); the point stands.
 - Graded 5 Dec: Q1 point 2: the counts (387 intervals, 178 duplicates for 210 frames) depend on where the pause falls against the 10-poll re-find; a 5 Dec re-run with the 25-poll pause after 4 s of drawing recorded 447 intervals and 238 duplicates (two re-finds). The mechanism, the skew and the expected fix (209 intervals, none twice) stand (kit/f7kit/bench.py lines 273-306).
 - Graded 5 Dec: Q1 point 4, start: `heat wait` waits only on heat reasons (thermal status, headroom, battery, CPU and GPU caps); a charger, under 8,000 MiB available or over 4,000 MiB of swap are FIX items that keep its final verdict from READY (exit 1) but do not hold the wait, and the GPU-cap rule applies only when cap and top clock are readable, which over adb on this phone they are not (a note). kit/f7kit/heat.py lines 151-270 and 301-335; kit/f7kit/cli.py lines 880-905. A precision, not a wrong point; the answer states it so.
+- Graded 8 Dec: Q1 point 4, watts and GPU clock: since the merge of 6 Dec the kit parses `current now` from dumpsys battery (kit/f7kit/thermal.py lines 107-111; bench.py lines 182-186), keeps external power from the AC, USB and wireless flags and voids on it (bench.py lines 212 and 767), averages watts only on the battery alone (bench.py lines 723-750), and reads `clock_mhz` where gpuclk is refused (bench.py line 71); the key's 'power_w stays empty' and 'GPU columns stay empty' are stale. The sign is still dropped (abs). Graded against the merged kit; the answer states it so.
+- Graded 8 Dec: Q1 point 4, start: `heat check` and `heat wait` pass at headroom 0.55 by default (cli.py heat --headroom = heatlog.START_TEST_HEADROOM; heat.py docstring), not 0.70; `--cool-to` defaults to 31.5 °C in ab and repeat (cli.py lines 1209, 1232), not 34.
+- Graded 8 Dec: Q1 point 5: compare's direction is fixed (stats.py LOWER_IS_BETTER and compare, lines about 318-350): B at 6 ms against A at 2 ms no longer reads 'B wins'; `f7 ab` runs 4 an arm by default (stats.MIN_RUNS_FOR_WINNER = 4, line 266; cli.py line 1229) and names no winner under 4. Still A B A B unless --shuffle (cli.py lines 357-359), with no exact p: that part stands.
+- Graded 8 Dec: Q1 point 6: V12 now asserts the fixed compare (kit/f7kit/verify.py lines 451-464), so only V13 moves with the overrun fix; V11 now pins the --minutes default of 21, not 10 (verify.py lines 419-448); V30's count is now 379 tests, 59 checking the chain, in research/STATE.fixes.md line 24, not 229 and 48 in STATE.md.
+- Graded 8 Dec: Q1 point 3: 'Two pins move with it' holds only for test_steady_30_is_strict; V11's runs end on whole minutes, so its verdicts stay (STRICT, 20 judged; VOID, 19), as the key's own next sentence says (run 8 Dec).
+- Graded 8 Dec: Q1 question: 'as the kit stands on 5 December' is graded against the kit merged on 6 Dec (newer evidence wins); the question still stands, as the overrun, idle re-find and stub bugs are unfixed (cli.py cmd_report line 305; bench.py lines 335-370; stats.py line 154).
+- Graded 8 Dec: Q2 point 5: HEAD now holds 1,392 commits, 82 whose date carries a local offset (git log --format=%ad --date=format:%z HEAD, 8 Dec), not 40 of 262; and prep.PRIVATE now also catches an ISO offset written right after a clock time with seconds (kit/f7kit/prep.py lines 30-37), though an offset written alone, with no clock time before it, still passes and it still covers chain-inbox/ alone. The point stands.

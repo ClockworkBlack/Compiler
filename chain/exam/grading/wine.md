@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 5. What the examiner read: r
 
 **Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 correct of 1
+
 ## Q1 (mechanism)
 
 On the Fold 7, Rockstar's own launcher running under GameNative's ARM64EC Proton kept stopping at 'Connecting to Rockstar Games Services'. Its log said the service handshake timed out about half a second after connecting, and the service logged 'Last error: 433' and 'Unhandled message' for every message. Explain the failure down to its cause. What was the 433, and why did fixing it not help? What actually stopped the handshake, and why does that happen on an ARM phone and not on a PC? Why did giving every process exact memory ordering not work either? Which F7 Wine patches does the evidence show to be needed? Give the runs and figures that show each step.
@@ -49,6 +51,8 @@ The grader's fix went to links 8, 13 (folded in on 3 Dec; each link's check note
 Missed:
 
 - Minor: it infers that after the container reset with the Denuvo preset 'every program ran without x86 ordering'. For the service that contradicts its own later, correct point: GameNative's per-program FEX file most likely gave RockstarService.exe Stability's TSO all along (D8.16, L8.9).
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -94,6 +98,17 @@ The grader's fix went to links 2, 8, 9, 13, 15 (folded in on 3 Dec; each link's 
 Missed:
 
 - Minor: why V38 is probed at all: it carries Mesa's 8 Oct KGSL zero-timeout fix, which V30 lacks and which matters for DirectX 12. L15.14, which the answer cites only for V38's five changes, says so, as does C15.9.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- The Wine-side check after the first start: a dll.load of d3d12.dll with "kind":"builtin" in 7014's events means the container is not on VKD3D (ENHANCED.md, 'What to send after a run'). The answer says only to keep the override out of Enhanced's container.
+- Patch 0010 (7014) is meant to make the container-wide WINEDLLOVERRIDES unnecessary for Rockstar's launcher but has not run with it; the answer cites O9.10, which says so, without the point. (reasoning error)
+- Why V38 is in question at all: it has Mesa's 8 Oct KGSL zero-timeout fix that V30 lacks, which matters for DirectX 12 (L15.14, C15.9); the answer gives only V38's five changes.
+- Minor: the dates that put the wiki's 'Unplayable' before the fix: PR #3217 merged 19 Aug 2026, released in 3.1 on 28 Oct (the answer cites D15.28, which holds them, and says only 'before the fix'). (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q3 (next build or test)
 
@@ -144,6 +159,14 @@ Missed:
 
 The grader's fixes are staged as EO5, EL11 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: carry 0011's prog.exe:tso form into the remade 0009, since dropping 0011 loses it; the answer notes the loss without the remedy.
+- Minor: read the wineserver's CPU share as well as late frames in the #142 A/B (the one measurement's effect was the wineserver falling from about 20 % to 1.1 % of a core: D13.3, cited for its fps).
+- Minor: if the inherit run fails, keep 0006 with 0008 (the answer names 0008 only).
+
 ## Q4 (trap)
 
 The Fold 7's kernel has no /dev/ntsync, and the phone cannot be rooted. Earlier reports therefore told the owner to keep WINEESYNC=1 and to A/B 'esync against ntsync' with PROTON_NO_NTSYNC=1. A Gemini report goes further: it says to set NTSYNC_SPIN_ITERS=250 and WINE_FAST_YIELD=1 by default, because spinning 'cuts context switches by about 98%'. On this phone, what does GameNative's Wine actually use to synchronise GTA V's threads, and what should be done with each of these knobs?
@@ -190,6 +213,15 @@ The grader's fix went to links 1, 4, 7, 13, 17 (folded in on 3 Dec; each link's 
 Missed:
 
 - Minor: what the Thor's 5.7 fps shows. With every fast sync path off each wait became a wineserver round trip, so the run measures the stake (32–38 % of GTA V's main-thread samples in sync calls [other], D7.5, to which D1.10, cited, points), not esync against ntsync. The answer gives only the last part.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Minor: what WINE_FAST_YIELD is: an opt-in fix for a bug that pins one CPU core at 100 % (the builder's one-line description; no measurement). The answer says no source says what it does.
+- Minor: what the Thor's 5.7 fps shows: the stake, 32–38 % of GTA V's main-thread samples in sync calls [other] (D7.5), not esync against ntsync; the answer gives only 'no fast path at all'. (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q5 (trap)
 
@@ -291,6 +323,15 @@ Missed:
 
 The grader's fixes are staged as ED18, ED19, ED20, EL12, ED21, EL13, ED22, EL14, ED23, ED24 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor: TSO's load fallbacks (ldapr with LRCPC only, else ldar; stlr for stores): the answer names ldapur/stlur only, though it cites D13.260, which has them.
+- Minor: PR #121's other results on the Odin 3: two Mono games hung, the PR is parked, uclamp returns EPERM (D13.264, cited for its fps and heat).
+- Minor: the 17T Pro's run spread of about 1 fps, which puts Multiblock's 31 % loss far outside the noise (D7.46, cited for core pinning).
+- Minor: the 56.4 fps row of the Thor table is no TSO-on run (every run from the GPU-clock run on kept TSO off), and the Thor copy was Epic's.
+
 ## The grader's notes on the examiner's reference
 
 - Questions 2 and 4: '#2548 ... turns NTSYNC off for that launch' is out of date (question 2, must-have 2 and reference section 2; question 4, must-have 3 and reference section 3). GameNative #2555, merged 3 Dec 2026, keeps in-process (userspace) ntsync on in the x86-64 mode. The v1.4.2-prerelease tag moved to f674209, which holds #2555, and the prerelease's only APK was built from it. Only a build of the tag's first target, 645da3f, turns ntsync off; esync and fsync stay off in every build. Sources: research/gamenative/05-anti-cheat-mode.md, section 3 (corrected 3 Dec); research/adreno-830/README.md, section 8.4; research/fps/notes/gap-gtav-enhanced.md, decision row D (corrected 3 Dec); research/STALE-FIXED.md, the desk-read rows; chain D13.44 and D17.24. Both answers gave the newer state and were not marked down on this point.
@@ -302,4 +343,9 @@ The grader's fixes are staged as ED18, ED19, ED20, EL12, ED21, EL13, ED22, EL14,
 - Graded 5 Dec: Q4, must-have 2: 'WINEESYNC=1 matters only if ntsync is turned off' is out of date. GameNative's Proton 11.0-2 and 11.0-3 have no esync code (chain D13.56; GameNative/proton-wine's server/ at 63a44331fa has fsync.c and inproc_sync.c but no esync.c, read 5 Dec 2026; research/fps/notes/gtav-translation-stack.md, A/B rank 1 and the first Levers row, corrected 3 Dec), so with ntsync off sync falls back to the wineserver and WINEESYNC=1 does nothing on these builds at all. The answer gave the newer state.
 - Graded 5 Dec: Q4, must-have 1 and its source research/STATE.md, 'Not read yet' (the kernel): staged RD4 [F7] (chain-inbox/2026-12-04-fold7-runs/data.md line 14) records f7 doctor reading the kernel on the phone on 3 Dec (6.6.57-android15-8-…-4k, 4 KB pages); STATE and link 13 (O13.1) have not taken it in. /dev/ntsync is still unread, so the point's conclusion stands. The answer used RD4, labelled as staged.
 - Graded 5 Dec: Q5, must-have 5 (the point stands): its source research/fps/notes/gtav-translation-stack.md (claim translation-stack-15, line 40; summary item 4, line 12; the Odin 3 table, line 118) says PR #121 moved DOOM 2016's 'frame thread'. The verification (research/fps/notes/verification/gtav-translation-stack.verify.md, 'New findings' item 7, line 47) found it moved WorkerThread_02, one of eight worker threads at about 21 % each, with the main thread left on all cores. A stale statement for the stale-statement pass; chain link 1's corrections already say 'one worker thread'.
+- Graded 8 Dec: Q2, must-have 5: 'd3d12 or dxgi shown as builtin means the game is not on VKD3D': kit/wine/ENHANCED.md, 'What to send after a run' (line 102), names only a dll.load of d3d12.dll with "kind":"builtin" (and chain D15.42 follows it); dxgi.dll is not in that key.
+- Graded 8 Dec: Q2 and Q4: the earlier notes stand (checked again): #2548's x86-64 mode keeps userspace ntsync since #2555; Valve's 11.0-3 builds DXVK and vkd3d-proton as ARM64X (D15.43), not ARM64EC; GameNative's 3.1 is the x64 build, which compiles no hybrid_patchable code (D15.37–D15.39), so it does not 'carry the fix'; the probe created reserved resources but mapped no tile (D15.49); the kit's 'sync' arm is still in kit/manifests/gtav-legacy.json (D17.32, O17.5); WINEESYNC=1 does nothing on GameNative's 11.0-2/11.0-3 (D13.56).
+- Graded 8 Dec: Q4, must-have 1 and its source research/STATE.md 'Not read yet': the kernel is now read on the phone (6.6.57-android15-8, 4 KB pages; 3 and 5 Dec: chain D10.58, D10.172; STATE.md 'Read on this phone on 5 Dec'); only /dev/ntsync is still unread (STATE.md 'Not read yet'), so the point's conclusion stands.
+- Graded 8 Dec: Q3, must-have 5: 'under 10 % is noise' (research/fps/04-gta-v-in-gamenative.md, section 5) is superseded as the decision rule by the A/B design since the 6 Dec merge: four runs an arm or six pairs, A B B A or randomised, with block-bootstrap intervals (research/STATE.md, 'Decisions', 'Start cool, every session'; chain L7.41, C20.12); the answer used the newer design and was not marked down.
+- Graded 8 Dec: Q5, must-have 3: as the 5 Dec note says, the tip's effect depends on the FEX build: gn-8 to gn-13 (patch 0013) drop integer TSO for blocks wholly inside the named module; upstream since FEX-2608 and gn-7 change nothing in an image without PE volatile metadata (chain D13.262). The answer gave both.
 

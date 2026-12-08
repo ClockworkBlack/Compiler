@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 9. What the examiner read: r
 
 **Score on 5 December 2026:** first set 4 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 Banana Native's five-second lines on this Fold 7 read a CPU pair of 1,996 / 1,958 MHz at thermal status 0, although the two clusters top out at 3,532 and 4,473 MHz. Explain the mechanism behind that pair down to the kernel, show from the evidence why it is not a heat step, and say what follows for the start check, for reading the runner's throttle dot, and for what the owner can change without root.
@@ -49,6 +51,16 @@ Missed:
 - Points 2–3 as marked (the clock caps are not a step of the skin temperature): the throttle-dot section calls 'a GPU cap falling to 900–967 MHz at headroom 0.76–0.80' 'the earlier heat sign' (staged RD9, read as staged RL1 reads it). Those rows are Link's house in run E at status 0, with the game near its 30 cap; as the porch loaded every cap went to its top, and in the 89 status-2 rows that followed the GPU cap read 1,200 MHz in 73. The answer's own GRD5 and GRL3 say the caps follow load as well as heat, and it applies them to the CPU pair only (chain line wrong)
 
 The grader's fixes are staged as EL20 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 4: the CPU caps as a second limit on the frame: on 1 Dec, under caps of 1.7-2.0 GHz, the host's CPU work took 75-94 ms a frame, inflated by compiles and swapping [F7], and the runner's notes give 20-24 fps at a 1,996 MHz cap on an AYN Odin 3 [8E]; with the 4 Dec qualification that in the village view the 1,996 / 1,958 pair did not lower the frame (run A 12.2 fps with the busy threads on the prime pair at its 1,958 cap, run E 11.9 fps under the top caps; higher caps did not shorten the porch's frame). The answer instead says only that Samsung's caps are the one heat limit on Ocarina's frame rate (L5.62)
+- Point 5: the one lever still open, whether classing Banana Native as a game (Game Booster+ > Game category settings) changes Samsung's caps: run H of O9.8, STATE open item 8, to test from a cool start. The answer lists the dead ends and Game Booster's optimisation mode but not this open test
+- Point 1 (minor): -1 releases the cap, the row is set as both clusters' maximum through freq_qos, and a Galaxy S25 at status 2 read every CPU and kgsl cooling device at 0 (the evidence that the cap is not the kernel's cooling devices); the answer argues from the reference tree's 95-115 C CPU trips instead
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q2 (cross-discipline)
 
@@ -96,6 +108,15 @@ Missed:
 
 The grader's fixes are staged as EL21, EL22 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 3: One UI 9's driver reports 512.800.64 (0x80320040; compiler .56), on an SM-F966U and an SM-F966U1 [F7-other]. The answer says the version number is not read
+- Point 2: an update keeps the android15-6.6 kernel (6.6.127), so still no working ntsync driver: GameNative keeps userspace ntsync. The answer gives the kernel branch, pages and vendor API but not what follows for ntsync
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q3 (next build or test)
 
 STATE's open item 1 is 'read the phone once, cool'. Lay out the cheapest correct order of reads. Give the arithmetic that turns the phone's thermal thresholds into the kit's and the F7 patches' headroom settings, and the value each read is expected to show and why. Say which outcomes would change the heat-fix settings, the Qualcomm driver-package lead or the profiling plan, and which rules keep the readings usable and publishable.
@@ -136,6 +157,8 @@ Missed:
 - Point 6, hygiene: lines that print 'Permission denied' or 'No such file' are answers too and are kept (firmware 06, 'One adb session for the rest'). The answer says only 'keep only the named lines', which would drop them. Every other point, as marked, is met
 
 The grader's fixes are staged as EO10 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q4 (trap)
 
@@ -182,6 +205,12 @@ Missed:
 
 The grader's fixes are staged as EL23 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 3: the start state as a cause of the 1 Dec closes: the sessions began with 6.2-8.5 GB already in swap (8.5 GB in one session of 1 Dec, 6.2 GB at an F7 run's start, 8,036 MiB on 2 Dec), and the 8.5 GB session also ended in the background, most likely for memory. The answer gives only the session Android closed for memory and the empty-cache storm, and with it the start rule's 'at most 4,000 MiB in swap' (kit/f7kit/heat.py SWAP_BUSY_MIB) is not named; it names only MemAvailable 8,000 MiB
+
 ## Q5 (cross-discipline)
 
 Report 13-measurement-gaps proposes an early A/B of `DM_VK_AFF_ALL=63` in Banana Native F7 (every thread on CPUs 0–5, off the two prime cores) as the second-largest CPU heat lever: about 0.4 W per fully busy thread, up to 0.8 W outdoors, for a speed cost of about 6 % per clock, read as the difference in `f7 bench`'s mean `power_w` over minutes 2–3. The 4 December logs now show where the work ran. In Ocarina's dense village view (about 3,100 draws a frame, about 12 fps; the encoder thread on a core about 60 ms and the replay thread about 42 ms a frame, each waiting under 1 ms for a core), every five-second pace line gives each CPU cluster's clock now and its cap. Run A, bare at thermal status 3 (caps mostly 1,996 / 1,958 or 1,785 / 1,689 MHz): the prime pair read 1,958 MHz, its cap, in 111 of 194 lines, and the six performance cores 1,152 MHz in 155. Run E, cooled (caps at the top, 3,532 / 4,473 MHz, in 144 of 192 lines): in those 144 the prime pair read 1,017 MHz in 86, and the performance cores 2,745 MHz in 63 and 3,532 MHz in 27. Explain where the busy threads ran in each state and why; which parts Android and One UI decide (placement, the clock below a cap, the caps) and which the app can set without root (its affinity switches, the ADPF session it opened, thread priority); and what an unrooted adb shell can read to confirm it. Then say in which thermal state the proposed A/B can show anything, what it would measure there, how it must be read on this phone, and what you expect.
@@ -224,6 +253,18 @@ Missed:
 
 The grader's fixes are staged as ED30, ED31, ED32, ED33, ED34, ED35 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 3: no switch places the encoder alone; the replay and encoder already run at nice -8; the log should print 'DM_VK_AFF_ALL=0x3f: N threads'; whether One UI keeps the mask is untested (in 'unsure' only)
+- Point 3: the ADPF session as logged: 1 thread, target 16.67 ms, then 50.00 and 33.33 ms with the cap; the platform's 'graphics pipeline 0, auto CPU 0, auto GPU 0'; power efficiency supported but unused; a session acts only on its own threads, so it neither places the encoder nor shows where it ran. The answer gives only the present thread's 50 ms period
+- Point 5: in run A's state Samsung holds the skin at the severe line (headroom 0.98 or more on 93 % of the status-3 lines), so the bare phone's power is held near the about 6 W it can shed: watts =63 saves would be spent by raised caps, and the result shows as fps or caps at equal power, not as watts. The answer reaches 'the gauge cannot resolve it' and 'caps move with load, a confound', not this
+- Point 5: a bare phone passes from the first state to the second within about 3 minutes of play (run A: status 3 2 min 55 s after the save loaded), so a 3-minute arm straddles both
+- Point 6: the one same-chip comparison: an AYN Odin 3 ran 52.1 against 51.5 fps and about 9 C hotter with one DOOM 2016 worker thread moved onto the prime cores (proton-wine PR #121) [8E]
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q3 (out of date). Must-have 3 says to try DM_VK_THERMAL_CAP=2 with DM_VK_THERMAL_HEADROOM=0.80, and counts that 'suggested Banana governor switch' among the F7 patches' headroom settings. No F7 build has those switches. Report 12's own state table says 'Host part not taken' (research/12-fold7-heat-fix/04-build-changes.md, 'State on 2 December 2026, evening', row 4). banana/README.md agrees ('What this build adds', the patch 0014 row: 'The governor's host parts are not taken'). The switches exist only in research/12-fold7-heat-fix/banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch and thermal-governor-design.md. The F7 Banana patches' real headroom settings are compiled in at 0.85: patch 0014's start notice (HeatStart.HEADROOM_WARM = 0.85f) and patch 0015's Automatic settings (VKAD_WARM_HEADROOM 0.85f, ending 0.05 lower); see chain D6.23 and C5.3. On the expected S25 Ultra table (light line at 0.83), both act after Samsung has started cutting. The reference leaves that outcome out; the answer gives it.
@@ -234,6 +275,11 @@ The grader's fixes are staged as ED30, ED31, ED32, ED33, ED34, ED35 in [chain-in
 - Graded 5 Dec: The 5 Dec marks on Q1 points 2–3 and Q2 point 2 give the porch at status 2 as headroom 0.77–0.94: run E's 89 status-2 rows, all on the porch, read 0.83–0.94 (median 0.89). The 0.77 is the porch's first row, still at status 0, where every cap already stood at the top (chain-inbox/2026-12-04-fold7-runs/timeline.tsv, run-e rows): the marks' conclusion holds, and that row supports it.
 - Graded 5 Dec: Q5 point 5 ('In run E's state (status 0, caps at the top)'): run E's 144 top-cap village lines were at status 0 in 66, 1 in 19 and 2 in 59 (the run E log's pace lines with 2,500 or more draws, counted 5 Dec), so the state that decides is the cap level, not status 0; the answer's 'the cap state, not the status number' reads it better. No miss counted.
 - Graded 5 Dec: Q5 point 6 ('differences under about 0.2 W are gauge noise', labelled [F7; doc]): the 0.2 W is report 13's own figure (research/13-measurement-gaps/notes/gap-cpu-heat-budget.md line 256); the guidance it cites (research/fps/notes/gap-power-budget.md line 65, power-budget-41) gives no figure, only that resolution depends on the gauge and that a one-minute window averages the noise: [inferred], not [doc].
+- Graded 8 Dec: Q5 point 6 ('f7 bench's power_w stays empty on this Fold 7 because current_now is denied over adb'): out of date. kit/f7kit/bench.py lines 183-186 now fall back to dumpsys battery's current (uA) and voltage (mV) when sysfs is refused (the 'power columns stay empty' warning at line 387 fires only when neither reads); chain D5.258. The answer's 'f7 bench uses dumpsys battery' is right; graded against the code as it is now.
+- Graded 8 Dec: Q1 point 1 ('All six Fold 7 cap pairs are rows of the S25+ table'): out of date. The Fold 7's own 23-row limit,max_table is now read (SM-F966U kernel source, from a mirror: chain D10.123, q7q_usa_singlew_w00_r08.dts lines 875-886), and every one of the 17 CPU pairs in the 976 five-second windows of 3-4 Dec is a row of it (chain D5.190). That the Fold 7's driver has the user-space input is read too (cpufreq_limit.c, chain D5.188); who writes it stays open (O9.21).
+- Graded 8 Dec: Q1 point 3 (the kit's heat check calls 1,996 / 1,958 'not heat'): out of date. kit/f7kit/heat.py judge(), lines 242-253: 'No pair is excused'; the caps are judged only with the game closed against 85 % of the top clock (chain D5.115, C5.14). Point 3's rule on the runner's dot stands (red at 1,996, 56.5 %, even at status 0: chain D5.270).
+- Graded 8 Dec: Q3 point 4 and point 5: no longer expectations but readings. The 5 Dec adb session read ro.boot.rp 5, kernel 6.6.57-android15-8 4k, SELinux Enforcing, vendor and board API 202404 (logs/2026-12-05-*-getprop.txt, -kernel.txt; chain D10.172); both driver packages are shells (logs/2026-12-05-*-*-driver-package.txt; chain D11.106). The vkjson head (logs/2026-12-05-*-vkjson-head.txt) shows only the loader's apiVersion 4210688 (1.4.0), not the device's 1.3.284 / 0x80320027, so that expectation is still unread (O11.28).
+- Graded 8 Dec: Q4 point 1 ('/proc/swaps and zram0/backing_dev are unread on the phone'): out of date. backing_dev reads /dev/block/loop50 and /proc/swaps is Permission denied (research/12-fold7-heat-fix/logs/2026-12-05-*-swap.txt); bd_stat read as mainline's layout gives about 8.4 GiB written to storage [inferred] (chain D10.174, L10.43).
 
 ## Marked 5 December 2026: what newer evidence overturns
 

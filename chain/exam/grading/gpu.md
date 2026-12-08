@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 2. What the examiner read: r
 
 **Score on 5 December 2026:** first set 2 correct, 2 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 2 correct, 2 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 GTA V will reach the Adreno 830 through DXVK or VKD3D-Proton on GameNative's default Turnip Gen8 V30. Dolphin and Banana Native are native Vulkan apps. The Adreno 830 report counts how many tiles of the chip's tile memory (GMEM) each frame size needs on Turnip. Why do those tile counts, and the binning and LRZ choices that go with them, matter for Dolphin on Turnip but most likely not for GTA V? Name the driver mechanism that decides this. Give the numbers: usable tile memory, tiles for the inner screen and for Dolphin at 2x and 3x, and the point below which Turnip skips binning. Then say what this predicts for the two planned GTA V tests, concurrent binning off (nocb) on V30 and LRZ on, and why the LRZ test cannot be run on V30 or V38 the way GameNative sets them up.
@@ -35,6 +37,12 @@ GTA V will reach the Adreno 830 through DXVK or VKD3D-Proton on GameNative's def
 The grader's fix went to links 11, 12, 19 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 3 in part: the tile table describes Turnip only; Qualcomm's own driver picks tiled or direct rendering mid-frame by itself (FlexRender) [vendor], so the tile counts do not describe Dolphin or Banana Native on the System driver. The answer confines the tiles to Turnip and notes Dolphin runs on System (C12.2), but never says what Qualcomm's driver does instead. It cites D11.37, which holds FlexRender, for the LRZ point only.
 
 ## Q2 (cross-discipline)
 
@@ -69,6 +77,8 @@ Missed:
 The grader's fix went to links 5, 11, 18 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q3 (next build or test)
 
@@ -107,6 +117,13 @@ Missed:
 
 The grader's fixes are staged as EL5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 2, the wrapper question: the System run (test 7) settles which wrapper code runs, as the wrapper is always loaded then; an adapter named 'Wrapper(...)' or shader model 5.1 with no wave ops means the public wrapper and that the passing V30 probe ran without it (Use Adrenotools Turnip off); copy that switch into Enhanced's container. The answer says only to read the adapter name and record Use Adrenotools Turnip, gives the System run only the stock driver's signature, and leaves which wrapper ran open in 'unsure'. It cites L12.22 ('Record Use Adrenotools Turnip and probe once on System'); D12.57 and L17.6 hold the signs and the copy.
+- Point 4 in part, V38: its KGSL zero-timeout fix matters for DirectX 12 (378 to 1,422 fps in a small demo [other: AYANEO Pocket FIT, Adreno 750]), and a pass makes it a candidate whose cool-start game A/B against V30 decides (O17.6). The answer lists the KGSL fix only among 'five things' and says V30 starts the game, without the DirectX 12 relevance or how V38 is then decided, though it cites C15.9 ('the KGSL fix that matters for DirectX 12') and C12.3 ('V38's game A/B follows (O17.6)').
+
 ## Q4 (trap)
 
 The owner reads that FauxVkDB lists the One UI 9 driver of the Galaxy Z Fold 7 (512.800.64) with 171 Vulkan extensions against 165 for the One UI 8.5 build, rates it 38 % faster and shows more checks passed. The Vulkan research of 2 December also lists present timing, present ID 2 and present wait 2 among that driver's extensions. The phone runs 512.800.39 on One UI 8.0. What would updating to One UI 9 actually change for the Adreno 830 and for the owner's apps, and is the GPU a reason to update now?
@@ -141,6 +158,8 @@ Missed:
 - Point 3 in part: FauxVkDB's 'more checks passed' comes from a newer FauxVkTest app, not the driver: the Android 16 reports were made with FauxVkTest 1.14 and 1.8 (66 checks each), the Android 17 ones with 1.33 (101) and 1.30 (96, another owner's Fold 7), and 24 of the 25 differing checks go from 'untested' to 'pass'. The answer leaves it open in 'unsure' and guesses that more extensions bring more checks. No chain or staged line holds it; D11.31, which the answer cites for the 38 %, stops at the clock.
 
 The grader's fixes are staged as ED5 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q5 (mechanism)
 
@@ -177,6 +196,16 @@ Missed:
 
 The grader's fixes are staged as ED6, ED7, ED8, ED9 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: chain line wrong.
+
+Missed:
+
+- Point 5, the Odin 3 evidence: like for like at every 4th report Keep cave walls cost about 10 % (village 17.8 against 20.0 with no split, Hyrule Field 18.2 against 20.1), so turning it off gained about +10-12 % fps. The answer gives '+12-24 % fps' from D6.33, whose +24 % rests on Hyrule Field's 16.2 at every 3rd from a separate warm sweep, which the source says is not a like-for-like pair. D6.36 holds the like-for-like figures, but D6.33 still carries the uncorrected range.
+- Point 5 in part, the price and the rule: with Keep cave walls off scenery can blink again (rocks, walls, fences; cave holes where zeros persist), the flicker A/B's two-spot rule decides the default, and fence counts alone never delete patch 0002. The answer names only the cave holes. C6.3, L6.9 and B6.1 hold the rule; L6.9 names D6.33, which the answer cites, as its ground. (line exists but was not found)
+- Point 5 in part: the answer says the ~119 passes left are 'in D6.33's 150-250 check band'; they are under it (L6.16, which the answer cites through its sources, says 'under its check band'). (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q3, minor, outside the must-have points; the grade is unaffected. In the optional Banners-AIO item, the reference says 'Turnip Adreno (TM) 830' in the adapter name confirms that a build 'dated 24 Nov or later' loaded. Turnip has used that name only since 30 Nov (research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 7; chain D12.18), so a build of 24-29 Nov would read a plain 'Adreno (TM) 830'. The same slip is in research/turnip-adreno830/06-test-plan.md, section 1. The answer gave the date correctly.
@@ -186,6 +215,10 @@ The grader's fixes are staged as ED6, ED7, ED8, ED9 in [chain-inbox/2026-12-05-e
 - Graded 5 Dec: Q4, point 4 (detail out of date): the prewarm list held 3,469 keys on 1 Dec; on 3 Dec it held 3,476 keys plus 195 long compiles (research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log lines 358-359). The answer gives no count; not marked down.
 - Graded 5 Dec: Q5, point 3 (contradicted by the log): 'CPU and GPU take turns instead of overlapping ... frame time is about GPU time plus 32 ms of encoder time (80.5 = 48.5 + 32)', from audit/2026-12-04-grading/01-gpu-stack.md line 72. The frame follows the longer of the recording and the GPU, not their sum: up to frame 36,900 frame time p50 80.50 ms against a recording of 81.22 ms a frame and GPU 48.51 (research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log lines 12969, 12976), the replay worker busy 81.9 ms a frame, never idle, the game never waiting for it (line 12985); in the same view earlier, frame p50 54.97 and 56.89 ms against recordings of 55.09 and 59.02 and GPU 52.55 and 51.87 (lines 10773/10780, 10863/10870), where a sum would be over 100 ms; in run A frame p50 76.90-84.23 against recordings of 78.26-82.62 and GPU 74.72-81.47 (research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log lines 14435-14723). Long frame 36840's 136.3 ms equals its recording (137.7 ms), the GPU's 48.9 ms inside an 84.5 ms span (line 12957). 80.5 = 48.5 + 32 is a coincidence; the point's long-frame figures stand. Graded against the overlap, which the answer has.
 - Graded 5 Dec: Q5, points 2 and 6 (incomplete): the per-call cost the key gives as the driver's (about 18.6 us) is not fixed in this view. Lines 10746-10816 of the run E log (frames 30,103-30,463; status 2; CPU caps 2,745 / 2,841 MHz; 3,078-3,090 draws, 908 render passes, 20,434 encoder calls) read 17.6-18.2 fps with 21.9-22.6 ms for 1,820-1,825 pass calls (about 12 us), the encoder 40.6-42.2 ms on a core and recordings of 54.8-56.8 ms; in lines 10931-11796 the same calls took 30.6-36.7 ms (about 17-20 us) and the view ran 11.4-13.3 fps under higher caps (2,918 / 3,283 up to 3,532 / 4,473), and a denser view at line 1354 (3,724 draws) read about 17 us with both clusters at their top clocks. So point 6's 'no higher clock helps' stands (the faster window had the lower caps), but what raised the cost per call is not identified. Not marked down.
+- Graded 8 Dec: Q1, point 2: 'Every GTA V pass is therefore drawn directly' is too strong: under prefer_sysmem nearly every pass renders direct, but single-prim mode or a fragment density map (and MSRTSS on Mesa main from 1 Jul 2026) force GMEM (chain L12.50, from D12.220; expert/mesa/07-turnip-tiled-rendering.md section 4). The answer states it this way; graded against 'nearly every'.
+- Graded 8 Dec: Q3, point 1: '512.800.39 ... lacks residency' is wrong: the 1 Dec log line 141 reads 'sparse: binding 1, residency buffer 1 image2D 1 image3D 0 aliased 0' (research/12-fold7-heat-fix/logs/2026-12-01-*-fold7-oot-banana-f7.log line 141; chain D15.8): the driver has sparse binding and buffer and 2D-image residency, and lacks sparse aliasing and 3D sparse images. The answer has it right; not marked down.
+- Graded 8 Dec: Q5, point 5: the build 3 analysis's own step 14 still reads 'On the Odin 3 that was +12-24 % fps' (banana/research/2026-12-02-build3/README.md line 691), though the same file's 3 Dec correction (lines 11 and 617) makes the like-for-like cost about 10 % at every 4th report; the key's point 5 uses the corrected pair and stands. Chain D6.33 copies the uncorrected range (fix staged above).
+- Graded 8 Dec: Q5, point 5's forecast '18-20 fps' (audit/2026-12-04-grading/01-gpu-stack.md line 146) and the chain's 17.0-18.6 fps (L20.22, O20.14) are both [inferred] arithmetic; the answer's 17.0-18.6, 'not 20', meets the point.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

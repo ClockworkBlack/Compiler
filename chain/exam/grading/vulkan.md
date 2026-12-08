@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 4. What the examiner read: r
 
 **Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 The DirectX 12 probe of 2 December (kit/wine/results) names no GPU driver. With GameNative's overrides removed it reported 'highest feature level: 12_0; shader model 6.6', 'tiled resources tier 2', 'wave ops yes (lanes 64-128)', 11,327 MB of video memory and a 4,805 MB local memory budget. Down to the Vulkan feature or code path behind each number: which driver produced these readings and how do you know, which lines of the file are not measurements at all, and what would vkd3d-proton most likely report on the phone's own Qualcomm driver (512.800.39), and why?
@@ -34,6 +36,8 @@ The DirectX 12 probe of 2 December (kit/wine/results) names no GPU driver. With 
 **Graded 3 Dec:** correct; cause of the misses: none.
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -77,6 +81,14 @@ Missed:
 
 The grader's fixes are staged as EL9, ED13 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Must-have 2, in part: what a whole-pipeline compile cost on this phone's driver on 1 Dec: the 199 logged cache misses took 120.8 s in all, 54-6,395 ms each, median 453 ms, longest 6.4 s [F7]. The answer gives only an Odin 3's 1-4.5 s compute pipelines [8E] (D6.58) and the prewarm thread's CPU shares (D5.11, D5.41). Everything else stands: CPU-side prewarm heat on a warm, plugged-in, swapped start; no graphics pipeline library, most likely no shader objects or pipeline binaries; cache ID per build with the key list kept; the 50 % map-limit hold; run A's warm-up, cool-down, then play; Turnip no help.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q3 (next build or test)
 
 Goal: before any firmware update erases it, know what Vulkan the phone's own Qualcomm driver (512.800.39) really offers, so that the per-game driver choices and the DXVK/VKD3D plans rest on this phone and not on other phones' One UI 9 lists. What exactly should be read next, how and when? What result do you expect (the extension count with its arithmetic, and the key items present and absent), and why? Which results would change which plan?
@@ -112,6 +124,15 @@ Missed:
 - Must-have 5: the read's limit: it reads the raw driver, and what DXVK and VKD3D-Proton see through GameNative's Wrapper can differ, so the DirectX 12 probe stays the check for that view. The answer says only that O11.6's probe on System still decides the Direct3D 12 arm.
 
 The grader's fixes are staged as EO3, EO4, EL10 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Must-have 5: the read's limit: vkjson or a Capability Viewer report reads the raw driver; what DXVK and VKD3D-Proton see through GameNative's Wrapper can differ (the probe saw 1.3.284 where Turnip reports 1.4), so the DirectX 12 probe (and DXVK's 'Skipping:' line) stays the check for that view. The answer says only that the probe on System (O11.6) decides Enhanced 'in practice'.
+- Must-have 3, in small part: VK_EXT_present_mode_fifo_latest_ready is not named among the expected absences (present timing, present_id2 and present_wait2 are). (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q4 (trap)
 
@@ -153,6 +174,12 @@ Missed:
 
 - Must-have 6: on Android 16 a native runner paces with VK_GOOGLE_display_timing or Swappy on a 33.3 ms present grid [inferred], judged by the late-frame verdict, not average fps. The answer calls display timing 'the only pacing extension' and goes straight to GTA V's limiter, though the lines it cites (C11.9, L11.13, C14.6, D7.29) hold the point.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Must-have 6: on Android 16 a native runner paces with VK_GOOGLE_display_timing or Swappy on a 33.3 ms present grid [inferred], judged by the late-frame verdict, not average fps. The answer again calls display timing 'its only pacing extension' and goes on to GTA V's limiter.
+
 ## Q5 (mechanism)
 
 In runs A and E (4 December, Banana Native F7 build 4 on the inner screen: swapchain 2184x1968, 4 images, FIFO, display timing), the five-second pace lines read "window 30 fps, panel 30.01 Hz" while Ocarina was capped at 30, "window 20 fps, panel 60.02 Hz" with "interval 3 100 %" at a 20 cap, and in some stretches about 120 Hz with either cap (88 of run A's 492 lines). Explain, down to the Android 16 and Vulkan parts, how a frame-rate cap becomes a panel rate and a present time on this phone, and why a 20 cap gives a 60 Hz panel. What does one late frame cost at each of the three panel rates, and what does that do to the repository's rule that a late frame at a 30 cap shows for 41.7 ms? Why does the panel leave the requested rate, and which switches could hold it? What follows for judging a 30 fps floor with the kit, and what is known about the panel rate for GTA V in GameNative?
@@ -188,6 +215,17 @@ Missed:
 
 The grader's fixes are staged as ED14, ED15, ED16, ED17 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Point 3, in part: the trade the lower panel rate buys: about 0.1-0.3 W saved [other: Samsung's 2021 panel data; unmeasured on the Fold 7]. The answer gives the miss costs, average and worst, but not the saving. (reasoning error)
+- Point 5, in part: what follows for judging: a missed refresh at 30.01 Hz lasts about 66.6 ms, under the practical rule's count of frames 'over 66.7 ms' (stats.py: x > 66.7), so that count misses them on a 30 Hz panel; and record the panel rate with every run, keep it equal in both arms of an A/B, and do not pool minutes at 30 Hz with minutes at 120 Hz. The answer has the 37.5 ms line, the P99 50 ms failure above 1 % misses and 'one run mixes rates', but not these.
+- Point 2, in small part: Android's loader exposes VK_GOOGLE_display_timing only when service.sf.present_timestamp is true, and Android 16 has no present-wait or present-timing extension (the answer has both in Q4, not here). (line exists but was not found)
+- Point 6, in small part: the game default frame rate (60 if unset) applies to GameNative only where Samsung turns the gameDefaultFrameRate flag on, unknown for One UI 8.0; the answer expects 60 Hz without that condition.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Minor, does not change a grade (Q2): 'FauxVkDB shows a different pipeline_cache_uuid for each stock Adreno 830 build it has' claims more than was read. The stock-driver check compared six IDs: five of FauxVkDB's ten stock builds plus Qualcomm 891.14 (research/adreno-830/notes/verification/stock-driver.verify.md, row stock-driver-73 and further finding 3). Chain line D18.9 correctly says 'six builds'. The conclusion stands.
@@ -195,4 +233,7 @@ The grader's fixes are staged as ED14, ED15, ED16, ED17 in [chain-inbox/2026-12-
 - Graded 5 Dec: Q5, point 4: '[doc] The runner does not resend the rate after a swapchain is recreated' is narrower than written. The verification row the key cites (research/adreno-830/notes/verification/platform-vendor-features.verify.md, pv-74, marked 'corrected') finds a vote line after every swapchain made after a new window on 1 Dec (log lines 470 then 472, 1234-1235 then 1248, 1469 then 1470, 1478 then 1479); only the swapchain at line 1474 (a rotation with no new window) got none. And the 4 Dec returns to about 120 Hz came with one window, one swapchain and one vote per cap (run A log lines 221, 379 and 14074: 'display refresh' alternates 30.01 and 120.0x Hz 22 times at the 30 vote, lines 497-13984; run E lines 183 and 430, then 981-1754), so neither the resend nor 1 Dec's window and rotation events explain them; their cause is open, as the answer says. The point's levers stand. Does not change the grade.
 - Graded 5 Dec: Q2, point 5: the warm-up's end line is 'prewarm: N of M pipeline keys in X s ...; K left out', not 'N of N': N can end below M (3 Dec: 'prewarm: 3286 of 3476 pipeline keys in 4.7 s ... 7 left out', research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log line 501; chain D18.44). The answer has the right form.
 - Graded 5 Dec: Q2, point 4 stands as a mechanism, but newer evidence narrows it: the 50 % hold has never been reached in a log (1 Dec ended at 48 %, research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 1488), and on 3 Dec the warm-up finished in one start from the cache (3,286 of 3,476 keys in 4.7 s, no slow compile) at 18-27 % of the map limit (warm-up log lines 432, 501 and 511); run A's took 3.5 s (run A log line 460). So on this install the warm-up is done (staged RD11); 'more than one start' applies to the next empty cache, after an update or a driver change, which is what the question asks about.
+- Graded 8 Dec: Q5, point 5: '`f7 bench` reads SurfaceFlinger's period but only warns once' is out of date: since commit 8cc595c3 (gap 8) bench records every change of the layer's refresh rate (refresh_changes, kit/f7kit/bench.py lines 247 and 328-331) and its report lists them ('Refresh rate changed during the run', lines 807-810); it still warns once (lines 332-334) and still judges on run.json's rate (line 711). The key's line numbers also moved: verdict rules are kit/f7kit/stats.py lines 115-119 and 192-213, the warning bench.py 332-334. Does not change the grade.
+- Graded 8 Dec: Q5, point 4: as the 5 Dec note says, 'the runner does not resend the rate after a swapchain is recreated' holds only for a swapchain made without a new window (D18.75, from research/12-fold7-heat-fix/logs/2026-12-01-*-fold7-oot-banana-f7.log lines 1466-1479); the lever (resend after every swapchain) stands.
+- Graded 8 Dec: Q2, point 4: as the 5 Dec note says, the 50 % map-limit hold has never been reached in a log, and on this install the warm-up finished in one start (D18.52, D18.72; research/12-fold7-heat-fix/logs/2026-12-03-*-fold7-oot-title-warmup.log line 501); 'more than one start' applies to the next empty cache.
 

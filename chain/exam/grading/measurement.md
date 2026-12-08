@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 11. What the examiner read: 
 
 **Score on 5 December 2026:** first set 4 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 Ocarina of Time (Switch 2) in Banana Native at a Frame rate cap of 30 only ever shows a frame for 33.3 ms or 50 ms. Yet the owner's 08:05 log of 1 Dec has a median of 26.6 fps across its five-second windows at thermal status 2, and dense Kokiri village views ran at 20 fps or less in every logged session (8-11 fps on 2 Dec). Explain the mechanism with the phone's own numbers: start from the runner's frame-step rule and go down to the GPU clock steps and the CPU ceiling. Would a cool start alone bring dense views to 30? And light views? Then say what this means for judging a floor run: what one miss costs, what window averages and medians hide, why a single step-down fails the strict test, and which tool would see the step.
@@ -49,6 +51,8 @@ Missed:
 - Point 5 as marked 5 Dec, which panel case applies: the 4 Dec runs had the panel at about 30 Hz in most 30-cap lines of play, so a frame that misses its 33.3 ms slot shows for 66.7 ms, and at about 60 Hz at the 20 cap; the runner's interval counts the game's 60 Hz steps, not the panel's refreshes. The answer gave all three cases (41.7, 50 and 66.7 ms) and D18.27's one hot session, but left the case open (26.6 fps read as 13-51 % late) and did not say which one the logs show
 
 The grader's fixes are staged as ED45 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q2 (cross-discipline)
 
@@ -99,6 +103,15 @@ Missed:
 
 The grader's fixes are staged as ED46, EL26 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 2 (with the grader's note): Android 16's game default frame rate (ro.surface_flinger.game_default_frame_rate_override, 60 when unset) is the lowest-priority vote, holding a game-category app's layers only when they cast no vote, Samsung's value unread; and that the owner's panel moved between about 30 and 120 Hz under Banana Native (D18.27, D20.67). The answer cites D7.26 and L7.20 but not D7.27, which L7.20 names
+- Point 2: the adb reads of the panel's rate with the game in front: the first line of dumpsys SurfaceFlinger --latency on the game's layer (about 8,333,333 ns is 120 Hz, 16.67 million 60 Hz) and the getprop of the game default. The answer names only Export last run metrics (O17.2)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q3 (next build or test)
 
 What is the next measurement that can give this project its first valid 30 fps floor verdict on the Fold 7? Specify: - what must happen before the run, and why the 2 Dec start did not count; - the tools and the two frame sources; - the pass rule, and the void conditions the kit will not catch for you; - the result you expect, with numbers, and what you do not expect; - which outcomes would change the plan.
@@ -143,6 +156,18 @@ Missed:
 
 The grader's fixes are staged as EL27, ED47, ED48 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 3: the heat half of the pass, report 12's test as corrected 5 Dec (start at status 0 and headroom 0.70 or less, thermal 0 or 1 on every five-second line, headroom levelling off below about 0.90, prewarm finished, no clock floor or compiles as heat makers, MemAvailable above about 2 GiB, light scenes 29 fps or more; the GPU and CPU cap rows now notes), which FPS 07 says a floor run must pass beside the late-frame test. The answer gives only the late-frame half and heat log for holds
+- Point 3: the watts as a void checked by hand: bench now takes watts from dumpsys battery, but the current's sign and a live reading are still open, so no watt figure counts (L20.40; STATE open item 5). The answer gave this in Q2 but not in Q3's list of voids (reasoning error)
+- Point 4 as marked 5 Dec: the expected power: the bare open phone shed about 6 W at status 3 (run A's play 5.5-7 W) and run E with the cooler drew about 8.5 W, so report 12's 2.5 W and 3.5 W targets cannot be met in play (L5.36). The answer gives no power expectation
+- Point 5: which runs follow which outcome: a pass leads to run C (O9.13) and then the flicker A/B (O9.3), as STATE's open item 2 has it; CPU, compile or memory trouble to runs K and B (D5.31); caps falling at status 0 to run H or a trace of the limit events (L5.53, O9.21). The answer names only the clean cooler A/B, the scatter and generic levers
+- Point 1 (minor): why 2 Dec did not count also includes the prewarm thread taking 45 % of the first 147 s of CPU time (L5.24); the answer gives the warm start, cable, swap and folded screen but not the prewarm
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q4 (trap)
 
 GameNative's 'Will it run' pages list GTA V Legacy on the Galaxy Z Fold7 (ten model numbers, SM-F966U1 among them) at a median of 32 FPS over 219 sessions, 67% 'playable', and Enhanced at a median of 108 FPS. A press test showed 'just above 40' on a Snapdragon 8 Elite tablet. Reports 01, 02 and 08, and the kit manifest until 2 Dec, say the in-game VSync Half locks 30. Does GTA V already hold 30 fps on the owner's Fold 7, and should the owner use VSync Half to lock the floor? Say what holds now and what would prove it.
@@ -184,6 +209,13 @@ The grader's fix went to links 1, 7, 17 (folded in on 3 Dec; each link's check n
 Missed:
 
 - Point 4: 40 only as experiment 4, the cap A/B (O17.4), after 30 has passed the floor test, on a panel read at 120 Hz. The answer sets the 30 cap and its settings but never says what becomes of 40, though C7.3, which it cites, says so in its status
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 4: what becomes of 40: only as experiment 4, the cap A/B (O17.4, O17.11), after 30 has passed the floor test, on a panel read at 120 Hz, judged against one 30 floor. The answer sets the 30 cap and its settings but never mentions 40, though C7.3, which it cites, says so in its status
+- Point 5 (minor): the cold-rate figure (38-43 fps, or 37-54) is given as what a 30 cap 'would need', not as a labelled guess; L7.15, which the answer cites, says FPS 04 calls it a guess to test, not a finding
 
 ## Q5 (trap)
 
@@ -230,6 +262,16 @@ Missed:
 
 The grader's fixes are staged as EL28, ED49, ED50, ED51, ED52, EC3, EL29 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 4: the step to 30 in run E's house came with a CPU cap shift at flat headroom and status 0: its first period 25.9 fps at CPU caps 2,227 / 2,246 MHz, replay CPU 30.4 ms, GPU cap 1,100, GPU 22.5 ms; the next 29.7 fps at 2,745 / 2,649 MHz, 24.8 ms, GPU cap 900, GPU 27.0 ms; none of the 53 house windows at the 1,996 and 2,227 MHz caps reached 29 fps, 56 of the 61 at 2,745 did. The answer put the first minutes down to load and compile work (game time 0.950) and listed the CPU caps only as a range
+- Point 5: the bench's fixes before the floor run (f7 report keeps the overrun count, no duplicate frames after the idle re-find, no stub minute judged; still open, STATE open item 5), and for the floor run itself the panel's rate recorded, a firm mount and the AC off. The answer gives these for the A/B, and the bench faults only in Q3 (reasoning error)
+- Point 6: at least four runs per arm in ABBA (or randomised) order, because three per arm cannot get below p = 0.10 (four give 0.029). The answer's cooler A/B is O9.14's single pair the same night, with O20.6's paired nights only as 'better' (chain line wrong)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q2, point 2 (minor): the reference says 'Android 15 and later hold game-category apps at 60 Hz unless the app asks for more [doc]'. The chain has already marked this wording replaced (D7.18, replaced by D7.26, D7.27 and D18.27). The Adreno 830 platform fact check gives the corrected version: Android 16's game default frame rate (ro.surface_flinger.game_default_frame_rate_override, 60 only when unset) is the lowest-priority vote. It holds a game-category app's layers only when they cast no vote of their own, and Samsung's value is unread. Sources: research/adreno-830/notes/verification/platform-vendor-features.verify.md, 'Corrected statements for the final report'; research/adreno-830/README.md, section 10.5. The must-have point ('defaults to 60 Hz, untested on Samsung') still holds in substance, so the answer was graded against it.
@@ -240,6 +282,14 @@ The grader's fixes are staged as EL28, ED49, ED50, ED51, ED52, EC3, EL29 in [cha
 - Graded 5 Dec: Q1, point 5 (Marked 5 Dec): '24 of its 26 lines' for the 1 Dec 23:30 session holds only if each pace line takes the last '[vk] display refresh' line before it; the pace lines' own panel values read about 30 Hz in 17 of 26 (16 at 30.17 Hz, 1 at 30.16) and about 120 Hz in 9 (research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, lines 484-1590). That build predates patch 0010, which made both readings current (banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch, commit message), so its count is uncertain either way. The 4 Dec counts reproduce approximately, and both methods agree there: run A 133 of 186 lines with 100 draws or more (marked 129 of 175), run E 161 of 167 (marked 161 of 166); at the 20 cap 176 of 180 and 182 of 192 (marked 176 of 181 and 182 of 193)
 - Graded 5 Dec: Q2, point 5: 'three alternating runs per arm' is out of date. Three runs per arm cannot decide an A/B (an exact rank test's smallest p is 0.10); four per arm (0.029) or six pairs (0.031) can, in ABBA or randomised order (research/13-measurement-gaps/README.md, finding 6, line 24; research/13-measurement-gaps/notes/gap-error-bars.md, error-bars-46, line 74; audit/2026-12-04-grading/03-platform-heat-measurement.md, M3). Graded against four per arm, as the fresh set's Q5 point 6 has it; chain L7.19 and C7.8, and FPS 07's Repeats row (research/fps/07-proving-a-30-fps-floor.md, line 127), still say three
 - Graded 5 Dec: Q3, point 1: 'thresholds read with dumpsys thermalservice' is done: the full table was read on 3 Dec (research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt, lines 32-35: SKIN light 40, moderate 42, severe 45, critical 47 °C; staged RD1; chain verify V5), so it is no longer a step before the next run. Not counted against the answer
+- Graded 8 Dec: Q1, point 5: 'neither bench nor heat log counts the frame step lines' is out of date: f7 heat log reads `frame step: hold A -> B vsyncs` lines and names the first hold the game raised by itself (kit/f7kit/heatlog.py, _HOLD line 136 and analyze line 536; chain D7.53; on run E's log, 8 Dec: 2 changes, both with a change of the cap). f7 bench still reads no app log. The answer's 'heat log sees the step' is right
+- Graded 8 Dec: Q1, point 2: 'both clock steps give about 38-41 ms at 1,200 MHz' is a lead, not a measurement: the last 1 Dec session's heavy windows sort by view, not clock, and scale to 28-64 ms (chain L5.54, which partly replaces L5.2); on the cool porch at 1,200 MHz the GPU took 48.6 ms, over the 38-45 forecast, and the clock explains most, not all, of GPU time (chain L11.27). Graded against the measurement
+- Graded 8 Dec: Q1, point 3's caveats (the slow memory bus at the two lowest steps; the Odin 3's 28-31 ms) qualified a forecast that run E measured at the top clock (chain L11.27, C5.17); they no longer decide the verdict and were not counted
+- Graded 8 Dec: Q1, point 4's [8E] '20-24 fps at a 1,996 MHz replay CPU' (chain D5.36) is superseded for this phone by [F7]: in run E's house at the 1,996 / 1,958 MHz pair the game ran 24.6 fps and none of 53 windows at the two lowest cpu0-5 caps reached 29 (chain D5.185, D5.266; chain-inbox/2026-12-04-fold7-runs/timeline.tsv, counted 8 Dec)
+- Graded 8 Dec: Q2, point 6: the kit has moved: stats.compare() now has a direction per metric (LOWER_IS_BETTER for late_pct and frametime_stdev_ms, kit/f7kit/stats.py lines 318 and 343), late_pct is the first A/B metric, the floor verdicts of each arm are listed, f7 ab runs four an arm by default and names no winner with fewer (stats.py line 266, cli.py line 1229), and a manifest's sustained_fps sets the floor (cli.py manifest_floor, line 243). What still holds: decisions per metric with a 5 % and spread rule, not on the floor verdicts; on-pace and median favour the 40 arm; order A B A B unless --shuffle; a bare 'wins' with no p (chain D7.50, L20.41). The answer states it as it holds now
+- Graded 8 Dec: Q3, point 2: 'GPU caps come only from the pace lines' is out of date: since 5 Dec clock_mhz and max_clock_mhz read over adb and f7 bench samples them (kit/f7kit/bench.py lines 71 and 80; chain D11.107; STATE, 'The phone')
+- Graded 8 Dec: Q3, point 3 and Q5, point 3: report 12's pass test no longer has a GPU-cap pass mark in play and its CPU-cap row is withdrawn (research/12-fold7-heat-fix/08-proof-plan.md, section 3, corrected 5 Dec); f7 heat log judges heat by thermal status and headroom and reports the caps as notes (chain D5.193). Run with the kit on 8 Dec, heat log reads run E WARM on thermal status 2 or worse in 89 of 400 windows (the porch, first at 1,059 s) and short memory (MemAvailable down to 922 MiB, not 1,289; 5,167 MiB of the game in compressed swap); the GPU cap under 1,020 MHz in 135 of 400 windows is a note; and the house now counts as a light scene at a 30 target (split at 2,000 draws, chain D5.258), so RO7 is fixed. Q5 graded against this; the answer has it
+- Graded 8 Dec: Q3, point 5: 'a policy clamp leads to runs H and I' does not hold as written: caps that fall at status 0 follow the app's load, and only run H or a trace of the limit events tells who moves them (chain L5.53, partly replacing L5.28; O9.21)
 
 ## Marked 5 December 2026: what newer evidence overturns
 

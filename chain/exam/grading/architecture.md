@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 12. What the examiner read: 
 
 **Score on 5 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 1 correct, 3 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 Banana Native F7 is a second app installed beside the official one. Why could it run Ocarina from the official app's exported pack with no new Prepare, yet its first save load on 1 December froze for tens of seconds and was closed by Android? And why did build 4 reach thermal status 2 on 2 December while still at the title screen? Trace both to how the app and its data are split, with the numbers, and say what rule follows for testing and for updates.
@@ -50,6 +52,15 @@ Missed:
 - Point 3, a detail: the first save load had a 7.7 s frame before the 35.7 s one. (chain lacks the line)
 
 The grader's fixes are staged as ED53 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 5: the fixes that have to sit inside the engine, since one app cannot reach another's cache, with their numbers: upstream's bounded waits (a draw waits at most 200 ms, a frame's waits share 100 ms), patch 0003's 2,048 MB of MemAvailable held back before compiles are counted and its 4,096 MB prewarm mark (every prewarm thread but the first waits under it), and PR #697 (graphics pipelines before compute; on an Odin 3 [8E] worst frame 11.2 to 4.6 s, frame-path pipelines 157 to 59). The answer cites D6.22, which holds all of it, but gives only 'one compile at a time under 4 GB' (third sitting with this miss).
+- Point 4, a detail: the 1 Dec prewarm share, 29 % of the app's CPU time by the first pause (51.98 of 178.09 CPU-seconds; 1,930 of 3,469 pipelines made), beside 2 Dec's 45 %. (line exists but was not found)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q2 (cross-discipline)
 
@@ -99,6 +110,16 @@ Missed:
 
 The grader's fixes are staged as EC4 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 1, the process model: an ADPF hint session takes only threads of the calling process (EINVAL or EPERM otherwise), Wine and FEX run as GameNative's child processes and the Switch 2 runner has its own ':game' process, so no launcher-wide governor (report 08's) can exist and each engine must hold its own session. The answer gives only 'no app can set another's ... performance-hint session' (third sitting with this miss).
+- Point 2, parts: official GameNative's Automatic FPS reduction steps a 30 cap to 23 (the cap, round(3/4) and round(1/2) of it), which is why the limiter sits at 30 with Automatic FPS reduction off; 40 and 24 only once the panel reads 120 Hz; each engine must round or refuse an f7.cap it cannot hold.
+- Point 6, three dead ends: a com.tencent.ig package disguise (the clamp held whatever the package [other]); an onTrimMemory profile (since Android 14 nothing reaches a game in front); the Samsung Performance SDK (held a request at most 1 s on a Galaxy Z Fold 8 Ultra [other], no frame-rate gain; GameNative asks with timeout 0 and starts with Power Control off).
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q3 (next build or test)
 
 Route B for GTA V Legacy needs the project's GameNative F7 APK, the one with all five patches, including 0005's Steam manifest for the redistributables. What has to happen, and in what order, before Legacy is downloaded again inside that app? What do you expect at each gate and at the end, and why? What result would change the plan?
@@ -143,6 +164,15 @@ Missed:
 - Point 3: the F7 APK is GameNative's modern (Play) flavour, target SDK 36 and ARM64 only, while the owner plays on the legacy target-28 APK, so W^X, the Play build's feature cuts and patch 0002 are live in it; that is why its results do not transfer one-to-one. The answer cites L16.10, which says this, only for 'nothing it shows carries over' (D16.8 has the flavours).
 - Point 2, the reason the owner's key goes on before the first install: a later key change would force an uninstall, which deletes the F7 app's 125 GB download (D16.40 with D8.37 and D16.9; the answer cites the first two).
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Point 3: the F7 APK is GameNative's modern (Play) flavour, target SDK 36 and ARM64 only (the workflow runs assembleModernRelease), while the owner plays the legacy target-28 APK, so W^X, the Play build's feature cuts and patch 0002 are live in it, which is why its results do not transfer one-to-one; F7 Wine must be imported again [inferred]. The answer cites L16.13 ('results would not carry over') but not why (third sitting with this miss).
+- Point 2, the reason the owner's key goes on before the first install: a later key change forces an uninstall, which deletes the F7 app's 125 GB download. (reasoning error)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q4 (trap)
 
 Is Banana Native MIT code with one bundled GPL-3.0-or-later Ryujinx shader translator? Say what the answer means for the project's own Banana Native build, for what must be published with each of its APKs, and for the thin shell's licence.
@@ -180,6 +210,8 @@ Missed:
 The grader's fix went to links 4, 18 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
 
 ## Q5 (trap)
 
@@ -315,6 +347,16 @@ Missed:
 
 The grader's fixes are staged as ED54, ED55, ED56, ED57, ED58, EB1 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 3: the GameNative F7 APK's Corresponding Source is c1dc119 with the patches as applied, 0001-0004 and 0006 for GameNative-F7-c0115b2 (the APK still on refs/builds/gamenative-f7, 7742999, on 8 Dec), not 'the six F7 patches (0001-0006)'. The answer has it right in Q3 (D16.83, L16.22). Same miss as on 5 Dec.
+- Point 6: no code from today's lsfg-vk may enter (CC BY-NC-ND 4.0 since 27 Aug 2026). The answer gives it under Q4, not here. (line exists but was not found)
+- Point 4: the second way to close the stage question: obtain upstream's statement that v0.3.54's APK was built from 41b24b42ee and archive it with the source (the answer gives only the macOS rebuild-and-compare, or building its own stage). (chain lacks the line)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Question 2: the reference says the F7 builds and Dolphin 'have not been read' for the game category. Dolphin's manifest was read in source on 3 Dec: android:isGame="true" and no appCategory, so cmd game most likely refuses it unless Samsung's fallback list or the installer gives it the category (research/adreno-830/README.md, section 5.2, 'Only for apps with the game category'; research/adreno-830/notes/platform-vendor-features.md, pv-46 and 'Dolphin is probably refused'). What is still unread, for every app, is the phone's own answer (test 4, cmd game list-modes). Banana Native F7's category rests only on the repository's parse of its APK (pv-49, not confirmed). The rest of question 2's reference, and the references of questions 1, 3 and 4, check out at their sources.
@@ -322,6 +364,11 @@ The grader's fixes are staged as ED54, ED55, ED56, ED57, ED58, EB1 in [chain-inb
 - Graded 5 Dec: Q1 point 3: 'Android closed the app for memory' states as fact what is [inferred]: the log stops with no crash or GPU-hang line and no exit reason was read. Sources: banana/README.md, the bounded-waits row (corrected 3 Dec: 'that memory was the cause is [inferred]'); chain D5.12. The answer's hedge is right; the manifest's 1 Dec entry still says 'closed by Android for memory' without the label.
 - Graded 5 Dec: Q5 point 3 (and Q4 point 3): 'patches 0001-0015' no longer fits the APK now on refs/builds/banana-f7. That APK (131cb0a, ...-1ba4fbfe.apk, built from 214f813) is build 5: build-info.txt lists 11 picks, PR #710's floor 024b2509 among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. Its Corresponding Source is the picks and patches as at 214f813, a tree on a session branch two commits ahead of the default branch, which sharpens point 5. STATE ('Banana Native F7 build 4 ... Its APK is on refs/builds/banana-f7'), chain D6.26 and C6.4 are stale for the same reason. Sources: build-info.txt on the ref and commit 214f813's message, read through the GitHub API on 5 Dec 2026; GitHub compare claude/fold7-research...214f813 (ahead by 2).
 - Graded 5 Dec: Q5 point 4: the workflow's comparison of three stage libraries only warns on a mismatch ('::warning::... differs from the official APK'); it does not stop the build. Source: .github/workflows/banana-native-f7.yml line 136. The point stands: it proves a copy at most.
+- Graded 8 Dec: Q2 point 2: 'the official ladder goes 60, 45, 30, 23' is no single ladder. GameNative's Automatic FPS reduction takes the cap, round(3/4) and round(1/2) of it, dropping rungs under 20: from 60 it is 60, 45, 30; from 30 it is 30, 23; from 40 it is 40, 30, 20. Sources: chain D17.99 (AdaptiveFpsCap.ladderFor, v1.4.1 and master 9b6794910); kit/gamenative/README.md, patch row 0001 ('60 -> 45 -> 30') and 'If you stay on official GameNative' ('its next step under 30 is 23'; 'official ladder 40, 30, 20').
+- Graded 8 Dec: Q2 point 3 (restating the 6 Dec mark): the kit's start gate is headroom 0.55 for f7 heat check and heat wait, while heat.judge()/wait() without a mark and f7 heat log keep 0.70. Sources: kit/f7kit/heatlog.py START_TEST_HEADROOM and START_OK_HEADROOM; chain D5.192, C5.27.
+- Graded 8 Dec: Q3 point 6: 'read the moved prerelease tag before any rebuild' is superseded: the F7 app is to be rebuilt on GameNative master at or after #2562, since c1dc119's and f674209's wrapper archives most likely break Turnip in Samsung's game processes, and the 1.4.2 prerelease is to be skipped. Sources: research/STATE.md, 'GameNative F7 patches' and open item 12; chain L16.22, B16.4.
+- Graded 8 Dec: Q5 point 1: the refs moved since 5 Dec. On 8 Dec refs/builds/banana-f7 is 16d7c53 (7 Dec, 'Banana Native F7 build of 166310457828...', banana-native-f7-v0.3.54-c3173fc4.apk with SHA256SUMS, apk-compare.txt, build-info.txt and a pack-fit report, no COPYING or NOTICE); its source commit 1663104 is only on the session branch ccr-5756739d-dxf694, which sharpens point 5; refs/builds/gamenative-f7 is still 7742999 (GameNative-F7-c0115b2 in two parts); refs/builds/banana-f7-review is 33846b2, 1,850 files, none under the stage's source paths, no COPYING or android/NOTICE.md. Sources: git ls-remote origin 'refs/builds/*' and git ls-tree of each, 8 Dec 2026; chain D6.110.
+- Graded 8 Dec: Q4 point 3 and Q5 point 3: 'patches 0001-0015' no longer fits the APK on refs/builds/banana-f7: its build-info.txt lists 11 picks (024b2509 among them) and patches 0001-0004 and 0006-0016 (0005 withdrawn). Sources: build-info.txt on 16d7c53, read 8 Dec 2026; research/STATE.md, 'Banana Native F7'; chain D6.110.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

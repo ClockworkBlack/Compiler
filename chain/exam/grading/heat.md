@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 1. What the examiner read: r
 
 **Score on 5 December 2026:** first set 2 correct, 2 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 4 correct of 4; fresh set 1 correct of 1
+
 ## Q1 (mechanism)
 
 In Banana Native F7's log of 1 December 23:30, Ocarina's first 3D scene ran at 2.8–4.6 fps while the menus and title held about 30 fps, and every five-second line read `GPU clock floor KGSL 100 % (0)` with the GPU clock equal to its cap. Explain the cause down to the components: what state the phone was in, which part of the system set each clock cap and by what path; why the runner's request for the highest GPU clock changed nothing in this session, yet still costs heat on a cooler phone; what the log's own numbers say the same scene would cost at the phone's top GPU clock; and what weakens that estimate.
@@ -39,6 +41,13 @@ Missed:
 The grader's fix went to links 5, 11 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
+
+Missed:
+
+- Minor, not counted (point 4): why the runner can only ask for 'highest': the system driver lacks VK_QCOM_queue_perf_hint ('not on this device', log 146) and KGSL offers 'highest clock only' (147); the answer says only that it asked KGSL for the highest allowed level. (line exists but was not found)
+- Minor, not counted (point 2): the start pair 960 / 1,017 MHz as 27 % and 23 % of the top clocks (the pair itself is given). (reasoning error)
 
 ## Q2 (cross-discipline)
 
@@ -80,6 +89,13 @@ Missed:
 
 The grader's fixes are staged as ED1, EL1 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
+
+Missed:
+
+- Minor, not counted (point 5): how 0.80 gets settled on GameNative itself: a cool-start GameNative run read through the game's menu › Export last run metrics (thermal status at each change, refresh rate, charging), beside the late-frame test; the answer settles it through O9.33, O9.21, O7.3 and the cap A/B but never names the run file. (line exists but was not found)
+- Minor, not counted (point 3): the Xiaomi 17T Pro's uncapped arm, 5.3 frames over 50 ms per 1,000 (the answer gives 23.7 against the 30 cap's 2.8 only). (reasoning error)
+
 ## Q3 (next build or test)
 
 A Black Shark Magnetic Cooler 6 Pro has been on hand since 2 December and no logged session has used it. Goal: Ocarina's outdoor target in Banana Native F7, 20 fps at a 20 cap held for 30 minutes, and whether the cooler is needed for it. What should be measured next and in what order, how should the cooler run be set up and read on this phone, what result do you expect and why, and which outcomes would change the plan?
@@ -120,6 +136,13 @@ Missed:
 
 The grader's fixes are staged as EL2, EO1, EL3 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
+
+Missed:
+
+- Minor, not counted (point 4): the size of a cooler's gain measured elsewhere, about x1.0 to x1.43, one run each and none on a foldable (a clip-on Peltier x1.43 on a Galaxy S24 FE); the answer cites D5.51 for 'never pre-chill' and gives these figures only in its Q4 answer, not as a reason in its expectation here. (reasoning error)
+- Minor, not counted (point 1): a run that starts at thermal status 2 or more is void (the answer gives the 0.55 start mark, which is stricter). (reasoning error)
+
 ## Q4 (trap)
 
 Raw Gemini report 09 says Samsung's Game Optimizing Service throttles unrecognised sideloaded packages by up to 50 % once the phone passes 38–40 °C and locks them to 60 Hz, and that a `com.tencent.ig` package build plus Pause USB Power Delivery on a 25 W PPS charger sustains 720+ MHz GPU clocks and +23 % average fps; report 10 calls Pause USB PD plus a Peltier cooler mandatory for unthrottled clocks. On 2 December the owner's Banana Native log then showed Samsung holding the app's CPU at 1,996 / 1,958 MHz at thermal status 0. Does that log confirm Gemini, should the next F7 build carry a `com.tencent.ig` flavour, and should sessions be played on bypass charging? Answer from the evidence.
@@ -152,6 +175,14 @@ Missed:
 The grader's fix went to links 1, 3, 5 (folded in on 3 Dec; each link's check note lists it).
 
 **Graded 5 Dec (second sitting):** correct; cause of the misses: none.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Minor, not counted (point 4): the one readable bypass test on this chip family, a OnePlus 13 [8E]: +4.8 % average frame rate (92.3 against 88.1 fps, BGMI, 30 minutes each, single runs) and the same 80 fps floor; the answer argues bypass from its conditions, the chip-half heat and the unplugged rule, and cites only leads (D5.454, D5.458).
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
 
 ## Q5 (mechanism)
 
@@ -194,6 +225,17 @@ Missed:
 
 The grader's fixes are staged as ED2, ED3, EL4, ED4 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** correct; cause of the misses: none.
+
+Missed:
+
+- Minor, not counted (point 6): the energy a frame the heat fix's targets allow, about 0.08 J at 2.5 W and 30 fps and about 0.18 J at 3.5 W and 20 fps, against about 0.3 J (house) and 0.75 J (porch) measured in run E; the answer says the targets are far below the draw and gives D7.184's 110-165 mJ under a 4.5 W budget instead. (chain lacks the line)
+- Minor, not counted (point 6): why the 3-4 W budget was low, about 1.7 times under the 6 W measured: it rested on bar-phone literature (3.5 W; 2.2-3.8 W at a 45 C skin limit), one reviewer's battery drain and a model that gave unfolding little (3-4 W open against 3.3 W folded). (reasoning error)
+- Minor, not counted (point 5): the title screen alone moved headroom off the 0.69 start check (0.72-0.74 on the title before falling to 0.70); the answer gives L5.51 in its Q3 answer but not here. (reasoning error)
+- Minor, not counted (point 1): the cached peaks in the dump after run A (SKIN 45.0 C, AP 50.3 C) beside the current SKIN 42.0 and AP 43.0. (line exists but was not found)
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q1: the sentence 'Thermal Guardian's 2 °C at most cannot undo that' repeats a comparison the chain has replaced (L5.7 by L5.19). Thermal Guardian moves Samsung's own throttling threshold (48 °C by default on a Galaxy S24 Ultra), not Android's skin line, so its 2 °C cannot be set against the 3.9 °C past Android's severe line. Sources: chain/05-heat.md D5.15 and L5.19; research/12-fold7-heat-fix/05-samsung-settings.md, section 3, first bullet. Report 12 still makes the old comparison in 05 section 3's second bullet ('Why it cannot rescue a hot start'), README section 1 item 7 and README line 92 (the 'What not to do' row). research/STALE-FIXED.md has no row for it. This is outside the must-have points; no grade changed.
@@ -203,6 +245,11 @@ The grader's fixes are staged as ED2, ED3, EL4, ED4 in [chain-inbox/2026-12-05-e
 - Graded 5 Dec: Q3, the question and points 1, 2 and 5: 'no logged session has used it' is out of date: run E (4 Dec, 03:07–03:41) used the cooler (research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md). Point 1's first steps are done: the thresholds were read on 3 Dec (logs/2026-12-03-thermalservice.txt lines 33–35), the warm-up finished (logs/2026-12-03-204735-fold7-oot-title-warmup.log line 501: 3286 of 3476 keys in 4.7 s; staged RD11) and run A ran from a 0.70 start (staged RD18–RD26). At Draw distance Auto the porch view is work-bound at top clocks (11.9 fps; staged RD32, GRD4, RC3), so the staged next run C keeps the cooler on with the AC off at Draw distance Short (RO1), then a clean bare-against-cooled A/B from one rested start (RO2). Point 1's 'run C bare, the cooler after a failing C' and point 2's 'Draw distance Medium' are overtaken, and point 5's 'new thermalservice lines move the 0.90 mark' is settled (0.90 is this phone's own moderate line, 42 °C). The question still stands; graded against the staged plan.
 - Graded 5 Dec: Q4 point 5: 'whether classing the app as a game lifts the CPU ceiling is open' presumes the fixed ceiling that the marks on points 1 and 2 withdraw; run H now asks whether the game class changes how the caps follow the app's load (staged GRL3, GRO1). The point otherwise stands.
 - Graded 5 Dec: The 5 Dec marks were re-checked at their sources and hold: run E's medians by status (status 2: GPU 1,200, CPU 3,532 / 4,473, 11.9 fps; the house at status 0: GPU 900, 28.8 fps), the battery readings (run A 45 % at 01:47:33, log line 4636; run E 50 % at 03:09:54 to 28 % at 03:36:28, log lines 904 and 13462), the threshold table (2026-12-03-thermalservice.txt lines 33–35) and the porch's 76.0 ms at 734 MHz against 48.5 ms at 1,200; chain verify's V1–V5 pass. The fresh set's Q5 points 1–6 were checked at every cited source and hold as written.
+- Graded 8 Dec: Q3 point 2's three arms (still air, desk fan, the Peltier) and point 1's 'run C bare, the cooler after a failing C' are overtaken by the folded plan: O9.13 (run C with the cooler on, AC off, Draw distance Short; arm 2 Keep cave walls off) and O9.14 / O20.6 (a clean bare-against-cooled A/B from one rested start, AB BA BA AB over four nights); graded against chain/09-next-data.md O9.13, O9.14 and chain/20-measurement.md O20.6. A fan stays unmeasured (research/STATE.md open item 8) but is no arm of the plan.
+- Graded 8 Dec: Q5 point 5 'the title screen alone raised headroom from 0.69 to 0.72-0.74' is loose: run A's title-screen lines read 0.78 at launch, 0.71-0.74 for about four minutes, then fell to 0.69-0.70 a minute before the save (chain-inbox/2026-12-04-fold7-runs/timeline.tsv run-a title-screen rows; research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md line 15); the 0.69 is the heat check before launch (notes line 7). Chain L5.51 says run A's title 'fell to 0.69-0.71 ... and was still falling'. No grade changed.
+- Graded 8 Dec: Q1 point 4's '607-660 MHz at about 2.7 ms of GPU work in the menus of 1 Dec' stands (chain D5.50), and is now also measured on 4 Dec: 1,100/1,100 MHz on 3.3 ms and 1,200/1,200 on 1.1 ms under the floor (chain D5.186; run A log lines 3656, 3672; run E log line 1220). Q1's log-148 '0 contexts' is not the route used: line 147 names the queue's own kernel context (D5.186).
+- Graded 8 Dec: Q5 point 3 and the 5 Dec marks re-checked on timeline.tsv (8 Dec): 331 status-3 lines to the run's end, headroom 0.94-1.03, 309 at 0.98 or more; GPU cap 660 x143, 734 x100, 607 x44, 832 x23, 900 x13; CPU 1,996/1,958 x175, 1,785/1,689 x106; the rising and falling transitions as point 2 gives them. They hold.
+- Graded 8 Dec: All the 5 Dec exam fixes for heat (ED1-ED4, EL1-EL4, EO1) are now folded (chain-inbox/FOLDED.tsv: D5.179, D5.180, L7.30, L5.53, L20.35, L5.36, D5.75/D5.76, L20.37, O9.8), so the key's 'staged, not yet folded' notes on Q2, Q3 and Q5 are out of date.
 
 ## Marked 5 December 2026: what newer evidence overturns
 

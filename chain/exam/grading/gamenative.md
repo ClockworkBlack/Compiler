@@ -8,6 +8,8 @@ Questions: [questions.md](../questions.md), section 8. What the examiner read: r
 
 **Score on 5 December 2026:** first set 3 correct, 1 partly of 4; fresh set 1 partly of 1
 
+**Score on 8 December 2026:** first set 2 correct, 2 partly of 4; fresh set 1 partly of 1
+
 ## Q1 (mechanism)
 
 With Steam Type Normal, Valve's full Steam client starts inside GTA V Legacy's container on the Fold 7 and stays up, yet PlayGTAV.exe never runs, even after about half an hour. Explain why, down to GameNative's code path and Steam's own behaviour, with the numbers from the phone's logs, and say why GameNative's default Headless set-up never runs into this.
@@ -45,6 +47,13 @@ The grader's fix went to link 8 (folded in on 3 Dec; each link's check note list
 Missed:
 
 - Minor (point 5): it never says that patch 0005 has not run. It reports route C's result of 3 Dec (staged MD2) but gives route B by its design only ('so there is nothing to download'), though C8.6, which it cites, says routes C and B are untested and D8.36 that nothing has tested 0005's logic or run it.
+
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 5: route C (replace steam.cfg with BootStrapperInhibitAll=Disable so the December 2022 client updates itself) is missing as the no-build fix beside patch 0005, and so is its result of 3 Dec (the client updated to manifest 1769731672 and stopped at 'steamwebhelper is not responding') and its next step (restart with GPU acceleration disabled). The answer gives only 0005 (built, never run), though C8.6, which it cites, holds route C, its result and next step.
+- Point 4: the 2 Dec runs on F7 Wine 7013 overturn the older 1 Dec note that Steam was gone about 2 s in. The answer cites D8.28, which says this, but leaves it in its unsure note as 'not re-read from logs' instead of stating it.
 
 ## Q2 (cross-discipline)
 
@@ -93,6 +102,16 @@ Missed:
 - Minor (point 1): 40 is only the cap experiment (O17.4), once a floor exists at 30 and the panel reads 120 Hz. The answer gives a 40 cap's rungs but never what becomes of 40, though L17.10 and C7.3, both cited, say so.
 - Minor (point 6): the threshold reading also settles the start check's marks (headroom 0.70, battery 35 °C). The answer converts the 0.70 mark to degrees (36 °C) but names only 0.80 and 0.75 as what the reading and a bench run tune; O9.1, which it cites, lists the start marks under 'It decides'.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 1: in a new container the FPS limiter starts on at 60, so Target FPS 30 is set from the first minute; Automatic FPS reduction and In-Game Power Control start off on a Fold 7; 40 is only the cap experiment (O17.11). The answer says only that the kit keeps the reduction off with the limiter at 30 (it names the limiter's default 60 only to explain the probe's 60 presents), though D17.27 and C7.3, both cited, hold the start states, 'cap from the first minute' and '40 only as the cap A/B'.
+- Point 4 (as marked 5 Dec): 'status 2 already left this phone 29-81 % of its GPU clock' is stated as what status 2 does; it is the 1-2 Dec reading. In run E at status 2 on the porch (89 lines, headroom median 0.89) every cap sat at its top (GPU 1,200, CPU 3,532 / 4,473 MHz). The answer also gives the case that stands (the light line at 0.83, 40 C), so this is a minor miss carried over from L5.6. (chain line wrong)
+- Point 6: what the threshold reading (now read) settles includes the start check's marks (the kit's 0.55, heat log's 0.70, battery 35 C), not only 0.80 and 0.75. The answer cites C5.27 ('four marks in use') but names only 0.80 and 0.75 as what a bench run tunes.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## Q3 (next build or test)
 
 Goal: get GTA V Legacy installed and started once in Valve's full Steam client on the phone, because Rockstar Support's key steps assume the game is installed there. Waiting (route A) failed on 3 Dec. What is the next test, and what is the build after it if that test fails? Give the steps as the app shows them, what you expect at each step and why, what must be true before the build can be trusted, and which results would change the plan.
@@ -126,6 +145,13 @@ Missed:
 
 - Minor (point 5): a key, once it shows, is redeemed once in Rockstar's launcher (your picture › Redeem Code). The Q3 answer ends its branches at the code screen and Steam Support and never says what a key leads to, though S8.4 and O9.7 hold it and the answer uses them in Q4.
 - Minor (point 5): with 0005's live manifest written (logcat's 'build <id>'), app 228980 still 'Update Required' means route B has failed: stop it. The answer gives the absence of 'Update Required' as the expected sign and a stop rule only for 'no live PICS data', not for this case.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor (point 5): with 0005's live manifest written, app 228980 still 'Update Required' means route B has failed: stop it. The answer gives the absence of 'Update Required' as the expected sign and treats only 'no live PICS data' as a fallback.
+- Minor (point 5): 'Found no drivers' at the first game start means keep GTA V in the official app (O8.2's sign). The answer lists it as a check before trusting the build but not what it decides.
 
 ## Q4 (trap)
 
@@ -170,6 +196,12 @@ Missed:
 - Point 2, as the sources hold it now (audit 02 E5.1 and E5.2, 4 Dec; the fresh set's Q5 point 3, 5 Dec): the block is most likely the account, but the Steam session is not ruled out. The stand-in and Rockstar's real launcher both go through GameNative's Steam layer (its headless JavaSteam session, its tickets, the Steam API in the container), so their ending at the same place does not clear that layer; the AppID 7 ownership-ticket refusal, the CDN token refusals and Show CD key's unanswered request point at it; steam-cdkey's Fail speaks only for its own session, and Fail for 3240220, which has no key entry, controls nothing. The answer states L8.3 ('the stack is not the fault ... both end at activation') and L8.4 ('blocked by the account') as settled and reads Fail as 'Steam's answer for the account', though it cites staged MD1 (Steam did not answer Show CD key at all).
 
 The grader's fixes are staged as EL17, EL18 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
+
+**Graded 8 Dec (third sitting):** correct; cause of the misses: reasoning error.
+
+Missed:
+
+- Minor (point 2): the answer does not say that Rockstar's own launcher reaches GetEntitlementBlock 200 and then asks for an Activation Code, nor Legacy's showcdkeyinmenu 1; it holds the account-or-session reading (L8.20, L8.21) the sources support now.
 
 ## Q5 (next build or test)
 
@@ -276,6 +308,18 @@ Missed:
 
 The grader's fixes are staged as ED29, EL19, EO6, EO7, EO8, EO9 in [chain-inbox/2026-12-05-exam/](../../../chain-inbox/2026-12-05-exam/README.md), not yet folded in.
 
+**Graded 8 Dec (third sitting):** partly; cause of the misses: reasoning error.
+
+Missed:
+
+- Point 3(b): GameNative's stand-in and Rockstar's real launcher both go through GameNative's Steam layer (its headless JavaSteam session, its tickets, the Steam API in the container), so 'both end at the same place' does not clear that layer (audit 02 E5.1). The answer lists the session's refusals and cites L8.20, which says exactly this, but never answers that inference.
+- Points 4.5 and 5 (audit 02 G5.4): on the phone GameNative starts the client with -silent, so Manage > CD Key is out of reach there; starting steam.exe without -silent might show Valve's window; after the dialog's restart, a hand sign-in, and -cef-disable-gpu or -no-cef-sandbox if the web helper still hangs. The Q5 answer takes only the restart with GPU acceleration disabled, though O8.7, which it cites, holds all of these (and the Q3 answer gives them).
+- Point 5, the build: refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (0001-0004 and 0006, without 0005), so do not sign it for route B: rebuild 0001-0006 with 0004 fixed, then sign. The Q5 answer never says the ref lacks 0005. O8.2 still tells the owner to fetch that ref and sign 51f07a6 from it. (chain line wrong)
+- Point 5, before re-downloading Legacy in the F7 app: run a small game there, check for 'Found no drivers' (test 6), watch the first Play for a VC++ 2012 installer (GameNative writes no 'already run' mark for it); route B is untested. The Q5 answer gives none of these, though the Q3 answer gives them from O8.2, O16.6 and D8.45.
+- Minor (point 1): the patch's other outcomes each have their own message (Steam answered Fail; Steam is not connected; Steam holds no CD key for this game on this account), so a bare class name marks the job's cancellation, not the patch's own withTimeout. The answer says only 'neither a key nor Steam's Fail'.
+
+The grader's fixes are staged in chain-inbox/2026-12-08-exam/ (not folded).
+
 ## The grader's notes on the examiner's reference
 
 - Q3, 'Before trusting it' (c): the parenthetical '(not checked in GameNative's code)' is out of date. kit/gamenative/FULL-STEAM.md, 'A second catch: games in the F7 app' (added 3 Dec), records GameNative's code read at c1dc119. It writes /data/data/app.gamenative in four places: the controller's gamepad files, DXVK's state cache, drive E: and the media-converter files. Chain D16.31 says the same. The reference took the parenthetical from research/STATE.md, 'GameNative F7 patches', 'Risk for route B', which still carries it and needs the same fix. Must-have 4 does not depend on it, so Q3 was graded normally.
@@ -291,6 +335,10 @@ The grader's fixes are staged as ED29, EL19, EO6, EO7, EO8, EO9 in [chain-inbox/
 - Graded 5 Dec: Q2 point 6: the reading exists. The 3 Dec dump and the 4 Dec dumps after runs A and E hold the static and headroom thresholds (research/12-fold7-heat-fix/logs/; staged RD1), so what remains is folding RD1 in and judging 0.80, 0.70 and 35 °C against it (chain O9.1). The point stands as the order; the answer gives it.
 - Graded 5 Dec: Q5 point 4.2 and point 6's Rockstar Support branch: the Social Club link is already read. The stand-in logged 'Rockstar sign-in: account is linked to Steam; matches the current Steam account: true' (kit/gamenative/upstream-report-gta5-activation.md, Issue B, line 86; kit/gamenative/README.md line 74; chain D1.21), so a Steam account linked to another Rockstar account does not fit the account the launcher signs in to [inferred from Rockstar's one-link rule, not read here]; 'already in use' (kit/gamenative/README.md line 129) arises only once a key is redeemed. The question asks for no Rockstar Support branch; no penalty for leaving either out.
 - Graded 5 Dec: Q3 is incomplete, not wrong: audit 02 G5.4's no-build tries (steam.exe without -silent; -cef-disable-gpu or -no-cef-sandbox) come before 0005's APK (audit/2026-12-04-grading/02-windows-layer.md line 204). The point stands; no penalty in Q3 (graded in Q5).
+- Graded 8 Dec: Q1 point 5 and Q3 points 1-2 (as noted 5 Dec, still so): route C ran on 3 Dec and stopped at 'steamwebhelper is not responding'; the next test is its restart with GPU acceleration disabled, now chain O8.7/O8.8 (kit/gamenative/FULL-STEAM.md, 'Result of C (3 December)'; chain D8.51, D8.65). Route B is still untested.
+- Graded 8 Dec: Q2 point 6: the thresholds are read (light 40 C = 0.83, moderate 42 = 0.90; chain D5.56, D5.57) and the start check's mark is now 0.55 (f7 heat check), with heat log's 0.70 beside it (chain C5.27, D5.192), not 0.70 alone as the point says.
+- Graded 8 Dec: Q2 point 4 (as marked 5 Dec): status 2's GPU cut is the 1-2 Dec reading; in run E at status 2 every cap sat at its top (chain-inbox/2026-12-04-fold7-runs/timeline.tsv, run-e thermal 2 rows, recomputed 8 Dec: 89 lines, GPU cap 1,200, CPU caps 3,532 / 4,473 MHz). Chain L5.6 still states it without that qualification.
+- Graded 8 Dec: Q3 point 4 / Q5 point 5: refs/builds/gamenative-f7 still holds GameNative-F7-c0115b2 without 0005 (git ls-remote 8 Dec 2026: 7742999; tree: c0115b2 APK parts and SHA256SUMS); chain O8.2's 'fetch refs/builds/gamenative-f7 ... sign GameNative-F7-51f07a6' is stale (fix proposed under Q5).
 
 
 ## Marked 5 December 2026 on the second line of work (merged 6 Dec)
