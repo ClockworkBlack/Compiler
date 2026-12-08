@@ -567,7 +567,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet** |
-| Claims | D13.3, D13.9 |
+| Claims | D13.3, D13.9, D17.50 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
 | Measurement tables | **not cited yet** |
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | **not cited yet** |
