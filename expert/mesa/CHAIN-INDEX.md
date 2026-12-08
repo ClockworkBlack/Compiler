@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 0; not cited: 16.
-- Sections: 296; in the chain: 0; not cited yet: 296.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 294 ready to fold in, 0 need a label first, 2 hold nothing to fold in.
+- Files: 16; cited by the chain: 7; not cited: 9.
+- Sections: 296; in the chain: 28; not cited yet: 268.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 266 ready to fold in, 0 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -12,18 +12,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `01-tree-build-ci.md`: Mesa's tree, its build, its CI and its releases, seen from Turnip
 - `02-contributing-and-style.md`: Contributing to Mesa: style, commit messages, review and merging, for Turnip, ir3, NIR and the Vulkan runtime
 - `03-nir.md`: NIR: the shared shader IR, its passes and how Turnip drives it
-- `04-vulkan-runtime.md`: The common Vulkan runtime under Turnip: objects, dispatch, state, queues, caches and WSI
-- `05-turnip-architecture.md`: Turnip's architecture: objects, kernel back ends, memory, submission, options and tracing
 - `06-turnip-command-stream-and-state.md`: Turnip's command streams and state: tu_cs, draw states, dirty bits, pipelines, shaders and descriptors
-- `07-turnip-tiled-rendering.md`: Turnip's tiled rendering: render passes, GMEM against sysmem, binning, LRZ
 - `08-turnip-images-formats-blits.md`: Turnip's images, formats, clears and blits
 - `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
 - `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
-- `11-debugging-and-testing.md`: Debugging and testing Turnip and its compilers
-- `12-bleeding-edge-2026.md`: Mesa in 2026: what changed, what is moving, what is missing
 - `13-recipes.md`: Recipes: the common Turnip and ir3 changes, step by step
-- `14-pitfalls-and-review-checklist.md`: Turnip and ir3 bugs, counted: a taxonomy and two checklists
-- `15-turnip-on-android.md`: Turnip on Android: the build, the two ways in, KGSL, buffers, options and packages
 - `README.md`: Mesa: index
 
 ## Files
@@ -133,7 +126,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Dispatch: generated tables, per-generation entry points, common fallbacks | **not cited yet** |
 | 5. Extensions, features and properties | **not cited yet** |
 | 6. Graphics state: dynamic state, pipeline state, libraries | **not cited yet** |
-| 7. Queues, submission and sync | **not cited yet** |
+| 7. Queues, submission and sync | D12.87 |
 | 8. Shader stages, pipeline caches and the disk cache | **not cited yet** |
 | 9. Render passes: the runtime's versus Turnip's | **not cited yet** |
 | 10. Command buffers | **not cited yet** |
@@ -157,16 +150,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Objects, and creating them | **not cited yet** |
-| 4. The kernel back ends | **not cited yet** |
-| · KGSL in depth | **not cited yet** |
+| 3. Objects, and creating them | D12.86 |
+| 4. The kernel back ends | (inside it) |
+| · KGSL in depth | D12.81 |
 | · msm and virtio, briefly | **not cited yet** |
-| 5. Buffer objects and memory | **not cited yet** |
+| 5. Buffer objects and memory | D12.82 |
 | 6. Queue submission, end to end | **not cited yet** |
-| 7. Features and properties | **not cited yet** |
-| 8. drirc: per-application options | **not cited yet** |
+| 7. Features and properties | D15.48 |
+| 8. drirc: per-application options | D12.86, D15.48 |
 | 9. TU_DEBUG and the other variables | **not cited yet** |
-| 10. Tracing: u_trace, perfetto and RMV | **not cited yet** |
+| 10. Tracing: u_trace, perfetto and RMV | D12.90 |
 | 11. One source, three generations | **not cited yet** |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
@@ -219,16 +212,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Choosing GMEM or sysmem | **not cited yet** |
 | 5. The autotuner | **not cited yet** |
 | 6. GMEM allocation and tile layout | **not cited yet** |
-| 7. Binning, the visibility stream and concurrent binning | **not cited yet** |
+| 7. Binning, the visibility stream and concurrent binning | D12.80 |
 | 8. Loads, stores, clears and resolves | **not cited yet** |
-| 9. LRZ | **not cited yet** |
+| 9. LRZ | D12.88 |
 | 10. Secondaries, suspend/resume and DXVK's render passes | **not cited yet** |
 | 11. Queries across tiles | **not cited yet** |
 | 12. Fragment density maps, multiview and input attachments | **not cited yet** |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to change it | **not cited yet** |
-| How to check | **not cited yet** |
+| How to check | D12.90 |
 | In flux at the pin | **not cited yet** |
 | Terms | **not cited yet** |
 | Not covered | **not cited yet** |
@@ -327,16 +320,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. How options are read, and when | **not cited yet** |
-| 4. Where messages go, and what a release build hides | **not cited yet** |
-| 5. Mesa-wide and runtime switches that matter for a Vulkan driver | **not cited yet** |
+| 3. How options are read, and when | D12.89 |
+| 4. Where messages go, and what a release build hides | D12.84 |
+| 5. Mesa-wide and runtime switches that matter for a Vulkan driver | D12.86 |
 | 6. TU_DEBUG as an isolation tool | **not cited yet** |
 | 7. Locating a bug, layer by layer | **not cited yet** |
 | 8. Shaders: dump, replace, bisect, and the caches in the way | **not cited yet** |
 | 9. Command-stream capture: rd files and the decode tools | **not cited yet** |
-| 10. Faults, hangs and device loss | **not cited yet** |
-| 11. Performance: u_trace, Perfetto, counters and autotune | **not cited yet** |
-| 12. Tests | **not cited yet** |
+| 10. Faults, hangs and device loss | D12.84 |
+| 11. Performance: u_trace, Perfetto, counters and autotune | D12.89 |
+| 12. Tests | D12.91 |
 | 13. Bisecting a driver package on a phone | **not cited yet** |
 | 14. RenderDoc, validation and capture replay | **not cited yet** |
 | Invariants | **not cited yet** |
@@ -358,10 +351,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. The release train, and what each release brought Turnip | **not cited yet** |
-| 4. Adreno 8xx at the pin | **not cited yet** |
-| 5. Features: what Turnip has, and what it lacks | **not cited yet** |
-| 6. Tiling, the autotuner and LRZ in 2026 | **not cited yet** |
-| 7. The KGSL back end in 2026 | **not cited yet** |
+| 4. Adreno 8xx at the pin | D12.82, D15.47 |
+| 5. Features: what Turnip has, and what it lacks | D12.83 |
+| 6. Tiling, the autotuner and LRZ in 2026 | D12.80 |
+| 7. The KGSL back end in 2026 | D12.81 |
 | 8. ir3 in 2026 | **not cited yet** |
 | 9. NIR's core API: what an older patch has to change | **not cited yet** |
 | 10. The Vulkan runtime and its generators | **not cited yet** |
@@ -417,7 +410,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. The taxonomy, counted | **not cited yet** |
 | 4. Turnip's classes, with lessons | **not cited yet** |
 | 5. ir3's classes, with lessons | **not cited yet** |
-| 6. The common, register and layout classes | **not cited yet** |
+| 6. The common, register and layout classes | D15.47 |
 | 7. What the trailers themselves get wrong | **not cited yet** |
 | 8. Before you hand over a patch | **not cited yet** |
 | 9. Reviewing someone else's Turnip or ir3 patch | **not cited yet** |
@@ -439,18 +432,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Building for Android with the NDK | **not cited yet** |
-| 4. The Android allow list: why a package can hide KHR extensions | **not cited yet** |
-| 5. The KGSL back end, from the Android side | **not cited yet** |
+| 3. Building for Android with the NDK | D12.91 |
+| 4. The Android allow list: why a package can hide KHR extensions | D12.92, D14.3 |
+| 5. The KGSL back end, from the Android side | D12.81, D12.83, D12.87 |
 | 6. Window-system integration and buffers on Android | **not cited yet** |
-| 7. libadrenotools: how a package is loaded without root [web] | **not cited yet** |
+| 7. libadrenotools: how a package is loaded without root [web] | D12.85 |
 | 8. Options, logs and caches on a phone | **not cited yet** |
 | 9. The Adreno 830 at the pin, and this phone | **not cited yet** |
-| 10. Who builds packages, and what cannot be verified [web] | **not cited yet** |
+| 10. Who builds packages, and what cannot be verified [web] | D12.92 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to change it | **not cited yet** |
-| How to check | **not cited yet** |
+| How to check | D12.85 |
 | In flux at the pin | **not cited yet** |
 | Terms | **not cited yet** |
 | Not covered | **not cited yet** |

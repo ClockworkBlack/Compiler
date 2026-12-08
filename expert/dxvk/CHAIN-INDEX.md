@@ -2,24 +2,17 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 280; in the chain: 0; not cited yet: 280.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 269 ready to fold in, 0 need a label first, 11 hold nothing to fold in.
+- Files: 13; cited by the chain: 7; not cited: 6.
+- Sections: 280; in the chain: 27; not cited yet: 253.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 245 ready to fold in, 0 need a label first, 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `01-tree-build-contributing.md`: DXVK: the tree, the build, shared utility code and how changes are made
 - `02-device-context-and-cs-thread.md`: DXVK's core runtime: instance, device, the CS thread, the context and submission
-- `03-memory-and-resources.md`: DXVK memory and resources: the allocator, buffers, images, lifetime, formats, descriptors
-- `04-pipelines-and-shaders.md`: Pipelines and shaders: how a D3D shader becomes a Vulkan pipeline, and when that stalls
 - `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
-- `06-d3d11-and-dxgi.md`: The Direct3D 11 and DXGI front end (and Direct3D 10 on top of it)
 - `07-d3d9-and-d3d8.md`: The Direct3D 9 and Direct3D 8 front ends
-- `08-presentation-and-frame-pacing.md`: Presentation and frame pacing: from Present to the display
-- `09-vulkan-requirements-and-drivers.md`: Vulkan requirements and drivers: what DXVK asks of a device, and what it does with the answer
-- `10-config-debugging-testing.md`: Configuration, logs, debugging and testing in DXVK
-- `11-bleeding-edge-2026.md`: DXVK in 2026: the 3.x series, what is moving, and reading older DXVK
 - `12-recipes-and-pitfalls.md`: Recipes from real DXVK commits, the bugs of 2025–2026, and two checklists
 - `README.md`: DXVK: index
 
@@ -103,13 +96,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. The allocator | **not cited yet** |
+| 3. The allocator | (inside it) |
 | · 3.1 Heaps, types and pools | **not cited yet** |
-| · 3.2 Choosing a memory type | **not cited yet** |
+| · 3.2 Choosing a memory type | D14.60 |
 | · 3.3 Chunks and suballocation | **not cited yet** |
 | · 3.4 Small mappable allocations: the caches | **not cited yet** |
 | · 3.5 Freeing chunks | **not cited yet** |
-| · 3.6 Timed tasks, defragmentation and eviction | **not cited yet** |
+| · 3.6 Timed tasks, defragmentation and eviction | D14.62 |
 | 4. DxvkResourceAllocation: the storage | **not cited yet** |
 | 5. Buffers | **not cited yet** |
 | 6. Images | **not cited yet** |
@@ -144,7 +137,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. What a shader is at the pin | **not cited yet** |
-| 4. The shader cache (dxvk_shader_cache.cpp) | **not cited yet** |
+| 4. The shader cache (dxvk_shader_cache.cpp) | D14.51 |
 | 5. Pipeline layouts and the binding model (dxvk_pipelayout.) | **not cited yet** |
 | 6. Graphics pipelines: state, instances, libraries | **not cited yet** |
 | 7. When a draw stalls | **not cited yet** |
@@ -152,7 +145,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Stage interface matching and the fix-ups | **not cited yet** |
 | 10. Compute pipelines (dxvk_compute.cpp) | **not cited yet** |
 | 11. Compiler workers (dxvk_pipemanager.cpp) | **not cited yet** |
-| 12. On a tile-based mobile driver | **not cited yet** |
+| 12. On a tile-based mobile driver | D14.50 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to change it | **not cited yet** |
@@ -206,7 +199,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Device creation, identity and feature reporting | **not cited yet** |
+| 3. Device creation, identity and feature reporting | D14.57 |
 | 4. The context: state, redundancy filtering, lazy binding, draw batching | **not cited yet** |
 | 5. Immediate and deferred contexts, command lists | **not cited yet** |
 | 6. State objects and their caches | **not cited yet** |
@@ -215,7 +208,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Queries, predication, stream output, tessellation, UAVs, tiled resources | **not cited yet** |
 | 10. Shaders, class linkage, video, 11-on-12, annotations | **not cited yet** |
 | 11. DXGI: factory, swap-chain wrapping, full screen, HDR | **not cited yet** |
-| 12. DXGI adapter: what a game sees | **not cited yet** |
+| 12. DXGI adapter: what a game sees | D14.58, D14.59 |
 | 13. Direct3D 10 on top of D3D11 | **not cited yet** |
 | 14. Front-end options | **not cited yet** |
 | Invariants | **not cited yet** |
@@ -265,17 +258,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. The path of one D3D11 frame | **not cited yet** |
+| 3. The path of one D3D11 frame | D14.54 |
 | 4. The blit: scaling, colour space, HDR, gamma, cursor and HUD | **not cited yet** |
 | 5. Surface and swap chain: creation, re-creation, loss | **not cited yet** |
 | 6. Present modes, image count and the sync interval | **not cited yet** |
 | 7. Frame latency, the brake on the app thread | **not cited yet** |
-| 8. Frame-rate limits at the pin | **not cited yet** |
+| 8. Frame-rate limits at the pin | D14.52 |
 | 9. Present timing (VK_EXT_present_timing) and frame statistics | **not cited yet** |
 | 10. Latency: Reflex only | **not cited yet** |
 | 11. Window-system back ends (src/wsi/) | **not cited yet** |
-| 12. The HUD | **not cited yet** |
-| 13. A 120 Hz phone panel under the Android compositor, at 30 or 40 fps [inferred] | **not cited yet** |
+| 12. The HUD | D14.54 |
+| 13. A 120 Hz phone panel under the Android compositor, at 30 or 40 fps [inferred] | D14.53 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to change it | **not cited yet** |
@@ -295,18 +288,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
 | 3. Negotiation: how a device's answer becomes DXVK's choice | **not cited yet** |
-| 4. Hard requirements at the pin | **not cited yet** |
-| · The profile file disagrees with the code | **not cited yet** |
+| 4. Hard requirements at the pin | D14.46 |
+| · The profile file disagrees with the code | (by its parent section) |
 | 5. Optional features: what each one switches | **not cited yet** |
 | · Extensions | **not cited yet** |
 | · Core features that are optional | **not cited yet** |
-| 6. Driver workarounds | **not cited yet** |
+| 6. Driver workarounds | (inside it) |
 | · In the policy (disableUnusedFeatures) | **not cited yet** |
 | · In the device (getPerfHints, determineShaderOptions) | **not cited yet** |
 | · Elsewhere | **not cited yet** |
-| · Qualcomm and Turnip, in one list | **not cited yet** |
+| · Qualcomm and Turnip, in one list | D14.47 |
 | 7. Device filtering and selection | **not cited yet** |
-| 8. Tile-based GPUs: every place the core adapts | **not cited yet** |
+| 8. Tile-based GPUs: every place the core adapts | D14.48 |
 | 9. Feature levels | **not cited yet** |
 | 10. The owner's phone | **not cited yet** |
 | Invariants | **not cited yet** |
@@ -327,12 +320,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Where options come from, and who wins | **not cited yet** |
-| 4. Syntax and value types | **not cited yet** |
+| 3. Where options come from, and who wins | D14.55 |
+| 4. Syntax and value types | D14.55 |
 | 5. Built-in application profiles | **not cited yet** |
 | 6. Every environment variable DXVK reads | **not cited yet** |
-| 7. The option reference | **not cited yet** |
-| 8. Logs | **not cited yet** |
+| 7. The option reference | D14.47 |
+| 8. Logs | D14.56 |
 | 9. Debug modes and tools | **not cited yet** |
 | 10. Debugging method under DXVK's rules | **not cited yet** |
 | 11. Testing: what exists, and how changes are checked | **not cited yet** |
@@ -354,23 +347,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map of the instruments | **not cited yet** |
-| 3. The releases, one table each | **not cited yet** |
+| 3. The releases, one table each | (inside it) |
 | · v2.5 (tag 56b7c8cd, 11 Nov 2024) | **not cited yet** |
-| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | **not cited yet** |
+| · v2.6 (tag ad253b8a, 12 Mar 2025): tiler mode arrives | D14.49 |
 | · v2.7 (tag 54e9c1ba, 5 Jul 2025) | **not cited yet** |
 | · v3.0 (tag 97fe0c66, 23 Jun 2026; release page 25 Jun) | **not cited yet** |
 | · v3.1 (tag 70d7508c, 26 Aug 2026) | **not cited yet** |
 | · v3.2 (tag 1011dd97, 26 Nov 2026) | **not cited yet** |
 | 4. The architecture story, and what to unlearn | **not cited yet** |
 | 5. After 3.2, up to the pin | **not cited yet** |
-| 6. Open pull requests and issues [web] | **not cited yet** |
+| 6. Open pull requests and issues [web] | D14.61 |
 | 7. Who works on what | **not cited yet** |
 | 8. The shader compiler's own history | **not cited yet** |
 | 9. Watch list for the phone's path | **not cited yet** |
-| 10. Reading this folder for an older DXVK | **not cited yet** |
-| · Per area | **not cited yet** |
-| · Two settings the owner's notes use, read against 2.4.1 | **not cited yet** |
-| · The gplasync fork [web] | **not cited yet** |
+| 10. Reading this folder for an older DXVK | (inside it) |
+| · Per area | D14.52 |
+| · Two settings the owner's notes use, read against 2.4.1 | D14.58 |
+| · The gplasync fork [web] | D14.62 |
 | Invariants | **not cited yet** |
 | Pitfalls | **not cited yet** |
 | How to check | **not cited yet** |
