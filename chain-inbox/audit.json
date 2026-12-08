@@ -17729,6 +17729,1633 @@
    "from": "a host with access"
   },
   {
+   "id": "GD1",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ],
+   "text": "KGSL's own GPU table gives both Adreno 830 revisions (gen8_0_0 and gen8_0_1, the one the device tree calls \"Adreno830v2\", chip id 0x44050001) 12 MiB of tile memory and 4 DRAM channels, and the kernel works out the largest DRAM bandwidth the GPU can ask for as the last entry of the DRAM table times the channel count (\"Max bw in kbps per channel * number of channel\"). So \"x 4 channels\" is KGSL's own arithmetic, not only the note's reading.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "kern@72b1dfeb1f vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h:2934,2937 (gen8_0_0), 2976,2979 (gen8_0_1); adreno.c:3519-3524; graphics-devicetree/gpu/sun-v2-gpu.dtsi:9-13 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.7 (refines it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.7"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD2",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ],
+   "text": "The DRAM request table in the GPU's device tree has 12 entries (0, 200, 547, 1,353, 1,555, 1,708, 2,092, 2,736, 3,187, 3,686, 4,224, 4,761 MHz, each written as MHz x 4 bytes). The 1,200 MHz part's power-level bin (sku feature code FC_AC) points the steps at it exactly as D11.7 lists: 1,200, 1,100 and 1,050 MHz at index 11 (4,761); 967, 900 and 832 at index 10 (4,224); 734 at 8 (3,187); 660 and 607 at 6 (2,092); 525, 443 and 389 at 4 (1,555); 342 at 3 (1,353); 222 and 160 at 2 (547). The largest entry is 4,761 MHz, so the GPU never asks for more than 4,761 x 4 B x 4 = 76.2 GB/s; Report 10's 85.3 GB/s (Qualcomm's 5,300 MHz memory ceiling) is not a figure this table can produce.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "kern@72b1dfeb1f vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi:72-84 (table; sun-v2 includes it); sun-v2-gpu-pwrlevels.dtsi:901-... (bin 5, FC_AC) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.7 (confirms the numbers; refines the 85.3 clause: not reachable by the GPU's request)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.7"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD3",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.7: compare before folding in"
+   ],
+   "text": "In the SM8750 interconnect code the DRAM end node (\"ebi\") is declared with 4 channels and a 4-byte bus width. When the votes are added up, an average bandwidth is divided by bus width times channels, but a peak is divided by the bus width alone, and KGSL sends its DRAM table as a peak vote (it passes 0 as the average). So the table's number is a per-channel figure and the 4 channels multiply it, which is the reading D11.7 called the note's own. What stays open: the real DRAM speed grade of the Fold 7.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "kern@72b1dfeb1f kernel_platform/msm-kernel/drivers/interconnect/qcom/sun.c:2128-2135; bcm-voter.c:105-113; vendor/qcom/opensource/graphics-kernel/adreno_gen8_gmu.c:1878 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.7 (refines it: \"per channel\" is how the kernel reads it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.7"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD4",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.38: compare before folding in"
+   ],
+   "text": "Mesa's register-limited wave count is reg_size_vec4 / (registers x 2 if the shader is compiled 128-wide) x wave_granularity, capped by max_waves 16. For the A830 reg_size_vec4 is 96 (a8xx_base and a8xx_gen1) and wave_granularity is 2, so 64-wide shaders get 16 waves at 12 or fewer registers, 12 at 16, 8 at 24, 6 at 32, 4 at 48 and 2 at 64 up to 96: the D11.38 table is right. In V30's source the A8xx turns 128-wide waves on (supports_double_threadsize = True), and the formula then halves every figure for a shader compiled 128-wide (for example 8 waves at 12 registers, 4 at 24).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa@d185f62a24 src/freedreno/ir3/ir3.c:305-313; src/freedreno/ir3/ir3_compiler.c:397; src/freedreno/common/freedreno_devices.py:1283-1288 (a8xx_base), 1323-1324 (a8xx_gen1), 1405-1420 (A830 entry, wave_granularity 1420); src/freedreno/common/freedreno_dev_info.py:108 (max_waves 16) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.38 (confirms the table; refines it: V30's 128-wide shaders halve it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.38"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD5",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.38: compare before folding in"
+   ],
+   "text": "Banana Native's log prints \"subgroups S (MIN-MAX)\" where MIN and MAX are the driver's minSubgroupSize and maxSubgroupSize from the Vulkan 1.3 properties, and where the driver reports 0 the code writes the plain subgroup size in their place. So \"64 (64-64)\" is minimum and maximum, as D11.38 guessed, but it does not prove the driver itself reported 64 for both: a driver that left them at 0 would print the same.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "bn@41b24b42ee dm/gfx/vk_android/vka_dev.c:334 (the fallback), 384-387 (the print) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.38 (confirms the reading, refines: the fallback hides a 0)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.38"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD6",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.47: compare before folding in"
+   ],
+   "text": "Turnip sets the Vulkan vendor ID to 0x5143 and the device ID to the full KGSL chip id, and V30 names the device \"<fd name> (<build version>)\"; Mesa's table lists 0x44050001 as \"Adreno (TM) 830\" for KGSL. So \"5143-44050001\" in FauxVkDB is vendor plus KGSL chip id, and the probe's \"Adreno (TM) 830 ()\" is the fork's name format with an empty version string (the checked-out tree's version file says \"unknown\", so the V30 build set its own). DXVK 2.4.1 copies the Vulkan device ID unchanged, as a 32-bit number, into the DXGI description, and the probe prints it with %04x: a plain Turnip-to-DXVK chain would print 0x44050001. So the probe's 0x0001 is not explained by this chain, and the \"low bits\" lead cannot be a truncation inside DXVK 2.4.1; something between Turnip and the probe (the Wrapper layer or another DXGI) changed it. Open.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa@d185f62a24 src/freedreno/vulkan/tu_device.cc:1264-1266, 1286-1288; src/freedreno/vulkan/tu_knl_kgsl.cc:1831; src/freedreno/vulkan/tu_version.h:1; src/freedreno/common/freedreno_devices.py:1407-1408. DXVK v2.4.1 (5367bd7bd5) src/dxgi/dxgi_adapter.cpp:389. kit/wine/tools/d3d12probe/f7d3d12probe.c:162,448 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.47 (refines it: ID and name format explained, 0x0001 still not)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.47"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD7",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.28: compare before folding in"
+   ],
+   "text": "The Android 16 loader (AOSP-derived tree) adds up to eight device extensions ahead of the driver's: incremental present, HDR metadata (only if the board declares an HDR display), shared presentable image (only if the driver reports a shared image), GOOGLE_display_timing (only if the system property service.sf.present_timestamp is true), the two image-compression-control extensions (only if the driver supports them), swapchain maintenance 1 (only if the driver can import sync-fd fences) and swapchain mutable format (only if a build flag, fixed at build time, is on and the driver is Vulkan 1.2 or newer). The loader does not offer present id, present wait or present timing. This confirms D11.28's \"8 entries\" as a maximum and its property clause. Not settled: which of them the Fold 7 shows, and whether Samsung's loader differs.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp@2856362fe3 (lineage-23.0) vulkan/libvulkan/driver.cpp:1126-1209 (list), 1147 (the property); libvulkan_flags.aconfig:4-9 (mutable-format flag) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.28 (confirms it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD8",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.28: compare before folding in"
+   ],
+   "text": "The Android 16 loader's surface present modes are FIFO always, MAILBOX only when the window has more buffers than the minimum (min_undequeued + 1 < max_buffer_count), and the two shared modes only when the driver reports a shared image; asking for IMMEDIATE or FIFO_RELAXED logs \"not supported\". Banana Native's \"display timing yes\" is set when the device's extension list holds GOOGLE_display_timing (swapchain present), and on Android nothing turns it off, so \"yes\" is the loader's gate (the property) being open.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp@2856362fe3 vulkan/libvulkan/swapchain.cpp:1255-1300, 989-1004; bn@41b24b42ee dm/gfx/vk_android/vka_dev.c:171-176 (the Linux-only override), 380-382 (the print) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.28 (confirms it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD9",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.50: compare before folding in"
+   ],
+   "text": "In Qualcomm's KGSL (the S25 Ultra tree; same SM8750 code), a context created with the power-constraint flag, or a submission carrying it, calls the constraint set on every submission. It is set only if none is active or a maximum replaces a minimum, and it is re-armed (new expiry) if the same kind is already held; the expiry is the idle timeout, 80 ms (CONFIG_QCOM_KGSL_IDLE_TIMEOUT=80 in the sun config). On expiry the constraint is kept for as long as the submission that set it has not retired, and cleared once it has. A maximum constraint returns the strictest allowed top level, a minimum the strictest allowed bottom level; both are held inside the user cap (max_pwrlevel) and the thermal and pm-qos caps, never past them. max_gpuclk reads only the larger of the thermal and pm-qos caps. Constraint levels of 2 or more are refused (only 0 = minimum, 1 = maximum exist), so the host path takes only \"highest clock\", matching Banana Native's \"host DCVS: highest clock only\". This tree has no GMU context-rule path (only the message id in adreno_hfi.h:489), which Banana Native's comments say newer gen8 kernels have; the Fold 7's own KGSL build is unread.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "kern@72b1dfeb1f vendor/qcom/opensource/graphics-kernel/kgsl_pwrctrl.c:93-122, 152-206, 302-337, 532-541; adreno_ringbuffer.c:172-186; adreno_gen8_hwsched_hfi.c:3447; adreno.c:2510-2543; kgsl_pwrctrl.h:28; Kconfig:45-47 and config/sun_consolidate_gpuconf:5; bn@41b24b42ee dm/gfx/vk_android/vka_dev.c:1201-1210, 1339 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.50 (confirms it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.50"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD10",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.52: compare before folding in"
+   ],
+   "text": "Turnip V30 keeps 10,032 KiB of the 12 MiB tile memory for tiles on the A830: 12,288 KiB minus six units of 49,152 + 24,576 + 32,768 bytes of vertex caches (624 KiB), 16 KiB of colour cache (96 KiB) and 256 KiB of depth cache (1,536 KiB). Run through the tile-layout code (96 x 32 alignment, 16,416 x 16,384 maximum), colour plus depth at 8 bytes a pixel gives 4 tiles at 2184x1968 and 3 at 2520x1080; 12 bytes gives 6 and 4; 8 bytes with 4x MSAA gives 15 at 2184x1968. The counts in D11.52 are exactly reproduced.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa@d185f62a24 src/freedreno/common/fd6_gmem_cache.h:62-107; src/freedreno/common/freedreno_devices.py:1323-1337 (a8xx_gen1 sizes), 1405-1420; src/freedreno/vulkan/tu_pass.cc:735-835; src/freedreno/vulkan/tu_util.cc:231-356; kern@72b1dfeb1f adreno-gpulist.h:2934 (12 MiB) (read 8 Dec 2026, checked at the code; counts by an independent port of the two functions, kept at src-link11/tiles.py)",
+   "belongs_to": "Belongs to: link 11; answers D11.52 (confirms it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.52"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GD11",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.52: compare before folding in"
+   ],
+   "text": "Turnip's binning pass runs only when the tile count is above 2 (binning_useful = tiles > 2, and hardware binning needs it plus a possible tile layout), and its built-in driver settings give any engine named \"DXVK\" or \"vkd3d\" the autotune algorithm prefer_sysmem; DXVK 2.4.1 names its engine \"DXVK\". That confirms both clauses of D11.52 for V30's source (the engine name vkd3d-proton gives was not read).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa@d185f62a24 src/freedreno/vulkan/tu_util.cc:509; src/freedreno/vulkan/tu_cmd_buffer.cc:1313; src/util/00-mesa-defaults.conf:1396, 1425; DXVK v2.4.1 src/dxvk/dxvk_instance.cpp:184 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 11; answers D11.52 (confirms it)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.52"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TD1",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link12-turnip.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.5: compare before folding in"
+   ],
+   "text": "GameNative carries its own patched copy of the Android linker-namespace bypass, on 27 Nov 2026 (#2520), as two patch files (`0001-linkernsbypass-resolve-on-first-use-and-unguard-the-right-page.patch`, `0002-hook-impl-check-linkernsbypass-before-use.patch`) that CMake applies to a copy of its adrenotools submodule (the Pipetto-crypto fork, pinned at 8483dfdaa2). Three APK libraries each embed their own copy (`libextras.so`, `libvulkan_renderer.so`, `libhook_impl.so`), and the container copies (`libadrenotools.so`, `libhook_impl.so`) ship in the five wrapper archives. The commit message says the crash was a library constructor making an indirect call into a BTI-guarded page of libdl.so, \"on Android 17 beta builds\" (it names no Pixel and no Samsung phone).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative@7a79381ec4 (in v1.4.2-prerelease f674209e7d and v1.4.2 5e5103b20d, not in v1.4.1 14c590537e) app/src/main/cpp/extras/adrenotools-patched.cmake:1-32, extras/adrenotools-patches/0001-*.patch:1-79, 0002-*.patch:1-27, tools/build-adrenotools-libs.sh:1-30; .gitmodules (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 12; answers D12.5 (refines it: \"each app needs its own copy\" is shown for GameNative by the build files; \"Pixel betas\" is not in the code)",
+   "links": [
+    12
+   ],
+   "touches": [
+    "D12.5"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD1",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.9: compare before folding in"
+   ],
+   "text": "Turnip V30's source sets `graphicsPipelineLibraryFastLinking = true` and `graphicsPipelineLibraryIndependentInterpolationDecoration = true`. So DXVK's pipeline libraries get the driver property they need on V30.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "whitebelyash/mesa-tu8 at d185f62a24 (V30's source), src/freedreno/vulkan/tu_device.cc lines 1415–1416; checked at the code",
+   "belongs_to": "Link 14; answers D14.9's [lead] (confirms that the property is there)",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD2",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.24, L14.21: compare before folding in"
+   ],
+   "text": "DXVK 2.4.1 waits for each submission with a `VkFence` (`vkWaitForFences`, dxvk_cmdlist.cpp line 362). From 2.5, the commit \"Use timeline semaphores for GPU synchronization\" (27539fc8, 18 Oct 2024) changed that: the finish thread now waits on two timeline semaphores (`vkWaitSemaphores`, dxvk_queue.cpp line 225). V30's KGSL backend has only a binary sync type: it has no timeline and no wait-before-signal feature. It gets timelines from Mesa's software emulation (`vk_sync_timeline_get_type`), and an emulated timeline puts the device in the DEFERRED submit mode. So 2.5 moves every completion wait onto a path that V30 emulates in user space. How fast that path is, nobody has measured.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "DXVK v2.4.1 (0cf05780ab) src/dxvk/dxvk_cmdlist.cpp:362; DXVK v2.5 (56b7c8cd41) src/dxvk/dxvk_queue.cpp:205–225; commit 27539fc8; mesa-tu8 d185f62a24 src/freedreno/vulkan/tu_knl_kgsl.cc:1225–1234, 1839–1843; src/vulkan/runtime/vk_device.c:68–69, 232–234; checked at the code",
+   "belongs_to": "Link 14; answers D14.24's [inferred] mechanism (\"through KGSL's timeline path\": refines it); the speed stays the open part of D14.24 and L14.21",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.24",
+    "L14.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD3",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.12, D14.9: compare before folding in"
+   ],
+   "text": "In upstream DXVK 2.4.1, the first draw with a new pipeline state takes one of two paths. If the driver has pipeline libraries for the shaders, it binds a fast-linked base pipeline, and a worker builds the optimized pipeline later at low priority. If it does not, it compiles the full pipeline on the calling thread (the CS thread) before it draws. Qualcomm's stock driver has no pipeline libraries (D14.9), so there every new pipeline is a synchronous compile on DXVK's CS thread. That is the hitch D14.12 predicts; its size is still unmeasured.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "DXVK v2.4.1 src/dxvk/dxvk_graphics.cpp:981–1023 (getPipelineHandle), 1106–1117 (createInstance: `getOptimizedPipeline` when no base pipeline), 1139–1142 (a base pipeline needs both vertex and fragment libraries); checked at the code",
+   "belongs_to": "Link 14; answers D14.12's [inferred] mechanism (confirms it)",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.12",
+    "D14.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD4",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.12: compare before folding in"
+   ],
+   "text": "The gplasync build for 2.4.1 is DXVK v2.4.1 plus `dxvk-gplasync-2.4-1.patch`. In that patch async is on unless `DXVK_ASYNC=0` (`config.getOption(\"dxvk.enableAsync\", true)`), although the project's README says it is enabled with `DXVK_ASYNC=1`. GameNative 1.4.1 writes `DXVK_ASYNC=1` only when the container's DXVK settings ask for async, which with this patch changes nothing. In the patch, when a draw needs a pipeline that does not exist yet and every render target has been bound for at least 5 frames, the pipeline goes to a worker at high priority and the draw is skipped. This happens whether or not the driver has pipeline libraries. So on Turnip as well, gplasync skips draws where upstream 2.4.1 would draw at once with a fast-linked pipeline. Whether GameNative's own 2.4.1-gplasync archive was built from this patch was not read.",
+   "labels": [
+    "[doc]",
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "gitlab.com/Ph42oN/dxvk-gplasync tag v2.4.1-1 (36ae944): build-gplasync.sh lines 2 and 5; patches/dxvk-gplasync-2.4-1.patch lines 38–43, 140–153, 268–269, 297–300; README.md \"Options\"; utkarshdalal/GameNative v1.4.1 (14c590537e) app/src/main/java/com/winlator/core/DXVKHelper.java:58–64; checked at the code",
+   "belongs_to": "Link 14; refines D14.12 (\"helps most there\": with Qualcomm's driver, async replaces a synchronous compile; on Turnip, it replaces a fast-linked draw with a skipped draw); bears on S-lines for DXVK_ASYNC in link 17",
+   "links": [
+    14,
+    17
+   ],
+   "touches": [
+    "D14.12"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD5",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.30: compare before folding in"
+   ],
+   "text": "DXVK's tiler mode (from 2.6) is on for Turnip and Qualcomm's driver. In 2.6 to 2.7.1 it only changes how render passes are handled. Rerouting every mapped allocation to cached memory (\"on tilers … uncached stores are expected to be very slow\") came in e3d3f69f (23 Apr 2026), and the first release with it is 3.0. DXVK 2.4.1 has no tiler mode, and it has the same GTA V profile (`\\\\GTA5\\.exe$` sets `d3d11.cachedDynamicResources=vi`). So on 2.4.1 to 2.7.1 the profile is what makes GTA V's dynamic vertex and index buffers cached; only from 3.0 does tiler mode make it redundant.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "DXVK v3.2.1 (83247ae03d) src/dxvk/dxvk_device.cpp:696–712, src/dxvk/dxvk_memory.cpp:2301–2307; commit e3d3f69f (first tag v3.0); `git grep preferCachedMemory` finds nothing in v2.5.3, v2.6 or v2.7.1; v2.4.1 src/util/config/config.cpp:377–380; src/d3d11/d3d11_buffer.cpp (v3.2.1) lines 365–371; checked at the code",
+   "belongs_to": "Link 14; **contradicts** D14.30's [inferred] \"tiler mode, which caches all mapped memory already\": true only from 3.0",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.30"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD6",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.18: compare before folding in"
+   ],
+   "text": "GameNative's Proton (the build F7 Wine also uses) is configured with `--enable-archs=arm64ec,aarch64,i386` for host `aarch64-linux-android28`. So Wine's 64-bit DLLs, `vulkan-1` and `winevulkan` among them, are ARM64EC code and its Unix side is native ARM64. An x86-64 DXVK DLL runs under the emulator, while its Vulkan calls cross into native code and reach the native driver. That fits D14.18: DXVK's own code is emulated, and the driver's shader compiler runs natively.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative/proton-wine at 63a44331fa, build-scripts/build-step-arm64ec.sh lines 4, 14, 119–123; checked at the code (F7 Wine's base a23e5548d1 is one commit earlier; .github/workflows/f7-proton-wine.yml runs the same script)",
+   "belongs_to": "Link 14; answers D14.18's [inferred] part (confirms it); link 13",
+   "links": [
+    13,
+    14
+   ],
+   "touches": [
+    "D14.18"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD7",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.27: compare before folding in"
+   ],
+   "text": "Mesa's window-system code reads `MESA_VK_WSI_PRESENT_MODE` (fifo, relaxed, mailbox or immediate) when it starts. It uses that mode for every swap chain the surface supports it on, whatever the application asked for, and it falls back to the application's mode only if the surface does not support it.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8 d185f62a24 src/vulkan/wsi/wsi_common.c:274–286, 638–650; checked at the code",
+   "belongs_to": "Link 14; answers D14.27's Turnip [inferred] (confirms it, for any driver that runs Mesa's window-system code)",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD8",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.27: compare before folding in"
+   ],
+   "text": "GameNative 1.4.1, with Graphics Driver: Wrapper, sets `MESA_VK_WSI_PRESENT_MODE` to the container's Present Mode (graphics driver settings, default `presentMode=mailbox`); with immediate it also sets `WRAPPER_MAX_IMAGE_COUNT=1`. It removes both variables off the X11 route (Gamescope), \"so Gamescope takes the present mode from the guest's own request\". For the other driver type (\"turnip\") it sets mailbox unless the variable is already set.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative v1.4.1 (14c590537e) app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt:7048–7052, 4718–4725, 6827–6829; app/src/main/java/com/winlator/container/Container.java:56; checked at the code",
+   "belongs_to": "Link 14; answers D14.27's Wrapper [lead] in part; links 16 and 17 (Present Mode is a container setting)",
+   "links": [
+    14,
+    16
+   ],
+   "touches": [
+    "D14.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD9",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches C7.3, D14.27, D14.32, S17.33: compare before folding in"
+   ],
+   "text": "The public Wrapper source of 20 Nov (GameNative/mesa 43688d958c) includes `wsi_common.h` and calls `wsi_device_init`, so it runs Mesa's window-system code, and with it CD7's override. With CD8: on the X11 route, DXVK's request (IMMEDIATE with the game's VSync off, D14.27) is most likely replaced by the container's Present Mode, mailbox unless changed. The phone's Wrapper package may not be built from this source (the Adreno 830 report, section on the probe's GPU name), so this needs one log line on the phone.",
+   "labels": [
+    "[doc]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "GameNative/mesa at 43688d958c src/vulkan/wrapper/wrapper_physical_device.c lines 15 and 371; checked at the code",
+   "belongs_to": "Link 14; refines D14.27 and the GTA V rule \"the game's VSync off\" (C7.3, S17.33): in the Wrapper the present mode comes from the container. On the phone, `MESA_VK_WSI_DEBUG` or DXVK's info log (D14.32) shows the mode the swap chain got",
+   "links": [
+    7,
+    14,
+    17
+   ],
+   "touches": [
+    "C7.3",
+    "D14.27",
+    "D14.32",
+    "S17.33"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD10",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.28: compare before folding in"
+   ],
+   "text": "In GameNative 1.4.1 and 1.4.2 (5e5103b20d), the app's source neither sets `ENABLE_GAMESCOPE_WSI` nor names `present_timing`. Gamescope arrives as a downloaded archive, `gamescope-gamenative-<version>.tzst`, whose source is not in the repository.",
+   "labels": [
+    "[doc]",
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "utkarshdalal/GameNative v1.4.1 and v1.4.2: `git grep ENABLE_GAMESCOPE_WSI\\|present_timing` finds nothing under app/src; v1.4.2 app/src/main/java/app/gamenative/display/GamescopePayload.kt:15; checked at the code",
+   "belongs_to": "Link 14; answers D14.28's [lead] in part: the app does not turn the layer on, and whether the archive does is unread",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD11",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.36: compare before folding in"
+   ],
+   "text": "In DXVK's HUD, 'cs' is the share of time its CS thread was not waiting for work, plus the largest number of CS syncs (and their milliseconds) in a frame. 'gpuload' is not a GPU counter. It is the share of time DXVK's finish thread had a submission outstanding: the GPU's idle time is measured as the time that thread waits with nothing queued. So work the GPU has queued counts as busy even while it runs slowly, for example when heat caps its clock. High 'cs' with low 'gpuload' does mark DXVK's CPU side as the limit, as D14.36 reads it. But a high 'gpuload' on this phone does not separate a GPU-bound game from a heat-capped GPU.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "DXVK v3.2.1 src/dxvk/hud/dxvk_hud_item.cpp:1223–1263, 1308–1324; src/dxvk/dxvk_cs.cpp:190, 222; src/dxvk/dxvk_queue.cpp:211–220; checked at the code",
+   "belongs_to": "Link 14; answers D14.36's [inferred] reading (confirms it, and adds the heat caveat)",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.36"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD12",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.32, S14.1: compare before folding in"
+   ],
+   "text": "GameNative 1.4.1 sets `DXVK_LOG_LEVEL=none` when it unpacks the DXVK files. A launch builds one environment: the driver and DXVK step runs first, and the container's own variables are merged into the same set later, after them. So a container variable `DXVK_LOG_LEVEL=info` overrides GameNative's `none`.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative v1.4.1 DXVKHelper.java:21; XServerScreen.kt:2553 (one `EnvVars`), 2590 → 6754/6821 (`DXVKHelper.setEnvVars`), then `setupXEnvironment` → 4713 (`envVars.putAll(container.envVars)`); checked at the code",
+   "belongs_to": "Link 14 (D14.32) and link 17 (S14.1): confirms open item 3's instruction",
+   "links": [
+    14,
+    17
+   ],
+   "touches": [
+    "D14.32",
+    "S14.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "CD13",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.25, L14.21: compare before folding in"
+   ],
+   "text": "DXVK tagged v3.2.1 on 8 Dec 2026 (83247ae03d, the head of master that day). The research knows 3.2 (26 Nov, 1011dd97).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "github.com/doitsujin/dxvk tags, read 8 Dec 2026",
+   "belongs_to": "Link 14 (D14.25, L14.21); for the source pool",
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.25",
+    "L14.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD1",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ],
+   "text": "In Android 16, a Vulkan layer is loaded into an app only if the app is debuggable (or its manifest sets the layer-injection metadata flag and the process can be made dumpable), and the global setting `ENABLE_GPU_DEBUG_LAYERS` is on, and the global setting `GPU_DEBUG_APP` names that exact package. Layers come from the app's own library path plus the permitted path. Another app has no call to do this; the three settings are global settings, which only the system or a shell-granted permission writes (the permission check itself was not read)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_frameworks_base@99b01a65cc (tag android-16.0.0_r1) core/java/android/os/GraphicsEnvironment.java:212-215, 297-315, 321-344 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.21 (confirms it: \"inject a Vulkan layer\"; the write permission on the settings is not read)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD2",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ],
+   "text": "The system picks the driver for an app from global settings, never from the app: ANGLE or native OpenGL per package comes from `ANGLE_GL_DRIVER_ALL_ANGLE` and `ANGLE_GL_DRIVER_SELECTION_PKGS/VALUES`; the updatable-driver opt-in has a global value (`UPDATABLE_DRIVER_ALL_APPS`: default, production, prerelease, off) and per-package lists. No API of one app sets another app's driver",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_frameworks_base@99b01a65cc core/java/android/os/GraphicsEnvironment.java:106-123, 396-489 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.21 (confirms it: \"choose its GPU driver\")",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD3",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ],
+   "text": "A performance-hint (ADPF) session can only hold threads of the caller's own process (or its isolated processes): every thread id is read from `/proc/<tid>/status` and a thread of another uid or process makes the call throw a `SecurityException`. So a shell cannot create a hint session for a game",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_frameworks_base@99b01a65cc services/core/java/com/android/server/power/hint/HintManagerService.java:1289-1330, 1391-1397 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.21 (confirms it: \"create its ADPF performance-hint session\")",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD4",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21, D4.24: compare before folding in"
+   ],
+   "text": "Starting an activity from the background is blocked unless one of a list of exemptions holds: the caller has a visible activity and app switching is allowed, or it holds `START_ACTIVITIES_FROM_BACKGROUND`, or it is root, system or NFC. The adb shell's manifest declares `START_ACTIVITIES_FROM_BACKGROUND`, so `am start` over adb is exempt. A service or a broadcast receiver with no visible window has none of these",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_frameworks_base@99b01a65cc services/core/java/com/android/server/wm/BackgroundActivityStartController.java:1030-1043, 1055-1062, 1106-1113, 1241-1244; packages/Shell/AndroidManifest.xml:274 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.21 and D4.24 (confirms: \"restricted from a service or a broadcast; `am start` over adb exempt\"; the study's \"[inferred]\" for adb is settled)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21",
+    "D4.24"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD5",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21, D4.31: compare before folding in"
+   ],
+   "text": "Android/data/<package> is open to a caller only if the package is its own (or shares its uid) or its storage mount mode is one of the privileged modes (`ANDROID_WRITABLE` or `PASS_THROUGH`); the obb installer case applies to obb only. The shell is not an app, so adb reads it by a path no app has. The README's own \"READ_LOGS\" claim was not read (logd mirror not found)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_packages_providers_mediaprovider@d3bb9ac src/com/android/providers/media/MediaProvider.java:11399-11418, 11506-11531 (read 8 Dec 2026, checked at the code; the mount-mode switch was read only as far as line 11531)",
+   "belongs_to": "Belongs to: link 4; answers D4.21 and D4.31 (confirms: \"no other app can open Android/data\"; READ_LOGS stays unread)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.21",
+    "D4.31"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD6",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ],
+   "text": "GameNative is GPL-3.0: `LICENSE` is the GPL version 3 text and the README says \"GPL 3.0\". The README names no \"or later\"",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative@bc55a73 (master of 8 Dec) LICENSE:1-2; README.md:20, 130-132 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.23 (confirms it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.23"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD7",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ],
+   "text": "Dolphin: the Readme says \"GNU General Public License, version 2 or later (GPLv2+)\". Of the 2,436 SPDX lines in `Source/`, 2,364 are `GPL-2.0-or-later`, none is `GPL-2.0-only`; the rest are MIT (49), CC0-1.0 (13), MPL-2.0 (5), BSD-3-Clause (3), Apache-2.0 (2). So the \"or later\" condition D4.23 names holds for Dolphin's own source at this commit. `Externals/` was not read",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "dolphin-emu/dolphin@d15875a374 Readme.md:6-7; `grep -rho \"SPDX-License-Identifier\" Source` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.23 (refines it: \"possible only if every Dolphin part is 'or later'\" holds for `Source/`, not checked for `Externals/`)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.23"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD8",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ],
+   "text": "Wine is LGPL-2.1 or later: `COPYING.LIB` is the LGPL 2.1 text and the files read say \"version 2.1 of the License, or (at your option) any later version\". FEX is MIT: `LICENSE` is the MIT text with a 2019 copyright line",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "wine-mirror/wine@9375e13 COPYING.LIB:1-2, dlls/ntdll/unix/loader.c:7-9; FEX-Emu/FEX@1d842fe LICENSE:1-3 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.23 (confirms it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.23"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD9",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ],
+   "text": "Banana Native v0.3.54 NOTICE.md says: the Android build with LSFG is GPL-3.0-or-later; the shader translator is GPL-3.0-or-later because `InstEmitAmpereMesh.cs` is ported from switch2mac/Eglantine (GPL), so every APK with the on-device packer `libdmsh_xlate.so` is GPL \"whatever `nxLsfg` says\"; mesh draws through compute (`vka_memu.c` and its files, after Hokkaido's) make every `libnxhost.so` GPL-3.0-or-later. The files carry matching SPDX headers (`InstEmitAmpereMesh.cs`, `vka_memu.c`: `GPL-3.0-or-later`; the lsfg folder's LICENSE.md: GPL-3.0-or-later). The repository's own `LICENSE` is MIT (seedds)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Kaoz625/BananaNative@41b24b42ee (v0.3.54) android/NOTICE.md:3-24; dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/Instructions/InstEmitAmpereMesh.cs:1-10; dm/gfx/vk_android/vka_memu.c:1-3; dm/gfx/vk_android/lsfg/LICENSE.md:1-5; LICENSE:1-3 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.23 (confirms it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.23"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD10",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ],
+   "text": "The F7 build takes its packer libraries from the official APK: `banana/pins.env` names the official APK and its SHA-256 as the build's stage, \"because nothing in picks.tsv or patches/ changes them\" (embedded Python, the shader translator, SPIRV-Tools, zbic, Capstone)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Compiler@95fce4b banana/pins.env:11-16 (read 8 Dec 2026, checked at the file)",
+   "belongs_to": "Belongs to: link 4; answers D4.23 (confirms: \"copies the official APK's packer libraries byte for byte\"; the legal conclusion \"so every F7 APK is GPL\" rests on WD9's NOTICE.md and stays the study's reading)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.23"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD11",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.24: compare before folding in"
+   ],
+   "text": "GameNative 1.4.1 (tag v1.4.1 = `14c590537e`) takes the action `app.gamenative.LAUNCH_GAME` on the exported `.MainActivity`; the intent filter has no data. Extras: `app_id` (int), `game_source` (string, upper-cased, default STEAM when missing or invalid), `exe`, `exec_args`, and `container_config` (a JSON string, limit 50 KB, applied as a temporary override). It also takes `ACTION_VIEW` on `gamenative://run?appid=…&gamesource=…&exe=…&exec_args=…`. So the form `am start -n app.gamenative/.MainActivity -a app.gamenative.LAUNCH_GAME --es game_source STEAM --ei app_id <id>` is right, and the line leaves out the URI form and the three extras that set a container per launch",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative@14c590537e app/src/main/java/app/gamenative/utils/IntentLaunchManager.kt:20-103; app/src/main/AndroidManifest.xml:65-68, 103-112 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.24 (confirms it; refines: the URI form and `container_config`, `exe`, `exec_args` exist)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.24"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD12",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.24: compare before folding in"
+   ],
+   "text": "ES-DE (master `003f14403d`) ships a GameNative rule that uses the same action and extras: `%EMULATOR_GAMENATIVE% %ACTION%=app.gamenative.LAUNCH_GAME %EXTRA_game_source%=CUSTOM_GAME %EXTRAINTEGER_app_id%=…` and finds the app by `app.gamenative/.MainActivity`",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "ES-DE/emulationstation-de@003f14403d resources/systems/android/es_systems.xml:2176; es_find_rules.xml:240-245 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.24 (confirms; a front-end already launches it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.24"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD13",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.25: compare before folding in"
+   ],
+   "text": "ES-DE's shipped Dolphin rule is `%EMULATOR_DOLPHIN% %ACTION%=android.intent.action.MAIN %CATEGORY%=android.intent.category.LEANBACK_LAUNCHER %EXTRA_AutoStartFile%=%ROMSAF%` for gc, wii and triforce (and arcade); `DOLPHIN` is found as `org.dolphinemu.dolphinemu/.ui.main.TvMainActivity`. Custom rules go in `ES-DE/custom_systems/es_systems.xml`, whose entries replace or add systems",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "ES-DE/emulationstation-de@003f14403d resources/systems/android/es_systems.xml:413, 827, 2032, 2148; es_find_rules.xml:115-120; USERGUIDE.md:112, 365; ANDROID.md:106 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.25 (confirms it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.25"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD14",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.25: compare before folding in"
+   ],
+   "text": "Dolphin's startup code reads, in this order: clip data (content URIs), `intent.data`, a string-array extra `AutoStartFiles`, then the string extra `AutoStartFile` (taken as a path, content URIs allowed). `TvMainActivity` is exported, handles MAIN with category LEANBACK_LAUNCHER, and calls the same start-up handler. So an `am start -n …/.ui.main.TvMainActivity -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER --es AutoStartFile <path or URI>` reaches the game-start code. Whether a content URI given over adb carries a read grant was not read, and the version on the phone (2603a) was not read; this is master of 7 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "dolphin-emu/dolphin@d15875a374 Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/StartupHandler.kt:22-36, 38-77; Source/Android/app/src/main/AndroidManifest.xml:69-80; ui/main/TvMainActivity.kt:65 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.25 (confirms the extra is read; the adb form stays untested on the phone; the path is safest)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.25"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD15",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.29: compare before folding in"
+   ],
+   "text": "On Android 16, `PackageInstaller.SessionParams.setRequireUserAction(USER_ACTION_NOT_REQUIRED)` gives an unattended install only when all hold: the installer holds REQUEST_INSTALL_PACKAGES; the app being installed targets at least API 29 (on Android 12), 30 (13), 31 (14) or 33 (15; the table ends there and the note says it will advance); and the installer is the update owner, or the installer of record, or updates itself, or holds UPDATE_PACKAGES_WITHOUT_USER_ACTION. Update ownership is requested with `setRequestUpdateOwnership(true)`, which needs the ENFORCE_UPDATE_OWNERSHIP permission and works only on first install. So D4.29's \"unattended since Android 12, update ownership since Android 14\" is true only under those conditions; ownership needs a privileged permission an ordinary shell app does not get (its grant level was not read)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "aosp-mirror/platform_frameworks_base@99b01a65cc core/java/android/content/pm/PackageInstaller.java:3470-3519, 3546-3566 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.29 (refines it)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.29"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD16",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.30: compare before folding in"
+   ],
+   "text": "GameNative F7 patch 0001 (adaptive caps) sets the thermal step at `THERMAL_STEP_HEADROOM = 0.80f` (forecast headroom at or above 0.80 for 20 cycles; a dwell of 120 cycles), and builds the rungs under the user's cap from the whole divisors of the refresh rate (120 Hz: 60, 40, 30, 24, 20). The patch directory now holds six patches (0001–0006), where STATE.md says five",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Compiler@95fce4b kit/gamenative/patches/0001-Power-control-pace-adaptive-caps-on-refresh-divisors.patch:8-18, 205, 217, 247-251, 453-455; ls kit/gamenative/patches (read 8 Dec 2026, checked at the files)",
+   "belongs_to": "Belongs to: link 4; answers D4.30 (confirms the 0.80 step and the 120 Hz divisors; adds the count of patches)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.30"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD17",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.30: compare before folding in"
+   ],
+   "text": "Banana Native F7 patch 0015 (Automatic settings) holds a 20 fps frame step in open areas and while the phone is warm, where warm is thermal status 2 or more, a headroom of `VKAD_WARM_HEADROOM 0.85f` or more, or a capped GPU; in Ocarina it sets Draw distance 150 (80 while warm) with Light fog and gives the player's values back after 30 s calm. Patch 0014 warns at a start with status 2 or more or headroom 0.85 or more and logs a \"heat at start\" line. So the shared policy has two different thresholds in the two apps: 0.80 (GameNative) and 0.85 (Banana Native)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Compiler@95fce4b banana/patches/0015-Banana-Native-F7-automatic-settings-Settings-Automat.patch:12-25, 125-126, 158-161; banana/patches/0014-Banana-Native-F7-a-notice-at-a-start-on-a-warm-phone.patch:15-19 (read 8 Dec 2026, checked at the files)",
+   "belongs_to": "Belongs to: link 4; answers D4.30 (refines it: \"a step down at headroom 0.80\" is GameNative's; Banana Native's warm line is 0.85)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.30"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD18",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.31: compare before folding in"
+   ],
+   "text": "Banana Native v0.3.54 builds a game's environment in this order, later lines winning: the Advanced rows (Settings › System › Advanced and the game's own switches), then `env.txt` (every game, in `getExternalFilesDir`), then Link Play, then the game's Extra environment, then `env-<title ID>.txt` (last, so it wins for its game). The `[adv]` log lines list the Advanced rows, `env.txt` lines and Extra-environment lines whose key starts with DM; the lines of `env-<title ID>.txt` get none. `DM_SAVE` from `env-<id>.txt` is taken only by the test app",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Kaoz625/BananaNative@41b24b42ee android/app/src/main/java/dev/nxnative/android/GameActivity.java:797-808, 1163, 1174; AdvancedSettings.java:12-19, 89-106 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.31 (confirms it, every clause on order and the `[adv]` lines)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.31"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD19",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.31: compare before folding in"
+   ],
+   "text": "The folder holding `env.txt` is the app's own external files folder (`getExternalFilesDir(null)`); it lies under Android/data, which another app cannot open (WD5)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "Kaoz625/BananaNative@41b24b42ee GameActivity.java:786-788, 799 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.31 (confirms: a shell can write the files only over adb or Shizuku, the second not read)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.31"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD20",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.32: compare before folding in"
+   ],
+   "text": "Hokkaido android-0.7.1 (`feb08ad9ff`) has the engine choice `Choice { AUTO, EMULATE, NATIVE }` per game. Auto picks Banana Native when Banana Native reports the game's status as `\"playable\"`, otherwise Hokkaido (`autoIsNative = status(game) == \"playable\"`). The Banana Native engine runs inside Hokkaido's app through an interface (`NativeEngineUi`, `BananaLauncher`), not as a separate app, so the choice is an in-process one, not a launch between apps. Tags `android-0.8.0` and `0.8.1` exist; they were not read. The \"shared GPU driver, save folder, resolution scale\" clause was not read",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "pavelgajdo/Hokkaido@feb08ad9ff src/android/app/src/main/java/org/yuzu/yuzu_emu/utils/GameEngine.kt:26, 66-70, 117-118; src/android/app/src/mainline/java/org/yuzu/yuzu_emu/banana/BananaLauncher.kt:23-31 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.32 (confirms Auto; refines: it runs inside one app, so the design study's \"shell\" reading of P13 is a different design)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.32"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD21",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ],
+   "text": "GameNative commit `7a79381ec4` (PR #2520, 27 Nov 2026) says: the adrenotools copy in `libextras.so`, `libvulkan_renderer.so` and `libhook_impl.so` resolved linker internals from a library constructor and made an indirect call into a BTI-guarded page of `libdl.so`; on Android 17 beta builds that call stops the app with SIGILL when `libextras.so` loads. The patch makes the symbols resolve on first use of a custom driver (`linkernsbypass_load_status()`) instead of in a constructor",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative@7a79381ec4 commit message; app/src/main/cpp/extras/adrenotools-patches/0001-…patch (hunks at android_linker_ns.cpp lines 12-35, 134-150) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.37 (confirms the cause and \"loads lazily\")",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.37"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD22",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ],
+   "text": "The old code removed BTI with `mprotect(align_ptr(&loader_dlopen), …)`, the page of the pointer variable; the patch takes `align_ptr(loader_dlopen)`, the page of the function (\"It can be on a different page from dlopen\"). If `mprotect` fails, the call is skipped only when the CPU reports BTI (`AT_HWCAP2` bit 17) and the target's first instruction is not a landing pad (BTI c, BTI jc, PACIASP, PACIBSP); otherwise it goes ahead. So \"refuses the call if it cannot\" is narrower than the line says",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative@7a79381ec4 app/src/main/cpp/extras/adrenotools-patches/0001-…patch (the added lines `auto loaderDlopenPage{…}`, `btiRemoved`, `is_call_landing_pad`) (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.37 (confirms \"clears BTI on the correct page\"; refines \"refuses the call if it cannot\")",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.37"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD23",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ],
+   "text": "The same commit patches the five wrapper archives (`wrapper*.tzst`, now named `…-20261127`) so game processes get the patched `libadrenotools.so` and `libhook_impl.so`. `libvortekrenderer.so` (committed prebuilt, in `app/src/legacy/jniLibs` and `app/src/modern/jniLibs`) has no source under `app/src/main/cpp`, is not in the commit's file list, and holds the strings `linkernsbypass_load_status` and `ld-android.so`, so it carries the same bypass code unpatched. That it still crashes when the Vortek renderer loads it was not shown by code (only by the PR text)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative@7a79381ec4 (`git show --stat`; app/src/main/assets/graphics_driver_download.json hunk); `git ls-files",
+   "belongs_to": "grep vortek`; `strings` of app/src/modern/jniLibs/arm64-v8a/libvortekrenderer.so (read 8 Dec 2026, checked at the code and the binary's strings)",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "WD24",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:64",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ],
+   "text": "PR #2520's commit is in `v1.4.2-prerelease` (`f674209e7d`) and `v1.4.2` (`5e5103b20d`); it is not in `v1.4.1` (`14c590537e`), the version on the phone",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "utkarshdalal/GameNative `git merge-base --is-ancestor 7a79381 <tag>` for the three tags (read 8 Dec 2026, checked at the repository)",
+   "belongs_to": "Belongs to: link 4; answers D4.37 (adds: the phone's 1.4.1 has no #2520; a `v1.4.2` tag now exists)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.37"
+   ],
+   "from": ""
+  },
+  {
+   "id": "WD25",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:65",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.39: compare before folding in"
+   ],
+   "text": "In the V30 base (whitebelyash/mesa-tu8 `d185f62a24`), the Adreno 830 entry (chip ids `0xffff44050000` and `0x44050001`, the KGSL id) sets `cs_shared_mem_size = 32 * 1024`, and `tu_device.cc` returns it as `maxComputeSharedMemorySize`. So V30 reports 32 KiB on this chip, and a 64 KiB figure would be a change (the \"Fold7-Turnip\" plan's patch)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "whitebelyash/mesa-tu8@d185f62a24 src/freedreno/common/freedreno_devices.py:1406-1424; src/freedreno/vulkan/tu_device.cc:1170 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "Belongs to: link 4; answers D4.39 (refines the clause \"conformance tests above 32 KiB fail\": the driver's own limit is 32 KiB; the failing tests were not read)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.39"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND1",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:179",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.8: compare before folding in"
+   ],
+   "text": "In DXVK 2.4.1's Direct3D 11 swap chain a present with sync interval N runs its present loop N times for the same image (`for (i = 0; i < SyncInterval \\|\\| i < 1; ...)`), so an interval of 2 shows a frame for two refreshes; the Direct3D 9 swap chain does the same; the option `dxgi.syncInterval` replaces the game's value, and an interval above 4 is refused. Whether GTA V asks for 2 under \"Half\" is the game's behaviour, not read here.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "dxvk at v2.4.1 `src/d3d11/d3d11_swapchain.cpp:360-366`; `src/d3d9/d3d9_swapchain.cpp:785-793`; `src/dxgi/dxgi_swapchain.cpp:328-342` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    7
+   ],
+   "touches": [
+    "D7.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND2",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:180",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.15: compare before folding in"
+   ],
+   "text": "In V30's source, `supports_double_threadsize` is a property any name in `FD_DEV_FEATURES` can set (`name=value` pairs split on `:`); a name that is not a property, or an entry with no name, logs \"Invalid feature\" and exits. Setting it to 0 on an Adreno 830 changes the Vulkan `subgroupSize` and `maxSubgroupSize` from base times 2 to the base, and makes the shader compiler use single-width waves only for every shader. The Adreno 830 entry takes the default base of 64 (no `threadsize_base` is set for it), so the two values are 128 and 64.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8@d185f62a24 `src/freedreno/common/freedreno_dev_info.py:222-255`; `freedreno_devices.py:1283-1288`, `1404-1424`; `src/freedreno/common/freedreno_dev_info.py:108-121`; `src/freedreno/vulkan/tu_device.cc:890-891`, `1045`; `tu_shader.cc:3476-3478` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.15"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND3",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:181",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D16.21, D17.6: compare before folding in"
+   ],
+   "text": "V30's Adreno 830 profile sets `supports_double_threadsize = True` (inherited from the 8xx base), the 128-wide default; it also sets 32 KiB of compute shared memory (`cs_shared_mem_size = 32 * 1024`). The source tree is version 26.2.0-devel. The device name the driver reports is the Mesa name plus the driver's version string in brackets (`\"Adreno (TM) 830 (\" TUGEN8_DRV_VERSION \")\"`); this tree carries the string \"unknown\", so a build that shows empty brackets (\"Adreno (TM) 830 ()\") has replaced it. Vendor id stays Qualcomm's 0x5143.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8@d185f62a24 `VERSION`; `src/freedreno/common/freedreno_devices.py:1283-1288`, `1404-1424`; `src/freedreno/vulkan/tu_device.cc:1263-1288`, `1660-1672`; `tu_version.h:1` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16,
+    17
+   ],
+   "touches": [
+    "D16.21",
+    "D17.6"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND4",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:182",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.6: compare before folding in"
+   ],
+   "text": "In V30 the KGSL wait turns a deadline already past into a 0 ms wait (`get_relative_ms` returns 0 when the deadline is not later than now), and passes it to the kernel's wait call; the fork has no zero-timeout special case.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8@d185f62a24 `src/freedreno/vulkan/tu_knl_kgsl.cc:737-751`, `760-767` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.6"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND5",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:183",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.40: compare before folding in"
+   ],
+   "text": "In V30, concurrent binning is switched off for a render pass when: its caller says so, the pass has an LRZ view but LRZ fast clear is off, `TU_DEBUG` has `nocb`, an xfb, primitive-generated, vertex-statistics query or primitive counters are running, or hardware binning is off; it also switches off at run time when the visibility pass is not far enough ahead (the two on-chip timestamps are equal). A sysmem pass carries its binning code in a patchable block, patched out when the binning cannot run in parallel with the pass. Under `nolrz` no depth image gets an LRZ layout (`use_lrz` false), so no LRZ view exists and the LRZ condition never fires. The built-in profile for engines `DXVK\\|vkd3d` sets `tu_autotune_algorithm` to `prefer_sysmem`, which is the algorithm a typed `TU_AUTOTUNE_ALGO` replaces. The old line missed the run-time timestamp test and the queries, and says sysmem passes are patched out \"by default\" where the code does it only when binning cannot run in parallel.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8@d185f62a24 `src/freedreno/vulkan/tu_cmd_buffer.cc:3052-3077`, `3108-3150`, `3295-3375`; `tu_queue.cc:185`; `tu_device.cc:3149`; `tu_image.cc:619`; `tu_autotune.cc:277-292`; `src/util/00-mesa-defaults.conf:1396-1425` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.40"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND6",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:184",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.41: compare before folding in"
+   ],
+   "text": "Mesa commit 2ce86eedc5 (4 Nov 2026) is not an object in the V30 tree (the tree's head is dated 19 Apr 2026 and holds 221,654 commits), so V30 lacks that A8XX partial LRZ fast-clear fix. In V30 `use_lrz` is `!TU_DEBUG_START(NOLRZ)`, so the V30 base already has the switch.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "mesa-tu8@d185f62a24 `git cat-file -t 2ce86eedc5` fails; `src/freedreno/vulkan/tu_device.cc:3149` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.41"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND7",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:185",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.2: compare before folding in"
+   ],
+   "text": "GameNative's repository now carries a tag `v1.4.2`, the release (commit 5e5103b20d, 7 Dec 2026, \"bumped version code again for google play\"), 63 commits after v1.4.1; the tags v1.4.1 (25 Nov, 14c590537e) and v1.4.2-prerelease (3 Dec, f674209e7d, 47 commits after v1.4.1; 645da3f is 2 Dec, 42 commits) are as the old line says.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative `git for-each-ref refs/tags`; `git log 14c5905..v1.4.2` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16
+   ],
+   "touches": [
+    "D16.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND8",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:186",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.9: compare before folding in"
+   ],
+   "text": "The release flavors `legacy` and `modern` share the application id `app.gamenative`; the workflow's own post calls the modern one the \"Play Store, features stripped\" build. A separate \"gold\" build adds the suffix `.gold`. The GitHub APK is signed with the project's own \"pluvia\" key; the key Play uses to sign its copy is not in the repository.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative at v1.4.1 `app/build.gradle.kts:68`, `132-165`, `186-196`; `.github/workflows/app-release-signed.yml:196` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16
+   ],
+   "touches": [
+    "D16.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND9",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:187",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.47: compare before folding in"
+   ],
+   "text": "GameNative 1.4.1 and 1.4.2-prerelease both declare `versionCode = 28` with `applicationId = \"app.gamenative\"`; the release 1.4.2 declares `versionCode = 30` (versionName \"1.4.2\"), so the release also installs over either.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative at v1.4.1, @f674209e7d, @v1.4.2 `app/build.gradle.kts:68-77` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16
+   ],
+   "touches": [
+    "D16.47"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND10",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:188",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.32: compare before folding in"
+   ],
+   "text": "GameNative's own adaptive cap (commit c1dc119) steps one rung down after 30 cycles in a row more than 3 fps under the effective cap, its rungs are the user cap, three quarters and a half (rounded), never under 20, and a cycle is one second (60 per minute). Patch 0001's rungs, thresholds (heat step at headroom 0.80 for 20 cycles, a second after 120, probe block at 0.75, backoff 300) and divisor ladder are in the patch's constants and unit tests.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative@c1dc119 `app/src/main/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCap.kt:54-64`, `83-91`; `kit/gamenative/patches/0001-Power-control-pace-adaptive-caps-on-refresh-divisors.patch` lines 205-251, 453-474 (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16
+   ],
+   "touches": [
+    "D16.32"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND11",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:189",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.48: compare before folding in"
+   ],
+   "text": "GameNative's database is version 30 in 1.4.1, version 31 in 1.4.2-prerelease and 1.4.2, with an automatic migration 30 to 31 that adds the `store_games` table. The database builder lists seven hand-written upward migrations and no destructive fallback in the app code (only a test comment mentions one), so 1.4.1 has no path from version 31 and Room would throw at open.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative `app/src/main/java/app/gamenative/db/PluviaDatabase.kt:72` (v1.4.1), `75`, `101` (f674209); `di/DatabaseModule.kt:35-47` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    16
+   ],
+   "touches": [
+    "D16.48"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND12",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:190",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.12: compare before folding in"
+   ],
+   "text": "GameNative's \"Use Adrenotools Turnip\" switch is on by default (`adrenotoolsTurnip` read with default \"1\"). At launch the Vulkan driver file is the freedreno one only when the chosen driver's name contains \"turnip\" and the switch is \"0\"; in every other case it is the wrapper's. `nolrz` is added to `TU_DEBUG` only when the chosen driver version name contains \"gen8\". So with the switch on, a \"Turnip Gen8 V30\" selection also goes through the wrapper's driver file.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative at v1.4.1 `ui/screen/xserver/XServerScreen.kt:4733-4737`, `6939`, `6965-6968`; `ui/component/dialog/ContainerConfigDialog.kt:844`; `GraphicsTab.kt:240-247` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.12"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND13",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:191",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.26: compare before folding in"
+   ],
+   "text": "GameNative's FPS limiter starts enabled at 60 for a container with no stored value, and the quick-menu slider moves in steps of 5 up to its maximum (5, 10, ... 60; a maximum that is not a multiple of 5 is added), so 24 cannot be picked by the slider and 40, 30 and 20 can. The \"even steps on the vsync grid\" are the presenter's business, not the limiter's list: Kotlin only passes the cap and a multiplier of 2 to the native presenter.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative at v1.4.1 `ui/screen/xserver/XServerScreen.kt:321-335`, `889`; `ui/component/FpsLimiterUtils.kt:13-24`, `42-52` (read 8 Dec 2026, checked at the code)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.26"
+   ],
+   "from": ""
+  },
+  {
+   "id": "ND14",
+   "kind": "D",
+   "folder": "2026-12-08-code-reads",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:192",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.44: compare before folding in"
+   ],
+   "text": "GameNative's Environment tab lists `TU_DEBUG` as a multi-select with 26 names (startup, nir, nobin, sysmem, gmem, forcebin, layout, noubwc, nomultipos, nolrz, nolrzfc, perf, perfc, flushall, syncdraw, push_consts_per_stage, rast_order, unaligned_store, log_skip_gmem_ops, dynamic, bos, 3d_load, fdm, noconform, rd, deck_emu), no `nocb`. Ticking a name rewrites the value from the listed names that are set, so a typed name the list lacks is dropped. In the \"+\" dialog the value is kept as typed text until a name in the list is ticked, and the OK button writes the name and the text exactly as held, so typing the value first, then the name `TU_DEBUG`, writes it unchanged; the code has no check against the list there. The files in 1.4.2-prerelease are unchanged against 1.4.1.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "GameNative at v1.4.1 `com/winlator/core/envvars/EnvVarInfo.kt:197-205`; `ui/component/settings/SettingsEnvVars.kt:45-68`; `ui/component/dialog/EnvironmentTab.kt:138-183`, `234-245` (read 8 Dec 2026, checked at the code; the three files have no diff to f674209e7d)",
+   "belongs_to": "",
+   "links": [
+    17
+   ],
+   "touches": [
+    "D17.44"
+   ],
+   "from": ""
+  },
+  {
    "id": "PD1",
    "kind": "D",
    "folder": "pool",
@@ -24784,6 +26411,12 @@
    "needs a label": 0,
    "staged": 0,
    "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-08-code-reads": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 32
   },
   "chain-inbox/2026-12-08-desk": {
    "ready": 0,
