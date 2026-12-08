@@ -1,0 +1,151 @@
+ours_id	action	merged_id	note
+D11.53	same	D11.74	BASE D11.74 (run A porch, bootstrap) and the 3-4 Dec window lines of link 20 (D20.46-D20.48) hold the same windows
+D11.54	same	D10.32	Perfetto power/gpu_frequency without root: BASE D10.32, D10.170, L11.32, O11.33
+D11.55	same	D11.91	level-to-MHz table: BASE D11.91 (levels with voltage corners)
+D11.56	same	D11.91	voltage corners: BASE D11.91; ACD part in BASE's kernel-source lines
+D11.57	same	D11.103	KGSL sysfs files and modes: BASE D11.103, D11.101, D11.85
+D11.58	same	D10.227	AOSP shell policy: BASE D10.227, D11.127, D11.128, D11.133
+D11.59	new	D11.282	node list is BASE D10.128; only the overlays' search order was missing, ported as D11.282 (Refines D10.128, D10.249)
+D11.60	same	D16.82	GameNative PR #2302 telemetry: BASE D16.82, D16.92 (BASE: in v1.4.0, so certainly in 1.4.1)
+D11.61	same	D11.275	bus governor and AB vote drop: BASE D11.113, D11.156, D11.275
+D11.62	same	D11.114	GMU battery-current limiter and thermal profile: BASE D11.114, D11.158, D11.276
+D11.63	same	D11.205	frame-buffer traffic bounds: BASE D11.205, D11.206, D11.217
+D11.64	same	D10.191	1 Dec ADPF features line: BASE D10.191 (and D18.77 for run E)
+D11.65	new	D11.283	Android 16 supports 1.4; 1.4 required only of new chips (VPA17)
+D11.66	new	D11.284	16 promotions are BASE D11.273; ported for what 1.4 requires besides them (Refines D11.273)
+D11.67	same	D11.99	Qualcomm's 2024 1.4-conformant driver, 830 drivers still 1.3: BASE D11.99
+D11.68	new	D11.285	891.14's 1.3.351 names no specification (Refines D11.27)
+D11.69	same	D11.98	VK_SEC_throttle_hint: BASE D11.98
+D11.70	new	D11.286	timestamps inside passes on a tiler; elapsed_timer_query (BASE D11.278 only lists it as missing)
+L11.27	same	L11.27	same ID, same fact on both sides: the village view is limited by work; BASE's wording already says the clock explains most, not all
+L11.28	conflict-base-wins	C11.14	exponent: ours 0.86 (expert pass, porch and house separately) vs BASE 0.83 (0.79-0.87) from the predictive model on all 716 play windows (L20.15), which corrects the expert pass; the memory-vote and 2 Dec-band parts BASE lacked are ported as L11.67, recomputed with 0.83 (36-69 ms; 12-18 %)
+L11.29	same	L20.15	two-point fit 7.5 + 0.0133 ms a draw: BASE L20.15 (7.96 + 0.01306 D, fitted on all windows), L20.17 and O9.13 (about 1,700 draws or fewer)
+L11.30	same	L11.30	same ID, same fact: thermal_pwrlevel shows the larger of cooling level and PM QoS; BASE also D11.85, D11.86
+L11.31	same	L11.44	'try each file' answered by BASE's 5 Dec phone reads (D11.107: clock_mhz reads, only gpuclk refused), newer evidence
+L11.32	new	L11.68	GameNative's telemetry most likely has the GPU clock; grounds remapped to BASE D16.82, D11.107 and new D11.282
+L11.33	same	L11.38	turbo corners above 967 MHz: BASE L11.38
+L11.34	new	L11.69	GTA V's MSAA bandwidth at 1280x720 on Turnip's sysmem path (Refines BASE L11.57, which is at the inner screen)
+L11.35	same	L11.49	battery current limiting inside the GMU: BASE L11.49
+L11.36	new	L11.70	14 of the 16 promoted extensions on One UI 9's list (Refines C11.3); open item mapped to BASE O11.38
+L11.37	new	L11.71	plan on Vulkan 1.3 (Refines C11.8)
+L11.38	new	L11.72	time whole frames, not passes (Refines O11.13)
+C11.13	conflict-base-wins	C11.14	ours: scale by clock^-0.86; BASE C11.14: exponent about 0.83 (0.79-0.87) from the fuller fit of 5 Dec (predictive models), which the inbox records as correcting the expert pass; BASE's line stands, nothing marked
+O11.14	same	O11.22	GPU time at two clocks with the same memory vote: BASE O11.22
+O11.15	new	O11.43	whether GameNative's run file holds GPU clock and load
+O11.16	same	O11.26	VK_SEC_throttle_hint on Samsung's drivers: BASE O11.26
+D11.2	dropped		sources only (firmware 02, silicon note); BASE refined the line by D11.208, D11.279; page 1 of link 11 has no reserve to spare
+D11.12	conflict-base-wins	D11.12	ours: partly replaced by D10.57 (3 Dec levels read); BASE: partly replaced by D11.107 (5 Dec: clock_mhz and max_clock_mhz read, only gpuclk refused) and refined by D10.57: BASE's phone read is newer
+D11.16	same	D11.124	ours added '.39 and 0fd63a2c96 share compiler E031.47.18.30'; BASE refines the line with D11.124 (GL strings) and D11.236; the compiler pairing is not ported (wording, page 1 full)
+D11.17	same	D11.236	ours narrowed 'no public profile' to FauxVkDB; BASE refined by D11.236, D11.237 (the ten builds)
+D11.24	same	D11.278	sources only; BASE refined by D11.278 (text corrected at its sources)
+D11.27	edit	D11.27	mark 'Refined by D11.285' added (ours appended the 1.3.351 sentence; it lives in D11.285)
+D11.28	same	D11.28	ours added a source (MAILBOX condition); BASE added the platform note pv-20 as its own source
+D11.29	same	D11.252	ours added the service.sf.present_timestamp condition; BASE refines by D11.252, D11.254
+D11.35	dropped		sources only; BASE refined by D11.141, D11.189, D11.227, D11.228
+L11.2	dropped		one word '(votes)'; BASE refined by L5.67
+L11.3	conflict-base-wins	L11.3	ours: partly replaced by L11.28 (0.86); BASE: partly replaced by L11.27, refined by C11.14 (0.83): BASE's fit is the fuller one
+L11.6	conflict-base-wins	L11.6	BASE replaced L11.6 by L11.44 (5 Dec reads); ours only appended a 3 Dec caveat
+L11.14	edit	L11.14	'Android 17 puts custom-driver loading at risk' -> 'a later Android 17 base ... (D7.29)'; the 'One UI 9.5 at the earliest' clause left out (BASE D10.239: 9.5 betas are for the S26 only)
+L11.20	dropped		wording only (tile_shading, tile_memory_heap named); BASE D11.278 names them
+L11.24	dropped		'SGSR 2 is temporal and needs depth and motion vectors'; BASE refines L11.24 by D11.174, D18.345; page 1 full
+C11.3	edit	C11.3	mark 'Refined by L11.70' (ours removed 'with most 1.4 features'; the exact count is in L11.70)
+C11.5	conflict-base-wins	C11.5	BASE partly replaced by C11.15 (5 Dec: clock reads as clock_mhz), newer than ours' 3 Dec framing
+C11.6	conflict-base-wins	C11.6	BASE partly replaced by C5.17 (dense views ~12 fps at 1,200 MHz, host-bound); ours' C11.13/C5.19 mark carried the 0.86 exponent
+C11.8	edit	C11.8	mark 'Refined by L11.71' (plan on Vulkan 1.3)
+C11.9	same	L12.26	ours narrowed it by L12.26 (Turnip present timing needs a Mesa main of Nov 2026); BASE L12.26 (same ID, same fact) and D12.107 hold it; no mark added, page 1 full
+C11.11	same	L11.38	ours sharpened by L11.33; BASE refines by L11.38, same fact
+S11.1	edit	S11.1	'puts custom-driver loading at risk' -> '... on a later Android 17 base'
+O11.1	same	O11.38	ours added extensions to look for; BASE refines O11.1 by O11.25, O11.28, O11.30, O11.35, O11.38, O11.26; host image copy and pipeline robustness reach it through L11.70
+O11.2	conflict-base-wins	O11.2	BASE partly answered by D11.107 (5 Dec reads), newer than ours' D10.57 (3 Dec)
+O11.3	same	O11.33	power/gpu_frequency: BASE partly answered by D11.108 and O11.33
+O11.5	dropped		Dolphin Screen Orientation route; BASE has the setting in D19.328; ours' grounds D19.77, L19.27 belong to link 19; page 1 full
+O11.7	dropped		'search vulkan.gpuinfo.org first'; BASE O11.25/O11.38 give the read routes; page 1 full
+O11.12	same	O11.41	expectation: BASE O11.41 says D10.191 gives it a basis
+O11.13	edit	O11.13	mark 'Refined by L11.72' (time whole frames); ours' extra needs (debuggable build or GFXR layer) not ported, page 1 full
+B11.1	conflict-base-wins	B11.1	BASE: built in part (4-5 Dec: bench reads clock_mhz, heat check reads gpu_clock_stats); ours still 'idea'
+D12.76	new	D12.511	stable 1.4.2 keeps V30 and the prerelease's defaults; limiter default 60
+D12.77	new	D12.512	mesa-tu8 and WinNative-Emu repositories archived (covers staged PD11-PD14)
+D12.78	new	D12.513	Banners-Turnip builds of 4-5 Dec (covers staged PD86-PD89)
+D12.79	same	D12.171	#16970, #16460: BASE D12.171, D12.172
+D12.80	same	D12.111	concurrent binning dates: BASE D12.105, D12.111
+D12.81	same	D12.403	KGSL sync rework commits: BASE D12.403, D12.422
+D12.82	same	D12.201	IB1 4 GiB rollover: BASE D12.201, D12.145, L12.79
+D12.83	conflict-base-wins	D12.107	both: KGSL GPU timestamps from e4415d24616; ours dates it 6 Nov, BASE 'landed 11 Nov 2026' read at the Mesa pin; BASE's date kept
+D12.84	same	D12.300	release Turnip hides device-loss text; abort on loss: BASE D12.300, D12.413, L12.59
+D12.85	same	D12.146	logcat tags, TU_DEBUG=startup, hook_impl: BASE D12.139, D12.146, D12.200, D12.298
+D12.86	same	D12.198	tu_restrict_subgroup_size_64 and drirc overrides: BASE D12.198, L12.45 (BASE also reads that V30's base predates the option)
+D12.87	same	D12.189	emulated timelines, deferred submits: BASE D12.189, D12.190, D12.318
+D12.88	new	D12.514	flag-RAM sizes are BASE D12.233; the 320-byte figure was missing
+D12.89	new	D12.515	flags and their limits are BASE D12.154, D12.174; ported the MESA_LOG_LEVEL=debug confirmation, after-recording rule and once-per-process reads
+D12.90	same	D12.235	MESA_GPU_TRACES render_pass tracepoint: BASE D12.235, D12.307
+D12.91	same	D12.99	Mesa CI has no A8xx board: BASE D12.99
+D12.92	same	D12.136	android-strict and platform-sdk-version: BASE D12.134, D12.136, D12.144
+D12.93	same	D14.441	OPPO Find X8 Ultra 'Calibrated timestamps not supported': BASE D14.441 (names the WN-Turnip build)
+D12.94	same	D12.446	dual-wave dispatch, 64-wide A8xx; Qualcomm's 64 guidance: BASE D12.272, D12.446, D11.220
+D12.95	same	D16.94	wrapper offers present wait with timeline semaphores: BASE D16.94
+L12.24	new	L12.85	V30 will never gain the fixes under its name
+L12.25	same	L12.46	V30 lacks more than three fixes: BASE L12.46 (rollover, besides the private-memory and wait fixes), L12.31, L12.55
+L12.26	same	L12.26	same ID, same fact: no Turnip in GameNative's list can offer present timing on KGSL
+L12.27	same	L12.59	a Turnip fault leaves almost nothing in logcat: BASE L12.59
+L12.28	same	L12.33	check which driver ran from the log: BASE L12.33, D12.146, D12.200
+L12.29	conflict-base-wins	L12.45	ours: try the drirc switch on V30 first; BASE L12.45 (read in the tree): V30's base (25 Apr) predates the option, so on V30 FD_DEV_FEATURES stays the only route; the 'type it exactly' half is BASE L12.5 with D12.296, D12.407
+L12.30	new	L12.86	LRZ fast clear fits at 1280x720; the 4 Nov fix is a weak reason for the LRZ arm (Refines L12.10)
+L12.31	same	L12.32	strict builds below level 35 hide maintenance5 and 6: BASE L12.32
+L12.32	same	L12.44	DXVK 2.5+ submits through the timeline emulation: BASE L12.44
+L12.33	same	L12.84	V30's 128 lanes vs paired 64-wide waves: BASE L12.84, L12.63
+L12.34	new	L12.87	wrapper may offer present wait to DXVK (Refines L12.23)
+O12.12	same	O12.25	which GTA V passes render tiled: BASE O12.25
+O12.13	conflict-base-wins	L12.45	ours expected the drirc switch might work on V30; BASE L12.45 reads that V30's base predates it; not ported
+O12.14	same	O12.13	platform level and strictness of each zip: BASE O12.13 (same question, BASE's own ID)
+D12.20	same	D12.111	ours dated it by D12.80; BASE refines by D12.111, same dates
+D12.23	edit	D12.23	label narrowed: [other] (Adreno 750); [doc] (DXVK 2.4.1-gplasync)
+D12.25	edit	D12.25	marked 'Partly replaced by D12.74' (on the A830: 64-wide, subgroups 32-64, forced nocb, emulated mesh shaders)
+D12.28	same	D12.28	BASE made the same edit (V39 plain and Patched)
+D12.34	same	D12.432	ours named the build K11MCH1's; BASE refines by D12.432
+D12.53	dropped		added 'SnapAlloc in GameNative's own path' to the unmeasured list; BASE's D12.38, D12.39 cover SnapAlloc; page 1 reserve kept for marks
+D12.55	same	D12.107	BASE partly replaced by D12.107 (present timing on KGSL); ours' wrapper part is BASE D16.94 and new L12.87
+D12.60	edit	D12.60	mark 'Refined by D12.512' (fork archived)
+D12.68	edit	D12.68	mark 'Refined by D12.511: the stable 1.4.2 keeps V30'
+L12.2	edit	L12.2	'#2520 is only in a prerelease' -> 'is in v1.4.2 (7 Dec, {{ours:D16.52}})'
+L12.4	same	L12.46	ours partly replaced by L12.25; BASE L12.46, L12.31, L12.55 add V30's other missing fixes
+L12.9	dropped		wording of why 886.6/842.x are out (superseded for A8xx by 891.x); page 1 reserve
+L12.10	edit	L12.10	mark 'Refined by L12.86' (ours wrote 'Partly replaced'; the line is not wrong, its reason is weak, so Refined)
+L12.16	edit	L12.16	'about 20 % slower' -> '1.1-2.2x slower on the same chip (D18.13)', as BASE's L18.3 says
+L12.20	dropped		adds D15.20 and 'most likely in CPU-heavy scenes'; BASE O12.2 carries the AYANEO figures
+L12.21	dropped		ground D12.76 added only; C12.11 and O12.11 carry D12.511
+L12.23	edit	L12.23	mark 'Refined by L12.87'; the present-timing part is BASE's D12.107 in its grounds
+C12.3	conflict-base-wins	C12.3	BASE rewrote the A/B (A B B A, six pairs, L7.41) and holds the uncounted first run in O12.2 (D12.101)
+C12.5	same	L12.84	mechanism: BASE refines C12.5 by L12.45, L12.56 and L12.84
+C12.6	dropped		wording ('64-wide waves', R3 named exception); BASE refined by L12.55
+C12.9	edit	C12.9	status: 'v1.4.2 (7 Dec) is that release ({{ours:D16.52}}); none is reported yet'
+C12.11	edit	C12.11	'from the stable 1.4.2 on' -> 'after 1.4.2, which kept V30 (D12.511)'
+S12.3	edit	S12.3	mark 'Refined by D12.513' (Banners 4-5 Dec builds)
+S12.6	same	D12.331	ours named DD-Turnip for GameNative; BASE refined by D12.331
+S12.9	dropped		ground D12.35 added only
+O12.1	conflict-base-wins	O12.1	BASE rewrote the probe item (wave check, D15.50, D15.17); ours' logcat route is BASE L12.33
+O12.2	conflict-base-wins	O12.2	BASE rewrote the A/B order (A B B A, six pairs) and the uncounted first run
+O12.3	conflict-base-wins	O12.3	BASE's expectation names the AYANEO Pocket FIT Elite [8E]; ours' one-change design not ported
+O12.4	dropped		'the Chromebook (download, sha256sum or unzip -v)'; wording
+O12.5	edit	O12.5	mark 'Refined by D12.515' (MESA_LOG_LEVEL=debug)
+O12.7	edit	O12.7	expectation '1.1x to 2.2x slower by scene and build, 20 % at Kokiri on an Odin 3 [8E] (D18.13)'
+O12.11	edit	O12.11	held at the stable 1.4.2 (D12.511)
+D15.45	new	D15.76	VKD3D-Proton 3.2 release (covers staged PD109, PD219, PD118, PD78)
+D15.46	new	D15.77	3.1 to 3.2: 113 commits, none for Turnip or Qualcomm
+D15.47	same	D12.132	1 GiB descriptor wrap: BASE D12.132, D12.419
+D15.48	same	D12.197	vkd3d drirc entries: BASE D12.197, D12.186; SSBO emulation gated off on A8xx: BASE L15.22
+D15.49	same	D15.57	VKD3D-Proton 3.0.1 present timing at sync interval >1: BASE D15.57
+L15.20	new	L15.32	3.2's descriptor-heap default does not engage here (Refines L15.12)
+L15.21	new	L15.33	V30 and V38 most likely read zeros past 1 GiB (Refines D15.22)
+L15.22	new	L15.34	shader model 6.6 rests on softfloat32 for vkd3d
+L15.23	new	L15.35	no present-grid pacing for Direct3D 12 either; grounds remapped to BASE D15.57, D12.107
+D15.5	dropped		source only (ENHANCED.md 'Device result')
+D15.16	edit	D15.16	mark 'Refined by D12.512' (fork archived)
+D15.22	edit	D15.22	mark 'Refined by L15.33'
+D15.42	edit	D15.42	added 'An ERR_SYS_SYSREQ_GPU box, a stop the Enhanced note lists (D8.56), has no row yet'
+L15.11	edit	L15.11	'the 1.4.2 prerelease's APK, f674209, keeps' -> 'the 1.4.2 APKs, the prerelease f674209 and the release 5e5103b, keep userspace ntsync ({{ours:D16.52}})'
+L15.12	edit	L15.12	mark 'Refined by L15.32'; ours' #2399 sentence is BASE D15.74 and D15.55
+L15.18	dropped		D15.43 already says DXVK is ARM64X too; the 'record Experimental's DXVK version' advice is wording
+C15.1	conflict-base-wins	C15.1	BASE partly replaced by its own L15.23 (reserved resources created, no tile mapped); ours only added 'one info-level probe run names the driver'
+C15.6	dropped		rewording of where the first device shows (C8.4, D15.42)
+S15.13	edit	S15.13	'1.4.2 prerelease only' -> '1.4.2 (prerelease and release)'; 'The release APK (f674209)' -> 'The 1.4.2 APKs (f674209, 5e5103b)'
+B15.1	edit	B15.1	BASE's probe-3 text kept; ours' addition ported: print the tiled-texture and rasterizer-ordered-view lines from pass 2 too
