@@ -2,10 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 3; cited by the chain: 3; not cited: 0.
-- Sections: 16; in the chain: 15; not cited yet: 1.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 0 need a label first, 1 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 4; cited by the chain: 3; not cited: 1.
+- Sections: 19; in the chain: 15; not cited yet: 4.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 3 need a label first, 1 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `ci/SOURCE.md`: GameNative F7: where this APK's source is
 
 ## Files
 
@@ -39,6 +43,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, D8.62, D8.63, D8.64, M8.4 |
 | Upstreaming | (by its parent section) |
 | Downloads in the background: patch 0006 | (by its parent section) |
+
+### ci/SOURCE.md
+
+- **Title:** GameNative F7: where this APK's source is
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| What it was built from | **not cited yet** |
+| The archives | **not cited yet** |
+| To build it again | **not cited yet** |
 
 ### upstream-report-gta5-activation.md
 
