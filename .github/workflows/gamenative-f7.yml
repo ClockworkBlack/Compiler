@@ -26,6 +26,10 @@ on:
       official_tag:
         description: "Official GameNative release the install check installs first"
         default: "v1.4.1"
+      source_archive:
+        description: "Also put a copy of the whole source tree in the hand-over (about 155 MB a run). Off: SOURCE.md points to upstream's public commit and our patches instead (owner's choice, 8 Dec)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # only for the hand-over ref below (refs/builds/gamenative-f7), never a branch
@@ -131,14 +135,20 @@ jobs:
             echo "::error::side_by_side was asked for, but the APK's package is $PKG"; exit 1
           fi
           "$BT/aapt2" dump xmltree --file AndroidManifest.xml out/*.apk | grep -o -E 'authorities[^"]*="[^"]*"' | sed 's/.*="/provider: "/' | tee -a upstream.txt
-      - name: Source archive of the exact tree (GPL-3.0-or-later, GameNative's LICENSE)
+      - name: The tree as built, the recipe and (with source_archive) a source archive (GPL-3.0-or-later)
         if: ${{ inputs.build_apk }}
-        # The APK's Corresponding Source travels with it: the tree it was compiled from (upstream, the kit's patches
-        # and the side-by-side edits, which are not committed), the submodules the build checked out, and the recipe
-        # (kit/gamenative/ and this workflow). The legacy flavours (app/src/legacy, app/src/legacyXr) are left out:
-        # this build compiles the modern flavour only, and they hold GPU driver packages, which this public repository
-        # must not carry (CLAUDE.md). The tree gets a commit of its own with no parent, dated like the upstream commit,
-        # and xz runs on one thread, so the same tree gives the same bytes with the same xz.
+        env:
+          SOURCE_ARCHIVE: ${{ inputs.source_archive }}
+        # The APK's Corresponding Source: the tree it was compiled from (upstream, the kit's patches and the
+        # side-by-side edits, which are not committed), the submodules the build checked out, and the recipe
+        # (kit/gamenative/ and this workflow). The recipe archive (about 50 KB) always goes with the APK. By default
+        # (source_archive off, the owner's choice of 8 Dec: about 155 MB a run saved) the tree is not copied:
+        # SOURCE.md names upstream's public commit, the submodules' commits and the tree id a rebuild must give.
+        # With source_archive on, the tree goes in too, without the legacy flavours (app/src/legacy,
+        # app/src/legacyXr): this build compiles the modern flavour only, and they hold GPU driver packages, which this
+        # public repository must not carry (CLAUDE.md). The tree gets a commit of its own with no parent, dated like
+        # the upstream commit, and xz runs on one thread, so the same tree gives the same bytes with the same xz: a
+        # later run with source_archive on makes the same archive for the same build.
         run: |
           set -o pipefail
           mkdir -p out/source
@@ -152,14 +162,17 @@ jobs:
           git -C gn archive --format=tar --prefix=gn/ "$(cat src-commit.txt)" -- . \
             ':(exclude)app/src/legacy' ':(exclude)app/src/legacyXr' > src.tar
           git -C gn submodule foreach --quiet --recursive \
-            'git archive --format=tar --prefix="gn/$displaypath/" HEAD > "$GITHUB_WORKSPACE/sub.tar" && tar -Af "$GITHUB_WORKSPACE/src.tar" "$GITHUB_WORKSPACE/sub.tar" && echo "$sha1 $displaypath"' \
+            'git archive --format=tar --prefix="gn/$displaypath/" HEAD > "$GITHUB_WORKSPACE/sub.tar" && tar -Af "$GITHUB_WORKSPACE/src.tar" "$GITHUB_WORKSPACE/sub.tar" && echo "$sha1 $displaypath $(git remote get-url origin)"' \
             | tee submodules.txt
           rm -f sub.tar
-          # No GPU driver package may reach the public ref: stop if one is in the archive.
-          if tar -tf src.tar | grep -i -E '(adpkg|SD8Elite|graphics_driver/|turnip|vulkan\.adreno)'; then
-            echo "::error::the source archive holds a GPU driver package (listed above): exclude its folder"; exit 1
+          if [ "$SOURCE_ARCHIVE" = "true" ]; then
+            # No GPU driver package may reach the public ref: stop if one is in the archive.
+            if tar -tf src.tar | grep -i -E '(adpkg|SD8Elite|graphics_driver/|turnip|vulkan\.adreno)'; then
+              echo "::error::the source archive holds a GPU driver package (listed above): exclude its folder"; exit 1
+            fi
+            xz -9 -T1 < src.tar > out/source/gamenative-f7-src.tar.xz
           fi
-          xz -9 -T1 < src.tar > out/source/gamenative-f7-src.tar.xz && rm src.tar
+          rm -f src.tar
           git -C compiler archive --format=tar.gz --prefix=compiler/ HEAD kit/gamenative .github/workflows/gamenative-f7.yml \
             > out/source/gamenative-f7-recipe.tar.gz
           cd out/source && sha256sum ./*.tar.* | sed 's, \./, ,' | tee SHA256SUMS
@@ -174,6 +187,7 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SOURCE_ARCHIVE: ${{ inputs.source_archive }}
         run: |
           # SOURCE.md says GPL version 3 or any later version, as the notice filled in at the end of LICENSE does
           # (c1dc119's LICENSE). Any other LICENSE stops the build until someone reads it and updates SOURCE.md.
@@ -189,6 +203,11 @@ jobs:
           text = open(src, encoding="utf-8").read()
           if text.startswith("<!--"):
               text = text.split("\n", 1)[1]   # the template's own comment
+          # Keep the paragraphs for this run's mode: <!-- archive --> ... <!-- /archive --> with source_archive on,
+          # <!-- pointer --> ... <!-- /pointer --> with it off.
+          keep, drop = ("archive", "pointer") if os.environ["SOURCE_ARCHIVE"] == "true" else ("pointer", "archive")
+          text = re.sub(rf"<!-- {drop} -->.*?<!-- /{drop} -->\n?", "", text, flags=re.S)
+          text = re.sub(rf"<!-- /?{keep} -->\n?", "", text)
           what = {"gamenative-f7-src.tar.xz": "the exact tree the APK was compiled from, with its submodules (`gn/`)",
                   "gamenative-f7-recipe.tar.gz": "`kit/gamenative/` and the workflow at the build's commit (`compiler/`)"}
           rows = []
@@ -221,7 +240,8 @@ jobs:
         if: ${{ inputs.build_apk }}
         # As the Banana Native F7 build does: the signing key stays off GitHub, so the APK goes to a ref outside
         # branches and tags, where the session that holds the key fetches it, signs it and hands it to the owner.
-        # LICENSE, COPYING, THIRD_PARTY_NOTICES, SOURCE.md and source/ go with it (GPL-3.0-or-later: SOURCE.md).
+        # LICENSE, COPYING, THIRD_PARTY_NOTICES, SOURCE.md and source/ (the recipe, and the tree with source_archive)
+        # go with it (GPL-3.0-or-later: SOURCE.md).
         run: |
           # The APK is over GitHub's 100 MB file limit, so it goes in 90 MB parts: cat <name>.apk.part-* > <name>.apk, then check SHA256SUMS
           rm -rf handover && mkdir handover && cp out/SHA256SUMS handover/
