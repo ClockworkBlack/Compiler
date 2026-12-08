@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D14.190	ok	expert/dxvk/06 section 11 ("Swap-chain layers"); src: dxvk git show 9370ef15 (8 Aug 2026, v3.1~37), 1f1dfc65, 7046b43a (revert), c6f453f7 (v3.2~28); src/dxgi/dxgi_swapchain_dispatcher.h:19 at the pin	none	none
