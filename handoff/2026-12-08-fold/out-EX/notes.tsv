@@ -1,0 +1,31 @@
+staged_id	decision	chain lines compared	where the staged text and source differ	sure
+EXD1	fold (link 19)	D19.2, D19.137, D19.379, D19.5	none ('started version 700' written 'from 700', 'ended -1' written 'no end')	yes
+EXD2	fold (link 19)	D19.2, D19.110, D19.6, D19.5, S19.4, L19.2	none; the Turnip quote shortened to its words 'fixes the issue'; the Galaxy S26 moved into the label	yes
+EXD3	fold (link 14, 3 parts)	D14.100, D14.32, D14.338, D14.175, L14.49, D11.13	none; split into three parts (budget line, passive extension, device block); the inferred 'reads 0 on 512.800.39' of Belongs to left out	yes
+EXD4	fold (link 20, 2 parts)	D7.43, B20.2, D7.50, D20.70, D20.78	V30's lines are 604-620, not 602-620; split into two parts. gate5 flag '604': the corrected line number, read in kit/f7kit/verify.py (the gate cannot see line numbers in a file's text)	yes
+EXD5	fold (link 20)	D20.72, D7.14, B20.2, D20.71	none (reworded to fit 350 bytes)	yes
+EXD6	fold (link 10)	D7.44, B10.11, D10.115, D10.132	none; the [inferred] remark on narrowing the zone left out	yes
+EXD7	fold (link 10)	D10.115, B10.11, D10.132	the staged 'had them removed by hand' read as all three; the committed logs keep the app's storage paths, so the fact says the signer and game file name	yes
+EXD8	fold (link 10)	D10.116 (partly replaced), D10.132, D10.115	none. gate5 flag '121': the end of the line range in the staged Source cell (test_tools.py lines 99-121), read; the gate reads the file's text, not the cell	yes
+EXL1	fold (link 5)	D5.36, D5.181, L11.28, L5.25, L5.62, L10.35	staged last sentence ('limits the frame only where the prime pair's cap binds the encoder') narrowed to what the runs show: the row did not set the village frame	yes
+EXL2	fold (link 10)	D5.37, D5.205, D5.293, D5.298, D5.334, C10.9, C10.2, O9.8, L5.19	'the one lever not yet tried' narrowed to 'the one untried lever that might lift it' (12/05 section 6 lists untried settings that lower clocks); 'need root' widened to 'need root or never shipped' (D5.298)	yes
+EXL3	held (edit of L10.4)	L10.4, D11.14, L18.31, D11.24, C10.1	written into L10.4's sentence rather than appended; L18.31 left out of the From (it rests on C10.1, which rests on L10.4)	yes
+EXL4	fold (link 10)	L13.53, L13.12, D10.9, D10.126, D13.259, L10.4, C13.4	'no Wine-side gain' narrowed to 'no Wine-side sync gain'	yes
+EXL5	fold (link 5)	L5.75 (partly replaced), D5.181, D18.76, D18.77, L5.36, D5.74, D13.264, O20.25, L10.35	'gave no fps' written as '52.1 against 51.5 fps'	yes
+EXL6	held (edit of D18.67)	D18.67, D18.77, D18.30	none	yes
+EXL7	fold (link 5)	D5.11, D5.41, L10.32, L10.34, D6.45	'about 85 s into play' read as 'about 85 s in' (D5.11 says in, not into play); 'took the largest share' narrowed per day	yes
+EXL8	fold (link 4)	L4.6, D4.11, D4.21, D4.30, B4.1, B4.9, B4.12, D17.45, L17.10, D17.99, C5.2	C5.2 added to From (Keep GPU clock up adds heat); the stager's heading correction kept	yes
+EXL9	held (edit of L16.13)	L16.13, L16.10, D16.8, D16.40, D8.37	none	yes
+EXL10	fold (link 18)	D18.82, D18.379, C18.6, D18.258, B18.1	none	yes
+EXL11	fold (link 19)	S19.4, D19.110, D19.2, D19.5, C19.1, L19.2	the condition 'on a Qualcomm driver that shows the miscompile' and D19.5's unknown added	yes
+EXL12	fold (link 19)	D1.5, D19.27, L1.18, D19.41, O19.4, C19.5, C1.3	none	yes
+EXL13	held (edit of O19.2)	O19.2, L19.19, L19.61, C19.3	'open since 3 Nov' is the pool's date of the PR's state, and the report says approved 3 November: written 'open in the pool of 6 Dec; approved 3 Nov'	yes
+EXL14	held (edit of O12.1)	O12.1, D15.17, D12.22, S15.5, D15.49, D15.50	none (the stager's correction kept)	yes
+EXL15	held (edit of C15.7)	C15.7, L15.10, L15.19, D8.48, C8.4, L8.5, D15.55, D15.28	none	yes
+EXL16	held (edit of L15.11)	L15.11, D14.17, D14.54, L13.63	'so no ARM64EC build has shown a gain' written 'neither ARM64EC build measured has shown a gain'	yes
+EXL17	fold (link 15)	D15.49, D15.50, D15.52, S15.3, L15.23	none	yes
+EXL18	fold (link 20, as B)	B20.2, D7.43, D20.70, D20.78, D7.51	none; folded as kind B (staged as L)	yes
+EXL19	fold (link 20, as B)	D7.52, D5.192, B5.4, L5.63, C5.27	the staged line has no proof: one written, marked [inferred]; folded as kind B	yes
+# gate5: 2 flags, both line numbers (EXD4 '604', EXD8 '121'), explained in their rows; the dry run: 20 folded in, 7 already in the chain, 0 held back, 11 edits, 0 problems
+# EY (exam-part2) names none of the chain lines these decisions edit or mark (checked by ID in exam-part2.md), but it may edit other lines on the same full pages: chain/10-phone-platform.md (L10.4, C10.9; about 1.2 KB of reserve left), 12-turnip-and-driver-loading.md (O12.1), 15-vkd3d-proton.md (C15.7, L15.11), 18-banana-native.md (C18.6; about 0.6 KB left), 19-dolphin-and-native-ports.md (O19.2, S19.4, O19.4, D19.2); merge the two runs and dry-run them together
+# For STATE.md: nothing in these lines changes a fact, status or open item there; EXD4 says V13 and D7.43 change in the commit that fixes f7 report's overruns (open item 5), and EXD5 that one test pin moves when the stub minute is dropped
