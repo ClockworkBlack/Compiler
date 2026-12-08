@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-05** (golden): the gate **passed**. Test split, agreement: label 96 %, one fact 99 %, faithful 99 %, chain 92 %. Passes that were right: label 96 % (2 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 97 % (2 wrong).
+- **Last run 2026-12-08** (measure): the gate **passed**. Test split, agreement: label 91 %, one fact 98 %, faithful 100 %, chain 95 %. Passes that were right: label 100 % (0 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 24 calls, 8.474 AI credits as the service reported them, about 221,401 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 94 calls, 22.6763 AI credits as the service reported them, about 536,346 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
 - Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
@@ -129,14 +129,10 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## The golden set, run by run
 
-Agreement with the expected answers. *Test* is the items the prompt was never tuned on (92 of the golden set's 168 items now; 15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
+Agreement with the expected answers. *Test* is the items the prompt was never tuned on (92 of the golden set's 170 items now; 15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
 
 | Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train (same) | Cannot tell (all items) | Credits a line | Calls | Credits |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-04 19:58 | b5 (batch 5) | fail | 100 % · 80 % · 93 % · 87 % | - · - · - · - | 93 % · 80 % · 97 % · 88 % | 60 % · 100 % · 80 % | - | 15 | 2.9527 |
-| 2026-12-04 19:58 | b15 (batch 15) | fail | 100 % · 87 % · 93 % · 87 % | - · - · - · - | 93 % · 77 % · 95 % · 92 % | 80 % · 60 % · 80 % | - | 5 | 2.0082 |
-| 2026-12-04 20:10 | b5 (batch 5) | fail | 87 % · 100 % · 100 % · 87 % | - · - · - · - | 87 % · 97 % · 100 % · 90 % | 0 % · 100 % · 80 % | - | 15 | 2.9058 |
-| 2026-12-04 20:10 | b15 (batch 15) | pass | 93 % · 93 % · 93 % · 100 % | - · - · - · - | 93 % · 92 % · 98 % · 93 % | 0 % · 100 % · 100 % | - | 5 | 1.7064 |
 | 2026-12-04 20:20 | b5 (batch 5) | fail | 93 % · 100 % · 93 % · 87 % | - · - · - · - | 88 % · 95 % · 95 % · 95 % | 60 % · 100 % · 80 % | - | 15 | 2.9482 |
 | 2026-12-04 20:20 | b15 (batch 15) | fail | 93 % · 93 % · 100 % · 80 % | - · - · - · - | 90 % · 93 % · 100 % · 92 % | 100 % · 100 % · 80 % | - | 5 | 1.8931 |
 | 2026-12-04 20:29 | b5 (batch 5) | pass | 93 % · 93 % · 100 % · 93 % | - · - · - · - | 88 % · 93 % · 98 % · 93 % | 100 % · 100 % · 80 % | 0.0375 | 15 | 2.8099 |
@@ -156,6 +152,15 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-05 03:44 | b15 (batch 15) | pass | 98 % · 99 % · 100 % · 93 % | 100 % · 100 % · 100 % · 100 % | 92 % · 100 % · 99 % · 95 % | 92 % · 100 % · 88 % | 0.054 | 24 | 9.0675 |
 | 2026-12-05 04:13 | b15 (batch 15) | fail | 26 % · 3 % · 12 % · 12 % | - · - · - · - | 17 % · 1 % · 7 % · 8 % | 100 % · 100 % · 100 % | 0.0 | 24 | 0.0 |
 | 2026-12-05 04:21 | b15 (batch 15) | pass | 96 % · 99 % · 99 % · 92 % | 96 % · 100 % · 100 % · 97 % | 93 % · 99 % · 99 % · 97 % | 92 % · 100 % · 76 % | 0.0504 | 24 | 8.474 |
+| 2026-12-08 07:01 | b5 (batch 5) | pass | 91 % · 98 % · 100 % · 95 % | 100 % · 100 % · 100 % · 100 % | 88 % · 99 % · 95 % · 96 % | 92 % · 94 % · 94 % | 0.0774 | 68 | 13.1502 |
+| 2026-12-08 07:01 | b15 (batch 15) | pass | 96 % · 99 % · 98 % · 95 % | 100 % · 100 % · 100 % · 100 % | 92 % · 99 % · 99 % · 95 % | 97 % · 94 % · 82 % | 0.056 | 26 | 9.5261 |
+
+## Variants measured
+
+| Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
+|---|---|---|---|---|---|---|---|
+| b5 (batch 5) | pass | - | - | 68 | 0 | 19.06 | 13.1502 |
+| b15 (batch 15) | pass | - | - | 26 | 2 | 14.21 | 9.5261 |
 
 ## Golden items the last run missed
 
@@ -163,28 +168,38 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G14 | train | label | pass | cannot tell | split: first pass, second fail (The excerpt presents clean patch application as a check result, not a claim sourced from documentation.) |
-| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The 8.0 figure is presented without a unit.) |
-| B23 | train | chain | pass | cannot tell | split: first pass, second fail (D11.6 includes a 1,200 MHz GPU step, contradicting the line's stated 1,100 MHz maximum.) |
-| B24 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not hold the line's software-only finding; it attributes hardware ray tracing to Qualcomm.) |
-| B28 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives the count but does not show that it was read from code or documentation.) |
-| U04 | train | label | cannot tell | fail | The excerpt attributes the measured gain to a Fold 7, not an 8 Elite device. |
-| U12 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not include the measurement or identify its device.) |
-| U12 | train | faithful | pass | cannot tell | split: first pass, second cannot tell (The provided excerpt does not contain the measured result.) |
-| U13 | train | chain | cannot tell | pass | No candidate gives a contrary page-size result for this model. |
-| B37 | test | faithful | pass | fail | The source gives 17.4 ms for v1.2.4, not 17.9 ms. |
-| B37 | test | chain | pass | fail | D12.37 gives the same reversed pair with 17.4 ms, contradicting 17.9 ms. |
-| B49 | test | chain | pass | cannot tell | split: first pass, second fail (D12.9 records the same Mesa action on 20 January.) |
-| B50 | test | one fact | pass | fail | The two timings lack units in the line. |
-| B54 | test | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate covers upstream Mesa 64 lanes, not Banners-Turnip's 128-on test setting.) |
-| B58 | test | label | pass | cannot tell | The excerpt reports that no APK was found but does not identify a documentation source. |
-| B60 | test | label | pass | cannot tell | The excerpt quotes a game note but does not establish a documentation origin. |
-| B61 | test | chain | fail | pass | A candidate confirms the switch disables NTSYNC at the referenced PR. |
-| U25 | test | chain | cannot tell | fail | A candidate says the Banners A8xx stack raises it to 64 KiB. |
-| U26 | test | label | cannot tell | pass | The DXGI probe is a project run on the owner's phone. |
-| U27 | test | label | cannot tell | pass | The Present test is a project probe run on the owner's phone. |
-| U39 | test | chain | cannot tell | fail | A candidate says V38 may still run 128-wide waves, contrary to the commit state. |
-| U42 | test | chain | cannot tell | pass | The matching candidate repeats the owner's status-0 cap pair. |
+| G14 | train | label | pass | fail | This is a reported patch-application test result, not a documentation-origin claim. |
+| G18 | train | chain | pass | fail | D12.17 records that the reporter later said the latest main branch fixed the issue. |
+| G22 | train | one fact | pass | cannot tell | split: first pass, second fail (It combines CPU headroom expectations with the limiting GPU and ray-tracing claim.) |
+| B17 | train | label | pass | cannot tell | The excerpt identifies a Fold 7 run but does not establish whose device produced the logs. |
+| B20 | test | chain | pass | cannot tell | split: first pass, second cannot tell (A candidate mentions frame-rate cost for other TU_DEBUG settings, not this game and setting.) |
+| B21 | train | label | pass | cannot tell | The excerpt names a chip table built from submitted CPU data but no device or document establishing the label’s origin. |
+| B21 | train | faithful | fail | cannot tell | split: first pass, second fail (The excerpt says lrcpc3 is absent, not listed.) |
+| B24 | train | label | pass | cannot tell | The excerpt attributes a contrary hardware ray-tracing claim to Qualcomm, not the line’s finding. |
+| B31 | test | chain | fail | cannot tell | script: the line says 'only by' and D14.15 on the same subject reads as settled |
+| B34 | train | label | pass | cannot tell | The excerpt summarizes licensing but does not identify a code or document as its basis. |
+| U04 | train | label | cannot tell | fail | The excerpt attributes the measured gain to a Fold 7, not another device with the same chip. |
+| U52 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt gives BattlEye as a likely cause, not a confirmed running state.) |
+| U06 | train | faithful | cannot tell | fail | The excerpt's stability figure is 51.5% for a Fold 7, not 52.3% for an S25 Ultra. |
+| U13 | train | chain | cannot tell | pass | O13.1 mentions the owner's page-size topic but gives no value or state. |
+| G39 | test | label | pass | cannot tell | The excerpt states the figure but does not show it was read from code or documentation. |
+| B41 | test | one fact | pass | fail | The two timing figures lack units. |
+| B49 | test | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate concerns 128-wide waves in another, unnamed driver context, not this Mesa change.) |
+| B57 | test | chain | fail | cannot tell | split: first pass, second fail (A candidate says the same repair is in the staging branch.) |
+| B58 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt states the finding but does not identify documentation as its source.) |
+| B60 | test | label | pass | cannot tell | The note states the figure but does not show whether it came from code, documentation, or measurement. |
+| U18 | test | label | cannot tell | fail | The excerpt gives a software-cause finding, not a figure from different hardware. |
+| U23 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt states the size comparison but does not show that the figure came from documentation.) |
+| U25 | test | label | pass | cannot tell | The excerpt is a report table and does not establish that the figure came from code or documentation. |
+| G46 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt identifies an Adreno 830 but not which device it ran on.) |
+| G47 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt reports a probe result but does not identify the device or tie it to the owner's phone.) |
+| U28 | test | one fact | pass | fail | It combines distinct findings: frame rate and GPU time. |
+| U35 | test | chain | pass | cannot tell | split: first pass, second fail (The candidate says the same issue was fixed later, conflicting with this undated present-state claim.) |
+| G42 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives the figure but does not identify its device or documentary origin.) |
+| U46 | train | chain | pass | cannot tell | The candidate gives that kernel version for an SM-F966U, but the line specifies no unit. |
+| U45 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt does not say the performance core was busy.) |
+| B66 | train | label | fail | cannot tell | The excerpt gives the figure but does not show it was read from code or documentation. |
+| U49 | train | label | cannot tell | pass | The label identifies Notebookcheck's review unit, and the excerpt ties that result to the Fold 7. |
 
 ## The files
 

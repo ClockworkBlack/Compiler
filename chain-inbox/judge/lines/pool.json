@@ -1557,6 +1557,6045 @@
      }
     }
    }
+  },
+  {
+   "id": "PD31",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 37,
+   "data": "Banana Native commit 429d03826a3f “Merge pull request 'Preserve encoded sRGB colors in Android frame generation' (#836) from …” (4 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/429d03826a3f6e2ec5669ced14575ba672efbe38 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/429d03826a3f6e2ec5669ced14575ba672efbe38",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "2bb2c6229b30",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD32",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 38,
+   "data": "Banana Native commit 57b47eb5946e “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "32fb7f5deeca",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD33",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 39,
+   "data": "Banana Native `android/app/src/main/AndroidManifest.xml` (android) changed: “Keep the game's own black screen on a two-screen phone's other display” (4 Dec 2026) . Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/verification/cross-pacing-measurement.verify.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d299359d5d3e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD34",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 40,
+   "data": "Banana Native `android/app/src/main/java/dev/nxnative/android/GameActivity.java` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "06b2e0d69594",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD35",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 41,
+   "data": "Banana Native `android` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) . Quoted in research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9b8f9bda10f9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD36",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 42,
+   "data": "Banana Native `dm/gfx/vk_android/vka_draw.c` (android) changed: “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "250d0a931507",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD37",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 43,
+   "data": "Banana Native `dm/host/hle_fs.c` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "e09a9598f293",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD38",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 44,
+   "data": "Banana Native `docs/advanced_settings.tsv` (android) changed: “Make the second screen opt-in” (4 Dec 2026) . Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 17",
+   "checked": "",
+   "digest": "09130fec69fa",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD39",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 45,
+   "data": "Banana Native `docs/agents/symptoms.md` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3e1775fb5622",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD40",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 46,
+   "data": "Banana Native `docs/env_switches.tsv` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) . Quoted in research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2aa1892e54bf",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD41",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 47,
+   "data": "Banana Native `docs/reference/frame-rate.md` (android) changed: “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026) . Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-pacing-measurement.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "68b01c1d246a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD42",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 48,
+   "data": "Banana Native `docs/reference/memory.md` (android) changed: “Merge current Android base into the NVN dirty-page port” (4 Dec 2026) . Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f34b4cde22c0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD43",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 49,
+   "data": "Banana Native `docs/reference/nvn-objects.md` (android) changed: “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "dc3beeb0f7c4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD44",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 50,
+   "data": "Banana Native `docs/reference/packing.md` (android) changed: “Select complete Switch 2 updates and fix Unreal shader discovery” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5f9e67a19926",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD45",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 51,
+   "data": "Banana Native `docs/reference/services.md` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "76273a65505d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD46",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 52,
+   "data": "Banana Native `docs/reference/shaders.md` (android) changed: “Update the vendored Ryujinx translator with five Ampere fixes” (4 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2218e49baca1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD47",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 53,
+   "data": "Banana Native `docs/reference/threads.md` (android) changed: “Port exclusive exchange, jump-table and sideways Joy-Con fixes” (4 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9b0842c1fb54",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD48",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 54,
+   "data": "GameNative `app/src/main/java/app/gamenative/PrefManager.kt` (master) changed: “Membership: keep the paid sign-in code when the plans dialog closes (#2569)” (5 Dec 2026) . Quoted in research/fps/04-gta-v-in-gamenative.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 16",
+   "checked": "",
+   "digest": "0289f7affde4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD49",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 55,
+   "data": "GameNative `app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java` (master) changed: “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 …” (5 Dec 2026) . Quoted in research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 8",
+   "checked": "",
+   "digest": "5632f8cd168c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD50",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 56,
+   "data": "GameNative `app/src/main/res/values/strings.xml` (master) changed: “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 …” (5 Dec 2026) . Quoted in research/adreno-830/notes/custom-drivers.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 16",
+   "checked": "",
+   "digest": "edfa45f0d88b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD51",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 57,
+   "data": "heylisten `docs/SWITCHES.md` (main) changed: “perf(vk): small render-target images wait longer in the pool (64 MB), the collection skips …” (5 Dec 2026) . Quoted in research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "64",
+     "unit": "MB"
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "0022bb48224e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD52",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 58,
+   "data": "hokkaido `README.md` (nx2) changed: “docs: Hokkaido 0.8.1 release notes; README links to Banana Native's new address” (4 Dec 2026) . Quoted in research/13-banana-native/design-patterns-and-engines/sources.md. https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c5709e8f608e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD53",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 59,
+   "data": "swap2-native `dm/games/0400486024DEC000/README.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) . Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "53b61d1bc944",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD54",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 60,
+   "data": "swap2-native `docs/reference/memory.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) . Quoted in research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3b594747a7f9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD55",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 61,
+   "data": "swap2-native `docs/reference/nvn-objects.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) . Quoted in research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "0c43d2c1a9d5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD56",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 62,
+   "data": "Banana Native #843 “Vulkan replay: evicted images' pool slots get a zero placeholder, and their destroy waits for pending reads” (open, 5 Dec 2026)  · matches qualcomm-driver, \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/843 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/843",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4f68697c78c4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD57",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 63,
+   "data": "Banana Native #845 “Docs: Ocarina of Time follow-up to #701: Turnip R3 against Banners-AIO, driver lines name the AYN Odin 3 Ultra, #267's …” (open, 5 Dec 2026)  · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "bcd8668d172f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD58",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 64,
+   "data": "Banana Native #846 “vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL” (open, 5 Dec 2026)  · matches heat, \"GPU clock\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11",
+   "checked": "",
+   "digest": "75490a65cea2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD59",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 65,
+   "data": "Dolphin #15089 “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” (open, 5 Dec 2026)  · matches \"Android\" https://github.com/dolphin-emu/dolphin/pull/15089 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/dolphin-emu/dolphin/pull/15089",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 19",
+   "checked": "",
+   "digest": "4796f03ff489",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD60",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 66,
+   "data": "GameNative proton-wine #160 “ntdll: Ignore attempts to set reserved CPSR bits.” (open, 5 Dec 2026)  · matches adreno-830, \"FEX\", \"SSBS\" https://github.com/GameNative/proton-wine/pull/160 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/GameNative/proton-wine/pull/160",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "5fb6833633b3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD61",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 67,
+   "data": "recompia #1188 “Game crash after reaching below hyrule castle in the beginning and crash just looped.” (open, 5 Dec 2026)  · matches heat https://github.com/Dittobyte/Recompia/issues/1188 (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Dittobyte/Recompia/issues/1188",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ca52ea102c1d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD62",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 68,
+   "data": "Banana Native merged #816 “Keep the game's own black screen on a two-screen phone's other display” (4 Dec 2026)  · matches memory https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/816 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/816",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "12bb987df533",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD63",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 69,
+   "data": "Banana Native merged #818 “Move small file-backed pools without waiting for flash on the game's thread” (4 Dec 2026)  · matches \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/818 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/818",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "eda2a412e976",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD64",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 70,
+   "data": "Banana Native merged #830 “Record Yoshi Android coverage and preserve alignment fault reports” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/830 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/830",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "22517ce0ad59",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD65",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 71,
+   "data": "Banana Native merged #831 “Select complete Switch 2 updates and fix Unreal shader discovery” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/831 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/831",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "925fbfcf0631",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD66",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 72,
+   "data": "Banana Native merged #832 “Port exclusive exchange, jump-table and sideways Joy-Con fixes” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/832 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/832",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "96fcfe298d2b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD67",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 73,
+   "data": "Banana Native merged #833 “Pad vertex inputs for split single-stage BNSH shaders” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/833 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/833",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "96991d4c4075",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD68",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 74,
+   "data": "Banana Native merged #834 “Track writes across overlapping NVN pool pages” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/834 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/834",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9c0cb8a7157c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD69",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 75,
+   "data": "Banana Native merged #835 “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/835 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/835",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9ed2d0a32a2f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD70",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 76,
+   "data": "Banana Native merged #836 “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026)  · matches qualcomm-driver, frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/836 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/836",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "d9704c9682e1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD71",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 77,
+   "data": "Banana Native merged #837 “Resolve automatic IDs for Android local-wireless scans” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/837 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/837",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d482a67797e2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD72",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 78,
+   "data": "Banana Native merged #838 “Report Horizon upgrade and application error codes on Android” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/838 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/838",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2f0256a6deb0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD73",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 79,
+   "data": "Banana Native merged #839 “Update the vendored Ryujinx translator with five Ampere fixes” (4 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/839 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/839",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c314208f3d7b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD74",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 80,
+   "data": "GameNative merged #2567 “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU …” (5 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2567 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2567",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f93b3f60af37",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD75",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 81,
+   "data": "GameNative merged #2569 “Membership: keep the paid sign-in code when the plans dialog closes” (5 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2569 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2569",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f8e63bfba2cd",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD76",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 82,
+   "data": "GameNative merged #2570 “Quick menu suspends the game again under headless Steam” (5 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2570 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2570",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "786bde6ae91c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD77",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 83,
+   "data": "GamingOnLinux: “Epic Games Launcher Preview for Linux adds in GE-Proton 11-14” (5 Dec 2026)  · translation https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/ (2026-12-05)",
+   "label": "[lead]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c38b9d64b0ef",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD78",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 84,
+   "data": "GamingOnLinux: “VKD3D-Proton version 3.2 out now, should enable more new games to \"just work\"” (4 Dec 2026)  · translation https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/ (2026-12-05)",
+   "label": "[lead]",
+   "figures": [
+    {
+     "value": "3.2",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "53e6c890c93d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD79",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 85,
+   "data": "Grand Theft Auto V Enhanced - FEX-Emu Wiki changed (the earlier text was not kept, so no line comparison)  https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "17a59f63ec3a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD80",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 86,
+   "data": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,262 games tested changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/ (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "1262",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "75df0c7226ca",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD81",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 87,
+   "data": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/ (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "168",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ca010ae0af66",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD82",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 88,
+   "data": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/ (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "61e3b42dce3f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD83",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 89,
+   "data": "Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 170 devices changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/ (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "170",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c1f0115b6a44",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD84",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 90,
+   "data": "Grand Theft Auto V changed (the earlier text was not kept, so no line comparison)  https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f8c0caf5d8a3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD85",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 91,
+   "data": "Recomps — Recompendium changed (the earlier text was not kept, so no line comparison)  https://recompendium.com/en/recomps/ (2026-12-05)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://recompendium.com/en/recomps/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 2",
+   "checked": "",
+   "digest": "6c4ebc29fa29",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD86",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 92,
+   "data": "Banners-Turnip released v27.0.0-20261204-r2 “Turnip v27.0.0-20261204-r2” (4 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261204-r2 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261204-r2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "71e6b941fbe4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD87",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 93,
+   "data": "Banners-Turnip released v27.0.0-20261205 “Turnip v27.0.0-20261205” (5 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "a0df5df03ace",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD88",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 94,
+   "data": "Banners-Turnip released v27.0.0-20261205-r2 “Turnip v27.0.0-20261205-r2” (5 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r2 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "239b6e328700",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD89",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 95,
+   "data": "Banners-Turnip released v27.0.0-20261205-r3 “Turnip v27.0.0-20261205-r3” (5 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r3 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r3",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "7584de309a92",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD90",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 96,
+   "data": "FEX released FEX-2612 “FEX Release FEX-2612” (4 Dec 2026) · newer than the research knows (FEX-2611)  https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "c70fe77f2ec7",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD91",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 97,
+   "data": "hokkaido released android-0.8.1 “Hokkaido 0.8.1” (4 Dec 2026)  https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.1 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "441ba6ae66f2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD92",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 98,
+   "data": "MagicBeanDev/Longshot released nightly-1103-5dffd615 (pre-release) “Longshot nightly-1103-5dffd615” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1103-5dffd615 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1103-5dffd615",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3af1a199a30b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD93",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 99,
+   "data": "MagicBeanDev/Longshot released nightly-1109-a66fa5fc (pre-release) “Longshot nightly-1109-a66fa5fc” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1109-a66fa5fc (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1109-a66fa5fc",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "90a97e3a86f4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD94",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 100,
+   "data": "MagicBeanDev/Longshot released nightly-1112-f7d6d3bf (pre-release) “Longshot nightly-1112-f7d6d3bf” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1112-f7d6d3bf (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1112-f7d6d3bf",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "0e2b7bcbace0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD95",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 101,
+   "data": "MagicBeanDev/Longshot released nightly-1115-f8b54338 (pre-release) “Longshot nightly-1115-f8b54338” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1115-f8b54338 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1115-f8b54338",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "532347d4aadc",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD96",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 102,
+   "data": "MagicBeanDev/Longshot released nightly-1116-67fda193 (pre-release) “Longshot nightly-1116-67fda193” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1116-67fda193 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1116-67fda193",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "93d1e1fdef95",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD97",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 103,
+   "data": "MagicBeanDev/Longshot released nightly-1117-f359e262 (pre-release) “Longshot nightly-1117-f359e262” (4 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1117-f359e262 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1117-f359e262",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "346d8c07a898",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD98",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 104,
+   "data": "MagicBeanDev/Longshot released nightly-1118-3a0f7d8f (pre-release) “Longshot nightly-1118-3a0f7d8f” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1118-3a0f7d8f (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1118-3a0f7d8f",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9f6681d3c3c8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD99",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 105,
+   "data": "MagicBeanDev/Longshot released nightly-1119-7bc53f84 (pre-release) “Longshot nightly-1119-7bc53f84” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1119-7bc53f84 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1119-7bc53f84",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "79a7a4039f84",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD100",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 106,
+   "data": "MagicBeanDev/Longshot released nightly-1123-2500534d (pre-release) “Longshot nightly-1123-2500534d” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1123-2500534d (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1123-2500534d",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d85bbe22082c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD101",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 107,
+   "data": "MagicBeanDev/Longshot released nightly-1158-9af476a5 (pre-release) “Longshot nightly-1158-9af476a5” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1158-9af476a5 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1158-9af476a5",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "47f9e59e9ef2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD102",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 108,
+   "data": "recompia released sources “Sources of the GPL and LGPL components” (5 Dec 2026)  https://github.com/Dittobyte/Recompia/releases/tag/sources (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Dittobyte/Recompia/releases/tag/sources",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "96236dff1852",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD103",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 109,
+   "data": "recompia released v0.23.0 “Recompia 0.23.0 (build A: Amarok)” (4 Dec 2026)  https://github.com/Dittobyte/Recompia/releases/tag/v0.23.0 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Dittobyte/Recompia/releases/tag/v0.23.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 2",
+   "checked": "",
+   "digest": "0d7cc683ab0f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD104",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 110,
+   "data": "recompia released v0.23.1 “Recompia 0.23.1 (build A: Amarok Hotfix a1)” (5 Dec 2026)  https://github.com/Dittobyte/Recompia/releases/tag/v0.23.1 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Dittobyte/Recompia/releases/tag/v0.23.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 2",
+   "checked": "",
+   "digest": "07011330abb6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD105",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 111,
+   "data": "rexglue-sdk released nightly-20261205-e912788a (pre-release) “Nightly 0.13.0.2-dev.ge912788a” (5 Dec 2026)  https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "39c91fe0de33",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD106",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 112,
+   "data": "rexglue-sdk released v0.13.0 (4 Dec 2026)  https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2a889f4266e2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD107",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 113,
+   "data": "roadrash64 released v1.5.1 “Road Rash 64 Recompiled v1.5.1” (5 Dec 2026)  https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6eff9c07e583",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD108",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 114,
+   "data": "swap2-native released v0.2.2-beta (pre-release) “Swap2-Native 0.2.2-beta” (5 Dec 2026)  https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.2-beta (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.2-beta",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "089133b8d3fb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD109",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 115,
+   "data": "vkd3d-proton released v3.2 “Version 3.2” (4 Dec 2026) · newer than the research knows (v3.1)  https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9445a6e986ce",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD110",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 116,
+   "data": "Wine tagged wine-12.0-rc1 (4 Dec 2026)  https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1 (2026-12-05)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "06a4b802ae6d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD111",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 117,
+   "data": "chaotic-cx/mesa-mirror `docs/relnotes/new_features.txt` (main) changed: “asahi: support cl\\_ext\\_buffer\\_device\\_address” (6 Dec 2026) . Quoted in research/adreno-830/notes/custom-drivers.md. https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/relnotes/new_features.txt (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/chaotic-cx/mesa-mirror/blob/main/docs/relnotes/new_features.txt",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ab31d368c2cf",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD112",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 118,
+   "data": "hrydgard/ppsspp `Common/GPU/Vulkan/VulkanContext.cpp` (master) changed: “Vulkan: Set the Adreno stencil discard workaround on the 7xx and 8xx” (4 Dec 2026) . Quoted in research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/VulkanContext.cpp",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f916e868b260",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD113",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 119,
+   "data": "hrydgard/ppsspp `Common/GPU/Vulkan/thin3d_vulkan.cpp` (master) changed: “Vulkan: Turn off per-sample shading with MSAA on Adreno 7xx, 8xx and X” (5 Dec 2026) . Quoted in research/adreno-830/notes/emulator-ecosystem.md. https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/hrydgard/ppsspp/blob/master/Common/GPU/Vulkan/thin3d_vulkan.cpp",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ac0b57e30391",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD114",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 120,
+   "data": "seedds/nxnative `README.md` (main) changed: “game/shaders: port Tears of the Kingdom Switch 2 Edition 1.4.3 and read bare roulibr networks” (6 Dec 2026) . Quoted in research/13-banana-native/design-patterns-and-engines/sources.md. https://github.com/seedds/nxnative/blob/main/README.md (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/blob/main/README.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9cea00f7ed98",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD115",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 121,
+   "data": "seedds/nxnative `dm/games/0400486024DEC000/README.md` (main) changed: “games/ocarina: keep Vert+ per view with LRU and shade menus to edges (PR #3769)” (6 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/blob/main/dm/games/0400486024DEC000/README.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a458a564913e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD116",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 122,
+   "data": "seedds/nxnative `docs/reference/nvn-objects.md` (main) changed: “nvn/shaders: fix bindless family flicker and optimize tessellation, sparse storage, and mid-pass …” (6 Dec 2026) . Quoted in research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/blob/main/docs/reference/nvn-objects.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "343c5ea5856d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD117",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 123,
+   "data": "seedds/nxnative `docs/reference/rendering.md` (main) changed: “game: port Assassin's Creed The Ezio Collection 1.3” (6 Dec 2026) . Quoted in research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/blob/main/docs/reference/rendering.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6677c987c0e4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD118",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 124,
+   "data": "The412Banner/Nightlies `PROGRESS_LOG.md` (main) changed: “PROGRESS\\_LOG: VKD3D-Proton 3.2 stable published” (4 Dec 2026) . Quoted in research/09-gemini-fact-check-of-report-08.md. https://github.com/The412Banner/Nightlies/blob/main/PROGRESS_LOG.md (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/blob/main/PROGRESS_LOG.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f8646ad5a85b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD119",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 125,
+   "data": "Banana Native #159 “Mario Kart World graphics not render properly” (closed, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/159 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/159",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9f67bd9cc942",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD120",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 126,
+   "data": "Banana Native #282 “Ocarina of Time: in-game sound has a feedback-like distortion (Odin 3, both drivers, since the music came back in …” (closed, 6 Dec 2026)  · matches adreno-830, qualcomm-driver, \"Adreno 830\", \"8 Elite\", \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/282 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/282",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11",
+   "checked": "",
+   "digest": "e80bc1fd23a6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD121",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 127,
+   "data": "Banana Native #292 “\\[Android\\]\\[Adreno 750\\]\\[Turnip\\] Low FPS and graphical texture issues in The Legend of Zelda: Ocarina of Time” (open, 6 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/292 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/292",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "29cc55479698",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD122",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 128,
+   "data": "Banana Native #571 “Fire Emblem: Fortune's Weave: Frame generation under the game's UI layer, and a scene cut guard” (open, 6 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/571 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/571",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "d18da62ba6ba",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD123",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 129,
+   "data": "Banana Native #635 “MKW crash GPU stop” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\", \"Samsung\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/635 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/635",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a5e89c9f2dcb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD124",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 130,
+   "data": "Banana Native #849 “Donkey Kong Bananza white screen” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/849 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/849",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "dabb7725c47d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD125",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 131,
+   "data": "Banana Native #850 “Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip” (open, 6 Dec 2026)  · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/850 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/850",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "638587a606b0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD126",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 132,
+   "data": "Banana Native #851 “Skip a pipeline cache save whose blob is the file already written, and save after prewarm” (open, 6 Dec 2026)  · matches \"pipeline cache\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/851 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/851",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "ee3e1e9311d3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD127",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 133,
+   "data": "Banana Native #855 “vk/mem,pso: Android 15 mincore fileback scan and TLS pipeline cache” (open, 6 Dec 2026)  · matches \"pipeline cache\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/855 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/855",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "863551248a4e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD128",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 134,
+   "data": "Banana Native #857 “android/vk: SM8750 2+6 cluster affinity and Release ThinLTO” (open, 6 Dec 2026)  · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/857 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/857",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "85fa77bfc30a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD129",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 135,
+   "data": "Banana Native #858 “vk/pass: subresource barrier checks, natural chunking, LRZ folding” (open, 6 Dec 2026)  · matches adreno-830, \"Adreno 830\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/858 (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/858",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "386556f6f01c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD130",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 136,
+   "data": "Banana Native merged #570 “Game profiles: fg\\_\\* rows for frame generation, and the engine choice” (2 Dec 2026)  · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/570 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/570",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "581923f9d25b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD131",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 137,
+   "data": "Banana Native merged #651 “DRAGON BALL FighterZ (0100A250097F0000): playable on Android, at any picture shape” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/651 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/651",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "293141d83cc0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD132",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 138,
+   "data": "Banana Native merged #671 “Fire Emblem Fortune's Weave: 21:9 and wider, World Map roads at every shape (builds on #587)” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/671 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/671",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9e932940d91b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD133",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 139,
+   "data": "Banana Native merged #787 “Bundle Duskbloods local online settings and regulation data on Android” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/787 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/787",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "b9cc13ce8401",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD134",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 140,
+   "data": "Banana Native merged #788 “Port the Metroid Prime 4 profile to Android” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/788 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/788",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ce9959f92125",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD135",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 141,
+   "data": "Banana Native merged #789 “Add qualified games to the Android experimental roster” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/789 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/789",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "39b2582e642c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD136",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 142,
+   "data": "Banana Native merged #796 “Fix Mario Kart 8 Deluxe flicker and missing Arceus characters on Android” (2 Dec 2026)  · matches \"flicker\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/796 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/796",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d0b1a7364048",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD137",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 143,
+   "data": "Banana Native merged #797 “Fix NVN command-memory exhaustion in Pokémon Legends: Arceus” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/797 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/797",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "128c1f2558a9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD138",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 144,
+   "data": "Banana Native merged #798 “Clean up partial RomFS files when packing fails” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/798 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/798",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "78b69be57aab",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD139",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 145,
+   "data": "Banana Native merged #799 “Keep the game frame fence on generated Vulkan presents” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/799 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/799",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3c5e51649758",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD140",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 146,
+   "data": "Banana Native merged #800 “Follow display rotation for phone motion while playing” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/800 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/800",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "75a62ef44702",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD141",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 147,
+   "data": "Banana Native merged #801 “Preserve the NVN window origin through Android presentation” (2 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/801 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/801",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f0e81ac5faf9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD142",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 148,
+   "data": "GameNative merged #2574 “EA: old-format titles install and launch” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2574 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2574",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "17eb7fd7649d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD143",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 149,
+   "data": "GameNative merged #2575 “Optimize: say what each plan includes, how long to play, and where to report a game with no fix” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2575 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2575",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5564aa08345f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD144",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 150,
+   "data": "GameNative merged #2576 “Bumped version for 1.4.2 release” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2576 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2576",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4db21c427699",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD145",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 151,
+   "data": "GameNative merged #2577 “Privacy policy: GameNative accounts, membership and Optimize data” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2577 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2577",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 16",
+   "checked": "",
+   "digest": "634d9dacb422",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD146",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 152,
+   "data": "GameNative merged #2578 “Fix four main-thread stalls reported as ANRs” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2578 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2578",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "fe2b779b43c4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD147",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 153,
+   "data": "GameNative merged #2579 “Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2579 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2005",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2579",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "1b2363e0388a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD148",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 154,
+   "data": "GameNative merged #2580 “Pre-install: install XNA 3.x and older from the game's own redistributable” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2580 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2580",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "023b66328d5f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD149",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 155,
+   "data": "GameNative merged #2581 “Library: keep the top bar clear of side navigation buttons” (6 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2581 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2581",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "55f83ae93885",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD150",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 156,
+   "data": "Phoronix: “D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games” (6 Dec 2026)  · translation https://www.phoronix.com/news/D7VK-2.5-Released (2026-12-06)",
+   "label": "[lead]",
+   "figures": [
+    {
+     "value": "2.5",
+     "unit": ""
+    },
+    {
+     "value": "4500",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.phoronix.com/news/D7VK-2.5-Released",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a3fdf4605d94",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD151",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 157,
+   "data": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,254 games tested changed (51 lines added, 51 removed)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/ (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "1254",
+     "unit": ""
+    },
+    {
+     "value": "51",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "694666079e0d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD152",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 158,
+   "data": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices changed (25 lines added, 25 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/ (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "168",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "305b7340faf6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD153",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 159,
+   "data": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (4 lines added, 4 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/ (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "872bc219a505",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD154",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 160,
+   "data": "Grand Theft Auto V Enhanced changed (the earlier text was not kept, so no line comparison)  https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced (2026-12-06)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a3d780e58c59",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD155",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 161,
+   "data": "athei/mach9 released v0.6.0 (5 Dec 2026)  https://github.com/athei/mach9/releases/tag/v0.6.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/athei/mach9/releases/tag/v0.6.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "445b8e085310",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD156",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 162,
+   "data": "bottlesdevs/Bottles released 67.10 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.10 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "67.10",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/bottlesdevs/Bottles/releases/tag/67.10",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "7a3b59271bf1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD157",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 163,
+   "data": "bottlesdevs/Bottles released 67.11 (6 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.11 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "67.11",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/bottlesdevs/Bottles/releases/tag/67.11",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a7646cf1595e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD158",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 164,
+   "data": "bottlesdevs/Bottles released 67.8 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.8 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "67.8",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/bottlesdevs/Bottles/releases/tag/67.8",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "e759002991c6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD159",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 165,
+   "data": "bottlesdevs/Bottles released 67.9 (5 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.9 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "67.9",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/bottlesdevs/Bottles/releases/tag/67.9",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "7eeadb211244",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD160",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 166,
+   "data": "bryanthaboi/gen1recomp released v0.4.9 “0.4.9” (4 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.9 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.9",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "32e48f66f093",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD161",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 167,
+   "data": "Dreamucxe/GameCore released v5.17.0 “GameCore 5.17.0 — scheduled backups and a stats tile” (5 Dec 2026)  https://github.com/Dreamucxe/GameCore/releases/tag/v5.17.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Dreamucxe/GameCore/releases/tag/v5.17.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f04909731ddb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD162",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 168,
+   "data": "Droid-Deck/DroidDeck-Proton released DroidDeck-Proton-11-14.3 (pre-release) “DroidDeck-Proton 11-14.3” (5 Dec 2026)  https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.3 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.3",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "57a01e69e065",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD163",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 169,
+   "data": "Droid-Deck/DroidDeck-Proton released DroidDeck-Proton-11-14.4 “DroidDeck-Proton 11-14.4” (5 Dec 2026)  https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.4 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Droid-Deck/DroidDeck-Proton/releases/tag/DroidDeck-Proton-11-14.4",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "90ec889efa57",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD164",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 170,
+   "data": "edde746/plezy released 3.0.0-beta.5 (pre-release) “Plezy 3.0.0 beta 5” (5 Dec 2026)  https://github.com/edde746/plezy/releases/tag/3.0.0-beta.5 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/edde746/plezy/releases/tag/3.0.0-beta.5",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "058e65859bf4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD165",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 171,
+   "data": "frankea/Whisky released app-v3.10.5 “Whisky 3.10.5” (5 Dec 2026)  https://github.com/frankea/Whisky/releases/tag/app-v3.10.5 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/frankea/Whisky/releases/tag/app-v3.10.5",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "531f57267843",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD166",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 172,
+   "data": "frankea/Whisky released v4.8.11 “Wine Libraries v4.8.11 (GPTK, Wine 11.19)” (5 Dec 2026)  https://github.com/frankea/Whisky/releases/tag/v4.8.11 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/frankea/Whisky/releases/tag/v4.8.11",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3244caefd23b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD167",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 173,
+   "data": "ggml-org/llama.cpp released b13017 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13017 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13017",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "cfb90a9f13a2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD168",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 174,
+   "data": "ggml-org/llama.cpp released b13018 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13018 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13018",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "1a05b5269d3b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD169",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 175,
+   "data": "ggml-org/llama.cpp released b13019 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13019 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13019",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5f8f18ba77eb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD170",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 176,
+   "data": "ggml-org/llama.cpp released b13023 (pre-release) (5 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13023 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13023",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "61da0fa19b54",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD171",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 177,
+   "data": "ggml-org/llama.cpp released b13024 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13024 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "918548b2b043",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD172",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 178,
+   "data": "ggml-org/llama.cpp released b13026 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13026 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13026",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6d1e17b8f272",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD173",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 179,
+   "data": "ggml-org/llama.cpp released b13028 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13028 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13028",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "184594c07621",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD174",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 180,
+   "data": "ggml-org/llama.cpp released b13029 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13029 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13029",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "8e4a94145710",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD175",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 181,
+   "data": "ggml-org/llama.cpp released b13030 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13030 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13030",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ed747c353e75",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD176",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 182,
+   "data": "ggml-org/llama.cpp released b13032 (pre-release) (6 Dec 2026)  https://github.com/ggml-org/llama.cpp/releases/tag/b13032 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ggml-org/llama.cpp/releases/tag/b13032",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6279e3a6bcc8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD177",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 183,
+   "data": "google-ai-edge/LiteRT released litert-quantizer-v0.12.0 “LiteRT Quantizer 0.12.0” (4 Dec 2026)  https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4e80267e5ec7",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD178",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 184,
+   "data": "jhaizhou-ops/S2Arm released v0.7.0 (5 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "b232ed74d2ba",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD179",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 185,
+   "data": "jhaizhou-ops/S2Arm released v0.7.1 (5 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.1 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "39cc8627785f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD180",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 186,
+   "data": "jhaizhou-ops/S2Arm released v0.7.2 (6 Dec 2026)  https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.2 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.7.2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "b395b5ecc1c0",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD181",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 187,
+   "data": "lfdevs/mesa-for-android-container released mesa-27.0.0-devel-20261129-r1 “27.0.0-devel-20261129-r1” (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261129-r1 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/mesa-27.0.0-devel-20261129-r1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "45b94fded2e4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD182",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 188,
+   "data": "lfdevs/mesa-for-android-container released panvk-27.0.0-devel-20261025-r1 (pre-release) (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/panvk-27.0.0-devel-20261025-r1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f063b9fdd197",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD183",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 189,
+   "data": "lfdevs/mesa-for-android-container released turnip-27.0.0-devel-20261129-r1 (5 Dec 2026)  https://github.com/lfdevs/mesa-for-android-container/releases/tag/turnip-27.0.0-devel-20261129-r1 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/lfdevs/mesa-for-android-container/releases/tag/turnip-27.0.0-devel-20261129-r1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "8fd6decdf1ad",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD184",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 190,
+   "data": "MagicBeanDev/Longshot released nightly-1179-bb5a5682 (pre-release) “Longshot nightly-1179-bb5a5682” (5 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1179-bb5a5682 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1179-bb5a5682",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "dcd3bb8905e6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD185",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 191,
+   "data": "MagicBeanDev/Longshot released nightly-1217-74cb12ba (pre-release) “Longshot nightly-1217-74cb12ba” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1217-74cb12ba (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1217-74cb12ba",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9737d6fa4b4a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD186",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 192,
+   "data": "MagicBeanDev/Longshot released nightly-1219-4891753a (pre-release) “Longshot nightly-1219-4891753a” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1219-4891753a (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1219-4891753a",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "1336d9863109",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD187",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 193,
+   "data": "MagicBeanDev/Longshot released nightly-1226-6c06d981 (pre-release) “Longshot nightly-1226-6c06d981” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1226-6c06d981 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1226-6c06d981",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "fb78a254a686",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD188",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 194,
+   "data": "MagicBeanDev/Longshot released nightly-1227-568c1307 (pre-release) “Longshot nightly-1227-568c1307” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1227-568c1307 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1227-568c1307",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "317ccdf7bf3b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD189",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 195,
+   "data": "MagicBeanDev/Longshot released v4.0.0 “Longshot v4.0.0” (6 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/v4.0.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/v4.0.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "387df18339de",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD190",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 196,
+   "data": "metalsharp/MetalSharp-Wine released v12.0 “MetalSharp Wine 12.0” (4 Dec 2026)  https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v12.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v12.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "0e5397133e03",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD191",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 197,
+   "data": "metalsharp/MetalSharp-Wine released v13.0 “MetalSharp Wine 13.0” (6 Dec 2026)  https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v13.0 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v13.0",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "621b85ec2f33",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD192",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 198,
+   "data": "PetarKirov/sparkles released nightly-20261205-125805f26 (pre-release) “Nightly 2026-12-05 (125805f26)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-125805f26 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-125805f26",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "624a13649bc8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD193",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 199,
+   "data": "PetarKirov/sparkles released nightly-20261205-130921e58 (pre-release) “Nightly 2026-12-05 (130921e58)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-130921e58 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-130921e58",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5d21cebd5120",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD194",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 200,
+   "data": "PetarKirov/sparkles released nightly-20261205-6960fb251 (pre-release) “Nightly 2026-12-05 (6960fb251)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-6960fb251 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-6960fb251",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3f5e7f9ffc99",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD195",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 201,
+   "data": "PetarKirov/sparkles released nightly-20261205-cda383d05 (pre-release) “Nightly 2026-12-05 (cda383d05)” (5 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-cda383d05 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261205-cda383d05",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9f7530810f7b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD196",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 202,
+   "data": "PetarKirov/sparkles released nightly-20261206-1d714dec2 (pre-release) “Nightly 2026-12-06 (1d714dec2)” (6 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-1d714dec2 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-1d714dec2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d55f42d12c23",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD197",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 203,
+   "data": "PetarKirov/sparkles released nightly-20261206-5827819f7 (pre-release) “Nightly 2026-12-06 (5827819f7)” (6 Dec 2026)  https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-5827819f7 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PetarKirov/sparkles/releases/tag/nightly-20261206-5827819f7",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c43c83bd520f",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD198",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 204,
+   "data": "phforner0/Xendroid-Plus released XenDroid-v202-55120644 “Xendroid+ 0.5.0” (6 Dec 2026)  https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v202-55120644 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/phforner0/Xendroid-Plus/releases/tag/XenDroid-v202-55120644",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "cd36712f50d1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD199",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 205,
+   "data": "PickleHik3/tlstore released 2026.12.06 “tlstore 2026.12.06” (6 Dec 2026)  https://github.com/PickleHik3/tlstore/releases/tag/2026.12.06 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/PickleHik3/tlstore/releases/tag/2026.12.06",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3c9cddcdb2e4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD200",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 206,
+   "data": "seedds/nxnative released gui-v1.0.202612061504 “nxnative macOS GUI 1.0.202612061504” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061504 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061504",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c4dad9a1ad23",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD201",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 207,
+   "data": "seedds/nxnative released gui-v1.0.202612061527 “nxnative macOS GUI 1.0.202612061527” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061527 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061527",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ec2f37780200",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD202",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 208,
+   "data": "seedds/nxnative released gui-v1.0.202612061543 “nxnative macOS GUI 1.0.202612061543” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061543 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061543",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d2c11dadb12b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD203",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 209,
+   "data": "seedds/nxnative released gui-v1.0.202612061556 “nxnative macOS GUI 1.0.202612061556” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061556 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061556",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ed30e331ba49",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD204",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 210,
+   "data": "seedds/nxnative released gui-v1.0.202612061706 “nxnative macOS GUI 1.0.202612061706” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061706 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061706",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "7dc04fb61d11",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD205",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 211,
+   "data": "seedds/nxnative released gui-v1.0.202612061727 “nxnative macOS GUI 1.0.202612061727” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061727 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061727",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9701c3c95474",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD206",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 212,
+   "data": "seedds/nxnative released gui-v1.0.202612061733 “nxnative macOS GUI 1.0.202612061733” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061733 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061733",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4e2872288d6a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD207",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 213,
+   "data": "seedds/nxnative released gui-v1.0.202612061740 “nxnative macOS GUI 1.0.202612061740” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061740 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061740",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f77434c6e9cb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD208",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 214,
+   "data": "seedds/nxnative released gui-v1.0.202612061745 “nxnative macOS GUI 1.0.202612061745” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061745 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061745",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f24f28845fc6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD209",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 215,
+   "data": "seedds/nxnative released gui-v1.0.202612061804 “nxnative macOS GUI 1.0.202612061804” (6 Dec 2026)  https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061804 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/seedds/nxnative/releases/tag/gui-v1.0.202612061804",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "813432fb9237",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD210",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 216,
+   "data": "simdjson/simdjson released v5.4.1 “Version 5.4.1” (5 Dec 2026)  https://github.com/simdjson/simdjson/releases/tag/v5.4.1 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/simdjson/simdjson/releases/tag/v5.4.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "775d24de63d9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD211",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 217,
+   "data": "stenzek/duckstation released v0.1-12870 (26 Nov 2026)  https://github.com/stenzek/duckstation/releases/tag/v0.1-12870 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/stenzek/duckstation/releases/tag/v0.1-12870",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ad28c73fda11",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD212",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 218,
+   "data": "termux/termux-packages released bootstrap-2026.12.06-r1+apt.android-7 “Bootstrap archives for Termux application (apt.android-7)” (6 Dec 2026)  https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.06-r1%2Bapt.android-7 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.06-r1%2Bapt.android-7",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "778a68c8f161",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD213",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 219,
+   "data": "The412Banner/Nightlies released FEXCore-2612 “FEXCore 2612 (Stable)” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/FEXCore-2612 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/FEXCore-2612",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "05b58bdc0e80",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD214",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 220,
+   "data": "The412Banner/Nightlies released nightly-20261205-173232 “Emulation Nightly Build - 2026-12-05 17:32:32 UTC” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-173232 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "32",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-173232",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c12f2819ee7d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD215",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 221,
+   "data": "The412Banner/Nightlies released nightly-20261205-214540 “Emulation Nightly Build - 2026-12-05 21:45:40 UTC” (5 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    },
+    {
+     "value": "21",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261205-214540",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "20804d2e7277",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD216",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 222,
+   "data": "The412Banner/Nightlies released nightly-20261206-025924 “Emulation Nightly Build - 2026-12-06 02:59:24 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    },
+    {
+     "value": "59",
+     "unit": ""
+    },
+    {
+     "value": "24",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-025924",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "050ca38c2540",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD217",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 223,
+   "data": "The412Banner/Nightlies released nightly-20261206-111853 “Emulation Nightly Build - 2026-12-06 11:18:53 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-111853 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    },
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "18",
+     "unit": ""
+    },
+    {
+     "value": "53",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-111853",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2e0b871d7c8e",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD218",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 224,
+   "data": "The412Banner/Nightlies released nightly-20261206-173110 “Emulation Nightly Build - 2026-12-06 17:31:10 UTC” (6 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-173110 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    },
+    {
+     "value": "17",
+     "unit": ""
+    },
+    {
+     "value": "31",
+     "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/nightly-20261206-173110",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "20ee79da3a7a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD219",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 225,
+   "data": "The412Banner/Nightlies released vkd3d-proton-3.2 “VKD3D-Proton 3.2 Stable — all flavors” (4 Dec 2026)  https://github.com/The412Banner/Nightlies/releases/tag/vkd3d-proton-3.2 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/The412Banner/Nightlies/releases/tag/vkd3d-proton-3.2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13, link 15",
+   "checked": "",
+   "digest": "30e5d63e9c30",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD220",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 226,
+   "data": "WinterSnowfall/d7vk released v2.5 “Version 2.5” (5 Dec 2026)  https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "7a1bd8c0a599",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD221",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 227,
+   "data": "GrapheneOS/platform_build_release tagged 2026120400 (no date)  https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120400 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/GrapheneOS/platform_build_release/releases/tag/2026120400",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "da4e3024a0b5",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD222",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 228,
+   "data": "GrapheneOS/platform_frameworks_native tagged 2026120400 (no date)  https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026120400 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/GrapheneOS/platform_frameworks_native/releases/tag/2026120400",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "d7136b1480e9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD223",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 229,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487389-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "6f28a48d372d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD224",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 230,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487450-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "fcbd79590c76",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD225",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 231,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487531-20261204-pd6b5d3-w66fd96-d06ecda-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "cda2f36b2fcf",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD226",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 232,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487819-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "e13d30d8e5e1",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD227",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 233,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-487944-20261205-pd6b5d3-w66fd96-d2af99a-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "40bb4dec7553",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD228",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 234,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488128-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "920b991812a7",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD229",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 235,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488150-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "a9ad61cbfce9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD230",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 236,
+   "data": "ValveSoftware/dxvk tagged experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3 … (no date)  https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74 (2026-12-06)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ValveSoftware/dxvk/releases/tag/experimental-dxvk-bleeding-edge-11.0-488228-20261206-pd6b5d3-w66fd96-d2af99a-v16ff74",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 14",
+   "checked": "",
+   "digest": "8365fdd4efc8",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD231",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 237,
+   "data": "Banana Native commit 2380edc70105 “Merge pull request 'vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL' (#846) from …” (7 Dec 2026)  · matches \"GPU clock\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2380edc7010525cbabc52a4418def2d8dd95e92d (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2380edc7010525cbabc52a4418def2d8dd95e92d",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 11",
+   "checked": "",
+   "digest": "90537a612cc9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD232",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 238,
+   "data": "Banana Native #845 “Docs: Ocarina of Time follow-up to #701: Turnip R3 against Banners-AIO, driver lines name the AYN …”: open → merged (7 Dec 2026) . Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9270e8ac54f6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD233",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 239,
+   "data": "Banana Native #846 “vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL”: open → merged (7 Dec 2026) . Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "243e822d6d30",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD234",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 240,
+   "data": "Banana Native #523 “vk\\_android: look ahead across RenderControl conditions in mesh compute emulation” (open, 6 Dec 2026)  · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/523 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/523",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5289daf9c022",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD235",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 241,
+   "data": "Banana Native #864 “Log changed Game settings as \\[adv\\] lines” (open, 7 Dec 2026)  · matches \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/864 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/864",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9b837fdadc8d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD236",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 242,
+   "data": "Banana Native #869 “Write back a profile's GPU-drawn thumbnail target” (open, 7 Dec 2026)  · matches qualcomm-driver, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/869 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/869",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "84c9fdef36dc",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD237",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 243,
+   "data": "Banana Native #870 “Keep large memory pools placed by parts on low-RAM devices (Xenoblade Chronicles 3 - NS2)” (open, 7 Dec 2026)  · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/870 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/870",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "546d987834f4",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD238",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 244,
+   "data": "Banana Native #872 “Flip a forward-Z game's depth before the FSR 3.1 passes” (open, 7 Dec 2026)  · matches qualcomm-driver, frame-generation https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/872 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/872",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "fc12fbb8ba2d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD239",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 245,
+   "data": "Banana Native #875 “Frame generation: keep the display at the generated rate, and present times on the refresh grid” (open, 7 Dec 2026)  · matches \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/875 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/875",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "",
+   "digest": "91d7dfbf836b",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD240",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 246,
+   "data": "Banana Native #877 “vk\\_android: NDSR stand-ins take an RGBA8 output and the network's rectangles” (open, 7 Dec 2026)  · matches adreno-830, \"Adreno 830\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/877 (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/877",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "f05198fdcbde",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD241",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 247,
+   "data": "Banana Native merged #781 “Decode Scimitar v27 LZO1X in Android Prepare” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/781 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/781",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "b179448d6276",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD242",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 248,
+   "data": "Banana Native merged #782 “Reuse completed Android shader scans during fallback” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/782 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/782",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "633de66dbdc2",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD243",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 249,
+   "data": "Banana Native merged #783 “Use the measured Android shader translation defaults” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/783 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/783",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "bdb6734ce345",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD244",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 250,
+   "data": "Banana Native merged #785 “Prepare All-Stars subprograms and capture guest Vulkan shaders on Android” (1 Dec 2026)  · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/785 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/785",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "40cb866932b3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD245",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 251,
+   "data": "Banana Native merged #786 “Generate provisional Android profiles from a dump” (1 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/786 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/786",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "64da4442c9ef",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD246",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 252,
+   "data": "Banana Native merged #826 “hle\\_fpslock: VMODE\\_I32, a frame interval with a 60 fps mode byte” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/826 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "60",
+     "unit": "fps"
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/826",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4a50ce45a51a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD247",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 253,
+   "data": "Banana Native merged #844 “Test runs: the stall watchdog counts no stall while a library applet (the controller join screen) waits for the player” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/844 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/844",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "efab13cea8bf",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD248",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 254,
+   "data": "Banana Native merged #847 “NVN submit: copy runs of records whole and expand compact records in place” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/847 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/847",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ab60394a30cb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD249",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 255,
+   "data": "Banana Native merged #852 “Find a texture cache prune's texture IDs in one registry pass” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/852 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/852",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2513f8cfa62a",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD250",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 256,
+   "data": "Banana Native merged #862 “nxlaunch: read all start arguments first and refuse a missing or unreadable one” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/862 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/862",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "a6bf1ace5883",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD251",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 257,
+   "data": "Banana Native merged #863 “Keep player values out of the launcher's \\[adv\\], env, build and arg log lines” (7 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/863 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/863",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3fb6c34a8bb7",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD252",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 258,
+   "data": "Banana Native merged #867 “Show the Shaders dialog's choices” (7 Dec 2026)  · matches qualcomm-driver https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/867 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/867",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6316300e55fb",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD253",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 259,
+   "data": "GameNative merged #2371 “download: survive a mainland-China network (CDN fallback, pre-flight probe, host cooldown)” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2371 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2371",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3a1de9fe5eab",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD254",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 260,
+   "data": "GameNative merged #2505 “Bump version to 1.4.1” (25 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2505 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2505",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "41e756b946b9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD255",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 261,
+   "data": "GameNative merged #2507 “Point README download links at v1.4.1” (25 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2507 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2507",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2a50840f366d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD256",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 262,
+   "data": "GameNative merged #2510 “Optimize: Potato is done when Performance is done” (26 Nov 2026)  · matches \"FPS limiter\" https://github.com/utkarshdalal/GameNative/pull/2510 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2510",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "5d74a1aa4c3c",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD257",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 263,
+   "data": "GameNative merged #2512 “HTML5: Electron apps whose main serves the page over https” (26 Nov 2026)  https://github.com/utkarshdalal/GameNative/pull/2512 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2512",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "10ccc549ea09",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD258",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 264,
+   "data": "GameNative merged #2582 “bumped version code again for google play” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2582 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2582",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "af8275d74ba6",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD259",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 265,
+   "data": "GameNative merged #2583 “Point README download links at v1.4.2” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2583 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2583",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "b0441b8db492",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD260",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 266,
+   "data": "GameNative merged #2584 “XR builds check for updates and get the XR APK” (7 Dec 2026)  https://github.com/utkarshdalal/GameNative/pull/2584 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/pull/2584",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 16",
+   "checked": "",
+   "digest": "e0b938551ce3",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD261",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 267,
+   "data": "GamingOnLinux: “GE-Proton 11-17 brings plenty more Wayland fixes” (7 Dec 2026)  · translation https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/ (2026-12-07)",
+   "label": "[lead]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://www.gamingonlinux.com/2026/12/ge-proton-11-17-brings-plenty-more-wayland-fixes/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "bab38edb806d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD262",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 268,
+   "data": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,252 games tested changed (45 lines added, 45 removed)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/ (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "1252",
+     "unit": ""
+    },
+    {
+     "value": "45",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "40558d248747",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD263",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 269,
+   "data": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices changed (30 lines added, 30 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/ (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "168",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "acfb3ab9156d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD264",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 270,
+   "data": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (6 lines added, 6 removed)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/ (2026-12-07)",
+   "label": "[report]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c56d1f2f34e9",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "PD265",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 271,
+   "data": "GameNative released v1.4.2 (7 Dec 2026) · newer than the research knows (v1.4.1, 25 Nov 2026)  https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2 (2026-12-07)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "c676fe877dbd",
+   "status": "not graded",
+   "judged": null
   }
  ]
 }
