@@ -63,8 +63,13 @@ jobs:
         if: ${{ inputs.side_by_side }}
         working-directory: gn
         run: |
-          # Some Winlator paths are written as /data/data/app.gamenative, so games are not expected
-          # to run right in this build; Steam sign-in and the library menu do.
+          # Patch 0007 reads the app's folder at run time where it can. The literals left in the
+          # Winlator code (drive E:, the media converter's files) get this build's package here.
+          grep -rlE --include='*.java' --include='*.kt' '/data/data/app\.gamenative/|/app\.gamenative/storage' app/src/main/java \
+            | xargs -r sed -i -e 's|/data/data/app\.gamenative/|/data/data/app.gamenative.f7/|g' -e 's|/app\.gamenative/storage|/app.gamenative.f7/storage|g'
+          if grep -rnE --include='*.java' --include='*.kt' '"[^"]*/data/data/app\.gamenative/' app/src/main/java; then
+            echo "::error::a path written for the official package is left"; exit 1
+          fi
           sed -i 's/^        release {$/        release {\n            applicationIdSuffix = ".f7"/' app/build.gradle.kts
           grep -n 'applicationIdSuffix = ".f7"' app/build.gradle.kts
           # Its own name too, so the install prompt and the home screen tell the two apps apart.

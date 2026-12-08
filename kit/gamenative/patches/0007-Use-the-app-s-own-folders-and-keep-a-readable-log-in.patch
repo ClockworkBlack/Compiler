@@ -1,0 +1,98 @@
+From caadbd010c21a9f28d6cfda0476b2591cd3f9641 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 18:30:00 +0000
+Subject: [PATCH] Use the app's own folders, and keep a readable log in the F7
+ build
+
+Three paths were written for the official package: DXVK's state cache,
+the controller's memory files, and libevshim's fallback folder (now set
+through EVSHIM_BASE_PATH, which the prebuilt library reads). A build
+under another package pointed Wine at folders it cannot open.
+
+In the side-by-side build (package ending .f7) the app also keeps a
+rolling copy of its own log in Download/F7/gamenative-f7-logcat.txt, so
+a failed launch can be read on the phone without adb.
+---
+ app/src/main/java/app/gamenative/PluviaApp.kt  | 18 ++++++++++++++++++
+ .../java/com/winlator/core/DXVKHelper.java     |  2 +-
+ .../BionicProgramLauncherComponent.java        |  6 ++++--
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index a9d46f2..3d26034 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -68,6 +68,20 @@ class PluviaApp : SplitCompatApplication() {
+ 
+     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+ 
++    private fun startF7LogCopy() {
++        runCatching {
++            val downloads = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
++            val shared = java.io.File(downloads, "F7")
++            val dir = if ((shared.isDirectory || shared.mkdirs()) && shared.canWrite()) shared else getExternalFilesDir(null)
++            if (dir != null) {
++                ProcessBuilder(
++                    "logcat", "-f", java.io.File(dir, "gamenative-f7-logcat.txt").path,
++                    "-r", "8192", "-n", "2", "-v", "threadtime", "*:D",
++                ).redirectErrorStream(true).start()
++            }
++        }
++    }
++
+     override fun onCreate() {
+         super.onCreate()
+         instance = this
+@@ -95,6 +109,10 @@ class PluviaApp : SplitCompatApplication() {
+         // Init our custom crash handler.
+         CrashHandler.initialize(this)
+ 
++        // F7: in the side-by-side build, keep a rolling copy of this app's own log in Download/F7,
++        // where it can be read on the phone without adb.
++        if (packageName.endsWith(".f7")) startF7LogCopy()
++
+         // Android's record of why the last process died, then any debug run it never finished.
+         DebugReportUtils.recovery = appScope.async {
+             try {
+diff --git a/app/src/main/java/com/winlator/core/DXVKHelper.java b/app/src/main/java/com/winlator/core/DXVKHelper.java
+index fc164b4..766dbe4 100644
+--- a/app/src/main/java/com/winlator/core/DXVKHelper.java
++++ b/app/src/main/java/com/winlator/core/DXVKHelper.java
+@@ -17,7 +17,7 @@ public class DXVKHelper {
+ 
+     public static void setEnvVars(Context context, KeyValueSet config, EnvVars envVars) {
+         ImageFs imageFs = ImageFs.find(context);
+-        envVars.put("DXVK_STATE_CACHE_PATH", "/data/data/app.gamenative/files/imagefs"+ImageFs.CACHE_PATH);
++        envVars.put("DXVK_STATE_CACHE_PATH", context.getFilesDir().getPath() + "/imagefs" + ImageFs.CACHE_PATH);
+         envVars.put("DXVK_LOG_LEVEL", "none");
+ 
+         File rootDir = ImageFs.find(context).getRootDir();
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 49d13d3..7bceccc 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -274,10 +274,10 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+             String memPath;
+             if (i == 0) {
+                 // Player 1 uses the original, non-numbered path that is known to work.
+-                memPath = "/data/data/app.gamenative/files/imagefs/tmp/gamepad.mem";
++                memPath = context.getFilesDir().getPath() + "/imagefs/tmp/gamepad.mem";
+             } else {
+                 // Players 2, 3, 4 use a 1-based index.
+-                memPath = "/data/data/app.gamenative/files/imagefs/tmp/gamepad" + i + ".mem";
++                memPath = context.getFilesDir().getPath() + "/imagefs/tmp/gamepad" + i + ".mem";
+             }
+ 
+             File memFile = new File(memPath);
+@@ -444,6 +444,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+ 
+         envVars.put("LD_PRELOAD", ld_preload);
+         envVars.put("EVSHIM_WINE", 1);
++        // libevshim falls back to the official package's folder; a build under another package must name its own.
++        envVars.put("EVSHIM_BASE_PATH", context.getFilesDir().getPath());
+         envVars.put("EVSHIM_SHM_NAME", "controller-shm0");
+         envVars.put("SDL_LINUX_JOYSTICK_CLASSIC", "1");
+ 
+-- 
+2.43.0
+
