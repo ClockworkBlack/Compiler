@@ -315,7 +315,7 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 
 | Folder | Ready | Needs a label | Staged | Nothing |
 |---|---|---|---|---|
-| research | 0 | 2 | 37 | 6 |
+| research | 1 | 1 | 37 | 6 |
 | kit/wine | 0 | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 1 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
@@ -369,4 +369,4 @@ FRD15 (`chain-inbox/2026-12-05-fold7-reads/data.md:21`)
 | chain-inbox/2026-12-07-step6 | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-08-step7 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 2 | 788 | 242 |
+| all | 1 | 1 | 788 | 242 |
