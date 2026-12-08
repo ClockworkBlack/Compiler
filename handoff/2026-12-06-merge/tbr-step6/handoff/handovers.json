@@ -141,8 +141,8 @@
     "time": "2026-12-08T00:12:19",
     "session_id": "session_01XRAVDQCeP6XuDXduw7RNhC",
     "from_session_id": "session_01XRAVDSrAAFn1iPWpdww4Pd",
-    "opened_status": "UNKNOWN",
-    "opened_checked_at": "2026-12-08T00:12:59",
-    "opened_why": "status '' is not one this skill knows: treat as not yet open, check again once"
+    "opened_status": "OPEN",
+    "opened_checked_at": "2026-12-08T00:13:07",
+    "opened_why": "status session_status_running / working"
   }
 ]
