@@ -40,3 +40,12 @@ Also write `decisions.jsonl`: a chain edit of B18.14's or B18.1's status ("speci
   - Before each push, `git fetch origin ccr-5756739d-dxf694 && git merge --no-edit origin/ccr-5756739d-dxf694`. On a conflict in a generated file, take theirs and regenerate.
   - If a push fails on the network, retry it up to 4 times with backoff.
 - **Privacy:** the repository is public. Put no personal details, home paths, storage paths, serials or time zones in your files.
+
+## Child KIT2: two kit defaults that disagree with standing decisions (added 8 Dec, 02:56 UTC)
+
+Both come from `research/STATE.md`. Read the chain lines named here first (`chain show`, `chain uses`).
+
+1. `f7 heat log` still advises a start at headroom 0.70, while `f7 heat check` and `repeat`/`ab` use 0.55, and chain C5.29 says 0.70 is no cool start (chain D5.192, C5.29; STATE.md open item 1). Make `heat log` advise 0.55 from the same constant `heat check` uses, so there is one mark. Do not change the four heat marks C5.27 discusses beyond this; that is a separate decision.
+2. `f7 ab` runs its arms in the order A B A B unless `--shuffle`, while the standing decision is "four runs an arm or six pairs, in A B B A or randomised order" (chain L20.41, L7.41, D7.50; STATE.md, "Start cool, every session"). Make the default order A B B A (repeated: A B B A B A A B for four an arm), keep `--shuffle` for a random order, and say it in `--help` and `kit/README.md`.
+
+Give each change a test that fails before it, run the tests and `chain verify`, and update a `verify.py` claim where it checks the old behaviour. Use a reviewer subagent on `review.diff` with two planted bugs, as in ITEM5. The chain and STATE edits go in `handoff/2026-12-08-fold/desk/KIT2/decisions.jsonl`, dry-run only. Write `SUMMARY.md` there, and follow "Both" above.
