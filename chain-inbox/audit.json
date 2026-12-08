@@ -1203,6 +1203,23 @@
    "notes": []
   },
   {
+   "id": "OD5",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D16.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "OL2",
+   "where": "chain-inbox/2026-12-08-code-reads/enhanced-container-screens.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "GD1",
    "where": "chain-inbox/2026-12-08-code-reads/link11-gpu.md:33",
    "ok": true,
