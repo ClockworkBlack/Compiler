@@ -10,13 +10,13 @@
 | `NOTICE.md` | `banana/NOTICE.md` | why every F7 APK is GPL-3.0-or-later, what the folder adds, where the source is |
 | `COPYING` | `banana/COPYING` | the GPL text; the build copies it beside each APK |
 | `SOURCE.md` | `banana/SOURCE.md` | a template; the build fills it in (upstream commit, picks and patches, this repository's commit and workflow, the packer stage's origin, the archives and their SHA-256) |
-| `workflow.patch` | `.github/workflows/banana-native-f7.yml` | two new steps and two changed lines (below) |
+| `workflow.patch` | `.github/workflows/banana-native-f7.yml` | two new steps; the hand-over step gets one more `cp` line and a longer comment (below) |
 
 ## What the patch changes in the build
 
 1. **Source archives of the exact tree** (after "Online services' pinned sources"): `banana-native-f7-src.tar.xz`, a `git archive` of the patched tree the APK is compiled from; `banana-native-f7-src-extra.tar.xz`, only if an earlier step put files into that tree outside git; and `banana-f7-recipe.tar.gz`, `banana/` and the workflow at the pushed commit. Each goes into `out/source/` with `SHA256SUMS`, and one over 45 MiB is split into parts, because GitHub refuses a file over 100 MB in a push.
-2. **COPYING and SOURCE.md beside the APK:** copies `banana/COPYING` and fills in `banana/SOURCE.md` into `out/`. It stops the build if a field has no value.
-3. **The hand-over** (`refs/builds/banana-f7`) now holds `COPYING`, `SOURCE.md` and `source/` beside the APK. The run artifact `banana-native-f7-apk` keeps all of `out/`, so it carries them too (chain D18.81).
+2. **COPYING, NOTICE.md, LICENSES/ and SOURCE.md beside the APK:** copies `banana/COPYING`, `banana/NOTICE.md` and `banana/LICENSES/`, and fills in `banana/SOURCE.md`, into `out/`. It stops the build if a field has no value.
+3. **The hand-over** (`refs/builds/banana-f7`) now holds `COPYING`, `NOTICE.md`, `LICENSES/`, `SOURCE.md` and `source/` beside the APK. The run artifact `banana-native-f7-apk` keeps all of `out/`, so it carries them too (chain D18.81).
 
 ## Steps (on the Chromebook's Linux, or a session with your go-ahead)
 
@@ -47,4 +47,12 @@ git push
 - **The licence line for our own files:** `NOTICE.md` says the patches, `picks.tsv`, `pins.env` and `scripts/` are offered under GPL-3.0-or-later. Change it before the push if you want otherwise (it cannot be less than the GPL for what goes into the APK).
 - **The packer stage's third-party parts** (CPython, Capstone, python-lz4, SPIRV-Tools) are copied from the official APK and are not in the source archive; `SOURCE.md` says so (chain D18.82). Whether their sources and licence texts must also travel with the APK is open (the study's reading, not legal advice).
 - **GameNative F7 is not covered:** chain B18.14 asks for COPYING and SOURCE.md in `refs/builds/gamenative-f7` too, and its workflow is untouched here.
+- **Upstream's game profiles in a public ref:** the source archive is upstream's whole tree, `dm/games/` included (per-game profiles, shader key tables up to 24 MB, a cheats file), as upstream publishes it. Corresponding Source has to be complete, so leaving them out is no fix; if you would rather not have them in this repository, use the alternative below.
 - **The alternative** B18.14 names: move the hand-over and the artifacts off the public repository instead.
+
+## In the same commit, or right after it (CLAUDE.md)
+
+- `research/STATE.md` and `STATE.open-items.md` item 11, and STATE's "Fixes" line for `refs/builds/banana-f7` (it names `16d7c53`).
+- The chain: B18.1 and B18.14's status (`decisions.jsonl` here), D18.63 (the refs will hold COPYING and SOURCE.md), and the workflow line numbers D18.63, D18.81 and D18.82 cite, which the patch shifts.
+- `chain verify --refs`: check V41 in `kit/f7kit/verify.py` expects no COPYING in the refs and will fail once this build has run.
+- `banana/README.md`, "The build job:": its list of steps gains the source archives and the notices in the hand-over.
