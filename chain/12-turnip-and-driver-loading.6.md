@@ -53,6 +53,8 @@ Page 6 of [link 12](12-turnip-and-driver-loading.md), whose first page holds the
 
 | ID | From | Therefore |
 |---|---|---|
+| L12.83 | D4.39, D18.13, D18.14, D18.19, L3.15, L3.22, C12.8, C18.1 | No Adreno 830 driver gives Ocarina hardware mesh shading, and no driver switch recovers the compute fallback's cost for run A or the flicker A/B: the Turnips with mesh shaders (R3; V39 Patched; Banners-Turnip's compute path) emulate them through compute inside the driver, as Gemini's proposed Fold7-Turnip would (its "Wave32/Mesh" patch is WinNative's compute emulation, D4.39); R3's driver path gained only 0.25–1.1 ms over Banana Native's own lowering and ran about 20 % slower than Qualcomm's driver overall (D18.14, L3.15); Turnip lost every Ocarina pair on this chip (D18.13) and compiles one background pipeline at a time against up to four on Qualcomm's driver (D18.19). Stay on System; a later speed A/B tries only 891.14 or 891.17 from a cool start (L3.22, C18.1) [inferred] (from [8E]: AYN Odin 3, POCO F7 Ultra; and [doc]) |
+| L12.84 | D12.319, D12.274, D12.275, D12.446, D12.22, L12.63 | V30's 128 lanes come from setting `supports_double_threadsize` (THREAD128) on `a8xx_base` (D12.319), the mode that upstream's A8xx entry replaces with dual-wave dispatch (`has_dual_wave_dispatch = True`; Mesa's header: it "replaces THREAD128 (supports_double_threadsize) on newer devices", D12.275, D12.446). So V30 claims a wave mode the A8xx's own Mesa entry no longer uses, which fits the wrong subgroup results at 128 on an 8 Elite (D12.22) [doc]; [inferred] (the fit). Refines L12.63: the mode V30 sets against upstream's dual-wave dispatch. |
 
 ## Conclusions
 

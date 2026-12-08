@@ -25,13 +25,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### exam-part1.md
 
 - **Title:** The exam of 8 December, part 1: the graders' fixes for android, architecture, dolphin, dx12, dxvk and engineering
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 28 sections read; staged 8 data, 19 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 28 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### exam-part2.md
 
 - **Title:** The exam of 8 December 2026, part 2: the graders' fixes for gamenative, gpu, heat, measurement, switch, turnip, vulkan and wine
-- **Labels used:** [F7] [8E] [doc] [report] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 27 sections read; staged 2 data, 26 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 27 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)

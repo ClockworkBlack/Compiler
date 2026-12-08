@@ -6,11 +6,16 @@ Page 5 of [link 10](10-phone-platform.md), whose first page holds the question, 
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
+| D10.304 | The kit writes local clock times no redactor touches: session folder names (`%Y%m%d-%H%M%S`, `log.py` line 64), console lines (line 103), `f7 bundle`'s default zip name (`f7-logs-%Y%m%d-%H%M%S.zip`, `cli.py` line 656), the bench's run.json `started` (no zone, `bench.py` line 469) and every logcat line (`-v threadtime`, line 402). Refines D7.44: the local clock times beside the offsets, and where each is written. Refines B10.11: where the local clock times sit. | [doc] (the kit's code) | [kit/f7kit/log.py](../kit/f7kit/log.py) lines 64 and 103; [kit/f7kit/cli.py](../kit/f7kit/cli.py) line 656; [kit/f7kit/bench.py](../kit/f7kit/bench.py) lines 402 and 469; read 8 Dec |
+| D10.305 | `log.redact` has no rule for the runner's signer hash, game file names or phone storage paths (it covers serials, the PC's home path, e-mail, MAC and IPv4 addresses, SSIDs, account names); the committed runner logs had the signer and game file name removed by hand ('signer [removed]', '<game file>.nup'), as a runner log beside a bench run needs. Refines D10.115: the runner log's signer and game file names, which no rule covers. Refines B10.11: what scrubbing the runner's log as the committed ones were means. | [doc] (the kit's code; the committed run E log) | [kit/f7kit/log.py](../kit/f7kit/log.py) lines 225-255; [the run E log](../research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log) lines 1-3; read 8 Dec |
+| D10.306 | The bundle's test (`test_session_files_redaction_and_bundle`, `test_tools.py` lines 99-121) checks only that a serial, an e-mail address, an IPv4 address, an SSID and a MAC address are removed and that version numbers are kept: no UTC offset, local time, token, Steam ID or package list. Refines D10.132: what the bundle's test checks, and what it leaves out. | [doc] (the kit's tests) | [kit/tests/test_tools.py](../kit/tests/test_tools.py) lines 99-121, read 8 Dec |
 
 ## Logic
 
 | ID | From | Therefore |
 |---|---|---|
+| L10.51 | D5.37, D5.205, D5.293, D5.298, D5.334, C10.9, O9.8, L5.19 | No adb command, setting or tool tried has moved Samsung's CPU row without root: `cmd game` acts only for apps declared games, `cmd thermalservice override-status` only relabels the status, `cmd power`'s fixed-performance mode is for development and yields to throttling, and the published throttling switches need root or never shipped, as do the limit nodes (D5.37, D5.205, D5.293, D5.298, D5.334). The one untried lever that might lift it is classing Banana Native as a game (Good Lock's Game Booster+ › Game category settings): run H of O9.8, from a cool start and at one load, expected to move no cap (L5.19) [inferred]. Refines C10.9: what has been tried, and the one lever left. |
+| L10.52 | D10.9, D10.126, D13.259, L13.12, L13.53 | An update to One UI 9 keeps the kernel on android15-6.6 (6.6.127 on the carrier SM-F966U's firmware, inferred for the SM-F966U1: D10.9), so it brings no working kernel ntsync driver, which came in Linux 6.14 (D13.259, L13.53), and GameNative keeps its userspace ntsync (L13.12): the update gives no Wine-side sync gain [inferred]. Refines L10.4: the update's kernel, and no kernel ntsync with it. |
 
 ## Conclusions
 

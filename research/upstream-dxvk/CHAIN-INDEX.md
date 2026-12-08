@@ -415,7 +415,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Memory on the phone | D14.14, D17.18 |
 | 7. Which DXVK for GTA V on the Fold 7 | D14.20, D14.22, D14.23, D14.24, D14.25, M14.4 |
 | 8. ARM64EC and ARM64X builds | D14.17, D14.54 |
-| 9. Seeing what DXVK decided | D14.32, M14.5, D17.20 |
+| 9. Seeing what DXVK decided | D14.32, D14.448, D14.449, D14.450, M14.5, D17.20 |
 | 10. What upstream will and will not do | D14.34, D14.165 |
 
 ### 21-source-map.md

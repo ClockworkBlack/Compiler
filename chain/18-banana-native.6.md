@@ -12,6 +12,7 @@ Page 6 of [link 18](18-banana-native.md), whose first page holds the question, w
 
 | ID | From | Therefore |
 |---|---|---|
+| L18.53 | D18.82, D18.379, C18.6 | Two ways close the packer stage's provenance, which today's checks (the APK's SHA-256, the refusal of changes to the stage's four source paths, three of six libraries compared, a mismatch only warning) cannot: rebuild the stage from upstream's android/ondevice scripts on a macOS runner and compare hashes, or obtain upstream's statement that v0.3.54's APK was built from 41b24b42ee and archive it with the source. Under GPLv3 the F7 publisher, not upstream, owes the source of what it conveys; the stage's permissive parts (Python, SPIRV-Tools under Apache-2.0 with its NOTICE, Capstone, zbic) need their notices either way [report: audit 04 of 4 Dec, medium expertise on the legal reading; not legal advice]. Refines C18.6: the two ways to show the copied stage's source. |
 
 ## Conclusions
 

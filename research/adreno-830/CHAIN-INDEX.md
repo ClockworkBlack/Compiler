@@ -314,7 +314,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5b. The Game Mode API and adb shell cmd game | D7.118, D7.119, D10.261, D19.380 |
+| Q5b. The Game Mode API and adb shell cmd game | D7.118, D7.119, D7.199, D10.261, D19.380 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
@@ -505,7 +505,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D11.140, D12.36, D12.426, D12.432, D14.441, D14.442, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, D19.377, M19.6 |
+| Verdicts | D11.140, D12.36, D12.426, D12.432, D14.441, D14.442, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, D19.377, D19.390, D19.391, M19.6 |
 | Cross-note questions | D17.29 |
 | · 1. Which driver GameNative uses on a Fold 7 by default | (by its parent section) |
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |
@@ -551,7 +551,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D7.118, D7.119, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D18.265, D18.266, D19.24, D19.382 |
+| Verdicts | D7.28, D7.118, D7.119, D7.199, D10.257, D10.259, D10.260, D10.261, D11.183, D11.184, D18.234, D18.265, D18.266, D19.24, D19.382 |
 | Cross-note questions | (inside it) |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | D11.252, D11.253 |
 | · 2. What would an update to One UI 9 really add for apps? | D11.254 |

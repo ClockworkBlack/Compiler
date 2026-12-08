@@ -1,0 +1,40 @@
+item	verdict	fix	source_read
+EXD1	accept		emulator-ecosystem.verify.md Verdicts row emu-eco-02; Dolphin DriverDetails.h at 3a5b3743 lines 345-353 (fetched 8 Dec, word for word); chain show D19.2, D19.137, D19.379
+EXD2	amend	marks: id D19.101 → D19.110 (see EXD2>D19.101)	emulator-ecosystem.verify.md Verdicts row emu-eco-03 (quotes match); slice row EXD2 Belongs to ('refines D19.110 and S19.4'); chain show D19.101, D19.110
+EXD2>D19.101	amend	mark target D19.101 → D19.110: D19.101 is the ARM64 JIT full-clear line; D19.110 is the shader-compilation-mode line the staged row names and the note ('what each mode showed') fits	chain show D19.101 (chain/19-dolphin-and-native-ports.2.md:52), D19.110 (:61); exam-part1.md row EXD2; out-EX/decisions.jsonl has D19.110
+EXD3	accept		DXVK v2.4.1 dxvk_adapter.cpp lines 435-439, 692-712, 1273-1274; dxvk_extensions.h line 309; dxvk_extensions.cpp line 68; v2.7 dxvk_device_info.cpp line 226 (fetched 8 Dec; file absent at v2.6/2.6.1/2.6.2); chain show D14.100, D14.32, D14.338
+EXD4	accept		kit/f7kit/verify.py V12 451-464, V13 467-478, V30 604-620; kit/tests/test_verify.py line 29; research/STATE.fixes.md line 24 ('379 tests pass (59 check the chain'); chain show D7.43
+EXD5	accept		kit/tests/test_floor.py lines 10-34 and verify.py V11 419-448, run through stats.floor_test: 55,801 frames, last 1,860.015 s, 31 judged; 21 min STRICT 20 judged, last minute 1,800 frames 1,200.033-1,260.0 s; 20 min VOID 19; chain show D20.72 (partly replaced is right: only 'Two pins depend on it' moves)
+EXD6	amend	checked: log.redact (lines 236-253: no time rule) → log.redact (lines 241-255: no time rule)	kit/f7kit/log.py lines 64, 103, 225-255 (redact is def at 241, return at 255; 236 is _MAC); cli.py line 656; bench.py lines 402, 469
+EXD7	amend	checked: 36 in the run E log → 28 in the run E log	research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log lines 1-3 ('signer [removed]', '<game file>.nup'); grep -o '/storage/emulated/0/Android/data' in that log: 28; kit/f7kit/log.py lines 225-255
+EXD8	accept		kit/tests/test_tools.py lines 98-121 (leaks asserted: e-mail, IPv4, serial, SSID, MAC; kept: 0.2.0.2, v1.2.3.4); chain show D10.132, D10.116
+EXL1	accept		chain show D5.36, D5.181, L11.28, L5.25; slice row EXL1
+EXL2	accept		chain show D5.37, D5.205, D5.293, D5.298, D5.334, C10.9, O9.8 (run H path), L5.19; research/12-fold7-heat-fix/05-samsung-settings.md line 21 ('Does not exist on retail phones')
+EXL3	accept		held as edits of L10.4; chain show L10.4, D11.14 (One UI 9, compiler .56, SM-F966U and SM-F966U1, 512.800.64), L18.31 (0x80320040)
+EXL4	accept		chain show D10.9 (6.6.127 on One UI 9, U1 inferred), D10.126, D13.259 (working driver 6.14), L13.12, L13.53, L10.4
+EXL5	accept		chain show D5.181, D18.76, D18.77, L5.36 (about 6 W), D5.74 (status 3 at +2 min 55 s), D13.264 (52.1 v 51.5 fps, 78.5 v 69.5 C), O20.25, L5.75
+EXL6	accept		held as edit of D18.67; run E log lines 171, 172, 178, 363, 376, 429, 10579; chain show D18.67, D18.77, D18.30
+EXL7	amend	therefore: (61.98 of 178.09 CPU-seconds → (51.98 of 178.09 CPU-seconds	research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 1229 ('178.09 s ... vk-prewarm 51.98 s'; 51.98/178.09 = 29 %, 61.98 would be 35 %); chain show D5.11, D5.41, L10.34; the writer's checked cell and out-EX/decisions.jsonl say 51.98
+EXL8	accept		chain show D4.11, D4.21, B4.1, B4.9, B4.12, D17.45, L17.10, D17.99, L4.6, C5.2
+EXL9	accept		held as edits of L16.13; chain show L16.13, L16.10, D16.8, D16.40, D8.37; kit/gamenative/README.md line 28 (sign it with your own key); .github/workflows/gamenative-f7.yml line 118 (assembleModernRelease)
+EXL10	accept		audit/2026-12-04-grading/04-apps-emulators.md lines 286-295; .github/workflows/banana-native-f7.yml lines 132-137; banana/pins.env line 9 (BASE_COMMIT 41b24b42ee...); chain show D18.82, D18.379, C18.6
+EXL11	accept		chain show D19.110, S19.4, D19.5, C19.1; emulator-ecosystem.verify.md row emu-eco-03
+EXL12	accept		chain show D1.5, D19.27, L1.18, D19.41 (partly replaced, Turnip arm only), O19.4; kit/manifests/nfl-street-reborn.json lines 26-28 (rank 5, backend moonlight)
+EXL13	accept		held as edit of O19.2; research/adreno-830/README.md line 433 ('open, approved 3 November'); research/pool/data/projects.json #14819 (state open, date 2026-11-03; pool last_run 6 Dec); chain show L19.19, L19.61, C19.3
+EXL14	accept		held as edit of O12.1; research/adreno-830/README.md lines 105-108; chain show D15.17, D12.22, S15.5, D15.49, D15.50, D8.27
+EXL15	accept		held as edits of C15.7; chain show C15.7, L15.10, L15.19, D8.48, C8.4, L8.5, D15.55, D15.28
+EXL16	accept		held as edits of L15.11; chain show D14.17, D14.54 (34.1 and 36.8 v 38.6 = 11.7 % and 4.7 % slower; 275 and 185 v 120 = 2.3 and 1.5 times), L15.11
+EXL17	accept		kit/wine/ENHANCED.md line 52; kit/wine/tools/d3d12probe/f7d3d12probe.c lines 1612-1617; research/adreno-830/notes/stock-driver.md line 703; chain show D15.49, D15.50, D15.52
+EXL18	accept		kit/f7kit/stats.py lines 185-186; bench.py lines 337, 528; chain show B20.2, D7.43, D20.70, D20.78
+EXL19	accept		kit/f7kit/cli.py _cool_down lines 330-348, --cool-to lines 1196, 1209, 1232; heat.py line 431 (wait default START_OK_HEADROOM); heatlog.py lines 36, 40, 43; chain show D7.52, D5.192
+D18.67|fact	accept		chain show D18.67 (old occurs once); run E log lines 171, 172, 178, 363, 429, 10579
+L16.13|therefore	accept		chain show L16.13 (old occurs once); D16.8, D16.40, D8.37, L16.10; kit/gamenative/README.md line 28
+L16.13|from	accept		chain show L16.13 From 'D8.36, D8.37' occurs once
+O19.2|how to get it	accept		chain show O19.2 (old occurs once); research/adreno-830/README.md line 433; pool projects.json #14819; L19.19, L19.61
+O12.1|we expect	accept		chain show O12.1 (old, with en dash, occurs once); D15.17, D15.49, D8.27; adreno-830/README.md lines 105-108
+C15.7|conclusion	accept		chain show C15.7 (old occurs once); L15.10, L15.19, D8.48, C8.4, L8.5, D15.55, D15.28
+C15.7|from	accept		chain show C15.7 From 'D15.42, C17.5' occurs once
+L15.11|therefore	accept		chain show L15.11 ('used about the same CPU.' occurs once); D14.17, D14.54 figures recomputed
+L15.11|from	accept		chain show L15.11 From 'D7.7, D13.42' occurs once
+L10.4|therefore	accept		chain show L10.4 (old occurs once); D11.14; L18.31 (0x80320040 = 512.800.64)
+L10.4|from	accept		chain show L10.4 From 'D11.24, D5.12' occurs once

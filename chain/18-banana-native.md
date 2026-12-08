@@ -14,7 +14,7 @@
 | [3](18-banana-native.3.md) | D18.138–D18.219 · L18.26–L18.37 · O18.12–O18.13 |
 | [4](18-banana-native.4.md) | D18.220–D18.314 · L18.38–L18.42 |
 | [5](18-banana-native.5.md) | D18.315–D18.399 · L18.43–L18.52 · O18.14–O18.21 |
-| [6](18-banana-native.6.md) | D18.400 · O18.22–O18.25 |
+| [6](18-banana-native.6.md) | D18.400 · L18.53 · O18.22–O18.25 |
 
 ## How it works
 
@@ -110,7 +110,7 @@
 | C18.3 | L18.6, L18.7 (partly replaced), L18.24, L18.8, L18.9 | Measured runs: Recommended (system driver, Performance preset), then C6.2's profile for the scene (for pictures, Full vegetation on and, once warm, Background pipelines off); cap 30 or 20; 16:9; SGSR 1; Keep GPU clock up, frame generation, Instanced draws, Classic render passes and RAM saver off; Extra environment empty unless a test or the cool profile (D5.28) names a line. | A standing set-up; not yet run as a whole: runs A, E and A2 (D5.74, D5.91, D5.255 (partly replaced)) kept 1 Dec's settings, Draw distance Auto outdoors, not C6.2's frame-rate profile, and runs A, E and A2 started at headroom 0.70, 0.60 and 0.67 (D5.223), above C5.29's 0.55 (O9.41); O9.2 (answered) |
 | C18.4 | L18.11, L18.12, C6.4 | F7 build 4 has run once, from a warm start, and showed nothing about the game; run A on it is next. | Holds; C6.4 records the same run (D6.25) |
 | C18.5 | L18.13, L18.14, L18.15 | Before the new key's first release: Saves › Back up saves and Storage › Export pack… in the official app; keep v0.3.54 meanwhile; play and measure on the F7 build, always signed with the same key. | Open: STATE item 9; due no earlier than about 12 Dec |
-| C18.6 | L18.16 | Every F7 APK that is published needs its Corresponding Source and the upstream notices beside it. | Open: not built (B18.1), while the public refs already carry F7 APKs with no source or notices (D18.63); STATE item 11 |
+| C18.6 | L18.16 | Every F7 APK that is published needs its Corresponding Source and the upstream notices beside it. Refined by L18.53. | Open: not built (B18.1), while the public refs already carry F7 APKs with no source or notices (D18.63); STATE item 11 |
 | C18.7 | L18.10, L18.17 | Read the panel's rate live in run A; then try one panel route per cool session, and run list-modes before any cmd game route. | Open: O18.1, O11.4 |
 | C18.8 | D18.16, L18.5, L18.11 | No figure for this phone from a cool start exists: report 13's 20–30 fps is a guess, and the nearest phones bound nothing. | Holds until run A (O9.2) |
 

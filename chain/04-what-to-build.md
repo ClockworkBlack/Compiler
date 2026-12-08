@@ -14,7 +14,7 @@ In the Source column, "11, claim D6a" means report 11's own number for one of Ge
 
 | Page | Holds |
 |---|---|
-| [2](04-what-to-build.2.md) | D4.42–D4.70 · L4.16–L4.21 |
+| [2](04-what-to-build.2.md) | D4.42–D4.70 · L4.16–L4.22 |
 
 ## Data
 
@@ -71,7 +71,7 @@ In the Source column, "11, claim D6a" means report 11's own number for one of Ge
 | L4.3 | D4.3, D4.10 | Nothing from Gemini is acted on until checked against its source; report 11 is that check |
 | L4.4 | D4.4, D4.5, D4.6, D4.39, D4.40 | Each of those proposals, Gemini's own Turnip (D4.39) and report 11's other section 7 items (D4.40) is already done upstream or in the kit, impossible, or without evidence or against it: do not build them |
 | L4.5 | C1.4, D4.7, D4.8, D4.9, D4.38 | Report 08's choice: a patch set for GameNative, a pure-ARM64 preset and Android-native runners for the console games; an own Proton shrinks to content-pack CI; DroidDeck is tested, not rebuilt |
-| L4.6 | D4.1, D4.11, D4.9, C2.3, D4.21, D4.30 | Report 08's governor (B4, B5 of D4.9) becomes patches inside GameNative's own cap and power code, not a new module. Each app paces itself; what is shared is a small policy, one profile per game |
+| L4.6 | D4.1, D4.11, D4.9, C2.3, D4.21, D4.30 | Report 08's governor (B4, B5 of D4.9) becomes patches inside GameNative's own cap and power code, not a new module. Each app paces itself; what is shared is a small policy, one profile per game Refined by L4.22. |
 | L4.7 | D4.13, D4.14 | The real options go in as checks and per-game A/B tests, not as defaults |
 | L4.8 | D4.9, D4.15, D4.17, D4.18 | The kit follows report 11's order. Built: the harness (08 B9; 11 item 1), the watcher and classifier (08 B13), the NFL helper (08 B12; 11 item 8), the game profiles as manifests (11 items 5 and 6), and GameNative patches for item 2 in part (uploads off) and items 3 and 4. Not in the kit: pack CI for DXVK, VKD3D-Proton and FEX (08 B2; only F7 Wine is packed), DLLs by machine type (08 B1; 11 item 10; the kit only reads the machine type), the Triforce target (08 B11, rejected in D4.5) |
 | L4.9 | D4.15, D4.16 | No target is measured on the phone, so measuring comes before more building |

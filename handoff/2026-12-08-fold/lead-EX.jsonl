@@ -1,0 +1,3 @@
+{"staged": "EXD6", "why": "wave B's verifier: log.redact runs from line 241 to 255 (not 236-253); re-read 8 Dec"}
+{"staged": "EXD7", "why": "wave B's verifier: the run E log holds 28 app storage paths (not 36), grep-counted 8 Dec"}
+{"staged": "EXL8", "fix": [["from", "B4.1, B4.9, B4.12, D17.45", "B4.1, B4.9 (rejected), B4.12 (rejected), D17.45"]], "why": "the write's chain check: B4.9 and B4.12 are rejected builds; the step names them as dead ends, so they are written '(rejected)'"}
