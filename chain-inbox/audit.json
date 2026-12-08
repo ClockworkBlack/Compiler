@@ -3656,9 +3656,9 @@
    "nothing to fold in": 4
   },
   "research/adreno-830": {
-   "ready": 36,
-   "needs a label": 127,
-   "nothing to fold in": 43
+   "ready": 34,
+   "needs a label": 111,
+   "nothing to fold in": 39
   },
   "research/fps": {
    "ready": 75,
@@ -3691,7 +3691,7 @@
    "nothing to fold in": 7
   },
   "research/vulkan": {
-   "ready": 68,
+   "ready": 61,
    "needs a label": 9,
    "nothing to fold in": 2
   },
@@ -3711,7 +3711,7 @@
    "nothing to fold in": 5
   },
   "expert/mesa": {
-   "ready": 289,
+   "ready": 266,
    "needs a label": 0,
    "nothing to fold in": 2
   },
