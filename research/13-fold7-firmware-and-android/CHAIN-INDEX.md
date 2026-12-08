@@ -42,7 +42,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 2.1 Hardware | D10.24, D13.30, D15.33 |
+| 2.1 Hardware | D10.24, D11.2, D13.30, D15.33 |
 | 2.2 The Linux kernel | D10.9, D10.16, D10.17, M10.4, D13.28, D13.29, M13.13 |
 | 2.3 Treble: the vendor interface | **not cited yet** |
 | 2.4 Native user space | D10.37, M10.5, D12.49, D12.50, D19.47 |
@@ -128,7 +128,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | M10.1 |
+| 1. Bottom line | M10.1, D13.24 |
 | 2. Other corrections and findings that matter | **not cited yet** |
 | 3. Files | **not cited yet** |
 | 4. What the owner can do with this | **not cited yet** |

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 9; not cited: 2.
-- Sections: 67; in the chain: 37; not cited yet: 30.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 16 ready to fold in, 12 need a label first, 2 hold nothing to fold in.
+- Sections: 67; in the chain: 39; not cited yet: 28.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 14 ready to fold in, 12 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -61,7 +61,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | **not cited yet** |
-| 1. The builds that matter | D4.39, D12.24, D12.26, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
+| 1. The builds that matter | D4.39, D12.24, D12.26, D12.28, D12.29, D12.30, D12.31, D12.32, D12.52, M12.4, D17.41 |
 | · Banners-Turnip's five drivers (2 Dec 2026) | D12.25, D12.27 |
 | 2. What each app offers or ships | **not cited yet** |
 | 3. What each driver offers on an A830 | D11.27, M11.11, D12.44, D12.45 |
@@ -98,8 +98,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | **not cited yet** |
-| 1. A830 issues in Mesa's tracker | **not cited yet** |
-| · Issues in community trackers that touch the A830 | **not cited yet** |
+| 1. A830 issues in Mesa's tracker | D12.79 |
+| · Issues in community trackers that touch the A830 | (by its parent section) |
 | 2. Measurements on the same chip | M3.1, D12.23, D18.13, D18.14 |
 | · Ocarina of Time (Switch 2), from the FPS research | (by its parent section) |
 | · Synthetic and other workloads | (by its parent section) |

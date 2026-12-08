@@ -99,7 +99,7 @@ value that helped above), Drop stale LRZ depth › On. Then, in a busy village v
 Auto and share that log too.
 
 **What decides it:** Keep cave walls goes off by default in a later build only if, at that second spot, one test slider kept the roots and canopy whole with
-Keep cave walls off (the log's lost count within 10 % of Keep cave walls on), and the same slider stopped the fences flashing. Fences alone never turn it off.
+Keep cave walls off (by the screen recording: no frames with the roots or canopy missing; the log's 300-frame line, the share of reports that read 0, as a check), and the same slider stopped the fences flashing. *Corrected 8 Dec 2026 (audit of 3 Dec, chain D6.19):* judge Hold occlusion zeros by the recording and its "zeros written 1" count, not by "lost", which the build counts before the hold acts; "lost" within 10 % of Keep cave walls on stays the check for Dynamic state resend, Drop stale LRZ depth and the split. Fences alone never turn it off.
 The full plan, with three restart arms, is in [research/2026-12-02-build3/README.md](research/2026-12-02-build3/README.md), user action 9 and steps 14-15.
 
 ## Signing

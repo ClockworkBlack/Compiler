@@ -8,7 +8,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 - Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where each is in the app, and its state: in use, untested, unknown, ruled out, not available), **B** builds (idea, specified, built, run, proven, rejected) and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
 - Data carries the research labels: [F7] measured on a Fold 7 (the line says whose when it is not the owner's), [8E] another Snapdragon 8 Elite device, [other] different hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]. A dash marks a line that records missing data.
 - **Later links overrule earlier ones, and the phone's own logs overrule everything.** An overturned line stays, marked "Replaced by", "Withdrawn" or "Answered by"; each of links 1–8 ends with what later links changed.
-- Every data line's Source cell gives the report and section it was read from. Every link was checked line by line at its sources on 3 December; the desk reads, the exam's fixes and the later cross-checks were each read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
+- Every data line's Source cell gives the report and section it was read from. Every link was checked at its sources on 3 December; the desk reads, the exam's fixes and later cross-checks were read at their sources before they went in. Reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 or a later research track checked, and report 13's raw 01 only as [lead].
 - Each open item says what it needs and, before it runs, what we expect and why, so a result can surprise us.
 
 ## Asking it
@@ -23,7 +23,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 | [2. Recompiled ports](02-recompiled-ports.md) | What about ports with public source? | They are SSE-level code, so translation cost is small (D2.1); native builds exist (D2.2) | A ladder: native app, then self-built Windows ARM64, then Windows x64 (a plan; no recompiled port has run on the phone); classify each release, then route it (C2.1, C2.3) |
 | [3. Ocarina's runner](03-ocarina-runner.md) | Which runner for the Switch 2 Ocarina? | Banana Native on Qualcomm's own driver beat Turnip at the same spot, on an Adreno 840 phone (D3.1) and, about 20 % on the same chip, on an Odin 3 (L3.15); Galaxy S25 players' whole-log medians on their own Qualcomm driver fit, with no Turnip pair and another driver build (D3.19); press figures were frame-generated (D3.3) | Banana Native, system driver, frame generation off (C3.1) |
 | [4. What to build](04-what-to-build.md) | A new layer, one big app, or less? | The apps already hold most features (D4.1) and change weekly (D4.2); one APK would have to be GPL-3.0 (D4.23); Gemini's extra proposals fail their checks (D4.4, D4.5) | A thin shell plus separate apps; a kit and small patches; a fixed do-not-build list (C4.1–C4.4) |
-| [5. Heat](05-heat.md) | Why 3–5 fps on 1 December? | Every session started hot (D5.2); the system cut the GPU to as little as 160 of 1,200 MHz (D5.3); the frame rate followed that clock (D5.4, D5.5) | The logs measured a hot phone, not the game. Start cool or the run is void, and status 0 is not a cool start; no setting is known to lift the limit without root; the 2.0 GHz CPU ceiling is policy (C5.1–C5.13) |
+| [5. Heat](05-heat.md) | Why 3–5 fps on 1 December? | Every session started hot (D5.2); the system cut the GPU to as little as 160 of 1,200 MHz (D5.3); the frame rate followed that clock (D5.4, D5.5) | The logs measured a hot phone, not the game. Start cool or the run is void (status 0 is not a cool start); no setting is known to lift the limit without root; the 2.0 GHz CPU pair is a warm skin's step (C5.1–C5.21) |
 | [6. Ocarina's picture](06-ocarina-picture-and-build.md) | Why do objects flicker and pop? | Two draw losses are measured (D6.2, D6.11); the flicker has no proven cause on this older driver (D6.4) | F7 builds 3 and 4; two settings profiles; an A/B on the phone decides the rest (C6.1–C6.5) |
 | [7. The 30 fps floor](07-thirty-fps-floor.md) | Can either game hold 30? | Ocarina's caps are 60/30/20, and at a 30 cap a late frame waits for the next refresh, never a step to 20 (D7.1, D7.33, D7.34); open areas run about 20 even cooled (D7.2); GTA V was paced by its main thread on the one profiled handheld (D7.5) | Ocarina 30 in light scenes, 20 outdoors; GTA V capped at 30; a per-minute late-frame test proves a floor. None proven yet (C7.1–C7.8) |
 | [8. GTA V on the phone](08-gta-v-on-the-phone.md) | Why "Activation Required"? | Four faults stopped Rockstar's launcher and each was got past; of our patches only the launcher's memory ordering is shown to be needed (D8.3–D8.6, D8.17–D8.19); the working launcher still asks for a code (D8.9); Steam has no key for this copy (D8.10) | Blocked by the account, not by code. Enhanced has no CD key entry, so it should need none (untested), and its DirectX 12 probe passed on Turnip (D8.27): try Enhanced (C8.1–C8.6) |
@@ -43,7 +43,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 
 | Question | Follow |
 |---|---|
-| Why is Ocarina slow? | D5.2, D5.3 → L5.1 → C5.1; then D7.1, D7.2 → L7.1 → C7.1 |
+| Why is Ocarina slow? | D5.2, D5.3 → L5.1 → C5.1; D7.1 (replaced), D7.2 → L7.1 → C7.1; cool: D5.66, D5.72, D5.73 → C5.16 |
 | Why does Ocarina flicker? | D6.1, D6.4–D6.6, D6.13, D6.14 → L6.3; D6.15, D6.19, D6.33 → L6.9 → C6.3 → O9.3 |
 | Why do objects flash gold? | D6.1, D6.2, D6.11, D6.16, D6.17, D6.30 → L6.7 |
 | Why won't GTA V start? | D8.1 → L8.1 → L8.8 → D8.9 → L8.3 → D8.10, D8.20 → L8.4 → D8.26 → L8.13 → C8.3 |
@@ -59,7 +59,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 | How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.14, D7.15, D7.35 → L7.11 → C7.6 → O9.6 |
 | Why cap GTA V at 30 and not 40? | D5.8 → L7.2 → L7.13; D7.25 → L7.15; D7.5, D7.6 → L7.20 → C7.3; D7.36 → L7.28 |
 | Does a 30 cap drop Ocarina to 20? | D7.33, D7.34 → L7.1 → C7.1 |
-| Why 2.0 GHz on a cool phone? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |
+| Why 2.0 GHz on a cool phone? | D5.42, D5.58 → L5.29 → L5.30 → C5.17 |
 | Why does the heat step sit at 0.80? | D5.14, D5.18, D5.3 → L5.6; D5.38, D5.40, D5.42 → L5.22 → C5.3 → O9.1 |
 | Why did the GPU sit at its cap in menus? | D5.13, D5.50 → L5.5 → C5.2; D11.50 → L11.11; D18.24 → S18.7 |
 | What does run A decide? | D5.30, D5.54 → L5.28 → O9.2 |
@@ -74,4 +74,4 @@ This folder is the project's reasoning in a form that can be followed step by st
 - **Never renumber or reuse an ID.** If a line is overturned, keep it and mark it "replaced by" the new one; a standing line that rests on it then names the new one, or writes the old one as "ID (replaced)".
 - **A new topic** gets a new link file and a row in the spine. **A full link** continues in `NNb-name.md` (links 4, 5, 7, 8 and 10–19 do, with their maps): same link, its IDs numbered on (`f7 chain next N`), a budget of its own.
 - `kit/tests/test_chain.py` and `f7 chain check` check that every ID named here and in `STATE.md` is defined exactly once and still stands, that every data line carries a label, that every file link opens and that no page outgrows its budget.
-- **The exam** ([exam/](exam/README.md)) tests the chain: 52 questions in 13 disciplines, answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong). Its fixes went into the links; sit it again after a large change.
+- **The exam** ([exam/](exam/README.md)) tests the chain: 52 questions, answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong). Its fixes went into the links; sit it again after a large change.

@@ -8,6 +8,12 @@ The rest of [link 17](17-gamenative-settings.md), whose own file reached its bud
 |---|---|---|---|
 | D17.46 | GameNative #2567 (`41de9fd`, 5 Dec, in v1.4.2) changes the in-game upscaler, still Off by default: a new Automatic backend reads the FPS limiter's target, thermal headroom and battery temperature, with a "Cool when hot" toggle; the NPU backends are offered whenever the payload holds Qualcomm's QNN HTP skeleton V79 or V81, the `/dev/fastrpc-*` check removed. The commit says the NPU work is not "reachable on a device without a CDSP"; whether an app on this phone reaches the CDSP is unread | [doc] | GameNative commit 41de9fd (#2567) and `NeuralscaleSettings.kt` at 5e5103b, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
 
+## Settings: what can be changed without building anything
+
+| ID | Setting | Where | Effect | State | From |
+|---|---|---|---|---|---|
+| S17.34 | Auto-apply known config before Enhanced's first launch | Settings › Emulation › Auto-apply known config: off before the first launch, or open Edit container after it and check the set-up | On by default it replaces a new container's defaults with GameNative's known config at a game's first launch (D17.29), which can undo the probe's set-up (Wine 7014, VKD3D 3.1, Feature Level 12_0) | untested: read with O17.10 | D17.29, L17.1, C17.1 |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

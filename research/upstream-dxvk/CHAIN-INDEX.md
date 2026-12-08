@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 23; not cited: 12.
-- Sections: 228; in the chain: 70; not cited yet: 158.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 128 ready to fold in, 22 need a label first, 8 hold nothing to fold in.
+- Sections: 228; in the chain: 82; not cited yet: 146.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 118 ready to fold in, 21 need a label first, 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -87,24 +87,24 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** DXVK 04: from a D3D call to a GPU submission (CS thread, context, command buffers, flushing)
 - **Labels used:** [other] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D14.6
 
 | Section | Chain lines |
 |---|---|
 | The short version | D14.16 |
-| 1. The front end records closures, not Vulkan calls | **not cited yet** |
-| 2. The CS thread | **not cited yet** |
-| 3. DxvkContext: the state machine that records Vulkan | **not cited yet** |
-| · 3.1 State tracking and commit | **not cited yet** |
-| · 3.2 Render passes without render-pass objects | **not cited yet** |
-| · 3.3 Barriers and hazard tracking | **not cited yet** |
-| · 3.4 Hoisting: the init and transfer command buffers | **not cited yet** |
-| · 3.5 Other context duties | **not cited yet** |
-| 4. Submitting a command list | **not cited yet** |
+| 1. The front end records closures, not Vulkan calls | (the file as a whole) |
+| 2. The CS thread | (the file as a whole) |
+| 3. DxvkContext: the state machine that records Vulkan | (the file as a whole) |
+| · 3.1 State tracking and commit | (the file as a whole) |
+| · 3.2 Render passes without render-pass objects | (the file as a whole) |
+| · 3.3 Barriers and hazard tracking | (the file as a whole) |
+| · 3.4 Hoisting: the init and transfer command buffers | (the file as a whole) |
+| · 3.5 Other context duties | (the file as a whole) |
+| 4. Submitting a command list | (the file as a whole) |
 | 5. When DXVK decides to submit | D14.41 |
-| 6. The submission and completion threads | **not cited yet** |
-| 7. Every thread DXVK starts | **not cited yet** |
-| 8. Synchronisation primitives used across the stack | **not cited yet** |
+| 6. The submission and completion threads | (the file as a whole) |
+| 7. Every thread DXVK starts | (the file as a whole) |
+| 8. Synchronisation primitives used across the stack | (the file as a whole) |
 | 9. What this means in practice | D14.16 |
 
 ### 05-memory-resources-and-synchronization.md

@@ -2,6 +2,22 @@
 
 The rest of [link 14](14-dxvk.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 14 and number on from that file's (`python3 kit/f7.py chain next 14`); the two files are one link, read in order. `f7 chain link 14` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D14.45 | GameNative's Wrapper changes what DXVK sees, for every driver: it always adds textureCompressionBC, depthClamp and others, sets `exts->KHR_present_wait = exts->KHR_timeline_semaphore`, and fakes `KHR_push_descriptor` for DXVK and vkd3d; on Qualcomm's driver it also disables VK_EXT_line_rasterization for DXVK, fakes VK_KHR_pipeline_library for DXVK 2.7+ and blanks the float controls. So a Capability Viewer report is not what DXVK sees; its info log is | [doc] (the wrapper's source at HEAD); [lead] (the package on the phone: L12.22) | [Adreno 830 notes](../research/adreno-830/notes/translation-layers.md), "Requirements: what each layer needs" |
+
+## Where the sources disagree
+
+- **Does DXVK 3.x need a Vulkan 1.4 driver?** No, 1.3 plus 53 features (D14.1, L14.1). GameNative's track and the root README said 1.4; both now carry a 3 Dec correction.
+- **Does the container's DXVK frame-rate field work up to 2.x?** There is no such field, and GameNative removes DXVK_FRAME_RATE whatever set it (D17.42, D17.8), so no version is capped that way (C14.5). File 20 and FPS 04 say so; the track's README (finding 3) still speaks of the field.
+- **Did the 2048 MB budget hold memory on the Mali phone?** No: 512 and 2048 failed, and 1024 held only beside three wrapper patches (D14.43). FPS 04 says so; file 20 (section 6) and D17.18 still credit the 2048 pair.
+- **Is the swap chain mailbox whatever DXVK asks?** Not under Gamescope, which removes MESA_VK_WSI_PRESENT_MODE (D16.14, L14.12); file 20 now says so, and the log settles it (O14.2).
+- **Do Qualcomm's drivers lack pipeline libraries?** The stock builds do, the phone's own included; the app-loaded 891.14 lists them (D14.8, D14.9). STATE and file 20 now say so.
+- **Would a game on Qualcomm's driver plan for 11 GB?** No, about 15,100 MB; 11,327 MB is Turnip's heap (D11.19, L14.9). File 20's section 6 now carries the correction.
+- **In which order should newer versions be tried?** One change per step, as L14.15 now orders it (corrected 8 Dec): file 20's own order (D14.25), which the manifest (B14.3) and STATE's open item 3 copy, changed the version and dropped async in one step from gplasync 2.7.1-1 to plain 3.1.1.
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |
@@ -21,3 +37,9 @@ The rest of [link 14](14-dxvk.md), whose own file reached its budget on 8 Decemb
 | M14.13 | GameNative's DXVK list | [GameNative 03](../research/gamenative/03-components-for-the-adreno-830.md), section 4 | The DXVK versions GameNative offers an Adreno 830, with its corrected 'needs Vulkan 1.4' note (D14.1). |
 | M14.14 | The phone's own driver lines | [Banana Native log, 1 Dec](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), "lines 141-164 and 368" | The system driver's identity, features, pipeline-library and memory lines. |
 | M14.15 | ARM64EC and ARM64X DXVK builds | [DXVK 15](../research/upstream-dxvk/15-build-packaging-native-arm64x.md), section 4 | The cross files, packaging flags and CI jobs, and what the 3.2 release and its CI artifact hold (O14.9's answer). |
+
+## Changed by later links
+
+- Link 15's D15.40, D15.41: the probe's dxgi.dll is DXVK's by GameNative's code, and every listed DXVK is x86-64 (D14.15, D14.18, D14.40, L14.17).
+- Link 17's D17.42: no DXVK frame-rate field; Wine's output kept only with a debug setting (L14.13, C14.5, S14.1).
+- Link 2's D2.34 and D2.33 partly replaced D14.29 and answered O14.9.

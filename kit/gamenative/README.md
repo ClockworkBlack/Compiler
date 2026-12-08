@@ -1,8 +1,10 @@
 # GameNative patches (F7 build)
 
+> *Corrected 8 Dec 2026 (chain L16.22, C16.12, B16.1):* build the F7 app on GameNative's stable **v1.4.2, `5e5103b`** (GitHub › Actions › GameNative F7 build › Run workflow, `upstream_ref` `5e5103b20d92ba77490221592fa3bbcdd0bc09a7`; all six patches apply there, not built yet). Do not test the three APKs on `c1dc119` (`3686bc9`, `51f07a6`, `c0115b2`), nor anything on `f674209` (the 1.4.2 prerelease): they carry the 20261127 wrapper archives, which most likely fail to load V30 on a Samsung phone (GameNative #2562, fixed in `5e5103b`).
+>
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Five patches against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Six patches (0001–0006), made with `git format-patch` against GameNative master `c1dc119` (30 Nov 2026); all six also apply to v1.4.2, `5e5103b`, the base to build on now (chain D16.57). As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -27,9 +29,9 @@ The thresholds in `0001` are starting values. Tune them from bench logs: `f7 lad
 
 GitHub → Actions → **GameNative F7 build** → Run workflow. The APK is in the run's artifacts with a SHA256SUMS file; build logs and test reports are kept even when a step fails. The run also hands the APK over on the ref `refs/builds/gamenative-f7`, in 90 MB parts (GitHub's file limit is 100 MB): `git fetch origin refs/builds/gamenative-f7`, `cat <name>.apk.part-* > <name>.apk`, check `SHA256SUMS`, then sign it with your own key as for Banana Native F7 (`banana/scripts/sign_apk_v2.py`).
 
-**Built on 3 December 2026, not yet signed:** `GameNative-F7-c0115b2` (run 47146998748, patches 0001–0004 and 0006 on `c1dc119`; not 0005), side by side as `app.gamenative.f7`, target SDK 36, 168 MB, SHA-256 `5cebe903fd02a065e1cce935111c0e276e3b0dc5be144c232100c41d8df92567`. It is on `refs/builds/gamenative-f7` in two parts; the emulator install check next to the official app passed. Not yet run on the phone.
+**Built on 3 December 2026, not yet signed (do not test: on `c1dc119`, see the note at the top):** `GameNative-F7-c0115b2` (run 47146998748, patches 0001–0004 and 0006 on `c1dc119`; not 0005), side by side as `app.gamenative.f7`, target SDK 36, 168 MB, SHA-256 `5cebe903fd02a065e1cce935111c0e276e3b0dc5be144c232100c41d8df92567`. It is on `refs/builds/gamenative-f7` in two parts; the emulator install check next to the official app passed. Not yet run on the phone.
 
-**Built and signed on 2 December 2026:** `GameNative-F7-3686bc9` (run 46927910156, patches 0001–0004 on `c1dc119`, heat step at 0.80), signed with the owner's key (the same key as Banana Native F7), side by side as `app.gamenative.f7`. Not yet run on the phone.
+**Built and signed on 2 December 2026 (do not test further: on `c1dc119`, see the note at the top):** `GameNative-F7-3686bc9` (run 46927910156, patches 0001–0004 on `c1dc119`, heat step at 0.80), signed with the owner's key (the same key as Banana Native F7), side by side as `app.gamenative.f7`. *Corrected 8 Dec 2026 (chain D8.49, B16.2):* it ran once on 3 Dec, for Show CD key (above); no game was started in it.
 
 To keep the same signing key between builds (so a new build installs as an update), make a debug keystore once and save it as the repository secret `F7_DEBUG_KEYSTORE_B64`:
 

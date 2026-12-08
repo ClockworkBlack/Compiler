@@ -13,15 +13,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V Enhanced on the Fold 7 (DirectX 12)
 - **Labels used:** [other] [report] [inferred]
-- **Cited as a whole by:** D16.27
+- **Cited as a whole by:** D8.24, D16.27
 
 | Section | Chain lines |
 |---|---|
-| What is known | D17.13 |
+| What is known | D8.12, D17.13 |
 | What this kit adds for it | D8.41 |
 | Step 1: install Wine 7014 | (the file as a whole) |
 | Step 2: run the probe (about 10 minutes, no download) | D17.15 |
-| · Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run) | D8.27, D13.12, D15.31, D17.11 |
+| · Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run) | D8.27, D13.12, D15.5, D15.31, D17.11 |
 | Step 3: download Enhanced | (the file as a whole) |
 | Step 4: set Enhanced's container | (the file as a whole) |
 | Step 5: play | M15.6, D17.33 |
@@ -32,15 +32,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** F7 Wine: GameNative's Proton 11.0-2 arm64ec with the kit's patches
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D8.5, D8.7, D8.8
 
 | Section | Chain lines |
 |---|---|
 | Get the package | (by its parent section) |
-| Install and switch GTA V's container to it | (by its parent section) |
+| Install and switch GTA V's container to it | D8.18 |
 | See what happens | (by its parent section) |
 | Reading the result | (by its parent section) |
-| Device results | D8.39, D8.41, D8.43, M13.15 |
+| Device results | D8.6, D8.9, D8.15, D8.17, D8.19, D8.20, D8.25, D8.39, D8.41, D8.43, M13.15 |
 | Undo | (by its parent section) |
 | Changing the patches | (by its parent section) |
 

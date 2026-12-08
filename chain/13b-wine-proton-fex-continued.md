@@ -11,6 +11,12 @@ The rest of [link 13](13-wine-proton-fex.md), whose own file reached its budget 
 | D13.60 | Wine 12.0-rc1 was tagged on Friday 4 Dec 2026 (`42c95e6`, "Release 12.0-rc1"), the announced day, so rc1 has come on schedule five years running. Its `dlls/kernelbase/debug.c` still has the bug patch 0001 fixes (line 1769) | [doc] | https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1 (git ls-remote, 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
 | D13.61 | Droid-Deck/DroidDeck-Proton released 11-14.3 (prerelease) and 11-14.4 on 5 Dec; the copy at `xlulx/DroidDeck-Proton`, which report 08 cites, answers HTTP 404 | [doc] | https://github.com/Droid-Deck/DroidDeck-Proton/releases (tags checked 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "6 December 2026" and "4 December 2026" |
 
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O13.11 | Play through Rockstar's own launcher: which preset? Intermediate keeps TSO on for every program, and TSO for every program has timed the launcher's window out twice (Stability; the four TSO variables container-wide) | One launcher run under Intermediate; then Performance with `WINE_F7_FEX_EXACT=Launcher.exe,RockstarService.exe,GTA5_Enhanced.exe:tso` (patch 0011's form) | phone, Steam, owner; not a frame-rate test | Intermediate times the launcher's window out as Stability did [inferred]; the per-program form starts it, giving the game TSO only, without Intermediate's half-barrier TSO | C13.8, C8.4: which preset the launcher fallback for Enhanced (and Legacy without the stand-in) plays on |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

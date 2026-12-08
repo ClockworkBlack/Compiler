@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 39 ready to fold in, 179 need a label first, 54 hold nothing to fold in.
+- Sections: 425; in the chain: 218; not cited yet: 207.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 36 ready to fold in, 128 need a label first, 43 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -161,7 +161,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
-| · Inferences | (by its parent section) |
+| · Inferences | D19.58 |
 | · Gaps | (by its parent section) |
 | Switch emulators, and what carries over to Banana Native | **not cited yet** |
 | · Takeaway | **not cited yet** |
@@ -348,75 +348,75 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Adreno 830: silicon and microarchitecture, for the Galaxy Z Fold 7
 - **Labels used:** [F7] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.35
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims table | **not cited yet** |
+| Summary | (the file as a whole) |
+| Claims table | D11.2 |
 | Spec and measurement tables | (inside it) |
-| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet** |
+| · Table 1. The 830 against its neighbours (from the drivers unless marked) | (the file as a whole) |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
-| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet** |
+| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | (the file as a whole) |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
-| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet** |
-| 1. Identity and naming | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 3. Command processor, AQE, GMU and power features | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 7. Peak rates at 1.2 GHz | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | (the file as a whole) |
+| 1. Identity and naming | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 3. Command processor, AQE, GMU and power features | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 5. Memory system: UBWC, system cache, DRAM, addresses | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 7. Peak rates at 1.2 GHz | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | (the file as a whole) |
+| · Takeaway | (the file as a whole) |
+| · Cited Findings | (the file as a whole) |
+| · Inferences | (the file as a whole) |
+| · Gaps | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
+| Contradictions with the repository | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/stock-driver.md
 
 - **Title:** The Fold 7's own GPU driver: Qualcomm 512.800.39 on the Adreno 830, and what an update would change
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.24
 
 | Section | Chain lines |
 |---|---|
@@ -432,19 +432,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
 | Other tables | (inside it) |
-| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet** |
+| · Stock driver builds on Adreno 830 phones, oldest first | (the file as a whole) |
 | · Limits | D11.21, D11.22 |
-| · Memory | **not cited yet** |
-| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet** |
+| · Memory | (the file as a whole) |
+| · Formats (.64.8; .39 inferred the same, claim 17) | (the file as a whole) |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet** |
-| · The update path | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| · Driver defects reported in 2026 on Samsung's newer builds | (the file as a whole) |
+| · The update path | (the file as a whole) |
+| What the Fold 7 can use | (the file as a whole) |
+| Contradictions with the repository | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/translation-layers.md
 
@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet** |
 | Claims | **not cited yet** |
-| Requirements: what each layer needs, and what each driver offers | D14.3 |
+| Requirements: what each layer needs, and what each driver offers | D14.3, D14.45 |
 | WRAPPER_ variables | **not cited yet** |
 | What the Fold 7 can use | **not cited yet** |
 | · GTA V Enhanced (DirectX 12) | **not cited yet** |
@@ -553,7 +553,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | D7.28, D19.24 |
+| Verdicts | D7.28, D11.28, D11.29, D19.24 |
 | Cross-note questions | **not cited yet** |
 | · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | **not cited yet** |
 | · 2. What would an update to One UI 9 really add for apps? | **not cited yet** |

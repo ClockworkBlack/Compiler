@@ -2,16 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 3; not cited: 4.
-- Sections: 93; in the chain: 15; not cited yet: 78.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 1 ready to fold in, 68 need a label first, 9 hold nothing to fold in.
+- Files: 7; cited by the chain: 6; not cited: 1.
+- Sections: 93; in the chain: 28; not cited yet: 65.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 1 ready to fold in, 58 need a label first, 6 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-symptoms-causes-fixes.md`: 01. Symptoms, causes and fixes
-- `04-test-and-diagnosis.md`: 04. Test and diagnosis on the phone
-- `05-upstream-work.md`: 05. Upstream work: what has to change in Banana Native
 - `sources.md`: Sources
 
 ## Files
@@ -25,20 +22,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 0. Builds, and where to look | **not cited yet** |
-| 1. Objects vanish, blink or flicker | **not cited yet** |
-| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | **not cited yet** |
+| 1. Objects vanish, blink or flicker | (inside it) |
+| · 1.1 Walls, rocks, trees and fences vanish or blink (Qualcomm occlusion counts) | D6.4, D6.5, D6.13, D6.15 |
 | · 1.2 Occlusion counting must stay on | **not cited yet** |
 | · 1.3 Open flicker reports on Qualcomm drivers (tracker #546) | **not cited yet** |
 | · 1.4 Mesh draws through compute | **not cited yet** |
 | · 1.5 Lighting work out of order (fixed) | **not cited yet** |
-| 2. Pop-in: objects appear late | **not cited yet** |
+| 2. Pop-in: objects appear late | (inside it) |
 | · 2.1 Shaders built while you play | **not cited yet** |
 | · 2.2 Draws skipped while pipelines compile | **not cited yet** |
 | · 2.3 Effects missing or frozen the first time (compute) | **not cited yet** |
 | · 2.4 Prewarm, the profile's seed and the "Compiling shaders" hold | **not cited yet** |
 | · 2.5 The pipeline cache is lost or reset | **not cited yet** |
 | · 2.6 New scenery freezes the frame on a cold cache (compute mesh forms) | **not cited yet** |
-| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | **not cited yet** |
+| · 2.7 Distance sliders, Full vegetation and the game's own detail levels | D6.9 |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet** |
 | · 2.9 Items and effects | **not cited yet** |
 | 3. Objects turn gold, white, green or another wrong colour | **not cited yet** |
@@ -71,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. Short answer | D6.16 |
+| 1. Short answer | D6.6, D6.16 |
 | 2. The causes, ranked | D6.16 |
 | 3. How to tell which one it is | D6.17 |
 | 4. The leading causes in detail | (inside it) |
@@ -80,7 +77,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.3 Rank 3: Qualcomm's push-descriptor fault (PR #661) | **not cited yet** |
 | · 4.4 Rank 4: a 3D texture read as a 2D array (#267) | **not cited yet** |
 | · 4.5 Rank 5: the lightmap layer read as layer 0 | **not cited yet** |
-| · 4.6 Candidates from other runners, not yet seen on Banana | **not cited yet** |
+| · 4.6 Candidates from other runners, not yet seen on Banana | D6.34 |
 | 5. Ruled out | **not cited yet** |
 | 6. What has to happen upstream | **not cited yet** |
 | 7. Open questions | **not cited yet** |
@@ -100,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Leave these alone | D18.17 |
 | 5. Driver: System first, Turnip only as a test | **not cited yet** |
 | 6. First run and warm-up | M18.6 |
-| 7. Trade-offs | **not cited yet** |
+| 7. Trade-offs | D18.7 |
 | 8. Fold 7 specifics | **not cited yet** |
 | 9. Open questions | **not cited yet** |
 | Sources | **not cited yet** |
@@ -117,7 +114,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Tools in the release app | **not cited yet** |
 | 3. Log lines to search for | **not cited yet** |
 | 4. A/B switches | **not cited yet** |
-| 5. Test spots | **not cited yet** |
+| 5. Test spots | D6.4, D6.5, D6.15 |
 | 6. Counting methods | **not cited yet** |
 | 7. Reporting upstream | **not cited yet** |
 | Sources | **not cited yet** |
@@ -126,28 +123,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 05. Upstream work: what has to change in Banana Native
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D6.34
 
 | Section | Chain lines |
 |---|---|
-| 1. Where things stand | **not cited yet** |
-| 2. Fixed, but waiting for a release | **not cited yet** |
-| 3. Changes still needed | **not cited yet** |
-| 4. What we can do from here | **not cited yet** |
-| 5. What other runners of this game found, and Banana's status | **not cited yet** |
-| Sources | **not cited yet** |
+| 1. Where things stand | (the file as a whole) |
+| 2. Fixed, but waiting for a release | (the file as a whole) |
+| 3. Changes still needed | (the file as a whole) |
+| 4. What we can do from here | (the file as a whole) |
+| 5. What other runners of this game found, and Banana's status | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### README.md
 
 - **Title:** Objects: every object and item drawn in Ocarina of Time on Banana Native
 - **Labels used:** none
-- **Cited as a whole by:** D1.13
+- **Cited as a whole by:** D1.13, D6.3
 
 | Section | Chain lines |
 |---|---|
 | Update, 2 December: the owner's phone and the F7 build | (the file as a whole) |
-| Which settings to use when | D18.43 |
-| Bottom line | (the file as a whole) |
+| Which settings to use when | D6.8, D18.43 |
+| Bottom line | D6.5, D6.6 |
 | Files | (the file as a whole) |
 | How this was researched | (the file as a whole) |
 | Ground rules | (the file as a whole) |

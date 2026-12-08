@@ -2,6 +2,12 @@
 
 The rest of [link 19](19-dolphin-and-native-ports.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 19 and number on from that file's (`python3 kit/f7.py chain next 19`); the two files are one link, read in order. `f7 chain link 19` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D19.58 | Dolphin emulates the GameCube's CPU on one host thread (with Dual Core on, the GPU work runs on a second), so a CPU-bound game's speed follows one core's clock. The Adreno 830 study's emulator note: "Dolphin and the PS2/PS3 emulators are often CPU-bound, and Wild Life Extreme does not test CPU throttling. The ratio is a guide for GPU-bound cases only." No Dolphin run on this phone has read its CPU caps | [doc] (Dolphin's design, not read in its source here: the 3 Dec audit's reviewer, high confidence); [inferred] (the note) | [emulator note](../research/adreno-830/notes/emulator-ecosystem.md), "Inferences"; [audit 10](../audit/2026-12-03/10-dolphin-ports-next-data.md), finding 1 |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

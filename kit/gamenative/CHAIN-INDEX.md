@@ -2,14 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 3; cited by the chain: 2; not cited: 1.
-- Sections: 16; in the chain: 13; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- Files: 3; cited by the chain: 3; not cited: 0.
+- Sections: 16; in the chain: 16; not cited yet: 0.
+- The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `upstream-report-gta5-activation.md`: Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
 ## Files
 
@@ -26,21 +22,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Two ways past it | M8.2 |
 | · A. No build: wait longer (tried 3 December: stuck) | D8.32 |
 | · C. No build: let Valve's client update itself (next, about 15 minutes) | D8.33, D8.34, D8.35, D8.50 |
-| · B. The build: GameNative patch 0005 | D8.36, D8.37, M16.7 |
+| · B. The build: GameNative patch 0005 | D8.36, D8.37, D8.45, M16.7 |
 | The one-time start (C or B) | D8.38 |
 
 ### README.md
 
 - **Title:** GameNative patches (F7 build)
 - **Labels used:** none
-- **Cited as a whole by:** D4.17, D4.36
+- **Cited as a whole by:** D4.17, D4.36, D8.11, D8.21
 
 | Section | Chain lines |
 |---|---|
 | How they were checked | D4.36, D8.49, D16.37 |
 | Build | (by its parent section) |
 | Before installing | D16.40 |
-| GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
+| GTA V Legacy: "Activation Required" | D1.21, D8.1, D8.2, D8.3, D8.4, D8.5, D8.9, D8.22, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
 | Downloads in the background: patch 0006 | (by its parent section) |
 
@@ -48,10 +44,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D8.1, D8.4, D8.5, D8.15
 
 | Section | Chain lines |
 |---|---|
-| Issue A | **not cited yet** |
-| Issue B | **not cited yet** |
-| Related, same device (not part of either issue) | **not cited yet** |
+| Issue A | D8.3 |
+| Issue B | (the file as a whole) |
+| Related, same device (not part of either issue) | (the file as a whole) |

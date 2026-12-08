@@ -32,6 +32,45 @@ The rest of [link 7](07-thirty-fps-floor.md), whose own file reached its budget 
 | C7.10 | L7.29 | Report a frame's parts and each frame's refresh count first, fps second: fps alone hid the porch's 36 % fall in GPU time | Holds (8 Dec) |
 | C7.11 | L7.32, L7.33, L7.34 | Every interval on window or frame figures uses a block bootstrap or minute clusters; sample sizes come from a measured session spread, 6 pairs being the least that can show anything; "no effect" needs an equivalence margin set before the runs | Holds (8 Dec); the spread is O9.22. The kit's `f7 ab` and `floor_test()` do none of this yet (D7.36, D7.43) |
 
+## Corrected on 3 December 2026
+
+The morning's line-by-line check changed these lines; it overturned none, so it replaced no ID (the replacements came later that day: last section).
+
+- D7.2 said "stock settings": the path, forest-exit and Deku Tree readings had Keep cave walls at every third report, and the outdoor readings' cap and heat are not stated. The handheld is named: an AYN Odin 3.
+- D7.4 now says which build held 30 (a development build of DroidPlay Core) and that the source is a fact-checker's find.
+- D7.5 adds the profile's limits: "CPU-bound" held only with the GPU at its top clock.
+- D7.6 adds that the 30 cap was DXVK's limiter, not GameNative's, and what the post leaves unstated.
+- D7.7: the 62% is one benchmark run each way on a Xiaomi 17T Pro; Multiblock and TSO are added.
+- D7.9 describes the old rule, which stopped being the kit's verdict on 2 Dec (D7.14).
+- D7.10 names the AYN Thor behind the cost figures.
+- D7.11 names the AYN Odin 2 (Adreno 740, Turnip); its six kills were a debugging sequence.
+- D7.12: the "Galaxy tablet" is a Galaxy Tab S8 Ultra; the Galaxy S25 and the owner's caps in play are added.
+- D7.13 said GTA V was "not measured on a Fold 7 at all": uncontrolled crowd telemetry exists, but it is not a gameplay rate.
+- C7.3's status said "the game does not start yet": Legacy starts and stops at "Activation Required"; Enhanced has not been launched.
+- C7.6's status now says what the kit's floor test checks and what it does not.
+
+Later that day the source check of the added lines added D7.32 (the limiter's default of 60) and corrected L7.20, L7.21, C7.3 and L7.4's mark (`DXVK_CONFIG` still reaches DXVK's limiter), L7.22, L7.23, L7.26, L7.27, C7.7, C7.9, B7.1, D7.27 and D7.31.
+
+The exam then partly replaced D7.1 and D7.17 by D7.33 and D7.34 (no step at a 30 cap; 28.3 ms, not 31.7), moving L7.1, L7.6, L7.7, L7.11, L7.16 and C7.1; D7.29 regained the crash's base dependence; D7.5, D7.13, D7.16, L7.5, L7.8, L7.15, L7.20, L7.27 and C7.3 gained what it found.
+
+## Settings: what can be changed without building anything
+
+| ID | Setting | Where | Effect | State | From |
+|---|---|---|---|---|---|
+| S7.1 | Measure over wireless debugging, with the cable out | Settings › Developer options › Wireless debugging › on, then Pair device with pairing code; on the Chromebook `adb pair IP:PORT`, then `adb connect IP:PORT` with the address on the Wireless debugging screen; pull the cable before the run | A USB cable charges the phone, adds heat and spoils the watt readings (D7.30). The floor verdict voids a run only when a sample's battery status reads charging, so a cable on a full battery still passes (D7.14): unplug by hand | in use: the standing rule (C5.1); the 2 Dec Ocarina session was on the cable and is not a measurement (D5.40) | D7.30, D7.14, C5.1 |
+
+## Builds: what could be made, and what would prove it
+
+| ID | Build | Rests on | Proof | Status |
+|---|---|---|---|---|
+| B7.1 | One log digest per engine, over adb (later through Shizuku): engine version, driver, profile, the app's last log lines and its thermal trace for GameNative, Banana Native F7 and Dolphin, plus `cmd game list-modes` for each, so a floor verdict comes with the app's own step-down, kill and heat lines | D7.28, L7.11, D7.14 | The same digest comes out for all three engines after one run each, and beside a bench verdict it shows the step-down and kill lines L7.11 asks for (parts of kit gaps 7–9, O9.6) | idea: the design study's digest (05, "Diagnostics") and its roadmap items 4 and 5 (08); nothing written; B18.5's doctor would ask `list-modes` too |
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O7.1 | Does Samsung step GameNative's CPU cap with the skin as it stepped Banana Native's (the top clocks below headroom 0.73, 1,996 / 1,958 MHz at headroom 0.82: C5.17)? | At GTA V's first start (O9.4), cool and unplugged: `f7 heat check`, then with the game in front read `adb shell cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq` every few seconds for two minutes (the caps `f7 heat check` reads; not yet recorded over adb on this phone), beside `f7 bench`, which logs only the current clocks | phone, adb, cool start, game running | The same steps by headroom as Banana Native's (D5.58) [inferred], so the top clocks only while the skin stays under headroom 0.73; on a tablet a launcher was held at 62% within 14 s (D7.12) [other]; whether the policy keys on the app, its category or its load is unread | C7.7, L7.15, C7.3: whether GTA V's main thread gets the top clocks at all; a held ceiling makes the 43 fps stop rule harder to pass |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

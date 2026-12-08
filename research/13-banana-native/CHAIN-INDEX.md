@@ -28,7 +28,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. What Banana Native Is | (inside it) |
 | · 1.1 Identity | D18.1, D18.2 |
-| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D6.2, D18.3, D18.15, D18.23, M18.2 |
+| · 1.2 Version history (confirmed from release notes and LoveGame's tracking) | D4.2, D6.2, D18.3, D18.15, D18.23, M18.2 |
 | · 1.3 Related projects (same lineage) | **not cited yet** |
 
 ### 02-architecture.md
@@ -229,7 +229,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Why Banana Native's translator, and the app, are GPL-3.0-or-later | D4.23, M4.4, D18.37, D18.38, D18.48 |
 | 2. What it means for Banana Native F7 | D4.23, D18.39 |
 | 3. The shell's licence | D4.22 |
-| Compliance checklist | M18.9 |
+| Compliance checklist | D18.55, M18.9 |
 | 4. Legal exposure | D18.40 |
 
 ### design-patterns-and-engines/07-bleeding-edge.md

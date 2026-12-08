@@ -1,5 +1,7 @@
 # GTA V Legacy: start it once through Valve's full Steam client, on the phone
 
+> *Corrected 8 Dec 2026 (chain L16.22, C16.12, B16.1, O8.2):* `GameNative-F7-51f07a6` (below) is built on `c1dc119`, whose 20261127 wrapper archives most likely fail to load V30 on a Samsung phone (GameNative #2562): do not sign or test it. Route B needs patch 0005 rebuilt on GameNative's stable v1.4.2, `5e5103b` (`upstream_ref` `5e5103b20d92ba77490221592fa3bbcdd0bc09a7`), not on `f674209`, the prerelease. Route C ran on 3 Dec and stopped at *steamwebhelper is not responding* (chain D8.50); its next step is in [STATE.md](../../research/STATE.md), open item 7.
+>
 > *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 **Goal.** Do on the Fold 7 what people with *Activation Required* say fixes it on a Windows PC: start GTA V Legacy once through Valve's full Steam client (not GameNative's headless host), with Rockstar's own launcher, then go back to the normal fast setup. *Corrected 3 Dec 2026 ([README](README.md), "What is established"):* no source says a start through Steam on a PC clears this message; the one report (a Windows 11 PC) was cleared only by redeeming Steam's CD key in Rockstar's launcher. The reasons that stand: Rockstar Support's own steps need Legacy installed in Valve's client ([README](README.md), "Before asking Steam Support"), and, unproven, Valve's own `steam.exe` running next to Rockstar's launcher.
@@ -7,7 +9,7 @@
 **Status (3 December 2026):**
 - The logging run is done: two sessions on the evening of 2 December, official GameNative, F7 Wine 7013.
 - Steam does not crash. It waits on a download it cannot authorise, so it never starts the game.
-- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing. Not yet run on the phone. *Corrected 3 Dec 2026 ([README](README.md), "How they were checked"):* 0005 is written to remove that download; whether Valve's client accepts its manifest and skips the download is untested.
+- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing. Not yet run on the phone. *Corrected 8 Dec 2026 (chain L16.22):* do not sign it: rebuild the five patches on `5e5103b` (the note at the top). *Corrected 3 Dec 2026 ([README](README.md), "How they were checked"):* 0005 is written to remove that download; whether Valve's client accepts its manifest and skips the download is untested.
 
 ## Be clear about the odds first
 

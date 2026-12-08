@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 11; not cited: 3.
-- Sections: 111; in the chain: 20; not cited yet: 91.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 80 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
+- Sections: 111; in the chain: 31; not cited yet: 80.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 69 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -111,16 +111,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Vulkan 06: the drivers in 2026 (Mesa, Turnip and the vendors)
 - **Labels used:** [F7] [doc] [vendor] [report] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.35
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Mesa release by release (Vulkan highlights) | **not cited yet** |
+| The short version | (the file as a whole) |
+| 1. Mesa release by release (Vulkan highlights) | (the file as a whole) |
 | 2. Turnip, the open driver for Adreno | D12.43, M12.15 |
-| 3. The other Mesa drivers | **not cited yet** |
-| 4. Vendor drivers | **not cited yet** |
-| 5. How to tell which driver an app is really using | **not cited yet** |
+| 3. The other Mesa drivers | (the file as a whole) |
+| 4. Vendor drivers | (the file as a whole) |
+| 5. How to tell which driver an app is really using | (the file as a whole) |
 
 ### 07-translation-layers.md
 
@@ -224,17 +224,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Vulkan research: claims ledger
 - **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.24
 
 | Section | Chain lines |
 |---|---|
-| Specification and registry | **not cited yet** |
-| Presentation | **not cited yet** |
+| Specification and registry | (the file as a whole) |
+| Presentation | (the file as a whole) |
 | Drivers | D11.51 |
-| Translation layers | **not cited yet** |
-| Android, Adreno and Snapdragon | **not cited yet** |
-| Shaders, ML and tools | **not cited yet** |
-| Not confirmed (used only as leads) | **not cited yet** |
+| Translation layers | (the file as a whole) |
+| Android, Adreno and Snapdragon | (the file as a whole) |
+| Shaders, ML and tools | (the file as a whole) |
+| Not confirmed (used only as leads) | (the file as a whole) |
 
 ### sources.md
 

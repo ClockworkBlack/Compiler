@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 23; not cited: 23.
-- Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 99 ready to fold in, 207 need a label first, 42 hold nothing to fold in.
+- Files: 46; cited by the chain: 24; not cited: 22.
+- Sections: 494; in the chain: 170; not cited yet: 324.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 87 ready to fold in, 197 need a label first, 40 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -18,7 +18,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `notes/device-cooling-charging.md`: External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
 - `notes/device-fold7-thermal-envelope.md`: Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
 - `notes/device-samsung-software-levers.md`: Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
-- `notes/gap-power-budget.md`: Galaxy Z Fold 7: the sustained power budget in watts, and what frame-capped games draw
 - `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
 - `notes/gtav-measurements.md`: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - `notes/prior-device.md`: Device track: what the earlier research already says (ledger)
@@ -73,11 +72,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
+| Bottom line | D5.9 |
 | 1. What the hardware can sustain | (inside it) |
 | · 1.1 Cooling hardware | D5.8 |
 | · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
-| · 1.3 What the owner's phone allowed on 1 December | **not cited yet** |
+| · 1.3 What the owner's phone allowed on 1 December | D7.12 |
 | · 1.4 The time course | **not cited yet** |
 | · 1.5 The temperature ceiling | **not cited yet** |
 | · 1.6 CPU: the data conflict | **not cited yet** |
@@ -88,7 +87,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.2 Telling policy from heat on the owner's phone | **not cited yet** |
 | 4. Software switches | D5.47, D17.45 |
 | 5. Coolers | D5.51 |
-| 6. Charging | **not cited yet** |
+| 6. Charging | D5.53 |
 | 7. Passive measures and posture | **not cited yet** |
 | What changes against the earlier reports | **not cited yet** |
 | Open questions and what would settle them | **not cited yet** |
@@ -104,17 +103,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Bottom line | **not cited yet** |
 | 1. Where the project stands | D18.2, D18.3, D18.4, D18.24 |
-| 2. How the frame rate works in this game | **not cited yet** |
+| 2. How the frame rate works in this game | D7.1, D7.20 |
 | 3. What has been measured on this chip | **not cited yet** |
 | · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | **not cited yet** |
 | · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | **not cited yet** |
 | · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet** |
 | · 3.4 Thermal records, and how short they are | **not cited yet** |
 | 4. Why outdoor scenes sit at 20 | D3.20 |
-| 5. The levers, ranked | D18.12 |
+| 5. The levers, ranked | D7.3, D18.12 |
 | 6. Driver | D18.13, D18.17, D18.18 |
-| 7. Heat and clocks | D18.23 |
-| 8. Session survival in brief | **not cited yet** |
+| 7. Heat and clocks | D7.12, D18.23 |
+| 8. Session survival in brief | D7.11, D7.23 |
 | 9. Other runners as a plan B | M3.5 |
 | 10. What to expect on a Fold 7, scene by scene | **not cited yet** |
 | What changes against the earlier reports | **not cited yet** |
@@ -133,7 +132,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Where things stand | D1.14, D16.8 |
 | 2. What limits the frame rate | **not cited yet** |
 | 3. What has been measured | D7.38 |
-| 4. The cap: 30 against 40 | D17.27 |
+| 4. The cap: 30 against 40 | D7.18, D7.19, D17.27 |
 | 5. Stack settings | **not cited yet** |
 | 6. In-game settings | **not cited yet** |
 | 7. Session survival | D14.43 |
@@ -152,11 +151,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet** |
-| 1. What a capped 30 looks like on this phone | **not cited yet** |
-| 2. Refresh rate: which mode the panel is really in | D7.27, M7.1 |
-| 3. Where to cap, per stack | D7.32 |
+| 1. What a capped 30 looks like on this phone | D7.16, D7.17 |
+| 2. Refresh rate: which mode the panel is really in | D7.18, D7.27, M7.1 |
+| 3. Where to cap, per stack | D7.1, D7.19, D7.20, D7.32 |
 | 4. Adaptive caps | **not cited yet** |
-| 5. Frame generation | **not cited yet** |
+| 5. Frame generation | D7.10 |
 | 6. Upscaling and resolution | **not cited yet** |
 | 7. Counting frames honestly | **not cited yet** |
 | What changes against the earlier reports | **not cited yet** |
@@ -173,12 +172,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet** |
-| 1. Why memory belongs in a frame-rate study | **not cited yet** |
-| 2. Android 17's per-app memory limit (only after an update) | D7.29 |
-| 3. Ocarina on 12 GB and on 16 GB | **not cited yet** |
+| 1. Why memory belongs in a frame-rate study | D7.11 |
+| 2. Android 17's per-app memory limit (only after an update) | D7.24, D7.29 |
+| 3. Ocarina on 12 GB and on 16 GB | (inside it) |
 | · 3.1 The measured kills | **not cited yet** |
 | · 3.2 Settings in the released app | **not cited yet** |
-| · 3.3 Merged but unreleased | **not cited yet** |
+| · 3.3 Merged but unreleased | D7.23 |
 | · 3.4 The memory-map crash | **not cited yet** |
 | · 3.5 What to watch | **not cited yet** |
 | 4. GTA V | **not cited yet** |
@@ -209,9 +208,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet** |
-| 1. The definition | **not cited yet** |
+| 1. The definition | D7.9, D7.15, D7.16, D7.17 |
 | 2. Tools without root | **not cited yet** |
-| 3. The kit today | D7.35, D7.36, D7.37 |
+| 3. The kit today | D7.14, D7.35, D7.36, D7.37 |
 | 4. Day-one reads | **not cited yet** |
 | 5. The run protocol | **not cited yet** |
 | 6. The order of experiments | **not cited yet** |
@@ -484,7 +483,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · C. Energy per frame (inferred) | **not cited yet** |
 | · D. Display share (measured and derived) | **not cited yet** |
 | · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | **not cited yet** |
-| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | **not cited yet** |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | D5.88 |
 | Rule for the first five minutes of a capped run (inferred) | **not cited yet** |
 | Levers | **not cited yet** |
 | Contradictions with the earlier reports | **not cited yet** |
@@ -610,23 +609,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Banana Native and sibling runners: state on 2 December 2026, and every frame-rate setting
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.56
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | (the file as a whole) |
 | Claims | D4.31 |
-| Short verbatim quotes | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet** |
-| · B. Lever effects | **not cited yet** |
-| · C. Sibling runners on Adreno 830 | **not cited yet** |
-| Every frame-rate or pacing setting (exact names) | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Short verbatim quotes | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | (the file as a whole) |
+| · B. Lever effects | (the file as a whole) |
+| · C. Sibling runners on Adreno 830 | (the file as a whole) |
+| Every frame-rate or pacing setting (exact names) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/ocarina-measurements.md
 
@@ -637,12 +636,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | (the file as a whole) |
-| Claims | D3.19 |
+| Claims | D3.11, D3.19 |
 | Short verbatim quotes | (the file as a whole) |
 | Measurement tables | (inside it) |
 | · M1. Samsung phones and foldables (the nearest analogs to a Fold 7) | D3.19 |
 | · M2. AYN Odin 3 and OnePlus Pad 3 (Adreno 830, large devices) | (the file as a whole) |
-| · M3. POCO F7 Ultra (Adreno 830, 16 GB), Swap2-Native | (the file as a whole) |
+| · M3. POCO F7 Ultra (Adreno 830, 16 GB), Swap2-Native | D18.13 |
 | · M4. Other devices | (the file as a whole) |
 | · M5. Heat and session length, all devices | (the file as a whole) |
 | Scene ladder for Adreno 830 (rendered frames, no frame generation) | (the file as a whole) |
