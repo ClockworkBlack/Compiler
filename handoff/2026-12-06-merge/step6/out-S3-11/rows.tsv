@@ -1,0 +1,3 @@
+id	verdict	sources_read	finding	fix
+D14.86	ok	research/upstream-dxvk/07-pipelines-gpl-and-stutter.md section 6; src: dxvk git show 57d5a1e4 (2025-06-05, "Remove state cache", tag v2.7 first), tags v0.80 2018-09-23, v2.7 2025-07-05; chain show D14.19, D14.431	none	none
+D14.87	ok	research/upstream-dxvk/07-pipelines-gpl-and-stutter.md section 7; chain show D14.11	none	none
