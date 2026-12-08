@@ -46,7 +46,9 @@ class FrameStepsTest(unittest.TestCase):
 
     def test_no_app_log_is_not_zero(self):
         # the kit's own files and a logcat with no runner line are not the app's log
-        d = run_folder(extra={"summary.json": "{}", "frames.csv": "t_s,interval_ms\n", "logcat.txt": "boot\n"})
+        # (summary.md holds runner lines, as a report quoting a log might: still the kit's own file)
+        d = run_folder(extra={"summary.json": "{}", "frames.csv": "t_s,interval_ms\n", "logcat.txt": "boot\n",
+                              "summary.md": APP_LOG, "run.json": APP_LOG})
         fs = bench.frame_steps(d)
         self.assertIsNone(fs["steps"])
         self.assertEqual(bench.format_frame_steps(fs), "no app log")
@@ -70,8 +72,9 @@ class FrameStepsTest(unittest.TestCase):
         self.assertEqual(bench.frame_steps(d)["steps"], 2)
 
     def test_the_app_log_wins_over_logcat(self):
-        d = run_folder(APP_LOG, extra={"logcat.txt": "[nxlaunch] device x\n"})
-        self.assertEqual(bench.frame_steps(d)["app_log"], "Share-log.txt")
+        # "z-share.txt" sorts after "logcat.txt" by name, so only the logcat-last rule puts it first
+        d = run_folder(APP_LOG, name="z-share.txt", extra={"logcat.txt": "[nxlaunch] device x\n"})
+        self.assertEqual(bench.frame_steps(d)["app_log"], "z-share.txt")
 
 
 class CompareStepsTest(unittest.TestCase):
@@ -117,9 +120,14 @@ class AbStepsTest(unittest.TestCase):
         log.Session.current = None
         self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
         text = out.getvalue()
-        self.assertIn("- Frame step-downs, A: run 1: no app log; run 2: no app log", text)
-        self.assertIn("- Frame step-downs, B: run 1: 2, the first at 7.5 min; run 2: 2, the first at 7.5 min", text)
+        # the runs keep their numbers in the whole order, A B B A
+        self.assertIn("- Frame step-downs, A: run 1: no app log; run 4: no app log", text)
+        self.assertIn("- Frame step-downs, B: run 2: 2, the first at 7.5 min; run 3: 2, the first at 7.5 min", text)
         self.assertIn("copy each run's Share log", text)
+        with open(os.path.join(root, os.listdir(root)[0], "ab", "t", "ab-summary.json"), encoding="utf-8") as fh:
+            saved = json.load(fh)["frame_steps"]
+        self.assertEqual([fs["steps"] for fs in saved["b"]], [2, 2])
+        self.assertIsNone(saved["a"][0]["steps"])
 
 
 class ReportStepsTest(unittest.TestCase):

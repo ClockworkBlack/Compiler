@@ -318,12 +318,19 @@ def _load_summaries(dirs: List[str]) -> List[Dict]:
     return out
 
 
-def steps_lines(dirs: Dict[str, List[str]]) -> List[str]:
-    """Each arm's frame step-downs and minutes to the first, run by run, read now from the app's log in each run
-    folder (bench.frame_steps), so a Share log copied in after the run counts (FPS 07, section 3, gap 7)."""
+def arm_steps(dirs: Dict[str, List[str]]) -> Dict[str, List[Dict]]:
+    """Each arm's runs' frame step-downs, read now from the app's log in each run folder (bench.frame_steps), so a
+    Share log copied in after the run counts (FPS 07, section 3, gap 7). Each folder is read once."""
+    return {arm: [bench.frame_steps(d) for d in ds] for arm, ds in dirs.items()}
+
+
+def steps_lines(steps: Dict[str, List[Dict]], numbers: Optional[Dict[str, List[int]]] = None) -> List[str]:
+    """One line an arm: each run's step-downs and minutes to the first. numbers: each run's place in the whole
+    order (ab's run numbers); without it, runs count from 1 within the arm."""
     return [f"- Frame step-downs, {arm.upper()}: "
-            + "; ".join(f"run {i}: {bench.format_frame_steps(bench.frame_steps(d))}" for i, d in enumerate(ds, 1))
-            for arm, ds in dirs.items()]
+            + "; ".join(f"run {n}: {bench.format_frame_steps(fs)}"
+                        for n, fs in zip((numbers or {}).get(arm) or range(1, len(fss) + 1), fss))
+            for arm, fss in steps.items()]
 
 
 def cmd_compare(args) -> int:
@@ -331,7 +338,7 @@ def cmd_compare(args) -> int:
     for metric in stats.AB_METRICS:
         r = stats.compare(a, b, metric)
         print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
-    for line in steps_lines({"a": args.a, "b": args.b}):
+    for line in steps_lines(arm_steps({"a": args.a, "b": args.b})):
         print(line)
     log.get().record("compare", a=args.a, b=args.b)
     return EXIT_OK
@@ -383,6 +390,7 @@ def cmd_ab(args) -> int:
             s.info(f"Arm {arm_key.upper()} ({arm['label']}) is set in the app: {arm['in_app']}")
     runs: Dict[str, List[Dict]] = {"a": [], "b": []}
     dirs: Dict[str, List[str]] = {"a": [], "b": []}
+    numbers: Dict[str, List[int]] = {"a": [], "b": []}
     for i, key in enumerate(order, 1):
         arm = test[key]
         s.info(f"--- run {i}/{len(order)}: arm {key.upper()} ({arm['label']})")
@@ -406,6 +414,7 @@ def cmd_ab(args) -> int:
         sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"])
         runs[key].append(sm)
         dirs[key].append(out_dir)
+        numbers[key].append(i)
         f = sm["frames"]
         s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
                f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}")
@@ -417,10 +426,11 @@ def cmd_ab(args) -> int:
     for arm in ("a", "b"):
         verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
         lines.append(f"- Floor verdicts, {arm.upper()}: " + ", ".join(verdicts))
-    lines += steps_lines(dirs)
-    if any(bench.frame_steps(d)["app_log"] is None for ds in dirs.values() for d in ds):
-        lines.append("- For the step-downs, copy each run's Share log (the game's menu) into its run folder, then run "
-                     "'f7 compare --a A-FOLDERS --b B-FOLDERS'.")
+    steps = arm_steps(dirs)
+    lines += steps_lines(steps, numbers)
+    if any(fs["app_log"] is None for fss in steps.values() for fs in fss):
+        lines.append("- For the step-downs (Banana Native games), copy each run's Share log (the game's menu) into its "
+                     "run folder, then run 'f7 compare --a A-FOLDERS --b B-FOLDERS'.")
     for metric in stats.AB_METRICS:
         r = stats.compare(runs["a"], runs["b"], metric)
         results[metric] = r
@@ -432,7 +442,7 @@ def cmd_ab(args) -> int:
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(md)
     with open(s.path("ab", test["id"], "ab-summary.json"), "w", encoding="utf-8") as fh:
-        json.dump({"test": test, "results": results}, fh, indent=2, default=str)
+        json.dump({"test": test, "results": results, "frame_steps": steps}, fh, indent=2, default=str)
     print("\n" + md)
     s.artifact("A/B summary", out)
     return EXIT_OK
