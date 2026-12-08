@@ -7,7 +7,7 @@
 +      - name: Source archives of the exact tree (GPL-3.0-or-later, banana/NOTICE.md)
 +        # The APK's Corresponding Source travels with it: the tree it is compiled from (the base, the picks and the
 +        # patches: bn's HEAD), anything the steps above added to that tree, and the recipe (banana/ and this workflow).
-+        # git archive stamps the commit's time and xz runs on one thread, so the same tree gives the same bytes.
++        # git archive stamps the commit's time and xz runs on one thread, so the same commit gives the same bytes.
 +        run: |
 +          mkdir -p out/source
 +          git -C bn archive --format=tar --prefix=bn/ HEAD | xz -9 -T1 > out/source/banana-native-f7-src.tar.xz
@@ -32,13 +32,13 @@
              python3 -I compiler/banana/scripts/check_pack_fit.py official.apk out/*.apk --game "$g" | tee "out/pack-fit-$g.txt"
            done
  
-+      - name: COPYING and SOURCE.md beside the APK (banana/NOTICE.md)
++      - name: COPYING, NOTICE.md, LICENSES/ and SOURCE.md beside the APK (banana/NOTICE.md)
 +        env:
 +          REPO: ${{ github.repository }}
 +          SHA: ${{ github.sha }}
 +          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 +        run: |
-+          cp compiler/banana/COPYING out/COPYING
++          cp compiler/banana/COPYING compiler/banana/NOTICE.md out/ && cp -r compiler/banana/LICENSES out/LICENSES
 +          git -C bn log --reverse --format='%h %s' "$BASE_COMMIT"..HEAD > applied.txt
 +          python3 -I - compiler/banana/SOURCE.md out/SOURCE.md <<'EOF'
 +          import glob, os, re, subprocess, sys
@@ -62,8 +62,8 @@
 +                    "SOURCE_TABLE": "\n".join(rows)}
 +          for k in ("BASE_TAG", "BASE_COMMIT", "BANANA_REPO", "OFFICIAL_APK_URL", "OFFICIAL_APK_SHA256", "REPO", "SHA", "RUN_URL"):
 +              fields[k] = os.environ[k]
-+          text = re.sub(r"@([A-Z_]+)@", lambda m: fields.get(m.group(1), m.group(0)), text)
-+          left = sorted(set(re.findall(r"@[A-Z_]+@", text)))
++          text = re.sub(r"@([A-Z0-9_]+)@", lambda m: fields.get(m.group(1), m.group(0)), text)
++          left = sorted(set(re.findall(r"@[A-Z0-9_]+@", text)))
 +          if left:
 +              sys.exit(f"SOURCE.md: no value for {' '.join(left)}")
 +          open(dst, "w", encoding="utf-8").write(text)
@@ -72,11 +72,11 @@
        - name: Hand the APK over for signing (refs/builds/banana-f7)
          # The signing key stays off GitHub: the APK goes to a ref outside branches and tags, where the
 -        # session that holds the key fetches it, signs it and hands it to the owner.
-+        # session that holds the key fetches it, signs it and hands it to the owner. COPYING, SOURCE.md and
-+        # source/ go with it (GPL-3.0-or-later: banana/NOTICE.md).
++        # session that holds the key fetches it, signs it and hands it to the owner. COPYING, NOTICE.md, LICENSES/,
++        # SOURCE.md and source/ go with it (GPL-3.0-or-later: banana/NOTICE.md).
          run: |
            rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt out/apk-compare.txt out/pack-fit-*.txt handover/
-+          cp out/COPYING out/SOURCE.md handover/ && cp -r out/source handover/source
++          cp out/COPYING out/NOTICE.md out/SOURCE.md handover/ && cp -r out/LICENSES handover/LICENSES && cp -r out/source handover/source
            cd handover && git init -q && git add . \
              && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 build of ${{ github.sha }}"
            git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7
