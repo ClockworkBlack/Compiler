@@ -1,0 +1,5 @@
+id	verdict	sources_read	finding	fix
+O16.8	ok	chain show D17.1, D17.3, L16.25, D16.66; research/gamenative/02 section 2 (V30, 2.4.1-gplasync defaults)	none	none
+O16.9	ok	chain show D16.75, C1.5, D1.30; GameNative clone (tmp): origin/power-control-gpu-floor is still not an ancestor of v1.4.2 (7 Dec), so the expectation holds	none	none
+O16.10	ok	chain show D14.159 (partly replaced by D14.426, which changes only the regex-error part; the SteamDeck=1 Deck-list part stands); research/upstream-dxvk/14-app-profiles.md:15	none	none
+D17.1	ok	research/gamenative/02 section 2 and 'The answer first'; research/adreno-830/README.md section 3.4; translation-layers.md row translation-layers-41; GameNative clone: ContainerUtils.kt at v1.4.0, v1.4.1, f674209 (WRAPPER_ADRENO_8ELITE = Turnip Gen8 V30 in all); #2262 = 8f375e7e, 6 Nov, after v1.4.0 (5 Nov), so the cache is on from v1.4.1	none	none

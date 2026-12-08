@@ -2,3 +2,4 @@ id	verdict	sources_read	finding	fix
 O18.6	ok	chain show D18.27, D18.26, S18.4, B18.11	none	none
 O18.7	ok	chain show D18.50, D4.25, O19.25, B4.1, B4.4; research/13-banana-native/01-identity-and-history.md:L30 (v0.1.1 front-end launch); kit/f7kit/manifest.py:L194 (--es AutoStartFile)	none	none
 O18.8	ok	chain show D18.48, D18.35, D18.12, B18.1	none	none
+O18.9	ok	research/14-expert-measurement-gaps/README.md:L88; research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log (ADPF ... against 50.0 ms lines); chain show D10.106, O20.8	none	none
