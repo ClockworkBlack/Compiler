@@ -27,3 +27,8 @@ D19.105	ok	expert/dolphin/03 section 9 ("Page-table fastmem"); src: dolphin git 
 D19.107	ok	expert/dolphin/03 Pitfalls P6, section 9; src: dolphin Source/Core/Core/PowerPC/JitInterface.cpp:100-103 at the pin	none	none
 D19.108	ok	expert/dolphin/04 section 4 (tables, FallBackToInterpreter paragraph)	none	none
 D19.109	ok	expert/dolphin/04 section 4 (other FALLBACK_IF conditions, [inferred]); chain show D19.340	none	none
+D19.110	ok	expert/dolphin/05 section 8.2 (table); src: dolphin Android res/values/strings.xml:774-777 at the pin; chain show D19.9, S19.4	none	none
+D19.111	ok	expert/dolphin/05 section 8.2 (last paragraph: UsingUberShaders, only the two uber modes precompile); chain show S19.4, S19.5, D19.297	none	none
+D19.112	ok	expert/dolphin/05 section 10 (hash, accuracy setting); src: dolphin Source/Core/Common/Hash.cpp:377,428, Core/Config/GraphicsSettings.cpp:43-44, Android res/values/arrays.xml:229-238 at the pin	none	none
+D19.113	ok	expert/dolphin/05 section 10 (Cleanup); src: dolphin Source/Core/VideoCommon/TextureCacheBase.cpp:61-62 at the pin	none	none
+D19.114	ok	expert/dolphin/05 section 10 (Decoding, Other costs); src: dolphin Source/Core/Core/Config/GraphicsSettings.cpp:85-86,115-116,154-155 at the pin; chain show D19.293	none	none
