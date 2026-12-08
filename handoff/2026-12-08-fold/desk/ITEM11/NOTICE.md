@@ -16,7 +16,7 @@ This folder (`banana/`) builds **Banana Native F7**, a modified build of [Banana
 ## What this folder adds
 
 - `patches/`, `picks.tsv`, `pins.env`, `scripts/` and this notice are offered under GPL-3.0-or-later, the licence of the work they change as a whole. This line covers each patch; the patches' own headers carry no licence line.
-- No game file, `Lossless.dll`, GPU driver, signing key, firmware, key file, dump or pack is in this folder or in the APK. The source archive is upstream's whole tree as tagged, which holds upstream's per-game profiles and shader key tables (`dm/games/`), as upstream publishes them. The user supplies their own `Lossless.dll` on the phone, as upstream's notice says.
+- No game file, `Lossless.dll`, GPU driver, signing key, firmware, key file, dump or pack is in this folder or in the APK. Upstream's tree as tagged (named in `SOURCE.md`, and copied into `source/` only when a build is run with `source_archive`) holds upstream's per-game profiles and shader key tables (`dm/games/`), as upstream publishes them. The user supplies their own `Lossless.dll` on the phone, as upstream's notice says.
 
 ## Where the source is
 
@@ -24,6 +24,6 @@ Each build publishes, beside its APK (in the hand-over ref `refs/builds/banana-f
 
 - `COPYING`, `NOTICE.md` and `LICENSES/`: the licence and the notices.
 - `SOURCE.md`: what the APK was built from (the upstream commit, the picks and patches, this repository's commit and workflow, and where the packer stage came from).
-- `source/`: the Corresponding Source as archives: the exact tree the APK was compiled from, and this folder with the workflow at the same commit. A file over 45 MiB is split into parts; `SOURCE.md` says how to join them.
+- `source/`: our part of the Corresponding Source: every commit on top of upstream's release (the picks and our patches) as `git format-patch` files, any files the build added outside git, and this folder with the workflow at the same commit. Upstream's release itself is named in `SOURCE.md` (its tag, commit and repository) and is not copied, to keep each build small (the owner's choice, 8 Dec); a build run by hand with `source_archive` on also puts the exact tree in `source/`, split into 45 MiB parts, and `SOURCE.md` says how to join them.
 
 No signing key has to be disclosed: publishing an APK conveys no User Product, and Android installs a self-signed APK (GPLv3 section 6; the project's reading, not legal advice).

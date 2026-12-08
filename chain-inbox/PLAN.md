@@ -66,8 +66,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `16-gamenative-app.2.md` | 45,336 | 57,344 | 12,008 |  |
 | `17-gamenative-settings.md` | 59,416 | 57,344 | -2,072 | **full** |
 | `17-gamenative-settings.2.md` | 42,568 | 57,344 | 14,776 |  |
-| `18-banana-native.md` | 60,995 | 57,344 | -3,651 | **full** |
-| `18-banana-native.2.md` | 61,009 | 57,344 | -3,665 | **full** |
+| `18-banana-native.md` | 61,247 | 57,344 | -3,903 | **full** |
+| `18-banana-native.2.md` | 61,109 | 57,344 | -3,765 | **full** |
 | `18-banana-native.3.md` | 61,380 | 57,344 | -4,036 | **full** |
 | `18-banana-native.4.md` | 59,616 | 57,344 | -2,272 | **full** |
 | `18-banana-native.5.md` | 60,520 | 57,344 | -3,176 | **full** |
@@ -80,10 +80,10 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `20-measurement.md` | 57,966 | 57,344 | -622 | **full** |
 | `20-measurement.2.md` | 59,391 | 57,344 | -2,047 | **full** |
 | `20-measurement.3.md` | 9,889 | 57,344 | 47,455 |  |
-| `research/STATE.md` | 30,871 | 32,768 | 1,897 |  |
+| `research/STATE.md` | 30,991 | 32,768 | 1,777 |  |
 | `research/STATE.fixes.md` | 9,013 | 57,344 | 48,331 |  |
 | `research/STATE.history.md` | 5,728 | 57,344 | 51,616 |  |
-| `research/STATE.open-items.md` | 17,315 | 57,344 | 40,029 |  |
+| `research/STATE.open-items.md` | 17,671 | 57,344 | 39,673 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
 
@@ -108,7 +108,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 15 | 14 | 9 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (6), pool (1) | 27,399 B | - | D15.5, D15.8, D15.22, D15.40, D15.41, D15.43, C15.3, S15.14 |
 | 16 | 10 | 10 · 0 · 0 | pool (5), 2026-12-04-queue-labels (4), 2026-12-04-queue (1) | 9,807 B | - | D16.23 |
 | 17 | 6 | 6 · 0 · 0 | 2026-12-04-queue (4), 2026-12-04-queue-labels (1), pool (1) | 12,704 B | - | D17.33, S17.29 |
-| 18 | 39 | 30 · 7 · 2 | 2026-12-04-queue-labels (27), pool (11), 2026-12-04-queue (1) | 32,434 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
+| 18 | 39 | 30 · 7 · 2 | 2026-12-04-queue-labels (27), pool (11), 2026-12-04-queue (1) | 32,082 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
 | 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 20,162 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
 | 20 | 0 | 0 · 0 · 0 | - | 44,786 B | - | - |
 

@@ -14,7 +14,7 @@
 
 ## What the patch changes in the build
 
-1. **Source archives of the exact tree** (after "Online services' pinned sources"): `banana-native-f7-src.tar.xz`, a `git archive` of the patched tree the APK is compiled from; `banana-native-f7-src-extra.tar.xz`, only if an earlier step put files into that tree outside git; and `banana-f7-recipe.tar.gz`, `banana/` and the workflow at the pushed commit. Each goes into `out/source/` with `SHA256SUMS`, and one over 45 MiB is split into parts, because GitHub refuses a file over 100 MB in a push.
+1. **Our changes and the recipe; the tree only by hand** (after "Online services' pinned sources"; reworked 8 Dec for the owner's choice to leave the ~100 MB tree out): `banana-native-f7-changes.tar.gz`, every commit on top of the base tag (the picks and our patches) as `git format-patch` files, so the picks need no upstream pull-request ref; `banana-native-f7-src.tar.xz`, a `git archive` of the patched tree, **only** when the build is run by hand with the new **source_archive** switch on (never on a push); `banana-native-f7-src-extra.tar.xz`, only if an earlier step put files into that tree outside git; and `banana-f7-recipe.tar.gz`, `banana/` and the workflow at the pushed commit. Each goes into `out/source/` with `SHA256SUMS`, and one over 45 MiB is split into parts, because GitHub refuses a file over 100 MB in a push.
 2. **COPYING, NOTICE.md, LICENSES/ and SOURCE.md beside the APK:** copies `banana/COPYING`, `banana/NOTICE.md` and `banana/LICENSES/`, and fills in `banana/SOURCE.md`, into `out/`. It stops the build if a field has no value.
 3. **The hand-over** (`refs/builds/banana-f7`) now holds `COPYING`, `NOTICE.md`, `LICENSES/`, `SOURCE.md` and `source/` beside the APK. The run artifact `banana-native-f7-apk` keeps all of `out/`, so it carries them too (chain D18.81).
 
@@ -32,7 +32,7 @@ git commit -m "Banana Native F7: licence files, and the source beside each APK (
 git push
 ```
 
-2. On GitHub: **Actions › Banana Native F7 build**: the run the push started. It needs the same time as before plus the archive step: xz on the tree took 333 s (about 5.5 minutes, with a second xz running beside it) on this session's machine (MEASURED, one run), and a runner's time may differ.
+2. On GitHub: **Actions › Banana Native F7 build**: the run the push started. It needs about the same time as before (the tree's archive is not made on a push; made by hand with **source_archive**, xz on the tree took 333 s (about 5.5 minutes, with a second xz running beside it) on this session's machine (MEASURED, one run), and a runner's time may differ).
 3. When it has passed: `git fetch origin refs/builds/banana-f7 && git ls-tree -r --name-only FETCH_HEAD` lists `COPYING`, `SOURCE.md` and `source/...` (chain B18.14's proof). Read `build-info.txt` there before signing, as always.
 
 ## What that push starts, and what it costs
@@ -40,15 +40,17 @@ git push
 - **All three jobs run:** the build, the review export and the host tests, because the push changes `banana/` and the workflow (any branch).
 - **`refs/builds/banana-f7` is overwritten.** Today it holds build 5 with patch 0016 (`16d7c53`, 7 Dec; STATE "Fixes"), never run on the phone. The new build has the same pins, picks and patches, so it should be the same build with the licence files added (ESTIMATED: Gradle builds are not checked to be byte-identical). Without the `F7_DEBUG_KEYSTORE_B64` secret it gets a new signing key, as every run does.
 - **`refs/builds/banana-f7-review` is overwritten** by the same push (a review export, unchanged).
-- **Size:** the tree's archive is 95.6 MB (MEASURED on the v0.3.54 tree, xz -9), so each build adds about 100 MB to the hand-over ref and to the run artifact (ESTIMATED), in three parts. A session that fetches the ref to sign the APK downloads that too.
+- **Size:** by default (every push) the tree's archive is left out, the owner's choice of 8 Dec: `source/` holds the changes as patches and the recipe, small (the recipe alone is about the size of `banana/`, as `git archive` packs it; ESTIMATED). `SOURCE.md` points to upstream's tag `v0.3.54` (commit `41b24b42ee`) at `git.eden-emu.dev`. Run by hand with **source_archive** on, the tree's archive is added: 95.6 MB (MEASURED on the v0.3.54 tree, xz -9, one thread), about 100 MB a build in three parts, reproducible.
+- **The risk the pointer takes:** Banana Native is changing hands (the next release comes from a new team under a new key, STATE item 9), so upstream's repository could move or go. If `v0.3.54` stops being reachable while an F7 APK is offered, run the build by hand with **source_archive** on (the same commit gives the same archive).
 
 ## Your calls before the push
 
 - **The licence line for our own files:** `NOTICE.md` says the patches, `picks.tsv`, `pins.env` and `scripts/` are offered under GPL-3.0-or-later. Change it before the push if you want otherwise (it cannot be less than the GPL for what goes into the APK).
 - **The packer stage's third-party parts** (CPython, Capstone, python-lz4, SPIRV-Tools) are copied from the official APK and are not in the source archive; `SOURCE.md` says so (chain D18.82). Whether their sources and licence texts must also travel with the APK is open (the study's reading, not legal advice).
 - **GameNative F7 is not covered:** chain B18.14 asks for COPYING and SOURCE.md in `refs/builds/gamenative-f7` too, and its workflow is untouched here.
-- **Upstream's game profiles in a public ref:** the source archive is upstream's whole tree, `dm/games/` included (per-game profiles, shader key tables up to 24 MB, a cheats file), as upstream publishes it. Corresponding Source has to be complete, so leaving them out is no fix; if you would rather not have them in this repository, use the alternative below.
-- **The alternative** B18.14 names: move the hand-over and the artifacts off the public repository instead.
+- **Upstream's game profiles in a public ref:** only with **source_archive** on: then the archive is upstream's whole tree, `dm/games/` included (per-game profiles, shader key tables up to 24 MB, a cheats file), as upstream publishes it. By default they stay upstream's alone.
+- **The alternative** B18.14 names: move the hand-over and the artifacts off the public repository instead. **Decided 8 Dec:** the hand-overs stay public, without the tree's archive by default (as for GameNative F7).
+- **Checked 8 Dec** (the rework): the patch applies to the live workflow (`git apply --check`); the YAML parses and every shell step passes `bash -n`; both steps ran on a stand-in checkout in both modes, `SOURCE.md` filled with no marker left, and `git am` of the `changes/` patches on the base gave the built tree's id exactly (a binary change included). Not run on GitHub.
 
 ## In the same commit, or right after it (CLAUDE.md)
 
