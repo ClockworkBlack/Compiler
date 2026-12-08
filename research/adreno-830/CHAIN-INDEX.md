@@ -159,7 +159,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D1.5, D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
-| · Inferences | (by its parent section) |
+| · Inferences | D19.392 |
 | · Gaps | (by its parent section) |
 | Switch emulators, and what carries over to Banana Native | D11.145 |
 | · Takeaway | (by its parent section) |

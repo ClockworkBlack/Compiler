@@ -391,7 +391,7 @@ Staged lines, by what the evidence says of them:
 | research/turnip-adreno830 | 0 | 0 | 21 | 2 |
 | research/upstream-dxvk | 0 | 0 | 58 | 4 |
 | research/vulkan | 0 | 0 | 50 | 2 |
-| expert/dolphin | 0 | 0 | 51 | 1 |
+| expert/dolphin | 0 | 0 | 48 | 1 |
 | expert/dxvk | 0 | 0 | 116 | 0 |
 | expert/fex | 0 | 0 | 65 | 0 |
 | expert/mesa | 0 | 0 | 124 | 0 |
@@ -427,4 +427,4 @@ Staged lines, by what the evidence says of them:
 | chain-inbox/2026-12-08-exam | 0 | 0 | 0 | 0 |
 | chain-inbox/2026-12-08-step7 | 0 | 0 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 0 | 4 | 790 | 273 |
+| all | 0 | 4 | 787 | 273 |

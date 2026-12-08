@@ -49,17 +49,17 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `12-turnip-and-driver-loading.4.md` | 61,415 | 57,344 | -4,071 | **full** |
 | `12-turnip-and-driver-loading.5.md` | 59,560 | 57,344 | -2,216 | **full** |
 | `12-turnip-and-driver-loading.6.md` | 32,219 | 57,344 | 25,125 |  |
-| `13-wine-proton-fex.md` | 60,049 | 57,344 | -2,705 | **full** |
+| `13-wine-proton-fex.md` | 60,830 | 57,344 | -3,486 | **full** |
 | `13-wine-proton-fex.2.md` | 60,464 | 57,344 | -3,120 | **full** |
 | `13-wine-proton-fex.3.md` | 60,875 | 57,344 | -3,531 | **full** |
 | `13-wine-proton-fex.4.md` | 58,954 | 57,344 | -1,610 | **full** |
-| `13-wine-proton-fex.5.md` | 25,516 | 57,344 | 31,828 |  |
-| `14-dxvk.md` | 60,486 | 57,344 | -3,142 | **full** |
+| `13-wine-proton-fex.5.md` | 28,951 | 57,344 | 28,393 |  |
+| `14-dxvk.md` | 61,363 | 57,344 | -4,019 | **full** |
 | `14-dxvk.2.md` | 60,180 | 57,344 | -2,836 | **full** |
 | `14-dxvk.3.md` | 60,407 | 57,344 | -3,063 | **full** |
 | `14-dxvk.4.md` | 58,423 | 57,344 | -1,079 | **full** |
 | `14-dxvk.5.md` | 58,701 | 57,344 | -1,357 | **full** |
-| `14-dxvk.6.md` | 31,851 | 57,344 | 25,493 |  |
+| `14-dxvk.6.md` | 36,588 | 57,344 | 20,756 |  |
 | `15-vkd3d-proton.md` | 59,628 | 57,344 | -2,284 | **full** |
 | `15-vkd3d-proton.2.md` | 27,661 | 57,344 | 29,683 |  |
 | `16-gamenative-app.md` | 59,545 | 57,344 | -2,201 | **full** |
@@ -72,11 +72,11 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.4.md` | 59,616 | 57,344 | -2,272 | **full** |
 | `18-banana-native.5.md` | 60,520 | 57,344 | -3,176 | **full** |
 | `18-banana-native.6.md` | 8,110 | 57,344 | 49,234 |  |
-| `19-dolphin-and-native-ports.md` | 59,455 | 57,344 | -2,111 | **full** |
+| `19-dolphin-and-native-ports.md` | 60,367 | 57,344 | -3,023 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 60,077 | 57,344 | -2,733 | **full** |
 | `19-dolphin-and-native-ports.3.md` | 60,790 | 57,344 | -3,446 | **full** |
 | `19-dolphin-and-native-ports.4.md` | 58,237 | 57,344 | -893 | **full** |
-| `19-dolphin-and-native-ports.5.md` | 27,999 | 57,344 | 29,345 |  |
+| `19-dolphin-and-native-ports.5.md` | 34,383 | 57,344 | 22,961 |  |
 | `20-measurement.md` | 57,985 | 57,344 | -641 | **full** |
 | `20-measurement.2.md` | 59,391 | 57,344 | -2,047 | **full** |
 | `20-measurement.3.md` | 11,121 | 57,344 | 46,223 |  |
@@ -103,13 +103,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 10 | 15 | 13 · 2 · 0 | 2026-12-04-queue-labels (7), 2026-12-04-gemini-research (5), 2026-12-04-queue (1) | 40,407 B | - | D10.14, D10.20, D10.38, D10.51, C10.1 |
 | 11 | 27 | 22 · 4 · 1 | 2026-12-08-code-reads (11), 2026-12-04-queue-labels (7), 2026-12-04-queue (4) | 23,393 B | - | D11.7, D11.12, D11.28, D11.34, D11.35, D11.36, D11.37, D11.38 … |
 | 12 | 206 | 202 · 2 · 2 | 2026-12-04-queue-mesa-link12 (97), 2026-12-04-queue (80), 2026-12-04-queue-labels (20) | 7,450 B | 1 | D12.2, D12.3, D12.5, D12.9, D12.10, D12.12, D12.15, D12.16 … |
-| 13 | 105 | 98 · 6 · 1 | 2026-12-04-queue (84), pool (12), 2026-12-04-queue-labels (8) | 20,862 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
-| 14 | 143 | 131 · 11 · 1 | 2026-12-04-queue (111), 2026-12-08-code-reads (13), 2026-12-04-queue-labels (10) | 14,016 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.12 … |
+| 13 | 105 | 98 · 6 · 1 | 2026-12-04-queue (84), pool (12), 2026-12-04-queue-labels (8) | 16,646 B | 1 | D13.17, D13.18, D13.23, D13.29, D13.35, D13.42, D13.49, D13.51 … |
+| 14 | 143 | 131 · 11 · 1 | 2026-12-04-queue (111), 2026-12-08-code-reads (13), 2026-12-04-queue-labels (10) | 8,402 B | 1 | D14.1, D14.2, D14.3, D14.4, D14.6, D14.7, D14.9, D14.12 … |
 | 15 | 14 | 9 · 3 · 2 | 2026-12-04-queue (7), 2026-12-04-queue-labels (6), pool (1) | 27,399 B | - | D15.5, D15.8, D15.22, D15.40, D15.41, D15.43, C15.3, S15.14 |
 | 16 | 17 | 17 · 0 · 0 | 2026-12-08-code-reads (7), pool (5), 2026-12-04-queue-labels (4) | 8,232 B | - | D16.2, D16.9, D16.21, D16.23, D16.32, D16.47, D16.48 |
 | 17 | 17 | 17 · 0 · 0 | 2026-12-08-code-reads (11), 2026-12-04-queue (4), 2026-12-04-queue-labels (1) | 12,704 B | - | D17.6, D17.12, D17.15, D17.26, D17.33, D17.40, D17.41, D17.44 … |
 | 18 | 39 | 30 · 7 · 2 | 2026-12-04-queue-labels (27), pool (11), 2026-12-04-queue (1) | 32,082 B | - | D18.2, D18.3, D18.23, D18.24, D18.25, D18.29, D18.37, D18.46 … |
-| 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 20,162 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
+| 19 | 119 | 119 · 0 · 0 | 2026-12-04-queue (115), 2026-12-04-queue-labels (3), pool (1) | 12,866 B | 1 | D19.4, D19.7, D19.9, D19.10, D19.13, D19.14, D19.16, D19.26 … |
 | 20 | 0 | 0 · 0 · 0 | - | 43,535 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -170,7 +170,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | D4.23 | live | WD10, WD6, WD7, WD8, WD9 | Licences and keys, as corrected on 2 Dec 2026: GameNative GPL-3.0, Dolphin GPL-2.0-or-later, Wine LGPL-2.1+, FEX MIT. Banana Native's Android app is GPL-3.0-or- |
 | D14.6 | live | VFD24, VOD10, VOD11, ZDD16, ZDL1 | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.30 | live | CD5, JGD8, JGD9, VED20, VND12 | DXVK has one built-in profile for GTA V, 'GTA V performance issues', for an executable path ending in GTA5.exe: it sets d3d11.cachedDynamicResources=vi. There i |
-| C14.4 | live | JML1, VND5, VOD1, VQD4, ZDL1 | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
+| C14.4 | partly replaced | JML1, VND5, VOD1, VQD4, ZDL1 | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
 | B14.5 | live | VDL1, VED22, VED3, VOD19, ZED19 | Package an ARM64EC or ARM64X build of upstream DXVK (ARM64X: package-release.sh --build-arm64x) as a GameNative .wcp in CI, for an A/B against the x86-64 build  |
 | D19.31 | live | QUD32, QVD29, QWD21, QYD3, QZD5 | Not found: a Dolphin run of any game on a Fold 7, a run of NFL Street 2 on any Android device, a sustained Dolphin, PSP or PS2 figure from a bare 8 Elite phone, |
 | C7.1 | live | JED2, JEL1, TAL1, TAO4 | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (at Draw distance Auto 20 outdoors needs less work a frame, not more cooling |
