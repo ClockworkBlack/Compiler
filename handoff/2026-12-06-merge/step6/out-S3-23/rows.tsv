@@ -1,0 +1,14 @@
+id	verdict	sources_read	finding	fix
+D19.184	ok	expert/dolphin/03 section 6; src: dolphin Source/Core/Core/PowerPC/JitCommon/JitCache.h:121-122, JitCache.cpp:67-71, Source/Core/Core/Config/MainSettings.cpp:49 at the pin	none	none
+D19.185	ok	expert/dolphin/03 section 6; src: dolphin JitCommon/JitCache.h:193,199-200 at the pin	none	none
+D19.186	ok	expert/dolphin/03 section 6; src: dolphin JitArm64/JitArm64Cache.cpp:94-111, JitArm64/Jit.cpp:212,990 at the pin	none	none
+D19.187	ok	expert/dolphin/03 section 8; src: dolphin PowerPC/JitInterface.h:93-98, JitInterface.cpp:311-345 at the pin	none	none
+D19.188	ok	expert/dolphin/03 section 8; src: dolphin git show 94070473 (author 2026-08-09, commit 2026-08-22), merge-base --is-ancestor 94070473 refs/tags/2609 = no; JitBase.h:83,133-135	none	none
+D19.189	ok	expert/dolphin/03 section 10; src: dolphin Source/Core/Common/MemoryUtil.cpp:36-54,96-118 at the pin	none	none
+D19.191	ok	expert/dolphin/03 section 10; src: dolphin JitCommon/JitBase.h:77-81, JitBase.cpp:231-238,272,290-295 at the pin	none	none
+D19.193	ok	expert/dolphin/03 section 11; src: dolphin MainSettings.cpp:457; grep DebugModeEnabled/MAIN_ENABLE_DEBUGGING under Source/Android: no match; strings.xml:442,448-452; CommonPaths.h:71,73	none	none
+D19.194	ok	expert/dolphin/03 section 11; src: dolphin Source/Core/Common/JitRegister.cpp:32-49, MainSettings.cpp:283; git show 713dfb41 (2025-10-26), in tag 2512, not in 2509	none	none
+D19.195	ok	expert/dolphin/03 section 11; src: dolphin Source/Core/Common/Logging/Log.h:81-91, LogManager.cpp:109,236; chain show D19.240	none	none
+D19.196	ok	expert/dolphin/03 section 12; src: dolphin Jit64Common/Jit64Constants.h:23, CachedInterpreter.cpp:41; Android strings.xml:703	none	none
+D19.197	ok	expert/dolphin/03 "How to check"; src: dolphin JitArm64/Jit.h:60, CachedInterpreter.h:57, Interpreter.cpp:333, JitArm64/JitAsm.cpp:78; chain show D19.240	none	none
+D19.198	partly	expert/dolphin/03 "How to check" (L343), expert/dolphin/04 "How to check" (L291); src: dolphin Tools/run-unit-tests-android.sh; chain show D19.233	The figures and script are right, but the row says notes 03 and 04 both say the total is "probably not 0 even when every case passes"; only 03 says that. 04 L291 says only "which sums every entry's exit status, the pushed Sys/ folder included"	Replace "the expert's notes 03 and 04 "How to check" already say it is a sum, probably not 0 even when every case passes" with "the expert's notes 03 and 04 "How to check" already say it is a sum of every entry's exit status, the pushed Sys/ folder included, and 03 adds that it is probably not 0 even when every case passes"

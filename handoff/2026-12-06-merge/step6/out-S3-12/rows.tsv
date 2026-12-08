@@ -26,3 +26,5 @@ D14.180	ok	expert/dxvk/09-vulkan-requirements-and-drivers.md, Qualcomm and Turni
 D14.181	ok	expert/dxvk/09-vulkan-requirements-and-drivers.md, Invariants (I3, I5); chain show D14.92, D14.4	none	none
 D14.182	ok	expert/dxvk/11-bleeding-edge-2026.md section 7; src: dxvk git log --author=Piliaiev --since=2026-01-01 at the pin: c42bd323 and 2097f566 (first in v3.0), 0cfe0898 (first in v3.2); chain show D14.438, D14.439	none	none
 D14.183	ok	expert/00-ai-rules.md, DXVK; src: dxvk AGENTS.md:22-23 at the pin; mesa AGENTS.md:8 (Assisted-by: LLM) at d6cc2dc; chain show D14.74	none	none
+D14.186	ok	expert/dxvk/05-dxbc-spirv-compiler.md section 6; src: dxvk src/dxvk/dxvk_shader_ir.cpp:2032 (getCode) and 2099-2125 (the ~20% comment, the three-flag test) at 736e80be	none	none
+D14.187	ok	expert/dxvk/05-dxbc-spirv-compiler.md section 6; src: mesa src/freedreno/vulkan/tu_device.cc:540 (shaderFloat16), :673 (shaderFloatControls2), :1039-1064 (independence ALL, A8XX f16 preserve, f32 flush, RTE f32) at d6cc2dc2e495; src/freedreno/common/freedreno_devices.py:1570-1576 (Adreno 830 is CHIP.A8XX)	none	none
