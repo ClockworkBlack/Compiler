@@ -9,5 +9,15 @@
     "time": "2026-12-08T01:50:55",
     "session_id": "session_01XRAVDRLUwjypMfFdQejqUM",
     "from_session_id": "session_01XRAVDRZ6EEaNg5PnPSfxUz"
+  },
+  {
+    "n": 2,
+    "name": "Compiler \u00b7 resume 2 \u00b7 After the fold: owner's calls and the\u2026 \u00b7 opus/high/medium",
+    "path": "/home/user/Compiler/handoff/2026-12-08-fold/tbr/handoff/handovers/2026-12-08-after-the-fold-owner-s-calls-and-the-nex-2.md",
+    "format": "document",
+    "model": "opus/high",
+    "effort": "medium",
+    "time": "2026-12-08T04:08:44",
+    "session_id": null
   }
 ]
