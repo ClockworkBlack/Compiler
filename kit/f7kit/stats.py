@@ -149,12 +149,15 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     # minute: its few frames could swing a minute's late share, and it would count as a whole judged minute (D20.72,
     # D20.97). Its frames are left out like minute 1's. A whole last minute ends within GAP_MS of its end, or a gap
     # over 1 s, which fails the floor anyway, would follow it.
+    # The capture's end is its last frame, a gap's frame included: a freeze that ends the run covers its minute and
+    # fails the floor, and must not turn that minute into a stub (a whole minute dropped, the run VOID, not FAIL).
+    t_end = max(times_s) if len(times_s) else 0.0
     if buckets:
         m_last = max(buckets)
-        if last_t[m_last] < (m_last + 1) * 60 - GAP_MS / 1000.0:
+        if t_end < (m_last + 1) * 60 - GAP_MS / 1000.0:
             stub = buckets.pop(m_last)
             out["stub_minute"] = {"minute": m_last + 1, "frames": len(stub),
-                                  "seconds": _r(last_t[m_last] - m_last * 60, 1)}
+                                  "seconds": _r(t_end - m_last * 60, 1)}
     gaps = len(gap_list)
     out["gaps_over_1s"] = gaps
     out["longest_gap_ms"] = _r(max(x for _, x in gap_list), 1) if gap_list else None

@@ -338,8 +338,11 @@ class Bench:
                 self.overruns += 1  # the 128-frame window moved past us: an unknown number of frames lost
                 self.s.debug("frame window overrun: polling slower than the layer's 128-frame history")
                 if self._overruns_fh is not None:   # kept in the run folder, so `f7 report` re-judges with it (D7.43)
-                    self._overruns_fh.write(json.dumps({"t": round(time.time() - self.start_wall, 1),
-                                                        "frames_in_window": len(ts)}) + "\n")
+                    # t: seconds since the bench began (the samples' clock); t_s: the frames' clock, as frames.csv
+                    self._overruns_fh.write(json.dumps({
+                        "t": round(time.time() - self.start_wall, 1),
+                        "t_s": round((ts[0] - self.t0_ns) / 1e9, 3) if self.t0_ns is not None else None,
+                        "frames_in_window": len(ts)}) + "\n")
                     self._overruns_fh.flush()
                 prev = None
             else:
@@ -721,7 +724,7 @@ def read_overruns(out_dir: str) -> int:
     try:
         with open(os.path.join(out_dir, "summary.json"), encoding="utf-8") as fh:
             return int(json.load(fh).get("overruns") or 0)
-    except (OSError, ValueError, AttributeError):
+    except (OSError, ValueError, AttributeError, TypeError):
         return 0
 
 

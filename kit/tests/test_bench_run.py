@@ -154,7 +154,7 @@ class CaptureLoopTest(unittest.TestCase):
         with open(os.path.join(out_dir, "overruns.jsonl"), encoding="utf-8") as fh:
             kept = [json.loads(ln) for ln in fh if ln.strip()]
         self.assertEqual(len(kept), sm["overruns"])
-        self.assertTrue(all("t" in k for k in kept))
+        self.assertTrue(all("t" in k and k["t_s"] is not None for k in kept))
         with contextlib.redirect_stdout(io.StringIO()) as md:
             cli.cmd_report(argparse.Namespace(run_dir=out_dir))
         with open(os.path.join(out_dir, "summary.json"), encoding="utf-8") as fh:

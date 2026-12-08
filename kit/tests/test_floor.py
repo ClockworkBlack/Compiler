@@ -69,6 +69,21 @@ class FloorTest(unittest.TestCase):
         self.assertEqual((r["result"], r["judged_minutes"]), ("strict", 20))
         self.assertNotIn("stub_minute", r)
 
+    def test_a_freeze_that_ends_the_run_is_no_stub(self):
+        # the review of 8 Dec: 30 fps to 1,258 s, then one 1.9 s interval as the run's last frame. Its minute is
+        # whole in time, so it stays judged and the freeze fails the run (not VOID with 19 judged)
+        for last in (1259.9, 1261.0):
+            times, ivs, x = [], [], 0.0
+            while x + 1 / 30 <= 1258.0:
+                x += 1 / 30
+                times.append(x)
+                ivs.append(1000 / 30)
+            ivs.append((last - times[-1]) * 1000)
+            times.append(last)
+            r = stats.floor_test(times, ivs, 30)
+            self.assertEqual((r["result"], r["judged_minutes"]), ("fail", 20), (last, r["reasons"]))
+            self.assertNotIn("stub_minute", r)
+
     def test_two_percent_late_is_practical(self):
         r = stats.floor_test(*run(31, late_every=50), 30)
         self.assertEqual(r["result"], "practical", r["reasons"])
