@@ -1,0 +1,21 @@
+item	verdict	fix	source read
+VVD9	accept		staged row chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40; expert/fex/02 section 4.4; D13.236, D13.238, L13.50 (chain show); kit/wine/patches/0009 (FEX_MEMCPYSETTSOENABLED)
+VVD14	amend	Name D13.288, not D13.228: '7 Dec reason holds: D13.288 holds the fact ('FEX doesn't support partial faulting REP instructions', OpcodeDispatcher.cpp); its only addition, that RCX, RSI and RDI are not left at the faulting element of a REP MOVS or STOS, spells what that quote means'. D13.228 is FEX's RDRAND errata for Oryon parts and holds no REP fact; the checked field already names D13.288	staged row expert-fex-link13-02.md:43; expert/fex/02 section 4.7; D13.228, D13.288 (chain show); HELD.tsv 7 Dec reason (names D13.288)
+VWD4	accept		staged row expert-fex-link13-03.md:36; expert/fex/02 'How to check' (asm_tests, 64bit_asm_tests, 32bit_asm_tests, instcountci_tests, instcountci_update_tests)
+VWD12	accept		staged row expert-fex-link13-03.md:39; expert/fex/03 section 1 (SSA local to a block, phi nodes removed in e6db2d0b9, IRValidation NodeIsLive.MemClear())
+VWD13	amend	Classes are 14, not 12: '(IR.json's size: 445 ops in 14 classes and 28 IR types at efe2bb7, counted again; correct, but no bearing on running a game)'. The staged row and expert/fex/03 section 1 both give 14 classes and list all 14 (Misc ... Backend); HELD.tsv's 7 Dec reason says 14	staged row expert-fex-link13-03.md:40; expert/fex/03 section 1; HELD.tsv 7 Dec reason
+VWD15	accept		staged row expert-fex-link13-03.md:41; expert/fex/03 section 1 (32-entry constant pool per block, Inline field, no CSE)
+VWD20	accept		staged row expert-fex-link13-03.md:43; expert/fex/03 section 5 (bit 31 immediate, bit 30 kill, PhysicalRegister 3-bit class + 5-bit register, 24cb02f4f)
+VXD4	accept		staged row expert-fex-link13-04.md:37; expert/fex/03 'How to check' (FEXOpt multi-instruction cases); AUDIT.md row (touches D13.57)
+VXD5	accept		staged row expert-fex-link13-04.md:38; expert/fex/03 'In flux at the pin' (x87 cleanup series July 2026, 6d4c80adf, 56dd47052; tag-word fixes Sept); FOLDED.tsv VWD23 -> D13.192
+VXD31	accept		staged row expert-fex-link13-04.md:48; expert/fex/04 'Pitfalls' P1 (stale EmitJITCode comment, x28) and P5 (sub + cbz)
+VYD28	accept		staged row expert-fex-link13-05.md:40 ([inferred], report); expert/fex/05 'Pitfalls' P3 (#6083, #4729, 'inferred from their titles'); L13.77 (chain show: FEX_X87REDUCEDPRECISION=0 in a custom preset copied from Intermediate), first commit b48d7612 of 7 Dec (git log -S); HELD.tsv VYD11 (web-only PRs)
+WED21	accept		staged row expert-fex-link13-11.md:37; expert/fex/11 section 5 line 363 (FormatVersion hashed into the machine bucket; 42, 43, 52); D13.60, D13.62, D13.64, D13.175 (chain show). MachineBucketData and the DiskCache.cpp line are not in the report; the pinned tree is not in this container
+WFD5	accept		staged row expert-fex-link13-12.md:36; expert/fex/12 section 1; D13.293, D13.161, D13.178 (chain show); HELD.tsv WDD27
+WFD9	accept		staged row expert-fex-link13-12.md:37; expert/fex/12 section 3.3 (6646a5cc7, 25 Aug 2026, DoubleWide); D13.18 (chain show)
+WFD12	accept		staged row expert-fex-link13-12.md:38; expert/fex/12 section 3.5 (9d3c38866, 12 Jul 2026, SupportsSVE128 in Crypto.cpp); D10.173 (no sve), D13.142 (SVE forced off under Wine), D13.23 (partly replaced by D10.173) (chain show)
+VRD3	accept		staged row expert-fex-link3.md:20; expert/fex/10 section 7 (guest_test_runner.py, five tries, 125, 8f0f22cfb Nov 2026); D13.272 (chain show)
+QED1	accept		staged row expert-link13.md:18; expert/01 section 3 (export tables); D13.111, D13.112, D13.115 (chain show). Note: BTCpuSimulate is in the staged row but not in expert/01's libwow64fex list; immaterial to a hold
+XLL2	accept		staged row research-13-wine-proton-link13.md:29; FOLDED.tsv XLD7 -> D13.360 (7 Dec); D13.360 ([lead] for the v9-v10 layout), D4.14, O13.7, L13.59, D13.35, D13.49 (chain show)
+JFL1	accept		staged row research-13-measurement-gaps-link13.md:22; research/13-measurement-gaps/notes/gap-cpu-heat-budget.md 'Levers' ranks 2, 6, 7; FOLDED.tsv JFD1, JFD3, JFD4; O17.14, C7.3, L5.86, L5.75 (partly replaced by D5.181), D5.181, D5.214, D1.9 (chain show)
+UYL2	accept		staged row research-link13-02.md:40; FOLDED.tsv WAD2 -> D13.60; D13.60 (chain show: 43 at FEX-2611.1)
