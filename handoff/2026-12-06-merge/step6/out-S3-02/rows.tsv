@@ -23,3 +23,5 @@ O9.29	ok	chain-inbox/2026-12-04-gemini-research-2/verification/verify-V2.md pros
 O9.30	ok	chain show L5.45, C5.21 (three arms, HAL block every 2 s, logcat for SIOP lines)	none	none
 O9.31	ok	logs/2026-12-04-013335-fold7-oot-run-a.log L17352 (last pace line, headroom 0.99 = 44.7 °C by headroom = (skin - 15) / 30, D5.56-D5.57); logs/2026-12-04-0214-thermalservice-after-run-a.txt L27 (SKIN 42.0, status 3); chain show D5.166 (SEVERE about 42, LIGHT about 38), L5.46, L5.47	none	none
 O9.32	ok	chain-inbox/2026-12-05-predictive-models/predictions.tsv KP48 (0.66-0.73, 10 minutes, bare title screen); chain show D5.176 (0.69-0.71; run E 0.61-0.65 then 0.68-0.69), C5.24, C5.7 (0.70), C5.29, D5.192 (0.55 set on 5 Dec)	none	none
+O9.33	ok	chain show C5.25, C5.23 (each open on O9.33)	none	none
+O9.34	ok	banana/patches/0015 header L28 and L229-248 ('[vk] automatic settings:' lines); chain show L6.14 (holds 20 where 29-30), D6.41 (cap share 0.85), D6.23 (Settings › Display › Automatic settings), D5.105 (run E house: GPU cap 900 on 92 lines, 967 on 21, 1,200 on 25)	none	none
