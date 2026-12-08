@@ -2,6 +2,12 @@
 
 The rest of [link 17](17-gamenative-settings.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 17 and number on from that file's (`python3 kit/f7.py chain next 17`); the two files are one link, read in order. `f7 chain link 17` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D17.46 | GameNative #2567 (`41de9fd`, 5 Dec, in v1.4.2) changes the in-game upscaler, still Off by default: a new Automatic backend reads the FPS limiter's target, thermal headroom and battery temperature, with a "Cool when hot" toggle; the NPU backends are offered whenever the payload holds Qualcomm's QNN HTP skeleton V79 or V81, the `/dev/fastrpc-*` check removed. The commit says the NPU work is not "reachable on a device without a CDSP"; whether an app on this phone reaches the CDSP is unread | [doc] | GameNative commit 41de9fd (#2567) and `NeuralscaleSettings.kt` at 5e5103b, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

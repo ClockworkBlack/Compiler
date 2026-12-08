@@ -2,6 +2,24 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 8 December 2026: the source pool's digest of 4–7 December
+
+The source pool's digest ([DIGEST.md](pool/DIGEST.md), runs of 4–7 Dec), its lines read again at their sources where GitHub answered, overturned these; GameNative 1.4.2 and its #2562 most (chain D16.52, D16.53, L16.22).
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (GameNative F7 patches) | "None has run on the phone"; "0004 (Show CD key) has never run"; two F7 APKs | 3686bc9 ran on 3 Dec and Show CD key got *CancellationException* (chain D8.49, B16.2); a third APK, `c0115b2`, adds patch 0006, a download wake lock (chain D16.51) |
+| `research/STATE.md` (the Legacy row, open item 7) | Route C next | Route C ran on 3 Dec and stopped at *steamwebhelper is not responding* (chain D8.50); next, the restart with GPU acceleration off (chain O8.1, L8.20) |
+| `research/STATE.md` (GameNative F7 patches, open item 12); `chain/16-gamenative-app.md` S16.2, B16.1, C16.2, O16.3, L16.20 | Build the F7 app on the prerelease's `f674209`, an optional step; install the prerelease APK; the 20261127 archives failed only on a Mali tablet | The 20261127 archives need `libandroid.so`, which a game process cannot load on Samsung phones (#2562): the three `c1dc119` APKs and the prerelease APK most likely fail with V30. Build on the release `5e5103b`, needed before any F7 test, and install only `gamenative-v1.4.2.apk` (chain L16.22, C16.12) |
+| `chain/16-gamenative-app.md` L16.4, C16.3, B16.4, O16.5, O16.1 | The Adreno archive is unchecked; give a failing archive the fork's hand fix | Checked: it carries the entry (D16.54); upstream's #2562 is the fix, so B16.4 is rejected and O16.5 answered |
+| `chain/04-what-to-build.md` C4.4 | No GameNative F7 patch has run on the phone | 0004 ran once, in 3686bc9 (chain D8.49) |
+| `research/STATE.md` (the Enhanced row); `chain/08-gta-v-on-the-phone.md` D8.48, C8.4 | GameNative has never started Enhanced | Other owners' Fold 7s log 120 GameNative sessions, median 59, not shown in gameplay (chain D8.51, L8.21) |
+| `research/STATE.md` (open item 4); `chain/13-wine-proton-fex.md` L13.10, C13.3, B13.5; `chain/08-gta-v-on-the-phone.md` C8.2 | Wine 12.0-rc1 and the freeze are set for 4 Dec | rc1 was tagged on 4 Dec with patch 0001's bug still in it; the freeze has begun (chain D13.60) |
+| `chain/13-wine-proton-fex.md` D13.18 | FEX-2612 is not out | Released 4 Dec (chain D13.58); GameNative 1.4.2 still gives 2611-gn-13 |
+| `chain/16-gamenative-app.md` D16.2, D16.48, L16.21, C16.1, S16.1, O16.2 | No 1.4.2 date; 1.4.1 could go back over 1.4.2 (the same versionCode) | v1.4.2 came on 7 Dec with versionCode 30, so the move is one-way twice over (chain D16.55, L16.23) |
+| `chain/12-turnip-and-driver-loading.md` L12.2, O12.11, C12.11; `chain/07-thirty-fps-floor.md` L7.25; `chain/10-phone-platform.md` L10.5; `research/STATE.md` (the phone) | #2520 is only in a prerelease; whether the stable 1.4.2 keeps V30 is open | v1.4.2 has #2520 and keeps V30 (chain D16.52, D12.76) |
+| `chain/16-gamenative-app.md` L16.2, D16.45 | 1.4.2 adds little the F7 base needs | It adds #2562, which an F7 app on this phone needs (chain L16.22) |
+
 ## Stale statements fixed on 8 December 2026: error bars, and the branches merged on 4 December
 
 The expert pass on the measurement gaps ([its long form](14-expert-measurement-gaps/staged-2026-12-05/README.md); chain D11.53, L11.28, C5.19) and the merged branches' facts, read again at their sources (chain D8.49, D8.50, D16.51), overturned these.

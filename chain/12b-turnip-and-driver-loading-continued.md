@@ -2,6 +2,20 @@
 
 The rest of [link 12](12-turnip-and-driver-loading.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 12 and number on from that file's (`python3 kit/f7.py chain next 12`); the two files are one link, read in order. `f7 chain link 12` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D12.76 | At GameNative v1.4.2 (`5e5103b`, 7 Dec), `ContainerUtils.kt` still gives an Adreno 83x `WRAPPER_ADRENO_8ELITE = "Turnip Gen8 V30"` (lines 60 and 113–119), as at `f674209`; neither `ContainerUtils.kt` nor `DefaultVersion` changed between the tags, so a new container gets the prerelease's defaults (FEX 2611-gn-13, Wine proton-11.0-2-arm64ec-13, the same VKD3D). The FPS limiter's default target is still 60 (`DEFAULT_FPS_LIMITER_TARGET_HZ`, `XServerScreen.kt` line 330) | [doc] | GameNative at f674209 and 5e5103b, `ContainerUtils.kt`, `DefaultVersion.java`, `XServerScreen.kt`, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "7 December 2026" |
+| D12.77 | `whitebelyash/mesa-tu8`, V30's source fork, was archived (read-only) by 4 Dec 2026; its `gen8` branch still points at `d185f62a24`. WinNative-Emu's WinNative, Drivers and Components repositories were archived the same week, so WN-Turnip (D12.32) gets no new builds either | [doc] | [DIGEST](../research/pool/DIGEST.md), "4 December 2026" (the archived state); git ls-remote of https://github.com/whitebelyash/mesa-tu8, 8 Dec 2026 (the branch head) |
+| D12.78 | Banners-Turnip released builds from v27.0.0-20261204 to -20261205-r3, from Mesa main of 4–5 Dec (commits `88cac0c` to `d2ae4da`); each lists Vulkan 1.4.368 and 20 files and reads "checked by CI, not tested on a device". Tags go on to v27.0.0-20261208-r2 | [doc] | https://github.com/The412Banner/Banners-Turnip/releases (tags by git ls-remote, 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "5 December 2026" (the notes) |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L12.24 | D12.77, D12.60, L12.4, C12.3 | With `mesa-tu8` archived, "Turnip Gen8 V30" will never gain the KGSL zero-timeout fix, Mesa's 4 Nov LRZ fix or 64-wide waves under that name: those reach GameNative only as another driver (V38, a Banners build). So V30's known faults are fixed for good, and the driver A/B (C12.3, O12.2) is the only route to them [inferred] |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

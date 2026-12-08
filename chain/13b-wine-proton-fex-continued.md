@@ -2,6 +2,15 @@
 
 The rest of [link 13](13-wine-proton-fex.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 13 and number on from that file's (`python3 kit/f7.py chain next 13`); the two files are one link, read in order. `f7 chain link 13` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D13.58 | FEX-2612 was released on 4 Dec 2026 (tag `de8cb3e`, on `76adaa0`); its notes name new JIT support, AVX-IFMA and AVX-VNNI-INT8 among it. FEX-2611.1 (11 Nov, `37d37a7`) was a minor stable bump: an ImageTracker config fix, a Windows forced assert and a CPUID crash. GameNative v1.4.2 still gives new containers 2611-gn-13 (D12.76) | [doc] | https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612 (tags by git ls-remote, 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "5 December 2026" (the notes) |
+| D13.59 | GameNative's proton-wine released five 11.0-3 test builds from 26 Nov to 3 Dec. The newest, `proton-11.0-3-20261203` (`4e69a3f`, #158: x86-64 Linux Wine uses the server's userspace ntsync region), still rejects a lowercase drive letter in `QueryFullProcessImageNameW` (`dlls/kernelbase/debug.c` line 1845): the bug patch 0001 fixes | [doc] | https://github.com/GameNative/proton-wine/releases; the tag's `dlls/kernelbase/debug.c`, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "4 December 2026" |
+| D13.60 | Wine 12.0-rc1 was tagged on Friday 4 Dec 2026 (`42c95e6`, "Release 12.0-rc1"), the announced day, so rc1 has come on schedule five years running. Its `dlls/kernelbase/debug.c` still has the bug patch 0001 fixes (line 1769) | [doc] | https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1 (git ls-remote, 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
+| D13.61 | Droid-Deck/DroidDeck-Proton released 11-14.3 (prerelease) and 11-14.4 on 5 Dec; the copy at `xlulx/DroidDeck-Proton`, which report 08 cites, answers HTTP 404 | [doc] | https://github.com/Droid-Deck/DroidDeck-Proton/releases (tags checked 8 Dec 2026); [DIGEST](../research/pool/DIGEST.md), "6 December 2026" and "4 December 2026" |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |

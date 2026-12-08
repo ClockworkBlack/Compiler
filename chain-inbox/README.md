@@ -4,11 +4,11 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 
 ## What is here
 
-Folded on 8 December 2026 and gone from here: the phone's runs of 3–4 Dec (now [research/12-fold7-heat-fix/runs-2026-12-04](../research/12-fold7-heat-fix/runs-2026-12-04/README.md)), the expert pass on the measurement gaps (now [research/14-expert-measurement-gaps/staged-2026-12-05](../research/14-expert-measurement-gaps/staged-2026-12-05/README.md)) and the facts of the branches merged on 4 Dec (checked at their sources and folded into links 5, 7, 8, 10, 11, 16 and 18).
+Folded on 8 December 2026 and gone from here: the phone's runs of 3–4 Dec (now [research/12-fold7-heat-fix/runs-2026-12-04](../research/12-fold7-heat-fix/runs-2026-12-04/README.md)), the expert pass on the measurement gaps (now [research/14-expert-measurement-gaps/staged-2026-12-05](../research/14-expert-measurement-gaps/staged-2026-12-05/README.md)) the facts of the branches merged on 4 Dec (checked at their sources and folded into links 5, 7, 8, 10, 11, 16 and 18), and the source pool's digest of 4–7 Dec, staged as `2026-12-08-pool-digest` (GameNative 1.4.2 and its #2562, Enhanced's crowd telemetry, Wine 12.0-rc1, FEX-2612, VKD3D-Proton 3.2, Banners-Turnip v27, mesa-tu8 archived; folded into links 7, 8, 12, 13, 15, 16, 17 and 18, the IDs D7.45, D8.51, L8.21, D12.76–D12.78, L12.24, D13.58–D13.61, D15.45, D15.46, L15.20, D16.52–D16.57, L16.22, L16.23, C16.12, O16.7, D17.46, D18.54 and O18.10).
 
 | Folder | Holds | State |
 |---|---|---|
-| [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
+| [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source. PD1–PD265 (4–7 Dec) were read on 8 Dec: those that move a chain line went in through the staged digest (above); the rest touch no chain line |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

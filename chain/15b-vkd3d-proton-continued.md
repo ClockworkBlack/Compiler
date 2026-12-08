@@ -2,6 +2,19 @@
 
 The rest of [link 15](15-vkd3d-proton.md), whose own file reached its budget on 8 December 2026. Its lines belong to link 15 and number on from that file's (`python3 kit/f7.py chain next 15`); the two files are one link, read in order. `f7 chain link 15` shows both.
 
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D15.45 | VKD3D-Proton 3.2 was released on 4 Dec 2026 (tag `v3.2` = `16ff748b`). Its notes: "Descriptor heap now default … The older descriptor buffer path is still well supported". In code, `de580e7` turns `VK_EXT_descriptor_heap` from opt-in into opt-out (`VKD3D_CONFIG=no_descriptor_heap`); it stays an optional extension, used only when the driver lists it | [doc] | https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2; commit de580e7, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
+| D15.46 | v3.1 to v3.2 is 113 commits, none aimed at Turnip or Qualcomm. The one change to sample shading is general (`87983f34`, "Do not explicitly enable sample shading": drivers may skip it where nothing uses it); the others in this area are wave32 workarounds for two more games and memory-type fixes | [doc] | git log v3.1..v3.2 of https://github.com/HansKristian-Work/vkd3d-proton and its diff, read 8 Dec 2026; [DIGEST](../research/pool/DIGEST.md), "5 December 2026" |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L15.20 | D15.45, D15.46, D12.54 | No driver on this phone lists `VK_EXT_descriptor_heap` (D12.54), so 3.2's new default does not engage here and 3.2 takes its older path, as 3.1 did [inferred]. Its other 112 commits still change code, so L15.12's rule stands: probe again before any version past 3.1 |
+
 ## Where the detail is
 
 | ID | Topic | Read | What is there |
