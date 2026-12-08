@@ -1,0 +1,2 @@
+id	verdict	sources_read	finding	fix
+D18.99	ok	research/memory-maps/03-the-fold-7-map-budget.md:L21 (section 1 table, row 1488), L93, L100; research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:L1,L1488,L1490	none	none

@@ -1,0 +1,5 @@
+source_notes	id	target_file	target_line	verdict	sources_read	why	old	new
+handoff/2026-12-06-merge/step6/fixout-K07/notes.tsv	O8.4	research/STALE-FIXED.md	149	accept	research/STALE-FIXED.md line 149	The row names O8.4 only in a list of lines rewritten after the merge; no claim of it moves with K07's edits. No change, as the note says.		
+handoff/2026-12-06-merge/step6/fixout-K07/notes.tsv	O9.1	research/STATE.open-items.md	7	accept	research/STATE.open-items.md line 7; kit/f7kit/verify.py lines 299-301	Both say O9.1 is answered; edit 8 changes only a pointer in its How to get it cell. No change.		
+handoff/2026-12-06-merge/step6/fixout-K07/notes.tsv	O9.6	research/14-gemini-measurement-gaps/README.md	46	accept	research/14-gemini-measurement-gaps/README.md line 46	'O9.6, C7.6 | No A/B winner below four runs per arm' does not touch gap 8 or gap 5. No change.		
+handoff/2026-12-06-merge/step6/fixout-K07/notes.tsv	D10.116	research/STALE-FIXED.md	137	accept	research/STALE-FIXED.md line 137	The row records D10.116's fact being corrected (its partial replacement), not its Source pointers; edits 15-17 change only pointers. No change.		
