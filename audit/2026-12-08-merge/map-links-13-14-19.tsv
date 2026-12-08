@@ -1,0 +1,165 @@
+ours_id	action	merged_id	note
+D13.24	same	D13.24	BASE keeps the withdrawn copy; its text is lost there, ours restored the "Was:" text (not copied: page 1 full)
+D13.58	same	D13.18, D13.302, D13.347	FEX-2612 tagged 4 Dec (D13.18), its AVX-IFMA/VNNI-INT8 (D13.302), 2611.1 CPUID fix (D13.347); tag hashes and "new JIT support" not copied; GN 1.4.2 gn-13 is link 16 (D16.77)
+D13.59	same	D13.268	20261203 still has 0001's bug (D13.268); the count of five 11.0-3 test builds and #158 not copied (pool PD30 still staged)
+D13.60	same	D13.58	BASE D13.58 = Wine 12.0-rc1 tagged Friday 4 Dec (42c95e676e); D13.265 holds the bug still in rc1
+D13.61	new	D13.385	DroidDeck-Proton 11-14.3/11-14.4, xlulx copy 404; covers pool PD22, PD162, PD163
+D13.62	same	D13.127	plus O13.14 (FEX_SILENTLOG), D13.124
+D13.63	same	D13.242	and D13.260
+D13.64	same	D13.243, D13.228, D13.78	erratum list, RNG off on Oryon, dc zva
+D13.65	same	D13.246	and D13.255 (SIGBUS counter)
+D13.66	same	D13.129, D13.131	and L13.32
+D13.67	same	D13.130	
+D13.68	same	D13.136	
+D13.69	same	D13.282, D13.125, D13.151	
+D13.70	new	D13.386	the seven per-program files and their values; refines D8.52 (which lists the three Rockstar ones at 4e1ccf5)
+D13.71	same	D13.69, D13.70, D13.306	BASE D13.69/D13.70 = code maps and AOT cache (different meaning from ours D13.69/D13.70)
+D13.72	same	L13.34, D13.60, D13.320	format 42/43/52 in BASE D13.60
+D13.73	same	D13.223, D13.235	
+D13.74	same	D13.168	
+D13.75	same	D13.325, D13.326, D13.314	
+D13.76	same	D13.251	
+L13.25	same	L13.57	
+L13.26	same	L13.56, L13.32	
+L13.27	same	L13.68	its "GameNative rewrites only its seven files" step went into O13.33's expectation (cites D13.386)
+L13.28	same	L13.34, L13.36	
+O13.11	new	O13.32	
+O13.12	same	O13.29	
+O13.13	new	O13.33	
+D13.3	same	D13.3	BASE made the same edit
+D13.18	same	D13.18	BASE already says tagged 4 Dec, refined by D13.267, D13.334, D13.356
+D13.52	edit	D13.52	appended: the SHA-256 check only warns when objdump fails (checked in BASE's workflow, line 342)
+L13.10	conflict-base-wins	L13.10	ours: 0001 can go to WineHQ in the freeze; BASE withdrew L13.10 by D13.256-D13.258 (Wine's rule on AI-written code, 0001 AI-written: newer, 4-5 Dec). Not ported
+L13.13	same	L13.13	BASE marked it partly replaced by D10.173 and refined by L13.52; ours' added refs map to D13.127, D13.243
+L13.15	same	L13.15	BASE refined it by L13.25 (code maps)
+L13.23	edit	L13.23	ours' row (1.4.2 release 5e5103b changed no sync code) put in; D16.52 as placeholder
+C13.3	conflict-base-wins	C13.3	as L13.10: BASE partly replaced it by D13.256-D13.258; not ported
+C13.8	edit	C13.8	ours' row put in: L13.25 -> L13.57, O13.11 -> O13.32
+C13.9	edit	C13.9	ours' row put in: D13.58 -> D13.18, D12.76 placeholder
+S13.6	edit	S13.6	appended: the name matches GameNative's stand-in Launcher.exe too
+B13.1	dropped	B13.1	its addition (blank version_code builds 7015, refuses 7001-7014 on 63a44331fa) describes OURS' workflow change, not in BASE's f7-proton-wine.yml; port it if the workflow is merged
+B13.2	edit	B13.2	O13.13 -> O13.33
+B13.5	conflict-base-wins	B13.5	BASE rejected the WineHQ submission (D13.256-D13.258); ours only re-dated it
+B13.12	edit	B13.12	D13.60 -> D13.58
+O13.1	edit	O13.1	partly answered by D10.57 (placeholder)
+O13.3	edit	O13.3	started by hand (L8.19)
+O13.5	edit	O13.5	O13.12 -> O13.29
+O13.10	same	O13.10	BASE already marks it answered with the 4 Dec tag (its D13.58)
+D14.45	same	D16.93, D16.95	the Wrapper's changes for DXVK (link 16); ours' "KHR_present_wait = timeline_semaphore" alias and always-added features are not in BASE: left for link 16's agent
+D14.46	same	D14.311	and D14.2
+D14.47	same	D14.179, D14.180, D14.92	tiler Auto by driver ID: in D14.179's driver-ID-only rule
+D14.48	same	D14.321, D14.6, D14.112	
+D14.49	same	D14.427, D14.430, D14.59, D14.77	
+D14.50	same	D14.431, D14.234, D14.239	
+D14.51	same	D14.275, D14.19	
+D14.52	same	D14.62, D14.167, D14.70, D14.335	
+D14.53	same	D14.307	
+D14.54	same	D14.305, D14.304	
+D14.55	same	D14.327, D14.329, D14.326	DXVK_LOG_LEVEL lower case only: not in BASE, minor, not copied
+D14.56	same	D14.337, D14.338	
+D14.57	same	D14.220, D14.257	"no feature-level list gets at most 11_0" not in BASE, minor, not copied
+D14.58	same	D14.63, D14.71	
+D14.59	same	D14.49, D14.219	BASE D14.49 = 3.2's non-local budget (ours D14.49 means something else)
+D14.60	same	D14.404, D14.127, L14.38	
+D14.61	same	D14.93	
+D14.62	same	D14.134, D14.72	
+D14.63	same	D14.419, D14.153, D14.152	
+D14.64	same	D14.147	BASE D14.64 = secondary command buffers (other meaning)
+D14.65	same	D14.85	
+D14.66	same	D14.400, D14.394	
+L14.22	new	L14.81	merged with ours' L14.21 edit (the bisect); refs remapped
+L14.23	new	L14.82	refines BASE L14.71
+L14.24	new	L14.83	adds BASE L14.25 (2.7 may refuse the adapter) and D16.93 (Wrapper fakes the extension)
+L14.25	same	L14.69	
+L14.26	same	L14.47	
+L14.27	same	L14.55	
+L14.28	same	L14.42, L14.15	
+L14.29	same	L14.38, L14.16	the "3.x may cheapen CPU writes" step not copied
+O14.11	same	O14.19	
+O14.12	same	O14.36	
+O14.13	same	O14.5	with L14.42
+D14.6	same	D14.6	BASE refined it by D14.64, D14.112 etc.
+D14.26	same	D14.26	BASE marked it "Varies by version: D14.62, D14.445"
+D14.27	same	D14.27	BASE refined by D14.155, D14.286
+D14.30	same	D14.30	BASE refined by D14.159 and others
+D14.31	same	D14.31	BASE added trace (D14.63)
+L14.6	same	L14.6	BASE refined by L14.55; D14.239 holds the driver cache
+L14.16	same	L14.16	BASE refined by L14.53; L14.38 covers the cached type on Turnip
+L14.20	same	L14.20	covered by L14.46
+S14.3	same	S14.3	BASE refined by D14.297, D14.445
+S14.4	same	S14.4	BASE marks it "Lowers only the adapter description (D14.63)"
+S14.5	same	S14.5	BASE refined by D14.70, L14.28, L14.74
+S14.6	same	S14.6	BASE refined by D14.69 and others; D14.85 holds the three values
+O14.1	same	O14.1	BASE refined by O14.17
+O14.2	same	O14.2	BASE refined by O14.16, O14.19, O14.23, O14.37
+O14.3	same	O14.3	BASE refined by L14.48, D14.445
+O14.4	same	O14.4	BASE refined by L14.37; L14.69
+O14.5	same	O14.5	BASE refined by O14.20, O14.27
+O14.6	same	O14.6	BASE refined by O14.18, L14.50; ours' tilerMode-retry and clean-exit steps are in L14.81 and L14.55
+D14.3	edit	D14.3	appended "Refined by {{ours:D12.92}}" (the strict Android build hides maintenance5/6, link 12); ours' label wording not taken
+L14.15	conflict-ours-wins	L14.80	ours (8 Dec, after the 3 Dec audit's finding) orders one change per step; BASE L14.15 marked "Partly replaced by L14.80"
+L14.21	edit	L14.81	BASE already partly replaced it by L14.23; ours' bisect went into L14.81, which refines L14.21 and L14.23
+C14.3	edit	C14.3	ours' row put in, L14.24 -> L14.83
+C14.4	conflict-ours-wins	C14.12	new C14.12 holds the one-change ladder and bisect; C14.4's status marked "Partly replaced by C14.12"
+C14.6	edit	C14.6	appended "Refined by {{ours:L15.23}}"
+S14.2	edit	S14.2	ours' row put in: pipelines,version; D14.54 -> D14.305, L14.25 -> L14.69 (L14.69 kept out of From: it would make a cycle)
+B14.3	edit	B14.3	status: C14.12's ladder needs the arms again
+B14.4	dropped	B14.4	"judge by 2.4.1's lines" is in BASE S14.3/D14.445; page 1 has no room
+B14.6	edit	B14.6	first in line
+O14.7	edit	O14.7	L14.23 -> L14.82
+O14.10	edit	O14.10	We expect: IDXGIVkSwapChain2 [inferred]
+C19.10	new	C19.10	
+D19.58	new	D19.392	the Adreno 830 study's "often CPU-bound" note; refines D19.90
+D19.59	same	D19.90, D19.92, D19.164	
+D19.60	new	D19.393	no perf-hint session, no pinning, no thermal listener; refines D19.275
+D19.61	same	D19.80, D19.77, D19.78	
+D19.62	same	D19.120, D19.122	
+D19.63	same	D19.303, D19.120	
+D19.64	same	D19.250, L19.30	
+D19.65	same	D19.66, D19.64	BASE D19.64/D19.66 = EFB peek cache and peek path (other meanings than ours)
+D19.66	same	D19.63	BASE D19.63 = early submits after EFB reads
+D19.67	same	D19.317, L19.23	
+D19.68	same	D19.110, D19.299, D19.73, D19.74	
+D19.69	same	D19.298, D19.299	
+D19.70	same	D19.300, D19.323	
+D19.71	same	D19.272, D19.271	
+D19.72	same	L19.35, D19.323	
+D19.73	same	D19.314, D19.61	
+D19.74	same	D19.58	BASE D19.58 = driverID read only from Vulkan 1.2
+D19.75	same	D19.258, D19.4	
+D19.76	same	D19.229, D19.248, D19.250	
+D19.77	same	D19.328	
+D19.78	same	D19.326, L19.59	
+D19.79	same	D19.262, D19.226	
+D19.80	same	D19.173, L19.39	
+D19.81	same	D19.337, D19.338	
+D19.82	same	D19.340, D19.97	
+D19.83	same	D19.245	"lower the resolution to tell CPU from GPU" kept in L19.70
+D19.84	same	D19.353	
+L19.21	new	L19.69	
+L19.22	new	L19.70	
+L19.23	new	L19.71	
+L19.24	same	L19.23	BASE L19.23 = GN7.ini EFB access cost
+L19.25	same	L19.55	
+L19.26	same	L19.50, L19.35	
+L19.27	new	L19.72	partly replaces L19.7, C19.4, S19.9 (the grip does not pick the direction)
+L19.28	new	L19.73	
+L19.29	same	L19.61	
+M19.12	new	M19.12	
+O19.8	new	O19.28	BASE O19.8 = which Vulkan version each Turnip reports
+O19.9	same	O19.21	
+S19.14	new	S19.14	
+S19.15	new	S19.15	
+L19.6	same	L19.6	covered by L19.55
+L19.7	conflict-ours-wins	L19.72	D19.328 (BASE too) shows Dolphin's own setting picks the direction; L19.7 marked "Partly replaced by L19.72"
+L19.9	edit	L19.9	appended "Refined by L19.69" (the CPU side, in L19.69)
+L19.16	same	L19.16	BASE already partly replaced it and refined it by D19.306; ours' addition is in D19.393 and L19.69
+C19.1	edit	C19.1	ours' row put in: L19.29 -> L19.61, D19.80 -> D19.173
+C19.2	edit	C19.2	D19.79 -> D19.262
+C19.4	conflict-ours-wins	L19.72	C19.4's status marked "Partly replaced by L19.72" (ours rewrote the row; BASE kept "held the way that needs no turn")
+C19.6	edit	C19.6	appended "Refined by L19.69, L19.70, L19.71, O19.28"
+S19.3	edit	S19.3	ours' row put in: D19.73 -> D19.314, D19.75 -> D19.258, L19.26 -> L19.50
+S19.9	conflict-ours-wins	L19.72	state marked "Partly replaced by L19.72"
+O19.2	edit	O19.2	BASE rewrote it too; only "Before each arm: C19.10." appended (C19.10 holds ours' added checks)
+O19.3	edit	O19.3	appended "Refined by L19.69, L19.73, O19.28" (ours' CPU-cap reads are in L19.69)
+B19.5	edit	B19.5	D19.62 -> D19.120
