@@ -1,2 +1,3 @@
 id	verdict	sources_read	finding	fix
 D19.80	ok	expert/dolphin/02 section 9 (throttle step 5, settings table); src: dolphin Source/Core/Core/Config/MainSettings.cpp:243-251, Source/Core/Core/CoreTiming.cpp:410-421 at the pin	none	none
+D19.81	ok	expert/dolphin/02 section 9 (step 1, table); src: dolphin git log 16260040 (2025-10-27), b1020186 (merge 2026-01-30), Source/Core/Core/CoreTiming.cpp:145-165,447-451, Source/Core/AudioCommon/Mixer.cpp:74-76 at the pin	none	none

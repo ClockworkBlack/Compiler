@@ -8,3 +8,8 @@ D14.267	ok	expert/dxvk/03 section 11.2 (L218-220); src: dxvk src/dxvk/dxvk_descr
 D14.268	ok	expert/dxvk/03 section 11.3 (L222-226); chain show D14.7, D14.420	none	none
 D14.270	ok	expert/dxvk/03 'How to check' (L257-275); src: dxvk src/dxvk/hud/dxvk_hud_item.cpp:869-871 at the pin; chain show D14.157, D14.409	none	none
 D14.271	ok	expert/dxvk/03 'How to check' (L259-275)	none	none
+D14.272	ok	expert/dxvk/04 section 3 (L51-63, 'Lazy conversion', 'SPIR-V is generated per use'); chain show D14.20	none	none
+D14.273	ok	expert/dxvk/04 section 4 'Files and path' (L94-98); src: dxvk src/dxvk/dxvk_shader_cache.cpp:612-660 at the pin; chain show D14.19	none	none
+D14.274	ok	expert/dxvk/04 section 4 'Opening', 'Corruption' (L100,106); src: dxvk src/dxvk/dxvk_shader_cache.cpp:55-67,142,162 at the pin; chain show D14.75	none	none
+D14.275	ok	expert/dxvk/04 section 4 'Writing' (L108); src: dxvk src/dxvk/dxvk_shader_cache.cpp:475-516 (small_vector of 32) at the pin; git log 9fbbc689 (first v3.0), 788b37e1 (2026-06-28, first v3.0.1)	none	none
+D14.276	ok	expert/dxvk/04 section 4 'Key', 'Lifetime' (L102,110) and section 3's LowerConstantArrays row (L80); src: dxvk src/dxvk/dxvk_device.cpp:39 at the pin; chain show D14.75	none	none
