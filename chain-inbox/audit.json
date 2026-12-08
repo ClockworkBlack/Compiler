@@ -25054,7 +25054,7 @@
    "ready": 0,
    "needs a label": 0,
    "staged": 33,
-   "nothing to fold in": 5
+   "nothing to fold in": 4
   },
   "research/13-banana-native": {
    "ready": 0,
@@ -25125,7 +25125,7 @@
   "research/turnip-adreno830": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 20,
+   "staged": 21,
    "nothing to fold in": 2
   },
   "research/upstream-dxvk": {
@@ -25137,13 +25137,13 @@
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 52,
+   "staged": 50,
    "nothing to fold in": 2
   },
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 62,
+   "staged": 55,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
@@ -25161,7 +25161,7 @@
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
-   "staged": 123,
+   "staged": 124,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {
@@ -25321,6 +25321,12 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-07-step6": {
+   "ready": 0,
+   "needs a label": 0,
+   "staged": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-08-step7": {
    "ready": 0,
    "needs a label": 0,
    "staged": 0,

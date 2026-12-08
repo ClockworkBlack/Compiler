@@ -2,10 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 173; not cited yet: 123.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 123 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 15; not cited: 1.
+- Sections: 296; in the chain: 172; not cited yet: 124.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 124 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `README.md`: Mesa: index
 
 ## Files
 
@@ -142,7 +146,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The kernel back ends | D12.195, D12.394 |
 | · KGSL in depth | D12.395, D12.396, D12.397, D12.398 |
 | · msm and virtio, briefly | (by its parent section) |
-| 5. Buffer objects and memory | D12.148, D12.201, D12.399, D12.400, D12.401, D12.498 |
+| 5. Buffer objects and memory | D12.148, D12.149, D12.201, D12.399, D12.400, D12.401, D12.498 |
 | 6. Queue submission, end to end | D12.469 |
 | 7. Features and properties | D12.372, D12.402, D12.497 |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199, D12.359, D12.493, D12.494, D12.507 |
@@ -446,5 +450,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The files | **not cited yet**; staged as expert-mesa-link12-14 |
 | By symptom on the phone | **not cited yet**; staged as WXD15 |
-| Facts that hold across the folder | D12.149 |
+| Facts that hold across the folder | **not cited yet**; staged as WXD16 |
 | How these files were checked | **not cited yet**; staged as expert-mesa-link12-14 |
