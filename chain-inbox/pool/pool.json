@@ -2828,7 +2828,9 @@
    "urls": [
     "https://github.com/termux/termux-packages/releases/tag/bootstrap-2026.12.06-r1%2Bapt.android-7"
    ],
-   "links": [],
+   "links": [
+    21
+   ],
    "chain_cites_url": false
   },
   {
