@@ -1,0 +1,3 @@
+id	verdict	sources_read	finding	fix
+D19.254	ok	expert/dolphin/10-bleeding-edge-2026.md section 4.1 (exemplar 847ac88a); src: dolphin git show 847ac88a (author and commit date 2026-11-27, merge 6b78bcf3 2026-12-02); git grep at tag 2609: GpuDriverHelper.kt:41,47 external fun declarations only, GpuDriver.cpp:115 adrenotools_set_turbo; none at HEAD	none	none
+D19.255	ok	expert/dolphin/02-core-threads-timing-state.md section 9 table (AudioFillGaps); src: dolphin Source/Core/AudioCommon/Mixer.cpp:606-616 (half-queue jump only when Core::State::Running), MainSettings.cpp:78 default true, Android strings.xml:200 and SettingsFragmentPresenter.kt:711	none	none

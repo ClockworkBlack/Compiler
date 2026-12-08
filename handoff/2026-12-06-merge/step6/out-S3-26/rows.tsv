@@ -1,0 +1,3 @@
+id	verdict	sources_read	finding	fix
+D19.323	ok	expert/dolphin/06-vulkan-backend.md section 13 and 4.2; src: dolphin Source/Core/VideoBackends/Vulkan/ObjectCache.cpp:548-565,601-645; Source/Core/VideoCommon/ShaderGenCommon.cpp:34, ShaderGenCommon.h:170; DriverDetails.cpp:124 at the pin	none	none
+D19.324	ok	expert/dolphin/06-vulkan-backend.md sections 4.2, 16; src: dolphin Source/Core/VideoCommon/DriverDetails.cpp:100-170 at the pin; git log 4ba37f1d (committed 2026-10-04 -0400), 003c61b7 (committed 2026-09-30 -0400); merge-base: neither in refs/tags/2609	none	none
