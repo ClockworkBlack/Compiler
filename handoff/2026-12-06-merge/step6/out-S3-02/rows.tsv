@@ -27,3 +27,5 @@ O9.33	ok	chain show C5.25, C5.23 (each open on O9.33)	none	none
 O9.34	ok	banana/patches/0015 header L28 and L229-248 ('[vk] automatic settings:' lines); chain show L6.14 (holds 20 where 29-30), D6.41 (cap share 0.85), D6.23 (Settings › Display › Automatic settings), D5.105 (run E house: GPU cap 900 on 92 lines, 967 on 21, 1,200 on 25)	none	none
 O9.35	ok	chain show D18.34, D18.80 (the pack exported from the official app held 42,848 shaders), D18.148 (warm-up of 3 Dec finished at the title screen), D6.17 (rank 2 code-only pack)	none	none
 O9.37	ok	research/objects/02-gold-flash.md sections 1 (L15), 2 (rank 5 'low / very low'), 4.3 (L67-70: 0x80320048, same 512.800 branch), 4.5 (L80-82, 'has not been tested'), 7 (L120); chain show D6.95, D6.96 (AYN Odin 3, 0x80320048), D6.16, D6.17	none	none
+O9.38	ok	chain show D6.1 (fences and wooden things in Kokiri Forest flash; no recording), D6.17	none	none
+O9.39	ok	audit/2026-12-03/03-heat-and-phone.md L482 and 05-gta-v-and-wine.md L366 ('Fix queue'); handoff/2026-12-06-merge/retired-links/22-queue-findings-4-dec.md and 45-phone-runs-and-reads.md exist (listed only); chain show L5.76 (partly replaced), D5.243	none	none
