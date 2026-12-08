@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 219; not cited yet: 206.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 36 ready to fold in, 127 need a label first, 43 hold nothing to fold in.
+- Files: 19; cited by the chain: 16; not cited: 3.
+- Sections: 425; in the chain: 241; not cited yet: 184.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 34 ready to fold in, 111 need a label first, 39 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the Adreno 830 report
 - `notes/horizon.md`: Adreno 830 horizon: what changed for the Fold 7 between September and December 2026, and what is expected by March 2027
-- `notes/performance-power-observability.md`: Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
 - `notes/verification/README.md`: Fact-check files
 
 ## Files
@@ -133,7 +132,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Gaps | (by its parent section) |
 | Claims | D12.37 |
 | Driver table | M12.11 |
-| Variable table | **not cited yet** |
+| Variable table | D12.85 |
 | What the Fold 7 can use | **not cited yet** |
 | · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet** |
 | · Banana Native: Ocarina | **not cited yet** |
@@ -168,11 +167,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet** |
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
-| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | D12.93 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | Other emulators that show driver behaviour, and Ship of Harkinian | D19.33, D19.50 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -255,16 +254,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet** |
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
-| DCVS and the power machinery that sets the clock | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Reading the GPU without root over adb | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| DCVS and the power machinery that sets the clock | D11.61, D11.62 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
+| Reading the GPU without root over adb | D11.57, D11.58, D11.59, D11.60 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | The kit: what it reads now and what it could add | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -273,7 +272,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet** |
 | Benchmark tables | **not cited yet** |
 | Power and efficiency table | **not cited yet** |
-| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet** |
+| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D11.55, D11.56 |
 | Observability table | **not cited yet** |
 | What the Fold 7 can use | **not cited yet** |
 | What the kit could add | **not cited yet** |
@@ -311,11 +310,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | D11.64 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | Q5b. The Game Mode API and adb shell cmd game | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -360,17 +359,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | (the file as a whole) |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
-| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | (the file as a whole) |
+| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | D11.63 |
 | 1. Identity and naming | (the file as a whole) |
 | · Takeaway | (the file as a whole) |
 | · Cited Findings | (the file as a whole) |
 | · Inferences | (the file as a whole) |
 | · Gaps | (the file as a whole) |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | (the file as a whole) |
-| · Takeaway | (the file as a whole) |
-| · Cited Findings | (the file as a whole) |
-| · Inferences | (the file as a whole) |
-| · Gaps | (the file as a whole) |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D12.94 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 3. Command processor, AQE, GMU and power features | (the file as a whole) |
 | · Takeaway | (the file as a whole) |
 | · Cited Findings | (the file as a whole) |
@@ -455,7 +454,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet** |
-| Claims | D17.51 |
+| Claims | D12.95, D17.51 |
 | Requirements: what each layer needs, and what each driver offers | D14.3, D14.45 |
 | WRAPPER_ variables | **not cited yet** |
 | What the Fold 7 can use | **not cited yet** |

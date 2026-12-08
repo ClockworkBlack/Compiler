@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 14; cited by the chain: 11; not cited: 3.
-- Sections: 111; in the chain: 31; not cited yet: 80.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 69 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
+- Files: 14; cited by the chain: 12; not cited: 2.
+- Sections: 111; in the chain: 39; not cited yet: 72.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 61 ready to fold in, 9 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `02-new-extensions-2025-2026.md`: Vulkan 02: every new extension of 2025 and 2026, and what each is for
 - `README.md`: Vulkan research (December 2026)
 - `sources.md`: Vulkan research: sources
 
@@ -24,12 +23,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D11.26 |
-| 1. Versions and how to read them | **not cited yet** |
-| 2. What Vulkan 1.4 guarantees | **not cited yet** |
+| 1. Versions and how to read them | D11.68 |
+| 2. What Vulkan 1.4 guarantees | D11.66, D11.67 |
 | 3. Roadmap milestones: the "you can rely on this" lists | **not cited yet** |
 | 4. Direction: replacing subsystems instead of patching them | **not cited yet** |
 | 5. Deprecations and removals | **not cited yet** |
-| 6. Conformance, SDK and people | **not cited yet** |
+| 6. Conformance, SDK and people | D11.67 |
 | 7. What to watch in 2027 | **not cited yet** |
 
 ### 02-new-extensions-2025-2026.md
@@ -42,10 +41,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The short version | **not cited yet** |
 | 1. Binding resources and addressing memory | **not cited yet** |
-| 2. Synchronization, queues and memory | **not cited yet** |
+| 2. Synchronization, queues and memory | D11.69 |
 | 3. Shaders, pipelines and debugging | **not cited yet** |
 | 4. Presentation and frame pacing | **not cited yet** |
-| 5. Mobile and tile-based GPUs | **not cited yet** |
+| 5. Mobile and tile-based GPUs | D11.70 |
 | 6. Ray tracing and very large geometry | **not cited yet** |
 | 7. Machine learning and new number types | **not cited yet** |
 | 8. Video | **not cited yet** |
@@ -84,7 +83,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Present IDs, waits and swapchain fixes | **not cited yet** |
 | 4. VK_EXT_present_timing in detail | **not cited yet** |
 | 5. Who supports present timing | D11.30, D12.55 |
-| 6. Translation layers | **not cited yet** |
+| 6. Translation layers | D15.49 |
 | 7. Android specifics | D18.30 |
 | 8. Upscaling and frame generation on Vulkan | **not cited yet** |
 | 9. What it means for the Fold 7 | **not cited yet** |
@@ -148,10 +147,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Android's Vulkan platform in 2026 | D7.29 |
+| The short version | D11.65 |
+| 1. Android's Vulkan platform in 2026 | D7.29, D11.65 |
 | 2. The Adreno 830 as a Vulkan target | D11.24, M11.8 |
-| 3. Qualcomm's extensions, explained | **not cited yet** |
+| 3. Qualcomm's extensions, explained | D11.70 |
 | 4. Turnip on the Adreno 830 | **not cited yet** |
 | 5. What comes next on Snapdragon | **not cited yet** |
 | 6. What it means for the Fold 7 | **not cited yet** |

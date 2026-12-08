@@ -455,7 +455,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D6.11, D7.34, D10.51, D11.13, D11.18, D11.19, M11.13, D14.8, M14.14, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D6.11, D7.34, D10.51, D11.13, D11.18, D11.19, D11.64, M11.13, D14.8, M14.14, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
