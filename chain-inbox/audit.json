@@ -1160,6 +1160,485 @@
    "notes": []
   },
   {
+   "id": "CD1",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD2",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.24, L14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD3",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.12, D14.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD4",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.12: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD5",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.30: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD6",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.18: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD7",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD8",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD9",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches C7.3, D14.27, D14.32, S17.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD10",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.28: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD11",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.36: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD12",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.32, S14.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "CD13",
+   "where": "chain-inbox/2026-12-08-code-reads/link14-dxvk.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D14.25, L14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD1",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD2",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD3",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD4",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21, D4.24: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD5",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21, D4.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD6",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD7",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD8",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD9",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD10",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD11",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.24: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD12",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.24: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD13",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.25: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD14",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.25: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD15",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.29: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD16",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.30: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD17",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.30: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD18",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD19",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD20",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.32: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD21",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD22",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD23",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "WD24",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "WD25",
+   "where": "chain-inbox/2026-12-08-code-reads/link4-what-to-build.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.39: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND1",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:177",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND2",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:178",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.15: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND3",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:179",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D16.21, D17.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND4",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:180",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND5",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:181",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.40: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND6",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:182",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND7",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:183",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND8",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:184",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND9",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:185",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.47: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND10",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:186",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.32: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND11",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:187",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.48: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND12",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:188",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.12: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND13",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:189",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ND14",
+   "where": "chain-inbox/2026-12-08-code-reads/other-links-triage.md:190",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.44: compare before folding in"
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -3149,6 +3628,11 @@
   "chain-inbox/2026-12-05-expert-measurement-gaps": {
    "ready": 2,
    "needs a label": 2,
+   "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-08-code-reads": {
+   "ready": 7,
+   "needs a label": 20,
    "nothing to fold in": 2
   },
   "chain-inbox/pool": {
