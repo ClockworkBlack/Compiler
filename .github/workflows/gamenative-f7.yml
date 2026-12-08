@@ -122,6 +122,11 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --install "build-tools;34.0.0" > /dev/null
+          # Patch 0011's open path-rewrite shim is a prebuilt jniLib, like GameNative's own DNS shim: build it here.
+          if [ -f tools/build-f7-redirect.sh ]; then
+            yes | "$SDKMANAGER" --install "ndk;27.3.13750724" > /dev/null
+            ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" bash tools/build-f7-redirect.sh
+          fi
       - name: Unit tests for the patched power control and download keep-awake
         working-directory: gn
         run: |
@@ -156,6 +161,9 @@ jobs:
           echo "keystore $WANT"; echo "apk      $GOT"
           [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "::error::the APK is not signed with the F7 keystore"; exit 1; }
           echo "Signer SHA-256: $GOT" | tee -a upstream.txt
+          if [ -f gn/tools/build-f7-redirect.sh ]; then
+            unzip -l out/*.apk | grep -q "lib/arm64-v8a/libf7redirect.so" || { echo "::error::libf7redirect.so is not in the APK"; exit 1; }
+          fi
       - name: Check what Android will see when it installs the APK
         if: ${{ inputs.build_apk }}
         env:

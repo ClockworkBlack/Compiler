@@ -1884,6 +1884,27 @@
    "notes": []
   },
   {
+   "id": "GX11",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX12",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX13",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -3881,7 +3902,7 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-08-existing-container": {
-   "ready": 3,
+   "ready": 4,
    "needs a label": 0,
    "nothing to fold in": 0
   },

@@ -41,3 +41,14 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX10 | The legal option closest to GameNative's solution is the official app itself: move the download into it (GX6), carry the settings with Export config and Import config (in v1.4.1), keep Gamescope and Headless there. An F7 build under the official package name is not offered. | GX8, GX6, D8.27 | Links 9, 16 (C16.4) |
+
+## Open equivalents of GameNative's closed parts (8 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX11 | The Wrapper driver names `/data/data/app.gamenative/files/imagefs/usr/cache` for its BCn texture caches (`WRAPPER_CACHE_PATH` overrides two of three uses; `wrapper_bcn_gpu.c` has no override) and a `wrapper_diag_*.txt` file in the same tree for diagnostics (only with `WRAPPER_DIAG`); every open is checked, so a missing folder costs the cache, not a crash. | [doc] | GameNative/mesa `9f7cb62` (20 Nov 2026), `src/vulkan/wrapper/` | Link 12, link 16 (OL3) |
+| GX12 | Of the APK's own native libraries, only `libevshim.so` (handled by `EVSHIM_BASE_PATH`), `libkgslshim.so` (XR builds only) and `libredirect-bionic-wx.so` (its `ffp_stats` file) name the official package; `libredirect-bionic-wx-minimal.so` and `libgamenative_drm.so` do not. | [doc] | `strings` of `app/src/main/jniLibs/arm64-v8a/*.so` and `app/src/modern/assets/*.so` at `c1dc119`, 8 Dec 2026 | Link 16 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX13 | The official-folder paths seen so far explain lost caches, not the DXGI crash or the Gamescope failure in the F7 app (OD4). Patch 0011's shim covers every guest path under the official folder, logged, so the next F7 run either removes that cause or rules it out. The stand-ins are not recreated: their protocols are the publishers' anti-piracy channels; the genuine launcher and Valve's client take their place. | GX11, GX12, OD4, GX8 | Links 16, 9 |

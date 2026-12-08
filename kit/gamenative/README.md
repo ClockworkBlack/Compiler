@@ -168,6 +168,23 @@ The trace's `F7 GTA V defaults` line says what was set and what was missing. **P
 
 **What an app cannot set:** Developer options › Disable child process restrictions. Turn it on yourself.
 
+## GameNative's closed parts and our open equivalents: patch 0011 (8 Dec 2026)
+
+GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICES`). What the F7 app uses in their place, each written by us or the publisher's own program:
+
+| GameNative's closed part | What it does (their notices) | The F7 app's equivalent | State |
+|---|---|---|---|
+| `libredirect.so`, identifier job | Rewrites the old package name to the running one | **`libf7redirect.so` (patch 0011)**: open, written from scratch; rewrites `/data/data/app.gamenative/` and `/data/user/0/app.gamenative/` to the F7 app's own folder in the guest. Logs its first 24 rewrites as `[F7REDIRECT]` lines (guest output) | Built in CI; untested on the phone |
+| `libredirect`'s Android 15 exec job | Lets Wine start programs from the app's folder | GameNative's `libredirect-bionic-wx-minimal.so`, which names no package (chain-inbox OL3) | In use, unchanged |
+| Rockstar stand-in (`rgschost`) | Serves the launcher channel to the game's own Social Club | **Rockstar's genuine launcher** (patch 0008), the program the stand-in stands in for | Ran on Wine 7013 (1 Dec); not yet in this app |
+| Headless Steam host (`steamhost`) | Signs Valve's client on with the app's token | **Valve's client, signed in by you** (*Steam Type* Normal), with patch 0005's redistributables manifest | Patch 0005 unrun |
+| `libsteambootstrap.so` (Bionic Steam) | Starts Android `libsteamclient.so` with the token | GameNative's own, unchanged; their notices invite a replacement, but how it drives `libsteamclient.so` is unpublished | Untested in this app |
+| `libkgslshim.so` | Turnip on locked-down GPUs (Quest 3) | Not needed: loaded only in XR builds | — |
+
+**Not recreated, on purpose:** the stand-ins' launcher and licence protocols. GameNative withheld them because they document the publishers' anti-piracy channels; a re-creation would mean reverse-engineering those channels. The genuine programs do the same job lawfully.
+
+**What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
+
 ## Downloads in the background: patch 0006
 
 **The problem.** A download in GameNative slows to a crawl once the screen turns off or another app is in front, on Wi-Fi and on mobile data. GameNative downloads in a foreground service but never holds a wake lock: it does not even declare the `WAKE_LOCK` permission, although a comment in its `GameDownloadService.kt` says the queue holds one. With the screen off the CPU sleeps between network packets, and the download's work (fetching, unpacking, decrypting, checking and writing the files) stops with it. Upstream GameNative still has no wake lock (checked on 3 Dec 2026).
