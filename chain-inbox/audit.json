@@ -1,6 +1,133 @@
 {
  "staged": [
   {
+   "id": "GED5",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B10.4, D10.32: compare before folding in"
+   ]
+  },
+  {
+   "id": "GFD5",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.14, D12.44: compare before folding in"
+   ]
+  },
+  {
+   "id": "GFD6",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.12, D8.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "GFD10",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.24, L12.15: compare before folding in"
+   ]
+  },
+  {
+   "id": "GFD11",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "GGD5",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "GGD7",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.28: compare before folding in"
+   ]
+  },
+  {
+   "id": "GGD12",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.64: compare before folding in"
+   ]
+  },
+  {
+   "id": "GGD13",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "GHD1",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.56: compare before folding in"
+   ]
+  },
+  {
+   "id": "GHD4",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.32: compare before folding in"
+   ]
+  },
+  {
+   "id": "GHD7",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GEL3",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:66",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GHL2",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GFO1",
+   "where": "chain-inbox/2026-12-08-gemini-profiling/README.md:73",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "GAD7",
    "where": "chain-inbox/2026-12-08-gemini-security/README.md:39",
    "ok": true,
@@ -1975,8 +2102,8 @@
    "nothing to fold in": 4
   },
   "research/15-gemini-platform-and-observability": {
-   "ready": 11,
-   "needs a label": 9,
+   "ready": 6,
+   "needs a label": 6,
    "nothing to fold in": 0
   },
   "research/adreno-830": {
@@ -2038,6 +2165,11 @@
    "ready": 266,
    "needs a label": 0,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-08-gemini-profiling": {
+   "ready": 2,
+   "needs a label": 2,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-08-gemini-security": {
    "ready": 1,
