@@ -1,0 +1,53 @@
+item	verdict	fix	source_read
+EYD1	amend	fact: "(`ro.surface_flinger.game_default_frame_rate_override`, 30 if unset)" → "(`ro.surface_flinger.game_default_frame_rate_override`, 60 if unset)" (the source, its verification, the staged row and D7.27 all give 60; the writer's checked cell says 60 too)	research/adreno-830/notes/platform-vendor-features.md lines 336-347 ('60 if unset', flag gameDefaultFrameRate()) and 374-378; verification pv-42, pv-43 (L1594-1595 getInt(...,60); flag ENABLED READ_ONLY in ap3a, ap4a, bp1a, bp2a); D7.27, D20.68 (both '60 when unset')
+EYD2	accept		research/fps/notes/gtav-translation-stack.md lines 41, 78, 193; research/11-claude-fact-check-of-gemini-f7rk-unified.md line 86 (D11b: Unsupported as default, per-game A/B only); D13.35, S13.4 (chain show)
+EYL1	amend	therefore: "the GPU cap sat at 1,200 MHz and the CPU caps at 3,532 / 4,473 MHz (D5.105)" → "the median GPU cap was 1,200 MHz (on 73 of the 89 lines) and the median CPU caps 3,532 / 4,473 MHz (D5.105)" (D5.105 gives medians; 16 status-2 lines had GPU caps of 660-1,100 MHz, so 'sat at' overstates)	chain-inbox/2026-12-04-fold7-runs/timeline.tsv recomputed: run-e thermal 2 = 89 lines, all 20 cap, median headroom 0.89, median GPU cap 1200 (73 of 89 lines; others 660-1100), median CPU caps 3532/4473, 11.9 fps; D5.105 ('medians of the five-second lines'); L5.6, L5.90, D5.56, D5.57
+EYL4	accept		banana/research/2026-12-02-build3/README.md section 14 (lines 673-697: two-spot rule, 'Fence counts alone never delete it.', Risk: cave holes) and line 916 (rocks, walls, fences may blink more); C6.3, L6.9, L6.16, B6.1
+EYL6	accept		audit/2026-12-04-grading/03-platform-heat-measurement.md H1 (lines 193-212: 0.29-0.31 J, 6 W holds 20-23 fps, run A 21.9, targets cannot be met); D5.52, D5.179 (0.3 and 0.75 J), L5.36 (about 6 W); arithmetic 2.5/30=0.083, 3.5/20=0.175, 6/0.3=20
+EYL8	accept		research/12-fold7-heat-fix/08-proof-plan.md section 3 (pass table with 5 Dec corrections: status 0 and headroom 0.70 or less, 0 or 1 every line, below about 0.90, caps as notes, 29 / 19.5 fps, prewarm, MemAvailable about 2 GiB); research/fps/07-proving-a-30-fps-floor.md line 36 (both halves; no GTA V counterpart); D7.15 (37.5 ms late line), D5.193, C5.29, C7.8; mark on C7.8 (refined) right
+EYL9	accept		kit/f7kit/bench.py lines 180-185 and 745-750 (dumpsys battery current/voltage; power_w_avg on battery only); kit/f7kit/stats.py floor_test (no watts rule); L5.36 (5.5-7 W, about 6 W, 8.5 W (8.1-8.9)), L20.40, L20.35, O20.1
+EYL10	accept		08-proof-plan.md section 3 last line and section 4 (runs A-K); chain/09-next-data.md has only Open items, record and map tables (no logic table), so link 5 is right; L5.28 (partly replaced by L5.53), L5.53, D5.31, O9.13, O9.3, O9.14, O9.21
+EYL13	accept		research/fps/notes/ocarina-adreno830-driver-mesh.md rows 13-17 (lines 39-43: R3 mesh by compute emulation; 46 vs about 38 ms, about 20 %; 46.2 vs 46.45, 49.35 vs 50.45 ms); research/turnip-adreno830/03-community-builds.md lines 17, 24, 96 (V39 Patched adds mesh shaders, emulated); D4.39, D18.13, D18.14, D18.19, L3.15, L3.22, C18.1
+EYL16	accept		expert/mesa/09-ir3-compiler.md section 10 line 173 (a8xx_base: supports_double_threadsize False, has_dual_wave_dispatch True); D12.319, D12.274, D12.275 ('replaces THREAD128'), D12.446, D12.22, L12.63; mark on L12.63 (refined) right
+EYL19	accept		research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 162 ('a zero-timeout fence query returned at once (0.0 ms)'); D11.80, D15.8, L14.3, C14.3
+EYL22	accept		kit/f7kit/stats.py lines 148-152 (over_66_7: x > 66.7) and 205-213 (P99 > 50, over_66_7_per_min > 2 fail practical); run E log 'panel ... Hz' counted: 171 at 30.01, 23 at 30.00; 2x1000/30.01 = 66.64 ms; 33.3+8.33 = 41.7 ms; D20.73, D7.47, D7.15, D20.67
+EYL23	accept		verify pv-43 (L2254-2260: default set only inside if (gameDefaultFrameRate())); EYD1, D7.27, O10.7, O17.2
+EYL2	accept		git ls-remote origin refs/builds/gamenative-f7 = 7742999df6e8 (read now); D16.54 (c0115b2: 0001-0004 and 0006 on c1dc119, not 0005), L16.22, B16.4, D8.50; O8.2 (chain show)
+EYL3	accept		banana/research/2026-12-02-build3/README.md line 617 (3 Dec correction: about 10 % at every 4th, 20.0->17.8, 20.1->18.2; 16.2 from a separate warm sweep) and line 692 (+12-24 %); D6.33, D6.36
+EYL5	accept		D5.53, D5.204 ('Adds a figure to D5.53'), D5.245 (chain show)
+EYL7	accept		D20.68 (the three adb reads, 60 if unset, 8.33/16.67 million ns); research/gamenative/08-action-plan.md steps 2-4 (display_refresh_hz, build_fingerprint); O17.2
+EYL11	accept		timeline.tsv recomputed: run-e, cap 30, 960-1,070 draws: 162 windows all status 0, headroom 0.73-0.80; by cpu0 cap 1996 24/0, 2227 29/0, 2400 48/15, 2745 61/56; GPU median max 29.0 ms; D5.185, D5.266, D5.267; L5.31
+EYL12	accept		audit/2026-12-04-grading/03-platform-heat-measurement.md line 280 (four per arm 0.029, six pairs 0.031); kit/f7kit/stats.py line 266 (MIN_RUNS_FOR_WINNER = 4; three cannot get below 0.10); L7.41, O20.6 (AB, BA, BA, AB), L20.38
+EYL14	accept		run E log lines 178, 10579, 10796 (rss 920, swap 5052), 10849 (no pipeline), 11040 (rss 908, swap 5058); timeline.tsv 03:25:49 33.9 ms and 03:25:54 40.8 ms at 2745/2841, h 0.94; first 3532/4473 at 03:26:29 (35 s); D5.182, D5.183
+EYL15	accept		D5.182 ('These are grounds for L5.37'); L5.37
+EYL17	accept		research/adreno-830/README.md section 9.3 tests 12 and 13 (lines 920-931); L12.62, O17.6, O17.7, D17.44
+EYL18	accept		research/gamenative/02-what-gamenative-sets-on-a-fold-7.md line 84 (TU_DEBUG=sysmem tip, untried); S12.8 (more power and heat), D12.61 (prefer_sysmem); C12.7
+EYL20	accept		L18.22 (199 misses, 120.8 s, median 453 ms, 54-6,395 ms); L5.12
+EYL21	accept		research/vulkan/11-what-it-means-for-the-fold-7.md line 26 ('This reads the raw driver...'); L11.35; O11.1
+EYL24	accept		kit/wine/ENHANCED.md line 102 (dll.load d3d12.dll kind builtin: not on VKD3D, Graphics > DX Wrapper); D15.42, D8.41; C8.4
+EYL25	accept		L15.14, D15.20 (MR 44838, 8 Oct 2026, matters for DirectX 12), C15.9 (rests on C12.3: leaving it out of C12.3's From is right); C12.3
+EYL26	accept		research/fps/notes/gtav-translation-stack.md line 41 (The412Banner build-p11-20260821; GameNative's builds carry the hook); report 11 row D11b; D13.35, S13.4, D17.32
+O8.2|how to get it	accept		chain show O8.2 (old occurs once); D16.54, L16.22, B16.4, D8.50; git ls-remote 7742999
+D6.33|fact	accept		chain show D6.33 (old occurs once); build3 README line 617; 20.0/17.8 = +12.4 %, 20.1/18.2 = +10.4 %, 20.1/16.2 = +24 %
+D5.53|fact	accept		chain show D5.53 (old occurs once); all nine old IDs kept, D5.204 and D5.245 added
+O17.2|how to get it	accept		chain show O17.2; D20.68; D7.27 (60 when unset, lowest-priority vote); gamenative/08 step 3 (display_refresh_hz)
+O17.2|the missing data	accept		chain show O17.2; staged EYL7 asks for the mark
+L5.31|from	accept		chain show L5.31; D5.185, D5.266, D5.267 exist and stand
+L5.31|therefore	accept		timeline.tsv recount (as EYL11); D5.266 (counts), D5.267 (GPU 21.0-29.0 ms, under 33.3), D5.185 ('a cap shift the run did not set, not ... a change of heat')
+C5.16|status	accept		D5.185 (run E house: fps followed the CPU caps at flat headroom; step to 30 at 03:16 came with a cap shift the run did not set), D5.266, D5.267 and timeline.tsv recount (no window at the 1,996/2,227 caps reached 29 fps, 56 of 61 at 2,745); C5.16 already rests on L5.31, whose edited text states this confound. Supported, though beyond the staged line
+O9.14|how to get it	accept		chain show O9.14 (old occurs once); grading 03 line 280; stats.py line 266; O20.6 (AB, BA, BA, AB); L7.41 (four an arm in ABBA or six pairs)
+O9.14|how to get it	accept		chain show O9.14 ('house 12 min then porch 15 min' occurs once); L20.38 (censored at the cap; late share, energy, headroom slope, minutes to status 2)
+O9.14|needs	amend	new: "phone, cooler, six cool starts" → "phone, cooler, eight cool starts" (four bare and four cooled runs, each from its own rested start, is eight; the writer's notes.tsv says 'eight')	O9.14 how-to edit (at least four bare and four cooled runs); O20.6 (4 nights x 2 runs); handoff/2026-12-08-fold/out-EY/notes.tsv row EYL12
+L10.35|from	accept		chain show L10.35 ('D5.48, D5.181' once); D5.182, D5.183
+L10.35|therefore	accept		D5.183 (920/908 MiB rss, 5,052/5,058 swap, no pipeline, waits 1.4 and 2.9 ms against +17/+20 ms, slow phase 11.3-14.7 fps at status 0), D5.182 (33.9 at 03:25:49, 40.8 at 03:25:54, caps 2,745/2,841, h 0.94, top pair by 03:26:29); run E log lines 10796, 10849, 11040; timeline.tsv
+L5.37|from	accept		D5.182 names itself grounds for L5.37
+O17.6|the missing data	accept		L12.62; research/adreno-830/README.md tests 12 and 13; O17.7, D17.44
+C12.7|status	accept		S12.8, D12.61; gamenative/02 line 84
+L5.12|therefore	accept		L18.22
+O11.1|it decides	accept		L11.35; vulkan/11 line 26
+C8.4|status	accept		chain show C8.4 (old occurs once); D15.42; ENHANCED.md line 102
+C8.4|from	accept		chain show C8.4; D15.42
+C12.3|conclusion	accept		chain show C12.3 (old once); L15.14, D15.20 (8 Oct MR 44838)
+C12.3|from	accept		chain show C12.3; L15.14 rests on D15.20, D15.21, D15.22, D17.6, D17.39, D12.26 (no cycle)
+S13.4|effect	accept		chain show S13.4 (old once); translation-stack-16; D13.35
+S13.4|from	accept		chain show S13.4; EYD2 (folded this run)
