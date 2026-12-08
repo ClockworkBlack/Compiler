@@ -112,6 +112,39 @@ class BenchParseTest(unittest.TestCase):
         # skin 39.6 C against its own SEVERE threshold of 43 C: (39.6 - 13) / 30
         self.assertAlmostEqual(smp["headroom_approx"], 0.887, places=3)
 
+    def test_caps_gpu_level_and_watts_from_dumpsys_battery(self):
+        # The Fold 7 (4 Dec 2026): gpuclk and the battery's current_now refused to adb; scaling_max_freq,
+        # thermal_pwrlevel and dumpsys battery's "current now" (microamps) readable.
+        with open(os.path.join(FIXTURES, "thermalservice.txt"), encoding="utf-8") as fh:
+            therm = fh.read()
+        denied = "cat: /sys/class/power_supply/battery/current_now: Permission denied\n"
+        text = ("@@THERMAL\n" + therm + "@@BATTERY\n  AC powered: false\n  USB powered: false\n  status: 3\n"
+                "  level: 51\n  voltage: 3900\n  temperature: 270\n  current now: -1200000\n"
+                "@@CPU\n/sys/devices/system/cpu/cpufreq/policy0 1996800 1996800\n"
+                "/sys/devices/system/cpu/cpufreq/policy6 1958400 cat: scaling_max_freq: Permission denied\n"
+                "@@GPU\ncat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n"
+                "cat: /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage: Permission denied\n"
+                "@@GPULEVEL\n3\n@@POWER\n" + denied + denied.replace("current_now", "voltage_now") + "@@PS\n")
+        smp = bench.parse_sample(text, 43.0, None)
+        self.assertEqual(smp["cpu_mhz"], {"policy0": 1996, "policy6": 1958})
+        self.assertEqual(smp["cpu_cap_mhz"], {"policy0": 1996})               # policy6's cap was not readable
+        self.assertEqual((smp["gpu_mhz"], smp["gpu_thermal_level"]), (None, 3))
+        self.assertTrue(smp["_gpu_readable"])
+        self.assertAlmostEqual(smp["power_w"], 1.2 * 3.9, places=3)
+        self.assertEqual((smp["power_from"], smp["plugged"]), ("dumpsys battery", False))
+        self.assertIn("scaling_max_freq", bench.SAMPLE_SCRIPT)
+        self.assertIn("thermal_pwrlevel", bench.SAMPLE_SCRIPT)
+        self.assertEqual(thermal.parse_battery("  current now: 4032812\n")["current_now"], 4032812)
+
+    def test_screen_and_siop_context(self):
+        c = bench.parse_context("brightness 128\nbrightness_mode 1\nsiop 2\n")
+        self.assertEqual(c, {"screen_brightness": 128, "adaptive_brightness": True, "siop_level": 2})
+        c = bench.parse_context("brightness Exception\nbrightness_mode 0\nsiop \n")
+        self.assertEqual(c, {"screen_brightness": None, "adaptive_brightness": False, "siop_level": None})
+        self.assertEqual(bench._context_text(None), "not read")
+        self.assertEqual(bench._context_text({"screen_brightness": 128, "adaptive_brightness": True, "siop_level": 2}),
+                         "brightness 128 (adaptive on), sys.siop.level 2")
+
     def test_sample_headroom_is_per_skin_sensor(self):
         # Two skin sensors, each with its own SEVERE threshold: 31.2 C against 45 (0.54) and 36.5 C against 60
         # (0.22). Android takes the largest per-sensor result; the hottest sensor against the lowest threshold
@@ -146,6 +179,31 @@ class BenchParseTest(unittest.TestCase):
         self.assertTrue(sm["verdict"]["pass"], sm["verdict"])
         self.assertEqual(sm["frames"]["median_fps"], 30.0)
         self.assertTrue(os.path.isfile(os.path.join(d, "summary.md")))
+        # watts only from unplugged samples; the lowest CPU caps and the worst GPU thermal level
+        with open(os.path.join(d, "samples.jsonl"), "w") as fh:
+            for smp in ({"t": 5, "power_w": 6.0, "plugged": False, "cpu_cap_mhz": {"policy0": 3532, "policy6": 4473},
+                         "gpu_thermal_level": 0, "power_from": "dumpsys battery"},
+                        {"t": 10, "power_w": 4.0, "plugged": True, "charging": True,
+                         "cpu_cap_mhz": {"policy0": 1996, "policy6": 1958}, "gpu_thermal_level": 3}):
+                fh.write(json.dumps(smp) + "\n")
+        with open(os.path.join(d, "run.json"), "w") as fh:
+            json.dump({"label": "t", "package": "app.gamenative", "target_fps": 30, "refresh_hz": 120, "minutes": 2,
+                       "start_context": {"screen_brightness": 128, "adaptive_brightness": False, "siop_level": 0},
+                       "start_void": "Thermal status 2 (moderate): wait for 0 (none)."}, fh)
+        sm = bench.summarise_dir(d)
+        th = sm["thermal"]
+        self.assertEqual((th["power_w_avg"], th["power_w_samples_left_out"], th["power_from"]), (6.0, 1, "dumpsys battery"))
+        self.assertEqual(th["cpu_cap_mhz_lowest"], {"policy0": 1996, "policy6": 1958})
+        self.assertEqual(th["gpu_thermal_level_max"], 3)
+        self.assertEqual(sm["floor"]["result"], "void")
+        with open(os.path.join(d, "summary.md"), encoding="utf-8") as fh:
+            md = fh.read()
+        self.assertIn("start brightness 128 (adaptive off), sys.siop.level 0; end not read", md)
+        self.assertIn("**This run started warm and does not count:**", md)
+        with open(os.path.join(d, "samples.csv"), encoding="utf-8") as fh:
+            head = fh.readline()
+        self.assertIn("cpu_policy6_cap_mhz", head)
+        self.assertIn("gpu_thermal_level", head)
 
 
 class LadderTest(unittest.TestCase):

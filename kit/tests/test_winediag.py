@@ -167,6 +167,69 @@ class AnalyzeTest(unittest.TestCase):
         crash = [f for f in rep["findings"] if f["title"].startswith("Unhandled exception")][0]
         self.assertIn("libcef.dll+0x1234", crash["detail"])
 
+    def test_enhanced_graphics_message_boxes_and_tso(self):
+        # F7 Wine 7014's events for a GTA V Enhanced start (made up): the game on the preset, the launcher with TSO,
+        # VKD3D-Proton's d3d12.dll, d3d12core.dll after it, and the fatal message box of the Mac report.
+        game = dict(pid=500, exe="GTA5_Enhanced.exe")
+        events = [
+            event("process.start", t="2026-12-08T10:00:00.000Z", parent_pid=400, machine="0x8664", build="7014",
+                  image="C:\\\\Program Files (x86)\\\\Steam\\\\steamapps\\\\common\\\\GTA V Enhanced\\\\GTA5_Enhanced.exe",
+                  fex_tso="", vkd3d_fl="12_1", f7=14, **game),
+            event("process.start", t="2026-12-08T09:59:00.000Z", pid=300, exe="Launcher.exe", fex_tso="1", f7=14),
+            event("dll.load", t="2026-12-08T10:00:00.100Z", src="kernelbase", name="dxgi.dll", kind="native",
+                  machine="0x8664", size=1, at_start=True, path="C:\\\\windows\\\\system32\\\\dxgi.dll", **game),
+            event("dll.load", t="2026-12-08T10:00:01.000Z", name="d3d12.dll", kind="native", machine="0x8664", size=1,
+                  at_start=False, path="C:\\\\windows\\\\system32\\\\d3d12.dll", **game),
+            event("dll.load", t="2026-12-08T10:00:01.200Z", name="d3d12core.dll", kind="native", machine="0x8664",
+                  size=1, at_start=False, path="C:\\\\windows\\\\system32\\\\d3d12core.dll", **game),
+            event("msgbox.show", t="2026-12-08T10:00:02.000Z", src="user32", style="0x10", caption="Error",
+                  text="ERR_GFX_D3D_NOD3D12: DirectX 12 (feature level 12_0) is required", **game),
+        ]
+        files = {"wine-events.log": "\n".join(events) + "\n",
+                 "gameprocess_log.txt": "tracked C:\\...\\PlayGTAV.exe\ntracked C:\\...\\GTA5_Enhanced.exe\n"}
+        with Folder(files) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        titles = " | ".join(t for _l, t in levels(rep))
+        self.assertIn("GTA5_Enhanced.exe was started (GTA V Enhanced)", titles)
+        self.assertNotIn("GTA5.exe was started", titles)
+        self.assertIn("GTA5_Enhanced.exe loaded VKD3D-Proton's d3d12.dll (native)", titles)
+        self.assertIn("GTA5_Enhanced.exe loaded d3d12core.dll at 2026-12-08T10:00:01.200Z, after d3d12.dll", titles)
+        self.assertIn("Graphics libraries GTA5_Enhanced.exe[500] loaded: dxgi.dll (native), d3d12.dll (native), "
+                      "d3d12core.dll (native)", titles)
+        self.assertIn(("error", "GTA5_Enhanced.exe showed ERR_GFX_D3D_NOD3D12: it got no DirectX 12 device"), levels(rep))
+        self.assertIn("FEX memory ordering by program (fex_tso)", titles)
+        fex = [f for f in rep["findings"] if f["title"].startswith("FEX memory ordering")][0]
+        self.assertIn("GTA5_Enhanced.exe the preset", fex["detail"])
+        self.assertIn("Launcher.exe TSO 1", fex["detail"])
+        self.assertIn(("warn", "GTA5_Enhanced.exe ran with VKD3D_FEATURE_LEVEL 12_1"), levels(rep))
+        self.assertIn("msgbox.show", winediag.format_report(rep))
+
+    def test_wine_d3d12_and_tso_off_and_no_game(self):
+        game = dict(pid=600, exe="GTA5_Enhanced.exe")
+        events = [event("process.start", fex_tso="0", vkd3d_fl="12_0", **game),
+                  event("dll.load", name="d3d12.dll", kind="builtin", at_start=False, path="C:\\\\x\\\\d3d12.dll", **game),
+                  event("dll.load", name="dxgi.dll", kind="builtin", at_start=True, path="C:\\\\x\\\\dxgi.dll", **game),
+                  event("msgbox.show", caption="Grand Theft Auto V", text="Please reinstall", **game)]
+        with Folder({"wine-events.log": "\n".join(events) + "\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        found = levels(rep)
+        self.assertIn(("error", "GTA5_Enhanced.exe loaded Wine's own d3d12.dll, not VKD3D-Proton's"), found)
+        self.assertIn(("warn", "GTA5_Enhanced.exe loaded Wine's own dxgi.dll, not DXVK's"), found)
+        self.assertIn(("info", "GTA5_Enhanced.exe never loaded d3d12core.dll in these events"), found)
+        self.assertIn(("warn", "GTA5_Enhanced.exe ran with FEX's TSO off"), found)
+        self.assertIn(("warn", "GTA5_Enhanced.exe showed a message box"), found)
+        self.assertFalse([t for _l, t in found if "VKD3D_FEATURE_LEVEL" in t])
+        # Steam's process log with the launcher and no game names both games
+        with Folder({"gameprocess_log.txt": "tracked c:\\...\\launcher.exe\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        self.assertIn("neither GTA5.exe nor GTA5_Enhanced.exe was started", " | ".join(t for _l, t in levels(rep)))
+        # the no-events advice names the current F7 Wine, not 7001
+        with Folder({"launcher.log": "[x] nothing\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        advice = [f["next"] for f in rep["findings"] if f["title"] == "No F7 events in these files"][0]
+        self.assertIn("7014", advice)
+        self.assertNotIn("7001", advice)
+
     def test_zip_input(self):
         with Folder({"wine-events.log": FIXED + "\n"}) as d:
             z = os.path.join(d, "bundle.zip")

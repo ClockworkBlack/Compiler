@@ -91,7 +91,7 @@ class RepeatCommandTest(unittest.TestCase):
                 mock.patch.object(bench.Bench, "_logcat_loop", lambda self: None), \
                 contextlib.redirect_stdout(out):
             rc = cli.main(["--log-dir", root, "-q", "repeat", "--package", "app.gamenative", "--runs", "2",
-                           "--minutes", "0.04", "--sample-s", "0.5", "--progress-s", "5", "--cool-to", "0",
+                           "--minutes", "0.04", "--sample-s", "0.5", "--progress-s", "5", "--start-check", "off",
                            "--target", "30", "--yes", "--strict"])
         log.Session.current = None
         self.assertEqual(rc, cli.EXIT_OK, out.getvalue())
@@ -116,6 +116,100 @@ class RepeatCommandTest(unittest.TestCase):
             rc = cli.main(["--log-dir", root, "-q", "repeat", "--runs", "2", "--yes"])
         log.Session.current = None
         self.assertEqual(rc, cli.EXIT_USAGE)
+
+
+class CheckedPhone(FakePhone):
+    """A simulated phone that also answers heat check's reading (the start check of f7 ab and f7 repeat)."""
+
+    def __init__(self, reading, fps=30.0):
+        super().__init__(fps=fps)
+        self.reading = reading
+        self.checks = 0
+
+    def shell(self, cmd, timeout=None, check=False, label="adb.shell"):
+        if "@@HEADROOM" in cmd:                       # heat check's script; the bench's samples have no such section
+            self.checks += 1
+            return self.reading
+        return super().shell(cmd, timeout, check, label)
+
+
+def _repeat(phone, *extra):
+    root, out = tempfile.mkdtemp(), io.StringIO()
+    with mock.patch.object(cli, "_adb", lambda args: phone), \
+            mock.patch.object(bench.Bench, "_logcat_loop", lambda self: None), \
+            contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        rc = cli.main(["--log-dir", root, "-q", "repeat", "--package", "app.gamenative", "--runs", "2",
+                       "--minutes", "0.04", "--sample-s", "0.5", "--progress-s", "5", "--cool-max-min", "0",
+                       "--target", "30", "--yes"] + list(extra))
+    log.Session.current = None
+    runs = []
+    for dirpath, _, files in os.walk(root):
+        if "run.json" in files:
+            with open(os.path.join(dirpath, "run.json"), encoding="utf-8") as fh:
+                run = json.load(fh)
+            with open(os.path.join(dirpath, "summary.json"), encoding="utf-8") as fh:
+                runs.append((run, json.load(fh)))
+    return rc, out.getvalue(), runs
+
+
+class StartCheckTest(unittest.TestCase):
+    """Fix queue item 14 (audit of 3 Dec 2026): a run is never started warm without saying so."""
+
+    def test_a_warm_phone_stops_the_series(self):
+        from test_heat import phone
+        p = CheckedPhone(phone(status=2, skin=41.5, battery=38.0))
+        rc, out, runs = _repeat(p)
+        self.assertEqual(rc, cli.EXIT_FAIL)
+        self.assertEqual(runs, [])                                   # nothing was measured
+        self.assertIn("**Stopped:** Run 1 was not started: the start check failed", out)
+        self.assertIn("Thermal status 2 (moderate)", out)
+
+    def test_void_runs_go_ahead_and_do_not_count(self):
+        from test_heat import phone
+        p = CheckedPhone(phone(status=2, skin=41.5, battery=38.0))
+        rc, out, runs = _repeat(p, "--start-check", "void")
+        self.assertEqual(len(runs), 2)
+        self.assertIn("Left out, started warm (VOID): run 1:", out)
+        self.assertIn("0 counted runs", out)
+        for run, summary in runs:
+            self.assertIn("Thermal status 2", run["start_void"])
+            self.assertEqual(run["start_check"]["thermal_status"], 2)
+            self.assertEqual(summary["floor"]["result"], "void")
+            self.assertTrue(any(r.startswith("the run started warm (the start check failed:")
+                                for r in summary["floor"]["reasons"]))
+
+    def test_a_charging_cable_is_refused_and_a_cool_phone_runs(self):
+        from test_heat import phone
+        rc, out, runs = _repeat(CheckedPhone(phone(charge_status=2, usb="true")))
+        self.assertEqual((rc, runs), (cli.EXIT_FAIL, []))
+        self.assertIn("A USB cable is charging the phone", out)
+        p = CheckedPhone(phone())
+        rc, out, runs = _repeat(p)
+        self.assertEqual(rc, cli.EXIT_OK, out)
+        self.assertEqual((p.checks, len(runs)), (2, 2))              # one check before each run
+        self.assertTrue(all(run["start_check"]["thermal_status"] == 0 and not run["start_void"] for run, _ in runs))
+        self.assertIn("2 counted runs", out)
+
+    def test_ab_refuses_a_warm_start(self):
+        from test_heat import phone
+        root, out = tempfile.mkdtemp(), io.StringIO()
+        with mock.patch.object(cli, "_adb", lambda args: CheckedPhone(phone(status=1, skin=40.0, battery=36.0))), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            rc = cli.main(["--log-dir", root, "-q", "ab", "gtav-legacy", "cap", "--runs", "1", "--no-launch", "--yes",
+                           "--cool-max-min", "0"])
+        log.Session.current = None
+        self.assertEqual(rc, cli.EXIT_FAIL)
+        self.assertIn("**Stopped:** Run 1 (arm A) was not started", out.getvalue())
+        self.assertIn("Counted runs: A 0, B 0.", out.getvalue())
+
+
+class MinutesDefaultTest(unittest.TestCase):
+    def test_a_verdict_needs_21_minutes_by_default(self):
+        for cmd in (["bench", "--package", "x"], ["repeat", "--package", "x"], ["ab", "gtav-legacy", "cap"]):
+            args = cli.build_parser().parse_args(cmd)
+            self.assertIsNone(args.minutes)
+            self.assertEqual(cli._run_minutes(args), 21.0, cmd)
+        self.assertEqual(cli.VERDICT_MINUTES, stats.FLOOR_MIN_MINUTES + 1)
 
 
 if __name__ == "__main__":

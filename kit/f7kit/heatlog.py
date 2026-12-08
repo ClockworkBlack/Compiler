@@ -43,13 +43,20 @@ CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
 # 1 Dec 2026 read 1200 MHz as play began, so 1200 is this phone's top step.
 GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
 GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
-# Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
-# under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
-MENU_DRAWS, HEAVY_DRAWS = 100, 1000
-# The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
-# about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
-# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.75 and under. Below this pair is heat.
-SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
+# Kinds of scene by draws a frame: under 100 is a menu or a movie, under 2,000 a light scene (target 30 fps),
+# 2,000 or more an open scene (target 20 fps). The Fold 7 runs of 4 Dec 2026 set the line: Link's house, a room,
+# drew about 1,000 to 1,100 a frame and the porch's view of the village about 3,100 to 3,250, with few windows in
+# between (research/12-fold7-heat-fix/runs-2026-12-04). The line was 1,000 before, which put the house among the
+# open scenes and judged it against 20 fps.
+MENU_DRAWS, HEAVY_DRAWS = 100, 2000
+# The warm-skin CPU step: the CPU caps Samsung sets on a warm skin, even at thermal status 0. Logged at headroom
+# about 0.80 on the Fold 7 (2 Dec 2026) and on a Galaxy S25+ (same chip). It is not a fixed ceiling for the app:
+# on 3 and 4 Dec the Fold 7's caps stepped up as the headroom fell (2,745 / 2,649 MHz at 0.77-0.78, 3,072 at 0.75)
+# and reached its top clocks, 3,532 / 4,473 MHz, at 0.73 and under. So the overlay's first CPU number reads about
+# 3.5 GHz on a rested skin and 2.0 on a warm one; the headroom decides the start. Below this pair is heat.
+WARM_SKIN_CPU_STEP_MHZ = (1996, 1958)
+SAMSUNG_APP_CEILING_MHZ = WARM_SKIN_CPU_STEP_MHZ   # the old name: it was read as a fixed ceiling for the app
+REST_CPU_HEADROOM = 0.73     # at or under this headroom the Fold 7 got its top CPU clocks (4 Dec 2026)
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 # Pass marks: a kind of scene misses when its median frame rate is below the mark of its target. A window's
 # target is the lower of its kind's target and the frame rate cap in its pace line.
@@ -341,13 +348,13 @@ def _pct(c: float, t: float) -> int:
 
 
 def _cpu_limits(n: int, tops: List[int]) -> Optional[List[float]]:
-    """The cap below which each of n clusters counts as cut. Two clusters: Samsung's ceiling for the app, lowered
+    """The cap below which each of n clusters counts as cut. Two clusters: the warm-skin CPU step, lowered
     to 85 % of a cluster's top clock where that is lower (a phone whose clusters top out under the ceiling). Any
     other number: 85 % of the overlay's top clocks. None when there is nothing to hold them against."""
-    if n == len(SAMSUNG_APP_CEILING_MHZ):
+    if n == len(WARM_SKIN_CPU_STEP_MHZ):
         if len(tops) == n:
-            return [min(m, CAP_FREE * t) for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)]
-        return list(SAMSUNG_APP_CEILING_MHZ)
+            return [min(m, CAP_FREE * t) for m, t in zip(WARM_SKIN_CPU_STEP_MHZ, tops)]
+        return list(WARM_SKIN_CPU_STEP_MHZ)
     if n and len(tops) == n:
         return [CAP_FREE * t for t in tops]
     return None
@@ -390,8 +397,8 @@ def analyze(parsed: Dict) -> Dict:
                     "from": "overlay" if first else ("pace" if src else None)}
     hot_start = warm_start = False
     caps = [(c, t) for c, t in (first["cpu_caps"] if first else [])]
-    ceiling = f"{SAMSUNG_APP_CEILING_MHZ[0]} / {SAMSUNG_APP_CEILING_MHZ[1]} MHz"
-    two = len(caps) == len(SAMSUNG_APP_CEILING_MHZ)
+    ceiling = f"{WARM_SKIN_CPU_STEP_MHZ[0]} / {WARM_SKIN_CPU_STEP_MHZ[1]} MHz"
+    two = len(caps) == len(WARM_SKIN_CPU_STEP_MHZ)
     partly = False                # throttled in some windows, or its clocks were cut at the start
     if src is None:
         if pace or overlay:
@@ -407,9 +414,9 @@ def analyze(parsed: Dict) -> Dict:
                                         or (start_headroom is not None and start_headroom > START_OK_HEADROOM))
         reading = (f"thermal status {start_status} ({status_name(start_status)}), {_head(start_headroom)}"
                    + (f", battery {bat_c:.0f} C" if bat_c is not None else ""))
-        # The overlay's CPU caps at the start. Two clusters: Samsung's ceiling for the app is not heat.
+        # The overlay's CPU caps at the start. Two clusters: the warm-skin step is a warm skin, not a heat cut.
         below_top = [f"{c} of {t} MHz ({_pct(c, t)} %)" for c, t in caps if c / t < CAP_FREE]
-        at_ceiling = two and all(c >= m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
+        at_ceiling = two and all(c >= m for (c, _), m in zip(caps, WARM_SKIN_CPU_STEP_MHZ))
         if hot_start:
             text = (f"The phone was already hot {'when the game started' if first else 'at the first pace line'}: "
                     f"{reading}.")
@@ -418,8 +425,8 @@ def analyze(parsed: Dict) -> Dict:
                 text += (f" Headroom {start_headroom:.2f} is about {deg} degree{'' if deg == 1 else 's'} past the skin "
                          "temperature where severe throttling begins.")
             if below_top and at_ceiling:
-                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above Samsung's usual ceiling "
-                         f"for the app ({ceiling}), not a further cut.")
+                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above the warm-skin CPU "
+                         f"step ({ceiling}), not a further cut.")
             elif below_top:
                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
@@ -438,23 +445,28 @@ def analyze(parsed: Dict) -> Dict:
             add(("warn", "The phone was charging or plugged in at the start (the overlay's battery field). Charging heats "
                          "the half that holds the chip: play unplugged, or with charging paused (Game Booster's Pause USB "
                          "PD charging), and say which in the notes."))
+        if two and not hot_start and all(c >= t for c, t in caps):
+            add(("ok", "CPU caps at the start: " + " / ".join(str(c) for c, _ in caps) + " MHz, the top clocks: a rested "
+                       "skin."))
         if not hot_start and below_top:
-            if at_ceiling and any(c > 1.05 * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ)):
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is above the {ceiling} "
-                             "pair Samsung holds when the skin is warm, so it is a light cut, not counted as heat. On "
-                             "the Fold 7 the caps rose to the top clocks once the headroom fell to about 0.75 "
-                             "(3 Dec 2026)."))
+            if at_ceiling and any(c > 1.05 * m for (c, _), m in zip(caps, WARM_SKIN_CPU_STEP_MHZ)):
+                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is above the warm-skin "
+                             f"CPU step ({ceiling}): the skin was not quite rested, a light cut, not counted as heat. On "
+                             f"the Fold 7 the caps reach the top clocks once the headroom is {REST_CPU_HEADROOM:.2f} or "
+                             "less (4 Dec 2026)."))
             elif at_ceiling:
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung holds about this "
-                             f"pair ({ceiling}) on the runner while the skin is warm, even at thermal status 0 (headroom "
-                             "about 0.80 on a Galaxy S25+ and on this Fold 7), and the overlay's dot turns red from it. "
-                             "It is not heat; a lower pair would be. A cooler phone gets higher caps."))
+                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is the warm-skin CPU "
+                             f"step ({ceiling}): Samsung sets it while the skin is warm, even at thermal status 0 "
+                             "(headroom about 0.80 on this Fold 7 and on a Galaxy S25+), and the overlay's dot turns red "
+                             f"from it. It is a warm skin, not a heat cut; a lower pair would be. A rested skin gets the "
+                             f"top clocks (on the Fold 7 at headroom {REST_CPU_HEADROOM:.2f} or less): a first number of "
+                             "about 3.5 GHz on the overlay means rested, 2.0 means warm. The headroom decides the start."))
             elif two:
-                hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
+                hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, WARM_SKIN_CPU_STEP_MHZ))
                 partly = True
                 add(("fail" if hard else "warn",
-                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below Samsung's ceiling for "
-                     f"the app ({ceiling}), so it is heat."))
+                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below the warm-skin CPU step "
+                     f"({ceiling}), so it is heat."))
             else:
                 partly = True
                 add(("fail" if any(c / t < CAP_HARD for c, t in caps) else "warn",
@@ -515,10 +527,10 @@ def analyze(parsed: Dict) -> Dict:
         judged.append(r)
         if any(c < m for c, m in zip(now_caps, limits)):
             cut.append((min(c / m for c, m in zip(now_caps, limits)), r))
-    by_ceiling = bool(judged) and len(judged[0]["cpu_mhz"]) == len(SAMSUNG_APP_CEILING_MHZ) and (
-        len(tops) != len(SAMSUNG_APP_CEILING_MHZ)
-        or all(m <= CAP_FREE * t for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)))
-    limit_text = (f"Samsung's ceiling for the app ({ceiling})" if by_ceiling
+    by_ceiling = bool(judged) and len(judged[0]["cpu_mhz"]) == len(WARM_SKIN_CPU_STEP_MHZ) and (
+        len(tops) != len(WARM_SKIN_CPU_STEP_MHZ)
+        or all(m <= CAP_FREE * t for m, t in zip(WARM_SKIN_CPU_STEP_MHZ, tops)))
+    limit_text = (f"the warm-skin CPU step ({ceiling})" if by_ceiling
                   else f"{100 * CAP_FREE:.0f} % of their top clocks")
     if cut:
         kind = _share_kind(len(cut), len(judged))
@@ -697,9 +709,22 @@ def analyze(parsed: Dict) -> Dict:
     pinned_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 100 % \(0\)", r["floor"])]
     zero_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 0 % \(0\)", r["floor"])]
     where = "every scene" if pinned_rows and len(pinned_rows) == len(floor_rows) else _of(len(pinned_rows), len(floor_rows))
-    if facts.get("floor_follows"):
-        add(("ok", "The GPU clock floor followed the frame (Banana Native F7 build 3 or later): "
+    # A log with no floor description line (cut at its start, or a build that writes none): a floor that moved
+    # between 0 % and 100 % follows the frame, so it is not called the fixed floor of v0.3.54.
+    moved = bool(zero_rows) and bool(pinned_rows)
+    follows = facts.get("floor_follows") or (moved and not facts.get("floor_kgsl"))
+    play_floor = [r for r in floor_rows if r["draws"] >= MENU_DRAWS]
+    play_pinned = [r for r in play_floor if r in pinned_rows]
+    if follows:
+        how = ("Banana Native F7 build 3 or later" if facts.get("floor_follows")
+               else "it moved between 0 % and 100 %, though the log does not say so")
+        add(("ok", f"The GPU clock floor followed the frame ({how}): "
                    f"{_windows(len(zero_rows))} at 0 % (the driver's governor), {len(pinned_rows)} at 100 %."))
+        if play_floor and len(play_pinned) == len(play_floor) and len(play_floor) >= MIN_CLASS_WINDOWS:
+            add(("note", f"In play the floor was at 100 % in all {len(play_floor)} windows (it went to 0 % only in menus "
+                         "and at the title): each frame missed its slot, so the floor held the GPU at its top clock as a "
+                         "fixed floor would (as in the Fold 7 runs of 4 Dec 2026). What that costs in heat is not "
+                         "measured yet: run B compares the line DM_VK_GPU_FLOOR=0 with no line."))
     elif pinned_rows and facts.get("floor_not_following"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
                      "KGSL 100 %): this build's floor would follow the frame, but Keep GPU clock up is on or a "
@@ -707,10 +732,11 @@ def analyze(parsed: Dict) -> Dict:
                      "line, unless the game sticks at a low frame rate after a menu."))
     elif pinned_rows and facts.get("floor_host_dcvs") and not facts.get("floor_default_off"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
-                     "KGSL 100 %, host DCVS: highest clock only). That is the default up to Banana Native v0.3.54 and in "
-                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use F7 build 3 "
-                     "or later (its floor follows the frame); on the official app, add the line DM_VK_GPU_FLOOR=0 to "
-                     "the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
+                     "KGSL 100 %, host DCVS: highest clock only), and the log's floor line does not say the floor "
+                     "follows the frame: a fixed floor, the default up to Banana Native v0.3.54 and in F7 builds before "
+                     "build 3. It adds heat in light scenes at the same frame rate. Use F7 build 3 or later (its floor "
+                     "follows the frame); on the official app, add the line DM_VK_GPU_FLOOR=0 to the game's Extra "
+                     "environment and check the pace line reads 'KGSL 0 %'."))
     elif pinned_rows:
         add(("note", "GPU clock floor at 100 %: the GPU does not clock down in light scenes. Leave Keep GPU clock up "
                      "off unless the game sticks at a low frame rate after a menu."))

@@ -1,8 +1,17 @@
 """Is the phone cool enough to start a game? Reads it over adb (no root) and applies the start
 rules of research/12-fold7-heat-fix: thermal status none, skin headroom at or under 0.70, battery
-at or under 35 degrees, no CPU cluster below Samsung's ceiling for the app (1,996 / 1,958 MHz) or
-85 % of its top clock, the GPU cap at its top clock, not charging, enough free memory. (A session's
-log is judged by heatlog, where a GPU cap under 85 % of the top counts as a cut: the start asks more.)
+at or under 35 degrees, no CPU cluster below the warm-skin CPU step (1,996 / 1,958 MHz) or 85 % of
+its top clock, the GPU cap at its top clock (or, where adb may not read the clock, the GPU's thermal
+level at 0), not charging (from a wall charger or a USB cable), enough free memory. (A session's log
+is judged by heatlog, where a GPU cap under 85 % of the top counts as a cut: the start asks more.)
+
+The headroom decides the start, not the CPU pair. The Fold 7 runs of 4 Dec 2026 showed the pair
+1,996 / 1,958 MHz is the step Samsung takes on a warm skin (headroom about 0.80), not a fixed ceiling
+for the app: at 0.73 and under the same app got the top clocks, 3,532 / 4,473 MHz. So caps at or
+above the pair are noted, never a reason to wait; caps below it are heat.
+
+It also records, without judging them, what changes a run's heat but is not heat: the screen
+brightness and whether Adaptive brightness is on, and Samsung's heat manager level (sys.siop.level).
 
 A session that starts on a hot phone measures the phone's throttling, not the game: the Fold 7 log
 of 1 Dec 2026 began at thermal status 4 with the GPU capped at 160 of 1,200 MHz.
@@ -19,8 +28,8 @@ from typing import Callable, Dict, List, Optional
 
 from . import log, thermal
 from .adb import AdbError
-from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, SAMSUNG_APP_CEILING_MHZ, START_OK_BATTERY_C,
-                      START_OK_HEADROOM, START_OK_STATUS)
+from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, REST_CPU_HEADROOM, START_OK_BATTERY_C, START_OK_HEADROOM,
+                      START_OK_STATUS, WARM_SKIN_CPU_STEP_MHZ)
 
 BATTERY_OK_C = START_OK_BATTERY_C   # the kit's cool-down target since report 06; not yet tuned on a rested Fold 7
 MEM_OK_MIB = 8000            # the game adds about 6 GiB after its first frame; under 4.6 GiB free it compiles one at a time
@@ -38,6 +47,12 @@ CHECK_SCRIPT = (
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_gpuclk 2>&1; "
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
+    # The GPU's power levels: 0 is its top step. adb may read these on the Fold 7 where gpuclk is refused (4 Dec 2026).
+    "echo @@GPULEVEL; for f in thermal_pwrlevel max_pwrlevel num_pwrlevels gpu_model; do "
+    "echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; "
+    "echo @@SCREEN; echo \"brightness $(settings get system screen_brightness 2>&1)\"; "
+    "echo \"mode $(settings get system screen_brightness_mode 2>&1)\"; "
+    "echo @@SIOP; echo \"siop $(getprop sys.siop.level 2>&1)\"; "
     "echo @@END"
 )
 
@@ -91,6 +106,31 @@ def _gpu_top_mhz(steps_text: str, cap_mhz: Optional[int]) -> Optional[int]:
     return None
 
 
+def _named_ints(text: str) -> Dict[str, Optional[str]]:
+    """'name value' lines (a value adb refused prints an error, kept as text)."""
+    out: Dict[str, Optional[str]] = {}
+    for ln in (text or "").splitlines():
+        name, _, value = ln.strip().partition(" ")
+        if name:
+            out[name] = value.strip() or None
+    return out
+
+
+def _int_or_none(v: Optional[str]) -> Optional[int]:
+    return int(v) if v is not None and re.fullmatch(r"-?\d+", v) else None
+
+
+def gpu_level_mhz(level: Optional[int], steps_text: str, model: Optional[str]) -> Optional[int]:
+    """The clock a KGSL power level stands for: level 0 is the top step. From the kernel's own list of clocks when
+    adb may read it, else from the Adreno 830's step table when the GPU names itself as one."""
+    if level is None or level < 0:
+        return None
+    steps = sorted({int(x) // 1_000_000 for x in re.findall(r"\b(\d{8,})\b", steps_text or "")}, reverse=True)
+    if not steps and model and "830" in model:
+        steps = sorted(GPU_STEPS_MHZ["Adreno (TM) 830"], reverse=True)
+    return steps[level] if level < len(steps) else None
+
+
 def parse(text: str) -> Dict:
     """One reading of the phone from CHECK_SCRIPT's output."""
     sec = _sections(text)
@@ -120,6 +160,12 @@ def parse(text: str) -> Dict:
     usb = bool(bat.get("usb_powered"))
     powered_read = any(k in bat for k in ("ac_powered", "usb_powered", "wireless_powered"))
     body = [k for k in ("THERMAL", "HEADROOM", "BATTERY", "CPU", "GPU", "MEM") if sec.get(k, "").strip()]
+    lv = _named_ints(sec.get("GPULEVEL", ""))
+    model = lv.get("gpu_model") if lv.get("gpu_model") and "denied" not in lv.get("gpu_model", "").lower() \
+        and "no such" not in lv.get("gpu_model", "").lower() else None
+    thermal_level, max_level = _int_or_none(lv.get("thermal_pwrlevel")), _int_or_none(lv.get("max_pwrlevel"))
+    scr = _named_ints(sec.get("SCREEN", ""))
+    siop = (_named_ints(sec.get("SIOP", "")).get("siop") or "").strip()
     return {
         "complete": "END" in sec, "empty": not body,
         "thermal_status": th.get("status"), "status_override": bool(th.get("status_override")),
@@ -136,16 +182,22 @@ def parse(text: str) -> Dict:
         "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap),
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
+        "gpu_thermal_level": thermal_level, "gpu_max_level": max_level,
+        "gpu_levels": _int_or_none(lv.get("num_pwrlevels")), "gpu_model": model,
+        "gpu_thermal_level_mhz": gpu_level_mhz(thermal_level, sec.get("GPUSTEPS", ""), model),
+        "screen_brightness": _int_or_none(scr.get("brightness")),
+        "adaptive_brightness": {"1": True, "0": False}.get(scr.get("mode") or ""),
+        "siop_level": siop if re.fullmatch(r"-?\d+", siop) else None,
     }
 
 
 def _cpu_ceilings(caps: List[Dict]) -> Dict[str, int]:
-    """Samsung's ceiling for the app, cluster by cluster: matched by top clock (the cluster with the lower top
-    gets the first number), only when exactly two clusters have a readable top."""
+    """The warm-skin CPU step, cluster by cluster: matched by top clock (the cluster with the lower top gets the
+    first number), only when exactly two clusters have a readable top."""
     tops = sorted((c for c in caps if c.get("top_mhz")), key=lambda c: c["top_mhz"])
-    if len(tops) != len(SAMSUNG_APP_CEILING_MHZ):
+    if len(tops) != len(WARM_SKIN_CPU_STEP_MHZ):
         return {}
-    return {c["policy"]: m for c, m in zip(tops, SAMSUNG_APP_CEILING_MHZ)}
+    return {c["policy"]: m for c, m in zip(tops, WARM_SKIN_CPU_STEP_MHZ)}
 
 
 def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float = BATTERY_OK_C) -> Dict:
@@ -201,7 +253,8 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     if st is not None and not override and h is None and b is not None:
         note.append("No headroom could be read or estimated on this phone: READY then rests on two of the three "
                     "rules, the thermal status and the battery temperature.")
-    # Clock caps. At thermal status 0 a cluster at or above Samsung's ceiling for a running game is not heat.
+    # Clock caps. The headroom decides the start (above); a CPU pair at or above the warm-skin step is noted, never
+    # a reason to wait: the Fold 7 runs of 4 Dec 2026 showed it follows the skin's warmth, not a fixed ceiling.
     clocks: List[str] = []
     caps = r.get("cpu_caps", [])
     readable = [c for c in caps if c.get("cap_mhz") and c.get("top_mhz")]
@@ -210,32 +263,48 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
             note.append(f"{c['policy']}: its clock cap or top clock was not readable over adb, so it is not judged.")
     ceilings = _cpu_ceilings(caps)
     low = [c for c in readable if c["cap_mhz"] / c["top_mhz"] < CAP_FREE]
-    ceiling = f"{SAMSUNG_APP_CEILING_MHZ[0]} / {SAMSUNG_APP_CEILING_MHZ[-1]} MHz"
+    step = f"{WARM_SKIN_CPU_STEP_MHZ[0]} / {WARM_SKIN_CPU_STEP_MHZ[-1]} MHz"
     under = [c for c in low if c["policy"] not in ceilings or c["cap_mhz"] < ceilings[c["policy"]]]
-    if low and not under and st == START_OK_STATUS and not override:
-        note.append(f"CPU clocks are at Samsung's usual ceiling for a running game ({ceiling}) or held by a "
-                    "performance profile: not heat. Stop the game for a clean reading.")
+    named = ", ".join(f"{c['policy']} {c['cap_mhz']} of {c['top_mhz']} MHz" for c in low)
+    if low and not under:
+        note.append(f"CPU caps at the warm-skin step or above ({named}; the step is {step}): Samsung holds them there "
+                    f"while the skin is warm, or a running game or a performance profile holds them. On the Fold 7 the "
+                    f"top clocks came back at headroom {REST_CPU_HEADROOM:.2f} or less, so close any game and let the "
+                    "headroom decide; this is not a reason to wait.")
     elif low:
-        named = ", ".join(f"{c['policy']} {c['cap_mhz']} of {c['top_mhz']} MHz" for c in low)
         below = [c for c in under if c["policy"] in ceilings]
         clocks.append("CPU clocks are capped: " + named
-                      + (f", below Samsung's usual ceiling for a running game ({ceiling})." if below else "."))
+                      + (f", below the warm-skin CPU step ({step}): that is heat." if below else "."))
     elif readable:
-        ok.append("No CPU cluster is capped.")
+        ok.append("No CPU cluster is capped" + (": the top clocks, a rested skin." if ceilings else "."))
     elif caps:
         note.append("No CPU cluster's clock cap was readable over adb, so the CPU is not judged.")
     cap, top = r.get("gpu_cap_mhz"), r.get("gpu_top_mhz")
+    level, level_mhz, max_level = r.get("gpu_thermal_level"), r.get("gpu_thermal_level_mhz"), r.get("gpu_max_level")
     if cap and top:
         if cap < top:      # the start asks for the full top clock (a session's log counts a cap under 85 % as a cut)
             clocks.append(f"The GPU clock is capped at {cap} of {top} MHz: wait for {top}.")
         else:
             ok.append(f"GPU clock cap {cap} MHz, the top clock.")
+    elif level is not None:
+        # gpuclk and max_gpuclk refused (the Fold 7, 4 Dec 2026), the thermal level read: 0 is the top step
+        at = f" (a cap of {level_mhz} MHz)" if level_mhz else ""
+        if level > 0:
+            clocks.append(f"The GPU's thermal level is {level}{at}: heat has taken {level} step"
+                          f"{'' if level == 1 else 's'} off its top clock. Wait for level 0.")
+        else:
+            ok.append("GPU thermal level 0: no heat cut on the GPU (its clock itself is not readable over adb here).")
     elif cap:
         note.append(f"The GPU clock cap reads {cap} MHz, but this GPU's top clock is not known over adb (not one of the "
                     "known clock steps, and the kernel's list is not readable), so it is not judged.")
     else:
-        note.append("The GPU clock cap is not readable over adb on this firmware; the runner's own pace line shows it.")
+        note.append("Neither the GPU clock cap nor its thermal level is readable over adb on this firmware; the "
+                    "runner's own pace line shows the cap.")
+    if max_level:
+        note.append(f"The GPU's top allowed level is {max_level}, not 0: something other than heat (a performance "
+                    "profile or a game setting) keeps it off its top step.")
     power, status = r.get("power"), r.get("charge_status")
+    fixes_before_power = len(fix)
     if power is None:
         note.append("The charger state was not read (no battery section in the reading).")
     elif power == "wireless":
@@ -251,15 +320,34 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
                    "Unplug it, or use a charge limit or Pause USB PD charging so the phone runs on the charger.")
     elif power == "charger":
         fix.append("Plugged into a charger, and the charging state is not known: unplug it for the session.")
+    elif power == "usb" and status in (3, 4):
+        note.append("A USB cable is in, but it is not charging the phone: fine for play. For a measured session use "
+                    "wireless debugging and take the cable out (power readings are not valid with it in).")
     elif power == "usb":
-        note.append("Powered from a USB port (this cable): it charges slowly and adds a little heat. For a measured "
-                    "session use wireless debugging and play unplugged.")
+        what = {2: "is charging the phone", 5: "tops the full battery up now and then"}.get(
+            status, "may be charging the phone (its state is not known)")
+        fix.append(f"A USB cable {what}: that heats the half that holds the chip, and the 2 Dec start was plugged in "
+                   "this way. Take the cable out and use wireless debugging (adb pair, then adb connect).")
+    power_fix = fix[fixes_before_power:]          # the charger and cable FIXes: f7 ab and f7 repeat gate on them
     m = r.get("mem_available_mib")
     if m is not None and m < MEM_OK_MIB:
         fix.append(f"Only {m} MiB of memory is available: restart the phone or close other apps (aim for {MEM_OK_MIB} or more).")
     s = r.get("swap_used_mib")
     if s is not None and s > SWAP_BUSY_MIB:
         fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. Restart the phone before a long session.")
+    # Recorded, not judged: they change a run's heat without being heat (report 12: the screen is about 0.9 to 1.5 W).
+    bright, adaptive = r.get("screen_brightness"), r.get("adaptive_brightness")
+    if bright is not None or adaptive is not None:
+        level_text = f"Screen brightness {bright} (of 255)" if bright is not None else "Screen brightness not read"
+        if adaptive:
+            note.append(level_text + ", Adaptive brightness on: for a measured run turn it off (Settings › Display), "
+                        "set the slider near the middle and keep it the same for every run.")
+        else:
+            note.append(level_text + (", Adaptive brightness off" if adaptive is False else "")
+                        + ": keep it the same for every run you compare.")
+    if r.get("siop_level") is not None:
+        note.append(f"Samsung's heat manager level (sys.siop.level): {r['siop_level']}. Recorded beside the run; what "
+                    "each level means on this phone is not known yet.")
     # Cool needs a whole reading: the thermal status (not a tester's override) and at least one of headroom or
     # battery temperature.
     was_read = st is not None and not override and (h is not None or b is not None) and r.get("complete", True)
@@ -267,7 +355,7 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     wait += clocks
     cool = not wait and was_read
     return {"ready": cool and not fix, "cool": cool, "read": was_read, "clocks_only": clocks_only,
-            "override": override, "wait": wait, "fix": fix, "note": note, "ok": ok}
+            "override": override, "power_fix": power_fix, "wait": wait, "fix": fix, "note": note, "ok": ok}
 
 
 def render(r: Dict, v: Dict) -> str:

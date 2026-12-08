@@ -163,12 +163,12 @@ class RunnerLogTest(unittest.TestCase):
         for needle in ("already hot when the game started", "headroom 1.16",
                        "CPU clocks capped at the start: 960 of 3532 MHz (27 %), 1017 of 4473 MHz (23 %)",
                        "Thermal status 2 or worse in 28 of 28 windows, 3 or worse in 28 (worst: 4, critical); first at 15 s",
-                       "cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 27 of 28 windows: lowest pair 960 / 1017 MHz",
+                       "cut below the warm-skin CPU step (1996 / 1958 MHz) in 27 of 28 windows: lowest pair 960 / 1017 MHz",
                        "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 28 of 28 windows: 160 to 222 MHz",
                        "about 5.4 to 7.5 times a cool phone's (a straight scaling that may overstate it)",
                        "by a straight-line fit) and the phone was still at status 4 at the end: the session did not warm the "
                        "phone, and playing on did not bring it out of throttling",
-                       "[SLOW] Frame rate in open scenes (1000 draws a frame or more): median 4.0 fps over 25 windows, "
+                       "[SLOW] Frame rate in open scenes (2000 draws a frame or more): median 4.0 fps over 25 windows, "
                        "below the pass mark of 19.5 fps (target 20 fps; the cap was 30 fps). The phone was throttled",
                        "Frame rate: below its pass mark (see [SLOW]; not counted as heat)",
                        "DM_VK_GPU_FLOOR=0", "5 slow compiles logged for 35.3 s", "1674 pipelines made on all paths",
@@ -198,8 +198,8 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual({k for k, _ in rep["findings"]}, {"ok", "note"})
         self.assertIn("Heat verdict for runner-cool.log: COOL", text)
         self.assertIn("Cool start: thermal status 0, headroom 0.60.", text)
-        self.assertIn("It is not heat", text)
-        self.assertIn("CPU caps stayed at or above Samsung's ceiling for the app (1996 / 1958 MHz) in all 36 windows", text)
+        self.assertIn("It is a warm skin, not a heat cut", text)
+        self.assertIn("CPU caps stayed at or above the warm-skin CPU step (1996 / 1958 MHz) in all 36 windows", text)
         self.assertIn("GPU clock cap stayed at 1020 MHz (85 % of 1200 MHz) or more in all 36 windows", text)
         for gone in ("[SLOW]", "[WARN]", "[HOT]", "Next: let the phone cool", "DM_VK_GPU_FLOOR=0"):
             self.assertNotIn(gone, text)
@@ -210,20 +210,21 @@ class RunnerLogTest(unittest.TestCase):
         cool = _log("runner-cool-samsung-ceiling.log")
         rep, text = judge(cool)
         self.assertEqual(rep["verdict"], "cool")
-        self.assertEqual(kinds(rep, "It is not heat"), ["note"])
-        self.assertIn("even at thermal status 0 (headroom about 0.80 on a Galaxy S25+", text)
+        self.assertEqual(kinds(rep, "It is a warm skin, not a heat cut"), ["note"])
+        self.assertIn("even at thermal status 0 (headroom about 0.80 on this Fold 7 and on a Galaxy S25+)", text)
+        self.assertIn("a first number of about 3.5 GHz on the overlay means rested, 2.0 means warm", text)
         self.assertNotIn("two Galaxy S25", text)
         self.assertIn("too short to tell whether the phone was warming", text)   # 60 s of pace lines
         # A warm start with the same pair: the warm-start warning plus the note. WARM, not HOT.
         rep, text = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
         self.assertEqual(rep["verdict"], "warm")
         self.assertEqual(kinds(rep, "The phone was warm at the start: thermal status 0 (none), headroom 0.75"), ["warn"])
-        self.assertEqual(kinds(rep, "It is not heat"), ["note"])
+        self.assertEqual(kinds(rep, "It is a warm skin, not a heat cut"), ["note"])
         # A hot start: the hot-start finding is enough, and it carries the caps.
         rep, text = judge(cool.replace("thermal status 0, headroom 0.62", "thermal status 2, headroom 0.92"))
         self.assertEqual(rep["verdict"], "hot")
         self.assertEqual(kinds(rep, "1996 of 3532 MHz"), ["fail"])
-        self.assertIn("are at or above Samsung's usual ceiling for the app (1996 / 1958 MHz), not a further cut", text)
+        self.assertIn("are at or above the warm-skin CPU step (1996 / 1958 MHz), not a further cut", text)
 
     def test_start_caps_below_the_ceiling_are_heat(self):
         rep, text = judge(runner(steady(24), overlay(caps=" 1785/3532 1689/4473")))
@@ -235,8 +236,12 @@ class RunnerLogTest(unittest.TestCase):
         rep, _ = judge(runner(steady(24, cpu="2400/2400 2400/2400 2400/2400"), overlay(caps=" 2400/3000 2400/3000 2400/3000")))
         self.assertEqual(kinds(rep, "CPU clocks capped at the start: 2400 of 3000 MHz (80 %)"), ["warn"])
         self.assertEqual(kinds(rep, "cut below 85 % of their top clocks in 24 of 24 windows"), ["fail"])
-        # nothing capped: no line about the start's caps at all
+        # nothing capped: the top clocks at the start mean a rested skin (the Fold 7 runs of 4 Dec 2026)
         rep, _ = judge(runner(steady(24, cpu=FULL), overlay("green", caps=" 3532/3532 4473/4473")))
+        self.assertEqual(kinds(rep, "at the start:"), ["ok"])
+        self.assertEqual(kinds(rep, "CPU caps at the start: 3532 / 4473 MHz, the top clocks: a rested skin."), ["ok"])
+        # close to the top but not at it: neither a cut nor "rested"
+        rep, _ = judge(runner(steady(24, cpu=FULL), overlay("green", caps=" 3072/3532 3840/4473")))
         self.assertEqual(kinds(rep, "at the start:"), [])
 
     def test_cut_later_is_warm(self):
@@ -244,7 +249,7 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(_log("runner-cut-later.log"))
         self.assertEqual(rep["verdict"], "warm")
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
-        self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 10 of 36 windows: "
+        self.assertEqual(kinds(rep, "CPU clocks cut below the warm-skin CPU step (1996 / 1958 MHz) in 10 of 36 windows: "
                                     "lowest pair 1555 / 1689 MHz; first at 144 s (line 37)"), ["warn"])
         self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 10 of 36 windows: 832 MHz"), ["warn"])
         self.assertNotIn("By clock alone", text)                             # 832 MHz is not under 65 % of 1200
@@ -258,7 +263,7 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["verdict"], "hot")
         self.assertEqual(rep["thermal_max"], 1)
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
-        self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 30 of 36 windows"), ["fail"])
+        self.assertEqual(kinds(rep, "CPU clocks cut below the warm-skin CPU step (1996 / 1958 MHz) in 30 of 36 windows"), ["fail"])
         self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 30 of 36 windows: 525 MHz"), ["fail"])
         self.assertIn("about 2.3 times a cool phone's", text)                 # 1200 / 525, one figure
         self.assertIn("Next: the phone heated up during this session", text)    # it started cool
@@ -269,7 +274,7 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(_log("runner-cool-slow.log"))
         self.assertEqual(rep["verdict"], "cool")
         self.assertEqual(kinds(rep, "Frame rate in open scenes"), ["slow"])
-        self.assertIn("[SLOW] Frame rate in open scenes (1000 draws a frame or more): median 16.0 fps over 24 windows, "
+        self.assertIn("[SLOW] Frame rate in open scenes (2000 draws a frame or more): median 16.0 fps over 24 windows, "
                       "below the pass mark of 19.5 fps (target 20 fps; the cap was 30 fps). The phone was not throttled "
                       "in this log, so this is what the scene costs, not heat.", text)
         self.assertEqual(text.splitlines()[1], "  Frame rate: below its pass mark (see [SLOW]; not counted as heat)")
@@ -631,28 +636,34 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertIn("525 of 1200 MHz", " ".join(v["wait"]))
         self.assertIn("NOT YET: clocks are capped.", heat.render(r, v))      # nothing else reads warm
 
-    def test_samsung_ceiling_is_a_note_at_status_0(self):
-        # The pair Samsung holds a running game at, with the phone cool: not heat, so READY.
+    def test_warm_skin_cpu_step_is_a_note_not_a_wait(self):
+        # The pair Samsung sets on a warm skin (the Fold 7 runs of 4 Dec 2026): the headroom decides the start, so
+        # the pair is a note, never a reason to wait.
         r = heat.parse(phone(caps=((1996800, 3532800), (1958400, 4473600))))
         v = heat.judge(r)
         self.assertTrue(v["ready"])
         self.assertEqual(v["wait"], [])
-        self.assertIn("CPU clocks are at Samsung's usual ceiling for a running game (1996 / 1958 MHz) or held by a "
-                      "performance profile: not heat. Stop the game for a clean reading.", v["note"])
+        self.assertTrue(any(n.startswith("CPU caps at the warm-skin step or above (policy0 1996 of 3532 MHz, policy6 1958 "
+                                         "of 4473 MHz; the step is 1996 / 1958 MHz)") and "not a reason to wait" in n
+                            for n in v["note"]))
         res, adb, _ = wait([phone(caps=((1996800, 3532800), (1958400, 4473600)))])
         self.assertEqual((res["timed_out"], len(adb.calls)), (False, 1))     # heat wait ends at once
-        # a lower pair is a reason to wait, and the header says clocks, not warmth
+        # the top clocks: a rested skin
+        self.assertIn("No CPU cluster is capped: the top clocks, a rested skin.", heat.judge(heat.parse(phone()))["ok"])
+        # a lower pair is heat, and the header says clocks, not warmth
         r = heat.parse(phone(caps=((1785600, 3532800), (1689600, 4473600))))
         v = heat.judge(r)
         self.assertFalse(v["cool"])
         self.assertTrue(v["clocks_only"])
         self.assertIn("policy0 1785 of 3532 MHz", " ".join(v["wait"]))
+        self.assertIn("below the warm-skin CPU step (1996 / 1958 MHz): that is heat", " ".join(v["wait"]))
         text = heat.render(r, v)
         self.assertIn("NOT YET: clocks are capped.", text)
         self.assertNotIn("still warm", text)
-        # the ceiling pair with a thermal status above 0 is a reason to wait too
+        # the step with a thermal status above 0: the status is the reason to wait, not the pair
         v = heat.judge(heat.parse(phone(status=1, caps=((1996800, 3532800), (1958400, 4473600)))))
-        self.assertIn("policy0 1996 of 3532 MHz", " ".join(v["wait"]))
+        self.assertNotIn("policy0 1996 of 3532 MHz", " ".join(v["wait"]))
+        self.assertIn("Thermal status 1 (light)", " ".join(v["wait"]))
         self.assertFalse(v["clocks_only"])
         self.assertIn("still warm", heat.render({}, v))
 
@@ -708,11 +719,24 @@ class PhoneCheckTest(unittest.TestCase):
         res, adb, _ = wait([phone(status=3, override="true")])
         self.assertEqual((res["timed_out"], res["verdict"]["cool"], len(adb.calls)), (False, False, 1))
 
-    def test_usb_cable_is_a_note_not_a_blocker(self):
-        r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB always charges a little
+    def test_a_charging_usb_cable_is_a_fix(self):
+        r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB, charging
         v = heat.judge(r)
-        self.assertTrue(v["ready"])
-        self.assertIn("USB port", " ".join(v["note"]))
+        self.assertTrue(v["cool"])
+        self.assertFalse(v["ready"])
+        self.assertTrue(v["power_fix"])
+        self.assertTrue(any(f.startswith("A USB cable is charging the phone") and "wireless debugging" in f
+                            for f in v["fix"]))
+        self.assertIn("COOL, but fix this first", heat.render(r, v))
+        full = heat.judge(heat.parse(phone(charge_status=5, usb="true")))
+        self.assertTrue(any("tops the full battery up" in f for f in full["fix"]))
+        # a cable in that does not charge (a weak port, or a charge limit): a note
+        for held in (3, 4):
+            v = heat.judge(heat.parse(phone(charge_status=held, usb="true")))
+            self.assertTrue(v["ready"], held)
+            self.assertFalse(v["power_fix"])
+            self.assertIn("not charging the phone", " ".join(v["note"]))
+        self.assertFalse(heat.judge(heat.parse(phone()))["power_fix"])
 
     def test_charge_limit_holding_is_a_note(self):
         v = heat.judge(heat.parse(phone(charge_status=4, ac="true")))        # plugged in, not charging
@@ -886,7 +910,7 @@ class ReviewFixesTest(unittest.TestCase):
         # light scenes at 24 fps under a 30 cap, then at 20 under a 20 cap: the 30-cap half misses
         body = steady(12, fps=24.0, cap=30) + steady(12, 12, fps=20.0, cap=20)
         rep, text = judge(runner(body))
-        self.assertIn("Frame rate in light scenes (100 to 999 draws a frame) at a target of 30 fps: median 24.0 fps over "
+        self.assertIn("Frame rate in light scenes (100 to 1999 draws a frame) at a target of 30 fps: median 24.0 fps over "
                       "12 windows, below the pass mark of 29 fps (target 30 fps; the cap was 30 fps)", text)
         self.assertNotIn("at a target of 20 fps", text)
 
@@ -911,6 +935,33 @@ class ReviewFixesTest(unittest.TestCase):
         rep, text = judge(runner(g * 200 + c * 58 + steady(24)))       # as the 22:23 log: 200 graphics, 58 compute
         self.assertEqual(rep["compiles"]["logged"], 258)
         self.assertIn("so this is a minimum", text)
+
+    def test_links_house_is_a_light_scene(self):
+        # The Fold 7 runs of 4 Dec 2026: Link's house drew about 1,025 to 1,100 a frame at a 30 cap, the porch's view of
+        # the village about 3,100 to 3,250 at a 20 cap. The house is a room, judged against 30, not 20.
+        body = steady(12, fps=29.5, draws=1025) + steady(12, 12, fps=19.6, draws=3200, cap=20)
+        rep, text = judge(runner(body))
+        self.assertEqual((rep["fps"]["light_windows"], rep["fps"]["heavy_windows"]), (12, 12))
+        self.assertEqual((rep["fps"]["light_target"], rep["fps"]["heavy_target"]), (30, 20))
+        self.assertFalse(rep["fps"]["slow"])
+        rep, text = judge(runner(steady(24, fps=22.0, draws=1055)))         # run A's house at status 3: 22 fps
+        self.assertEqual(kinds(rep, "Frame rate in light scenes (100 to 1999 draws a frame): median 22.0 fps"), ["slow"])
+        self.assertEqual(heatlog.HEAVY_DRAWS, 2000)
+
+    def test_a_floor_at_100_in_every_play_window_is_said(self):
+        # build 4 in play (4 Dec 2026): 0 % at the title, 100 % in every play window
+        floors = ["KGSL 0 % (0)"] * 4 + ["KGSL 100 % (0)"] * 20
+        body = "".join(pace(150 * (i + 1), draws=40 if i < 4 else 1025).replace("GPU clock floor KGSL 0 % (0)",
+                                                                                  f"GPU clock floor {f}")
+                       for i, f in enumerate(floors))
+        rep, text = judge(HEAD + overlay() + FOLLOWS + FIRST_FRAME + body)
+        self.assertEqual(kinds(rep, "followed the frame (Banana Native F7 build 3 or later)"), ["ok"])
+        self.assertEqual(kinds(rep, "In play the floor was at 100 % in all 20 windows"), ["note"])
+        self.assertNotIn("v0.3.54", text)
+        # no description line at all (a log cut at its start): a floor that moved still follows the frame
+        rep, text = judge(HEAD + overlay() + FIRST_FRAME + body)
+        self.assertEqual(kinds(rep, "it moved between 0 % and 100 %"), ["ok"])
+        self.assertNotIn("v0.3.54", text)
 
     def test_two_launches_and_a_torn_gpu_cap(self):
         log = runner(steady(12) + HEAD + pace(1950, gpu="832/12") + steady(11, 13))
@@ -958,8 +1009,8 @@ class PhoneReviewFixesTest(unittest.TestCase):
         r = heat.parse(phone(caps=((0, 3532800), (1958400, 4473600))))   # only the prime cluster's cap is readable
         v = heat.judge(r)
         self.assertTrue(v["ready"])
-        self.assertTrue(any("Samsung's usual ceiling" in n for n in v["note"]))
-        self.assertFalse(any("below Samsung's usual ceiling" in w for w in v["wait"]))
+        self.assertTrue(any("warm-skin step or above (policy6 1958 of 4473 MHz" in n for n in v["note"]))
+        self.assertFalse(any("below the warm-skin CPU step" in w for w in v["wait"]))
         v = heat.judge(heat.parse(phone(caps=((0, 0), (0, 0)))))
         self.assertIn("No CPU cluster's clock cap was readable over adb, so the CPU is not judged.", v["note"])
 
@@ -1014,6 +1065,57 @@ class PhoneReviewFixesTest(unittest.TestCase):
             self.assertEqual(rc, cli.EXIT_DEVICE)
             self.assertIn("No reading came back from the phone", buf.getvalue())
             self.assertNotIn("firmware", buf.getvalue())
+
+    def test_gpu_thermal_level_where_the_clock_is_refused(self):
+        # The Fold 7 (4 Dec 2026): gpuclk and max_gpuclk refused, thermal_pwrlevel and max_pwrlevel readable.
+        denied = ("cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied",
+                  "cat: /sys/class/kgsl/kgsl-3d0/max_gpuclk: Permission denied")
+        levels = ("@@GPULEVEL\nthermal_pwrlevel {t}\nmax_pwrlevel {m}\nnum_pwrlevels 15\n"
+                  "gpu_model cat: /sys/class/kgsl/kgsl-3d0/gpu_model: Permission denied\n")
+
+        def reading(t, m=0, model=None):
+            text = phone(gpu=denied).replace("@@END\n", levels.format(t=t, m=m) + "@@END\n")
+            if model:
+                text = text.replace("gpu_model cat: /sys/class/kgsl/kgsl-3d0/gpu_model: Permission denied",
+                                    f"gpu_model {model}")
+            return heat.parse(text)
+
+        r = reading(0)
+        self.assertEqual((r["gpu_cap_mhz"], r["gpu_thermal_level"], r["gpu_max_level"], r["gpu_levels"], r["gpu_model"]),
+                         (None, 0, 0, 15, None))
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertTrue(any(o.startswith("GPU thermal level 0: no heat cut") for o in v["ok"]))
+        r = reading(4)                                    # no clock table: the level alone
+        v = heat.judge(r)
+        self.assertFalse(v["cool"])
+        self.assertTrue(v["clocks_only"])
+        self.assertIn("The GPU's thermal level is 4: heat has taken 4 steps off its top clock. Wait for level 0.", v["wait"])
+        r = reading(4, model="Adreno830v2")               # the Adreno 830's steps: level 4 is 900 MHz
+        self.assertEqual(r["gpu_thermal_level_mhz"], 900)
+        self.assertIn("thermal level is 4 (a cap of 900 MHz)", " ".join(heat.judge(r)["wait"]))
+        r = reading(0, m=2)
+        self.assertTrue(any("top allowed level is 2" in n for n in heat.judge(r)["note"]))
+        # a readable clock cap still comes first
+        r = heat.parse(phone().replace("@@END\n", levels.format(t=3, m=0) + "@@END\n"))
+        self.assertTrue(heat.judge(r)["ready"])
+        # an old reading without the section: nothing changes
+        self.assertIsNone(heat.parse(phone())["gpu_thermal_level"])
+
+    def test_brightness_and_siop_are_recorded_not_judged(self):
+        extra = "@@SCREEN\nbrightness 128\nmode 1\n@@SIOP\nsiop 2\n@@END\n"
+        r = heat.parse(phone().replace("@@END\n", extra))
+        self.assertEqual((r["screen_brightness"], r["adaptive_brightness"], r["siop_level"]), (128, True, "2"))
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        notes = " ".join(v["note"])
+        self.assertIn("Screen brightness 128 (of 255), Adaptive brightness on: for a measured run turn it off", notes)
+        self.assertIn("Samsung's heat manager level (sys.siop.level): 2.", notes)
+        r = heat.parse(phone().replace("@@END\n", "@@SCREEN\nbrightness 90\nmode 0\n@@SIOP\nsiop \n@@END\n"))
+        self.assertEqual((r["adaptive_brightness"], r["siop_level"]), (False, None))
+        self.assertIn("Screen brightness 90 (of 255), Adaptive brightness off: keep it the same", " ".join(heat.judge(r)["note"]))
+        self.assertIn("@@SIOP", heat.CHECK_SCRIPT)
+        self.assertIn("thermal_pwrlevel", heat.CHECK_SCRIPT)
 
     def test_headroom_is_judged_as_printed(self):
         # 34.1 C against a SEVERE threshold of 43 C: 0.703, printed and judged as 0.70

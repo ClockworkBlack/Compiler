@@ -104,7 +104,14 @@ def parse_battery(text: str) -> Dict:
         m = re.search(rf"{src} powered:\s*(true|false)", text)
         if m:
             out[f"{src.lower()}_powered"] = m.group(1) == "true"
+    # Samsung's battery service prints the battery current as "current now: 4032812" (microamps, positive while
+    # charging, on the Fold 7 of 4 Dec 2026), where /sys/class/power_supply/battery/current_now is refused to adb.
+    m = re.search(r"^\s*current now:\s*(-?\d+)", text, re.M | re.I)
+    if m:
+        out["current_now"] = int(m.group(1))
     out["charging"] = out.get("status") == 2
+    if any(f"{k}_powered" in out for k in ("ac", "usb", "wireless")):
+        out["plugged"] = any(out.get(f"{k}_powered") for k in ("ac", "usb", "wireless"))
     return out
 
 

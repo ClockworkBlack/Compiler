@@ -7,10 +7,13 @@ back ends' own log lines. Everything is written as it arrives, so a crash or Ctr
 
   frames.csv      present time (ns), interval (ms), seconds from start
   samples.jsonl   one line per sample: skin/CPU/GPU/battery temperature, approximate thermal
-                  headroom, thermal status, CPU and GPU clocks, GPU busy, battery power
+                  headroom, thermal status, CPU clocks and their caps (scaling_max_freq), the GPU clock,
+                  busy share and thermal level, battery power (from current_now, or from dumpsys
+                  battery's "current now" where adb may not read the file, as on the Fold 7)
   events.jsonl    highlighted log lines with their kind and whether they concern the game
   logcat.txt      the full log of the run (main, system, crash and events buffers)
-  snapshots/      dumpsys and getprop outputs at the start and the end
+  snapshots/      dumpsys and getprop outputs at the start and the end, and the screen brightness and
+                  Samsung's heat manager level (sys.siop.level) at both, which also go into run.json
   summary.json/.md  the statistics, per-minute table, verdict and any warnings
 """
 
@@ -55,11 +58,34 @@ _LOGCAT_PID = re.compile(r"^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+(\d+)\s+([
 SAMPLE_SCRIPT = (
     "echo @@THERMAL; dumpsys thermalservice 2>&1; "
     "echo @@BATTERY; dumpsys battery 2>&1; "
-    "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_cur_freq 2>&1)\"; done; "
+    "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do "
+    "echo \"$p $(cat $p/scaling_cur_freq 2>&1) $(cat $p/scaling_max_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage 2>&1; "
+    "echo @@GPULEVEL; cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; "
     "echo @@POWER; cat /sys/class/power_supply/battery/current_now 2>&1; cat /sys/class/power_supply/battery/voltage_now 2>&1; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
+
+
+# Read at the start and the end of a run: they change its heat without being heat (report 12: the screen is about
+# 0.9 to 1.5 W between 200 nits and the manual maximum), and the audit of 3 Dec 2026 found no run recorded them.
+CONTEXT_SCRIPT = ("echo \"brightness $(settings get system screen_brightness 2>&1)\"; "
+                  "echo \"brightness_mode $(settings get system screen_brightness_mode 2>&1)\"; "
+                  "echo \"siop $(getprop sys.siop.level 2>&1)\"")
+
+
+def parse_context(text: str) -> Dict:
+    """CONTEXT_SCRIPT's output: screen brightness (0-255), whether Adaptive brightness is on, and Samsung's heat
+    manager level; None for what was not readable."""
+    vals = {}
+    for ln in (text or "").splitlines():
+        k, _, v = ln.strip().partition(" ")
+        vals[k] = v.strip()
+    num = lambda v: int(v) if v and re.fullmatch(r"-?\d+", v) else None    # noqa: E731
+    mode = num(vals.get("brightness_mode"))
+    return {"screen_brightness": num(vals.get("brightness")),
+            "adaptive_brightness": None if mode is None else mode == 1,
+            "siop_level": num(vals.get("siop"))}
 
 
 def parse_latency(text: str) -> Tuple[Optional[int], List[int]]:
@@ -127,17 +153,27 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
     sec = _sections(text)
     th = thermal.parse_thermalservice(sec.get("THERMAL", ""))
     bat = thermal.parse_battery(sec.get("BATTERY", ""))
-    cpu = {}
+    cpu, caps = {}, {}
     for ln in sec.get("CPU", "").splitlines():
-        parts = ln.split()
-        if len(parts) == 2 and parts[1].isdigit():
-            cpu[os.path.basename(parts[0])] = int(parts[1]) // 1000  # MHz
+        # "<policy path> <scaling_cur_freq> <scaling_max_freq>"; a file adb may not read prints an error instead
+        parts = ln.split(None, 2)
+        if len(parts) >= 2 and parts[1].isdigit():
+            name = os.path.basename(parts[0])
+            cpu[name] = int(parts[1]) // 1000  # MHz
+            if len(parts) == 3 and parts[2].strip().isdigit():
+                caps[name] = int(parts[2]) // 1000
     gpu_lines = [ln for ln in sec.get("GPU", "").splitlines() if ln.strip()]
     gpu_hz = _int(gpu_lines[0]) if gpu_lines else None
     gpu_busy = _int(gpu_lines[1].replace("%", "")) if len(gpu_lines) > 1 else None
+    level_lines = [ln for ln in sec.get("GPULEVEL", "").splitlines() if ln.strip()]
+    gpu_level = _int(level_lines[0]) if level_lines else None
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
+    power_from = "current_now" if cur is not None and volt is not None else None
+    if power_from is None and bat.get("current_now") is not None and bat.get("voltage_mv"):
+        # the Fold 7 refuses the battery files to adb (4 Dec 2026); its battery service prints the current
+        cur, volt, power_from = bat["current_now"], bat["voltage_mv"], "dumpsys battery"
     pids = set()
     if uid is not None:
         for ln in sec.get("PS", "").splitlines()[1:]:
@@ -156,10 +192,11 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "skin_c": skin, "headroom_sensor": est["sensor"] if est else None, "cpu_c": th.get("cpu_max"), "gpu_c": th.get("gpu_max"), "soc_c": th.get("soc_max"),
         "battery_c": bat.get("temp_c") or th.get("battery_max"), "thermal_status": th.get("status"),
         "headroom_approx": stats._r(headroom, 3),
-        "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
-        "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
-        "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),
-        "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
+        "cpu_mhz": cpu, "cpu_cap_mhz": caps, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
+        "gpu_busy_pct": gpu_busy, "gpu_thermal_level": gpu_level,
+        "battery_level": bat.get("level"), "charging": bat.get("charging"), "plugged": bat.get("plugged"),
+        "power_w": thermal.power_watts(cur, volt), "power_from": power_from, "_pids": sorted(pids),
+        "_gpu_readable": gpu_hz is not None or gpu_level is not None, "_power_readable": power_from is not None,
     }
 
 
@@ -316,10 +353,11 @@ class Bench:
                 smp["t"] = round(time.time() - self.start_wall, 1)
                 self.pids.update(smp.pop("_pids"))
                 if not smp.pop("_gpu_readable"):
-                    self.warn_once("gpu", "GPU clock is not readable on this firmware (kgsl sysfs denied): "
-                                          "GPU columns stay empty")
+                    self.warn_once("gpu", "neither the GPU clock nor its thermal level is readable on this firmware "
+                                          "(kgsl sysfs denied): GPU columns stay empty")
                 if not smp.pop("_power_readable"):
-                    self.warn_once("power", "battery current is not readable: power columns stay empty")
+                    self.warn_once("power", "battery current is not readable (neither current_now nor dumpsys "
+                                            "battery's 'current now'): power columns stay empty")
                 self.samples.append(smp)
                 fh.write(json.dumps(smp) + "\n")
                 fh.flush()
@@ -390,6 +428,11 @@ class Bench:
         if self.severe_c is None:
             self.warn_once("severe", "no skin SEVERE threshold in dumpsys thermalservice: headroom column stays empty")
         self.snapshot("battery-start", "dumpsys battery")
+        try:
+            context0 = parse_context(self.snapshot("context-start", CONTEXT_SCRIPT))
+        except AdbError as e:
+            s.warn(f"start snapshot context failed: {e}")
+            context0 = {}
         self.snapshot("meminfo-start", f"dumpsys meminfo {quote(self.package)}")
         pkg = self.snapshot("package", f"dumpsys package {quote(self.package)} | grep -E 'userId=|appId=|versionName|versionCode'")
         m = re.search(r"(?:userId|appId)=(\d+)", pkg)
@@ -399,7 +442,8 @@ class Bench:
         if not self.layer:
             self.layer = self.find_layer()
         run_meta = dict(self.meta, label=self.label, package=self.package, layer=self.layer, minutes=self.minutes,
-                        target_fps=self.target, refresh_hz=self.refresh, started=time.strftime("%Y-%m-%d %H:%M:%S"))
+                        target_fps=self.target, refresh_hz=self.refresh, started=time.strftime("%Y-%m-%d %H:%M:%S"),
+                        start_context=context0)
         with open(os.path.join(self.out, "run.json"), "w", encoding="utf-8") as fh:
             json.dump(run_meta, fh, indent=2)
         frames_fh = open(os.path.join(self.out, "frames.csv"), "w", newline="", encoding="utf-8")
@@ -442,6 +486,14 @@ class Bench:
                 self.snapshot(name, cmd)
             except AdbError as e:
                 s.warn(f"end snapshot {name} failed: {e}")
+        try:
+            context1 = parse_context(self.snapshot("context-end", CONTEXT_SCRIPT))
+        except AdbError as e:
+            s.warn(f"end snapshot context failed: {e}")
+            context1 = {}
+        run_meta["end_context"] = context1
+        with open(os.path.join(self.out, "run.json"), "w", encoding="utf-8") as fh:
+            json.dump(run_meta, fh, indent=2)
         summary = summarise_dir(self.out, extra={"overruns": self.overruns, "warnings": self.warnings,
                                                  "stopped_by_user": stopped_by_user})
         s.artifact("bench summary", os.path.join(self.out, "summary.md"))
@@ -453,6 +505,9 @@ class Bench:
         smp = self.samples[-1] if self.samples else {}
         cpu = smp.get("cpu_mhz") or {}
         cpu_s = "/".join(f"{v / 1000:.2f}" for v in cpu.values()) if cpu else "?"
+        caps = smp.get("cpu_cap_mhz") or {}
+        if caps:
+            cpu_s += " (caps " + "/".join(f"{v / 1000:.2f}" for v in caps.values()) + ")"
 
         def v(key):                          # a value not read prints "?", never "None"
             x = smp.get(key)
@@ -462,7 +517,9 @@ class Bench:
             f"t={elapsed:5.1f} min | fps med {f.get('median_fps', '-')} | 1% low {f.get('low1_fps', '-')} | "
             f"stutters {f.get('stutters', '-')} | skin {v('skin_c')} C | headroom {v('headroom_approx')}"
             + (f" | screen fps {self.screen_fps(self.progress_s)}" if self.screen else "")
-            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz | {v('power_w')} W"
+            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz"
+            + (f" (thermal level {smp['gpu_thermal_level']})" if smp.get("gpu_thermal_level") is not None else "")
+            + f" | {v('power_w')} W"
             + (f" | events {dict(self.relevant)}" if self.relevant else ""))
         self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant),
                       screen_fps=self.screen_fps(self.progress_s))
@@ -483,19 +540,22 @@ def _read_jsonl(path: str) -> List[Dict]:
 
 
 SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
-                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "power_w")
+                  "gpu_mhz", "gpu_busy_pct", "gpu_thermal_level", "battery_level", "charging", "plugged", "power_w",
+                  "power_from")
 
 
 def write_samples_csv(samples: List[Dict], path: str) -> None:
-    """Flattens samples.jsonl into one CSV row per sample, with a cpu_<policy>_mhz column per CPU cluster."""
+    """Flattens samples.jsonl into one CSV row per sample, with a cpu_<policy>_mhz column per CPU cluster and,
+    beside it, a cpu_<policy>_cap_mhz column with that cluster's cap (scaling_max_freq)."""
     policies = sorted({p for smp in samples for p in (smp.get("cpu_mhz") or {})})
+    capped = sorted({p for smp in samples for p in (smp.get("cpu_cap_mhz") or {})})
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(list(SAMPLE_COLUMNS) + [f"cpu_{p}_mhz" for p in policies])
+        w.writerow(list(SAMPLE_COLUMNS) + [f"cpu_{p}_mhz" for p in policies] + [f"cpu_{p}_cap_mhz" for p in capped])
         for smp in samples:
-            cpu = smp.get("cpu_mhz") or {}
+            cpu, caps = smp.get("cpu_mhz") or {}, smp.get("cpu_cap_mhz") or {}
             w.writerow([("" if smp.get(c) is None else smp.get(c)) for c in SAMPLE_COLUMNS]
-                       + [cpu.get(p, "") for p in policies])
+                       + [cpu.get(p, "") for p in policies] + [caps.get(p, "") for p in capped])
 
 
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
@@ -534,8 +594,23 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "gpu_mhz_first_min": round(sum(m1) / len(m1)) if m1 else None,
         "gpu_mhz_min20": round(sum(m20) / len(m20)) if m20 else None,
         "gpu_fail": gpu_fail,
-        "power_w_avg": stats._r(sum(series("power_w")) / len(series("power_w")), 2) if series("power_w") else None,
     }
+    # Battery watts only mean the phone's draw with no cable feeding it: samples on a charger or a cable are left out.
+    unplugged = [smp["power_w"] for smp in samples if smp.get("power_w") is not None and not smp.get("charging")
+                 and not smp.get("plugged")]
+    th["power_w_avg"] = stats._r(sum(unplugged) / len(unplugged), 2) if unplugged else None
+    if len(unplugged) < len(series("power_w")):
+        th["power_w_samples_left_out"] = len(series("power_w")) - len(unplugged)
+    froms = {smp.get("power_from") for smp in samples if smp.get("power_from")}
+    if froms:
+        th["power_from"] = ", ".join(sorted(froms))
+    policies = sorted({p for smp in samples for p in (smp.get("cpu_cap_mhz") or {})})
+    if policies:
+        th["cpu_cap_mhz_lowest"] = {p: min(smp["cpu_cap_mhz"][p] for smp in samples if p in (smp.get("cpu_cap_mhz") or {}))
+                                    for p in policies}
+    levels = series("gpu_thermal_level")
+    if levels:
+        th["gpu_thermal_level_max"] = max(levels)
     if th["power_w_avg"] and frames.get("avg_fps"):
         th["fps_per_watt"] = stats._r(frames["avg_fps"] / th["power_w_avg"], 2)
     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),
@@ -543,12 +618,31 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     summary.update(extra or {})
     summary["verdict"] = stats.verdict(summary, target)
     summary["floor"] = stats.floor_test(times, ivs, target, refresh, overruns=int(summary.get("overruns") or 0),
-                                        charging=any(s.get("charging") for s in samples))
+                                        charging=any(s.get("charging") for s in samples),
+                                        warm_start=meta.get("start_void"))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
         fh.write(render_md(summary))
     return summary
+
+
+def _context_text(c: Optional[Dict]) -> str:
+    if not c:
+        return "not read"
+    parts = [f"brightness {c['screen_brightness'] if c.get('screen_brightness') is not None else '?'}"
+             + {True: " (adaptive on)", False: " (adaptive off)"}.get(c.get("adaptive_brightness"), "")]
+    parts.append(f"sys.siop.level {c['siop_level'] if c.get('siop_level') is not None else '?'}")
+    return ", ".join(parts)
+
+
+def _start_text(st: Dict) -> str:
+    bits = []
+    for key, label, fmt in (("thermal_status", "thermal status", "{}"), ("headroom", "headroom", "{:.2f}"),
+                            ("battery_c", "battery", "{:.1f} C"), ("minutes_waited", "waited", "{:g} min")):
+        if st.get(key) is not None:
+            bits.append(f"{label} " + fmt.format(st[key]))
+    return ", ".join(bits) or "read nothing"
 
 
 def render_md(sm: Dict) -> str:
@@ -561,6 +655,14 @@ def render_md(sm: Dict) -> str:
         f"display {r.get('refresh_hz')} Hz",
         f"- Layer: `{r.get('layer')}`",
         f"- Manifest: {r.get('manifest') or '-'}; variant: {r.get('variant') or '-'}",
+        f"- Screen and Samsung's heat level: start {_context_text(r.get('start_context'))}; "
+        f"end {_context_text(r.get('end_context'))}",
+    ]
+    if r.get("start_check"):
+        lines.append(f"- Start check: {_start_text(r['start_check'])}")
+    if r.get("start_void"):
+        lines.append(f"- **This run started warm and does not count:** {r['start_void']}")
+    lines += [
         "",
         f"**Floor (late-frame test): {(sm.get('floor') or {}).get('result', 'void').upper()}.** "
         + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",

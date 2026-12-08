@@ -87,7 +87,7 @@ def late_line_ms(target_fps: float, refresh_hz: float = 120.0) -> float:
 
 def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_fps: Optional[float],
                refresh_hz: float = 120.0, overruns: int = 0, charging: bool = False,
-               min_minutes: int = FLOOR_MIN_MINUTES) -> Dict:
+               min_minutes: int = FLOOR_MIN_MINUTES, warm_start: Optional[str] = None) -> Dict:
     """The late-frame test of research/fps/07-proving-a-30-fps-floor.md, section 1, over minutes 2 to the end.
 
     strict ("locked"): at most 1% late in every minute, P99.9 at most 50 ms, no frame over 100 ms, the median within
@@ -99,7 +99,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     An interval over 1 s in minutes 2 on is a freeze and fails the floor, strict and practical alike (the owner's call
     of 4 Dec 2026; report 07 had set such gaps aside as loads and pauses). The frame data cannot tell a load or a pause
     from a freeze, so a route that loads in the judged minutes fails too.
-    void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
+    void: no target, under min_minutes of judged play, frames lost between polls, external power during the run, or a
+    start that failed the start check (warm_start holds why: f7 ab and f7 repeat with --start-check void).
     Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
     """
     out: Dict = {"result": "void", "reasons": [], "minutes": []}
@@ -140,6 +141,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
                   "pause looks the same in the frame data, so keep both out of minutes 2 on")
     if not iv:
         out["reasons"].append("no frames after the first minute")
+        if warm_start:
+            out["reasons"].append(f"the run started warm (the start check failed: {warm_start})")
         if freeze:
             out["reasons"].append(freeze)
         return out
@@ -157,6 +160,8 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
         void.append(f"{overruns} frame window overrun(s): frames were lost between polls")
     if charging:
         void.append("the phone was on external power during the run")
+    if warm_start:
+        void.append(f"the run started warm (the start check failed: {warm_start})")
     strict_fail, prac_fail = [], ([freeze] if freeze else [])
     if any(m["late_pct"] > 1 for m in out["minutes"]):
         strict_fail.append(f"a minute had {out['worst_minute_late_pct']}% late frames (strict: 1%)")
