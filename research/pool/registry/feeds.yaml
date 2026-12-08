@@ -27,6 +27,14 @@ feeds:
   - {id: android-developers-blog, url: "https://android-developers.googleblog.com/atom.xml", site: Android Developers Blog, label: vendor, tier: b}
   - {id: fex-blog, url: "https://fex-emu.com/feed.xml", site: FEX, label: doc, tier: b, all: true}
   # Dolphin's blog is on dolphin-emu.org, which refuses automated reading (settings.yaml refused_hosts).
+  # The measurement literature (audit of 3 Dec 2026, expert gap): arXiv's own API, newest papers first, every
+  # item kept (`all: true`). A preprint is a claim, not a checked fact: [report]. The pool reads the listing, not
+  # the paper; open it before citing it. arXiv asks API clients for one request every 3 seconds
+  # (settings.yaml host_intervals). arxiv.org itself opened to the pool's link check on 4-5 Dec 2026.
+  - {id: arxiv-mobile-thermal, url: "https://export.arxiv.org/api/query?search_query=abs%3A%22thermal%20throttling%22%20AND%20%28abs%3Asmartphone%20OR%20abs%3Amobile%29&sortBy=submittedDate&sortOrder=descending&max_results=20", site: "arXiv: thermal throttling on phones", label: report, tier: b, all: true}
+  - {id: arxiv-mobile-gpu-dvfs, url: "https://export.arxiv.org/api/query?search_query=abs%3ADVFS%20AND%20abs%3AGPU%20AND%20%28abs%3Amobile%20OR%20abs%3Asmartphone%29&sortBy=submittedDate&sortOrder=descending&max_results=20", site: "arXiv: mobile GPU clock scaling (DVFS)", label: report, tier: b, all: true}
+  - {id: arxiv-mobile-benchmarking, url: "https://export.arxiv.org/api/query?search_query=%28abs%3Abenchmark%20OR%20abs%3Abenchmarking%29%20AND%20abs%3Asmartphone%20AND%20%28abs%3Avariability%20OR%20abs%3Areproducibility%20OR%20abs%3A%22frame%20rate%22%29&sortBy=submittedDate&sortOrder=descending&max_results=20", site: "arXiv: benchmarking method on phones", label: report, tier: b, all: true}
+  - {id: arxiv-mobile-frame-time, url: "https://export.arxiv.org/api/query?search_query=abs%3A%22mobile%20game%22%20AND%20%28abs%3A%22frame%20rate%22%20OR%20abs%3A%22frame%20time%22%20OR%20abs%3Ajank%29&sortBy=submittedDate&sortOrder=descending&max_results=20", site: "arXiv: frame rate and frame time in mobile games", label: report, tier: b, all: true}
 
 # Items whose title or summary has one of these words are skipped, whatever else they match (shopping posts).
 exclude: [deal, deals, discount, discounted, Black Friday, Cyber Monday, giveaway, wallpaper, wallpapers, case,

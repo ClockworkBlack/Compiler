@@ -34,7 +34,9 @@ DEFAULT_SETTINGS = {
     "api_endpoints": [],
     "limits": {"releases": 10, "tracked_per_run": 150, "files_per_run": 60, "links_per_host": 120,
                "excerpt_chars": 600},
-    "keep": {"digest_days": 45, "recent_days": 30, "news_months": 6},
+    "keep": {"digest_days": 45, "recent_days": 30, "news_months": 6, "page_versions": 30},
+    # the Internet Archive's Wayback Machine: what it holds of each watched page (wayback.py)
+    "wayback": {"enabled": True, "tier": "b", "captures": 10, "keep_copies": 3},
     "link_check": True,
     "recheck_days": {"files": 3, "links": 25},   # quoted files (tier a; b and c wait twice as long), cited pages
     "allow_private_networks": False,
@@ -440,6 +442,10 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
 
     ids = [f"page:{p.id}" for p in pages + by_hand] + [f"feed:{f.id}" for f in feeds] + [f"fw:{f.id}" for f in firmware] + \
           [f"steam:{s.id}" for s in steam]
+    wb = settings.get("wayback") or {}
+    _check(str(wb.get("tier", "b")) in TIERS, errors, "settings.yaml wayback: tier must be a, b or c")
+    _check(isinstance(wb.get("captures", 10), int) and 1 <= wb.get("captures", 10) <= 50, errors,
+           "settings.yaml wayback: captures must be a whole number from 1 to 50")
     dup = sorted({x for x in ids if ids.count(x) > 1})
     _check(not dup, errors, f"ids used twice: {', '.join(dup)}")
     for r in rules:

@@ -14,6 +14,8 @@ host_intervals:
   git.eden-emu.dev: 1.5
   api.steampowered.com: 2
   fota-cloud-dn.ospserver.net: 2
+  export.arxiv.org: 3                     # arXiv's API terms ask for one request every 3 seconds
+  web.archive.org: 5                      # the Wayback Machine: gentle, it is a free public service
 
 # Documented public APIs whose operators invite programmatic use. robots.txt, written for crawlers that index
 # pages, is not applied to exactly these addresses; spacing, back-off and the block list still are, and any
@@ -37,6 +39,15 @@ refused_hosts:
   www.sammobile.com: "It answers automated readers with a bot check (HTTP 403, 3 Dec 2026)."
   reddit.com: "Its robots.txt disallows everything for crawlers it has not approved (3 Dec 2026): the threads the research cites are never checked."
 
+# The Internet Archive's Wayback Machine (kit/pool/sourcepool/wayback.py): for every page in pages.yaml `pages`
+# (never `by_hand` or a refused site), its newest captures and its newest copy, weekly. The copy stands in for a
+# page's earlier text when the pool has none, and research/pool/archive/README.md tracks what both hold.
+wayback:
+  enabled: true
+  tier: b                 # weekly
+  captures: 10            # newest captures with different content listed per page (1 to 50)
+  keep_copies: 3          # Wayback copies kept per page in research/pool/archive/pages/<id>/
+
 # What one run may do.
 limits:
   releases: 10            # newest releases (and tags) kept per project
@@ -50,6 +61,7 @@ keep:
   digest_days: 45         # DIGEST.md keeps this many days; older entries move to history/
   recent_days: 30         # "merged lately" and "issues lately" on project pages
   news_months: 6          # news/ keeps this many months
+  page_versions: 30       # versions of each watched page's text kept in archive/pages/<id>/ (git keeps the rest)
 
 # Monthly check that every page the research cites still opens (research/pool/links/).
 link_check: true

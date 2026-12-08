@@ -39,6 +39,12 @@ class Paths:
         return self.pool / "data"
 
     @property
+    def archive(self) -> Path:
+        """Committed page history: every version of each watched page's text, the Wayback Machine's copies, and
+        the tracker (archive/README.md). Kept apart from history/, which holds the digest's older entries."""
+        return self.pool / "archive"
+
+    @property
     def kit_watch(self) -> Path:
         return self.repo / "kit" / "watch" / "projects.json"
 

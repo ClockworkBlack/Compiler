@@ -6,6 +6,8 @@ pages on a local server; four runs of the real pipeline (OpenCrawl included) and
   run 2  every kind of change at once
   run 3  nothing changed: no event, no generated file changes (only data/state.json, the run log)
   run 4  the work folder is lost: everything is read again from scratch and still nothing is announced twice
+  run 5  the work folder is lost and a page changes: compared with the committed version in archive/
+  run 6  the work folder and the committed versions are lost and a page changes: compared with the Wayback copy
 """
 from __future__ import annotations
 
@@ -152,6 +154,7 @@ class Pipeline(unittest.TestCase):
               gitlab.com: {b}/gl/api/v4
               fota: {b}/fota
               steam: {b}/steam
+              wayback: {b}/wb
             """))
 
     # ------------------------------------------------------------------ what the fake web serves
@@ -219,6 +222,14 @@ class Pipeline(unittest.TestCase):
                       "feedname": "steam_community_announcements", "feed_type": 1}]
         w.fn("/steam/ISteamNews/GetNewsForApp/v2/",
              lambda q: (200, {"appnews": {"appid": 271590, "newsitems": cls.steam}}, "application/json", {}))
+        # the Wayback Machine: two recent captures of the watched page, the oldest from 2019, and the newest copy
+        cdx_head = ["timestamp", "digest", "length"]
+        recent = [cdx_head, ["20261120080000", "AAAA", "900"], ["20261201000000", "BBBB", "910"]]
+        oldest = [cdx_head, ["20190305120000", "ZZZZ", "400"]]
+        w.fn("/wb/cdx/search/cdx", lambda q: (200, oldest if q.get("limit") == "1" else recent, "application/json",
+                                              {}))
+        w.text(f"/wb/web/20261201000000id_/{cls.web.base}/page.html",
+               PAGE.format("<p>GTA V Legacy: broken</p><p>Line B</p><p>Line C</p>"))
         w.text("/docs/guide.html", PAGE.format("<p>Guide</p>"))
         w.text("/docs/old.html", PAGE.format("<p>Old</p>"))
         w.redirect("/docs/moved.html", "/docs/new-home.html")
@@ -296,6 +307,19 @@ class Pipeline(unittest.TestCase):
                     "vendor/firmware.md", "vendor/steam.md", "links/README.md"):
             self.assertTrue((root / rel).exists(), rel)
         self.assertIn("Cites a copy", (root / "links/README.md").read_text())
+        # the page's text is committed, the Wayback Machine's newest copy beside it, and the tracker lists both
+        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        pdir = root / "archive" / "pages" / "will-it-run"
+        self.assertIn("Line B", (pdir / f"{today}.txt").read_text())
+        self.assertIn("GTA V Legacy: broken", (pdir / "wayback-2026-12-01.txt").read_text())
+        arch = self.data("archive")["pages"]["will-it-run"]
+        self.assertEqual(arch["versions"], 1)
+        self.assertEqual(arch["wayback"]["captures"], 2)
+        self.assertEqual(arch["wayback"]["newest"], "2026-12-01")
+        self.assertEqual(arch["wayback"]["oldest"], "2019-03-05")
+        self.assertFalse(arch["wayback"]["matches_latest"])
+        self.assertIn("| [will-it-run](", (root / "archive/README.md").read_text())
+        self.assertIn("[archive/](archive/README.md)", (root / "DIGEST.md").read_text())
         self.assertIn("newer than the research knows", (root / "DIGEST.md").read_text())
 
         # ---- run 2: every kind of change
@@ -340,6 +364,26 @@ class Pipeline(unittest.TestCase):
         out, _ = self.cycle()
         self.assertEqual(out["events"], [], [e["id"] for e in out["events"]])
         self.assertEqual(self.snapshot(), before)
+
+        # ---- run 5: the work folder is lost and the page changes: the committed version is the earlier text
+        shutil.rmtree(self.work)
+        self.web.text("/page.html", PAGE.format("<p>GTA V Legacy: playable</p><p>Line B2</p><p>Line C</p>"
+                                                "<p>Line D</p><p>Line E</p>"))
+        out, _ = self.cycle()
+        page = next(e for e in out["events"] if e["id"].startswith("page:will-it-run:"))
+        self.assertIn("added: Line E", page["detail"])
+        self.assertEqual(len(page["detail"]), 1, page["detail"])
+        self.assertIn("1 lines added, 0 removed", page["title"])
+
+        # ---- run 6: the work folder and the committed versions are lost: the Wayback copy is the earlier text
+        shutil.rmtree(self.work)
+        shutil.rmtree(self.repo / "research" / "pool" / "archive" / "pages")
+        self.web.text("/page.html", PAGE.format("<p>GTA V Legacy: playable</p><p>Line F</p>"))
+        out, _ = self.cycle()
+        page = next(e for e in out["events"] if e["id"].startswith("page:will-it-run:"))
+        self.assertIn("the Wayback Machine's copy of 1 Dec 2026", page["title"])
+        self.assertIn("removed: GTA V Legacy: broken", page["detail"])
+        self.assertIn("added: Line F", page["detail"])
 
 
 if __name__ == "__main__":

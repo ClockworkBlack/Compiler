@@ -96,3 +96,12 @@ rules:
     kinds: [steam]
     words: [title update, patch notes, update notes, BattlEye, anti-cheat, system requirements, Rockstar Games Launcher, activation]
     why: "A GTA V update can change what the launcher, activation or first start needs (STATE open item 3, kit/wine/ENHANCED.md)."
+
+  # Added 8 Dec 2026 with the expert-gap sources (pages.yaml "Expert gaps", feeds.yaml `arxiv-*`).
+  - id: frame-timing
+    words: [FrameTimeline, frame timeline, present timing, present fence, frame pacing, Swappy, jank]
+    why: "A second frame source for the 30 fps floor test (STATE open item 5, gap 8; chain O9.6), and how 30 fps is paced on a 120 Hz panel (chain C11.9)."
+
+  - id: gpu-clock
+    words: [gpu_frequency, GPU frequency, kgsl, pwrlevel, devfreq, DVFS]
+    why: "The GPU clock is not readable over adb on this firmware (chain C11.5); Perfetto is the untried route (O11.3). Clock scaling sets the error bars on every scaled GPU time (audit, expert depth 1)."

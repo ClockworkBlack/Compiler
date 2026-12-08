@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sourcepool import build, cited, collect, forge, registry, render, vendor, web  # noqa: E402
+from sourcepool import build, cited, collect, forge, registry, render, vendor, wayback, web  # noqa: E402
 from sourcepool.paths import Paths  # noqa: E402
 from sourcepool.textmatch import WordSet, haystack  # noqa: E402
 
@@ -386,6 +386,33 @@ class Helpers(unittest.TestCase):
         tags = ["v1.9", "v1.10", "v1.2"]
         self.assertEqual(sorted(tags, key=build.version_key), ["v1.2", "v1.9", "v1.10"])
         self.assertEqual(build.nice("2026-12-03T10:00:00+00:00"), "3 Dec 2026")
+
+
+
+class Archive(unittest.TestCase):
+    def test_parse_cdx(self):
+        rows = [["timestamp", "digest", "length"], ["20261201000000", "AB", "910"], ["2026", "x", "1"],
+                ["20261120080000", "CD", "-"], "junk"]
+        self.assertEqual(wayback.parse_cdx(rows), [{"ts": "20261201000000", "digest": "AB", "length": 910},
+                                                   {"ts": "20261120080000", "digest": "CD", "length": None}])
+        self.assertEqual(wayback.parse_cdx([]), [])
+        self.assertEqual(wayback.parse_cdx({"error": 1}), [])
+        self.assertEqual(wayback.ts_day("20261203154501"), "2026-12-03")
+        self.assertEqual(wayback.ts_day("nope"), "")
+
+    def test_versions_keep_newest(self):
+        with tempfile.TemporaryDirectory() as t:
+            paths = Paths(Path(t), Path(t) / "work")
+            for i, day in enumerate(("2026-12-01", "2026-12-02", "2026-12-03")):
+                self.assertTrue(build.save_version(paths, "pg", day, f"text {i}", keep=2))
+            self.assertFalse(build.save_version(paths, "pg", "2026-12-04", "text 2", keep=2))  # same text
+            self.assertEqual([p.stem for p in build.versions(paths, "pg")], ["2026-12-02", "2026-12-03"])
+
+    def test_no_wayback_for_refused_or_by_hand(self):
+        reg = registry.load(Paths.default(), cited={})
+        ids = {s["id"] for s in collect.wayback_sources(reg)}
+        self.assertEqual(ids, {f"wayback:{pg.id}" for pg in reg.pages})
+        self.assertFalse(ids & {f"wayback:{pg.id}" for pg in reg.by_hand})
 
 
 if __name__ == "__main__":

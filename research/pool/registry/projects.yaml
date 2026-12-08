@@ -222,3 +222,12 @@ projects:
       - "An x86-64 PC recompile; no project ships an Android build of it, and a Triforce or HOOKSHOT-ARM NDK port is on the do-not-build list (STATE)."
     keywords: [ARM64, aarch64, Android, Adreno, Snapdragon]
     why: "Watch only for an ARM64 or Android target: the PC build does not run on the phone."
+
+  # ---------------------------------------------------------------- Measurement tools (audit of 3 Dec 2026)
+  - id: perfetto
+    name: Perfetto
+    forge: github
+    repo: google/perfetto
+    tier: b
+    keywords: [GPU frequency, gpu_frequency, Adreno, Qualcomm, FrameTimeline, thermal, cpufreq, Android 16, Android 17]
+    why: "Google's trace tool: GPU frequency and frame timing over adb without root (chain C11.5, O11.3; open item 13, test 3)."
