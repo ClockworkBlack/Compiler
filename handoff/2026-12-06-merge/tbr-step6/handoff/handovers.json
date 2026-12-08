@@ -130,5 +130,16 @@
     "opened_status": "OPEN",
     "opened_checked_at": "2026-12-07T23:45:15",
     "opened_why": "status running"
+  },
+  {
+    "n": 12,
+    "name": "Co\u2026 \u00b7 resume 12 \u00b7 sonnet/medium for checkers, opus/high for fixers and verifiers",
+    "path": "/home/user/Compiler/handoff/2026-12-06-merge/tbr-step6/handoff/handovers/2026-12-08-merge-step-6-two-full-checks-of-the-chan-12.md",
+    "format": "document",
+    "model": "sonnet",
+    "effort": "medium for checkers, opus/high for fixers and verifiers",
+    "time": "2026-12-08T00:12:19",
+    "session_id": null,
+    "from_session_id": "session_01XRAVDSrAAFn1iPWpdww4Pd"
   }
 ]

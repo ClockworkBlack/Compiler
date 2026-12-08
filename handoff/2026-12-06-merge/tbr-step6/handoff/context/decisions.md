@@ -106,3 +106,6 @@ Lead, resume 22, 23:50 UTC: setup restored except the prompt hook and auto-archi
 
 --- 2026-12-07T23:59:56+00:00 ---
 Lead, resume 22, 00:02 UTC: row 11 measured (TOKEN-ALLOCATION.md): an Opus/high fixer about 0.5 five-hour points on Ultra (33 % to 43 % for 20, MEASURED); sizing from now on: 0.5 points an Opus agent. Waves now overlap to keep 20 agents running: verifiers W01-W10 and second-look checkers S3-01..10 launched from 23:58 UTC as fixers finished; S3-11..26 follow as slots free (ESTIMATED end about 61 % five-hour). Row 12 is the verifiers plus the second look together, read at the end.
+
+--- 2026-12-08T00:12:10+00:00 ---
+Lead, resume 22, 00:15 UTC: rows 11 and 12 measured (TOKEN-ALLOCATION.md): an Opus/high agent about 0.47-0.5 five-hour and 0.14 weekly points on Ultra; units.py calibration left at row 10's Sonnet figures, gating on points an agent. All 56 agents reported (20 fixers, 10 verifiers, 26 second-look checkers); nothing written to the chain yet. Context at 29.7 % of the window at the 00:06 wave boundary (the owner's 30 % rule): hand over now to resume 23 for the lead's write of step 7, K21-K23 for flagged-S3.tsv, then step 8.
