@@ -1,0 +1,8 @@
+# Group L13: the re-check of 89 held lines (8 Dec)
+
+- **Counts:** 0 fold, 0 held, 89 hold. Every line was read again against today's chain: each chain line its 7 Dec reason names still stands (or is partly replaced, as the reason says), and none of the IDs added since 7 Dec in links 13, 14 and 17 (O13.30, O13.31, L13.69–L13.77, O17.14, O17.15) asks for these facts. Lines that add only code names to a chain line stay hold, not held, by step 5's rule (held needs every figure and name).
+- **7 Dec reasons overturned: 1.** VYD28: L13.77 (7 Dec) now holds the x87 diagnosis for GTA V, so "out of scope" no longer fits; it stays held as `[inferred]` with web-only pull requests. Seven reasons gained a note: XLL2 (XLD7 is now D13.360, still `[lead]`), YZD12 (still unsettled), VTD4 (no `mops` in the phone's Features line), VDL1, JFL1 (its affinity A/B is now O17.14), YBD16 (O13.31).
+- **Plants found: 2 of 2** (VVD14 named D13.228 for D13.288; VWD13 "12 classes" for 14). The verifier also diffed its copy against `decisions.jsonl` after its own reads, so the score overstates how blind the check was.
+- **Real amends: 0.** The verifier's only other point (QED1's staged row names `BTCpuSimulate`, which expert/01's export list does not) does not change the hold.
+- **Dry run, last line:** `would write (add --write): 0 folded in (), 0 already in the chain, 89 held back, 0 edits, 0 pages opened, 0 problems`
+- **Budget:** 5-hour window 83 % before the verifier and 84 % after (MEASURED, the token counter's probe); weekly 22 % (MEASURED). The verifier (Opus, high effort) used 152,390 tokens in 26 tool calls (MEASURED, its hand-back). This session's own use is about 0.3 M tokens (ESTIMATED).
