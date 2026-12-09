@@ -1,0 +1,98 @@
+From a9a7abdf6620ca5c91ad2354ac4b46045177e70c Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 05:02:09 +0000
+Subject: [PATCH] F7: the path shim on for every container; set-up G removed;
+ Bionic Steam and Gamescope as the default
+
+Set-up G (set-up C without the path shim), 9 Dec: Gamescope's Xwayland
+failed to start (XKB keymap could not be compiled, 'Failed to activate
+virtual core keyboard', not ready in 15 s, 'Failed to initialize
+wlserver') and the run ended after 15 s with status 1, before Wine.
+Set-up C with the shim reached gameplay. The shim, our open version of the
+path job of GameNative's closed libredirect, is what lets the Gamescope
+payload, which names the official package's folders, run in the F7 app.
+It is now on for every container (off only with the extra f7Redirect=false),
+G is gone, and new GTA V containers start as set-up C: Gamescope, Bionic
+Steam.
+---
+ app/src/main/java/app/gamenative/f7/F7Defaults.kt | 14 +++++++-------
+ app/src/main/java/app/gamenative/f7/F7Redirect.kt |  5 +++--
+ app/src/main/java/app/gamenative/f7/F7Setups.kt   |  3 +--
+ 3 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index 3461ad9a9..3f927452b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -95,8 +95,8 @@ object F7Defaults {
+ 
+             if (keepKnownConfig) {
+                 val kept = data.copy(
+-                    launchRealSteam = true,
+-                    launchBionicSteam = false,
++                    launchRealSteam = false,
++                    launchBionicSteam = true,
+                     steamType = Container.STEAM_TYPE_NORMAL,
+                     // The known config's own variables stay; only the logs are added.
+                     envVars = EnvVars(data.envVars).apply {
+@@ -122,12 +122,12 @@ object F7Defaults {
+                 dxwrapper = if (gameId == GTA_V_ENHANCED) "vkd3d" else data.dxwrapper,
+                 dxwrapperConfig = dx.toString(),
+                 fexcorePreset = "INTERMEDIATE",
+-                // Gamescope failed before Wine started in this app; X11 started Wine (chain-inbox OD4). Untested for the game.
+-                displayServer = Container.DISPLAY_SERVER_X11,
++                // Set-up C, the run that reached gameplay (9 Dec): Gamescope, with the path shim that Gamescope needs here.
++                displayServer = Container.DISPLAY_SERVER_GAMESCOPE,
+                 execArgs = if (gameId == GTA_V_ENHANCED && data.execArgs.isBlank()) "-nobattleye" else data.execArgs,
+-                // GameNative's headless Steam host runs only in the official app; the F7 app uses Valve's client.
+-                launchRealSteam = true,
+-                launchBionicSteam = false,
++                // Bionic Steam: Valve's Windows client hung on 9 Dec; GameNative's headless host runs only in the official app.
++                launchRealSteam = false,
++                launchBionicSteam = true,
+                 steamType = Container.STEAM_TYPE_NORMAL,
+                 envVars = env.toString(),
+             )
+diff --git a/app/src/main/java/app/gamenative/f7/F7Redirect.kt b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+index d57a93e29..4d35d10ab 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Redirect.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+@@ -8,7 +8,8 @@ import java.io.File
+ /**
+  * F7 build only: preload the open path-rewrite shim (libf7redirect.so, app/src/main/cpp/f7redirect.c) so
+  * guest components that name the official package's folders use this app's own. On for containers with
+- * the extra "f7Redirect" (GTA V's, from F7Defaults). Never with Headless Steam, where GameNative's
++ * every container unless its extra "f7Redirect" is "false" (set-up G of 9 Dec proved Gamescope's Xwayland
++ * fails to start without it). Never with Headless Steam, where GameNative's
+  * closed helpers run: the shim must not touch them.
+  */
+ object F7Redirect {
+@@ -21,7 +22,7 @@ object F7Redirect {
+     @JvmStatic
+     fun apply(context: Context, container: Container?, envVars: EnvVars) {
+         if (!context.packageName.endsWith(".f7") || container == null) return
+-        if (container.getExtra(EXTRA) != "true" || container.isLaunchHeadlessSteam) return
++        if (container.getExtra(EXTRA) == "false" || container.isLaunchHeadlessSteam) return
+         val shim = File(context.applicationInfo.nativeLibraryDir, "libf7redirect.so")
+         if (!shim.exists()) {
+             F7Trace.step("F7 redirect shim", "missing from the APK: not preloaded")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index 418f15755..e70cb7142 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -35,11 +35,10 @@ object F7Setups {
+     private fun setups() = listOf(
+         Setup("A", "A · The probe's set-up (2 Dec): Wine 7014, Gamescope, Valve's Steam client", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, false),
+         Setup("B", "B · A on X11 (Wine started there in this app)", F7_WINE, Container.DISPLAY_SERVER_X11, false),
+-        Setup("C", "C · A with Bionic Steam (the game starts without Valve's Windows client)", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true),
++        Setup("C", "C · A with Bionic Steam (the game starts without Valve's Windows client): THE ONE THAT WORKED on 9 Dec", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true),
+         Setup("D", "D · C on X11", F7_WINE, Container.DISPLAY_SERVER_X11, true),
+         Setup("E", "E · GameNative's own Wine (${Container.DEFAULT_WINE_VERSION}), Gamescope, Valve's client", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_GAMESCOPE, false),
+         Setup("F", "F · E on X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
+-        Setup("G", "G · C without the path-rewrite shim (the 9 Dec Bionic Steam run failed on the Steam bridge)", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true, shim = false),
+     )
+ 
+     /** Shown only in the F7 build, for GTA V Enhanced and Legacy. */
+-- 
+2.43.0
+

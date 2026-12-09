@@ -105,3 +105,13 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX26 | The readings are not a cool-start measurement: the run began at status 2, the overlay named thermal as the limit, and the battery was at 7–8 %, where Android's power saving usually also limits the CPU [inferred]. Neither the CPU (42–46 %) nor the GPU (56 %) was saturated, which fits a clock held down by heat or power rather than by load. RAM at 12.7 GB of about 15 leaves little room. So 20–25 fps here says nothing yet about the phone's best case; the plan is a cool, charged, unplugged start (or the cooler powered from the wall as a labelled separate condition), the limiter off for 5 minutes, then the cap A/B. | GX25, D5.8, L7.2 | Links 5, 7 |
+
+## The G run (9 Dec 2026, 05:00 UTC)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX27 | Set-up G: Wine 7014, Gamescope, Bionic Steam logged on (`rc=0`), thermal status 0, the path shim off (`LD_PRELOAD` without it). Gamescope's DRM daemon, Vulkan device (Adreno 830, Turnip Mesa 26.2.0-devel `d185f62a24`) and display mode 1280x720@120 Hz came up; then Xwayland: `XKB: Failed to compile keymap`, `Keyboard initialization failed ... missing or incorrect setup of xkeyboard-config`, `Failed to activate virtual core keyboard`, not ready within 15000 ms, `Failed to initialize wlserver`. Process exited with status 1 at 19.3 s; Wine and the game never started. | [F7] | The owner's `Download/F7/launch-trace.txt` and `guest-output.txt`, 9 Dec 2026 | Link 16 (D16.31, C16.4), OD4, GX24 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX28 | With the shim off Gamescope's Xwayland cannot compile its keymap; with it on (runs of 04:27 and earlier set-up C) Gamescope and Wine run. One controlled pair, so [inferred], but only the shim differs. The likeliest reading: a tool in the Gamescope payload (xkbcomp or Xwayland) has the official package's folder compiled in, and the shim redirects it to the F7 app's. This would also explain OD4's Gamescope black screen. It answers GX24's third cause: the Steam bridge did not need the shim, Gamescope does. | GX27, GX23, OD4 | Links 16, 9 |

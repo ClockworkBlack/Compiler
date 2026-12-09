@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 1; cited by the chain: 0; not cited: 1.
-- Sections: 9; in the chain: 0; not cited yet: 9.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-08-existing-container`): 9 ready to fold in, 0 need a label first, 0 hold nothing to fold in.
+- Sections: 10; in the chain: 0; not cited yet: 10.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-08-existing-container`): 10 ready to fold in, 0 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -30,3 +30,4 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The first F7 run of GTA V Enhanced (9 Dec 2026, 03:30 UTC) | **not cited yet** |
 | The second F7 run of GTA V Enhanced (9 Dec 2026, 03:45 UTC) | **not cited yet** |
 | Enhanced in gameplay (9 Dec 2026, after the 04:27 UTC launch) | **not cited yet** |
+| The G run (9 Dec 2026, 05:00 UTC) | **not cited yet** |
