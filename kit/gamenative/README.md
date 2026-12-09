@@ -216,6 +216,8 @@ Start with **Precise**. Then in GTA V (Pause › Settings, the controls and firs
 
 The game's resolution cannot change while it runs, so the warning can only cut display work; 960x540 is set before Play.
 
+**Fix after the first Cool 30 run (patch 0035, 9 Dec 21:35):** Rockstar's launcher quit at once ("Unable to launch game") and the game's screen was 960x540 without the upscale to 1280x720. The upscale was lost by a bug in the app (fixed). The launcher most likely quit because its window opened on a 960x540 desktop [inferred, one run]. So **Cool 30** now keeps 1280x720 and uses the game's own **Upscaling: FSR, Balanced** instead; the blue guide shows it, also over the game. The 960x540 test stays in More tests, labelled. **With the 1687f41 APK** (before 0035): More tests › untick 960x540 › Apply, then in the game Resolution 1280x720 and FSR Balanced.
+
 ## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
 
 **The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
