@@ -1,0 +1,465 @@
+From 5ee01714825a35ba5668780ea0b4b7069a5b4f68 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:32:44 +0000
+Subject: [PATCH] F7: the guide hovers over the game, closes on a tap or both
+ sticks, and by itself once set
+
+---
+ .../main/java/app/gamenative/f7/F7Guide.kt    | 258 +++++++++++++++---
+ .../main/java/app/gamenative/f7/F7Session.kt  |   1 +
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  68 ++---
+ .../com/winlator/winhandler/WinHandler.java   |   1 +
+ .../java/app/gamenative/f7/F7GuideTest.kt     |  18 ++
+ 5 files changed, 258 insertions(+), 88 deletions(-)
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7GuideTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+index 39f3de6..87d5b20 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Guide.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -2,67 +2,245 @@ package app.gamenative.f7
+ 
+ import android.app.Activity
+ import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
+ import android.graphics.Color
+ import android.graphics.Typeface
+ import android.graphics.drawable.GradientDrawable
++import android.os.Handler
++import android.os.Looper
+ import android.util.TypedValue
++import android.view.Gravity
++import android.view.View
+ import android.view.ViewGroup
+-import android.widget.Button
++import android.widget.FrameLayout
+ import android.widget.LinearLayout
+ import android.widget.ScrollView
+ import android.widget.TextView
++import com.winlator.container.Container
++import java.io.File
+ 
+ /**
+- * F7 build: the pop-up for anything the owner must set inside GTA V itself. A light blue a little darker
+- * than sky blue, white text; each step names the exact path through the game's menus, what to set, and why.
++ * F7 build: the guide for anything the owner must set inside GTA V itself. A light blue a little darker
++ * than sky blue, white text; each step names the path through the game's menus, what to set, and why.
++ *
++ * Two forms. In the app's menus it is a dialog. Over the running game it is a card at the screen's edge that
++ * takes no focus (the pad keeps driving the game), closes on a tap or when both sticks are clicked together,
++ * ticks each step it can read back from the game's settings.xml, and closes by itself once all of those are set.
+  */
+ object F7Guide {
+-    /** One thing to set in the game: [path] through the menus, [set] the value, [why] one short reason. */
+-    data class Step(val path: String, val set: String, val why: String = "")
++    const val EXTRA = "f7Guide"
++
++    /** [key] and [ok]: the settings.xml entry that shows the step is done; null when the file cannot show it. */
++    data class Step(val path: String, val set: String, val why: String = "", val key: String? = null, val ok: ((Int) -> Boolean)? = null)
++    data class Guide(val id: String, val title: String, val intro: String, val steps: List<Step>, val footer: String = "")
++
++    private const val G = "Pause › Settings › Graphics › "
++    private const val C = "Pause › Settings › Controls › "
++
++    val guides = listOf(
++        Guide(
++            "res540", "Now set GTA V to match",
++            "The app draws the game at 960x540 and upscales it to 1280x720. The game must render the same size.",
++            listOf(
++                Step(G + "Resolution", "960x540", "If it is not listed, pick the smallest 16:9 size.", "ScreenWidth") { it == 960 },
++                Step(G + "Upscaling (FSR)", "Off", "The app's FSR already upscales; two upscalers waste work."),
++                Step(G + "VSync", "Off", "", "VSync") { it == 0 },
++            ),
++            "To undo: Back to baseline in the app, then Resolution 1280x720 here.",
++        ),
++        Guide(
++            "graphics", "GTA V settings to try",
++            "Change one per cool session, play the same stretch 10 minutes, then send the trace.",
++            listOf(
++                Step(G + "Upscaling (FSR)", "FSR, Balanced", "Not together with the app's 960x540 test or the Cool 30 profile."),
++                Step(G + "Texture Quality", "Normal", "Less memory; the phone already reads 11.6–12.8 GB in use.", "TextureQuality") { it == 0 },
++                Step(G + "Shadow Quality, then Soft Shadows", "Normal, then Sharp", "Shadows are a large share of the GPU's work."),
++                Step(G + "Grass Quality", "Normal", "", "GrassQuality") { it == 0 },
++                Step(G + "Reflection Quality, Reflection MSAA, MSAA", "Normal, Off, Off", "", "MSAA") { it == 0 },
++                Step(G + "Population Density, Population Variety, Distance Scaling", "each slider back by a third"),
++                Step(G + "VSync, ray tracing, frame generation", "all Off", "The app's cap paces 30.", "VSync") { it == 0 },
++            ),
++            "If Enhanced moved a label, look under Settings › Advanced Graphics.",
++        ),
++        Guide(
++            "aim", "GTA V aim settings",
++            "Change one, play the same fight, then the next.",
++            listOf(
++                Step(C + "Targeting Mode", "Assisted Aim - Full (or Partial)", "Snaps to targets on the left trigger: the surest help at 20–30 fps."),
++                Step(C + "First Person Aim/Look Deadzone", "lowest", "The app's Precise curve now does the dead zone."),
++                Step(C + "First Person Aim/Look Sensitivity", "about 30–40 %", "Lower if you overshoot."),
++                Step(C + "First Person Aim/Look Acceleration", "lower, about 25–50 %", "High values speed up the longer you hold."),
++            ),
++            "If the first-person lines are not under Controls, look under Settings › Camera. The game does not let the app read these back, so close this yourself.",
++        ),
++    )
++
++    @JvmStatic fun guide(id: String) = guides.firstOrNull { it.id == id }
+ 
+     private val BACKGROUND = Color.rgb(0x3A, 0x8E, 0xD4) // sky blue (#87CEEB) taken darker, so white text reads
+-    private val PATH_BACKGROUND = Color.argb(0x33, 0x00, 0x20, 0x50)
++    private val CARD = Color.argb(0x33, 0x00, 0x20, 0x50)
++
++    private fun dp(context: Context, v: Int) =
++        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), context.resources.displayMetrics).toInt()
+ 
++    private fun text(context: Context, s: String, sp: Float, bold: Boolean = false) = TextView(context).apply {
++        text = s
++        setTextColor(Color.WHITE)
++        setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
++        if (bold) setTypeface(typeface, Typeface.BOLD)
++        setLineSpacing(0f, 1.12f)
++    }
++
++    /** Builds the column; returns it with one title view per step, so the overlay can tick them. */
++    private fun column(context: Context, g: Guide, compact: Boolean, hint: String): Pair<LinearLayout, List<TextView>> {
++        val small = if (compact) 0.85f else 1f
++        val titles = mutableListOf<TextView>()
++        val column = LinearLayout(context).apply {
++            orientation = LinearLayout.VERTICAL
++            setPadding(dp(context, if (compact) 12 else 20), dp(context, if (compact) 10 else 18), dp(context, if (compact) 12 else 20), dp(context, 8))
++        }
++        column.addView(text(context, g.title, 20f * small, bold = true))
++        if (hint.isNotEmpty()) column.addView(text(context, hint, 12.5f).apply { alpha = 0.92f })
++        if (g.intro.isNotEmpty()) column.addView(text(context, g.intro, 15f * small).apply { setPadding(0, dp(context, 6), 0, 0) })
++        g.steps.forEachIndexed { i, step ->
++            val card = LinearLayout(context).apply {
++                orientation = LinearLayout.VERTICAL
++                setPadding(dp(context, 10), dp(context, 8), dp(context, 10), dp(context, 8))
++                background = GradientDrawable().apply { setColor(CARD); cornerRadius = dp(context, 10).toFloat() }
++            }
++            val title = text(context, "${i + 1}. ${step.path}", 15f * small, bold = true)
++            titles += title
++            card.addView(title)
++            card.addView(text(context, "Set: ${step.set}", 16f * small).apply { setPadding(0, dp(context, 3), 0, 0) })
++            if (step.why.isNotEmpty()) card.addView(text(context, step.why, 13.5f * small).apply { alpha = 0.92f; setPadding(0, dp(context, 3), 0, 0) })
++            column.addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(context, 8) })
++        }
++        if (g.footer.isNotEmpty()) column.addView(text(context, g.footer, 13.5f * small).apply { alpha = 0.92f; setPadding(0, dp(context, 10), 0, 0) })
++        return column to titles
++    }
++
++    /** In the app's menus. [overGame] arms the same guide to hover over the game at the next Play. */
+     @JvmStatic
+-    fun show(activity: Activity, title: String, intro: String, steps: List<Step>, footer: String = "") {
++    fun show(activity: Activity, g: Guide, overGame: (() -> Unit)? = null) {
+         if (activity.isFinishing || activity.isDestroyed) return
+         activity.runOnUiThread {
+-            fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt()
+-            fun text(s: String, sp: Float, bold: Boolean = false) = TextView(activity).apply {
+-                text = s
+-                setTextColor(Color.WHITE)
+-                setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+-                if (bold) setTypeface(typeface, Typeface.BOLD)
+-                setLineSpacing(0f, 1.15f)
+-            }
+-            val column = LinearLayout(activity).apply {
+-                orientation = LinearLayout.VERTICAL
+-                setPadding(dp(20), dp(18), dp(20), dp(8))
+-            }
+-            column.addView(text(title, 20f, bold = true))
+-            if (intro.isNotEmpty()) column.addView(text(intro, 15f).apply { setPadding(0, dp(8), 0, dp(4)) })
+-            steps.forEachIndexed { i, step ->
+-                val card = LinearLayout(activity).apply {
+-                    orientation = LinearLayout.VERTICAL
+-                    setPadding(dp(12), dp(10), dp(12), dp(10))
+-                    background = GradientDrawable().apply { setColor(PATH_BACKGROUND); cornerRadius = dp(10).toFloat() }
+-                }
+-                card.addView(text("${i + 1}. ${step.path}", 15f, bold = true))
+-                card.addView(text("Set: ${step.set}", 16f).apply { setPadding(0, dp(4), 0, 0) })
+-                if (step.why.isNotEmpty()) card.addView(text(step.why, 13.5f).apply { alpha = 0.92f; setPadding(0, dp(4), 0, 0) })
+-                column.addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+-            }
+-            if (footer.isNotEmpty()) column.addView(text(footer, 13.5f).apply { alpha = 0.92f; setPadding(0, dp(12), 0, 0) })
+-            val scroll = ScrollView(activity).apply { addView(column) }
+-            val dialog = AlertDialog.Builder(activity)
+-                .setView(scroll)
+-                .setPositiveButton("Got it", null)
+-                .create()
+-            dialog.window?.setBackgroundDrawable(GradientDrawable().apply { setColor(BACKGROUND); cornerRadius = dp(18).toFloat() })
++            val scroll = ScrollView(activity).apply { addView(column(activity, g, false, "In the game press Start (the pause menu), then follow each path.").first) }
++            val builder = AlertDialog.Builder(activity).setView(scroll).setPositiveButton("Got it", null)
++            if (overGame != null) builder.setNeutralButton("Show over the game") { _, _ -> overGame() }
++            val dialog = builder.create()
++            dialog.window?.setBackgroundDrawable(GradientDrawable().apply { setColor(BACKGROUND); cornerRadius = dp(activity, 18).toFloat() })
+             dialog.setOnShowListener {
+-                dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply { setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }
++                listOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEUTRAL).forEach { b ->
++                    dialog.getButton(b)?.apply { setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }
++                }
+             }
+             dialog.show()
+         }
+     }
++
++    // ---- over the running game ----
++
++    private val main = Handler(Looper.getMainLooper())
++    @Volatile private var overlay: View? = null
++    @Volatile private var run = 0
++    @Volatile private var sticksDown = false
++
++    /** From WinHandler, on every pad state: both sticks clicked together closes the card. */
++    @JvmStatic
++    fun pad(bothSticks: Boolean) {
++        if (bothSticks && !sticksDown && overlay != null) main.post { close("both sticks") }
++        sticksDown = bothSticks
++    }
++
++    private fun close(how: String) {
++        val v = overlay ?: return
++        overlay = null
++        run++
++        (v.parent as? ViewGroup)?.removeView(v)
++        F7Trace.step("F7 guide", "closed: $how")
++    }
++
++    /** The newest settings.xml under Documents/Rockstar Games of the container's Wine user. */
++    private fun settingsFile(context: Context, container: Container): File? = listOf(
++        File(context.filesDir, "imagefs_shared/home/xuser-${container.id}/.wine/drive_c/users"),
++        File(context.filesDir, "imagefs/home/xuser/.wine/drive_c/users"),
++    ).flatMap { users ->
++        users.listFiles()?.flatMap { user ->
++            File(user, "Documents/Rockstar Games").listFiles()?.map { File(it, "settings.xml") }?.filter { it.isFile } ?: emptyList()
++        } ?: emptyList()
++    }.maxByOrNull { it.lastModified() }
++
++    /** Per step: true set, false not yet, null cannot tell. */
++    @JvmStatic
++    fun check(g: Guide, xml: String?): List<Boolean?> = g.steps.map { step ->
++        val key = step.key ?: return@map null
++        val ok = step.ok ?: return@map null
++        val value = xml?.let { Regex("<$key\\s+value=\"(-?\\d+)").find(it)?.groupValues?.get(1)?.toIntOrNull() } ?: return@map null
++        ok(value)
++    }
++
++    /** At every game start (F7Session): shows the armed guide over the game, unless it is already all set. */
++    @JvmStatic
++    fun startOverGame(context: Context, container: Container) {
++        main.post { close("new session") }
++        val g = guide(container.getExtra(EXTRA, "")) ?: return
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        fun read() = runCatching { settingsFile(context, container)?.readText() }.getOrNull()
++        fun done(state: List<Boolean?>) = state.any { it != null } && state.none { it == false }
++        if (done(check(g, read()))) {
++            container.putExtra(EXTRA, null); container.saveData()
++            F7Trace.step("F7 guide", "${g.id}: already set in the game, not shown")
++            return
++        }
++        main.post {
++            if (activity.isFinishing || activity.isDestroyed) return@post
++            val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
++            val (column, titles) = column(activity, g, true, "Tap here, or click both sticks together, to close.")
++            val card = ScrollView(activity).apply {
++                addView(column)
++                background = GradientDrawable().apply { setColor(BACKGROUND); cornerRadius = dp(activity, 16).toFloat() }
++                alpha = 0.93f
++                isFocusable = false
++                isFocusableInTouchMode = false
++                descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
++                elevation = dp(activity, 8).toFloat()
++            }
++            column.setOnClickListener {
++                container.putExtra(EXTRA, null); runCatching { container.saveData() }
++                close("tap")
++            }
++            val width = minOf(dp(activity, 300), root.width.takeIf { it > 0 }?.times(2)?.div(5) ?: dp(activity, 300))
++            root.addView(card, FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.TOP).apply {
++                topMargin = dp(activity, 12); rightMargin = dp(activity, 12); bottomMargin = dp(activity, 12)
++            })
++            overlay = card
++            val mine = ++run
++            F7Trace.step("F7 guide", "${g.id}: shown over the game")
++            Thread({
++                try {
++                    while (run == mine) {
++                        Thread.sleep(2_000)
++                        val state = check(g, read())
++                        main.post {
++                            if (run != mine) return@post
++                            state.forEachIndexed { i, s ->
++                                val base = "${i + 1}. ${g.steps[i].path}"
++                                titles[i].text = when (s) { true -> "✓ $base"; else -> base }
++                                (titles[i].parent as? View)?.alpha = if (s == true) 0.6f else 1f
++                            }
++                        }
++                        if (done(state)) {
++                            F7Trace.step("F7 guide", "${g.id}: every step the app can read is set")
++                            container.putExtra(EXTRA, null); runCatching { container.saveData() }
++                            Thread.sleep(3_000)
++                            main.post { if (run == mine) close("all set") }
++                            return@Thread
++                        }
++                    }
++                } catch (_: InterruptedException) {
++                }
++            }, "F7Guide").apply { isDaemon = true }.start()
++        }
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index b5fe6c6..305aa47 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -34,6 +34,7 @@ object F7Session {
+         val mine = ++session
+         if (!context.packageName.endsWith(".f7")) return
+         runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
++        runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val heatStep = test(container, "heatStep")
+         Thread({ perfLoop(context, mine, heatStep) }, "F7PerfLog").apply { isDaemon = true }.start()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 5bca1b9..327a8e3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -108,7 +108,7 @@ object F7Tests {
+                         6 -> F7Saves.show(context, activity, appId, gameId)
+                         7 -> profile(context, appId, play = true)
+                         8 -> profile(context, appId, play = false)
+-                        9 -> inGame(activity)
++                        9 -> guide(context, activity, appId, "graphics")
+                         10 -> baseline(context, appId, gameId)
+                         11 -> profile(context, appId, play = true, cool = true)
+                         12 -> showAim(context, activity, appId)
+@@ -196,25 +196,28 @@ object F7Tests {
+                     }
+                     dialog.dismiss()
+                 }
+-                .setNeutralButton("In-game aim settings") { _, _ -> aimAdvice(activity) }
++                .setNeutralButton("In-game aim settings") { _, _ -> guide(context, activity, appId, "aim") }
+                 .setNegativeButton("Close", null)
+                 .show()
+         }
+     }
+ 
+-    /** GTA V's own aim settings; labels from players' guides to Enhanced, unchecked in the game. */
+-    private fun aimAdvice(activity: Activity) = F7Guide.show(
+-        activity,
+-        "GTA V aim settings",
+-        "In the game press Start, then follow the path. Change one, play the same fight, then the next.",
+-        listOf(
+-            F7Guide.Step("Pause › Settings › Controls › Targeting Mode", "Assisted Aim - Full (or Partial)", "Snaps to targets on the left trigger: the surest help at 20–30 fps."),
+-            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Deadzone", "lowest", "The app's Precise curve now does the dead zone; the game's would swallow its slow start."),
+-            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Sensitivity", "about 30–40 %", "Lower if you overshoot."),
+-            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Acceleration", "lower, about 25–50 %", "High values speed up the longer you hold: hard for small line-ups."),
+-        ),
+-        "If the first-person lines are not under Controls, look under Settings › Camera. At 16–21 fps each frame shows your aim 50–60 ms late: the Cool 30 profile is the other half of the fix.",
+-    )
++    /** Shows a guide in the menu; its "Show over the game" button arms it for the next Play. */
++    private fun guide(context: Context, activity: Activity, appId: String, id: String, arm: Boolean = false) {
++        val g = F7Guide.guide(id) ?: return
++        val set = {
++            CoroutineScope(Dispatchers.IO).launch {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    c.putExtra(F7Guide.EXTRA, id); c.saveData()
++                }
++                withContext(Dispatchers.Main) { SnackbarManager.show("It will hover over the game at the next Play. Tap it, or click both sticks, to close.") }
++            }
++            Unit
++        }
++        if (arm) set()
++        F7Guide.show(activity, g, set)
++    }
+ 
+     private fun showSound(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+@@ -280,7 +283,7 @@ object F7Tests {
+                         val res540 = tests.indexOfFirst { it.id == "res540" }
+                         withContext(Dispatchers.Main) {
+                             SnackbarManager.show(message)
+-                            if (res540 >= 0 && checked[res540] && !before[res540]) res540Guide(activity)
++                            if (res540 >= 0 && checked[res540] && !before[res540]) guide(context, activity, appId, "res540", arm = true)
+                         }
+                     }
+                 }
+@@ -396,42 +399,11 @@ object F7Tests {
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) {
+                 SnackbarManager.show(message)
+-                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { res540Guide(it) }
++                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "res540", arm = true) }
+             }
+         }
+     }
+ 
+-    /** GTA V's own settings the app cannot set; one change per cool session, judged from the F7 perf lines. */
+-    private fun inGame(activity: Activity) = F7Guide.show(
+-        activity,
+-        "GTA V settings to try",
+-        "In the game press Start (the pause menu), then follow the path. Change one per cool session, play the same stretch 10 minutes, then send the trace.",
+-        listOf(
+-            F7Guide.Step("Pause › Settings › Graphics › Upscaling (FSR)", "FSR, Balanced", "Steam Deck players hold 30 this way. Not together with the app's 960x540 test or the Cool 30 profile."),
+-            F7Guide.Step("Pause › Settings › Graphics › Texture Quality", "Normal", "Less memory; the phone already reads 11.6–12.8 GB in use."),
+-            F7Guide.Step("Pause › Settings › Graphics › Shadow Quality, then Soft Shadows", "Normal, then Sharp", "Shadows are a large share of the GPU's work."),
+-            F7Guide.Step("Pause › Settings › Graphics › Grass Quality", "Normal"),
+-            F7Guide.Step("Pause › Settings › Graphics › Reflection Quality, Reflection MSAA, MSAA", "Normal, Off, Off"),
+-            F7Guide.Step("Pause › Settings › Graphics › Population Density, Population Variety, Distance Scaling", "each slider back by a third"),
+-            F7Guide.Step("Pause › Settings › Graphics › VSync, ray tracing, frame generation", "all Off", "The app's cap paces 30; ray tracing and frame generation add work and delay."),
+-        ),
+-        "Most labels match GTA V on PC; if Enhanced moved one, look under Settings › Advanced Graphics.",
+-    )
+-
+-    /** What the Cool 30 profile and the 960x540 test need inside the game. */
+-    @JvmStatic
+-    fun res540Guide(activity: Activity) = F7Guide.show(
+-        activity,
+-        "Now set GTA V to match",
+-        "The app now draws the game at 960x540 and upscales it to 1280x720. The game must render the same size, or it renders more than the app shows.",
+-        listOf(
+-            F7Guide.Step("Pause › Settings › Graphics › Resolution", "960x540", "If 960x540 is not listed, pick the smallest 16:9 size."),
+-            F7Guide.Step("Pause › Settings › Graphics › Upscaling (FSR)", "Off", "The app's FSR already upscales; two upscalers waste work."),
+-            F7Guide.Step("Pause › Settings › Graphics › VSync", "Off"),
+-        ),
+-        "Do this once; it stays until you change it. To undo: Back to baseline here, then Resolution 1280x720 in the game.",
+-    )
+-
+     private fun baseline(context: Context, appId: String, gameId: Int) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index d3cd7d4..810fcc8 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -1462,6 +1462,7 @@ public class WinHandler {
+ 
+     /** Writes a gamepad state to a slot's shared memory and notifies the readers only if something changed. */
+     private void writeGamepadState(GamepadState state, MappedByteBuffer buffer, int slot) {
++        if (slot == 0) app.gamenative.f7.F7Guide.pad(state.isPressed(8) && state.isPressed(9));
+         if (f7PadHeld) return;
+         boolean changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7GuideTest.kt b/app/src/test/java/app/gamenative/f7/F7GuideTest.kt
+new file mode 100644
+index 0000000..6b0e431
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7GuideTest.kt
+@@ -0,0 +1,18 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++class F7GuideTest {
++    private val g = F7Guide.guide("res540")!!
++
++    @Test fun readsTheGamesSettingsFile() {
++        val xml = "<video><ScreenWidth value=\"960\" /><ScreenHeight value=\"540\" /><VSync value=\"1\" /></video>"
++        assertEquals(listOf(true, null, false), F7Guide.check(g, xml))
++    }
++
++    @Test fun aMissingFileOrKeyCannotTell() {
++        assertEquals(listOf(null, null, null), F7Guide.check(g, null))
++        assertEquals(listOf(null, null, true), F7Guide.check(g, "<VSync value=\"0\" />"))
++    }
++}
+-- 
+2.43.0
+
