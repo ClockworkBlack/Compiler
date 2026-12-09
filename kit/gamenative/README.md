@@ -202,6 +202,8 @@ Start with **Precise**. Then in GTA V (Pause › Settings, the controls and firs
 
 **Cool 30 profile** (test menu): the Play profile plus 960x540 rendered and upscaled to 1280x720 by Gamescope's FSR (44 % fewer pixels), the screen at 60 Hz and 40 % brightness, and the new **heat step**: at heat level 2 it dims to 30 % and holds 60 Hz without restarting; the cap stays 30. In the game set Resolution 960x540 and leave the game's own upscaling off. The trace shows `F7 aim` and `F7 heat step`. Unbuilt on the phone until the owner installs it.
 
+**The blue pop-up (patch 0030):** everything you must set inside GTA V now comes in a blue pop-up with white text: each step gives the path (Pause › Settings › Graphics › Resolution), what to set, and why. It opens by itself after **Cool 30 profile** and the 960x540 test, and from **In-game settings to try…** and **Controller feel…** › **In-game aim settings**. The labels are from guides to GTA V on PC, not yet checked in Enhanced on the phone; each pop-up says where else to look.
+
 ## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
 
 **The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
