@@ -137,3 +137,11 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX33 | Android and the app have the pad (the panel reads only the app's side), so the break is between the shared-memory file and the game: libevshim inside Wine making the virtual pad, or Wine's HID driver handing it on. In Gamescope mode the launcher puts Gamescope's `lib` folder first in `LD_LIBRARY_PATH` for Wine too, so libevshim's `dlopen("libSDL2-2.0.so.0")` (and Wine's own) may load a different SDL than on X11 [inferred, unchecked: the payload's file list is unread]. Next: the `evshim:` lines of this run's `guest-output.txt` (SDL bound, P1 virtual joystick connected, or a dlopen or attach failure), then set-up D (C on X11, only the display server differs) as the A/B. Expected: if D reads the pad and C does not, the cause is Gamescope's environment. | GX32, GX31 | Links 16, 17 |
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX34 | Set-up D (C on X11), same result as C (9 Dec 2026): the pad reaches the app's P1 slot, not the game. The run's `guest-output.txt` (90,208 lines): in the Wine process libevshim starts and maps its four slot files, binds SDL 2.32.6 and starts its four updater threads, in every Wine process; no line `virtual joystick ... connected`, no SDL, dlopen or attach error. The guest loads `winebus.sys`, XInput 1.4 and 9.1.0 and dinput8, all builtin. | [F7] | The owner's `guest-output.txt`, 9 Dec 2026 | Links 16, 17; GX32 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX35 | Cause found in code and log, not by a pad test: libevshim also runs in the Android app process, where it maps the same files and its `notifyStateChanged` wakes the guest's updaters through a futex; the updaters sleep until woken. Only the Wine process was given `EVSHIM_BASE_PATH` (patch 0011); the app process fell back to the official package's folder, which the F7 app cannot open, so its slots stayed null and it never woke the guest, which therefore never made a virtual joystick. It also answers GX33: not Gamescope's SDL (the same on X11, and SDL bound). Patch 0020 sets the variable in the app process at start-up (F7 builds only). Built next; unrun. | GX34, GX33, GX31, D16.31 | Links 16, 17 |
