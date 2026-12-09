@@ -233,3 +233,9 @@ Its five tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow 
 **Worth knowing for a long download.** On Android 15 and later, an app targeting Android 15 or newer (this build targets 16) gets about 6 hours a day for "data sync" foreground services. GameNative's Steam service is one, runs whenever you are signed in, and has no handler for the timeout. A download over mobile data long enough to reach the limit (GTA V Enhanced is about 105 GB) may stop there. It has not been seen on the phone, and the patch does not change it.
 
 **Upstreaming.** `0006` is a general fix and a pull-request candidate once it has run on a device.
+
+**Patch 0015 (9 Dec 2026): the other two brakes.** The wake lock alone is not enough on Android 15 and 16:
+- **Battery optimisation.** Left on *Optimized*, the app is throttled and suspended in the background (One UI's battery manager too). When a download starts and the app is not exempt, a notification, once per run, opens Android's own **Allow** dialog. By hand: Settings › Apps › GameNative F7 › Battery › **Unrestricted**.
+- **Android's 6-hour limit.** An app targeting Android 15 or later may run a data-sync service 6 hours in the background per 24 hours. At the limit Android crashed GameNative, which had no handler. Now the service leaves the foreground instead (the download goes on as long as Android lets it) and a notification says to open the app, which resets the limit. A 105 GB download at 5 MB/s takes about 6 hours, so this can matter.
+
+Not fixable by an app: Wi-Fi power saving with the screen off (Android 14 and later ignore the high-performance Wi-Fi lock). Untested on the phone.

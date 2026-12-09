@@ -1,0 +1,168 @@
+From 6b6167d5788272795dbf20cc9cf9003b460824a3 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 02:33:04 +0000
+Subject: [PATCH] Downloads: ask for battery exemption, and survive Android's
+ 6-hour background limit
+
+The wake lock (patch 0006) keeps the CPU running, but two more things slow
+or stop a download in the background on Android 15 and 16:
+- Battery optimisation: an app left on Optimized is throttled and
+  suspended in the background (One UI's battery manager too). When a
+  download starts and the app is not exempt, one notification per run
+  opens the system's own Allow dialog.
+- A dataSync foreground service may run 6 hours in the background per
+  24 hours for apps targeting Android 15+. At the limit Android calls
+  onTimeout and crashes an app that stays in the foreground; SteamService
+  had no handler. It now leaves the foreground (the download continues
+  as long as Android allows) and a notification says opening the app
+  resets the limit.
+---
+ app/src/main/AndroidManifest.xml              |  1 +
+ .../app/gamenative/service/SteamService.kt    |  6 ++
+ .../service/download/BackgroundDownloads.kt   | 92 +++++++++++++++++++
+ .../service/download/DownloadKeepAwake.kt     |  1 +
+ 4 files changed, 100 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
+
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 0155c7867..0cdb6cc9d 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -19,6 +19,7 @@
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+     <!-- F7: downloads keep the CPU awake while they transfer (DownloadKeepAwake) -->
+     <uses-permission android:name="android.permission.WAKE_LOCK" />
++    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+diff --git a/app/src/main/java/app/gamenative/service/SteamService.kt b/app/src/main/java/app/gamenative/service/SteamService.kt
+index 1aa16ef7a..cbc087013 100644
+--- a/app/src/main/java/app/gamenative/service/SteamService.kt
++++ b/app/src/main/java/app/gamenative/service/SteamService.kt
+@@ -4728,6 +4728,12 @@ class SteamService : Service(), IChallengeUrlChanged {
+         notificationHelper.cancel()
+     }
+ 
++    // Android 15+: the data-sync service's background time is used up (6 h per 24 h). Leave the
++    // foreground instead of letting Android crash the app; see BackgroundDownloads.
++    override fun onTimeout(startId: Int, fgsType: Int) {
++        app.gamenative.service.download.BackgroundDownloads.onServiceTimeout(this, "Steam")
++    }
++
+     override fun onDestroy() {
+         super.onDestroy()
+ 
+diff --git a/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt b/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
+new file mode 100644
+index 000000000..87bf71297
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
+@@ -0,0 +1,92 @@
++package app.gamenative.service.download
++
++import android.app.NotificationChannel
++import android.app.NotificationManager
++import android.app.PendingIntent
++import android.app.Service
++import android.content.Context
++import android.content.Intent
++import android.net.Uri
++import android.os.Build
++import android.os.PowerManager
++import android.provider.Settings
++import androidx.core.app.NotificationCompat
++import app.gamenative.R
++import timber.log.Timber
++
++/**
++ * What else, besides the CPU wake lock ([DownloadKeepAwake]), keeps a download at full speed with the
++ * screen off or another app in front:
++ *
++ * 1. Battery optimisation. With the app's battery set to Optimized, Android (and Samsung's own battery
++ *    manager on One UI) throttles and suspends it in the background. When a download starts and the
++ *    app is not exempt, one notification offers the system's own "Allow" dialog (Unrestricted).
++ * 2. Android 15's limit on data-sync foreground services: at most 6 hours in the background per 24
++ *    hours for apps that target Android 15 or later (this one targets 16). At the limit Android calls
++ *    onTimeout and crashes an app that keeps the service in the foreground. Now the service steps out
++ *    of the foreground instead (the download goes on as long as Android allows), and a notification
++ *    says that opening the app resets the limit.
++ */
++object BackgroundDownloads {
++    private const val CHANNEL_ID = "background_downloads"
++    private const val ID_BATTERY = 7101
++    private const val ID_TIMEOUT = 7102
++
++    @Volatile private var askedThisRun = false
++
++    /** A download started: if the app is not exempt from battery optimisation, offer it once per run. */
++    fun onDownloadStart(context: Context) {
++        if (askedThisRun) return
++        runCatching {
++            val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
++            if (pm.isIgnoringBatteryOptimizations(context.packageName)) return
++            askedThisRun = true
++            val ask = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
++            val intent = if (ask.resolveActivity(context.packageManager) != null) ask
++            else Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
++            notify(
++                context, ID_BATTERY,
++                "Downloads slow down in the background",
++                "Tap and choose Allow, so downloads keep full speed with the screen off " +
++                    "(Settings › Apps › this app › Battery › Unrestricted does the same).",
++                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
++            )
++            Timber.i("[BackgroundDownloads] Not exempt from battery optimisation: asked once")
++        }.onFailure { Timber.w(it, "[BackgroundDownloads] battery check failed") }
++    }
++
++    /** Android's background time for the data-sync service is used up: leave the foreground, don't crash. */
++    fun onServiceTimeout(service: Service, what: String) {
++        Timber.w("[BackgroundDownloads] $what: Android's 6-hour background limit for downloads reached")
++        runCatching { service.stopForeground(Service.STOP_FOREGROUND_DETACH) }
++            .onFailure { Timber.w(it, "[BackgroundDownloads] stopForeground failed") }
++        runCatching {
++            val open = service.packageManager.getLaunchIntentForPackage(service.packageName)
++            notify(
++                service, ID_TIMEOUT,
++                "Open the app to keep the download going",
++                "Android allows downloads 6 hours in the background per day. Opening the app resets that.",
++                open,
++            )
++        }
++    }
++
++    private fun notify(context: Context, id: Int, title: String, text: String, intent: Intent?) {
++        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL_ID) == null) {
++            nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Background downloads", NotificationManager.IMPORTANCE_DEFAULT))
++        }
++        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
++            .setSmallIcon(R.drawable.ic_notification)
++            .setContentTitle(title)
++            .setContentText(text)
++            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
++            .setAutoCancel(true)
++        if (intent != null) {
++            builder.setContentIntent(
++                PendingIntent.getActivity(context, id, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT),
++            )
++        }
++        nm.notify(id, builder.build())
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt b/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
+index b5dd2781e..55432ef02 100644
+--- a/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
++++ b/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
+@@ -63,6 +63,7 @@ object DownloadKeepAwake {
+             if (started) {
+                 lastActivity = null
+                 hold()
++                appContext?.let { BackgroundDownloads.onDownloadStart(it) }
+             } else {
+                 check()
+             }
+-- 
+2.43.0
+
