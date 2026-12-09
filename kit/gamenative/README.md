@@ -185,6 +185,21 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## One tap between set-ups: patch 0014 (9 Dec 2026)
+
+In the F7 app, open GTA V Enhanced (or Legacy) in the library, then the game's menu: the first entry under quick actions is **Try a GTA V set-up**. Pick one and tap **Apply**; the title shows the set-up in use ("now: B"). Every set-up keeps Turnip Gen8 V30, VKD3D Feature Level 12_0, the FPS cap and all other settings, and never touches the game's files.
+
+| Set-up | Wine | Display server | Steam route |
+|---|---|---|---|
+| **A** (try first) | 7014 | Gamescope (the probe passed on it, 2 Dec, official app) | Valve's client (Normal) |
+| B | 7014 | X11 (Wine started there in the F7 app) | Valve's client |
+| C | 7014 | Gamescope | Bionic Steam (no Windows Steam client, so no redistributables download) |
+| D | 7014 | X11 | Bionic Steam |
+| E | GameNative's own | Gamescope | Valve's client |
+| F | GameNative's own | X11 | Valve's client |
+
+One set-up per try, from a cool start; after a failed try send `Download/F7/launch-trace.txt` (it names the set-up). **How to choose** in the dialog repeats this. Untested on the phone.
+
 ## GTA V start fixes at every launch: patch 0012 (9 Dec 2026)
 
 In the F7 app, each time GTA V Enhanced or Legacy starts (through GameNative's own per-game fix list, `gamefixes/F7_GtaV.kt`):
