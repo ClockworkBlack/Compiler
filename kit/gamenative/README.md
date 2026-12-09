@@ -193,6 +193,8 @@ In the F7 app, each time GTA V Enhanced or Legacy starts (through GameNative's o
 - **Exec Arguments set themselves**, unless you typed your own: `-nobattleye`, and once the launcher's files are in the container, `-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`, the form that started the launcher on 1 Dec. With *Steam Type* Normal they reach the game as Steam's launch options.
 - **A pre-start line** in `Download/F7/launch-trace.txt` ("F7 GTA V pre-start"): Wine build, Steam route, display server, thermal status, whether the launcher is installed. A notice appears if the phone is warm (status 2 or more), the Wine build is not 7014, the DX Wrapper is not VKD3D for Enhanced, *Steam Type* is Headless, or child process restrictions read as still on.
 
+**Patch 0013: GameNative's known config wins.** When GameNative's server gives a new GTA V container a known config for this GPU (the route behind the Fold7's "Works" rating on gamenative.app: 77 of 126 sessions playable, median 58 fps), the F7 defaults keep its Wine, driver, DX wrapper, display server and FEX settings and add only Valve's client (Normal), the logs, the FPS cap and `-nobattleye`. Whether the server answers the F7 app (it checks the app's signature and attestation) is untested.
+
 **Expect two presses of Play the first time.** The first installs Rockstar's launcher (sign in there yourself); the second starts the game with the launcher already in place. Untested on the phone.
 
 ## Downloads in the background: patch 0006

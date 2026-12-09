@@ -64,3 +64,14 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX17 | Patch 0012 removes two known first-start traps in the F7 app (the launcher's Direct3D against the game's; the launcher's start switches) and logs a pre-start check. It does not touch the two untraced failures (OD4) or the Valve-client redistributables refusal (D8.30, B8.1 unrun). GX16 says Enhanced does run on this GPU in the official app, which stays the best-evidenced route. | GX14, GX15, GX16, OD4 | Links 8, 9, 16 |
+
+## GameNative's results for the Fold7 (9 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX18 | GameNative's public results rate GTA V Enhanced **Works** on the Samsung Galaxy Z Fold7: 77 of 126 sessions (61 %) playable (over 60 s at 15 fps or more), median 58 fps, 180 days to 8 Dec 2026; across Adreno 830 devices 865 of 1,524 (57 %). These are other owners' phones in the official app. | [F7] (other owners, GameNative's own telemetry) [report] | gamenative.app/will-it-run, the Enhanced page and its Galaxy Z Fold7 page, read 9 Dec 2026 | Link 8 (C8.4, D8.48), link 7 |
+| GX19 | A new container in the official app takes the server's known config for the game and GPU (`BestConfigService`, applied in `ContainerUtils.createNewContainer`); the request carries the app's signing certificate, a key attestation and a Play Integrity token. The game's menu has Use known config. | [doc] | GameNative `c1dc119`, `BestConfigService.kt`, `ContainerUtils.kt` | Link 17 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX20 | Enhanced reaches play on other Fold 7s in the official app, most likely on the known config and GameNative's stand-in, so the best first try is the official app with Use known config; our hand settings differ from it in display server (X11 vs most likely Gamescope), Wine (7014) and Steam route, each a risk. Patch 0013 keeps a known config in the F7 app when the server gives one. | GX18, GX19, D8.27 | Links 8, 9, 17 |

@@ -20,13 +20,14 @@ The first row is the plan. The F7 app stays a tool build (Show CD key, traces).
 ## The plan
 
 1. **Bring the download across** with [KEEP-THE-DOWNLOAD.md](KEEP-THE-DOWNLOAD.md), using `app.gamenative` in step 5. Open the official app: GTA V Enhanced should show as installed.
-2. **Carry the settings:** in GameNative F7, the game's menu › **Export config** (save to Download). In the official app, the game's menu › **Import config**. Then check by hand (the game's menu › **Edit container**):
+2. **First choice for the settings: GameNative's known config.** GameNative's public results rate GTA V Enhanced **Works on the Galaxy Z Fold7**: 77 of 126 sessions playable, median 58 fps (other owners' phones, official app, 180 days to 8 Dec 2026). A new container in the official app takes the server's known config for the GPU by itself. On the existing container: the game's menu › **Use known config** (it says whether it "works on your GPU"). Then check only that Edit container › Graphics › VKD3D Feature Level is not 12_1 or 12_2, and that the FPS limiter is 30. If no known config is offered, use the list below.
+3. **Otherwise carry the settings:** in GameNative F7, the game's menu › **Export config** (save to Download). In the official app, the game's menu › **Import config**. Then check by hand (the game's menu › **Edit container**):
    - General: Wine `proton-11.0-2-arm64ec-7014`; Screen Size 1280x720; **Launch Steam Client** on, **Steam Type** **Headless**; Exec Arguments `-nobattleye`.
    - Graphics: Graphics Driver Wrapper, version Turnip Gen8 V30; **Display Server Gamescope** (the probe passed here on the app's default; X11 was only for the F7 app); DX Wrapper VKD3D, VKD3D 3.1, Feature Level 12_0.
    - Emulation: FEXCore Preset Intermediate.
    - Environment: no `WINEDLLOVERRIDES`, no `STEAMHOST_LAUNCH_PARAMS`.
-3. Developer options › **Disable child process restrictions** on. Start cool.
-4. **Play**, following `kit/wine/ENHANCED.md` step 5 and its stop rules.
+4. Developer options › **Disable child process restrictions** on. Start cool.
+5. **Play**, following `kit/wine/ENHANCED.md` step 5 and its stop rules.
 
 ## What we expect, and why
 
