@@ -95,3 +95,13 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX24 | The F7 app can run Gamescope and Wine 7014 to the game's own bootstrap, so OD4's failures were not permanent (the paths of patch 0007 are the likely fix, [inferred]). The open fault is now the Bionic Steam bridge: Wine's `lsteamclient` could not load the Linux-side client. Unknown which of these: the Android `libsteamclient.so` not extracted, the closed `libsteambootstrap.so` failing outside the official package, or the path shim in the way. Patch 0017 logs the first two and set-up G tests the third. | GX23, OD4, D16.31 | Links 8, 16 |
+
+## Enhanced in gameplay (9 Dec 2026, after the 04:27 UTC launch)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX25 | **GTA V Enhanced reached gameplay in the F7 app** (set-up C: Wine proton-11.0-2-arm64ec-7014, Gamescope, Wrapper with Turnip Gen8 V30, VKD3D 12_0, Bionic Steam logged on; second Play, with the Rockstar launcher's files in place). In a mission interior the overlay read FPS 24.5 and 20.7; CPU 46 % and 42 %; GPU 56 % and 56 %; RAM 12.6 and 12.7 GB; battery 8 % and 7 %; power 7.1 and 6.6 W; CPU temperature 68 and 65 °C; GPU temperature 62 and 60 °C; **"Limited by: thermal"** in both. The run started at thermal status 2. | [F7] | The owner's two screenshots of the performance overlay and `launch-trace.txt`, 9 Dec 2026 | Link 8 (C8.4, D8.48), link 7 (C7.3), link 5 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX26 | The readings are not a cool-start measurement: the run began at status 2, the overlay named thermal as the limit, and the battery was at 7–8 %, where Android's power saving usually also limits the CPU [inferred]. Neither the CPU (42–46 %) nor the GPU (56 %) was saturated, which fits a clock held down by heat or power rather than by load. RAM at 12.7 GB of about 15 leaves little room. So 20–25 fps here says nothing yet about the phone's best case; the plan is a cool, charged, unplugged start (or the cooler powered from the wall as a labelled separate condition), the limiter off for 5 minutes, then the cap A/B. | GX25, D5.8, L7.2 | Links 5, 7 |
