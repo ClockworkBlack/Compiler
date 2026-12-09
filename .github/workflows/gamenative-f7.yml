@@ -136,7 +136,8 @@ jobs:
           for try in 1 2 3; do
             if ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:testModernDebugUnitTest \
                 --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' \
-                --tests 'app.gamenative.service.download.DownloadKeepAwakeTest' 2>&1 | tee ../unit-tests.log; then
+                --tests 'app.gamenative.service.download.DownloadKeepAwakeTest' \
+                --tests 'app.gamenative.f7.F7AimTest' 2>&1 | tee ../unit-tests.log; then
               break
             fi
             [ "$try" = 3 ] && exit 1

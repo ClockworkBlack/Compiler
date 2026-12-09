@@ -1,0 +1,345 @@
+From d4c3e3c353253a7096d2d9d10765bf0dca300f85 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:23:27 +0000
+Subject: [PATCH] F7: finer aiming (a right-stick curve with presets), a Cool
+ 30 profile and a live heat step
+
+---
+ app/src/main/java/app/gamenative/f7/F7Aim.kt  | 81 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  | 33 +++++++-
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 65 +++++++++++++--
+ .../inputcontrols/ExternalController.java     |  2 +
+ .../test/java/app/gamenative/f7/F7AimTest.kt  | 41 ++++++++++
+ 5 files changed, 215 insertions(+), 7 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Aim.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7AimTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Aim.kt b/app/src/main/java/app/gamenative/f7/F7Aim.kt
+new file mode 100644
+index 0000000..c5024fa
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Aim.kt
+@@ -0,0 +1,81 @@
++package app.gamenative.f7
++
++import com.winlator.container.Container
++import com.winlator.inputcontrols.StickVectorProcessor
++import java.util.Locale
++import kotlin.math.hypot
++import kotlin.math.pow
++
++/**
++ * F7 build: finer aiming with a physical pad (the container extra f7Aim).
++ *
++ * GameNative passes the right stick to the game in a straight line (output = deflection), so the
++ * first millimetres of travel already turn the camera fast, and at 20 fps a small overshoot is hard
++ * to correct. This reshapes only the right stick, after GameNative's own deadzone and sensitivity:
++ *
++ * - an inner deadzone (stick drift and a resting thumb do nothing),
++ * - a response curve (output = travel^exponent: small moves become much slower, full tilt stays fast),
++ * - an outer edge (full speed is reached a little before the stick's rim),
++ * - a top speed, and a slower speed while the left trigger (aim) is held, for the last line-up.
++ *
++ * Radial, so diagonals keep their direction. Lower GTA V's own aim dead zone to its lowest when a curve
++ * is on, or the slow start of the curve falls inside the game's dead zone and feels dead.
++ */
++object F7Aim {
++    const val EXTRA = "f7Aim"
++
++    data class Preset(
++        val id: String,
++        val title: String,
++        val exponent: Float,
++        val inner: Float,
++        val outer: Float,
++        val scale: Float,
++        val aimScale: Float,
++    )
++
++    val presets = listOf(
++        Preset("off", "Off · GameNative's straight line (as before)", 1f, 0f, 1f, 1f, 1f),
++        Preset("precise", "Precise · curve 1.8, slower while aiming (65 %)", 1.8f, 0.05f, 0.95f, 1f, 0.65f),
++        Preset("veryPrecise", "Very precise · curve 2.4, top speed 90 %, aiming 50 %", 2.4f, 0.07f, 0.92f, 0.9f, 0.5f),
++        Preset("aimOnly", "Aim only · straight line, but 55 % speed while aiming", 1f, 0.04f, 0.97f, 1f, 0.55f),
++    )
++
++    @Volatile private var active: Preset? = null
++
++    @JvmStatic
++    fun preset(container: Container): Preset =
++        presets.firstOrNull { it.id == container.getExtra(EXTRA, "") } ?: presets.first()
++
++    /** Called at every game start; logs what the session runs with. */
++    @JvmStatic
++    fun load(container: Container) {
++        val p = preset(container)
++        active = if (p.id == "off") null else p
++        F7Trace.step(
++            "F7 aim",
++            if (p.id == "off") "off" else String.format(
++                Locale.US, "%s: curve %.1f, dead %.2f, edge %.2f, top %.0f%%, aiming %.0f%%",
++                p.id, p.exponent, p.inner, p.outer, p.scale * 100, p.aimScale * 100,
++            ),
++        )
++    }
++
++    /** The right stick after GameNative's tuning; [aimHeld] is the left trigger. */
++    @JvmStatic
++    fun right(v: StickVectorProcessor.Vector, aimHeld: Boolean): StickVectorProcessor.Vector {
++        val p = active ?: return v
++        return shape(v.x, v.y, p, aimHeld)
++    }
++
++    @JvmStatic
++    fun shape(x: Float, y: Float, p: Preset, aimHeld: Boolean): StickVectorProcessor.Vector {
++        if (!x.isFinite() || !y.isFinite()) return StickVectorProcessor.Vector.ZERO
++        val m = hypot(x, y)
++        if (m <= p.inner || m <= 1e-6f) return StickVectorProcessor.Vector.ZERO
++        val span = (p.outer - p.inner).coerceAtLeast(0.05f)
++        val n = ((m - p.inner) / span).coerceIn(0f, 1f)
++        val out = (n.pow(p.exponent) * p.scale * (if (aimHeld) p.aimScale else 1f)).coerceIn(0f, 1f)
++        return StickVectorProcessor.Vector(x / m * out, y / m * out)
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 79b401e..b5fe6c6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -34,7 +34,9 @@ object F7Session {
+         val mine = ++session
+         if (!context.packageName.endsWith(".f7")) return
+         runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
+-        Thread({ perfLoop(context, mine) }, "F7PerfLog").apply { isDaemon = true }.start()
++        runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
++        val heatStep = test(container, "heatStep")
++        Thread({ perfLoop(context, mine, heatStep) }, "F7PerfLog").apply { isDaemon = true }.start()
+     }
+ 
+     private fun test(container: Container, id: String) = container.getExtra("f7Test.$id", "") == "true"
+@@ -66,10 +68,32 @@ object F7Session {
+         }
+     }
+ 
++    /** f7Test.heatStep: at thermal status 2, less display heat, live; the frame cap stays where it is. */
++    private fun heatStepNow(context: Context, status: Int) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        Handler(Looper.getMainLooper()).post {
++            runCatching {
++                val window = activity.window
++                val attrs = window.attributes
++                val display = activity.display
++                val current = display?.mode
++                val mode = display?.supportedModes?.firstOrNull {
++                    current != null && it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight &&
++                        abs(it.refreshRate - 60f) < 1f
++                }
++                if (mode != null) attrs.preferredDisplayModeId = mode.modeId else attrs.preferredRefreshRate = 60f
++                attrs.screenBrightness = 0.3f
++                window.attributes = attrs
++                F7Trace.step("F7 heat step", "status $status: 60 Hz, brightness 30 %, cap unchanged")
++            }.onFailure { F7Trace.step("F7 heat step", "not applied: ${it.message}") }
++        }
++    }
++
+     private data class Window(val fps: Float, val watts: Double?)
+ 
+-    private fun perfLoop(context: Context, mine: Int) {
++    private fun perfLoop(context: Context, mine: Int, heatStep: Boolean) {
+         val windows = mutableListOf<Window>()
++        var stepped = false
+         var fiveMin = 0
+         try {
+             Thread.sleep(PERIOD_MS)
+@@ -102,6 +126,11 @@ object F7Session {
+                 } else {
+                     F7Trace.step("F7 perf", "no frame metrics yet; bat $level% ${batC}C ${watts?.let { "%.1fW".format(Locale.US, it) } ?: "?W"}")
+                 }
++                val status = ThermalHeadroom.latestStatus
++                if (heatStep && !stepped && status != null && status >= 2) {
++                    stepped = true
++                    heatStepNow(context, status)
++                }
+                 if (windows.size == 10) {
+                     fiveMin++
+                     val fps = windows.map { it.fps }.sorted()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 6c25f83..1661e3b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -69,6 +69,8 @@ object F7Tests {
+             "The driver A/B's arm B2. GameNative forces nolrz on V30 and V38 whatever this says."),
+         Test("fexMapsOff", "FEX code-map recording and upload off (app-wide)",
+             "On by default; it records the game's translated code at every launch."),
++        Test("heatStep", "Heat step: at thermal status 2, dim to 30 % and hold 60 Hz (the cap stays 30)",
++            "Acts once per session, live, and writes an F7 heat step line. The GPU work per frame cannot change mid-game: that is the 960x540 test."),
+     )
+ 
+     @JvmStatic
+@@ -90,6 +92,8 @@ object F7Tests {
+                 "Diagnose profile (the same with every log on)",
+                 "In-game settings to try…",
+                 "Back to baseline (C, V30, cap 30, bare phone, no tests)",
++                "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)",
++                "Controller feel… (finer aiming)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -106,6 +110,8 @@ object F7Tests {
+                         8 -> profile(context, appId, play = false)
+                         9 -> inGame(activity)
+                         10 -> baseline(context, appId, gameId)
++                        11 -> profile(context, appId, play = true, cool = true)
++                        12 -> showAim(context, activity, appId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -127,7 +133,8 @@ object F7Tests {
+         val cap = if (capOn) container.getExtra("fpsLimiterTarget", "60") else "off"
+         val cooling = container.getExtra(EXTRA_COOLING, "").ifEmpty { "unset" }
+         val on = tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }.map { it.id }
+-        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}"
++        val aim = F7Aim.preset(container).id
++        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -166,6 +173,52 @@ object F7Tests {
+      * PulseAudio is GameNative's default and the only route the in-game check reads; ALSA and GNAudio
+      * are the fallbacks to try when the check shows the server working but no sound from the game.
+      */
++    /** The right stick's aim curve (F7Aim): one preset per container, from the next Play. */
++    private fun showAim(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val current = withContext(Dispatchers.IO) {
++                runCatching { F7Aim.preset(ContainerUtils.getOrCreateContainer(context, appId)).id }.getOrDefault("off")
++            }
++            val presets = F7Aim.presets
++            AlertDialog.Builder(activity)
++                .setTitle("Controller feel (right stick), from the next Play")
++                .setSingleChoiceItems(presets.map { it.title }.toTypedArray(), presets.indexOfFirst { it.id == current }.coerceAtLeast(0)) { dialog, which ->
++                    val p = presets[which]
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val container = ContainerUtils.getOrCreateContainer(context, appId)
++                            container.putExtra(F7Aim.EXTRA, p.id)
++                            container.saveData()
++                            F7Trace.step("F7 aim set", p.id)
++                            "Aim: ${p.id}. In GTA V, put the first-person aim dead zone at its lowest so the slow start of the curve is not swallowed."
++                        }.getOrElse { "Aim not set: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                    dialog.dismiss()
++                }
++                .setNeutralButton("In-game aim settings") { _, _ -> aimAdvice(activity) }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    /** GTA V's own aim settings. Names as players' guides give them; check the exact words in the game. */
++    private fun aimAdvice(activity: Activity) {
++        AlertDialog.Builder(activity)
++            .setTitle("GTA V's own aim settings")
++            .setMessage(
++                "Pause › Settings, then the controls and first-person pages (the labels below are from players' guides; the game's own words may differ a little).\n\n" +
++                    "1. Targeting mode: Assisted Aim (Full or Partial) snaps to targets on the left trigger. The surest help at 20–30 fps; Free Aim is the hardest.\n" +
++                    "2. First-person aim dead zone: lowest, when the app's Precise or Very precise curve is on (the app now does the dead zone).\n" +
++                    "3. First-person look and aim sensitivity: start around a third to 40 %; lower if you overshoot.\n" +
++                    "4. First-person aim acceleration: lower it for precise line-ups (high values speed up the longer you hold).\n" +
++                    "5. Change one thing at a time, then play the same stretch.\n\n" +
++                    "Most of the trouble at 16–21 fps is the frame rate: each frame shows the aim 50–60 ms late. The Cool 30 profile is the other half of the fix.",
++            )
++            .setPositiveButton("OK", null)
++            .show()
++    }
++
+     private fun showSound(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val route = withContext(Dispatchers.IO) {
+@@ -314,7 +367,7 @@ object F7Tests {
+      * bare phone, every other test off. Diagnose: the same with the logs back on. LRZ on is a lead from one
+      * reading, not a result; the LRZ A/B decides whether Play keeps it.
+      */
+-    private fun profile(context: Context, appId: String, play: Boolean) {
++    private fun profile(context: Context, appId: String, play: Boolean, cool: Boolean = false) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+@@ -334,9 +387,11 @@ object F7Tests {
+                 ))
+                 setTest(context, container, tests.first { it.id == "quietLogs" }, play)
+                 setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
+-                F7Trace.step("F7 profile", if (play) "play" else "diagnose")
+-                (if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+-                    "logs ${if (play) "quiet" else "on"}, cap 30, bare phone."
++                if (cool) listOf("res540", "hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
++                F7Trace.step("F7 profile", if (cool) "cool30" else if (play) "play" else "diagnose")
++                (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
++                    "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
++                    (if (cool) " Renders 960x540 (FSR to 1280x720), 60 Hz, dim, heat step. In the game set Resolution 960x540 and leave its own upscaling off." else "")
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) { SnackbarManager.show(message) }
+         }
+diff --git a/app/src/main/java/com/winlator/inputcontrols/ExternalController.java b/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
+index 9e5566b..4aa8a7a 100644
+--- a/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
++++ b/app/src/main/java/com/winlator/inputcontrols/ExternalController.java
+@@ -260,6 +260,8 @@ public class ExternalController {
+                 tuning.deadzoneRight, tuning.sensitivityRight, tuning.deadzoneModeRight);
+         left = applyDirectionSnapping(left, tuning.directionModeLeft, false);
+         right = applyDirectionSnapping(right, tuning.directionModeRight, true);
++        // F7: the aim curve (container extra f7Aim); the left trigger counts as aiming.
++        right = app.gamenative.f7.F7Aim.right(right, this.state.triggerL > 0.25f || (this.state.triggerL == 0f && this.state.isPressed(IDX_BUTTON_L2)));
+         this.state.thumbLX = left.x;
+         this.state.thumbLY = left.y;
+         this.state.thumbRX = right.x;
+diff --git a/app/src/test/java/app/gamenative/f7/F7AimTest.kt b/app/src/test/java/app/gamenative/f7/F7AimTest.kt
+new file mode 100644
+index 0000000..eca1bea
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7AimTest.kt
+@@ -0,0 +1,41 @@
++package app.gamenative.f7
++
++import kotlin.math.hypot
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7AimTest {
++    private val precise = F7Aim.presets.first { it.id == "precise" }
++    private val very = F7Aim.presets.first { it.id == "veryPrecise" }
++
++    @Test fun insideTheDeadzoneIsZero() {
++        val v = F7Aim.shape(0.03f, 0.02f, precise, false)
++        assertEquals(0f, v.x, 0f); assertEquals(0f, v.y, 0f)
++    }
++
++    @Test fun smallMovesAreSlowerThanAStraightLine() {
++        val v = F7Aim.shape(0.3f, 0f, precise, false)
++        assertTrue(v.x in 0.01f..0.2f)
++    }
++
++    @Test fun fullTiltReachesTopSpeed() {
++        assertEquals(1f, F7Aim.shape(1f, 0f, precise, false).x, 1e-4f)
++        assertEquals(0.9f, F7Aim.shape(0f, -1f, very, false).y, 1e-4f)
++    }
++
++    @Test fun aimingSlowsDownAndKeepsDirection() {
++        val free = F7Aim.shape(0.6f, 0.6f, precise, false)
++        val aim = F7Aim.shape(0.6f, 0.6f, precise, true)
++        assertEquals(0.65f, hypot(aim.x, aim.y) / hypot(free.x, free.y), 1e-3f)
++        assertEquals(aim.x, aim.y, 1e-6f)
++    }
++
++    @Test fun outputGrowsWithTravel() {
++        var last = 0f
++        for (i in 1..20) {
++            val x = F7Aim.shape(i / 20f, 0f, very, false).x
++            assertTrue(x >= last); last = x
++        }
++    }
++}
+-- 
+2.43.0
+

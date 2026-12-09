@@ -185,6 +185,23 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## Finer aiming, and a Cool 30 profile: patch 0029 (9 Dec 2026)
+
+**Why:** in the 18:00 run the cap held 30 for about 7.5 minutes; then the phone reached heat level 3, the GPU sat at 95–99 % and the game fell to 16–21 fps (chain inbox GX62, GX63). At that frame rate every frame shows your aim 50–60 ms late, and GameNative passes the right stick to the game in a straight line, so small moves already turn fast.
+
+**Controller feel** (test menu › **Controller feel…**), from the next Play, right stick only:
+
+| Preset | What it does |
+|---|---|
+| Off | as before |
+| Precise | small moves much slower (curve 1.8), full tilt still full speed; 65 % speed while the left trigger is held |
+| Very precise | curve 2.4, top speed 90 %, 50 % while aiming |
+| Aim only | normal feel, 55 % speed while aiming |
+
+Start with **Precise**. Then in GTA V (Pause › Settings, the controls and first-person pages): first-person aim dead zone at its lowest (the app now does the dead zone), aim sensitivity about a third, aim acceleration lower, and an Assisted Aim targeting mode for the police fight. These labels come from players' guides; the game's own words may differ a little. The dialog's **In-game aim settings** button repeats this.
+
+**Cool 30 profile** (test menu): the Play profile plus 960x540 rendered and upscaled to 1280x720 by Gamescope's FSR (44 % fewer pixels), the screen at 60 Hz and 40 % brightness, and the new **heat step**: at heat level 2 it dims to 30 % and holds 60 Hz without restarting; the cap stays 30. In the game set Resolution 960x540 and leave the game's own upscaling off. The trace shows `F7 aim` and `F7 heat step`. Unbuilt on the phone until the owner installs it.
+
 ## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
 
 **The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
