@@ -2073,6 +2073,22 @@
    "notes": []
   },
   {
+   "id": "GX38",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:159",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX39",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:163",
+   "ok": false,
+   "problems": [
+    "possible device serial"
+   ],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
