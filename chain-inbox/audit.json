@@ -2199,6 +2199,20 @@
    "notes": []
   },
   {
+   "id": "GX56",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:225",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX57",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:229",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,

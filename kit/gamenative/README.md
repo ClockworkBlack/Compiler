@@ -185,6 +185,10 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## Saves you can go back to: patch 0027 (9 Dec 2026)
+
+Test menu › **Saves…** › **Snapshot the saves now** copies GTA V's own save folder; later, **Restore** puts a snapshot back (your current saves are kept first as a "before-restore" snapshot). Then in the game: Load Game, newest save. So once you reach a save point past the opening mission, snapshot it, and every test can start there. **What it cannot do:** save in the middle of a mission. GTA V only writes a save at its save points and autosaves, so a snapshot holds the last save the game wrote. Use it with the game closed. Untested on the phone.
+
 ## The display busy at start, and the pad plugged in again: patch 0026 (9 Dec 2026)
 
 Two Plays in a row found the display from the last session still busy (`gamescope DRM daemon start: rc=-16` in the trace) and showed nothing. That is what made the Banners-AIO run void, not the driver. Patch 0026 restarts the stale display by itself (`gamescope DRM daemon restart` in the trace). Until then: swipe the F7 app away in Recent apps before every Play.
