@@ -115,3 +115,13 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX28 | With the shim off Gamescope's Xwayland cannot compile its keymap; with it on (runs of 04:27 and earlier set-up C) Gamescope and Wine run. One controlled pair, so [inferred], but only the shim differs. The likeliest reading: a tool in the Gamescope payload (xkbcomp or Xwayland) has the official package's folder compiled in, and the shim redirects it to the F7 app's. This would also explain OD4's Gamescope black screen. It answers GX24's third cause: the Steam bridge did not need the shim, Gamescope does. | GX27, GX23, OD4 | Links 16, 9 |
+
+### PlayStation labels on the on-screen controller (9 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX29 | GameNative `c1dc119` has no virtual PlayStation pad: no Sony vendor ID, DualSense or DualShock anywhere in its code. Games see the controller through XInput (an Xbox pad) or DirectInput (Standard or XInput Mapper layout); its Steam Input templates are Xbox ones. The on-screen controller's face buttons have no label of their own in the stock profiles (Physical Controller Default, Virtual Gamepad, Hybrid Gamepad), so it prints the binding's name: A, B, X, Y. | [doc] | GameNative `c1dc119`: `ControllerTab.kt`, `ControlElement.getDisplayText`, `assets/inputcontrols/profiles` | Link 17 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX30 | The owner asked for PlayStation controls in every game (option 3 of three). What GameNative can change without breaking input is only the picture on the on-screen controller, so patch 0019 draws Cross, Circle, Square, Triangle at A, B, X, Y in every F7 container, new and existing (Edit container › Controller › PlayStation button labels (F7), on by default). The buttons send what they sent before; the in-game prompts stay the game's choice, and XInput is left on, as many games read only XInput. Unbuilt and unrun when staged. | GX29 | Links 16, 17 |
