@@ -2045,20 +2045,6 @@
    "notes": []
   },
   {
-   "id": "GX34",
-   "where": "chain-inbox/2026-12-08-existing-container/README.md:143",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "GX35",
-   "where": "chain-inbox/2026-12-08-existing-container/README.md:147",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
