@@ -1,8 +1,8 @@
-From 6b6167d5788272795dbf20cc9cf9003b460824a3 Mon Sep 17 00:00:00 2001
+From d93fe6d90da6547cccd36ed9ee8337407055f9d1 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Wed, 9 Dec 2026 02:33:04 +0000
-Subject: [PATCH] Downloads: ask for battery exemption, and survive Android's
- 6-hour background limit
+Date: Wed, 9 Dec 2026 02:39:35 +0000
+Subject: [PATCH] Downloads: ask for battery exemption, and say when Android's
+ background limit is reached
 
 The wake lock (patch 0006) keeps the CPU running, but two more things slow
 or stop a download in the background on Android 15 and 16:
@@ -11,17 +11,16 @@ or stop a download in the background on Android 15 and 16:
   download starts and the app is not exempt, one notification per run
   opens the system's own Allow dialog.
 - A dataSync foreground service may run 6 hours in the background per
-  24 hours for apps targeting Android 15+. At the limit Android calls
-  onTimeout and crashes an app that stays in the foreground; SteamService
-  had no handler. It now leaves the foreground (the download continues
-  as long as Android allows) and a notification says opening the app
-  resets the limit.
+  24 hours for apps targeting Android 15+. SteamService already leaves
+  the foreground at that point; the download may then slow or stop with
+  no sign. A notification now says so, and that opening the app resets
+  the limit.
 ---
  app/src/main/AndroidManifest.xml              |  1 +
- .../app/gamenative/service/SteamService.kt    |  6 ++
- .../service/download/BackgroundDownloads.kt   | 92 +++++++++++++++++++
+ .../app/gamenative/service/SteamService.kt    |  2 +
+ .../service/download/BackgroundDownloads.kt   | 89 +++++++++++++++++++
  .../service/download/DownloadKeepAwake.kt     |  1 +
- 4 files changed, 100 insertions(+)
+ 4 files changed, 93 insertions(+)
  create mode 100644 app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
 
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
@@ -37,28 +36,24 @@ index 0155c7867..0cdb6cc9d 100644
      <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
      <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 diff --git a/app/src/main/java/app/gamenative/service/SteamService.kt b/app/src/main/java/app/gamenative/service/SteamService.kt
-index 1aa16ef7a..cbc087013 100644
+index 1aa16ef7a..98cf72a5c 100644
 --- a/app/src/main/java/app/gamenative/service/SteamService.kt
 +++ b/app/src/main/java/app/gamenative/service/SteamService.kt
-@@ -4728,6 +4728,12 @@ class SteamService : Service(), IChallengeUrlChanged {
+@@ -4726,6 +4726,8 @@ class SteamService : Service(), IChallengeUrlChanged {
+         Timber.w("Foreground service timeout reached, dropping foreground state")
+         stopForeground(STOP_FOREGROUND_REMOVE)
          notificationHelper.cancel()
++        // Say why the download may slow or stop, and how to reset Android's limit.
++        app.gamenative.service.download.BackgroundDownloads.onServiceTimeout(this, "Steam")
      }
  
-+    // Android 15+: the data-sync service's background time is used up (6 h per 24 h). Leave the
-+    // foreground instead of letting Android crash the app; see BackgroundDownloads.
-+    override fun onTimeout(startId: Int, fgsType: Int) {
-+        app.gamenative.service.download.BackgroundDownloads.onServiceTimeout(this, "Steam")
-+    }
-+
      override fun onDestroy() {
-         super.onDestroy()
- 
 diff --git a/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt b/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
 new file mode 100644
-index 000000000..87bf71297
+index 000000000..34643702f
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/service/download/BackgroundDownloads.kt
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,89 @@
 +package app.gamenative.service.download
 +
 +import android.app.NotificationChannel
@@ -83,10 +78,9 @@ index 000000000..87bf71297
 + *    manager on One UI) throttles and suspends it in the background. When a download starts and the
 + *    app is not exempt, one notification offers the system's own "Allow" dialog (Unrestricted).
 + * 2. Android 15's limit on data-sync foreground services: at most 6 hours in the background per 24
-+ *    hours for apps that target Android 15 or later (this one targets 16). At the limit Android calls
-+ *    onTimeout and crashes an app that keeps the service in the foreground. Now the service steps out
-+ *    of the foreground instead (the download goes on as long as Android allows), and a notification
-+ *    says that opening the app resets the limit.
++ *    hours for apps that target Android 15 or later (this one targets 16). GameNative's own onTimeout
++ *    already leaves the foreground; from then on Android may slow or stop the download, silently.
++ *    A notification now says so, and that opening the app resets the limit.
 + */
 +object BackgroundDownloads {
 +    private const val CHANNEL_ID = "background_downloads"
@@ -116,11 +110,9 @@ index 000000000..87bf71297
 +        }.onFailure { Timber.w(it, "[BackgroundDownloads] battery check failed") }
 +    }
 +
-+    /** Android's background time for the data-sync service is used up: leave the foreground, don't crash. */
++    /** Android's background time for the data-sync service is used up (the service has left the foreground). */
 +    fun onServiceTimeout(service: Service, what: String) {
 +        Timber.w("[BackgroundDownloads] $what: Android's 6-hour background limit for downloads reached")
-+        runCatching { service.stopForeground(Service.STOP_FOREGROUND_DETACH) }
-+            .onFailure { Timber.w(it, "[BackgroundDownloads] stopForeground failed") }
 +        runCatching {
 +            val open = service.packageManager.getLaunchIntentForPackage(service.packageName)
 +            notify(
