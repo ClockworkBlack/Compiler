@@ -2082,10 +2082,8 @@
   {
    "id": "GX39",
    "where": "chain-inbox/2026-12-08-existing-container/README.md:163",
-   "ok": false,
-   "problems": [
-    "possible device serial"
-   ],
+   "ok": true,
+   "problems": [],
    "notes": []
   },
   {
