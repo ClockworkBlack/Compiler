@@ -220,6 +220,12 @@ The game's resolution cannot change while it runs, so the warning can only cut d
 
 **Pad and early-warning fixes (patch 0036, after the 22:21 run):** if GTA V ignores the pad, **hold Select + Start for 2 s**: the app unplugs the pad and plugs it in again (the snackbar says "Controller reconnected"). The trace now says when the first button or stick move reached the game after each connect, and which Android controller was bound. The early warning's baseline now starts once the game holds 28 fps for a minute, so loading screens no longer trip it; the 5-minute summaries start there too. After a heat step the trace gives the rate the panel really took. Play open, not folded: the 22:21 run ran on the cover screen.
 
+## The 23:29 run, and patch 0040 (9 Dec 2026)
+
+**The pad worked** from 3 s after release to the end, 23 minutes, with the early connect. **30 fps held in every 30 s window from minute 1.5 to minute 8.5**, then slipped as the phone reached heat level 3 at 11.5 min; from minute 17 it ran 10–18 fps. The GPU was already at 64–93 % at a steady 30, so the margin is gone: the next lever is **the game's own Upscaling: FSR, Balanced** (Pause › Settings › Graphics), if it was not on in this run.
+
+**Patch 0040 fixes three of the app's own tools:** the pad monitor now counts events on the path Player 1 really uses (it read 0 while the pad worked); the early heat warning waits for heat headroom 0.93 for a minute instead of reacting to the jump in GPU load from menus to play; and the heat step no longer claims 30 Hz, which Gamescope's own 60 Hz mode overrides: it dims only.
+
 ## The pad from the game's first second: patch 0038 (9 Dec 2026)
 
 **Reasoning [inferred]:** a pad that arrived while GTA V was loading was ignored twice (60 s and 90 s after the game process started) and worked once at 90 s; a pad switched on in story mode worked. A game reliably finds a pad that is already there when it sets up its input, and can miss a plug-in message that comes while it loads. The launcher's trouble with a pad was at the launcher's own start, which is over once `GTA5_Enhanced.exe` exists.
