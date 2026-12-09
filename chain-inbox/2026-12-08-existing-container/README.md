@@ -75,3 +75,13 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX20 | Enhanced reaches play on other Fold 7s in the official app, most likely on the known config and GameNative's stand-in, so the best first try is the official app with Use known config; our hand settings differ from it in display server (X11 vs most likely Gamescope), Wine (7014) and Steam route, each a risk. Patch 0013 keeps a known config in the F7 app when the server gives one. | GX18, GX19, D8.27 | Links 8, 9, 17 |
+
+## The first F7 run of GTA V Enhanced (9 Dec 2026, 03:30 UTC)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX21 | GameNative F7 (patches to 0014 or 0015), GTA V Enhanced, Wine proton-11.0-2-arm64ec-13, X11, Turnip Gen8 V30 through the Wrapper, VKD3D at 12_0, Valve's client (Normal); thermal status 2 at the press, 1 at launch. 283 s passed before the Wine files phase. Valve's client started its error reporter and web helper; then a thread logged `err:seh:NtRaiseException Exception frame is not in stack limits => unable to dispatch exception`, and two other threads waited on its critical section (60 s retries) for about 4 minutes. `PlayGTAV.exe` never loaded. The session was ended from the quick menu (status 137). Exec Arguments read `- nobattleye`. | [F7] | The owner's `Download/F7/launch-trace.txt` and the last 200 lines of `guest-output.txt`, 9 Dec 2026 | Link 8 (O9.4), link 16, link 13 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX22 | Valve's 32-bit client, run by Box64 0.3.7 with the container's Performance preset, crashed in a way Wine could not dispatch and deadlocked before starting the game: the Valve-client route fails a second way (after D8.30's refused download). Next try: set-up C (Bionic Steam), which starts the game without it. Patch 0016 mends the arguments and the shim prefixes the workflow had rewritten. | GX21, D8.30 | Links 8, 16 |

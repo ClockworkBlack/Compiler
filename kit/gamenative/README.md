@@ -185,6 +185,10 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## The first F7 run of Enhanced, and patch 0016 (9 Dec 2026)
+
+On Wine 13, X11 and Valve's client, Valve's 32-bit Steam client crashed in a way Wine could not handle and hung for 4 minutes; GTA V never started (chain-inbox GX21). Next try: **Try a GTA V set-up › C** (Bionic Steam, no Valve Windows client). Patch 0016 mends Exec Arguments typed as `- nobattleye` and fixes the shim's prefixes, which the build workflow had rewritten to the F7 app's own folder.
+
 ## One tap between set-ups: patch 0014 (9 Dec 2026)
 
 In the F7 app, open GTA V Enhanced (or Legacy) in the library, then the game's menu: the first entry under quick actions is **Try a GTA V set-up**. Pick one and tap **Apply**; the title shows the set-up in use ("now: B"). Every set-up keeps Turnip Gen8 V30, VKD3D Feature Level 12_0, the FPS cap and all other settings, and never touches the game's files.
