@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Applying GTA V's settings to an existing container (8 Dec 2026)
-- **Labels used:** [F7] [8E] [doc] [report] [inferred]
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

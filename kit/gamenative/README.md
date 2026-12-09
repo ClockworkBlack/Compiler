@@ -185,6 +185,24 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
+
+**The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
+
+**One tap:** test menu › **Play profile** (Banners-AIO if installed, LRZ on, quiet logs, cap 30, bare phone) or **Diagnose profile** (the same with logs on).
+
+**New in More tests** (one per cool session, 10 minutes, same stretch):
+
+| Test | Why it may help | Evidence |
+|---|---|---|
+| Render 960x540, upscaled by Gamescope's FSR | 44 % fewer pixels for the GPU | chain L5.4; Steam Deck players [other] |
+| Screen at 60 Hz | a 30 fps game gains nothing from 120 Hz | chain S5.3 |
+| Screen at 40 % brightness | the 8-inch panel is a big share of the draw | Fold 7 reviews [report] |
+| Off the prime cores | the hottest cores rest; six fast cores remain | chain run K |
+| VKD3D-Proton 3.2 | newer DirectX 12 layer | compatibility, not heat |
+
+**New cooling method:** plugged in with Samsung's Pause USB PD (bypass charging): only if Samsung classes the F7 app as a game (chain D5.53). **In-game settings to try:** FSR Balanced, Texture Normal, then shadows, grass, reflections, one per session. Untested on the phone.
+
 ## Saves you can go back to: patch 0027 (9 Dec 2026)
 
 Test menu › **Saves…** › **Snapshot the saves now** copies GTA V's own save folder; later, **Restore** puts a snapshot back (your current saves are kept first as a "before-restore" snapshot). Then in the game: Load Game, newest save. So once you reach a save point past the opening mission, snapshot it, and every test can start there. **What it cannot do:** save in the middle of a mission. GTA V only writes a save at its save points and autosaves, so a snapshot holds the last save the game wrote. Use it with the game closed. Untested on the phone.

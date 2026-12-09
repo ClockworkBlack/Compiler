@@ -2213,6 +2213,20 @@
    "notes": []
   },
   {
+   "id": "GX58",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:233",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX59",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:237",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
