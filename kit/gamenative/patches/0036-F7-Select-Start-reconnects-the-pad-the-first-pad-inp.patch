@@ -1,0 +1,176 @@
+From 10b88b771ee753792c5388017952f58282fd9fd3 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 22:33:29 +0000
+Subject: [PATCH] F7: Select + Start reconnects the pad; the first pad input is
+ traced; the early warning's baseline starts in play
+
+---
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 59 ++++++++++++++++++-
+ .../main/java/app/gamenative/f7/F7Session.kt  | 15 +++--
+ .../com/winlator/winhandler/WinHandler.java   |  6 +-
+ 3 files changed, 72 insertions(+), 8 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 5f22288..0cba65b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -9,6 +9,8 @@ import app.gamenative.utils.ContainerUtils
+ import com.winlator.container.Container
+ import com.winlator.winhandler.OnGetProcessInfoListener
+ import com.winlator.winhandler.WinHandler
++import com.winlator.inputcontrols.GamepadState
++import java.lang.ref.WeakReference
+ import java.util.concurrent.CountDownLatch
+ import java.util.concurrent.TimeUnit
+ import java.util.concurrent.atomic.AtomicInteger
+@@ -33,6 +35,53 @@ object F7PadHold {
+     private const val REPLY_MS = 2_000L
+     private const val GIVE_UP_MS = 30 * 60_000L
+     private val generation = AtomicInteger()
++    @Volatile private var handlerRef: WeakReference<WinHandler>? = null
++    @Volatile private var inputLogged = false
++    @Volatile private var comboSince = 0L
++    @Volatile private var comboFired = false
++
++    /** From WinHandler on every pad state once the pad is through: the first real input after each connect goes in the trace. */
++    @JvmStatic
++    fun input(slot: Int, s: GamepadState) {
++        if (inputLogged) return
++        val moved = maxOf(kotlin.math.abs(s.thumbLX), kotlin.math.abs(s.thumbLY), kotlin.math.abs(s.thumbRX), kotlin.math.abs(s.thumbRY)) > 0.3f ||
++            s.triggerL > 0.3f || s.triggerR > 0.3f || (0..11).any { s.isPressed(it) } || s.dpad.any { it }
++        if (!moved) return
++        inputLogged = true
++        F7Trace.step("F7 pad", "first input after connect reached the game's shared memory (player ${slot + 1})")
++    }
++
++    /** Select (Back) + Start held 1.5 s: connect the pad again now, as if switched off and on. Works while held back too. */
++    @JvmStatic
++    fun combo(both: Boolean) {
++        if (!both) { comboSince = 0L; comboFired = false; return }
++        val now = System.currentTimeMillis()
++        if (comboSince == 0L) comboSince = now
++        if (!comboFired && now - comboSince >= 1_500L) {
++            comboFired = true
++            replugNow("Select + Start")
++        }
++    }
++
++    private fun replugNow(why: String) {
++        val winHandler = handlerRef?.get() ?: return
++        Handler(Looper.getMainLooper()).post {
++            runCatching {
++                winHandler.setF7PadHeld(true)
++                Handler(Looper.getMainLooper()).postDelayed({
++                    runCatching {
++                        winHandler.setF7PadHeld(false)
++                        inputLogged = false
++                        F7Trace.step("F7 pad", "re-plugged by $why; ${describe(winHandler)}")
++                        SnackbarManager.show("Controller reconnected")
++                    }
++                }, 1500)
++            }.onFailure { Timber.w(it, "F7 pad re-plug failed") }
++        }
++    }
++
++    private fun describe(winHandler: WinHandler): String =
++        runCatching { winHandler.currentController?.let { "controller ${it.name} (device ${it.deviceId})" } ?: "no Android controller bound" }.getOrDefault("controller unread")
+ 
+     @JvmStatic
+     fun start(context: Context, container: Container, winHandler: WinHandler) {
+@@ -45,6 +94,8 @@ object F7PadHold {
+             if (gameId != F7Defaults.GTA_V_ENHANCED && gameId != F7Defaults.GTA_V_LEGACY) return
+             val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: DEFAULT_SECONDS).coerceIn(0, 600)
+ 
++            handlerRef = WeakReference(winHandler)
++            inputLogged = false
+             winHandler.setF7PadHeld(true)
+             F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after GTA5*.exe starts")
+             Thread({ watch(mine, winHandler, seconds) }, "F7PadHold").apply { isDaemon = true }.start()
+@@ -83,7 +134,8 @@ object F7PadHold {
+             runCatching {
+                 if (generation.get() != mine) return@post
+                 winHandler.setF7PadHeld(false)
+-                F7Trace.step("F7 pad hold", "released: $reason")
++                inputLogged = false
++                F7Trace.step("F7 pad hold", "released: $reason; ${describe(winHandler)}")
+                 SnackbarManager.show("Controller connected to the game")
+             }.onFailure { Timber.w(it, "F7 pad hold not released") }
+         }
+@@ -102,8 +154,9 @@ object F7PadHold {
+                     runCatching {
+                         if (generation.get() != mine) return@postDelayed
+                         winHandler.setF7PadHeld(false)
+-                        F7Trace.step("F7 pad hold", "re-plugged ${REPLUG_AFTER_SECONDS}s after release")
+-                        SnackbarManager.show("Controller reconnected (if GTA still shows keyboard keys, switch the pad off and on)")
++                        inputLogged = false
++                        F7Trace.step("F7 pad hold", "re-plugged ${REPLUG_AFTER_SECONDS}s after release; ${describe(winHandler)}")
++                        SnackbarManager.show("Controller reconnected. If GTA ignores it, hold Select + Start for 2 s.")
+                     }
+                 }, 1500)
+             }.onFailure { Timber.w(it, "F7 pad re-plug failed") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 6a6ae7c..c1f35f6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -102,6 +102,9 @@ object F7Session {
+                 attrs.screenBrightness = 0.3f
+                 window.attributes = attrs
+                 F7Trace.step("F7 heat step", "$why: ${hz.toInt()} Hz, brightness 30 %, cap unchanged")
++                Handler(Looper.getMainLooper()).postDelayed({
++                    runCatching { F7Trace.step("F7 heat step", "the panel now reports ${"%.0f".format(Locale.US, activity.display?.refreshRate ?: 0f)} Hz") }
++                }, 2_000)
+             }.onFailure { F7Trace.step("F7 heat step", "not applied: ${it.message}") }
+         }
+     }
+@@ -113,6 +116,8 @@ object F7Session {
+         var stepped = false
+         var early = false
+         val firstGpu = mutableListOf<Float>()
++        var steady = 0 // windows in a row at 28 fps or more: loading screens and the launcher are not the baseline
++        var inGame = false
+         val risePoints = when (loadStep) { "early" -> 10f; "veryEarly" -> 5f; else -> null }
+         val headroomMark = if (loadStep == "veryEarly") 0.75f else 0.80f
+         var fiveMin = 0
+@@ -129,15 +134,17 @@ object F7Session {
+                 val batC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
+                 val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+                 if (m != null) {
+-                    windows += Window(m.fps, watts, m.thermalHeadroom)
++                    steady = if (m.fps >= 28f) steady + 1 else 0
++                    if (!inGame && steady >= 2) { inGame = true; F7Trace.step("F7 perf", "steady play reached: the 5-minute summaries and the early warning's baseline start here") }
++                    if (inGame) windows += Window(m.fps, watts, m.thermalHeadroom)
+                     val gpu = m.gpuUsagePercent?.toFloat()
+-                    if (risePoints != null && !early && gpu != null) {
+-                        if (firstGpu.size < 6) firstGpu += gpu
++                    if (risePoints != null && !early && gpu != null && inGame) {
++                        if (firstGpu.size < 4) firstGpu += gpu
+                         else {
+                             val base = firstGpu.average().toFloat()
+                             val head = m.thermalHeadroom
+                             val why = when {
+-                                gpu - base > risePoints -> String.format(Locale.US, "GPU load %.0f%% against %.0f%% in the first 3 minutes", gpu, base)
++                                gpu - base > risePoints -> String.format(Locale.US, "GPU load %.0f%% against %.0f%% in the first 2 minutes of play", gpu, base)
+                                 head != null && head >= headroomMark -> String.format(Locale.US, "heat headroom %.2f", head)
+                                 else -> null
+                             }
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index 810fcc8..5cf720b 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -1462,8 +1462,12 @@ public class WinHandler {
+ 
+     /** Writes a gamepad state to a slot's shared memory and notifies the readers only if something changed. */
+     private void writeGamepadState(GamepadState state, MappedByteBuffer buffer, int slot) {
+-        if (slot == 0) app.gamenative.f7.F7Guide.pad(state.isPressed(8) && state.isPressed(9));
++        if (slot == 0) {
++            app.gamenative.f7.F7Guide.pad(state.isPressed(8) && state.isPressed(9));
++            app.gamenative.f7.F7PadHold.combo(state.isPressed(6) && state.isPressed(7));
++        }
+         if (f7PadHeld) return;
++        app.gamenative.f7.F7PadHold.input(slot, state);
+         boolean changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
+ 
+         // Axes: write by fixed offsets, not sequential position
+-- 
+2.43.0
+
