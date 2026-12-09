@@ -52,3 +52,15 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX13 | The official-folder paths seen so far explain lost caches, not the DXGI crash or the Gamescope failure in the F7 app (OD4). Patch 0011's shim covers every guest path under the official folder, logged, so the next F7 run either removes that cause or rules it out. The stand-ins are not recreated: their protocols are the publishers' anti-piracy channels; the genuine launcher and Valve's client take their place. | GX11, GX12, OD4, GX8 | Links 16, 9 |
+
+## Start fixes for GTA V in the F7 app (9 Dec 2026)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX14 | GameNative sets no `WINEDLLOVERRIDES` of its own for DXVK or VKD3D-Proton: it writes `native,builtin` for the Direct3D libraries under `Software\Wine\DllOverrides` and `builtin` for six of them under `AppDefaults\SocialClubHelper.exe`. So a per-program key can give `Launcher.exe` Wine's Direct3D while the game keeps the wrappers. | [doc] | GameNative `c1dc119`, `WineUtils.java:168-183` | Link 13, link 17 (O9.10) |
+| GX15 | With Steam Type Normal, Exec Arguments are written as the game's `LaunchOptions` in Valve's `localconfig.vdf` and also appended after `-applaunch ID`; `STEAMHOST_LAUNCH_PARAMS` is read only by GameNative's closed host. | [doc] | GameNative `c1dc119`, `SteamUtils.kt` `updateOrModifyLocalConfig`, `XServerScreen.kt` `getWineStartCommand` | Link 17, link 8 |
+| GX16 | GameNative's public results page counts 426 GTA V Enhanced sessions on the AYN Odin3 (Adreno 830), 59 % playable (over 60 s at 15 fps or more), median 57 fps, in the official app. | [8E] [report] | research/pool/DIGEST.md, the Enhanced results page as read 7 Dec 2026 | Link 8 (C8.4), link 7 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX17 | Patch 0012 removes two known first-start traps in the F7 app (the launcher's Direct3D against the game's; the launcher's start switches) and logs a pre-start check. It does not touch the two untraced failures (OD4) or the Valve-client redistributables refusal (D8.30, B8.1 unrun). GX16 says Enhanced does run on this GPU in the official app, which stays the best-evidenced route. | GX14, GX15, GX16, OD4 | Links 8, 9, 16 |

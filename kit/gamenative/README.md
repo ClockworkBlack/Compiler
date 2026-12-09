@@ -185,6 +185,16 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## GTA V start fixes at every launch: patch 0012 (9 Dec 2026)
+
+In the F7 app, each time GTA V Enhanced or Legacy starts (through GameNative's own per-game fix list, `gamefixes/F7_GtaV.kt`):
+
+- **The launcher's window and the game's graphics no longer fight over one setting.** On 1 Dec the launcher opened only with a container-wide `WINEDLLOVERRIDES` (Wine's own Direct3D), which would take DXVK and VKD3D-Proton from the game. Now `Launcher.exe` alone gets Wine's Direct3D, by an `AppDefaults` registry key (GameNative does the same for `SocialClubHelper.exe`), on any Wine build; the container-wide line is removed whenever it names dxgi or a d3d library. Wine 7014's own patch 0010 does the same from inside Wine, so there are two layers.
+- **Exec Arguments set themselves**, unless you typed your own: `-nobattleye`, and once the launcher's files are in the container, `-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`, the form that started the launcher on 1 Dec. With *Steam Type* Normal they reach the game as Steam's launch options.
+- **A pre-start line** in `Download/F7/launch-trace.txt` ("F7 GTA V pre-start"): Wine build, Steam route, display server, thermal status, whether the launcher is installed. A notice appears if the phone is warm (status 2 or more), the Wine build is not 7014, the DX Wrapper is not VKD3D for Enhanced, *Steam Type* is Headless, or child process restrictions read as still on.
+
+**Expect two presses of Play the first time.** The first installs Rockstar's launcher (sign in there yourself); the second starts the game with the launcher already in place. Untested on the phone.
+
 ## Downloads in the background: patch 0006
 
 **The problem.** A download in GameNative slows to a crawl once the screen turns off or another app is in front, on Wi-Fi and on mobile data. GameNative downloads in a foreground service but never holds a wake lock: it does not even declare the `WAKE_LOCK` permission, although a comment in its `GameDownloadService.kt` says the queue holds one. With the screen off the CPU sleeps between network packets, and the download's work (fetching, unpacking, decrypting, checking and writing the files) stops with it. Upstream GameNative still has no wake lock (checked on 3 Dec 2026).
