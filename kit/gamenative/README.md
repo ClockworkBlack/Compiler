@@ -228,6 +228,8 @@ The game's resolution cannot change while it runs, so the warning can only cut d
 
 **Two GameNative paths mended:** when the hold is released, a pad that connected meanwhile and has no player number yet now gets one first (before, Player 1 could come up empty until a button was pressed; in the 22:21 run the re-plug at 306 s never connected again). And an event from a pad with no player number, which GameNative drops while Player 1 is reserved for a Steam Controller, now gets the pad a number (trace: `had no player slot ... assigned`). The second path needs a Steam Controller, so it was most likely not the DualSense's fault [inferred]. Untested on the phone.
 
+**What the chain, the pool and the web add (patch 0039):** the chain has no line on controllers yet (everything is in the chain inbox), and the pool shows no upstream pad fix after `c1dc119`. The web shows one fault that fits a renamed build like ours: GameNative's pad bridge once looked for its shared memory under `app.gamenative` whatever the package (GameNative PRs #1810, #1818, #2122), leaving "notifyStateChanged missing shm" in Android's log and no input in any game. Patch 0020 already points the F7 app at its own folder, and the pad has worked, so it is most likely not the cause [inferred]; the 30 s `F7 input` line and **Controller check…** now read that log and say how many player slots are mapped and how many such errors there were. GTA V threads on Linux also report pads lost at random with Steam Input and one player's fix of having the pad there before launch [report], which fits 0038's early connect.
+
 ## Seeing the controller: patch 0037 (9 Dec 2026)
 
 Every stage a button press or stick move passes through is now visible, so a pad that "does nothing" can be placed exactly.
