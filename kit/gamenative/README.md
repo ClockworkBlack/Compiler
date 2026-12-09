@@ -185,6 +185,12 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## The display busy at start, and the pad plugged in again: patch 0026 (9 Dec 2026)
+
+Two Plays in a row found the display from the last session still busy (`gamescope DRM daemon start: rc=-16` in the trace) and showed nothing. That is what made the Banners-AIO run void, not the driver. Patch 0026 restarts the stale display by itself (`gamescope DRM daemon restart` in the trace). Until then: swipe the F7 app away in Recent apps before every Play.
+
+The pad, released one minute after the game started, reached Wine but not GTA V, which kept keyboard keys; switched on in story mode, it worked. Now it connects 90 s after the game starts and is plugged in again 150 s later ("Controller reconnected"). If GTA still shows keyboard keys, switch the pad off and on once in story mode. Sound: in the 16:22 run the game sent two streams to the audio server and its output was running, so the beep test is next if you heard nothing. Untested on the phone.
+
 ## A sound check: patch 0025 (9 Dec 2026)
 
 **What it does:** 20 s and 90 s into every game, the F7 app checks its audio server: is it running, does its speaker output exist and play, is the game connected and sending sound. It writes an `F7 sound` line to `launch-trace.txt` and says on screen what it found.

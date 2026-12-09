@@ -1,0 +1,90 @@
+From d6f7950ff4d1c7b14a941c38fb657d7d92e7c41b Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 16:30:16 +0000
+Subject: [PATCH] F7: a busy display daemon is restarted; GTA V's pad is
+ plugged in again later
+
+Two of three Plays on 9 Dec found Gamescope's display daemon still busy
+(rc -16) from a killed session, and Gamescope then had no display. On -16
+the F7 build stops the stale daemon and starts it again.
+
+The pad released 60 s after GTA5_Enhanced.exe started reached Wine
+(virtual joystick connected) but the game kept keyboard prompts, while a
+pad switched on in story mode worked. The hold now releases at 90 s and
+re-plugs the pad once more 150 s later, as if switched off and on.
+---
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 27 +++++++++++++++++--
+ .../java/com/winlator/widget/XServerView.java |  8 ++++++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 204fa7503..5f22288e7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -21,12 +21,14 @@ import timber.log.Timber
+  * launcher quit ("Unable to launch game"); with the pad off it went on, and a pad connected in story
+  * mode worked (9 Dec 2026, chain-inbox GX36-GX43). So the pad stays unconnected in the shared memory
+  * until a process named GTA5*.exe has run for [DEFAULT_SECONDS] (extra f7PadHoldSeconds), then it is
+- * connected as if it had just been switched on. Off with the container extra f7PadHold=false.
++ * connected as if it had just been switched on, and connected once more [REPLUG_AFTER_SECONDS] later. Off with the container extra f7PadHold=false.
+  */
+ object F7PadHold {
+     const val EXTRA = "f7PadHold"
+     const val EXTRA_SECONDS = "f7PadHoldSeconds"
+-    private const val DEFAULT_SECONDS = 60
++    private const val DEFAULT_SECONDS = 90
++    /** A second connect, by then most likely in story mode: a pad that arrives during loading was ignored (GX53). */
++    private const val REPLUG_AFTER_SECONDS = 150
+     private const val POLL_MS = 3_000L
+     private const val REPLY_MS = 2_000L
+     private const val GIVE_UP_MS = 30 * 60_000L
+@@ -85,6 +87,27 @@ object F7PadHold {
+                 SnackbarManager.show("Controller connected to the game")
+             }.onFailure { Timber.w(it, "F7 pad hold not released") }
+         }
++        // Re-plug once later, as if the pad were switched off and on: that is what worked in story mode (GX44).
++        try {
++            Thread.sleep(REPLUG_AFTER_SECONDS * 1000L)
++        } catch (_: InterruptedException) {
++            return
++        }
++        if (generation.get() != mine) return
++        Handler(Looper.getMainLooper()).post {
++            runCatching {
++                if (generation.get() != mine) return@post
++                winHandler.setF7PadHeld(true)
++                Handler(Looper.getMainLooper()).postDelayed({
++                    runCatching {
++                        if (generation.get() != mine) return@postDelayed
++                        winHandler.setF7PadHeld(false)
++                        F7Trace.step("F7 pad hold", "re-plugged ${REPLUG_AFTER_SECONDS}s after release")
++                        SnackbarManager.show("Controller reconnected (if GTA still shows keyboard keys, switch the pad off and on)")
++                    }
++                }, 1500)
++            }.onFailure { Timber.w(it, "F7 pad re-plug failed") }
++        }
+     }
+ 
+     /** One LIST_PROCESSES round trip: the guest's process names, or null when no reply came in time. */
+diff --git a/app/src/main/java/com/winlator/widget/XServerView.java b/app/src/main/java/com/winlator/widget/XServerView.java
+index 99d128e17..47eae2a9c 100644
+--- a/app/src/main/java/com/winlator/widget/XServerView.java
++++ b/app/src/main/java/com/winlator/widget/XServerView.java
+@@ -97,6 +97,14 @@ public class XServerView extends SurfaceView implements SurfaceHolder.Callback,
+                 }
+                 int f7rc = GameNativeDrm.nativeStart("gndrm", holder.getSurface(), defaultSize[0], defaultSize[1]);
+                 app.gamenative.f7.F7Trace.step("gamescope DRM daemon start", "rc=" + f7rc + " size=" + defaultSize[0] + "x" + defaultSize[1]);
++                // F7: -16 (busy) means the last session's daemon was never stopped (a killed session skips the
++                // stop), and Gamescope then finds no display ("vulkan_make_output failed"). Stop it and start again.
++                if (f7rc == -16 && getContext().getPackageName().endsWith(".f7")) {
++                    GameNativeDrm.nativeStop();
++                    try { Thread.sleep(300); } catch (InterruptedException ignored) { }
++                    f7rc = GameNativeDrm.nativeStart("gndrm", holder.getSurface(), defaultSize[0], defaultSize[1]);
++                    app.gamenative.f7.F7Trace.step("gamescope DRM daemon restart", "rc=" + f7rc + " (the last session's daemon was still running)");
++                }
+             }
+             return;
+         }
+-- 
+2.43.0
+
