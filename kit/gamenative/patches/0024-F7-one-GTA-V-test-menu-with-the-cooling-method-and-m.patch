@@ -1,0 +1,352 @@
+From 85506ad0891834a7b0ec60637de3203ec534aec9 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 14:41:47 +0000
+Subject: [PATCH] F7: one GTA V test menu, with the cooling method and more
+ test switches
+
+The game's menu > Try a GTA V set-up now opens a hub: Set-up (A-F),
+Frame cap, Driver, Cooling method, More tests, and Back to baseline.
+
+Cooling method labels the run (bare phone, magnetic cooler on the wall,
+desk fan, charging) and sets the recommended setting for any of them,
+cap 30, with the checklist for that method. More tests toggles, one per
+cool session: quiet logs (Wine, DXVK and VKD3D logging off), render size
+960x540, VKD3D 2.14.1, FEX preset Performance (risky), LRZ on (AIO only)
+and FEX code-map recording off. Back to baseline undoes them all.
+
+Every Play's pre-start trace line now names what the run tests, with the
+battery level, its temperature and whether the phone is plugged in, and
+warns on a plugged-in or low-battery start.
+---
+ .../main/java/app/gamenative/f7/F7Setups.kt   |  13 +-
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 244 ++++++++++++++++++
+ .../java/app/gamenative/gamefixes/F7_GtaV.kt  |  11 +
+ 3 files changed, 263 insertions(+), 5 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Tests.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index 13213f23c..adc0a26f5 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -46,13 +46,17 @@ object F7Setups {
+         Setup("F", "F · E on X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
+     )
+ 
++    /** The game's menu entry opens the hub of every GTA V switch (patch 0024, F7Tests). */
++    @JvmStatic
++    fun show(context: Context, appId: String, gameId: Int) = F7Tests.show(context, appId, gameId)
++
+     /** Shown only in the F7 build, for GTA V Enhanced and Legacy. */
+     @JvmStatic
+     fun applies(context: Context, gameId: Int): Boolean =
+         context.packageName.endsWith(".f7") && (gameId == F7Defaults.GTA_V_ENHANCED || gameId == F7Defaults.GTA_V_LEGACY)
+ 
+     @JvmStatic
+-    fun show(context: Context, appId: String, gameId: Int) {
++    fun showSetups(context: Context, appId: String, gameId: Int) {
+         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
+             .filterIsInstance<Activity>().firstOrNull()
+         if (activity == null || activity.isFinishing || activity.isDestroyed) return
+@@ -68,8 +72,7 @@ object F7Setups {
+                 .setPositiveButton("Apply") { _, _ ->
+                     if (picked >= 0) apply(context, appId, gameId, list[picked])
+                 }
+-                .setNeutralButton("Frame cap…") { _, _ -> showCap(context, activity, appId) }
+-                .setNegativeButton("Driver…") { _, _ -> showDriver(context, activity, appId, gameId) }
++                .setNegativeButton("Close", null)
+                 .show()
+         }
+     }
+@@ -78,7 +81,7 @@ object F7Setups {
+      * The FPS limiter for this game, without opening the game: 30 for play (frames above the cap only make
+      * heat: the pause menu ran at 110 fps uncapped on 9 Dec), 40 as an experiment, off only for a short reading.
+      */
+-    private fun showCap(context: Context, activity: Activity, appId: String) {
++    internal fun showCap(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val (enabled, target) = withContext(Dispatchers.IO) {
+                 runCatching {
+@@ -144,7 +147,7 @@ object F7Setups {
+         return arms
+     }
+ 
+-    private fun showDriver(context: Context, activity: Activity, appId: String, gameId: Int) {
++    internal fun showDriver(context: Context, activity: Activity, appId: String, gameId: Int) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val (arms, current) = withContext(Dispatchers.IO) {
+                 val c = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+new file mode 100644
+index 000000000..c832366e4
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -0,0 +1,244 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
++import app.gamenative.PrefManager
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.contents.ContentProfile
++import com.winlator.contents.ContentsManager
++import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
++import com.winlator.fexcore.FEXCorePreset
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build, GTA V: one menu for every switch the heat and frame-rate tests need (the game's menu ›
++ * Try a GTA V set-up). Each switch changes only what it names, records itself in the container
++ * (extras f7Cooling, f7Test.*) and in the launch trace, and shows in the pre-start line of every
++ * Play, so each run is labelled with what it tested. "Back to baseline" undoes them all.
++ */
++object F7Tests {
++    const val EXTRA_COOLING = "f7Cooling"
++    private const val TEST_PREFIX = "f7Test."
++
++    private data class Cooling(val id: String, val title: String, val checklist: String)
++
++    private val coolings = listOf(
++        Cooling("bare", "Bare phone · the baseline: case off, unfolded, unplugged",
++            "Case off, phone open, unplugged, rested with the screen off until cool, nothing else open."),
++        Cooling("cooler", "Magnetic cooler · powered from the wall, low mode (run E)",
++            "Case off, cooler's ring plate on the bare back, cooler on the wall plug, phone itself unplugged. " +
++                "Turn the cooler on when you press Play, never before (no pre-chilling)."),
++        Cooling("fan", "Desk fan · moving air, no cooler",
++            "Case off, phone open on a stand in front of the fan, unplugged."),
++        Cooling("charging", "Charging · only to measure what the cable costs (run G)",
++            "Not for normal play: charging heats the side of the phone that holds the chip. Use it once, labelled."),
++    )
++
++    private data class Test(val id: String, val title: String, val note: String)
++
++    private val tests = listOf(
++        Test("quietLogs", "Quiet logs for play: Wine, DXVK and VKD3D logging off",
++            "The last run wrote 186,000 log lines in 8 minutes; that is CPU work and heat. Turn it back off before a run you want me to read."),
++        Test("res540", "Render size 960x540 instead of 1280x720 (less GPU work)",
++            "Also set the game's own resolution to match: Settings › Graphics › Resolution."),
++        Test("vkd3d214", "VKD3D 2.14.1 instead of 3.1 (the older DirectX 12 layer)",
++            "ENHANCED.md's comparison arm; 3.1 is what reached story mode."),
++        Test("fexPerf", "FEX preset Performance (TSO off): risky",
++            "Faster CPU translation, but exact memory ordering is off; it crashed another phone. Back off at the first crash."),
++        Test("lrzOn", "LRZ on (drops nolrz): only with the Banners-AIO driver",
++            "The driver A/B's arm B2. GameNative forces nolrz on V30 and V38 whatever this says."),
++        Test("fexMapsOff", "FEX code-map recording and upload off (app-wide)",
++            "On by default; it records the game's translated code at every launch."),
++    )
++
++    @JvmStatic
++    fun show(context: Context, appId: String, gameId: Int) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
++            .filterIsInstance<Activity>().firstOrNull()
++        if (activity == null || activity.isFinishing || activity.isDestroyed) return
++        CoroutineScope(Dispatchers.Main).launch {
++            val now = withContext(Dispatchers.IO) { summary(context, appId) }
++            val items = arrayOf(
++                "Set-up (A–F)…",
++                "Frame cap…",
++                "Driver…",
++                "Cooling method…",
++                "More tests…",
++                "Back to baseline (C, V30, cap 30, bare phone, no tests)",
++            )
++            AlertDialog.Builder(activity)
++                .setTitle("GTA V tests · now: $now")
++                .setItems(items) { _, which ->
++                    when (which) {
++                        0 -> F7Setups.showSetups(context, appId, gameId)
++                        1 -> F7Setups.showCap(context, activity, appId)
++                        2 -> F7Setups.showDriver(context, activity, appId, gameId)
++                        3 -> showCooling(context, activity, appId)
++                        4 -> showTests(context, activity, appId)
++                        5 -> baseline(context, appId, gameId)
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    /** One line for the dialog title and the launch trace: what this container's next Play tests. */
++    @JvmStatic
++    fun summary(context: Context, appId: String): String = runCatching {
++        summary(ContainerUtils.getOrCreateContainer(context, appId))
++    }.getOrDefault("?")
++
++    @JvmStatic
++    fun summary(container: Container): String {
++        val setup = container.getExtra("f7Setup", "").ifEmpty { "C" }
++        val driver = container.getExtra("f7Driver", "").ifEmpty { "V30" }
++        val capOn = container.getExtra("fpsLimiterEnabled", "true") != "false"
++        val cap = if (capOn) container.getExtra("fpsLimiterTarget", "60") else "off"
++        val cooling = container.getExtra(EXTRA_COOLING, "").ifEmpty { "unset" }
++        val on = tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }.map { it.id }
++        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}"
++    }
++
++    private fun showCooling(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val current = withContext(Dispatchers.IO) {
++                runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_COOLING, "") }.getOrDefault("")
++            }
++            var picked = coolings.indexOfFirst { it.id == current }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("How is the phone cooled this run?")
++                .setSingleChoiceItems(coolings.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    val c = coolings.getOrNull(picked) ?: return@setPositiveButton
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val container = ContainerUtils.getOrCreateContainer(context, appId)
++                            container.putExtra(EXTRA_COOLING, c.id)
++                            // The recommended settings for any cooling: cap 30 (the one in-app lever known to cut heat).
++                            container.putExtra("fpsLimiterEnabled", true)
++                            container.putExtra("fpsLimiterTarget", 30)
++                            container.saveData()
++                            F7Trace.step("F7 cooling ${c.id}", "cap 30")
++                            "${c.id}: cap 30 set. ${c.checklist} In the game, Quick Menu › Power Control: Power Control and Automatic FPS reduction off."
++                        }.getOrElse { "Cooling not set: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun showTests(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val before = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    tests.map { c.getExtra(TEST_PREFIX + it.id, "") == "true" }.toBooleanArray()
++                }.getOrDefault(BooleanArray(tests.size))
++            }
++            val checked = before.copyOf()
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("More tests · one change per cool session")
++                .setMultiChoiceItems(tests.map { it.title }.toTypedArray(), checked) { _, which, isChecked -> checked[which] = isChecked }
++                .setPositiveButton("Apply") { _, _ ->
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val container = ContainerUtils.getOrCreateContainer(context, appId)
++                            val changed = tests.indices.filter { checked[it] != before[it] }
++                            val notes = changed.map { i -> setTest(context, container, tests[i], checked[i]) }
++                            if (changed.size > 1) "Changed ${changed.size} things at once: a run then cannot say which helped. " + notes.joinToString(" ")
++                            else notes.joinToString(" ").ifEmpty { "Nothing changed." }
++                        }.getOrElse { "Tests not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNeutralButton("What each does") { _, _ ->
++                    SnackbarManager.show(tests.joinToString("  ·  ") { "${it.id}: ${it.note}" })
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    /** Applies or undoes one test on the container; returns a short note for the snackbar. */
++    private fun setTest(context: Context, container: Container, test: Test, on: Boolean): String {
++        val data = ContainerUtils.toContainerData(container)
++        var updated = data
++        var note = "${test.id} ${if (on) "on" else "off"}."
++        when (test.id) {
++            "quietLogs" -> {
++                val env = EnvVars(data.envVars).apply {
++                    if (on) { put("DXVK_LOG_LEVEL", "none"); put("VKD3D_DEBUG", "none"); put("VKD3D_SHADER_DEBUG", "none") }
++                    else { put("DXVK_LOG_LEVEL", "info"); put("VKD3D_DEBUG", "warn"); put("VKD3D_SHADER_DEBUG", "warn") }
++                }
++                PrefManager.enableWineDebug = !on
++                updated = data.copy(envVars = env.toString())
++                note += if (on) " Wine debug logs off app-wide: launch traces keep working, guest-output gets short." else " Wine debug logs on again."
++            }
++            "res540" -> updated = data.copy(screenSize = if (on) "960x540" else "1280x720").also {
++                note += " Set the game's resolution to match."
++            }
++            "vkd3d214" -> {
++                val dx = KeyValueSet(data.dxwrapperConfig)
++                val profiles = ContentsManager(context).apply { syncContents() }
++                    .getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList()
++                val want = profiles.filter { it.verName?.startsWith(if (on) "2.14" else "3.1") == true }.maxByOrNull { it.verCode }
++                if (want == null) return "VKD3D ${if (on) "2.14.1" else "3.1"} is not installed (Settings › Contents): nothing changed."
++                dx.put("vkd3dVersion", "${want.verName}-${want.verCode}")
++                updated = data.copy(dxwrapperConfig = dx.toString())
++            }
++            "fexPerf" -> updated = data.copy(fexcorePreset = if (on) FEXCorePreset.PERFORMANCE else FEXCorePreset.INTERMEDIATE)
++            "lrzOn" -> {
++                val env = EnvVars(data.envVars)
++                val tu = env.get("TU_DEBUG").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
++                if (on) tu.remove("nolrz") else if ("nolrz" !in tu) tu += "nolrz"
++                if (tu.isEmpty()) env.remove("TU_DEBUG") else env.put("TU_DEBUG", tu.joinToString(","))
++                updated = data.copy(envVars = env.toString())
++                if (on && KeyValueSet(data.graphicsDriverConfig).get("version").contains("gen8", true)) {
++                    note += " Has no effect on this driver: pick the Banners-AIO in Driver… first."
++                }
++            }
++            "fexMapsOff" -> {
++                PrefManager.fexCodeMapUploadEnabled = !on
++                note += " (app-wide: Settings › Emulation)"
++            }
++        }
++        container.putExtra(TEST_PREFIX + test.id, if (on) "true" else "false")
++        if (updated !== data) ContainerUtils.applyToContainer(context, container, updated) else container.saveData()
++        F7Trace.step("F7 test ${test.id}", if (on) "on" else "off")
++        return note
++    }
++
++    private fun baseline(context: Context, appId: String, gameId: Int) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching {
++                val container = ContainerUtils.getOrCreateContainer(context, appId)
++                tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }
++                    .forEach { setTest(context, container, it, false) }
++                container.putExtra("f7Driver", "V30")
++                container.putExtra(EXTRA_COOLING, "bare")
++                container.putExtra("fpsLimiterEnabled", true)
++                container.putExtra("fpsLimiterTarget", 30)
++                val data = ContainerUtils.toContainerData(container)
++                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", "Turnip Gen8 V30") }
++                val env = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }
++                ContainerUtils.applyToContainer(context, container, data.copy(graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(), envVars = env.toString()))
++                F7Trace.step("F7 baseline", "driver V30, cap 30, cooling bare, tests off")
++                "Baseline: V30, cap 30, bare phone, every test off. Pick set-up C in Set-up… if the display or Steam route changed."
++            }.getOrElse { "Baseline not set: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index a3981ce8d..454c73725 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -114,6 +114,17 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+             }.getOrNull()
+             if (phantom == "true") warnings += "Developer options: turn on Disable child process restrictions"
+             notes += "steam=$route display=${container.displayServer} thermal=$thermal phantomMonitor=${phantom ?: "unread"}"
++            // Patch 0024: label the run with what it tests, and the battery state that the heat reading depends on.
++            val battery = context.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
++            val level = battery?.let { b ->
++                val l = b.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1); val s = b.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100)
++                if (l >= 0 && s > 0) l * 100 / s else -1
++            } ?: -1
++            val plugged = (battery?.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
++            val batteryC = (battery?.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, -10) ?: -10) / 10.0
++            notes += "battery=$level% ${batteryC}C plugged=$plugged; tests: ${app.gamenative.f7.F7Tests.summary(container)}"
++            if (plugged && container.getExtra(app.gamenative.f7.F7Tests.EXTRA_COOLING, "") != "charging") warnings += "unplug the phone for a heat reading"
++            if (level in 0..19) warnings += "battery at $level %: Android limits the CPU when low, so this run reads low"
+         }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: pre-start check failed") }
+ 
+         F7Trace.step("F7 GTA V pre-start", notes.joinToString("; ") + if (warnings.isEmpty()) "" else " | WARN: " + warnings.joinToString("; "))
+-- 
+2.43.0
+

@@ -185,6 +185,16 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## Every GTA V test in one menu: patch 0024 (9 Dec 2026)
+
+The game's menu › **Try a GTA V set-up** now opens one list: **Set-up (A–F)…**, **Frame cap…**, **Driver…**, **Cooling method…**, **More tests…** and **Back to baseline**. Its title shows what the next Play will test.
+
+- **Cooling method:** Bare phone (the baseline), Magnetic cooler on the wall plug (turn it on when you press Play, never before), Desk fan, or Charging (only once, to measure what the cable costs). Each sets the cap to 30 and shows its checklist. In the game, keep Quick Menu › Power Control's Power Control and Automatic FPS reduction off.
+- **More tests** (one per cool session): quiet logs (the last run wrote 186,000 log lines in 8 minutes), render size 960x540 (set the game's resolution to match), VKD3D 2.14.1, FEX Performance (risky: back off at the first crash), LRZ on (Banners-AIO only) and FEX code-map recording off. Changing two at once is allowed, with a warning that the run cannot then say which helped.
+- **Back to baseline:** V30, cap 30, bare phone, every test off.
+
+Every Play's trace now names the set-up, driver, cap, cooling and tests, with the battery's level, temperature and plug state, and warns on a plugged-in or low-battery start. Untested on the phone.
+
 ## The driver tests in one tap: patch 0023 (9 Dec 2026)
 
 The game's menu › Try a GTA V set-up › **Driver…** switches GTA V's graphics driver to one arm of the driver tests: **V30** (the default, the one that reached story mode), **V30 with 64-wide waves**, **V38**, any other Turnip you imported (the **Banners-AIO** of 24 Nov or later is the comparison arm: get its zip from The412Banner/Banners-Turnip's releases and import it in Settings › Emulation › Driver Manager › Import ZIP from device), and **System** for Legacy only. Each Turnip arm keeps `nolrz` on, so the comparison is fair. **How to test:** one driver per cool start, frame cap 30, the same stretch of the game for 10 minutes or more; note the overlay's fps, power and temperatures, and send `launch-trace.txt`. Go back to V30 if a driver crashes or draws wrongly. Nothing yet shows that any of them runs cooler or steadier here: that is what the test finds out. Untested on the phone.
