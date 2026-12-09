@@ -1,0 +1,75 @@
+From 6f1a78b2f7bad6a5cdc25dcd1fdfb114193983c4 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 14:04:33 +0000
+Subject: [PATCH 22/22] F7: GTA V's frame cap from the set-up menu
+
+Try a GTA V set-up > Frame cap: 30 fps for play, 40 as an experiment, or
+off for a short reading. It sets GameNative's own FPS limiter for the
+game (the same setting as the quick menu's), so the cap can be put back
+without starting the game. It replaces the "How to choose" button.
+---
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 48 +++++++++++++++++--
+ 1 file changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index e70cb7142..0e809de5a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -63,11 +63,49 @@ object F7Setups {
+                 .setPositiveButton("Apply") { _, _ ->
+                     if (picked >= 0) apply(context, appId, gameId, list[picked])
+                 }
+-                .setNeutralButton("How to choose") { _, _ ->
+-                    SnackbarManager.show(
+-                        "Start cool, one set-up per try, A first. After a failed try, send Download/F7/launch-trace.txt. " +
+-                            "Driver Turnip Gen8 V30, VKD3D 12_0 and the FPS cap stay in every set-up.",
+-                    )
++                .setNeutralButton("Frame cap…") { _, _ -> showCap(context, activity, appId) }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    /**
++     * The FPS limiter for this game, without opening the game: 30 for play (frames above the cap only make
++     * heat: the pause menu ran at 110 fps uncapped on 9 Dec), 40 as an experiment, off only for a short reading.
++     */
++    private fun showCap(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (enabled, target) = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    (c.getExtra("fpsLimiterEnabled", "true") != "false") to (c.getExtra("fpsLimiterTarget", "60").toIntOrNull() ?: 60)
++                }.getOrDefault(true to 60)
++            }
++            val caps = listOf(30, 40, 0)
++            val titles = arrayOf(
++                "30 fps · for play: least heat, the project's target",
++                "40 fps · an experiment: more heat, uneven on a 60 Hz screen",
++                "Off · only for a 5-minute reading on a cool phone",
++            )
++            var picked = caps.indexOf(if (enabled) target else 0)
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("GTA V frame cap (now: " + (if (enabled) "$target fps" else "off") + ")")
++                .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    if (picked < 0) return@setPositiveButton
++                    val cap = caps[picked]
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra("fpsLimiterEnabled", cap > 0)
++                            if (cap > 0) c.putExtra("fpsLimiterTarget", cap)
++                            c.saveData()
++                            F7Trace.step("F7 frame cap", if (cap > 0) "$cap fps" else "off")
++                            if (cap > 0) "Frame cap $cap fps from the next Play." else "Frame cap off from the next Play: put 30 back after the reading."
++                        }.getOrElse { "Frame cap not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
+                 }
+                 .setNegativeButton("Close", null)
+                 .show()
+-- 
+2.43.0
+

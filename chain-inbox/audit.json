@@ -2115,6 +2115,34 @@
    "notes": []
   },
   {
+   "id": "GX44",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:183",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX45",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:184",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX46",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:188",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX47",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:189",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
