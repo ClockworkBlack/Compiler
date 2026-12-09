@@ -198,7 +198,7 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 | Very precise | curve 2.4, top speed 90 %, 50 % while aiming |
 | Aim only | normal feel, 55 % speed while aiming |
 
-Start with **Precise**. Then in GTA V (Pause › Settings, the controls and first-person pages): first-person aim dead zone at its lowest (the app now does the dead zone), aim sensitivity about a third, aim acceleration lower, and an Assisted Aim targeting mode for the police fight. These labels come from players' guides; the game's own words may differ a little. The dialog's **In-game aim settings** button repeats this.
+Start with **Precise**. Then in GTA V (Pause › Settings, the controls and first-person pages): **Targeting Mode** an Assisted Aim for the police fight, **First Person Aim/Look Deadzone** at its lowest (the app now does the dead zone), **First Person Aiming Sensitivity** and **First Person Look-Around Sensitivity** about a third, **First Person Aim/Look Acceleration** lower. The names are from several players' guides (patch 0033), not yet seen in Enhanced on the phone. The dialog's **In-game aim settings** button repeats this.
 
 **Cool 30 profile** (test menu): the Play profile plus 960x540 rendered and upscaled to 1280x720 by Gamescope's FSR (44 % fewer pixels), the screen at 60 Hz and 40 % brightness, and the new **heat step**: at heat level 2 it dims to 30 % and holds 60 Hz without restarting; the cap stays 30. In the game set Resolution 960x540 and leave the game's own upscaling off. The trace shows `F7 aim` and `F7 heat step`. Unbuilt on the phone until the owner installs it.
 
