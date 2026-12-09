@@ -220,6 +220,21 @@ The game's resolution cannot change while it runs, so the warning can only cut d
 
 **Pad and early-warning fixes (patch 0036, after the 22:21 run):** if GTA V ignores the pad, **hold Select + Start for 2 s**: the app unplugs the pad and plugs it in again (the snackbar says "Controller reconnected"). The trace now says when the first button or stick move reached the game after each connect, and which Android controller was bound. The early warning's baseline now starts once the game holds 28 fps for a minute, so loading screens no longer trip it; the 5-minute summaries start there too. After a heat step the trace gives the rate the panel really took. Play open, not folded: the 22:21 run ran on the cover screen.
 
+## Seeing the controller: patch 0037 (9 Dec 2026)
+
+Every stage a button press or stick move passes through is now visible, so a pad that "does nothing" can be placed exactly.
+
+| Where | What it shows |
+|---|---|
+| Trace, at start and on any change | `F7 input: pads at start` / `pad added` / `changed` / `removed`: each controller's name, vendor:product, controller number, external or built-in |
+| Trace, every 30 s | `F7 input:` how many key and motion events Android delivered; which path GameNative sent them (a player slot, Player 1's fall-through, **DROPPED: player 1 reserved**, not handled); how many changes reached the game's shared memory and how many were held back; the UDP path to winhandler.exe; the right stick's largest move, its mean raw against sent value, how many moves came out as zero (a dead zone swallowing them), and the share of time aiming |
+| Trace, at once | `player 1 connected flag = true/false`: what Wine's pad driver sees; `F7 pad: first input after connect`; `re-plugged by Select + Start` |
+| On screen (More tests › **Live pad panel**) | bottom left, live: held back or connected, the route, the right stick raw → after GameNative's tuning → sent, left stick, triggers, buttons the game gets, recent key presses, the aim preset |
+| Guest output (More tests › **Wine's pad logs**) | Wine's xinput, hid, winebus and dinput warnings, even with quiet logs |
+| Test menu › **Controller check…** | what Android sees now, the aim preset, the hold time, which of the two above are on |
+
+**For the next run:** More tests › tick **Live pad panel** and **Wine's pad logs** › Apply. Play open. If the pad does nothing in the game, look at the panel: "HELD BACK" means the app has not released it yet; "connected" with buttons changing means the app delivers it and the fault is on Wine's or GTA's side; nothing changing means Android or GameNative's routing lost it. Then hold Select + Start 2 s and send the trace.
+
 ## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
 
 **The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
