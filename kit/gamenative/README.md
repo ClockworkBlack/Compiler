@@ -220,6 +220,14 @@ The game's resolution cannot change while it runs, so the warning can only cut d
 
 **Pad and early-warning fixes (patch 0036, after the 22:21 run):** if GTA V ignores the pad, **hold Select + Start for 2 s**: the app unplugs the pad and plugs it in again (the snackbar says "Controller reconnected"). The trace now says when the first button or stick move reached the game after each connect, and which Android controller was bound. The early warning's baseline now starts once the game holds 28 fps for a minute, so loading screens no longer trip it; the 5-minute summaries start there too. After a heat step the trace gives the rate the panel really took. Play open, not folded: the 22:21 run ran on the cover screen.
 
+## The pad from the game's first second: patch 0038 (9 Dec 2026)
+
+**Reasoning [inferred]:** a pad that arrived while GTA V was loading was ignored twice (60 s and 90 s after the game process started) and worked once at 90 s; a pad switched on in story mode worked. A game reliably finds a pad that is already there when it sets up its input, and can miss a plug-in message that comes while it loads. The launcher's trouble with a pad was at the launcher's own start, which is over once `GTA5_Enhanced.exe` exists.
+
+**So:** the pad now reaches the game **2 s after the game process starts** (before, 90 s), with no automatic unplug later. If Rockstar's launcher quits again with this, tick More tests › **Pad reaches the game 90 s after it starts** for the old timing. Select + Start (2 s) still re-plugs by hand.
+
+**Two GameNative paths mended:** when the hold is released, a pad that connected meanwhile and has no player number yet now gets one first (before, Player 1 could come up empty until a button was pressed; in the 22:21 run the re-plug at 306 s never connected again). And an event from a pad with no player number, which GameNative drops while Player 1 is reserved for a Steam Controller, now gets the pad a number (trace: `had no player slot ... assigned`). The second path needs a Steam Controller, so it was most likely not the DualSense's fault [inferred]. Untested on the phone.
+
 ## Seeing the controller: patch 0037 (9 Dec 2026)
 
 Every stage a button press or stick move passes through is now visible, so a pad that "does nothing" can be placed exactly.
