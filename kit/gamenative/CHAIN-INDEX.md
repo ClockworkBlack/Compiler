@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 32; in the chain: 23; not cited yet: 9.
+- Sections: 33; in the chain: 24; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -70,6 +70,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Upstreaming | (by its parent section) |
 | Seeing why a launch fails, and GTA V's settings: patch 0009 (8 Dec 2026) | (by its parent section) |
 | GameNative's closed parts and our open equivalents: patch 0011 (8 Dec 2026) | (by its parent section) |
+| The driver tests in one tap: patch 0023 (9 Dec 2026) | (by its parent section) |
 | The controller waits for the game, and the frame cap in the set-up menu: patches 0021 and 0022 (9 Dec 2026) | (by its parent section) |
 | A controller reaches the game: patch 0020 (9 Dec 2026) | (by its parent section) |
 | PlayStation button labels for every game: patch 0019 (9 Dec 2026) | (by its parent section) |

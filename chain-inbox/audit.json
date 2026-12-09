@@ -2143,6 +2143,13 @@
    "notes": []
   },
   {
+   "id": "GX48",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:193",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
