@@ -206,6 +206,16 @@ Start with **Precise**. Then in GTA V (Pause › Settings, the controls and firs
 
 **Over the game (patch 0031):** the same blue guide now hovers at the top right of the running game. It takes no focus, so the pad keeps driving GTA V's menus while you read. **Close it:** tap it, or click both sticks in together (L3 + R3). **It ticks and closes by itself** for what GTA V writes to its `settings.xml` (Resolution, VSync, Texture Quality, Grass Quality, MSAA): a tick appears within 2 s of applying a setting, and when every readable step is set it closes after 3 s. Upscaling, sliders and the aim settings cannot be read back, so the aim guide closes only by hand. It arms itself after **Cool 30 profile** and the 960x540 test; any guide's **Show over the game** button arms it for the next Play. Trace lines: `F7 guide`. The key names are GTA V Legacy's; whether Enhanced writes the same file is unchecked. Unrun on the phone.
 
+**Three more levers (patch 0032), all untested ideas reasoned from the chain:**
+
+| Lever | Where | What it does |
+|---|---|---|
+| Screen at 30 Hz | More tests | only with the 30 cap: one refresh per frame, half the display work. A late frame then shows as 15 fps; the perf lines' slow count judges it |
+| Early heat warning | test menu › **Early heat warning…** (Off, Early, Very early) | in the 18:00 run the GPU load rose from 66 to 79 % two minutes before the frame rate fell. When the load passes its first-3-minute level by 10 points (5 for Very early), or heat headroom reaches 0.80 (0.75), the screen goes to 30 Hz and dims, once; the cap stays 30. The Cool 30 profile turns Early on |
+| Find my watt limit | More tests | every 5-minute summary now adds the heat trend (rising, level or falling) beside the watts; this test also shows it on screen. Arms can then be compared in 5 minutes, by watts and trend |
+
+The game's resolution cannot change while it runs, so the warning can only cut display work; 960x540 is set before Play.
+
 ## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
 
 **The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.

@@ -1,0 +1,273 @@
+From 906c07cd1f55ddcd5a807c1f38eee27044bedad3 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:42:30 +0000
+Subject: [PATCH] F7: a 30 Hz panel test, an early heat warning from GPU load,
+ and watts with the heat trend
+
+---
+ .../main/java/app/gamenative/f7/F7Session.kt  | 73 +++++++++++++++----
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 49 ++++++++++++-
+ 2 files changed, 105 insertions(+), 17 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 305aa47..6a6ae7c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -27,6 +27,7 @@ import timber.log.Timber
+  */
+ object F7Session {
+     private const val PERIOD_MS = 30_000L
++    const val EXTRA_LOAD_STEP = "f7LoadStep"
+     @Volatile private var session = 0
+ 
+     @JvmStatic
+@@ -37,13 +38,19 @@ object F7Session {
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val heatStep = test(container, "heatStep")
+-        Thread({ perfLoop(context, mine, heatStep) }, "F7PerfLog").apply { isDaemon = true }.start()
++        val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
++        val watt = test(container, "wattLog")
++        Thread({ perfLoop(context, mine, heatStep, loadStep, watt) }, "F7PerfLog").apply { isDaemon = true }.start()
+     }
+ 
+     private fun test(container: Container, id: String) = container.getExtra("f7Test.$id", "") == "true"
+ 
+     private fun screen(context: Context, container: Container) {
+-        val hz60 = test(container, "hz60")
++        val capped30 = container.getExtra("fpsLimiterEnabled", "true") != "false" && container.getExtra("fpsLimiterTarget", "60") == "30"
++        val hz30 = test(container, "hz30") && capped30
++        if (test(container, "hz30") && !capped30) F7Trace.step("F7 screen", "30 Hz skipped: the cap is not 30")
++        val hz60 = test(container, "hz60") || hz30
++        val hz = if (hz30) 30f else 60f
+         val dim = test(container, "dim")
+         if (!hz60 && !dim) return
+         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
+@@ -57,10 +64,10 @@ object F7Session {
+                     val current = display?.mode
+                     val mode = display?.supportedModes?.filter {
+                         current != null && it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight &&
+-                            abs(it.refreshRate - 60f) < 1f
++                            abs(it.refreshRate - hz) < 1f
+                     }?.firstOrNull()
+-                    if (mode != null) { attrs.preferredDisplayModeId = mode.modeId; notes += "60 Hz (mode ${mode.modeId})" }
+-                    else { attrs.preferredRefreshRate = 60f; notes += "60 Hz (rate vote)" }
++                    if (mode != null) { attrs.preferredDisplayModeId = mode.modeId; notes += "${hz.toInt()} Hz (mode ${mode.modeId})" }
++                    else { attrs.preferredRefreshRate = hz; notes += "${hz.toInt()} Hz (rate vote)" }
+                 }
+                 if (dim) { attrs.screenBrightness = 0.4f; notes += "brightness 40 %" }
+                 window.attributes = attrs
+@@ -70,7 +77,16 @@ object F7Session {
+     }
+ 
+     /** f7Test.heatStep: at thermal status 2, less display heat, live; the frame cap stays where it is. */
+-    private fun heatStepNow(context: Context, status: Int) {
++    /** The heat reading's slope over the windows, per minute, and a verdict: under this wattage it levels, over it it rises. */
++    private fun trend(windows: List<Window>): String {
++        val h = windows.mapNotNull { it.headroom }
++        if (h.size < 4) return ", heat trend ?"
++        val perMin = (h.last() - h.first()) / ((h.size - 1) * PERIOD_MS / 60_000f)
++        val verdict = if (perMin > 0.01f) "rising" else if (perMin < -0.01f) "falling" else "level"
++        return String.format(Locale.US, ", heat headroom %.2f to %.2f (%+.3f a minute): %s", h.first(), h.last(), perMin, verdict)
++    }
++
++    private fun heatStepNow(context: Context, why: String, hz: Float) {
+         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
+         Handler(Looper.getMainLooper()).post {
+             runCatching {
+@@ -80,21 +96,25 @@ object F7Session {
+                 val current = display?.mode
+                 val mode = display?.supportedModes?.firstOrNull {
+                     current != null && it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight &&
+-                        abs(it.refreshRate - 60f) < 1f
++                        abs(it.refreshRate - hz) < 1f
+                 }
+-                if (mode != null) attrs.preferredDisplayModeId = mode.modeId else attrs.preferredRefreshRate = 60f
++                if (mode != null) attrs.preferredDisplayModeId = mode.modeId else attrs.preferredRefreshRate = hz
+                 attrs.screenBrightness = 0.3f
+                 window.attributes = attrs
+-                F7Trace.step("F7 heat step", "status $status: 60 Hz, brightness 30 %, cap unchanged")
++                F7Trace.step("F7 heat step", "$why: ${hz.toInt()} Hz, brightness 30 %, cap unchanged")
+             }.onFailure { F7Trace.step("F7 heat step", "not applied: ${it.message}") }
+         }
+     }
+ 
+-    private data class Window(val fps: Float, val watts: Double?)
++    private data class Window(val fps: Float, val watts: Double?, val headroom: Float? = null)
+ 
+-    private fun perfLoop(context: Context, mine: Int, heatStep: Boolean) {
++    private fun perfLoop(context: Context, mine: Int, heatStep: Boolean, loadStep: String, watt: Boolean) {
+         val windows = mutableListOf<Window>()
+         var stepped = false
++        var early = false
++        val firstGpu = mutableListOf<Float>()
++        val risePoints = when (loadStep) { "early" -> 10f; "veryEarly" -> 5f; else -> null }
++        val headroomMark = if (loadStep == "veryEarly") 0.75f else 0.80f
+         var fiveMin = 0
+         try {
+             Thread.sleep(PERIOD_MS)
+@@ -109,7 +129,27 @@ object F7Session {
+                 val batC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
+                 val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+                 if (m != null) {
+-                    windows += Window(m.fps, watts)
++                    windows += Window(m.fps, watts, m.thermalHeadroom)
++                    val gpu = m.gpuUsagePercent?.toFloat()
++                    if (risePoints != null && !early && gpu != null) {
++                        if (firstGpu.size < 6) firstGpu += gpu
++                        else {
++                            val base = firstGpu.average().toFloat()
++                            val head = m.thermalHeadroom
++                            val why = when {
++                                gpu - base > risePoints -> String.format(Locale.US, "GPU load %.0f%% against %.0f%% in the first 3 minutes", gpu, base)
++                                head != null && head >= headroomMark -> String.format(Locale.US, "heat headroom %.2f", head)
++                                else -> null
++                            }
++                            if (why != null) {
++                                early = true
++                                heatStepNow(context, "early warning ($why)", 30f)
++                                Handler(Looper.getMainLooper()).post {
++                                    runCatching { app.gamenative.ui.util.SnackbarManager.show("Heat is building: screen to 30 Hz and dimmed. The cap stays 30.") }
++                                }
++                            }
++                        }
++                    }
+                     F7Trace.step(
+                         "F7 perf",
+                         String.format(
+@@ -130,7 +170,7 @@ object F7Session {
+                 val status = ThermalHeadroom.latestStatus
+                 if (heatStep && !stepped && status != null && status >= 2) {
+                     stepped = true
+-                    heatStepNow(context, status)
++                    heatStepNow(context, "status $status", 60f)
+                 }
+                 if (windows.size == 10) {
+                     fiveMin++
+@@ -142,8 +182,13 @@ object F7Session {
+                             Locale.US, "#%d median fps %.1f lowest %.1f windows under 29: %d of 10, mean power %s",
+                             fiveMin, fps[fps.size / 2], fps.first(), fps.count { it < 29f },
+                             if (w.isEmpty()) "?" else "%.1fW".format(Locale.US, w.average()),
+-                        ),
++                        ) + trend(windows),
+                     )
++                    if (watt) {
++                        val line = "5 min #$fiveMin: " + (if (w.isEmpty()) "? W" else "%.1f W".format(Locale.US, w.average())) +
++                            ", median ${"%.1f".format(Locale.US, fps[fps.size / 2])} fps" + trend(windows)
++                        Handler(Looper.getMainLooper()).post { runCatching { app.gamenative.ui.util.SnackbarManager.show(line) } }
++                    }
+                     windows.clear()
+                 }
+                 Thread.sleep(PERIOD_MS)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 327a8e3..3e1d905 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -69,6 +69,10 @@ object F7Tests {
+             "The driver A/B's arm B2. GameNative forces nolrz on V30 and V38 whatever this says."),
+         Test("fexMapsOff", "FEX code-map recording and upload off (app-wide)",
+             "On by default; it records the game's translated code at every launch."),
++        Test("hz30", "Screen held at 30 Hz: only with the 30 cap (untested idea)",
++            "One refresh per frame, so the panel paces the game and the display does half the work. A late frame then shows as 15 fps: watch the slow count in the F7 perf lines."),
++        Test("wattLog", "Find my watt limit: watts and heat trend on screen every 5 minutes (untested idea)",
++            "Under some wattage the heat reading levels off, over it it keeps rising. Play 5 minutes per arm and compare watts and rising / level."),
+         Test("heatStep", "Heat step: at thermal status 2, dim to 30 % and hold 60 Hz (the cap stays 30)",
+             "Acts once per session, live, and writes an F7 heat step line. The GPU work per frame cannot change mid-game: that is the 960x540 test."),
+     )
+@@ -94,6 +98,7 @@ object F7Tests {
+                 "Back to baseline (C, V30, cap 30, bare phone, no tests)",
+                 "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)",
+                 "Controller feel… (finer aiming)",
++                "Early heat warning… (acts on rising GPU load)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -112,6 +117,7 @@ object F7Tests {
+                         10 -> baseline(context, appId, gameId)
+                         11 -> profile(context, appId, play = true, cool = true)
+                         12 -> showAim(context, activity, appId)
++                        13 -> showLoadStep(context, activity, appId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -134,7 +140,8 @@ object F7Tests {
+         val cooling = container.getExtra(EXTRA_COOLING, "").ifEmpty { "unset" }
+         val on = tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }.map { it.id }
+         val aim = F7Aim.preset(container).id
+-        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim"
++        val warn = container.getExtra(F7Session.EXTRA_LOAD_STEP, "").ifEmpty { "off" }
++        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -219,6 +226,38 @@ object F7Tests {
+         F7Guide.show(activity, g, set)
+     }
+ 
++    /** f7LoadStep: at a fixed cap, rising GPU load means the clock is being cut; act about two minutes before fps falls. */
++    private fun showLoadStep(context: Context, activity: Activity, appId: String) {
++        val ids = listOf("", "early", "veryEarly")
++        val titles = arrayOf(
++            "Off",
++            "Early · GPU load 10 points over the first 3 minutes, or heat headroom 0.80",
++            "Very early · 5 points, or heat headroom 0.75",
++        )
++        CoroutineScope(Dispatchers.Main).launch {
++            val current = withContext(Dispatchers.IO) {
++                runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(F7Session.EXTRA_LOAD_STEP, "") }.getOrDefault("")
++            }
++            AlertDialog.Builder(activity)
++                .setTitle("Early heat warning (untested idea): then 30 Hz and a dim screen, cap stays 30")
++                .setSingleChoiceItems(titles, ids.indexOf(current).coerceAtLeast(0)) { dialog, which ->
++                    CoroutineScope(Dispatchers.IO).launch {
++                        runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra(F7Session.EXTRA_LOAD_STEP, ids[which].takeIf { it.isNotEmpty() }); c.saveData()
++                            F7Trace.step("F7 early warning set", ids[which].ifEmpty { "off" })
++                        }
++                        withContext(Dispatchers.Main) {
++                            SnackbarManager.show("Early warning: ${ids[which].ifEmpty { "off" }}. It acts once per session and never steps back. The game's resolution cannot change mid-game.")
++                        }
++                    }
++                    dialog.dismiss()
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
+     private fun showSound(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val route = withContext(Dispatchers.IO) {
+@@ -321,7 +360,7 @@ object F7Tests {
+                 }
+                 note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
+             }
+-            "hz60", "dim" -> note += " Applies from the next Play."
++            "hz60", "dim", "hz30", "wattLog", "heatStep" -> note += " Applies from the next Play."
+             "noPrime" -> updated = data.copy(
+                 cpuList = if (on) "0,1,2,3,4,5" else Container.getFallbackCPUList(),
+                 cpuListWoW64 = if (on) "3,4,5" else Container.getFallbackCPUListWoW64(),
+@@ -391,7 +430,10 @@ object F7Tests {
+                 ))
+                 setTest(context, container, tests.first { it.id == "quietLogs" }, play)
+                 setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
+-                if (cool) listOf("res540", "hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
++                if (cool) {
++                    listOf("res540", "hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
++                    container.putExtra(F7Session.EXTRA_LOAD_STEP, "early"); container.saveData()
++                }
+                 F7Trace.step("F7 profile", if (cool) "cool30" else if (play) "play" else "diagnose")
+                 (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+@@ -411,6 +453,7 @@ object F7Tests {
+                 tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }
+                     .forEach { setTest(context, container, it, false) }
+                 container.putExtra("f7Driver", "V30")
++                container.putExtra(F7Session.EXTRA_LOAD_STEP, null)
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+                 container.putExtra("fpsLimiterTarget", 30)
+-- 
+2.43.0
+
