@@ -185,6 +185,22 @@ GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICE
 
 **What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
 
+## A sound check: patch 0025 (9 Dec 2026)
+
+**What it does:** 20 s and 90 s into every game, the F7 app checks its audio server: is it running, does its speaker output exist and play, is the game connected and sending sound. It writes an `F7 sound` line to `launch-trace.txt` and says on screen what it found.
+
+**What it fixes by itself:** two faults it can see.
+- The speaker output is missing: it adds it back.
+- The speaker output was left paused while the game plays: it resumes it.
+
+**What you can do:** in GTA V's test menu › **Sound…**:
+- **Beep at next Play:** 20 s after Play you should hear a one-second tone.
+  - **You hear it:** the server and speaker work, and the fault is on the game's side.
+  - **You don't:** the fault is the server.
+- **Route:** PulseAudio (the default), ALSA or GNAudio. Try ALSA or GNAudio if the check shows a working server but no sound from the game.
+
+Untested on the phone: after one Play, send `launch-trace.txt`.
+
 ## Every GTA V test in one menu: patch 0024 (9 Dec 2026)
 
 The game's menu › **Try a GTA V set-up** now opens one list: **Set-up (A–F)…**, **Frame cap…**, **Driver…**, **Cooling method…**, **More tests…** and **Back to baseline**. Its title shows what the next Play will test.

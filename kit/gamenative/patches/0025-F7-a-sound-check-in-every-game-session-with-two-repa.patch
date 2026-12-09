@@ -1,0 +1,279 @@
+From 5380278595632350712308a2bf8f1a3291848bbc Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 15:22:55 +0000
+Subject: [PATCH] F7: a sound check in every game session, with two repairs and
+ a test beep
+
+20 s and 90 s into a session, the F7 app asks its PulseAudio server with
+the shipped pactl whether it is up, whether the AAudio sink exists and
+runs, which clients are connected and whether any stream plays, reads the
+audio driver Wine's registry names (raw prefix and overlay), and writes
+an 'F7 sound' line to the launch trace. It loads the sink again if it is
+missing and resumes a sink left suspended while a stream plays, and says
+so on screen. GTA V's test menu gets Sound...: a one-second beep through
+the server at the next Play, and the audio route (PulseAudio, ALSA,
+GNAudio) as fallbacks to try.
+---
+ .../java/app/gamenative/f7/F7SoundCheck.kt    | 163 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  48 +++++-
+ .../ui/screen/xserver/XServerScreen.kt        |   1 +
+ 3 files changed, 211 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+new file mode 100644
+index 000000000..3cce27eea
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+@@ -0,0 +1,163 @@
++package app.gamenative.f7
++
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import com.winlator.container.Container
++import com.winlator.core.ProcessHelper
++import com.winlator.core.envvars.EnvVars
++import com.winlator.xenvironment.XEnvironment
++import java.io.File
++import java.io.RandomAccessFile
++import kotlin.math.PI
++import kotlin.math.sin
++import android.os.Handler
++import android.os.Looper
++import timber.log.Timber
++
++/**
++ * F7 build: a sound check in every game session.
++ *
++ * Sound goes game › Wine's winepulse › the PulseAudio server the app starts (socket imagefs/tmp/.sound/PS0)
++ * › its AAudio sink › the speaker. 20 s and 90 s into a session this asks the server, with the pactl
++ * the app ships, whether it is up, whether its sink exists and is running, which clients are connected and
++ * whether any stream plays, reads which audio driver Wine's registry names, and writes one line per check
++ * to the launch trace. It repairs the two faults it can see: a missing sink (loads module-aaudio-sink again)
++ * and a sink left suspended while a stream wants to play (resumes it). With the container extra
++ * f7SoundBeep=true it also plays a one-second tone through the server once, so the owner hears whether
++ * the server-to-speaker half works. Read-only otherwise; only PulseAudio routes are checked.
++ */
++object F7SoundCheck {
++    const val EXTRA_BEEP = "f7SoundBeep"
++    private const val SINK = "AAudioSink"
++    @Volatile private var session = 0
++
++    @JvmStatic
++    fun start(context: Context, container: Container) {
++        val mine = ++session
++        runCatching {
++            if (!context.packageName.endsWith(".f7")) return
++            val driver = container.audioDriver
++            val beep = container.getExtra(EXTRA_BEEP, "") == "true"
++            if (beep) { container.putExtra(EXTRA_BEEP, "false"); container.saveData() }
++            F7Trace.step("F7 sound check", "audio driver=$driver registry=${registryAudio(context, container)}" +
++                if (beep) " beep=on" else "")
++            if (driver != "pulseaudio") return
++            Thread({
++                try {
++                    Thread.sleep(20_000)
++                    if (session != mine) return@Thread
++                    check(context, "20s", beep)
++                    Thread.sleep(70_000)
++                    if (session != mine) return@Thread
++                    check(context, "90s", false)
++                } catch (_: InterruptedException) {
++                }
++            }, "F7SoundCheck").apply { isDaemon = true }.start()
++        }.onFailure { Timber.w(it, "F7 sound check not started") }
++    }
++
++    private fun pactl(context: Context, args: String): String {
++        val work = File(context.filesDir, "pulseaudio")
++        val env = EnvVars().apply {
++            put("LD_LIBRARY_PATH", "/system/lib64:" + context.applicationInfo.nativeLibraryDir + ":" + File(work, "modules"))
++            put("HOME", work.path)
++            put("TMPDIR", XEnvironment.getTmpDir(context).path)
++            put("PULSE_SERVER", File(context.filesDir, "imagefs/tmp/.sound/PS0").path)
++        }
++        return ProcessHelper.execWithOutput(work.path + "/pactl " + args, env.toStringArray(), work, true, 5).trim()
++    }
++
++    private fun check(context: Context, at: String, beep: Boolean) {
++        runCatching {
++            val socket = File(context.filesDir, "imagefs/tmp/.sound/PS0").exists()
++            val pactl = File(context.filesDir, "pulseaudio/pactl").isFile
++            if (!pactl) { F7Trace.step("F7 sound $at", "pactl missing: cannot check"); return }
++            val info = pactl(context, "info")
++            val up = info.contains("Server Name", true) || info.contains("Server String", true)
++            if (!up) {
++                F7Trace.step("F7 sound $at", "SERVER DOWN socket=$socket: ${info.take(160).replace('\n', ' ')}")
++                notify("Sound check: the audio server is not running (send launch-trace.txt)")
++                return
++            }
++            var sinks = pactl(context, "list short sinks")
++            val repairs = mutableListOf<String>()
++            if (!sinks.contains(SINK)) {
++                val r = pactl(context, "load-module module-aaudio-sink")
++                repairs += "sink missing: load-module -> ${r.take(40)}"
++                sinks = pactl(context, "list short sinks")
++            }
++            val clients = pactl(context, "list short clients").lines().filter { it.isNotBlank() }
++            val inputs = pactl(context, "list short sink-inputs").lines().filter { it.isNotBlank() }
++            if (inputs.isNotEmpty() && sinks.contains("SUSPENDED")) {
++                pactl(context, "suspend-sink $SINK false")
++                repairs += "sink suspended with a stream: resumed"
++                sinks = pactl(context, "list short sinks")
++            }
++            if (beep) repairs += "beep: " + beep(context)
++            val sinkLine = sinks.lines().firstOrNull { it.contains(SINK) }?.replace('\t', ' ') ?: "none"
++            F7Trace.step(
++                "F7 sound $at",
++                "server up; sink: $sinkLine; clients=${clients.size} (${clients.joinToString("; ") { it.substringAfterLast('\t') }.take(160)}); " +
++                    "streams=${inputs.size}" + if (repairs.isEmpty()) "" else "; REPAIRED: " + repairs.joinToString("; "),
++            )
++            when {
++                !sinks.contains(SINK) -> notify("Sound check: no speaker output in the audio server (send launch-trace.txt)")
++                inputs.isEmpty() && at == "90s" -> notify("Sound check: the server works but the game sends no sound yet (send launch-trace.txt)")
++                repairs.isNotEmpty() -> notify("Sound check: repaired (${repairs.first()})")
++            }
++        }.onFailure { F7Trace.step("F7 sound $at", "check failed: ${it.message}") }
++    }
++
++    /** Plays one second of 440 Hz through the server; the owner hears whether server to speaker works. */
++    private fun beep(context: Context): String = runCatching {
++        val wav = File(context.filesDir, "pulseaudio/f7beep.wav")
++        if (!wav.isFile) writeTone(wav)
++        pactl(context, "upload-sample " + wav.path + " f7beep")
++        val r = pactl(context, "play-sample f7beep $SINK")
++        notify("Sound check: a beep should play now")
++        if (r.isEmpty()) "played" else r.take(60)
++    }.getOrElse { "failed ${it.message}" }
++
++    private fun writeTone(file: File) {
++        val rate = 44100
++        val n = rate
++        RandomAccessFile(file, "rw").use { f ->
++            f.setLength(0)
++            fun i32(v: Int) = f.write(byteArrayOf(v.toByte(), (v shr 8).toByte(), (v shr 16).toByte(), (v shr 24).toByte()))
++            fun i16(v: Int) = f.write(byteArrayOf(v.toByte(), (v shr 8).toByte()))
++            f.writeBytes("RIFF"); i32(36 + n * 2); f.writeBytes("WAVEfmt "); i32(16); i16(1); i16(1)
++            i32(rate); i32(rate * 2); i16(2); i16(16); f.writeBytes("data"); i32(n * 2)
++            val buf = ByteArray(n * 2)
++            for (i in 0 until n) {
++                val fade = minOf(1.0, i / 2000.0, (n - i) / 2000.0)
++                val s = (sin(2 * PI * 440 * i / rate) * 0.3 * fade * 32767).toInt()
++                buf[2 * i] = s.toByte(); buf[2 * i + 1] = (s shr 8).toByte()
++            }
++            f.write(buf)
++        }
++    }
++
++    /** The Audio value under Software\Wine\Drivers in the user.reg files Wine may read (raw prefix, overlay upper). */
++    private fun registryAudio(context: Context, container: Container): String {
++        val files = listOf(
++            "raw" to File(context.filesDir, "imagefs/home/xuser/.wine/user.reg"),
++            "overlay" to File(context.filesDir, "imagefs_shared/home/xuser-${container.id}/.wine/user.reg"),
++        )
++        return files.joinToString(" ") { (name, f) ->
++            val v = runCatching {
++                var inDrivers = false
++                var value = "unset"
++                f.forEachLine { line ->
++                    if (line.startsWith("[")) inDrivers = line.startsWith("[Software\\\\Wine\\\\Drivers]")
++                    else if (inDrivers && line.startsWith("\"Audio\"=")) value = line.substringAfter('=')
++                }
++                value
++            }.getOrDefault(if (f.exists()) "unreadable" else "no file")
++            "$name=$v"
++        }
++    }
++
++    private fun notify(message: String) {
++        Handler(Looper.getMainLooper()).post { runCatching { SnackbarManager.show(message) } }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index c832366e4..8db5e3db0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -72,6 +72,7 @@ object F7Tests {
+                 "Driver…",
+                 "Cooling method…",
+                 "More tests…",
++                "Sound…",
+                 "Back to baseline (C, V30, cap 30, bare phone, no tests)",
+             )
+             AlertDialog.Builder(activity)
+@@ -83,7 +84,8 @@ object F7Tests {
+                         2 -> F7Setups.showDriver(context, activity, appId, gameId)
+                         3 -> showCooling(context, activity, appId)
+                         4 -> showTests(context, activity, appId)
+-                        5 -> baseline(context, appId, gameId)
++                        5 -> showSound(context, activity, appId)
++                        6 -> baseline(context, appId, gameId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -139,6 +141,50 @@ object F7Tests {
+         }
+     }
+ 
++    /**
++     * Sound: a beep through the audio server at the next Play (F7SoundCheck), and the audio route.
++     * PulseAudio is GameNative's default and the only route the in-game check reads; ALSA and GNAudio
++     * are the fallbacks to try when the check shows the server working but no sound from the game.
++     */
++    private fun showSound(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val route = withContext(Dispatchers.IO) {
++                runCatching { ContainerUtils.getOrCreateContainer(context, appId).audioDriver }.getOrDefault("?")
++            }
++            val items = arrayOf(
++                "Beep at next Play (20 s in: you should hear a one-second tone)",
++                "Route: PulseAudio (default, checked in-game)",
++                "Route: ALSA (fallback)",
++                "Route: GNAudio (fallback)",
++            )
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("Sound · route now: $route")
++                .setItems(items) { _, which ->
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val container = ContainerUtils.getOrCreateContainer(context, appId)
++                            if (which == 0) {
++                                container.putExtra(F7SoundCheck.EXTRA_BEEP, "true")
++                                container.saveData()
++                                F7Trace.step("F7 sound", "beep at next Play")
++                                "Beep set: 20 s after Play you should hear a tone. Every Play also writes 'F7 sound' lines to the trace."
++                            } else {
++                                val r = listOf("pulseaudio", "alsa", Container.AUDIO_DRIVER_GNAUDIO)[which - 1]
++                                val data = ContainerUtils.toContainerData(container)
++                                ContainerUtils.applyToContainer(context, container, data.copy(audioDriver = r))
++                                F7Trace.step("F7 sound", "route ${data.audioDriver}->$r")
++                                "Audio route $r from the next Play."
++                            }
++                        }.getOrElse { "Sound not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
+     private fun showTests(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val before = withContext(Dispatchers.IO) {
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 0a43c70d2..247202aba 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -2491,6 +2491,7 @@ fun XServerScreen(
+                             handler.setPreferredInputApi(PreferredInputApi.values()[container.inputType])
+                             handler.setDInputMapperType(container.dinputMapperType)
+                             app.gamenative.f7.F7PadHold.start(context, container, handler)
++                            app.gamenative.f7.F7SoundCheck.start(context, container)
+                             handler.setVibrationIntensity(container.getExtra("vibrationIntensity", "100").toIntOrNull() ?: 100)
+                             if (container.isDisableMouseInput()) {
+                                 PluviaApp.touchpadView?.setTouchscreenMouseDisabled(true)
+-- 
+2.43.0
+
