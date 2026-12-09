@@ -161,3 +161,11 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX39 | Patch 0020 does its job on the Wine side: the guest makes the virtual pad (whether GTA V reads it is still unseen, as this run never reached the game). The launcher quit because its Steam start-up failed twice in this run: the Windows-side client loaded but did not stay connected to the app's Bionic Steam client, so the launcher never went online and `PlayGTAV.exe` gave its general message. Nothing ties this to 0020, which touches neither Steam nor the launcher; the likeliest reading is a Steam session not ready on the first Play after the new build was installed over the old [inferred, one run]. It differs from GX23, where the native client could not be loaded at all. Next: Play again; if it repeats, compare `bionic steam:` lines of the two traces. | GX38, GX36, GX35, GX23 | Links 8, 16, 17 |
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX40 | The Play before GX36's, 34 s earlier on the same build (13:34 UTC, Gamescope, Bionic Steam `rc=0 (logged on)`, shim on, thermal 0): Gamescope exited by itself with status 0 at 22.2 s, with no error in the trace; the owner then picked set-up C again and GX36's Play followed. The `bionic steam:` lines of the two traces are the same but for their times. So the build with patches 0019 and 0020 has failed two Plays out of two on Gamescope; the last Play that reached the menu was on the build before, on set-up D (X11), with no virtual pad. | [F7] | The owner's `launch-trace.prev.txt` and `launch-trace.txt`, 9 Dec 2026 | Links 8, 16; GX36, GX38 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX41 | Two failures in a row weaken GX39's "not ready on the first Play" reading. Three things changed since the last good start and are not yet separated: the virtual pad now exists (patch 0020), the display went from X11 back to Gamescope, and the app was updated. The trace cannot tell them apart, as it reads the same in both failures. The A/B that can: one Play with the pad switched off (no virtual pad is then connected), then, if that also fails, one on set-up D. | GX40, GX39, GX38 | Links 8, 16, 17 |
