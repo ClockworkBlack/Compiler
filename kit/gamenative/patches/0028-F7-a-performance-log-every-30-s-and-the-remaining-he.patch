@@ -1,4 +1,4 @@
-From 62ac953ca3e5f554e818ecf65d69df7e3cc6f4c7 Mon Sep 17 00:00:00 2001
+From 99243a633ba3c49e255a574ed4dc333d907d8631 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Wed, 9 Dec 2026 17:25:32 +0000
 Subject: [PATCH] F7: a performance log every 30 s, and the remaining heat and
@@ -22,10 +22,10 @@ GTA V's test menu gains:
 - In-game settings to try: GTA V's own settings, one per session.
 ---
  .../main/java/app/gamenative/f7/F7Session.kt  | 126 ++++++++++++++++++
- .../main/java/app/gamenative/f7/F7Tests.kt    | 109 ++++++++++++++-
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 101 +++++++++++++-
  .../java/app/gamenative/gamefixes/F7_GtaV.kt  |   2 +-
  .../ui/screen/xserver/XServerScreen.kt        |   1 +
- 4 files changed, 232 insertions(+), 6 deletions(-)
+ 4 files changed, 224 insertions(+), 6 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Session.kt
 
 diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
@@ -161,7 +161,7 @@ index 000000000..79b401e38
 +    }
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
-index 8e4299086..aa6c31a83 100644
+index 8e4299086..6c25f83a0 100644
 --- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
 @@ -38,6 +38,10 @@ object F7Tests {
@@ -249,7 +249,7 @@ index 8e4299086..aa6c31a83 100644
              }
              "vkd3d214" -> {
                  val dx = KeyValueSet(data.dxwrapperConfig)
-@@ -269,6 +309,65 @@ object F7Tests {
+@@ -269,6 +309,57 @@ object F7Tests {
          return note
      }
  
@@ -291,21 +291,13 @@ index 8e4299086..aa6c31a83 100644
 +        AlertDialog.Builder(activity)
 +            .setTitle("GTA V settings to try, one per session")
 +            .setMessage(
-+                "Settings › Graphics in the game. Leave everything else as it is; change one, play the same stretch 10 minutes, compare the F7 perf lines.
-+
-+" +
-+                    "1. Upscaling: FSR, Balanced (Steam Deck players hold 30 this way). Not together with the app's 960x540 test.
-+" +
-+                    "2. Texture Quality: Normal (memory: RAM already reads 11.6–12.8 GB).
-+" +
-+                    "3. Shadow Quality: Normal, Soft Shadows: Sharp.
-+" +
-+                    "4. Grass Quality: Normal.
-+" +
-+                    "5. Reflection Quality: Normal, Reflection MSAA off, MSAA off.
-+" +
-+                    "6. Population Density and Variety, Distance Scaling: lower by a third.
-+" +
++                "Settings › Graphics in the game. Leave everything else as it is; change one, play the same stretch 10 minutes, compare the F7 perf lines.\n\n" +
++                    "1. Upscaling: FSR, Balanced (Steam Deck players hold 30 this way). Not together with the app's 960x540 test.\n" +
++                    "2. Texture Quality: Normal (memory: RAM already reads 11.6–12.8 GB).\n" +
++                    "3. Shadow Quality: Normal, Soft Shadows: Sharp.\n" +
++                    "4. Grass Quality: Normal.\n" +
++                    "5. Reflection Quality: Normal, Reflection MSAA off, MSAA off.\n" +
++                    "6. Population Density and Variety, Distance Scaling: lower by a third.\n" +
 +                    "Keep VSync off and any ray tracing off. Frame generation: off (it adds latency and work).",
 +            )
 +            .setPositiveButton("OK", null)
