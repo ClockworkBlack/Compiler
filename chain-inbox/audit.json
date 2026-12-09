@@ -2346,6 +2346,20 @@
    "notes": []
   },
   {
+   "id": "GX77",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:282",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX78",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:286",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
