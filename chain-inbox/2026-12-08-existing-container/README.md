@@ -85,3 +85,13 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX22 | Valve's 32-bit client, run by Box64 0.3.7 with the container's Performance preset, crashed in a way Wine could not dispatch and deadlocked before starting the game: the Valve-client route fails a second way (after D8.30's refused download). Next try: set-up C (Bionic Steam), which starts the game without it. Patch 0016 mends the arguments and the shim prefixes the workflow had rewritten. | GX21, D8.30 | Links 8, 16 |
+
+## The second F7 run of GTA V Enhanced (9 Dec 2026, 03:45 UTC)
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| GX23 | Set-up C: Wine proton-11.0-2-arm64ec-7014, Gamescope, Wrapper with Turnip Gen8 V30, VKD3D 12_0, Bionic Steam, Exec Arguments `-nobattleye`, thermal status 1. The Gamescope display daemon started (rc 0, 2520x1080), Gamescope selected DSI-1 at 1280x720, Wine 7014 ran `PlayGTAV.exe`, which loaded the Rockstar launcher's `steam_api64.dll` and started `RockstarService.exe`. Then `err:steamclient:steamclient_init unable to load native steamclient library` and an assertion at `lsteamclient/steamclient_main.c:390`, and `PlayGTAV.exe` showed "Unable to launch game, please try reinstalling the game". The session was ended from the quick menu at 107 s. The environment named `WINESTEAMCLIENTPATH64` under the F7 app's own prefix. | [F7] | The owner's `Download/F7/launch-trace.txt` and the last 200 lines of `guest-output.txt`, 9 Dec 2026 | Link 8 (O9.4), link 16 (C16.4), OD4 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX24 | The F7 app can run Gamescope and Wine 7014 to the game's own bootstrap, so OD4's failures were not permanent (the paths of patch 0007 are the likely fix, [inferred]). The open fault is now the Bionic Steam bridge: Wine's `lsteamclient` could not load the Linux-side client. Unknown which of these: the Android `libsteamclient.so` not extracted, the closed `libsteambootstrap.so` failing outside the official package, or the path shim in the way. Patch 0017 logs the first two and set-up G tests the third. | GX23, OD4, D16.31 | Links 8, 16 |
