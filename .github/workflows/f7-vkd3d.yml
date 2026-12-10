@@ -18,7 +18,7 @@ on:
         default: "9001"
 
 permissions:
-  contents: read
+  contents: write   # only for the hand-over ref below (refs/builds/f7-vkd3d), never a branch
 
 jobs:
   build:
@@ -84,6 +84,14 @@ jobs:
           ls -la "$name.wcp"
           mkdir -p source && cp compiler/kit/vkd3d/patches/*.patch upstream.txt source/
           echo "$name" > name.txt
+
+      - name: Hand the package over (refs/builds/f7-vkd3d)
+        # As the GameNative F7 build does: a ref outside branches and tags, which a session can fetch.
+        run: |
+          rm -rf handover && mkdir handover && cp *.wcp SHA256SUMS handover/ && cp -r source handover/
+          cd handover && git init -q && git add . \
+            && git -c user.name=f7-vkd3d -c user.email=f7-vkd3d@users.noreply.github.com commit -qm "F7 vkd3d-proton build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/f7-vkd3d
 
       - uses: actions/upload-artifact@v4
         with:
