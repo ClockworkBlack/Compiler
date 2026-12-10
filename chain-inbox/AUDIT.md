@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 571; pass: 571; fail: 0.
+- Staged lines: 573; pass: 573; fail: 0.
 - Lines that touch an existing chain line (compare them first): 82.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -95,7 +95,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), GX85 (`chain-inbox/2026-12-08-existing-container/README.md:302`)
+RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), GX85 (`chain-inbox/2026-12-08-existing-container/README.md:302`), GX87 (`chain-inbox/2026-12-08-existing-container/README.md:307`)
 
 ## The queue (sections no chain line cites yet)
 
