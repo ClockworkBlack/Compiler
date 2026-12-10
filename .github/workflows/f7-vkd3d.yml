@@ -136,13 +136,13 @@ jobs:
         run: |
           set -e
           build() {
-            name="$1"; cross="$2"
+            name="$1"; cross="$2"; extra="$3"
             meson setup --cross-file "$cross" --buildtype release --strip -Denable_tests=false -Denable_extras=false \
-              -Dc_args=-DPATHCCH_NONE=0 --prefix "$PWD/../out/$name" --bindir "$name" --libdir "$name" "build.$name"
+              $extra --prefix "$PWD/../out/$name" --bindir "$name" --libdir "$name" "build.$name"
             ninja -C "build.$name" install
           }
           build arm64x build-arm64x.txt
-          build x86 build-win32.txt
+          build x86 build-win32.txt -Dc_args=-DPATHCCH_NONE=0
           find ../out -name '*.dll' -exec ls -l {} +
 
       - name: Check the machine types
