@@ -2360,6 +2360,20 @@
    "notes": []
   },
   {
+   "id": "GX79",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:290",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX80",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:294",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
