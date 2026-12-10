@@ -37,6 +37,16 @@ So a **vkd3d-proton patched to report ray tracing tier 1.1 on a ray-query-only d
 
 **Before any patch, one reading decides it:** the probe now lists what the Vulkan driver offers (`Vulkan (the driver under vkd3d-proton)` in `d3d12-probe.txt`, and the summary line `the Vulkan driver lists: acceleration structures ..., ray queries ..., ray-tracing pipelines ...`). Ray queries **yes** and pipelines **no** means the patch is worth building; ray queries **no** closes the route until a new driver.
 
+## Patch Turnip, patch VKD3D, or fork MiniXS: which, and in what order
+
+| Idea | What it takes | What stands against it | Verdict |
+|---|---|---|---|
+| **Patch VKD3D** to report ray tracing on a ray-query-only driver | a change in one file of vkd3d-proton, built as a Windows DLL here or in CI, imported as a VKD3D version | untested; `rayTraversalPrimitiveCulling` on Turnip is unread | **first**, once the probe shows ray queries |
+| **Rebuild Turnip** with ray-tracing pipelines | airidosas252's out-of-tree patches (`TU_EXPERIMENTAL=rt_pipeline`), a Mesa cross-build for Android, packed as a driver zip | the patches were made on an X2-90 laptop and partly an Adreno 840, never run on an Adreno 830 (chain D12.15); a driver of our own can also break what works now, GTA V's 30 fps set-up included (chain B12.5 rejected one for that reason) | second, only if the VKD3D patch cannot do it. Upstream's own work begins with Mesa !46687 |
+| **Fork MiniXS for this phone** | Rust changes for one memory pool shared by CPU and GPU: no second copy of GPU data, a smaller streaming budget, the Series S profile | every change needs a run on the phone with the game to judge; nothing can be tuned before the first start exists | third, guided by the first start's logs |
+
+Both driver-side ideas rest on the same thing, ray queries and acceleration structures in Turnip on this phone, which other Adreno 830 phones list on every Turnip build [8E] and this phone's probe has not yet read. So the probe decides all three.
+
 ## What can be done now
 
 1. **Read the gate on the phone, no game needed (10 minutes).** Run the DirectX 12 probe (`kit/wine/ENHANCED.md`, step 2) with **Graphics Driver Version** set to the Banners-AIO v27. In `d3d12-probe.txt` read the lines `ray tracing tier` and `enhanced barriers`. The probe's next build adds a summary line, `Xbox Series runtimes (LarpCity, MiniXS): ...`. Expected: ray tracing tier 0.0, so no.
