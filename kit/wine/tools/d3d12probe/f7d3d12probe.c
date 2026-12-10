@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "3"
+#define PROBE_VERSION "4"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -898,7 +898,7 @@ static void report_vulkan(void)
     }
     vk_read = 1;
     free( list );
-    destroy( instance, NULL );
+    (void)destroy;
 }
 
 int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int show )
@@ -918,8 +918,6 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     report_system();
     report_environment();
     report_adapters();
-    stage = "read Vulkan";
-    report_vulkan();
 
     stage = "load d3d12.dll";
     say( "\nDirect3D 12 runtime\n" );
@@ -965,6 +963,11 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
 
     if (!quiet) present_test( &present );
     else memset( &present, 0, sizeof(present) );
+
+    /* Vulkan last: with it first (version 3) the report ended after "d3d12.dll", before the SDK interface line
+       (10 Dec 2026); the instance is left alone for the same reason, and the exit cleans up. */
+    stage = "read Vulkan";
+    report_vulkan();
 
     /* summary */
     ok12 = SUCCEEDED(configured.create[2]);

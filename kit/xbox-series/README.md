@@ -37,6 +37,10 @@ So a **vkd3d-proton patched to report ray tracing tier 1.1 on a ray-query-only d
 
 **Before any patch, one reading decides it:** the probe now lists what the Vulkan driver offers (`Vulkan (the driver under vkd3d-proton)` in `d3d12-probe.txt`, and the summary line `the Vulkan driver lists: acceleration structures ..., ray queries ..., ray-tracing pipelines ...`). Ray queries **yes** and pipelines **no** means the patch is worth building; ray queries **no** closes the route until a new driver.
 
+## The Vulkan read (10 Dec 2026, the owner's phone, Banners-AIO v27 r2)
+
+Acceleration structures **yes**, ray queries **yes**, ray-tracing pipelines **no**, deferred host operations yes, ray-tracing maintenance 1 yes, mesh shaders no. This is the case the VKD3D patch was meant for: the hardware side is there, and only vkd3d-proton's own rule hides it. The patch is four changes in `libs/vkd3d/device.c` (chain inbox GX88). Unbuilt.
+
 ## Patch Turnip, patch VKD3D, or fork MiniXS: which, and in what order
 
 | Idea | What it takes | What stands against it | Verdict |
