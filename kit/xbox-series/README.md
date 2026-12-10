@@ -39,7 +39,7 @@ So a **vkd3d-proton patched to report ray tracing tier 1.1 on a ray-query-only d
 
 ## The Vulkan read (10 Dec 2026, the owner's phone, Banners-AIO v27 r2)
 
-Acceleration structures **yes**, ray queries **yes**, ray-tracing pipelines **no**, deferred host operations yes, ray-tracing maintenance 1 yes, mesh shaders no. This is the case the VKD3D patch was meant for: the hardware side is there, and only vkd3d-proton's own rule hides it. The patch is four changes in `libs/vkd3d/device.c` (chain inbox GX88). Unbuilt.
+Acceleration structures **yes**, ray queries **yes**, ray-tracing pipelines **no**, deferred host operations yes, ray-tracing maintenance 1 yes, mesh shaders no. This is the case the VKD3D patch was meant for: the hardware side is there, and only vkd3d-proton's own rule hides it. The patch is built: [`kit/vkd3d`](../vkd3d/README.md) has it, the package and the steps to try it with the probe. Unrun on the phone.
 
 ## Patch Turnip, patch VKD3D, or fork MiniXS: which, and in what order
 
