@@ -142,7 +142,7 @@ jobs:
             ninja -C "build.$name" install
           }
           build arm64x build-arm64x.txt
-          build x86 build-win32.txt -Dc_args=-DPATHCCH_NONE=0
+          build x86 build-win32.txt
           find ../out -name '*.dll' -exec ls -l {} +
 
       - name: Check the machine types
