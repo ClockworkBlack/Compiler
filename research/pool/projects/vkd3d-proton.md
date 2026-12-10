@@ -42,7 +42,6 @@
 ## Merged in the last 30 days that match our words
 
 - [#3472](https://github.com/HansKristian-Work/vkd3d-proton/pull/3472) “vkd3d: Go back to plain R32\_UINT texel buffer aliasing.” · 10 Nov 2026 · matches "sparse"
-- [#3470](https://github.com/HansKristian-Work/vkd3d-proton/pull/3470) “Implement edge case behavior for sparse feedback” · 9 Nov 2026 · matches "sparse"
 
 ## Issues and pull requests that match our questions
 

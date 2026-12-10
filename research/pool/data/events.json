@@ -1,6 +1,335 @@
 {
  "events": [
   {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#571:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #571 “Fire Emblem: Fortune's Weave: Frame generation under the game's UI layer, and a scene cut guard”: open → **merged** (9 Dec 2026) [doc]. Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/571",
+   "why": "Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05)."
+  },
+  {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#572:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #572 “Native FG: frame generation from the game's own motion vectors and depth, for games on the DLSS …”: open → **merged** (9 Dec 2026) [doc]. Cited in research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/572"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#869:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #869 “Write back a profile's GPU-drawn thumbnail target”: open → **merged** (9 Dec 2026) [doc]. Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/869"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#870:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #870 “Keep large memory pools placed by parts on low-RAM devices”: open → **merged** (9 Dec 2026) [doc]. Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/870"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#872:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #872 “Flip a forward-Z DLSS call's depth before the FSR 3.1 passes”: open → **merged** (9 Dec 2026) [doc]. Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/872",
+   "why": "Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05)."
+  },
+  {
+   "date": "2026-12-10",
+   "id": "item:banana-native:#877:merged:2026-12-09",
+   "section": "look",
+   "title": "**Banana Native** #877 “vk\\_android: NDSR stand-ins take an RGBA8 output and the network's rectangles”: open → **merged** (9 Dec 2026) [doc]. Cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/877",
+   "why": "Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]."
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#871",
+   "section": "merged",
+   "title": "**Banana Native** merged #871 “Add a window\\_table profile row: the window crop from the display and Resolution” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/871"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#876",
+   "section": "merged",
+   "title": "**Banana Native** merged #876 “vk\\_android: copy back one-GOB block-linear textures after any GPU write” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/876"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#879",
+   "section": "look",
+   "title": "**Banana Native** merged #879 “GPU breadcrumbs: cover the present's command buffers” (9 Dec 2026) [doc] · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/879",
+   "why": "Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05)."
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#884",
+   "section": "merged",
+   "title": "**Banana Native** merged #884 “Write the docked index and render factor of a window\\_table quality row” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/884"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#885",
+   "section": "merged",
+   "title": "**Banana Native** merged #885 “Show Resolution and Upscaling quality rows for window-table games” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/885"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#886",
+   "section": "merged",
+   "title": "**Banana Native** merged #886 “linux: Prepare stops when the pack tools could not be downloaded; the repository's new address” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/886"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#894",
+   "section": "merged",
+   "title": "**Banana Native** merged #894 “Match the PAK2 variant before scanning shader resources” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/894"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#895",
+   "section": "merged",
+   "title": "**Banana Native** merged #895 “Complete AudioOut release notifications and polling streams” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/895"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#896",
+   "section": "merged",
+   "title": "**Banana Native** merged #896 “Preserve ownership of an already mounted writable save” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/896"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#897",
+   "section": "merged",
+   "title": "**Banana Native** merged #897 “Recover a NUP program RomFS when its index is omitted” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/897"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#898",
+   "section": "merged",
+   "title": "**Banana Native** merged #898 “Read LZ4B extents in NUP containers” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/898"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#899",
+   "section": "merged",
+   "title": "**Banana Native** merged #899 “Return the starting text when the inline keyboard appears” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/899"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#900",
+   "section": "merged",
+   "title": "**Banana Native** merged #900 “Resolve automatic local wireless IDs from control.nacp” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/900"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#901",
+   "section": "merged",
+   "title": "**Banana Native** merged #901 “Update the vendored translator for Ampere FP64 and shadow registers” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/901"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#902",
+   "section": "merged",
+   "title": "**Banana Native** merged #902 “Update shader interpolation, trig rounding and exact float guards” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/902"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#903",
+   "section": "merged",
+   "title": "**Banana Native** merged #903 “Replay first-invocation compute stores before Vulkan dispatch” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/903"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#904",
+   "section": "merged",
+   "title": "**Banana Native** merged #904 “Preserve NVN sampler LOD precedence on Vulkan” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/904"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#905",
+   "section": "merged",
+   "title": "**Banana Native** merged #905 “Validate NVN descriptor pool ranges and registrations” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/905"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#906",
+   "section": "merged",
+   "title": "**Banana Native** merged #906 “Resolve host return-address frames to the call site” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/906"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#907",
+   "section": "merged",
+   "title": "**Banana Native** merged #907 “Keep steady-clock contexts stable across host restarts” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/907"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#908",
+   "section": "merged",
+   "title": "**Banana Native** merged #908 “Mount read-only mod overlays for individual DLC indexes” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/908"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#909",
+   "section": "merged",
+   "title": "**Banana Native** merged #909 “Read Unity NVN2 shader programs” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/909"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#912",
+   "section": "merged",
+   "title": "**Banana Native** merged #912 “Resolve NVN2 tessellation modes for Vulkan patch draws” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/912"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#917",
+   "section": "merged",
+   "title": "**Banana Native** merged #917 “Read DRP v4, DMXM, VPAK and loose NVN shader resources” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/917"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#918",
+   "section": "merged",
+   "title": "**Banana Native** merged #918 “Read BioShock Infinite UE3 caches and id Tech IDCL render programs” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/918"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#921",
+   "section": "merged",
+   "title": "**Banana Native** merged #921 “Back large Android module BSS with sparse files on request” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/921"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#922",
+   "section": "merged",
+   "title": "**Banana Native** merged #922 “Apply explicit WriteTexels regions to GPU-written Vulkan images” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/922"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#923",
+   "section": "merged",
+   "title": "**Banana Native** merged #923 “Support sibling program assets in Android packs” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/923"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#924",
+   "section": "merged",
+   "title": "**Banana Native** merged #924 “Port elapsed-time stepping for Zelda” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/924"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:banana-native:#925",
+   "section": "merged",
+   "title": "**Banana Native** merged #925 “Port Unity vblank and Android display pacing” (9 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/925"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "match:banana-native:#1",
+   "section": "issue",
+   "title": "**Banana Native** #1 “Adding Polish in the game” (closed, 12 Nov 2026) [report] · matches adreno-830, \"8 Elite\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "match:banana-native:#888",
+   "section": "issue",
+   "title": "**Banana Native** #888 “Star Fox: Prepare is killed by lmkd (\"critical pressure\") at 3.4–4.8 GB on a 16 GB AYN Thor with ~12 GB free” (open, 9 Dec 2026) [report] · matches memory https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/888"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "match:banana-native:#890",
+   "section": "issue",
+   "title": "**Banana Native** #890 “Shader translator at \\`608df60c\\`: median +28.4 % ir3 instructions across 20 Ocarina pixel shaders” (open, 9 Dec 2026) [report] · matches adreno-830, \"Adreno 830\", \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/890"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "file:banana-native:android:wiki/Game-Zelda-Ocarina-of-Time.md:e4c9622d6364",
+   "section": "file",
+   "title": "**Banana Native** `wiki/Game-Zelda-Ocarina-of-Time.md` (android) changed: “Docs: OoT driver lines name the AYN Odin 3 Ultra, other devices may vary; #267's reproducing scenes” (5 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/wiki/Game-Zelda-Ocarina-of-Time.md"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:gamenative:#2593",
+   "section": "merged",
+   "title": "**GameNative** merged #2593 “x64 guest runtime 20261209 and gamescope payload 20261209” (9 Dec 2026) [doc] · matches \"Gamescope\" https://github.com/utkarshdalal/GameNative/pull/2593"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "merged:gamenative:#2595",
+   "section": "merged",
+   "title": "**GameNative** merged #2595 “Save upload waits for a connection after an offline exit” (9 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2595"
+  },
+  {
+   "date": "2026-12-10",
+   "id": "commit:gamenative:ba49dac26023",
+   "section": "commit",
+   "title": "**GameNative** commit ba49dac26023 “x64 guest runtime 20261209 and gamescope payload 20261209 (#2593)” (9 Dec 2026) [doc] · matches \"Gamescope\" https://github.com/utkarshdalal/GameNative/commit/ba49dac26023a0d9214ce97d23c295f22600273f"
+  },
+  {
+   "date": "2026-12-10",
+   "detail": [
+    "added: From sessions in the 180 days up to December 9, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,163 of 4,656 sessions ( 68% ) were playable.",
+    "added: - On the Samsung Galaxy Z Fold7, 1,053 of 1,258 games with enough data (84%) are rated Great or Works; 157 are Unreliable and 48 are Broken. All games on the Samsung Galaxy Z Fold7",
+    "removed: From sessions in the 180 days up to December 8, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …",
+    "removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,112 of 4,597 sessions ( 68% ) were playable.",
+    "removed: - On the Samsung Galaxy Z Fold7, 1,043 of 1,251 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 49 are Broken. All games on the Samsung Galaxy Z Fold7"
+   ],
+   "id": "page:gn-gtav-legacy-fold7:e62e3b5c27f876fa",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (3 lines added, 3 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+  },
+  {
+   "date": "2026-12-10",
+   "detail": [
+    "added: On the Samsung Galaxy Z Fold7, 1,053 of 1,258 games with enough data (84%) are rated Great or Works; 157 are Unreliable and 48 are Broken.",
+    "added: Based on 50,301 play sessions in the 180 days up to December 9, 2026, of which 40,899 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 205 in total.",
+    "added: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 144 of 264 sessions playable ( 55% )",
+    "added: - KINGDOM HEARTS -HD 1.5+2.5 ReMIX- ✓ Works",
+    "added: - FINAL FANTASY RESONANCE ✔ Great",
+    "added: - Undertale ✔ Great",
+    "added: - Darkest Dungeon® ✔ Great",
+    "removed: On the Samsung Galaxy Z Fold7, 1,043 of 1,251 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 49 are Broken.",
+    "removed: Based on 50,029 play sessions in the 180 days up to December 8, 2026, of which 40,668 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 208 in total.",
+    "removed: - Grand Theft Auto IV: The Complete Edition ! Unreliable · 145 of 265 sessions playable ( 55% )",
+    "removed: - KINGDOM HEARTS -HD 1.5+2.5 ReMIX- ✔ Great",
+    "removed: - FINAL FANTASY RESONANCE ✔ Great",
+    "removed: - Undertale ✔ Great",
+    "removed: - Mina the Hollower ✔ Great",
+    "… and 60 more lines"
+   ],
+   "id": "page:gn-fold7:28864a7be0c63a55",
+   "section": "look",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,258 games tested** changed (38 lines added, 38 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs)."
+  },
+  {
+   "date": "2026-12-10",
+   "detail": [
+    "added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 57 of 166 devices with enough data (34%); it is Unreliable on 103 and Broken on 6.",
+    "added: Based on 7,901 play sessions in the 180 days up to December 9, 2026, of which 4,173 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "added: ## Grand Theft Auto V Enhanced by device (166)",
+    "added: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 1,033 \\| 55% \\| 51 \\|",
+    "added: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 424 \\| 59% \\| 57 \\|",
+    "added: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 231 \\| 47% \\| 49 \\|",
+    "added: \\| AYN Odin2 Portal · Adreno 740 \\| Unreliable \\| 172 \\| 49% \\| 53 \\|",
+    "added: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 148 \\| 57% \\| 57 \\|",
+    "removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 56 of 167 devices with enough data (34%); it is Unreliable on 105 and Broken on 6.",
+    "removed: Based on 7,895 play sessions in the 180 days up to December 8, 2026, of which 4,153 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …",
+    "removed: ## Grand Theft Auto V Enhanced by device (167)",
+    "removed: \\| AYN Thor · Adreno 740 \\| Unreliable \\| 1,031 \\| 55% \\| 51 \\|",
+    "removed: \\| AYN Odin3 · Adreno 830 \\| Unreliable \\| 425 \\| 59% \\| 57 \\|",
+    "removed: \\| Samsung Galaxy S24 Ultra · Adreno 750 \\| Unreliable \\| 229 \\| 47% \\| 49 \\|",
+    "removed: \\| AYN Odin2 Portal · Adreno 740 \\| Unreliable \\| 170 \\| 49% \\| 53 \\|",
+    "removed: \\| Xiaomi 25102PCBEG · Adreno 840 \\| Unreliable \\| 144 \\| 57% \\| 57 \\|",
+    "… and 39 more lines"
+   ],
+   "id": "page:gn-gtav-enhanced:0c580686b243ccd8",
+   "section": "look",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 166 devices** changed (27 lines added, 28 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "why": "Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3."
+  },
+  {
    "date": "2026-12-08",
    "id": "merged:banana-native:#767",
    "section": "merged",
