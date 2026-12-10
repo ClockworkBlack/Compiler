@@ -1,11 +1,13 @@
 name: F7 VKD3D-Proton build
 
 # Builds vkd3d-proton with the kit's patches (kit/vkd3d/patches) for x64 and packs a .wcp that GameNative imports
-# (Settings > Contents, or the container's Graphics > VKD3D Version > Import). Manual only.
+# (Settings > Contents, or the container's Graphics > VKD3D Version > Import). Runs on a push that changes kit/vkd3d, or by hand.
 # The package is a test build: it keeps upstream's name in profile.json with an "-f7" suffix. vkd3d-proton is
 # LGPL-2.1-or-later; this workflow publishes the exact patches with the package (artifact "source").
 
 on:
+  push:
+    paths: ["kit/vkd3d/**", ".github/workflows/f7-vkd3d.yml"]
   workflow_dispatch:
     inputs:
       ref:
@@ -35,11 +37,11 @@ jobs:
           sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
           x86_64-w64-mingw32-gcc --version | head -1; meson --version; glslangValidator --version | head -1
 
-      - name: Fetch vkd3d-proton ${{ inputs.ref }} with its submodules
+      - name: Fetch vkd3d-proton ${{ inputs.ref || 'v3.1' }} with its submodules
         run: |
           git clone https://github.com/HansKristian-Work/vkd3d-proton.git vkd3d
           cd vkd3d
-          git checkout "${{ inputs.ref }}"
+          git checkout "${{ inputs.ref || 'v3.1' }}"
           git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
           git log -1 --format='%H %cd %s' | tee ../upstream.txt
 
@@ -60,16 +62,16 @@ jobs:
       - name: Pack the .wcp
         run: |
           set -e
-          name="vkd3d-proton-f7-ray-query-${{ inputs.ref }}-${{ inputs.version_code }}"
+          name="vkd3d-proton-f7-ray-query-${{ inputs.ref || 'v3.1' }}-${{ inputs.version_code || '9001' }}"
           mkdir -p pkg/system32
           dll() { find out -name "$1" | head -1; }
           cp "$(dll d3d12.dll)" "$(dll d3d12core.dll)" pkg/system32/
           cat > pkg/profile.json <<JSON
           {
             "type": "VKD3D",
-            "versionName": "${{ inputs.ref }}-f7-rayquery",
-            "versionCode": ${{ inputs.version_code }},
-            "description": "vkd3d-proton ${{ inputs.ref }} with DirectX ray tracing tier 1.1 reported from acceleration structures and ray queries alone (F7 test build)",
+            "versionName": "${{ inputs.ref || 'v3.1' }}-f7-rayquery",
+            "versionCode": ${{ inputs.version_code || '9001' }},
+            "description": "vkd3d-proton ${{ inputs.ref || 'v3.1' }} with DirectX ray tracing tier 1.1 reported from acceleration structures and ray queries alone (F7 test build)",
             "files": [
               {"source": "system32/d3d12.dll",     "target": "\${system32}/d3d12.dll"},
               {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"}
