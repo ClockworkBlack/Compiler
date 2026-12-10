@@ -36,7 +36,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "1"
+#define PROBE_VERSION "2"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
