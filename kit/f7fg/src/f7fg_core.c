@@ -58,6 +58,8 @@ static const char VS[] =
 static const char FS_COPY2D[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform sampler2D uSrc;\n"
     "in vec2 vUv;\n"
     "out vec4 o;\n"
@@ -67,6 +69,8 @@ static const char FS_COPYEXT[] =
     "#version 300 es\n"
     "#extension GL_OES_EGL_image_external_essl3 : require\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform samplerExternalOES uSrc;\n"
     "in vec2 vUv;\n"
     "out vec4 o;\n"
@@ -76,6 +80,8 @@ static const char FS_COPYEXT[] =
 static const char FS_LUMA[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform sampler2D uSrc;\n"
     "in vec2 vUv;\n"
     "out vec4 o;\n"
@@ -111,6 +117,8 @@ static const char FS_LUMA[] =
 static const char FS_SEARCH[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     MATCH
     "void main() {\n"
     "    float best = 1e9;\n"
@@ -135,6 +143,8 @@ static const char FS_SEARCH[] =
 static const char FS_SMOOTH[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform sampler2D uPrev;\n"
     "in vec2 vUv;\n"
     "out vec4 o;\n"
@@ -158,6 +168,8 @@ static const char FS_SMOOTH[] =
 static const char FS_REFINE[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     MATCH
     "uniform sampler2D uPrev;\n"
     "uniform sampler2D uSmooth;\n"
@@ -206,6 +218,8 @@ static const char FS_REFINE[] =
 static const char FS_STATS[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform sampler2D uFlow;\n"
     "uniform float uBad;\n"
     "in vec2 vUv;\n"
@@ -228,6 +242,8 @@ static const char FS_STATS[] =
 static const char FS_FINAL[] =
     "#version 300 es\n"
     "precision highp float;\n"
+    "precision highp int;\n"
+    "precision highp sampler2D;\n"
     "uniform sampler2D uA;\n"
     "uniform sampler2D uB;\n"
     "uniform sampler2D uFlow;\n"

@@ -126,6 +126,9 @@ static int egl_init(void)
         EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8, EGL_NONE,
     };
     static const EGLint ctx_attr[] = { EGL_CONTEXT_CLIENT_VERSION, 3, EGL_NONE };
+    /* High priority: the in-between frame is a small job that must be done before the next refresh, also while
+       the game keeps the GPU busy. */
+    static const EGLint ctx_attr_high[] = { EGL_CONTEXT_CLIENT_VERSION, 3, EGL_CONTEXT_PRIORITY_LEVEL_IMG, EGL_CONTEXT_PRIORITY_HIGH_IMG, EGL_NONE };
     static const EGLint surf_attr[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
     EGLConfig cfg;
     EGLint n = 0;
@@ -143,7 +146,8 @@ static int egl_init(void)
     }
     A.native_fence = has_ext(ext, "EGL_ANDROID_native_fence_sync");
     if (!eglChooseConfig(A.dpy, cfg_attr, &cfg, 1, &n) || n < 1) { note("no OpenGL ES 3 config"); return 0; }
-    A.ctx = eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr);
+    A.ctx = has_ext(ext, "EGL_IMG_context_priority") ? eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr_high) : EGL_NO_CONTEXT;
+    if (A.ctx == EGL_NO_CONTEXT) A.ctx = eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr);
     if (A.ctx == EGL_NO_CONTEXT) { note("no OpenGL ES 3 context (EGL error 0x%x)", eglGetError()); return 0; }
     A.surf = eglCreatePbufferSurface(A.dpy, cfg, surf_attr);
     if (A.surf == EGL_NO_SURFACE) { note("no EGL surface (EGL error 0x%x)", eglGetError()); return 0; }
