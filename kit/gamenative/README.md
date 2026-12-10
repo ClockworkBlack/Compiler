@@ -220,6 +220,26 @@ The game's resolution cannot change while it runs, so the warning can only cut d
 
 **Pad and early-warning fixes (patch 0036, after the 22:21 run):** if GTA V ignores the pad, **hold Select + Start for 2 s**: the app unplugs the pad and plugs it in again (the snackbar says "Controller reconnected"). The trace now says when the first button or stick move reached the game after each connect, and which Android controller was bound. The early warning's baseline now starts once the game holds 28 fps for a minute, so loading screens no longer trip it; the 5-minute summaries start there too. After a heat step the trace gives the rate the panel really took. Play open, not folded: the 22:21 run ran on the cover screen.
 
+## Memory: free it, keep it free, see where it went: patch 0041 (10 Dec 2026)
+
+**What it does.** The game's menu › **F7 tests** › **Memory…**. With no permission, every launch trace now gets an `F7 mem` line every 30 s (available RAM and swap, and how much RAM and swap the game's whole process tree holds) and, at start, how Android ended the app's last processes (low memory, a crash, you). With **Shizuku**, which lends the app the adb shell's rights once you allow it, the app can also:
+
+- **Free memory now**: end every cached background process (`am kill-all`) and stop the apps you ticked (`am force-stop`); the trace gets `F7 mem free` with available RAM before and after.
+- **Apps to stop…**: tick your own apps once. A stopped app sends no notifications until you open it again.
+- **Free memory at every Play: ON**: the same at each game start, and again while playing whenever available RAM falls under 700 MB.
+- **Keep the chosen apps from running in the background**: Android's own Restricted battery mode for the ticked apps, until you turn it off here.
+- **Android's child-process limit**: read it, and turn it off (the same as Developer options › Disable child process restrictions).
+
+**Why Shizuku:** since Android 14 no app may end another app's processes on its own; the shell may. Nothing is disabled or removed, and a restart of the phone undoes the sweeps.
+
+**Setting up Shizuku (once; after each restart of the phone only step 3's Start):**
+1. Install Shizuku (Play Store, or its GitHub releases).
+2. Settings › Developer options › **Wireless debugging**: on (needs Wi-Fi).
+3. Shizuku › **Start via Wireless debugging** › Pairing: type the code from the notification, then **Start**.
+4. The F7 app: game menu › F7 tests › Memory… › **Give this app Shizuku's permission** › Allow all the time.
+
+**Untested on the phone.** How much a sweep frees is unknown; the first `F7 mem free` line will say. For the Xbox Series runtimes this is only the Android side of memory: `kit/xbox-series/MEMORY.md` has the rest, and a start gate comes before it.
+
 ## The 23:29 run, and patch 0040 (9 Dec 2026)
 
 **The pad worked** from 3 s after release to the end, 23 minutes, with the early connect. **30 fps held in every 30 s window from minute 1.5 to minute 8.5**, then slipped as the phone reached heat level 3 at 11.5 min; from minute 17 it ran 10–18 fps. The GPU was already at 64–93 % at a steady 30, so the margin is gone: the next lever is **the game's own Upscaling: FSR, Balanced** (Pause › Settings › Graphics), if it was not on in this run.

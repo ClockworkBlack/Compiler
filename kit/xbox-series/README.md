@@ -1,6 +1,6 @@
 # Xbox Series games on the Fold 7: where it stands (10 Dec 2026)
 
-**Short answer: not yet, and not by a change to the GameNative F7 app.** The app can already start a Windows program like these runtimes. What stops them is below the app: the phone's GPU drivers give no DirectX ray tracing, which the runtimes need, and the game is several times heavier than GTA V Enhanced, which already uses 64–93 % of the GPU at 30 fps.
+**Short answer: not yet, and not by a change to the GameNative F7 app.** The app can already start a Windows program like these runtimes. Ray tracing, the first wall, is passed: our patched VKD3D gives tier 1.1 on the phone. **The second wall is two shader features no Adreno 830 driver gives: barycentrics, and mesh shaders with shader model 6.6.** Both runtimes stop at start without them (see "The second gate"). Behind that stand memory ([MEMORY.md](MEMORY.md)) and speed: the game is several times heavier than GTA V Enhanced, which already uses 64–93 % of the GPU at 30 fps.
 
 ## What these projects are
 
@@ -18,8 +18,9 @@ None ships game files. Each needs **your own copy of the game, unpacked** (the f
 | Need (read in LarpCity's source and docs) | The Fold 7 today | Verdict |
 |---|---|---|
 | A Direct3D 12 device at 12_0 | yes, on Turnip (the probe, 2 Dec) | passes |
-| **Enhanced barriers** (they refuse to make a device without) | the probe prints it; not yet read on the Banners-AIO | unknown |
-| **DirectX ray tracing.** Tier 1.1 lights the world; tier 1.0 "indirectly lit places are dark"; none: the runtime stops (exit 78), or with `LARP_ALLOW_NO_RT=1` "is expected to stall or crash once 3D gameplay begins" | none: vkd3d-proton needs Vulkan ray-tracing pipelines, which no Turnip release up to Mesa 26.3 has, and Samsung's own driver lacks them (chain D12.14, D15.23, C15.10) | **blocks** |
+| **Enhanced barriers** (they refuse to make a device without) | yes on the Banners-AIO with the patched VKD3D (9 Dec probe) [F7] | passes |
+| **DirectX ray tracing.** Tier 1.1 lights the world; tier 1.0 "indirectly lit places are dark"; none: the runtime stops (exit 78), or with `LARP_ALLOW_NO_RT=1` "is expected to stall or crash once 3D gameplay begins" | no vkd3d-proton release gives it on a driver without ray-tracing pipelines; our patched VKD3D ([`kit/vkd3d`](../vkd3d/README.md)) gives tier 1.1 on the Banners-AIO [F7] | passes, patched |
+| **`SV_Barycentrics`** and **mesh shaders with shader model 6.6** (both stop the runtime at start: exit 78) | barycentrics no, mesh shader tier 0, shader model 6.0 in the container (9 Dec probe) [F7] | **blocks** |
 | About 95,000 graphics pipelines compiled, kept on disk | Turnip compiles heavy shaders far slower than desktop drivers (chain D12.46) | very long first start |
 | Memory: 16 GB PCs are told to keep a page file; 8 GB of GPU memory is the smallest supported card | 16 GB shared between Android, Wine, FEX, the game and the GPU; GTA V Enhanced alone reads 11.6–12.8 GB in use | most likely too little |
 | An x86-64 CPU; the runtime guards the game's memory with page faults, "far more costly under Wine" | every instruction goes through FEX, and each fault through Wine on top | slow |
@@ -68,7 +69,27 @@ With the patched VKD3D (`kit/vkd3d`) and the Banners-AIO v27 r2 the probe reads 
 
 **Memory, plainly.** LarpCity's "about 10 GB of RAM" is its system RAM on a PC, next to a graphics card with 8 to 16 GB of its own. On the phone the graphics data comes out of the same 15 GB that Android, the emulator and the runtime use. With 4 GB free before anything loads, the game's RAM and its graphics memory are unlikely to fit together [inferred]. MiniXS and the Series S profile (a streaming budget of 2,000 to 2,500 MB) cut this; by how much on this phone is unknown until a real run.
 
-**What remains of the ideas:** idea 1 (native ARM build) is the only one still open, and it is the largest job. Ideas 2 and 3 are closed or small. The honest next step is not more engineering but one real run of MiniXS (Series S profile) with the player's own files, to see where it ends.
+**What remains of the ideas:** idea 1 (native ARM build) is the only one still open, and it is the largest job. Ideas 2 and 3 are closed or small. A real run of MiniXS would now stop at its start, at the second gate below; memory work waits behind it ([MEMORY.md](MEMORY.md)).
+
+## The second gate: barycentrics and mesh shaders (found 10 Dec 2026, in the runtimes' source)
+
+Right after making the Direct3D 12 device, both LarpCity (`f6ce6b9`) and MiniXS (`8a58d63`) read two more things in `crates/larp-gpu/src/host.rs`, `require_shader_caps`: `SV_Barycentrics` (D3D12 options 3, `BarycentricsSupported`) and mesh shaders with shader model 6.6. If either is confirmed missing, they log "unsupported GPU: it does not support ..., which translated pipelines require (D3D12 would refuse them with E_INVALIDARG and the world would not draw)" and exit with code 78. No switch skips it (`LARP_ALLOW_NO_RT` covers only ray tracing). **I had called the first gate the only start check; it was not.**
+
+| Need | Where it comes from | On this phone |
+|---|---|---|
+| Shader model 6.6 | vkd3d-proton on Turnip | the probe of 2 Dec read 6.6; 9 Dec read 6.0 because the container sets `VKD3D_SHADER_MODEL=6_0`. Remove that variable for a runtime [F7] |
+| Mesh shaders | `VK_EXT_mesh_shader`. No Adreno driver has them in hardware; Banners-AIO and StevenMXZ's R3 emulate them with compute shaders. In Banners-Turnip's recipe today (`patches/one/one_gpu_gates.py`, WinNative patch 0001) they are on for gen 8 chips with 32 KiB of shared memory, which the Adreno 830 is [doc] | the Banners-AIO v27 r2 read **no** on 9 Dec, with an empty extension blacklist: unexplained |
+| Barycentrics | `VK_KHR_fragment_shader_barycentric`; vkd3d-proton emulates it only on AMD cards (`device_workarounds.c`) | **no Adreno 830 driver lists it**: not Samsung's, not Qualcomm's 891.14, not Turnip (`research/adreno-830/notes/stock-driver.md`, `translation-layers.md`) |
+
+**What the runtime uses them for.** The console's GPU interpolates a pixel's inputs inside the pixel shader. LarpCity's translator turns that into ordinary inputs where it can, and asks for `SV_Barycentrics` where the console code reads its interpolation weights itself or works from one vertex's values (`crates/larp-shader/src/emit/lower.rs`). How many of the game's shaders do that is unknown; the runtime's own message says the world would not draw.
+
+**Ways through, in order:**
+
+1. **Mesh shaders: find why the AIO's emulation does not show.** On the phone: the game's menu › Edit container › Graphics › **Exposed Vulkan Extensions**: is `VK_EXT_mesh_shader` in the list? If not, the driver does not offer it on this chip, and StevenMXZ's R3 (tag v40), which also emulates them, is the other driver to try with the probe.
+2. **Barycentrics: a driver feature, and the real wall.** In Turnip it looks small in principle: the Adreno's shader core already computes the two weights for every interpolated input, and a vertex's own value is the interpolation at weights (1, 0) or (0, 1) [inferred; unchecked against the spec's vertex order and exactness, and nobody has done it for Turnip that we found]. It would be a Mesa patch, best offered to Banners-Turnip, StevenMXZ or Mesa itself: a Turnip of our own is on the do-not-build list (chain B12.5), and reopening it is the owner's call.
+3. **A MiniXS fork that warns instead of stopping** would count, in its own log, how many pipelines need each feature. Those pipelines would still fail. A measurement, not a fix.
+
+**What we expect:** until a driver for the Adreno 830 lists barycentrics, no runtime gets past its start on this phone, with any amount of free memory.
 
 ## Better ideas than running LarpCity or MiniXS as they are (10 Dec 2026; all [inferred], none built)
 
@@ -85,8 +106,9 @@ LarpCity was designed for a Windows PC: an x86-64 processor like the console's, 
 
 ## What can be done now
 
-1. **Read the gate on the phone, no game needed (10 minutes).** Run the DirectX 12 probe (`kit/wine/ENHANCED.md`, step 2) with **Graphics Driver Version** set to the Banners-AIO v27. In `d3d12-probe.txt` read the lines `ray tracing tier` and `enhanced barriers`. The probe's next build adds a summary line, `Xbox Series runtimes (LarpCity, MiniXS): ...`. Expected: ray tracing tier 0.0, so no.
-2. **Watch for ray-tracing pipelines in Turnip.** The first upstream step (Mesa !46687) was open on 3 Dec; Mesa 27.0 is due about 3 Feb 2027. When a Turnip for the Adreno 830 lists them, run the probe again.
-3. **If the gate ever passes:** MiniXS is the one to try first (least memory), with its Series S profile, as a custom game in GameNative on Wine 7014, with `LARP_WINE_NO_SPARSE` left at its Wine default. That is an experiment to see how far it starts, not a way to play.
+1. **Mesh shaders (5 minutes, no game):** Edit container › Graphics › Exposed Vulkan Extensions: look for `VK_EXT_mesh_shader`. Then the probe on StevenMXZ's R3 if the AIO lacks it. Remove `VKD3D_SHADER_MODEL` from the container's variables first, so the probe reads shader model 6.6.
+2. **Barycentrics:** watch the Turnip builds and Mesa for `VK_KHR_fragment_shader_barycentric` on the Adreno 830; the probe's `barycentrics` line says when a driver gives it. Offering a patch upstream is the owner's call (chain B12.5).
+3. **Memory, already:** patch 0041 frees Android's side and logs the game's memory every 30 s; [MEMORY.md](MEMORY.md) lists the runtime's own levers for when the gates pass.
+4. **If both gates ever pass:** MiniXS with the Series S profile and MEMORY.md's starting set, as a custom game in GameNative on Wine 7014. An experiment to see how far it starts, not a way to play.
 
 **Legal note.** The publisher enforces its terms against fan ports (chain D1.18). These runtimes are GPL and hold no game material; the risk sits with how a copy of the game is obtained.

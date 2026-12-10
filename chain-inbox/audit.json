@@ -2527,6 +2527,78 @@
    "notes": []
   },
   {
+   "id": "GX102",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:343",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX103",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:347",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX104",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:354",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX105",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:355",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX106",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:356",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX107",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:357",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX108",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:358",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX109",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:359",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX110",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:363",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B12.5"
+   ]
+  },
+  {
+   "id": "GX111",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:364",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -4524,7 +4596,7 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-08-existing-container": {
-   "ready": 11,
+   "ready": 12,
    "needs a label": 0,
    "nothing to fold in": 0
   },
