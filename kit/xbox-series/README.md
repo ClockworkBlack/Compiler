@@ -51,6 +51,12 @@ Acceleration structures **yes**, ray queries **yes**, ray-tracing pipelines **no
 
 Both driver-side ideas rest on the same thing, ray queries and acceleration structures in Turnip on this phone, which other Adreno 830 phones list on every Turnip build [8E] and this phone's probe has not yet read. So the probe decides all three.
 
+## Result of the patch (10 Dec 2026, the owner's phone)
+
+With the patched VKD3D (`kit/vkd3d`) and the Banners-AIO v27 r2 the probe reads **ray tracing tier 1.1, enhanced barriers yes, feature level 12_0**, and vkd3d-proton's own log says `DXR 1.1 reported with inline ray tracing only`. **The first gate is open.** The reports before it that showed 16-bit shader ops "no" and unified memory "no" came from the container's older VKD3D, not the driver. The probe's present test hangs after the device tests: a problem of making a seventh device in one process, not of ray tracing; a runtime makes one.
+
+**Not yet shown:** that a runtime starts and draws its first 3D scene; memory (free 4.2 GB at the probe's start); about 95,000 pipelines on Turnip; speed. These need a runtime and the player's own game files.
+
 ## What can be done now
 
 1. **Read the gate on the phone, no game needed (10 minutes).** Run the DirectX 12 probe (`kit/wine/ENHANCED.md`, step 2) with **Graphics Driver Version** set to the Banners-AIO v27. In `d3d12-probe.txt` read the lines `ray tracing tier` and `enhanced barriers`. The probe's next build adds a summary line, `Xbox Series runtimes (LarpCity, MiniXS): ...`. Expected: ray tracing tier 0.0, so no.
