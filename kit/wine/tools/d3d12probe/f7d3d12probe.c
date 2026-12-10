@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "8"
+#define PROBE_VERSION "9"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -878,14 +878,15 @@ typedef int (*PFN_VK_ENUM_DEVICES)( void *, unsigned *, void ** );
 typedef int (*PFN_VK_ENUM_EXTS)( void *, const char *, unsigned *, F7_VK_EXT * );
 typedef void (*PFN_VK_GET_PROPS)( void *, void * );
 
-static int vk_read, vk_accel, vk_ray_query, vk_ray_pipeline, vk_deferred, vk_mesh, vk_host_memory;
+static int vk_read, vk_accel, vk_ray_query, vk_ray_pipeline, vk_deferred, vk_mesh, vk_host_memory, vk_bary;
 
 static void report_vulkan(void)
 {
     static const char *const wanted[] = {
         "VK_KHR_acceleration_structure", "VK_KHR_ray_query", "VK_KHR_ray_tracing_pipeline",
         "VK_KHR_deferred_host_operations", "VK_KHR_ray_tracing_maintenance1", "VK_EXT_mesh_shader",
-        "VK_KHR_fragment_shading_rate", "VK_EXT_descriptor_buffer", "VK_EXT_external_memory_host" };
+        "VK_KHR_fragment_shading_rate", "VK_EXT_descriptor_buffer", "VK_EXT_external_memory_host",
+        "VK_KHR_fragment_shader_barycentric" };
     HMODULE vk = LoadLibraryW( L"vulkan-1.dll" );
     PFN_VK_CREATE_INSTANCE create = vk ? (PFN_VK_CREATE_INSTANCE)(void *)GetProcAddress( vk, "vkCreateInstance" ) : NULL;
     PFN_VK_DESTROY_INSTANCE destroy = vk ? (PFN_VK_DESTROY_INSTANCE)(void *)GetProcAddress( vk, "vkDestroyInstance" ) : NULL;
@@ -931,6 +932,7 @@ static void report_vulkan(void)
         if (w == 3) vk_deferred = have;
         if (w == 5) vk_mesh = have;
         if (w == 8) vk_host_memory = have;
+        if (w == 9) vk_bary = have;
     }
     vk_read = 1;
     free( list );
@@ -1100,17 +1102,27 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     }
     sum( "Shader model %d.%d; ray tracing tier %d.%d; mesh shaders tier %d\n", configured.sm >> 4, configured.sm & 0xf,
          configured.o5.RaytracingTier / 10, configured.o5.RaytracingTier % 10, configured.o7.MeshShaderTier );
-    /* The Xbox Series runtimes (VIctory, LarpCity, MiniXS) need enhanced barriers and DirectX ray tracing:
-       tier 1.1 to light the world, 1.0 runs dark, none stops them (exit 78). Read on the real pass if there is one. */
+    /* The Xbox Series runtimes (VIctory, LarpCity, MiniXS) need enhanced barriers and DirectX ray tracing
+       (tier 1.1 to light the world, 1.0 runs dark, none stops them), and they stop (exit 78) without
+       SV_Barycentrics or without mesh shaders with shader model 6.6. Read on the real pass if there is one. */
     {
         const struct caps *x = real_pass ? &real : &configured;
         int rt = x->o5.RaytracingTier;
         int barriers = SUCCEEDED(x->hr_o12) && x->o12.EnhancedBarriersSupported;
+        int bary = x->o3.BarycentricsSupported;
+        int mesh = x->o7.MeshShaderTier >= 10 && x->sm >= 0x66;
         sum( "Xbox Series runtimes (LarpCity, MiniXS): %s\n",
              !barriers ? "NO: no enhanced barriers"
-             : rt >= 11 ? "the device passes their start check (ray tracing 1.1, enhanced barriers)"
-             : rt >= 10 ? "would start dark: ray tracing tier 1.0 only"
-             : "NO: no DirectX ray tracing through vkd3d-proton (they stop with exit 78)" );
+             : rt < 10 ? "NO: no DirectX ray tracing through vkd3d-proton (they stop with exit 78)"
+             : !bary && !mesh ? "NO: no barycentrics and no mesh shaders with shader model 6.6 (they stop with exit 78)"
+             : !bary ? "NO: no barycentrics (they stop with exit 78)"
+             : !mesh ? "NO: no mesh shaders with shader model 6.6 (they stop with exit 78)"
+             : rt >= 11 ? "the device passes their start checks (ray tracing 1.1, barriers, barycentrics, mesh shaders)"
+             : "would start dark: ray tracing tier 1.0 only" );
+        if (vk_read)
+            sum( "  the Vulkan driver lists: barycentrics %s, mesh shaders %s; shader model %d.%d%s\n",
+                 yes( vk_bary ), yes( vk_mesh ), x->sm >> 4, x->sm & 0xf,
+                 x->sm < 0x66 ? " (a container variable VKD3D_SHADER_MODEL may cap it)" : "" );
         if (vk_read)
             sum( "  the Vulkan driver lists: acceleration structures %s, ray queries %s, ray-tracing pipelines %s, mesh shaders %s%s\n",
                  yes( vk_accel ), yes( vk_ray_query ), yes( vk_ray_pipeline ), yes( vk_mesh ),

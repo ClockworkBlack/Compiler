@@ -36,6 +36,7 @@ The report is `Download/F7/d3d12-probe.txt` (and `d3d12-probe.txt` next to the p
 | Tiled texture | `works` | `FAILS`: the driver has no sparse memory. A game that streams through tiled resources cannot run on it |
 | Present test | frames in about 3 s | FAILED: the swap chain or the driver's presentation does not work; try another Graphics Driver Version |
 | CPU as emulated | AVX yes | AVX no: FEX is not offering AVX; games built for AVX stop at start |
+| Xbox Series runtimes (version 9) | "passes their start checks" | `NO: ...` names the first missing need: enhanced barriers, ray tracing, barycentrics, or mesh shaders with shader model 6.6; the next line says whether the Vulkan driver lists barycentrics and mesh shaders, and whether a `VKD3D_SHADER_MODEL` variable caps the shader model (`kit/xbox-series/README.md`) |
 
 A crash of the probe itself is reported in the box and in the report with the step it was in.
 
