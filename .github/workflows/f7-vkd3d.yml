@@ -1,0 +1,92 @@
+name: F7 VKD3D-Proton build
+
+# Builds vkd3d-proton with the kit's patches (kit/vkd3d/patches) for x64 and packs a .wcp that GameNative imports
+# (Settings > Contents, or the container's Graphics > VKD3D Version > Import). Manual only.
+# The package is a test build: it keeps upstream's name in profile.json with an "-f7" suffix. vkd3d-proton is
+# LGPL-2.1-or-later; this workflow publishes the exact patches with the package (artifact "source").
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "vkd3d-proton tag or commit to patch (the patches were made on v3.1, 4522cc1)"
+        default: "v3.1"
+      version_code:
+        description: "versionCode in profile.json"
+        default: "9001"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Install the build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends meson ninja-build glslang-tools gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix zstd git
+          sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+          sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+          x86_64-w64-mingw32-gcc --version | head -1; meson --version; glslangValidator --version | head -1
+
+      - name: Fetch vkd3d-proton ${{ inputs.ref }} with its submodules
+        run: |
+          git clone https://github.com/HansKristian-Work/vkd3d-proton.git vkd3d
+          cd vkd3d
+          git checkout "${{ inputs.ref }}"
+          git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
+          git log -1 --format='%H %cd %s' | tee ../upstream.txt
+
+      - name: Apply the kit's patches
+        working-directory: vkd3d
+        run: |
+          git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/patches/*.patch
+          git log --oneline -3
+
+      - name: Build x64
+        working-directory: vkd3d
+        run: |
+          meson setup --cross-file build-win64.txt --buildtype release --strip -Denable_tests=false -Denable_extras=false \
+            --prefix "$PWD/../out" build.64
+          ninja -C build.64 install
+          ls -la ../out/bin ../out/lib 2>/dev/null || find ../out -type f | head
+
+      - name: Pack the .wcp
+        run: |
+          set -e
+          name="vkd3d-proton-f7-ray-query-${{ inputs.ref }}-${{ inputs.version_code }}"
+          mkdir -p pkg/system32
+          dll() { find out -name "$1" | head -1; }
+          cp "$(dll d3d12.dll)" "$(dll d3d12core.dll)" pkg/system32/
+          cat > pkg/profile.json <<JSON
+          {
+            "type": "VKD3D",
+            "versionName": "${{ inputs.ref }}-f7-rayquery",
+            "versionCode": ${{ inputs.version_code }},
+            "description": "vkd3d-proton ${{ inputs.ref }} with DirectX ray tracing tier 1.1 reported from acceleration structures and ray queries alone (F7 test build)",
+            "files": [
+              {"source": "system32/d3d12.dll",     "target": "\${system32}/d3d12.dll"},
+              {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"}
+            ]
+          }
+          JSON
+          python3 -c "import json;json.load(open('pkg/profile.json'))"
+          (cd pkg && tar -I 'zstd -T0 -19' -cf "$GITHUB_WORKSPACE/$name.wcp" system32 profile.json)
+          sha256sum "$name.wcp" | tee SHA256SUMS
+          ls -la "$name.wcp"
+          mkdir -p source && cp compiler/kit/vkd3d/patches/*.patch upstream.txt source/
+          echo "$name" > name.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f7-vkd3d
+          path: |
+            *.wcp
+            SHA256SUMS
+            source/
