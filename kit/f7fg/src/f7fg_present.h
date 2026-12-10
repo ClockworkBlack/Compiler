@@ -52,6 +52,8 @@ typedef struct f7fg_ops {
     /* Forget the stored frames; with release set, also give back the picture part's memory (the stream ended). */
     void (*generator_reset)(int release);
     void (*log)(const char *line);
+    /* Optional (NULL when absent): ASurfaceTransaction_setDesiredPresentTime, CLOCK_MONOTONIC nanoseconds. */
+    void (*txn_set_present_time)(f7fg_txn *txn, int64_t when_ns);
 } f7fg_ops;
 
 void f7fg_present_init(const f7fg_ops *ops);

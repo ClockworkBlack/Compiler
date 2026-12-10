@@ -55,6 +55,7 @@ static struct {
     int64_t (*stats_latch_time)(void *);
     void (*layer_release)(void *);
     int (*buffer_id)(const AHardwareBuffer *, uint64_t *); /* API 31; may be NULL */
+    void (*txn_present_time)(void *, int64_t); /* API 29; may be NULL */
     int installed;
     unsigned taken; /* which of the five stand-ins the daemon has asked for, one bit each */
 
@@ -486,6 +487,7 @@ static void op_buffer_acquire(f7fg_buffer *b) { AHardwareBuffer_acquire((AHardwa
 static void op_buffer_release(f7fg_buffer *b) { AHardwareBuffer_release((AHardwareBuffer *)b); }
 static void op_close_fd(int fd) { close(fd); }
 static void op_log(const char *line) { note("%s", line); }
+static void op_present_time(f7fg_txn *t, int64_t when) { if (A.txn_present_time) A.txn_present_time(t, when); }
 
 static int op_buffer_describe(f7fg_buffer *b, int *w, int *h)
 {
@@ -540,6 +542,7 @@ JNIEXPORT jint JNICALL Java_app_gamenative_f7_F7Fg_nativeInstall(JNIEnv *env, jc
     static const f7fg_ops ops = {
         op_txn_create, op_txn_delete, op_txn_apply, op_txn_set_buffer, op_txn_set_on_complete, op_latch_time,
         op_buffer_acquire, op_buffer_release, op_buffer_describe, now_ns, op_close_fd, op_generate, op_generator_reset, op_log,
+        op_present_time,
     };
     void *android;
     int slots;
@@ -557,6 +560,7 @@ JNIEXPORT jint JNICALL Java_app_gamenative_f7_F7Fg_nativeInstall(JNIEnv *env, jc
     A.stats_latch_time = (int64_t (*)(void *))dlsym(android, "ASurfaceTransactionStats_getLatchTime");
     A.layer_release = (void (*)(void *))dlsym(android, "ASurfaceControl_release");
     A.buffer_id = (int (*)(const AHardwareBuffer *, uint64_t *))dlsym(android, "AHardwareBuffer_getId");
+    A.txn_present_time = (void (*)(void *, int64_t))dlsym(android, "ASurfaceTransaction_setDesiredPresentTime");
     if (!A.txn_create || !A.txn_delete || !A.txn_apply || !A.txn_set_buffer || !A.txn_set_on_complete || !A.layer_release) return -2;
 
     f7fg_present_init(&ops);

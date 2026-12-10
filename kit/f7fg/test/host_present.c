@@ -84,8 +84,11 @@ static int m_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpola
 static void m_reset(int release) { (void)release; generator_frames = 0; last_stored = prev_stored = -1; }
 static void m_log(const char *line) { printf("    log: %s\n", line); }
 
+static int64_t last_present_time;
+static void m_present_time(f7fg_txn *t, int64_t when) { (void)t; last_present_time = when; }
+
 static const f7fg_ops OPS = { m_create, m_delete, m_apply, m_set_buffer, m_set_on_complete, m_latch, m_acquire, m_release,
-                              m_describe, m_now, m_close, m_generate, m_reset, m_log };
+                              m_describe, m_now, m_close, m_generate, m_reset, m_log, m_present_time };
 
 /* ---- the daemon and Android ---- */
 
@@ -181,6 +184,8 @@ int main(void)
         f7fg_present_counts(&c);
         CHECK(c.generated == 3 && c.real_shown == 3 && c.real_dropped == 0 && c.passed == 1, "steady");
         CHECK(c.spacing_ns > 16000000 && c.spacing_ns < 17000000, "steady");
+        /* the game frame is asked for half a frame gap (16.7 ms) after its in-between frame, less 3 ms */
+        CHECK(last_present_time > 0, "steady");
         printf("ok   steady 30 fps: in-between frame, then the game frame, in order\n");
     }
 

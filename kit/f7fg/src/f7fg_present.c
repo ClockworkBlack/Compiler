@@ -91,6 +91,11 @@ static void show_pending(void)
         return;
     }
     S.ops.txn_set_buffer(txn, S.pend.layer, S.pend.buffer, S.pend.fence); /* the system closes the fence */
+    /* Half a game-frame gap after the in-between frame reached the screen, so both stay up equally long on any
+       panel: one refresh each at 60 Hz, two each at 120 Hz (else the game frame would follow after 8 ms there).
+       3 ms early, as Android shows a frame at the first refresh at or after the time asked. */
+    if (S.ops.txn_set_present_time && S.generated_latch > 0 && S.counts.gap_ns > 0)
+        S.ops.txn_set_present_time(txn, S.generated_latch + S.counts.gap_ns / 2 - 3000000LL);
     w = calloc(1, sizeof(*w));
     if (w) {
         w->kind = WRAP_REAL;
