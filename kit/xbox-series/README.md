@@ -57,6 +57,19 @@ With the patched VKD3D (`kit/vkd3d`) and the Banners-AIO v27 r2 the probe reads 
 
 **Not yet shown:** that a runtime starts and draws its first 3D scene; memory (free 4.2 GB at the probe's start); about 95,000 pipelines on Turnip; speed. These need a runtime and the player's own game files.
 
+## What the full probe report read (10 Dec 2026, version 8, the owner's phone)
+
+| Reading | Result | What it does to the ideas below |
+|---|---|---|
+| Console instructions the emulator runs itself | `clzero`, `extrq`, `insertq`, `clwb`: **run**. `rdpid`, `rdpru`, `monitorx`: raise an exception (`mwaitx` untested) | Idea 3 is mostly moot: the hot one, `clzero` (the title zeroes memory with it "all through a frame"), runs natively. The three that trap are the rare ones; unmeasured |
+| `VK_EXT_external_memory_host` | **no** | Idea 2 is closed with this driver. It was also smaller than I said: the heap LarpCity copies is 174 MiB (`0xae00000`), not the bulk of the memory |
+| Ray tracing tier, patched VKD3D | 1.1; barriers yes | the first gate is open |
+| Free memory at the probe's start | 4.0 GB of 15.1 GB, with nothing but the probe running | memory is the likely wall (see below) |
+
+**Memory, plainly.** LarpCity's "about 10 GB of RAM" is its system RAM on a PC, next to a graphics card with 8 to 16 GB of its own. On the phone the graphics data comes out of the same 15 GB that Android, the emulator and the runtime use. With 4 GB free before anything loads, the game's RAM and its graphics memory are unlikely to fit together [inferred]. MiniXS and the Series S profile (a streaming budget of 2,000 to 2,500 MB) cut this; by how much on this phone is unknown until a real run.
+
+**What remains of the ideas:** idea 1 (native ARM build) is the only one still open, and it is the largest job. Ideas 2 and 3 are closed or small. The honest next step is not more engineering but one real run of MiniXS (Series S profile) with the player's own files, to see where it ends.
+
 ## Better ideas than running LarpCity or MiniXS as they are (10 Dec 2026; all [inferred], none built)
 
 LarpCity was designed for a Windows PC: an x86-64 processor like the console's, and a graphics card with memory of its own. On this phone both assumptions turn against it. Everything is x86-64 code that FEX must translate, the runtime and vkd3d-proton included, and the copies it keeps for a separate graphics card are a second copy in the one memory the phone has. Read in its source at `f6ce6b9`:
