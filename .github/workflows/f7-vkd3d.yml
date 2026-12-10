@@ -100,3 +100,88 @@ jobs:
             *.wcp
             SHA256SUMS
             source/
+
+  arm64x:
+    # The same patched vkd3d-proton as one ARM64X build (ARM64 and ARM64EC code in each DLL), by upstream's own recipe
+    # (build-arm64x.txt, llvm-mingw 20260908; chain D2.33), packed as a .wcp for GameNative's Contents Manager.
+    # x86 DLLs go in syswow64 as in GameNative's own arm64ec package. A test build: it has not run on the phone.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Install the build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends meson ninja-build glslang-tools gcc-mingw-w64-i686-posix g++-mingw-w64-i686-posix gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix mingw-w64-tools zstd git
+          sudo update-alternatives --set i686-w64-mingw32-gcc /usr/bin/i686-w64-mingw32-gcc-posix
+          sudo update-alternatives --set i686-w64-mingw32-g++ /usr/bin/i686-w64-mingw32-g++-posix
+          curl -sSLO https://github.com/mstorsjo/llvm-mingw/releases/download/20260908/llvm-mingw-20260908-ucrt-ubuntu-22.04-x86_64.tar.xz
+          mkdir "$HOME/llvm-mingw" && tar -C "$HOME/llvm-mingw" -xf llvm-mingw-*.tar.xz --strip-components=1
+          echo "$HOME/llvm-mingw/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch vkd3d-proton ${{ inputs.ref || 'v3.1' }} and apply the kit's patches
+        run: |
+          git clone https://github.com/HansKristian-Work/vkd3d-proton.git vkd3d
+          cd vkd3d
+          git checkout "${{ inputs.ref || 'v3.1' }}"
+          git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
+          git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/patches/*.patch
+          git log -1 --format='%H %cd %s' | tee ../upstream.txt
+
+      - name: Build ARM64X and x86
+        working-directory: vkd3d
+        run: |
+          set -e
+          build() {
+            name="$1"; cross="$2"
+            meson setup --cross-file "$cross" --buildtype release --strip -Denable_tests=false -Denable_extras=false \
+              -Dc_args=-DPATHCCH_NONE=0 --prefix "$PWD/../out/$name" --bindir "$name" --libdir "$name" "build.$name"
+            ninja -C "build.$name" install
+          }
+          build arm64x build-arm64x.txt
+          build x86 build-win32.txt
+          find ../out -name '*.dll' -exec ls -l {} +
+
+      - name: Check the machine types
+        run: |
+          set -e
+          for f in out/arm64x/arm64x/d3d12.dll out/arm64x/arm64x/d3d12core.dll out/x86/x86/d3d12core.dll; do
+            echo "== $f"; llvm-readobj --file-headers --coff-load-config "$f" | grep -E "Format|Machine|CHPEMetadataPointer|CodeMap|ARM64EC|ARM64X|x86-64|ARM64" | head -12
+          done | tee machines.txt
+          grep -q "COFF-ARM64EC\|ARM64EC" machines.txt
+
+      - name: Pack the .wcp
+        run: |
+          set -e
+          name="vkd3d-proton-f7-arm64x-${{ inputs.ref || 'v3.1' }}-${{ inputs.version_code || '9001' }}"
+          mkdir -p pkg/system32 pkg/syswow64
+          cp out/arm64x/arm64x/d3d12.dll out/arm64x/arm64x/d3d12core.dll pkg/system32/
+          cp out/x86/x86/d3d12.dll out/x86/x86/d3d12core.dll pkg/syswow64/
+          cat > pkg/profile.json <<JSON
+          {
+            "type": "VKD3D",
+            "versionName": "${{ inputs.ref || 'v3.1' }}-f7-arm64x",
+            "versionCode": ${{ inputs.version_code || '9001' }},
+            "description": "vkd3d-proton ${{ inputs.ref || 'v3.1' }} as ARM64X (ARM64 + ARM64EC) with ray tracing tier 1.1 without pipelines (F7 test build)",
+            "files": [
+              {"source": "system32/d3d12.dll",     "target": "\${system32}/d3d12.dll"},
+              {"source": "system32/d3d12core.dll", "target": "\${system32}/d3d12core.dll"},
+              {"source": "syswow64/d3d12.dll",     "target": "\${syswow64}/d3d12.dll"},
+              {"source": "syswow64/d3d12core.dll", "target": "\${syswow64}/d3d12core.dll"}
+            ]
+          }
+          JSON
+          python3 -c "import json;json.load(open('pkg/profile.json'))"
+          (cd pkg && tar --owner=0 --group=0 --numeric-owner -I 'zstd -T0 -19' -cf "$GITHUB_WORKSPACE/$name.wcp" system32 syswow64 profile.json)
+          sha256sum "$name.wcp" | tee SHA256SUMS
+          mkdir -p source && cp compiler/kit/vkd3d/patches/*.patch upstream.txt machines.txt source/
+
+      - name: Hand the package over (refs/builds/f7-vkd3d-arm64x)
+        run: |
+          rm -rf handover && mkdir handover && cp *.wcp SHA256SUMS handover/ && cp -r source handover/
+          cd handover && git init -q && git add . \
+            && git -c user.name=f7-vkd3d -c user.email=f7-vkd3d@users.noreply.github.com commit -qm "F7 vkd3d-proton ARM64X build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/f7-vkd3d-arm64x

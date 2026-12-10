@@ -104,8 +104,12 @@ jobs:
           "$tc/x86_64-w64-mingw32-clang" -O2 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-missing-field-initializers \
             -municode -mwindows -static -o probe/f7d3d12probe.exe "$src/f7d3d12probe.c" -luser32
           "$tc/llvm-objdump" -p probe/f7d3d12probe.exe | grep -E 'Machine|DLL Name|Subsystem' | head -20
+          # The same source as native ARM64EC code (no emulator under the probe itself): tests ARM64EC loading of d3d12.dll
+          "$tc/arm64ec-w64-mingw32-clang" -O2 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-missing-field-initializers \
+            -municode -mwindows -static -o probe/f7d3d12probe-arm64ec.exe "$src/f7d3d12probe.c" -luser32
+          "$tc/llvm-readobj" --coff-load-config probe/f7d3d12probe-arm64ec.exe | grep -E "Format|CHPEMetadataPointer"
           cp "$src/README.md" probe/README.md
-          sha256sum probe/f7d3d12probe.exe | tee probe/SHA256SUMS
+          sha256sum probe/*.exe | tee probe/SHA256SUMS
 
       - name: Upload the probe
         uses: actions/upload-artifact@v4

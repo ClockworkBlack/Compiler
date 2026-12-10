@@ -37,7 +37,13 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "9"
+#define PROBE_VERSION "10"
+
+/* Built as ARM64EC (native ARM64 code, no emulator for the probe itself) the x86 CPUID, XGETBV and console-instruction
+   tests have no meaning: they are skipped and the report says so. */
+#if defined(__arm64ec__) || defined(_M_ARM64EC) || defined(__aarch64__)
+#define F7_NATIVE_ARM 1
+#endif
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -375,6 +381,10 @@ static void report_system(void)
     say( "  Memory: %llu MB total, %llu MB free\n", mem.ullTotalPhys >> 20, mem.ullAvailPhys >> 20 );
     say( "  Processors: %lu\n", GetActiveProcessorCount( ALL_PROCESSOR_GROUPS ) );
 
+#ifdef F7_NATIVE_ARM
+    say( "  Probe code: native ARM64EC (no emulator under the probe itself; x86 CPU tests skipped)\n" );
+    (void)regs; (void)max_leaf; (void)max_ext; (void)xcr0; (void)osxsave; (void)ymm; (void)vendor; (void)brand;
+#else
     __cpuid( regs, 0 );
     max_leaf = regs[0];
     memcpy( vendor, &regs[1], 4 );
@@ -423,6 +433,7 @@ static void report_system(void)
              yes( cpu_avx ), yes( cpu_avx2 ), yes( (ebx7 >> 3) & 1 ), yes( (ebx7 >> 8) & 1 ),
              yes( (ebx7 >> 16) & 1 ), yes( osxsave ), yes( ymm ) );
     }
+#endif
 }
 
 static void report_environment(void)
@@ -942,6 +953,13 @@ static void report_vulkan(void)
 /* The console's processor (Zen 2) has instructions other processors lack; the Xbox Series runtimes do each in
    software after an illegal-instruction exception, and the title zeroes memory with clzero "all through a frame".
    Under the emulator each such exception is very costly, so read which ones the emulator runs itself. */
+#ifdef F7_NATIVE_ARM
+static int insn_missing = -1;
+static void report_console_instructions(void)
+{
+    say( "\nProcessor instructions of the console (Zen 2): not tested in the ARM64EC build\n" );
+}
+#else
 static volatile LONG insn_faulted;
 static volatile DWORD insn_length;
 
@@ -985,6 +1003,7 @@ static void report_console_instructions(void)
     TRY_INSN( "monitorx", 3, ".byte 0x0f, 0x01, 0xfa" : : "a" (p), "c" (0), "d" (0) );
     RemoveVectoredExceptionHandler( handler );
 }
+#endif
 
 /* A call that never returns leaves a report that just stops (10 Dec 2026, twice). This thread writes the stage the
    probe is stuck in, every 15 s, so the report says where it stopped. */
