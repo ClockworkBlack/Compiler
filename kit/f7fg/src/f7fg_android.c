@@ -60,6 +60,7 @@ static struct {
 
     /* The OpenGL ES context of the picture part. Used only with the timing part's lock held. */
     int egl_tried, egl_ok, native_fence;
+    EGLint (*dup_fence)(EGLDisplay, EGLSyncKHR); /* eglDupNativeFenceFDANDROID: the NDK's libEGL does not list it */
     EGLDisplay dpy;
     EGLContext ctx;
     EGLSurface surf;
@@ -144,7 +145,8 @@ static int egl_init(void)
         note("this phone's EGL cannot read hardware buffers");
         return 0;
     }
-    A.native_fence = has_ext(ext, "EGL_ANDROID_native_fence_sync");
+    A.dup_fence = (EGLint (*)(EGLDisplay, EGLSyncKHR))eglGetProcAddress("eglDupNativeFenceFDANDROID");
+    A.native_fence = has_ext(ext, "EGL_ANDROID_native_fence_sync") && A.dup_fence != NULL;
     if (!eglChooseConfig(A.dpy, cfg_attr, &cfg, 1, &n) || n < 1) { note("no OpenGL ES 3 config"); return 0; }
     A.ctx = has_ext(ext, "EGL_IMG_context_priority") ? eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr_high) : EGL_NO_CONTEXT;
     if (A.ctx == EGL_NO_CONTEXT) A.ctx = eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr);
@@ -329,7 +331,7 @@ static int flush_with_fence(void)
         if (sync != EGL_NO_SYNC_KHR) {
             int fd;
             glFlush();
-            fd = eglDupNativeFenceFDANDROID(A.dpy, sync);
+            fd = A.dup_fence(A.dpy, sync);
             eglDestroySyncKHR(A.dpy, sync);
             if (fd >= 0) return fd;
         }
