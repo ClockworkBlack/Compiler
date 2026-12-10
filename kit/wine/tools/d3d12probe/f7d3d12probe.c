@@ -29,6 +29,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define _WIN32_WINNT 0x0A00
 #include <windows.h>
+#include <errno.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "2"
+#define PROBE_VERSION "3"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -72,6 +73,8 @@ static void sum( const char *format, ... )
     va_end( args );
 }
 
+static int report_error;
+
 static void open_reports(void)
 {
     WCHAR exe[MAX_PATH], *slash;
@@ -89,9 +92,14 @@ static void open_reports(void)
         attr = FILE_ATTRIBUTE_DIRECTORY;
     if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
     {
-        wcscpy( report_paths[1], L"D:\\F7\\d3d12-probe.txt" );
-        if (!out_files[0] || _wcsicmp( report_paths[0], report_paths[1] ))
-            out_files[1] = _wfopen( report_paths[1], L"w" );
+        /* A new file name each run: a file left by an earlier run, or copied by another app, can refuse to be
+           overwritten and the report would be lost without a word (10 Dec 2026). */
+        SYSTEMTIME t;
+        GetLocalTime( &t );
+        swprintf( report_paths[1], MAX_PATH, L"D:\\F7\\d3d12-probe-%04u%02u%02u-%02u%02u%02u.txt",
+                  t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond );
+        out_files[1] = _wfopen( report_paths[1], L"w" );
+        if (!out_files[1]) report_error = errno;
     }
 }
 
@@ -1005,8 +1013,9 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
 
 finish:
     say( "\nSummary\n%s", summary );
-    if (out_files[1]) sum( "\nFull report: D:\\F7\\d3d12-probe.txt" );
-    else if (out_files[0]) sum( "\nFull report: d3d12-probe.txt next to the probe" );
+    if (out_files[1]) sum( "\nFull report: %ls (Download/F7 on the phone)", report_paths[1] );
+    else if (out_files[0]) sum( "\nFull report: d3d12-probe.txt next to the probe (not visible from Android)" );
+    if (!out_files[1]) sum( "\nNO REPORT FILE IN Download/F7 (error %d): send a screenshot of this box instead", report_error );
     show_summary( MB_ICONINFORMATION );
     release( first_adapter );
     release( factory1 );

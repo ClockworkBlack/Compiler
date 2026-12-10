@@ -299,4 +299,9 @@ Staged, not in the chain.
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | GX84 | Of the Xbox Series runtimes' two start checks (GX79), enhanced barriers pass on this phone and DirectX ray tracing does not: tier 0.0 with a Turnip, as expected (GX80). Whether Turnip lists ray queries and acceleration structures is still unread, since this report predates the Vulkan section; probe version 2 prints it. Free memory of 3.3 GB at the probe's start is another sign of how little room a second large program has [inferred]. | GX83, GX79, GX81 | Links 12, 15 |
+| GX85 | The owner's probe run of 10 Dec 2026 02:48 UTC (Banners-AIO v27 r2, Wrapper, `TU_DEBUG=noconform`, feature level 12_0, shader model 6.0) started `f7d3d12probe.exe` from the custom game's folder in the app's private storage, and the guest exited with status 0 after 21 s; the report the owner then uploaded, twice, is the one of 8 Dec 12:40 (version 1, no Vulkan section): the run of 10 Dec wrote no file in Download/F7 that was read, or could not overwrite the old one. The load order of `vulkan-1.dll` before `d3d12.dll` does not show which probe version ran, as the DXVK DXGI layer loads Vulkan first. The pad monitor of patch 0040 counted 159 stick events routed to player 1 in this run. | [F7] | The owner's launch trace and report, 10 Dec 2026 | Links 12, 15, 16 |
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GX86 | Probe version 3 writes `D:\\F7\\d3d12-probe-<date>-<time>.txt` anew each run, and its box says when no file could be opened. An overwrite of a file left by an earlier run or copied by another app can fail silently on Android storage [inferred, one run]. The copy beside the exe sits in the app's private folder and is unreadable from Android. | GX85 | Links 12, 15 |
 
