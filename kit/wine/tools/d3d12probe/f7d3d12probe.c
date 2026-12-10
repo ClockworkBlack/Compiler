@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "4"
+#define PROBE_VERSION "5"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -901,6 +901,25 @@ static void report_vulkan(void)
     (void)destroy;
 }
 
+/* A call that never returns leaves a report that just stops (10 Dec 2026, twice). This thread writes the stage the
+   probe is stuck in, every 15 s, so the report says where it stopped. */
+static DWORD WINAPI watchdog( LPVOID unused )
+{
+    const char *last = NULL;
+    DWORD since = GetTickCount();
+    for (;;)
+    {
+        Sleep( 5000 );
+        if (stage != last) { last = stage; since = GetTickCount(); continue; }
+        if (GetTickCount() - since >= 15000)
+        {
+            say( "\n[still in \"%s\" after %lu s: the call has not returned]\n", stage, (unsigned long)((GetTickCount() - since) / 1000) );
+            since = GetTickCount() - 5000;
+        }
+    }
+    return 0;
+}
+
 int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int show )
 {
     char fl_env[32] = "", sm_env[32] = "";
@@ -915,6 +934,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     quiet = cmdline && (wcsstr( cmdline, L"/quiet" ) || wcsstr( cmdline, L"--quiet" ));
     SetUnhandledExceptionFilter( crash_filter );
     open_reports();
+    CreateThread( NULL, 0, watchdog, NULL, 0, NULL );
     report_system();
     report_environment();
     report_adapters();
