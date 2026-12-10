@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "5"
+#define PROBE_VERSION "6"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -970,7 +970,14 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     probe_device( fl_set || sm_set ? "as the container configures it" : "as configured (no overrides set)", &configured );
     module_line( "d3d12core", GetModuleHandleW( L"d3d12core.dll" ) );
 
-    real_pass = fl_set || sm_set;
+    /* The second pass (the container's two overrides removed) ended the process silently at its first device on the
+       Banners-AIO with this container's VKD3D, twice (10 Dec 2026), so it runs only when asked: F7_PROBE_REAL=1. */
+    {
+        char ask[8] = "";
+        real_pass = (fl_set || sm_set) && GetEnvironmentVariableA( "F7_PROBE_REAL", ask, sizeof(ask) ) > 0 && ask[0] == '1';
+    }
+    if (!real_pass && (fl_set || sm_set))
+        say( "\nSecond device pass (overrides removed): skipped; add the container variable F7_PROBE_REAL=1 to run it\n" );
     memset( &real, 0, sizeof(real) );
     if (real_pass)
     {
