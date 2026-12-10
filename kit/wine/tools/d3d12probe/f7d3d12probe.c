@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "7"
+#define PROBE_VERSION "8"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -878,14 +878,14 @@ typedef int (*PFN_VK_ENUM_DEVICES)( void *, unsigned *, void ** );
 typedef int (*PFN_VK_ENUM_EXTS)( void *, const char *, unsigned *, F7_VK_EXT * );
 typedef void (*PFN_VK_GET_PROPS)( void *, void * );
 
-static int vk_read, vk_accel, vk_ray_query, vk_ray_pipeline, vk_deferred, vk_mesh;
+static int vk_read, vk_accel, vk_ray_query, vk_ray_pipeline, vk_deferred, vk_mesh, vk_host_memory;
 
 static void report_vulkan(void)
 {
     static const char *const wanted[] = {
         "VK_KHR_acceleration_structure", "VK_KHR_ray_query", "VK_KHR_ray_tracing_pipeline",
         "VK_KHR_deferred_host_operations", "VK_KHR_ray_tracing_maintenance1", "VK_EXT_mesh_shader",
-        "VK_KHR_fragment_shading_rate", "VK_EXT_descriptor_buffer" };
+        "VK_KHR_fragment_shading_rate", "VK_EXT_descriptor_buffer", "VK_EXT_external_memory_host" };
     HMODULE vk = LoadLibraryW( L"vulkan-1.dll" );
     PFN_VK_CREATE_INSTANCE create = vk ? (PFN_VK_CREATE_INSTANCE)(void *)GetProcAddress( vk, "vkCreateInstance" ) : NULL;
     PFN_VK_DESTROY_INSTANCE destroy = vk ? (PFN_VK_DESTROY_INSTANCE)(void *)GetProcAddress( vk, "vkDestroyInstance" ) : NULL;
@@ -930,10 +930,58 @@ static void report_vulkan(void)
         if (w == 2) vk_ray_pipeline = have;
         if (w == 3) vk_deferred = have;
         if (w == 5) vk_mesh = have;
+        if (w == 8) vk_host_memory = have;
     }
     vk_read = 1;
     free( list );
     (void)destroy;
+}
+
+/* The console's processor (Zen 2) has instructions other processors lack; the Xbox Series runtimes do each in
+   software after an illegal-instruction exception, and the title zeroes memory with clzero "all through a frame".
+   Under the emulator each such exception is very costly, so read which ones the emulator runs itself. */
+static volatile LONG insn_faulted;
+static volatile DWORD insn_length;
+
+static LONG WINAPI insn_filter( EXCEPTION_POINTERS *info )
+{
+    DWORD code = info->ExceptionRecord->ExceptionCode;
+    if (!insn_length) return EXCEPTION_CONTINUE_SEARCH;
+    if (code != EXCEPTION_ILLEGAL_INSTRUCTION && code != EXCEPTION_PRIV_INSTRUCTION && code != EXCEPTION_ACCESS_VIOLATION)
+        return EXCEPTION_CONTINUE_SEARCH;
+    insn_faulted = (LONG)code;
+    info->ContextRecord->Rip += insn_length;
+    insn_length = 0;
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+
+#define TRY_INSN(name, length, ...) do { \
+        insn_faulted = 0; insn_length = (length); \
+        __asm__ volatile ( __VA_ARGS__ ); \
+        insn_length = 0; \
+        say( "  %-10s %s\n", name, insn_faulted ? "NOT run by the emulator (raises an exception)" : "runs" ); \
+        if (insn_faulted) insn_missing++; \
+    } while (0)
+
+static int insn_missing = -1;
+
+static void report_console_instructions(void)
+{
+    static char line[128] __attribute__((aligned(64)));
+    void *handler = AddVectoredExceptionHandler( 1, insn_filter );
+    char *p = line;
+
+    say( "\nProcessor instructions of the console (Zen 2) that the Xbox Series runtimes need\n" );
+    if (!handler) { say( "  no exception handler: not tested\n" ); return; }
+    insn_missing = 0;
+    TRY_INSN( "clzero", 3, ".byte 0x0f, 0x01, 0xfc" : : "a" (p) : "memory" );
+    TRY_INSN( "extrq", 6, ".byte 0x66, 0x0f, 0x78, 0xc0, 0x08, 0x00" : : : "xmm0" );
+    TRY_INSN( "insertq", 6, ".byte 0xf2, 0x0f, 0x78, 0xc1, 0x08, 0x00" : : : "xmm0" );
+    TRY_INSN( "rdpid", 4, ".byte 0xf3, 0x0f, 0xc7, 0xf8" : : : "rax" );
+    TRY_INSN( "clwb", 4, ".byte 0x66, 0x0f, 0xae, 0x30" : : "a" (p) : "memory" );
+    TRY_INSN( "rdpru", 3, ".byte 0x0f, 0x01, 0xfd" : : "c" (0) : "rax", "rdx" );
+    TRY_INSN( "monitorx", 3, ".byte 0x0f, 0x01, 0xfa" : : "a" (p), "c" (0), "d" (0) );
+    RemoveVectoredExceptionHandler( handler );
 }
 
 /* A call that never returns leaves a report that just stops (10 Dec 2026, twice). This thread writes the stage the
@@ -1024,14 +1072,18 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     }
 
     report_vkd3d_log();
-
-    if (!quiet) present_test( &present );
-    else memset( &present, 0, sizeof(present) );
-
-    /* Vulkan last: with it first (version 3) the report ended after "d3d12.dll", before the SDK interface line
-       (10 Dec 2026); the instance is left alone for the same reason, and the exit cleans up. */
+    stage = "console instructions";
+    report_console_instructions();
     stage = "read Vulkan";
     report_vulkan();
+
+    /* The present test hung or ended the process four times on the Banners-AIO (10 Dec 2026): only when asked. */
+    memset( &present, 0, sizeof(present) );
+    {
+        char ask[8] = "";
+        if (!quiet && GetEnvironmentVariableA( "F7_PROBE_PRESENT", ask, sizeof(ask) ) > 0 && ask[0] == '1') present_test( &present );
+        else say( "\nPresent test: skipped; add the container variable F7_PROBE_PRESENT=1 to run it\n" );
+    }
 
     /* summary */
     ok12 = SUCCEEDED(configured.create[2]);
@@ -1064,6 +1116,10 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
                  yes( vk_accel ), yes( vk_ray_query ), yes( vk_ray_pipeline ), yes( vk_mesh ),
                  rt < 10 && vk_accel && vk_ray_query && vk_deferred && !vk_ray_pipeline
                      ? ": only vkd3d-proton's need for pipelines stands in the way" : "" );
+        if (vk_read)
+            sum( "  the game's own memory handed to the GPU without a copy (VK_EXT_external_memory_host): %s\n", yes( vk_host_memory ) );
+        if (insn_missing >= 0)
+            sum( "  console processor instructions the emulator does not run itself: %d of 7\n", insn_missing );
     }
     sum( "Tiled texture: %s; rasterizer-ordered views: %s%s\n",
          configured.ran && SUCCEEDED(configured.reserved_texture) ? "works" : "FAILS",
