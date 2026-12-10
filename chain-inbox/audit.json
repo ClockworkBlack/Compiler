@@ -2381,6 +2381,15 @@
    "notes": []
   },
   {
+   "id": "GX82",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:296",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B12.5"
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
