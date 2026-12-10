@@ -85,6 +85,21 @@ static struct {
     unsigned sample_tick, samples, cut_samples;
     float err_avg, bad_avg;
 
+    /* GPU time of one in-between frame, from the driver's timer query (GL_EXT_disjoint_timer_query), about once a
+       second: the push of the game frame and the whole interpolation, so what generating one frame costs the GPU. */
+    struct {
+        int tried, ok, pending, running;
+        GLuint query;
+        void (*gen)(GLsizei, GLuint *);
+        void (*del)(GLsizei, const GLuint *);
+        void (*begin)(GLenum, GLuint);
+        void (*end)(GLenum);
+        void (*get_u64)(GLuint, GLenum, uint64_t *);
+        void (*get_i)(GLuint, GLenum, GLint *);
+        unsigned count, disjoint;
+        double avg_ms, max_ms;
+    } gpu;
+
     /* For nativeStats: the counts at the last call. */
     f7fg_counts last;
     int64_t last_ns;
@@ -343,6 +358,53 @@ static int flush_with_fence(void)
     return -1;
 }
 
+/* ---- GPU timing ---- */
+
+#define F7_TIME_ELAPSED 0x88BF
+#define F7_QUERY_RESULT 0x8866
+#define F7_QUERY_AVAILABLE 0x8867
+#define F7_GPU_DISJOINT 0x8FBB
+
+static void gpu_timer_init(void)
+{
+    const char *ext;
+
+    if (A.gpu.tried) return;
+    A.gpu.tried = 1;
+    ext = (const char *)glGetString(GL_EXTENSIONS);
+    if (!ext || !has_ext(ext, "GL_EXT_disjoint_timer_query")) return;
+    A.gpu.gen = (void (*)(GLsizei, GLuint *))eglGetProcAddress("glGenQueriesEXT");
+    A.gpu.del = (void (*)(GLsizei, const GLuint *))eglGetProcAddress("glDeleteQueriesEXT");
+    A.gpu.begin = (void (*)(GLenum, GLuint))eglGetProcAddress("glBeginQueryEXT");
+    A.gpu.end = (void (*)(GLenum))eglGetProcAddress("glEndQueryEXT");
+    A.gpu.get_u64 = (void (*)(GLuint, GLenum, uint64_t *))eglGetProcAddress("glGetQueryObjectui64vEXT");
+    A.gpu.get_i = (void (*)(GLuint, GLenum, GLint *))eglGetProcAddress("glGetQueryObjectivEXT");
+    if (!A.gpu.gen || !A.gpu.begin || !A.gpu.end || !A.gpu.get_u64 || !A.gpu.get_i) return;
+    A.gpu.gen(1, &A.gpu.query);
+    A.gpu.ok = A.gpu.query != 0;
+}
+
+/* Reads the last timer query when the GPU has finished it; never waits. */
+static void gpu_timer_collect(void)
+{
+    GLint avail = 0, disjoint = 0;
+    uint64_t ns = 0;
+
+    if (!A.gpu.ok || !A.gpu.pending) return;
+    A.gpu.get_i(A.gpu.query, F7_QUERY_AVAILABLE, &avail);
+    if (!avail) return;
+    A.gpu.pending = 0;
+    glGetIntegerv(F7_GPU_DISJOINT, &disjoint);
+    if (disjoint) { A.gpu.disjoint++; return; } /* the GPU clock or power changed during the query: the number is void */
+    A.gpu.get_u64(A.gpu.query, F7_QUERY_RESULT, &ns);
+    {
+        double ms = (double)ns / 1e6;
+        A.gpu.avg_ms = A.gpu.count ? A.gpu.avg_ms + (ms - A.gpu.avg_ms) / 4.0 : ms;
+        if (ms > A.gpu.max_ms) A.gpu.max_ms = ms;
+        A.gpu.count++;
+    }
+}
+
 /* ---- what the timing part calls ---- */
 
 static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpolate, f7fg_buffer **out, int *out_fence)
@@ -360,8 +422,11 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
         if (r <= 0) { note("a game frame was not finished within 50 ms"); return -1; }
     }
     if (!gl_begin()) return -1;
+    gpu_timer_init();
+    gpu_timer_collect();
     if (ensure_core(w, h)) {
         GLuint tex = texture_of(buffer);
+        int timing = A.gpu.ok && !A.gpu.pending && interpolate && ((A.sample_tick + 1u) & 31u) == 0;
         if (A.core_debug != A.debug) {
             f7fg_params params;
             f7fg_default_params(&params);
@@ -370,22 +435,27 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
         }
         if (!tex) {
             note("a game frame's buffer could not be read (EGL error 0x%x)", eglGetError());
-        } else if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
-            rc = 0;
-            if (interpolate && f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, 0.5f) == 0) {
-                if ((++A.sample_tick & 31u) == 0) {
-                    float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
-                    A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
-                    A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
-                    A.samples++;
-                    if (bad > 0.6f) A.cut_samples++;
+        } else {
+            if (timing) { A.gpu.begin(F7_TIME_ELAPSED, A.gpu.query); A.gpu.running = 1; }
+            if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
+                rc = 0;
+                if (interpolate && f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, 0.5f) == 0) {
+                    if (A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; A.gpu.pending = 1; }
+                    if ((++A.sample_tick & 31u) == 0) {
+                        float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
+                        A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
+                        A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
+                        A.samples++;
+                        if (bad > 0.6f) A.cut_samples++;
+                    }
+                    *out = (f7fg_buffer *)A.ring[A.ring_next].buffer;
+                    A.ring_next = (A.ring_next + 1) % RING;
+                    *out_fence = flush_with_fence();
+                } else {
+                    glFlush();
                 }
-                *out = (f7fg_buffer *)A.ring[A.ring_next].buffer;
-                A.ring_next = (A.ring_next + 1) % RING;
-                *out_fence = flush_with_fence();
-            } else {
-                glFlush();
             }
+            if (A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; } /* nothing was drawn: the query stays unused */
         }
     }
     gl_end();
@@ -507,6 +577,8 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
     pthread_mutex_unlock(&A.note_lock);
     A.core_failed_w = A.core_failed_h = 0;
     A.samples = A.cut_samples = 0;
+    A.gpu.count = A.gpu.disjoint = 0;
+    A.gpu.avg_ms = A.gpu.max_ms = 0.0;
     f7fg_present_configure(enabled ? 1 : 0, min_gap_ms, max_gap_ms);
     f7fg_present_counts(&A.last);
     A.last_ns = now_ns();
@@ -516,7 +588,7 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
 JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, jclass cls)
 {
     f7fg_counts c;
-    char line[800], problem[260] = "", quality[160] = "";
+    char line[900], problem[260] = "", quality[160] = "", gpu[120] = "";
     int64_t now = now_ns();
     double seconds;
 
@@ -530,16 +602,21 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     if (A.samples)
         snprintf(quality, sizeof(quality), "; match error %.3f, badly matching blocks %.0f %%, taken for a cut %u of %u sampled",
                  (double)A.err_avg, (double)A.bad_avg * 100.0, A.cut_samples, A.samples);
+    if (A.gpu.count)
+        snprintf(gpu, sizeof(gpu), "; GPU %.2f ms per in-between frame (worst %.2f, %u sampled, %u voided by clock changes)",
+                 A.gpu.avg_ms, A.gpu.max_ms, A.gpu.count, A.gpu.disjoint);
+    else if (!A.gpu.ok && A.gpu.tried)
+        snprintf(gpu, sizeof(gpu), "; GPU time not measurable here (no timer query)");
     snprintf(line, sizeof(line),
              "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, overtaken %.1f, failed %.1f a second); "
-             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s",
+             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
              (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
              (double)(c.generated - A.last.generated) / seconds, (double)(c.real_shown - A.last.real_shown) / seconds,
              (double)(c.passed - A.last.passed) / seconds, (double)(c.real_dropped - A.last.real_dropped) / seconds,
              (double)(c.failed - A.last.failed) / seconds,
-             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, quality, problem);
+             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, gpu, quality, problem);
     A.last = c;
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);

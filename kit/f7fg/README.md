@@ -4,6 +4,17 @@ Written 10 Dec 2026. **Built and tested on a desktop; not yet run on the phone.*
 
 **First APK with it:** `GameNative-F7-9ee955d` (SHA-256 `9d4152481c7d8dfe4c8162f5d309c0e58b1faf6459949f89a3fa1353ebc945b5`), built from this repository's commit `0070390` on 10 Dec 2026 and handed to the owner; `libf7fg.so` and the menu text were checked inside the APK, and the daemon in that APK has the import layout described at the end of this page.
 
+## First run on the phone (10 Dec 2026, 17:58 UTC, APK 9ee955d)
+
+What the launch trace shows [F7]. The game itself never started (Rockstar's launcher stayed on screen and went still after about 2 minutes), so every number below is from the launcher's own picture:
+
+- **It is in.** `stand-ins taken 5 of 5`: the daemon's five look-ups all went through ours.
+- **The pacing is right.** The game frame landed 16.8 to 16.9 ms after its in-between frame, which is one refresh at 60 Hz, every 30 s window.
+- **It shows twice what is drawn.** Drawn 24.9 to 25.0 fps, shown 48.4 to 48.7 fps (in-between 23.5 to 23.7 a second, game frames after one 23.5 to 23.7, direct 1.3 to 1.5). No frame overtaken, none failed.
+- **CPU cost:** 0.61 to 0.91 ms of work a frame in our code (submitting the drawing; the GPU time is not in that number, and the next build reads it).
+- **Quality: no reading.** Match error 0.000, 0 % badly matching blocks, 0 of 71 sampled taken for a cut: the launcher picture was almost still. Whether it smears in a game is still unknown.
+- **Power:** 3.4 to 3.6 W in the launcher phase with it on against 2.2 to 2.7 W in the same phase of the earlier run with it off. The two runs differ in battery (38 % against 74 %), network and pad, so this is a lead, not a cost [inferred]. A fair reading needs the game running, once with it on and once off.
+
 ## What it is
 
 A frame generator of our own inside the F7 GameNative app. For a game capped at 30 it draws the frame halfway between every two game frames and shows it one screen refresh before the later one, so the screen shows 60. It needs no Lossless Scaling and uses no code, shader or file from it or from lsfg-vk. Everything here is this project's own code, GPL-3.0-or-later like the app it goes into.
@@ -55,7 +66,7 @@ Switched off, every call passes straight through.
 - **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
-What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.
+What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. From APK builds after 9ee955d the line also carries `GPU x ms per in-between frame`, read from the driver's timer query (EXT_disjoint_timer_query) on one frame in 32: multiply by the frames a second for the GPU share it takes. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.
 
 ## Building it into the app
 
