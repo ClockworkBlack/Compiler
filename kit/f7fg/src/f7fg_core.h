@@ -27,8 +27,8 @@ typedef struct f7fg_core f7fg_core;
 
 /* debug: 0 normal; 1 motion as colour; 2 trust (white = motion used, black = fall-back). */
 typedef struct f7fg_params {
-    float cut;        /* share of badly matching blocks (0..1) above which the two frames count as unrelated; default 0.2 */
-    float bad;        /* match error (0..1) from which a block counts as badly matching; default 0.012 */
+    float cut;        /* share of badly matching blocks (0..1) above which the two frames count as unrelated; default 0.6 */
+    float bad;        /* match error (0..1) from which a block counts as badly matching; default 0.03 */
     float trust_lo;   /* colour difference between the two motion samples where trust starts to fall; default 0.06 */
     float trust_hi;   /* ... and where it reaches zero; default 0.25 */
     float still_lo;   /* a pixel that changed less than this between the frames is kept as it is; default 0.010 */

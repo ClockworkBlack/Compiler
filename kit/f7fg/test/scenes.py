@@ -108,7 +108,11 @@ def scenes():
     yield ("sprites_pan16", with_sprites(view(w1, 300, 200), 0), with_sprites(view(w1, 316, 200), 1),
            with_sprites(view(w1, 308, 200), 0.5))
     yield "zoom4", view(w1, 300, 200, 1.00), view(w1, 300, 200, 1.04), view(w1, 300, 200, 1.02)
-    yield "cut", view(w1, 300, 200), view(w2, 700, 500), view(w2, 700, 500)
+    # A cut between unrelated pictures of different brightness, as from indoors to daylight.
+    bright = np.clip(1.0 - 0.8 * w2, 0, 1)
+    yield "cut", view(w1, 300, 200) * 0.6, view(bright, 700, 500), view(bright, 700, 500)
+    # Two unrelated pictures that look alike: hard to tell from fast motion; a mix for one frame is acceptable.
+    yield "cut_soft", view(w1, 300, 200), view(w2, 700, 500), view(w2, 700, 500)
 
     flat = np.full((H, W, 3), 0.35, dtype=np.float32)
 

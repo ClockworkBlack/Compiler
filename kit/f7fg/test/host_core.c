@@ -81,6 +81,8 @@ int main(int argc, char **argv)
     core = f7fg_core_create(w, h, 0, err, sizeof(err));
     if (!core) { fprintf(stderr, "core: %s\n", err); return 4; }
     f7fg_default_params(&params);
+    if (getenv("F7FG_BAD")) params.bad = (float)atof(getenv("F7FG_BAD")); /* for tuning by hand */
+    if (getenv("F7FG_CUT")) params.cut = (float)atof(getenv("F7FG_CUT"));
     if (argc > 6) params.debug = atoi(argv[6]);
     if (argc > 7) t = (float)atof(argv[7]);
     f7fg_core_set_params(core, &params);

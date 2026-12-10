@@ -74,6 +74,8 @@ class F7FrameGeneration(unittest.TestCase):
             self.assertGreaterEqual(ours, mix + gain, f"{name}: {ours:.2f} dB against a plain mix's {mix:.2f} dB")
         self.assertGreaterEqual(rows["still"][0], 60, "a still picture must come out unchanged")
         self.assertGreaterEqual(rows["cut"][2], 45, "at a cut the later frame must be shown, not a mix")
+        # Two unrelated pictures that look alike are not told from fast motion: a mix for one frame is accepted.
+        self.assertGreaterEqual(rows["cut_soft"][0], rows["cut_soft"][1] - 1.5)
 
 
 if __name__ == "__main__":

@@ -381,8 +381,10 @@ static int mip(int size, int level)
 
 void f7fg_default_params(f7fg_params *p)
 {
-    p->cut = 0.2f;
-    p->bad = 0.012f;
+    /* Cautious on purpose: calling ordinary motion a cut would show the later frame twice and so switch the
+       generation off without a word, while a missed cut only shows one mixed frame for a sixtieth of a second. */
+    p->cut = 0.6f;
+    p->bad = 0.03f;
     p->trust_lo = 0.06f;
     p->trust_hi = 0.25f;
     p->still_lo = 0.010f;

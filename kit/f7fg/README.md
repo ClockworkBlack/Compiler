@@ -47,12 +47,13 @@ Switched off, every call passes straight through.
   | Pan with a fixed HUD, 60 px | 30.7 | 20.7 |
   | Zoom, 4 % | 36.7 | 26.3 |
   | Three moving boxes on a still scene | 31.6 | 29.6 |
-  | A cut | the later frame, exactly | a mix |
+  | A cut to an unlike picture (dark to bright) | the later frame, exactly | a mix |
+  | A cut between two look-alike pictures | a mix for one frame | a mix |
 
 - **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
-What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem.
+What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.
 
 ## Building it into the app
 

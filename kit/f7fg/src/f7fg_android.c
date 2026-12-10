@@ -81,6 +81,9 @@ static struct {
     pthread_mutex_t note_lock;
     char note[240]; /* the last problem, for the trace */
     int64_t work_ns; /* smoothed time one frame spends in generate() */
+    /* Every 32nd in-between frame the picture part's own verdict is read back (a short GPU stall, about once a second). */
+    unsigned sample_tick, samples, cut_samples;
+    float err_avg, bad_avg;
 
     /* For nativeStats: the counts at the last call. */
     f7fg_counts last;
@@ -370,6 +373,13 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
         } else if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
             rc = 0;
             if (interpolate && f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, 0.5f) == 0) {
+                if ((++A.sample_tick & 31u) == 0) {
+                    float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
+                    A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
+                    A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
+                    A.samples++;
+                    if (bad > 0.6f) A.cut_samples++;
+                }
                 *out = (f7fg_buffer *)A.ring[A.ring_next].buffer;
                 A.ring_next = (A.ring_next + 1) % RING;
                 *out_fence = flush_with_fence();
@@ -496,6 +506,7 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
     A.note[0] = 0;
     pthread_mutex_unlock(&A.note_lock);
     A.core_failed_w = A.core_failed_h = 0;
+    A.samples = A.cut_samples = 0;
     f7fg_present_configure(enabled ? 1 : 0, min_gap_ms, max_gap_ms);
     f7fg_present_counts(&A.last);
     A.last_ns = now_ns();
@@ -505,7 +516,7 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
 JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, jclass cls)
 {
     f7fg_counts c;
-    char line[600], problem[260] = "";
+    char line[800], problem[260] = "", quality[160] = "";
     int64_t now = now_ns();
     double seconds;
 
@@ -516,16 +527,19 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     pthread_mutex_lock(&A.note_lock);
     if (A.note[0]) snprintf(problem, sizeof(problem), "; last problem: %s", A.note);
     pthread_mutex_unlock(&A.note_lock);
+    if (A.samples)
+        snprintf(quality, sizeof(quality), "; match error %.3f, badly matching blocks %.0f %%, taken for a cut %u of %u sampled",
+                 (double)A.err_avg, (double)A.bad_avg * 100.0, A.cut_samples, A.samples);
     snprintf(line, sizeof(line),
              "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, overtaken %.1f, failed %.1f a second); "
-             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s",
+             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
              (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
              (double)(c.generated - A.last.generated) / seconds, (double)(c.real_shown - A.last.real_shown) / seconds,
              (double)(c.passed - A.last.passed) / seconds, (double)(c.real_dropped - A.last.real_dropped) / seconds,
              (double)(c.failed - A.last.failed) / seconds,
-             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, problem);
+             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, quality, problem);
     A.last = c;
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);
