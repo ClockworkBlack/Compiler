@@ -37,7 +37,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "6"
+#define PROBE_VERSION "7"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -301,7 +301,42 @@ static void module_line( const char *label, HMODULE module )
     }
     GetModuleFileNameW( module, path, MAX_PATH );
     if (!memcmp( (const char *)module + 0x40, builtin, sizeof(builtin) )) kind = "Wine builtin";
-    say( "  %-12s %ls (%s)\n", label, path, kind );
+    {
+        WIN32_FILE_ATTRIBUTE_DATA info;
+        unsigned long long size = 0;
+        if (GetFileAttributesExW( path, GetFileExInfoStandard, &info ))
+            size = ((unsigned long long)info.nFileSizeHigh << 32) | info.nFileSizeLow;
+        say( "  %-12s %ls (%s, %llu bytes)\n", label, path, kind, size );
+    }
+}
+
+/* What vkd3d-proton wrote about ray tracing into its own log (VKD3D_LOG_FILE) while the devices were made:
+   "DXR support enabled", "DXR 1.1 ...", "Vulkan format N is not supported for RTAS VBO". Read at once, as the
+   probe has ended early on this phone. */
+static void report_vkd3d_log(void)
+{
+    char name[MAX_PATH];
+    HANDLE file;
+    static char text[1 << 20];
+    DWORD got = 0, i, start = 0;
+
+    if (GetEnvironmentVariableA( "VKD3D_LOG_FILE", name, sizeof(name) ) == 0) return;
+    file = CreateFileA( name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
+                        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL );
+    say( "\nvkd3d-proton's own log, the lines about ray tracing\n" );
+    if (file == INVALID_HANDLE_VALUE) { say( "  log not readable (error %lu)\n", GetLastError() ); return; }
+    ReadFile( file, text, sizeof(text) - 1, &got, NULL );
+    CloseHandle( file );
+    text[got] = 0;
+    for (i = 0; i <= got; i++)
+    {
+        if (text[i] != '\n' && text[i] != 0) continue;
+        text[i] = 0;
+        if (strstr( text + start, "DXR" ) || strstr( text + start, "RTAS" ) || strstr( text + start, "ray" ))
+            say( "  %.200s\n", text + start );
+        start = i + 1;
+    }
+    say( "  (log read: %lu bytes)\n", got );
 }
 
 /* ---- system ---- */
@@ -987,6 +1022,8 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
         restore_env( "VKD3D_FEATURE_LEVEL", fl_set ? fl_env : NULL );
         restore_env( "VKD3D_SHADER_MODEL", sm_set ? sm_env : NULL );
     }
+
+    report_vkd3d_log();
 
     if (!quiet) present_test( &present );
     else memset( &present, 0, sizeof(present) );
