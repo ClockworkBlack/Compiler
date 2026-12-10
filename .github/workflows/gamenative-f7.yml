@@ -127,6 +127,10 @@ jobs:
             yes | "$SDKMANAGER" --install "ndk;27.3.13750724" > /dev/null
             ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" bash tools/build-f7-redirect.sh
           fi
+          # Patch 0043's own frame generation: the same kind of prebuilt jniLib, from the kit's sources (kit/f7fg/src).
+          if [ -f tools/build-f7-fg.sh ]; then
+            ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" F7FG_SRC="$GITHUB_WORKSPACE/compiler/kit/f7fg/src" bash tools/build-f7-fg.sh
+          fi
       - name: Unit tests for the patched power control and download keep-awake
         working-directory: gn
         run: |
@@ -164,6 +168,7 @@ jobs:
           echo "Signer SHA-256: $GOT" | tee -a upstream.txt
           if [ -f gn/tools/build-f7-redirect.sh ]; then
             unzip -l out/*.apk | grep -q "lib/arm64-v8a/libf7redirect.so" || { echo "::error::libf7redirect.so is not in the APK"; exit 1; }
+            if [ -f gn/tools/build-f7-fg.sh ]; then unzip -l out/*.apk | grep -q "lib/arm64-v8a/libf7fg.so" || { echo "::error::libf7fg.so is not in the APK"; exit 1; }; fi
           fi
       - name: Check what Android will see when it installs the APK
         if: ${{ inputs.build_apk }}

@@ -1,0 +1,276 @@
+From 42bf5a6af4627415f5264a8669c989f80f8820fb Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 16:38:36 +0000
+Subject: [PATCH] F7: the project's own frame generation (libf7fg) in Gamescope
+ sessions, as a Frame generation arm and the FG 60 profile
+
+libf7fg stands in for five surface functions GameNative's display daemon looks up, draws the frame halfway
+between two game frames (a block-matching motion search in OpenGL ES) and shows it one refresh before the
+game frame, so a game capped at 30 is shown at 60. Its sources are in the Compiler repository (kit/f7fg);
+tools/build-f7-fg.sh builds them. No Lossless Scaling is needed and no code of it or of lsfg-vk is used.
+Off by default; switched off, every frame passes through untouched.
+---
+ .../app/gamenative/display/GameNativeDrm.kt   |  3 +
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   | 69 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7FrameGen.kt | 30 +++++++-
+ .../main/java/app/gamenative/f7/F7Session.kt  |  7 +-
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  6 +-
+ tools/build-f7-fg.sh                          | 20 ++++++
+ 6 files changed, 128 insertions(+), 7 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Fg.kt
+ create mode 100755 tools/build-f7-fg.sh
+
+diff --git a/app/src/main/java/app/gamenative/display/GameNativeDrm.kt b/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
+index dc39dd9c1..962be0b76 100644
+--- a/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
++++ b/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
+@@ -13,6 +13,9 @@ import com.winlator.widget.FrameRating
+ object GameNativeDrm {
+     init {
+         System.loadLibrary("gamenative_drm")
++        // F7: the project's own frame generation stands in for five surface functions the daemon looks up
++        // lazily, so it has to be in place before the daemon's first call.
++        runCatching { app.gamenative.f7.F7Fg.install() }
+     }
+ 
+     /** [nativeRetargetSurface] return when no daemon session is running. */
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+new file mode 100644
+index 000000000..28e9edc89
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -0,0 +1,69 @@
++package app.gamenative.f7
++
++import com.winlator.container.Container
++import timber.log.Timber
++
++/**
++ * F7 build: the project's own frame generation (libf7fg.so, source in the Compiler repository's kit/f7fg).
++ *
++ * In a Gamescope session GameNative's display daemon shows every game frame by putting its buffer on a
++ * surface layer. libf7fg stands in for five of the functions the daemon uses for that: for every game frame
++ * it draws the frame halfway between the one before and this one, shows that first and the game frame one
++ * refresh later, so a game capped at 30 is shown at 60. The picture is estimated from the two frames alone
++ * (a block-matching motion search in OpenGL ES): no Lossless Scaling, and no code from it or from lsfg-vk.
++ *
++ * Switched off, every frame passes through untouched.
++ */
++object F7Fg {
++    const val ARM = "f7fg2"
++
++    /** Why it can or cannot run, for the menus and the trace. */
++    @Volatile
++    var status: String = "not loaded"
++        private set
++
++    @Volatile private var slots = 0
++
++    /** Called from GameNativeDrm's initialiser right after the daemon's library loads, before any of its calls. */
++    @JvmStatic
++    fun install() {
++        if (slots > 0) return
++        status = runCatching {
++            System.loadLibrary("f7fg")
++            slots = nativeInstall()
++            when {
++                slots > 0 -> "ready"
++                slots == 0 -> "not possible: this GameNative's display daemon looks different from the one it was made for"
++                else -> "not possible: this Android lacks a function it needs (code $slots)"
++            }
++        }.getOrElse {
++            Timber.w(it, "F7 frame generation not loaded")
++            "not in this build (${it.javaClass.simpleName})"
++        }
++    }
++
++    val available: Boolean get() = slots > 0
++
++    /** At every session start: on only for a container that asks for it, in a Gamescope session. Returns a line for the trace. */
++    @JvmStatic
++    fun sessionStart(container: Container): String {
++        val wanted = F7FrameGen.current(container) == ARM
++        val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
++        val on = wanted && gamescope && available
++        if (available) runCatching { nativeConfigure(on, 22, 80, 0) }
++        return when {
++            !wanted -> "off"
++            !available -> "asked for, but $status"
++            !gamescope -> "asked for, but it needs the Gamescope display (set-up C); this session uses ${container.displayServer}"
++            else -> "on: frames 22 to 80 ms apart (12 to 45 a second) get an in-between frame"
++        }
++    }
++
++    /** The rates since the last call and the last problem, or null when it is not in use. */
++    @JvmStatic
++    fun stats(): String? = if (available) runCatching { nativeStats() }.getOrNull() else null
++
++    @JvmStatic private external fun nativeInstall(): Int
++    @JvmStatic private external fun nativeConfigure(enabled: Boolean, minGapMs: Int, maxGapMs: Int, debug: Int)
++    @JvmStatic private external fun nativeStats(): String
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+index a0b66d72b..02e46b576 100644
+--- a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
++++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+@@ -38,6 +38,7 @@ object F7FrameGen {
+ 
+     val arms = listOf(
+         Arm("off", "Off · the baseline, and every floor test", 0),
++        Arm(F7Fg.ARM, "F7 frame generation 2x · ours, no Lossless Scaling needed: 30 drawn, 60 shown (new: test it)", 0),
+         Arm("lsfg2", "LSFG 2x · 30 rendered, 60 shown: the first try (flow 0.50, performance mode, mailbox)", 2),
+         Arm("lsfg2q", "LSFG 2x quality · flow 0.80, performance mode off: smoother, more GPU work", 2, "0.80", false),
+         Arm("lsfg2fifo", "LSFG 2x FIFO · if mailbox tears or stutters (cap × 2 = 60 Hz)", 2, present = "fifo"),
+@@ -105,7 +106,9 @@ object F7FrameGen {
+     /** Applies one arm to the container; returns a note for the snackbar. Call off the main thread. */
+     fun apply(context: Context, container: Container, arm: Arm): String {
+         val lsfg = arm.multiplier >= 2
++        val own = arm.id == F7Fg.ARM
+         if (lsfg) blocker(container)?.let { return "$it Nothing changed." }
++        if (own) ownBlocker(container)?.let { return "$it Nothing changed." }
+         container.putExtra(LsfgVkManager.EXTRA_ARMED, lsfg.toString())
+         if (lsfg) {
+             container.putExtra(LsfgVkManager.EXTRA_MULTIPLIER, arm.multiplier.toString())
+@@ -116,29 +119,52 @@ object F7FrameGen {
+             container.putExtra("fpsLimiterEnabled", true)
+             container.putExtra("fpsLimiterTarget", 30)
+         }
++        if (own) {
++            // Ours doubles what the daemon shows: 30 drawn needs the cap at 30 and a 60 Hz panel to show 60 evenly.
++            container.putExtra("fpsLimiterEnabled", true)
++            container.putExtra("fpsLimiterTarget", 30)
++        }
+         container.putExtra(EXTRA, arm.id)
+         val notes = mutableListOf<String>()
+         // The panel must refresh at least as fast as the shown rate: 2x needs 60 Hz, 3x needs 120 Hz.
+         val panelOff = when {
+             arm.multiplier >= 3 -> listOf("hz30", "hz60")
++            own -> listOf("hz30", "hz120")
+             lsfg -> listOf("hz30")
+             else -> emptyList()
+         }
+         container.saveData()
+         panelOff.filter { container.getExtra("f7Test.$it", "") == "true" }.forEach {
+             F7Tests.setTestById(context, container, it, false)
+-            notes += "$it off (the panel must show ${arm.multiplier * 30} fps)"
++            notes += "$it off (the panel must show ${(if (own) 2 else arm.multiplier) * 30} fps)"
++        }
++        if (own && container.getExtra("f7Test.hz60", "") != "true") {
++            F7Tests.setTestById(context, container, "hz60", true)
++            notes += "screen held at 60 Hz (one refresh per shown frame)"
+         }
+         // The game's own frame generation is judged with vkd3d-proton's queues as they ship; a single-queue arm is a test of its own.
+-        F7Trace.step("F7 frame generation ${arm.id}", if (lsfg) "lsfg x${arm.multiplier} flow ${arm.flow} perf ${arm.performance} ${arm.present}, cap 30" else "lsfg off")
++        F7Trace.step(
++            "F7 frame generation ${arm.id}",
++            if (lsfg) "lsfg x${arm.multiplier} flow ${arm.flow} perf ${arm.performance} ${arm.present}, cap 30" else if (own) "ours x2, lsfg off, cap 30, 60 Hz" else "lsfg off",
++        )
+         return when {
+             arm.id == "off" -> "Frame generation off from the next Play."
++            own -> "F7 frame generation from the next Play: 30 drawn, 60 shown. The app's counter keeps counting drawn frames (30); " +
++                "the F7 fg lines in the trace show both." + (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
+             arm.id == "fsr3" -> "LSFG off. In the game set Frame Generation to FSR (the blue pop-up shows where). Never with LSFG."
+             else -> "LSFG ${arm.multiplier}x from the next Play: 30 rendered, ${arm.multiplier * 30} shown. Quick Menu (Back) › LSFG-VK changes it live." +
+                 (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
+         }
+     }
+ 
++    /** Why the project's own frame generation cannot run in this container, or null when it can. */
++    fun ownBlocker(container: Container): String? = when {
++        !F7Fg.available -> "F7 frame generation is ${F7Fg.status}."
++        !Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true) ->
++            "F7 frame generation needs the Gamescope display; this container uses ${container.displayServer}. Pick set-up C first."
++        else -> null
++    }
++
+     /** Turns frame generation off (Back to baseline, the Play and Cool 30 profiles: floors are proven without it). */
+     fun off(container: Container) {
+         if (current(container) == "off" && container.getExtra(LsfgVkManager.EXTRA_ARMED, "false") != "true") return
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index df2bb6439..820520fac 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -39,10 +39,12 @@ object F7Session {
+         runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+         runCatching { F7Memory.sessionStart(context) }.onFailure { Timber.w(it, "F7 memory not started") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
++        val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
++        if (ownFg != "off") F7Trace.step("F7 fg", ownFg)
+         val heatStep = test(container, "heatStep")
+         val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
+         val watt = test(container, "wattLog")
+-        Thread({ perfLoop(context, mine, heatStep, loadStep, watt) }, "F7PerfLog").apply { isDaemon = true }.start()
++        Thread({ perfLoop(context, mine, heatStep, loadStep, watt, ownFg.startsWith("on")) }, "F7PerfLog").apply { isDaemon = true }.start()
+     }
+ 
+     private fun test(container: Container, id: String) = container.getExtra("f7Test.$id", "") == "true"
+@@ -113,7 +115,7 @@ object F7Session {
+ 
+     private data class Window(val fps: Float, val watts: Double?, val headroom: Float? = null)
+ 
+-    private fun perfLoop(context: Context, mine: Int, heatStep: Boolean, loadStep: String, watt: Boolean) {
++    private fun perfLoop(context: Context, mine: Int, heatStep: Boolean, loadStep: String, watt: Boolean, ownFg: Boolean = false) {
+         val windows = mutableListOf<Window>()
+         var stepped = false
+         var early = false
+@@ -140,6 +142,7 @@ object F7Session {
+                 val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+                 runCatching { F7Trace.step("F7 input", F7Input.summary()) }
+                 F7Memory.tick(context)
++                if (ownFg) F7Fg.stats()?.let { F7Trace.step("F7 fg", it) }
+                 if (m != null) {
+                     steady = if (m.fps >= 28f) steady + 1 else 0
+                     if (!inGame && steady >= 2) { inGame = true; F7Trace.step("F7 perf", "steady play reached: the 5-minute summaries and the early warning's baseline start here") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 0f030d219..e1d37b018 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -117,8 +117,8 @@ object F7Tests {
+                 "Early heat warning… (acts on rising GPU load)",
+                 "Controller check… (what Android sees, the pad settings)",
+                 "Memory… (free RAM, stop other apps, why a session ended)",
+-                "Frame generation… (LSFG 2x on the held 30, or the game's FSR 3)",
+-                "FG 60 profile (Cool 30 + LSFG 2x: 30 rendered, 60 shown)",
++                "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)",
++                "FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -519,7 +519,7 @@ object F7Tests {
+                     container.putExtra(F7Guide.EXTRA, "cool30")
+                     container.saveData()
+                 }
+-                val fgNote = if (frameGen) " " + F7FrameGen.apply(context, container, F7FrameGen.arms.first { it.id == "lsfg2" }) else ""
++                val fgNote = if (frameGen) " " + F7FrameGen.apply(context, container, F7FrameGen.arms.first { it.id == F7Fg.ARM }) else ""
+                 F7Trace.step("F7 profile", if (frameGen) "fg60" else if (cool) "cool30" else if (play) "play" else "diagnose")
+                 (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+diff --git a/tools/build-f7-fg.sh b/tools/build-f7-fg.sh
+new file mode 100755
+index 000000000..183a3bf07
+--- /dev/null
++++ b/tools/build-f7-fg.sh
+@@ -0,0 +1,20 @@
++#!/usr/bin/env bash
++# Builds libf7fg.so (the F7 build's own frame generation) for arm64 into app/src/main/jniLibs, which is what
++# the app packages. The sources live in the Compiler repository (kit/f7fg/src); pass their folder in F7FG_SRC,
++# or copy them to app/src/main/cpp/f7fg. Same toolchain as tools/build-f7-redirect.sh.
++set -euo pipefail
++
++APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++SRC="${F7FG_SRC:-$APP/app/src/main/cpp/f7fg}"
++NDK="${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk/27.3.13750724}"
++HOST_TAG="${HOST_TAG:-$(ls "$NDK/toolchains/llvm/prebuilt" | head -n 1)}"
++BIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG/bin"
++out="$APP/app/src/main/jniLibs/arm64-v8a/libf7fg.so"
++
++[ -f "$SRC/f7fg_android.c" ] || { echo "no sources in $SRC (set F7FG_SRC to the Compiler repository's kit/f7fg/src)" >&2; exit 1; }
++"$BIN/clang" --target=aarch64-linux-android26 -shared -fPIC -O2 -Wall -Wextra -Werror=implicit-function-declaration \
++    -fvisibility=hidden -Wl,-z,max-page-size=16384 -Wl,--no-undefined \
++    -o "$out" "$SRC/f7fg_android.c" "$SRC/f7fg_core.c" "$SRC/f7fg_present.c" "$SRC/f7fg_hook.c" \
++    -landroid -llog -lEGL -lGLESv3 -ldl
++
++echo "built: $out"
+-- 
+2.43.0
+

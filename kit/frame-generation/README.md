@@ -1,5 +1,9 @@
 # Frame generation for GTA V Enhanced on the Fold 7
 
+## Our own generator (patch 0043, 10 Dec)
+
+No Lossless Scaling needed: **Frame generation… › F7 frame generation 2x**, and **FG 60 profile** now uses it. How it works, its limits and its tests: [kit/f7fg](../f7fg/README.md). Built and tested on a desktop; not yet run on the phone.
+
 ## In the F7 app (patch 0042, from APK builds after 10 Dec)
 
 GTA V's menu › **Try a GTA V set-up** › **Frame generation…**: Off, LSFG 2x (first try), LSFG 2x quality, LSFG 2x FIFO, LSFG 3x (needs More tests › Screen at 120 Hz), or the game's own FSR 3 (LSFG off; a blue pop-up shows the in-game steps). **FG 60 profile** in the same menu = Cool 30 plus LSFG 2x. Play, Cool 30 and Back to baseline switch it off. If LSFG cannot run, the app says why (not a Bionic container, Lossless Scaling not owned or not installed). Change it live in the game: Quick Menu (Back) › LSFG-VK.

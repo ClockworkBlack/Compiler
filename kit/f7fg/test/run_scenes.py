@@ -1,0 +1,46 @@
+"""Runs every scene through host_core and prints the quality next to two plain alternatives.
+
+  python3 run_scenes.py /path/to/host_core [out_dir_for_png]
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+import scenes as S
+
+
+def run(binary, out_dir=None, debug=0):
+    rows = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name, a, b, truth in S.scenes():
+            a8, b8, t8 = S.to_rgba(a), S.to_rgba(b), S.to_rgba(truth)
+            (tmp / "a.rgba").write_bytes(a8.tobytes())
+            (tmp / "b.rgba").write_bytes(b8.tobytes())
+            r = subprocess.run([binary, str(S.W), str(S.H), str(tmp / "a.rgba"), str(tmp / "b.rgba"), str(tmp / "o.rgba"), str(debug)],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                raise RuntimeError(f"{name}: host_core failed: {r.stderr.strip()}")
+            o8 = np.frombuffer((tmp / "o.rgba").read_bytes(), dtype=np.uint8).reshape(S.H, S.W, 4)
+            blend = ((a8.astype(np.uint16) + b8.astype(np.uint16) + 1) // 2).astype(np.uint8)
+            rows.append((name, S.psnr(o8, t8), S.psnr(blend, t8), S.psnr(b8, t8), S.psnr(o8, b8), r.stdout.strip()))
+            if out_dir:
+                from PIL import Image
+                d = Path(out_dir)
+                d.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(o8[..., :3]).save(d / f"{name}-out.png")
+                Image.fromarray(t8[..., :3]).save(d / f"{name}-truth.png")
+                diff = np.abs(o8[..., :3].astype(np.int16) - t8[..., :3].astype(np.int16)).astype(np.uint8)
+                Image.fromarray(np.clip(diff.astype(np.uint16) * 4, 0, 255).astype(np.uint8)).save(d / f"{name}-diff.png")
+    return rows
+
+
+if __name__ == "__main__":
+    rows = run(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    print(f"{'scene':14} {'ours':>7} {'mix':>7} {'repeat':>7}   (dB against the true middle frame; higher is better)")
+    for name, ours, blend, rep, _, info in rows:
+        print(f"{name:14} {ours:7.2f} {blend:7.2f} {rep:7.2f}   {info.split('|')[0].strip()}")
+    print(rows[0][5])

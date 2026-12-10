@@ -1,0 +1,47 @@
+name: F7 frame generation (kit/f7fg)
+
+# The project's own frame generation: its desktop tests (the picture part on Mesa's software OpenGL ES, the
+# timing part against stand-ins for the display daemon and Android, the import hook) and a compile for Android
+# with the NDK. Fast, so a mistake shows here in two minutes instead of in the 35-minute APK build.
+
+on:
+  push:
+    paths: ["kit/f7fg/**", ".github/workflows/f7fg.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Mesa's software OpenGL ES and the Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgles2 libegl-dev libgles-dev libgl1-mesa-dri python3-numpy python3-pil
+      - name: Run the tests
+        working-directory: kit/f7fg/test
+        run: python3 -m unittest -v test_f7fg
+
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile libf7fg.so for arm64 with the NDK
+        run: |
+          set -e
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          "$BIN/clang" --version | head -1
+          cd kit/f7fg/src
+          "$BIN/clang" --target=aarch64-linux-android26 -shared -fPIC -O2 -Wall -Wextra -Werror \
+            -fvisibility=hidden -Wl,-z,max-page-size=16384 -Wl,--no-undefined \
+            -o "$RUNNER_TEMP/libf7fg.so" f7fg_android.c f7fg_core.c f7fg_present.c f7fg_hook.c \
+            -landroid -llog -lEGL -lGLESv3 -ldl
+          "$BIN/llvm-readelf" --dyn-syms "$RUNNER_TEMP/libf7fg.so" | grep -E "Java_app_gamenative_f7_F7Fg" | awk '{print $8}'
+          test "$("$BIN/llvm-readelf" --dyn-syms "$RUNNER_TEMP/libf7fg.so" | grep -c "FUNC.*GLOBAL.*Java_app_gamenative_f7_F7Fg")" = 3
+          ls -la "$RUNNER_TEMP/libf7fg.so"
