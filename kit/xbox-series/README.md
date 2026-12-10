@@ -126,6 +126,19 @@ So the fork I proposed to write exists twice over. What I wrote under "The secon
 
 **Where the files come from, and the risk [report].** The build in circulation is a leak (version 1.0.2.1, about 209 GB, online since 20 Nov). On 24 Nov GitHub removed 3,007 repositories on one notice from Take-Two, and others since. Fake installers carry malware: NordVPN found a kit with a cookie stealer named "GTA6 Keygen.exe" and a wallet drainer, and "any website offering an easy GTA 6 PC download or installer should be treated as a likely scam". A `setup.exe` run in GameNative runs as the app: it can reach the app's saved Steam sign-in and the phone's Download folder. A fork of these runtimes in the owner's GitHub account would stand in the line of those notices. No game file or installer is fetched, opened or kept by a session here.
 
+## Deep research of 10 Dec 2026: Project GTAC, recompiling, and what is verified
+
+107 agents read 24 sources and checked 25 claims against each other; 22 stood, 3 were refuted. Findings:
+
+- **Project GTAC is unverified.** Its team, LLVM recompiler, memory design, speeds and release are the project's own words (press and a private Discord clip). The largest community index of GTA VI reverse-engineering work never mentions it. Read my earlier lines about it ("native, with CPU recompilation", "66–69 fps", "about 2.5 times") as claims, not facts.
+- **Every surviving working route is a runtime layer, not a recompiler:** VIctory and its forks (victory-rx580, deVIant, LarpCity, MiniXS) run the console's x86-64 code directly on an x86 PC and recompile only the shaders (RDNA2 binaries to DXIL). The one "native recompilation" project that was verified to exist, Leonida, was removed on 24 Nov without any verified result.
+- **Take-Two's takedowns hit both kinds:** 3,007 repositories on 24 Nov (Leonida), about 2,700 (VIctory and forks) on 1 Dec, the macOS fork on 3 Dec. GitHub acted on the copyright claims and found no sufficient ground for the anti-circumvention claim.
+- **The closest thing to our phone: xbox-gdk-android** (HXCK3D-off). It runs the title's x86-64 code in-process through FEXCore, answers platform calls with HLE shims and draws with a Vulkan backend: no Wine, no vkd3d-proton. It is a proof of concept with a black screen, about 5 % of the way to a first frame by its own estimate. Its path does not need D3D12's barycentrics or mesh shader features at all.
+- **Static recompilation is proven only for older consoles** (XenonRecomp and ReXGlue for the Xbox 360, N64Recomp). They emit C or C++ one instruction at a time, solve jump tables per game by heuristics, look up indirect calls in a table, take shaders through a separate game-specific recompiler, and borrow the OS and GPU layers from Xenia. SIMD goes through intrinsics, and ARM64 through SIMDe.
+- **A recompile has run on an Adreno 8xx phone:** an unofficial Android port of Unleashed Recompiled (Sonic Unleashed) runs as a native ARM64 program, with the user's own game files. Its driver details were refuted; only the existence of working builds stands.
+- **No maintained x86-64 to LLVM lifter exists at game scale:** McSema was archived in Aug 2022. Whether remill, anvill, RetDec or Rellume can lift a modern AVX2 game binary is unverified.
+- **Not answered by any source:** realistic team sizes, the re3/reVC outcome for recompiled output, and the cost of lifting a very large x86-64 binary.
+
 ## Better ideas than running LarpCity or MiniXS as they are (10 Dec 2026; all [inferred], none built)
 
 LarpCity was designed for a Windows PC: an x86-64 processor like the console's, and a graphics card with memory of its own. On this phone both assumptions turn against it. Everything is x86-64 code that FEX must translate, the runtime and vkd3d-proton included, and the copies it keeps for a separate graphics card are a second copy in the one memory the phone has. Read in its source at `f6ce6b9`:
