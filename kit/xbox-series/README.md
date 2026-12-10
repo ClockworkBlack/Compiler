@@ -91,6 +91,41 @@ Right after making the Direct3D 12 device, both LarpCity (`f6ce6b9`) and MiniXS 
 
 **What we expect:** until a driver for the Adreno 830 lists barycentrics, no runtime gets past its start on this phone, with any amount of free memory.
 
+## Looking for a playable local route (10 Dec 2026, second pass)
+
+**The result first: the game can most likely be made to start and draw on this phone, with open-source work that already exists. Nothing found makes it playable the way GTA V and Ocarina are. The measured results of weaker PCs put the phone at about 3 to 8 frames a second [inferred].**
+
+**Both start gates are already solved in software, by other forks.** Two forks of VIctory run on graphics cards with no mesh shaders, no barycentrics and no ray tracing:
+
+| Fork | Read at | What it does | Its own measurement |
+|---|---|---|---|
+| [bymsec/victory-rx580](https://github.com/bymsec/victory-rx580) ("Old Wolf") | `533901a`, 10 Dec | Mesh shaders become a compute pass plus a pass-through vertex shader, turned on by itself when the device has mesh shader tier 0 (`set_emulate_mesh`); barycentrics come from that vertex shader with `VICTORY_PASCAL_BARY=1`; ambient light in place of ray tracing; passes can be left out by shader, live | RX 580 8 GB, i5-9600K, 32 GB: 10–13 fps at 2/3 render scale; "about 20 to 23 GB of RAM in use" [other] |
+| the same, `docs/IGPU.md` | the same | For a GPU that shares the system's memory: the game's own pages opened as a GPU heap instead of copied (`VICTORY_XMEM_COMMIT`, `VICTORY_INPLACE`) | Ryzen 5 5560U with Vega 6, 16 GB: the process fell from about 12.9 to 10.8 GB; the prologue ran 4–6 fps [other] |
+| [DanShag/deVIant](https://github.com/DanShag/deVIant) | `47c2737`, 7 Dec | "Portable mesh pipeline" for cards without mesh shaders | GTX 1070 8 GB, 32 GB, Series S profile: 8.8–9.0 fps on a street, 10–12 indoors; about 68 % of the frame time is outside the mesh work (CPU recording, compute and copy passes) [other] |
+
+So the fork I proposed to write exists twice over. What I wrote under "The second gate" ("no switch skips it", "nobody has done it") holds for LarpCity and MiniXS only.
+
+**What stronger hardware gets [report], all through compatibility layers unless said:**
+
+| Hardware | Result |
+|---|---|
+| Legion Go S handheld: Ryzen Z1 Extreme, 32 GB, SteamOS, 30 W on battery | about 17 fps in demanding areas, 22 in lighter ones; about 40 with frame generation |
+| RTX 3070 Ti, 1080p, ray tracing and frame generation off | 26–27 fps |
+| RTX 5080, 4K, ray tracing, DLSS Performance | 30–50 fps |
+| RTX 2070 Super with a Core i7-10700, 4K with DLSS: **Project GTAC**, a closed "native" port with CPU recompilation, unverified, no build or source published | 66–69 fps; 15–16.3 GB of RAM and 6.5–7.3 GB of graphics memory in use |
+
+**Where the phone sits [inferred].** Its GPU lacks mesh shaders and barycentrics, so it takes the emulated path, like the GTX 1070 and RX 580 (8.8–13 fps). Both of those are stronger than the Adreno 830 and each has a desktop processor running the runtime natively, while the phone runs the runtime, the game and vkd3d-proton through FEX and holds about 5 W bare. It is stronger than the Vega 6 laptop (4–6 fps). The handheld's 17–22 fps came with native mesh shaders, a native x86 processor and 30 W. **So: about 3 to 8 fps, and with frame generation twice as many shown.** Memory is a second wall: 10.8 GB for the process alone on the 16 GB laptop, against 15 GB here with Android in it.
+
+**What would make it playable, in order of weight:**
+
+1. **A native-efficiency build instead of a compatibility layer.** Project GTAC's claim is about 2.5 times the frame rate of the layers on a weaker card. Scaled to this phone at about 540p with a cooler, that arithmetic lands near 20 to 30 fps [inferred, from one unverified claim]. Its memory use (about 22 GB of RAM and graphics memory together) would still not fit without a Series S profile. It is closed; the official PC version (press reports: 2027; none announced) is the same kind of program and would run in GameNative the way GTA V Enhanced does.
+2. **The layers getting cheaper.** They went from about 1 fps on 20 Nov to 26–27 fps on an RTX 3070 Ti by 6 Dec. deVIant's own goal for a GTX 1070 is 15–20 fps.
+3. **Our side, ready for either:** the runtime built as ARM64EC (the 68 % of the frame that is the runtime's own work would leave FEX), an ARM64X VKD3D, the memory sweep (patch 0041), the cooler, a cap of 20.
+
+**A first real measurement is possible now** with Old Wolf's own program (`victory.exe run <game folder> --console series-s --execute` in Edit container › General › **Exec Arguments**, with `VICTORY_PASCAL_BARY=1` and the variables of its `docs/IGPU.md`). It would be a test that ends in a frame rate, not a way to play.
+
+**Where the files come from, and the risk [report].** The build in circulation is a leak (version 1.0.2.1, about 209 GB, online since 20 Nov). On 24 Nov GitHub removed 3,007 repositories on one notice from Take-Two, and others since. Fake installers carry malware: NordVPN found a kit with a cookie stealer named "GTA6 Keygen.exe" and a wallet drainer, and "any website offering an easy GTA 6 PC download or installer should be treated as a likely scam". A `setup.exe` run in GameNative runs as the app: it can reach the app's saved Steam sign-in and the phone's Download folder. A fork of these runtimes in the owner's GitHub account would stand in the line of those notices. No game file or installer is fetched, opened or kept by a session here.
+
 ## Better ideas than running LarpCity or MiniXS as they are (10 Dec 2026; all [inferred], none built)
 
 LarpCity was designed for a Windows PC: an x86-64 processor like the console's, and a graphics card with memory of its own. On this phone both assumptions turn against it. Everything is x86-64 code that FEX must translate, the runtime and vkd3d-proton included, and the copies it keeps for a separate graphics card are a second copy in the one memory the phone has. Read in its source at `f6ce6b9`:
