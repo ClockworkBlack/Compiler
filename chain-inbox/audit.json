@@ -2404,6 +2404,22 @@
    "notes": []
   },
   {
+   "id": "GX85",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:302",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
+   "id": "GX86",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:306",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
