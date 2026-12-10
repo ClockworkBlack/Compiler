@@ -900,6 +900,18 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     }
     sum( "Shader model %d.%d; ray tracing tier %d.%d; mesh shaders tier %d\n", configured.sm >> 4, configured.sm & 0xf,
          configured.o5.RaytracingTier / 10, configured.o5.RaytracingTier % 10, configured.o7.MeshShaderTier );
+    /* The Xbox Series runtimes (VIctory, LarpCity, MiniXS) need enhanced barriers and DirectX ray tracing:
+       tier 1.1 to light the world, 1.0 runs dark, none stops them (exit 78). Read on the real pass if there is one. */
+    {
+        const struct caps *x = real_pass ? &real : &configured;
+        int rt = x->o5.RaytracingTier;
+        int barriers = SUCCEEDED(x->hr_o12) && x->o12.EnhancedBarriersSupported;
+        sum( "Xbox Series runtimes (LarpCity, MiniXS): %s\n",
+             !barriers ? "NO: no enhanced barriers"
+             : rt >= 11 ? "the device passes their start check (ray tracing 1.1, enhanced barriers)"
+             : rt >= 10 ? "would start dark: ray tracing tier 1.0 only"
+             : "NO: no DirectX ray tracing on this driver (they stop with exit 78)" );
+    }
     sum( "Tiled texture: %s; rasterizer-ordered views: %s%s\n",
          configured.ran && SUCCEEDED(configured.reserved_texture) ? "works" : "FAILS",
          yes( configured.o.ROVsSupported ),
