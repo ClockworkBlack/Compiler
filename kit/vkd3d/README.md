@@ -28,3 +28,7 @@ Use this version only in containers for the probe and the Xbox Series runtimes. 
 ## What it does not show
 
 Whether a runtime's first 3D scene works: `rayTraversalPrimitiveCulling` stays off, and whether the runtimes ever call `DispatchRays` is unread. Memory, about 95,000 pipelines and speed stand as before.
+
+## ARM64X package (10 Dec 2026)
+
+The same workflow's `arm64x` job builds the patched vkd3d-proton by upstream's recipe (`build-arm64x.txt`, llvm-mingw 20260908) and packs `vkd3d-proton-f7-arm64x-v3.1-<code>.wcp` (`system32`: ARM64X `d3d12.dll`, `d3d12core.dll`; `syswow64`: x86), on `refs/builds/f7-vkd3d-arm64x`. The CI log shows both DLLs as `COFF-ARM64X` (machine 0xA64E) with ARM64 and ARM64EC code maps. **Not run on the phone.** Only an ARM64 or ARM64EC program loads it natively; x86 games under FEX use the x64 package. Test it with the ARM64EC probe (`f7d3d12probe-arm64ec.exe`, probe version 10): import the `.wcp`, set VKD3D Version to `v3.1-f7-arm64x-9001`, run the probe; the report line "Probe code: native ARM64EC" confirms the build, and the device sections show whether d3d12 loaded.
