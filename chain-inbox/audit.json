@@ -2683,6 +2683,15 @@
    "notes": []
   },
   {
+   "id": "GX124",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:393",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time"
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
