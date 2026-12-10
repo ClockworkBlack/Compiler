@@ -2527,6 +2527,20 @@
    "notes": []
   },
   {
+   "id": "GX102",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:343",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GX103",
+   "where": "chain-inbox/2026-12-08-existing-container/README.md:347",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
