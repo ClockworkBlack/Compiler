@@ -1,4 +1,4 @@
-From 42bf5a6af4627415f5264a8669c989f80f8820fb Mon Sep 17 00:00:00 2001
+From a41729c2adec1602cc0f412c787905b8cfd8f088 Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Thu, 10 Dec 2026 16:38:36 +0000
 Subject: [PATCH] F7: the project's own frame generation (libf7fg) in Gamescope
@@ -11,12 +11,12 @@ tools/build-f7-fg.sh builds them. No Lossless Scaling is needed and no code of i
 Off by default; switched off, every frame passes through untouched.
 ---
  .../app/gamenative/display/GameNativeDrm.kt   |  3 +
- app/src/main/java/app/gamenative/f7/F7Fg.kt   | 69 +++++++++++++++++++
- .../main/java/app/gamenative/f7/F7FrameGen.kt | 30 +++++++-
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   | 79 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7FrameGen.kt | 30 ++++++-
  .../main/java/app/gamenative/f7/F7Session.kt  |  7 +-
  .../main/java/app/gamenative/f7/F7Tests.kt    |  6 +-
- tools/build-f7-fg.sh                          | 20 ++++++
- 6 files changed, 128 insertions(+), 7 deletions(-)
+ tools/build-f7-fg.sh                          | 20 +++++
+ 6 files changed, 138 insertions(+), 7 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Fg.kt
  create mode 100755 tools/build-f7-fg.sh
 
@@ -36,10 +36,10 @@ index dc39dd9c1..962be0b76 100644
      /** [nativeRetargetSurface] return when no daemon session is running. */
 diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
 new file mode 100644
-index 000000000..28e9edc89
+index 000000000..c24c87f95
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,79 @@
 +package app.gamenative.f7
 +
 +import com.winlator.container.Container
@@ -86,10 +86,20 @@ index 000000000..28e9edc89
 +
 +    val available: Boolean get() = slots > 0
 +
++    /**
++     * The daemon's library loads when the app first touches GameNativeDrm, which is normally at a Gamescope
++     * session's start. The menus ask earlier, so this touches it: its initialiser loads both libraries.
++     */
++    @JvmStatic
++    fun ensureLoaded() {
++        if (slots <= 0) runCatching { app.gamenative.display.GameNativeDrm.gameContentSeen }
++    }
++
 +    /** At every session start: on only for a container that asks for it, in a Gamescope session. Returns a line for the trace. */
 +    @JvmStatic
 +    fun sessionStart(container: Container): String {
 +        val wanted = F7FrameGen.current(container) == ARM
++        if (wanted) ensureLoaded()
 +        val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
 +        val on = wanted && gamescope && available
 +        if (available) runCatching { nativeConfigure(on, 22, 80, 0) }
@@ -110,7 +120,7 @@ index 000000000..28e9edc89
 +    @JvmStatic private external fun nativeStats(): String
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
-index a0b66d72b..02e46b576 100644
+index a0b66d72b..2d1191153 100644
 --- a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
 @@ -38,6 +38,7 @@ object F7FrameGen {
@@ -177,7 +187,7 @@ index a0b66d72b..02e46b576 100644
  
 +    /** Why the project's own frame generation cannot run in this container, or null when it can. */
 +    fun ownBlocker(container: Container): String? = when {
-+        !F7Fg.available -> "F7 frame generation is ${F7Fg.status}."
++        !F7Fg.also { it.ensureLoaded() }.available -> "F7 frame generation is ${F7Fg.status}."
 +        !Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true) ->
 +            "F7 frame generation needs the Gamescope display; this container uses ${container.displayServer}. Pick set-up C first."
 +        else -> null
