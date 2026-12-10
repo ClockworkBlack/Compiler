@@ -25,6 +25,18 @@ None ships game files. Each needs **your own copy of the game, unpacked** (the f
 | An x86-64 CPU; the runtime guards the game's memory with page faults, "far more costly under Wine" | every instruction goes through FEX, and each fault through Wine on top | slow |
 | Speed on a PC: an RTX 3070 Ti measured 20.9 to 23.4 fps median in LarpCity's own A/B [other] | the Adreno 830 is a fraction of that card | single digits at best [inferred] |
 
+## The Wine/Proton route, and the one way through it
+
+GameNative **is** the Wine/Proton route: Wine, FEX and vkd3d-proton, the same parts LarpCity's Linux package runs on. The block sits in one place inside it:
+
+- LarpCity's source traces rays **inline** (ray queries in its shaders, and it builds the acceleration structures); it creates no ray-tracing pipeline objects (read at `f6ce6b9`).
+- **vkd3d-proton** reports DirectX ray tracing only when the Vulkan driver has ray-tracing **pipelines** too: it does not even ask for acceleration structures without them (read in `libs/vkd3d/device.c` at `91320c7`, 7 Dec).
+- **Turnip** on this phone most likely offers ray queries and acceleration structures (chain D12.73) but no ray-tracing pipelines (chain D12.14).
+
+So a **vkd3d-proton patched to report ray tracing tier 1.1 on a ray-query-only driver**, imported into GameNative like any other VKD3D version, could pass the runtimes' start check [inferred; nothing built]. It is a patch to an existing part, not a new translator. It lifts only the first gate: memory, the 95,000 pipelines and speed stay as in the table.
+
+**Before any patch, one reading decides it:** the probe now lists what the Vulkan driver offers (`Vulkan (the driver under vkd3d-proton)` in `d3d12-probe.txt`, and the summary line `the Vulkan driver lists: acceleration structures ..., ray queries ..., ray-tracing pipelines ...`). Ray queries **yes** and pipelines **no** means the patch is worth building; ray queries **no** closes the route until a new driver.
+
 ## What can be done now
 
 1. **Read the gate on the phone, no game needed (10 minutes).** Run the DirectX 12 probe (`kit/wine/ENHANCED.md`, step 2) with **Graphics Driver Version** set to the Banners-AIO v27. In `d3d12-probe.txt` read the lines `ray tracing tier` and `enhanced barriers`. The probe's next build adds a summary line, `Xbox Series runtimes (LarpCity, MiniXS): ...`. Expected: ray tracing tier 0.0, so no.

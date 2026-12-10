@@ -822,6 +822,77 @@ static void restore_env( const char *name, const char *value )
     SetEnvironmentVariableA( name, value && *value ? value : NULL );
 }
 
+/* Vulkan, as the driver under vkd3d-proton lists it. The Xbox Series runtimes trace rays inline (ray queries);
+   vkd3d-proton gives DirectX ray tracing only with ray-tracing pipelines as well, so the three are read apart. */
+typedef struct { int sType; const void *pNext; const char *app; unsigned app_version; const char *engine;
+                 unsigned engine_version; unsigned api_version; } F7_VK_APP;
+typedef struct { int sType; const void *pNext; unsigned flags; const F7_VK_APP *app; unsigned layer_count;
+                 const char *const *layers; unsigned ext_count; const char *const *exts; } F7_VK_INSTANCE_INFO;
+typedef struct { char name[256]; unsigned spec; } F7_VK_EXT;
+typedef int (*PFN_VK_CREATE_INSTANCE)( const F7_VK_INSTANCE_INFO *, const void *, void ** );
+typedef void (*PFN_VK_DESTROY_INSTANCE)( void *, const void * );
+typedef int (*PFN_VK_ENUM_DEVICES)( void *, unsigned *, void ** );
+typedef int (*PFN_VK_ENUM_EXTS)( void *, const char *, unsigned *, F7_VK_EXT * );
+typedef void (*PFN_VK_GET_PROPS)( void *, void * );
+
+static int vk_read, vk_accel, vk_ray_query, vk_ray_pipeline, vk_deferred, vk_mesh;
+
+static void report_vulkan(void)
+{
+    static const char *const wanted[] = {
+        "VK_KHR_acceleration_structure", "VK_KHR_ray_query", "VK_KHR_ray_tracing_pipeline",
+        "VK_KHR_deferred_host_operations", "VK_KHR_ray_tracing_maintenance1", "VK_EXT_mesh_shader",
+        "VK_KHR_fragment_shading_rate", "VK_EXT_descriptor_buffer" };
+    HMODULE vk = LoadLibraryW( L"vulkan-1.dll" );
+    PFN_VK_CREATE_INSTANCE create = vk ? (PFN_VK_CREATE_INSTANCE)(void *)GetProcAddress( vk, "vkCreateInstance" ) : NULL;
+    PFN_VK_DESTROY_INSTANCE destroy = vk ? (PFN_VK_DESTROY_INSTANCE)(void *)GetProcAddress( vk, "vkDestroyInstance" ) : NULL;
+    PFN_VK_ENUM_DEVICES devices = vk ? (PFN_VK_ENUM_DEVICES)(void *)GetProcAddress( vk, "vkEnumeratePhysicalDevices" ) : NULL;
+    PFN_VK_ENUM_EXTS exts = vk ? (PFN_VK_ENUM_EXTS)(void *)GetProcAddress( vk, "vkEnumerateDeviceExtensionProperties" ) : NULL;
+    PFN_VK_GET_PROPS props = vk ? (PFN_VK_GET_PROPS)(void *)GetProcAddress( vk, "vkGetPhysicalDeviceProperties" ) : NULL;
+    F7_VK_APP app = { 0, NULL, "f7d3d12probe", 1, "f7", 1, (1u << 22) | (3u << 12) };
+    F7_VK_INSTANCE_INFO info = { 1, NULL, 0, &app, 0, NULL, 0, NULL };
+    void *instance = NULL, *device = NULL;
+    unsigned count = 1, n = 0, i, w;
+    F7_VK_EXT *list;
+    ULONGLONG buffer[512];
+    int r;
+
+    say( "\nVulkan (the driver under vkd3d-proton)\n" );
+    if (!create || !destroy || !devices || !exts || !props) { say( "  vulkan-1.dll: not loaded or incomplete\n" ); return; }
+    if ((r = create( &info, NULL, &instance )) != 0 || !instance) { say( "  vkCreateInstance failed: %d\n", r ); return; }
+    r = devices( instance, &count, &device );
+    if ((r != 0 && r != 5) || !count || !device) { say( "  no Vulkan device: %d\n", r ); destroy( instance, NULL ); return; }
+    memset( buffer, 0, sizeof(buffer) );
+    props( device, buffer );
+    {
+        const unsigned *u = (const unsigned *)buffer;
+        say( "  device: %.255s, Vulkan %u.%u.%u, vendor 0x%04x, device 0x%08x\n", (const char *)buffer + 20,
+             u[0] >> 22, (u[0] >> 12) & 0x3ff, u[0] & 0xfff, u[2], u[3] );
+    }
+    if (exts( device, NULL, &n, NULL ) != 0 || !n || !(list = calloc( n, sizeof(*list) )))
+    {
+        say( "  device extensions: not readable\n" );
+        destroy( instance, NULL );
+        return;
+    }
+    r = exts( device, NULL, &n, list );
+    say( "  device extensions listed: %u\n", n );
+    for (w = 0; w < ARRAYSIZE(wanted); w++)
+    {
+        int have = 0;
+        for (i = 0; i < n; i++) if (!strcmp( list[i].name, wanted[w] )) { have = 1; break; }
+        say( "  %-34s %s\n", wanted[w], yes( have ) );
+        if (w == 0) vk_accel = have;
+        if (w == 1) vk_ray_query = have;
+        if (w == 2) vk_ray_pipeline = have;
+        if (w == 3) vk_deferred = have;
+        if (w == 5) vk_mesh = have;
+    }
+    vk_read = 1;
+    free( list );
+    destroy( instance, NULL );
+}
+
 int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int show )
 {
     char fl_env[32] = "", sm_env[32] = "";
@@ -839,6 +910,8 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     report_system();
     report_environment();
     report_adapters();
+    stage = "read Vulkan";
+    report_vulkan();
 
     stage = "load d3d12.dll";
     say( "\nDirect3D 12 runtime\n" );
@@ -910,7 +983,12 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
              !barriers ? "NO: no enhanced barriers"
              : rt >= 11 ? "the device passes their start check (ray tracing 1.1, enhanced barriers)"
              : rt >= 10 ? "would start dark: ray tracing tier 1.0 only"
-             : "NO: no DirectX ray tracing on this driver (they stop with exit 78)" );
+             : "NO: no DirectX ray tracing through vkd3d-proton (they stop with exit 78)" );
+        if (vk_read)
+            sum( "  the Vulkan driver lists: acceleration structures %s, ray queries %s, ray-tracing pipelines %s, mesh shaders %s%s\n",
+                 yes( vk_accel ), yes( vk_ray_query ), yes( vk_ray_pipeline ), yes( vk_mesh ),
+                 rt < 10 && vk_accel && vk_ray_query && vk_deferred && !vk_ray_pipeline
+                     ? ": only vkd3d-proton's need for pipelines stands in the way" : "" );
     }
     sum( "Tiled texture: %s; rasterizer-ordered views: %s%s\n",
          configured.ran && SUCCEEDED(configured.reserved_texture) ? "works" : "FAILS",
