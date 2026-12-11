@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 1; cited by the chain: 0; not cited: 1.
 - Sections: 3; in the chain: 0; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-11-enhanced-launcher-7014`): 1 ready to fold in, 2 need a label first, 0 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-11-enhanced-launcher-7014`): 2 ready to fold in, 1 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Enhanced launcher run on Wine 7014, 11 December 2026, staged for the chain
-- **Labels used:** [F7]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
