@@ -1,0 +1,627 @@
+/*
+ * F7 frame generation, the Android part: ties the picture part (f7fg_core) and the timing part (f7fg_present)
+ * to GameNative's display daemon inside the app's own process.
+ *
+ *  - nativeInstall points the daemon's dlsym import at ours, so the five surface functions it looks up
+ *    (setBuffer, setOnComplete, apply, delete of a transaction; release of a layer) go through f7fg_present.
+ *  - The picture part runs in an OpenGL ES context of its own. A game frame arrives as an AHardwareBuffer and is
+ *    read through an EGL image; the in-between frame is drawn into one of four AHardwareBuffers of ours and
+ *    handed to Android with a fence, so nothing waits for the GPU on the CPU.
+ *
+ * Original code of this project, GPL-3.0-or-later. Nothing here comes from Lossless Scaling or lsfg-vk.
+ */
+#define _GNU_SOURCE
+#include <android/hardware_buffer.h>
+#include <android/log.h>
+#include <dlfcn.h>
+#include <errno.h>
+#include <jni.h>
+#include <poll.h>
+#include <pthread.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+#define EGL_EGLEXT_PROTOTYPES
+#define GL_GLEXT_PROTOTYPES
+#include <EGL/egl.h>
+#include <EGL/eglext.h>
+#include <GLES3/gl3.h>
+/* After gl3.h: gl2ext.h needs the calling-convention macros a core header defines. */
+#include <GLES2/gl2ext.h>
+
+#include "f7fg_core.h"
+#include "f7fg_hook.h"
+#include "f7fg_present.h"
+
+#define TAG "F7FG"
+#define RING 4
+#define CACHE 12
+#define DAEMON_LIBRARY "libgamenative_drm.so"
+/* AHARDWAREBUFFER_USAGE_COMPOSER_OVERLAY: in the headers only from API 33, the bit itself is older. */
+#define USAGE_COMPOSER_OVERLAY (1ULL << 11)
+
+static struct {
+    /* Android's surface functions (API 29 and later, so looked up at run time). */
+    void *(*txn_create)(void);
+    void (*txn_delete)(void *);
+    void (*txn_apply)(void *);
+    void (*txn_set_buffer)(void *, void *, AHardwareBuffer *, int);
+    void (*txn_set_on_complete)(void *, void *, void (*)(void *, void *));
+    int64_t (*stats_latch_time)(void *);
+    void (*layer_release)(void *);
+    int (*buffer_id)(const AHardwareBuffer *, uint64_t *); /* API 31; may be NULL */
+    void (*txn_present_time)(void *, int64_t); /* API 29; may be NULL */
+    int installed;
+    unsigned taken; /* which of the five stand-ins the daemon has asked for, one bit each */
+
+    /* The OpenGL ES context of the picture part. Used only with the timing part's lock held. */
+    int egl_tried, egl_ok, native_fence;
+    EGLint (*dup_fence)(EGLDisplay, EGLSyncKHR); /* eglDupNativeFenceFDANDROID: the NDK's libEGL does not list it */
+    EGLDisplay dpy;
+    EGLContext ctx;
+    EGLSurface surf;
+    EGLDisplay saved_dpy;
+    EGLContext saved_ctx;
+    EGLSurface saved_draw, saved_read;
+
+    f7fg_core *core;
+    int w, h, core_failed_w, core_failed_h;
+    struct { AHardwareBuffer *buffer; EGLImageKHR image; GLuint tex, fbo; } ring[RING];
+    int ring_next;
+    struct { uint64_t id; EGLImageKHR image; GLuint tex; uint64_t used; } cache[CACHE];
+    uint64_t tick;
+    EGLImageKHR scratch_image; /* when buffers have no id: one image, remade for every frame */
+    GLuint scratch_tex;
+    int debug, core_debug, odd_format;
+
+    pthread_mutex_t note_lock;
+    char note[240]; /* the last problem, for the trace */
+    int64_t work_ns; /* smoothed time one frame spends in generate() */
+    /* Every 32nd in-between frame the picture part's own verdict is read back (a short GPU stall, about once a second). */
+    unsigned sample_tick, samples, cut_samples;
+    float err_avg, bad_avg;
+
+    /* GPU time of one in-between frame, from the driver's timer query (GL_EXT_disjoint_timer_query), about once a
+       second: the push of the game frame and the whole interpolation, so what generating one frame costs the GPU. */
+    struct {
+        int tried, ok, pending, running;
+        GLuint query;
+        void (*gen)(GLsizei, GLuint *);
+        void (*del)(GLsizei, const GLuint *);
+        void (*begin)(GLenum, GLuint);
+        void (*end)(GLenum);
+        void (*get_u64)(GLuint, GLenum, uint64_t *);
+        void (*get_i)(GLuint, GLenum, GLint *);
+        unsigned count, disjoint;
+        double avg_ms, max_ms;
+    } gpu;
+
+    /* For nativeStats: the counts at the last call. */
+    f7fg_counts last;
+    int64_t last_ns;
+} A = { .note_lock = PTHREAD_MUTEX_INITIALIZER };
+
+static void note(const char *fmt, ...)
+{
+    char line[240];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(line, sizeof(line), fmt, ap);
+    va_end(ap);
+    __android_log_write(ANDROID_LOG_WARN, TAG, line);
+    pthread_mutex_lock(&A.note_lock);
+    snprintf(A.note, sizeof(A.note), "%s", line);
+    pthread_mutex_unlock(&A.note_lock);
+}
+
+static int64_t now_ns(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}
+
+/* ---- the OpenGL ES context ---- */
+
+static int has_ext(const char *list, const char *name)
+{
+    size_t n = strlen(name);
+    const char *p = list;
+    while (p && (p = strstr(p, name))) {
+        if ((p == list || p[-1] == ' ') && (p[n] == ' ' || p[n] == 0)) return 1;
+        p += n;
+    }
+    return 0;
+}
+
+static int egl_init(void)
+{
+    static const EGLint cfg_attr[] = {
+        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT_KHR, EGL_SURFACE_TYPE, EGL_PBUFFER_BIT,
+        EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8, EGL_NONE,
+    };
+    static const EGLint ctx_attr[] = { EGL_CONTEXT_CLIENT_VERSION, 3, EGL_NONE };
+    /* High priority: the in-between frame is a small job that must be done before the next refresh, also while
+       the game keeps the GPU busy. */
+    static const EGLint ctx_attr_high[] = { EGL_CONTEXT_CLIENT_VERSION, 3, EGL_CONTEXT_PRIORITY_LEVEL_IMG, EGL_CONTEXT_PRIORITY_HIGH_IMG, EGL_NONE };
+    static const EGLint surf_attr[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
+    EGLConfig cfg;
+    EGLint n = 0;
+    const char *ext;
+
+    if (A.egl_tried) return A.egl_ok;
+    A.egl_tried = 1;
+    A.dpy = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+    if (A.dpy == EGL_NO_DISPLAY || !eglInitialize(A.dpy, NULL, NULL)) { note("no EGL display"); return 0; }
+    ext = eglQueryString(A.dpy, EGL_EXTENSIONS);
+    if (!ext || !has_ext(ext, "EGL_KHR_image_base") || !has_ext(ext, "EGL_ANDROID_image_native_buffer") ||
+        !has_ext(ext, "EGL_ANDROID_get_native_client_buffer")) {
+        note("this phone's EGL cannot read hardware buffers");
+        return 0;
+    }
+    A.dup_fence = (EGLint (*)(EGLDisplay, EGLSyncKHR))eglGetProcAddress("eglDupNativeFenceFDANDROID");
+    A.native_fence = has_ext(ext, "EGL_ANDROID_native_fence_sync") && A.dup_fence != NULL;
+    if (!eglChooseConfig(A.dpy, cfg_attr, &cfg, 1, &n) || n < 1) { note("no OpenGL ES 3 config"); return 0; }
+    A.ctx = has_ext(ext, "EGL_IMG_context_priority") ? eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr_high) : EGL_NO_CONTEXT;
+    if (A.ctx == EGL_NO_CONTEXT) A.ctx = eglCreateContext(A.dpy, cfg, EGL_NO_CONTEXT, ctx_attr);
+    if (A.ctx == EGL_NO_CONTEXT) { note("no OpenGL ES 3 context (EGL error 0x%x)", eglGetError()); return 0; }
+    A.surf = eglCreatePbufferSurface(A.dpy, cfg, surf_attr);
+    if (A.surf == EGL_NO_SURFACE) { note("no EGL surface (EGL error 0x%x)", eglGetError()); return 0; }
+    A.egl_ok = 1;
+    return 1;
+}
+
+/* Makes our context current on this thread, remembering what was current; gl_end puts that back. */
+static int gl_begin(void)
+{
+    if (!egl_init()) return 0;
+    A.saved_dpy = eglGetCurrentDisplay();
+    A.saved_ctx = eglGetCurrentContext();
+    A.saved_draw = eglGetCurrentSurface(EGL_DRAW);
+    A.saved_read = eglGetCurrentSurface(EGL_READ);
+    if (!eglMakeCurrent(A.dpy, A.surf, A.surf, A.ctx)) {
+        note("the OpenGL ES context could not be used (EGL error 0x%x)", eglGetError());
+        return 0;
+    }
+    return 1;
+}
+
+static void gl_end(void)
+{
+    if (A.saved_ctx != EGL_NO_CONTEXT && A.saved_dpy != EGL_NO_DISPLAY) eglMakeCurrent(A.saved_dpy, A.saved_draw, A.saved_read, A.saved_ctx);
+    else eglMakeCurrent(A.dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+}
+
+static EGLImageKHR image_of(AHardwareBuffer *buffer)
+{
+    static const EGLint attr[] = { EGL_IMAGE_PRESERVED_KHR, EGL_TRUE, EGL_NONE };
+    EGLClientBuffer client = eglGetNativeClientBufferANDROID(buffer);
+    if (!client) return EGL_NO_IMAGE_KHR;
+    return eglCreateImageKHR(A.dpy, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, client, attr);
+}
+
+/* ---- our own buffers for the in-between frames, and the cache of the game's ---- */
+
+static void drop_core(void)
+{
+    int i;
+    for (i = 0; i < RING; i++) {
+        if (A.ring[i].fbo) glDeleteFramebuffers(1, &A.ring[i].fbo);
+        if (A.ring[i].tex) glDeleteTextures(1, &A.ring[i].tex);
+        if (A.ring[i].image != EGL_NO_IMAGE_KHR && A.ring[i].image) eglDestroyImageKHR(A.dpy, A.ring[i].image);
+        if (A.ring[i].buffer) AHardwareBuffer_release(A.ring[i].buffer);
+        memset(&A.ring[i], 0, sizeof(A.ring[i]));
+    }
+    for (i = 0; i < CACHE; i++) {
+        if (A.cache[i].tex) glDeleteTextures(1, &A.cache[i].tex);
+        if (A.cache[i].image != EGL_NO_IMAGE_KHR && A.cache[i].image) eglDestroyImageKHR(A.dpy, A.cache[i].image);
+        memset(&A.cache[i], 0, sizeof(A.cache[i]));
+    }
+    if (A.scratch_tex) glDeleteTextures(1, &A.scratch_tex);
+    if (A.scratch_image != EGL_NO_IMAGE_KHR && A.scratch_image) eglDestroyImageKHR(A.dpy, A.scratch_image);
+    A.scratch_tex = 0;
+    A.scratch_image = EGL_NO_IMAGE_KHR;
+    f7fg_core_destroy(A.core);
+    A.core = NULL;
+    A.w = A.h = 0;
+    A.ring_next = 0;
+}
+
+static int ensure_core(int w, int h)
+{
+    char err[200] = "";
+    f7fg_params params;
+    int i;
+
+    if (A.core && A.w == w && A.h == h) return 1;
+    if (A.core_failed_w == w && A.core_failed_h == h) return 0; /* do not try the same size again every frame */
+    drop_core();
+    A.core = f7fg_core_create(w, h, 1, err, sizeof(err));
+    if (!A.core) {
+        note("the picture part could not start at %dx%d: %s", w, h, err);
+        A.core_failed_w = w;
+        A.core_failed_h = h;
+        return 0;
+    }
+    f7fg_default_params(&params);
+    params.debug = A.core_debug = A.debug;
+    f7fg_core_set_params(A.core, &params);
+
+    for (i = 0; i < RING; i++) {
+        AHardwareBuffer_Desc d;
+        memset(&d, 0, sizeof(d));
+        d.width = (uint32_t)w;
+        d.height = (uint32_t)h;
+        d.layers = 1;
+        d.format = AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM;
+        d.usage = AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE | AHARDWAREBUFFER_USAGE_GPU_COLOR_OUTPUT | USAGE_COMPOSER_OVERLAY;
+        if (AHardwareBuffer_allocate(&d, &A.ring[i].buffer) != 0) {
+            d.usage &= ~USAGE_COMPOSER_OVERLAY;
+            if (AHardwareBuffer_allocate(&d, &A.ring[i].buffer) != 0) { A.ring[i].buffer = NULL; break; }
+        }
+        A.ring[i].image = image_of(A.ring[i].buffer);
+        if (A.ring[i].image == EGL_NO_IMAGE_KHR) break;
+        glGenTextures(1, &A.ring[i].tex);
+        glBindTexture(GL_TEXTURE_2D, A.ring[i].tex);
+        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, (GLeglImageOES)A.ring[i].image);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glGenFramebuffers(1, &A.ring[i].fbo);
+        glBindFramebuffer(GL_FRAMEBUFFER, A.ring[i].fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, A.ring[i].tex, 0);
+        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) break;
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    if (i < RING) {
+        note("no buffers for the in-between frames at %dx%d (step %d, GL error 0x%x)", w, h, i, glGetError());
+        drop_core();
+        A.core_failed_w = w;
+        A.core_failed_h = h;
+        return 0;
+    }
+    A.w = w;
+    A.h = h;
+    A.core_failed_w = A.core_failed_h = 0;
+    __android_log_print(ANDROID_LOG_INFO, TAG, "picture part ready at %dx%d (%s; fences %s)", w, h,
+                        (const char *)glGetString(GL_RENDERER), A.native_fence ? "yes" : "no");
+    return 1;
+}
+
+static GLuint external_texture(EGLImageKHR image)
+{
+    GLuint tex = 0;
+    glGenTextures(1, &tex);
+    glBindTexture(GL_TEXTURE_EXTERNAL_OES, tex);
+    glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glEGLImageTargetTexture2DOES(GL_TEXTURE_EXTERNAL_OES, (GLeglImageOES)image);
+    glBindTexture(GL_TEXTURE_EXTERNAL_OES, 0);
+    return tex;
+}
+
+/* A texture that reads the game's buffer. The daemon reuses a few buffers, so their images are kept by buffer id. */
+static GLuint texture_of(AHardwareBuffer *buffer)
+{
+    uint64_t id = 0;
+    EGLImageKHR image;
+    int i, slot = 0;
+
+    if (A.buffer_id && A.buffer_id(buffer, &id) == 0 && id) {
+        for (i = 0; i < CACHE; i++) {
+            if (A.cache[i].tex && A.cache[i].id == id) {
+                A.cache[i].used = ++A.tick;
+                return A.cache[i].tex;
+            }
+        }
+        for (i = 1; i < CACHE; i++) if (A.cache[i].used < A.cache[slot].used) slot = i;
+        if (A.cache[slot].tex) glDeleteTextures(1, &A.cache[slot].tex);
+        if (A.cache[slot].image != EGL_NO_IMAGE_KHR && A.cache[slot].image) eglDestroyImageKHR(A.dpy, A.cache[slot].image);
+        memset(&A.cache[slot], 0, sizeof(A.cache[slot]));
+        image = image_of(buffer);
+        if (image == EGL_NO_IMAGE_KHR) return 0;
+        A.cache[slot].image = image;
+        A.cache[slot].tex = external_texture(image);
+        A.cache[slot].id = id;
+        A.cache[slot].used = ++A.tick;
+        return A.cache[slot].tex;
+    }
+    if (A.scratch_tex) glDeleteTextures(1, &A.scratch_tex);
+    if (A.scratch_image != EGL_NO_IMAGE_KHR && A.scratch_image) eglDestroyImageKHR(A.dpy, A.scratch_image);
+    A.scratch_tex = 0;
+    A.scratch_image = image_of(buffer);
+    if (A.scratch_image == EGL_NO_IMAGE_KHR) return 0;
+    A.scratch_tex = external_texture(A.scratch_image);
+    return A.scratch_tex;
+}
+
+/* Sends the drawing to the GPU and returns a fence that signals when it is done, or -1 after waiting for it here. */
+static int flush_with_fence(void)
+{
+    if (A.native_fence) {
+        EGLSyncKHR sync = eglCreateSyncKHR(A.dpy, EGL_SYNC_NATIVE_FENCE_ANDROID, NULL);
+        if (sync != EGL_NO_SYNC_KHR) {
+            int fd;
+            glFlush();
+            fd = A.dup_fence(A.dpy, sync);
+            eglDestroySyncKHR(A.dpy, sync);
+            if (fd >= 0) return fd;
+        }
+    }
+    glFinish();
+    return -1;
+}
+
+/* ---- GPU timing ---- */
+
+#define F7_TIME_ELAPSED 0x88BF
+#define F7_QUERY_RESULT 0x8866
+#define F7_QUERY_AVAILABLE 0x8867
+#define F7_GPU_DISJOINT 0x8FBB
+
+static void gpu_timer_init(void)
+{
+    const char *ext;
+
+    if (A.gpu.tried) return;
+    A.gpu.tried = 1;
+    ext = (const char *)glGetString(GL_EXTENSIONS);
+    if (!ext || !has_ext(ext, "GL_EXT_disjoint_timer_query")) return;
+    A.gpu.gen = (void (*)(GLsizei, GLuint *))eglGetProcAddress("glGenQueriesEXT");
+    A.gpu.del = (void (*)(GLsizei, const GLuint *))eglGetProcAddress("glDeleteQueriesEXT");
+    A.gpu.begin = (void (*)(GLenum, GLuint))eglGetProcAddress("glBeginQueryEXT");
+    A.gpu.end = (void (*)(GLenum))eglGetProcAddress("glEndQueryEXT");
+    A.gpu.get_u64 = (void (*)(GLuint, GLenum, uint64_t *))eglGetProcAddress("glGetQueryObjectui64vEXT");
+    A.gpu.get_i = (void (*)(GLuint, GLenum, GLint *))eglGetProcAddress("glGetQueryObjectivEXT");
+    if (!A.gpu.gen || !A.gpu.begin || !A.gpu.end || !A.gpu.get_u64 || !A.gpu.get_i) return;
+    A.gpu.gen(1, &A.gpu.query);
+    A.gpu.ok = A.gpu.query != 0;
+}
+
+/* Reads the last timer query when the GPU has finished it; never waits. */
+static void gpu_timer_collect(void)
+{
+    GLint avail = 0, disjoint = 0;
+    uint64_t ns = 0;
+
+    if (!A.gpu.ok || !A.gpu.pending) return;
+    A.gpu.get_i(A.gpu.query, F7_QUERY_AVAILABLE, &avail);
+    if (!avail) return;
+    A.gpu.pending = 0;
+    glGetIntegerv(F7_GPU_DISJOINT, &disjoint);
+    if (disjoint) { A.gpu.disjoint++; return; } /* the GPU clock or power changed during the query: the number is void */
+    A.gpu.get_u64(A.gpu.query, F7_QUERY_RESULT, &ns);
+    {
+        double ms = (double)ns / 1e6;
+        A.gpu.avg_ms = A.gpu.count ? A.gpu.avg_ms + (ms - A.gpu.avg_ms) / 4.0 : ms;
+        if (ms > A.gpu.max_ms) A.gpu.max_ms = ms;
+        A.gpu.count++;
+    }
+}
+
+/* ---- what the timing part calls ---- */
+
+static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpolate, f7fg_buffer **out, int *out_fence)
+{
+    AHardwareBuffer *buffer = (AHardwareBuffer *)in;
+    int64_t t0 = now_ns();
+    int rc = -1;
+
+    *out = NULL;
+    *out_fence = -1;
+    if (in_fence >= 0) { /* the game's frame must be finished before it is read */
+        struct pollfd p = { in_fence, POLLIN, 0 };
+        int r;
+        do r = poll(&p, 1, 50); while (r < 0 && errno == EINTR);
+        if (r <= 0) { note("a game frame was not finished within 50 ms"); return -1; }
+    }
+    if (!gl_begin()) return -1;
+    gpu_timer_init();
+    gpu_timer_collect();
+    if (ensure_core(w, h)) {
+        GLuint tex = texture_of(buffer);
+        int timing = A.gpu.ok && !A.gpu.pending && interpolate && ((A.sample_tick + 1u) & 31u) == 0;
+        if (A.core_debug != A.debug) {
+            f7fg_params params;
+            f7fg_default_params(&params);
+            params.debug = A.core_debug = A.debug;
+            f7fg_core_set_params(A.core, &params);
+        }
+        if (!tex) {
+            note("a game frame's buffer could not be read (EGL error 0x%x)", eglGetError());
+        } else {
+            if (timing) { A.gpu.begin(F7_TIME_ELAPSED, A.gpu.query); A.gpu.running = 1; }
+            if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
+                rc = 0;
+                if (interpolate && f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, 0.5f) == 0) {
+                    if (A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; A.gpu.pending = 1; }
+                    if ((++A.sample_tick & 31u) == 0) {
+                        float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
+                        A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
+                        A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
+                        A.samples++;
+                        if (bad > 0.6f) A.cut_samples++;
+                    }
+                    *out = (f7fg_buffer *)A.ring[A.ring_next].buffer;
+                    A.ring_next = (A.ring_next + 1) % RING;
+                    *out_fence = flush_with_fence();
+                } else {
+                    glFlush();
+                }
+            }
+            if (A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; } /* nothing was drawn: the query stays unused */
+        }
+    }
+    gl_end();
+    if (rc == 0) {
+        int64_t dt = now_ns() - t0;
+        A.work_ns = A.work_ns ? A.work_ns + (dt - A.work_ns) / 8 : dt;
+    }
+    return rc;
+}
+
+static void op_generator_reset(int release)
+{
+    if (!A.core) return;
+    f7fg_core_reset(A.core);
+    if (release && gl_begin()) { /* the stream ended: give back the textures and the four buffers */
+        drop_core();
+        gl_end();
+    }
+}
+
+static f7fg_txn *op_txn_create(void) { return (f7fg_txn *)A.txn_create(); }
+static void op_txn_delete(f7fg_txn *t) { A.txn_delete(t); }
+static void op_txn_apply(f7fg_txn *t) { A.txn_apply(t); }
+static void op_txn_set_buffer(f7fg_txn *t, f7fg_layer *l, f7fg_buffer *b, int fence) { A.txn_set_buffer(t, l, (AHardwareBuffer *)b, fence); }
+static void op_txn_set_on_complete(f7fg_txn *t, void *context, f7fg_on_complete cb) { A.txn_set_on_complete(t, context, (void (*)(void *, void *))cb); }
+static int64_t op_latch_time(f7fg_done *stats) { return A.stats_latch_time ? A.stats_latch_time(stats) : -1; }
+static void op_buffer_acquire(f7fg_buffer *b) { AHardwareBuffer_acquire((AHardwareBuffer *)b); }
+static void op_buffer_release(f7fg_buffer *b) { AHardwareBuffer_release((AHardwareBuffer *)b); }
+static void op_close_fd(int fd) { close(fd); }
+static void op_log(const char *line) { note("%s", line); }
+static void op_present_time(f7fg_txn *t, int64_t when) { if (A.txn_present_time) A.txn_present_time(t, when); }
+
+static int op_buffer_describe(f7fg_buffer *b, int *w, int *h)
+{
+    AHardwareBuffer_Desc d;
+    memset(&d, 0, sizeof(d));
+    AHardwareBuffer_describe((AHardwareBuffer *)b, &d);
+    /* 8-bit RGBA, RGBX or BGRA (5, not in the NDK's list): read as a texture they all give the right colours. */
+    if (d.layers != 1 || (d.format != AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM && d.format != AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM && d.format != 5)) {
+        if (d.width * d.height >= 320 * 180 && A.odd_format != (int)d.format) {
+            A.odd_format = (int)d.format;
+            note("the game's buffers have format %u (%u layers), which the picture part does not read", d.format, d.layers);
+        }
+        return -1;
+    }
+    *w = (int)d.width;
+    *h = (int)d.height;
+    return 0;
+}
+
+/* ---- what the daemon gets instead of Android's functions ---- */
+
+static void hk_set_buffer(void *txn, void *layer, AHardwareBuffer *buffer, int fence) { f7fg_hook_set_buffer(txn, layer, (f7fg_buffer *)buffer, fence); }
+static void hk_set_on_complete(void *txn, void *context, void (*cb)(void *, void *)) { f7fg_hook_set_on_complete(txn, context, (f7fg_on_complete)cb); }
+static void hk_apply(void *txn) { f7fg_hook_apply(txn); }
+static void hk_delete(void *txn) { f7fg_hook_delete(txn); }
+static void hk_layer_release(void *layer)
+{
+    f7fg_hook_layer_release(layer);
+    A.layer_release(layer);
+}
+
+static void *daemon_dlsym(void *handle, const char *name)
+{
+    void *real = dlsym(handle, name);
+    if (!real || !name || !A.installed) return real;
+    if (!strcmp(name, "ASurfaceTransaction_setBuffer")) { A.taken |= 1u; return (void *)hk_set_buffer; }
+    if (!strcmp(name, "ASurfaceTransaction_setOnComplete")) { A.taken |= 2u; return (void *)hk_set_on_complete; }
+    if (!strcmp(name, "ASurfaceTransaction_apply")) { A.taken |= 4u; return (void *)hk_apply; }
+    if (!strcmp(name, "ASurfaceTransaction_delete")) { A.taken |= 8u; return (void *)hk_delete; }
+    if (!strcmp(name, "ASurfaceControl_release")) { A.taken |= 16u; return (void *)hk_layer_release; }
+    return real;
+}
+
+/* ---- JNI: app.gamenative.f7.F7Fg ---- */
+
+/*
+ * Returns the number of import slots redirected (1 on GameNative c1dc119's daemon), 0 when the daemon is not
+ * loaded or looks different, and a negative number when Android lacks a function this needs.
+ */
+JNIEXPORT jint JNICALL Java_app_gamenative_f7_F7Fg_nativeInstall(JNIEnv *env, jclass cls)
+{
+    static const f7fg_ops ops = {
+        op_txn_create, op_txn_delete, op_txn_apply, op_txn_set_buffer, op_txn_set_on_complete, op_latch_time,
+        op_buffer_acquire, op_buffer_release, op_buffer_describe, now_ns, op_close_fd, op_generate, op_generator_reset, op_log,
+        op_present_time,
+    };
+    void *android;
+    int slots;
+
+    (void)env;
+    (void)cls;
+    if (A.installed) return 1;
+    android = dlopen("libandroid.so", RTLD_NOW);
+    if (!android) return -1;
+    A.txn_create = (void *(*)(void))dlsym(android, "ASurfaceTransaction_create");
+    A.txn_delete = (void (*)(void *))dlsym(android, "ASurfaceTransaction_delete");
+    A.txn_apply = (void (*)(void *))dlsym(android, "ASurfaceTransaction_apply");
+    A.txn_set_buffer = (void (*)(void *, void *, AHardwareBuffer *, int))dlsym(android, "ASurfaceTransaction_setBuffer");
+    A.txn_set_on_complete = (void (*)(void *, void *, void (*)(void *, void *)))dlsym(android, "ASurfaceTransaction_setOnComplete");
+    A.stats_latch_time = (int64_t (*)(void *))dlsym(android, "ASurfaceTransactionStats_getLatchTime");
+    A.layer_release = (void (*)(void *))dlsym(android, "ASurfaceControl_release");
+    A.buffer_id = (int (*)(const AHardwareBuffer *, uint64_t *))dlsym(android, "AHardwareBuffer_getId");
+    A.txn_present_time = (void (*)(void *, int64_t))dlsym(android, "ASurfaceTransaction_setDesiredPresentTime");
+    if (!A.txn_create || !A.txn_delete || !A.txn_apply || !A.txn_set_buffer || !A.txn_set_on_complete || !A.layer_release) return -2;
+
+    f7fg_present_init(&ops);
+    dlopen(DAEMON_LIBRARY, RTLD_NOW); /* the app has loaded it already: this only makes sure */
+    slots = f7fg_hook_import(DAEMON_LIBRARY, "dlsym", (void *)daemon_dlsym);
+    if (slots > 0) A.installed = 1;
+    __android_log_print(ANDROID_LOG_INFO, TAG, "install: %d import slot(s) of %s redirected", slots, DAEMON_LIBRARY);
+    return slots;
+}
+
+JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, jclass cls, jboolean enabled, jint min_gap_ms, jint max_gap_ms, jint debug)
+{
+    (void)env;
+    (void)cls;
+    A.debug = debug;
+    pthread_mutex_lock(&A.note_lock);
+    A.note[0] = 0;
+    pthread_mutex_unlock(&A.note_lock);
+    A.core_failed_w = A.core_failed_h = 0;
+    A.samples = A.cut_samples = 0;
+    A.gpu.count = A.gpu.disjoint = 0;
+    A.gpu.avg_ms = A.gpu.max_ms = 0.0;
+    f7fg_present_configure(enabled ? 1 : 0, min_gap_ms, max_gap_ms);
+    f7fg_present_counts(&A.last);
+    A.last_ns = now_ns();
+}
+
+/* One line for the trace: the rates since the last call, the timing, and the last problem if there was one. */
+JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, jclass cls)
+{
+    f7fg_counts c;
+    char line[900], problem[260] = "", quality[160] = "", gpu[120] = "";
+    int64_t now = now_ns();
+    double seconds;
+
+    (void)cls;
+    f7fg_present_counts(&c);
+    seconds = A.last_ns ? (double)(now - A.last_ns) / 1e9 : 0.0;
+    if (seconds < 0.001) seconds = 0.001;
+    pthread_mutex_lock(&A.note_lock);
+    if (A.note[0]) snprintf(problem, sizeof(problem), "; last problem: %s", A.note);
+    pthread_mutex_unlock(&A.note_lock);
+    if (A.samples)
+        snprintf(quality, sizeof(quality), "; match error %.3f, badly matching blocks %.0f %%, taken for a cut %u of %u sampled",
+                 (double)A.err_avg, (double)A.bad_avg * 100.0, A.cut_samples, A.samples);
+    if (A.gpu.count)
+        snprintf(gpu, sizeof(gpu), "; GPU %.2f ms per in-between frame (worst %.2f, %u sampled, %u voided by clock changes)",
+                 A.gpu.avg_ms, A.gpu.max_ms, A.gpu.count, A.gpu.disjoint);
+    else if (!A.gpu.ok && A.gpu.tried)
+        snprintf(gpu, sizeof(gpu), "; GPU time not measurable here (no timer query)");
+    snprintf(line, sizeof(line),
+             "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, overtaken %.1f, failed %.1f a second); "
+             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s%s",
+             c.enabled ? "on" : "off", __builtin_popcount(A.taken),
+             (double)(c.frames_in - A.last.frames_in) / seconds,
+             (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
+             (double)(c.generated - A.last.generated) / seconds, (double)(c.real_shown - A.last.real_shown) / seconds,
+             (double)(c.passed - A.last.passed) / seconds, (double)(c.real_dropped - A.last.real_dropped) / seconds,
+             (double)(c.failed - A.last.failed) / seconds,
+             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, gpu, quality, problem);
+    A.last = c;
+    A.last_ns = now;
+    return (*env)->NewStringUTF(env, line);
+}
