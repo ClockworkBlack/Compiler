@@ -6,7 +6,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 
 | File | Said | Now |
 |---|---|---|
-| `kit/gamenative/README.md` (opening line) | "Five patches against GameNative master `c1dc119`" | Forty-seven (0001–0047; 0047 starts the Rockstar service with Wine); 0046 adds GTA V's Rockstar-service pre-start and a wineserver stop that keeps the registry |
+| `kit/gamenative/README.md` (opening line) | "Five patches against GameNative master `c1dc119`" | Forty-eight (0001–0048; 0047 and 0048 start the Rockstar service with Wine); 0046 adds GTA V's Rockstar-service pre-start and a wineserver stop that keeps the registry |
 
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
