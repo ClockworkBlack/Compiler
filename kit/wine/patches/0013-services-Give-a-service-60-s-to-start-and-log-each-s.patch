@@ -1,0 +1,121 @@
+From c8ae08f5314a9998e6ae27c6531a9cdea7964b67 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Fri, 11 Dec 2026 03:00:00 +0000
+Subject: [PATCH] services: Give a service 60 s to start, and log each start
+
+On the Fold 7 the Rockstar Games Library Service, an x86-64 program run
+under FEX with its most exact settings (patch 0008), did not connect to
+services.exe within Wine's 10 s on a warm, charging phone. services.exe
+ended it every 10.1 to 10.2 s, the launcher never reached Social Club,
+and Rockstar's launcher quit after about 160 s (launch trace of
+11 Dec 2026, 01:33 UTC).
+
+Wine waits service_pipe_timeout (10,000 ms) for a new service process
+to connect its control pipe, then returns ERROR_SERVICE_REQUEST_TIMEOUT
+and ends the process. Windows waits 30 s by default, and Microsoft's
+advice for a slow service is 60 s (KB 922918), so the default is now
+60 s. ServicesPipeTimeout still overrides it, now as a DWORD (the type
+Windows documents) or a string (what Wine read before).
+
+Each start also writes one event to the F7 event log (patch 0002):
+service.started or service.start_failed, with the service name, the
+error, the milliseconds taken and the limit, so a trace shows how close
+a start came to the limit even with quiet logs.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS9LjSskKCyPL1RxbkB
+---
+ programs/services/services.c | 51 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 47 insertions(+), 4 deletions(-)
+
+diff --git a/programs/services/services.c b/programs/services/services.c
+index cb42ab7..bb9dec7 100644
+--- a/programs/services/services.c
++++ b/programs/services/services.c
+@@ -41,7 +41,12 @@ WINE_DEFAULT_DEBUG_CHANNEL(service);
+ 
+ struct scmdatabase *active_database;
+ 
+-DWORD service_pipe_timeout = 10000;
++/* F7 builds: 60 s, not Wine's 10 s. A service starts as an x86-64 program under the emulator
++ * with its most exact settings (patch 0008), and on a warm phone the Rockstar Games Library
++ * Service took longer than 10 s to connect: services.exe ended it every 10.1 s and the launcher
++ * never reached Social Club. Windows waits 30 s by default; Microsoft's own advice for a slow
++ * service is 60 s (KB 922918). ServicesPipeTimeout in the registry still overrides it. */
++DWORD service_pipe_timeout = 60000;
+ DWORD service_kill_timeout = 60000;
+ static DWORD default_preshutdown_timeout = 180000;
+ static DWORD autostart_delay = 120000;
+@@ -1222,11 +1227,43 @@ static DWORD process_send_start_message(struct process_entry *process, BOOL shar
+     return result;
+ }
+ 
++/* F7 builds: one event per service start in the F7 event log (kernelbase's F7DiagWriteEvent,
++ * patch 0002): the service, the result and how long the start took against the limit, so a
++ * trace shows how close a slow start came to the limit, with quiet logs too. */
++static void f7_service_start_event( const struct service_entry *service, DWORD err, ULONGLONG ms )
++{
++    static void (WINAPI *write_event)( const char *, const char *, const char * );
++    static LONG state;  /* 0 unknown, 1 on, 2 off */
++    char detail[400], name[200];
++    int i, n = 0;
++
++    if (state == 2) return;
++    if (!state)
++    {
++        HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
++
++        if (kernelbase) write_event = (void *)GetProcAddress( kernelbase, "F7DiagWriteEvent" );
++        state = write_event ? 1 : 2;
++        if (!write_event) return;
++    }
++    for (i = 0; service->name && service->name[i] && n < (int)sizeof(name) - 2; i++)
++    {
++        WCHAR c = service->name[i];
++        if (c == '"' || c == '\\' || c < 0x20 || c >= 0x7f) c = '_';
++        name[n++] = (char)c;
++    }
++    name[n] = 0;
++    snprintf( detail, sizeof(detail), "\"service\":\"%s\",\"error\":%lu,\"ms\":%I64u,\"limit_ms\":%lu",
++              name, err, ms, service_pipe_timeout );
++    write_event( "services", err ? "service.start_failed" : "service.started", detail );
++}
++
+ DWORD service_start(struct service_entry *service, DWORD service_argc, LPCWSTR *service_argv)
+ {
+     struct process_entry *process = NULL;
+     BOOL shared_process;
+     DWORD err;
++    ULONGLONG f7_start = GetTickCount64();
+ 
+     if (service->name && (!wcscmp(service->name, L"edgeupdate") || !wcscmp(service->name, L"edgeupdatem")))
+     {
+@@ -1259,6 +1296,7 @@ DWORD service_start(struct service_entry *service, DWORD service_argc, LPCWSTR *
+         release_process(process);
+     }
+ 
++    f7_service_start_event( service, err, GetTickCount64() - f7_start );
+     WINE_TRACE("returning %ld\n", err);
+     return err;
+ }
+@@ -1290,9 +1328,14 @@ static void load_registry_parameters(void)
+     if (RegOpenKeyW( HKEY_LOCAL_MACHINE, L"System\\CurrentControlSet\\Control", &key )) return;
+ 
+     count = sizeof(buffer);
+-    if (!RegQueryValueExW( key, L"ServicesPipeTimeout", NULL, &type, (BYTE *)buffer, &count ) &&
+-        type == REG_SZ && (val = wcstol( buffer, NULL, 10 )))
+-        service_pipe_timeout = val;
++    if (!RegQueryValueExW( key, L"ServicesPipeTimeout", NULL, &type, (BYTE *)buffer, &count ))
++    {
++        /* Windows documents this value as a DWORD; Wine read only a string. Take either. */
++        if (type == REG_DWORD && count == sizeof(DWORD)) val = *(DWORD *)buffer;
++        else if (type == REG_SZ) val = wcstol( buffer, NULL, 10 );
++        else val = 0;
++        if (val) service_pipe_timeout = val;
++    }
+ 
+     count = sizeof(buffer);
+     if (!RegQueryValueExW( key, L"WaitToKillServiceTimeout", NULL, &type, (BYTE *)buffer, &count ) &&
+-- 
+2.43.0
+
