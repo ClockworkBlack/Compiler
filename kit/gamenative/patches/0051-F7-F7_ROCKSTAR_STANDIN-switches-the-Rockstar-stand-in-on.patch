@@ -1,0 +1,72 @@
+From fa3a4593ba66c7368f787fff677858c04869dd13 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 21:12:20 +0000
+Subject: [PATCH] F7: F7_ROCKSTAR_STANDIN really switches GameNative's Rockstar
+ stand-in on
+
+Patch 0008 switched the stand-in off for the whole side-by-side app, so the variable of
+the previous patch only changed Exec Arguments: PlayGTAV.exe -nobattleye ran Rockstar's
+installer, which stopped with 'Please close down the Rockstar Games Launcher' (11 Dec 2026,
+21:10 run). The variable now clears that switch, and a marker file keeps it cleared from
+app start, for the sign-in and helper checks that run before the game fix.
+---
+ app/src/main/java/app/gamenative/PluviaApp.kt         |  4 +++-
+ .../main/java/app/gamenative/f7/F7RockstarService.kt  |  4 ++++
+ app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt | 11 ++++++++++-
+ 3 files changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index 791a52c..8e05bc1 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -114,7 +114,9 @@ class PluviaApp : SplitCompatApplication() {
+         if (packageName.endsWith(".f7")) startF7LogCopy()
+         app.gamenative.f7.F7Trace.init(this)
+         // F7: Rockstar titles start through Rockstar's own launcher (GameNative's stand-in runs only in app.gamenative).
+-        app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly = packageName.endsWith(".f7")
++        // Unless the owner asked for the stand-in (container variable F7_ROCKSTAR_STANDIN, remembered in a marker file).
++        app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly =
++            packageName.endsWith(".f7") && !java.io.File(filesDir, "f7_rockstar_standin").exists()
+ 
+         // Android's record of why the last process died, then any debug run it never finished.
+         DebugReportUtils.recovery = appScope.async {
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+index f0a09e0..7258849 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+@@ -38,6 +38,10 @@ object F7RockstarService {
+     fun createBeforeLaunch(steamAppId: Int?, imageFs: ImageFs, launcher: GuestProgramLauncherComponent) {
+         if (!appliesTo(steamAppId)) return
+         runCatching {
++            if (launcher.envVars.has("F7_ROCKSTAR_STANDIN")) {
++                F7Trace.step("rockstar service pre-start", "skipped: F7_ROCKSTAR_STANDIN (GameNative's stand-in does not use Rockstar's service)")
++                return
++            }
+             val prefix = File(imageFs.wineprefix)
+             if (!File(prefix, SERVICE_EXE).isFile) {
+                 F7Trace.step("rockstar service pre-start", "skipped: RockstarService.exe is not installed yet")
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index ad75fae..3c17e99 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -84,7 +84,16 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+             // The container variable F7_ROCKSTAR_STANDIN (any value) keeps GameNative's own stand-in for
+             // Rockstar's launcher, which signs in through an Android window, not the launcher's browser.
+             val standIn = EnvVars(container.envVars).has("F7_ROCKSTAR_STANDIN")
+-            if (standIn) notes += "F7_ROCKSTAR_STANDIN: GameNative's stand-in, helper archive ${app.gamenative.service.rockstar.RockstarHelperArchive.VERSION}"
++            // Patch 0008 switched the stand-in off for the whole F7 app; the variable switches it back on, now and
++            // (through a marker file read at app start) for the checks that run before this fix does.
++            val marker = File(context.filesDir, "f7_rockstar_standin")
++            val wasOff = app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly
++            if (standIn) marker.writeText("1") else marker.delete()
++            app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly = !standIn
++            if (standIn) {
++                notes += "F7_ROCKSTAR_STANDIN: GameNative's stand-in on, helper archive ${app.gamenative.service.rockstar.RockstarHelperArchive.VERSION}" +
++                    (if (wasOff) " (switched on during this start: if no sign-in window came, press Play once more)" else "")
++            }
+             val wanted = if (launcherInstalled && !standIn) ARGS_LAUNCHER else ARGS_PLAIN
+             if (current != container.execArgs.orEmpty().trim() && current != ARGS_PLAIN && current != ARGS_LAUNCHER) {
+                 container.execArgs = current
+-- 
+2.43.0
+
