@@ -1,0 +1,61 @@
+From 0013000000000000000000000000000000000013 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Fri, 11 Dec 2026 04:12:55 +0000
+Subject: [PATCH] services: Wait 30 s for a service to start, as Windows does
+
+services.exe killed a service that had not reported within 10 s, Wine's own
+limit. The Rockstar Games Library Service takes about 12.5 s to start under
+the emulator on a Snapdragon 8 Elite, so the service manager killed it every
+time (error 1053) and the launcher never got a working service.
+
+Windows' default is 30 s. WINE_F7_SERVICE_TIMEOUT (milliseconds) sets it
+by hand, and the ServicesPipeTimeout registry value still works.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XRAVDQ8Ya4u3cuPSq4e8i7
+---
+ dlls/kernelbase/f7diag.c     |  2 +-
+ programs/services/services.c | 10 +++++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 8e0f3a1..8ece828 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -496,7 +496,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":14,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":15,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\"",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+                   build, image, overrides, smc, vkd3d_fl, vkd3d_log, dxvk_log );
+diff --git a/programs/services/services.c b/programs/services/services.c
+index cb42ab7..b2f7dd3 100644
+--- a/programs/services/services.c
++++ b/programs/services/services.c
+@@ -41,7 +41,11 @@ WINE_DEFAULT_DEBUG_CHANNEL(service);
+ 
+ struct scmdatabase *active_database;
+ 
+-DWORD service_pipe_timeout = 10000;
++/* Windows waits 30 s for a service to start. Wine's 10 s is too short for a protected service
++ * that is run by an emulator: the Rockstar Games Library Service needs about 12.5 s on a Snapdragon
++ * 8 Elite under FEX and was killed every time. WINE_F7_SERVICE_TIMEOUT (milliseconds) overrides this,
++ * and it also overrides the ServicesPipeTimeout registry value. */
++DWORD service_pipe_timeout = 30000;
+ DWORD service_kill_timeout = 60000;
+ static DWORD default_preshutdown_timeout = 180000;
+ static DWORD autostart_delay = 120000;
+@@ -1294,6 +1298,10 @@ static void load_registry_parameters(void)
+         type == REG_SZ && (val = wcstol( buffer, NULL, 10 )))
+         service_pipe_timeout = val;
+ 
++    if (GetEnvironmentVariableW( L"WINE_F7_SERVICE_TIMEOUT", buffer, ARRAY_SIZE(buffer) ) &&
++        (val = wcstol( buffer, NULL, 10 )))
++        service_pipe_timeout = val;
++
+     count = sizeof(buffer);
+     if (!RegQueryValueExW( key, L"WaitToKillServiceTimeout", NULL, &type, (BYTE *)buffer, &count ) &&
+         type == REG_SZ && (val = wcstol( buffer, NULL, 10 )))
