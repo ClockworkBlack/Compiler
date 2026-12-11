@@ -1,0 +1,1 @@
+88f68aa0b793752d8213d94ae1c95f80d3092213 Fri Dec 11 01:46:20 2026 +0000 F7: report DirectX ray tracing tier 1.1 from acceleration structures and ray queries alone, for drivers without ray-tracing pipelines (Turnip on Adreno 830)

@@ -1,0 +1,30 @@
+== out/arm64x/arm64x/d3d12.dll
+Format: COFF-ARM64X
+  Machine: IMAGE_FILE_MACHINE_ARM64X (0xA64E)
+  CHPEMetadataPointer: 0x180030A60
+  CodeMap [
+    0x1000 - 0x12904  ARM64
+    0x13000 - 0x271A0  ARM64EC
+  Format: COFF-ARM64EC
+    Machine: IMAGE_FILE_MACHINE_ARM64EC (0xA641)
+    CHPEMetadataPointer: 0x180030A60
+    CodeMap [
+      0x1000 - 0x12904  ARM64
+      0x13000 - 0x271A0  ARM64EC
+== out/arm64x/arm64x/d3d12core.dll
+Format: COFF-ARM64X
+  Machine: IMAGE_FILE_MACHINE_ARM64X (0xA64E)
+  CHPEMetadataPointer: 0x180914000
+  CodeMap [
+    0x1000 - 0x3D811C  ARM64
+    0x3D9000 - 0x7ED110  ARM64EC
+  Format: COFF-ARM64EC
+    Machine: IMAGE_FILE_MACHINE_ARM64EC (0xA641)
+    CHPEMetadataPointer: 0x180914000
+    CodeMap [
+      0x1000 - 0x3D811C  ARM64
+      0x3D9000 - 0x7ED110  ARM64EC
+== out/x86/x86/d3d12core.dll
+Format: COFF-i386
+  Machine: IMAGE_FILE_MACHINE_I386 (0x14C)
+  CHPEMetadataPointer: 0x0
