@@ -5,9 +5,9 @@ name: GameNative F7 build
 # official app. Without it, the APK installs as app.gamenative, the same package as the official app, so it
 # can only replace it: read kit/gamenative/README.md before installing.
 #
-# Optional repository secret F7_DEBUG_KEYSTORE_B64: a base64 debug keystore (store and key
-# password "android", alias "androiddebugkey"). With it, every build is signed with the same key
-# and installs as an update; without it, each run makes a new key.
+# Signing: every build uses one debug key, so a new build installs over the last one. A repository
+# secret F7_DEBUG_KEYSTORE_B64 (a base64 keystore) wins if set; otherwise kit/gamenative/f7-debug.keystore
+# is used (store and key password "android", alias "androiddebugkey"). That file is public on purpose.
 
 on:
   workflow_dispatch:
@@ -63,8 +63,13 @@ jobs:
         if: ${{ inputs.side_by_side }}
         working-directory: gn
         run: |
-          # Some Winlator paths are written as /data/data/app.gamenative, so games are not expected
-          # to run right in this build; Steam sign-in and the library menu do.
+          # Patch 0007 reads the app's folder at run time where it can. The literals left in the
+          # Winlator code (drive E:, the media converter's files) get this build's package here.
+          grep -rlE --include='*.java' --include='*.kt' '/data/data/app\.gamenative/|/app\.gamenative/storage' app/src/main/java \
+            | xargs -r sed -i -e 's|/data/data/app\.gamenative/|/data/data/app.gamenative.f7/|g' -e 's|/app\.gamenative/storage|/app.gamenative.f7/storage|g'
+          if grep -rnE --include='*.java' --include='*.kt' '"[^"]*/data/data/app\.gamenative/' app/src/main/java; then
+            echo "::error::a path written for the official package is left"; exit 1
+          fi
           sed -i 's/^        release {$/        release {\n            applicationIdSuffix = ".f7"/' app/build.gradle.kts
           grep -n 'applicationIdSuffix = ".f7"' app/build.gradle.kts
           # Its own name too, so the install prompt and the home screen tell the two apps apart.
@@ -89,11 +94,43 @@ jobs:
             mkdir -p ~/.android && echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
             echo "Using the saved debug keystore"
           else
-            echo "::warning::No F7_DEBUG_KEYSTORE_B64 secret: this APK gets a new signing key and will not update an earlier F7 build"
+            # No secret: use the F7 debug key kept in the repository, so every build is signed the
+            # same way and installs as an update. It is public and protects nothing (see the README).
+            mkdir -p ~/.android && cp ../compiler/kit/gamenative/f7-debug.keystore ~/.android/debug.keystore
+            echo "Using the repository's F7 debug keystore"
           fi
+          # Gradle's debug signing config must point at THAT file. On 8 Dec 2026 build 19 was signed with a key
+          # generated during the build (certificate dated at the build), not this keystore, so the app could not
+          # update. An init script pins the path, and the step after the build checks the signer.
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/f7-sign.gradle <<'GRADLE'
+          allprojects {
+            plugins.withId('com.android.application') {
+              android {
+                signingConfigs {
+                  debug {
+                    storeFile = file(System.getProperty('user.home') + '/.android/debug.keystore')
+                    storePassword 'android'
+                    keyAlias 'androiddebugkey'
+                    keyPassword 'android'
+                  }
+                }
+              }
+            }
+          }
+          GRADLE
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --install "build-tools;34.0.0" > /dev/null
+          # Patch 0011's open path-rewrite shim is a prebuilt jniLib, like GameNative's own DNS shim: build it here.
+          if [ -f tools/build-f7-redirect.sh ]; then
+            yes | "$SDKMANAGER" --install "ndk;27.3.13750724" > /dev/null
+            ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" bash tools/build-f7-redirect.sh
+          fi
+          # Patch 0043's own frame generation: the same kind of prebuilt jniLib, from the kit's sources (kit/f7fg/src).
+          if [ -f tools/build-f7-fg.sh ]; then
+            ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724" F7FG_SRC="$GITHUB_WORKSPACE/compiler/kit/f7fg/src" bash tools/build-f7-fg.sh
+          fi
       - name: Unit tests for the patched power control and download keep-awake
         working-directory: gn
         run: |
@@ -103,7 +140,8 @@ jobs:
           for try in 1 2 3; do
             if ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:testModernDebugUnitTest \
                 --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' \
-                --tests 'app.gamenative.service.download.DownloadKeepAwakeTest' 2>&1 | tee ../unit-tests.log; then
+                --tests 'app.gamenative.service.download.DownloadKeepAwakeTest' \
+                --tests 'app.gamenative.f7.F7AimTest' --tests 'app.gamenative.f7.F7GuideTest' --tests 'app.gamenative.f7.F7InputTest' --tests 'app.gamenative.f7.F7MemoryTest' 2>&1 | tee ../unit-tests.log; then
               break
             fi
             [ "$try" = 3 ] && exit 1
@@ -119,6 +157,19 @@ jobs:
           mkdir -p ../out && cp app/build/outputs/apk/modern/release/*.apk ../out/
           cd ../out && for f in *.apk; do mv "$f" "GameNative-F7-$(git -C ../gn rev-parse --short HEAD)-$f"; done
           sha256sum *.apk | tee SHA256SUMS
+      - name: Check the APK is signed with the F7 keystore (an update needs the same key)
+        if: ${{ inputs.build_apk }}
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          WANT="$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
+          GOT="$("$BT/apksigner" verify --print-certs out/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          echo "keystore $WANT"; echo "apk      $GOT"
+          [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || { echo "::error::the APK is not signed with the F7 keystore"; exit 1; }
+          echo "Signer SHA-256: $GOT" | tee -a upstream.txt
+          if [ -f gn/tools/build-f7-redirect.sh ]; then
+            unzip -l out/*.apk | grep -q "lib/arm64-v8a/libf7redirect.so" || { echo "::error::libf7redirect.so is not in the APK"; exit 1; }
+            if [ -f gn/tools/build-f7-fg.sh ]; then unzip -l out/*.apk | grep -q "lib/arm64-v8a/libf7fg.so" || { echo "::error::libf7fg.so is not in the APK"; exit 1; }; fi
+          fi
       - name: Check what Android will see when it installs the APK
         if: ${{ inputs.build_apk }}
         env:

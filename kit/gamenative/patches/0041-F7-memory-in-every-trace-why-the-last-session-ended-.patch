@@ -1,0 +1,529 @@
+From 97e306fecd411030fb9d5b4f113554bee9a95e3d Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 04:05:57 +0000
+Subject: [PATCH] F7: memory in every trace, why the last session ended, and a
+ sweep of other apps through Shizuku
+
+---
+ app/build.gradle.kts                          |   3 +
+ app/src/main/AndroidManifest.xml              |   8 +
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 406 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |   2 +
+ .../main/java/app/gamenative/f7/F7Tests.kt    |   2 +
+ .../java/app/gamenative/f7/F7MemoryTest.kt    |  18 +
+ 6 files changed, 439 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Memory.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7MemoryTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 16a07c8..7a0a807 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -432,6 +432,9 @@ dependencies {
+ 
+     // Chrome Custom Tabs for GOG OAuth
+     implementation("androidx.browser:browser:1.8.0")
++    // F7: the shell's rights, lent by the owner through Shizuku, for the memory sweep (F7Memory)
++    implementation("dev.rikka.shizuku:api:13.1.5")
++    implementation("dev.rikka.shizuku:provider:13.1.5")
+     implementation("com.revenuecat.purchases:purchases:10.15.1")
+     implementation("androidx.documentfile:documentfile:1.0.1")
+ 
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 0cdb6cc..5f663b3 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -285,6 +285,14 @@
+                 android:name="android.support.FILE_PROVIDER_PATHS"
+                 android:resource="@xml/file_provider_paths" />
+         </provider>
++        <!-- F7: Shizuku hands its binder to this provider (F7Memory) -->
++        <provider
++            android:name="rikka.shizuku.ShizukuProvider"
++            android:authorities="${applicationId}.shizuku"
++            android:enabled="true"
++            android:exported="true"
++            android:multiprocess="false"
++            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+     </application>
+ 
+ </manifest>
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+new file mode 100644
+index 0000000..dfbcdc8
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -0,0 +1,406 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.ActivityManager
++import android.app.AlertDialog
++import android.content.Context
++import android.content.pm.PackageManager
++import android.os.Build
++import app.gamenative.ui.util.SnackbarManager
++import java.io.File
++import java.util.Locale
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++import rikka.shizuku.Shizuku
++
++/**
++ * F7 build: memory, measured and made.
++ *
++ * Measured, with no permission: every 30 s an `F7 mem` line in the launch trace (the phone's available RAM and
++ * swap from /proc/meminfo; the resident and swapped memory of the game's whole process tree, which runs under
++ * this app's user), and at every start why Android ended the app's last processes (low memory, a crash, the user).
++ *
++ * Made, with the owner's permission: since Android 14 no app may end another app's processes
++ * (killBackgroundProcesses reaches only its own), so the only unrooted way is the shell's rights, lent through
++ * Shizuku, which the owner starts with Wireless debugging and grants to this app once. With it, before a Play:
++ * `am kill-all` ends every cached background process, and `am force-stop` ends the apps the owner ticked, which
++ * then stay stopped until the owner opens them. While playing, `am kill-all` runs again when available RAM falls
++ * under [PRESSURE_MB]. Nothing is disabled or uninstalled; a restart of the phone undoes all of it.
++ */
++object F7Memory {
++    private const val PREFS = "f7_memory"
++    private const val KEY_AT_PLAY = "atPlay"
++    private const val KEY_STOP = "stop"
++    private const val KEY_HOLD = "hold"
++    private const val PRESSURE_MB = 700L
++    private const val REQUEST = 7107
++    private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
++
++    enum class Shell { NOT_RUNNING, NO_PERMISSION, READY }
++
++    data class Mem(val totalMb: Long, val availableMb: Long, val swapTotalMb: Long, val swapFreeMb: Long)
++    data class Tree(val processes: Int, val rssMb: Long, val swapMb: Long, val biggest: String)
++
++    @Volatile private var lastPressureKill = 0L
++
++    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++    private fun atPlay(context: Context) = prefs(context).getBoolean(KEY_AT_PLAY, false)
++    private fun stopList(context: Context): Set<String> =
++        (prefs(context).getStringSet(KEY_STOP, emptySet()) ?: emptySet()).filter { PACKAGE.matches(it) }.toSet()
++    private fun held(context: Context): Set<String> =
++        (prefs(context).getStringSet(KEY_HOLD, emptySet()) ?: emptySet()).filter { PACKAGE.matches(it) }.toSet()
++
++    // ---- measured ----
++
++    @JvmStatic
++    fun mem(): Mem {
++        val kb = HashMap<String, Long>()
++        runCatching {
++            File("/proc/meminfo").forEachLine { line ->
++                val name = line.substringBefore(':')
++                val value = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull()
++                if (value != null) kb[name] = value
++            }
++        }
++        fun mb(name: String) = (kb[name] ?: 0L) / 1024
++        return Mem(mb("MemTotal"), mb("MemAvailable"), mb("SwapTotal"), mb("SwapFree"))
++    }
++
++    /** Every process this app's user owns: the app, Wine, FEX and the game. Others are hidden from an app. */
++    @JvmStatic
++    fun tree(): Tree {
++        var count = 0
++        var rss = 0L
++        var swap = 0L
++        var top = 0L
++        var topName = "?"
++        runCatching {
++            File("/proc").listFiles()?.forEach { dir ->
++                if (!dir.name.all { it.isDigit() }) return@forEach
++                runCatching {
++                    var name = "?"
++                    var r = 0L
++                    var s = 0L
++                    File(dir, "status").forEachLine { line ->
++                        when {
++                            line.startsWith("Name:") -> name = line.substringAfter(':').trim()
++                            line.startsWith("VmRSS:") -> r = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
++                            line.startsWith("VmSwap:") -> s = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
++                        }
++                    }
++                    if (r > 0 || s > 0) {
++                        count++
++                        rss += r
++                        swap += s
++                        if (r + s > top) { top = r + s; topName = name }
++                    }
++                }
++            }
++        }
++        return Tree(count, rss / 1024, swap / 1024, "$topName ${top / 1024} MB")
++    }
++
++    /** One line for the trace. */
++    @JvmStatic
++    fun line(): String {
++        val m = mem()
++        val t = tree()
++        return String.format(
++            Locale.US,
++            "available %d of %d MB, swap used %d of %d MB; game and app: %d processes, %d MB in RAM, %d MB in swap (largest: %s)",
++            m.availableMb, m.totalMb, m.swapTotalMb - m.swapFreeMb, m.swapTotalMb, t.processes, t.rssMb, t.swapMb, t.biggest,
++        )
++    }
++
++    /** Why Android ended this app's processes the last few times. */
++    @JvmStatic
++    fun exitReasons(context: Context): List<String> {
++        if (Build.VERSION.SDK_INT < 30) return listOf("needs Android 11")
++        return runCatching {
++            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
++            am.getHistoricalProcessExitReasons(context.packageName, 0, 4).map { info ->
++                val why = when (info.reason) {
++                    1 -> "the app exited"
++                    2 -> "killed by a signal"
++                    3 -> "LOW MEMORY"
++                    4 -> "crash"
++                    5 -> "native crash"
++                    6 -> "not responding"
++                    9 -> "excessive resource use"
++                    10 -> "ended by the user"
++                    11 -> "stopped by the user"
++                    12 -> "a dependency died"
++                    14 -> "frozen"
++                    else -> "reason ${info.reason}"
++                }
++                String.format(
++                    Locale.US, "%tF %<tR %s: %s%s, %d MB in RAM",
++                    info.timestamp, info.processName, why,
++                    info.description?.let { " ($it)" } ?: "", info.rss / 1024,
++                )
++            }
++        }.getOrElse { listOf("unread: ${it.javaClass.simpleName}") }
++    }
++
++    // ---- made, through Shizuku ----
++
++    @JvmStatic
++    fun shell(): Shell = runCatching {
++        when {
++            !Shizuku.pingBinder() -> Shell.NOT_RUNNING
++            Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED -> Shell.READY
++            else -> Shell.NO_PERMISSION
++        }
++    }.getOrDefault(Shell.NOT_RUNNING)
++
++    /** Runs one command with the shell's rights; null when Shizuku is not ready or the call failed. */
++    private fun sh(command: String, timeoutMs: Long = 8_000): String? = runCatching {
++        val newProcess = Shizuku::class.java.getDeclaredMethod(
++            "newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java,
++        )
++        newProcess.isAccessible = true
++        val process = newProcess.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
++        val out = StringBuilder()
++        val reader = Thread { runCatching { out.append(process.inputStream.bufferedReader().readText()) } }
++        reader.isDaemon = true
++        reader.start()
++        reader.join(timeoutMs)
++        runCatching { process.destroy() }
++        out.toString()
++    }.getOrNull()
++
++    /** Ends cached background processes and force-stops the ticked apps; returns what it did, in words. */
++    @JvmStatic
++    fun free(context: Context, why: String): String {
++        if (shell() != Shell.READY) return "Memory not freed: Shizuku is not ready (Memory… › Set up)."
++        val before = mem()
++        sh("am kill-all")
++        val stopped = stopList(context).filter { it != context.packageName }
++        stopped.forEach { sh("am force-stop $it") }
++        runCatching { Thread.sleep(1_500) }
++        val after = mem()
++        val text = String.format(
++            Locale.US, "available RAM %d -> %d MB (%+d); background processes ended; %d apps stopped",
++            before.availableMb, after.availableMb, after.availableMb - before.availableMb, stopped.size,
++        )
++        F7Trace.step("F7 mem free", "$why: $text")
++        return "Memory: $text."
++    }
++
++    /** At every game start: the last exits, the numbers, and the suppressor if it is armed. */
++    @JvmStatic
++    fun sessionStart(context: Context) {
++        lastPressureKill = 0L
++        Thread({
++            runCatching {
++                F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
++                F7Trace.step("F7 mem", "at start: " + line() + "; suppressor " +
++                    (if (atPlay(context)) "armed" else "off") + ", Shizuku " + shell().name.lowercase(Locale.US))
++                if (atPlay(context)) {
++                    val result = free(context, "at Play")
++                    runCatching { SnackbarManager.show(result) }
++                }
++            }
++        }, "F7Memory").apply { isDaemon = true }.start()
++    }
++
++    /** Every 30 s from the perf loop: the line, and a second sweep when RAM runs low. */
++    @JvmStatic
++    fun tick(context: Context) {
++        runCatching {
++            F7Trace.step("F7 mem", line())
++            val available = mem().availableMb
++            val now = System.currentTimeMillis()
++            if (atPlay(context) && available in 1 until PRESSURE_MB && now - lastPressureKill > 60_000 && shell() == Shell.READY) {
++                lastPressureKill = now
++                sh("am kill-all")
++                F7Trace.step("F7 mem free", "low memory ($available MB available): background processes ended again; now ${mem().availableMb} MB")
++            }
++        }
++    }
++
++    // ---- the menu ----
++
++    @JvmStatic
++    fun show(context: Context, activity: Activity) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (m, state) = withContext(Dispatchers.IO) { mem() to shell() }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            val shizuku = when (state) {
++                Shell.READY -> "ready"
++                Shell.NO_PERMISSION -> "running, permission not given yet"
++                Shell.NOT_RUNNING -> "not running"
++            }
++            val items = arrayOf(
++                "Free memory now",
++                "Apps to stop… (${stopList(context).size} chosen)",
++                "Free memory at every Play: ${if (atPlay(context)) "ON" else "off"}",
++                "Give this app Shizuku's permission",
++                "How to set up Shizuku",
++                "Why did the last sessions end?",
++                "Android's child-process limit (it can end Wine's processes)…",
++                "Keep the chosen apps from running in the background: ${if (held(context).isEmpty()) "off" else "ON (${held(context).size})"}",
++            )
++            AlertDialog.Builder(activity)
++                .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
++                .setItems(items) { _, which ->
++                    when (which) {
++                        0 -> background { free(context, "by hand") }
++                        1 -> chooseApps(context, activity)
++                        2 -> {
++                            val on = !atPlay(context)
++                            prefs(context).edit().putBoolean(KEY_AT_PLAY, on).apply()
++                            F7Trace.step("F7 mem", "free at every Play: ${if (on) "on" else "off"}")
++                            SnackbarManager.show(
++                                if (on) "At every Play the app now ends background processes and stops your ticked apps first. Needs Shizuku running."
++                                else "Memory is no longer freed at Play.",
++                            )
++                        }
++                        3 -> requestPermission()
++                        4 -> text(
++                            activity, "Shizuku, once per restart of the phone",
++                            "Android lets no app end other apps since Android 14. Shizuku lends this app the rights of the adb shell, with your say.\n\n" +
++                                "1. Install Shizuku (Play Store, or its GitHub releases).\n" +
++                                "2. Settings › Developer options › Wireless debugging: on (Wi-Fi needed).\n" +
++                                "3. In Shizuku: Start via Wireless debugging › Pairing, and type the pairing code from the notification; then Start.\n" +
++                                "4. Here: Memory… › Give this app Shizuku's permission › Allow all the time.\n\n" +
++                                "After a restart of the phone only step 3's Start is needed again.\n\n" +
++                                "Without Shizuku: Settings › Device care › Memory › Clean now does a weaker version by hand.",
++                        )
++                        5 -> background(show = false) {
++                            val lines = exitReasons(context)
++                            withContext(Dispatchers.Main) {
++                                text(activity, "The last sessions' ends", lines.joinToString("\n\n").ifEmpty { "None recorded." } +
++                                    "\n\nOnly this app's own processes are listed; a Wine process Android ended does not show here.")
++                            }
++                            ""
++                        }
++                        6 -> childLimit(activity)
++                        7 -> background { hold(context, held(context).isEmpty()) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun background(show: Boolean = true, work: suspend () -> String) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching { work() }.getOrElse { "Not done: ${it.message ?: it.javaClass.simpleName}" }
++            if (show && message.isNotEmpty()) withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
++    private fun text(activity: Activity, title: String, message: String) {
++        if (activity.isFinishing || activity.isDestroyed) return
++        AlertDialog.Builder(activity).setTitle(title).setMessage(message).setPositiveButton("OK", null).show()
++    }
++
++    private fun requestPermission() {
++        when (shell()) {
++            Shell.READY -> SnackbarManager.show("Shizuku's permission is already given.")
++            Shell.NOT_RUNNING -> SnackbarManager.show("Shizuku is not running: start it first (How to set up Shizuku).")
++            Shell.NO_PERMISSION -> runCatching { Shizuku.requestPermission(REQUEST) }
++                .onFailure { SnackbarManager.show("Shizuku did not take the request: ${it.message ?: it.javaClass.simpleName}") }
++        }
++    }
++
++    /** The owner's own apps (third-party), ticked ones are force-stopped at each sweep. */
++    private fun chooseApps(context: Context, activity: Activity) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val packages = withContext(Dispatchers.IO) {
++                if (shell() != Shell.READY) emptyList()
++                else {
++                    val keyboard = sh("settings get secure default_input_method")?.trim()?.substringBefore('/').orEmpty()
++                    (sh("pm list packages -3") ?: "").lines()
++                        .map { it.removePrefix("package:").trim() }
++                        .filter { PACKAGE.matches(it) && it != context.packageName && it != keyboard }
++                        .filter { !it.startsWith("app.gamenative") && it != "moe.shizuku.privileged.api" }
++                        .sorted()
++                }
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (packages.isEmpty()) {
++                SnackbarManager.show("The list of your apps needs Shizuku ready (How to set up Shizuku).")
++                return@launch
++            }
++            val chosen = stopList(context).toMutableSet()
++            val labels = packages.map { name ->
++                runCatching {
++                    val info = context.packageManager.getApplicationInfo(name, 0)
++                    "${context.packageManager.getApplicationLabel(info)} ($name)"
++                }.getOrDefault(name)
++            }.toTypedArray()
++            val checked = packages.map { it in chosen }.toBooleanArray()
++            AlertDialog.Builder(activity)
++                .setTitle("Stop these when memory is freed (they stay stopped until you open them)")
++                .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
++                    if (isChecked) chosen += packages[which] else chosen -= packages[which]
++                }
++                .setPositiveButton("Save") { _, _ ->
++                    prefs(context).edit().putStringSet(KEY_STOP, HashSet(chosen)).apply()
++                    F7Trace.step("F7 mem", "apps to stop: ${chosen.size}")
++                    SnackbarManager.show("${chosen.size} apps will be stopped when memory is freed. A stopped app sends no notifications until you open it.")
++                }
++                .setNegativeButton("Cancel", null)
++                .show()
++        }
++    }
++
++    /**
++     * Android's own Restricted battery mode (Settings › Apps › the app › Battery › Restricted) for the chosen apps:
++     * they may not run in the background until it is undone here or there. Off gives every app it held back its
++     * usual mode.
++     */
++    private fun hold(context: Context, on: Boolean): String {
++        if (shell() != Shell.READY) return "Not changed: Shizuku is not ready (Memory… › How to set up Shizuku)."
++        val apps = if (on) stopList(context).filter { it != context.packageName } else held(context).toList()
++        if (on && apps.isEmpty()) return "Choose the apps first (Memory… › Apps to stop…)."
++        val mode = if (on) "ignore" else "allow"
++        apps.forEach { sh("cmd appops set $it RUN_ANY_IN_BACKGROUND $mode") }
++        prefs(context).edit().putStringSet(KEY_HOLD, if (on) HashSet(apps) else HashSet()).apply()
++        F7Trace.step("F7 mem", "background running ${if (on) "restricted" else "given back"} for ${apps.size} apps")
++        return if (on) "${apps.size} apps may no longer run in the background (Android's Restricted mode). Turn this off here to give it back."
++        else "${apps.size} apps may run in the background again."
++    }
++
++    /** Android 12+ ends an app's child processes beyond a limit; Wine is all child processes. Read it, and offer to lift it. */
++    private fun childLimit(activity: Activity) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (state, monitor, limit) = withContext(Dispatchers.IO) {
++                val s = shell()
++                Triple(
++                    s,
++                    if (s == Shell.READY) sh("settings get global settings_enable_monitor_phantom_procs")?.trim().orEmpty() else "",
++                    if (s == Shell.READY) sh("device_config get activity_manager max_phantom_processes")?.trim().orEmpty() else "",
++                )
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (state != Shell.READY) {
++                text(activity, "Child-process limit", "Reading it needs Shizuku ready. By hand: Settings › Developer options › Disable child process restrictions: on.")
++                return@launch
++            }
++            F7Trace.step("F7 mem", "child-process monitor=$monitor limit=$limit")
++            val off = monitor == "false"
++            AlertDialog.Builder(activity)
++                .setTitle("Child-process limit")
++                .setMessage(
++                    "Monitor: ${monitor.ifEmpty { "unset (on)" }}; limit: ${limit.ifEmpty { "null" }.replace("null", "default (32)")}.\n\n" +
++                        (if (off) "It is off: Android will not end Wine's processes for their number."
++                        else "It is on: Android may end Wine's processes when there are more than the limit. Turning it off is the same as Developer options › Disable child process restrictions."),
++                )
++                .setPositiveButton(if (off) "OK" else "Turn it off") { _, _ ->
++                    if (!off) background {
++                        sh("settings put global settings_enable_monitor_phantom_procs false")
++                        val now = sh("settings get global settings_enable_monitor_phantom_procs")?.trim().orEmpty()
++                        F7Trace.step("F7 mem", "child-process monitor set: $now")
++                        if (now == "false") "Child-process limit off." else "Not changed (it reads: $now)."
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 3ef4e9d..df2bb64 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -37,6 +37,7 @@ object F7Session {
+         runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
++        runCatching { F7Memory.sessionStart(context) }.onFailure { Timber.w(it, "F7 memory not started") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val heatStep = test(container, "heatStep")
+         val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
+@@ -138,6 +139,7 @@ object F7Session {
+                 val batC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
+                 val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+                 runCatching { F7Trace.step("F7 input", F7Input.summary()) }
++                F7Memory.tick(context)
+                 if (m != null) {
+                     steady = if (m.fps >= 28f) steady + 1 else 0
+                     if (!inGame && steady >= 2) { inGame = true; F7Trace.step("F7 perf", "steady play reached: the 5-minute summaries and the early warning's baseline start here") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 49ce89a..06b6932 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -106,6 +106,7 @@ object F7Tests {
+                 "Controller feel… (finer aiming)",
+                 "Early heat warning… (acts on rising GPU load)",
+                 "Controller check… (what Android sees, the pad settings)",
++                "Memory… (free RAM, stop other apps, why a session ended)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -129,6 +130,7 @@ object F7Tests {
+                             val c = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
+                             F7Input.showCheck(activity, c)
+                         }
++                        15 -> F7Memory.show(context, activity)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/test/java/app/gamenative/f7/F7MemoryTest.kt b/app/src/test/java/app/gamenative/f7/F7MemoryTest.kt
+new file mode 100644
+index 0000000..e331194
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7MemoryTest.kt
+@@ -0,0 +1,18 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7MemoryTest {
++    @Test fun readsThisMachinesMemory() {
++        val m = F7Memory.mem()
++        assertTrue("total ${m.totalMb}", m.totalMb > 0)
++        assertTrue("available ${m.availableMb}", m.availableMb in 1..m.totalMb)
++    }
++
++    @Test fun sumsItsOwnProcesses() {
++        val t = F7Memory.tree()
++        assertTrue("processes ${t.processes}", t.processes >= 1)
++        assertTrue("rss ${t.rssMb}", t.rssMb > 0)
++    }
++}
+-- 
+2.43.0
+

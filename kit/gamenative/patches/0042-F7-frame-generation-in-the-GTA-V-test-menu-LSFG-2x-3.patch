@@ -1,0 +1,354 @@
+From 14e17de7ce69ab506fea056a4c4589c9881b5ec0 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 06:40:27 +0000
+Subject: [PATCH] F7: frame generation in the GTA V test menu (LSFG 2x/3x arms,
+ the game's FSR 3 with steps, an FG 60 profile) and five more tests (nocb,
+ VKD3D one queue, DXVK 2.7.1 and 3.1.1, 120 Hz)
+
+The LSFG arms only set the container extras GameNative's own LSFG-VK reads; no lsfg-vk code is copied or changed.
+Play, Cool 30 and Back to baseline turn frame generation off: floors are proven without it.
+---
+ .../main/java/app/gamenative/f7/F7FrameGen.kt | 150 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Guide.kt    |  11 ++
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  74 ++++++++-
+ 3 files changed, 230 insertions(+), 5 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+new file mode 100644
+index 000000000..a0b66d72b
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+@@ -0,0 +1,150 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import app.gamenative.utils.LsfgVkManager
++import com.winlator.container.Container
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build, GTA V: frame generation on top of a held 30 (the game's menu › Try a GTA V set-up › Frame generation…).
++ *
++ * The LSFG arms only set the container extras GameNative's own LSFG-VK reads (lsfgEnabled, lsfgMultiplier,
++ * lsfgFlowScale, lsfgPerformanceMode, lsfgPresentMode): no lsfg-vk code is copied or changed here. In a Gamescope
++ * session (set-up C) GameNative runs the generator in its KMS presenter, configured through the daemon at launch;
++ * on X11 it runs in the host renderer. The FPS limiter then caps the base rate: 30 rendered, 60 shown at 2x.
++ * It needs the owner's own Lossless Scaling (Steam app 993090); Lossless.dll is copied from that install.
++ *
++ * The FSR arm turns LSFG off and shows the in-game steps: the game's own FSR 3 frame generation runs through
++ * vkd3d-proton, which submits the generator's present queue in order on Turnip's single graphics queue.
++ */
++object F7FrameGen {
++    const val EXTRA = "f7FrameGen"
++
++    data class Arm(
++        val id: String,
++        val title: String,
++        val multiplier: Int,
++        val flow: String = "0.50",
++        val performance: Boolean = true,
++        val present: String = "mailbox",
++    )
++
++    val arms = listOf(
++        Arm("off", "Off · the baseline, and every floor test", 0),
++        Arm("lsfg2", "LSFG 2x · 30 rendered, 60 shown: the first try (flow 0.50, performance mode, mailbox)", 2),
++        Arm("lsfg2q", "LSFG 2x quality · flow 0.80, performance mode off: smoother, more GPU work", 2, "0.80", false),
++        Arm("lsfg2fifo", "LSFG 2x FIFO · if mailbox tears or stutters (cap × 2 = 60 Hz)", 2, present = "fifo"),
++        Arm("lsfg3", "LSFG 3x · 90 shown, needs the 120 Hz panel: more heat, try last", 3),
++        Arm("fsr3", "The game's own FSR 3 frame generation (LSFG off; steps in the blue pop-up)", 0),
++    )
++
++    fun current(container: Container): String = container.getExtra(EXTRA, "").ifEmpty { "off" }
++
++    /** Why LSFG cannot run in this container, or null when it can. */
++    fun blocker(container: Container): String? = when {
++        !LsfgVkManager.isSupported(container) ->
++            "LSFG needs a Bionic container; this one is ${container.containerVariant}. Pick set-up C first."
++        !LsfgVkManager.isDllAvailable() && !LsfgVkManager.ownsLosslessScaling() ->
++            "LSFG needs your own Lossless Scaling in your Steam library (Steam app 993090). Buy or add it on Steam, then come back."
++        !LsfgVkManager.isDllAvailable() ->
++            "Lossless Scaling is in your library but not installed: the game's menu › Edit container › Graphics › " +
++                "Enable LSFG-VK frame generation › tap to install, then pick this again."
++        else -> null
++    }
++
++    fun show(context: Context, activity: Activity, appId: String, gameId: Int) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val now = withContext(Dispatchers.IO) {
++                runCatching { current(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault("off")
++            }
++            var picked = arms.indexOfFirst { it.id == now }.coerceAtLeast(0)
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("Frame generation (now: $now) · only on a held 30")
++                .setSingleChoiceItems(arms.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    val arm = arms.getOrNull(picked) ?: return@setPositiveButton
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching { apply(context, ContainerUtils.getOrCreateContainer(context, appId), arm) }
++                            .getOrElse { "Frame generation not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) {
++                            SnackbarManager.show(message)
++                            if (arm.id == "fsr3") F7Guide.guide("fsrfg")?.let { g ->
++                                F7Guide.show(activity, g) {
++                                    CoroutineScope(Dispatchers.IO).launch {
++                                        runCatching {
++                                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                                            c.putExtra(F7Guide.EXTRA, "fsrfg"); c.saveData()
++                                        }
++                                    }
++                                    Unit
++                                }
++                            }
++                        }
++                    }
++                }
++                .setNeutralButton("How to test") { _, _ ->
++                    SnackbarManager.show(
++                        "First play 10 min with Off and check 30 holds. Then one arm per cool start, same place, 10 min. " +
++                            "The HUD counts shown frames (about 60 at 2x); the base still has to hold 30. Stop at heat level 2 " +
++                            "or if the base drops under 25. Send launch-trace.txt after each.",
++                    )
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    /** Applies one arm to the container; returns a note for the snackbar. Call off the main thread. */
++    fun apply(context: Context, container: Container, arm: Arm): String {
++        val lsfg = arm.multiplier >= 2
++        if (lsfg) blocker(container)?.let { return "$it Nothing changed." }
++        container.putExtra(LsfgVkManager.EXTRA_ARMED, lsfg.toString())
++        if (lsfg) {
++            container.putExtra(LsfgVkManager.EXTRA_MULTIPLIER, arm.multiplier.toString())
++            container.putExtra(LsfgVkManager.EXTRA_FLOW_SCALE, arm.flow)
++            container.putExtra(LsfgVkManager.EXTRA_PERFORMANCE_MODE, arm.performance.toString())
++            container.putExtra(LsfgVkManager.EXTRA_PRESENT_MODE, arm.present)
++            // The limiter caps the base rate under LSFG: keep it at 30.
++            container.putExtra("fpsLimiterEnabled", true)
++            container.putExtra("fpsLimiterTarget", 30)
++        }
++        container.putExtra(EXTRA, arm.id)
++        val notes = mutableListOf<String>()
++        // The panel must refresh at least as fast as the shown rate: 2x needs 60 Hz, 3x needs 120 Hz.
++        val panelOff = when {
++            arm.multiplier >= 3 -> listOf("hz30", "hz60")
++            lsfg -> listOf("hz30")
++            else -> emptyList()
++        }
++        container.saveData()
++        panelOff.filter { container.getExtra("f7Test.$it", "") == "true" }.forEach {
++            F7Tests.setTestById(context, container, it, false)
++            notes += "$it off (the panel must show ${arm.multiplier * 30} fps)"
++        }
++        // The game's own frame generation is judged with vkd3d-proton's queues as they ship; a single-queue arm is a test of its own.
++        F7Trace.step("F7 frame generation ${arm.id}", if (lsfg) "lsfg x${arm.multiplier} flow ${arm.flow} perf ${arm.performance} ${arm.present}, cap 30" else "lsfg off")
++        return when {
++            arm.id == "off" -> "Frame generation off from the next Play."
++            arm.id == "fsr3" -> "LSFG off. In the game set Frame Generation to FSR (the blue pop-up shows where). Never with LSFG."
++            else -> "LSFG ${arm.multiplier}x from the next Play: 30 rendered, ${arm.multiplier * 30} shown. Quick Menu (Back) › LSFG-VK changes it live." +
++                (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
++        }
++    }
++
++    /** Turns frame generation off (Back to baseline, the Play and Cool 30 profiles: floors are proven without it). */
++    fun off(container: Container) {
++        if (current(container) == "off" && container.getExtra(LsfgVkManager.EXTRA_ARMED, "false") != "true") return
++        container.putExtra(LsfgVkManager.EXTRA_ARMED, "false")
++        container.putExtra(EXTRA, "off")
++        container.saveData()
++        F7Trace.step("F7 frame generation off", "profile or baseline")
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+index 17677d784..dc904bcb2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Guide.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -59,6 +59,17 @@ object F7Guide {
+             ),
+             "The labels are from guides to GTA V on PC; if FSR is under Settings › Advanced Graphics, set it there.",
+         ),
++        Guide(
++            "fsrfg", "The game's own frame generation (FSR 3)",
++            "A compatibility test on a held 30: the game makes every second frame itself. The app's LSFG is off for this.",
++            listOf(
++                Step(G + "Upscaling (FSR)", "FSR, Balanced", "Keep Cool 30's upscaling; the generator works on its output."),
++                Step(G + "Frame Generation", "FSR (or AMD FSR 3)", "If it is greyed out, the game does not offer it on this GPU: set it back and stop."),
++                Step(G + "VSync", "Off", "The app's cap paces the rendered 30.", "VSync") { it == 0 },
++            ),
++            "The app's frame counter then counts generated frames too. Stop at a crash or a frozen picture: More tests › VKD3D one queue is the next try. " +
++                "Turn Frame Generation off here before any floor test.",
++        ),
+         Guide(
+             "graphics", "GTA V settings to try",
+             "Change one per cool session, play the same stretch 10 minutes, then send the trace.",
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 06b6932f5..0f030d219 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -81,6 +81,16 @@ object F7Tests {
+             "Overrides quiet logs for those channels only; shows whether Wine's pad drivers found the virtual pad."),
+         Test("heatStep", "Heat step: at thermal status 2, dim to 30 % and hold 60 Hz (the cap stays 30)",
+             "Acts once per session, live, and writes an F7 heat step line. The GPU work per frame cannot change mid-game: that is the 960x540 test."),
++        Test("nocb", "Turnip concurrent binning off (TU_DEBUG nocb): V30 turns it on",
++            "Chain D17.44: V30's concurrent binning is new code; off is the safe side. Compare fps and heat against a run with it on."),
++        Test("vkd3dOneQueue", "VKD3D one queue (VKD3D_CONFIG single_queue): no async compute or copy queue",
++            "Turnip has one graphics queue; vkd3d-proton spreads DirectX 12 queues over it. One queue may be steadier, or slower. Also the fallback if the game's FSR 3 frame generation crashes."),
++        Test("dxvk271", "DXVK 2.7.1 (gplasync) instead of 2.4.1-gplasync: the DXGI layer's next step",
++            "STATE's DXVK ladder, one step per cool session. Needs it installed: Edit container › Graphics › DXVK Version, pick it once (it downloads)."),
++        Test("dxvk311", "DXVK 3.1.1 instead of 2.4.1-gplasync: the step after 2.7.1",
++            "Only after 2.7.1 held. Same install route."),
++        Test("hz120", "Screen at 120 Hz (the panel's full rate): only with LSFG 3x",
++            "LSFG 3x shows 90 fps, which a 60 Hz panel cannot. Turns hz60 and hz30 off."),
+     )
+ 
+     @JvmStatic
+@@ -107,6 +117,8 @@ object F7Tests {
+                 "Early heat warning… (acts on rising GPU load)",
+                 "Controller check… (what Android sees, the pad settings)",
+                 "Memory… (free RAM, stop other apps, why a session ended)",
++                "Frame generation… (LSFG 2x on the held 30, or the game's FSR 3)",
++                "FG 60 profile (Cool 30 + LSFG 2x: 30 rendered, 60 shown)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -131,6 +143,8 @@ object F7Tests {
+                             F7Input.showCheck(activity, c)
+                         }
+                         15 -> F7Memory.show(context, activity)
++                        16 -> F7FrameGen.show(context, activity, appId, gameId)
++                        17 -> profile(context, appId, play = true, cool = true, frameGen = true)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -155,7 +169,8 @@ object F7Tests {
+         val aim = F7Aim.preset(container).id
+         val warn = container.getExtra(F7Session.EXTRA_LOAD_STEP, "").ifEmpty { "off" }
+         val guide = container.getExtra(F7Guide.EXTRA, "").ifEmpty { "none" }
+-        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
++        val fg = F7FrameGen.current(container).let { if (it != "off" && container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_ARMED, "false") == "true") "$it x" + container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_MULTIPLIER, "2") else it }
++        return "set-up $setup, $driver, cap $cap, frame gen $fg, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -348,6 +363,25 @@ object F7Tests {
+         }
+     }
+ 
++    /** For other F7 menus: applies or undoes the test [id]; returns its note, or null if there is no such test. */
++    fun setTestById(context: Context, container: Container, id: String, on: Boolean): String? =
++        tests.firstOrNull { it.id == id }?.let { setTest(context, container, it, on) }
++
++    /** The DXVK set for a dxvk test: the installed [prefix] build when on, GameNative's 2.4.1-gplasync when off; null if not installed. */
++    private fun dxvkConfig(context: Context, data: com.winlator.container.ContainerData, prefix: String?): String? {
++        val dx = KeyValueSet(data.dxwrapperConfig)
++        val version = if (prefix == null) "2.4.1-gplasync" else {
++            val want = (ContentsManager(context).apply { syncContents() }
++                .getProfiles(ContentProfile.ContentType.CONTENT_TYPE_DXVK) ?: emptyList())
++                .filter { it.verName?.startsWith(prefix) == true }.maxByOrNull { it.verCode } ?: return null
++            "${want.verName}-${want.verCode}"
++        }
++        dx.put("version", version)
++        dx.put("async", if (version.contains("async", true)) "1" else "0")
++        dx.put("asyncCache", if (version.contains("gplasync", true)) "1" else "0")
++        return dx.toString()
++    }
++
+     /** Applies or undoes one test on the container; returns a short note for the snackbar. */
+     private fun setTest(context: Context, container: Container, test: Test, on: Boolean): String {
+         val data = ContainerUtils.toContainerData(container)
+@@ -379,6 +413,33 @@ object F7Tests {
+                 note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
+             }
+             "hz60", "dim", "hz30", "wattLog", "heatStep", "padHud", "padDebug", "padLate" -> note += " Applies from the next Play."
++            "hz120" -> {
++                if (on) listOf("hz60", "hz30").filter { container.getExtra(TEST_PREFIX + it, "") == "true" }
++                    .forEach { setTest(context, container, tests.first { t -> t.id == it }, false) }
++                note += " Applies from the next Play."
++            }
++            "nocb" -> {
++                val env = EnvVars(data.envVars)
++                val tu = env.get("TU_DEBUG").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
++                if (on) { if ("nocb" !in tu) tu += "nocb" } else tu.remove("nocb")
++                if (tu.isEmpty()) env.remove("TU_DEBUG") else env.put("TU_DEBUG", tu.joinToString(","))
++                updated = data.copy(envVars = env.toString())
++            }
++            "vkd3dOneQueue" -> {
++                val env = EnvVars(data.envVars)
++                val cfg = env.get("VKD3D_CONFIG").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
++                if (on) { if ("single_queue" !in cfg) cfg += "single_queue" } else cfg.remove("single_queue")
++                if (cfg.isEmpty()) env.remove("VKD3D_CONFIG") else env.put("VKD3D_CONFIG", cfg.joinToString(","))
++                updated = data.copy(envVars = env.toString())
++            }
++            "dxvk271", "dxvk311" -> {
++                val other = if (test.id == "dxvk271") "dxvk311" else "dxvk271"
++                if (on && container.getExtra(TEST_PREFIX + other, "") == "true") container.putExtra(TEST_PREFIX + other, "false")
++                val prefix = if (test.id == "dxvk271") "2.7.1" else "3.1.1"
++                val dx = dxvkConfig(context, data, if (on) prefix else null)
++                    ?: return "DXVK $prefix is not installed: Edit container › Graphics › DXVK Version, pick it once so it downloads, then back to 2.4.1-gplasync there and switch it on here. Nothing changed."
++                updated = data.copy(dxwrapperConfig = dx)
++            }
+             "noPrime" -> updated = data.copy(
+                 cpuList = if (on) "0,1,2,3,4,5" else Container.getFallbackCPUList(),
+                 cpuListWoW64 = if (on) "3,4,5" else Container.getFallbackCPUListWoW64(),
+@@ -428,7 +489,7 @@ object F7Tests {
+      * bare phone, every other test off. Diagnose: the same with the logs back on. LRZ on is a lead from one
+      * reading, not a result; the LRZ A/B decides whether Play keeps it.
+      */
+-    private fun profile(context: Context, appId: String, play: Boolean, cool: Boolean = false) {
++    private fun profile(context: Context, appId: String, play: Boolean, cool: Boolean = false, frameGen: Boolean = false) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+@@ -439,6 +500,7 @@ object F7Tests {
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+                 container.putExtra("fpsLimiterTarget", 30)
++                F7FrameGen.off(container)
+                 val data = ContainerUtils.toContainerData(container)
+                 val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", aio ?: "Turnip Gen8 V30") }
+                 container.putExtra("f7Driver", if (aio != null) "other:$aio" else "V30")
+@@ -457,10 +519,11 @@ object F7Tests {
+                     container.putExtra(F7Guide.EXTRA, "cool30")
+                     container.saveData()
+                 }
+-                F7Trace.step("F7 profile", if (cool) "cool30" else if (play) "play" else "diagnose")
++                val fgNote = if (frameGen) " " + F7FrameGen.apply(context, container, F7FrameGen.arms.first { it.id == "lsfg2" }) else ""
++                F7Trace.step("F7 profile", if (frameGen) "fg60" else if (cool) "cool30" else if (play) "play" else "diagnose")
+                 (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+-                    (if (cool) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)." else "")
++                    (if (cool) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)." else "") + fgNote
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) {
+                 SnackbarManager.show(message)
+@@ -477,6 +540,7 @@ object F7Tests {
+                     .forEach { setTest(context, container, it, false) }
+                 container.putExtra("f7Driver", "V30")
+                 container.putExtra(F7Session.EXTRA_LOAD_STEP, null)
++                F7FrameGen.off(container)
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+                 container.putExtra("fpsLimiterTarget", 30)
+@@ -485,7 +549,7 @@ object F7Tests {
+                 val env = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }
+                 ContainerUtils.applyToContainer(context, container, data.copy(graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(), envVars = env.toString()))
+                 F7Trace.step("F7 baseline", "driver V30, cap 30, cooling bare, tests off")
+-                "Baseline: V30, cap 30, bare phone, every test off. Pick set-up C in Set-up… if the display or Steam route changed."
++                "Baseline: V30, cap 30, bare phone, frame generation off, every test off. Pick set-up C in Set-up… if the display or Steam route changed."
+             }.getOrElse { "Baseline not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) { SnackbarManager.show(message) }
+         }
+-- 
+2.43.0
+

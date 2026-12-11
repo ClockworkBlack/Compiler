@@ -1,0 +1,60 @@
+From aba48795a9cb58cf37cb11c133cd6d815dd346b9 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 15:27:57 +0000
+Subject: [PATCH] F7: a launcher-logs test in the GTA V test menu (Wine's
+ service and process channels)
+
+A launcher run needed WINEDEBUG typed into the Environment tab, and one
+missing comma spoiled a run. The test sets the channels (+service,
++process, +loaddll and more, with +pid and +tid, without +seh), turns
+Wine debug logs on and quiet logs off, and shows in the launch trace's
+tests list. Off removes the container's WINEDEBUG again.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XRAVDQ8Ya4u3cuPSq4e8i7
+---
+ app/src/main/java/app/gamenative/f7/F7Tests.kt | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index e1d37b0..f73559c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -27,6 +27,7 @@ import kotlinx.coroutines.withContext
+ object F7Tests {
+     const val EXTRA_COOLING = "f7Cooling"
+     private const val TEST_PREFIX = "f7Test."
++    private const val LAUNCHER_LOG_CHANNELS = "+warn,+err,+fixme,+loaddll,+service,+timestamp,+process,+pid,+tid"
+ 
+     private data class Cooling(val id: String, val title: String, val checklist: String)
+ 
+@@ -79,6 +80,8 @@ object F7Tests {
+             "Shows the right stick raw, after GameNative's tuning and as sent, the buttons the game gets, recent key presses, and whether the pad is held back or connected."),
+         Test("padDebug", "Wine's pad logs (xinput, hid, winebus, dinput warnings) in guest-output",
+             "Overrides quiet logs for those channels only; shows whether Wine's pad drivers found the virtual pad."),
++        Test("launcherLogs", "Rockstar launcher service logs: Wine's service, process and DLL channels in guest-output",
++            "WINEDEBUG +warn,+err,+fixme,+loaddll,+service,+timestamp,+process,+pid,+tid, and Wine debug logs on. Turns quiet logs off. For F7 Wine 7016 or newer, where services get 60 s to start (the log shows service.started or service.start_failed with the time taken). Turn it off for play: it writes a lot."),
+         Test("heatStep", "Heat step: at thermal status 2, dim to 30 % and hold 60 Hz (the cap stays 30)",
+             "Acts once per session, live, and writes an F7 heat step line. The GPU work per frame cannot change mid-game: that is the 960x540 test."),
+         Test("nocb", "Turnip concurrent binning off (TU_DEBUG nocb): V30 turns it on",
+@@ -397,6 +400,20 @@ object F7Tests {
+                 updated = data.copy(envVars = env.toString())
+                 note += if (on) " Wine debug logs off app-wide: launch traces keep working, guest-output gets short." else " Wine debug logs on again."
+             }
++            "launcherLogs" -> {
++                val env = EnvVars(data.envVars).apply {
++                    if (on) put("WINEDEBUG", LAUNCHER_LOG_CHANNELS) else remove("WINEDEBUG")
++                }
++                if (on) {
++                    PrefManager.enableWineDebug = true
++                    if (container.getExtra(TEST_PREFIX + "quietLogs", "") == "true") {
++                        container.putExtra(TEST_PREFIX + "quietLogs", "false")
++                        env.put("DXVK_LOG_LEVEL", "info"); env.put("VKD3D_DEBUG", "warn"); env.put("VKD3D_SHADER_DEBUG", "warn")
++                    }
++                }
++                updated = data.copy(envVars = env.toString())
++                note += if (on) " Quiet logs off; Wine's service logs are on from the next Play." else " Back to the app's own Wine log setting."
++            }
+             "res540" -> {
+                 // applyToContainer copies ContainerData.gamescopeOutputResolution over the extra, so it goes in the data too.
+                 updated = data.copy(

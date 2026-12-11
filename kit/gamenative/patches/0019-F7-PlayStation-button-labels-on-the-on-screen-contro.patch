@@ -1,0 +1,220 @@
+From e2cef1b0668861cef9cf0735ec99efe5f3aa62c0 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 05:27:03 +0000
+Subject: [PATCH] F7: PlayStation button labels on the on-screen controller,
+ for every game
+
+In the F7 build every container, new and existing, draws the on-screen
+controller's face buttons as PlayStation's Cross, Circle, Square and
+Triangle in place of A, B, X and Y (same places: A Cross, B Circle,
+X Square, Y Triangle). Only the picture changes: each button still sends
+the same gamepad button, and games still see an Xbox controller (XInput
+and DirectInput are untouched). A button with its own label keeps it.
+
+Per game: Edit container > Controller > PlayStation button labels (F7),
+on by default (container extra f7PsLabels; absent counts as on).
+---
+ .../ui/component/dialog/ControllerTab.kt      | 10 ++++
+ .../ui/screen/xserver/XServerScreen.kt        |  1 +
+ .../app/gamenative/utils/ContainerUtils.kt    |  2 +
+ .../com/winlator/container/ContainerData.kt   |  4 ++
+ .../inputcontrols/ControlElement.java         | 47 +++++++++++++++++++
+ .../winlator/widget/InputControlsView.java    | 14 ++++++
+ 6 files changed, 78 insertions(+)
+
+diff --git a/app/src/main/java/app/gamenative/ui/component/dialog/ControllerTab.kt b/app/src/main/java/app/gamenative/ui/component/dialog/ControllerTab.kt
+index 4a8701bc0..414f468bc 100644
+--- a/app/src/main/java/app/gamenative/ui/component/dialog/ControllerTab.kt
++++ b/app/src/main/java/app/gamenative/ui/component/dialog/ControllerTab.kt
+@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
+ import app.gamenative.PrefManager
+@@ -42,6 +43,15 @@ fun ControllerTabContent(state: ContainerConfigState, default: Boolean) {
+                 onCheckedChange = { state.config.value = config.copy(sdlControllerAPI = it) },
+             )
+         }
++        if (!default && LocalContext.current.packageName.endsWith(".f7")) {
++            SettingsSwitch(
++                colors = settingsTileColorsAlt(),
++                title = { Text(text = "PlayStation button labels (F7)") },
++                subtitle = { Text(text = "On-screen controller shows Cross, Circle, Square, Triangle. The game itself still sees an Xbox controller.") },
++                state = config.f7PsLabels,
++                onCheckedChange = { state.config.value = config.copy(f7PsLabels = it) },
++            )
++        }
+         SettingsSwitch(
+             colors = settingsTileColorsAlt(),
+             title = { Text(text = stringResource(R.string.use_steam_input)) },
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index b486f0c95..278d2ebd9 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -2778,6 +2778,7 @@ fun XServerScreen(
+                 setTouchpadView(PluviaApp.touchpadView)
+                 setGyroSettings(GyroSettings.fromContainer(container))
+                 setGyroOverlaySuppressed(gyroOverlaySuppressed)
++                setPlayStationLabels(context.packageName.endsWith(".f7") && container.getExtra("f7PsLabels", "true") != "false")
+ 
+                 // Load profile for this container
+                 val manager = PluviaApp.inputControlsManager
+diff --git a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+index 8679fdb33..c063419ef 100644
+--- a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
++++ b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+@@ -406,6 +406,7 @@ object ContainerUtils {
+             sdlControllerAPI = container.isSdlControllerAPI,
+             fasterExternalLoading = container.isFasterExternalLoading,
+             useSteamInput = useSteamInput,
++            f7PsLabels = container.getExtra("f7PsLabels", "true") != "false",
+             forceDlc = container.isForceDlc,
+             localSavesOnly = container.isLocalSavesOnly,
+             steamOfflineMode = container.isSteamOfflineMode(),
+@@ -833,6 +834,7 @@ object ContainerUtils {
+         container.isSdlControllerAPI = containerData.sdlControllerAPI
+         container.isFasterExternalLoading = containerData.fasterExternalLoading
+         container.putExtra("useSteamInput", containerData.useSteamInput)
++        container.putExtra("f7PsLabels", containerData.f7PsLabels)
+         container.desktopTheme = containerData.desktopTheme
+         container.graphicsDriverVersion = containerData.graphicsDriverVersion
+         container.containerVariant = containerData.containerVariant
+diff --git a/app/src/main/java/com/winlator/container/ContainerData.kt b/app/src/main/java/com/winlator/container/ContainerData.kt
+index 922716be1..1209e0bcd 100644
+--- a/app/src/main/java/com/winlator/container/ContainerData.kt
++++ b/app/src/main/java/com/winlator/container/ContainerData.kt
+@@ -81,6 +81,8 @@ data class ContainerData(
+     val fasterExternalLoading: Boolean = false,
+     /** Enable Steam Input **/
+     val useSteamInput: Boolean = false,
++    /** F7 build: draw the on-screen controller's face buttons as PlayStation's Cross, Circle, Square, Triangle **/
++    val f7PsLabels: Boolean = true,
+     /** Enable XInput API **/
+     val enableXInput: Boolean = true,
+     /** Enable DirectInput API **/
+@@ -180,6 +182,7 @@ data class ContainerData(
+                     "sdlControllerAPI" to state.sdlControllerAPI,
+                     "fasterExternalLoading" to state.fasterExternalLoading,
+                     "useSteamInput" to state.useSteamInput,
++                    "f7PsLabels" to state.f7PsLabels,
+                     "enableXInput" to state.enableXInput,
+                     "enableDInput" to state.enableDInput,
+                     "dinputMapperType" to state.dinputMapperType,
+@@ -266,6 +269,7 @@ data class ContainerData(
+                     sdlControllerAPI = savedMap["sdlControllerAPI"] as Boolean,
+                     fasterExternalLoading = (savedMap["fasterExternalLoading"] as? Boolean) ?: false,
+                     useSteamInput = (savedMap["useSteamInput"] as? Boolean) ?: false,
++                    f7PsLabels = (savedMap["f7PsLabels"] as? Boolean) ?: true,
+                     enableXInput = savedMap["enableXInput"] as Boolean,
+                     enableDInput = savedMap["enableDInput"] as Boolean,
+                     dinputMapperType = savedMap["dinputMapperType"] as Byte,
+diff --git a/app/src/main/java/com/winlator/inputcontrols/ControlElement.java b/app/src/main/java/com/winlator/inputcontrols/ControlElement.java
+index 54f1e0b59..6e509f5e4 100644
+--- a/app/src/main/java/com/winlator/inputcontrols/ControlElement.java
++++ b/app/src/main/java/com/winlator/inputcontrols/ControlElement.java
+@@ -928,6 +928,9 @@ public class ControlElement {
+                 if (iconId > 0) {
+                     drawIcon(canvas, cx, cy, boundingBox.width(), boundingBox.height(), iconId, contentColor);
+                 }
++                else if (drawPlayStationSymbol(canvas, paint, contentColor, cx, cy, boundingBox.width(), boundingBox.height(), strokeWidth)) {
++                    // F7: Cross, Circle, Square or Triangle drawn in place of A, B, X or Y
++                }
+                 else {
+                     String text = getDisplayText();
+                     paint.setTextSize(Math.min(getTextSizeForWidth(paint, text, boundingBox.width() - strokeWidth * 2), snappingSize * 2 * scale));
+@@ -1184,6 +1187,50 @@ public class ControlElement {
+         }
+     }
+ 
++    /**
++     * F7: when the view asks for PlayStation labels and the button has no label of its own, draw the
++     * PlayStation symbol at the Xbox button's place: A Cross, B Circle, X Square, Y Triangle. Only the
++     * picture changes; the button still sends the same gamepad button. Returns false when it drew nothing.
++     */
++    private boolean drawPlayStationSymbol(Canvas canvas, Paint paint, int contentColor, float cx, float cy, float width, float height, float strokeWidth) {
++        if (!inputControlsView.isPlayStationLabels() || (text != null && !text.isEmpty())) return false;
++        Binding binding = getBindingComboAt(0).getPrimaryBinding();
++        if (binding != Binding.GAMEPAD_BUTTON_A && binding != Binding.GAMEPAD_BUTTON_B
++            && binding != Binding.GAMEPAD_BUTTON_X && binding != Binding.GAMEPAD_BUTTON_Y) return false;
++        if (getBindingComboAt(1).getPrimaryBinding() != Binding.NONE) return false;
++
++        float r = Math.min(width, height) * 0.24f;
++        paint.setStyle(Paint.Style.STROKE);
++        paint.setStrokeWidth(Math.max(strokeWidth * 1.2f, r * 0.22f));
++        paint.setStrokeCap(Paint.Cap.ROUND);
++        paint.setStrokeJoin(Paint.Join.ROUND);
++        paint.setColor(contentColor);
++        switch (binding) {
++            case GAMEPAD_BUTTON_A: // Cross
++                canvas.drawLine(cx - r, cy - r, cx + r, cy + r, paint);
++                canvas.drawLine(cx - r, cy + r, cx + r, cy - r, paint);
++                break;
++            case GAMEPAD_BUTTON_B: // Circle
++                canvas.drawCircle(cx, cy, r, paint);
++                break;
++            case GAMEPAD_BUTTON_X: // Square
++                canvas.drawRect(cx - r * 0.9f, cy - r * 0.9f, cx + r * 0.9f, cy + r * 0.9f, paint);
++                break;
++            default: { // Triangle
++                android.graphics.Path path = new android.graphics.Path();
++                path.moveTo(cx, cy - r * 1.05f);
++                path.lineTo(cx + r * 1.1f, cy + r * 0.85f);
++                path.lineTo(cx - r * 1.1f, cy + r * 0.85f);
++                path.close();
++                canvas.drawPath(path, paint);
++                break;
++            }
++        }
++        paint.setStrokeCap(Paint.Cap.BUTT);
++        paint.setStrokeJoin(Paint.Join.MITER);
++        return true;
++    }
++
+     private void drawIcon(Canvas canvas, float cx, float cy, float width, float height, int iconId, int tintColor) {
+         Paint paint = inputControlsView.getPaint();
+         Bitmap icon = inputControlsView.getIcon((byte)iconId);
+diff --git a/app/src/main/java/com/winlator/widget/InputControlsView.java b/app/src/main/java/com/winlator/widget/InputControlsView.java
+index ea8319c3a..ad8dfe7c8 100644
+--- a/app/src/main/java/com/winlator/widget/InputControlsView.java
++++ b/app/src/main/java/com/winlator/widget/InputControlsView.java
+@@ -132,6 +132,8 @@ public class InputControlsView extends View {
+ 
+     // Container-level shooter mode (auto-replaces STICK elements)
+     private boolean containerShooterMode = false;
++    // F7: face buttons drawn as PlayStation's Cross, Circle, Square, Triangle (on by default in the F7 build)
++    private boolean playStationLabels;
+     private boolean containerShooterModeRuntime = false; // runtime toggle state
+ 
+     private final GyroController gyroController;
+@@ -181,6 +183,7 @@ public class InputControlsView extends View {
+     @SuppressLint("ResourceType")
+     public InputControlsView(Context context) {
+         super(context);
++        playStationLabels = context.getPackageName().endsWith(".f7");
+         gyroController = new GyroController(context, new GyroController.Listener() {
+             @Override
+             public void onGyroMouseDelta(int x, int y) {
+@@ -713,6 +716,17 @@ public class InputControlsView extends View {
+         invalidate();
+     }
+ 
++    public boolean isPlayStationLabels() {
++        return playStationLabels;
++    }
++
++    public void setPlayStationLabels(boolean enabled) {
++        if (playStationLabels != enabled) {
++            playStationLabels = enabled;
++            invalidate();
++        }
++    }
++
+     public void setContainerShooterMode(boolean enabled) {
+         if (containerShooterMode != enabled || containerShooterModeRuntime != enabled) {
+             cancelTouchRouting();
+-- 
+2.43.0
+

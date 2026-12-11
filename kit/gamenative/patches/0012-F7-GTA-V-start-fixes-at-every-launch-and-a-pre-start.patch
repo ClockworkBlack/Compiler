@@ -1,0 +1,187 @@
+From 965bd44c46ebb57d5136756209377f505118205d Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 00:05:44 +0000
+Subject: [PATCH] F7: GTA V start fixes at every launch, and a pre-start check
+
+In the side-by-side build, for GTA V Enhanced and Legacy:
+- Wine's own Direct3D for Launcher.exe alone (an AppDefaults key, as the
+  app already does for SocialClubHelper.exe), so the launcher's window
+  opens on any Wine build while the game keeps DXVK and VKD3D-Proton;
+  a container-wide WINEDLLOVERRIDES naming those libraries is removed.
+- Exec Arguments, unless the owner typed their own: -nobattleye, and
+  -forceLauncherPath ... -skipInstallers once the launcher is in the prefix.
+- A pre-start line in the launch trace (Wine, DX wrapper, Steam route,
+  display server, thermal status, phantom-process monitor), with a notice
+  for anything that would spoil the run.
+---
+ .../main/java/app/gamenative/f7/F7Defaults.kt |   6 +-
+ .../java/app/gamenative/gamefixes/F7_GtaV.kt  | 125 ++++++++++++++++++
+ .../gamenative/gamefixes/GameFixesRegistry.kt |   2 +
+ 3 files changed, 130 insertions(+), 3 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index 35af8e79f..d1505b354 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -66,10 +66,10 @@ object F7Defaults {
+                 put("VKD3D_DEBUG", "warn")
+                 put("VKD3D_SHADER_DEBUG", "warn")
+                 // A container-wide override that hands Direct3D to Wine's own DLLs (set for the launcher on 7013)
+-                // also takes DXVK and VKD3D-Proton from the game (chain O9.10). Wine 7014's patch 0010 gives the
+-                // launcher Wine's Direct3D by itself, so the line can go there. Untested on the phone.
++                // also takes DXVK and VKD3D-Proton from the game (chain O9.10). The launcher gets Wine's Direct3D
++                // from an AppDefaults key instead (gamefixes/F7_GtaV.kt) and from Wine 7014's patch 0010. Untested.
+                 val overrides = get("WINEDLLOVERRIDES")
+-                if (wine == F7_WINE && overrides.contains(Regex("dxgi|d3d1[012]|d3d9"))) {
++                if (overrides.contains(Regex("dxgi|d3d1[012]|d3d9"))) {
+                     notes += "removed WINEDLLOVERRIDES=$overrides"
+                     remove("WINEDLLOVERRIDES")
+                 }
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+new file mode 100644
+index 000000000..3572f61fa
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -0,0 +1,125 @@
++package app.gamenative.gamefixes
++
++import android.content.Context
++import android.os.Build
++import android.os.PowerManager
++import android.provider.Settings
++import app.gamenative.data.GameSource
++import app.gamenative.f7.F7Trace
++import app.gamenative.ui.util.SnackbarManager
++import com.winlator.container.Container
++import com.winlator.core.WineRegistryEditor
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++import timber.log.Timber
++
++/**
++ * GTA V Enhanced (3240220) and Legacy (271590) in the F7 build only: what each start needs, from the
++ * project's runs with Rockstar's own launcher (kit/wine, 1-2 Dec 2026).
++ *
++ * 1. The launcher's window needs Wine's own Direct3D; the game needs DXVK and VKD3D-Proton. So the
++ *    six libraries are made builtin for Launcher.exe alone (an AppDefaults key, as GameNative does
++ *    for SocialClubHelper.exe), and a container-wide WINEDLLOVERRIDES that names them is removed.
++ * 2. Exec Arguments, when the owner has not typed their own: -nobattleye, and once the launcher's
++ *    files are in the prefix, the form that started it on 1 Dec (-forceLauncherPath ... -skipInstallers).
++ * 3. A pre-start check in the launch trace, with a notice for what would spoil the run.
++ */
++private const val LAUNCHER_OVERRIDES_KEY = "Software\\Wine\\AppDefaults\\Launcher.exe\\DllOverrides"
++private val LAUNCHER_BUILTIN_DLLS = listOf("dxgi", "d3d9", "d3d10", "d3d10_1", "d3d10core", "d3d11")
++private const val LAUNCHER_WINDOWS_PATH = "C:\\Program Files\\Rockstar Games\\Launcher\\Launcher.exe"
++private const val ARGS_PLAIN = "-nobattleye"
++private const val ARGS_LAUNCHER = "-forceLauncherPath \"$LAUNCHER_WINDOWS_PATH\" -skipInstallers -nobattleye"
++private const val F7_WINE = "proton-11.0-2-arm64ec-7014"
++
++@Volatile private var lastNoticeAt = 0L
++
++private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
++    override val gameSource = GameSource.STEAM
++    override val gameId = id
++
++    override fun apply(
++        context: Context,
++        gameId: String,
++        installPath: String,
++        installPathWindows: String,
++        container: Container,
++    ): Boolean {
++        if (!context.packageName.endsWith(".f7")) return true
++        val warnings = mutableListOf<String>()
++        val notes = mutableListOf<String>()
++
++        runCatching {
++            val userRegFile = File(container.rootDir, ".wine/user.reg")
++            // As GameNative's own fixes do: a container that has not booted yet gets an empty registry file.
++            if (!userRegFile.isFile) {
++                userRegFile.parentFile?.mkdirs()
++                userRegFile.writeText("WINE REGISTRY Version 2\n\n")
++            }
++            WineRegistryEditor(userRegFile).use { editor ->
++                editor.setCreateKeyIfNotExist(true)
++                for (dll in LAUNCHER_BUILTIN_DLLS) {
++                    if (editor.getStringValue(LAUNCHER_OVERRIDES_KEY, dll, null) != "builtin") {
++                        editor.setStringValue(LAUNCHER_OVERRIDES_KEY, dll, "builtin")
++                    }
++                }
++            }
++            notes += "Launcher.exe: Wine's own Direct3D"
++        }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: launcher DLL overrides not written") }
++
++        runCatching {
++            val env = EnvVars(container.envVars)
++            val overrides = env.get("WINEDLLOVERRIDES")
++            if (overrides.contains(Regex("dxgi|d3d1[012]|d3d9"))) {
++                env.remove("WINEDLLOVERRIDES")
++                container.envVars = env.toString()
++                container.saveData()
++                notes += "removed WINEDLLOVERRIDES=$overrides"
++            }
++        }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: WINEDLLOVERRIDES not checked") }
++
++        val launcherInstalled = File(container.rootDir, ".wine/drive_c/Program Files/Rockstar Games/Launcher/Launcher.exe").isFile
++        runCatching {
++            val current = container.execArgs.orEmpty().trim()
++            val wanted = if (launcherInstalled) ARGS_LAUNCHER else ARGS_PLAIN
++            if ((current.isEmpty() || current == ARGS_PLAIN || current == ARGS_LAUNCHER) && current != wanted) {
++                container.execArgs = wanted
++                container.saveData()
++            }
++            notes += "launcher installed=$launcherInstalled args=${container.execArgs}"
++        }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: Exec Arguments not set") }
++
++        runCatching {
++            if (container.wineVersion != F7_WINE) warnings += "Wine is ${container.wineVersion}, not $F7_WINE"
++            if (gameId == "3240220" && !container.getDXWrapper().equals("vkd3d", ignoreCase = true)) {
++                warnings += "DX Wrapper is ${container.getDXWrapper()}, not VKD3D"
++            }
++            val route = when {
++                container.isLaunchBionicSteam -> "Bionic Steam"
++                container.isLaunchHeadlessSteam -> "Headless (GameNative's host: not in this app)"
++                container.isLaunchRealSteam -> "Valve's client (${container.steamType})"
++                else -> "no Steam client"
++            }
++            if (container.isLaunchHeadlessSteam) warnings += "Steam Type Headless does not work in GameNative F7: use Normal"
++            val thermal = if (Build.VERSION.SDK_INT >= 29) {
++                (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.currentThermalStatus ?: -1
++            } else -1
++            if (thermal >= 2) warnings += "the phone is warm (thermal status $thermal): let it cool first"
++            val phantom = runCatching {
++                Settings.Global.getString(context.contentResolver, "settings_enable_monitor_phantom_procs")
++            }.getOrNull()
++            if (phantom == "true") warnings += "Developer options: turn on Disable child process restrictions"
++            notes += "steam=$route display=${container.displayServer} thermal=$thermal phantomMonitor=${phantom ?: "unread"}"
++        }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: pre-start check failed") }
++
++        F7Trace.step("F7 GTA V pre-start", notes.joinToString("; ") + if (warnings.isEmpty()) "" else " | WARN: " + warnings.joinToString("; "))
++        val now = System.currentTimeMillis()
++        if (warnings.isNotEmpty() && now - lastNoticeAt > 60_000) {
++            lastNoticeAt = now
++            runCatching { SnackbarManager.show("GTA V: " + warnings.joinToString("; ")) }
++        }
++        return true
++    }
++}
++
++val STEAM_Fix_F7_3240220: KeyedGameFix = f7GtaVFix("3240220")
++val STEAM_Fix_F7_271590: KeyedGameFix = f7GtaVFix("271590")
+diff --git a/app/src/main/java/app/gamenative/gamefixes/GameFixesRegistry.kt b/app/src/main/java/app/gamenative/gamefixes/GameFixesRegistry.kt
+index a18c5c6a3..2a9ee3319 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/GameFixesRegistry.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/GameFixesRegistry.kt
+@@ -44,6 +44,8 @@ object GameFixesRegistry {
+         STEAM_Fix_658920,
+         STEAM_Fix_752580,
+         STEAM_Fix_1293830,
++        STEAM_Fix_F7_271590,
++        STEAM_Fix_F7_3240220,
+         STEAM_Fix_1637320,
+         STEAM_Fix_1962700,
+         STEAM_Fix_2868840,
+-- 
+2.43.0
+

@@ -1,0 +1,99 @@
+From 33befc6e18933dd5159652ac50c736a6fdf7dc7f Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 00:10:06 +0000
+Subject: [PATCH] F7: keep GameNative's known config for GTA V when the server
+ gives one
+
+GameNative's public results rate GTA V Enhanced Works on the Galaxy Z
+Fold7 (77 of 126 sessions playable, median 58 fps), in the official app,
+where a new container takes the server's known config for its GPU. The
+F7 defaults replaced that config's Wine, driver, DX wrapper, display
+server and FEX settings. Now, when a known config was applied, those stay
+and only what the F7 app needs is set: Valve's client (Normal), the logs,
+the FPS cap and -nobattleye. The pre-start check no longer warns about a
+Wine build other than 7014; it notes it in the trace.
+---
+ .../main/java/app/gamenative/f7/F7Defaults.kt | 32 ++++++++++++++++++-
+ .../java/app/gamenative/gamefixes/F7_GtaV.kt  |  2 +-
+ .../app/gamenative/utils/ContainerUtils.kt    |  2 +-
+ 3 files changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index d1505b354..3461ad9a9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -39,7 +39,16 @@ object F7Defaults {
+ 
+     /** Returns [data] with GTA V's settings, and sets the container's FPS limiter to 30. */
+     @JvmStatic
+-    fun forGtaV(context: Context, gameId: Int, container: Container, data: ContainerData): ContainerData {
++    fun forGtaV(context: Context, gameId: Int, container: Container, data: ContainerData): ContainerData =
++        forGtaV(context, gameId, container, data, keepKnownConfig = false)
++
++    /**
++     * [keepKnownConfig]: GameNative's server gave this container a known config for this GPU (the source of
++     * the Fold 7's playable Enhanced sessions on gamenative.app). Its Wine, driver, DX wrapper, display server
++     * and FEX settings are kept; only what the F7 app needs on top is set (Steam route, logs, FPS cap, args).
++     */
++    @JvmStatic
++    fun forGtaV(context: Context, gameId: Int, container: Container, data: ContainerData, keepKnownConfig: Boolean): ContainerData {
+         if (!context.packageName.endsWith(".f7") || (gameId != GTA_V_ENHANCED && gameId != GTA_V_LEGACY)) return data
+         return runCatching {
+             val contents = ContentsManager(context).apply { syncContents() }
+@@ -84,6 +93,27 @@ object F7Defaults {
+             container.putExtra("fpsLimiterEnabled", true)
+             container.putExtra("fpsLimiterTarget", 30)
+ 
++            if (keepKnownConfig) {
++                val kept = data.copy(
++                    launchRealSteam = true,
++                    launchBionicSteam = false,
++                    steamType = Container.STEAM_TYPE_NORMAL,
++                    // The known config's own variables stay; only the logs are added.
++                    envVars = EnvVars(data.envVars).apply {
++                        put("DXVK_LOG_LEVEL", "info")
++                        put("VKD3D_DEBUG", "warn")
++                        put("VKD3D_SHADER_DEBUG", "warn")
++                    }.toString(),
++                    execArgs = if (gameId == GTA_V_ENHANCED && data.execArgs.isBlank()) "-nobattleye" else data.execArgs,
++                )
++                F7Trace.step(
++                    "F7 GTA V defaults: known config kept",
++                    "game=$gameId wine=${data.wineVersion} driver=${data.graphicsDriver} ${data.graphicsDriverConfig} " +
++                        "dx=${data.dxwrapper} ${data.dxwrapperConfig} display=${data.displayServer} fex=${data.fexcorePreset}",
++                )
++                return@runCatching kept
++            }
++
+             val out = data.copy(
+                 wineVersion = wine,
+                 screenSize = "1280x720",
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index 3572f61fa..1b42beb10 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -89,7 +89,7 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+         }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: Exec Arguments not set") }
+ 
+         runCatching {
+-            if (container.wineVersion != F7_WINE) warnings += "Wine is ${container.wineVersion}, not $F7_WINE"
++            if (container.wineVersion != F7_WINE) notes += "Wine is ${container.wineVersion} (the probe passed on $F7_WINE)"
+             if (gameId == "3240220" && !container.getDXWrapper().equals("vkd3d", ignoreCase = true)) {
+                 warnings += "DX Wrapper is ${container.getDXWrapper()}, not VKD3D"
+             }
+diff --git a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+index 7464e11d8..8679fdb33 100644
+--- a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
++++ b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+@@ -1350,7 +1350,7 @@ object ContainerUtils {
+ 
+         // F7: GTA V's settings for a new GTA V container (side-by-side build only).
+         if (gameSource == GameSource.STEAM) {
+-            containerData = app.gamenative.f7.F7Defaults.forGtaV(context, extractGameIdFromContainerId(appId), container, containerData)
++            containerData = app.gamenative.f7.F7Defaults.forGtaV(context, extractGameIdFromContainerId(appId), container, containerData, !bestConfigMap.isNullOrEmpty())
+         }
+ 
+         // If custom config is provided, just apply it and return
+-- 
+2.43.0
+

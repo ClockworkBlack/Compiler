@@ -2,13 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 3; cited by the chain: 2; not cited: 1.
-- Sections: 16; in the chain: 13; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- Files: 5; cited by the chain: 2; not cited: 3.
+- Sections: 43; in the chain: 34; not cited yet: 9.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `KEEP-THE-DOWNLOAD.md`: Keeping GTA V Enhanced's download through the F7 app's one uninstall
+- `OFFICIAL-APP-ROUTE.md`: GTA V Enhanced by GameNative's own solution: the official app
 - `upstream-report-gta5-activation.md`: Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
 ## Files
@@ -29,10 +31,34 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · B. The build: GameNative patch 0005 | D8.36, D8.37, M16.7 |
 | The one-time start (C or B) | D8.38 |
 
+### KEEP-THE-DOWNLOAD.md
+
+- **Title:** Keeping GTA V Enhanced's download through the F7 app's one uninstall
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Steps | **not cited yet** |
+| What is not certain | **not cited yet** |
+
+### OFFICIAL-APP-ROUTE.md
+
+- **Title:** GTA V Enhanced by GameNative's own solution: the official app
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Why this is the legal option closest to GameNative's | **not cited yet** |
+| The plan | **not cited yet** |
+| What we expect, and why | **not cited yet** |
+| A point for the owner to decide | **not cited yet** |
+
 ### README.md
 
 - **Title:** GameNative patches (F7 build)
-- **Labels used:** none
+- **Labels used:** [other] [report] [inferred]
 - **Cited as a whole by:** D4.17, D4.36
 
 | Section | Chain lines |
@@ -42,6 +68,27 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| Seeing why a launch fails, and GTA V's settings: patch 0009 (8 Dec 2026) | (by its parent section) |
+| GameNative's closed parts and our open equivalents: patch 0011 (8 Dec 2026) | (by its parent section) |
+| Finer aiming, and a Cool 30 profile: patch 0029 (9 Dec 2026) | (by its parent section) |
+| Memory: free it, keep it free, see where it went: patch 0041 (10 Dec 2026) | (by its parent section) |
+| The 23:29 run, and patch 0040 (9 Dec 2026) | (by its parent section) |
+| The pad from the game's first second: patch 0038 (9 Dec 2026) | (by its parent section) |
+| Seeing the controller: patch 0037 (9 Dec 2026) | (by its parent section) |
+| Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026) | (by its parent section) |
+| Saves you can go back to: patch 0027 (9 Dec 2026) | (by its parent section) |
+| The display busy at start, and the pad plugged in again: patch 0026 (9 Dec 2026) | (by its parent section) |
+| A sound check: patch 0025 (9 Dec 2026) | (by its parent section) |
+| Every GTA V test in one menu: patch 0024 (9 Dec 2026) | (by its parent section) |
+| The driver tests in one tap: patch 0023 (9 Dec 2026) | (by its parent section) |
+| The controller waits for the game, and the frame cap in the set-up menu: patches 0021 and 0022 (9 Dec 2026) | (by its parent section) |
+| A controller reaches the game: patch 0020 (9 Dec 2026) | (by its parent section) |
+| PlayStation button labels for every game: patch 0019 (9 Dec 2026) | (by its parent section) |
+| The G run: the path shim is what lets Gamescope start (9 Dec 2026), and patch 0018 | (by its parent section) |
+| The second F7 run of Enhanced (set-up C, 9 Dec 2026), and patch 0017 | (by its parent section) |
+| The first F7 run of Enhanced, and patch 0016 (9 Dec 2026) | (by its parent section) |
+| One tap between set-ups: patch 0014 (9 Dec 2026) | (by its parent section) |
+| GTA V start fixes at every launch: patch 0012 (9 Dec 2026) | (by its parent section) |
 | Downloads in the background: patch 0006 | (by its parent section) |
 
 ### upstream-report-gta5-activation.md

@@ -1,0 +1,26 @@
+From 4cf4146c4e767bdec133bd2f1b1334c4c0581ef8 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:51:09 +0000
+Subject: [PATCH] F7: the aim test expects the sign the stick gave (full tilt
+ up is -0.9)
+
+---
+ app/src/test/java/app/gamenative/f7/F7AimTest.kt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/app/src/test/java/app/gamenative/f7/F7AimTest.kt b/app/src/test/java/app/gamenative/f7/F7AimTest.kt
+index eca1bea..156fc93 100644
+--- a/app/src/test/java/app/gamenative/f7/F7AimTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7AimTest.kt
+@@ -21,7 +21,7 @@ class F7AimTest {
+ 
+     @Test fun fullTiltReachesTopSpeed() {
+         assertEquals(1f, F7Aim.shape(1f, 0f, precise, false).x, 1e-4f)
+-        assertEquals(0.9f, F7Aim.shape(0f, -1f, very, false).y, 1e-4f)
++        assertEquals(-0.9f, F7Aim.shape(0f, -1f, very, false).y, 1e-4f)
+     }
+ 
+     @Test fun aimingSlowsDownAndKeepsDirection() {
+-- 
+2.43.0
+
