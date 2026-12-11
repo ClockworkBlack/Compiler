@@ -1,0 +1,129 @@
+From aca0055aab6a3b769a1a161505205c5859550aec Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 18:04:58 +0000
+Subject: [PATCH] F7: copy the Rockstar launcher's and Social Club's own logs
+ to Download/F7 at session end
+
+The launcher's browser runs with --log-severity=disable, so a page that does not load
+(the sign-in page with no form, 11 Dec 2026) leaves nothing in the guest output.
+At the end of every session the app now copies *.log and *.txt files from the
+container's Documents, AppData\Local and ProgramData Rockstar Games folders (never
+the browser's own data folder) to Download/F7/rockstar-logs, each cut to its last
+8 MiB, and names them in the launch trace.
+---
+ .../java/app/gamenative/f7/F7RockstarLogs.kt  | 77 +++++++++++++++++++
+ .../BionicProgramLauncherComponent.java       |  1 +
+ .../GlibcProgramLauncherComponent.java        |  1 +
+ 3 files changed, 79 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt b/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
+new file mode 100644
+index 0000000..42143f4
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
+@@ -0,0 +1,77 @@
++package app.gamenative.f7
++
++import java.io.File
++import java.io.RandomAccessFile
++import timber.log.Timber
++
++/**
++ * Copies the Rockstar Games Launcher's and Social Club's own logs out of the container at the end of a session,
++ * to Download/F7/rockstar-logs, so a launch that stops inside the launcher can be read without adb.
++ *
++ * The launcher's browser runs with `--log-severity=disable`, so nothing of it reaches the guest output; Rockstar's
++ * own files (launcher.log, socialclub_launcher.log, socialclub.log, the service's service_log.txt) are the only record
++ * of why a page did not load (11 Dec 2026, 17:44 run: the sign-in page drew its background and footer but no form).
++ *
++ * Only *.log and *.txt files, three folders deep at most and never from the browser's data folder, each cut to its last 8 MiB. They can hold the Rockstar account's
++ * name or e-mail: read them before sharing, and never commit them.
++ */
++object F7RockstarLogs {
++    private const val MAX_BYTES = 8L * 1024 * 1024
++    private const val OUT = "rockstar-logs"
++
++    private val ROOTS = listOf(
++        "drive_c/users/xuser/Documents/Rockstar Games",
++        "drive_c/users/xuser/AppData/Local/Rockstar Games",
++        "drive_c/ProgramData/Rockstar Games",
++    )
++
++    /** [containerRoot] is the container's folder (its Wine prefix is `.wine` in it). Never throws. */
++    @JvmStatic
++    fun copyAfterSession(containerRoot: File?) {
++        if (containerRoot == null) return
++        runCatching {
++            val prefix = File(containerRoot, ".wine")
++            val roots = ROOTS.map { File(prefix, it) }.filter { it.isDirectory }
++            if (roots.isEmpty()) return
++            val base = F7Trace.folder() ?: return
++            val out = File(base, OUT)
++            out.deleteRecursively()
++            out.mkdirs()
++            val copied = mutableListOf<String>()
++            for (root in roots) {
++                // The browser's own data (cookies, local storage: leveldb's numbered *.log files) lives under
++                // Social Club\Launcher\Renderer and is never copied.
++                root.walkTopDown().maxDepth(3)
++                    .onEnter { it.name != "Renderer" }
++                    .filter { it.isFile && (it.name.endsWith(".log", true) || it.name.endsWith(".txt", true)) }
++                    .filter { !Regex("\\d+\\.log", RegexOption.IGNORE_CASE).matches(it.name) }
++                    .forEach { f ->
++                        val rel = f.relativeTo(prefix).path
++                        val name = rel.removePrefix("drive_c/").replace('/', '_').replace(' ', '-')
++                        copyTail(f, File(out, name))
++                        copied += "$name (${f.length() / 1024} KiB)"
++                    }
++            }
++            F7Trace.step(
++                "rockstar logs",
++                if (copied.isEmpty()) "none found" else "copied to Download/F7/$OUT (may hold the account name: read before sharing): " + copied.joinToString(", "),
++            )
++        }.onFailure { Timber.tag("F7RockstarLogs").w(it, "copy failed") }
++    }
++
++    private fun copyTail(from: File, to: File) {
++        RandomAccessFile(from, "r").use { r ->
++            val start = (r.length() - MAX_BYTES).coerceAtLeast(0)
++            r.seek(start)
++            to.outputStream().use { o ->
++                if (start > 0) o.write("[F7: first $start bytes left out]\n".toByteArray())
++                val buf = ByteArray(64 * 1024)
++                while (true) {
++                    val n = r.read(buf)
++                    if (n <= 0) break
++                    o.write(buf, 0, n)
++                }
++            }
++        }
++    }
++}
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 5e7ba22..8c4bfe0 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -204,6 +204,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+                 SteamService.setKeepAlive(false);
+             }
+             execShellCommand("wineserver -k");
++            if (container != null) app.gamenative.f7.F7RockstarLogs.copyAfterSession(container.getRootDir());
+             if (container != null) FEXCoreManager.deleteContainerConfig(container.getRootDir());
+         }
+     }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+index 66ed667..af38677 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+@@ -97,6 +97,7 @@ public class GlibcProgramLauncherComponent extends GuestProgramLauncherComponent
+                 SteamService.setKeepAlive(false);
+             }
+             execShellCommand("wineserver -k");
++            if (container != null) app.gamenative.f7.F7RockstarLogs.copyAfterSession(container.getRootDir());
+         }
+     }
+ 
+-- 
+2.43.0
+
