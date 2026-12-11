@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Fifty-one patches (0001–0051) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Fifty-two patches (0001–0052) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -155,6 +155,8 @@ and waits for it and its wineserver to exit, so the registry is written before t
 **Patch 0050: GameNative's own Rockstar sign-in, brought up to date.** GameNative has a stand-in for Rockstar's launcher that signs in through an Android window, with no Chromium under Wine. Upstream moved its helper archive to `20261210` and `20261211` on 10 and 11 Dec (#2603, #2609: *sign-in on Social Club 2.4.0.319*), the Social Club version the phone's launcher updated itself to; our base `c1dc119` still had `20261126.2`. The patch takes `20261211` (the only upstream change in the Rockstar code since `c1dc119`), and the container variable `F7_ROCKSTAR_STANDIN` (any value) makes GTA V's pre-start leave Exec Arguments at `-nobattleye`, so the stand-in runs although Rockstar's launcher is installed. Enhanced has never run with the stand-in; Legacy's was refused the title's token (chain D8.1). Not yet run.
 
 **Patch 0051: the stand-in switch that works.** Our own patch 0008 switched GameNative's stand-in off for the whole side-by-side app, so 0050's variable only changed Exec Arguments: in the 21:10 run `PlayGTAV.exe -nobattleye` ran Rockstar's installer (`Redistributables\Rockstar-Games-Launcher.exe /s /t`), which stopped with *Please close down the Rockstar Games Launcher before running this installer* (the service was running) and then *Unable to install prerequisites*. `F7_ROCKSTAR_STANDIN` now clears 0008's switch, a marker file keeps it cleared from app start, and the Rockstar-service pre-start is skipped. At the first Play after installing, the switch flips during the start: if no sign-in window comes, press Play once more. Not yet run.
+
+**Patch 0052: the logs where they can be found.** 0049's copies (`*.log` in the subfolder `rockstar-logs`) were reported by the trace but could not be found on the phone. They are now written flat, beside `launch-trace.txt`, each named `rockstar-….txt`.
 
 **Why the service the launcher created was gone at the next start.** Read in the code, not measured:
 - **Every session end lost the registry.** The environment's stop (`BionicProgramLauncherComponent.stop`, the same in the glibc one) sent SIGKILL to every process of the app's user, wineserver included, and only then ran `wineserver -k`, which found nothing to stop. This Proton's wineserver (`a23e5548d1`) has no timed registry save: it writes `system.reg` and `user.reg` only when it exits by itself (SIGTERM, SIGINT from `wineserver -k`, or 3 s after its last process) or when a program calls `RegFlushKey`. So every HKLM change of a session was lost, a status-0 install included. Patch 0046 sends wineserver SIGTERM (and SIGCONT, in case the session was paused) first and waits up to 3 s; the trace's `wineserver stop` line records it.
