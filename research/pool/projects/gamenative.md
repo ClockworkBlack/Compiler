@@ -132,6 +132,12 @@
 
 ## Merged in the last 30 days
 
+- [#2603](https://github.com/utkarshdalal/GameNative/pull/2603) “Rockstar helper archive 20261210: Social Club 2.4.0.319” · 10 Dec 2026 · matches gtav-activation, "Rockstar", "GTA"
+- [#2602](https://github.com/utkarshdalal/GameNative/pull/2602) “HTML5 C3 pack: fix the shader precision test” · 10 Dec 2026
+- [#2601](https://github.com/utkarshdalal/GameNative/pull/2601) “HTML5 C3 pack: run effect shaders at high precision” · 10 Dec 2026 · matches adreno-830, "Adreno 830"
+- [#2600](https://github.com/utkarshdalal/GameNative/pull/2600) “Fix tModLoader and other games that depend on a base game” · 10 Dec 2026
+- [#2599](https://github.com/utkarshdalal/GameNative/pull/2599) “Epic: x86-64 processes setting for Epic games” · 10 Dec 2026
+- [#2598](https://github.com/utkarshdalal/GameNative/pull/2598) “Epic: launch the executable and arguments the manifest names” · 10 Dec 2026
 - [#2595](https://github.com/utkarshdalal/GameNative/pull/2595) “Save upload waits for a connection after an offline exit” · 9 Dec 2026
 - [#2593](https://github.com/utkarshdalal/GameNative/pull/2593) “x64 guest runtime 20261209 and gamescope payload 20261209” · 9 Dec 2026 · matches "Gamescope"
 - [#2591](https://github.com/utkarshdalal/GameNative/pull/2591) “x64 guest runtime 20261208” · 8 Dec 2026
@@ -156,12 +162,6 @@
 - [#2523](https://github.com/utkarshdalal/GameNative/pull/2523) “HTML5: Electron pages served over https on WebViews without profile support” · 27 Nov 2026
 - [#2522](https://github.com/utkarshdalal/GameNative/pull/2522) “Play: a plan bought while signed out reaches the account at sign-in” · 27 Nov 2026
 - [#2521](https://github.com/utkarshdalal/GameNative/pull/2521) “Ubisoft: fill {AppId} in a game's launch arguments” · 27 Nov 2026
-- [#2517](https://github.com/utkarshdalal/GameNative/pull/2517) “FEX code maps: indirect branch records and the session's FEX options” · 26 Nov 2026
-- [#2516](https://github.com/utkarshdalal/GameNative/pull/2516) “Store download and launch fixes from device runs (Epic, GOG, Ubisoft)” · 26 Nov 2026
-- [#2514](https://github.com/utkarshdalal/GameNative/pull/2514) “HTML5: RPG Maker MZ music starts right away on slow audio decoders” · 26 Nov 2026
-- [#2504](https://github.com/utkarshdalal/GameNative/pull/2504) “Optimize: a session too short to judge gives no verdict” · 25 Nov 2026
-- [#2500](https://github.com/utkarshdalal/GameNative/pull/2500) “Optimize: a declined fps hold moves on to the next step” · 25 Nov 2026
-- [#2494](https://github.com/utkarshdalal/GameNative/pull/2494) “HTML5: tilemap seams on Mali, more Get AI help diagnostics” · 25 Nov 2026
 
 ## Issues and pull requests that match our questions
 
@@ -182,10 +182,10 @@ Reports, not facts: what users or developers say, unchecked.
 - [#2038](https://github.com/utkarshdalal/GameNative/pull/2038) “\[Decided to break this down into several PRs\] Optimize physical and overlay UI input, add Input Throttling” · closed 18 Nov 2026 · matches heat
 - [#1759](https://github.com/utkarshdalal/GameNative/pull/1759) “Implement resolution enhancements and adaptive scaling” · closed 18 Nov 2026 · matches "adaptive"
 - [#2431](https://github.com/utkarshdalal/GameNative/pull/2431) “Run gamescope sessions on Wine's root desktop with Proton 11 or newer” · closed 15 Nov 2026 · matches "Gamescope"
-- [#2395](https://github.com/utkarshdalal/GameNative/pull/2395) “Gamescope: touch positions reach the compositor as positions” · open 10 Nov 2026 · matches "Gamescope"
 
-## Commits that match our words (47 commits in the window)
+## Commits that match our words (53 commits in the window)
 
+- [8b250a80f35e](https://github.com/utkarshdalal/GameNative/commit/8b250a80f35edb34a92c20f5eff63e96ba201c62) “Rockstar helper archive 20261210: Social Club 2.4.0.319 (#2603)” · 10 Dec 2026 · matches gtav-activation, "Rockstar"
 - [ba49dac26023](https://github.com/utkarshdalal/GameNative/commit/ba49dac26023a0d9214ce97d23c295f22600273f) “x64 guest runtime 20261209 and gamescope payload 20261209 (#2593)” · 9 Dec 2026 · matches "Gamescope"
 - [27468b677a2f](https://github.com/utkarshdalal/GameNative/commit/27468b677a2f4806f83d4d666005a27a4dd00781) “Wrapper driver: custom drivers load again on Samsung and Xiaomi (#2562)” · 4 Dec 2026 · matches "Samsung"
 - [5ffc0f4b33b9](https://github.com/utkarshdalal/GameNative/commit/5ffc0f4b33b9b5f1b3a754d6cdfddf2ae434a8e8) “Hybrid: the experimental x86-64 mode always uses userspace ntsync (#2558)” · 3 Dec 2026 · matches "ntsync"

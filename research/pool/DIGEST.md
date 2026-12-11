@@ -6,12 +6,94 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 10 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1387 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 11 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1387 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
 - **Ph42oN/dxvk-gplasync** (gitlab.com/Ph42oN/dxvk-gplasync): robots.txt asks crawlers not to read it; never read yet
 - news feed **Android Authority**: the site blocks automated reading; last read 5 Dec 2026
+
+## 11 December 2026
+
+### Needs a look
+
+- **GameNative** merged #2601 “HTML5 C3 pack: run effect shaders at high precision” (10 Dec 2026) [doc] · matches adreno-830, "Adreno 830" https://github.com/utkarshdalal/GameNative/pull/2601
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7].
+- **GameNative** merged #2603 “Rockstar helper archive 20261210: Social Club 2.4.0.319” (10 Dec 2026) [doc] · matches gtav-activation, "Rockstar", "GTA" https://github.com/utkarshdalal/GameNative/pull/2603
+  - *Why it matters:* Rule gtav-activation: GTA V Legacy is blocked at Activation Required: the account, not the code (STATE, open item 3).
+- **Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (4 lines added, 4 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
+  - added: From sessions in the 180 days up to December 10, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …
+  - added: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,238 of 4,751 sessions ( 68% ) were playable.
+  - added: - Grand Theft Auto V Legacy is rated Great or Works on 92 of 180 devices with enough data (51%); it is Unreliable on 83 and Broken on 5. Grand Theft Auto V Legacy on every device
+  - added: - On the Samsung Galaxy Z Fold7, 1,043 of 1,250 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 48 are Broken. All games on the Samsung Galaxy Z Fold7
+  - removed: From sessions in the 180 days up to December 9, 2026 . A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. That is a low bar: playable does not mean smooth. …
+  - removed: - Across all devices with the same GPU (Adreno 830), Grand Theft Auto V Legacy is rated Works : 3,163 of 4,656 sessions ( 68% ) were playable.
+  - removed: - Grand Theft Auto V Legacy is rated Great or Works on 87 of 176 devices with enough data (49%); it is Unreliable on 84 and Broken on 5. Grand Theft Auto V Legacy on every device
+  - removed: - On the Samsung Galaxy Z Fold7, 1,053 of 1,258 games with enough data (84%) are rated Great or Works; 157 are Unreliable and 48 are Broken. All games on the Samsung Galaxy Z Fold7
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04).
+- **Will GameNative run on the Samsung Galaxy Z Fold7? 1,250 games tested** changed (37 lines added, 37 removed) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
+  - added: On the Samsung Galaxy Z Fold7, 1,043 of 1,250 games with enough data (83%) are rated Great or Works; 159 are Unreliable and 48 are Broken.
+  - added: Based on 50,456 play sessions in the 180 days up to December 10, 2026, of which 41,029 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or …
+  - added: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 207 in total.
+  - added: - Monster Hunter: World ! Unreliable · 116 of 179 sessions playable ( 65% )
+  - added: - Terraria ! Unreliable · 31 of 98 sessions playable ( 32% )
+  - added: - Hades ✔ Great
+  - added: - Left 4 Dead 2 ✔ Great
+  - added: - Fallout 4 ✔ Great
+  - removed: On the Samsung Galaxy Z Fold7, 1,053 of 1,258 games with enough data (84%) are rated Great or Works; 157 are Unreliable and 48 are Broken.
+  - removed: Based on 50,301 play sessions in the 180 days up to December 9, 2026, of which 40,899 (81%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - removed: The 20 most-played games rated Unreliable or Broken on the Samsung Galaxy Z Fold7 , out of 205 in total.
+  - removed: - Monster Hunter: World ! Unreliable · 116 of 181 sessions playable ( 64% )
+  - removed: - Terraria ! Unreliable · 31 of 99 sessions playable ( 31% )
+  - removed: - Hades ✔ Great
+  - removed: - Left 4 Dead 2 ✔ Great
+  - removed: - Fallout 4 ✔ Great
+  - … and 58 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs).
+- **Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices** changed (26 lines added, 24 removed) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
+  - added: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 57 of 167 devices with enough data (34%); it is Unreliable on 104 and Broken on 6.
+  - added: Based on 7,949 play sessions in the 180 days up to December 10, 2026, of which 4,202 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - added: ## Grand Theft Auto V Enhanced by device (167)
+  - added: \| AYN Thor · Adreno 740 \| Unreliable \| 1,037 \| 55% \| 51 \|
+  - added: \| Samsung SM-S948B · Adreno 840 \| Works \| 379 \| 68% \| 38 \|
+  - added: \| Samsung Galaxy Z Fold7 · Adreno 830 \| Works \| 136 \| 63% \| 59 \|
+  - added: \| Lenovo TB321FU · Adreno 750 \| Unreliable \| 46 \| 52% \| 58 \|
+  - added: \| Samsung Galaxy Z Fold4 · Adreno 730 \| Unreliable \| 45 \| 44% \| 49 \|
+  - removed: It depends on the device. Grand Theft Auto V Enhanced is rated Great or Works on 57 of 166 devices with enough data (34%); it is Unreliable on 103 and Broken on 6.
+  - removed: Based on 7,901 play sessions in the 180 days up to December 9, 2026, of which 4,173 (53%) were playable. A session counts as playable when the game ran for more than 60 seconds at 15 FPS or better. …
+  - removed: ## Grand Theft Auto V Enhanced by device (166)
+  - removed: \| AYN Thor · Adreno 740 \| Unreliable \| 1,033 \| 55% \| 51 \|
+  - removed: \| Samsung SM-S948B · Adreno 840 \| Works \| 381 \| 68% \| 38 \|
+  - removed: \| Samsung Galaxy Z Fold7 · Adreno 830 \| Works \| 128 \| 62% \| 58 \|
+  - removed: \| Samsung SM-S948U · Adreno 840 \| Works \| 44 \| 61% \| 36 \|
+  - removed: \| Lenovo TB321FU · Adreno 750 \| Works \| 43 \| 56% \| 58 \|
+  - … and 34 more lines
+  - *Why it matters:* Rule the-phone: About the owner's phone itself. Check it against STATE's phone facts (from its own logs). Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule gtav-enhanced: Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md. Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3.
+
+### Merged lately
+
+- **Banana Native** merged #910 “Add the Silksong Switch 2 build profile” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/910
+- **Banana Native** merged #911 “Read Red Dead Redemption Switch 2 shaders and register its build” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/911
+- **Banana Native** merged #914 “Discover and read Unreal Switch 2 shader containers” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/914
+- **Banana Native** merged #915 “Port Unreal Switch 2 Vulkan and Opus runtime fixes” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/915
+- **Banana Native** merged #916 “Add the Hogwarts Legacy, Persona 3 Reload and Stellar Blade Switch 2 profiles” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/916
+- **Banana Native** merged #920 “Vulkan: share zeroed linear backing for sparse texture fallbacks” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/920
+- **Banana Native** merged #926 “Add experimental Android support for Super Mario Odyssey Switch 2 Edition” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/926
+- **Banana Native** merged #927 “Avoid unnecessary triangle-list index compaction in Vulkan replay” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/927
+- **Banana Native** merged #928 “Correct Android resolution labels for three Switch 2 games” (10 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/928
+- **GameNative** merged #2598 “Epic: launch the executable and arguments the manifest names” (10 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2598
+- **GameNative** merged #2599 “Epic: x86-64 processes setting for Epic games” (10 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2599
+- **GameNative** merged #2600 “Fix tModLoader and other games that depend on a base game” (10 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2600
+- **GameNative** merged #2602 “HTML5 C3 pack: fix the shader precision test” (10 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2602
+
+### Issues and pull requests that match our questions
+
+- **Banana Native** #930 “vk\_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot” (open, 10 Dec 2026) [report] · matches heat, frame-generation, "thermal", "GPU clock", "clock floor", "frame generation" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930
+- **Banana Native** #932 “vk\_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU” (open, 10 Dec 2026) [report] · matches frame-generation, "frame generation" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932
+
+### Commits that match our words
+
+- **GameNative** commit 8b250a80f35e “Rockstar helper archive 20261210: Social Club 2.4.0.319 (#2603)” (10 Dec 2026) [doc] · matches gtav-activation, "Rockstar" https://github.com/utkarshdalal/GameNative/commit/8b250a80f35edb34a92c20f5eff63e96ba201c62
 
 ## 10 December 2026
 

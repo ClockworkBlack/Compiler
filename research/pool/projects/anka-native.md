@@ -48,7 +48,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#17](https://github.com/EddizEge/AnkaNative/pull/17) “Android (Vulkan): clear integer colour targets instead of dropping them” · open 28 Nov 2026 · matches "Ocarina"
 - [#2](https://github.com/EddizEge/AnkaNative/issues/2) “Türkçe Dil Desteği” · closed 15 Nov 2026 · matches adreno-830, "8 Elite"
 - [#13](https://github.com/EddizEge/AnkaNative/issues/13) “Always failin at writing shader Library” · closed 11 Nov 2026 · matches "Samsung"
-- [#9](https://github.com/EddizEge/AnkaNative/issues/9) “Ocarina of Time (0400486024DEC000): GPU hang on the first depth clear of the 12288x12288 D16 target at an area load” · closed 10 Nov 2026 · matches adreno-830, "8 Elite", "Ocarina"
 
 ## Code the research quotes
 

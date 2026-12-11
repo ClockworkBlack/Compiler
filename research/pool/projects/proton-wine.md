@@ -58,7 +58,6 @@
 - [#151](https://github.com/GameNative/proton-wine/pull/151) “android: x86-64 Linux Wine processes in an ARM64EC prefix” · 27 Nov 2026 · matches windows-arm, "arm64ec"
 - [#133](https://github.com/GameNative/proton-wine/pull/133) “ntdll: report system call writes into emulated code to the emulator” · 15 Nov 2026 · matches "arm64ec"
 - [#128](https://github.com/GameNative/proton-wine/pull/128) “ntdll: let userspace ntsync wait-any take the same object more than once” · 13 Nov 2026 · matches "ntsync"
-- [#125](https://github.com/GameNative/proton-wine/pull/125) “build: enable XComposite in winex11” · 10 Nov 2026
 
 ## Issues and pull requests that match our questions
 
@@ -79,10 +78,9 @@ Reports, not facts: what users or developers say, unchecked.
 - [#131](https://github.com/GameNative/proton-wine/pull/131) “ntdll: let system calls write into RWX pages the emulator write-protected” · open 15 Nov 2026 · matches windows-arm, "arm64ec", "FEX"
 - [#130](https://github.com/GameNative/proton-wine/pull/130) “ntdll: leave the caller's stack alone on x64 syscall instructions” · open 15 Nov 2026 · matches "arm64ec"
 - [#129](https://github.com/GameNative/proton-wine/pull/129) “ntdll: keep RtlIsEcCode inside the ARM64EC code bitmap” · open 15 Nov 2026 · matches "arm64ec"
-- [#127](https://github.com/GameNative/proton-wine/pull/127) “Probably Stolen: bounded hang-context diagnostic” · open 11 Nov 2026 · matches heat, windows-arm, "arm64ec"
 - [#47](https://github.com/GameNative/proton-wine/pull/47) “ntdll, sechost: ARM64EC fixes for Blizzard games (Diablo II: Resurrected, Overwatch 2)” · closed 13 Oct 2026 · matches windows-arm, "arm64ec"
 
-## Commits that match our words (12 commits in the window)
+## Commits that match our words (11 commits in the window)
 
 - [4e69a3f34c93](https://github.com/GameNative/proton-wine/commit/4e69a3f34c9346413f864108fe83e39688c3ca04) “android: x86-64 Linux Wine uses the server's userspace ntsync region (#158)” · 3 Dec 2026 · matches "ntsync"
 - [b294643a6c34](https://github.com/GameNative/proton-wine/commit/b294643a6c34e3496d92c585fbbfe5dd3a34a6ee) “android: x86-64 Linux Wine: application dlls with ARM64EC code, system calls from views above the Windows half, NT paths in the process …” · 1 Dec 2026 · matches windows-arm, "arm64ec"

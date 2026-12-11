@@ -809,19 +809,6 @@
      "why": [
       "\"Samsung\""
      ]
-    },
-    {
-     "date": "2026-11-10",
-     "key": "#9",
-     "kind": "issue",
-     "state": "closed",
-     "title": "Ocarina of Time (0400486024DEC000): GPU hang on the first depth clear of the 12288x12288 D16 target at an area load",
-     "url": "https://github.com/EddizEge/AnkaNative/issues/9",
-     "why": [
-      "adreno-830",
-      "\"8 Elite\"",
-      "\"Ocarina\""
-     ]
     }
    ],
    "merged": [],
@@ -2174,7 +2161,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 82,
+    "count": 112,
     "matches": [
      {
       "date": "2026-12-08",
@@ -4200,7 +4187,7 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-12-01",
+     "date": "2026-12-10",
      "kind": "pull",
      "state": "open",
      "title": "Vulkan replay: what is left of #386 (texture lifetime and copies, transform feedback, panel pacing); needs further work",
@@ -4721,7 +4708,7 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-07",
+     "date": "2026-12-10",
      "kind": "pull",
      "state": "open",
      "title": "Log changed Game settings as [adv] lines",
@@ -4807,6 +4794,34 @@
    },
    "label": "doc",
    "matches": [
+    {
+     "date": "2026-12-10",
+     "key": "#932",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932",
+     "why": [
+      "frame-generation",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#930",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930",
+     "why": [
+      "heat",
+      "frame-generation",
+      "\"thermal\"",
+      "\"GPU clock\"",
+      "\"clock floor\"",
+      "\"frame generation\""
+     ]
+    },
     {
      "date": "2026-12-09",
      "key": "#890",
@@ -4903,6 +4918,60 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-10",
+     "key": "#928",
+     "title": "Correct Android resolution labels for three Switch 2 games",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/928"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#927",
+     "title": "Avoid unnecessary triangle-list index compaction in Vulkan replay",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/927"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#926",
+     "title": "Add experimental Android support for Super Mario Odyssey Switch 2 Edition",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/926"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#920",
+     "title": "Vulkan: share zeroed linear backing for sparse texture fallbacks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/920"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#916",
+     "title": "Add the Hogwarts Legacy, Persona 3 Reload and Stellar Blade Switch 2 profiles",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/916"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#915",
+     "title": "Port Unreal Switch 2 Vulkan and Opus runtime fixes",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/915"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#914",
+     "title": "Discover and read Unreal Switch 2 shader containers",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/914"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#911",
+     "title": "Read Red Dead Redemption Switch 2 shaders and register its build",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/911"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#910",
+     "title": "Add the Silksong Switch 2 build profile",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/910"
+    },
     {
      "date": "2026-12-09",
      "key": "#925",
@@ -5028,64 +5097,6 @@
      "key": "#897",
      "title": "Recover a NUP program RomFS when its index is omitted",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/897"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#896",
-     "title": "Preserve ownership of an already mounted writable save",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/896"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#895",
-     "title": "Complete AudioOut release notifications and polling streams",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/895"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#894",
-     "title": "Match the PAK2 variant before scanning shader resources",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/894"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#886",
-     "title": "linux: Prepare stops when the pack tools could not be downloaded; the repository's new address",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/886"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#885",
-     "title": "Show Resolution and Upscaling quality rows for window-table games",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/885"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#884",
-     "title": "Write the docked index and render factor of a window_table quality row",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/884"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#879",
-     "title": "GPU breadcrumbs: cover the present's command buffers",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/879",
-     "why": [
-      "frame-generation",
-      "\"frame generation\""
-     ]
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#876",
-     "title": "vk_android: copy back one-GOB block-linear textures after any GPU write",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/876"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#871",
-     "title": "Add a window_table profile row: the window crop from the display and Resolution",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/871"
     }
    ],
    "name": "Banana Native",
@@ -11745,8 +11756,18 @@
   },
   "gamenative": {
    "commits": {
-    "count": 47,
+    "count": 53,
     "matches": [
+     {
+      "date": "2026-12-10",
+      "sha": "8b250a80f35e",
+      "title": "Rockstar helper archive 20261210: Social Club 2.4.0.319 (#2603)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/8b250a80f35edb34a92c20f5eff63e96ba201c62",
+      "why": [
+       "gtav-activation",
+       "\"Rockstar\""
+      ]
+     },
      {
       "date": "2026-12-09",
       "sha": "ba49dac26023",
@@ -13467,20 +13488,54 @@
      "why": [
       "\"Gamescope\""
      ]
-    },
-    {
-     "date": "2026-11-10",
-     "key": "#2395",
-     "kind": "pull",
-     "state": "open",
-     "title": "Gamescope: touch positions reach the compositor as positions",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2395",
-     "why": [
-      "\"Gamescope\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-10",
+     "key": "#2603",
+     "title": "Rockstar helper archive 20261210: Social Club 2.4.0.319",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2603",
+     "why": [
+      "gtav-activation",
+      "\"Rockstar\"",
+      "\"GTA\""
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#2602",
+     "title": "HTML5 C3 pack: fix the shader precision test",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2602"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#2601",
+     "title": "HTML5 C3 pack: run effect shaders at high precision",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2601",
+     "why": [
+      "adreno-830",
+      "\"Adreno 830\""
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#2600",
+     "title": "Fix tModLoader and other games that depend on a base game",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2600"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#2599",
+     "title": "Epic: x86-64 processes setting for Epic games",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2599"
+    },
+    {
+     "date": "2026-12-10",
+     "key": "#2598",
+     "title": "Epic: launch the executable and arguments the manifest names",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2598"
+    },
     {
      "date": "2026-12-09",
      "key": "#2595",
@@ -13637,42 +13692,6 @@
      "key": "#2521",
      "title": "Ubisoft: fill {AppId} in a game's launch arguments",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2521"
-    },
-    {
-     "date": "2026-11-26",
-     "key": "#2517",
-     "title": "FEX code maps: indirect branch records and the session's FEX options",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2517"
-    },
-    {
-     "date": "2026-11-26",
-     "key": "#2516",
-     "title": "Store download and launch fixes from device runs (Epic, GOG, Ubisoft)",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2516"
-    },
-    {
-     "date": "2026-11-26",
-     "key": "#2514",
-     "title": "HTML5: RPG Maker MZ music starts right away on slow audio decoders",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2514"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2504",
-     "title": "Optimize: a session too short to judge gives no verdict",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2504"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2500",
-     "title": "Optimize: a declined fps hold moves on to the next step",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2500"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2494",
-     "title": "HTML5: tilemap seams on Mali, more Get AI help diagnostics",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2494"
     }
    ],
    "name": "GameNative",
@@ -17483,17 +17502,6 @@
      "url": "https://github.com/alondero/automobililamborghini-recomp/issues/425",
      "why": [
       "frame-cap"
-     ]
-    },
-    {
-     "date": "2026-11-10",
-     "key": "#419",
-     "kind": "issue",
-     "state": "open",
-     "title": "Android: JP weather package startup SIGSEGV on SM-T720",
-     "url": "https://github.com/alondero/automobililamborghini-recomp/issues/419",
-     "why": [
-      "d3d12-arm"
      ]
     }
    ],
@@ -22550,7 +22558,7 @@
   },
   "proton-wine": {
    "commits": {
-    "count": 12,
+    "count": 11,
     "matches": [
      {
       "date": "2026-12-03",
@@ -22867,19 +22875,6 @@
      ]
     },
     {
-     "date": "2026-11-11",
-     "key": "#127",
-     "kind": "pull",
-     "state": "open",
-     "title": "Probably Stolen: bounded hang-context diagnostic",
-     "url": "https://github.com/GameNative/proton-wine/pull/127",
-     "why": [
-      "heat",
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
      "date": "2026-10-13",
      "key": "#47",
      "kind": "pull",
@@ -22981,12 +22976,6 @@
      "why": [
       "\"ntsync\""
      ]
-    },
-    {
-     "date": "2026-11-10",
-     "key": "#125",
-     "title": "build: enable XComposite in winex11",
-     "url": "https://github.com/GameNative/proton-wine/pull/125"
     }
    ],
    "name": "GameNative proton-wine",
@@ -28761,17 +28750,7 @@
      ]
     }
    ],
-   "merged": [
-    {
-     "date": "2026-11-10",
-     "key": "#3472",
-     "title": "vkd3d: Go back to plain R32_UINT texel buffer aliasing.",
-     "url": "https://github.com/HansKristian-Work/vkd3d-proton/pull/3472",
-     "why": [
-      "\"sparse\""
-     ]
-    }
-   ],
+   "merged": [],
    "name": "vkd3d-proton",
    "origin": "registry",
    "problems": [],

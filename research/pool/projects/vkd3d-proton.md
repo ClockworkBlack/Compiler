@@ -39,10 +39,6 @@
 - [#3297](https://github.com/HansKristian-Work/vkd3d-proton/pull/3297) pull request: **merged** 16 Sep 2026 · “build: Add arm64ec cross-file.” · cited in research/fps/notes/verification/gtav-measurements.verify.md
 - [#3510](https://github.com/HansKristian-Work/vkd3d-proton/issues/3510) issue: **open** 26 Nov 2026 · “Grand Theft Auto V Enhanced (3240220) - GPU hang / VK\_ERROR\_DEVICE\_LOST on RX 9070 XT when frame generation is enabled” · cited in research/fps/notes/gap-gtav-enhanced.md
 
-## Merged in the last 30 days that match our words
-
-- [#3472](https://github.com/HansKristian-Work/vkd3d-proton/pull/3472) “vkd3d: Go back to plain R32\_UINT texel buffer aliasing.” · 10 Nov 2026 · matches "sparse"
-
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
