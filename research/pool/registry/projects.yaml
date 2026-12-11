@@ -74,10 +74,12 @@ projects:
       - "On a Fold 7 power control and the adaptive cap start switched off; Samsung phones get no pinning or per-cluster tuning (FPS 04)."
       - "Signed builds of master are posted to the project's Discord, not to GitHub."
       - "Forks cited for their findings (niceandeevee PRs #25 and #54, JuliusPinsker's release) are other projects, not release channels for GameNative."
-    track: [2520, 2552]
+      - "Its stand-in for Rockstar's launcher signs in through an Android window and is repaired by helper archive bumps (RockstarHelperArchive.kt): #2603 and #2609 (10 and 11 Dec 2026) for Social Club 2.4.0.319. The phone's launcher was 1.0.110.3150 on 1 Dec and 1.0.111.3202 with Social Club 2.4.0.319 (Chromium 143) on 11 Dec, from its own logs."
+    track: [2520, 2552, 2603, 2609]
     keywords: [Adreno 830, A830, 8 Elite, Fold 7, Fold7, SM-F966, Samsung, Activation Required, Rockstar, GTA,
                Enhanced, vkd3d, D3D12, DirectX 12, thermal, headroom, adaptive, FPS limiter, frame cap, power control,
-               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO]
+               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO, Social Club, helper archive, sign-in,
+               launcher]
     why: >-
       The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
       notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation
@@ -98,6 +100,21 @@ projects:
       F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the
       lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild
       (STATE open item 6, the lean build).
+
+  - id: valve-proton
+    name: Proton (Valve)
+    forge: github
+    repo: ValveSoftware/Proton
+    tier: b
+    learned:
+      - "Not what the phone runs: GameNative builds its own Proton (GameNative/proton-wine). Read here for reports of Rockstar's launcher under Wine on desktop Linux, all [report] and none from a phone."
+    track: [10125]
+    keywords: [Rockstar Games Launcher, Rockstar, Social Club, SocialClubHelper, GTA V, Grand Theft Auto V, CEF,
+               Chromium, sign-in, sign in, blank, arm64ec]
+    why: >-
+      Rockstar's launcher stopped at a sign-in page with no form on the phone (11 Dec 2026; kit/gamenative/README,
+      patches 0049 and 0050; kit/wine patch 0014). A fix or work-around reported here for the launcher's browser
+      is a candidate for WINE_F7_CEF_ARGS or a Wine patch.
 
   - id: fex
     name: FEX

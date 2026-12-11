@@ -24,6 +24,11 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 
 ## Working rules
 
+- **Start every task at the chain, the pool and the web, in that order.** Before analysing a run, proposing a fix or building anything:
+  1. ask the chain what it already holds on the topic (`python3 kit/f7.py chain find WORDS`, then `show` or `trace`), its conclusions and open items included: a planned first choice must not be skipped for its fallback;
+  2. read [research/pool/DIGEST.md](research/pool/DIGEST.md) for the projects involved, and when `state.json`'s last run is older than a day, or the topic is moving, read the project's newest commits at its source as well (the pool missed GameNative #2609 by hours on 11 Dec);
+  3. search the web for what the chain and the pool do not answer, label what comes back ([report], [doc], the device it was seen on) and never state a search summary as a page you read.
+  Afterwards put what was learned back: new facts into `chain-inbox/` (or the link), and a source that helped and is not in the pool into `research/pool/registry/`. Say in the answer which of the three each main point came from.
 - **Newer evidence wins.** A measurement from the phone's own logs beats any report. Newer reports beat older ones. Raw Gemini reports (09, 10) are unchecked.
 - **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead].
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
