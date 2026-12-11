@@ -5,6 +5,6 @@
  "sections": [
   {"file": "chain-inbox/2026-12-11-enhanced-launcher-7014/README.md", "file_labels": ["[F7]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[F7]": 16, "[doc]": 2, "[inferred]": 1}, "level": 2, "line": 7, "lines_with_figures": 18, "links": [8, 13], "section": "Data", "sources": 0, "status": "ready", "words": 1371},
   {"file": "chain-inbox/2026-12-11-enhanced-launcher-7014/README.md", "file_labels": ["[F7]", "[doc]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 30, "lines_with_figures": 5, "links": [8, 13], "section": "Logic", "sources": 0, "status": "ready", "words": 327},
-  {"file": "chain-inbox/2026-12-11-enhanced-launcher-7014/README.md", "file_labels": ["[F7]", "[doc]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 40, "lines_with_figures": 8, "links": [8, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 576}
+  {"file": "chain-inbox/2026-12-11-enhanced-launcher-7014/README.md", "file_labels": ["[F7]", "[doc]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 40, "lines_with_figures": 9, "links": [8, 13], "section": "Open items", "sources": 0, "status": "needs a label", "words": 679}
  ]
 }

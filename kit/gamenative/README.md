@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Forty-six patches (0001–0046) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Forty-seven patches (0001–0047) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -145,6 +145,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 `sc create "Rockstar Service" binPath= "\"C:\Program Files\Rockstar Games\Launcher\RockstarService.exe\"" DisplayName= "Rockstar Game Library Service" start= demand`
 
 and waits for it and its wineserver to exit, so the registry is written before the game's session starts. The trace's `rockstar service pre-start` line gives `sc`'s exit code: 0 created, 1073 already there. It is skipped, and the trace says so, when `RockstarService.exe` is not installed.
+
+**Patch 0047: the service starts with Wine.** On Wine 7016 the service starts (14.5 to 16.9 s), but every `RockstarService.exe` spends about 15 s before it does anything, the launcher's own `start` helper included, and in the 16:56 run the launcher stopped waiting after about 10 s. The pre-start now also runs `sc config "Rockstar Service" start= auto`, so Wine's service manager starts the service while Wine boots, before the launcher runs; the launcher looks at the service's state before it runs its helper (7014 run). The trace line gives both exit codes. Costs: Wine's boot, and the pre-start's own short session once the setting has stuck, each take about 15 s longer. The container variable `F7_ROCKSTAR_SERVICE_DEMAND` (any value) keeps the service demand-start. Untested on the phone.
 
 **Why the service the launcher created was gone at the next start.** Read in the code, not measured:
 - **Every session end lost the registry.** The environment's stop (`BionicProgramLauncherComponent.stop`, the same in the glibc one) sent SIGKILL to every process of the app's user, wineserver included, and only then ran `wineserver -k`, which found nothing to stop. This Proton's wineserver (`a23e5548d1`) has no timed registry save: it writes `system.reg` and `user.reg` only when it exits by itself (SIGTERM, SIGINT from `wineserver -k`, or 3 s after its last process) or when a program calls `RegFlushKey`. So every HKLM change of a session was lost, a status-0 install included. Patch 0046 sends wineserver SIGTERM (and SIGCONT, in case the session was paused) first and waits up to 3 s; the trace's `wineserver stop` line records it.

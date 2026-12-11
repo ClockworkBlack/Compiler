@@ -1,0 +1,72 @@
+From 9bef2fb3f03f68a1c71c576854a4dae814ef55dc Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 17:40:00 +0000
+Subject: [PATCH] F7: GTA V pre-start sets the Rockstar service to start
+ automatically
+
+Every RockstarService.exe takes about 15 s under FEX before it does anything, the launcher's own
+'start' helper included, and the launcher stops waiting after about 10 s (11 Dec, 16:56 run). Wine's
+services.exe starts automatic services during boot, before it reports itself started, so the service
+runs before the launcher looks at it. The container variable F7_ROCKSTAR_SERVICE_DEMAND keeps it
+demand-start.
+---
+ .../app/gamenative/f7/F7RockstarService.kt    | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+index 78f4387..3c981b3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+@@ -11,7 +11,8 @@ import timber.log.Timber
+  * The launcher runs `RockstarService.exe install` at every start, checks the service again after 5 s and
+  * stops with "Failed to initialize background service". Under FEX that install takes 9 to 15 s, so the
+  * check always comes too early (five runs, 11 Dec 2026). Created here, before the launcher, the service
+- * is already there when the launcher looks.
++ * is already there when the launcher looks, and set to start automatically, so Wine's service manager has it
++ * running before the launcher starts (patch 0047).
+  *
+  * The command runs in the container as its own short Wine session, like the steamhost CEG pass, then
+  * `wineserver -k` ends that session normally, which writes the registry (system.reg) to disk before the
+@@ -42,15 +43,27 @@ object F7RockstarService {
+                 F7Trace.step("rockstar service pre-start", "skipped: RockstarService.exe is not installed yet")
+                 return
+             }
++            // Automatic start (11 Dec 2026, 16:56 and 17:01 runs): each RockstarService.exe takes about 15 s under
++            // FEX before it does anything, the launcher's own "start" helper included, and the launcher stops waiting
++            // after about 10 s. Wine's services.exe starts automatic services during boot, before the launcher runs,
++            // and the launcher looks at the service's state before it runs its helper. The launcher's own install
++            // re-creates the service as demand-start in the session; this runs again at every launch.
++            // The container variable F7_ROCKSTAR_SERVICE_DEMAND keeps it demand-start.
++            val auto = !launcher.envVars.has("F7_ROCKSTAR_SERVICE_DEMAND")
++            val startType = if (auto) "auto" else "demand"
+             val batch = File(prefix, BATCH)
+-            batch.writeText("@echo off\r\n$SC_CREATE\r\necho f7-sc-exit=%errorlevel%\r\n")
+-            F7Trace.step("rockstar service pre-start", "wine sc create \"Rockstar Service\" (start= demand)")
++            batch.writeText(
++                "@echo off\r\n$SC_CREATE\r\necho f7-sc-exit=%errorlevel%\r\n" +
++                    "sc config \"Rockstar Service\" start= $startType\r\necho f7-sc-config-exit=%errorlevel%\r\n",
++            )
++            F7Trace.step("rockstar service pre-start", "wine sc create \"Rockstar Service\", then sc config start= $startType")
+             val started = System.currentTimeMillis()
+             val output = launcher.execShellCommand("wine cmd /c C:\\f7_rockstar_service.bat")
+             val exit = Regex("f7-sc-exit=(-?\\d+)").find(output ?: "")?.groupValues?.get(1) ?: "unknown"
++            val configExit = Regex("f7-sc-config-exit=(-?\\d+)").find(output ?: "")?.groupValues?.get(1) ?: "unknown"
+             val scLines = (output ?: "").lineSequence()
+                 .map { it.trim() }
+-                .filter { it.startsWith("[SC]") || it.contains("CreateService", ignoreCase = true) }
++                .filter { it.startsWith("[SC]") || it.contains("CreateService", ignoreCase = true) || it.contains("ChangeServiceConfig", ignoreCase = true) }
+                 .joinToString(" | ")
+                 .take(300)
+             // Ends the short session normally: SIGINT to wineserver, which writes system.reg before it exits.
+@@ -66,7 +79,7 @@ object F7RockstarService {
+             }
+             F7Trace.step(
+                 "rockstar service pre-start",
+-                "sc exit $exit ($meaning) in $ms ms" + (if (scLines.isNotEmpty()) "; $scLines" else ""),
++                "sc exit $exit ($meaning), sc config start= $startType exit $configExit in $ms ms" + (if (scLines.isNotEmpty()) "; $scLines" else ""),
+             )
+             batch.delete()
+         }.onFailure {
+-- 
+2.43.0
+
