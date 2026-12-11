@@ -6,9 +6,10 @@ For any AI assistant or agent that reads or changes this repository, whatever it
 
 Before analysing a run, proposing a fix or building anything:
 
-  1. ask the chain what it already holds on the topic (`python3 kit/f7.py chain find WORDS`, then `show` or `trace`), its conclusions and open items included: a planned first choice must not be skipped for its fallback;
+1. ask the chain what it already holds on the topic (`python3 kit/f7.py chain find WORDS`, then `show` or `trace`), its conclusions and open items included: a planned first choice must not be skipped for its fallback;
 2. read [research/pool/DIGEST.md](research/pool/DIGEST.md) for the projects involved, and when `state.json`'s last run is older than a day, or the topic is moving, read the project's newest commits at its source as well (the pool missed GameNative #2609 by hours on 11 Dec);
 3. search the web for what the chain and the pool do not answer, label what comes back ([report], [doc], the device it was seen on) and never state a search summary as a page you read.
+
 Afterwards put what was learned back: new facts into `chain-inbox/` (or the link), and a source that helped and is not in the pool into `research/pool/registry/`. Say in the answer which of the three each main point came from.
 
 ## The rules that are never optional
