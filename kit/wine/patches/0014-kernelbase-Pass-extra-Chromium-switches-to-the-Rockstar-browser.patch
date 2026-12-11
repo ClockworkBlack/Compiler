@@ -1,0 +1,91 @@
+From ebd178bdd05727044efd448452accec48f89d119 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 19:47:43 +0000
+Subject: [PATCH] kernelbase: Pass extra Chromium switches to the Rockstar
+ Games Launcher's browser (F7 builds).
+
+The launcher starts SocialClubHelper.exe with --log-severity=disable and offers no way
+to add switches. Its sign-in page drew no form on the phone (11 Dec 2026), with the
+browser's GPU process crashing three times on Wine's Direct3D before falling back to
+software drawing. WINE_F7_CEF_ARGS, a container variable, is now appended to the
+command line of the browser's main process (the one without --type=), so switches
+such as --disable-gpu can be tried without a new build. The event log records it as
+cef.args.
+---
+ dlls/kernelbase/process.c | 35 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/kernelbase/process.c b/dlls/kernelbase/process.c
+index ecbcbb9..00572bc 100644
+--- a/dlls/kernelbase/process.c
++++ b/dlls/kernelbase/process.c
+@@ -296,6 +296,34 @@ static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
+     return copy;
+ }
+ 
++/* F7 builds: extra Chromium switches for the Rockstar Games Launcher's browser. WINE_F7_CEF_ARGS
++ * (a container variable, e.g. "--disable-gpu") is appended to the command line of SocialClubHelper.exe's
++ * main process, the one with no --type= switch; Chromium hands what its helpers need on to them.
++ * The launcher starts the browser with --log-severity=disable and no other way to pass switches. */
++static WCHAR *f7_cef_cmdline( const WCHAR *imagepath, const WCHAR *cmdline )
++{
++    static const WCHAR exe[] = L"socialclubhelper.exe";
++    WCHAR args[1024], *ret;
++    const WCHAR *name = imagepath, *p;
++    SIZE_T len;
++    char utf8[1024] = "";
++
++    if (!cmdline) return NULL;
++    for (p = imagepath; *p; p++) if (*p == '\\' || *p == '/') name = p + 1;
++    if (wcsicmp( name, exe )) return NULL;
++    if (wcsstr( cmdline, L" --type=" )) return NULL;
++    if (!GetEnvironmentVariableW( L"WINE_F7_CEF_ARGS", args, ARRAY_SIZE(args) ) || !args[0]) return NULL;
++    len = wcslen( cmdline ) + 1 + wcslen( args ) + 1;
++    if (!(ret = RtlAllocateHeap( GetProcessHeap(), 0, len * sizeof(WCHAR) ))) return NULL;
++    wcscpy( ret, cmdline );
++    wcscat( ret, L" " );
++    wcscat( ret, args );
++    if (!WideCharToMultiByte( CP_UTF8, 0, args, -1, utf8, sizeof(utf8) - 1, NULL, NULL )) utf8[0] = 0;
++    for (len = 0; utf8[len]; len++) if (utf8[len] == '"' || utf8[len] == '\\') utf8[len] = '\'';
++    f7diag_event( "kernelbase", "cef.args", "\"added\":\"%s\"", utf8 );
++    return ret;
++}
++
+ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename, const WCHAR *cmdline,
+                                                            const WCHAR *cur_dir, void *env, DWORD flags,
+                                                            const STARTUPINFOW *startup )
+@@ -303,7 +331,7 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     RTL_USER_PROCESS_PARAMETERS *params;
+     UNICODE_STRING imageW, curdirW, cmdlineW, titleW, desktopW, runtimeW, newdirW;
+     WCHAR imagepath[MAX_PATH];
+-    WCHAR *envW = env, *f7env;
++    WCHAR *envW = env, *f7env, *f7cmd;
+ 
+     if (!GetLongPathNameW( filename, imagepath, MAX_PATH )) lstrcpynW( imagepath, filename, MAX_PATH );
+     if (!GetFullPathNameW( imagepath, MAX_PATH, imagepath, NULL )) lstrcpynW( imagepath, filename, MAX_PATH );
+@@ -330,7 +358,8 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     }
+     RtlInitUnicodeString( &imageW, imagepath );
+     RtlInitUnicodeString( &curdirW, cur_dir );
+-    RtlInitUnicodeString( &cmdlineW, cmdline );
++    f7cmd = f7_cef_cmdline( imagepath, cmdline );
++    RtlInitUnicodeString( &cmdlineW, f7cmd ? f7cmd : cmdline );
+     RtlInitUnicodeString( &titleW, startup->lpTitle ? startup->lpTitle : imagepath );
+     RtlInitUnicodeString( &desktopW, startup->lpDesktop );
+     runtimeW.Buffer = (WCHAR *)startup->lpReserved2;
+@@ -342,10 +371,12 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     {
+         RtlFreeUnicodeString( &newdirW );
+         if (f7env) RtlDestroyEnvironment( f7env );
++        if (f7cmd) RtlFreeHeap( GetProcessHeap(), 0, f7cmd );
+         if (envW != env) RtlFreeHeap( GetProcessHeap(), 0, envW );
+         return NULL;
+     }
+     if (f7env) RtlDestroyEnvironment( f7env );
++    if (f7cmd) RtlFreeHeap( GetProcessHeap(), 0, f7cmd );
+     RtlFreeUnicodeString( &newdirW );
+ 
+     if (!(flags & CREATE_NEW_PROCESS_GROUP))
+-- 
+2.43.0
+
