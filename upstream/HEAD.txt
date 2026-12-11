@@ -1,0 +1,1 @@
+upstream android: f538416c1220a57838800481cfc54c14f1a6b04f Thu Dec 10 20:17:59 2026 +0100 Merge pull request 'Add the Hogwarts Legacy, Persona 3 Reload and Stellar Blade Switch 2 profiles' (#916) from android-fixes/port-unreal-switch2-profiles into android
