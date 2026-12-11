@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 11 December 2026: the GameNative F7 patch count
+
+| File | Said | Now |
+|---|---|---|
+| `kit/gamenative/README.md` (opening line) | "Five patches against GameNative master `c1dc119`" | Forty-six (0001–0046); 0046 adds GTA V's Rockstar-service pre-start and a wineserver stop that keeps the registry |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

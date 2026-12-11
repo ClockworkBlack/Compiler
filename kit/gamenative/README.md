@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Five patches against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Forty-six patches (0001–0046) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,20 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Rockstar's service, and a registry that is kept: patches 0045 and 0046 (11 Dec 2026)
+
+**Patch 0045: a launcher-logs test.** GTA V's test menu has **Rockstar launcher service logs**. It sets `WINEDEBUG=+warn,+err,+fixme,+loaddll,+service,+timestamp,+process,+pid,+tid` (no `+seh`, which filled the 32 MiB guest output in 103 s), turns Wine's debug logs on and quiet logs off. Meant for F7 Wine 7016 or newer. Built in CI (run 48816049314); untested on the phone.
+
+**Patch 0046: GTA V's pre-start creates the service.** Five runs on 11 Dec show Rockstar's launcher running `RockstarService.exe install` at every start, the install taking 9 to 15 s under FEX, and the launcher checking again after 5 s and stopping with *Failed to initialize background service*. Before the launcher starts, GTA V (271590, 3240220) now gets a short Wine session in its container that runs
+
+`sc create "Rockstar Service" binPath= "\"C:\Program Files\Rockstar Games\Launcher\RockstarService.exe\"" DisplayName= "Rockstar Game Library Service" start= demand`
+
+and waits for it and its wineserver to exit, so the registry is written before the game's session starts. The trace's `rockstar service pre-start` line gives `sc`'s exit code: 0 created, 1073 already there. It is skipped, and the trace says so, when `RockstarService.exe` is not installed.
+
+**Why the service the launcher created was gone at the next start.** Read in the code, not measured:
+- **Every session end lost the registry.** The environment's stop (`BionicProgramLauncherComponent.stop`, the same in the glibc one) sent SIGKILL to every process of the app's user, wineserver included, and only then ran `wineserver -k`, which found nothing to stop. This Proton's wineserver (`a23e5548d1`) has no timed registry save: it writes `system.reg` and `user.reg` only when it exits by itself (SIGTERM, SIGINT from `wineserver -k`, or 3 s after its last process) or when a program calls `RegFlushKey`. So every HKLM change of a session was lost, a status-0 install included. Patch 0046 sends wineserver SIGTERM (and SIGCONT, in case the session was paused) first and waits up to 3 s; the trace's `wineserver stop` line records it.
+- **A Wine version change replaces `system.reg` on purpose.** At the first launch on a new Wine version a thin container copies the new base prefix's `system.reg` over its own and keeps the old one as `system.reg.prev`; a full container unpacks the new version's container pattern over itself. So the first launch after switching 7014, 7015 or 7016 starts from a clean HKLM. `.wine` in `imagefs_shared/home/xuser-STEAM_3240220` is not restored or overlaid at other launches: activating a container only points `home/xuser` at it.
 
 ## Seeing why a launch fails, and GTA V's settings: patch 0009 (8 Dec 2026)
 
