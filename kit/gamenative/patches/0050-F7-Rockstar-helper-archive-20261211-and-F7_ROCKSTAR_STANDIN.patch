@@ -1,0 +1,50 @@
+From bf68143d28c63991c604285e9bd401d4584c4da0 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 20:32:30 +0000
+Subject: [PATCH] F7: Rockstar helper archive 20261211 (GameNative #2603,
+ #2609); F7_ROCKSTAR_STANDIN keeps GameNative's stand-in
+
+GameNative's own stand-in for Rockstar's launcher signs in through an Android window.
+Upstream moved its helper archive to 20261210 and 20261211 for sign-in on Social Club
+2.4.0.319, the version on the phone since the launcher updated itself. The container
+variable F7_ROCKSTAR_STANDIN makes GTA V's pre-start leave Exec Arguments at -nobattleye,
+so the stand-in runs although Rockstar's launcher is installed.
+---
+ app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt       | 6 +++++-
+ .../gamenative/service/rockstar/RockstarHelperArchive.kt    | 3 ++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index 2418eca..ad75fae 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -81,7 +81,11 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+         runCatching {
+             // "- nobattleye" (a space after the dash) reaches Steam as two words; mend it.
+             val current = container.execArgs.orEmpty().trim().replace(Regex("(^|\\s)-\\s+nobattleye"), "$1-nobattleye")
+-            val wanted = if (launcherInstalled) ARGS_LAUNCHER else ARGS_PLAIN
++            // The container variable F7_ROCKSTAR_STANDIN (any value) keeps GameNative's own stand-in for
++            // Rockstar's launcher, which signs in through an Android window, not the launcher's browser.
++            val standIn = EnvVars(container.envVars).has("F7_ROCKSTAR_STANDIN")
++            if (standIn) notes += "F7_ROCKSTAR_STANDIN: GameNative's stand-in, helper archive ${app.gamenative.service.rockstar.RockstarHelperArchive.VERSION}"
++            val wanted = if (launcherInstalled && !standIn) ARGS_LAUNCHER else ARGS_PLAIN
+             if (current != container.execArgs.orEmpty().trim() && current != ARGS_PLAIN && current != ARGS_LAUNCHER) {
+                 container.execArgs = current
+                 container.saveData()
+diff --git a/app/src/main/java/app/gamenative/service/rockstar/RockstarHelperArchive.kt b/app/src/main/java/app/gamenative/service/rockstar/RockstarHelperArchive.kt
+index b8333e4..76d5443 100644
+--- a/app/src/main/java/app/gamenative/service/rockstar/RockstarHelperArchive.kt
++++ b/app/src/main/java/app/gamenative/service/rockstar/RockstarHelperArchive.kt
+@@ -15,7 +15,8 @@ import timber.log.Timber
+ 
+ /** Versioned helper cache. Does not overwrite game executables, mods, INIs or credentials. */
+ object RockstarHelperArchive {
+-    const val VERSION = "20261126.2"
++    // F7: GameNative #2603 and #2609 (10 and 11 Dec 2026): sign-in on Social Club 2.4.0.319.
++    const val VERSION = "20261211"
+     const val ARCHIVE = "rgschost-$VERSION.tzst"
+     const val SIGNIN_SHIM = "rockstar-signin-shim.js"
+     private val required = setOf(
+-- 
+2.43.0
+
