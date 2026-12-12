@@ -56,6 +56,9 @@ int f7fg_core_frames(const f7fg_core *c);
  */
 int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t);
 
+/* Draws the newest stored frame itself into fbo: a copy that stays valid when the game draws into its buffer again. */
+int f7fg_core_copy(f7fg_core *c, unsigned fbo);
+
 /*
  * The mean match error (0..1) of the last interpolate call, and the share of badly matching blocks, read back
  * from the GPU. For tests and tuning only:

@@ -39,7 +39,7 @@
 #include "f7fg_present.h"
 
 #define TAG "F7FG"
-#define RING 4
+#define RING 10 /* up to six frames queued, one on its way, one on screen, one just replaced, one to spare */
 #define CACHE 12
 #define DAEMON_LIBRARY "libgamenative_drm.so"
 /* AHARDWAREBUFFER_USAGE_COMPOSER_OVERLAY: in the headers only from API 33, the bit itself is older. */
@@ -55,7 +55,6 @@ static struct {
     int64_t (*stats_latch_time)(void *);
     void (*layer_release)(void *);
     int (*buffer_id)(const AHardwareBuffer *, uint64_t *); /* API 31; may be NULL */
-    void (*txn_present_time)(void *, int64_t); /* API 29; may be NULL */
     int installed;
     unsigned taken; /* which of the five stand-ins the daemon has asked for, one bit each */
 
@@ -408,14 +407,12 @@ static void gpu_timer_collect(void)
 
 /* ---- what the timing part calls ---- */
 
-static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpolate, f7fg_buffer **out, int *out_fence)
+static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int steps, int copy_self, f7fg_buffer **out, int *out_fence)
 {
     AHardwareBuffer *buffer = (AHardwareBuffer *)in;
     int64_t t0 = now_ns();
-    int rc = -1;
+    int rc = -1, made = 0, want = (steps > 1 ? steps - 1 : 0) + (copy_self ? 1 : 0), i;
 
-    *out = NULL;
-    *out_fence = -1;
     if (in_fence >= 0) { /* the game's frame must be finished before it is read */
         struct pollfd p = { in_fence, POLLIN, 0 };
         int r;
@@ -427,7 +424,7 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
     gpu_timer_collect();
     if (ensure_core(w, h)) {
         GLuint tex = texture_of(buffer);
-        int timing = A.gpu.ok && !A.gpu.pending && interpolate && ((A.sample_tick + 1u) & 31u) == 0;
+        int timing = A.gpu.ok && !A.gpu.pending && steps > 1 && ((A.sample_tick + 1u) & 31u) == 0;
         if (A.core_debug != A.debug) {
             f7fg_params params;
             f7fg_default_params(&params);
@@ -439,19 +436,39 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
         } else {
             if (timing) { A.gpu.begin(F7_TIME_ELAPSED, A.gpu.query); A.gpu.running = 1; }
             if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
+                int ok = 1;
                 rc = 0;
-                if (interpolate && f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, 0.5f) == 0) {
-                    if (A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; A.gpu.pending = 1; }
-                    if ((++A.sample_tick & 31u) == 0) {
-                        float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
-                        A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
-                        A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
-                        A.samples++;
-                        if (bad > 0.6f) A.cut_samples++;
+                /* The frames between the one before and this one, at 1/steps, 2/steps, ...: one motion search, a
+                   drawing pass each. The GPU time read is the search and the first of them. */
+                for (i = 1; ok && i < steps; i++) {
+                    ok = f7fg_core_interpolate(A.core, A.ring[A.ring_next].fbo, (float)i / (float)steps) == 0;
+                    if (i == 1 && A.gpu.running) { A.gpu.end(F7_TIME_ELAPSED); A.gpu.running = 0; A.gpu.pending = ok; }
+                    if (ok) {
+                        out[made++] = (f7fg_buffer *)A.ring[A.ring_next].buffer;
+                        A.ring_next = (A.ring_next + 1) % RING;
                     }
-                    *out = (f7fg_buffer *)A.ring[A.ring_next].buffer;
-                    A.ring_next = (A.ring_next + 1) % RING;
-                    *out_fence = flush_with_fence();
+                }
+                if (ok && steps > 1 && (++A.sample_tick & 31u) == 0) {
+                    float bad = 0.0f, err = f7fg_core_last_error(A.core, &bad);
+                    A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
+                    A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
+                    A.samples++;
+                    if (bad > 0.6f) A.cut_samples++;
+                }
+                /* The frame itself, in a buffer of ours: the game may draw into its own again before this one is shown. */
+                if (ok && copy_self) {
+                    ok = f7fg_core_copy(A.core, A.ring[A.ring_next].fbo) == 0;
+                    if (ok) {
+                        out[made++] = (f7fg_buffer *)A.ring[A.ring_next].buffer;
+                        A.ring_next = (A.ring_next + 1) % RING;
+                    }
+                }
+                if (!ok || made != want) {
+                    made = 0; /* all or none: the timing part then shows the game's own frame */
+                    glFlush();
+                } else if (made) {
+                    int fence = flush_with_fence(); /* one fence for all of them; each frame shown gets its own copy */
+                    for (i = 0; i < made; i++) out_fence[i] = i == made - 1 ? fence : (fence >= 0 ? dup(fence) : -1);
                 } else {
                     glFlush();
                 }
@@ -464,7 +481,7 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int interpol
         int64_t dt = now_ns() - t0;
         A.work_ns = A.work_ns ? A.work_ns + (dt - A.work_ns) / 8 : dt;
     }
-    return rc;
+    return rc == 0 ? made : -1;
 }
 
 static void op_generator_reset(int release)
@@ -487,7 +504,6 @@ static void op_buffer_acquire(f7fg_buffer *b) { AHardwareBuffer_acquire((AHardwa
 static void op_buffer_release(f7fg_buffer *b) { AHardwareBuffer_release((AHardwareBuffer *)b); }
 static void op_close_fd(int fd) { close(fd); }
 static void op_log(const char *line) { note("%s", line); }
-static void op_present_time(f7fg_txn *t, int64_t when) { if (A.txn_present_time) A.txn_present_time(t, when); }
 
 static int op_buffer_describe(f7fg_buffer *b, int *w, int *h)
 {
@@ -542,7 +558,6 @@ JNIEXPORT jint JNICALL Java_app_gamenative_f7_F7Fg_nativeInstall(JNIEnv *env, jc
     static const f7fg_ops ops = {
         op_txn_create, op_txn_delete, op_txn_apply, op_txn_set_buffer, op_txn_set_on_complete, op_latch_time,
         op_buffer_acquire, op_buffer_release, op_buffer_describe, now_ns, op_close_fd, op_generate, op_generator_reset, op_log,
-        op_present_time,
     };
     void *android;
     int slots;
@@ -560,7 +575,6 @@ JNIEXPORT jint JNICALL Java_app_gamenative_f7_F7Fg_nativeInstall(JNIEnv *env, jc
     A.stats_latch_time = (int64_t (*)(void *))dlsym(android, "ASurfaceTransactionStats_getLatchTime");
     A.layer_release = (void (*)(void *))dlsym(android, "ASurfaceControl_release");
     A.buffer_id = (int (*)(const AHardwareBuffer *, uint64_t *))dlsym(android, "AHardwareBuffer_getId");
-    A.txn_present_time = (void (*)(void *, int64_t))dlsym(android, "ASurfaceTransaction_setDesiredPresentTime");
     if (!A.txn_create || !A.txn_delete || !A.txn_apply || !A.txn_set_buffer || !A.txn_set_on_complete || !A.layer_release) return -2;
 
     f7fg_present_init(&ops);
@@ -592,7 +606,7 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
 JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, jclass cls)
 {
     f7fg_counts c;
-    char line[900], problem[260] = "", quality[160] = "", gpu[120] = "";
+    char line[1600], problem[260] = "", quality[160] = "", gpu[120] = "";
     int64_t now = now_ns();
     double seconds;
 
@@ -612,20 +626,38 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     else if (!A.gpu.ok && A.gpu.tried)
         snprintf(gpu, sizeof(gpu), "; GPU time not measurable here (no timer query)");
     snprintf(line, sizeof(line),
-             "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, carried %.1f, overtaken %.1f, failed %.1f a second); "
-             "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s%s",
+             "%s, stand-ins taken %d of 5: drawn %.1f fps, sent to the screen %.1f fps (in-between %.1f, game frames through the queue %.1f, direct %.1f, "
+             "thrown away %.1f, failed %.1f a second); game frames %.1f ms apart, %.2f screen refreshes a game frame (one more %llu times, one fewer %llu), "
+             "queued frames %.1f ms apart on screen, refresh %.1f ms (shortest seen %.1f), lead %.1f ms (aim %.1f), "
+             "a frame on screen is heard of %.1f ms later; refreshes without a new frame since the last line: "
+             "game frame late %llu, game too slow for in-between frames %llu, shown late %llu, frames never seen %llu, queue thrown away %llu times; "
+             "%.2f ms of work a frame%s%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
-             (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed) +
-                      (c.carried - A.last.carried)) / seconds,
+             (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
              (double)(c.generated - A.last.generated) / seconds, (double)(c.real_shown - A.last.real_shown) / seconds,
-             (double)(c.passed - A.last.passed) / seconds, (double)(c.carried - A.last.carried) / seconds,
-             (double)(c.real_dropped - A.last.real_dropped) / seconds,
+             (double)(c.passed - A.last.passed) / seconds, (double)(c.real_dropped - A.last.real_dropped) / seconds,
              (double)(c.failed - A.last.failed) / seconds,
-             (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, gpu, quality, problem);
+             (double)c.gap_ns / 1e6,
+             c.segments > A.last.segments ? (double)(c.steps_sum - A.last.steps_sum) / (double)(c.segments - A.last.segments) : 0.0,
+             (unsigned long long)(c.stretched - A.last.stretched), (unsigned long long)(c.shrunk - A.last.shrunk),
+             (double)c.spacing_ns / 1e6, (double)c.refresh_ns / 1e6, (double)c.seen_ns / 1e6, (double)c.lead_ns / 1e6, (double)c.target_ns / 1e6,
+             (double)c.callback_ns / 1e6,
+             (unsigned long long)(c.lost_game_late - A.last.lost_game_late), (unsigned long long)(c.lost_game_slow - A.last.lost_game_slow),
+             (unsigned long long)(c.lost_late_show - A.last.lost_late_show), (unsigned long long)(c.lost_unseen - A.last.lost_unseen),
+             (unsigned long long)(c.queue_drops - A.last.queue_drops),
+             (double)A.work_ns / 1e6, gpu, quality, problem);
     A.last = c;
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);
+}
+
+/* The panel's refresh rate as Android states it (Display.getRefreshRate); 0 when not known. */
+JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeRefresh(JNIEnv *env, jclass cls, jfloat hz)
+{
+    (void)env;
+    (void)cls;
+    f7fg_present_refresh(hz >= 10.0f && hz <= 500.0f ? (int64_t)(1e9 / (double)hz) : 0);
 }
 
 /* The frame meter (see f7fg_present.h): measures the game's layer whether generation is on, held or off. */
@@ -650,9 +682,15 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativePause(JNIEnv *env, jcla
  * (usual, 95 %, 99 %, longest, ms), 10 frames shown, 11 shown fps, 12-14 time each stayed up (usual, 95 %,
  * longest, ms), 15 share that stayed up the usual time, 16 hitches, 17 GPU ms per in-between frame, 18 share of
  * badly matching blocks, 19 match error, 20-23 totals since the session's start (in-between frames, game frames
- * overtaken, failures, game frames in), 24 how many shown times follow, then those, oldest first.
+ * thrown away, failures, game frames in), 24 how many shown times follow (from place 42 on, oldest first).
+ * 25-41, totals since the session's start unless said: 25 game frames that found the queue dry, 26-29 refreshes
+ * without a new frame by cause (game frame late, game too slow for in-between frames, shown late, frames never
+ * seen), 30 times the queue was thrown away, 31 one more in-between frame than plain, 32 one fewer, 33 game
+ * frames that got in-between frames, 34 refreshes given to those, 35 lead now (ms), 36 lead aimed for (ms),
+ * 37 one refresh (ms), 38 game frames through the queue, 39 game frames shown directly, 40 how long after a
+ * frame reached the screen we heard of it (ms), 41 the shortest time between two frames on screen lately (ms).
  */
-#define METER_HEAD 25
+#define METER_HEAD 42
 JNIEXPORT jfloatArray JNICALL Java_app_gamenative_f7_F7Fg_nativeMeter(JNIEnv *env, jclass cls, jint window_ms)
 {
     static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -690,6 +728,23 @@ JNIEXPORT jfloatArray JNICALL Java_app_gamenative_f7_F7Fg_nativeMeter(JNIEnv *en
     v[23] = (jfloat)m.counts.frames_in;
     n = m.recent_n;
     v[24] = (jfloat)n;
+    v[25] = (jfloat)m.counts.underruns;
+    v[26] = (jfloat)m.counts.lost_game_late;
+    v[27] = (jfloat)m.counts.lost_game_slow;
+    v[28] = (jfloat)m.counts.lost_late_show;
+    v[29] = (jfloat)m.counts.lost_unseen;
+    v[30] = (jfloat)m.counts.queue_drops;
+    v[31] = (jfloat)m.counts.stretched;
+    v[32] = (jfloat)m.counts.shrunk;
+    v[33] = (jfloat)m.counts.segments;
+    v[34] = (jfloat)m.counts.steps_sum;
+    v[35] = (jfloat)((double)m.counts.lead_ns / 1e6);
+    v[36] = (jfloat)((double)m.counts.target_ns / 1e6);
+    v[37] = (jfloat)((double)m.counts.refresh_ns / 1e6);
+    v[38] = (jfloat)m.counts.real_shown;
+    v[39] = (jfloat)m.counts.passed;
+    v[40] = (jfloat)((double)m.counts.callback_ns / 1e6);
+    v[41] = (jfloat)((double)m.counts.seen_ns / 1e6);
     for (i = 0; i < n; i++) v[METER_HEAD + i] = m.recent[i];
     pthread_mutex_unlock(&lock);
     out = (*env)->NewFloatArray(env, METER_HEAD + n);

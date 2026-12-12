@@ -15,14 +15,18 @@
 #define MIN_AREA (320 * 180)
 
 /* What stands between the system and a completion callback. */
-enum { WRAP_DAEMON = 0, WRAP_REAL = 1 };
+enum { WRAP_DAEMON = 0, WRAP_OWN = 1 };
 struct wrap {
     void *context;
     f7fg_on_complete callback;
-    uint64_t seq; /* the pending game frame this transaction's completion releases; 0 for none */
+    uint64_t seq; /* the queue moves on when this transaction is reported on screen, if it is still the newest; 0: not */
     int kind;
     int shown; /* this transaction puts a frame on the game's layer: its latch time is a shown frame for the meter */
 };
+
+/* A frame that waits for its refresh: always a buffer of the picture part's own. */
+#define QUEUE_MAX 6
+struct step { f7fg_buffer *buffer; int fence; int game; };
 
 /* The frame meter: the newest intervals between game frames (drawn) and between frames reaching the screen (shown). */
 #define METER_DRAWN 4096
@@ -45,17 +49,22 @@ static struct {
     int have_prev; /* the picture part holds the frame before this one */
     int fails;     /* in a row */
 
-    /* The game frame that waits for its in-between frame to reach the screen. */
-    struct {
-        int valid, armed;
-        f7fg_buffer *buffer;
-        int fence;
-        f7fg_layer *layer;
-        f7fg_txn *txn;
-        uint64_t seq;
-    } pend;
+    /* The frames that wait, oldest first, and the one on its way to the screen. */
+    struct step q[QUEUE_MAX];
+    unsigned q_head, q_len;
+    f7fg_layer *q_layer;
+    f7fg_txn *tail_txn;  /* the daemon's transaction that carries the newest frame sent, until it is applied */
+    uint64_t tail_seq;   /* the completion that moves the queue on; 0 when nothing is on its way */
+    int in_flight;       /* a frame was sent and is not yet reported on screen */
+    int64_t tail_due;    /* when the newest frame sent is due on screen, or reached it */
+    int64_t tail_sent;   /* when it was handed over */
+    int tail_by_game;    /* handed over as its game frame came (the queue was empty), not as the frame before it was reported */
+    f7fg_buffer *sent;   /* its buffer: a game frame that comes while it is on its way puts it on the daemon's transaction again */
+    int fed;             /* the game frame before this one went through the queue */
+    int64_t tail_latch;  /* when the one before it reached the screen, for the spacing */
+    int64_t target;      /* the lead aimed for */
+    unsigned calm;       /* game frames in a row that found the screen still fed */
     uint64_t seq;
-    int64_t generated_latch;
 
     /* Completion wrappers on transactions that are not applied yet; game: it carries a frame for the game's layer. */
     struct { f7fg_txn *txn; struct wrap *wrap; int game; } reg[REG_SLOTS];
@@ -69,6 +78,7 @@ static struct {
     /* The panel's refresh, learnt from the shortest of the last REFRESH_N intervals between frames on the game's layer. */
     int64_t refresh_d[REFRESH_N];
     unsigned refresh_n, refresh_head;
+    int64_t panel_ns; /* the panel's refresh as Android states it, when the app passed it on */
 } S = { .lock = PTHREAD_MUTEX_INITIALIZER };
 
 static void ring_add(struct ring *r, struct sample *store, unsigned size, int64_t at, int64_t ns)
@@ -95,18 +105,31 @@ static void record_shown(int64_t latch)
             if (S.refresh_n < REFRESH_N) S.refresh_n++;
         }
     }
+    else if (S.last_latch > 0 && S.enabled && !S.paused) S.counts.lost_unseen++; /* two frames in one refresh */
     if (latch > S.last_latch) S.last_latch = latch;
 }
 
-/* One refresh of the panel. Interval between two shown frames is always a whole number of refreshes, and with frame
-   generation on, many are one refresh, so the shortest of the last 32 is one. The lock is held. */
-static int64_t refresh_ns(void)
+/* The shortest of the last 32 intervals between frames on screen, or 0 before eight are known. An interval is
+   always a whole number of refreshes, and with frame generation working, many are one. The lock is held. */
+static int64_t seen_ns(void)
 {
     int64_t r = 0;
     unsigned i;
-    if (S.refresh_n < 8) return REFRESH_DEFAULT_NS;
+    if (S.refresh_n < 8) return 0;
     for (i = 0; i < S.refresh_n; i++) if (!r || S.refresh_d[i] < r) r = S.refresh_d[i];
     return r;
+}
+
+/* One refresh of the panel: what Android states, when the app passed it on. Without that, what was seen on
+   screen, which reads a refresh too long whenever no frames reach the screen one refresh apart. The lock is held. */
+static int64_t refresh_ns(void)
+{
+    int64_t seen = seen_ns();
+    int64_t r = S.panel_ns ? S.panel_ns : seen;
+    /* Frames seen clearly closer together than the stated refresh: the panel runs faster than the app is told
+       (Android can state a lower rate to one app), and a queued frame goes out at each of its real refreshes. */
+    if (S.panel_ns && seen && seen < S.panel_ns * 3 / 4) r = seen;
+    return r ? r : REFRESH_DEFAULT_NS;
 }
 
 static void forget_refresh(void)
@@ -132,19 +155,34 @@ static void say(const char *line)
     if (S.ops.log) S.ops.log(line);
 }
 
-static void drop_pending(void)
+static void step_free(struct step *st)
 {
-    if (!S.pend.valid) return;
-    if (S.pend.fence >= 0) S.ops.close_fd(S.pend.fence);
-    S.ops.buffer_release(S.pend.buffer);
-    S.pend.valid = 0;
-    S.counts.real_dropped++;
+    if (st->fence >= 0) S.ops.close_fd(st->fence);
+}
+
+/* Throws the waiting frames away and forgets the one on its way: its completion no longer moves anything. The lock is held. */
+static void drop_queue(void)
+{
+    if (S.q_len) S.counts.queue_drops++;
+    while (S.q_len) {
+        struct step *st = &S.q[S.q_head];
+        if (st->game) S.counts.real_dropped++;
+        step_free(st);
+        S.q_head = (S.q_head + 1) % QUEUE_MAX;
+        S.q_len--;
+    }
+    S.q_head = 0;
+    S.tail_txn = NULL;
+    S.tail_seq = 0;
+    S.in_flight = 0;
+    S.fed = 0;
 }
 
 static void forget_stream(int release)
 {
-    drop_pending();
+    drop_queue();
     S.have_prev = 0;
+    S.sent = NULL; /* the picture part may give its buffers back */
     if (S.ops.generator_reset) S.ops.generator_reset(release);
 }
 
@@ -155,40 +193,45 @@ static void smooth(int64_t *avg, int64_t value)
 
 static void completed(void *context, f7fg_done *stats);
 
-/* Shows the waiting game frame. The lock is held. */
-static void show_pending(void)
+/*
+ * Sends the oldest waiting frame, for the refresh after the one at `latch`. The lock is held.
+ * It is only ever called once the frame before it is reported on screen, and it asks for no time of its own:
+ * Android then takes it at its next refresh, and two of our frames can never land in one refresh, which a time
+ * asked for in advance cannot promise without knowing how far ahead of the screen Android composes.
+ */
+static void send_next(int64_t latch)
 {
+    struct step st = S.q[S.q_head];
     f7fg_txn *txn = S.ops.txn_create();
     struct wrap *w;
+    int64_t r = refresh_ns();
 
+    S.q_head = (S.q_head + 1) % QUEUE_MAX;
+    S.q_len--;
     if (!txn) {
-        drop_pending();
+        step_free(&st);
+        drop_queue();
         return;
     }
-    S.ops.txn_set_buffer(txn, S.pend.layer, S.pend.buffer, S.pend.fence); /* the system closes the fence */
-    /* About half a game-frame gap after the in-between frame reached the screen, in whole refreshes, so both stay up
-       equally long: one refresh each at 60 Hz, two each at 120 Hz. Rounded down (a game frame is clean, an in-between
-       frame may smear, so the game frame keeps the longer half): at 60 Hz one refresh up to a 58 ms gap. Asked a
-       quarter refresh early, as Android shows a frame at the first refresh at or after the time asked. Before
-       12 Dec 2026 this asked for gap/2 less 3 ms, which at a game rate under 25.4 fps (gap over 39.3 ms) fell past
-       the first refresh: the in-between frame stayed up two refreshes and the game frame one (judder). */
-    if (S.ops.txn_set_present_time && S.generated_latch > 0 && S.counts.gap_ns > 0) {
-        int64_t r = refresh_ns();
-        int64_t k = (S.counts.gap_ns / 2 + r / 4) / r;
-        if (k < 1) k = 1;
-        S.ops.txn_set_present_time(txn, S.generated_latch + k * r - r / 4);
-    }
+    S.ops.txn_set_buffer(txn, S.q_layer, st.buffer, st.fence); /* the system closes the fence */
+    S.sent = st.buffer;
+    S.tail_sent = S.ops.now_ns();
+    S.tail_by_game = 0;
     w = calloc(1, sizeof(*w));
     if (w) {
-        w->kind = WRAP_REAL;
+        w->kind = WRAP_OWN;
         w->shown = 1;
+        w->seq = S.tail_seq = ++S.seq;
         S.ops.txn_set_on_complete(txn, w, completed);
+        S.in_flight = 1;
+    } else {
+        S.tail_seq = 0; /* nothing will report this one: whatever still waits goes with the next game frame */
+        S.in_flight = 0;
     }
+    S.tail_due = latch + r;
     S.ops.txn_apply(txn);
     S.ops.txn_delete(txn);
-    S.ops.buffer_release(S.pend.buffer);
-    S.pend.valid = 0;
-    S.counts.real_shown++;
+    if (st.game) S.counts.real_shown++; else S.counts.generated++;
 }
 
 static void completed(void *context, f7fg_done *stats)
@@ -198,11 +241,30 @@ static void completed(void *context, f7fg_done *stats)
 
     pthread_mutex_lock(&S.lock);
     if (w->shown) record_shown(latch);
-    if (w->kind == WRAP_REAL) {
-        if (latch > 0 && S.generated_latch > 0 && latch > S.generated_latch) smooth(&S.counts.spacing_ns, latch - S.generated_latch);
-    } else if (w->seq && S.pend.valid && S.pend.armed && S.pend.seq == w->seq) {
-        S.generated_latch = latch;
-        show_pending();
+    if (w->seq && w->seq == S.tail_seq && !S.tail_txn) { /* the newest frame sent is on screen: the next one goes */
+        int64_t at = latch > 0 ? latch : S.tail_due;
+        int64_t r = refresh_ns();
+        if (latch > 0) { /* how long after Android took the frame we hear of it: the next frame must still make the next refresh */
+            int64_t late = S.ops.now_ns() - latch;
+            if (late >= 0 && late < 1000000000LL) smooth(&S.counts.callback_ns, late);
+        }
+        if (S.tail_due > 0 && at > S.tail_due + r / 2 && at - S.tail_due < 1000000000LL) {
+            uint64_t n = (uint64_t)((at - S.tail_due + r / 2) / r);
+            if (S.tail_by_game && S.tail_due - S.tail_sent < r / 2) { /* its game frame came under half a refresh before its turn */
+                S.counts.lost_game_late += n;
+                S.counts.underruns++;
+                S.calm = 0;
+                if (S.target && S.target < 2 * r) S.target += r / 4;
+            } else {
+                S.counts.lost_late_show += n; /* the system took it late, we heard late of the frame before, or the drawing was slow */
+            }
+        }
+        if (S.tail_latch > 0 && at > S.tail_latch && at - S.tail_latch < 100000000LL) smooth(&S.counts.spacing_ns, at - S.tail_latch);
+        S.tail_latch = at;
+        S.tail_due = at;
+        S.tail_seq = 0;
+        S.in_flight = 0;
+        if (S.q_len) send_next(at);
     }
     pthread_mutex_unlock(&S.lock);
     if (w->callback) w->callback(w->context, stats);
@@ -233,9 +295,19 @@ void f7fg_present_configure(int enabled, int min_gap_ms, int max_gap_ms)
         S.last_ns = 0;
         S.last_latch = 0;
         S.paused = 0;
+        S.tail_due = S.tail_latch = 0;
+        S.target = 0;
+        S.calm = 0;
         forget_refresh();
         memset(&S.counts, 0, sizeof(S.counts));
     }
+    pthread_mutex_unlock(&S.lock);
+}
+
+void f7fg_present_refresh(int64_t ns)
+{
+    pthread_mutex_lock(&S.lock);
+    S.panel_ns = ns >= 2000000LL && ns <= 100000000LL ? ns : 0;
     pthread_mutex_unlock(&S.lock);
 }
 
@@ -257,8 +329,8 @@ void f7fg_present_pause(int paused)
     pthread_mutex_lock(&S.lock);
     if (S.paused != (paused != 0)) {
         S.paused = paused != 0;
-        if (S.ready && S.enabled) { /* the frame that waits goes; the stored frames are forgotten, the memory stays */
-            drop_pending();
+        if (S.ready && S.enabled) { /* the frames that wait go; the stored frames are forgotten, the memory stays */
+            drop_queue();
             S.have_prev = 0;
             if (S.ops.generator_reset) S.ops.generator_reset(0);
         }
@@ -356,9 +428,11 @@ void f7fg_present_counts(f7fg_counts *out)
 
 void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer, int fence)
 {
-    int width = 0, height = 0, interpolate, out_fence = -1, game = 0, carry;
-    f7fg_buffer *out = NULL;
-    int64_t now, gap;
+    int width = 0, height = 0, game = 0, k = 1, plain = 1, idle, made, copy, i;
+    f7fg_buffer *outs[F7FG_STEPS_MAX] = { NULL };
+    int out_fences[F7FG_STEPS_MAX] = { -1, -1, -1, -1 };
+    struct step head;
+    int64_t now, gap, r, lead, late, base;
 
     pthread_mutex_lock(&S.lock);
     if (!S.ready || !(S.enabled || S.watch)) goto pass_and_forget;
@@ -384,52 +458,70 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
     game = 1;
     if (gap > 0 && gap < 1000000000LL) smooth(&S.counts.gap_ns, gap);
     ring_add(&S.drawn, S.drawn_s, METER_DRAWN, now, gap);
-    /* The frame before still waits for its in-between frame to reach the screen and this one has already come (the
-       game sent two frames close together). Until 12 Dec 2026 the waiting frame was dropped, a jump in the motion
-       (1.6 a second on the phone that day). Now it is carried: this transaction shows it, in order after its
-       in-between frame, and this frame waits its turn instead, one refresh later, with no in-between frame. */
-    carry = S.pend.valid && S.pend.armed && S.pend.layer == layer && S.enabled && !S.paused;
-    if (!carry) drop_pending();
     if (!S.enabled || S.paused) { /* only measuring: the frame goes straight to the screen */
+        drop_queue();
         S.have_prev = 0;
         S.counts.passed++;
         goto pass;
     }
-    if (carry) {
-        f7fg_buffer *older = S.pend.buffer;
-        int older_fence = S.pend.fence;
-        int64_t r = refresh_ns(), at = S.last_latch > 0 && S.last_latch + r > now ? S.last_latch + r : now;
 
-        /* The picture part keeps this frame, so the next one can be made from it. */
-        if (S.ops.generate(buffer, fence, width, height, 0, &out, &out_fence) != 0) {
-            S.counts.failed++;
-            S.have_prev = 0;
-        } else {
-            S.have_prev = 1;
-            S.fails = 0;
+    r = refresh_ns();
+    if (!S.target) S.target = r;
+    if (S.target < r / 2) S.target = r / 2; /* the panel changed its rate */
+    if (S.target > 2 * r) S.target = 2 * r;
+    S.counts.refresh_ns = r;
+    S.counts.seen_ns = seen_ns();
+    /* A frame that was sent and never reported (its transaction was lost), or a queue nothing moves: start again. */
+    if ((S.in_flight || S.tail_txn) && now - S.tail_due > 8 * r) drop_queue();
+    if (!S.in_flight && !S.tail_txn && S.q_len) drop_queue();
+    if ((S.in_flight || S.tail_txn) && !S.sent) drop_queue();
+    idle = !S.in_flight && !S.tail_txn;
+    /* The lead: how long until the refresh this frame's first step can have. Idle, that is the refresh after the
+       last frame shown; else the one after everything sent and waiting. */
+    base = S.tail_due > S.last_latch ? S.tail_due : S.last_latch;
+    lead = idle ? (base > 0 ? base + r - now : r / 2) : S.tail_due + (int64_t)(S.q_len + 1) * r - now;
+    late = idle && lead < 0 ? (-lead) / r + 1 : 0; /* refreshes that already went by without a new frame */
+    if (late) lead += late * r;                    /* the refresh it can still have */
+
+    if (S.have_prev && gap >= S.min_gap && gap <= S.max_gap) {
+        /* As many refreshes as the gap holds, one more when the lead is short of its aim by a refresh or more
+           (the motion runs a little slower for one game frame and the queue fills), one fewer when it is over by
+           a refresh or more (catching up). */
+        int64_t want = gap + (S.target - lead) / 2;
+        plain = (int)((gap + r / 2) / r);
+        k = (int)((want + r / 2) / r);
+        if (k > plain + 1) k = plain + 1;
+        if (k < plain - 1) k = plain - 1;
+        if (k > F7FG_STEPS_MAX) k = F7FG_STEPS_MAX;
+        if (k < 1) k = 1;
+        smooth(&S.counts.lead_ns, lead);
+        if (late && S.fed) { /* it came after the screen ran dry: aim for a longer lead, up to two refreshes */
+            S.counts.underruns++;
+            S.counts.lost_game_late += (uint64_t)late;
+            S.calm = 0;
+            if (S.target < 2 * r) S.target += r / 4;
+        } else if (++S.calm >= 240) { /* about 8 s without that: a shorter lead will do, down to half a refresh */
+            S.calm = 0;
+            if (S.target > r / 2 + r / 8) S.target -= r / 8;
         }
-        S.ops.buffer_acquire(buffer);
-        S.pend.valid = 1;
-        S.pend.armed = 0;
-        S.pend.buffer = buffer;
-        S.pend.fence = fence;
-        S.pend.layer = layer;
-        S.pend.txn = txn;
-        S.pend.seq = ++S.seq;
-        S.counts.carried++;
-        mark_game(txn);
-        /* Not in the same refresh as the in-between frame before it, which reaches the screen at `at` at the earliest. */
-        if (S.ops.txn_set_present_time) S.ops.txn_set_present_time(txn, at + r - r / 4);
-        pthread_mutex_unlock(&S.lock);
-        S.ops.txn_set_buffer(txn, layer, older, older_fence); /* the system closes the fence */
-        S.ops.buffer_release(older); /* the transaction holds its own reference */
-        return;
     }
+    else if (gap > S.max_gap && gap < 1000000000LL) { /* too far apart for an in-between frame: these refreshes repeat */
+        S.counts.lost_game_slow += (uint64_t)((gap + r / 2) / r - 1);
+    }
+    if (S.q_len + (unsigned)k > QUEUE_MAX) { /* too far behind to be worth showing: start again from this frame */
+        drop_queue();
+        idle = 1;
+        k = 1;
+    }
+    S.counts.target_ns = S.target;
 
-    interpolate = S.have_prev && gap >= S.min_gap && gap <= S.max_gap;
-    if (S.ops.generate(buffer, fence, width, height, interpolate, &out, &out_fence) != 0) {
+    /* A frame shown at once by the daemon's own transaction needs no copy; one that waits its turn does. */
+    copy = !(idle && k == 1);
+    made = S.ops.generate(buffer, fence, width, height, k, copy, outs, out_fences);
+    if (made < 0) {
         S.counts.failed++;
         S.have_prev = 0;
+        drop_queue();
         if (++S.fails >= 5) {
             S.enabled = 0;
             say("frame generation switched itself off: the picture part failed five times in a row");
@@ -438,24 +530,55 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
     }
     S.fails = 0;
     S.have_prev = 1;
-    if (!interpolate || !out) {
+    if (made == 0) { /* nothing to queue: the first frame, a 60 fps game, or the drawing failed */
+        if (!idle) drop_queue();
         S.counts.passed++;
+        S.tail_due = now; /* about: its completion is not followed */
+        S.fed = 0;
         goto pass;
     }
 
-    /* The daemon's transaction shows the in-between frame; the game frame waits for that one to reach the screen. */
-    S.ops.buffer_acquire(buffer);
-    S.pend.valid = 1;
-    S.pend.armed = 0;
-    S.pend.buffer = buffer;
-    S.pend.fence = fence;
-    S.pend.layer = layer;
-    S.pend.txn = txn;
-    S.pend.seq = ++S.seq;
-    S.counts.generated++;
-    mark_game(txn);
+    S.q_layer = layer;
+    for (i = 0; i < made; i++) {
+        struct step *st = &S.q[(S.q_head + S.q_len) % QUEUE_MAX];
+        st->buffer = outs[i];
+        st->fence = out_fences[i];
+        st->game = i == made - 1;
+        S.q_len++;
+    }
+    S.fed = 1;
+    if (k > 1) {
+        S.counts.segments++;
+        S.counts.steps_sum += (uint64_t)k;
+    }
+    if (k > plain) S.counts.stretched++;
+    if (k < plain) S.counts.shrunk++;
+    if (idle) {
+        /* Nothing is on its way: the daemon's transaction shows the oldest waiting frame at the next refresh,
+           and its completion sends the one after. */
+        head = S.q[S.q_head];
+        S.q_head = (S.q_head + 1) % QUEUE_MAX;
+        S.q_len--;
+        S.tail_due = now > base && base > 0 ? base + ((now - base) / r + 1) * r : now + r / 2;
+        S.tail_sent = now;
+        S.tail_by_game = 1;
+        S.tail_txn = txn;
+        S.tail_seq = ++S.seq; /* from here on only this transaction's completion moves the queue */
+        S.in_flight = 1;
+        S.sent = head.buffer;
+        if (head.game) S.counts.real_shown++; else S.counts.generated++;
+        mark_game(txn);
+    } else {
+        /* A frame of ours is on its way and its completion sends the next. The daemon's transaction must still
+           carry a buffer, and whatever it carries may reach the screen in the same refresh as that frame or in
+           the next: so it carries that same frame again, which changes nothing in either case. */
+        head.buffer = S.sent;
+        head.fence = -1;
+        head.game = 0;
+    }
     pthread_mutex_unlock(&S.lock);
-    S.ops.txn_set_buffer(txn, layer, out, out_fence);
+    if (fence >= 0) S.ops.close_fd(fence); /* the game's own buffer is not shown: its fence has done its work in generate() */
+    S.ops.txn_set_buffer(txn, layer, head.buffer, head.fence);
     return;
 
 pass_and_forget:
@@ -500,24 +623,23 @@ void f7fg_hook_set_on_complete(f7fg_txn *txn, void *context, f7fg_on_complete ca
 void f7fg_hook_apply(f7fg_txn *txn)
 {
     struct wrap *own = NULL, *w = NULL;
-    int i, pending, game = 0;
+    int i, tail, game = 0;
 
     pthread_mutex_lock(&S.lock);
-    pending = S.pend.valid && !S.pend.armed && S.pend.txn == txn;
+    tail = S.tail_txn == txn;
     for (i = 0; i < REG_SLOTS; i++) if (S.reg[i].txn == txn) { w = S.reg[i].wrap; game = S.reg[i].game; }
-    if ((pending || game) && !w) { /* the daemon asked for no completion on this transaction: ask for our own */
+    if ((tail || game) && !w) { /* the daemon asked for no completion on this transaction: ask for our own */
         own = calloc(1, sizeof(*own));
         w = own;
     }
     if (w) {
-        if (pending) {
-            w->seq = S.pend.seq;
-            S.pend.armed = 1;
-        }
+        if (tail) w->seq = S.tail_seq;
         if (game) w->shown = 1;
-    } else if (pending) {
-        drop_pending();
+    } else if (tail) {
+        S.tail_seq = 0; /* nothing will report it: whatever waits goes with the next game frame */
+        S.in_flight = 0;
     }
+    if (tail) S.tail_txn = NULL;
     for (i = 0; i < REG_SLOTS; i++) if (S.reg[i].txn == txn) { S.reg[i].txn = NULL; S.reg[i].wrap = NULL; S.reg[i].game = 0; }
     pthread_mutex_unlock(&S.lock);
     if (own) S.ops.txn_set_on_complete(txn, own, completed);
@@ -529,7 +651,7 @@ void f7fg_hook_delete(f7fg_txn *txn)
     int i;
 
     pthread_mutex_lock(&S.lock);
-    if (S.pend.valid && !S.pend.armed && S.pend.txn == txn) drop_pending(); /* never applied */
+    if (S.tail_txn == txn) drop_queue(); /* never applied: the frame it carried is lost, and the ones after it would be late */
     /* Wrappers of a transaction that is deleted without being applied are never called: nothing else frees them.
        After an apply the slots are already empty. */
     for (i = 0; i < REG_SLOTS; i++) {
@@ -548,7 +670,7 @@ void f7fg_hook_layer_release(f7fg_layer *layer)
 {
     pthread_mutex_lock(&S.lock);
     if (S.ready) {
-        if (S.pend.valid && S.pend.layer == layer) drop_pending();
+        if (S.q_layer == layer) drop_queue();
         if (S.layer == layer) {
             forget_stream(1);
             S.layer = NULL;

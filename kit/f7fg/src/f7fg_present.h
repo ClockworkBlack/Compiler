@@ -3,10 +3,13 @@
  *
  * GameNative's display daemon shows each game frame by putting its buffer on an Android surface layer
  * (ASurfaceTransaction_setBuffer, then apply). This module stands in for those calls. When a frame N arrives
- * and generation is on, the daemon's own transaction shows the in-between frame of N-1 and N instead, and as
- * soon as Android reports that one on screen, a second transaction shows N itself. The daemon's bookkeeping
- * (which buffer is on screen, when the game may draw into a buffer again) stays true: N is on the layer when
- * the daemon's next transaction replaces it.
+ * and generation is on, it makes as many frames between N-1 and N as the time between the two holds screen
+ * refreshes, less one (one at 30 fps on a 60 Hz panel, two at 20 fps), and queues them with a copy of N. The
+ * screen then gets one queued frame every refresh: the daemon's own transaction carries the first, and each
+ * time Android reports a frame on screen a transaction of ours sends the next. The count is steered so a small
+ * lead stays in the queue (about one refresh; more after frames came late, less when all is calm), which is what
+ * keeps the screen fed when the game's frames come unevenly. Queued frames are copies in buffers of ours, so the
+ * daemon's bookkeeping stays true: it may hand a buffer back to the game as soon as its transaction is done.
  *
  * It knows nothing about Android or OpenGL: the system calls and the picture part come in through f7fg_ops,
  * so the logic can be tested on a desktop with stand-ins (test/host_present.c).
@@ -29,6 +32,8 @@ typedef struct f7fg_txn f7fg_txn;       /* ASurfaceTransaction */
 typedef struct f7fg_done f7fg_done;     /* ASurfaceTransactionStats */
 typedef void (*f7fg_on_complete)(void *context, f7fg_done *stats);
 
+#define F7FG_STEPS_MAX 4 /* at most three frames between two game frames, and the game frame */
+
 typedef struct f7fg_ops {
     /* The system's own functions. */
     f7fg_txn *(*txn_create)(void);
@@ -44,16 +49,16 @@ typedef struct f7fg_ops {
     int64_t (*now_ns)(void);
     void (*close_fd)(int fd);
     /*
-     * The picture part. Stores the frame in `in` (waiting for in_fence first; it never closes it). With
-     * interpolate set it also draws the frame between the one stored before and this one: *out is then the
-     * buffer to show and *out_fence its fence (or -1). Returns 0 when the frame is stored, -1 when not.
+     * The picture part. Stores the frame in `in` (waiting for in_fence first; it never closes it). With steps of
+     * 2 or more it also draws steps-1 frames between the one stored before and this one, at 1/steps, 2/steps, ...
+     * of the way; with copy_self a copy of the frame itself after them. out[] and out_fence[] (room for
+     * F7FG_STEPS_MAX each) get the buffers to show, in order, and a fence each (or -1). Returns how many it
+     * made: all that were asked for, or 0 when the drawing failed; -1 when the frame was not stored.
      */
-    int (*generate)(f7fg_buffer *in, int in_fence, int width, int height, int interpolate, f7fg_buffer **out, int *out_fence);
+    int (*generate)(f7fg_buffer *in, int in_fence, int width, int height, int steps, int copy_self, f7fg_buffer **out, int *out_fence);
     /* Forget the stored frames; with release set, also give back the picture part's memory (the stream ended). */
     void (*generator_reset)(int release);
     void (*log)(const char *line);
-    /* Optional (NULL when absent): ASurfaceTransaction_setDesiredPresentTime, CLOCK_MONOTONIC nanoseconds. */
-    void (*txn_set_present_time)(f7fg_txn *txn, int64_t when_ns);
 } f7fg_ops;
 
 void f7fg_present_init(const f7fg_ops *ops);
@@ -75,18 +80,36 @@ void f7fg_hook_layer_release(f7fg_layer *layer);
 
 typedef struct f7fg_counts {
     uint64_t frames_in;     /* game frames seen on the game's layer */
-    uint64_t generated;     /* in-between frames shown */
-    uint64_t real_shown;    /* game frames shown after their in-between frame */
-    uint64_t real_dropped;  /* game frames that were overtaken by the next one before their turn */
-    uint64_t passed;        /* game frames shown directly (too close, too far apart, or the first) */
+    uint64_t generated;     /* in-between frames sent to the screen */
+    uint64_t real_shown;    /* game frames sent to the screen through the queue (as a copy) */
+    uint64_t real_dropped;  /* game frames thrown away with the queue (it overflowed, stalled or the layer went) */
+    uint64_t passed;        /* game frames shown directly (too close, too far apart, the first, or generation held) */
     uint64_t failed;        /* the picture part could not take the frame */
-    uint64_t carried;       /* game frames shown late by one refresh instead of dropped: the next came too soon */
+    uint64_t segments;      /* game frames that got at least one in-between frame */
+    uint64_t steps_sum;     /* screen refreshes given to those, in all: steps_sum / segments is the steps a game frame */
+    uint64_t stretched;     /* times one more in-between frame than the plain count was made, to build up the lead */
+    uint64_t shrunk;        /* times one fewer, to catch up */
+    uint64_t underruns;     /* game frames that came after the screen had already run out of new frames */
+    /* Why a refresh got no new frame, counted in refreshes (the frame meter's "why"): */
+    uint64_t lost_game_late; /* the game's frame came after the queue had run dry, or too close to its refresh to make it */
+    uint64_t lost_game_slow; /* the game's frames were further apart than generation covers (or the first after a pause) */
+    uint64_t lost_late_show; /* a frame handed over in good time reached the screen a refresh or more late */
+    uint64_t lost_unseen;    /* frames that reached the screen in the same refresh as the next one: never seen */
+    uint64_t queue_drops;    /* times the queue was thrown away with frames in it (overflow, a lost transaction) */
+    int64_t refresh_ns;      /* one refresh of the panel: as Android states it, else as seen on screen */
+    int64_t seen_ns;         /* the shortest time between two frames on screen lately; 0 when not known */
     int64_t gap_ns;         /* smoothed time between game frames */
-    int64_t spacing_ns;     /* smoothed time from an in-between frame reaching the screen to its game frame */
+    int64_t spacing_ns;     /* smoothed time between two queued frames reaching the screen */
+    int64_t lead_ns;        /* smoothed lead: how long before its turn on screen a game frame's first step was ready */
+    int64_t target_ns;      /* the lead aimed for */
+    int64_t callback_ns;    /* smoothed time from Android taking a frame to our hearing of it */
     int enabled;
 } f7fg_counts;
 
 void f7fg_present_counts(f7fg_counts *out);
+
+/* The panel's refresh in nanoseconds, as Android states it (the app passes it on); 0: not known, learn it from the screen. */
+void f7fg_present_refresh(int64_t ns);
 
 /*
  * The frame meter. It reads the same two things whether generation is on, held or off: when each game frame

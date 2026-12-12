@@ -37,6 +37,7 @@ struct f7fg_core {
     int luma_levels;
     GLuint rgb[2], luma[2];
     int cur, frames;
+    int flow_ready; /* the motion between the two stored frames has been searched: more frames of the pair reuse it */
     GLuint flow[STAGES];
     GLuint smooth[STAGES - 1]; /* flow[i] with every block pulled towards its sure neighbours */
     int fw[STAGES], fh[STAGES];
@@ -505,7 +506,7 @@ fail:
 
 void f7fg_core_reset(f7fg_core *c)
 {
-    if (c) c->frames = 0;
+    if (c) { c->frames = 0; c->flow_ready = 0; }
 }
 
 int f7fg_core_frames(const f7fg_core *c)
@@ -558,8 +559,22 @@ int f7fg_core_push(f7fg_core *c, unsigned tex, unsigned tex_target)
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     c->cur = next;
+    c->flow_ready = 0;
     if (c->frames < 2) c->frames++;
     return 0;
+}
+
+int f7fg_core_copy(f7fg_core *c, unsigned fbo)
+{
+    if (!c || c->frames < 1) return -1;
+    target(c, fbo, 0, c->w, c->h);
+    glUseProgram(c->p_copy2d);
+    bind(c->p_copy2d, "uSrc", 0, GL_TEXTURE_2D, c->rgb[c->cur]);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glUseProgram(0);
+    return glGetError() == GL_NO_ERROR ? 0 : -1;
 }
 
 static void match_uniforms(f7fg_core *c, GLuint prog, int lod, float tap)
@@ -584,6 +599,7 @@ int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t)
     if (!c || c->frames < 2) return -1;
     prev = 1 - c->cur;
 
+    if (!c->flow_ready) { /* the search does not depend on t: one search serves every frame between this pair */
     target(c, c->fbo, c->flow[0], c->fw[0], c->fh[0]);
     glUseProgram(c->p_search);
     match_uniforms(c, c->p_search, lod[0] < c->luma_levels ? lod[0] : c->luma_levels - 1, tap[0]);
@@ -614,6 +630,8 @@ int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t)
     glDrawArrays(GL_TRIANGLES, 0, 3);
     glBindTexture(GL_TEXTURE_2D, c->stats);
     glGenerateMipmap(GL_TEXTURE_2D);
+    c->flow_ready = 1;
+    }
 
     target(c, fbo, 0, c->w, c->h);
     glUseProgram(c->p_final);

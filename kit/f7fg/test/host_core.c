@@ -110,6 +110,24 @@ int main(int argc, char **argv)
     if (!f || fwrite(out, 1, bytes, f) != bytes) { fprintf(stderr, "cannot write %s\n", argv[5]); return 6; }
     fclose(f);
     {
+        /* A second frame from the same pair uses the search of the first: it must come out the same. And the
+           copy of the later frame must be that frame. */
+        unsigned char *again = malloc(bytes);
+        size_t i, differ = 0;
+        if (!again) return 7;
+        if (f7fg_core_interpolate(core, fbo, t)) { fprintf(stderr, "second interpolate failed\n"); return 5; }
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, again);
+        for (i = 0; i < bytes; i++) if (i % 4 != 3 && abs((int)again[i] - (int)out[i]) > 1) differ++;
+        if (differ) { fprintf(stderr, "a second frame from the same pair differs in %zu values\n", differ); return 8; }
+        if (f7fg_core_copy(core, fbo)) { fprintf(stderr, "copy failed\n"); return 5; }
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, again);
+        for (i = 0, differ = 0; i < bytes; i++) if (i % 4 != 3 && abs((int)again[i] - (int)b[i]) > 1) differ++;
+        if (differ) { fprintf(stderr, "the copy of the later frame differs from it in %zu values\n", differ); return 9; }
+        free(again);
+    }
+    {
         float bad = 0.0f, mean = f7fg_core_last_error(core, &bad);
         printf("error %.4f bad %.2f | %s | %s | interpolate %.1f ms\n", mean, bad, (const char *)glGetString(GL_RENDERER),
                (const char *)glGetString(GL_VERSION), t1 - t0);

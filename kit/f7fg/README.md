@@ -1,6 +1,6 @@
 # F7 frame generation: our own, no Lossless Scaling
 
-Written 10 Dec 2026; the picture part was reworked on 12 Dec ("Second round" below). **On the phone it has run on the launcher's picture (10 Dec), in front of moving frames (12 Dec: "all types of artifacts and glitches") and, with the frame meter, in GTA V Enhanced for about 6 minutes (12 Dec 21:39 UTC; "Third round" below). The pacing was reworked after that run.**
+Written 10 Dec 2026; the picture part was reworked on 12 Dec ("Second round" below). **On the phone it has run on the launcher's picture (10 Dec), in front of moving frames (12 Dec: "all types of artifacts and glitches") and, with the frame meter, in GTA V Enhanced for about 6 minutes (12 Dec 21:39 UTC; "Third round" below). The pacing was reworked after that run, and then rebuilt around a queue ("Fourth round" below); neither has run on the phone yet.**
 
 **First APK with it:** `GameNative-F7-9ee955d` (SHA-256 `9d4152481c7d8dfe4c8162f5d309c0e58b1faf6459949f89a3fa1353ebc945b5`), built from this repository's commit `0070390` on 10 Dec 2026 and handed to the owner; `libf7fg.so` and the menu text were checked inside the APK, and the daemon in that APK has the import layout described at the end of this page.
 
@@ -51,7 +51,7 @@ The owner's report after the first run with moving frames: it works, with "all t
 
 ## What it is
 
-A frame generator of our own inside the F7 GameNative app. For a game capped at 30 it draws the frame halfway between every two game frames and shows it one screen refresh before the later one, so the screen shows 60. It needs no Lossless Scaling and uses no code, shader or file from it or from lsfg-vk. Everything here is this project's own code, GPL-3.0-or-later like the app it goes into.
+A frame generator of our own inside the F7 GameNative app. For a game capped at 30 it draws the frame halfway between every two game frames and shows it one screen refresh before the later one, so the screen shows 60; when game frames are further apart or uneven it draws as many in-between frames as the screen has refreshes to fill (fourth round, below). It needs no Lossless Scaling and uses no code, shader or file from it or from lsfg-vk. Everything here is this project's own code, GPL-3.0-or-later like the app it goes into.
 
 It works only in a **Gamescope session** (GTA V's set-up C), because it works on the frames GameNative's display daemon puts on the screen.
 
@@ -69,9 +69,54 @@ The first game run with the meter (GTA V Enhanced, cap 30, 60 Hz) [F7]: with fra
 
 What it cannot fix: a game frame that comes late leaves a gap no in-between frame can fill without holding every frame back longer. The fall to 9 fps after 5 minutes was in both halves of the test, with free RAM under 1 GB and 12 GB in swap: most likely memory (chain inbox ERO17), not frame generation.
 
+## Fourth round: a new frame every refresh, and the books on why not (12 Dec 2026)
+
+Built and tested on a desktop; **not yet run on the phone**. It replaces the third round's timing.
+
+The owner's two asks: when game frames come unevenly, give the screen as many frames as it takes to stay at 60 smooth ones; and when it is not smooth at 60, be able to say why.
+
+**How it works now.** For each game frame the timing part counts how many screen refreshes the gap to the frame before holds (2 at 30 fps on a 60 Hz screen, 3 at 20 fps, 2 or 3 in turn at 25 fps) and has the picture part draw that many frames less one between the two, plus a copy of the game frame, all from one motion search. They go into a short queue (six at most). The screen gets one queued frame every refresh: the daemon's own transaction carries the first when nothing is on its way, and each time Android reports a frame on screen, a transaction of ours sends the next.
+
+**Frames kept in hand.** The queue is steered so it stays about one refresh ahead of the screen: a game frame that comes a little late then finds the screen still fed. When the lead is short by a refresh or more, one game frame gets one in-between frame more than its gap needs (the motion runs a touch slower for that one frame and the queue fills); when it is long, one fewer. After a game frame that came too late anyway, the lead aimed for grows by a quarter refresh, up to two refreshes; after about 8 s without one it shrinks again, down to half a refresh. The cost is delay: what the player sees is one or two refreshes (17 to 33 ms at 60 Hz) older than with the third round.
+
+**Why the time asked for went.** The third round asked Android to show a frame at a time worked out in advance. Android reads such a time against the moment the frame will light up, not the moment it takes the frame, and how far apart those two are on this phone is not known: asked a little too early, two frames land in one refresh and the first is never seen. Now a frame is only sent once the one before it is reported on screen, with no time asked for, so two of ours cannot land in one refresh. While a frame of ours is on its way the daemon's transaction carries that same frame again, which changes nothing whichever refresh it lands in. What this depends on: Android's report must reach the app early enough to send the next frame for the next refresh. The `F7 fg` line states it ("a frame on screen is heard of N ms later"); at 60 Hz it must stay under about 12 ms. **This is the first thing to read in the next phone run.**
+
+**The panel's refresh rate** now comes from Android (the app passes `Display.getRefreshRate` at the start, every 30 s and on a screen change), not from the shortest interval seen, which read 33 ms whenever nothing reached the screen one refresh apart and then stopped generation for good. If frames are seen clearly closer together than the stated rate (Android can state a lower rate to one app than the panel runs), the seen value is used.
+
+**The books: why a refresh got no new frame.** Every refresh that goes by without a new frame is counted against a cause:
+
+| Cause in the report | What happened | What helps |
+|---|---|---|
+| game frame late | the game's frame came after the frames in hand had run out, or under half a refresh before its turn | a frame cap the game holds all the time, lower settings, a cool phone |
+| game too slow for in-between frames | game frames over 60 ms apart (under 17 fps): they pass as they are | lower settings; memory, if free RAM is low |
+| ready but shown late | the frame was handed over in good time and still reached the screen a refresh or more late | the report says which: Android's report came too late (a limit of this timing), the in-between frames take too long on the GPU, or the phone was hot or busy |
+
+Also counted: frames in hand thrown away (the queue fell too far behind: a jump in the motion), two frames in one refresh (one never seen), the refreshes given to a game frame (2.00 is one in-between frame each), how often one more or one fewer was made, the lead and its aim. The `F7 fg` and `F7 meter` trace lines carry them, the panel shows the last 3 s ("missed: game late 3, too slow 0, shown late 0"), and the report's first lines name the main cause and what helps.
+
+**What it cannot do.** It cannot make a frame the game has not drawn yet: a game frame later than the frames in hand still leaves a repeat. In-between frames at a third or a quarter of the way are drawn from the same motion search as the halfway one; their quality at those points is not separately measured. At 120 Hz a 30 fps game would need three in-between frames a game frame, three times the GPU work.
+
+Desktop tests (`test/host_present.c`, 24 cases, with ASan and UBSan): this file now plays Android refresh by refresh (a transaction is taken at the first refresh at least 4 ms after it was applied, in order, and reported 3 ms later), and the picture part's stand-in buffers carry the game's time, so the screen's order and every repeat are checked.
+
+| Case (60 Hz unless said) | Result |
+|---|---|
+| steady 30 fps | a new picture every refresh, half a game frame at a time, no repeat |
+| steady 20 fps | two in-between frames a game frame, no repeat |
+| steady 25 fps | 89 game frames in two steps, 60 in three, no repeat |
+| 33 and 50 ms gaps in turn | the count follows the gap, no repeat |
+| gaps of 24 to 46 ms at random (900 frames) | 3 of 1,768 refreshes repeat (0.2 %); lead aimed for 31 ms by the end |
+| one game frame 25 ms late | 2 repeats, booked to the game, then smooth again |
+| frames that always come 2 ms before a refresh | one repeat, then a refresh in hand |
+| two frames 12 ms apart, then a 55 ms wait | none dropped, no repeat |
+| Android misses two refreshes | 2 booked as shown late, then smooth again |
+| Android's report 14 ms late | no doubling possible: the game's own frames are shown, every refresh booked as shown late, the delay named |
+| panel at 120 Hz, Android states 60 | found from the screen; three in-between frames a game frame |
+| 10 fps game | frames pass as they are; 95 refreshes booked to the game |
+
+These are a model of Android, not the phone: the model's 4 ms and 3 ms are assumptions.
+
 ## The frame meter: fps and smoothness, with and without (12 Dec 2026)
 
-Built and tested on a desktop; ran on the phone on 12 Dec (21:39 UTC run). It is in APK builds from GameNative patch 0055 on; 0056 adds free RAM and swap to each window, keeps the panel through a fold or unfold, and leaves windows from before the game out of the summary.
+Built and tested on a desktop; ran on the phone on 12 Dec (21:39 UTC run). It is in APK builds from GameNative patch 0055 on; 0056 adds free RAM and swap to each window, keeps the panel through a fold or unfold, and leaves windows from before the game out of the summary; 0057 (not yet run) adds why a refresh got no new frame, as in the fourth round above.
 
 GTA V's menu › **Try a GTA V set-up** › **Frame meter…**, then one of:
 
@@ -86,7 +131,7 @@ What it shows:
 | Word | Meaning | Good, at a 30 cap on the 60 Hz screen |
 |---|---|---|
 | drawn | frames the game made each second | 30 |
-| shown | frames that reached the screen each second | 60 with frame generation, 30 without |
+| shown | frames that reached the screen each second | 60 with frame generation (the screen's own rate), 30 without |
 | even | share of shown frames that stayed up the usual time, within 3 ms | near 100 % |
 | hitches | shown frames that stayed up at least a quarter longer than usual | few |
 | longest | the longest any frame stayed up | 17 ms with, 33 ms without |
@@ -109,7 +154,7 @@ Three parts, each small enough to test alone (`src/`):
 | File | Part | What it does |
 |---|---|---|
 | `f7fg_core.c` | The picture | OpenGL ES 3 shaders. A coarse-to-fine, two-sided block search on brightness finds, for each 8x8 block of the middle frame, where it was in the earlier frame and where it is in the later one. The middle frame is the average of those two places. Fall-backs: a pixel that did not change stays as it is (keeps the HUD steady); where the two places disagree, a plain mix; near the frame's edge, the vector of the picture further inside and the one frame that shows the pixel; at a cut, the later frame. |
-| `f7fg_present.c` | The timing | Stands in for the calls the daemon makes to show a frame. The daemon's own transaction shows the in-between frame; as soon as Android reports it on screen, a second transaction shows the game frame. The daemon's bookkeeping stays true. |
+| `f7fg_present.c` | The timing | Stands in for the calls the daemon makes to show a frame. For each game frame it has the picture part draw as many frames as the screen has refreshes to fill and queues them; the screen gets one every refresh, each sent when the one before is reported on screen. It keeps the books on every refresh without a new frame. The daemon's bookkeeping stays true: queued frames are copies in buffers of ours. |
 | `f7fg_hook.c` | The way in | The daemon (`libgamenative_drm.so`, prebuilt) finds Android's surface functions with `dlsym`. Its `dlsym` import is pointed at ours, which hands it stand-ins for five of them. The file on disk is not changed. |
 | `f7fg_android.c` | The glue | The OpenGL ES context, reading the game's `AHardwareBuffer`s, four buffers of our own for the in-between frames, fences, and the JNI calls of `app.gamenative.f7.F7Fg`. |
 
@@ -117,18 +162,18 @@ Switched off, every call passes straight through.
 
 ## What it costs and what it cannot do
 
-- **One refresh of delay** (16.7 ms at 60 Hz): the game frame is shown after its in-between frame.
+- **Two to three refreshes of delay** (33 to 50 ms at 60 Hz): the game frame is shown after its in-between frame, and the queue keeps one to two refreshes in hand so uneven game frames do not leave a gap.
 - **GPU work** for every in-between frame, on the phone's own driver: unmeasured here. The `F7 perf` lines show GPU load and heat; compare with a run without it.
-- It only helps a game that **already holds 30**. Under 17 fps it now stands aside by itself.
+- It helps most a game that **holds its cap**. Between 17 and 45 fps it fills every refresh; under 17 fps it stands aside by itself.
 - Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion over about 96 px a frame at 1280x720 is beyond the search and comes out as a mix. The HUD should stay steady.
-- 60 Hz only for now. At 120 Hz the in-between frame would stay on screen for a shorter time than the game frame.
+- Meant for 60 Hz. At 120 Hz a 30 fps game gets three in-between frames a game frame (three times the GPU work), and a slower game runs past the four steps it can make.
 
 ## Tests (desktop)
 
 `cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). No workflow runs them (12 Dec: the repository has none named for `kit/f7fg`): run them by hand after any change here; on Debian or Ubuntu the picture test needs `apt-get install libegl-dev libgles-dev libegl1 libgles2 libgl1-mesa-dri libegl-mesa0`. The APK workflow compiles the library for Android with the NDK.
 
 - **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes with a known true middle frame, on Mesa's software renderer; `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
-- **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is carried (shown a refresh later by the next frame's transaction) and the next frame made from the right pair, the game frame asked for one refresh after its in-between frame at 25 and 18 fps and two at 15 fps, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off. The meter: with generation off every frame passes in order and both rates read 30; with it on, 30 drawn and 60 shown, and a late frame counts as a hitch; held, frames pass straight through, the waiting frame is given back, and generation goes on when released.
+- **Timing** (`host_present.c`): this file plays the daemon, Android (refresh by refresh) and the picture part. Checked: a new picture every refresh at a steady 20, 25 and 30 fps and with uneven gaps, the order on screen, no frame dropped or unseen, every repeat booked to its cause, recovery after a late frame or missed refreshes, a panel faster than stated, a small plane (the pointer) passes untouched, a released layer gets no late frame, an unapplied transaction leaves nothing behind, a failing picture part passes frames through and switches itself off, and the meter with generation off, on and held. The cases and results are in the fourth round's table.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
 What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. From APK builds after 9ee955d the line also carries `GPU x ms per in-between frame`, read from the driver's timer query (EXT_disjoint_timer_query) on one frame in 32: multiply by the frames a second for the GPU share it takes. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.
