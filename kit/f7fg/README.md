@@ -1,6 +1,6 @@
 # F7 frame generation: our own, no Lossless Scaling
 
-Written 10 Dec 2026; the picture part was reworked on 12 Dec ("Second round" below). **On the phone it has run on the launcher's picture (10 Dec) and, by the owner's report, in front of moving frames (12 Dec: "all types of artifacts and glitches"); no trace or picture of a game run with it exists yet.**
+Written 10 Dec 2026; the picture part was reworked on 12 Dec ("Second round" below). **On the phone it has run on the launcher's picture (10 Dec), in front of moving frames (12 Dec: "all types of artifacts and glitches") and, with the frame meter, in GTA V Enhanced for about 6 minutes (12 Dec 21:39 UTC; "Third round" below). The pacing was reworked after that run.**
 
 **First APK with it:** `GameNative-F7-9ee955d` (SHA-256 `9d4152481c7d8dfe4c8162f5d309c0e58b1faf6459949f89a3fa1353ebc945b5`), built from this repository's commit `0070390` on 10 Dec 2026 and handed to the owner; `libf7fg.so` and the menu text were checked inside the APK, and the daemon in that APK has the import layout described at the end of this page.
 
@@ -59,9 +59,19 @@ It works only in a **Gamescope session** (GTA V's set-up C), because it works on
 
 GTA V's menu › **Try a GTA V set-up** › **Frame generation…** › **F7 frame generation 2x**, or **FG 60 profile** (Cool 30 plus this). It sets the frame cap to 30 and holds the screen at 60 Hz. The app's own counter keeps counting drawn frames (30); the trace gets an `F7 fg` line every 30 s with both rates. To see both rates and the smoothness on screen, with and without it, use the frame meter (next section).
 
+## Third round: pacing, 12 Dec 2026
+
+The first game run with the meter (GTA V Enhanced, cap 30, 60 Hz) [F7]: with frame generation the game drew 23 to 29 fps and the screen got 41 to 49, against 19 to 29 without; even 73 to 93 % with it, 41 to 81 % without. Not the doubling and not even, for three reasons found in the timing code:
+
+1. **Two refreshes for the in-between frame under 25.4 fps.** The game frame was asked for half the smoothed game-frame gap after its in-between frame, less 3 ms. Over a 39.3 ms gap that fell past the first refresh, so the in-between frame stayed up two refreshes and the game frame one: judder, and an in-between frame (the one that can smear) on screen twice as long. The game drew 25 fps or less in most windows. Now the wait is whole refreshes, rounded down: one refresh at 60 Hz up to a 58 ms gap, two at 120 Hz for a 33 ms gap as before. The refresh is learnt from the frames on screen (the shortest of the last 32 intervals), 60 Hz until then.
+2. **Game frames dropped.** When the game sent two frames close together, the first was dropped before its turn (50 in a 30 s window, a jump in the motion each time). Now it is carried: the next frame's transaction shows it, in order, and the next frame waits one refresh in its place, with no in-between frame. Only one frame waits at a time, so the delay never grows past one refresh. The `F7 fg` line counts these as `carried`.
+3. **Smear at low rates.** At 9 to 18 fps (the last minutes of that run) an in-between frame spans more motion than the search reaches. Frame generation now takes frames 22 to 60 ms apart (17 to 45 a second), down from 80 ms; slower frames pass as they are.
+
+What it cannot fix: a game frame that comes late leaves a gap no in-between frame can fill without holding every frame back longer. The fall to 9 fps after 5 minutes was in both halves of the test, with free RAM under 1 GB and 12 GB in swap: most likely memory (chain inbox ERO17), not frame generation.
+
 ## The frame meter: fps and smoothness, with and without (12 Dec 2026)
 
-Built and tested on a desktop; **not yet run on the phone.** It is in APK builds from GameNative patch 0055 on.
+Built and tested on a desktop; ran on the phone on 12 Dec (21:39 UTC run). It is in APK builds from GameNative patch 0055 on; 0056 adds free RAM and swap to each window, keeps the panel through a fold or unfold, and leaves windows from before the game out of the summary.
 
 GTA V's menu › **Try a GTA V set-up** › **Frame meter…**, then one of:
 
@@ -109,7 +119,7 @@ Switched off, every call passes straight through.
 
 - **One refresh of delay** (16.7 ms at 60 Hz): the game frame is shown after its in-between frame.
 - **GPU work** for every in-between frame, on the phone's own driver: unmeasured here. The `F7 perf` lines show GPU load and heat; compare with a run without it.
-- It only helps a game that **already holds 30**. Under that, turn it off.
+- It only helps a game that **already holds 30**. Under 17 fps it now stands aside by itself.
 - Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion over about 96 px a frame at 1280x720 is beyond the search and comes out as a mix. The HUD should stay steady.
 - 60 Hz only for now. At 120 Hz the in-between frame would stay on screen for a shorter time than the game frame.
 
@@ -118,7 +128,7 @@ Switched off, every call passes straight through.
 `cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). No workflow runs them (12 Dec: the repository has none named for `kit/f7fg`): run them by hand after any change here; on Debian or Ubuntu the picture test needs `apt-get install libegl-dev libgles-dev libegl1 libgles2 libgl1-mesa-dri libegl-mesa0`. The APK workflow compiles the library for Android with the NDK.
 
 - **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes with a known true middle frame, on Mesa's software renderer; `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
-- **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off. The meter: with generation off every frame passes in order and both rates read 30; with it on, 30 drawn and 60 shown, and a late frame counts as a hitch; held, frames pass straight through, the waiting frame is given back, and generation goes on when released.
+- **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is carried (shown a refresh later by the next frame's transaction) and the next frame made from the right pair, the game frame asked for one refresh after its in-between frame at 25 and 18 fps and two at 15 fps, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off. The meter: with generation off every frame passes in order and both rates read 30; with it on, 30 drawn and 60 shown, and a late frame counts as a hitch; held, frames pass straight through, the waiting frame is given back, and generation goes on when released.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
 What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. From APK builds after 9ee955d the line also carries `GPU x ms per in-between frame`, read from the driver's timer query (EXT_disjoint_timer_query) on one frame in 32: multiply by the frames a second for the GPU share it takes. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.

@@ -85,7 +85,8 @@ static void m_reset(int release) { (void)release; generator_frames = 0; last_sto
 static void m_log(const char *line) { printf("    log: %s\n", line); }
 
 static int64_t last_present_time;
-static void m_present_time(f7fg_txn *t, int64_t when) { (void)t; last_present_time = when; }
+static int64_t last_present_delta; /* the time asked, less the clock when asked: during a latch, the latch time */
+static void m_present_time(f7fg_txn *t, int64_t when) { (void)t; last_present_time = when; last_present_delta = when - clock_ns; }
 
 static const f7fg_ops OPS = { m_create, m_delete, m_apply, m_set_buffer, m_set_on_complete, m_latch, m_acquire, m_release,
                               m_describe, m_now, m_close, m_generate, m_reset, m_log, m_present_time };
@@ -189,25 +190,34 @@ int main(void)
         printf("ok   steady 30 fps: in-between frame, then the game frame, in order\n");
     }
 
-    /* 2. The next frame arrives before the in-between frame reached the screen: the waiting game frame is dropped. */
+    /* 2. The next frame arrives before the in-between frame reached the screen: the waiting game frame is carried
+       (shown by the next frame's transaction, in order), and the next frame waits its turn instead. */
     {
-        static const int want[] = { 1, 1000, 1000, 3 };
+        static const int want[] = { 1, 1000, 2, 3 };
         reset_world();
         f7fg_hook_layer_release(&game);
         daemon_frame(&game, &f[0], 0, 0);
         android_latch();
         clock_ns = t0 + FRAME_NS;
         daemon_frame(&game, &f[1], 1, 1); /* shows the in-between frame; frame 2 waits */
-        clock_ns = t0 + 2 * FRAME_NS;
-        daemon_frame(&game, &f[2], 1, 2); /* overtakes: frame 2 is never shown */
-        android_latch();                  /* both in-between frames complete; only frame 3 is still waiting */
+        clock_ns = t0 + FRAME_NS + 8000000LL;
+        last_present_time = 0;
+        daemon_frame(&game, &f[2], 1, 2); /* comes 8 ms later: its transaction shows frame 2, frame 3 waits */
+        CHECK(last_present_time > clock_ns, "carried");
+        android_latch();                  /* the in-between frame, frame 2, then frame 3 */
         android_latch();
-        expect_shown("overtaken", want, 4);
-        CHECK(f[1].refs == 1 && f[2].refs == 1 && open_fences == 0, "overtaken");
+        expect_shown("carried", want, 4);
+        CHECK(f[1].refs == 1 && f[2].refs == 1 && open_fences == 0 && live_txns == 0, "carried");
         f7fg_present_counts(&c);
-        CHECK(c.real_dropped == 1, "overtaken");
-        CHECK(daemon_callbacks == 3, "overtaken");
-        printf("ok   an overtaken game frame is dropped, its buffer and fence given back\n");
+        CHECK(c.real_dropped == 0 && c.carried == 1 && c.real_shown == 1 && c.generated == 1, "carried");
+        CHECK(daemon_callbacks == 3, "carried");
+        /* the next frame is made from frame 3, which the picture part kept */
+        clock_ns = t0 + FRAME_NS + 8000000LL + 75000000LL; /* within the 80 ms that still get an in-between frame */
+        daemon_frame(&game, &f[3], 0, 3);
+        CHECK(between_of[0] == 3 && between_of[1] == 4, "carried");
+        android_latch();
+        android_latch();
+        printf("ok   a game frame overtaken by the next is shown a refresh later, not dropped\n");
     }
 
     /* 3. Frames 16 ms apart (a 60 fps game) pass straight through. */
@@ -390,6 +400,28 @@ int main(void)
     }
 
     f7fg_hook_layer_release(&game);
+    /* 13. A game at 25 fps (40 ms apart) and at 18 fps (55 ms): the game frame is still asked for one refresh after its
+       in-between frame (a quarter refresh early), not two; at 15 fps (66.7 ms) two. */
+    {
+        static const int64_t gaps[] = { 40000000LL, 55000000LL, 66666667LL };
+        static const int want_k[] = { 1, 1, 2 };
+        int g;
+        for (g = 0; g < 3; g++) {
+            reset_world();
+            f7fg_hook_layer_release(&game);
+            for (i = 0; i < 8; i++) {
+                clock_ns = t0 + i * gaps[g];
+                last_present_delta = 0;
+                daemon_frame(&game, &f[i], 0, i);
+                android_latch();
+                android_latch();
+            }
+            CHECK(last_present_delta > (want_k[g] - 1) * REFRESH_NS + REFRESH_NS / 2 &&
+                  last_present_delta < want_k[g] * REFRESH_NS, "pace");
+        }
+        printf("ok   the game frame follows its in-between frame by one refresh up to 58 ms between game frames\n");
+    }
+
     printf("all timing tests passed\n");
     return 0;
 }

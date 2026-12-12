@@ -1,4 +1,4 @@
-From 1fa805002ed62d1470d18704f2e012235fd9d72c Mon Sep 17 00:00:00 2001
+From 165e39a0f973fdf9974481370506dc6896d4bbc4 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 23:30:00 +0000
 Subject: [PATCH] F7: menu button, quiet exit, meter that follows fold and
@@ -9,26 +9,49 @@ Content-Transfer-Encoding: 8bit
 
 A round button over the game (top centre) opens the in-game menu on a tap
 and asks "Close the game?" on a hold, so neither depends on the back swipe.
-Exit says "Closing the game…" at once, a game the player closed is no
-longer reported as a launch error (status 137), and the Rockstar logs are
-copied off the main thread.
+Exit says "Closing the game…" and lets the menu close before the teardown,
+a game the player closed is no longer reported as a launch error (status
+137), and the Rockstar logs are copied off the main thread.
 
 The frame meter moves its panel to the app's new window after a fold or
 unfold, notes each screen change and each memory warning in the trace,
 adds free RAM and swap to every window, leaves windows from before the
 game's own process out of its summary and stops recording at Exit. The
 sound check runs every 2 minutes and 2 s after each screen change.
+
+Frame generation now takes game frames 22 to 60 ms apart (was 80): slower
+frames pass as they are, as an in-between frame of that much motion smears.
 ---
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   |   4 +-
  .../java/app/gamenative/f7/F7MenuButton.kt    |  73 +++++++++++
  .../main/java/app/gamenative/f7/F7Meter.kt    | 118 ++++++++++++++++--
  .../main/java/app/gamenative/f7/F7PadHold.kt  |  11 ++
  .../java/app/gamenative/f7/F7SoundCheck.kt    |  26 +++-
- .../ui/screen/xserver/XServerScreen.kt        |  23 +++-
+ .../ui/screen/xserver/XServerScreen.kt        |  30 ++++-
  .../BionicProgramLauncherComponent.java       |   6 +-
  .../GlibcProgramLauncherComponent.java        |   6 +-
- 7 files changed, 248 insertions(+), 15 deletions(-)
+ 8 files changed, 256 insertions(+), 18 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7MenuButton.kt
 
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+index 891c58c..df6ef85 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Fg.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -60,12 +60,12 @@ object F7Fg {
+         if (wanted) ensureLoaded()
+         val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
+         val on = wanted && gamescope && available
+-        if (available) runCatching { nativeConfigure(on, 22, 80, 0) }
++        if (available) runCatching { nativeConfigure(on, 22, 60, 0) }
+         return when {
+             !wanted -> "off"
+             !available -> "asked for, but $status"
+             !gamescope -> "asked for, but it needs the Gamescope display (set-up C); this session uses ${container.displayServer}"
+-            else -> "on: frames 22 to 80 ms apart (12 to 45 a second) get an in-between frame"
++            else -> "on: frames 22 to 60 ms apart (17 to 45 a second) get an in-between frame; slower frames pass as they are (an in-between frame of that much motion smears)"
+         }
+     }
+ 
 diff --git a/app/src/main/java/app/gamenative/f7/F7MenuButton.kt b/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
 new file mode 100644
 index 0000000..81476e6
@@ -425,15 +448,43 @@ index 3cce27e..7552a27 100644
          runCatching {
              val socket = File(context.filesDir, "imagefs/tmp/.sound/PS0").exists()
 diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
-index 0b5578d..eddfecd 100644
+index 0b5578d..a40376b 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
 +++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
-@@ -3307,6 +3307,13 @@ fun XServerScreen(
+@@ -86,6 +86,8 @@ import app.gamenative.optimize.OptimizeCards
+ import app.gamenative.optimize.OptimizeController
+ import app.gamenative.shadercache.FossilizeManager
+ import app.gamenative.ui.theme.ThemedAlertDialog
++import app.gamenative.f7.F7MenuButton
++import app.gamenative.ui.util.SnackbarManager
+ import app.gamenative.ui.util.applyScreenEffectsConfig
+ import app.gamenative.ui.util.loadScreenEffectsConfig
+ import androidx.core.content.ContextCompat
+@@ -1607,7 +1609,17 @@ fun XServerScreen(
+                     PluviaApp.xEnvironment?.resumeGameProcesses()
+                 }
+                 clearOverlayPauseState()
+-                exit(ui.xServerView!!.getxServer().winHandler, ui.frameRating, currentAppInfo, container, appId, onExit, navigateBack, "quick_menu")
++                val exitNow = {
++                    exit(ui.xServerView!!.getxServer().winHandler, ui.frameRating, currentAppInfo, container, appId, onExit, navigateBack, "quick_menu")
++                }
++                if (context.packageName.endsWith(".f7")) {
++                    // F7: the teardown holds the screen for a few seconds, so say first that the tap was taken and let
++                    // the menu close (12 Dec 2026: Exit was tapped nine times in 3 s).
++                    SnackbarManager.show("Closing the game…")
++                    view.postDelayed({ exitNow() }, 150)
++                } else {
++                    exitNow()
++                }
+                 true
+             }
+ 
+@@ -3307,6 +3319,13 @@ fun XServerScreen(
              )
          }
  
 +        // F7: a menu button that does not depend on the back swipe (12 Dec 2026).
-+        app.gamenative.f7.F7MenuButton(
++        F7MenuButton(
 +            visible = !ui.showQuickMenu && !ui.isEditMode && !ui.showElementEditor && !ui.keepPausedForEditor,
 +            onOpenMenu = { gameBack() },
 +            onCloseGame = { onQuickMenuItemSelected(QuickMenuAction.EXIT_GAME) },
@@ -442,7 +493,7 @@ index 0b5578d..eddfecd 100644
          QuickMenu(
              isVisible = ui.showQuickMenu,
              onDismiss = dismissOverlayMenu,
-@@ -4932,7 +4939,10 @@ private fun setupXEnvironment(
+@@ -4932,7 +4951,10 @@ private fun setupXEnvironment(
              return@Callback
          }
          app.gamenative.f7.F7Trace.step("guest program exited", "status=$status")
@@ -454,7 +505,7 @@ index 0b5578d..eddfecd 100644
              Timber.e("Guest program terminated with status: $status")
              onGameLaunchError?.invoke("Game terminated with error status: $status")
          }
-@@ -5726,6 +5736,17 @@ private fun exit(
+@@ -5726,6 +5748,10 @@ private fun exit(
          return
      }
      launchCancelled.set(true)
@@ -462,13 +513,6 @@ index 0b5578d..eddfecd 100644
 +    // tapped nine times in 3 s). The meter and the sound check stop recording here.
 +    runCatching { app.gamenative.f7.F7Meter.end() }
 +    runCatching { app.gamenative.f7.F7SoundCheck.end() }
-+    if (reason == "quick_menu") {
-+        (frameRating?.context ?: PluviaApp.xServerView?.context)?.let { ctx ->
-+            if (ctx.packageName.endsWith(".f7")) runCatching {
-+                android.widget.Toast.makeText(ctx.applicationContext, "Closing the game…", android.widget.Toast.LENGTH_SHORT).show()
-+            }
-+        }
-+    }
  
      // Before container_config is read so the id rides into game_sessions and the rating payload.
      GameSessionId.active()?.let { uuid ->

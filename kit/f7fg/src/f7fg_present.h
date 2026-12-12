@@ -80,6 +80,7 @@ typedef struct f7fg_counts {
     uint64_t real_dropped;  /* game frames that were overtaken by the next one before their turn */
     uint64_t passed;        /* game frames shown directly (too close, too far apart, or the first) */
     uint64_t failed;        /* the picture part could not take the frame */
+    uint64_t carried;       /* game frames shown late by one refresh instead of dropped: the next came too soon */
     int64_t gap_ns;         /* smoothed time between game frames */
     int64_t spacing_ns;     /* smoothed time from an in-between frame reaching the screen to its game frame */
     int enabled;

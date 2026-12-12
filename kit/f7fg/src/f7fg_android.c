@@ -612,13 +612,15 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     else if (!A.gpu.ok && A.gpu.tried)
         snprintf(gpu, sizeof(gpu), "; GPU time not measurable here (no timer query)");
     snprintf(line, sizeof(line),
-             "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, overtaken %.1f, failed %.1f a second); "
+             "%s, stand-ins taken %d of 5: drawn %.1f fps, shown %.1f fps (in-between %.1f, game frames after one %.1f, direct %.1f, carried %.1f, overtaken %.1f, failed %.1f a second); "
              "frames %.1f ms apart, game frame %.1f ms after its in-between frame, %.2f ms of work a frame%s%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
-             (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
+             (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed) +
+                      (c.carried - A.last.carried)) / seconds,
              (double)(c.generated - A.last.generated) / seconds, (double)(c.real_shown - A.last.real_shown) / seconds,
-             (double)(c.passed - A.last.passed) / seconds, (double)(c.real_dropped - A.last.real_dropped) / seconds,
+             (double)(c.passed - A.last.passed) / seconds, (double)(c.carried - A.last.carried) / seconds,
+             (double)(c.real_dropped - A.last.real_dropped) / seconds,
              (double)(c.failed - A.last.failed) / seconds,
              (double)c.gap_ns / 1e6, (double)c.spacing_ns / 1e6, (double)A.work_ns / 1e6, gpu, quality, problem);
     A.last = c;

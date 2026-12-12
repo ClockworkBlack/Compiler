@@ -10,6 +10,8 @@
 #include <string.h>
 
 #define REG_SLOTS 16
+#define REFRESH_N 32
+#define REFRESH_DEFAULT_NS 16666667LL /* 60 Hz, until enough frames have been seen */
 #define MIN_AREA (320 * 180)
 
 /* What stands between the system and a completion callback. */
@@ -63,6 +65,10 @@ static struct {
     struct sample drawn_s[METER_DRAWN], shown_s[METER_SHOWN];
     struct ring drawn, shown;
     int64_t last_latch;
+
+    /* The panel's refresh, learnt from the shortest of the last REFRESH_N intervals between frames on the game's layer. */
+    int64_t refresh_d[REFRESH_N];
+    unsigned refresh_n, refresh_head;
 } S = { .lock = PTHREAD_MUTEX_INITIALIZER };
 
 static void ring_add(struct ring *r, struct sample *store, unsigned size, int64_t at, int64_t ns)
@@ -80,8 +86,32 @@ static void ring_add(struct ring *r, struct sample *store, unsigned size, int64_
 static void record_shown(int64_t latch)
 {
     if (latch <= 0) return;
-    if (S.last_latch > 0 && latch > S.last_latch + 1000000LL) ring_add(&S.shown, S.shown_s, METER_SHOWN, latch, latch - S.last_latch);
+    if (S.last_latch > 0 && latch > S.last_latch + 1000000LL) {
+        int64_t d = latch - S.last_latch;
+        ring_add(&S.shown, S.shown_s, METER_SHOWN, latch, d);
+        if (d >= 4000000LL && d <= 40000000LL) {
+            S.refresh_d[S.refresh_head] = d;
+            S.refresh_head = (S.refresh_head + 1) % REFRESH_N;
+            if (S.refresh_n < REFRESH_N) S.refresh_n++;
+        }
+    }
     if (latch > S.last_latch) S.last_latch = latch;
+}
+
+/* One refresh of the panel. Interval between two shown frames is always a whole number of refreshes, and with frame
+   generation on, many are one refresh, so the shortest of the last 32 is one. The lock is held. */
+static int64_t refresh_ns(void)
+{
+    int64_t r = 0;
+    unsigned i;
+    if (S.refresh_n < 8) return REFRESH_DEFAULT_NS;
+    for (i = 0; i < S.refresh_n; i++) if (!r || S.refresh_d[i] < r) r = S.refresh_d[i];
+    return r;
+}
+
+static void forget_refresh(void)
+{
+    S.refresh_n = S.refresh_head = 0;
 }
 
 /* Marks a transaction as carrying a frame for the game's layer. The lock is held. */
@@ -136,11 +166,18 @@ static void show_pending(void)
         return;
     }
     S.ops.txn_set_buffer(txn, S.pend.layer, S.pend.buffer, S.pend.fence); /* the system closes the fence */
-    /* Half a game-frame gap after the in-between frame reached the screen, so both stay up equally long on any
-       panel: one refresh each at 60 Hz, two each at 120 Hz (else the game frame would follow after 8 ms there).
-       3 ms early, as Android shows a frame at the first refresh at or after the time asked. */
-    if (S.ops.txn_set_present_time && S.generated_latch > 0 && S.counts.gap_ns > 0)
-        S.ops.txn_set_present_time(txn, S.generated_latch + S.counts.gap_ns / 2 - 3000000LL);
+    /* About half a game-frame gap after the in-between frame reached the screen, in whole refreshes, so both stay up
+       equally long: one refresh each at 60 Hz, two each at 120 Hz. Rounded down (a game frame is clean, an in-between
+       frame may smear, so the game frame keeps the longer half): at 60 Hz one refresh up to a 58 ms gap. Asked a
+       quarter refresh early, as Android shows a frame at the first refresh at or after the time asked. Before
+       12 Dec 2026 this asked for gap/2 less 3 ms, which at a game rate under 25.4 fps (gap over 39.3 ms) fell past
+       the first refresh: the in-between frame stayed up two refreshes and the game frame one (judder). */
+    if (S.ops.txn_set_present_time && S.generated_latch > 0 && S.counts.gap_ns > 0) {
+        int64_t r = refresh_ns();
+        int64_t k = (S.counts.gap_ns / 2 + r / 4) / r;
+        if (k < 1) k = 1;
+        S.ops.txn_set_present_time(txn, S.generated_latch + k * r - r / 4);
+    }
     w = calloc(1, sizeof(*w));
     if (w) {
         w->kind = WRAP_REAL;
@@ -196,6 +233,7 @@ void f7fg_present_configure(int enabled, int min_gap_ms, int max_gap_ms)
         S.last_ns = 0;
         S.last_latch = 0;
         S.paused = 0;
+        forget_refresh();
         memset(&S.counts, 0, sizeof(S.counts));
     }
     pthread_mutex_unlock(&S.lock);
@@ -224,6 +262,7 @@ void f7fg_present_pause(int paused)
             S.have_prev = 0;
             if (S.ops.generator_reset) S.ops.generator_reset(0);
         }
+        forget_refresh(); /* held, the frames are a game frame each: their intervals say nothing about the refresh */
     }
     pthread_mutex_unlock(&S.lock);
 }
@@ -317,7 +356,7 @@ void f7fg_present_counts(f7fg_counts *out)
 
 void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer, int fence)
 {
-    int width = 0, height = 0, interpolate, out_fence = -1, game = 0;
+    int width = 0, height = 0, interpolate, out_fence = -1, game = 0, carry;
     f7fg_buffer *out = NULL;
     int64_t now, gap;
 
@@ -345,11 +384,46 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
     game = 1;
     if (gap > 0 && gap < 1000000000LL) smooth(&S.counts.gap_ns, gap);
     ring_add(&S.drawn, S.drawn_s, METER_DRAWN, now, gap);
-    drop_pending(); /* the frame before never got its turn: this one overtook it */
+    /* The frame before still waits for its in-between frame to reach the screen and this one has already come (the
+       game sent two frames close together). Until 12 Dec 2026 the waiting frame was dropped, a jump in the motion
+       (1.6 a second on the phone that day). Now it is carried: this transaction shows it, in order after its
+       in-between frame, and this frame waits its turn instead, one refresh later, with no in-between frame. */
+    carry = S.pend.valid && S.pend.armed && S.pend.layer == layer && S.enabled && !S.paused;
+    if (!carry) drop_pending();
     if (!S.enabled || S.paused) { /* only measuring: the frame goes straight to the screen */
         S.have_prev = 0;
         S.counts.passed++;
         goto pass;
+    }
+    if (carry) {
+        f7fg_buffer *older = S.pend.buffer;
+        int older_fence = S.pend.fence;
+        int64_t r = refresh_ns(), at = S.last_latch > 0 && S.last_latch + r > now ? S.last_latch + r : now;
+
+        /* The picture part keeps this frame, so the next one can be made from it. */
+        if (S.ops.generate(buffer, fence, width, height, 0, &out, &out_fence) != 0) {
+            S.counts.failed++;
+            S.have_prev = 0;
+        } else {
+            S.have_prev = 1;
+            S.fails = 0;
+        }
+        S.ops.buffer_acquire(buffer);
+        S.pend.valid = 1;
+        S.pend.armed = 0;
+        S.pend.buffer = buffer;
+        S.pend.fence = fence;
+        S.pend.layer = layer;
+        S.pend.txn = txn;
+        S.pend.seq = ++S.seq;
+        S.counts.carried++;
+        mark_game(txn);
+        /* Not in the same refresh as the in-between frame before it, which reaches the screen at `at` at the earliest. */
+        if (S.ops.txn_set_present_time) S.ops.txn_set_present_time(txn, at + r - r / 4);
+        pthread_mutex_unlock(&S.lock);
+        S.ops.txn_set_buffer(txn, layer, older, older_fence); /* the system closes the fence */
+        S.ops.buffer_release(older); /* the transaction holds its own reference */
+        return;
     }
 
     interpolate = S.have_prev && gap >= S.min_gap && gap <= S.max_gap;
