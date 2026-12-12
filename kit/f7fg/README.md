@@ -57,7 +57,40 @@ It works only in a **Gamescope session** (GTA V's set-up C), because it works on
 
 ## In the app
 
-GTA V's menu › **Try a GTA V set-up** › **Frame generation…** › **F7 frame generation 2x**, or **FG 60 profile** (Cool 30 plus this). It sets the frame cap to 30 and holds the screen at 60 Hz. The app's own counter keeps counting drawn frames (30); the trace gets an `F7 fg` line every 30 s with both rates.
+GTA V's menu › **Try a GTA V set-up** › **Frame generation…** › **F7 frame generation 2x**, or **FG 60 profile** (Cool 30 plus this). It sets the frame cap to 30 and holds the screen at 60 Hz. The app's own counter keeps counting drawn frames (30); the trace gets an `F7 fg` line every 30 s with both rates. To see both rates and the smoothness on screen, with and without it, use the frame meter (next section).
+
+## The frame meter: fps and smoothness, with and without (12 Dec 2026)
+
+Built and tested on a desktop; **not yet run on the phone.** It is in APK builds from GameNative patch 0055 on.
+
+GTA V's menu › **Try a GTA V set-up** › **Frame meter…**, then one of:
+
+- **Panel over the game (top left)**: measures whatever the session runs, frame generation or not.
+- **With and without test**: frame generation runs 30 s, is held 30 s, and so on, in one session, at the same heat and in the same place. Choose **Frame generation…** › **F7 frame generation 2x** first. Stay in one place or drive one road for 4 minutes or more.
+- **Last report** › **Share**: the report as text, into any app.
+
+Each applies from the next Play. With F7 frame generation on, the trace lines and the report are written even with the meter set to Off.
+
+What it shows:
+
+| Word | Meaning | Good, at a 30 cap on the 60 Hz screen |
+|---|---|---|
+| drawn | frames the game made each second | 30 |
+| shown | frames that reached the screen each second | 60 with frame generation, 30 without |
+| even | share of shown frames that stayed up the usual time, within 3 ms | near 100 % |
+| hitches | shown frames that stayed up at least a quarter longer than usual | few |
+| longest | the longest any frame stayed up | 17 ms with, 33 ms without |
+| the strip | one bar per shown frame, newest on the right: green the usual time, amber longer, red twice as long or more | all green, all one height |
+
+Where it goes:
+
+- **The panel**: the last 3 s, renewed twice a second. In the test it also says which half is running and each half's result so far. It hides when the game's frames stop.
+- **The trace**: one `F7 meter` line every 30 s (the last 28 s, so the 2 s after a switch are not judged).
+- **`Download/F7/frame-report.txt`**, rewritten every 30 s: a summary with and without (middle values of the 30 s windows), a few plain sentences as a rule of thumb, and one line per window with the time between game frames (usual, 95 %, 99 %, longest), in-between frames made, game frames overtaken, GPU ms per in-between frame, the share of badly matching blocks, heat and the screen's rate. It holds no names or paths. Windows with fewer than 30 frames (loading, a paused game) are left out.
+
+How it measures: the library sees every game frame on its way to the screen. "Drawn" is counted when a game frame arrives; "shown" from the time Android reports for each frame it put up (the latch time of that frame's transaction), the same way with generation on, held or off. Held, every frame passes straight through and the picture part keeps its memory.
+
+What it cannot show: what the picture looks like. Smears and double edges need a screen recording; the share of badly matching blocks is only a hint. Outside a Gamescope session the panel falls back to the app's own counter (drawn only).
 
 ## How it works
 
@@ -82,10 +115,10 @@ Switched off, every call passes straight through.
 
 ## Tests (desktop)
 
-`cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). The workflow **F7 frame generation (kit/f7fg)** runs them on every push here, and compiles the library for Android with the NDK.
+`cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). No workflow runs them (12 Dec: the repository has none named for `kit/f7fg`): run them by hand after any change here; on Debian or Ubuntu the picture test needs `apt-get install libegl-dev libgles-dev libegl1 libgles2 libgl1-mesa-dri libegl-mesa0`. The APK workflow compiles the library for Android with the NDK.
 
 - **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes with a known true middle frame, on Mesa's software renderer; `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
-- **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off.
+- **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off. The meter: with generation off every frame passes in order and both rates read 30; with it on, 30 drawn and 60 shown, and a late frame counts as a hitch; held, frames pass straight through, the waiting frame is given back, and generation goes on when released.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
 What the desktop cannot show: whether the phone's driver takes the shaders, whether Android paces the two transactions one refresh apart, and what it costs. The `F7 fg` trace line reports each: `stand-ins taken 5 of 5`, `game frame 16.7 ms after its in-between frame`, `ms of work a frame`, and the last problem. From APK builds after 9ee955d the line also carries `GPU x ms per in-between frame`, read from the driver's timer query (EXT_disjoint_timer_query) on one frame in 32: multiply by the frames a second for the GPU share it takes. About once a second it also reads back how well the motion search did (`match error`, `badly matching blocks`, how often a frame was `taken for a cut`): the numbers to tune from after the first run. The cut test is cautious on purpose (60 % of blocks must fail): calling ordinary motion a cut would switch the generation off without a word.

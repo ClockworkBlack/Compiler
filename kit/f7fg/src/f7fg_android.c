@@ -625,3 +625,72 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);
 }
+
+/* The frame meter (see f7fg_present.h): measures the game's layer whether generation is on, held or off. */
+JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeWatch(JNIEnv *env, jclass cls, jboolean on)
+{
+    (void)env;
+    (void)cls;
+    f7fg_present_watch(on ? 1 : 0);
+}
+
+/* Holds generation (frames pass straight through) without giving back its memory, for a with and without test in one session. */
+JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativePause(JNIEnv *env, jclass cls, jboolean paused)
+{
+    (void)env;
+    (void)cls;
+    f7fg_present_pause(paused ? 1 : 0);
+}
+
+/*
+ * The figures of the last window_ms as numbers, in this order (F7Meter.kt reads them by place):
+ * 0 on, 1 held, 2 measuring, 3 seconds covered, 4 game frames, 5 drawn fps, 6-9 time between game frames
+ * (usual, 95 %, 99 %, longest, ms), 10 frames shown, 11 shown fps, 12-14 time each stayed up (usual, 95 %,
+ * longest, ms), 15 share that stayed up the usual time, 16 hitches, 17 GPU ms per in-between frame, 18 share of
+ * badly matching blocks, 19 match error, 20-23 totals since the session's start (in-between frames, game frames
+ * overtaken, failures, game frames in), 24 how many shown times follow, then those, oldest first.
+ */
+#define METER_HEAD 25
+JNIEXPORT jfloatArray JNICALL Java_app_gamenative_f7_F7Fg_nativeMeter(JNIEnv *env, jclass cls, jint window_ms)
+{
+    static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+    static f7fg_meter m;
+    jfloat v[METER_HEAD + F7FG_METER_RECENT];
+    jfloatArray out;
+    int i, n;
+
+    (void)cls;
+    pthread_mutex_lock(&lock);
+    f7fg_present_meter(window_ms, &m);
+    v[0] = (jfloat)m.enabled;
+    v[1] = (jfloat)m.paused;
+    v[2] = (jfloat)m.watching;
+    v[3] = (jfloat)m.seconds;
+    v[4] = (jfloat)m.drawn_n;
+    v[5] = (jfloat)m.drawn_fps;
+    v[6] = (jfloat)m.gap_p50;
+    v[7] = (jfloat)m.gap_p95;
+    v[8] = (jfloat)m.gap_p99;
+    v[9] = (jfloat)m.gap_max;
+    v[10] = (jfloat)m.shown_n;
+    v[11] = (jfloat)m.shown_fps;
+    v[12] = (jfloat)m.shown_p50;
+    v[13] = (jfloat)m.shown_p95;
+    v[14] = (jfloat)m.shown_max;
+    v[15] = (jfloat)m.even;
+    v[16] = (jfloat)m.hitches;
+    v[17] = A.gpu.count ? (jfloat)A.gpu.avg_ms : 0.0f;
+    v[18] = A.samples ? A.bad_avg : 0.0f;
+    v[19] = A.samples ? A.err_avg : 0.0f;
+    v[20] = (jfloat)m.counts.generated;
+    v[21] = (jfloat)m.counts.real_dropped;
+    v[22] = (jfloat)m.counts.failed;
+    v[23] = (jfloat)m.counts.frames_in;
+    n = m.recent_n;
+    v[24] = (jfloat)n;
+    for (i = 0; i < n; i++) v[METER_HEAD + i] = m.recent[i];
+    pthread_mutex_unlock(&lock);
+    out = (*env)->NewFloatArray(env, METER_HEAD + n);
+    if (out) (*env)->SetFloatArrayRegion(env, out, 0, METER_HEAD + n, v);
+    return out;
+}

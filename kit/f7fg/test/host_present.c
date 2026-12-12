@@ -317,6 +317,78 @@ int main(void)
         printf("ok   switched off, every frame passes through\n");
     }
 
+    /* 10. The meter with generation off: every frame passes in order, and both rates read the game's 30. */
+    {
+        static const int want[] = { 1, 2, 3, 4, 5, 6, 7, 8 };
+        f7fg_meter m;
+        reset_world();
+        f7fg_hook_layer_release(&game);
+        f7fg_present_configure(0, 22, 80);
+        f7fg_present_watch(1);
+        for (i = 0; i < 8; i++) { clock_ns = t0 + i * FRAME_NS; daemon_frame(&game, &f[i], i % 2, i); android_latch(); }
+        expect_shown("meter off", want, 8);
+        clock_ns = t0 + 8 * FRAME_NS;
+        f7fg_present_meter(30000, &m);
+        CHECK(!m.enabled && m.watching && m.drawn_n == 7 && m.shown_n == 7, "meter off");
+        CHECK(m.gap_p50 > 33.0 && m.gap_p50 < 33.7 && m.shown_p50 > 33.0 && m.shown_p50 < 33.7, "meter off");
+        CHECK(m.drawn_fps > 25.0 && m.drawn_fps < 31.0 && m.shown_fps > 25.0 && m.shown_fps < 31.0, "meter off");
+        CHECK(m.even > 0.99 && m.hitches == 0 && m.recent_n == 7 && m.counts.generated == 0, "meter off");
+        CHECK(daemon_callbacks == 8 && open_fences == 0 && live_txns == 0, "meter off");
+        for (i = 0; i < 8; i++) CHECK(f[i].refs == 1, "meter off");
+        printf("ok   the meter with generation off: frames pass in order, drawn and shown both read 30\n");
+    }
+
+    /* 11. The meter with generation on: the game draws 30, the screen gets 60; a late frame counts as a hitch. */
+    {
+        f7fg_meter m;
+        reset_world();
+        f7fg_hook_layer_release(&game);
+        f7fg_present_watch(0); /* empties the meter */
+        f7fg_present_watch(1);
+        for (i = 0; i < 8; i++) {
+            clock_ns = t0 + i * FRAME_NS + (i >= 6 ? FRAME_NS / 2 : 0); /* the seventh frame comes half a frame late */
+            daemon_frame(&game, &f[i], 0, i);
+            android_latch();
+            android_latch();
+        }
+        f7fg_present_meter(30000, &m);
+        CHECK(m.enabled && !m.paused && m.drawn_n == 7 && m.shown_n == 14, "meter on");
+        CHECK(m.shown_p50 > 16.0 && m.shown_p50 < 17.3 && m.gap_p50 > 33.0 && m.gap_p50 < 33.7, "meter on");
+        /* two long ones: the first frame has no in-between frame before the second, and the late frame */
+        CHECK(m.hitches == 2 && m.shown_max > 33.0 && m.gap_max > 49.0, "meter on");
+        CHECK(m.even > 0.8 && m.even < 1.0 && m.counts.generated == 7, "meter on");
+        CHECK(m.recent_n == 14 && m.recent[0] > 33.0f && m.recent[1] > 16.0f && m.recent[1] < 17.3f, "meter on");
+        printf("ok   the meter with generation on: 30 drawn, 60 shown, a late frame is a hitch\n");
+    }
+
+    /* 12. Held: frames pass straight through and the waiting frame is given back; released, generation goes on. */
+    {
+        static const int want[] = { 1, 1000, 3, 4, 5, 1000, 6 };
+        f7fg_meter m;
+        reset_world();
+        f7fg_hook_layer_release(&game);
+        daemon_frame(&game, &f[0], 0, 0); android_latch();
+        clock_ns = t0 + FRAME_NS;
+        daemon_frame(&game, &f[1], 1, 1); /* the in-between frame is out; frame 2 waits */
+        f7fg_present_pause(1);            /* ... and is given back */
+        CHECK(f[1].refs == 1 && open_fences == 0, "held");
+        android_latch();
+        for (i = 2; i < 4; i++) { clock_ns = t0 + i * FRAME_NS; daemon_frame(&game, &f[i], 1, i); android_latch(); }
+        f7fg_present_meter(30000, &m);
+        CHECK(m.enabled && m.paused, "held");
+        f7fg_present_pause(0);
+        clock_ns = t0 + 4 * FRAME_NS;
+        daemon_frame(&game, &f[4], 0, 4); android_latch(); /* the first frame after the hold has no partner yet */
+        clock_ns = t0 + 5 * FRAME_NS;
+        daemon_frame(&game, &f[5], 0, 5); android_latch(); android_latch();
+        expect_shown("held", want, 7);
+        CHECK(between_of[0] == 5 && between_of[1] == 6, "held");
+        CHECK(open_fences == 0 && live_txns == 0, "held");
+        for (i = 0; i < 6; i++) CHECK(f[i].refs == 1, "held");
+        f7fg_present_watch(0);
+        printf("ok   held, frames pass straight through; released, generation goes on\n");
+    }
+
     f7fg_hook_layer_release(&game);
     printf("all timing tests passed\n");
     return 0;

@@ -87,6 +87,32 @@ typedef struct f7fg_counts {
 
 void f7fg_present_counts(f7fg_counts *out);
 
+/*
+ * The frame meter. It reads the same two things whether generation is on, held or off: when each game frame
+ * arrives (drawn) and when Android latched each frame for the screen (shown). Times in ms.
+ */
+#define F7FG_METER_RECENT 64
+typedef struct f7fg_meter {
+    int enabled, paused, watching;
+    double seconds;       /* the stretch the figures cover */
+    int drawn_n;          /* game frames in it */
+    double drawn_fps, gap_p50, gap_p95, gap_p99, gap_max; /* the time between game frames */
+    int shown_n;          /* frames that reached the screen */
+    double shown_fps, shown_p50, shown_p95, shown_max;    /* how long each stayed up */
+    double even;          /* the share (0..1) that stayed up the usual time, within 3 ms */
+    int hitches;          /* how many stayed up over one and a quarter times the usual, plus 1 ms */
+    int recent_n;
+    float recent[F7FG_METER_RECENT]; /* the newest shown times, oldest first */
+    f7fg_counts counts;
+} f7fg_meter;
+
+/* Measure the game's layer even while generation is off (frames still pass straight through). */
+void f7fg_present_watch(int on);
+/* Hold generation without giving back the picture part's memory, for an A/B inside one session. */
+void f7fg_present_pause(int paused);
+/* The figures of the last window_ms. */
+void f7fg_present_meter(int window_ms, f7fg_meter *out);
+
 #ifdef __cplusplus
 }
 #endif
