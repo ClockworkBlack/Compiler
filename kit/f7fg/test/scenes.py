@@ -93,6 +93,10 @@ def scenes():
         yield f"pan{dx}", view(w1, 300, 200), view(w1, 300 + dx, 200), view(w1, 300 + dx / 2, 200)
     yield "pan_diag", view(w1, 300, 200), view(w1, 312, 208), view(w1, 306, 204)
     yield "pan_odd", view(w1, 300, 200), view(w1, 313, 200), view(w1, 306.5, 200)
+    # 12 px a frame lies between two steps of the middle search stages; up and down must do as well as across.
+    yield "pan12", view(w1, 300, 200), view(w1, 312, 200), view(w1, 306, 200)
+    yield "pan_up12", view(w1, 300, 200), view(w1, 300, 212), view(w1, 300, 206)
+    yield "pan_up40", view(w1, 300, 200), view(w1, 300, 240), view(w1, 300, 220)
     yield "still", view(w1, 300, 200), view(w1, 300, 200), view(w1, 300, 200)
     yield "hud_pan24", hud(view(w1, 300, 200)), hud(view(w1, 324, 200)), hud(view(w1, 312, 200))
     yield "hud_pan60", hud(view(w1, 300, 200)), hud(view(w1, 360, 200)), hud(view(w1, 330, 200))
@@ -120,6 +124,133 @@ def scenes():
         return sprite(flat, 400 + 50 * t, 360, 12, (0.9, 0.9, 0.9))
 
     yield "thin_fast", post(0), post(1), post(0.5)
+
+
+def car(frame, cx=640, cy=520):
+    """A large object that stays put on the screen while the scene moves behind it, as in a chase camera:
+    a body with a darker roof, windows, two wheels and a bright light."""
+    f = frame.copy()
+    x0, y0 = cx - 170, cy - 90
+    f[y0 + 60:y0 + 170, x0:x0 + 340] = (0.75, 0.12, 0.10)
+    f[y0:y0 + 70, x0 + 60:x0 + 280] = (0.45, 0.07, 0.06)
+    f[y0 + 12:y0 + 58, x0 + 76:x0 + 162] = (0.20, 0.28, 0.36)
+    f[y0 + 12:y0 + 58, x0 + 178:x0 + 264] = (0.22, 0.30, 0.38)
+    f[y0 + 150:y0 + 190, x0 + 40:x0 + 100] = 0.06
+    f[y0 + 150:y0 + 190, x0 + 240:x0 + 300] = 0.06
+    f[y0 + 90:y0 + 104, x0 + 6:x0 + 40] = (1.0, 0.95, 0.7)
+    f[y0 + 118:y0 + 122, x0:x0 + 340] = (0.95, 0.4, 0.35)
+    return f
+
+
+def near_layer(seed, h=1400, w=4800):
+    """Things nearer than the scene, which cross the frame faster: thin posts, a sign and a tree trunk.
+    Returns (colour, cover) where cover is 1 where the layer hides the scene."""
+    rng = np.random.default_rng(seed)
+    colour = np.zeros((h, w, 3), dtype=np.float32)
+    cover = np.zeros((h, w, 1), dtype=np.float32)
+    x = 100
+    while x < w - 200:
+        kind = int(rng.integers(0, 3))
+        if kind == 0:  # a thin post
+            pw = int(rng.integers(5, 11))
+            colour[150:1250, x:x + pw] = float(rng.uniform(0.15, 0.5))
+            cover[150:1250, x:x + pw] = 1
+        elif kind == 1:  # a sign on a post
+            colour[300:1250, x:x + 8] = 0.3
+            cover[300:1250, x:x + 8] = 1
+            colour[300:380, x - 50:x + 58] = (0.1, 0.35, 0.8)
+            colour[320:326, x - 40:x + 48] = 1.0
+            colour[344:350, x - 40:x + 30] = 1.0
+            cover[300:380, x - 50:x + 58] = 1
+        else:  # a trunk
+            pw = int(rng.integers(30, 60))
+            colour[100:1300, x:x + pw] = (0.30, 0.22, 0.14)
+            colour[100:1300, x + pw // 3:x + pw // 3 + 3] = (0.2, 0.14, 0.09)
+            cover[100:1300, x:x + pw] = 1
+        x += int(rng.integers(140, 420))
+    return colour, cover
+
+
+def over(bg, layer, ox, oy):
+    """The near layer, seen at its own offset, drawn over a frame."""
+    colour, cover = layer
+    c = view(colour, ox, oy)
+    a = view(cover, ox, oy)
+    return bg * (1 - a) + c * a
+
+
+def fence(frame, offset, period=24, y0=380, y1=470):
+    """A row of evenly spaced bars: the same pattern again every few pixels, the classic trap for a motion search."""
+    f = frame.copy()
+    xs = (np.arange(W) + offset) % period
+    bars = xs < 5
+    f[y0:y1, bars] = 0.82
+    f[y0:y0 + 5, :] = 0.82
+    f[y1 - 5:y1, :] = 0.82
+    return f
+
+
+def glass_hud(frame):
+    """A see-through panel with fixed marks on it (a mini-map or a text box over the scene)."""
+    f = frame.copy()
+    f[540:700, 30:250] = 0.45 * f[540:700, 30:250] + 0.55 * np.array((0.08, 0.10, 0.12), dtype=np.float32)
+    f[540:542, 30:250] = 0.9
+    f[698:700, 30:250] = 0.9
+    for i in range(9):
+        f[560 + i * 14:563 + i * 14, 46:46 + 60 + (i * 37) % 120] = 0.95
+    f[600:640, 120:160] = (0.3, 0.7, 1.0)
+    for i in range(22):  # a line of "text" straight on the moving scene
+        x = 420 + i * 20
+        f[660:684, x:x + 3] = 1.0
+        f[660:663, x:x + 12] = 1.0
+        f[681:684, x:x + 12] = 1.0
+    return f
+
+
+def rotated(img, ox, oy, degrees):
+    """The frame at an offset of the world, rolled about the frame centre."""
+    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.deg2rad(degrees)
+    x, y = xs - W / 2, ys - H / 2
+    xr = x * np.cos(r) - y * np.sin(r)
+    yr = x * np.sin(r) + y * np.cos(r)
+    return sample(img, xr + W / 2 + ox, yr + H / 2 + oy)
+
+
+def game_scenes():
+    """Scenes built like a driving or walking game: a fixed object over a moving scene, nearer things crossing
+    fast, repeated patterns, see-through overlays, a turning camera. Yields (name, earlier, later, truth)."""
+    w1 = world(1)
+    near = near_layer(5)
+    for dx in (24, 56):
+        yield (f"chase{dx}", car(view(w1, 300, 200)), car(view(w1, 300 + dx, 200)), car(view(w1, 300 + dx / 2, 200)))
+    yield ("chase_diag", car(view(w1, 300, 200)), car(view(w1, 330, 214)), car(view(w1, 315, 207)))
+
+    def street(t, bg_dx, near_dx, with_car):
+        f = over(view(w1, 300 + bg_dx * t, 200), near, 600 + near_dx * t, 300)
+        return car(f) if with_car else f
+
+    yield "posts", street(0, 12, 48, False), street(1, 12, 48, False), street(0.5, 12, 48, False)
+    yield "posts_fast", street(0, 20, 96, False), street(1, 20, 96, False), street(0.5, 20, 96, False)
+    yield "street", street(0, 16, 56, True), street(1, 16, 56, True), street(0.5, 16, 56, True)
+    yield ("fence16", fence(view(w1, 300, 200), 0), fence(view(w1, 316, 200), 16), fence(view(w1, 308, 200), 8))
+    yield ("fence40", fence(view(w1, 300, 200), 0), fence(view(w1, 340, 200), 40), fence(view(w1, 320, 200), 20))
+    yield ("glass_hud", glass_hud(view(w1, 300, 200)), glass_hud(view(w1, 332, 206)), glass_hud(view(w1, 316, 203)))
+    yield ("glass_slow", glass_hud(view(w1, 300, 200)), glass_hud(view(w1, 306, 200)), glass_hud(view(w1, 303, 200)))
+    yield ("turn", car(rotated(w1, 500, 300, 0.0)), car(rotated(w1, 530, 300, 2.0)), car(rotated(w1, 515, 300, 1.0)))
+
+
+def worst(a, b, block=32, share=0.02):
+    """The quality of the worst blocks, in dB: local faults (a halo, a torn edge) that the whole-picture figure
+    averages away. The mean error of the worst `share` of block x block squares."""
+    d = a[..., :3].astype(np.float64) - b[..., :3].astype(np.float64)
+    e = (d * d).mean(axis=2)
+    hh, ww = (e.shape[0] // block) * block, (e.shape[1] // block) * block
+    m = e[:hh, :ww].reshape(hh // block, block, ww // block, block).mean(axis=(1, 3)).ravel()
+    m.sort()
+    k = max(1, int(round(len(m) * share)))
+    mse = float(m[-k:].mean())
+    return 99.0 if mse < 1e-9 else 10.0 * np.log10(255.0 * 255.0 / mse)
 
 
 def to_rgba(f):

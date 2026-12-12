@@ -7,11 +7,12 @@
  * Passes, for a 1280x720 frame:
  *   push:    copy the frame (1280x720 RGBA8); its brightness at half size (640x360 R8) with a mip chain.
  *   stage 0: 40x23 blocks, full search of +-3 texels on brightness mip 3 (80x45): finds motion up to +-96 px.
- *   stage 1: 80x45, on mip 2: the best of its own and its neighbours' vectors, then +-1 texel.
- *   stage 2: 160x90, on mip 1: the same.
+ *   stage 1: 80x45, on mip 2: the best of its own and its neighbours' vectors, then +-2 texels in half texels.
+ *   stage 2: 160x90, on mip 1: the same, +-1 texel in half texels.
  *   stage 3: 160x90, on mip 0: the same, then +-1 and +-0.5 texel (1 px of the frame).
  *   stats:   the mean match error of the picture (40x23 R8, mip chain down to one texel).
- *   final:   1280x720: both frames sampled along the vector; fall-backs where the search cannot be trusted.
+ *   final:   1280x720: both frames sampled along the vector; fall-backs where the search cannot be trusted;
+ *            near the frame's edge the vector of the picture further inside.
  *
  * "Two-sided": a vector h belongs to a block of the middle frame; the block is compared at c - h in the
  * earlier frame and c + h in the later one, so every pixel of the middle frame gets a vector and no holes open.
@@ -176,6 +177,7 @@ static const char FS_REFINE[] =
     "uniform float uStep;\n"
     "uniform int uIters;\n"
     "uniform int uWide;\n"
+    "uniform int uFine;\n"
     "void consider(vec2 h, float bias, inout float best, inout vec2 bh) {\n"
     "    float c = cost(vUv, h) + bias;\n"
     "    if (c < best) { best = c; bh = h; }\n"
@@ -196,15 +198,21 @@ static const char FS_REFINE[] =
     "    float ring = 0.0;\n"
     "    for (int it = 0; it < uIters; it++) {\n"
     "        vec2 c0 = bh;\n"
-    /* The first round can look two texels away (uWide): an object smaller than a coarse block is found here. */
-    "        int r = (it == 0) ? uWide : 1;\n"
+    /* The first round can look two texels away (uWide): an object smaller than a coarse block is found here.
+       With uFine 2 it goes in half texels. In whole texels a vector that fell between two steps left the block
+       on either neighbour by chance, often with a sideways error the last stage could not undo (a pan of
+       12 px a frame came out 4 dB worse than one of 16 px), and an evenly repeated pattern such as a fence
+       was matched one bar off. */
+    "        int r = (it == 0) ? uWide * uFine : 1;\n"
+    "        float sc = (it == 0) ? 1.0 / float(uFine) : 1.0;\n"
     "        for (int j = -r; j <= r; j++) {\n"
     "            for (int i = -r; i <= r; i++) {\n"
     "                if (i == 0 && j == 0) continue;\n"
-    "                vec2 d = vec2(float(i), float(j));\n"
+    "                vec2 d = vec2(float(i), float(j)) * sc;\n"
     "                vec2 h = c0 + d * st * uTexel;\n"
     "                float c = cost(vUv, h);\n"
-    "                if (it == 0 && abs(i) <= 1 && abs(j) <= 1) ring += c;\n"
+    /* The sureness is measured one whole texel around the start, whatever the step. */
+    "                if (it == 0 && (i == 0 || abs(i) == uFine) && (j == 0 || abs(j) == uFine)) ring += c;\n"
     "                c += 0.0010 * length(d);\n"
     "                if (c < best) { best = c; bh = h; }\n"
     "            }\n"
@@ -249,6 +257,7 @@ static const char FS_FINAL[] =
     "uniform sampler2D uFlow;\n"
     "uniform sampler2D uStats;\n"
     "uniform float uStatsLod;\n"
+    "uniform vec2 uEdge;\n"
     "uniform float uT;\n"
     "uniform float uCut;\n"
     "uniform vec2 uTrust;\n"
@@ -267,6 +276,21 @@ static const char FS_FINAL[] =
     "}\n"
     "void main() {\n"
     "    vec3 f = texture(uFlow, vUv).xyz;\n"
+    /*
+     * Near the frame's edge a moving picture is in one frame only (it is entering or leaving), so the search
+     * had nothing to compare there and its vector is chance. If the vector found further inside would take
+     * one of this pixel's two samples off the frame (or within a search window of its edge), this pixel
+     * could not have been matched: it takes that inner vector, and the sample that is on the frame is used
+     * alone (wa, wb below).
+     */
+    "    vec2 cu = clamp(vUv, uEdge, 1.0 - uEdge);\n"
+    "    if (cu != vUv) {\n"
+    "        vec3 fi = texture(uFlow, cu).xyz;\n"
+    "        vec2 pad = 0.125 * uEdge;\n"
+    "        vec2 ea = vUv - 2.0 * uT * fi.xy;\n"
+    "        vec2 eb = vUv + 2.0 * (1.0 - uT) * fi.xy;\n"
+    "        if (inside((ea - pad) / (1.0 - 2.0 * pad)) * inside((eb - pad) / (1.0 - 2.0 * pad)) < 0.5) f = fi;\n"
+    "    }\n"
     "    vec2 h = f.xy;\n"
     /* The smooth (bilinear) vector smears across the edge of a moving object: try the four block vectors too. */
     "    float e = miss(h);\n"
@@ -554,6 +578,7 @@ int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t)
     static const float tap[STAGES] = { 1.5f, 1.5f, 1.5f, 2.0f };
     static const int iters[STAGES] = { 0, 1, 1, 2 };
     static const int wide[STAGES] = { 0, 2, 1, 1 };
+    static const int fine[STAGES] = { 1, 2, 2, 1 };
     int prev, i;
 
     if (!c || c->frames < 2) return -1;
@@ -578,6 +603,7 @@ int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t)
         glUniform1f(glGetUniformLocation(c->p_refine, "uStep"), 1.0f);
         glUniform1i(glGetUniformLocation(c->p_refine, "uIters"), iters[i]);
         glUniform1i(glGetUniformLocation(c->p_refine, "uWide"), wide[i]);
+        glUniform1i(glGetUniformLocation(c->p_refine, "uFine"), fine[i]);
         glDrawArrays(GL_TRIANGLES, 0, 3);
     }
 
@@ -596,6 +622,8 @@ int f7fg_core_interpolate(f7fg_core *c, unsigned fbo, float t)
     bind(c->p_final, "uFlow", 2, GL_TEXTURE_2D, c->flow[STAGES - 1]);
     bind(c->p_final, "uStats", 3, GL_TEXTURE_2D, c->stats);
     glUniform1f(glGetUniformLocation(c->p_final, "uStatsLod"), (float)(c->stats_levels - 1));
+    /* 64 px of a 1280-wide frame, the same in px up and down: a little more than the largest half-vector the search finds. */
+    glUniform2f(glGetUniformLocation(c->p_final, "uEdge"), 0.05f, 0.05f * (float)c->w / (float)c->h);
     glUniform1f(glGetUniformLocation(c->p_final, "uT"), t);
     glUniform1f(glGetUniformLocation(c->p_final, "uCut"), c->params.cut);
     glUniform2f(glGetUniformLocation(c->p_final, "uTrust"), c->params.trust_lo, c->params.trust_hi);

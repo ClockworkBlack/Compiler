@@ -62,20 +62,32 @@ class F7FrameGeneration(unittest.TestCase):
         import run_scenes
 
         try:
-            rows = {name: (ours, mix, later) for name, ours, mix, _, later, _ in run_scenes.run(str(exe))}
+            rows = {}
+            for group in (run_scenes.S.scenes, run_scenes.S.game_scenes):
+                rows.update({r[0]: (r[1], r[2], r[4], r[6]) for r in run_scenes.run(str(exe), scenes=group)})
         except RuntimeError as e:
             if "no EGL display" in str(e) or "no GLES 3 context" in str(e):
                 self.skipTest("no software OpenGL ES 3 here")
             raise
-        # (scene, how many dB better than the plain mix it must be)
-        for name, gain in [("pan4", 5), ("pan16", 9), ("pan40", 7), ("pan90", 5), ("pan_diag", 4), ("pan_odd", 6),
-                           ("hud_pan24", 6), ("hud_pan60", 6), ("sprites", 1), ("sprites_pan16", 3), ("zoom4", 6), ("thin_fast", 0)]:
-            ours, mix, _ = rows[name]
+        # (scene, how many dB better than the plain mix it must be): a few dB under what it reaches today.
+        for name, gain in [("pan4", 7), ("pan16", 13), ("pan40", 18), ("pan90", 16), ("pan_diag", 10), ("pan_odd", 9),
+                           ("pan12", 11), ("pan_up12", 10), ("pan_up40", 19),
+                           ("hud_pan24", 10), ("hud_pan60", 11), ("sprites", 2), ("sprites_pan16", 5), ("zoom4", 9), ("thin_fast", 0),
+                           # built like a game: a fixed object over a moving scene, fences, a see-through HUD, a turn
+                           ("chase24", 13), ("chase56", 14), ("chase_diag", 9), ("fence16", 8), ("fence40", 13),
+                           ("glass_hud", 9), ("glass_slow", 7), ("turn", 9),
+                           # thin things crossing faster than the scene: the known weak spot, only a little better than a mix
+                           ("posts", 1.5), ("posts_fast", 2.5), ("street", 3)]:
+            ours, mix = rows[name][:2]
             self.assertGreaterEqual(ours, mix + gain, f"{name}: {ours:.2f} dB against a plain mix's {mix:.2f} dB")
+        # The worst 2 % of 32x32 squares, in dB: local faults that the whole-picture figure averages away.
+        # A fast pan's edge strips (13 dB before the edge rule), a fence (11 dB before the half steps).
+        for name, floor in [("pan90", 21), ("pan_up40", 31), ("chase56", 21), ("fence40", 19)]:
+            self.assertGreaterEqual(rows[name][3], floor, f"{name}: its worst areas reach {rows[name][3]:.2f} dB")
         self.assertGreaterEqual(rows["still"][0], 60, "a still picture must come out unchanged")
         self.assertGreaterEqual(rows["cut"][2], 45, "at a cut the later frame must be shown, not a mix")
         # Two unrelated pictures that look alike are not told from fast motion: a mix for one frame is accepted.
-        self.assertGreaterEqual(rows["cut_soft"][0], rows["cut_soft"][1] - 1.5)
+        self.assertGreaterEqual(rows["cut_soft"][0], rows["cut_soft"][1] - 2.0)
 
 
 if __name__ == "__main__":

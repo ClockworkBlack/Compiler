@@ -1,6 +1,6 @@
 # F7 frame generation: our own, no Lossless Scaling
 
-Written 10 Dec 2026. **Built and tested on a desktop; not yet run on the phone.**
+Written 10 Dec 2026; the picture part was reworked on 12 Dec ("Second round" below). **On the phone it has run on the launcher's picture (10 Dec) and, by the owner's report, in front of moving frames (12 Dec: "all types of artifacts and glitches"); no trace or picture of a game run with it exists yet.**
 
 **First APK with it:** `GameNative-F7-9ee955d` (SHA-256 `9d4152481c7d8dfe4c8162f5d309c0e58b1faf6459949f89a3fa1353ebc945b5`), built from this repository's commit `0070390` on 10 Dec 2026 and handed to the owner; `libf7fg.so` and the menu text were checked inside the APK, and the daemon in that APK has the import layout described at the end of this page.
 
@@ -14,6 +14,40 @@ What the launch trace shows [F7]. The game itself never started (Rockstar's laun
 - **CPU cost:** 0.61 to 0.91 ms of work a frame in our code (submitting the drawing; the GPU time is not in that number, and the next build reads it).
 - **Quality: no reading.** Match error 0.000, 0 % badly matching blocks, 0 of 71 sampled taken for a cut: the launcher picture was almost still. Whether it smears in a game is still unknown.
 - **Power:** 3.4 to 3.6 W in the launcher phase with it on against 2.2 to 2.7 W in the same phase of the earlier run with it off. The two runs differ in battery (38 % against 74 %), network and pad, so this is a lead, not a cost [inferred]. A fair reading needs the game running, once with it on and once off.
+
+## Second round: the picture part, 12 Dec 2026
+
+The owner's report after the first run with moving frames: it works, with "all types of artifacts and glitches". No trace or picture came with it, so the faults below were found on the desk, with eleven new drawn scenes built like a driving game (a fixed car over a moving scene, posts and signs crossing fast, fences, a see-through HUD, a turning camera) and a second measure, the worst 2 % of 32x32 squares, which shows local faults that the whole-picture figure averages away. Nothing here is measured on the phone or on game frames.
+
+**Three faults found, two fixed:**
+
+- **A smeared band along the screen's edges in every pan or turn.** At the edge a moving picture is in one of the two frames only, so the search had nothing to compare and returned chance vectors. Now a pixel near the edge takes the vector found further inside, whenever that vector would have taken one of its two samples off the frame, and is drawn from the one frame that shows it. This was the largest fault: a pan of 90 px a frame went from 27.9 to 38.4 dB.
+- **Fine regular detail tearing, and motion "between two steps" coming out soft.** The two middle search stages stepped in whole texels (8 and 4 px). A motion that fell between two steps settled on either neighbour by chance, often with a sideways error, and a fence was matched one bar off. Both stages now step in half texels.
+- **Not fixed: thin things that cross faster than the scene behind them** (posts, poles, a sign on a post). Where the post is in the middle frame, the scene behind it shows in both frames and matches perfectly, so the post vanishes and leaves two faint ghosts. See "Tried and left out".
+
+| Scene (dB against the true middle frame; worst 2 % of squares after the slash) | Before | After | Plain mix |
+|---|---|---|---|
+| Camera pan, 12 px a frame | 38.0 / 24.4 | 42.0 / 34.1 | 28.0 / 18.4 |
+| Camera pan, 40 px | 33.9 / 18.1 | 43.8 / 30.9 | 22.5 / 13.2 |
+| Camera pan, 90 px | 27.9 / 13.1 | 38.4 / 23.9 | 18.7 / 11.8 |
+| Camera pan up, 40 px | 33.9 / 20.0 | 45.8 / 35.0 | 22.2 / 13.0 |
+| Pan with a fixed HUD, 60 px | 30.8 / 14.7 | 35.0 / 20.0 | 20.7 / 13.0 |
+| A fixed car over a scene moving 24 px | 36.8 / 22.4 | 40.9 / 27.1 | 25.1 / 15.2 |
+| The same, 56 px | 31.0 / 15.3 | 38.6 / 23.4 | 21.3 / 13.1 |
+| A turning camera (2 degrees) behind the car | 31.0 / 16.1 | 34.3 / 18.9 | 22.4 / 13.9 |
+| A fence, bars 24 px apart, moving 40 px | 23.1 / 10.8 | 36.6 / 21.4 | 20.3 / 11.7 |
+| A see-through HUD over a moving scene | 34.7 / 21.0 | 34.8 / 21.5 | 23.0 / 13.9 |
+| Thin posts crossing at 48 px over a scene at 12 px | 24.1 / 11.0 | 23.9 / 10.9 | 21.0 / 9.6 |
+| A street: posts, a sign, the car | 23.9 / 11.3 | 24.9 / 12.5 | 20.4 / 8.8 |
+
+**Cost:** the finer steps add about a quarter more texture look-ups per in-between frame [inferred from counting them; the phone read 3.1 to 3.3 ms of GPU time before, on the launcher's picture]. Expect about 4 ms; the `F7 fg` line will say.
+
+**Tried and left out** (so nobody repeats them blind):
+
+- *A second, one-sided search for small fast things*, per frame, with a cross-check between the two frames. It brought the posts back in part (+1 to +3 dB) but also drew pieces of a repeated HUD mark where none was (a see-through HUD lost up to 5 dB), and a narrow window that fits a thin post matches any plain area of the same brightness. Not robust enough for a game picture.
+- *Using the frame before to tell which side of a hidden strip is in front* (the strip beside a thing that moves differently from what is behind it; two frames alone cannot tell). Right on paper, but on the scenes gains and losses cancelled (between -0.5 and +1.7 dB), and a wrong choice replaces a soft ghost with a hard error. After the edge rule most of what looked like this fault was gone.
+
+**What the desk cannot show**, and the next phone run should: whether the game holds 30 with it on. Under 30 the in-between frame stays on screen longer than the game frame and motion stutters; above about 36 game frames overtake each other on a 60 Hz screen. The `F7 fg` line gives the drawn rate and the frames overtaken. Both look like "glitches" and neither is a fault of the picture part.
 
 ## What it is
 
@@ -31,7 +65,7 @@ Three parts, each small enough to test alone (`src/`):
 
 | File | Part | What it does |
 |---|---|---|
-| `f7fg_core.c` | The picture | OpenGL ES 3 shaders. A coarse-to-fine, two-sided block search on brightness finds, for each 8x8 block of the middle frame, where it was in the earlier frame and where it is in the later one. The middle frame is the average of those two places. Fall-backs: a pixel that did not change stays as it is (keeps the HUD steady); where the two places disagree, a plain mix; at a cut, the later frame. |
+| `f7fg_core.c` | The picture | OpenGL ES 3 shaders. A coarse-to-fine, two-sided block search on brightness finds, for each 8x8 block of the middle frame, where it was in the earlier frame and where it is in the later one. The middle frame is the average of those two places. Fall-backs: a pixel that did not change stays as it is (keeps the HUD steady); where the two places disagree, a plain mix; near the frame's edge, the vector of the picture further inside and the one frame that shows the pixel; at a cut, the later frame. |
 | `f7fg_present.c` | The timing | Stands in for the calls the daemon makes to show a frame. The daemon's own transaction shows the in-between frame; as soon as Android reports it on screen, a second transaction shows the game frame. The daemon's bookkeeping stays true. |
 | `f7fg_hook.c` | The way in | The daemon (`libgamenative_drm.so`, prebuilt) finds Android's surface functions with `dlsym`. Its `dlsym` import is pointed at ours, which hands it stand-ins for five of them. The file on disk is not changed. |
 | `f7fg_android.c` | The glue | The OpenGL ES context, reading the game's `AHardwareBuffer`s, four buffers of our own for the in-between frames, fences, and the JNI calls of `app.gamenative.f7.F7Fg`. |
@@ -43,26 +77,14 @@ Switched off, every call passes straight through.
 - **One refresh of delay** (16.7 ms at 60 Hz): the game frame is shown after its in-between frame.
 - **GPU work** for every in-between frame, on the phone's own driver: unmeasured here. The `F7 perf` lines show GPU load and heat; compare with a run without it.
 - It only helps a game that **already holds 30**. Under that, turn it off.
-- Motion is estimated from two pictures, so it can be wrong: expect smearing at the edges of fast objects, and things that move further than their own size in one frame show as a faint double. The HUD should stay steady.
+- Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion over about 96 px a frame at 1280x720 is beyond the search and comes out as a mix. The HUD should stay steady.
 - 60 Hz only for now. At 120 Hz the in-between frame would stay on screen for a shorter time than the game frame.
 
 ## Tests (desktop)
 
 `cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). The workflow **F7 frame generation (kit/f7fg)** runs them on every push here, and compiles the library for Android with the NDK.
 
-- **Picture** (`host_core.c`, `scenes.py`): drawn scenes with a known true middle frame, on Mesa's software renderer. dB against the truth, higher is better [doc, this repository's own test, 10 Dec 2026]:
-
-  | Scene | Ours | Plain mix |
-  |---|---|---|
-  | Camera pan, 16 px a frame | 40.7 | 26.7 |
-  | Camera pan, 40 px | 33.9 | 22.5 |
-  | Camera pan, 90 px | 28.0 | 18.7 |
-  | Pan with a fixed HUD, 60 px | 30.7 | 20.7 |
-  | Zoom, 4 % | 36.7 | 26.3 |
-  | Three moving boxes on a still scene | 31.6 | 29.6 |
-  | A cut to an unlike picture (dark to bright) | the later frame, exactly | a mix |
-  | A cut between two look-alike pictures | a mix for one frame | a mix |
-
+- **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes with a known true middle frame, on Mesa's software renderer; `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
 - **Timing** (`host_present.c`): this file plays the daemon and Android. Checked: the order (in-between frame, then game frame), an overtaken frame is dropped with its buffer and fence given back, a small plane (the pointer) passes untouched, a released layer gets no late frame, a failing picture part passes frames through and switches itself off.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 
