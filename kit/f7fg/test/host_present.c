@@ -60,6 +60,8 @@ static int64_t vsync_ns = REFRESH_NS;    /* the panel's real refresh */
 static int64_t report_delay = 3000000LL; /* how long after taking a frame Android reports it */
 static int skip_vsyncs;                  /* Android misses this many refreshes: nothing is taken at them */
 static int generate_fails, draw_fails;
+static int64_t drawing_takes; /* time goes by inside the picture part, and frames reach the screen meanwhile */
+static void run_until(int64_t t);
 static int daemon_callbacks;
 static int generator_frames;
 static double stored_pos[2];
@@ -118,6 +120,7 @@ static int m_generate(f7fg_buffer *in, int in_fence, int w, int h, int steps, in
     assert(steps >= 1 && steps <= F7FG_STEPS_MAX);
     if (steps > 1) assert(generator_frames == 2);
     steps_seen[steps]++;
+    if (drawing_takes) run_until(clock_ns + drawing_takes);
     if (draw_fails) return 0;
     for (i = 1; i < steps + (copy_self ? 1 : 0); i++) {
         f7fg_buffer *b = &pool[pool_next];
@@ -232,6 +235,7 @@ static void reset_world(int64_t phase)
     open_fences = 0; generate_fails = draw_fails = 0; daemon_callbacks = 0; frames_sent = 0; skip_vsyncs = 0;
     generator_frames = 0;
     report_delay = 3000000LL;
+    drawing_takes = 0;
     vsync_ns = REFRESH_NS;
     memset(steps_seen, 0, sizeof(steps_seen));
     f7fg_present_watch(0);
@@ -514,6 +518,27 @@ int main(void)
         leak_check("faster panel");
         printf("ok   a panel that runs faster than stated is found out (%.1f ms): three in-between frames a game frame, no repeat in the last 2 s\n",
                (double)c.refresh_ns / 1e6);
+    }
+
+    /* 12d. The drawing takes 7 ms each time, and frames reach the screen meanwhile: their reports are handled
+            at once (a report that had to wait for the drawing would hang this test), and nothing repeats. */
+    {
+        int late;
+        reset_world(5000000LL);
+        drawing_takes = 7000000LL;
+        play(600, gap_uneven, clock_ns);
+        f7fg_present_counts(&c);
+        late = repeats(120, TAIL);
+        CHECK(in_order() && never_seen == 0, "slow drawing");
+        CHECK(late * 100 < (n_log - TAIL - 120) * 3, "slow drawing");
+        CHECK(c.queue_drops == 0 && c.real_dropped == 0, "slow drawing");
+        leak_check("slow drawing");
+        reset_world(5000000LL);
+        drawing_takes = 7000000LL;
+        play(120, gap30, clock_ns);
+        CHECK(in_order() && never_seen == 0 && repeats(6, TAIL) == 0, "slow drawing");
+        leak_check("slow drawing");
+        printf("ok   a drawing that takes 7 ms does not hold up the frames on their way: steady 30 no repeat, uneven %d of %d\n", late, 1200 - 120);
     }
 
     /* 13. The pointer's small plane passes untouched and does not disturb the game's stream. */

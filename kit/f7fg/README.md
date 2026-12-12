@@ -95,7 +95,7 @@ Also counted: frames in hand thrown away (the queue fell too far behind: a jump 
 
 **What it cannot do.** It cannot make a frame the game has not drawn yet: a game frame later than the frames in hand still leaves a repeat. In-between frames at a third or a quarter of the way are drawn from the same motion search as the halfway one; their quality at those points is not separately measured. At 120 Hz a 30 fps game would need three in-between frames a game frame, three times the GPU work.
 
-Desktop tests (`test/host_present.c`, 24 cases, with ASan and UBSan): this file now plays Android refresh by refresh (a transaction is taken at the first refresh at least 4 ms after it was applied, in order, and reported 3 ms later), and the picture part's stand-in buffers carry the game's time, so the screen's order and every repeat are checked.
+Desktop tests (`test/host_present.c`, 25 cases, with ASan and UBSan): this file now plays Android refresh by refresh (a transaction is taken at the first refresh at least 4 ms after it was applied, in order, and reported 3 ms later), and the picture part's stand-in buffers carry the game's time, so the screen's order and every repeat are checked.
 
 | Case (60 Hz unless said) | Result |
 |---|---|
@@ -109,6 +109,7 @@ Desktop tests (`test/host_present.c`, 24 cases, with ASan and UBSan): this file 
 | two frames 12 ms apart, then a 55 ms wait | none dropped, no repeat |
 | Android misses two refreshes | 2 booked as shown late, then smooth again |
 | Android's report 14 ms late | no doubling possible: the game's own frames are shown, every refresh booked as shown late, the delay named |
+| the drawing takes 7 ms, frames reach the screen meanwhile | their reports are handled at once (the drawing is done outside the timing's lock): steady 30 no repeat; uneven gaps, 5 of 1,080 refreshes repeat |
 | panel at 120 Hz, Android states 60 | found from the screen; three in-between frames a game frame |
 | 10 fps game | frames pass as they are; 95 refreshes booked to the game |
 

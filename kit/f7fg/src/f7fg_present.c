@@ -61,6 +61,7 @@ static struct {
     int tail_by_game;    /* handed over as its game frame came (the queue was empty), not as the frame before it was reported */
     f7fg_buffer *sent;   /* its buffer: a game frame that comes while it is on its way puts it on the daemon's transaction again */
     int fed;             /* the game frame before this one went through the queue */
+    uint64_t epoch;      /* goes up whenever the stream is forgotten: a drawing begun before that is thrown away */
     int64_t tail_latch;  /* when the one before it reached the screen, for the spacing */
     int64_t target;      /* the lead aimed for */
     unsigned calm;       /* game frames in a row that found the screen still fed */
@@ -80,6 +81,21 @@ static struct {
     unsigned refresh_n, refresh_head;
     int64_t panel_ns; /* the panel's refresh as Android states it, when the app passed it on */
 } S = { .lock = PTHREAD_MUTEX_INITIALIZER };
+
+/*
+ * The picture part takes one caller at a time. Drawing is done under this lock and not under S.lock, so that the
+ * report of a frame on screen, which sends the next one, never waits for a drawing or for a game frame's fence.
+ * Order: S.lock may be held when this is taken (a reset); this is never held when S.lock is taken.
+ */
+static pthread_mutex_t gen_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void reset_generator(int release)
+{
+    if (!S.ops.generator_reset) return;
+    pthread_mutex_lock(&gen_lock);
+    S.ops.generator_reset(release);
+    pthread_mutex_unlock(&gen_lock);
+}
 
 static void ring_add(struct ring *r, struct sample *store, unsigned size, int64_t at, int64_t ns)
 {
@@ -183,7 +199,8 @@ static void forget_stream(int release)
     drop_queue();
     S.have_prev = 0;
     S.sent = NULL; /* the picture part may give its buffers back */
-    if (S.ops.generator_reset) S.ops.generator_reset(release);
+    S.epoch++;
+    reset_generator(release);
 }
 
 static void smooth(int64_t *avg, int64_t value)
@@ -332,7 +349,8 @@ void f7fg_present_pause(int paused)
         if (S.ready && S.enabled) { /* the frames that wait go; the stored frames are forgotten, the memory stays */
             drop_queue();
             S.have_prev = 0;
-            if (S.ops.generator_reset) S.ops.generator_reset(0);
+            S.epoch++;
+            reset_generator(0);
         }
         forget_refresh(); /* held, the frames are a game frame each: their intervals say nothing about the refresh */
     }
@@ -433,6 +451,7 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
     int out_fences[F7FG_STEPS_MAX] = { -1, -1, -1, -1 };
     struct step head;
     int64_t now, gap, r, lead, late, base;
+    uint64_t epoch;
 
     pthread_mutex_lock(&S.lock);
     if (!S.ready || !(S.enabled || S.watch)) goto pass_and_forget;
@@ -517,7 +536,22 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
 
     /* A frame shown at once by the daemon's own transaction needs no copy; one that waits its turn does. */
     copy = !(idle && k == 1);
+    epoch = S.epoch;
+    pthread_mutex_unlock(&S.lock);
+    pthread_mutex_lock(&gen_lock);
     made = S.ops.generate(buffer, fence, width, height, k, copy, outs, out_fences);
+    pthread_mutex_unlock(&gen_lock);
+    pthread_mutex_lock(&S.lock);
+    if (epoch != S.epoch || !S.enabled || S.paused || S.layer != layer) {
+        /* The stream was ended, held or switched off while this was drawn: what was drawn is of no use. */
+        for (i = 0; i < made; i++) if (out_fences[i] >= 0) S.ops.close_fd(out_fences[i]);
+        forget_stream(0);
+        goto pass;
+    }
+    /* Frames may have reached the screen meanwhile, and the queue moved on. */
+    now = S.ops.now_ns();
+    idle = !S.in_flight && !S.tail_txn;
+    base = S.tail_due > S.last_latch ? S.tail_due : S.last_latch;
     if (made < 0) {
         S.counts.failed++;
         S.have_prev = 0;
