@@ -56,12 +56,7 @@
 - [#343](https://github.com/enjoyerofslop/droidplay-core/pull/343) “Octopath Traveler II is Playable – major issues on Android (Galaxy S25 Edge and Z Flip 7, through Hikari's first battle)” · 12 Nov 2026 · matches adreno-830
 - [#342](https://github.com/enjoyerofslop/droidplay-core/pull/342) “Android: task and mesh draws run in compute form on Qualcomm's driver, so Ocarina of Time's distant canopy isn't torn on the Adreno 840” · 12 Nov 2026 · matches ocarina-picture
 - [#319](https://github.com/enjoyerofslop/droidplay-core/pull/319) “Android: a prof\_now frame's pass timestamps after the pass ends, and pieces of a cut pass marked and summed” · 12 Nov 2026 · matches adreno-830
-- [#298](https://github.com/enjoyerofslop/droidplay-core/pull/298) “Android: a virtual memory pool's refused mapping no longer leaves a hole in its reservation, so Mario Kart World stops faulting when a …” · 12 Nov 2026 · matches adreno-830
-- [#182](https://github.com/enjoyerofslop/droidplay-core/pull/182) “Android: conditional rendering's report addresses kept in a growing set, and occlusion conditions read once landed, as on the Mac” · 12 Nov 2026 · matches ocarina-picture
 - [#172](https://github.com/enjoyerofslop/droidplay-core/pull/172) “Android: task / mesh draws in compute form on a GPU without VK\_EXT\_mesh\_shader” · 12 Nov 2026 · matches adreno-830
-- [#288](https://github.com/enjoyerofslop/droidplay-core/pull/288) “Android: a read-only storage buffer's chunk copy is bound again while the dirty tracker shows its pages unwritten, instead of being …” · 11 Nov 2026 · matches adreno-830
-- [#287](https://github.com/enjoyerofslop/droidplay-core/pull/287) “Ocarina of Time's row and note give its state for 0.8.0: lit with no kill on the Adreno 830 and 840, Xclipse and Mali, held at In-game, …” · 11 Nov 2026 · matches adreno-830
-- [#285](https://github.com/enjoyerofslop/droidplay-core/pull/285) “bench\_android.py calls a run "killed for memory" only for the low-memory killer's lines about the game” · 11 Nov 2026 · matches memory
 
 ## Issues and pull requests that match our questions
 
@@ -79,8 +74,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#408](https://github.com/enjoyerofslop/droidplay-core/issues/408) “Android: expose optional per-game frame-rate and pacing controls in the app UI” · open 13 Nov 2026 · matches frame-cap
 - [#376](https://github.com/enjoyerofslop/droidplay-core/pull/376) “Android: a SetRenderTargets that names the open pass's own targets keeps the pass open, and passes count why they end (no GPU change on …” · closed 13 Nov 2026 · matches adreno-830, ocarina-picture
 - [#241](https://github.com/enjoyerofslop/droidplay-core/pull/241) “Divinity is Playable – minor issues through Fort Joy's beach: the lifeboat's release mechanism is the way off the ship” · closed 13 Nov 2026 · matches adreno-830
-- [#325](https://github.com/enjoyerofslop/droidplay-core/pull/325) “Frame step: a frame late by a few ms at a hold its GPU fits does not step up, and a hold the GPU fits is tried from a longer one” · open 12 Nov 2026 · matches adreno-830
-- [#283](https://github.com/enjoyerofslop/droidplay-core/pull/283) “Android: image eviction follows memory pressure where the app may read it, so images a lookup can make again go before lmkd ends the game” · open 11 Nov 2026 · matches memory
 
 ## Code the research quotes
 

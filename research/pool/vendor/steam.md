@@ -43,6 +43,8 @@ What Steam lists for each game: the publisher's own announcements are [vendor]; 
 
 *Why it matters:* An Enhanced update can change what the first start needs (kit/wine/ENHANCED.md, STATE open item 3).
 
+- 11 Dec 2026 [vendor] [GTA+ Members Can Claim a Supercar and More in GTA Online](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119061) · Community Announcements
+  - Celebrate the holidays and gear up for the new year with a free-to-claim Benefactor LRC GT supercar decked out in seasonal colors with the green and red limited-time Terroil livery — available at The Vinewood Car Club showroom in GTA Online. GTA+ Members can also add a new matching Yeti-branded set …
 - 8 Dec 2026 [lead] [Steam Global Top Sellers for week of 1 Dec — 8 December 2026](https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1851095567591510) · SteamDB
   - Warhammer 40,000: Dawn of War IV ; \* Cyberpunk 2077 ; \* Red Dead Redemption 2 ; \* DRAGON QUEST MONSTERS: The Withered World ; \* EA SPORTS FC™ 27 ; \* Steam Deck ; \* HUNGER ; \* Warhammer 40,000: Darktide ; \* Grand Theft Auto V Enhanced ; \* Dirt Town ; \* excluding free to play games View top 100 on …
 - 4 Dec 2026 [vendor] [Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577383) · Community Announcements

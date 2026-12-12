@@ -39,5 +39,3 @@ Reports, not facts: what users or developers say, unchecked.
 - [#25](https://github.com/Droid-Deck/Drivers/pull/25) “Fetch every A8XX command stream through the KGSL alias” · closed 26 Nov 2026 · matches adreno-830, d3d12-arm
 - [#34](https://github.com/Droid-Deck/Drivers/pull/34) “tu/kgsl: VK\_EXT\_external\_memory\_host; ir3: lower leftover fmulz/fmadz” · open 25 Nov 2026 · matches adreno-830, d3d12-arm
 - [#21](https://github.com/Droid-Deck/Drivers/pull/21) “patches: add the Adreno 831 KGSL chip id (0x44050100)” · open 22 Nov 2026 · matches adreno-830
-- [#9](https://github.com/Droid-Deck/Drivers/issues/9) “subgroupShuffle with the same index in every invocation runs a ~32-iteration loop on A8XX (007 First Light at 6–7 FPS)” · closed 12 Nov 2026 · matches d3d12-arm
-- [#11](https://github.com/Droid-Deck/Drivers/pull/11) “fix(android): work around A850v2 compute texture-size corruption” · open 12 Nov 2026 · matches frame-generation

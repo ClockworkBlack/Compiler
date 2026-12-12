@@ -56,8 +56,6 @@
 - [#6147](https://github.com/FEX-Emu/FEX/pull/6147) “WOW64: Enable AVX support” · 21 Nov 2026 · matches "AVX"
 - [#6143](https://github.com/FEX-Emu/FEX/pull/6143) “FEXGetConfig: Use new LSE2Size field to see unaligned granulrity” · 20 Nov 2026 · matches adreno-830, "Oryon"
 - [#6139](https://github.com/FEX-Emu/FEX/pull/6139) “wow64/arm64ec: Stop tracking reserve only allocations” · 17 Nov 2026 · matches "arm64ec"
-- [#6125](https://github.com/FEX-Emu/FEX/pull/6125) “FEXMingwTests: Adds a synchronous fault test” · 11 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6123](https://github.com/FEX-Emu/FEX/pull/6123) “ARM64EC: Remove no longer needed CONTEXT\_ARM64\_FEX\_YMMSTATE flag” · 11 Nov 2026 · matches windows-arm, "arm64ec", "AVX"
 
 ## Issues and pull requests that match our questions
 

@@ -39,8 +39,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#22](https://github.com/pavelgajdo/Hokkaido/issues/22) “Mali GPU (Xiaomi 18 Fold, XRING O3, Mali-G2-Ultra-NX MC16): Fire Emblem: Fortune's Weave boots and compiles shaders but the picture is black” · closed 19 Nov 2026 · matches firmware
 - [#18](https://github.com/pavelgajdo/Hokkaido/issues/18) “\[VBug\] Ocarina Of Time never start and stuck on black screen in my REDMAGIC 10 PRO, SD 8 elite, 16 Gb RAM” · closed 16 Nov 2026 · matches adreno-830
 - [#12](https://github.com/pavelgajdo/Hokkaido/issues/12) “Black Screen Redmagic 8 Elite Gen 5” · closed 12 Nov 2026 · matches adreno-830
-- [#9](https://github.com/pavelgajdo/Hokkaido/issues/9) “Overheating with sd778g” · closed 11 Nov 2026 · matches heat
-- [#7](https://github.com/pavelgajdo/Hokkaido/issues/7) “\[Crash\] PRAGMATA crashes” · open 11 Nov 2026 · matches adreno-830
 
 ## Code the research quotes
 

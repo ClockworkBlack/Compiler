@@ -2161,7 +2161,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 112,
+    "count": 132,
     "matches": [
      {
       "date": "2026-12-08",
@@ -2265,12 +2265,12 @@
       "chain-inbox/pool/pool.json",
       "research/13-banana-native/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "6d6cfc2404f5",
+     "date": "2026-12-11",
      "path": "android",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
     },
     "android:android/GUI.md": {
@@ -2370,24 +2370,24 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "ae08b9943f77",
+     "date": "2026-12-11",
      "path": "android/app/src/main/java/dev/nxnative/android/GameActivity.java",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Restore indexed RomFS mounts for flattened Xenoblade X packs",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Prefs.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "7f1c9c0eefc7",
-     "date": "2026-12-05",
+     "commit": "c2607ec17922",
+     "date": "2026-12-09",
      "path": "android/app/src/main/java/dev/nxnative/android/Prefs.java",
      "ref": "android",
      "status": "ok",
-     "title": "vk_android: Keep GPU clock up is the floor only on host-DCVS KGSL",
+     "title": "Launcher: Frame generation is Off, Native FG or LSFG",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/Prefs.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Readiness.java": {
@@ -2406,12 +2406,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "a99cc5cf0ddd",
-     "date": "2026-12-01",
+     "commit": "b5cdfd6e16da",
+     "date": "2026-12-11",
      "path": "android/app/src/main/java/dev/nxnative/android/SidePanel.java",
      "ref": "android",
      "status": "ok",
-     "title": "android: scan and remove virtual amiibo from the game menu",
+     "title": "Translate the resolution labels and notes",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/SidePanel.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/SkipNotice.java": {
@@ -2430,12 +2430,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "4b9618737f87",
-     "date": "2026-12-03",
+     "commit": "b5cdfd6e16da",
+     "date": "2026-12-11",
      "path": "android/app/src/main/res/values/strings.xml",
      "ref": "android",
      "status": "ok",
-     "title": "Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends",
+     "title": "Translate the resolution labels and notes",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/res/values/strings.xml"
     },
     "android:android/tools/nxctl.sh": {
@@ -2531,12 +2531,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "19856c6c932a",
-     "date": "2026-12-07",
+     "commit": "6d6cfc2404f5",
+     "date": "2026-12-11",
      "path": "dm/games/README.md",
      "ref": "android",
      "status": "ok",
-     "title": "hle_fpslock: a mode pair row needs both setters' gates",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
     },
     "android:dm/gfx/vk_android/vka_draw.c": {
@@ -2547,24 +2547,24 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "404f41ad318e",
-     "date": "2026-12-04",
+     "commit": "e39c1770d6eb",
+     "date": "2026-12-10",
      "path": "dm/gfx/vk_android/vka_draw.c",
      "ref": "android",
      "status": "ok",
-     "title": "Preserve direct triangle-list restart on Android Vulkan",
+     "title": "Fix Unreal allocator and Vulkan compute replay on Android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
     },
     "android:dm/gfx/vk_android/vka_exec.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
-     "date": "2026-12-04",
+     "commit": "9ad5c2c8da8b",
+     "date": "2026-12-10",
      "path": "dm/gfx/vk_android/vka_exec.c",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Vulkan: share zeroed linear backing for sparse texture fallbacks",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
     },
     "android:dm/gfx/vk_android/vka_memu.c": {
@@ -2607,24 +2607,24 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "75649b0d9e41",
+     "date": "2026-12-09",
      "path": "dm/gfx/vk_android/vka_present.c",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Keep experimental display pacing separate from VRR capability",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_present.c"
     },
     "android:dm/gfx/vk_android/vka_pso.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
-     "date": "2026-12-04",
+     "commit": "f99fdc906458",
+     "date": "2026-12-11",
      "path": "dm/gfx/vk_android/vka_pso.c",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Drop prewarm records of an earlier shader library without a skipped-draw line",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_pso.c"
     },
     "android:dm/gfx/vk_android/vka_psogate.h": {
@@ -2655,24 +2655,24 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "caf9f7198839",
-     "date": "2026-12-06",
+     "commit": "341c7eba1dd7",
+     "date": "2026-12-10",
      "path": "dm/gfx/vk_android/vka_tex.c",
      "ref": "android",
      "status": "ok",
-     "title": "Find a texture cache prune's texture IDs in one registry pass",
+     "title": "Use integer-compatible samplers for Vulkan combined image bindings",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
     },
     "android:dm/gfx/vk_android/vka_worker.c": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "62691c0db518",
-     "date": "2026-12-08",
+     "commit": "7d7f7e2aea97",
+     "date": "2026-12-09",
      "path": "dm/gfx/vk_android/vka_worker.c",
      "ref": "android",
      "status": "ok",
-     "title": "Bind Android acquire fences to the presents they track",
+     "title": "GPU breadcrumbs: print from a locked copy, and drop the verdict",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_worker.c"
     },
     "android:dm/host/hle_fs.c": {
@@ -2681,12 +2681,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/01-symptoms-causes-fixes.md"
      ],
-     "commit": "1631b1f3d154",
-     "date": "2026-12-04",
+     "commit": "ae08b9943f77",
+     "date": "2026-12-11",
      "path": "dm/host/hle_fs.c",
      "ref": "android",
      "status": "ok",
-     "title": "Report Horizon upgrade and application error codes on Android",
+     "title": "Restore indexed RomFS mounts for flattened Xenoblade X packs",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs": {
@@ -2776,12 +2776,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "7fa1d881fdf6",
+     "date": "2026-12-09",
      "path": "docs/advanced_settings.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Merge pull request 'Port Unity vblank and Android display pacing' (#925) from android-fixes/port-presentation-pacing into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
     },
     "android:docs/agents/04-graphics.md": {
@@ -2828,12 +2828,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "6d6cfc2404f5",
+     "date": "2026-12-11",
      "path": "docs/agents/symptoms.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
     },
     "android:docs/env_switches.tsv": {
@@ -2849,12 +2849,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "64159838d676",
-     "date": "2026-12-08",
+     "commit": "9ad5c2c8da8b",
+     "date": "2026-12-10",
      "path": "docs/env_switches.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …",
+     "title": "Vulkan: share zeroed linear backing for sparse texture fallbacks",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
     },
     "android:docs/guides/pc-mac-packing.md": {
@@ -2946,24 +2946,24 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "caf9f7198839",
-     "date": "2026-12-06",
+     "commit": "9ad5c2c8da8b",
+     "date": "2026-12-10",
      "path": "docs/reference/memory.md",
      "ref": "android",
      "status": "ok",
-     "title": "Find a texture cache prune's texture IDs in one registry pass",
+     "title": "Vulkan: share zeroed linear backing for sparse texture fallbacks",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
     },
     "android:docs/reference/movies.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "f20a6df4d45b",
-     "date": "2026-12-01",
+     "commit": "bb2aab4be45f",
+     "date": "2026-12-10",
      "path": "docs/reference/movies.md",
      "ref": "android",
      "status": "ok",
-     "title": "runtime: complete Peanuts font, audio, allocation, and pool ports",
+     "title": "Preserve H.264 parameter sets in decoder initialization",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/movies.md"
     },
     "android:docs/reference/nvn-objects.md": {
@@ -2975,12 +2975,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "404f41ad318e",
-     "date": "2026-12-04",
+     "commit": "6f5a19d2dd86",
+     "date": "2026-12-11",
      "path": "docs/reference/nvn-objects.md",
      "ref": "android",
      "status": "ok",
-     "title": "Preserve direct triangle-list restart on Android Vulkan",
+     "title": "Fix Kirby Air Riders rendering setup and expose its native resolutions",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
     },
     "android:docs/reference/packing.md": {
@@ -2990,12 +2990,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "0e001d334c4f",
-     "date": "2026-12-04",
+     "commit": "6d6cfc2404f5",
+     "date": "2026-12-11",
      "path": "docs/reference/packing.md",
      "ref": "android",
      "status": "ok",
-     "title": "Select complete Switch 2 updates and fix Unreal shader discovery",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
     },
     "android:docs/reference/rendering.md": {
@@ -3009,12 +3009,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "df65868ace6c",
-     "date": "2026-12-07",
+     "commit": "f99fdc906458",
+     "date": "2026-12-11",
      "path": "docs/reference/rendering.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Keep player values out of the launcher's [adv], env, build and arg log lines' (#863) from cr1stian/BananaNative:fix/launcher-log-values …",
+     "title": "Drop prewarm records of an earlier shader library without a skipped-draw line",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
     },
     "android:docs/reference/services.md": {
@@ -3023,12 +3023,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "6c9c2cf04a4b",
-     "date": "2026-12-05",
+     "commit": "ae08b9943f77",
+     "date": "2026-12-11",
      "path": "docs/reference/services.md",
      "ref": "android",
      "status": "ok",
-     "title": "Test runs: the stall watchdog counts no stall while a library applet waits for the player",
+     "title": "Restore indexed RomFS mounts for flattened Xenoblade X packs",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
     },
     "android:docs/reference/shaders.md": {
@@ -3040,12 +3040,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "eb967f5def43",
-     "date": "2026-12-06",
+     "commit": "6d6cfc2404f5",
+     "date": "2026-12-11",
      "path": "docs/reference/shaders.md",
      "ref": "android",
      "status": "ok",
-     "title": "Rewrite half-subgroup shuffles of a constant lane as broadcasts on Turnip",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
     },
     "android:docs/reference/threads.md": {
@@ -3054,12 +3054,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "032fae106d1d",
-     "date": "2026-12-04",
+     "commit": "2a5184c37d1e",
+     "date": "2026-12-11",
      "path": "docs/reference/threads.md",
      "ref": "android",
      "status": "ok",
-     "title": "Port exclusive exchange, jump-table and sideways Joy-Con fixes",
+     "title": "Inherit the guest creator floating-point state in CreateThread",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md"
     },
     "android:docs/settings.md": {
@@ -3716,7 +3716,7 @@
       "chain-inbox/pool/README.md",
       "chain-inbox/pool/pool.json"
      ],
-     "date": "2026-12-06",
+     "date": "2026-12-12",
      "kind": "pull",
      "state": "open",
      "title": "vk_android: look ahead across RenderControl conditions in mesh compute emulation",
@@ -4164,9 +4164,9 @@
       "research/fps/notes/cross-framegen-upscaling.md",
       "research/fps/notes/verification/cross-framegen-upscaling.verify.md"
      ],
-     "date": "2026-12-07",
+     "date": "2026-12-11",
      "kind": "pull",
-     "state": "open",
+     "state": "closed",
      "title": "vk_android,android: opt-in AMD FSR 4.0.2 ML Frame Generation on Hexagon HTP NPU (with ADPF & thermal relief)",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703"
     },
@@ -4795,7 +4795,7 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-10",
+     "date": "2026-12-12",
      "key": "#932",
      "kind": "pull",
      "state": "open",
@@ -4807,7 +4807,7 @@
      ]
     },
     {
-     "date": "2026-12-10",
+     "date": "2026-12-12",
      "key": "#930",
      "kind": "pull",
      "state": "open",
@@ -4823,6 +4823,29 @@
      ]
     },
     {
+     "date": "2026-12-12",
+     "key": "#888",
+     "kind": "issue",
+     "state": "open",
+     "title": "Star Fox: Prepare is killed by lmkd (\"critical pressure\") at 3.4–4.8 GB on a 16 GB AYN Thor with ~12 GB free",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/888",
+     "why": [
+      "memory"
+     ]
+    },
+    {
+     "date": "2026-12-12",
+     "key": "#820",
+     "kind": "issue",
+     "state": "open",
+     "title": "vk_android: replay CPU cost per draw (~sets: walk) regressed between a15d676b and b301579e on Adreno 840",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/820",
+     "why": [
+      "adreno-830",
+      "\"8 Elite\""
+     ]
+    },
+    {
      "date": "2026-12-09",
      "key": "#890",
      "kind": "issue",
@@ -4833,17 +4856,6 @@
       "adreno-830",
       "\"Adreno 830\"",
       "\"Kokiri\""
-     ]
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#888",
-     "kind": "issue",
-     "state": "open",
-     "title": "Star Fox: Prepare is killed by lmkd (\"critical pressure\") at 3.4–4.8 GB on a 16 GB AYN Thor with ~12 GB free",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/888",
-     "why": [
-      "memory"
      ]
     },
     {
@@ -4868,18 +4880,6 @@
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/821",
      "why": [
       "\"frame generation\""
-     ]
-    },
-    {
-     "date": "2026-12-04",
-     "key": "#820",
-     "kind": "issue",
-     "state": "open",
-     "title": "vk_android: replay CPU cost per draw (~sets: walk) regressed between a15d676b and b301579e on Adreno 840",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/820",
-     "why": [
-      "adreno-830",
-      "\"8 Elite\""
      ]
     },
     {
@@ -4918,6 +4918,54 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-12",
+     "key": "#944",
+     "title": "Add Android bring-up for Tears of the Kingdom Switch 2 Edition",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/944"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#943",
+     "title": "Fix the Android translator NativeAOT build",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/943"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#942",
+     "title": "Drop obsolete shader prewarm records",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/942"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#941",
+     "title": "Support Pokopia 3.0.0 alongside 2.0.1",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/941"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#939",
+     "title": "Restore indexed RomFS mounts for flattened Xenoblade X packs",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/939"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#936",
+     "title": "Fix Kirby Air Riders rendering setup and expose native resolutions",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/936"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#935",
+     "title": "Inherit the guest creator floating-point state in CreateThread",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/935"
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#934",
+     "title": "Read KPKA v4.2 hash tables before archive blocks",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/934"
+    },
     {
      "date": "2026-12-10",
      "key": "#928",
@@ -5049,54 +5097,6 @@
      "key": "#905",
      "title": "Validate NVN descriptor pool ranges and registrations",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/905"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#904",
-     "title": "Preserve NVN sampler LOD precedence on Vulkan",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/904"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#903",
-     "title": "Replay first-invocation compute stores before Vulkan dispatch",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/903"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#902",
-     "title": "Update shader interpolation, trig rounding and exact float guards",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/902"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#901",
-     "title": "Update the vendored translator for Ampere FP64 and shadow registers",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/901"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#900",
-     "title": "Resolve automatic local wireless IDs from control.nacp",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/900"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#899",
-     "title": "Return the starting text when the inline keyboard appears",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/899"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#898",
-     "title": "Read LZ4B extents in NUP containers",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/898"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#897",
-     "title": "Recover a NUP program RomFS when its index is omitted",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/897"
     }
    ],
    "name": "Banana Native",
@@ -8110,17 +8110,6 @@
      "why": [
       "heat"
      ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#15010",
-     "kind": "pull",
-     "state": "open",
-     "title": "GBA touchscreen buttons and initial scaling",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/15010",
-     "why": [
-      "\"Android\""
-     ]
     }
    ],
    "merged": [
@@ -8841,28 +8830,6 @@
      "why": [
       "adreno-830"
      ]
-    },
-    {
-     "date": "2026-11-12",
-     "key": "#9",
-     "kind": "issue",
-     "state": "closed",
-     "title": "subgroupShuffle with the same index in every invocation runs a ~32-iteration loop on A8XX (007 First Light at 6–7 FPS)",
-     "url": "https://github.com/Droid-Deck/Drivers/issues/9",
-     "why": [
-      "d3d12-arm"
-     ]
-    },
-    {
-     "date": "2026-11-12",
-     "key": "#11",
-     "kind": "pull",
-     "state": "open",
-     "title": "fix(android): work around A850v2 compute texture-size corruption",
-     "url": "https://github.com/Droid-Deck/Drivers/pull/11",
-     "why": [
-      "frame-generation"
-     ]
     }
    ],
    "merged": [],
@@ -9269,28 +9236,6 @@
      "why": [
       "adreno-830"
      ]
-    },
-    {
-     "date": "2026-11-12",
-     "key": "#325",
-     "kind": "pull",
-     "state": "open",
-     "title": "Frame step: a frame late by a few ms at a hold its GPU fits does not step up, and a hold the GPU fits is tried from a longer one",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/325",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#283",
-     "kind": "pull",
-     "state": "open",
-     "title": "Android: image eviction follows memory pressure where the app may read it, so images a lookup can make again go before lmkd ends the game",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/283",
-     "why": [
-      "memory"
-     ]
     }
    ],
    "merged": [
@@ -9460,56 +9405,11 @@
     },
     {
      "date": "2026-11-12",
-     "key": "#298",
-     "title": "Android: a virtual memory pool's refused mapping no longer leaves a hole in its reservation, so Mario Kart World stops faulting when a later mapping lands there",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/298",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-12",
-     "key": "#182",
-     "title": "Android: conditional rendering's report addresses kept in a growing set, and occlusion conditions read once landed, as on the Mac",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/182",
-     "why": [
-      "ocarina-picture"
-     ]
-    },
-    {
-     "date": "2026-11-12",
      "key": "#172",
      "title": "Android: task / mesh draws in compute form on a GPU without VK_EXT_mesh_shader",
      "url": "https://github.com/enjoyerofslop/droidplay-core/pull/172",
      "why": [
       "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#288",
-     "title": "Android: a read-only storage buffer's chunk copy is bound again while the dirty tracker shows its pages unwritten, instead of being compared at every bind",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/288",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#287",
-     "title": "Ocarina of Time's row and note give its state for 0.8.0: lit with no kill on the Adreno 830 and 840, Xclipse and Mali, held at In-game, blocked by the frame rate",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/287",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#285",
-     "title": "bench_android.py calls a run \"killed for memory\" only for the low-memory killer's lines about the game",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/285",
-     "why": [
-      "memory"
      ]
     }
    ],
@@ -11143,27 +11043,6 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#6125",
-     "title": "FEXMingwTests: Adds a synchronous fault test",
-     "url": "https://github.com/FEX-Emu/FEX/pull/6125",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#6123",
-     "title": "ARM64EC: Remove no longer needed CONTEXT_ARM64_FEX_YMMSTATE flag",
-     "url": "https://github.com/FEX-Emu/FEX/pull/6123",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\"",
-      "\"AVX\""
-     ]
     }
    ],
    "name": "FEX",
@@ -11756,8 +11635,36 @@
   },
   "gamenative": {
    "commits": {
-    "count": 53,
+    "count": 57,
     "matches": [
+     {
+      "date": "2026-12-11",
+      "sha": "54d010e741b1",
+      "title": "Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319 (#2609)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/54d010e741b1aa274b1fe5304a06b57fb0cf7857",
+      "why": [
+       "gtav-activation",
+       "\"Rockstar\""
+      ]
+     },
+     {
+      "date": "2026-12-11",
+      "sha": "90447ce0cdad",
+      "title": "Gamescope: send the 32-bit CPU list only when it was set explicitly (#2608)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/90447ce0cdadadea2888af36bb2e144c51aeb100",
+      "why": [
+       "\"Gamescope\""
+      ]
+     },
+     {
+      "date": "2026-12-11",
+      "sha": "2be517fb5469",
+      "title": "Ubisoft helper 20261211.1 and vkd3d-proton 3.2 in the manifest (#2607)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/2be517fb5469b527d0d07c781a20afbe6e8a88e2",
+      "why": [
+       "\"vkd3d\""
+      ]
+     },
      {
       "date": "2026-12-10",
       "sha": "8b250a80f35e",
@@ -11874,12 +11781,12 @@
       "research/fps/notes/verification/device-samsung-software-levers.verify.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "38de1939c6b0",
-     "date": "2026-11-26",
+     "commit": "1d4fd719a1d4",
+     "date": "2026-12-09",
      "path": "app/src/main/AndroidManifest.xml",
      "ref": "master",
      "status": "ok",
-     "title": "EA and Ubisoft as standalone stores; Rockstar titles owned on Epic (#2509)",
+     "title": "Save upload waits for a connection after an offline exit (#2595)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/AndroidManifest.xml"
     },
     "master:app/src/main/java/app/gamenative/PrefManager.kt": {
@@ -12035,12 +11942,12 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "24d3c3645ab6",
-     "date": "2026-12-06",
+     "commit": "43caf4fb7796",
+     "date": "2026-12-10",
      "path": "app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Redistributables: give VC++ 2005/2008 OpenMP and MFC their side-by-side assembly (#2579)",
+     "title": "Fix tModLoader and other games that depend on a base game (#2600)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/BestConfigService.kt": {
@@ -12127,12 +12034,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "34f3bddd13d8",
-     "date": "2026-12-01",
+     "commit": "ab4cf4a2051f",
+     "date": "2026-12-10",
      "path": "app/src/main/java/com/winlator/container/Container.java",
      "ref": "master",
      "status": "ok",
-     "title": "Experimental build: x86-64 Wine processes in an ARM64EC container (#2548)",
+     "title": "Epic: x86-64 processes setting for Epic games (#2599)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/container/Container.java"
     },
     "master:app/src/main/java/com/winlator/contents/AdrenotoolsManager.java": {
@@ -12302,12 +12209,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "bc55a73a9633",
-     "date": "2026-12-08",
+     "commit": "43caf4fb7796",
+     "date": "2026-12-10",
      "path": "app/src/main/res/values/strings.xml",
      "ref": "master",
      "status": "ok",
-     "title": "Epic: ask to accept pending terms at sign-in and before launch (#2588)",
+     "title": "Fix tModLoader and other games that depend on a base game (#2600)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
     },
     "master:manifest.json": {
@@ -12322,12 +12229,12 @@
       "research/fps/notes/verification/gtav-translation-stack.verify.md",
       "research/upstream-dxvk/sources.md"
      ],
-     "commit": "08dcfa27b1e3",
-     "date": "2026-12-08",
+     "commit": "2be517fb5469",
+     "date": "2026-12-11",
      "path": "manifest.json",
      "ref": "master",
      "status": "ok",
-     "title": "Proton 11.0-3 rebuild 2 in the manifest and the default for new containers (#2590)",
+     "title": "Ubisoft helper 20261211.1 and vkd3d-proton 3.2 in the manifest (#2607)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/manifest.json"
     }
    },
@@ -13315,6 +13222,33 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-11",
+     "key": "#2613",
+     "kind": "pull",
+     "state": "open",
+     "title": "Gamescope: lower CPU and GPU usage, and fix start-up and HDR on Android 17",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2613",
+     "why": [
+      "adreno-830",
+      "\"Adreno 830\"",
+      "\"8 Elite\"",
+      "\"Android 17\"",
+      "\"Gamescope\""
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#2612",
+     "kind": "pull",
+     "state": "open",
+     "title": "Emulation: run cross86 in place of FEXCore on arm64ec prefixes",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2612",
+     "why": [
+      "windows-arm",
+      "\"arm64ec\""
+     ]
+    },
+    {
      "date": "2026-12-01",
      "key": "#2546",
      "kind": "pull",
@@ -13492,6 +13426,41 @@
    ],
    "merged": [
     {
+     "date": "2026-12-11",
+     "key": "#2609",
+     "title": "Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2609",
+     "why": [
+      "gtav-activation",
+      "\"Rockstar\"",
+      "\"GTA\""
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#2608",
+     "title": "Gamescope: send the 32-bit CPU list only when it was set explicitly",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2608",
+     "why": [
+      "\"Gamescope\""
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#2607",
+     "title": "Ubisoft helper 20261211.1 and vkd3d-proton 3.2 in the manifest",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2607",
+     "why": [
+      "\"vkd3d\""
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "key": "#2605",
+     "title": "Ubisoft helper 20261211: Rayman Legends Retold",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2605"
+    },
+    {
      "date": "2026-12-10",
      "key": "#2603",
      "title": "Rockstar helper archive 20261210: Social Club 2.4.0.319",
@@ -13665,33 +13634,6 @@
      "key": "#2528",
      "title": "Optimize: a goal is offered once the game has run, and every skipped key says why",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2528"
-    },
-    {
-     "date": "2026-11-27",
-     "key": "#2524",
-     "title": "Steam: playtime and in-game status in gamescope sessions",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2524",
-     "why": [
-      "\"Gamescope\""
-     ]
-    },
-    {
-     "date": "2026-11-27",
-     "key": "#2523",
-     "title": "HTML5: Electron pages served over https on WebViews without profile support",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2523"
-    },
-    {
-     "date": "2026-11-27",
-     "key": "#2522",
-     "title": "Play: a plan bought while signed out reaches the account at sign-in",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2522"
-    },
-    {
-     "date": "2026-11-27",
-     "key": "#2521",
-     "title": "Ubisoft: fill {AppId} in a game's launch arguments",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2521"
     }
    ],
    "name": "GameNative",
@@ -15708,28 +15650,6 @@
      "state": "closed",
      "title": "Black Screen Redmagic 8 Elite Gen 5",
      "url": "https://github.com/pavelgajdo/Hokkaido/issues/12",
-     "why": [
-      "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#9",
-     "kind": "issue",
-     "state": "closed",
-     "title": "Overheating with sd778g",
-     "url": "https://github.com/pavelgajdo/Hokkaido/issues/9",
-     "why": [
-      "heat"
-     ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#7",
-     "kind": "issue",
-     "state": "open",
-     "title": "[Crash] PRAGMATA crashes",
-     "url": "https://github.com/pavelgajdo/Hokkaido/issues/7",
      "why": [
       "adreno-830"
      ]
@@ -22699,6 +22619,17 @@
    },
    "label": "doc",
    "matches": [
+    {
+     "date": "2026-12-12",
+     "key": "#167",
+     "kind": "pull",
+     "state": "open",
+     "title": "ntdll: retry free-area search within the effective address bounds",
+     "url": "https://github.com/GameNative/proton-wine/pull/167",
+     "why": [
+      "\"arm64ec\""
+     ]
+    },
     {
      "date": "2026-12-03",
      "key": "#159",
