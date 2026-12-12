@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Fifty-two patches (0001–0052) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Fifty-three patches (0001–0053) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -155,6 +155,8 @@ and waits for it and its wineserver to exit, so the registry is written before t
 **Patch 0050: GameNative's own Rockstar sign-in, brought up to date.** GameNative has a stand-in for Rockstar's launcher that signs in through an Android window, with no Chromium under Wine. Upstream moved its helper archive to `20261210` and `20261211` on 10 and 11 Dec (#2603, #2609: *sign-in on Social Club 2.4.0.319*), the Social Club version the phone's launcher updated itself to; our base `c1dc119` still had `20261126.2`. The patch takes `20261211` (the only upstream change in the Rockstar code since `c1dc119`), and the container variable `F7_ROCKSTAR_STANDIN` (any value) makes GTA V's pre-start leave Exec Arguments at `-nobattleye`, so the stand-in runs although Rockstar's launcher is installed. Enhanced has never run with the stand-in; Legacy's was refused the title's token (chain D8.1). Not yet run.
 
 **Patch 0051: the stand-in switch that works.** Our own patch 0008 switched GameNative's stand-in off for the whole side-by-side app, so 0050's variable only changed Exec Arguments: in the 21:10 run `PlayGTAV.exe -nobattleye` ran Rockstar's installer (`Redistributables\Rockstar-Games-Launcher.exe /s /t`), which stopped with *Please close down the Rockstar Games Launcher before running this installer* (the service was running) and then *Unable to install prerequisites*. `F7_ROCKSTAR_STANDIN` now clears 0008's switch, a marker file keeps it cleared from app start, and the Rockstar-service pre-start is skipped. At the first Play after installing, the switch flips during the start: if no sign-in window comes, press Play once more. Not yet run.
+
+**Patch 0053: the Steam host in the launch trace.** The trace line `SteamBootstrap.start rc=0 (logged on)` only means the settings were stored (`start` returns 0 whatever happens). The process that Wine's Steam library talks to is started by `prepareApp`, which returned silently in five places, and Rockstar's launcher failed with "Steam failed to initialize" in 3 of 9 starts (chain-inbox ERD27). Now each exit is a trace line `steam host: …`, the host's alive and status values are written when they change (sampled every 2 s for 3 minutes), and at the end of the session the last 20 lines of its log for this launch are written to the trace (they may hold the Steam account name: read before sharing).
 
 **Patch 0052: the logs where they can be found.** 0049's copies (`*.log` in the subfolder `rockstar-logs`) were reported by the trace but could not be found on the phone. They are now written flat, beside `launch-trace.txt`, each named `rockstar-….txt`.
 

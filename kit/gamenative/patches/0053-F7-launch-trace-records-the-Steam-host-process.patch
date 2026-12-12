@@ -1,0 +1,129 @@
+From 35eba459200dfa41e2b43822b0c69d6fd8a0e784 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 03:39:12 +0000
+Subject: [PATCH] F7: the launch trace records the Steam host process (why
+ Steam failed to initialize for Rockstar's launcher)
+
+prepareApp() gave up silently in five places and the trace's 'SteamBootstrap.start rc=0 (logged on)' only means the settings were stored. Each exit is now a trace line, the host's state is sampled every 2 s for 3 minutes, and at the end of the session the last 20 lines of its log of this launch are written to the trace.
+---
+ .../java/app/gamenative/SteamBootstrap.kt     | 72 +++++++++++++++++--
+ .../BionicProgramLauncherComponent.java       |  1 +
+ 2 files changed, 68 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/SteamBootstrap.kt b/app/src/main/java/app/gamenative/SteamBootstrap.kt
+index 6a43319..076c379 100644
+--- a/app/src/main/java/app/gamenative/SteamBootstrap.kt
++++ b/app/src/main/java/app/gamenative/SteamBootstrap.kt
+@@ -124,7 +124,10 @@ object SteamBootstrap {
+         stopHost()
+ 
+         val hostBin = File(cfg.context.applicationInfo.nativeLibraryDir, "libsteambootstrap.so")
+-        if (!hostBin.exists()) return
++        if (!hostBin.exists()) { f7Note("prepareApp($appId): libsteambootstrap.so MISSING, no Steam host started"); return }
++        f7Log = File(cfg.context.cacheDir, "sb_host.log")
++        f7LogStart = f7Log?.let { if (it.exists()) it.length() else 0L } ?: 0L
++        f7T0 = System.currentTimeMillis()
+ 
+         val readyFile = File(cfg.context.cacheDir, "sb_host_ready").apply {
+             delete()
+@@ -151,22 +154,81 @@ object SteamBootstrap {
+             if (cfg.steamId64 != 0L) put("SB_STEAMID64", cfg.steamId64.toString())
+         }
+ 
+-        val proc = try { pb.start() } catch (_: Throwable) { return }
++        val proc = try { pb.start() } catch (t: Throwable) { f7Note("prepareApp($appId): the Steam host did not start ($t)"); return }
+         hostProcess = proc
++        f7Proc = proc
++        f7Note("prepareApp($appId): Steam host started, pid ${pidOf(proc)}")
++        f7Watch(proc)
+ 
+         val deadline = System.currentTimeMillis() + 60_000
+         while (System.currentTimeMillis() < deadline) {
+-            if (!proc.isAlive) return
++            if (!proc.isAlive) { f7Note("prepareApp($appId): the Steam host exited early, status ${getProcessStatus()}"); return }
+ 
+             val status = getProcessStatus()
+             when (status) {
+-                is ProcessStatus.Ready -> return
+-                is ProcessStatus.Failed, is ProcessStatus.Closed -> return
++                is ProcessStatus.Ready -> { f7Note("prepareApp($appId): Steam host READY"); return }
++                is ProcessStatus.Failed, is ProcessStatus.Closed -> { f7Note("prepareApp($appId): Steam host status $status"); return }
+                 is ProcessStatus.Init -> {}
+             }
+ 
+             try { Thread.sleep(100) } catch (_: InterruptedException) { return }
+         }
++        f7Note("prepareApp($appId): no READY after 60 s, status ${getProcessStatus()}")
++    }
++
++    // F7 diagnostic (12 Dec 2026): the launch trace's "SteamBootstrap.start rc=0 (logged on)" only means the settings were stored;
++    // the Steam host process that the game's Steam library talks to is started by prepareApp, which gave up silently in five places.
++    @Volatile private var f7LogStart = 0L
++    @Volatile private var f7Log: File? = null
++    @Volatile private var f7Proc: Process? = null
++    @Volatile private var f7T0 = 0L
++
++    private fun f7Note(what: String) {
++        runCatching {
++            val ms = if (f7T0 > 0) System.currentTimeMillis() - f7T0 else 0L
++            app.gamenative.f7.F7Trace.step("steam host", "$what (+${ms} ms)")
++        }
++    }
++
++    private fun f7Status(): String {
++        val f = f7Log?.parentFile?.let { File(it, "sb_host_ready") } ?: return "unknown"
++        return if (f.exists()) runCatching { f.readText().trim() }.getOrDefault("?") else "no ready file"
++    }
++
++    /** Writes a change of the host's state to the trace, sampled every 2 s for 3 minutes. */
++    private fun f7Watch(proc: Process) {
++        Thread {
++            var last = ""
++            val end = System.currentTimeMillis() + 180_000
++            while (System.currentTimeMillis() < end) {
++                val now = "alive=${proc.isAlive} status=${f7Status()}"
++                if (now != last) { f7Note(now); last = now }
++                try { Thread.sleep(2000) } catch (_: InterruptedException) { return@Thread }
++            }
++        }.apply { isDaemon = true; name = "f7-steam-host-watch" }.start()
++    }
++
++    /** Called at the end of a session: the host's state and what it wrote to its log during this launch (last 20 lines). May hold the Steam account name. */
++    @JvmStatic
++    fun f7Report() {
++        val log = f7Log ?: return
++        runCatching {
++            val p = f7Proc
++            val text = if (log.exists()) {
++                java.io.RandomAccessFile(log, "r").use { raf ->
++                    val from = f7LogStart.coerceIn(0L, raf.length())
++                    val n = (raf.length() - from).coerceAtMost(16_000L).toInt()
++                    raf.seek(raf.length() - n)
++                    ByteArray(n).also { raf.readFully(it) }.toString(Charsets.UTF_8)
++                }
++            } else ""
++            val lines = text.lines().filter { it.isNotBlank() }.takeLast(20)
++            app.gamenative.f7.F7Trace.step(
++                "steam host",
++                "at the end: alive=${p?.isAlive} status=${f7Status()}; its log of this launch has ${lines.size} line(s) (last 20, may hold the account name)" +
++                    lines.joinToString("") { "\n          " + it.take(300) },
++            )
++        }
+     }
+ 
+     fun getProcessStatus(): ProcessStatus {
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 8c4bfe0..891f7a6 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -192,6 +192,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+     public void stop() {
+         synchronized (lock) {
+             // Before any SIGKILL: wineserver must exit by itself to write the registry (F7, 11 Dec 2026).
++            app.gamenative.SteamBootstrap.f7Report();
+             int asked = ProcessHelper.stopWineserversGracefully(3000);
+             app.gamenative.f7.F7Trace.step("wineserver stop", asked == 0 ? "none running" : "SIGTERM to " + asked + " (writes the registry), then the usual kill");
+             if (pid != -1) {
+-- 
+2.43.0
+
