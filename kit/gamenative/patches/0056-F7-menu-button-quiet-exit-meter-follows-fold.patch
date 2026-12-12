@@ -1,0 +1,511 @@
+From 1fa805002ed62d1470d18704f2e012235fd9d72c Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 23:30:00 +0000
+Subject: [PATCH] F7: menu button, quiet exit, meter that follows fold and
+ unfold
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A round button over the game (top centre) opens the in-game menu on a tap
+and asks "Close the game?" on a hold, so neither depends on the back swipe.
+Exit says "Closing the game…" at once, a game the player closed is no
+longer reported as a launch error (status 137), and the Rockstar logs are
+copied off the main thread.
+
+The frame meter moves its panel to the app's new window after a fold or
+unfold, notes each screen change and each memory warning in the trace,
+adds free RAM and swap to every window, leaves windows from before the
+game's own process out of its summary and stops recording at Exit. The
+sound check runs every 2 minutes and 2 s after each screen change.
+---
+ .../java/app/gamenative/f7/F7MenuButton.kt    |  73 +++++++++++
+ .../main/java/app/gamenative/f7/F7Meter.kt    | 118 ++++++++++++++++--
+ .../main/java/app/gamenative/f7/F7PadHold.kt  |  11 ++
+ .../java/app/gamenative/f7/F7SoundCheck.kt    |  26 +++-
+ .../ui/screen/xserver/XServerScreen.kt        |  23 +++-
+ .../BionicProgramLauncherComponent.java       |   6 +-
+ .../GlibcProgramLauncherComponent.java        |   6 +-
+ 7 files changed, 248 insertions(+), 15 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7MenuButton.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7MenuButton.kt b/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
+new file mode 100644
+index 0000000..81476e6
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
+@@ -0,0 +1,73 @@
++package app.gamenative.f7
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.BoxScope
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.material3.AlertDialog
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.saveable.rememberSaveable
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.alpha
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++
++/**
++ * F7 build: a small menu button over the game (top centre), so the in-game menu and Exit never depend on the
++ * back swipe reaching the app (12 Dec 2026: the owner found both apps hard to get out of). Tap: the in-game
++ * menu. Hold: "Close the game?" at once. It sits above the game's own touch controls, so a tap on it never
++ * reaches the game; it is drawn only while no menu or editor is up.
++ */
++@Composable
++fun BoxScope.F7MenuButton(visible: Boolean, onOpenMenu: () -> Unit, onCloseGame: () -> Unit) {
++    if (!LocalContext.current.packageName.endsWith(".f7")) return
++    var hidden by rememberSaveable { mutableStateOf(false) }
++    var asking by rememberSaveable { mutableStateOf(false) }
++    if (visible && !hidden) {
++        Box(
++            modifier = Modifier
++                .align(Alignment.TopCenter)
++                .padding(top = 6.dp)
++                .size(44.dp)
++                .alpha(0.45f)
++                .background(Color(0xFF102030), CircleShape)
++                .pointerInput(Unit) {
++                    detectTapGestures(
++                        onTap = { onOpenMenu() },
++                        onLongPress = { asking = true },
++                    )
++                },
++            contentAlignment = Alignment.Center,
++        ) {
++            Text("≡", color = Color.White, fontSize = 24.sp)
++        }
++    }
++    if (asking) {
++        AlertDialog(
++            onDismissRequest = { asking = false },
++            title = { Text("Close the game?") },
++            text = { Text("Tap the round button for the menu; hold it to close the game.") },
++            confirmButton = {
++                TextButton(onClick = { asking = false; onCloseGame() }) { Text("Close the game") }
++            },
++            dismissButton = {
++                androidx.compose.foundation.layout.Row {
++                    TextButton(onClick = { asking = false; hidden = true }) { Text("Hide button") }
++                    TextButton(onClick = { asking = false }) { Text("Keep playing") }
++                }
++            },
++        )
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+index 8516ef3..b5db5fa 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Meter.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -2,6 +2,10 @@ package app.gamenative.f7
+ 
+ import android.app.Activity
+ import android.app.AlertDialog
++import android.app.Application
++import android.content.ComponentCallbacks2
++import android.content.res.Configuration
++import android.os.Bundle
+ import android.content.Context
+ import android.content.ContextWrapper
+ import android.content.Intent
+@@ -64,6 +68,13 @@ object F7Meter {
+     @Volatile private var run = 0
+     @Volatile private var panelRun = 0
+     private var panel: View? = null
++    @Volatile private var live = false
++    @Volatile private var panelWanted = false
++    @Volatile private var panelNative = false
++    private var panelOn: java.lang.ref.WeakReference<Activity>? = null
++    private var following = false
++    @Volatile private var lastScreen = ""
++    @Volatile private var trims = 0
+     @Volatile private var abLine = ""
+     @Volatile private var abOn = false
+     @Volatile private var switchAt = 0L
+@@ -101,13 +112,26 @@ object F7Meter {
+ 
+     private data class Row(
+         val at: Long, val with: Boolean, val mode: String, val drawn: Float, val shown: Float, val even: Float, val hitches: Int,
+-        val seconds: Float, val longest: Float, val line: String,
++        val seconds: Float, val longest: Float, val line: String, val pre: Boolean = false,
+     )
+ 
++    /** Free RAM and swap in use, from /proc/meminfo: a game that slows down over minutes while swap grows is short of memory. */
++    private fun memory(): String = runCatching {
++        val kb = File("/proc/meminfo").readLines().associate { l ->
++            l.substringBefore(':').trim() to (l.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L)
++        }
++        val avail = (kb["MemAvailable"] ?: 0L) / 1024
++        val swap = ((kb["SwapTotal"] ?: 0L) - (kb["SwapFree"] ?: 0L)) / 1024
++        "RAM free $avail MB, swap $swap MB"
++    }.getOrDefault("RAM unread")
++
+     /** Called from F7Session.start after F7Fg.sessionStart; [fgOn] says whether frame generation runs in this session. */
+     @JvmStatic
+     fun start(context: Context, container: Container, fgOn: Boolean) {
+         val mine = ++run
++        live = true
++        trims = 0
++        runCatching { follow(context) }.onFailure { Timber.w(it, "F7 meter cannot follow the screen") }
+         val mode = container.getExtra(EXTRA, "")
+         val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
+         val wanted = gamescope && (fgOn || mode.isNotEmpty())
+@@ -131,7 +155,9 @@ object F7Meter {
+                 else -> "measuring every game frame, frame generation ${if (fgOn) "on" else "off"}; report in $REPORT"
+             },
+         )
+-        if (mode.isNotEmpty()) showPanel(context, native) else hidePanel()
++        panelWanted = mode.isNotEmpty()
++        panelNative = native
++        if (panelWanted) showPanel(context, native) else hidePanel()
+         Thread({ loop(mine, native, ab, describe(container, mode, fgOn, ab)) }, "F7Meter").apply { isDaemon = true }.start()
+     }
+ 
+@@ -178,8 +204,12 @@ object F7Meter {
+                         ) + (if (r.with) String.format(
+                             Locale.US, "in-between frames %d, game frames overtaken %d, failures %d, GPU %.1f ms each, badly matching blocks %.0f %%; ",
+                             made, overtaken, failed, r.gpuMs, r.bad * 100f,
+-                        ) else "") + "heat $heat, screen $refresh"
+-                        row = Row(at, r.with, r.mode, r.drawn, r.shown, r.even, r.hitches, r.seconds, r.upMax, line)
++                        ) else "") + "heat $heat, screen $refresh, ${memory()}"
++                        // A window that began before the game's own process was seen measured the launcher, not the game.
++                        val seen = F7PadHold.gameSeenAtMs
++                        val pre = seen == 0L || (seen > 0L && seen > android.os.SystemClock.elapsedRealtime() - (PERIOD_MS - SETTLE_MS))
++                        row = Row(at, r.with, r.mode, r.drawn, r.shown, r.even, r.hitches, r.seconds, r.upMax,
++                            (if (pre) "(before the game) " else "") + line, pre)
+                     }
+                     if (r != null) { lastOvertaken = r.overtaken; lastGenerated = r.generated; lastFailed = r.failed }
+                 } else if (m != null && m.totalFrameCount >= 30) {
+@@ -187,7 +217,10 @@ object F7Meter {
+                         Locale.US, "FG off : drawn %.1f fps (the app's own counter), 95 %% of frames under %.1f ms, longest %.1f, slow %d of %d; heat %s, screen %s",
+                         m.fps, m.frameTimeP95Ms, m.frameTimeMaxMs, m.slowFrameCount, m.totalFrameCount, heat, refresh,
+                     )
+-                    row = Row(at, false, "off", m.fps, m.fps, -1f, 0, PERIOD_MS / 1000f, m.frameTimeMaxMs, line)
++                    val seen = F7PadHold.gameSeenAtMs
++                    val pre = seen == 0L || (seen > 0L && seen > android.os.SystemClock.elapsedRealtime() - PERIOD_MS)
++                    row = Row(at, false, "off", m.fps, m.fps, -1f, 0, PERIOD_MS / 1000f, m.frameTimeMaxMs,
++                        (if (pre) "(before the game) " else "") + line + ", " + memory(), pre)
+                 }
+                 if (row != null) {
+                     if (rows.size >= 480) rows.removeAt(0)
+@@ -222,8 +255,8 @@ object F7Meter {
+     }
+ 
+     private fun abSummary(rows: List<Row>): String {
+-        val w = Side(rows.filter { it.with })
+-        val o = Side(rows.filter { !it.with })
++        val w = Side(rows.filter { it.with && !it.pre })
++        val o = Side(rows.filter { !it.with && !it.pre })
+         fun one(s: Side) = if (s.n == 0) "–" else String.format(Locale.US, "%.0f shown, even %.0f %%", s.shown, s.even * 100f)
+         return "with: ${one(w)} | without: ${one(o)}"
+     }
+@@ -251,8 +284,9 @@ object F7Meter {
+ 
+     private fun write(rows: List<Row>, started: Long, what: String) {
+         val dir = F7Trace.folder() ?: return
+-        val w = Side(rows.filter { it.with })
+-        val o = Side(rows.filter { !it.with })
++        val w = Side(rows.filter { it.with && !it.pre })
++        val o = Side(rows.filter { !it.with && !it.pre })
++        val before = rows.count { it.pre }
+         fun side(title: String, s: Side) = buildString {
+             append("$title (${s.n} windows of 30 s)\n")
+             if (s.n == 0) { append("  not measured\n"); return@buildString }
+@@ -264,7 +298,9 @@ object F7Meter {
+         }
+         val text = buildString {
+             append("F7 frame report\n")
+-            append("Started ${utc(started)}; $what\n\n")
++            append("Started ${utc(started)}; $what\n")
++            if (before > 0) append("$before window(s) from before the game started (the launcher) are listed below but left out of the summary\n")
++            append("\n")
+             append(side("WITH frame generation", w))
+             append(side("WITHOUT", o))
+             append("\nIn short (a rule of thumb; the lines below are the evidence):\n")
+@@ -277,6 +313,7 @@ object F7Meter {
+             append("  bad blocks  share of the picture where the two game frames did not match (more means more smearing)\n")
+             append("  overtaken   game frames dropped because the next one arrived first\n")
+             append("  Windows with fewer than 30 frames (loading, a paused game) are left out. Middle values of the windows are used.\n")
++            append("  RAM free, swap  if the game slows over minutes while swap grows and free RAM falls under 1 GB, the phone is short of memory, not of GPU\n")
+             append("\nEvery 30 s (minutes:seconds since the start):\n")
+             rows.forEach { append(String.format(Locale.US, "%02d:%02d %s\n", it.at / 60, it.at % 60, it.line)) }
+         }
+@@ -310,6 +347,66 @@ object F7Meter {
+         }
+     }
+ 
++    /** Called from the game's exit: no more windows are recorded, the panel goes and generation is released. */
++    @JvmStatic
++    fun end() {
++        if (!live) return
++        live = false
++        run++
++        panelWanted = false
++        hidePanel()
++        F7Fg.pause(false)
++    }
++
++    private fun screenOf(c: Configuration) = "${c.screenWidthDp}x${c.screenHeightDp} dp" +
++        if (c.orientation == Configuration.ORIENTATION_PORTRAIT) " portrait" else " landscape"
++
++    /**
++     * Folding or unfolding the phone rebuilds the app's window (12 Dec 2026: the panel vanished on unfold while the
++     * test went on). Each change of screen goes to the trace with a sound check two seconds later, the panel moves to
++     * the new window, and each time Android asks the app to give back memory during a game is noted (at most 20).
++     */
++    private fun follow(context: Context) {
++        val app = context.applicationContext as? Application ?: return
++        lastScreen = screenOf(app.resources.configuration)
++        if (following) return
++        following = true
++        app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
++            override fun onActivityResumed(activity: Activity) {
++                if (!live || !panelWanted) return
++                if (panelOn?.get() === activity && panel?.isAttachedToWindow == true) return
++                F7Trace.step("F7 meter", "panel moved to the app's new window (${screenOf(activity.resources.configuration)})")
++                showPanel(activity, panelNative)
++            }
++            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
++            override fun onActivityStarted(activity: Activity) {}
++            override fun onActivityPaused(activity: Activity) {}
++            override fun onActivityStopped(activity: Activity) {}
++            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
++            override fun onActivityDestroyed(activity: Activity) {}
++        })
++        app.registerComponentCallbacks(object : ComponentCallbacks2 {
++            override fun onConfigurationChanged(newConfig: Configuration) {
++                if (!live) return
++                val now = screenOf(newConfig)
++                if (now == lastScreen) return
++                F7Trace.step("F7 screen", "changed from $lastScreen to $now (fold, unfold or turn); sound check in 2 s")
++                lastScreen = now
++                main.postDelayed({ if (live) F7SoundCheck.now(app, "after screen change") }, 2_000)
++            }
++            override fun onTrimMemory(level: Int) {
++                if (!live || trims >= 20) return
++                trims++
++                F7Trace.step("F7 mem", "Android asked the app to give back memory (level $level); ${memory()}")
++            }
++            @Deprecated("Deprecated in Java")
++            override fun onLowMemory() {
++                if (!live) return
++                F7Trace.step("F7 mem", "Android reports low memory; ${memory()}")
++            }
++        })
++    }
++
+     private fun hidePanel() {
+         panelRun++
+         main.post { panel?.let { (it.parent as? ViewGroup)?.removeView(it) }; panel = null }
+@@ -317,6 +414,7 @@ object F7Meter {
+ 
+     private fun showPanel(context: Context, native: Boolean) {
+         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        panelOn = java.lang.ref.WeakReference(activity)
+         val mine = ++panelRun
+         main.post {
+             panel?.let { (it.parent as? ViewGroup)?.removeView(it) }
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index d00a02d..55547b6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -85,9 +85,18 @@ object F7PadHold {
+     private fun describe(winHandler: WinHandler): String =
+         runCatching { winHandler.currentController?.let { "controller ${it.name} (device ${it.deviceId})" } ?: "no Android controller bound" }.getOrDefault("controller unread")
+ 
++    /**
++     * When the game's own process (GTA5*.exe) was first seen, in SystemClock.elapsedRealtime() ms: -1 when this
++     * session does not watch for it, 0 while watching and not yet seen. The frame meter leaves its windows from
++     * before the game out of its summary (12 Dec 2026: the launcher's window counted as the game's).
++     */
++    @Volatile var gameSeenAtMs = -1L
++        private set
++
+     @JvmStatic
+     fun start(context: Context, container: Container, winHandler: WinHandler) {
+         val mine = generation.incrementAndGet()
++        gameSeenAtMs = -1L
+         runCatching {
+             if (!context.packageName.endsWith(".f7")) return
+             if (container.getExtra(EXTRA, "true") == "false") return
+@@ -98,6 +107,7 @@ object F7PadHold {
+             val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: if (late) LATE_SECONDS else DEFAULT_SECONDS).coerceIn(0, 600)
+ 
+             handlerRef = WeakReference(winHandler)
++            gameSeenAtMs = 0L
+             inputLogged = false
+             winHandler.setF7PadHeld(true)
+             F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after GTA5*.exe starts")
+@@ -141,6 +151,7 @@ object F7PadHold {
+                 if (running) {
+                     if (seenAt == 0L) {
+                         seenAt = now
++                        if (gameSeenAtMs == 0L) gameSeenAtMs = android.os.SystemClock.elapsedRealtime()
+                         F7Trace.step("F7 pad hold", "game process seen: ${names?.firstOrNull { it.startsWith("GTA5", ignoreCase = true) }}")
+                     }
+                     if (now - seenAt >= seconds * 1000L) {
+diff --git a/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+index 3cce27e..7552a27 100644
+--- a/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
++++ b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+@@ -18,7 +18,8 @@ import timber.log.Timber
+  * F7 build: a sound check in every game session.
+  *
+  * Sound goes game › Wine's winepulse › the PulseAudio server the app starts (socket imagefs/tmp/.sound/PS0)
+- * › its AAudio sink › the speaker. 20 s and 90 s into a session this asks the server, with the pactl
++ * › its AAudio sink › the speaker. 20 s and 90 s into a session, then every 2 minutes and 2 s after each fold or
++ * unfold, this asks the server, with the pactl
+  * the app ships, whether it is up, whether its sink exists and is running, which clients are connected and
+  * whether any stream plays, reads which audio driver Wine's registry names, and writes one line per check
+  * to the launch trace. It repairs the two faults it can see: a missing sink (loads module-aaudio-sink again)
+@@ -30,6 +31,7 @@ object F7SoundCheck {
+     const val EXTRA_BEEP = "f7SoundBeep"
+     private const val SINK = "AAudioSink"
+     @Volatile private var session = 0
++    @Volatile private var pulse = false
+ 
+     @JvmStatic
+     fun start(context: Context, container: Container) {
+@@ -41,7 +43,8 @@ object F7SoundCheck {
+             if (beep) { container.putExtra(EXTRA_BEEP, "false"); container.saveData() }
+             F7Trace.step("F7 sound check", "audio driver=$driver registry=${registryAudio(context, container)}" +
+                 if (beep) " beep=on" else "")
+-            if (driver != "pulseaudio") return
++            pulse = driver == "pulseaudio"
++            if (!pulse) return
+             Thread({
+                 try {
+                     Thread.sleep(20_000)
+@@ -50,6 +53,13 @@ object F7SoundCheck {
+                     Thread.sleep(70_000)
+                     if (session != mine) return@Thread
+                     check(context, "90s", false)
++                    // Then every 2 minutes while the game runs (12 Dec 2026: the owner heard the sound go strange later
++                    // in a session, after the 90 s check had found it playing). At most 30 more lines.
++                    for (i in 1..30) {
++                        Thread.sleep(120_000)
++                        if (session != mine) return@Thread
++                        check(context, "${90 + i * 120}s", false)
++                    }
+                 } catch (_: InterruptedException) {
+                 }
+             }, "F7SoundCheck").apply { isDaemon = true }.start()
+@@ -67,6 +77,18 @@ object F7SoundCheck {
+         return ProcessHelper.execWithOutput(work.path + "/pactl " + args, env.toStringArray(), work, true, 5).trim()
+     }
+ 
++    /** The game has ended: no more checks for this session. */
++    @JvmStatic
++    fun end() { session++; pulse = false }
++
++    /** One check now, off the main thread, in a live session (a fold or unfold, from the frame meter). */
++    @JvmStatic
++    fun now(context: Context, at: String) {
++        val mine = session
++        if (!context.packageName.endsWith(".f7") || !pulse) return
++        Thread({ if (session == mine) check(context, at, false) }, "F7SoundCheck").apply { isDaemon = true }.start()
++    }
++
+     private fun check(context: Context, at: String, beep: Boolean) {
+         runCatching {
+             val socket = File(context.filesDir, "imagefs/tmp/.sound/PS0").exists()
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 0b5578d..eddfecd 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -3307,6 +3307,13 @@ fun XServerScreen(
+             )
+         }
+ 
++        // F7: a menu button that does not depend on the back swipe (12 Dec 2026).
++        app.gamenative.f7.F7MenuButton(
++            visible = !ui.showQuickMenu && !ui.isEditMode && !ui.showElementEditor && !ui.keepPausedForEditor,
++            onOpenMenu = { gameBack() },
++            onCloseGame = { onQuickMenuItemSelected(QuickMenuAction.EXIT_GAME) },
++        )
++
+         QuickMenu(
+             isVisible = ui.showQuickMenu,
+             onDismiss = dismissOverlayMenu,
+@@ -4932,7 +4939,10 @@ private fun setupXEnvironment(
+             return@Callback
+         }
+         app.gamenative.f7.F7Trace.step("guest program exited", "status=$status")
+-        if (status != 0) {
++        // F7: a game the player closed is killed (status 137); that is no launch error (12 Dec 2026).
++        if (status != 0 && isExiting.get()) {
++            Timber.i("Guest program ended with status %d after an exit was asked for", status)
++        } else if (status != 0) {
+             Timber.e("Guest program terminated with status: $status")
+             onGameLaunchError?.invoke("Game terminated with error status: $status")
+         }
+@@ -5726,6 +5736,17 @@ private fun exit(
+         return
+     }
+     launchCancelled.set(true)
++    // F7: say at once that the tap was taken; the teardown holds the screen for a few seconds (12 Dec 2026: Exit was
++    // tapped nine times in 3 s). The meter and the sound check stop recording here.
++    runCatching { app.gamenative.f7.F7Meter.end() }
++    runCatching { app.gamenative.f7.F7SoundCheck.end() }
++    if (reason == "quick_menu") {
++        (frameRating?.context ?: PluviaApp.xServerView?.context)?.let { ctx ->
++            if (ctx.packageName.endsWith(".f7")) runCatching {
++                android.widget.Toast.makeText(ctx.applicationContext, "Closing the game…", android.widget.Toast.LENGTH_SHORT).show()
++            }
++        }
++    }
+ 
+     // Before container_config is read so the id rides into game_sessions and the rating payload.
+     GameSessionId.active()?.let { uuid ->
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index bf7ece5..302fb6b 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -205,7 +205,11 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+                 SteamService.setKeepAlive(false);
+             }
+             execShellCommand("wineserver -k");
+-            if (container != null) app.gamenative.f7.F7RockstarLogs.copyAfterSession(container.getRootDir());
++            // Copied off the main thread: the copy held the screen about 2 s after Exit (F7, 12 Dec 2026).
++            if (container != null) {
++                final java.io.File root = container.getRootDir();
++                new Thread(() -> app.gamenative.f7.F7RockstarLogs.copyAfterSession(root), "F7RockstarLogs").start();
++            }
+             if (container != null) FEXCoreManager.deleteContainerConfig(container.getRootDir());
+         }
+     }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+index af38677..b06f3d2 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/GlibcProgramLauncherComponent.java
+@@ -97,7 +97,11 @@ public class GlibcProgramLauncherComponent extends GuestProgramLauncherComponent
+                 SteamService.setKeepAlive(false);
+             }
+             execShellCommand("wineserver -k");
+-            if (container != null) app.gamenative.f7.F7RockstarLogs.copyAfterSession(container.getRootDir());
++            // Copied off the main thread: the copy held the screen about 2 s after Exit (F7, 12 Dec 2026).
++            if (container != null) {
++                final java.io.File root = container.getRootDir();
++                new Thread(() -> app.gamenative.f7.F7RockstarLogs.copyAfterSession(root), "F7RockstarLogs").start();
++            }
+         }
+     }
+ 
+-- 
+2.43.0
+
