@@ -115,6 +115,43 @@ Desktop tests (`test/host_present.c`, 25 cases, with ASan and UBSan): this file 
 
 These are a model of Android, not the phone: the model's 4 ms and 3 ms are assumptions.
 
+## Fifth round: how right the frames are, and a longer search (12 Dec 2026)
+
+Not yet run on the phone. Two things: a check of the generated frames against real ones, which logs and never holds a frame back, and the first fix it pointed to.
+
+**The check.** About once a second (while in-between frames are being made) the library holds a real game frame out, makes it again from the game frames before and after it, and compares the two in 32 px squares. That is the only measure against a true picture a generator can take of itself. It spans twice the motion of a frame shown on screen, so it reads harsher than the screen is. When the game's frames come unevenly, the frame held out is not exactly halfway in time between its neighbours, which also makes it read worse than true. It costs one more search and drawing a second, and one small read-back (40x23 values) a frame later.
+
+What it logs, in the `F7 fg` trace line (since the last line) and through the meter (per 30 s window and in the report, GameNative patch 0058):
+
+| Figure | Meaning |
+|---|---|
+| off by x % | the average difference from the real frame, in % of full brightness; beside it, what a plain mix of the two frames would give |
+| worst areas | the same for the worst 2 % of squares |
+| clearly wrong | the share of squares off by 4 % or more |
+| whole areas lost | wrong squares whose surroundings (80 px around) are mostly wrong too, or whose motion was at the search's reach: the picture moved too fast for the search, or was too busy to follow. Seen as a doubled picture |
+| edges or wobble | wrong along a line: neighbouring blocks moved differently by over 3 px. The edge of a thing that moves differently from what is behind it; where wobbly and doubled lines come from |
+| wrong match | vectors agree, yet the result is worse than a plain mix: a repeating pattern matched one step off |
+| appeared or hidden | none of these: something came into view, was covered, or the light changed. Two frames cannot show it |
+| worst most often | which ninth of the picture held the worst square (top left to bottom right) |
+
+**Nothing is held back for it.** A poor reading changes no frame on screen: it is written down so the cause can be fixed. The top and bottom of "worst most often" assume the stored frame's first row is the picture's top [inferred from the buffer's layout, not checked on the phone].
+
+Against the truth on the drawn scenes (Mesa's software renderer, a desktop): the check reads 0.7 to 0.9 of the true error and ranks the scenes the same; a still picture reads 0; posts and a street of thin things read 18 % wrong, nearly all "edges"; a 400 px pan reads 86 % wrong, nearly all "whole areas lost".
+
+**The fix it pointed to: a long search.** The first reading on drawn scenes was a 150 px pan with 75 % of the picture wrong: the first search reaches 96 px a game frame, and past it every frame came out as a plain mix. A fast turn or fast driving at 20 to 30 fps moves the picture further than that. A new first pass searches one level coarser over a wider window (6 by 4 blocks of 32 px each way: about 380 px sideways and 250 px up and down, roughly), and the old first search then also looks around what it found. It only adds candidates, and a longer vector must match better to win. The edge rule (a strip at the frame's edge takes the vector from further inside) widens with the motion found.
+
+| Pan a game frame (1280x720) | Before (dB) | After (dB) | A plain mix (dB) |
+|---|---|---|---|
+| 90 px | 38.4 | 38.7 | 18.7 |
+| 120 px | 28.7 | 32.2 | 17.6 |
+| 150 px | 18.7 | 24.4 | 16.8 |
+| 200 px | 16.0 | 24.9 | 15.5 |
+| 130 px across and 70 px down | 21.1 | 26.0 | 15.7 |
+| 120 px up | 25.2 | 28.1 | 17.1 |
+| 300 px | 13.8 | 15.4 | 13.8 |
+
+Drawn scenes on a desktop, not the game. The check's reading of the 150 px pan fell from 75 % wrong to 15 %; what is left sits beside the fixed HUD and in a patch of thin bars near the frame's edge. Slow scenes are unchanged to 0.05 dB, but for three: a turn 0.3 dB lower (34.3 to 34.0), a diagonal chase 0.2 higher, and a cut between two look-alike pictures 0.7 lower (the test's allowance for that case went from 2.0 to 2.5 dB under a mix). 300 px a frame is still a mix. The drawing took 15 to 20 % longer on the software renderer; on the phone it is unmeasured (the `F7 fg` line's GPU ms per in-between frame shows it). If the phone's driver cannot build the long search's shader, the library says so in its trace line and works as before it.
+
 ## The frame meter: fps and smoothness, with and without (12 Dec 2026)
 
 Built and tested on a desktop; ran on the phone on 12 Dec (21:39 UTC run). It is in APK builds from GameNative patch 0055 on; 0056 adds free RAM and swap to each window, keeps the panel through a fold or unfold, and leaves windows from before the game out of the summary; 0057 (not yet run) adds why a refresh got no new frame, as in the fourth round above.
@@ -154,7 +191,7 @@ Three parts, each small enough to test alone (`src/`):
 
 | File | Part | What it does |
 |---|---|---|
-| `f7fg_core.c` | The picture | OpenGL ES 3 shaders. A coarse-to-fine, two-sided block search on brightness finds, for each 8x8 block of the middle frame, where it was in the earlier frame and where it is in the later one. The middle frame is the average of those two places. Fall-backs: a pixel that did not change stays as it is (keeps the HUD steady); where the two places disagree, a plain mix; near the frame's edge, the vector of the picture further inside and the one frame that shows the pixel; at a cut, the later frame. |
+| `f7fg_core.c` | The picture | OpenGL ES 3 shaders. A coarse-to-fine, two-sided block search on brightness finds, for each 8x8 block of the middle frame, where it was in the earlier frame and where it is in the later one. The middle frame is the average of those two places. Fall-backs: a pixel that did not change stays as it is (keeps the HUD steady); where the two places disagree, a plain mix; near the frame's edge, the vector of the picture further inside and the one frame that shows the pixel; at a cut, the later frame. A long search ahead of it follows fast motion, and about once a second a real frame is held out and made again to measure how right the result is (fifth round). |
 | `f7fg_present.c` | The timing | Stands in for the calls the daemon makes to show a frame. For each game frame it has the picture part draw as many frames as the screen has refreshes to fill and queues them; the screen gets one every refresh, each sent when the one before is reported on screen. It keeps the books on every refresh without a new frame. The daemon's bookkeeping stays true: queued frames are copies in buffers of ours. |
 | `f7fg_hook.c` | The way in | The daemon (`libgamenative_drm.so`, prebuilt) finds Android's surface functions with `dlsym`. Its `dlsym` import is pointed at ours, which hands it stand-ins for five of them. The file on disk is not changed. |
 | `f7fg_android.c` | The glue | The OpenGL ES context, reading the game's `AHardwareBuffer`s, four buffers of our own for the in-between frames, fences, and the JNI calls of `app.gamenative.f7.F7Fg`. |
@@ -164,16 +201,16 @@ Switched off, every call passes straight through.
 ## What it costs and what it cannot do
 
 - **Two to three refreshes of delay** (33 to 50 ms at 60 Hz): the game frame is shown after its in-between frame, and the queue keeps one to two refreshes in hand so uneven game frames do not leave a gap.
-- **GPU work** for every in-between frame, on the phone's own driver: unmeasured here. The `F7 perf` lines show GPU load and heat; compare with a run without it.
+- **GPU work** for every in-between frame, on the phone's own driver: unmeasured here, and the accuracy check adds one more search and drawing a second. The `F7 perf` lines show GPU load and heat; compare with a run without it.
 - It helps most a game that **holds its cap**. Between 17 and 45 fps it fills every refresh; under 17 fps it stands aside by itself.
-- Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion over about 96 px a frame at 1280x720 is beyond the search and comes out as a mix. The HUD should stay steady.
+- Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion past the search's reach comes out as a mix: on drawn pans the long search (fifth round) follows about 200 px a game frame at 1280x720 with losses and 120 px well; 300 px is a mix. The HUD should stay steady.
 - Meant for 60 Hz. At 120 Hz a 30 fps game gets three in-between frames a game frame (three times the GPU work), and a slower game runs past the four steps it can make.
 
 ## Tests (desktop)
 
 `cd kit/f7fg/test && python3 -m unittest test_f7fg` (needs a C compiler; the picture test also needs Mesa's EGL and OpenGL ES 3 development files, numpy and Pillow). No workflow runs them (12 Dec: the repository has none named for `kit/f7fg`): run them by hand after any change here; on Debian or Ubuntu the picture test needs `apt-get install libegl-dev libgles-dev libegl1 libgles2 libgl1-mesa-dri libegl-mesa0`. The APK workflow compiles the library for Android with the NDK.
 
-- **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes with a known true middle frame, on Mesa's software renderer; `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
+- **Picture** (`host_core.c`, `scenes.py`, `run_scenes.py`): 29 drawn scenes and five fast pans (120 to 200 px) with a known true middle frame, on Mesa's software renderer; the accuracy check is run on nine of them and must read between 0.55 and 1.15 of the true error and name the cause (a 400 px pan as whole areas lost, posts as edges); `python3 run_scenes.py /path/to/host_core [folder for PNGs]` prints every scene's dB and its worst areas. The test holds each scene a few dB under what it reaches today (table in "Second round" above). A cut to an unlike picture shows the later frame exactly; a cut between two look-alike pictures gives a mix for one frame, which is accepted.
 - **Timing** (`host_present.c`): this file plays the daemon, Android (refresh by refresh) and the picture part. Checked: a new picture every refresh at a steady 20, 25 and 30 fps and with uneven gaps, the order on screen, no frame dropped or unseen, every repeat booked to its cause, recovery after a late frame or missed refreshes, a panel faster than stated, a small plane (the pointer) passes untouched, a released layer gets no late frame, an unapplied transaction leaves nothing behind, a failing picture part passes frames through and switches itself off, and the meter with generation off, on and held. The cases and results are in the fourth round's table.
 - **Hook** (`host_hook.c`): one library's `dlsym` import is redirected, nothing else.
 

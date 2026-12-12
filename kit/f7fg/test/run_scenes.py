@@ -38,6 +38,28 @@ def run(binary, out_dir=None, debug=0, scenes=None):
     return rows
 
 
+def probe(binary, scenes):
+    """The generator's own check against the truth: for each scene, the true error of the made frame (mean of
+    the largest colour difference, 0..1) and what f7fg_core_probe reports with the real middle frame stored."""
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name, a, b, truth in scenes:
+            a8, b8, t8 = S.to_rgba(a), S.to_rgba(b), S.to_rgba(truth)
+            for f, d in (("a", a8), ("b", b8), ("m", t8)):
+                (tmp / f).write_bytes(d.tobytes())
+            r = subprocess.run([binary, str(S.W), str(S.H), str(tmp / "a"), str(tmp / "b"), str(tmp / "o"), "0", "0.5", str(tmp / "m")],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                raise RuntimeError(f"{name}: host_core failed: {r.stderr.strip()}")
+            o8 = np.frombuffer((tmp / "o").read_bytes(), dtype=np.uint8).reshape(S.H, S.W, 4)
+            true = float(np.abs(o8[..., :3].astype(np.float32) - t8[..., :3].astype(np.float32)).max(axis=2).mean() / 255)
+            f = [l for l in r.stdout.splitlines() if l.startswith("probe")][0].split()
+            out[name] = dict(true=true, error=float(f[2]), mix=float(f[4]), worst=float(f[6]), wrong=float(f[8]), fast=float(f[10]),
+                             why_fast=float(f[12]), why_edge=float(f[13]), why_match=float(f[14]), why_new=float(f[15]))
+    return out
+
+
 if __name__ == "__main__":
     out = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != "-" else None
     debug = int(sys.argv[3]) if len(sys.argv) > 3 else 0

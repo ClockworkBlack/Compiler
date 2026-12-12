@@ -85,6 +85,22 @@ static struct {
     unsigned sample_tick, samples, cut_samples;
     float err_avg, bad_avg;
 
+    /*
+     * The accuracy check, about once a second: a real game frame is held out, made again from the frames either
+     * side of it, and compared (f7fg_core_probe). Sums since the session's start, for the meter; `line` holds
+     * the sums since the last trace line.
+     */
+    int probe_pending;
+    pthread_mutex_t probe_lock;
+    struct probe_sums {
+        unsigned n;
+        double error, mix, worst, wrong, why_fast, why_edge, why_match, why_new;
+        float max_wrong;
+        unsigned region[9]; /* where the worst cell was: thirds of the picture, row by row from the first row */
+        unsigned fast_n;    /* samples of the frames shown */
+        double fast;        /* the share of their picture whose motion was at the search's reach */
+    } probe, probe_line;
+
     /* GPU time of one in-between frame, from the driver's timer query (GL_EXT_disjoint_timer_query), about once a
        second: the push of the game frame and the whole interpolation, so what generating one frame costs the GPU. */
     struct {
@@ -103,7 +119,7 @@ static struct {
     /* For nativeStats: the counts at the last call. */
     f7fg_counts last;
     int64_t last_ns;
-} A = { .note_lock = PTHREAD_MUTEX_INITIALIZER };
+} A = { .note_lock = PTHREAD_MUTEX_INITIALIZER, .probe_lock = PTHREAD_MUTEX_INITIALIZER };
 
 static void note(const char *fmt, ...)
 {
@@ -247,6 +263,8 @@ static int ensure_core(int w, int h)
         A.core_failed_h = h;
         return 0;
     }
+    if (!f7fg_core_long_search(A.core))
+        note("this GPU driver could not build the long search: motion over about 96 px a game frame comes out as a mix, as before it");
     f7fg_default_params(&params);
     params.debug = A.core_debug = A.debug;
     f7fg_core_set_params(A.core, &params);
@@ -405,6 +423,41 @@ static void gpu_timer_collect(void)
     }
 }
 
+static void probe_add(const f7fg_probe *p)
+{
+    int rx = p->worst_x < 1.0f / 3.0f ? 0 : p->worst_x < 2.0f / 3.0f ? 1 : 2;
+    int ry = p->worst_y < 1.0f / 3.0f ? 0 : p->worst_y < 2.0f / 3.0f ? 1 : 2;
+    struct probe_sums *both[2] = { &A.probe, &A.probe_line };
+    int i;
+
+    pthread_mutex_lock(&A.probe_lock);
+    for (i = 0; i < 2; i++) {
+        struct probe_sums *s = both[i];
+        s->n++;
+        s->error += p->error;
+        s->mix += p->error_mix;
+        s->worst += p->worst;
+        s->wrong += p->wrong;
+        s->why_fast += p->why_fast;
+        s->why_edge += p->why_edge;
+        s->why_match += p->why_match;
+        s->why_new += p->why_new;
+        if (p->wrong > s->max_wrong) s->max_wrong = p->wrong;
+        if (p->wrong > 0.0f) s->region[ry * 3 + rx]++;
+    }
+    pthread_mutex_unlock(&A.probe_lock);
+}
+
+static void fast_add(float share)
+{
+    pthread_mutex_lock(&A.probe_lock);
+    A.probe.fast_n++;
+    A.probe.fast += share;
+    A.probe_line.fast_n++;
+    A.probe_line.fast += share;
+    pthread_mutex_unlock(&A.probe_lock);
+}
+
 /* ---- what the timing part calls ---- */
 
 static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int steps, int copy_self, f7fg_buffer **out, int *out_fence)
@@ -438,6 +491,14 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int steps, i
             if (f7fg_core_push(A.core, tex, F7FG_TARGET_EXTERNAL) == 0) {
                 int ok = 1;
                 rc = 0;
+                /* The accuracy check: read the one drawn a game frame or more ago (the GPU has finished it), and
+                   about once a second draw a new one, on another frame than the GPU time is read on. */
+                if (A.probe_pending) {
+                    f7fg_probe pr;
+                    if (f7fg_core_probe_read(A.core, &pr) == 0) probe_add(&pr);
+                    A.probe_pending = 0;
+                }
+                if (steps > 1 && ((A.sample_tick + 1u) & 31u) == 16u && f7fg_core_probe(A.core) == 0) A.probe_pending = 1;
                 /* The frames between the one before and this one, at 1/steps, 2/steps, ...: one motion search, a
                    drawing pass each. The GPU time read is the search and the first of them. */
                 for (i = 1; ok && i < steps; i++) {
@@ -453,6 +514,7 @@ static int op_generate(f7fg_buffer *in, int in_fence, int w, int h, int steps, i
                     A.err_avg = A.samples ? A.err_avg + (err - A.err_avg) / 4.0f : err;
                     A.bad_avg = A.samples ? A.bad_avg + (bad - A.bad_avg) / 4.0f : bad;
                     A.samples++;
+                    fast_add(f7fg_core_last_fast(A.core));
                     if (bad > 0.6f) A.cut_samples++;
                 }
                 /* The frame itself, in a buffer of ours: the game may draw into its own again before this one is shown. */
@@ -595,6 +657,10 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
     pthread_mutex_unlock(&A.note_lock);
     A.core_failed_w = A.core_failed_h = 0;
     A.samples = A.cut_samples = 0;
+    pthread_mutex_lock(&A.probe_lock);
+    memset(&A.probe, 0, sizeof(A.probe));
+    memset(&A.probe_line, 0, sizeof(A.probe_line));
+    pthread_mutex_unlock(&A.probe_lock);
     A.gpu.count = A.gpu.disjoint = 0;
     A.gpu.avg_ms = A.gpu.max_ms = 0.0;
     f7fg_present_configure(enabled ? 1 : 0, min_gap_ms, max_gap_ms);
@@ -606,7 +672,10 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeConfigure(JNIEnv *env, 
 JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, jclass cls)
 {
     f7fg_counts c;
-    char line[1600], problem[260] = "", quality[160] = "", gpu[120] = "";
+    static const char *const region[9] = { "top left", "top centre", "top right", "middle left", "centre", "middle right",
+                                           "bottom left", "bottom centre", "bottom right" };
+    char line[2480], problem[260] = "", quality[160] = "", gpu[120] = "", accuracy[840] = "";
+    struct probe_sums ps;
     int64_t now = now_ns();
     double seconds;
 
@@ -625,13 +694,31 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
                  A.gpu.avg_ms, A.gpu.max_ms, A.gpu.count, A.gpu.disjoint);
     else if (!A.gpu.ok && A.gpu.tried)
         snprintf(gpu, sizeof(gpu), "; GPU time not measurable here (no timer query)");
+    pthread_mutex_lock(&A.probe_lock);
+    ps = A.probe_line;
+    memset(&A.probe_line, 0, sizeof(A.probe_line));
+    pthread_mutex_unlock(&A.probe_lock);
+    if (ps.n) {
+        double n = (double)ps.n;
+        int i, top = 0;
+        for (i = 1; i < 9; i++) if (ps.region[i] > ps.region[top]) top = i;
+        snprintf(accuracy, sizeof(accuracy),
+                 "; accuracy, %u checks since the last line (a real game frame made again from its two neighbours and compared; that is twice the "
+                 "motion of a frame shown, so harsher): off by %.2f %% of full brightness on average (a plain mix %.2f %%), worst areas %.1f %%, "
+                 "%.1f %% of the picture clearly wrong (worst check %.1f %%): whole areas lost (too fast or too busy for the search) %.1f %%, edges of moving things or "
+                 "vectors that wobble %.1f %%, wrong match %.1f %%, appeared or hidden %.1f %%; worst most often %s; in the frames shown "
+                 "%.1f %% of the picture moved at the search's reach",
+                 ps.n, ps.error / n * 100.0, ps.mix / n * 100.0, ps.worst / n * 100.0, ps.wrong / n * 100.0, (double)ps.max_wrong * 100.0,
+                 ps.why_fast / n * 100.0, ps.why_edge / n * 100.0, ps.why_match / n * 100.0, ps.why_new / n * 100.0,
+                 ps.region[top] ? region[top] : "nowhere", ps.fast_n ? ps.fast / (double)ps.fast_n * 100.0 : 0.0);
+    }
     snprintf(line, sizeof(line),
              "%s, stand-ins taken %d of 5: drawn %.1f fps, sent to the screen %.1f fps (in-between %.1f, game frames through the queue %.1f, direct %.1f, "
              "thrown away %.1f, failed %.1f a second); game frames %.1f ms apart, %.2f screen refreshes a game frame (one more %llu times, one fewer %llu), "
              "queued frames %.1f ms apart on screen, refresh %.1f ms (shortest seen %.1f), lead %.1f ms (aim %.1f), "
              "a frame on screen is heard of %.1f ms later; refreshes without a new frame since the last line: "
              "game frame late %llu, game too slow for in-between frames %llu, shown late %llu, frames never seen %llu, queue thrown away %llu times; "
-             "%.2f ms of work a frame%s%s%s",
+             "%.2f ms of work a frame%s%s%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
              (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
@@ -646,7 +733,7 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
              (unsigned long long)(c.lost_game_late - A.last.lost_game_late), (unsigned long long)(c.lost_game_slow - A.last.lost_game_slow),
              (unsigned long long)(c.lost_late_show - A.last.lost_late_show), (unsigned long long)(c.lost_unseen - A.last.lost_unseen),
              (unsigned long long)(c.queue_drops - A.last.queue_drops),
-             (double)A.work_ns / 1e6, gpu, quality, problem);
+             (double)A.work_ns / 1e6, gpu, quality, accuracy, problem);
     A.last = c;
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);
@@ -682,15 +769,19 @@ JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativePause(JNIEnv *env, jcla
  * (usual, 95 %, 99 %, longest, ms), 10 frames shown, 11 shown fps, 12-14 time each stayed up (usual, 95 %,
  * longest, ms), 15 share that stayed up the usual time, 16 hitches, 17 GPU ms per in-between frame, 18 share of
  * badly matching blocks, 19 match error, 20-23 totals since the session's start (in-between frames, game frames
- * thrown away, failures, game frames in), 24 how many shown times follow (from place 42 on, oldest first).
+ * thrown away, failures, game frames in), 24 how many shown times follow (from place 62 on, oldest first).
  * 25-41, totals since the session's start unless said: 25 game frames that found the queue dry, 26-29 refreshes
  * without a new frame by cause (game frame late, game too slow for in-between frames, shown late, frames never
  * seen), 30 times the queue was thrown away, 31 one more in-between frame than plain, 32 one fewer, 33 game
  * frames that got in-between frames, 34 refreshes given to those, 35 lead now (ms), 36 lead aimed for (ms),
  * 37 one refresh (ms), 38 game frames through the queue, 39 game frames shown directly, 40 how long after a
  * frame reached the screen we heard of it (ms), 41 the shortest time between two frames on screen lately (ms).
+ * 42-61, the accuracy check, sums since the session's start: 42 checks, 43 error, 44 a plain mix's error, 45 worst
+ * areas' error, 46 share clearly wrong, 47-50 that share by cause (whole areas lost, edges, wrong match, appeared or
+ * hidden), 51 samples of the frames shown, 52 the share of their picture at the search's reach, 53-61 where the
+ * worst cell was (thirds of the picture, row by row from the top left).
  */
-#define METER_HEAD 42
+#define METER_HEAD 62
 JNIEXPORT jfloatArray JNICALL Java_app_gamenative_f7_F7Fg_nativeMeter(JNIEnv *env, jclass cls, jint window_ms)
 {
     static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -745,6 +836,24 @@ JNIEXPORT jfloatArray JNICALL Java_app_gamenative_f7_F7Fg_nativeMeter(JNIEnv *en
     v[39] = (jfloat)m.counts.passed;
     v[40] = (jfloat)((double)m.counts.callback_ns / 1e6);
     v[41] = (jfloat)((double)m.counts.seen_ns / 1e6);
+    {
+        struct probe_sums ps;
+        pthread_mutex_lock(&A.probe_lock);
+        ps = A.probe;
+        pthread_mutex_unlock(&A.probe_lock);
+        v[42] = (jfloat)ps.n;
+        v[43] = (jfloat)ps.error;
+        v[44] = (jfloat)ps.mix;
+        v[45] = (jfloat)ps.worst;
+        v[46] = (jfloat)ps.wrong;
+        v[47] = (jfloat)ps.why_fast;
+        v[48] = (jfloat)ps.why_edge;
+        v[49] = (jfloat)ps.why_match;
+        v[50] = (jfloat)ps.why_new;
+        v[51] = (jfloat)ps.fast_n;
+        v[52] = (jfloat)ps.fast;
+        for (i = 0; i < 9; i++) v[53 + i] = (jfloat)ps.region[i];
+    }
     for (i = 0; i < n; i++) v[METER_HEAD + i] = m.recent[i];
     pthread_mutex_unlock(&lock);
     out = (*env)->NewFloatArray(env, METER_HEAD + n);

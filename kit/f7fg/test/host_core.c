@@ -63,7 +63,7 @@ int main(int argc, char **argv)
     float t = 0.5f;
     FILE *f;
 
-    if (argc < 6) { fprintf(stderr, "usage: %s W H earlier.rgba later.rgba out.rgba [debug] [t]\n", argv[0]); return 2; }
+    if (argc < 6) { fprintf(stderr, "usage: %s W H earlier.rgba later.rgba out.rgba [debug] [t] [middle.rgba]\n", argv[0]); return 2; }
     w = atoi(argv[1]);
     h = atoi(argv[2]);
     bytes = (size_t)w * h * 4;
@@ -131,6 +131,22 @@ int main(int argc, char **argv)
         float bad = 0.0f, mean = f7fg_core_last_error(core, &bad);
         printf("error %.4f bad %.2f | %s | %s | interpolate %.1f ms\n", mean, bad, (const char *)glGetString(GL_RENDERER),
                (const char *)glGetString(GL_VERSION), t1 - t0);
+    }
+    if (argc > 8) {
+        /* The check: with the real middle frame stored between the two, it must measure the frame made above. */
+        unsigned char *mid = load(argv[8], bytes);
+        GLuint tm;
+        f7fg_probe pr;
+        if (!mid) { fprintf(stderr, "cannot read %s\n", argv[8]); return 3; }
+        tm = upload(mid, w, h);
+        f7fg_core_reset(core);
+        if (f7fg_core_probe(core) != -1) { fprintf(stderr, "the check ran without three frames\n"); return 10; }
+        if (f7fg_core_push(core, ta, F7FG_TARGET_2D) || f7fg_core_push(core, tm, F7FG_TARGET_2D) || f7fg_core_push(core, tb, F7FG_TARGET_2D)) return 5;
+        if (f7fg_core_probe(core) || f7fg_core_probe_read(core, &pr)) { fprintf(stderr, "the check failed (GL error 0x%x)\n", glGetError()); return 10; }
+        printf("probe error %.5f mix %.5f worst %.5f wrong %.4f fast %.4f why %.4f %.4f %.4f %.4f at %.3f %.3f\n",
+               pr.error, pr.error_mix, pr.worst, pr.wrong, pr.fast, pr.why_fast, pr.why_edge, pr.why_match, pr.why_new, pr.worst_x, pr.worst_y);
+        /* After the check an in-between frame of the newest pair must still come out right: same as a fresh search. */
+        if (f7fg_core_interpolate(core, fbo, t)) return 5;
     }
     f7fg_core_destroy(core);
     return 0;
