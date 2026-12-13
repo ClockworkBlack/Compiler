@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Sixty-one patches (0001–0061) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Sixty-two patches (0001–0062) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -185,6 +185,13 @@ Checked here: all 61 patches apply on `c1dc119`; every file under `app/gamenativ
 - The trace's `F7 gt` lines say what was copied, armed and run.
 
 Checked here: `F7Gt.kt` compiles with the F7 files (androidx's `ComponentActivity`, the folder-picker contract and `DocumentFile` as stand-ins with their signatures); `F7GtTest`'s four cases on the Windows path a file gets pass. The menu, the picker and the launch were not run.
+
+**Patch 0062: gt uses disc images where they are, and copies only when Wine cannot read them.** Not yet run on the phone. Every container maps Download as drive D: (GameNative's default drives), so the owner's `Download/gt` is `D:\gt` in Wine. But the F7 app is GameNative's modern build, which has no All files access, so neither it nor Wine can open files another app put in Download, and 0061 copied the images every time. 0062 declares All files access in the F7 build (`MANAGE_EXTERNAL_STORAGE`; off until the owner turns it on in Settings › Apps › GameNative F7 › All files access) and renames 0061's first item **Disc images: use them where they are, or copy…**:
+- a drive of the container reaches the picked folder and every image there can be read: nothing is copied; the note gives their Windows path and the image to give the setup (the first `.cue`, as it names its `.bin`), and the arguments box for the next program repeats where the images are;
+- the folder is on a drive but cannot be read: a choice, **Allow all files access** (opens Android's page for it; come back and pick the folder again) or **Copy instead** (the 0061 copy into the game's folder, drive A:);
+- no drive reaches it (an SD card, a cloud folder): the copy, as before. **Run a program from another folder…** offers the same switch before copying a folder.
+
+Checked here: the F7 Kotlin files compile with GameNative's `com.winlator` sources and the same stand-ins; all 62 patches apply on `c1dc119` to the tree they were made from. Whether Wine reads files in Download once the switch is on was not run.
 
 **Patch 0054: the Steam host can reach its certificates and its saved login.** The 12 Dec 17:26 UTC run, on the 0053 app, showed why Rockstar's launcher says "Steam failed to initialize": the Steam host started, wrote `unable to load trusted SSL root certificates`, and 1.5 s later `not logged on -- aborting` (status `FAILED:login`). The host is `libsteambootstrap.so`, a binary with no source in GameNative's tree, the same file on GameNative master of 12 Dec. Its machine code has the official package's name built in: it sets `STEAM_SSL_CERT_FILE` to `/data/data/app.gamenative/files/cacert.pem` and keeps the saved Steam login in `/data/data/app.gamenative/files/imagefs/.steambootstrap/<SteamID>`. The side-by-side build rewrites those folder names only in source files, so under `app.gamenative.f7` the host could open neither. 0054 preloads the F7 path shim (`libf7redirect.so`, already used for the game) into the host, and the shim now also rewrites `symlink`, `symlinkat` and the 64-bit-offset names of its calls. The trace gets a line `steam host: prepareApp(N): path shim on; cacert.pem N bytes; …; account set, token set, SteamID set`, and at the end of a session the host's Android log lines for the launch (`Login failed with EResult=N`, saved login found or not), with the account name and SteamID taken out. Whether the missing certificates were the whole cause is not shown: the log-on worked in 5 of 9 launcher starts with the same fault, so the next failure's `EResult` decides. The shim change was compiled and tested on Linux; the app code is compiled only by the workflow. Not yet run.
 

@@ -1,0 +1,307 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 02:48:59 +0000
+Subject: [PATCH] F7: gt uses disc images where they are, with All files
+ access, and copies only when Wine cannot read them
+
+Download is drive D: in every container, but the modern build cannot open files other apps put there. The F7
+build now declares All files access (off until the owner turns it on). gt's disc step uses the images in place
+when a drive reaches the picked folder and they can be read, offers the switch when they cannot, and copies them
+into the game's folder only as the fallback. Running a program from another folder offers the same.
+---
+ app/src/main/java/app/gamenative/f7/F7Gt.kt | 182 +++++++++++++++++---
+ app/src/modern/AndroidManifest.xml          |   5 +
+ 2 files changed, 161 insertions(+), 26 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gt.kt b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+index 47ed80e..f9d24e3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gt.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+@@ -4,8 +4,11 @@ import android.app.Activity
+ import android.app.AlertDialog
+ import android.content.Context
+ import android.content.ContextWrapper
++import android.content.Intent
+ import android.net.Uri
++import android.os.Build
+ import android.os.Environment
++import android.provider.Settings
+ import android.text.InputType
+ import android.widget.EditText
+ import androidx.activity.ComponentActivity
+@@ -30,9 +33,12 @@ import kotlinx.coroutines.withContext
+  * program is the game. In GameNative such a port is a custom game whose folder the container sees as drive A:.
+  * gt does the one-off part inside that same container, so the setup writes where the game will look:
+  *
+- * - "Copy disc images into the game's folder…": the system folder picker, then every disc image file in the
+- *   picked folder is copied next to the game's programs (a file of the same name already there is left as it is).
+- *   Under Android's scoped storage Wine cannot read files another app put on the phone, so they must come in.
++ * - "Disc images: use them where they are, or copy…": the system folder picker. When a drive of the container
++ *   reaches the picked folder (Download is drive D:) and Wine can read the images there, nothing is copied and the
++ *   menu names their Windows path (Download/gt is D:\gt). Android lets an app read files another app put in
++ *   Download only with All files access, which the F7 build declares and the owner turns on; without it gt offers
++ *   that switch, or a copy of every disc image next to the game's programs (drive A:; a file of the same name
++ *   already there is left as it is).
+  * - "Run a program from the game's folder…": the programs in it, setup first, then its arguments if any. The next
+  *   Play runs it instead of the game, once, in its own folder; the Play after that is the game again.
+  * - "Run a program from another folder…": the same for a program outside the game, copied into Download/F7/gt
+@@ -44,6 +50,8 @@ import kotlinx.coroutines.withContext
+ object F7Gt {
+     const val EXTRA_EXE = "f7GtExe"
+     const val EXTRA_ARGS = "f7GtArgs"
++    /** Where the disc images are, as Wine names them (D:\gt, or A:\ after a copy): shown when a program is armed. */
++    const val EXTRA_DISCS = "f7GtDiscs"
+     private val RUNNABLE = setOf("exe", "msi", "bat", "cmd")
+     /** Disc image files a recompilation's setup reads. */
+     private val DISC = setOf("bin", "cue", "img", "iso", "ccd", "sub", "mdf", "mds", "chd", "ecm", "pbp")
+@@ -154,13 +162,17 @@ object F7Gt {
+                 Triple(
+                     runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_EXE, "") }.getOrDefault(""),
+                     folder?.let(::programs) ?: emptyList(),
+-                    folder?.walkTopDown()?.maxDepth(3)?.count { it.isFile && it.extension.lowercase(Locale.US) in DISC } ?: 0,
++                    runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_DISCS, "") }.getOrDefault("").ifEmpty {
++                        val n = folder?.walkTopDown()?.maxDepth(3)?.count { it.isFile && it.extension.lowercase(Locale.US) in DISC } ?: 0
++                        if (n > 0) "$n in the game's folder" else "none yet"
++                    },
+                 )
+             }
+             val first = found.firstOrNull()?.name
+             val actions = mutableListOf<Pair<String, () -> Unit>>()
+             if (folder != null) {
+-                actions += "Copy disc images into the game's folder… ($discs there now)" to { pickFolder(context, activity) { uri -> bringDiscs(context, uri, folder) } }
++                actions += "Disc images: use them where they are, or copy… ($discs)" to
++                    { pickFolder(context, activity) { uri -> useOrCopyDiscs(context, activity, appId, uri, folder) } }
+                 actions += (if (first != null) "Run a program from the game's folder… ($first first)" else "Run a program from the game's folder… (none found)") to
+                     { pickProgram(context, activity, appId, folder) }
+             }
+@@ -185,8 +197,10 @@ object F7Gt {
+                         .setTitle("gt")
+                         .setMessage(
+                             "For a recompiled game that ships a setup program and needs your own disc images.\n\n" +
+-                                "1. Copy disc images into the game's folder: pick the folder that holds your .bin and .cue (or .img, .iso) files. " +
+-                                "They are copied next to the game's programs, so its setup finds them; in the container that folder is drive A:.\n" +
++                                "1. Disc images: pick the folder that holds your .bin and .cue (or .img, .iso) files. If it is in Download " +
++                                "(drive D: in the container, so Download/gt is D:\\gt) and All files access is on for this app, they are used " +
++                                "where they are and nothing is copied. Otherwise gt offers that switch, or copies them next to the game's programs " +
++                                "(drive A:).\n" +
+                                 "2. Run a program from the game's folder: pick its setup (listed first) and press Play. That one launch runs the setup " +
+                                 "instead of the game, in the same container, so what it writes lands where the game looks.\n" +
+                                 "3. When the setup is done, Play starts the game again: the program set in Edit container › General › Executable Path " +
+@@ -200,8 +214,91 @@ object F7Gt {
+         }
+     }
+ 
++    private fun allFilesAccess(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()
++
++    private fun discImages(dir: File): List<File> =
++        dir.listFiles()?.filter { it.isFile && it.extension.lowercase(Locale.US) in DISC }?.sortedBy { it.name }.orEmpty()
++
++    /** True when every file can be opened and read here, so Wine (the same app) can read it too. */
++    private fun canOpen(files: List<File>): Boolean =
++        files.isNotEmpty() && files.all { f -> f.canRead() && runCatching { f.inputStream().use { it.read() }; true }.getOrDefault(false) }
++
++    /** The image a setup asks for: the first .cue (it names its .bin), else the first image. */
++    private fun firstDisc(names: List<String>): String? =
++        names.firstOrNull { it.endsWith(".cue", ignoreCase = true) } ?: names.firstOrNull()
++
++    private fun saveDiscs(context: Context, appId: String, win: String) {
++        runCatching {
++            val c = ContainerUtils.getOrCreateContainer(context, appId)
++            c.putExtra(EXTRA_DISCS, win); c.saveData()
++        }
++    }
++
++    /**
++     * Uses the disc images in the picked folder where they are when a drive of the container reaches it and Wine can
++     * read them; else offers All files access (then nothing needs copying) or a copy into the game's folder [dest].
++     */
++    private fun useOrCopyDiscs(context: Context, activity: Activity, appId: String, uri: Uri, dest: File) {
++        SnackbarManager.show("gt: looking at the folder…")
++        CoroutineScope(Dispatchers.IO).launch {
++            val container = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
++            val path = runCatching { getPathFromTreeUri(context, uri) }.getOrNull()?.let(::File)?.takeIf { it.isDirectory }
++            val win = if (container != null && path != null) windowsPath(container, path) else null
++            val images = path?.let(::discImages).orEmpty()
++            if (win != null && canOpen(images)) {
++                saveDiscs(context, appId, win)
++                val first = firstDisc(images.map { it.name })
++                val mb = images.sumOf { it.length() } shr 20
++                F7Trace.step("F7 gt", "disc images used where they are, nothing copied: $path is $win (${images.size} files, $mb MB)")
++                withContext(Dispatchers.Main) {
++                    SnackbarManager.show("gt: ${images.size} disc image file(s) used where they are, nothing copied: $win" +
++                        (first?.let { ". If the setup asks for a disc, give it $win\\$it" } ?: "") + ".")
++                }
++                return@launch
++            }
++            // Through the picker the images can always be read; count them for the choice below.
++            val picked = runCatching {
++                DocumentFile.fromTreeUri(context, uri)?.listFiles()
++                    ?.filter { !it.isDirectory && (it.name ?: "").substringAfterLast('.', "").lowercase(Locale.US) in DISC }
++            }.getOrNull().orEmpty()
++            val mb = picked.sumOf { it.length() } shr 20
++            if (win != null && !allFilesAccess()) {
++                F7Trace.step("F7 gt", "disc images at $path ($win) cannot be read without All files access: offered it, or a copy of $mb MB")
++                withContext(Dispatchers.Main) {
++                    if (activity.isFinishing || activity.isDestroyed) return@withContext
++                    AlertDialog.Builder(activity)
++                        .setTitle("gt: Wine can't read that folder yet")
++                        .setMessage(
++                            "The container sees ${path?.path} as $win, but Android lets this app open only its own files there.\n\n" +
++                                "Allow all files access: Settings opens; switch it on for GameNative F7, come back, open gt again and pick " +
++                                "the same folder. Nothing is copied.\n\n" +
++                                "Copy instead: ${picked.size} file(s), about $mb MB, go into the game's folder.",
++                        )
++                        .setPositiveButton("Allow all files access") { _, _ -> openAllFilesAccess(context) }
++                        .setNeutralButton("Copy instead") { _, _ -> bringDiscs(context, appId, uri, dest) }
++                        .setNegativeButton("Close", null)
++                        .show()
++                }
++                return@launch
++            }
++            F7Trace.step("F7 gt", "disc images at ${path ?: uri} are not on a drive of this container" +
++                (if (win != null) " Wine can read (All files access is on, but they could not be opened)" else "") + ": copying them")
++            withContext(Dispatchers.Main) { bringDiscs(context, appId, uri, dest) }
++        }
++    }
++
++    /** Android's All files access page for this app (Settings › Apps › GameNative F7 › All files access). */
++    private fun openAllFilesAccess(context: Context) {
++        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
++        runCatching {
++            context.startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}")))
++        }.recoverCatching {
++            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")))
++        }.onFailure { SnackbarManager.show("gt: Settings did not open. Settings › Apps › GameNative F7 › All files access.") }
++    }
++
+     /** Copies every disc image in the picked folder into [dest], leaving files of the same name there as they are. */
+-    private fun bringDiscs(context: Context, uri: Uri, dest: File) {
++    private fun bringDiscs(context: Context, appId: String, uri: Uri, dest: File) {
+         SnackbarManager.show("gt: copying the disc images…")
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+@@ -224,6 +321,7 @@ object F7Gt {
+                     }
+                     copied += name
+                 }
++                saveDiscs(context, appId, "A:\\")
+                 F7Trace.step("F7 gt", "disc images into ${dest.name}: copied ${copied.joinToString(", ").ifEmpty { "none" }}" +
+                     (if (kept.isEmpty()) "" else "; already there, left as they are: ${kept.joinToString(", ")}") + ", ${bytes shr 20} MB")
+                 "gt: ${copied.size} disc image file(s) copied into the game's folder (${bytes shr 20} MB)" +
+@@ -260,27 +358,25 @@ object F7Gt {
+             val result = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+                 val path = getPathFromTreeUri(context, uri)?.let(::File)
++                if (path != null && path.isDirectory && windowsPath(container, path) != null && !readable(path) && !allFilesAccess()) {
++                    F7Trace.step("F7 gt", "folder $path is on a drive but cannot be read without All files access: offered it")
++                    withContext(Dispatchers.Main) {
++                        AlertDialog.Builder(activity)
++                            .setTitle("gt: Wine can't read that folder yet")
++                            .setMessage("Allow all files access and the program runs where it is, with nothing copied: switch it on for " +
++                                "GameNative F7, come back and pick the folder again. Or copy the folder into Download/F7/gt.")
++                            .setPositiveButton("Allow all files access") { _, _ -> openAllFilesAccess(context) }
++                            .setNeutralButton("Copy instead") { _, _ -> copyOver(context, activity, appId, uri) }
++                            .setNegativeButton("Close", null)
++                            .show()
++                    }
++                    return@launch
++                }
+                 if (path != null && path.isDirectory && windowsPath(container, path) != null && readable(path)) {
+                     F7Trace.step("F7 gt", "folder used where it is: $path")
+                     path
+                 } else {
+-                    val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
+-                    val name = clean(src.name ?: "setup")
+-                    var dest = File(home(), name)
+-                    var n = 1
+-                    while (dest.exists()) dest = File(home(), "$name (${n++})")
+-                    dest.mkdirs()
+-                    var bytes = 0L
+-                    var lastNote = 0L
+-                    copy(context, src, dest) { b, file ->
+-                        bytes += b
+-                        if (bytes - lastNote > 256L shl 20) {
+-                            lastNote = bytes
+-                            SnackbarManager.show("gt: copied ${bytes shr 20} MB… ($file)")
+-                        }
+-                    }
+-                    F7Trace.step("F7 gt", "folder copied to $dest, ${bytes shr 20} MB: Wine could not read it where it was")
+-                    dest
++                    copyInto(context, uri)
+                 }
+             }
+             withContext(Dispatchers.Main) {
+@@ -290,6 +386,38 @@ object F7Gt {
+         }
+     }
+ 
++    /** Copies the picked folder into Download/F7/gt, then lists its programs. */
++    private fun copyOver(context: Context, activity: Activity, appId: String, uri: Uri) {
++        SnackbarManager.show("gt: copying the folder…")
++        CoroutineScope(Dispatchers.IO).launch {
++            val result = runCatching { copyInto(context, uri) }
++            withContext(Dispatchers.Main) {
++                result.onSuccess { pickProgram(context, activity, appId, it) }
++                    .onFailure { SnackbarManager.show("gt: the folder could not be copied: ${it.message ?: it.javaClass.simpleName}") }
++            }
++        }
++    }
++
++    private fun copyInto(context: Context, uri: Uri): File {
++        val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
++        val name = clean(src.name ?: "setup")
++        var dest = File(home(), name)
++        var n = 1
++        while (dest.exists()) dest = File(home(), "$name (${n++})")
++        dest.mkdirs()
++        var bytes = 0L
++        var lastNote = 0L
++        copy(context, src, dest) { b, file ->
++            bytes += b
++            if (bytes - lastNote > 256L shl 20) {
++                lastNote = bytes
++                SnackbarManager.show("gt: copied ${bytes shr 20} MB… ($file)")
++            }
++        }
++        F7Trace.step("F7 gt", "folder copied to $dest, ${bytes shr 20} MB: Wine could not read it where it was")
++        return dest
++    }
++
+     private fun clean(raw: String): String =
+         raw.replace('/', '_').replace('\\', '_').trim().takeIf { it.isNotEmpty() && it != "." && it != ".." } ?: "setup"
+ 
+@@ -345,6 +473,7 @@ object F7Gt {
+     }
+ 
+     private fun askArgs(context: Context, activity: Activity, appId: String, exe: File) {
++        val discs = runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_DISCS, "") }.getOrDefault("")
+         val field = EditText(activity).apply {
+             hint = "Arguments, if it needs any (e.g. game.bin)"
+             inputType = InputType.TYPE_CLASS_TEXT
+@@ -352,7 +481,8 @@ object F7Gt {
+         }
+         AlertDialog.Builder(activity)
+             .setTitle("gt: run ${exe.name} at the next Play")
+-            .setMessage("Its folder is the working folder, so files beside it can be named without a path. Leave empty if it asks for what it needs itself.")
++            .setMessage("Its folder is the working folder, so files beside it can be named without a path. Leave empty if it asks for what it needs itself." +
++                (if (discs.isNotEmpty()) "\n\nYour disc images are in $discs" else ""))
+             .setView(field)
+             .setPositiveButton("Arm for the next Play") { _, _ ->
+                 val args = field.text?.toString()?.trim().orEmpty()
+diff --git a/app/src/modern/AndroidManifest.xml b/app/src/modern/AndroidManifest.xml
+index 8a762a2..597ea3d 100644
+--- a/app/src/modern/AndroidManifest.xml
++++ b/app/src/modern/AndroidManifest.xml
+@@ -4,4 +4,9 @@
+ 
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+ 
++    <!-- F7 build: All files access, off until the owner turns it on (Settings › Apps › GameNative F7 › All files
++         access). With it Wine reads files other apps put in Download (drive D:), such as a recompile's disc images,
++         where they are; gt offers it before copying them. -->
++    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
++
+ </manifest>
+-- 
+2.43.0
+
