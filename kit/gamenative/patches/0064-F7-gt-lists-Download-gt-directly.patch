@@ -1,0 +1,85 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 03:51:26 +0000
+Subject: [PATCH] F7: gt lists Download/gt directly, without the folder picker,
+ and names the folder it lists
+
+The game's own folder holds only what the import found (QuickSFV), so setup.exe in Download/gt was never in its
+list. The gt menu now has Run a program from Download/gt (D:\gt)..., which lists that folder where it is when All
+files access is on, and offers that switch or a copy when it is not. Every program list says which folder it shows
+and has an Other folder... button.
+---
+ app/src/main/java/app/gamenative/f7/F7Gt.kt | 39 +++++++++++++++++++--
+ 1 file changed, 37 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gt.kt b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+index a8afa90..0e1d1e6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gt.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+@@ -176,6 +176,8 @@ object F7Gt {
+                 actions += (if (first != null) "Run a program from the game's folder… ($first first)" else "Run a program from the game's folder… (none found)") to
+                     { pickProgram(context, activity, appId, folder) }
+             }
++            val dl = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "gt")
++            if (dl.isDirectory) actions += "Run a program from Download/gt (D:\\gt)…" to { fromDownloadGt(context, activity, appId, dl) }
+             actions += "Run a program from another folder…" to { pickFolder(context, activity) { uri -> bring(context, activity, appId, uri) } }
+             if (armed.isNotEmpty()) actions += "Cancel: the next Play is the game again" to {
+                 CoroutineScope(Dispatchers.IO).launch {
+@@ -214,6 +216,38 @@ object F7Gt {
+         }
+     }
+ 
++    /**
++     * Download/gt without the folder picker: Wine reaches it as D:\\gt. Android lets this app list a folder other apps
++     * filled only with All files access, so without it (or when nothing readable shows up) the choice is that switch
++     * or the folder picker, which copies the folder.
++     */
++    private fun fromDownloadGt(context: Context, activity: Activity, appId: String, dl: File) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val seen = dl.walkTopDown().maxDepth(4).filter { it.isFile }.toList()
++            val readableHere = seen.isNotEmpty() && allFilesAccess()
++            F7Trace.step("F7 gt", "Download/gt: ${seen.size} files seen, All files access ${allFilesAccess()}, programs ${programs(dl).map { it.name }}")
++            withContext(Dispatchers.Main) {
++                if (activity.isFinishing || activity.isDestroyed) return@withContext
++                if (readableHere) {
++                    pickProgram(context, activity, appId, dl)
++                } else {
++                    AlertDialog.Builder(activity)
++                        .setTitle("gt: Download/gt can't be read yet")
++                        .setMessage(
++                            "This app sees ${seen.size} file(s) in Download/gt and All files access is " +
++                                (if (allFilesAccess()) "on" else "off") + ".\n\n" +
++                                "Allow all files access (Settings opens; switch it on for GameNative F7, come back and open this again), " +
++                                "or pick the folder to copy it into the app.",
++                        )
++                        .setPositiveButton("Allow all files access") { _, _ -> openAllFilesAccess(context) }
++                        .setNeutralButton("Pick the folder (copies it)") { _, _ -> pickFolder(context, activity) { uri -> copyOver(context, activity, appId, uri) } }
++                        .setNegativeButton("Close", null)
++                        .show()
++                }
++            }
++        }
++    }
++
+     private fun allFilesAccess(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()
+ 
+     private fun discImages(dir: File): List<File> =
+@@ -451,12 +485,13 @@ object F7Gt {
+         val programs = programs(dir)
+         if (activity.isFinishing || activity.isDestroyed) return
+         if (programs.isEmpty()) {
+-            SnackbarManager.show("gt: no .exe, .msi, .bat or .cmd in ${dir.name}.")
++            SnackbarManager.show("gt: no .exe, .msi, .bat or .cmd in ${dir.path.removePrefix("/storage/emulated/0/")} (${dir.walkTopDown().count { it.isFile }} files seen).")
+             return
+         }
+         AlertDialog.Builder(activity)
+-            .setTitle("gt: which program runs? (${dir.name})")
++            .setTitle("gt: which program runs? (${dir.path.removePrefix("/storage/emulated/0/")})")
+             .setItems(programs.map { it.relativeTo(dir).path }.toTypedArray()) { _, which -> askArgs(context, activity, appId, programs[which]) }
++            .setNeutralButton("Other folder…") { _, _ -> pickFolder(context, activity) { uri -> bring(context, activity, appId, uri) } }
+             .setNegativeButton("Close", null)
+             .show()
+     }
+-- 
+2.43.0
+

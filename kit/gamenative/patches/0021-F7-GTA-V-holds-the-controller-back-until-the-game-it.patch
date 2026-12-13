@@ -1,0 +1,195 @@
+From c63c93927f71f4b13f7f9aefef6e360f4d2846a6 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 14:04:33 +0000
+Subject: [PATCH 21/22] F7: GTA V holds the controller back until the game
+ itself is running
+
+With a virtual pad present when Rockstar's launcher started, its Steam
+start-up failed twice and the launcher quit; with the pad off it went on,
+and a pad switched on in story mode worked (9 Dec 2026). So for GTA V the
+pad stays unconnected in the shared memory until a GTA5*.exe process has
+run for 60 s (container extra f7PadHoldSeconds), then connects as if just
+switched on. Off with the container extra f7PadHold=false. The trace
+records each step.
+---
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 109 ++++++++++++++++++
+ .../ui/screen/xserver/XServerScreen.kt        |   1 +
+ .../com/winlator/winhandler/WinHandler.java   |  22 ++++
+ 3 files changed, 132 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7PadHold.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+new file mode 100644
+index 000000000..204fa7503
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -0,0 +1,109 @@
++package app.gamenative.f7
++
++import android.content.Context
++import android.os.Handler
++import android.os.Looper
++import app.gamenative.data.GameSource
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.winhandler.OnGetProcessInfoListener
++import com.winlator.winhandler.WinHandler
++import java.util.concurrent.CountDownLatch
++import java.util.concurrent.TimeUnit
++import java.util.concurrent.atomic.AtomicInteger
++import timber.log.Timber
++
++/**
++ * F7 build, GTA V only: hold the controller back from the guest until the game itself is running.
++ *
++ * With a virtual pad present when Rockstar's launcher starts, its Steam start-up failed twice and the
++ * launcher quit ("Unable to launch game"); with the pad off it went on, and a pad connected in story
++ * mode worked (9 Dec 2026, chain-inbox GX36-GX43). So the pad stays unconnected in the shared memory
++ * until a process named GTA5*.exe has run for [DEFAULT_SECONDS] (extra f7PadHoldSeconds), then it is
++ * connected as if it had just been switched on. Off with the container extra f7PadHold=false.
++ */
++object F7PadHold {
++    const val EXTRA = "f7PadHold"
++    const val EXTRA_SECONDS = "f7PadHoldSeconds"
++    private const val DEFAULT_SECONDS = 60
++    private const val POLL_MS = 3_000L
++    private const val REPLY_MS = 2_000L
++    private const val GIVE_UP_MS = 30 * 60_000L
++    private val generation = AtomicInteger()
++
++    @JvmStatic
++    fun start(context: Context, container: Container, winHandler: WinHandler) {
++        val mine = generation.incrementAndGet()
++        runCatching {
++            if (!context.packageName.endsWith(".f7")) return
++            if (container.getExtra(EXTRA, "true") == "false") return
++            if (ContainerUtils.extractGameSourceFromContainerId(container.id) != GameSource.STEAM) return
++            val gameId = ContainerUtils.extractGameIdFromContainerId(container.id)
++            if (gameId != F7Defaults.GTA_V_ENHANCED && gameId != F7Defaults.GTA_V_LEGACY) return
++            val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: DEFAULT_SECONDS).coerceIn(0, 600)
++
++            winHandler.setF7PadHeld(true)
++            F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after GTA5*.exe starts")
++            Thread({ watch(mine, winHandler, seconds) }, "F7PadHold").apply { isDaemon = true }.start()
++        }.onFailure { Timber.w(it, "F7 pad hold not started") }
++    }
++
++    private fun watch(mine: Int, winHandler: WinHandler, seconds: Int) {
++        val began = System.currentTimeMillis()
++        var seenAt = 0L
++        var reason = "gave up waiting after 30 min"
++        try {
++            while (generation.get() == mine) {
++                val now = System.currentTimeMillis()
++                if (now - began > GIVE_UP_MS) break
++                val names = processNames(winHandler)
++                val running = names?.any { it.startsWith("GTA5", ignoreCase = true) } == true
++                if (running) {
++                    if (seenAt == 0L) {
++                        seenAt = now
++                        F7Trace.step("F7 pad hold", "game process seen: ${names?.firstOrNull { it.startsWith("GTA5", ignoreCase = true) }}")
++                    }
++                    if (now - seenAt >= seconds * 1000L) {
++                        reason = "the game has run for ${seconds}s"
++                        break
++                    }
++                } else if (names != null) {
++                    seenAt = 0L
++                }
++                Thread.sleep(POLL_MS)
++            }
++        } catch (_: InterruptedException) {
++            return
++        }
++        if (generation.get() != mine) return
++        Handler(Looper.getMainLooper()).post {
++            runCatching {
++                if (generation.get() != mine) return@post
++                winHandler.setF7PadHeld(false)
++                F7Trace.step("F7 pad hold", "released: $reason")
++                SnackbarManager.show("Controller connected to the game")
++            }.onFailure { Timber.w(it, "F7 pad hold not released") }
++        }
++    }
++
++    /** One LIST_PROCESSES round trip: the guest's process names, or null when no reply came in time. */
++    private fun processNames(winHandler: WinHandler): List<String>? {
++        val names = ArrayList<String>()
++        val done = CountDownLatch(1)
++        val observer = OnGetProcessInfoListener { index, count, info ->
++            synchronized(names) {
++                if (index == 0) names.clear()
++                if (info != null) names.add(info.name ?: "")
++                if (count == 0 || names.size >= count) done.countDown()
++            }
++        }
++        winHandler.addProcessInfoObserver(observer)
++        return try {
++            winHandler.listProcesses()
++            if (done.await(REPLY_MS, TimeUnit.MILLISECONDS)) synchronized(names) { names.toList() } else null
++        } finally {
++            winHandler.removeProcessInfoObserver(observer)
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 278d2ebd9..0a43c70d2 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -2490,6 +2490,7 @@ fun XServerScreen(
+                             }
+                             handler.setPreferredInputApi(PreferredInputApi.values()[container.inputType])
+                             handler.setDInputMapperType(container.dinputMapperType)
++                            app.gamenative.f7.F7PadHold.start(context, container, handler)
+                             handler.setVibrationIntensity(container.getExtra("vibrationIntensity", "100").toIntOrNull() ?: 100)
+                             if (container.isDisableMouseInput()) {
+                                 PluviaApp.touchpadView?.setTouchscreenMouseDisabled(true)
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index a3447609f..d3cd7d4eb 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -425,11 +425,32 @@ public class WinHandler {
+         Log.i(TAG, "Cleared disconnected Player " + (slot + 1) + " gamepad state");
+     }
+ 
++    // F7: while held, no slot reads as connected, so the guest makes no virtual pad (f7/F7PadHold).
++    private volatile boolean f7PadHeld;
++
++    public boolean isF7PadHeld() {
++        return f7PadHeld;
++    }
++
++    /** F7: hold every pad back from the guest, or let them through again (call the release on the main thread). */
++    public void setF7PadHeld(boolean held) {
++        if (f7PadHeld == held) return;
++        f7PadHeld = held;
++        Log.i(TAG, "F7 pad hold=" + held);
++        if (held) {
++            for (int slot = 0; slot <= extraControllers.length; slot++) setGamepadSlotConnected(slot, false);
++        } else {
++            refreshControllerMappings(false);
++            sendGamepadState();
++        }
++    }
++
+     private void setGamepadSlotConnected(int slot, boolean connected) {
+         MappedByteBuffer buffer = getGamepadBuffer(slot);
+         if (buffer == null) {
+             return;
+         }
++        if (f7PadHeld) connected = false;
+         if (connected && buffer.getInt(OFF_CONNECTED) == 0) {
+             writeNeutralGamepadState(buffer);
+         }
+@@ -1441,6 +1462,7 @@ public class WinHandler {
+ 
+     /** Writes a gamepad state to a slot's shared memory and notifies the readers only if something changed. */
+     private void writeGamepadState(GamepadState state, MappedByteBuffer buffer, int slot) {
++        if (f7PadHeld) return;
+         boolean changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
+ 
+         // Axes: write by fixed offsets, not sequential position
+-- 
+2.43.0
+

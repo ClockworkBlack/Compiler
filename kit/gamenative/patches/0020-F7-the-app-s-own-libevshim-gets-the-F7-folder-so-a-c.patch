@@ -1,0 +1,33 @@
+From a9d60a0767c8ffb5effabf7d8b0f2c1ddf31f0a6 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 06:03:30 +0000
+Subject: [PATCH] F7: the app's own libevshim gets the F7 folder, so a
+ controller reaches the game
+
+libevshim runs twice: in Wine (patch 0011 gave it EVSHIM_BASE_PATH) and in the
+Android app process, where it opens the same gamepad files and wakes the
+guest's pad updaters through a futex. The app process had no EVSHIM_BASE_PATH,
+fell back to the official package's folder, failed to open it, and never woke
+the guest: no virtual pad was made (no "virtual joystick connected" line) and
+GTA V showed keyboard prompts. F7 builds set the variable at start-up.
+---
+ app/src/main/java/app/gamenative/PluviaApp.kt | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index e43f8388b..791a52cb9 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -130,6 +130,9 @@ class PluviaApp : SplitCompatApplication() {
+         // Init our datastore preferences.
+         PrefManager.init(this)
+         app.gamenative.f7.F7Defaults.applyOnce(this)
++        // F7: libevshim in this (Android) process wakes the guest's pad updaters; without a folder it falls back
++        // to the official package's, which this build cannot open, so no pad ever reached the game.
++        if (packageName.endsWith(".f7")) runCatching { android.system.Os.setenv("EVSHIM_BASE_PATH", filesDir.path, true) }
+         app.gamenative.theme.ThemeManager.init(this) { spec -> app.gamenative.ui.theme.preloadThemeFont(spec.fontFile) }
+         app.gamenative.theme.sound.SoundPackManager.init(this)
+         PlayBilling.init(this)
+-- 
+2.43.0
+

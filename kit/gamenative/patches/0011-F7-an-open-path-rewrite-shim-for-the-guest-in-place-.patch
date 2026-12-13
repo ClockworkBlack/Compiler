@@ -1,0 +1,433 @@
+From 2847a127f740f572dab2a48071d8b826ededd6bc Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 23:53:43 +0000
+Subject: [PATCH] F7: an open path-rewrite shim for the guest, in place of the
+ official package's folders
+
+GameNative's guest-side parts name /data/data/app.gamenative/, which the
+side-by-side build cannot open: the Wrapper driver's texture caches, the
+evshim fallback, and possibly parts of closed payloads. libf7redirect.so,
+written from scratch, rewrites those paths to the running package's own
+folder. It is preloaded only for containers marked by the F7 GTA V
+defaults, never with Headless Steam (GameNative's closed helpers), and it
+logs its first rewrites as [F7REDIRECT] lines.
+---
+ app/src/main/cpp/f7redirect.c                 | 307 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Defaults.kt |   1 +
+ .../main/java/app/gamenative/f7/F7Redirect.kt |  39 +++
+ .../BionicProgramLauncherComponent.java       |   1 +
+ tools/build-f7-redirect.sh                    |  18 +
+ 5 files changed, 366 insertions(+)
+ create mode 100644 app/src/main/cpp/f7redirect.c
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Redirect.kt
+ create mode 100755 tools/build-f7-redirect.sh
+
+diff --git a/app/src/main/cpp/f7redirect.c b/app/src/main/cpp/f7redirect.c
+new file mode 100644
+index 000000000..d33beb4e3
+--- /dev/null
++++ b/app/src/main/cpp/f7redirect.c
+@@ -0,0 +1,307 @@
++/*
++ * libf7redirect.so: an open path-rewrite shim for the GameNative F7 build.
++ * Written from scratch for the F7 kit (GPL-3.0-or-later, like the app).
++ *
++ * GameNative's guest-side components (the Vulkan Wrapper driver's texture caches,
++ * libevshim's fallback folder, parts of the closed payloads) name the official
++ * package's folders, /data/data/app.gamenative/..., which a build under another
++ * package cannot open. GameNative's notices describe its own closed libredirect.so
++ * as rewriting identifiers to the running package at run time; this is an
++ * independent, open implementation of that one job, for paths only.
++ *
++ * It is preloaded into the guest (Wine and its children) only when the app sets
++ * F7_REDIRECT_FROM (':'-separated prefixes, each ending in '/') and F7_REDIRECT_TO
++ * (the running package's data folder, ending in '/'). It never rewrites anything
++ * else, and it is not used where GameNative's closed launcher helpers run.
++ *
++ * Build: tools/build-f7-redirect.sh (NDK, aarch64-linux-android26).
++ */
++#define _GNU_SOURCE
++#include <dirent.h>
++#include <dlfcn.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++#define MAX_FROM 4
++#define LOG_LIMIT 24
++
++static char g_from[MAX_FROM][256];
++static size_t g_from_len[MAX_FROM];
++static int g_nfrom;
++static char g_to[256];
++static size_t g_to_len;
++static int g_logged;
++
++__attribute__((constructor)) static void f7_init(void)
++{
++    const char *from = getenv("F7_REDIRECT_FROM");
++    const char *to = getenv("F7_REDIRECT_TO");
++    if (!from || !to || !*from || !*to) return;
++    size_t tl = strlen(to);
++    if (tl >= sizeof(g_to) || to[tl - 1] != '/') return;
++    memcpy(g_to, to, tl + 1);
++    g_to_len = tl;
++    const char *p = from;
++    while (*p && g_nfrom < MAX_FROM) {
++        const char *e = strchr(p, ':');
++        size_t n = e ? (size_t)(e - p) : strlen(p);
++        if (n > 1 && n < sizeof(g_from[0]) && p[n - 1] == '/') {
++            memcpy(g_from[g_nfrom], p, n);
++            g_from[g_nfrom][n] = 0;
++            g_from_len[g_nfrom] = n;
++            g_nfrom++;
++        }
++        if (!e) break;
++        p = e + 1;
++    }
++}
++
++/* Returns path, or a rewritten copy in buf. */
++static const char *fix(const char *path, char *buf)
++{
++    if (!path || !g_nfrom) return path;
++    for (int i = 0; i < g_nfrom; i++) {
++        if (strncmp(path, g_from[i], g_from_len[i]) != 0) continue;
++        const char *rest = path + g_from_len[i];
++        if (g_to_len + strlen(rest) >= PATH_MAX) return path;
++        memcpy(buf, g_to, g_to_len);
++        strcpy(buf + g_to_len, rest);
++        if (__atomic_fetch_add(&g_logged, 1, __ATOMIC_RELAXED) < LOG_LIMIT)
++            dprintf(STDERR_FILENO, "[F7REDIRECT] %s -> %s\n", path, buf);
++        return buf;
++    }
++    return path;
++}
++
++#define REAL(name, type) \
++    static __typeof__(type) real_##name; \
++    if (!real_##name) real_##name = (type)dlsym(RTLD_NEXT, #name); \
++    if (!real_##name) { errno = ENOSYS; }
++
++static int wants_mode(int flags)
++{
++#ifdef O_TMPFILE
++    if ((flags & O_TMPFILE) == O_TMPFILE) return 1;
++#endif
++    return (flags & O_CREAT) != 0;
++}
++
++int open(const char *path, int flags, ...)
++{
++    char b[PATH_MAX];
++    mode_t mode = 0;
++    if (wants_mode(flags)) { va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap); }
++    REAL(open, int (*)(const char *, int, ...));
++    if (!real_open) return -1;
++    return real_open(fix(path, b), flags, mode);
++}
++
++int __open_2(const char *path, int flags)
++{
++    char b[PATH_MAX];
++    REAL(__open_2, int (*)(const char *, int));
++    if (!real___open_2) return -1;
++    return real___open_2(fix(path, b), flags);
++}
++
++int openat(int dirfd, const char *path, int flags, ...)
++{
++    char b[PATH_MAX];
++    mode_t mode = 0;
++    if (wants_mode(flags)) { va_list ap; va_start(ap, flags); mode = (mode_t)va_arg(ap, int); va_end(ap); }
++    REAL(openat, int (*)(int, const char *, int, ...));
++    if (!real_openat) return -1;
++    return real_openat(dirfd, fix(path, b), flags, mode);
++}
++
++int __openat_2(int dirfd, const char *path, int flags)
++{
++    char b[PATH_MAX];
++    REAL(__openat_2, int (*)(int, const char *, int));
++    if (!real___openat_2) return -1;
++    return real___openat_2(dirfd, fix(path, b), flags);
++}
++
++int creat(const char *path, mode_t mode)
++{
++    char b[PATH_MAX];
++    REAL(creat, int (*)(const char *, mode_t));
++    if (!real_creat) return -1;
++    return real_creat(fix(path, b), mode);
++}
++
++FILE *fopen(const char *path, const char *mode)
++{
++    char b[PATH_MAX];
++    REAL(fopen, FILE *(*)(const char *, const char *));
++    if (!real_fopen) return NULL;
++    return real_fopen(fix(path, b), mode);
++}
++
++FILE *freopen(const char *path, const char *mode, FILE *f)
++{
++    char b[PATH_MAX];
++    REAL(freopen, FILE *(*)(const char *, const char *, FILE *));
++    if (!real_freopen) return NULL;
++    return real_freopen(fix(path, b), mode, f);
++}
++
++int stat(const char *path, struct stat *st)
++{
++    char b[PATH_MAX];
++    REAL(stat, int (*)(const char *, struct stat *));
++    if (!real_stat) return -1;
++    return real_stat(fix(path, b), st);
++}
++
++int lstat(const char *path, struct stat *st)
++{
++    char b[PATH_MAX];
++    REAL(lstat, int (*)(const char *, struct stat *));
++    if (!real_lstat) return -1;
++    return real_lstat(fix(path, b), st);
++}
++
++int fstatat(int dirfd, const char *path, struct stat *st, int flags)
++{
++    char b[PATH_MAX];
++    REAL(fstatat, int (*)(int, const char *, struct stat *, int));
++    if (!real_fstatat) return -1;
++    return real_fstatat(dirfd, fix(path, b), st, flags);
++}
++
++int access(const char *path, int mode)
++{
++    char b[PATH_MAX];
++    REAL(access, int (*)(const char *, int));
++    if (!real_access) return -1;
++    return real_access(fix(path, b), mode);
++}
++
++int faccessat(int dirfd, const char *path, int mode, int flags)
++{
++    char b[PATH_MAX];
++    REAL(faccessat, int (*)(int, const char *, int, int));
++    if (!real_faccessat) return -1;
++    return real_faccessat(dirfd, fix(path, b), mode, flags);
++}
++
++int mkdir(const char *path, mode_t mode)
++{
++    char b[PATH_MAX];
++    REAL(mkdir, int (*)(const char *, mode_t));
++    if (!real_mkdir) return -1;
++    return real_mkdir(fix(path, b), mode);
++}
++
++int mkdirat(int dirfd, const char *path, mode_t mode)
++{
++    char b[PATH_MAX];
++    REAL(mkdirat, int (*)(int, const char *, mode_t));
++    if (!real_mkdirat) return -1;
++    return real_mkdirat(dirfd, fix(path, b), mode);
++}
++
++DIR *opendir(const char *path)
++{
++    char b[PATH_MAX];
++    REAL(opendir, DIR *(*)(const char *));
++    if (!real_opendir) return NULL;
++    return real_opendir(fix(path, b));
++}
++
++int unlink(const char *path)
++{
++    char b[PATH_MAX];
++    REAL(unlink, int (*)(const char *));
++    if (!real_unlink) return -1;
++    return real_unlink(fix(path, b));
++}
++
++int unlinkat(int dirfd, const char *path, int flags)
++{
++    char b[PATH_MAX];
++    REAL(unlinkat, int (*)(int, const char *, int));
++    if (!real_unlinkat) return -1;
++    return real_unlinkat(dirfd, fix(path, b), flags);
++}
++
++int rmdir(const char *path)
++{
++    char b[PATH_MAX];
++    REAL(rmdir, int (*)(const char *));
++    if (!real_rmdir) return -1;
++    return real_rmdir(fix(path, b));
++}
++
++int remove(const char *path)
++{
++    char b[PATH_MAX];
++    REAL(remove, int (*)(const char *));
++    if (!real_remove) return -1;
++    return real_remove(fix(path, b));
++}
++
++int rename(const char *from, const char *to)
++{
++    char b1[PATH_MAX], b2[PATH_MAX];
++    REAL(rename, int (*)(const char *, const char *));
++    if (!real_rename) return -1;
++    return real_rename(fix(from, b1), fix(to, b2));
++}
++
++int renameat(int fd1, const char *from, int fd2, const char *to)
++{
++    char b1[PATH_MAX], b2[PATH_MAX];
++    REAL(renameat, int (*)(int, const char *, int, const char *));
++    if (!real_renameat) return -1;
++    return real_renameat(fd1, fix(from, b1), fd2, fix(to, b2));
++}
++
++int truncate(const char *path, off_t len)
++{
++    char b[PATH_MAX];
++    REAL(truncate, int (*)(const char *, off_t));
++    if (!real_truncate) return -1;
++    return real_truncate(fix(path, b), len);
++}
++
++ssize_t readlink(const char *path, char *out, size_t size)
++{
++    char b[PATH_MAX];
++    REAL(readlink, ssize_t (*)(const char *, char *, size_t));
++    if (!real_readlink) return -1;
++    return real_readlink(fix(path, b), out, size);
++}
++
++char *realpath(const char *path, char *resolved)
++{
++    char b[PATH_MAX];
++    REAL(realpath, char *(*)(const char *, char *));
++    if (!real_realpath) return NULL;
++    return real_realpath(fix(path, b), resolved);
++}
++
++int chdir(const char *path)
++{
++    char b[PATH_MAX];
++    REAL(chdir, int (*)(const char *));
++    if (!real_chdir) return -1;
++    return real_chdir(fix(path, b));
++}
++
++int chmod(const char *path, mode_t mode)
++{
++    char b[PATH_MAX];
++    REAL(chmod, int (*)(const char *, mode_t));
++    if (!real_chmod) return -1;
++    return real_chmod(fix(path, b), mode);
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+index 188471aeb..35af8e79f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Defaults.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -80,6 +80,7 @@ object F7Defaults {
+                 }
+             }
+ 
++            container.putExtra(F7Redirect.EXTRA, "true")
+             container.putExtra("fpsLimiterEnabled", true)
+             container.putExtra("fpsLimiterTarget", 30)
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7Redirect.kt b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+new file mode 100644
+index 000000000..9b429eef2
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Redirect.kt
+@@ -0,0 +1,39 @@
++package app.gamenative.f7
++
++import android.content.Context
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++
++/**
++ * F7 build only: preload the open path-rewrite shim (libf7redirect.so, app/src/main/cpp/f7redirect.c) so
++ * guest components that name the official package's folders use this app's own. On for containers with
++ * the extra "f7Redirect" (GTA V's, from F7Defaults). Never with Headless Steam, where GameNative's
++ * closed helpers run: the shim must not touch them.
++ */
++object F7Redirect {
++    const val EXTRA = "f7Redirect"
++    private const val FROM = "/data/data/app.gamenative/:/data/user/0/app.gamenative/"
++
++    @JvmStatic
++    fun apply(context: Context, container: Container?, envVars: EnvVars) {
++        if (!context.packageName.endsWith(".f7") || container == null) return
++        if (container.getExtra(EXTRA) != "true" || container.isLaunchHeadlessSteam) return
++        val shim = File(context.applicationInfo.nativeLibraryDir, "libf7redirect.so")
++        if (!shim.exists()) {
++            F7Trace.step("F7 redirect shim", "missing from the APK: not preloaded")
++            return
++        }
++        val cur = envVars.get("LD_PRELOAD")
++        // First, so its path functions are the ones every later library and the guest resolve.
++        envVars.put("LD_PRELOAD", if (cur.isEmpty()) shim.path else shim.path + ":" + cur)
++        envVars.put("F7_REDIRECT_FROM", FROM)
++        envVars.put("F7_REDIRECT_TO", context.dataDir.path.trimEnd('/') + "/")
++        // The Wrapper driver reads this for its texture cache (GameNative/mesa wrapper_bcdec.c, wrapper_bcn_cache.c).
++        if (!envVars.has("WRAPPER_CACHE_PATH")) {
++            val cache = File(context.filesDir, "imagefs/usr/cache").apply { mkdirs() }
++            envVars.put("WRAPPER_CACHE_PATH", cache.path)
++        }
++        F7Trace.step("F7 redirect shim", "on: ${FROM} -> ${context.dataDir.path}/")
++    }
++}
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 90f239f90..62379c9c8 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -443,6 +443,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         if (replacePath != null) ld_preload += ":" + replacePath;
+ 
+         envVars.put("LD_PRELOAD", ld_preload);
++        app.gamenative.f7.F7Redirect.apply(context, container, envVars);
+         envVars.put("EVSHIM_WINE", 1);
+         // libevshim falls back to the official package's folder; a build under another package must name its own.
+         envVars.put("EVSHIM_BASE_PATH", context.getFilesDir().getPath());
+diff --git a/tools/build-f7-redirect.sh b/tools/build-f7-redirect.sh
+new file mode 100755
+index 000000000..1c26bc42f
+--- /dev/null
++++ b/tools/build-f7-redirect.sh
+@@ -0,0 +1,18 @@
++#!/usr/bin/env bash
++# Builds libf7redirect.so (the F7 build's open path-rewrite shim for bionic Wine
++# containers) for arm64 into app/src/main/jniLibs, which is what the app packages.
++# Same toolchain and flags as tools/build-gamenative-dns.sh.
++set -euo pipefail
++
++APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++NDK="${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk/27.3.13750724}"
++HOST_TAG="${HOST_TAG:-$(ls "$NDK/toolchains/llvm/prebuilt" | head -n 1)}"
++BIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG/bin"
++out="$APP/app/src/main/jniLibs/arm64-v8a/libf7redirect.so"
++
++cd "$APP/app/src/main/cpp"
++"$BIN/clang" --target=aarch64-linux-android26 -shared -fPIC -O2 -Wall -Werror \
++    -Wl,-z,max-page-size=16384 \
++    -o "$out" f7redirect.c -ldl
++
++echo "built: $out"
+-- 
+2.43.0
+

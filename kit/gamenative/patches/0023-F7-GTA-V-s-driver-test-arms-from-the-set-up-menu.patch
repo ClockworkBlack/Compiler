@@ -1,0 +1,156 @@
+From 7fef05fb76d97fc7c1ec312f98ecdec5157c8503 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 14:30:30 +0000
+Subject: [PATCH] F7: GTA V's driver test arms from the set-up menu
+
+Try a GTA V set-up > Driver...: one tap per arm of the driver tests
+(chain O12.1, O12.2): Turnip Gen8 V30 (the default), V30 with 64-wide
+waves (FD_DEV_FEATURES=supports_double_threadsize=0), V38, every other
+Turnip installed in the app (a Banners-AIO of 24 Nov or later is the
+A/B's B arm, imported in Driver Manager), and System for Legacy only.
+Every Turnip arm keeps TU_DEBUG noconform,nolrz, so LRZ is the same on
+both sides of the A/B. The pick survives a set-up change and is written
+to the launch trace.
+---
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 95 ++++++++++++++++++-
+ 1 file changed, 93 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index 0e809de5a..13213f23c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -7,8 +7,10 @@ import android.content.ContextWrapper
+ import app.gamenative.ui.util.SnackbarManager
+ import app.gamenative.utils.ContainerUtils
+ import com.winlator.container.Container
++import com.winlator.contents.AdrenotoolsManager
+ import com.winlator.contents.ContentsManager
+ import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
+@@ -22,6 +24,9 @@ import kotlinx.coroutines.withContext
+ object F7Setups {
+     private const val EXTRA = "f7Setup"
+     private const val F7_WINE = "proton-11.0-2-arm64ec-7014"
++    private const val EXTRA_DRIVER = "f7Driver"
++    private const val V30 = "Turnip Gen8 V30"
++    private const val V38 = "Turnip Gen8 V38"
+ 
+     private data class Setup(
+         val id: String,
+@@ -64,7 +69,7 @@ object F7Setups {
+                     if (picked >= 0) apply(context, appId, gameId, list[picked])
+                 }
+                 .setNeutralButton("Frame cap…") { _, _ -> showCap(context, activity, appId) }
+-                .setNegativeButton("Close", null)
++                .setNegativeButton("Driver…") { _, _ -> showDriver(context, activity, appId, gameId) }
+                 .show()
+         }
+     }
+@@ -112,6 +117,90 @@ object F7Setups {
+         }
+     }
+ 
++    private data class DriverArm(val id: String, val title: String, val version: String, val wave64: Boolean)
++
++    /**
++     * The driver arms of chain O12.1 and O12.2, one tap each: V30 (the default), V30 with 64-wide waves,
++     * V38, every other Turnip installed in the app (a Banners-AIO of 24 Nov or later is the A/B's B arm;
++     * import it first: Settings › Emulation › Driver Manager › Import ZIP), and System (Legacy's DirectX 11
++     * fallback only). Every arm keeps TU_DEBUG nolrz, as GameNative forces it only on "gen8" names and the
++     * A/B needs it the same on both sides (C12.3). Only the driver and those two variables change.
++     */
++    private fun driverArms(context: Context, gameId: Int): List<DriverArm> {
++        val installed = runCatching { AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
++        val arms = mutableListOf(
++            DriverArm("V30", "Turnip Gen8 V30 · the default, the one that reached story mode", V30, false),
++            DriverArm("V30-64", "V30 with 64-wide waves · a correctness test, maybe cooler", V30, true),
++            DriverArm("V38", "Turnip Gen8 V38 · newer, with the KGSL wait fix" +
++                (if (installed.none { it.equals(V38, true) }) " (downloads on first use, or pick it once in Edit container › Graphics)" else ""), V38, false),
++        )
++        installed.filter { !it.equals(V30, true) && !it.equals(V38, true) }.sorted().forEach {
++            arms += DriverArm("other:$it", "$it · imported" + (if (it.contains("AIO", true) || it.contains("Banner", true)) " (the A/B's B arm)" else ""), it, false)
++        }
++        if (installed.none { it.contains("AIO", true) || it.contains("Banner", true) }) {
++            arms += DriverArm("import", "Banners-AIO: not installed. Import the zip: Settings › Emulation › Driver Manager › Import ZIP", "", false)
++        }
++        if (gameId == F7Defaults.GTA_V_LEGACY) arms += DriverArm("System", "System (Qualcomm) · Legacy's DirectX 11 fallback only", "System", false)
++        return arms
++    }
++
++    private fun showDriver(context: Context, activity: Activity, appId: String, gameId: Int) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (arms, current) = withContext(Dispatchers.IO) {
++                val c = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
++                driverArms(context, gameId) to (c?.getExtra(EXTRA_DRIVER, "") ?: "")
++            }
++            var picked = arms.indexOfFirst { it.id == current }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("GTA V driver" + if (current.isNotEmpty()) " (now: $current)" else "")
++                .setSingleChoiceItems(arms.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    val arm = arms.getOrNull(picked) ?: return@setPositiveButton
++                    if (arm.version.isEmpty()) {
++                        SnackbarManager.show("Import the Banners-AIO zip first: Settings › Emulation › Driver Manager › Import ZIP from device")
++                        return@setPositiveButton
++                    }
++                    applyDriver(context, appId, arm)
++                }
++                .setNeutralButton("How to test") { _, _ ->
++                    SnackbarManager.show(
++                        "One driver per cool start, cap 30, same place in the game, 10+ minutes. Note fps, heat and power from " +
++                            "the overlay, then send launch-trace.txt. Back to V30 if a driver crashes or looks wrong.",
++                    )
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun applyDriver(context: Context, appId: String, arm: DriverArm) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching {
++                val container = ContainerUtils.getOrCreateContainer(context, appId)
++                val data = ContainerUtils.toContainerData(container)
++                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", arm.version) }
++                val env = EnvVars(data.envVars).apply {
++                    if (arm.wave64) put("FD_DEV_FEATURES", "supports_double_threadsize=0") else remove("FD_DEV_FEATURES")
++                    if (arm.version != "System") {
++                        val tu = get("TU_DEBUG").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
++                        for (flag in listOf("noconform", "nolrz")) if (flag !in tu) tu += flag
++                        put("TU_DEBUG", tu.joinToString(","))
++                    }
++                }
++                val updated = data.copy(graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(), envVars = env.toString())
++                container.putExtra(EXTRA_DRIVER, arm.id)
++                ContainerUtils.applyToContainer(context, container, updated)
++                F7Trace.step(
++                    "F7 driver ${arm.id}",
++                    "version ${KeyValueSet(data.graphicsDriverConfig).get("version")}->${arm.version} wave64=${arm.wave64} TU_DEBUG=${env.get("TU_DEBUG")}",
++                )
++                "Driver ${arm.id} set. Start cool, cap 30, and play the same stretch as last time."
++            }.getOrElse { "Driver not changed: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
+     private fun apply(context: Context, appId: String, gameId: Int, setup: Setup) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+@@ -124,7 +213,9 @@ object F7Setups {
+                         return@runCatching "Set-up ${setup.id} needs Wine $wine: install it first (Settings › Contents)"
+                     }
+                 }
+-                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", "Turnip Gen8 V30") }
++                // Keep a driver picked with Driver… (patch 0023); otherwise V30.
++                val keepDriver = container.getExtra(EXTRA_DRIVER, "").let { it.isNotEmpty() && it != "V30" }
++                val driver = KeyValueSet(data.graphicsDriverConfig).apply { if (!keepDriver) put("version", V30) }
+                 val dx = KeyValueSet(data.dxwrapperConfig).apply { put("vkd3dFeatureLevel", "12_0") }
+                 val updated = data.copy(
+                     wineVersion = wine,
+-- 
+2.43.0
+

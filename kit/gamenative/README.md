@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Five patches against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Sixty-four patches (0001–0064) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -31,7 +31,7 @@ GitHub → Actions → **GameNative F7 build** → Run workflow. The APK is in t
 
 **Built and signed on 2 December 2026:** `GameNative-F7-3686bc9` (run 46927910156, patches 0001–0004 on `c1dc119`, heat step at 0.80), signed with the owner's key (the same key as Banana Native F7), side by side as `app.gamenative.f7`. Not yet run on the phone.
 
-To keep the same signing key between builds (so a new build installs as an update), make a debug keystore once and save it as the repository secret `F7_DEBUG_KEYSTORE_B64`:
+**Signing (from 8 Dec 2026).** Builds are signed with `kit/gamenative/f7-debug.keystore` (store and key password `android`, alias `androiddebugkey`), kept in this public repository at the owner's word. Anyone can read it, so it only keeps one build installing over the next; it proves nothing about who made an APK. Check an APK's SHA-256 against the build's `SHA256SUMS`. The first build with it is signed with a key no earlier F7 build had, so the installed GameNative F7 must be uninstalled first (that deletes its containers and downloads, and not the official app's). *Corrected 8 Dec 2026:* builds 17–19 were NOT signed with this file. Gradle ignored the copy in `~/.android/` and signed each with a key it made during the build (build 19's certificate was dated at the build, SHA-256 `1b2b0b62…`), so no two of them share a key and none updates over another. The workflow now pins the debug signing config to the keystore with a Gradle init script and fails the build unless the APK's signer matches it (build 20 on). Installing the first correctly signed build still needs the installed F7 app uninstalled once; [KEEP-THE-DOWNLOAD.md](KEEP-THE-DOWNLOAD.md) parks the game's files outside the app first (untested). The uploaded `lightdecoder` release key was not used and must never be committed. A repository secret `F7_DEBUG_KEYSTORE_B64` still overrides the file. To keep the same key with a secret instead, make a keystore once and save it as that secret:
 
 ```sh
 keytool -genkeypair -keystore f7-debug.keystore -storepass android -alias androiddebugkey -keypass android \
@@ -43,7 +43,7 @@ base64 -w0 f7-debug.keystore   # paste the output into the secret
 
 The workflow builds one of two APKs:
 
-- **Side by side (the default).** The APK is its own app: package `app.gamenative.f7`, shown as **GameNative F7**. It installs next to the official GameNative and touches none of its games or settings. The workflow prints the package name and stops if it is not `app.gamenative.f7`, and its *Install next to the official app* job installs the official release and then the build on an Android emulator and fails unless both are there afterwards. Use it for tools such as **Show CD key**; it has its own storage, so a game played in it has to be downloaded or imported there.
+- **Side by side (the default).** The APK is its own app: package `app.gamenative.f7`, shown as **GameNative F7**. It installs next to the official GameNative and touches none of its games or settings. The workflow prints the package name and stops if it is not `app.gamenative.f7`, and its *Install next to the official app* job installs the official release and then the build on an Android emulator and fails unless both are there afterwards. Use it for tools such as **Show CD key** and Valve's full Steam client. **No game has run in it yet** (8 Dec 2026: the DirectX 12 probe failed in it on Gamescope and on X11; the cause is not traced). Patch 0007 makes the app use its own folders where the code named the official app's, and keeps a log in `Download/F7/gamenative-f7-logcat.txt` to read after a failed launch. The workflow rewrites the remaining literals (drive E:, the media converter's files). GameNative's closed launcher helpers state that they refuse to run outside `app.gamenative`; we do not change or copy them. So patch 0008 starts Rockstar titles in the F7 app through **Rockstar's own launcher** instead (the game's `PlayGTAV.exe`, as on a PC), which runs under F7 Wine 7013 and later (1 Dec). In the F7 app use GTA V's menu › **Edit container** › **General**: *Launch Steam Client* on with *Steam Type* **Normal** (Valve's client), or **Enable Experimental Bionic Steam**; *Headless* uses GameNative's closed Steam host, which also runs only in the official app. Sign in to Rockstar in the launcher's own window. Untested on the phone.
 - **Replacement (`side_by_side` off).** The APK is `app.gamenative` with a different signature, so Android will not install it over the official app. Installing it means uninstalling the official app first, which deletes its containers and downloads.
 
 **One F7 build over another.** Without the `F7_DEBUG_KEYSTORE_B64` secret every build is signed with a new key, and Android refuses to install a build over an F7 build signed with another key; the installer may offer to uninstall the installed one instead. Such an offer is about the installed F7 build (`app.gamenative.f7`). The official app is a different package (`app.gamenative`), and an F7 APK cannot replace or remove it. The first F7 build was still called "GameNative", like the official app; builds since are called "GameNative F7". From a computer this removes an installed F7 build and nothing else:
@@ -136,6 +136,321 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Rockstar's service, and a registry that is kept: patches 0045 and 0046 (11 Dec 2026)
+
+**Patch 0045: a launcher-logs test.** GTA V's test menu has **Rockstar launcher service logs**. It sets `WINEDEBUG=+warn,+err,+fixme,+loaddll,+service,+timestamp,+process,+pid,+tid` (no `+seh`, which filled the 32 MiB guest output in 103 s), turns Wine's debug logs on and quiet logs off. Meant for F7 Wine 7016 or newer. Built in CI (run 48816049314); untested on the phone.
+
+**Patch 0046: GTA V's pre-start creates the service.** Five runs on 11 Dec show Rockstar's launcher running `RockstarService.exe install` at every start, the install taking 9 to 15 s under FEX, and the launcher checking again after 5 s and stopping with *Failed to initialize background service*. Before the launcher starts, GTA V (271590, 3240220) now gets a short Wine session in its container that runs
+
+`sc create "Rockstar Service" binPath= "\"C:\Program Files\Rockstar Games\Launcher\RockstarService.exe\"" DisplayName= "Rockstar Game Library Service" start= demand`
+
+and waits for it and its wineserver to exit, so the registry is written before the game's session starts. The trace's `rockstar service pre-start` line gives `sc`'s exit code: 0 created, 1073 already there. It is skipped, and the trace says so, when `RockstarService.exe` is not installed.
+
+**Patch 0047: the service starts with Wine.** On Wine 7016 the service starts (14.5 to 16.9 s), but every `RockstarService.exe` spends about 15 s before it does anything, the launcher's own `start` helper included, and in the 16:56 run the launcher stopped waiting after about 10 s. The pre-start now also runs `sc config "Rockstar Service" start= auto`, so Wine's service manager starts the service while Wine boots, before the launcher runs; the launcher looks at the service's state before it runs its helper (7014 run). The trace line gives both exit codes. Costs: Wine's boot, and the pre-start's own short session once the setting has stuck, each take about 15 s longer. The container variable `F7_ROCKSTAR_SERVICE_DEMAND` (any value) keeps the service demand-start. Untested on the phone.
+
+**Patch 0048: 0047 done with the registry, and set-ups on the newest F7 Wine.** Wine's `sc` has no `config` command: 0047's `sc config` failed with 1639 in the 17:39 run. The pre-start now creates the service with `start= auto` and sets `Start` (2) in its key with `reg add`; the trace line gives both exit codes. That run was also on Wine 7014: GTA V's set-ups A to D named 7014, so picking set-up C moved the container back from 7016, and the switch replaced `system.reg` (the pre-start had to create the service again, `sc exit 0`). The set-ups now take the highest-numbered F7 Wine installed, 7014 or later. Untested on the phone.
+
+**Patch 0049: Rockstar's own logs, copied out at the end of every session.** In the 17:44 run the launcher waited for the service and opened Rockstar's sign-in page, which drew its background and footer but no form for 13 minutes. The launcher's browser runs with `--log-severity=disable`, so the guest output has nothing on why. When a session ends the app now copies the `*.log` and `*.txt` files from the container's `Documents\Rockstar Games`, `AppData\Local\Rockstar Games` and `ProgramData\Rockstar Games` (three folders deep, never the browser's data folder `Social Club\Launcher\Renderer`, each cut to its last 8 MiB) to **Download/F7/rockstar-logs**, and the trace's `rockstar logs` line names them. They can hold the Rockstar account's name or e-mail: read them before sharing them, and never commit them.
+
+**Patch 0050: GameNative's own Rockstar sign-in, brought up to date.** GameNative has a stand-in for Rockstar's launcher that signs in through an Android window, with no Chromium under Wine. Upstream moved its helper archive to `20261210` and `20261211` on 10 and 11 Dec (#2603, #2609: *sign-in on Social Club 2.4.0.319*), the Social Club version the phone's launcher updated itself to; our base `c1dc119` still had `20261126.2`. The patch takes `20261211` (the only upstream change in the Rockstar code since `c1dc119`), and the container variable `F7_ROCKSTAR_STANDIN` (any value) makes GTA V's pre-start leave Exec Arguments at `-nobattleye`, so the stand-in runs although Rockstar's launcher is installed. Enhanced has never run with the stand-in; Legacy's was refused the title's token (chain D8.1). Not yet run.
+
+**Patch 0051: the stand-in switch that works.** Our own patch 0008 switched GameNative's stand-in off for the whole side-by-side app, so 0050's variable only changed Exec Arguments: in the 21:10 run `PlayGTAV.exe -nobattleye` ran Rockstar's installer (`Redistributables\Rockstar-Games-Launcher.exe /s /t`), which stopped with *Please close down the Rockstar Games Launcher before running this installer* (the service was running) and then *Unable to install prerequisites*. `F7_ROCKSTAR_STANDIN` now clears 0008's switch, a marker file keeps it cleared from app start, and the Rockstar-service pre-start is skipped. At the first Play after installing, the switch flips during the start: if no sign-in window comes, press Play once more. Not yet run.
+
+**Patch 0055: the frame meter.** Ran on the phone on 12 Dec (21:39 UTC run: the panel, the trace lines and the report all worked; the panel was lost on unfold, which 0056 fixes). GTA V's menu › **Try a GTA V set-up** › **Frame meter…** shows fps and smoothness with and without F7 frame generation: a panel over the game (top left: what the game draws, what the screen gets, how even, one bar per shown frame), or a with and without test that holds frame generation for 30 s out of every 60 in one session. Every 30 s it writes an `F7 meter` line into the launch trace and rewrites `Download/F7/frame-report.txt` (a summary with and without, a rule-of-thumb reading, one line per window); **Last report** › **Share** sends it as text. The report holds no names or paths. The figures come from `libf7fg`, which now measures the game's frames whether generation is on, held or off; outside a Gamescope session the panel shows only the app's own counter. How to read it: [`kit/f7fg/README.md`](../f7fg/README.md), "The frame meter". **Back to baseline** switches it off.
+
+**Patch 0056: a menu button, a quiet exit, a meter that follows the fold.** Not yet run on the phone. A round button at the top centre of the game opens the in-game menu with a tap, whatever the back swipe does; holding it asks **Close the game?** (**Close the game**, **Hide button**, **Keep playing**). Exit shows "Closing the game…" at once, the Rockstar logs are copied off the main thread, and a game you closed no longer ends with "Game terminated with error status: 137". The frame meter moves its panel to the new window after a fold or unfold, writes `F7 screen` lines for each change of screen and `F7 mem` lines when Android asks for memory back, adds free RAM and swap to every window, marks windows from before `GTA5*.exe` "(before the game)" and leaves them out of the summary, and stops at Exit. The sound check now also runs every 2 minutes and 2 s after each fold or unfold.
+
+**Patch 0057: the meter says why, and who holds the memory.** Not yet run on the phone. It goes with the frame generator's fourth round (`kit/f7fg/README.md`): as many in-between frames as the screen has refreshes to fill, one sent every refresh from a short queue. The meter's trace line, panel and report now count each refresh that got no new frame against its cause (the game's frame came late, the game was under 17 fps, or a frame that was ready reached the screen late), and the report's first lines name the main cause and what helps; they also flag memory (free RAM under 1 GB or swap growing by 2 GB) and heat (thermal status 2 or more). GTA V's menu › **Try a GTA V set-up** › **Memory…** › **What holds the memory now?** lists this app's own tree (Wine and the game), the stop-list apps that are running, the owner's other apps and the system's by RAM, and where swap (RAM Plus) lives: compressed RAM or storage (needs Shizuku for all but the first). While playing with **Free memory at every Play** on, apps from the stop list that started again are stopped again every two minutes (`F7 mem watch` in the trace, with the heaviest other processes), and the low-memory sweep starts at 1,500 MB available instead of 700, which the 12 Dec run never reached (it sat at 750 to 800 MB).
+
+**Patch 0058: the meter reports how right the generated frames are.** Not yet run on the phone. It goes with the frame generator's fifth round (`kit/f7fg/README.md`): about once a second the library holds a real game frame out, makes it again from the frames before and after it, and compares the two in 32 px squares. The meter's trace line gives, per 30 s window, the average error (beside a plain mix's), the worst areas, the share of the picture clearly wrong and that share by cause: whole areas lost (too fast or too busy for the search), edges or wobble, wrong match, appeared or hidden, and where the worst spot most often was. The report (the game's menu › **F7 frame meter**) sums it up in plain words, most common cause first, with what each means and whose fix it is. The check spans twice the motion of a frame shown, so the screen is better than it reads. **No frame is held back for it**: it is a log for finding the cause. `F7Meter.kt` only; the library's values 42–61 carry it.
+
+**Patch 0059: taps a slow game can see, frame generation down to 10 fps, GPU memory in the trace.** Not yet run on the phone. It answers the 12 Dec 23:55 UTC run, where the owner was not sure the on-screen pad's inputs were accepted and the game drew 12 to 19 fps.
+- **Taps** (`F7Tap.kt`, `WinHandler.writeGamepadState`). A pad's buttons reach the game as a state the game reads once a frame; a tap that goes down and up between two reads is never seen. In that run the pad's changes did reach the game's shared memory (9 to 809 changes per 30 s, player 1 connected), so nothing was lost on our side, but with frames 65 ms apart and one in twenty over 100 ms an ordinary tap can fall between two reads [inferred: not measured in the game]. Now every button change, and every trigger change past its first tenth, stays at least 1.25 game frames + 10 ms (35 to 160 ms, from the app's own frame times) before the opposite change goes through. A press reaches the game at once, as before; sticks are untouched. The 30 s `F7 input` line counts the changes held back. Off: the game's menu › F7 tests › **Button taps as they are: no minimum press time**.
+- **Frame generation** covers game frames 22 to 100 ms apart (10 to 45 a second), up from 60 ms (`kit/f7fg/README.md`).
+- **Memory.** The `F7 mem` line adds GPU memory, in all and the game's (`dumpsys gpu --gpumem` through Shizuku): the driver's allocations are in no process's RAM figure. The swap reading now says when the shell may not read `/proc/swaps` (the run's "none listed") and tries zram's own count. F7 tests › **Close the Rockstar launcher's web pages 60 s after the game starts (untested idea)** ends the launcher browser's page processes (about 1.6 GB of RAM and swap in that run), never the launcher, and writes `F7 mem trim` lines saying what came back and whether the game stayed up.
+- **The frame report** gives each cause as a share of the causes: the counts did not add up to the total (4,317 of 3,893).
+
+**Patch 0060: launcher memory in steps, frame generation's floor and 30 goal, low-memory graphics.** Not yet built or run on the phone (13 Dec 2026: written in a session that could not push or start the APK workflow). It answers the 13 Dec 00:52 UTC run on the 0059 app: free RAM fell from 8.6 GB to 0.7 GB, swap grew from 2.1 to 12.2 GB, and the game fell from 26 to 10 fps; the launcher's browser held 3.4 GB all session; the game held 6.3 GB of GPU memory; the generated frames read 5 to 9 % wrong at 22 to 26 fps and 30 to 46 % wrong at 10 to 15 fps. Three new items at the end of GTA V's menu › **Try a GTA V set-up**:
+- **Launcher memory…** (`F7Memory.kt`). What is ended 60 s after the game's process is seen: **Off**; **Pages only** (the browser's page processes, the old `f7Test.launcherTrim`, about 1.6 GB); **The whole browser** (every `SocialClubHelper.exe` process: pages, GPU, network and its main process, about 3.4 GB in that run; `Launcher.exe` and the game are left alone); **The launcher too** (a test: also `Launcher.exe`, about 0.5 GB more; the game is a child of the launcher and on a PC goes with it [inferred, not looked up], so expect the game to close). Processes are told apart by the name of their main thread, as `/proc` shows it for a Wine process (`CrRendererMain`, `CrBrowserMain`, `CrGpuMain`, `…CrUtili…`, `launcher.exe`). If the parts come back and hold 300 MB or more they are ended again, three times in all, two minutes apart. The trace's `F7 mem trim` lines say what was ended, what came back a minute later and whether the game stayed; a game that goes within two minutes of a trim is put down to it, and the menu's title shows the last verdict. Nothing but the pages-only step's idea is tested: whether the launcher starts its browser again, shows an error or closes is what the first run finds out.
+- **F7 frame generation: goal and floor…** (`F7FrameGen.kt`, `F7Fg.kt`, `libf7fg`'s `nativeTune`). **The floor** is the slowest game rate that still gets in-between frames: 20 fps unless chosen otherwise (25, 15 or 10), on the game's smoothed rate with a tenth of give (off under 20, back on at 22), so it does not switch frame by frame; a single frame may be half as long again as the floor's gap (75 ms at 20) before it passes as it is. Under the floor the game's own frames are shown. **Goal 30** shows a new frame every second refresh of the 60 Hz screen: a game at about 11 to 17 fps gets one in-between frame a game frame, not three; at 17 fps or more its own frames are shown. The meter's report counts in turns of two refreshes with the 30 goal and names the floor in its "game too slow" cause. Details and desk tests: `kit/f7fg/README.md`, sixth round.
+- **Low-memory graphics** (`F7GameSettings.kt`, also More tests › `lowMem`). Writes **Texture Quality** as 0 (Normal) and every ray tracing switch as false into the game's own `settings.xml`, at the switch and again at every Play (the game writes its own values back when it closes). Only entries the file already holds are changed, nothing is added, and the values from before are kept beside the file (`settings.xml.f7-before-lowmem`) and put back when it is switched off. A profile leaves it on; **Back to baseline** undoes it. The ray tracing entry names (`Raytracing_Enabled`, `RTShadows_Enabled` and the like) were read in one player's Enhanced file posted on the web [report], not in the owner's; the `F7 game settings` trace line says what this game's file held. How much of the 6.3 GB is textures is not known: the next run's `GPU memory` figures say.
+- **Also:** with Wine's logs on, the keyboard-layout stub's `fixme` lines are left out (`fixme-keyboard`): they were 146,730 of that run's 240,313 guest-output lines, about 250 a second. Back to baseline also clears the launcher step and the goal and floor.
+
+Checked here: all 61 patches apply on `c1dc119`; every file under `app/gamenative/f7` but `F7MenuButton.kt` (Compose) compiles with Kotlin 2.0.21 against Android 34's `android.jar`, GameNative's own Java sources and small stand-ins for the app's other Kotlin classes; `F7GameSettingsTest`'s four cases pass against a stand-in for JUnit; `f7fg_android.c` passes a syntax check against stand-in NDK headers. The Android build itself was not run.
+
+**Patch 0061: gt, set up a recompiled game with its setup.exe and your own disc images.** Not yet run on the phone. The owner wants to play a recompile, gt, whose setup program works with `.bin` files. A static recompilation ships no game data: a setup program reads the owner's own disc images once and writes the prepared data beside the game (OpenGTPS1, the Gran Turismo 2 port, works this way: run `OpenGTPS1-Setup.exe`, then `GranTurismo2PC.exe` [doc], its release notes). Which GT recompile the owner means is not recorded yet. In GameNative such a port is a **custom game** (its folder imported), which the container sees as drive A:. A custom game's menu gets **gt: run its setup.exe…** (`F7Gt.kt`; Steam games do not get it):
+- **Copy disc images into the game's folder…**: the system folder picker, then every disc image in the picked folder (`.bin`, `.cue`, `.img`, `.iso`, `.chd` and the like) is copied next to the game's programs, so its setup finds them; a file of the same name already there is left as it is. Wine cannot read files another app put on the phone, so they must come in.
+- **Run a program from the game's folder…**: the setup is listed first; then its arguments, if any. **The next Play runs it instead of the game**, once, in its own folder and without the game's launch arguments, with the game's own Wine, FEX and graphics settings, so what it writes lands where the game looks. The Play after that is the game again: the program set in Edit container › General › Executable Path (`GranTurismo2PC.exe` for OpenGTPS1, not the setup).
+- **Run a program from another folder…**: the same for a program outside the game, copied into `Download/F7/gt` (drive D:) unless Wine can read it where it is. **Cancel** disarms a run.
+- The trace's `F7 gt` lines say what was copied, armed and run.
+
+Checked here: `F7Gt.kt` compiles with the F7 files (androidx's `ComponentActivity`, the folder-picker contract and `DocumentFile` as stand-ins with their signatures); `F7GtTest`'s four cases on the Windows path a file gets pass. The menu, the picker and the launch were not run.
+
+**Patch 0062: gt uses disc images where they are, and copies only when Wine cannot read them.** Not yet run on the phone. Every container maps Download as drive D: (GameNative's default drives), so the owner's `Download/gt` is `D:\gt` in Wine. But the F7 app is GameNative's modern build, which has no All files access, so neither it nor Wine can open files another app put in Download, and 0061 copied the images every time. 0062 declares All files access in the F7 build (`MANAGE_EXTERNAL_STORAGE`; off until the owner turns it on in Settings › Apps › GameNative F7 › All files access) and renames 0061's first item **Disc images: use them where they are, or copy…**:
+- a drive of the container reaches the picked folder and every image there can be read: nothing is copied; the note gives their Windows path and the image to give the setup (the first `.cue`, as it names its `.bin`), and the arguments box for the next program repeats where the images are;
+- the folder is on a drive but cannot be read: a choice, **Allow all files access** (opens Android's page for it; come back and pick the folder again) or **Copy instead** (the 0061 copy into the game's folder, drive A:);
+- no drive reaches it (an SD card, a cloud folder): the copy, as before. **Run a program from another folder…** offers the same switch before copying a folder.
+
+Checked here: the F7 Kotlin files compile with GameNative's `com.winlator` sources and the same stand-ins; all 62 patches apply on `c1dc119` to the tree they were made from. Whether Wine reads files in Download once the switch is on was not run.
+
+**Patch 0063: gt's copies keep going in the background, at full speed.** Not yet run on the phone. 0061 and 0062 copied in the app's own process, which Android may slow or freeze once the app leaves the screen. 0063 moves every gt copy (disc images, and a folder for **Run a program from another folder…**) into `F7CopyService`, a foreground service (data sync) that keeps the CPU awake while a copy is left. Its notification shows MB done of MB total and, at the end, the result with the speed in MB/s, which the trace's `F7 gt` line repeats. A file is copied in the kernel (`FileChannel.transferTo`) when the picked document opens as a file descriptor, else through a 4 MB buffer (0061: 64 KB). A disc image already in the game's folder with the wrong size, a copy that stopped part-way, is copied again (0061 left it as it was). Checked here: the F7 Kotlin files compile, with stand-ins for androidx's notification and `ContextCompat` classes; all 63 patches apply on `c1dc119` to the tree they were made from.
+
+**Patch 0064: gt lists Download/gt directly.** Not yet run on the phone. The owner's `setup.exe` is in `Download/gt`, but **Run a program from the game's folder…** lists only the custom game's own folder (drive A:), where the import found just QuickSFV, so setup.exe never showed. The gt menu gets **Run a program from Download/gt (D:\gt)…** (shown when that folder exists): with All files access on it lists the folder where it is, with the setup first; without it, a dialog says how many files this app sees and offers the switch or the folder picker (a copy). Every program list now names the folder it shows (`Download/gt`, not just `gt`) and has an **Other folder…** button, and an empty list says how many files were seen. The trace's `F7 gt` line records files seen, All files access and the programs found. Checked here: the F7 Kotlin files compile; all 64 patches apply on `c1dc119` to the tree they were made from.
+
+**Patch 0054: the Steam host can reach its certificates and its saved login.** The 12 Dec 17:26 UTC run, on the 0053 app, showed why Rockstar's launcher says "Steam failed to initialize": the Steam host started, wrote `unable to load trusted SSL root certificates`, and 1.5 s later `not logged on -- aborting` (status `FAILED:login`). The host is `libsteambootstrap.so`, a binary with no source in GameNative's tree, the same file on GameNative master of 12 Dec. Its machine code has the official package's name built in: it sets `STEAM_SSL_CERT_FILE` to `/data/data/app.gamenative/files/cacert.pem` and keeps the saved Steam login in `/data/data/app.gamenative/files/imagefs/.steambootstrap/<SteamID>`. The side-by-side build rewrites those folder names only in source files, so under `app.gamenative.f7` the host could open neither. 0054 preloads the F7 path shim (`libf7redirect.so`, already used for the game) into the host, and the shim now also rewrites `symlink`, `symlinkat` and the 64-bit-offset names of its calls. The trace gets a line `steam host: prepareApp(N): path shim on; cacert.pem N bytes; …; account set, token set, SteamID set`, and at the end of a session the host's Android log lines for the launch (`Login failed with EResult=N`, saved login found or not), with the account name and SteamID taken out. Whether the missing certificates were the whole cause is not shown: the log-on worked in 5 of 9 launcher starts with the same fault, so the next failure's `EResult` decides. The shim change was compiled and tested on Linux; the app code is compiled only by the workflow. Not yet run.
+
+**Patch 0053: the Steam host in the launch trace.** The trace line `SteamBootstrap.start rc=0 (logged on)` only means the settings were stored (`start` returns 0 whatever happens). The process that Wine's Steam library talks to is started by `prepareApp`, which returned silently in five places, and Rockstar's launcher failed with "Steam failed to initialize" in 3 of 9 starts (chain-inbox ERD27; 4 of 9 with the 12 Dec 17:26 UTC run). Now each exit is a trace line `steam host: …`, the host's alive and status values are written when they change (sampled every 2 s for 3 minutes), and at the end of the session the last 20 lines of its log for this launch are written to the trace (they may hold the Steam account name: read before sharing).
+
+**Patch 0052: the logs where they can be found.** 0049's copies (`*.log` in the subfolder `rockstar-logs`) were reported by the trace but could not be found on the phone. They are now written flat, beside `launch-trace.txt`, each named `rockstar-….txt`.
+
+**Why the service the launcher created was gone at the next start.** Read in the code, not measured:
+- **Every session end lost the registry.** The environment's stop (`BionicProgramLauncherComponent.stop`, the same in the glibc one) sent SIGKILL to every process of the app's user, wineserver included, and only then ran `wineserver -k`, which found nothing to stop. This Proton's wineserver (`a23e5548d1`) has no timed registry save: it writes `system.reg` and `user.reg` only when it exits by itself (SIGTERM, SIGINT from `wineserver -k`, or 3 s after its last process) or when a program calls `RegFlushKey`. So every HKLM change of a session was lost, a status-0 install included. Patch 0046 sends wineserver SIGTERM (and SIGCONT, in case the session was paused) first and waits up to 3 s; the trace's `wineserver stop` line records it.
+- **A Wine version change replaces `system.reg` on purpose.** At the first launch on a new Wine version a thin container copies the new base prefix's `system.reg` over its own and keeps the old one as `system.reg.prev`; a full container unpacks the new version's container pattern over itself. So the first launch after switching 7014, 7015 or 7016 starts from a clean HKLM. `.wine` in `imagefs_shared/home/xuser-STEAM_3240220` is not restored or overlaid at other launches: activating a container only points `home/xuser` at it.
+
+## Seeing why a launch fails, and GTA V's settings: patch 0009 (8 Dec 2026)
+
+Only in the side-by-side app. Not yet run on the phone.
+
+**Where to look after a black screen.**
+- **Settings › Debug › F7 launch trace.** It shows every step of the last launch, the command, the exit codes, the reason the session ended, and the last 200 lines the game printed. **Save** writes it as one file to send. The subtitle shows the last failure.
+- **Download/F7 in the Files app:**
+  - `launch-trace.txt` is the steps, with seconds since Play;
+  - `guest-output.txt` is everything Wine, FEX, gamescope, DXVK and VKD3D-Proton print;
+  - `gamenative-f7-logcat.txt` is the app's own log;
+  - the `.prev.txt` files are the launch before.
+- A failed launch now shows a message on screen, where it used to show only a hidden log line.
+
+**What the trace answers.** Whether the gamescope payload and its files are there, whether the gamescope DRM daemon started (its return code was ignored before), the exact command, the environment with tokens hidden, and whether the process ended with a code and how fast.
+
+**Switched on at first start:** Settings › Debug › Enable Wine Debug Logs, and the performance overlay.
+
+**A new GTA V container (Enhanced 3240220 or Legacy 271590) starts with:**
+- 1280x720;
+- Wrapper with Turnip Gen8 V30;
+- DXVK 2.4.1-gplasync;
+- VKD3D 3.1 if installed, at feature level 12_0 (Enhanced uses VKD3D);
+- Wine proton-11.0-2-arm64ec-7014 if installed, else the default;
+- FEX Intermediate;
+- *Launch Steam Client* on with *Steam Type* Normal, because Headless runs only in the official app;
+- FPS limiter 30;
+- `DXVK_LOG_LEVEL=info` and VKD3D warnings.
+
+The trace's `F7 GTA V defaults` line says what was set and what was missing. **Patch 0010 (8 Dec 2026): an existing GTA V container keeps its download.** The first time the F7 app opens a container for GTA V Enhanced (3240220) or Legacy (271590) after this build, it applies the same list in place, once (container extra `f7GtaDefaultsV1`). It never touches the game's folder or the Wine prefix, and the trace's `F7 GTA V defaults: existing container` line records the old values. Added to the list for Enhanced: the `VKD3D_SHADER_MODEL` line is removed (the probe reached 6.6 without it: chain D8.27, S15.15), **Display Server** goes to X11 (Gamescope failed before Wine started in this app: chain-inbox OD4) **Exec Arguments** gets `-nobattleye` if empty, and on Wine 7014 a container-wide `WINEDLLOVERRIDES` that names dxgi or a d3d DLL is removed (it takes DXVK and VKD3D-Proton from the game: chain O9.10). All untested on the phone. Not baked in, so by hand: Developer options › Disable child process restrictions; sign in to Rockstar yourself.
+
+**What an app cannot set:** Developer options › Disable child process restrictions. Turn it on yourself.
+
+## GameNative's closed parts and our open equivalents: patch 0011 (8 Dec 2026)
+
+GameNative runs games with some closed parts of its own (its `THIRD_PARTY_NOTICES`). What the F7 app uses in their place, each written by us or the publisher's own program:
+
+| GameNative's closed part | What it does (their notices) | The F7 app's equivalent | State |
+|---|---|---|---|
+| `libredirect.so`, identifier job | Rewrites the old package name to the running one | **`libf7redirect.so` (patch 0011)**: open, written from scratch; rewrites `/data/data/app.gamenative/` and `/data/user/0/app.gamenative/` to the F7 app's own folder in the guest. Logs its first 24 rewrites as `[F7REDIRECT]` lines (guest output) | Built in CI; untested on the phone |
+| `libredirect`'s Android 15 exec job | Lets Wine start programs from the app's folder | GameNative's `libredirect-bionic-wx-minimal.so`, which names no package (chain-inbox OL3) | In use, unchanged |
+| Rockstar stand-in (`rgschost`) | Serves the launcher channel to the game's own Social Club | **Rockstar's genuine launcher** (patch 0008), the program the stand-in stands in for | Ran on Wine 7013 (1 Dec); not yet in this app |
+| Headless Steam host (`steamhost`) | Signs Valve's client on with the app's token | **Valve's client, signed in by you** (*Steam Type* Normal), with patch 0005's redistributables manifest | Patch 0005 unrun |
+| `libsteambootstrap.so` (Bionic Steam) | Starts Android `libsteamclient.so` with the token | GameNative's own, unchanged; their notices invite a replacement, but how it drives `libsteamclient.so` is unpublished | Untested in this app |
+| `libkgslshim.so` | Turnip on locked-down GPUs (Quest 3) | Not needed: loaded only in XR builds | — |
+
+**Not recreated, on purpose:** the stand-ins' launcher and licence protocols. GameNative withheld them because they document the publishers' anti-piracy channels; a re-creation would mean reverse-engineering those channels. The genuine programs do the same job lawfully.
+
+**What 0011 can fix, and what it cannot.** The Wrapper driver's public source (GameNative/mesa, `wrapper_bcdec.c`, `wrapper_bcn_cache.c`, `wrapper_bcn_gpu.c`, `wrapper_device.c`) writes its texture caches and diagnostics under the official folder and checks every failed open, so in the F7 app those caches silently never fill: a slower start each time, not a crash. The shim, plus `WRAPPER_CACHE_PATH`, gives them a folder. Whether a closed payload (Gamescope's) also names the official folder could not be read here (its download host refused this container); the shim covers that too if it does. The DXGI crash on X11 is still untraced: the `[F7REDIRECT]` lines and `launch-trace.txt` of the next run say whether any official path was asked for.
+
+## Finer aiming, and a Cool 30 profile: patch 0029 (9 Dec 2026)
+
+**Why:** in the 18:00 run the cap held 30 for about 7.5 minutes; then the phone reached heat level 3, the GPU sat at 95–99 % and the game fell to 16–21 fps (chain inbox GX62, GX63). At that frame rate every frame shows your aim 50–60 ms late, and GameNative passes the right stick to the game in a straight line, so small moves already turn fast.
+
+**Controller feel** (test menu › **Controller feel…**), from the next Play, right stick only:
+
+| Preset | What it does |
+|---|---|
+| Off | as before |
+| Precise | small moves much slower (curve 1.8), full tilt still full speed; 65 % speed while the left trigger is held |
+| Very precise | curve 2.4, top speed 90 %, 50 % while aiming |
+| Aim only | normal feel, 55 % speed while aiming |
+
+Start with **Precise**. Then in GTA V (Pause › Settings, the controls and first-person pages): **Targeting Mode** an Assisted Aim for the police fight, **First Person Aim/Look Deadzone** at its lowest (the app now does the dead zone), **First Person Aiming Sensitivity** and **First Person Look-Around Sensitivity** about a third, **First Person Aim/Look Acceleration** lower. The names are from several players' guides (patch 0033), not yet seen in Enhanced on the phone. The dialog's **In-game aim settings** button repeats this.
+
+**Cool 30 profile** (test menu): the Play profile plus 960x540 rendered and upscaled to 1280x720 by Gamescope's FSR (44 % fewer pixels), the screen at 60 Hz and 40 % brightness, and the new **heat step**: at heat level 2 it dims to 30 % and holds 60 Hz without restarting; the cap stays 30. In the game set Resolution 960x540 and leave the game's own upscaling off. The trace shows `F7 aim` and `F7 heat step`. Unbuilt on the phone until the owner installs it.
+
+**The blue pop-up (patch 0030):** everything you must set inside GTA V now comes in a blue pop-up with white text: each step gives the path (Pause › Settings › Graphics › Resolution), what to set, and why. It opens by itself after **Cool 30 profile** and the 960x540 test, and from **In-game settings to try…** and **Controller feel…** › **In-game aim settings**. The labels are from guides to GTA V on PC, not yet checked in Enhanced on the phone; each pop-up says where else to look.
+
+**Over the game (patch 0031):** the same blue guide now hovers at the top right of the running game. It takes no focus, so the pad keeps driving GTA V's menus while you read. **Close it:** tap it, or click both sticks in together (L3 + R3). **It ticks and closes by itself** for what GTA V writes to its `settings.xml` (Resolution, VSync, Texture Quality, Grass Quality, MSAA): a tick appears within 2 s of applying a setting, and when every readable step is set it closes after 3 s. Upscaling, sliders and the aim settings cannot be read back, so the aim guide closes only by hand. It arms itself after **Cool 30 profile** and the 960x540 test; any guide's **Show over the game** button arms it for the next Play. Trace lines: `F7 guide`. The key names are GTA V Legacy's; whether Enhanced writes the same file is unchecked. Unrun on the phone.
+
+**Three more levers (patch 0032), all untested ideas reasoned from the chain:**
+
+| Lever | Where | What it does |
+|---|---|---|
+| Screen at 30 Hz | More tests | only with the 30 cap: one refresh per frame, half the display work. A late frame then shows as 15 fps; the perf lines' slow count judges it |
+| Early heat warning | test menu › **Early heat warning…** (Off, Early, Very early) | in the 18:00 run the GPU load rose from 66 to 79 % two minutes before the frame rate fell. When the load passes its first-3-minute level by 10 points (5 for Very early), or heat headroom reaches 0.80 (0.75), the screen goes to 30 Hz and dims, once; the cap stays 30. The Cool 30 profile turns Early on |
+| Find my watt limit | More tests | every 5-minute summary now adds the heat trend (rising, level or falling) beside the watts; this test also shows it on screen. Arms can then be compared in 5 minutes, by watts and trend |
+
+The game's resolution cannot change while it runs, so the warning can only cut display work; 960x540 is set before Play.
+
+**Fix after the first Cool 30 run (patch 0035, 9 Dec 21:35):** Rockstar's launcher quit at once ("Unable to launch game") and the game's screen was 960x540 without the upscale to 1280x720. The upscale was lost by a bug in the app (fixed). The launcher most likely quit because its window opened on a 960x540 desktop [inferred, one run]. So **Cool 30** now keeps 1280x720 and uses the game's own **Upscaling: FSR, Balanced** instead; the blue guide shows it, also over the game. The 960x540 test stays in More tests, labelled. **With the 1687f41 APK** (before 0035): More tests › untick 960x540 › Apply, then in the game Resolution 1280x720 and FSR Balanced.
+
+**Pad and early-warning fixes (patch 0036, after the 22:21 run):** if GTA V ignores the pad, **hold Select + Start for 2 s**: the app unplugs the pad and plugs it in again (the snackbar says "Controller reconnected"). The trace now says when the first button or stick move reached the game after each connect, and which Android controller was bound. The early warning's baseline now starts once the game holds 28 fps for a minute, so loading screens no longer trip it; the 5-minute summaries start there too. After a heat step the trace gives the rate the panel really took. Play open, not folded: the 22:21 run ran on the cover screen.
+
+## Memory: free it, keep it free, see where it went: patch 0041 (10 Dec 2026)
+
+**What it does.** The game's menu › **F7 tests** › **Memory…**. With no permission, every launch trace now gets an `F7 mem` line every 30 s (available RAM and swap, and how much RAM and swap the game's whole process tree holds) and, at start, how Android ended the app's last processes (low memory, a crash, you). With **Shizuku**, which lends the app the adb shell's rights once you allow it, the app can also:
+
+- **Free memory now**: end every cached background process (`am kill-all`) and stop the apps you ticked (`am force-stop`); the trace gets `F7 mem free` with available RAM before and after.
+- **Apps to stop…**: tick your own apps once. A stopped app sends no notifications until you open it again.
+- **Free memory at every Play: ON**: the same at each game start, and again while playing whenever available RAM falls under 700 MB.
+- **Keep the chosen apps from running in the background**: Android's own Restricted battery mode for the ticked apps, until you turn it off here.
+- **Android's child-process limit**: read it, and turn it off (the same as Developer options › Disable child process restrictions).
+
+**Why Shizuku:** since Android 14 no app may end another app's processes on its own; the shell may. Nothing is disabled or removed, and a restart of the phone undoes the sweeps.
+
+**Setting up Shizuku (once; after each restart of the phone only step 3's Start):**
+1. Install Shizuku (Play Store, or its GitHub releases).
+2. Settings › Developer options › **Wireless debugging**: on (needs Wi-Fi).
+3. Shizuku › **Start via Wireless debugging** › Pairing: type the code from the notification, then **Start**.
+4. The F7 app: game menu › F7 tests › Memory… › **Give this app Shizuku's permission** › Allow all the time.
+
+**Untested on the phone.** How much a sweep frees is unknown; the first `F7 mem free` line will say. For the Xbox Series runtimes this is only the Android side of memory: `kit/xbox-series/MEMORY.md` has the rest, and a start gate comes before it.
+
+## The 23:29 run, and patch 0040 (9 Dec 2026)
+
+**The pad worked** from 3 s after release to the end, 23 minutes, with the early connect. **30 fps held in every 30 s window from minute 1.5 to minute 8.5**, then slipped as the phone reached heat level 3 at 11.5 min; from minute 17 it ran 10–18 fps. The GPU was already at 64–93 % at a steady 30, so the margin is gone: the next lever is **the game's own Upscaling: FSR, Balanced** (Pause › Settings › Graphics), if it was not on in this run.
+
+**Patch 0040 fixes three of the app's own tools:** the pad monitor now counts events on the path Player 1 really uses (it read 0 while the pad worked); the early heat warning waits for heat headroom 0.93 for a minute instead of reacting to the jump in GPU load from menus to play; and the heat step no longer claims 30 Hz, which Gamescope's own 60 Hz mode overrides: it dims only.
+
+## The pad from the game's first second: patch 0038 (9 Dec 2026)
+
+**Reasoning [inferred]:** a pad that arrived while GTA V was loading was ignored twice (60 s and 90 s after the game process started) and worked once at 90 s; a pad switched on in story mode worked. A game reliably finds a pad that is already there when it sets up its input, and can miss a plug-in message that comes while it loads. The launcher's trouble with a pad was at the launcher's own start, which is over once `GTA5_Enhanced.exe` exists.
+
+**So:** the pad now reaches the game **2 s after the game process starts** (before, 90 s), with no automatic unplug later. If Rockstar's launcher quits again with this, tick More tests › **Pad reaches the game 90 s after it starts** for the old timing. Select + Start (2 s) still re-plugs by hand.
+
+**Two GameNative paths mended:** when the hold is released, a pad that connected meanwhile and has no player number yet now gets one first (before, Player 1 could come up empty until a button was pressed; in the 22:21 run the re-plug at 306 s never connected again). And an event from a pad with no player number, which GameNative drops while Player 1 is reserved for a Steam Controller, now gets the pad a number (trace: `had no player slot ... assigned`). The second path needs a Steam Controller, so it was most likely not the DualSense's fault [inferred]. Untested on the phone.
+
+**What the chain, the pool and the web add (patch 0039):** the chain has no line on controllers yet (everything is in the chain inbox), and the pool shows no upstream pad fix after `c1dc119`. The web shows one fault that fits a renamed build like ours: GameNative's pad bridge once looked for its shared memory under `app.gamenative` whatever the package (GameNative PRs #1810, #1818, #2122), leaving "notifyStateChanged missing shm" in Android's log and no input in any game. Patch 0020 already points the F7 app at its own folder, and the pad has worked, so it is most likely not the cause [inferred]; the 30 s `F7 input` line and **Controller check…** now read that log and say how many player slots are mapped and how many such errors there were. GTA V threads on Linux also report pads lost at random with Steam Input and one player's fix of having the pad there before launch [report], which fits 0038's early connect.
+
+## Seeing the controller: patch 0037 (9 Dec 2026)
+
+Every stage a button press or stick move passes through is now visible, so a pad that "does nothing" can be placed exactly.
+
+| Where | What it shows |
+|---|---|
+| Trace, at start and on any change | `F7 input: pads at start` / `pad added` / `changed` / `removed`: each controller's name, vendor:product, controller number, external or built-in |
+| Trace, every 30 s | `F7 input:` how many key and motion events Android delivered; which path GameNative sent them (a player slot, Player 1's fall-through, **DROPPED: player 1 reserved**, not handled); how many changes reached the game's shared memory and how many were held back; the UDP path to winhandler.exe; the right stick's largest move, its mean raw against sent value, how many moves came out as zero (a dead zone swallowing them), and the share of time aiming |
+| Trace, at once | `player 1 connected flag = true/false`: what Wine's pad driver sees; `F7 pad: first input after connect`; `re-plugged by Select + Start` |
+| On screen (More tests › **Live pad panel**) | bottom left, live: held back or connected, the route, the right stick raw → after GameNative's tuning → sent, left stick, triggers, buttons the game gets, recent key presses, the aim preset |
+| Guest output (More tests › **Wine's pad logs**) | Wine's xinput, hid, winebus and dinput warnings, even with quiet logs |
+| Test menu › **Controller check…** | what Android sees now, the aim preset, the hold time, which of the two above are on |
+
+**For the next run:** More tests › tick **Live pad panel** and **Wine's pad logs** › Apply. Play open. If the pad does nothing in the game, look at the panel: "HELD BACK" means the app has not released it yet; "connected" with buttons changing means the app delivers it and the fault is on Wine's or GTA's side; nothing changing means Android or GameNative's routing lost it. Then hold Select + Start 2 s and send the trace.
+
+## Every heat and 30 fps lever in the switcher, and a log to judge them: patch 0028 (9 Dec 2026)
+
+**The log:** every game now writes an `F7 perf` line to `launch-trace.txt` every 30 s (fps, worst frame time, CPU and GPU load, temperatures, thermal status, battery and watts) and an `F7 perf 5min` summary (median and lowest fps, how many 30-second stretches fell under 29, average watts). Send the trace after a test; no screenshots needed.
+
+**One tap:** test menu › **Play profile** (Banners-AIO if installed, LRZ on, quiet logs, cap 30, bare phone) or **Diagnose profile** (the same with logs on).
+
+**New in More tests** (one per cool session, 10 minutes, same stretch):
+
+| Test | Why it may help | Evidence |
+|---|---|---|
+| Render 960x540, upscaled by Gamescope's FSR | 44 % fewer pixels for the GPU | chain L5.4; Steam Deck players [other] |
+| Screen at 60 Hz | a 30 fps game gains nothing from 120 Hz | chain S5.3 |
+| Screen at 40 % brightness | the 8-inch panel is a big share of the draw | Fold 7 reviews [report] |
+| Off the prime cores | the hottest cores rest; six fast cores remain | chain run K |
+| VKD3D-Proton 3.2 | newer DirectX 12 layer | compatibility, not heat |
+
+**New cooling method:** plugged in with Samsung's Pause USB PD (bypass charging): only if Samsung classes the F7 app as a game (chain D5.53). **In-game settings to try:** FSR Balanced, Texture Normal, then shadows, grass, reflections, one per session. Untested on the phone.
+
+## Saves you can go back to: patch 0027 (9 Dec 2026)
+
+Test menu › **Saves…** › **Snapshot the saves now** copies GTA V's own save folder; later, **Restore** puts a snapshot back (your current saves are kept first as a "before-restore" snapshot). Then in the game: Load Game, newest save. So once you reach a save point past the opening mission, snapshot it, and every test can start there. **What it cannot do:** save in the middle of a mission. GTA V only writes a save at its save points and autosaves, so a snapshot holds the last save the game wrote. Use it with the game closed. Untested on the phone.
+
+## The display busy at start, and the pad plugged in again: patch 0026 (9 Dec 2026)
+
+Two Plays in a row found the display from the last session still busy (`gamescope DRM daemon start: rc=-16` in the trace) and showed nothing. That is what made the Banners-AIO run void, not the driver. Patch 0026 restarts the stale display by itself (`gamescope DRM daemon restart` in the trace). Until then: swipe the F7 app away in Recent apps before every Play.
+
+The pad, released one minute after the game started, reached Wine but not GTA V, which kept keyboard keys; switched on in story mode, it worked. Now it connects 90 s after the game starts and is plugged in again 150 s later ("Controller reconnected"). If GTA still shows keyboard keys, switch the pad off and on once in story mode. Sound: in the 16:22 run the game sent two streams to the audio server and its output was running, so the beep test is next if you heard nothing. Untested on the phone.
+
+## A sound check: patch 0025 (9 Dec 2026)
+
+**What it does:** 20 s and 90 s into every game, the F7 app checks its audio server: is it running, does its speaker output exist and play, is the game connected and sending sound. It writes an `F7 sound` line to `launch-trace.txt` and says on screen what it found.
+
+**What it fixes by itself:** two faults it can see.
+- The speaker output is missing: it adds it back.
+- The speaker output was left paused while the game plays: it resumes it.
+
+**What you can do:** in GTA V's test menu › **Sound…**:
+- **Beep at next Play:** 20 s after Play you should hear a one-second tone.
+  - **You hear it:** the server and speaker work, and the fault is on the game's side.
+  - **You don't:** the fault is the server.
+- **Route:** PulseAudio (the default), ALSA or GNAudio. Try ALSA or GNAudio if the check shows a working server but no sound from the game.
+
+Untested on the phone: after one Play, send `launch-trace.txt`.
+
+## Every GTA V test in one menu: patch 0024 (9 Dec 2026)
+
+The game's menu › **Try a GTA V set-up** now opens one list: **Set-up (A–F)…**, **Frame cap…**, **Driver…**, **Cooling method…**, **More tests…** and **Back to baseline**. Its title shows what the next Play will test.
+
+- **Cooling method:** Bare phone (the baseline), Magnetic cooler on the wall plug (turn it on when you press Play, never before), Desk fan, or Charging (only once, to measure what the cable costs). Each sets the cap to 30 and shows its checklist. In the game, keep Quick Menu › Power Control's Power Control and Automatic FPS reduction off.
+- **More tests** (one per cool session): quiet logs (the last run wrote 186,000 log lines in 8 minutes), render size 960x540 (set the game's resolution to match), VKD3D 2.14.1, FEX Performance (risky: back off at the first crash), LRZ on (Banners-AIO only) and FEX code-map recording off. Changing two at once is allowed, with a warning that the run cannot then say which helped.
+- **Back to baseline:** V30, cap 30, bare phone, every test off.
+
+Every Play's trace now names the set-up, driver, cap, cooling and tests, with the battery's level, temperature and plug state, and warns on a plugged-in or low-battery start. Untested on the phone.
+
+## The driver tests in one tap: patch 0023 (9 Dec 2026)
+
+The game's menu › Try a GTA V set-up › **Driver…** switches GTA V's graphics driver to one arm of the driver tests: **V30** (the default, the one that reached story mode), **V30 with 64-wide waves**, **V38**, any other Turnip you imported (the **Banners-AIO** of 24 Nov or later is the comparison arm: get its zip from The412Banner/Banners-Turnip's releases and import it in Settings › Emulation › Driver Manager › Import ZIP from device), and **System** for Legacy only. Each Turnip arm keeps `nolrz` on, so the comparison is fair. **How to test:** one driver per cool start, frame cap 30, the same stretch of the game for 10 minutes or more; note the overlay's fps, power and temperatures, and send `launch-trace.txt`. Go back to V30 if a driver crashes or draws wrongly. Nothing yet shows that any of them runs cooler or steadier here: that is what the test finds out. Untested on the phone.
+
+## The controller waits for the game, and the frame cap in the set-up menu: patches 0021 and 0022 (9 Dec 2026)
+
+**What happened:** with the pad on at Play, Rockstar's launcher quit twice ("Unable to launch game"); with it off the game started, and the pad switched on in story mode worked: the first time a controller drove GTA V on this phone. **Patch 0021** does this by itself for GTA V: the pad stays held back until the game's own program (`GTA5*.exe`) has run for a minute, then a note says "Controller connected to the game". Leave the pad on; nothing to do by hand. If the launcher still quits, turn the pad off for that Play and send the trace (its `F7 pad hold` lines). **Patch 0022:** the game's menu › Try a GTA V set-up › **Frame cap…**: 30 fps for play, 40 as an experiment, Off only for a short reading. Uncapped, the pause menu drew 110 fps at 9.3 W; the cap removes that work, and is the one setting in the app known to cut heat. It cannot lift a frame rate that heat holds under 30. Both untested on the phone.
+
+## A controller reaches the game: patch 0020 (9 Dec 2026)
+
+The owner's DualSense showed in the quick menu's P1 slot but did nothing in GTA V (same on set-up D). The run's log showed the Wine-side helper (libevshim) running with no virtual pad ever made. The helper also runs in the app itself, where it wakes the Wine side when the pad changes; there it had no folder set and fell back to the official app's, which the F7 app cannot open. Patch 0020 gives the app's copy the F7 folder at start-up. Untested on the phone: after installing, press a button in the game and look for keyboard prompts turning into Xbox ones.
+
+## PlayStation button labels for every game: patch 0019 (9 Dec 2026)
+
+In the F7 app the on-screen controller shows PlayStation's Cross, Circle, Square and Triangle where it showed A, B, X and Y (A is Cross, B Circle, X Square, Y Triangle), in every game's container, new and existing. Only the picture changes: each button sends what it sent before, and the game still sees an Xbox controller, so its own button prompts are its choice. GameNative has no way to show Windows games a PlayStation pad, and turning XInput off would break the many games that read only XInput, so that is left alone. Turn it off per game: Edit container › Controller › **PlayStation button labels (F7)**. A button you gave your own label keeps it. Untested on the phone.
+
+## The G run: the path shim is what lets Gamescope start (9 Dec 2026), and patch 0018
+
+Set-up G (C without the shim, thermal status 0): Gamescope started its display and Vulkan side, then its Xwayland failed (`XKB: Failed to compile keymap`, `Failed to activate virtual core keyboard`, not ready within 15 s, `Failed to initialize wlserver`), and the run ended after 15 s with status 1, before Wine started. The same set-up with the shim got to gameplay. So the shim, our open version of the path job of GameNative's closed `libredirect.so`, is what lets the Gamescope payload (which names the official package's folders) run in the F7 app [inferred from one controlled pair: only the shim differed]. It also fits the black screen of the 8 Dec probe on Gamescope. Patch 0018: the shim is on for every container (off only with the extra `f7Redirect=false`), set-up G is removed, and new GTA V containers start as set-up C (Gamescope, Bionic Steam). **If your container is still on G, pick set-up C again.**
+
+## The second F7 run of Enhanced (set-up C, 9 Dec 2026), and patch 0017
+
+**Progress:** on Gamescope with Wine 7014 and Bionic Steam, Gamescope's display daemon, Wine and `PlayGTAV.exe` all started in the F7 app, and Rockstar's launcher service started. The earlier black-screen failure (chain-inbox OD4) did not recur. **Then:** Wine's Steam bridge logged `unable to load native steamclient library` (assertion in `lsteamclient/steamclient_main.c`), and `PlayGTAV.exe` showed "Unable to launch game, please try reinstalling the game". The trace did not say why the Linux-side Steam client was missing or unloadable. Patch 0017 logs it next time (`F7 trace › bionic steam`: the size of `libsteamclient.so`, whether the prefix's `linux64/steamclient.so` exists, the result of `SteamBootstrap.start`), and adds **set-up G** (C without the path-rewrite shim) to rule the shim out. Also send `Download/F7/gamenative-f7-logcat.txt` after a run: it holds the bootstrap's own lines.
+
+## The first F7 run of Enhanced, and patch 0016 (9 Dec 2026)
+
+On Wine 13, X11 and Valve's client, Valve's 32-bit Steam client crashed in a way Wine could not handle and hung for 4 minutes; GTA V never started (chain-inbox GX21). Next try: **Try a GTA V set-up › C** (Bionic Steam, no Valve Windows client). Patch 0016 mends Exec Arguments typed as `- nobattleye` and fixes the shim's prefixes, which the build workflow had rewritten to the F7 app's own folder.
+
+## One tap between set-ups: patch 0014 (9 Dec 2026)
+
+In the F7 app, open GTA V Enhanced (or Legacy) in the library, then the game's menu: the first entry under quick actions is **Try a GTA V set-up**. Pick one and tap **Apply**; the title shows the set-up in use ("now: B"). Every set-up keeps Turnip Gen8 V30, VKD3D Feature Level 12_0, the FPS cap and all other settings, and never touches the game's files.
+
+| Set-up | Wine | Display server | Steam route |
+|---|---|---|---|
+| **A** (try first) | 7014 | Gamescope (the probe passed on it, 2 Dec, official app) | Valve's client (Normal) |
+| B | 7014 | X11 (Wine started there in the F7 app) | Valve's client |
+| C | 7014 | Gamescope | Bionic Steam (no Windows Steam client, so no redistributables download) |
+| D | 7014 | X11 | Bionic Steam |
+| E | GameNative's own | Gamescope | Valve's client |
+| F | GameNative's own | X11 | Valve's client |
+
+One set-up per try, from a cool start; after a failed try send `Download/F7/launch-trace.txt` (it names the set-up). **How to choose** in the dialog repeats this. Untested on the phone.
+
+## GTA V start fixes at every launch: patch 0012 (9 Dec 2026)
+
+In the F7 app, each time GTA V Enhanced or Legacy starts (through GameNative's own per-game fix list, `gamefixes/F7_GtaV.kt`):
+
+- **The launcher's window and the game's graphics no longer fight over one setting.** On 1 Dec the launcher opened only with a container-wide `WINEDLLOVERRIDES` (Wine's own Direct3D), which would take DXVK and VKD3D-Proton from the game. Now `Launcher.exe` alone gets Wine's Direct3D, by an `AppDefaults` registry key (GameNative does the same for `SocialClubHelper.exe`), on any Wine build; the container-wide line is removed whenever it names dxgi or a d3d library. Wine 7014's own patch 0010 does the same from inside Wine, so there are two layers.
+- **Exec Arguments set themselves**, unless you typed your own: `-nobattleye`, and once the launcher's files are in the container, `-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`, the form that started the launcher on 1 Dec. With *Steam Type* Normal they reach the game as Steam's launch options.
+- **A pre-start line** in `Download/F7/launch-trace.txt` ("F7 GTA V pre-start"): Wine build, Steam route, display server, thermal status, whether the launcher is installed. A notice appears if the phone is warm (status 2 or more), the Wine build is not 7014, the DX Wrapper is not VKD3D for Enhanced, *Steam Type* is Headless, or child process restrictions read as still on.
+
+**Patch 0013: GameNative's known config wins.** When GameNative's server gives a new GTA V container a known config for this GPU (the route behind the Fold7's "Works" rating on gamenative.app: 77 of 126 sessions playable, median 58 fps), the F7 defaults keep its Wine, driver, DX wrapper, display server and FEX settings and add only Valve's client (Normal), the logs, the FPS cap and `-nobattleye`. Whether the server answers the F7 app (it checks the app's signature and attestation) is untested.
+
+**Expect two presses of Play the first time.** The first installs Rockstar's launcher (sign in there yourself); the second starts the game with the launcher already in place. Untested on the phone.
+
 ## Downloads in the background: patch 0006
 
 **The problem.** A download in GameNative slows to a crawl once the screen turns off or another app is in front, on Wi-Fi and on mobile data. GameNative downloads in a foreground service but never holds a wake lock: it does not even declare the `WAKE_LOCK` permission, although a comment in its `GameDownloadService.kt` says the queue holds one. With the screen off the CPU sleeps between network packets, and the download's work (fetching, unpacking, decrypting, checking and writing the files) stops with it. Upstream GameNative still has no wake lock (checked on 3 Dec 2026).
@@ -157,3 +472,9 @@ Its five tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow 
 **Worth knowing for a long download.** On Android 15 and later, an app targeting Android 15 or newer (this build targets 16) gets about 6 hours a day for "data sync" foreground services. GameNative's Steam service is one, runs whenever you are signed in, and has no handler for the timeout. A download over mobile data long enough to reach the limit (GTA V Enhanced is about 105 GB) may stop there. It has not been seen on the phone, and the patch does not change it.
 
 **Upstreaming.** `0006` is a general fix and a pull-request candidate once it has run on a device.
+
+**Patch 0015 (9 Dec 2026): the other two brakes.** The wake lock alone is not enough on Android 15 and 16:
+- **Battery optimisation.** Left on *Optimized*, the app is throttled and suspended in the background (One UI's battery manager too). When a download starts and the app is not exempt, a notification, once per run, opens Android's own **Allow** dialog. By hand: Settings › Apps › GameNative F7 › Battery › **Unrestricted**.
+- **Android's 6-hour limit.** An app targeting Android 15 or later may run a data-sync service 6 hours in the background per 24 hours. GameNative already leaves the foreground at that point (no crash), after which Android may slow or stop the download without a sign. Now a notification says so, and that opening the app resets the limit. A 105 GB download at 5 MB/s takes about 6 hours, so this can matter.
+
+Not fixable by an app: Wi-Fi power saving with the screen off (Android 14 and later ignore the high-performance Wi-Fi lock). Untested on the phone.

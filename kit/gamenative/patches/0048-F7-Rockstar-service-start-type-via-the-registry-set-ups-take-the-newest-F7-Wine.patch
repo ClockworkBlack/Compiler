@@ -1,0 +1,91 @@
+From 987dee1acf015d96f51ce8b5e095bebd95896898 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 18:00:00 +0000
+Subject: [PATCH] F7: the Rockstar service's start type goes in its registry
+ key; GTA V set-ups take the newest F7 Wine
+
+Wine's sc has no 'config' command, so 0047's 'sc config start= auto' failed with 1639 (17:39 run).
+The pre-start now creates the service with the start type and sets Start in its key with reg add.
+
+The set-ups A to D pinned Wine 7014: picking set-up C moved a container from 7016 back to 7014, whose
+service limit is 10 s, and the switch replaced system.reg. They now take the highest-numbered F7 Wine
+installed, 7014 or later.
+---
+ .../java/app/gamenative/f7/F7RockstarService.kt     | 13 +++++++++----
+ app/src/main/java/app/gamenative/f7/F7Setups.kt     | 13 +++++++++++--
+ 2 files changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+index 3c981b3..f0a09e0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarService.kt
+@@ -52,11 +52,16 @@ object F7RockstarService {
+             val auto = !launcher.envVars.has("F7_ROCKSTAR_SERVICE_DEMAND")
+             val startType = if (auto) "auto" else "demand"
+             val batch = File(prefix, BATCH)
++            // Wine's sc has no "config" command (exit 1639, 17:39 run), so a service that is already there gets its
++            // start type straight in its registry key: 2 automatic, 3 demand. A new one is created with it.
++            val startValue = if (auto) 2 else 3
+             batch.writeText(
+-                "@echo off\r\n$SC_CREATE\r\necho f7-sc-exit=%errorlevel%\r\n" +
+-                    "sc config \"Rockstar Service\" start= $startType\r\necho f7-sc-config-exit=%errorlevel%\r\n",
++                "@echo off\r\n" + SC_CREATE.replace("start= demand", "start= $startType") +
++                    "\r\necho f7-sc-exit=%errorlevel%\r\n" +
++                    "reg add \"HKLM\\System\\CurrentControlSet\\Services\\Rockstar Service\" /v Start /t REG_DWORD /d $startValue /f\r\n" +
++                    "echo f7-sc-config-exit=%errorlevel%\r\n",
+             )
+-            F7Trace.step("rockstar service pre-start", "wine sc create \"Rockstar Service\", then sc config start= $startType")
++            F7Trace.step("rockstar service pre-start", "wine sc create \"Rockstar Service\" start= $startType, then reg add Start=$startValue")
+             val started = System.currentTimeMillis()
+             val output = launcher.execShellCommand("wine cmd /c C:\\f7_rockstar_service.bat")
+             val exit = Regex("f7-sc-exit=(-?\\d+)").find(output ?: "")?.groupValues?.get(1) ?: "unknown"
+@@ -79,7 +84,7 @@ object F7RockstarService {
+             }
+             F7Trace.step(
+                 "rockstar service pre-start",
+-                "sc exit $exit ($meaning), sc config start= $startType exit $configExit in $ms ms" + (if (scLines.isNotEmpty()) "; $scLines" else ""),
++                "sc exit $exit ($meaning), reg add Start=$startValue exit $configExit in $ms ms" + (if (scLines.isNotEmpty()) "; $scLines" else ""),
+             )
+             batch.delete()
+         }.onFailure {
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index adc0a26..bfd5277 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -38,7 +38,7 @@ object F7Setups {
+     )
+ 
+     private fun setups() = listOf(
+-        Setup("A", "A · The probe's set-up (2 Dec): Wine 7014, Gamescope, Valve's Steam client", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, false),
++        Setup("A", "A · The probe's set-up (2 Dec): the newest F7 Wine (7014 or later), Gamescope, Valve's Steam client", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, false),
+         Setup("B", "B · A on X11 (Wine started there in this app)", F7_WINE, Container.DISPLAY_SERVER_X11, false),
+         Setup("C", "C · A with Bionic Steam (the game starts without Valve's Windows client): THE ONE THAT WORKED on 9 Dec", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true),
+         Setup("D", "D · C on X11", F7_WINE, Container.DISPLAY_SERVER_X11, true),
+@@ -204,14 +204,23 @@ object F7Setups {
+         }
+     }
+ 
++    /** The highest-numbered F7 Wine from 7014 up that is installed, e.g. proton-11.0-2-arm64ec-7016. */
++    private fun newestF7Wine(contents: ContentsManager): String? =
++        (99 downTo 14).map { String.format(java.util.Locale.US, "proton-11.0-2-arm64ec-70%02d", it) }
++            .firstOrNull { runCatching { contents.getProfileByEntryName(it) }.getOrNull() != null }
++
+     private fun apply(context: Context, appId: String, gameId: Int, setup: Setup) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+                 val data = ContainerUtils.toContainerData(container)
+-                val wine = setup.wine ?: data.wineVersion
++                var wine = setup.wine ?: data.wineVersion
+                 if (wine != Container.DEFAULT_WINE_VERSION) {
+                     val contents = ContentsManager(context).apply { syncContents() }
++                    // The set-ups name 7014, the Wine of the 2 Dec probe; take the newest F7 Wine installed instead
++                    // (11 Dec 2026: set-up C put a container on 7016 back on 7014, whose service limit is 10 s, and the
++                    // switch replaced system.reg).
++                    if (wine == F7_WINE) wine = newestF7Wine(contents) ?: wine
+                     if (contents.getProfileByEntryName(wine) == null) {
+                         return@runCatching "Set-up ${setup.id} needs Wine $wine: install it first (Settings › Contents)"
+                     }
+-- 
+2.43.0
+

@@ -1,0 +1,86 @@
+From 6f5de6ce6f1099bae41ff3a642a6d6d742d27645 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 03:48:52 +0000
+Subject: [PATCH] F7: trace the Bionic Steam bootstrap, and a set-up G without
+ the path shim
+
+From the second F7 run of GTA V Enhanced (9 Dec, set-up C): Gamescope and
+Wine 7014 started, PlayGTAV.exe ran, then Wine's Steam bridge logged
+'unable to load native steamclient library' and PlayGTAV.exe showed
+'Unable to launch game'. The trace did not say whether the Android
+libsteamclient.so was in place or whether the bootstrap logged on. It now
+does (libsteamclient.so size, the prefix's linux64/steamclient.so, the
+SteamBootstrap.start result). Set-up G is C with the path-rewrite shim
+off, to rule the shim in or out.
+---
+ app/src/main/java/app/gamenative/f7/F7Setups.kt              | 5 ++++-
+ .../components/BionicProgramLauncherComponent.java           | 5 +++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index a9d4f682c..418f15755 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -29,6 +29,7 @@ object F7Setups {
+         val wine: String?,          // null: keep the container's
+         val display: String,
+         val bionicSteam: Boolean,
++        val shim: Boolean = true,
+     )
+ 
+     private fun setups() = listOf(
+@@ -38,6 +39,7 @@ object F7Setups {
+         Setup("D", "D · C on X11", F7_WINE, Container.DISPLAY_SERVER_X11, true),
+         Setup("E", "E · GameNative's own Wine (${Container.DEFAULT_WINE_VERSION}), Gamescope, Valve's client", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_GAMESCOPE, false),
+         Setup("F", "F · E on X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
++        Setup("G", "G · C without the path-rewrite shim (the 9 Dec Bionic Steam run failed on the Steam bridge)", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true, shim = false),
+     )
+ 
+     /** Shown only in the F7 build, for GTA V Enhanced and Legacy. */
+@@ -99,11 +101,12 @@ object F7Setups {
+                     steamType = Container.STEAM_TYPE_NORMAL,
+                 )
+                 container.putExtra(EXTRA, setup.id)
++                container.putExtra(F7Redirect.EXTRA, if (setup.shim) "true" else "false")
+                 ContainerUtils.applyToContainer(context, container, updated)
+                 F7Trace.step(
+                     "F7 set-up ${setup.id}",
+                     "game=$gameId wine=${data.wineVersion}->$wine display=${data.displayServer}->${setup.display} " +
+-                        "bionicSteam=${data.launchBionicSteam}->${setup.bionicSteam}",
++                        "bionicSteam=${data.launchBionicSteam}->${setup.bionicSteam} shim=${setup.shim}",
+                 )
+                 "Set-up ${setup.id} applied. Press Play when the phone is cool."
+             }.getOrElse { "Set-up ${setup.id} not applied: ${it.message ?: it.javaClass.simpleName}" }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 62379c9c8..00a5b4a12 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -1019,6 +1019,9 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         String libPath = new File(imageFs.getLibDir(), "libsteamclient.so").getAbsolutePath();
+ 
+         File libFile = new File(libPath);
++        app.gamenative.f7.F7Trace.step("bionic steam", "libsteamclient.so " + (libFile.exists() ? libFile.length() + " bytes" : "MISSING")
++                + " at " + libPath + "; Steam/linux64/steamclient.so "
++                + (new File(imageFs.wineprefix + "/drive_c/Program Files (x86)/Steam/linux64/steamclient.so").exists() ? "present" : "absent"));
+         if (!libFile.exists()) {
+             Log.w("BionicProgramLauncherComponent",
+                   "libsteamclient.so not found at " + libPath + "; skipping native bootstrap");
+@@ -1064,6 +1067,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+                     refreshToken,
+                     steamId64);
+             Log.i("BionicProgramLauncherComponent", "SteamBootstrap.start rc=" + rc);
++            app.gamenative.f7.F7Trace.step("bionic steam", "SteamBootstrap.start rc=" + rc + (rc == 0 ? " (logged on)" : " (FAILED)"));
+ 
+             // Once the engine is logged on, kick PICS + encrypted-ticket
+             // pre-warm for the app we're about to launch. The Wine-side
+@@ -1085,6 +1089,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+             }
+         } catch (Throwable t) {
+             Log.e("BionicProgramLauncherComponent", "SteamBootstrap.start threw", t);
++            app.gamenative.f7.F7Trace.step("bionic steam", "SteamBootstrap.start threw " + t);
+         }
+     }
+ 
+-- 
+2.43.0
+

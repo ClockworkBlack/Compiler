@@ -1,0 +1,31 @@
+From c0a05460dfd79fd13849c29cea4e02ce53c8bcf2 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:44:07 +0000
+Subject: [PATCH] F7: the aim guide uses the game's own names for the
+ first-person sliders
+
+---
+ app/src/main/java/app/gamenative/f7/F7Guide.kt | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+index 8c67cdf..d433884 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Guide.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -69,10 +69,11 @@ object F7Guide {
+             listOf(
+                 Step(C + "Targeting Mode", "Assisted Aim - Full (or Partial)", "Snaps to targets on the left trigger: the surest help at 20–30 fps."),
+                 Step(C + "First Person Aim/Look Deadzone", "lowest", "The app's Precise curve now does the dead zone."),
+-                Step(C + "First Person Aim/Look Sensitivity", "about 30–40 %", "Lower if you overshoot."),
++                Step(C + "First Person Aiming Sensitivity", "about 30–40 %", "Lower if you overshoot while the left trigger is held."),
++                Step(C + "First Person Look-Around Sensitivity", "about 30–40 %", "The same for looking around without aiming."),
+                 Step(C + "First Person Aim/Look Acceleration", "lower, about 25–50 %", "High values speed up the longer you hold."),
+             ),
+-            "If the first-person lines are not under Controls, look under Settings › Camera. The game does not let the app read these back, so close this yourself.",
++            "If Targeting Mode is greyed out, you are not in Story Mode. The app cannot read these back, so close this yourself.",
+         ),
+     )
+ 
+-- 
+2.43.0
+

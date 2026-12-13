@@ -25,6 +25,20 @@ pages:
     about: GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
     why: "Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
 
+  - id: winehq-bugs-rockstar-launcher
+    url: https://bugs.winehq.org/buglist.cgi?quicksearch=Rockstar%20Games%20Launcher
+    label: report
+    tier: b
+    about: WineHQ's bug list for the Rockstar Games Launcher
+    why: "A new or fixed Wine bug on the launcher or its browser (the blank sign-in page of 11 Dec 2026) may name a work-around or a Wine commit to take into F7 Wine."
+
+  - id: crossover-rockstar-launcher
+    url: https://www.codeweavers.com/compatibility/crossover/forum/rockstar-games-launcher
+    label: report
+    tier: b
+    about: CrossOver's forum for the Rockstar Games Launcher (desktop Wine users; a post blames Chromium 143 for a blank window)
+    why: "The same launcher under Wine on desktops: a work-around posted here is a candidate for the phone, never a result for it."
+
   - id: gn-fold7
     url: https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
     label: report
