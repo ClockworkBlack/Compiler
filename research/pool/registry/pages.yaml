@@ -46,6 +46,13 @@ pages:
     about: The source of xtool, a precompressor that repacked installers start beside FreeArc (0.7.9, September 2023)
     why: "Its memory and thread options are percentages of what Windows reports (-dm50p is half of GlobalMemoryStatusEx's total; -t100p all processors), which is why a limit on reported memory shapes an install (kit/wine/INSTALLER-SPEED.md, 13 Dec 2026). Read its option parser before guessing what a setup's unpacker will ask for."
 
+  - id: aosp-vold-public-volume
+    url: https://android.googlesource.com/platform/system/vold/+/refs/heads/android16-release/model/PublicVolume.cpp
+    label: doc
+    tier: c
+    about: Android 16's volume daemon, where a drive on the USB port or a card is mounted (/mnt/media_rw/<id>, exFAT or FAT32, which group owns it)
+    why: "It says where a USB drive really is and why an app needs All files access to read it by path; with frameworks/base ProcessList.computeGidsForProcess (the external_storage group, given when the app's process starts) it explained why a setup picked on a Samsung USB drive was not found (kit/wine/INSTALLER-USB-AND-MEMORY.md, 13 Dec 2026). Read it before assuming a drive is under /storage."
+
   - id: crossover-rockstar-launcher
     url: https://www.codeweavers.com/compatibility/crossover/forum/rockstar-games-launcher
     label: report

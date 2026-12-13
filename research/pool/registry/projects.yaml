@@ -125,6 +125,7 @@ projects:
     learned:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
       - "Settings are read in layers and the environment (FEX_...) is on top of the per-program files (AppConfig/<program>.json): FEXCore/Source/Interface/Config/Config.cpp, LoadOrder; defaults and their warnings are in Config.json.in (read at 80efa77, 13 Dec 2026; kit/wine/INSTALLER-SPEED.md). A per-program file changes nothing while the same setting is in the environment."
+      - "On Windows the per-program file is named after the program's file name and opened through a DOS path with OBJ_CASE_INSENSITIVE, under the folder WINEHOMEDIR names (Source/Common/Config.cpp, Source/Windows/Common/WinAPI/IO.cpp, read at 80efa77, 13 Dec 2026), so under Wine a file in another letter case is found. GameNative's own FEX build is unread (kit/wine/INSTALLER-USB-AND-MEMORY.md)."
     keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model, AppConfig, SMCChecks, Multiblock,
                "x87", "code cache"]
     why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."

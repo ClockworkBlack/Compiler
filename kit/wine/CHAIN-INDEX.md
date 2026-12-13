@@ -2,15 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 4; not cited: 3.
-- Sections: 37; in the chain: 18; not cited yet: 19.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 1 ready to fold in, 16 need a label first, 2 hold nothing to fold in.
+- Files: 8; cited by the chain: 4; not cited: 4.
+- Sections: 42; in the chain: 18; not cited yet: 24.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 3 ready to fold in, 18 need a label first, 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `INSTALLER-HANG.md`: The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
 - `INSTALLER-SPEED.md`: The install that unpacked at half a megabyte a second: the second brief, checked and built (13 Dec 2026)
+- `INSTALLER-USB-AND-MEMORY.md`: The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
 - `tools/setupprobe/README.md`: f7setupprobe: will a repacked installer hang here? Two minutes instead of two hours
 
 ## Files
@@ -62,6 +63,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Why it was slow: what is known and what is inferred | **not cited yet** |
 | What was checked, and how | **not cited yet** |
 | Sources | **not cited yet** |
+
+### INSTALLER-USB-AND-MEMORY.md
+
+- **Title:** The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
+- **Labels used:** [doc] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| What to do on the phone | **not cited yet** |
+| Each point of the brief, and what became of it | **not cited yet** |
+| The USB drive: what is known | **not cited yet** |
+| What was checked, and how | **not cited yet** |
+| The builds | **not cited yet** |
 
 ### README.md
 

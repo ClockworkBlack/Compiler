@@ -1,5 +1,7 @@
 # The install that unpacked at half a megabyte a second: the second brief, checked and built (13 Dec 2026)
 
+> **Corrected the same day, after the run on 7020:** told of 6 GB, the setup failed within seconds (ISDone.dll: "Unarc.dll returned an error code: -11"; the owner's account). Two pieces of advice on this page are withdrawn: the `6 GB` default of step 4, and step 5's "tick the setup's limit-memory box". The default is now 10 GB and the box stays **unticked**. Follow [INSTALLER-USB-AND-MEMORY.md](INSTALLER-USB-AND-MEMORY.md), not the steps below.
+
 **The result first.**
 
 - **F7 Wine 7019 got the setup past 0.0 % on the phone** (the owner's account of the session of 13 Dec; its logs are not in this repository). The probe passed, and `setup.tmp` started its 64-bit unpackers (`cls-magic2_x64.exe`, `CLS-srep_x64.exe`, `xtool.exe`, `rpf.exe`), which wrote 1.2 to 1.3 GB. The follow-up is speed: 0.3 to 0.6 MB/s, with the phone down to 2.2 GB of free memory and swapping.
@@ -13,11 +15,11 @@
 2. Download `proton-11.0-2-arm64ec-7020.wcp` from this repository's **Releases**, then GameNative F7 › **Settings › Emulation › Wine/Proton Manager › Import .wcp Package** › **Install Package** (at *Untrusted Files Detected*: **Install Anyway**).
 3. The setup's game entry › the menu › **Edit container** › **General** › **Wine Version**: `proton-11.0-2-arm64ec-7020`.
 4. The menu › **Run Installer / Setup.exe…** › pick the setup. In the sheet leave the new choices as they come:
-   - **Memory Windows programs are told of:** `6 GB`;
+   - **Memory Windows programs are told of:** `6 GB` (*withdrawn: now `10 GB`*);
    - **Unpacking programs the setup starts:** `Standard`;
    - **Check code before every run:** off (it was on by default before; FEX calls that mode slow).
    - **Processors the setup may use:** try `6` first. `6` keeps the unpackers on six cores and leaves the two fastest for Wine's server and the app; `All` gives every unpacker eight threads.
-5. In the setup's own wizard, if it has a box like **Limit installer to 2 GB of RAM usage**, tick it. Sizes the repack passes as plain numbers (`rpf.exe -m4g` in that session) are not changed by anything in Wine; that box is the setup's own lever.
+5. *(Withdrawn: leave the box unticked.)* In the setup's own wizard, if it has a box like **Limit installer to 2 GB of RAM usage**, tick it. Sizes the repack passes as plain numbers (`rpf.exe -m4g` in that session) are not changed by anything in Wine; that box is the setup's own lever.
 6. **Arm for the next Play**, then **Play**. Restart the phone first if it has been on for long: the session of 13 Dec began with other apps holding memory.
 7. After five minutes press **Diag** on the strip and send the zip, or paste the last three `F7 installer` lines of `launch-trace.txt`. Each now reads, for example: `E: 14.2 GB (+310 MB in the last 30 s; 1.3 GB of it in temp folders …), … memory available 4.1 GB, …; busiest programs: xtool.exe running, 540% of a processor, 12 threads, 2950 MB; …; all Wine programs hold 4300 MB`.
 
