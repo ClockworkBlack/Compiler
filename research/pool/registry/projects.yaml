@@ -163,8 +163,9 @@ projects:
     known: {release: wine-11.23}
     learned:
       - "Read through WineHQ's official GitHub mirror (tags and the master branch): gitlab.winehq.org refuses automated reading (settings.yaml refused_hosts). Merge requests live only on gitlab.winehq.org."
-    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust]
-    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
+      - "Fixed bugs are listed per release in ANNOUNCE.md at each tag, which names a bug's title without opening bugs.winehq.org. Two fixes newer than F7 Wine's base were taken into patch 0016: f4c5b04148 (11.16, bug 58698, a 2 GB free piece in a 32-bit program) and a811297907 (11.14, bug 60000, a byte-order mark in binary fopen)."
+    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust, wow64, "large address", memfd, "ccs=", "Inno Setup"]
+    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing. Since 13 Dec also: fixes for 32-bit installers under the new WoW64, which F7 Wine's base (11.0) predates (kit/wine/INSTALLER-HANG.md)."
 
   # ---------------------------------------------------------------- GPU drivers for the Adreno 830
   - id: mesa

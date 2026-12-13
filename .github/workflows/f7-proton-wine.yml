@@ -6,8 +6,8 @@ name: F7 proton-wine build
 # containers switched to it use it. No game files are in it or touched by it. kit/wine/README.md has
 # the install steps.
 #
-# The SHA-256 check and the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) build
-# on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
+# The SHA-256 check, the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) and the
+# setup probe (kit/wine/tools/setupprobe, artifact f7setupprobe) build on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
 # it compiling Wine three times: arm64ec, aarch64 and i386).
 
 on:
@@ -111,6 +111,48 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: f7d3d12probe
+          path: probe/
+          retention-days: 30
+
+  setupprobe:
+    name: Build the setup probe (f7setupprobe.exe, 32-bit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Install the 32-bit MinGW compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-mingw-w64-i686 binutils-mingw-w64-i686
+
+      # Two copies of one program: a setup is 32-bit and may or may not carry the large-address flag,
+      # and Wine treats the two differently once WINE_LARGE_ADDRESS_AWARE=0 is set.
+      - name: Compile
+        run: |
+          set -e
+          src=compiler/kit/wine/tools/setupprobe
+          mkdir -p probe
+          flags="-O2 -Wall -Wextra -Werror -municode -mwindows -static"
+          i686-w64-mingw32-gcc $flags -o probe/f7setupprobe.exe "$src/f7setupprobe.c" -luser32
+          i686-w64-mingw32-gcc $flags -Wl,--large-address-aware -o probe/f7setupprobe-laa.exe "$src/f7setupprobe.c" -luser32
+          for exe in f7setupprobe f7setupprobe-laa; do
+            i686-w64-mingw32-objdump -p "probe/$exe.exe" | grep -E 'file format|DLL Name|large address' || true
+          done
+          i686-w64-mingw32-objdump -p probe/f7setupprobe-laa.exe | grep -q 'large address aware' \
+            || { echo "f7setupprobe-laa.exe lacks the large-address flag"; exit 1; }
+          if i686-w64-mingw32-objdump -p probe/f7setupprobe.exe | grep -q 'large address aware'; then
+            echo "f7setupprobe.exe carries the large-address flag"; exit 1
+          fi
+          cp "$src/README.md" probe/README.md
+          (cd probe && sha256sum f7setupprobe.exe f7setupprobe-laa.exe | tee SHA256SUMS)
+
+      - name: Upload the probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7setupprobe
           path: probe/
           retention-days: 30
 
@@ -302,10 +344,17 @@ jobs:
             grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
             grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
+            grep -c 'process.memory' "$kb" >/dev/null || { echo "no process.memory event in $kb (patch 0016)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
           echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
+          # patch 0016: the server keeps anonymous mappings in memory, by the system call itself
+          # (the C library of API level 28 has no memfd_create)
+          ws=$(find "$out" -type f -name wineserver | head -1)
+          [ -n "$ws" ] || { echo "no wineserver in $out"; exit 1; }
+          grep -c 'F7: anonymous mappings are kept in memory' "$ws" >/dev/null || { echo "no memfd path in $ws"; exit 1; }
+          echo "$ws carries the memfd path"
           for dll in rsaenh bcrypt; do
             if "$objdump" -d "$out/lib/wine/aarch64-windows/$dll.dll" > "$RUNNER_TEMP/$dll.txt" 2>&1; then
               n=$(grep -cE 'sha256(h|h2|su0|su1)' "$RUNNER_TEMP/$dll.txt" || true)
@@ -372,7 +421,7 @@ jobs:
   release:
     name: Attach the .wcp to a prerelease
     if: github.event_name == 'workflow_dispatch' && inputs.publish_release
-    needs: [build, d3d12probe]
+    needs: [build, d3d12probe, setupprobe]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -384,6 +433,10 @@ jobs:
         with:
           name: f7d3d12probe
           path: probe
+      - uses: actions/download-artifact@v4
+        with:
+          name: f7setupprobe
+          path: setupprobe
       - name: Create the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -392,4 +445,5 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
             --notes-file build-info.txt \
-            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe
+            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe \
+            setupprobe/f7setupprobe.exe setupprobe/f7setupprobe-laa.exe

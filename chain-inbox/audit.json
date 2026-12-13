@@ -1785,6 +1785,171 @@
    "notes": []
   },
   {
+   "id": "IHD1",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD2",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD3",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD4",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named"
+   ]
+  },
+  {
+   "id": "IHD5",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD6",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD7",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.31: compare before folding in"
+   ]
+  },
+  {
+   "id": "IHD8",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD9",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD10",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD11",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD12",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL1",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL2",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL3",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL4",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL5",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL6",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO1",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO2",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO3",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO4",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO5",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "IMD1",
    "where": "chain-inbox/2026-12-13-installer-mode/README.md:9",
    "ok": true,
@@ -5631,13 +5796,13 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 124,
+   "needs a label": 125,
    "nothing to fold in": 21
   },
   "kit/wine": {
-   "ready": 0,
-   "needs a label": 3,
-   "nothing to fold in": 0
+   "ready": 1,
+   "needs a label": 12,
+   "nothing to fold in": 1
   },
   "kit/gamenative": {
    "ready": 0,
@@ -5767,6 +5932,11 @@
   "chain-inbox/2026-12-11-enhanced-launcher-7014": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-13-installer-hang": {
+   "ready": 1,
+   "needs a label": 2,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-13-installer-mode": {

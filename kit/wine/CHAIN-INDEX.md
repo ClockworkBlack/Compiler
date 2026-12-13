@@ -2,10 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 4; cited by the chain: 4; not cited: 0.
-- Sections: 21; in the chain: 18; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- Files: 6; cited by the chain: 4; not cited: 2.
+- Sections: 32; in the chain: 18; not cited yet: 14.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 1 ready to fold in, 12 need a label first, 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `INSTALLER-HANG.md`: The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
+- `tools/setupprobe/README.md`: f7setupprobe: will a repacked installer hang here? Two minutes instead of two hours
 
 ## Files
 
@@ -27,6 +32,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Step 5: play | M15.6, D17.33 |
 | What to send after a run | D15.42 |
 | Afterwards: Legacy once more | D8.42 |
+
+### INSTALLER-HANG.md
+
+- **Title:** The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
+- **Labels used:** [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| What to do on the phone | **not cited yet** |
+| Each point of the request, and what became of it | **not cited yet** |
+| How the stop works | **not cited yet** |
+| What is inferred, and how sure | **not cited yet** |
+| The task, rewritten | **not cited yet** |
+| Sources | **not cited yet** |
 
 ### README.md
 
@@ -61,4 +81,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Get it | **not cited yet** |
 | Run it in GameNative | **not cited yet** |
 | Reading the summary | D15.4, M15.4 |
+| How it is built | **not cited yet** |
+
+### tools/setupprobe/README.md
+
+- **Title:** f7setupprobe: will a repacked installer hang here? Two minutes instead of two hours
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Get it | **not cited yet** |
+| Run it in GameNative F7 | **not cited yet** |
+| Reading the summary | **not cited yet** |
+| What it showed on a desktop computer (13 Dec 2026) | **not cited yet** |
 | How it is built | **not cited yet** |

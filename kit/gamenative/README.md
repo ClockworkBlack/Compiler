@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Sixty-six patches (0001–0066) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Sixty-seven patches (0001–0067) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,9 +136,38 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The install that stood at 0.0 %: patch 0067 (13 Dec 2026)
+
+**Not yet built or run.** The full review of the request behind it, with the steps for the phone, is [`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md).
+
+**Why.** In an installer session (patches 0065 and 0066, below) the owner's setup got as far as its first file and then stood at 0.0 %, a processor busy, nothing written (the request's account of the trace; the logs are not in this repository). The likely cause is in Wine: a 32-bit program could reserve 2 GB of addresses in one piece, and the unpacker `unarc.dll` then searches for memory for ever. GameNative's Wine gives every 32-bit program 4 GB of addresses unless `WINE_LARGE_ADDRESS_AWARE` says otherwise. The run also used GameNative's own Wine (`proton-11.0-2-arm64ec-13`), which writes no event log, and nothing said so.
+
+**The cure without this patch:** the setup's entry › **Edit container** › **Environment** › **+**: Name `WINE_LARGE_ADDRESS_AWARE`, Value `0`; and **General** › **Wine Version**: `proton-11.0-2-arm64ec-7018` or newer.
+
+**What 0067 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| Addresses | An installer session sets `WINE_LARGE_ADDRESS_AWARE=0`: a setup gets the 2 GB it has on Windows, unless its own file asks for 4 (F7 Wine 7019 covers that case). A value in the container's own Environment is kept; the trace says which applies | `F7InstallerRules.addressSpaceValue`, `F7Installer.applyLaunchEnv` |
+| Which Wine | The sheet, the trace (a `WARNING:` line, which `ai-summary.md` picks up) and the end of the strip's line (`⚠ not the newest F7 Wine`) say when the game's Wine is not an F7 Wine from 7018 up (no event log) or is older than 7019 (shared memory kept as files), name the newest F7 Wine installed and give the path: Edit container › General › **Wine Version**. Nothing is switched by itself | `F7InstallerRules.wineNotice`, `F7Installer.newestF7Wine` |
+| The Wine server | The 30-second `F7 installer` trace line ends with what `/proc` shows: `wineserver running` (or `idle`, `waiting for storage`, `no such process`), its share of a processor, its open files with `shared memory: N in memory, M tmpmap files`, and the busiest Wine program with its share. A program near 100 % with nothing written is a loop; a server waiting for storage is a stall. `programs: no answer` now reads `no answer from the guest's helper in time` | `F7Installer.hostClause`, `F7InstallerRules.hostClause` |
+| Sound check | `F7 sound: SERVER DOWN` was about the audio server (PulseAudio), and was also written when its client only gave up after 5 s. It now reads `AUDIO SERVER: NO ANSWER in 5 s` or `AUDIO SERVER DOWN` | `F7SoundCheck` |
+| Space | A setup started without the sheet (a custom game whose program is a setup) with too little room shows `⚠ low on space` on the strip for the whole session | `F7Installer.beforeWine` |
+| Summary | `ai-summary.md` flags F7 Wine 7019's new records: a 32-bit program that could reserve 2 GB in one piece (`process.memory`), and 1 GB or more of shared memory with no file, with the programs that asked for it (`section.anon`) | `F7DiagRules.summary` |
+
+**Where it differs from the request, and why**
+
+- **No memory limit.** A 32-bit unpacker already sees at most 4,095 MB (2,047 MB with the variable above), and an archive's dictionary size is fixed when it is made. If a run is ever killed for memory, the container variable `WINE_RAM_REPORTING_BIAS` = megabytes to hide is already in GameNative's Wine.
+- **The Wine is named, not switched.** The container keeps the Wine its owner chose.
+- **`E:\Game` is not cleaned by the app.** It is the owner's folder: the menu › **Install folder E:…** › **Delete what is installed in E:**. The scratch folder T: was already emptied at every session start.
+- **No route around `libgnoverlay.so`** for the Wine server's files: with F7 Wine 7019 the server makes none.
+- **A USB-C drive needs nothing new:** a setup picked on one is read where it is (`/storage/<volume>/…`); `/mnt/media_rw` is not readable by an app.
+
+**Checked here:** all 67 patches apply on `c1dc119`; the 31 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 21, `F7DiagRulesTest` 10). The Android-side code (`F7Installer.kt`, `F7SoundCheck.kt`) was read against the app's classes, not compiled here: the **GameNative F7 build** workflow is its first compile.
+
 ## Installer mode, and a folder of evidence per launch: patches 0065 and 0066 (13 Dec 2026)
 
-**Neither has run on the phone.** What was checked is at the end of this section.
+**Installer mode has run once on the phone** (13 Dec, the owner's account; the logs are not in this repository): the setup started and reached its first file, then stood at 0.0 % (patch 0067, above). *Corrected 13 Dec 2026 ([`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md)):* this line read "Neither has run on the phone". What was checked is at the end of this section.
 
 **Why.** The owner's `setup.exe` in `Download/gt` (32-bit, Inno Setup) showed **"Hile not fpund."** about a quarter of a second after it started and never unpacked itself (the owner's report of the launch trace and event log; the files are not in this repository). The wrong letters are the clue: `F` (0x46) became `H` (0x48) and `o` (0x6F) became `p` (0x70), the last byte of an 8-byte block rounded up. A Delphi program copies memory through the x87 unit as 64-bit integers, and FEX's **reduced x87 precision** keeps only 53 of the 64 bits [inferred from the bytes; not yet confirmed by a run with the setting off]. GameNative's default FEXCore preset (Intermediate) turns reduced precision on, and it writes its FEX options into the container's `Config.json`, not the environment, which is why the trace showed 18 `BOX64_*` variables and no `FEX_*` one. GameNative itself runs GOG's Inno Setup installers on its Stability preset, which turns it off.
 

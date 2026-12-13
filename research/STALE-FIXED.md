@@ -2,6 +2,15 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 13 December 2026: installer mode has run
+
+| File | Said | Now |
+|---|---|---|
+| `kit/gamenative/README.md` ("Installer mode, and a folder of evidence per launch") | "Neither has run on the phone" | Installer mode ran once on 13 Dec (the owner's account; no logs in the repository): the setup reached its first file and stood at 0.0 %. Patch 0067 and `kit/wine/INSTALLER-HANG.md` |
+| `kit/gamenative/README.md` (opening line) | "Sixty-six patches (0001–0066)" | Sixty-seven (0067: installer sessions set `WINE_LARGE_ADDRESS_AWARE=0`, name the Wine in use, and report the Wine server from `/proc`) |
+| `research/STATE.md` ("Last updated") | "13 Dec: installer mode (unrun) is staged there too" | "13 Dec: installer mode, its 0 % hang: staged too": it ran once; the stop and its fix are staged in `chain-inbox/2026-12-13-installer-hang/`. The page is at its size budget, so the detail stays there |
+| The request of 13 Dec for this fix (not a file here; answered in `kit/wine/INSTALLER-HANG.md`) | FreeArc's loop uses signed integers and makes the `tmpmap` files; `F7 sound: SERVER DOWN` is the Wine server; `proton-11.0-2-arm64ec-13` is "F7 patch 13" | The loop is unsigned and only reserves addresses; the line is the audio server's; `-13` is GameNative's own Wine, with none of the F7 patches |
+
 ## Stale statements fixed on 11 December 2026: the GameNative F7 patch count
 
 | File | Said | Now |

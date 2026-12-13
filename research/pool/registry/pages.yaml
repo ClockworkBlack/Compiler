@@ -32,6 +32,13 @@ pages:
     about: WineHQ's bug list for the Rockstar Games Launcher
     why: "A new or fixed Wine bug on the launcher or its browser (the blank sign-in page of 11 Dec 2026) may name a work-around or a Wine commit to take into F7 Wine."
 
+  - id: winehq-bugs-freearc-installers
+    url: https://bugs.winehq.org/buglist.cgi?quicksearch=FreeArc
+    label: report
+    tier: b
+    about: WineHQ's bug list for FreeArc, the unpacker (unarc.dll) behind ISDone and most repacked installers
+    why: "Bug 59472 (FreeArc hangs under the new WoW64; a duplicate of 58698) explained the install that stood at 0.0 % on 13 Dec 2026 (kit/wine/INSTALLER-HANG.md). A new bug here may name the next Wine fix a setup needs."
+
   - id: crossover-rockstar-launcher
     url: https://www.codeweavers.com/compatibility/crossover/forum/rockstar-games-launcher
     label: report
