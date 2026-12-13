@@ -65,7 +65,7 @@ The first game run with the meter (GTA V Enhanced, cap 30, 60 Hz) [F7]: with fra
 
 1. **Two refreshes for the in-between frame under 25.4 fps.** The game frame was asked for half the smoothed game-frame gap after its in-between frame, less 3 ms. Over a 39.3 ms gap that fell past the first refresh, so the in-between frame stayed up two refreshes and the game frame one: judder, and an in-between frame (the one that can smear) on screen twice as long. The game drew 25 fps or less in most windows. Now the wait is whole refreshes, rounded down: one refresh at 60 Hz up to a 58 ms gap, two at 120 Hz for a 33 ms gap as before. The refresh is learnt from the frames on screen (the shortest of the last 32 intervals), 60 Hz until then.
 2. **Game frames dropped.** When the game sent two frames close together, the first was dropped before its turn (50 in a 30 s window, a jump in the motion each time). Now it is carried: the next frame's transaction shows it, in order, and the next frame waits one refresh in its place, with no in-between frame. Only one frame waits at a time, so the delay never grows past one refresh. The `F7 fg` line counts these as `carried`.
-3. **Smear at low rates.** At 9 to 18 fps (the last minutes of that run) an in-between frame spans more motion than the search reaches. Frame generation now takes frames 22 to 60 ms apart (17 to 45 a second), down from 80 ms; slower frames pass as they are.
+3. **Smear at low rates.** At 9 to 18 fps (the last minutes of that run) an in-between frame spans more motion than the search reaches. Frame generation then took frames 22 to 60 ms apart (17 to 45 a second), down from 80 ms; slower frames passed as they are. (From 13 Dec: 22 to 100 ms, after a run that sat at 15 fps got almost no in-between frames; see the queue's first run below.)
 
 What it cannot fix: a game frame that comes late leaves a gap no in-between frame can fill without holding every frame back longer. The fall to 9 fps after 5 minutes was in both halves of the test, with free RAM under 1 GB and 12 GB in swap: most likely memory (chain inbox ERO17), not frame generation.
 
@@ -88,7 +88,7 @@ The owner's two asks: when game frames come unevenly, give the screen as many fr
 | Cause in the report | What happened | What helps |
 |---|---|---|
 | game frame late | the game's frame came after the frames in hand had run out, or under half a refresh before its turn | a frame cap the game holds all the time, lower settings, a cool phone |
-| game too slow for in-between frames | game frames over 60 ms apart (under 17 fps): they pass as they are | lower settings; memory, if free RAM is low |
+| game too slow for in-between frames | game frames over 100 ms apart (under 10 fps, or a stall; 60 ms until 13 Dec): they pass as they are | a cool start, lower settings; memory, if free RAM is low |
 | ready but shown late | the frame was handed over in good time and still reached the screen a refresh or more late | the report says which: Android's report came too late (a limit of this timing), the in-between frames take too long on the GPU, or the phone was hot or busy |
 
 Also counted: frames in hand thrown away (the queue fell too far behind: a jump in the motion), two frames in one refresh (one never seen), the refreshes given to a game frame (2.00 is one in-between frame each), how often one more or one fewer was made, the lead and its aim. The `F7 fg` and `F7 meter` trace lines carry them, the panel shows the last 3 s ("missed: game late 3, too slow 0, shown late 0"), and the report's first lines name the main cause and what helps.
@@ -111,7 +111,9 @@ Desktop tests (`test/host_present.c`, 25 cases, with ASan and UBSan): this file 
 | Android's report 14 ms late | no doubling possible: the game's own frames are shown, every refresh booked as shown late, the delay named |
 | the drawing takes 7 ms, frames reach the screen meanwhile | their reports are handled at once (the drawing is done outside the timing's lock): steady 30 no repeat; uneven gaps, 5 of 1,080 refreshes repeat |
 | panel at 120 Hz, Android states 60 | found from the screen; three in-between frames a game frame |
-| 10 fps game | frames pass as they are; 95 refreshes booked to the game |
+| 7.5 fps game | frames pass as they are; 133 refreshes booked to the game |
+| steady 15 and 12 fps (from 13 Dec) | three and four in-between frames a game frame, a new picture every refresh |
+| game frames 55 to 95 ms apart at random (from 13 Dec) | 7 of 1,356 refreshes repeat, none dropped |
 
 These are a model of Android, not the phone: the model's 4 ms and 3 ms are assumptions.
 
@@ -151,6 +153,25 @@ Against the truth on the drawn scenes (Mesa's software renderer, a desktop): the
 | 300 px | 13.8 | 15.4 | 13.8 |
 
 Drawn scenes on a desktop, not the game. The check's reading of the 150 px pan fell from 75 % wrong to 15 %; what is left sits beside the fixed HUD and in a patch of thin bars near the frame's edge. Slow scenes are unchanged to 0.05 dB, but for three: a turn 0.3 dB lower (34.3 to 34.0), a diagonal chase 0.2 higher, and a cut between two look-alike pictures 0.7 lower (the test's allowance for that case went from 2.0 to 2.5 dB under a mix). 300 px a frame is still a mix. The drawing took 15 to 20 % longer on the software renderer; on the phone it is unmeasured (the `F7 fg` line's GPU ms per in-between frame shows it). If the phone's driver cannot build the long search's shader, the library says so in its trace line and works as before it.
+
+## The queue's first run on the phone, and a wider range (12 Dec 2026, 23:55 UTC, APK 49dcb41)
+
+One session of GTA V Enhanced, 6.5 minutes, with the meter's with and without test. **It started warm** (thermal status 1, heat headroom 0.85, battery 35.2 °C; status 2 from 93 s, 3 from 336 s) and ran short of memory (free RAM 8.4 GB to 1.2 GB, swap 1.7 to 11.0 GB), so its speed is a hot phone's: the game drew 12 to 19 fps. What it does show [F7]:
+
+| What | Reading |
+|---|---|
+| Android's report of a frame on screen | 2.8 to 3.9 ms after it is shown (5.4 ms in the last, slowest line): the every-refresh pacing has the time it needs (under about 12 ms) |
+| Two frames in one refresh, frames never seen, queue thrown away, failures | 0 in every window |
+| Stand-ins taken | 5 of 5; the long search's shader built (no fall-back note) |
+| GPU time for an in-between frame | 2.7 to 5.2 ms (worst 6.2) |
+| Refreshes with a new frame | 42 % (26.6 a second with, 17.6 without) |
+| Why not more | nearly all booked as "game too slow": game frames usually 65 ms apart, just over the 60 ms limit, so most got no in-between frame. Late game frames 27, shown late 39, of about 3,900 |
+| Accuracy check, 27 checks | off by 1.17 % against a plain mix's 1.54 %; 7.9 % of the picture clearly wrong, 5.7 % as whole areas lost, 2.0 % as edges |
+| The same by window | 0.5 % wrong with the game near 16 fps in a calm scene; 13.6 % and 39 % wrong (worst check 64 %) in windows at 12 to 18 fps |
+
+The accuracy check spans two game frames, so at 15 fps it compares pictures 130 ms apart: far past what the search follows. It says the search loses whole areas at that span; it does not say how a frame shown (65 ms span) looks. The report's cause counts did not add up to its total (4,317 of 3,893): the causes are counted where they happen and the total from the frames reported on screen; the report now gives causes as shares (GameNative patch 0059).
+
+**What changed after it.** The range is now game frames 22 to 100 ms apart (10 to 45 a second), with up to five in-between frames a game frame (`F7FG_STEPS_MAX` 6, the queue 10, 14 buffers of our own). At the 15 fps this run sat at, each game frame gets three in-between frames instead of none. Timing tests: a steady 15 and 12 fps give a new picture every refresh; frames 55 to 95 ms apart at random, 7 of 1,356 refreshes repeat. What it cannot do: a stall (one frame 100 ms or more late) still shows as a freeze, because the frames that would fill it do not exist until the late frame arrives; and in-between frames across 65 to 100 ms of motion will be wrong more often than at 33 ms. The accuracy lines of the next run say how often.
 
 ## The frame meter: fps and smoothness, with and without (12 Dec 2026)
 
@@ -202,7 +223,7 @@ Switched off, every call passes straight through.
 
 - **Two to three refreshes of delay** (33 to 50 ms at 60 Hz): the game frame is shown after its in-between frame, and the queue keeps one to two refreshes in hand so uneven game frames do not leave a gap.
 - **GPU work** for every in-between frame, on the phone's own driver: unmeasured here, and the accuracy check adds one more search and drawing a second. The `F7 perf` lines show GPU load and heat; compare with a run without it.
-- It helps most a game that **holds its cap**. Between 17 and 45 fps it fills every refresh; under 17 fps it stands aside by itself.
+- It helps most a game that **holds its cap**. Between 10 and 45 fps it fills every refresh (17 to 45 until 13 Dec); under 10 fps it stands aside by itself. It cannot hide a stall.
 - Motion is estimated from two pictures, so it can be wrong: expect a faint double edge beside a thing that moves differently from what is behind it (the character or car when the camera turns), and thin things that cross faster than the scene (posts, poles) vanish or flicker. Motion past the search's reach comes out as a mix: on drawn pans the long search (fifth round) follows about 200 px a game frame at 1280x720 with losses and 120 px well; 300 px is a mix. The HUD should stay steady.
 - Meant for 60 Hz. At 120 Hz a 30 fps game gets three in-between frames a game frame (three times the GPU work), and a slower game runs past the four steps it can make.
 
