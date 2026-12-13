@@ -1873,78 +1873,99 @@
    "notes": []
   },
   {
-   "id": "IHL1",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:26",
+   "id": "IHD13",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:21",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL2",
+   "id": "IHL1",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL3",
+   "id": "IHL2",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:28",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL4",
+   "id": "IHL3",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:29",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL5",
+   "id": "IHL4",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:30",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL6",
+   "id": "IHL5",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:31",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
+   "id": "IHL6",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL7",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "IHO1",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO2",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO3",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:39",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO4",
+   "id": "IHO2",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:40",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO5",
+   "id": "IHO3",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO4",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO5",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO6",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:44",
    "ok": true,
    "problems": [],
    "notes": []
