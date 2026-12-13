@@ -163,7 +163,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 - **No route around `libgnoverlay.so`** for the Wine server's files: with F7 Wine 7019 the server makes none.
 - **A USB-C drive needs nothing new:** a setup picked on one is read where it is (`/storage/<volume>/…`); `/mnt/media_rw` is not readable by an app.
 
-**Checked here:** all 67 patches apply on `c1dc119`; the 31 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 21, `F7DiagRulesTest` 10). The Android-side code (`F7Installer.kt`, `F7SoundCheck.kt`) was read against the app's classes, not compiled here: the **GameNative F7 build** workflow is its first compile.
+**Checked here:** all 67 patches apply on `c1dc119`; the 31 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 21, `F7DiagRulesTest` 10). The Android-side code (`F7Installer.kt`, `F7SoundCheck.kt`) was read against the app's classes, not compiled here; the **GameNative F7 build** workflow compiled it (run 49135301428, 13 Dec): the whole app builds, the unit tests pass, the APK is signed with the F7 key, and the side-by-side install check passes on an Android 15 emulator. The APK `GameNative-F7-6cfd2d8` (SHA-256 `7a5d768a…cb181`) waits on `refs/builds/gamenative-f7`, in two parts, and was handed to the owner. Not run on the phone.
 
 ## Installer mode, and a folder of evidence per launch: patches 0065 and 0066 (13 Dec 2026)
 
