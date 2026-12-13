@@ -148,7 +148,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 1. Put the setup and its files anywhere in the phone's storage (they are read where they are; nothing is copied).
 2. Open any game's page (for a new one: add a custom game with an empty folder) › the menu › **Run Installer / Setup.exe…** › **Pick the setup program…** (or **Pick the setup's folder…**, or **Programs in Download/gt…**). If the app cannot read the file it offers **Allow all files access**.
-3. A sheet says what the file is (for example "Inno Setup, 32-bit"), how big its folder is and how much room E: has, with a warning when free space is under 2.2 times the folder's size or free memory is under 10 GB. Options: Inno Setup defaults (on), **Check code before every run** (on; off is faster), **Skip DirectX's web setup** (on), processors **All / 4 / 6**, extra arguments. Tap **Arm for the next Play**.
+3. A sheet says what the file is (for example "Inno Setup, 32-bit"), how big its folder is and how much room E: has, with a warning when free space is under 2.2 times the folder's size or free memory is under 10 GB. Options: Inno Setup defaults (on), **Check code before every run** (on; off is faster), **Skip DirectX's web setup** (on), **Log every file and process call** (off), processors **All / 4 / 6**, extra arguments. Tap **Arm for the next Play**.
 4. Press **Play**. That one launch runs the setup instead of the game. Install to **E:** (for Inno Setup `E:\Game` is already filled in). A strip at the bottom shows the amount written and the speed, with **Keyboard**, **Skip redist** (ends a Visual C++ or DirectX installer that hangs at the end), **Dim** (a black screen for a long unpack; tap to come back) and **Diag**.
 5. When the setup closes, a list shows the programs it left behind; pick the game. For a custom game that becomes its program (Edit container › General › Executable Path), started in its own folder. The next Play is the game, with the container's own display, controller and FEX preset.
 
@@ -161,7 +161,9 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 | Inno Setup | `/DIR="E:\Game" /LANG=english /NOICONS /LOG="D:\F7\inno-install.log"`; the wizard stays on screen | `F7InstallerRules.innoArgs` |
 | Screen and input | X11 (not Gamescope), the touch pointer as a trackpad with a visible cursor, no on-screen pad, player 1's connected flag off, F7 tap off | `F7Installer.wantsX11`, `sessionStart` |
 | Staying alive | A foreground service with a partial wake lock (the notification repeats the strip's line); the processor limit is `WINE_CPU_TOPOLOGY` (Windows programs see 4 or 6 processors, so an unpacker starts fewer threads) | `F7InstallService` |
-| Records | `WINEDEBUG=err+all,warn+file,warn+loaddll,fixme-all` into `Download/F7/installer-wine.log` (16 MB at most); an `F7 installer` trace line every 30 s (E:'s size, the scratch folder, free space, memory, the programs running) in place of `F7 perf` | `F7Installer.guestLine`, `monitorLoop` |
+| Records | `WINEDEBUG=err+all,warn+file,warn+loaddll,warn+seh,fixme-all` (with the logging switch also `+file,+process`) into `Download/F7/installer-wine.log` (16 MB at most); an `F7 installer` trace line every 30 s (E:'s size, the scratch folder, free space, memory, the programs running) in place of `F7 perf` | `F7Installer.guestLine`, `monitorLoop` |
+
+**Without the menu:** a custom game whose own program is a setup (a folder with `setup.exe` added as a game) starts as an installer session when you press Play, with the options as last chosen; the trace says so.
 
 Also in 0065: the 30-second `F7 perf` loop used to stop only when the *next* session began, so it kept writing after `session end: guest_terminated`; it now stops at the session's end. **gt** (patches 0061–0064) hands a setup program to installer mode and keeps its disc-image copies.
 

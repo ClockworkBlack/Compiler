@@ -44,9 +44,9 @@ candidates) are plain functions with 16 unit tests.
  app/src/main/AndroidManifest.xml              |    7 +
  app/src/main/java/app/gamenative/f7/F7Gt.kt   |    5 +-
  .../app/gamenative/f7/F7InstallService.kt     |  126 ++
- .../java/app/gamenative/f7/F7Installer.kt     | 1108 +++++++++++++++++
+ .../java/app/gamenative/f7/F7Installer.kt     | 1146 +++++++++++++++++
  .../app/gamenative/f7/F7InstallerOverlay.kt   |   61 +
- .../app/gamenative/f7/F7InstallerRules.kt     |  326 +++++
+ .../app/gamenative/f7/F7InstallerRules.kt     |  330 +++++
  .../main/java/app/gamenative/f7/F7PadHold.kt  |    2 +-
  .../main/java/app/gamenative/f7/F7Session.kt  |   19 +-
  app/src/main/java/app/gamenative/f7/F7Tap.kt  |    7 +
@@ -57,7 +57,7 @@ candidates) are plain functions with 16 unit tests.
  .../BionicProgramLauncherComponent.java       |    5 +
  app/src/main/res/values/strings.xml           |    1 +
  .../app/gamenative/f7/F7InstallerRulesTest.kt |  196 +++
- 16 files changed, 1895 insertions(+), 6 deletions(-)
+ 16 files changed, 1937 insertions(+), 6 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7InstallService.kt
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Installer.kt
  create mode 100644 app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
@@ -232,10 +232,10 @@ index 0000000..82e0cf4
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
 new file mode 100644
-index 0000000..b8434d1
+index 0000000..843db67
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
-@@ -0,0 +1,1108 @@
+@@ -0,0 +1,1146 @@
 +package app.gamenative.f7
 +
 +import android.app.Activity
@@ -317,6 +317,8 @@ index 0000000..b8434d1
 +    const val EXTRA_INNO = "f7InstInno"
 +    /** "false": DirectX's web setup is left to run. */
 +    const val EXTRA_SKIP_REDIST = "f7InstSkipRedist"
++    /** "true": Wine also logs every file and process call (+file,+process). */
++    const val EXTRA_VERBOSE = "f7InstVerbose"
 +    /** A folder for E: other than the app's own; empty for the app's own. */
 +    const val EXTRA_TARGET = "f7InstTarget"
 +    /** What an installer session changed and the next Play puts back (JSON). */
@@ -380,9 +382,36 @@ index 0000000..b8434d1
 +    /** The session about to start runs on the X11 display: a setup is armed. */
 +    @JvmStatic
 +    fun wantsX11(context: Context, container: Container?): Boolean {
-+        if (container == null || !applies(context) || !armed(container)) return false
++        if (container == null || !applies(context)) return false
++        if (!armed(container) && !session) runCatching { autoArm(container) }
++        if (!armed(container)) return false
 +        runCatching { touchProfile(container) }
 +        return true
++    }
++
++    private val autoSeen = HashMap<String, Boolean>()
++
++    /**
++     * A custom game whose own program is a setup (a folder with setup.exe added as a game): Play is an installer
++     * session without the menu, with the options as last chosen. "f7InstAuto" = "false" in the container switches
++     * this off. The verdict is kept per file and size, so the file is read once.
++     */
++    private fun autoArm(container: Container) {
++        if (container.getExtra("f7InstAuto", "") == "false") return
++        if (ContainerUtils.extractGameSourceFromContainerId(container.id) != GameSource.CUSTOM_GAME) return
++        val path = container.executablePath?.takeIf { it.isNotBlank() } ?: return
++        val file = if (ContainerUtils.isAbsoluteWindowsPath(path)) {
++            File(container.rootDir, ".wine/dosdevices/${path[0].lowercaseChar()}:/" + path.substring(2).trimStart('\\').replace('\\', '/'))
++        } else {
++            File(app.gamenative.utils.CustomGameScanner.getFolderPathFromAppId(container.id) ?: return, path.replace('\\', '/'))
++        }
++        if (!file.isFile) return
++        val key = file.path + ":" + file.length()
++        val installer = synchronized(autoSeen) { autoSeen.getOrPut(key) { F7InstallerRules.detect(file).installer } }
++        if (!installer) return
++        container.putExtra(EXTRA_EXE, file.canonicalPath)
++        container.saveData()
++        F7Trace.step(TAG, "this game's own program, $path, is a setup program (${F7InstallerRules.detect(file).describe()}): this Play is an installer session")
 +    }
 +
 +    /** The plain touch pointer (a trackpad with a visible cursor) for the session; the container's own choice is kept for later. */
@@ -533,7 +562,7 @@ index 0000000..b8434d1
 +            container.saveData()
 +
 +            val userReg = File(container.rootDir, ".wine/user.reg")
-+            val reg = runCatching {
++            val reg = if (!userReg.isFile) "not in the registry (this container has no user.reg of its own yet); the environment carries WINETEMP" else runCatching {
 +                WineRegistryEditor(userReg).use { editor ->
 +                    editor.setCreateKeyIfNotExist(true)
 +                    editor.setStringValue(VOLATILE_ENV, "TEMP", tmpWin)
@@ -585,8 +614,9 @@ index 0000000..b8434d1
 +            done += "touch settings"
 +        }
 +        if (s.optBoolean("temp")) {
-+            runCatching {
-+                WineRegistryEditor(File(container.rootDir, ".wine/user.reg")).use { editor ->
++            val userReg = File(container.rootDir, ".wine/user.reg")
++            if (userReg.isFile) runCatching {
++                WineRegistryEditor(userReg).use { editor ->
 +                    editor.removeValue(VOLATILE_ENV, "TEMP")
 +                    editor.removeValue(VOLATILE_ENV, "TMP")
 +                }
@@ -662,7 +692,8 @@ index 0000000..b8434d1
 +                envVars.put(name, value)
 +                fexConfig.put(name, value)
 +            }
-+            envVars.put("WINEDEBUG", F7InstallerRules.WINE_DEBUG)
++            val debug = F7InstallerRules.wineDebug(container?.getExtra(EXTRA_VERBOSE, "") == "true")
++            envVars.put("WINEDEBUG", debug)
 +            envVars.put("WINE_F7_INSTALLER", "1")
 +            val notes = mutableListOf<String>()
 +            if (p != null) {
@@ -681,7 +712,7 @@ index 0000000..b8434d1
 +            if (!first) return
 +            F7Trace.step(TAG, "emulator settings for every program of this session, in the environment (inherited by each program " +
 +                "the setup starts) and in the container's Config.json: " + fex.entries.joinToString(" ") { "${it.key}=${it.value}" })
-+            F7Trace.step(TAG, "WINEDEBUG=${F7InstallerRules.WINE_DEBUG} into $LOG_NAME" + (if (notes.isEmpty()) "" else "; " + notes.joinToString("; ")))
++            F7Trace.step(TAG, "WINEDEBUG=$debug into $LOG_NAME" + (if (notes.isEmpty()) "" else "; " + notes.joinToString("; ")))
 +        }.onFailure { F7Trace.fail(TAG, "launch environment not applied", it) }
 +    }
 +
@@ -961,6 +992,7 @@ index 0000000..b8434d1
 +                val c = ContainerUtils.getOrCreateContainer(context, appId)
 +                c.executablePath = pick.first
 +                c.putExtra(EXTRA_GAME_DIR, pick.second.parent)
++                c.putExtra(EXTRA_EXE, null) // the game's program was the setup itself: it is not armed again
 +                c.saveData()
 +                F7Trace.step(TAG, "the game's program is now ${pick.first}, working folder ${pick.second.parent}")
 +                "Play now starts ${pick.first} in its own folder, on the container's own display and FEX preset " +
@@ -1208,6 +1240,11 @@ index 0000000..b8434d1
 +            isChecked = c.getExtra(EXTRA_SKIP_REDIST, "") != "false"
 +        }
 +        box.addView(skip)
++        val verbose = CheckBox(activity).apply {
++            text = "Log every file and process call (WINEDEBUG +file,+process): slow, for one short run"
++            isChecked = c.getExtra(EXTRA_VERBOSE, "") == "true"
++        }
++        box.addView(verbose)
 +        box.addView(TextView(activity).apply { text = "\nProcessors the setup may use (fewer unpacking threads, less memory):" })
 +        val cores = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
 +        val ids = listOf(0 to "All", 4 to "4", 6 to "6").map { (n, label) ->
@@ -1237,6 +1274,7 @@ index 0000000..b8434d1
 +                        container.putExtra(EXTRA_INNO, if (inno.isChecked) null else "false")
 +                        container.putExtra(EXTRA_SMC, if (full.isChecked) null else F7InstallerRules.SMC_MTRACK)
 +                        container.putExtra(EXTRA_SKIP_REDIST, if (skip.isChecked) null else "false")
++                        container.putExtra(EXTRA_VERBOSE, if (verbose.isChecked) "true" else null)
 +                        container.putExtra(EXTRA_CORES, if (picked > 0) picked.toString() else null)
 +                        // gt's own one-off run would take the same Play
 +                        container.putExtra(F7Gt.EXTRA_EXE, null)
@@ -1413,10 +1451,10 @@ index 0000000..242a8e7
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
 new file mode 100644
-index 0000000..ba1f55c
+index 0000000..e6e0e85
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,330 @@
 +package app.gamenative.f7
 +
 +import java.io.File
@@ -1695,7 +1733,11 @@ index 0000000..ba1f55c
 +    // ---- logs ----
 +
 +    /** Wine's channels for an installer session: every error, and file and library-load warnings. */
-+    const val WINE_DEBUG = "err+all,warn+file,warn+loaddll,fixme-all"
++    const val WINE_DEBUG = "err+all,warn+file,warn+loaddll,warn+seh,fixme-all"
++
++    /** [WINE_DEBUG], or with [verbose] every file and process call as well (a large log: for one short run). */
++    @JvmStatic
++    fun wineDebug(verbose: Boolean): String = if (verbose) "$WINE_DEBUG,+file,+process" else WINE_DEBUG
 +
 +    // ---- redistributables ----
 +

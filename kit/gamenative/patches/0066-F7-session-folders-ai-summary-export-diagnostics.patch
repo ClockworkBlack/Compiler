@@ -42,7 +42,7 @@ host to guest stays winhandler (End process, Skip redist) and the session's own 
 unit tests.
 ---
  app/src/main/cpp/f7redirect.c                 |  47 +-
- app/src/main/java/app/gamenative/f7/F7Diag.kt | 655 ++++++++++++++++++
+ app/src/main/java/app/gamenative/f7/F7Diag.kt | 659 ++++++++++++++++++
  .../java/app/gamenative/f7/F7DiagRules.kt     | 325 +++++++++
  .../java/app/gamenative/f7/F7Installer.kt     |   2 +-
  .../app/gamenative/f7/F7InstallerOverlay.kt   |   2 +
@@ -55,7 +55,7 @@ unit tests.
  .../BionicProgramLauncherComponent.java       |   2 +
  app/src/main/res/values/strings.xml           |   1 +
  .../java/app/gamenative/f7/F7DiagRulesTest.kt | 141 ++++
- 14 files changed, 1192 insertions(+), 5 deletions(-)
+ 14 files changed, 1196 insertions(+), 5 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Diag.kt
  create mode 100644 app/src/main/java/app/gamenative/f7/F7DiagRules.kt
  create mode 100644 app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
@@ -142,10 +142,10 @@ index 2fe720a..23f3dc7 100644
      return path;
 diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
 new file mode 100644
-index 0000000..b02b723
+index 0000000..50d80ee
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
-@@ -0,0 +1,655 @@
+@@ -0,0 +1,659 @@
 +package app.gamenative.f7
 +
 +import android.app.Activity
@@ -224,6 +224,7 @@ index 0000000..b02b723
 +    @Volatile private var gen = 0
 +    @Volatile private var watcher: Thread? = null
 +    @Volatile private var appContext: Context? = null
++    @Volatile private var ended = false
 +    private val hostLock = Any()
 +    private var hostOut: BufferedWriter? = null
 +    private val rings = HashMap<String, Ring>()
@@ -286,6 +287,7 @@ index 0000000..b02b723
 +        if (!context.packageName.endsWith(".f7")) return
 +        runCatching {
 +            closeSession()
++            ended = false
 +            appContext = context.applicationContext
 +            t0Wall = System.currentTimeMillis()
 +            t0Mono = SystemClock.elapsedRealtime()
@@ -664,9 +666,11 @@ index 0000000..b02b723
 +
 +    /** Called when the session ends: stops the watcher, then writes the trace copy and ai-summary.md off the main thread. */
 +    @JvmStatic
-+    fun sessionEnd(context: Context, reason: String) {
-+        if (id.isEmpty()) return
++    fun sessionEnd(reason: String) {
++        if (id.isEmpty() || ended) return
 +        val d = dir ?: return
++        val context = appContext ?: return
++        ended = true
 +        val session = id
 +        val duration = SystemClock.elapsedRealtime() - t0Mono
 +        host("session.end", "reason" to reason, "duration_ms" to duration)
@@ -1133,10 +1137,10 @@ index 0000000..f654b8f
 +    }
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
-index b8434d1..06d6f2f 100644
+index 843db67..cb831ca 100644
 --- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
-@@ -437,7 +437,7 @@ object F7Installer {
+@@ -468,7 +468,7 @@ object F7Installer {
                  }
                  if (p.skipRedist) {
                      envVars.put("WINE_F7_STUB", "dxwebsetup.exe")
@@ -1269,7 +1273,7 @@ index e3327ff..db481c9 100644
              AppOptionMenuType.RunContainer,
              AppOptionMenuType.AiDebugRun,
 diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
-index 56e215d..3082d4c 100644
+index 56e215d..8b619e7 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
 +++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
 @@ -4677,6 +4677,7 @@ private fun setupXEnvironment(
@@ -1284,7 +1288,7 @@ index 56e215d..3082d4c 100644
      // F7: the 30 s lines, the installer's monitor and service stop here, whatever ended the session.
      runCatching { app.gamenative.f7.F7Session.end(reason) }
      runCatching { app.gamenative.f7.F7Installer.sessionEnd(reason) }
-+    runCatching { app.gamenative.f7.F7Diag.sessionEnd(context, reason) }
++    runCatching { app.gamenative.f7.F7Diag.sessionEnd(reason) }
  
      if (!isExiting.compareAndSet(false, true)) {
          Timber.i("Exit already in progress, ignoring duplicate request")
