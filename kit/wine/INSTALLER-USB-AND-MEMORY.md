@@ -40,7 +40,7 @@
 **What a drive needs**
 
 - **exFAT.** FAT32 cannot hold a file over 4 GB; the sheet and the trace warn when E: is on one. Formatting empties the drive.
-- **It must stay plugged in** for the whole install, and while a game on it runs. Do not move the cable; fold and unfold gently. If it drops out, the app says so once and the install has to be started again. (*Changed the same day for a setup that only reads from the drive: with F7 Wine 7023 and patch 0071 the setup waits for the drive and the drive may be unplugged to charge: [INSTALLER-UNPLUG-AND-RESUME.md](INSTALLER-UNPLUG-AND-RESUME.md). It still holds for an install onto the drive and for a game run from it.*)
+- **It must stay plugged in** for the whole install, and while a game on it runs. Do not move the cable; fold and unfold gently. If it drops out, the app says so once and the install has to be started again. (*Changed the same day for a setup that only reads from the drive: with F7 Wine 7023 and patch 0071 the setup waits for the drive and the drive may be unplugged to charge: [INSTALLER-UNPLUG-AND-RESUME.md](INSTALLER-UNPLUG-AND-RESUME.md). It still holds for an install onto the drive and for a game run from it. And from F7 Wine 7024 with patch 0072 a setup started again picks up where it stopped instead of starting over: [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).*)
 - **Power.** The drive holds the phone's only port and is fed by the phone, so the phone cannot charge unless the drive is on a USB-C hub with power pass-through. Start a long install with a full battery; the app warns at 50 % and again at 20 %.
 - **Before unplugging**, use the phone's own **Unmount** for the drive.
 

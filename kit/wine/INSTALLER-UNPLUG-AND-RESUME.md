@@ -1,10 +1,12 @@
 # Picking a setup up again after a stop or a lost drive: what can be built, and what cannot (13 Dec 2026)
 
+> *Corrected the same day:* a setup whose programs ended **can** now be picked up where it stopped, the earlier try's files on E: included, with F7 Wine 7024 and GameNative patch 0072: [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md). The statements below that say otherwise are marked where they stand. The drive and battery parts of this note still hold.
+
 **The result first.**
 
 - **A lost drive no longer has to end the setup.** With the new F7 Wine (**7023**) and the new GameNative F7 (patch **0071**), a setup that reads its files from the USB drive waits when the drive goes away, by accident or on purpose, and carries on where it was when the drive is plugged in again.
 - **So the phone can be charged in the middle of an install:** Pause, unplug the drive, charge, plug the drive in again, tap to carry on. The app pauses the setup by itself when the battery reaches 15 %.
-- **A setup whose programs were ended cannot be picked up, by any build.** That is: the app was closed or crashed, Android ended it, the phone restarted or the battery ran empty, or the setup itself stopped with an error. It starts again from the beginning. **This includes the install that stopped under the earlier build.** I looked for a way round this and found none that I could stand behind; the reasons are below.
+- *(Overturned by 7024: [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).)* **A setup whose programs were ended cannot be picked up, by any build.** That is: the app was closed or crashed, Android ended it, the phone restarted or the battery ran empty, or the setup itself stopped with an error. It starts again from the beginning. **This includes the install that stopped under the earlier build.** I looked for a way round this and found none that I could stand behind; the reasons are below.
 - **Nothing is downloaded again in any case.** The setup's files on the SSD are only read. What starts again is the unpacking.
 - **Why it stopped before, most likely:** with the drive on the phone's only port the phone cannot charge, and an install of this size outlasts a battery. And if the drive ever lost contact, Android itself ended the setup: its storage service ends every program that still has a file open on a drive that goes away [doc: Android 16's source]. Both are what the new builds are for. Your logs of the stop are not in this repository, so this is a reading, not a finding.
 - **Nothing of this has run on the phone.** The Wine side was tested on a desktop build with a test program; the Android side was compiled and checked by the build only.
@@ -16,13 +18,15 @@
 | The drive is unplugged or loses contact while the setup reads from it | The setup waits; the strip reads **Drive unplugged: waiting**. Plug the drive in: it carries on | Wine no longer holds the drive's files open, so Android finds nothing to end, and a read waits for the drive (Wine patches 0019 and 0020) |
 | You press **Pause**, or the app pauses at 15 % battery | Tap the dark screen to carry on, minutes or hours later | The programs are only stopped, not ended (patch 0070) |
 | Another app in front, the screen off, a share sheet | The setup runs on | Patch 0070 |
-| The app is closed or swiped away, crashes, or Android ends it | **Starts again from the beginning** | The setup's programs are gone, and with them where they were |
-| The phone restarts or the battery runs empty | **Starts again** | The same |
-| The setup stops with its own error box | **Starts again**, after the cause is dealt with | The same |
-| The install that stopped under an earlier build | **Starts again.** Delete what it left in E: first | The same; and files of an earlier try do not shorten a new run |
-| The install goes **onto** the drive (E: on the SSD) and the drive is lost | **Starts again** | Files a setup writes must stay open; Android ends the programs |
+| The app is closed or swiped away, crashes, or Android ends it | **Starts again from the beginning** (*on 7024: picks up, [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md)*) | The setup's programs are gone, and with them where they were |
+| The phone restarts or the battery runs empty | **Starts again** (*on 7024: picks up*) | The same |
+| The setup stops with its own error box | **Starts again**, after the cause is dealt with (*on 7024: picks up*) | The same |
+| The install that stopped under an earlier build | **Starts again.** Delete what it left in E: first (*overturned: on 7024 keep it; its files are checked and kept*) | The same; and files of an earlier try do not shorten a new run |
+| The install goes **onto** the drive (E: on the SSD) and the drive is lost | **Starts again** (*on 7024: picks up once the drive is back*) | Files a setup writes must stay open; Android ends the programs |
 
 ## Why a stopped setup cannot carry on
+
+*(Overturned the same day: the checksums are in each archive's own list of files, which F7 Wine 7024 reads: [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md). Kept as written.)*
 
 - **The setup has no way to start in the middle.** This kind of setup (Inno Setup with an unpacker behind it) reads its archives from the first byte to the last as one stream, and what it has unpacked so far, and where it was, lives only in the memory of its programs. When they end, that is gone. Run again, it begins at the first file and writes over what is there. A web search found no report of such a setup resuming [report: search summary, no page read].
 - **Faking it is not safe.** I considered making the setup skip files that are already there. A file that was half written when the stop came looks finished by its name; telling the two apart needs each file's checksum from inside the setup, which only the setup's own code reads. A game installed with a silent gap fails later in ways that look like our bugs. I did not build it.
@@ -40,7 +44,7 @@
 
 **Before the new run**
 
-4. Delete what the stopped install left behind: the game entry › the menu › **Run Installer / Setup.exe…** › **Install folder E: (… GB in the app's storage)…** › **Delete what is installed in E: (… GB)…**. The sheet now says how much an earlier try left there. The setup needs that space, and those files save no time.
+4. *(Overturned by 7024: keep those files, [INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](INSTALLER-PICK-UP-WHERE-IT-STOPPED.md), step 4.)* Delete what the stopped install left behind: the game entry › the menu › **Run Installer / Setup.exe…** › **Install folder E: (… GB in the app's storage)…** › **Delete what is installed in E: (… GB)…**. The sheet now says how much an earlier try left there. The setup needs that space, and those files save no time.
 5. The settings from the last note still hold: **Settings › Apps › GameNative F7 › Battery › Unrestricted**; **Settings › Developer options › Disable child process restrictions** on; a full battery.
 
 **Start, and test the unplug early**

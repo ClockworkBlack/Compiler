@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Seventy-one patches (0001–0071) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Seventy-two patches (0001–0072) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,9 +136,26 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Picking a setup up where it stopped, an earlier try included: patch 0072 (13 Dec 2026)
+
+**Why.** The owner asked that a setup be picked up where it left off in every case, the 7.7 GB an earlier build left on E: included, without root. F7 Wine 7024 (Wine patch 0021) does the work: it wraps `FreeArcExtract`, the call through which an ISDone setup hands each archive to `unarc.dll`, checks the files already in the destination against the archive's own list of sizes and CRC-32s, and unpacks only what is missing or damaged; finished archives go into a record and are skipped without reading. 0072 switches it on for installer sessions and makes the app's words fit. The owner's note: [kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](../wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).
+
+**What 0072 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| The switch | Installer sessions get `WINE_F7_RESUME=1`; the trace notes it, with a WARNING when the game's Wine is older than 7024. The container's own `0` or `off` switches it off; any other value of its own (a journal path) is kept | `F7InstallerRules.resumeValue`, `wineHasResume`, `F7Installer.applyLaunchEnv` |
+| The sheet's earlier try | On 7024 or later: "Keep it. This Wine checks every file there against the setup's own archives…", with the same folder and choices; on an older Wine: set 7024 first (Edit container › General › Wine Version), else the setup writes over the files | `F7InstallerRules.earlierTryWords`, `F7Installer` (the sheet) |
+| The setup's disk-space box | The files already on E: (counted for three seconds at most) are added to the free space: with 1 GB to spare "Answer Yes (continue anyway)", else "Answer No" as before | `F7InstallerRules.spaceBoxWords`, `F7Installer.messageBox` |
+| The summary | Section 5 lists the `resume.*` events per archive (skip, check, rest, done, run with its reason) | `F7DiagRules.summary` |
+
+**What it does not do.** It changes nothing on a Wine older than 7024. The limits of the Wine side (only `unarc.dll` setups, 32-bit, `x` with `-o+`; the same folder and choices; a cut archive is unpacked again from the start of the solid block that holds the missing files) are in the owner's note.
+
+**Checked here:** all 72 patches apply on `c1dc119` and give the same tree as the branch they were made on; the 65 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code is compiled by the **GameNative F7 build** workflow (pending at this commit). Nothing of it has run on the phone.
+
 ## A drive that may be unplugged, and a setup paused at a low battery: patch 0071 (13 Dec 2026)
 
-**Why.** The owner asked that a setup which stops or loses its drive can be picked up where it left off. Two different things hide in that, and only one can be built. **A lost drive can be survived:** Android's volume daemon ends every process that holds a file, a mapping or its working directory on a drive that goes away (SIGINT, SIGTERM, then SIGKILL; `ForceUnmount`, `KillProcessesUsingPath` and `KillProcessesWithOpenFiles` in Android 16's vold) [doc], so a setup read from a drive on the phone's only port died with the drive; F7 Wine 7022 and later (Wine patches 0019 and 0020) hold nothing there and wait for the drive. **A setup whose programs were ended cannot be continued** (the app closed, the phone restarted, the battery empty): the setup's state was in those programs, and an Inno Setup repack has no way to start in the middle. The owner's note is [kit/wine/INSTALLER-UNPLUG-AND-RESUME.md](../wine/INSTALLER-UNPLUG-AND-RESUME.md).
+**Why.** The owner asked that a setup which stops or loses its drive can be picked up where it left off. Two different things hide in that, and only one can be built. **A lost drive can be survived:** Android's volume daemon ends every process that holds a file, a mapping or its working directory on a drive that goes away (SIGINT, SIGTERM, then SIGKILL; `ForceUnmount`, `KillProcessesUsingPath` and `KillProcessesWithOpenFiles` in Android 16's vold) [doc], so a setup read from a drive on the phone's only port died with the drive; F7 Wine 7022 and later (Wine patches 0019 and 0020) hold nothing there and wait for the drive. *(Overturned by 0072 with F7 Wine 7024, above.)* **A setup whose programs were ended cannot be continued** (the app closed, the phone restarted, the battery empty): the setup's state was in those programs, and an Inno Setup repack has no way to start in the middle. The owner's note is [kit/wine/INSTALLER-UNPLUG-AND-RESUME.md](../wine/INSTALLER-UNPLUG-AND-RESUME.md).
 
 **What 0071 changes**
 
@@ -148,9 +165,9 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 | Who holds the drive | Every 30 s, and 1.5 s after each Pause, the app takes the look Android's volume daemon takes: its own processes (Wine's programs are its children) with an open file, a working directory or a mapping under either of the drive's mount points. The 30-second line and the pause screen say "nothing holds the drive: it can be unplugged and plugged in again, and the setup waits for it", or name up to four holders and what each holds | `F7Installer.driveHolders`, `F7InstallerRules.driveRoots`, `holdsDrive`, `mapOnDrive`, `holderWords` |
 | The drive going and coming | Every 5 s the monitor looks whether the mount point is there. Going: a WARNING in the trace and a notice, with what it means for this session; the strip reads **Drive unplugged: waiting**. Coming back: "the drive is back after N s: the setup carries on", with the count of outages. The old "the USB drive is gone … The setup cannot go on" is no longer said | `F7InstallerRules.driveGoneWords`, `driveBackWords`, `F7Installer.monitorLoop` |
 | A low battery | At 15 % or less and not charging the app pauses the setup itself (once more at 5 % if the owner carried on without charging) and says on the pause screen what to do: unplug the drive, charge, plug it in again, tap to carry on; or, when the drive may not be unplugged, charge through a hub or wirelessly | `F7InstallerRules.batteryPause`, `BATTERY_PAUSE_PERCENT` |
-| The sheet | In place of "A drive on the USB port must stay plugged in…": whether this session's drive may be unplugged, and that a setup whose programs were ended starts again. When E: already holds 64 MB or more: its size (counted for three seconds at most) and that a new run writes over it, so deleting it first frees the space | `F7InstallerRules.driveNotice`, `earlierTryWords`, `F7Installer.preflight` |
+| The sheet | In place of "A drive on the USB port must stay plugged in…": whether this session's drive may be unplugged, and that a setup whose programs were ended starts again (*0072: on 7024 it picks up*). When E: already holds 64 MB or more: its size (counted for three seconds at most) and that a new run writes over it, so deleting it first frees the space | `F7InstallerRules.driveNotice`, `earlierTryWords`, `F7Installer.preflight` |
 
-**What it does not do.** It does not continue a setup after its programs ended, and it does not make use of files an earlier try left in E:. It does not protect an install *onto* the drive. Whether the phone's own power saving cuts the port during a pause is unknown.
+**What it does not do.** It does not continue a setup after its programs ended, and it does not make use of files an earlier try left in E: (*both done by 0072 with F7 Wine 7024, above*). It does not protect an install *onto* the drive. Whether the phone's own power saving cuts the port during a pause is unknown.
 
 **Checked here:** all 71 patches apply on `c1dc119`; the 62 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow (run 93, `GameNative-F7-395fdbb-app-modern-release.apk`, SHA-256 `b9304582ad32ab5aff12cf0970e2051d9ef583c56788e94f143e6e0fc659d04b`). Nothing of it has run on the phone.
 

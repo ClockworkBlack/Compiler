@@ -1,0 +1,264 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 23:30:00 +0000
+Subject: [PATCH] F7 installer: pick a setup up where it stopped, and keep an
+ earlier try
+
+Installer sessions set WINE_F7_RESUME=1 (a container's own "0" or "off"
+turns it off). With F7 Wine 7024 and later an ISDone/FreeArc setup that
+is started again skips archives it finished and unpacks only the files
+that are missing or damaged, checked against each archive's own CRC-32
+list; this also takes up the files of a try made with an older build.
+
+- The sheet's "earlier try" line says to keep those files on F7 Wine
+  7024, and how to get there on an older Wine.
+- The setup's "Not Enough Disk Space" box: when the files already on E:
+  cover the shortfall with 1 GB to spare, the app says Yes is safe.
+- The session summary lists the resume events per archive.
+---
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 11 ++++
+ .../java/app/gamenative/f7/F7Installer.kt     | 21 ++++--
+ .../app/gamenative/f7/F7InstallerRules.kt     | 64 ++++++++++++++++---
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 13 ++++
+ .../app/gamenative/f7/F7InstallerRulesTest.kt | 29 +++++++++
+ 5 files changed, 125 insertions(+), 13 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 54f27ea..da1d3a4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -246,6 +246,7 @@ object F7DiagRules {
+         val misses = g.filter { it.s("ev") == "file.miss" || it.s("ev") == "file.err" }
+         val repeats = g.filter { it.s("ev") == "event.repeat" }
+         val opens = g.filter { it.s("ev") == "file.open_ok" }
++        val resumes = g.filter { it.s("ev").startsWith("resume.") }
+         val gone = input.host.filter { it.s("ev") == "proc.gone" }
+         val hostByUpid = gone.associateBy { it.s("upid") }
+         val reduced = starts.filter { it.s("engine").contains("fex") && it.s("fex_x87") == "1" }
+@@ -414,6 +415,16 @@ object F7DiagRules {
+             out += "- opened: `${cell(l.first().s("asked"), 110)}` (${l.first().s("size_mb")} MB) by `${cell(l.first().s("exe"), 26)}`"
+         }
+ 
++        if (resumes.isNotEmpty()) {
++            out += "- Picking the setup up where it stopped (F7 Wine 7024; skip: not unpacked, rest: only the files missing or damaged):"
++            resumes.take(48).forEach { r ->
++                out += "  - +${secs(r.n("dt_ms"))} `${cell(r.s("archive"), 40)}` ${r.s("ev").removePrefix("resume.")}: " +
++                    cell(r.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev", "archive") }
++                        .entries.joinToString(", ") { "${it.key}=${it.value}" }, 160)
++            }
++            if (resumes.size > 48) out += "  - (${resumes.size - 48} more in session-events.jsonl)"
++        }
++
+         // 6. tails
+         out += ""
+         out += "## 6. Last lines"
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index 4809190..358c7e1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -136,6 +136,7 @@ object F7Installer {
+     @Volatile private var pausedByOwner = false
+     @Volatile private var detachRoot: String? = null
+     @Volatile private var sessionHasDetach: Boolean? = null
++    @Volatile private var sessionHasResume: Boolean? = null
+     @Volatile private var busyLine = ""
+     @Volatile private var readTotal = 0L
+     @Volatile private var stoppedSeen = 0
+@@ -447,9 +448,15 @@ object F7Installer {
+     fun messageBox(caption: String, text: String) {
+         if (!session) return
+         val figures = F7InstallerRules.spaceBox(caption, text) ?: return
+-        val words = F7InstallerRules.spaceBoxWords(figures.first, figures.second)
+-        F7Trace.step(TAG, "WARNING: $words (the setup's figures: ${figures.first} KB needed, ${figures.second} KB there)")
+-        startNotice = String.format(Locale.US, "%.1f GB short", (figures.first - figures.second) / 1048576.0)
++        // with F7 Wine 7024 the files of an earlier try are kept: counted here for three seconds at most
++        val earlier = if (sessionHasResume == true) runCatching {
++            val until = SystemClock.elapsedRealtime() + 3_000
++            plan?.target?.walkTopDown()?.takeWhile { SystemClock.elapsedRealtime() < until }?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
++        }.getOrDefault(0L) else 0L
++        val words = F7InstallerRules.spaceBoxWords(figures.first, figures.second, earlier)
++        F7Trace.step(TAG, (if (words.contains("Answer Yes")) "" else "WARNING: ") + "$words (the setup's figures: ${figures.first} KB needed, " +
++            "${figures.second} KB there; files of an earlier try on E: ${earlier / 1048576} MB)")
++        if (!words.contains("Answer Yes")) startNotice = String.format(Locale.US, "%.1f GB short", (figures.first - figures.second) / 1048576.0)
+         toast("Installer: $words.")
+     }
+ 
+@@ -818,6 +825,12 @@ object F7Installer {
+                 if (detachNote.isNotEmpty()) notes += detachNote +
+                     (if (detach != null && sessionHasDetach == false) ". WARNING: this game's Wine, ${container?.wineVersion}, is older than " +
+                         "${F7InstallerRules.F7_WINE_DETACH} and does not know the variable" else "")
++                val resumeWas = if (envVars.has(F7InstallerRules.RESUME_VAR)) envVars.get(F7InstallerRules.RESUME_VAR) else null
++                val (resume, resumeNote) = F7InstallerRules.resumeValue(resumeWas)
++                if (resume != null) envVars.put(F7InstallerRules.RESUME_VAR, resume)
++                sessionHasResume = if (resume != null) F7InstallerRules.wineHasResume(container?.wineVersion) else false
++                notes += resumeNote + (if (resume != null && sessionHasResume != true) ". WARNING: this game's Wine, ${container?.wineVersion}, " +
++                    "does not know the variable (F7 Wine ${F7InstallerRules.F7_WINE_RESUME} and later): the setup starts from the beginning" else "")
+                 if (p.skipRedist) {
+                     envVars.put("WINE_F7_STUB", "dxwebsetup.exe")
+                     notes += "WINE_F7_STUB=dxwebsetup.exe (an F7 Wine with patch 0015 ends it with exit code 0; on an older Wine this app ends it when it appears)"
+@@ -1673,7 +1686,7 @@ object F7Installer {
+             F7InstallerRules.batteryWarning(pre.batteryPct, pre.charging, onPort)?.let { "$it." },
+             F7InstallerRules.driveNotice(F7InstallerRules.onRemovable(exe.path), F7InstallerRules.onRemovable(pre.target.path),
+                 F7InstallerRules.wineHasDetach(c.wineVersion), false),
+-            F7InstallerRules.earlierTryWords(pre.targetHas),
++            F7InstallerRules.earlierTryWords(pre.targetHas, F7InstallerRules.wineHasResume(c.wineVersion)),
+             F7InstallerRules.backgroundWarning(batteryExempt(activity)),
+             F7InstallerRules.memoryNotice(pre.mem),
+             F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index a414c5a..92cea62 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -846,6 +846,32 @@ object F7InstallerRules {
+     @JvmStatic
+     fun wineHasDetach(wineVersion: String?): Boolean? = f7WineCode(wineVersion)?.let { it >= F7_WINE_DETACH }
+ 
++    // ---- picking a setup up where it stopped (F7 Wine 7024, WINE_F7_RESUME) ----
++
++    const val RESUME_VAR = "WINE_F7_RESUME"
++
++    /** The first F7 Wine that picks an ISDone/FreeArc setup up where it stopped (patch 0021). */
++    const val F7_WINE_RESUME = 7024
++
++    /**
++     * What WINE_F7_RESUME is set to in an installer session (null: leave the container's value), and a note for
++     * the trace. The container's own "0" or "off" turns it off; any other value of its own is kept.
++     */
++    @JvmStatic
++    fun resumeValue(was: String?): Pair<String?, String> {
++        val w = was?.trim().orEmpty()
++        if (w == "0" || w.equals("off", ignoreCase = true))
++            return null to "$RESUME_VAR=$w is the container's own: the setup is not picked up where it stopped"
++        if (w.isNotEmpty()) return w to "$RESUME_VAR=$w is the container's own and is kept"
++        return "1" to "$RESUME_VAR=1 (F7 Wine $F7_WINE_RESUME and later: an archive the setup already unpacked is checked against its " +
++            "own CRC-32 list and skipped, and only files that are missing or damaged are unpacked again; the record is " +
++            "C:\\ProgramData\\F7\\resume-journal.txt, the events resume.* in session-events.jsonl)"
++    }
++
++    /** Whether F7 Wine [wineVersion] picks a setup up where it stopped: true, false, or null when it is not an F7 Wine by its name. */
++    @JvmStatic
++    fun wineHasResume(wineVersion: String?): Boolean? = f7WineCode(wineVersion)?.let { it >= F7_WINE_RESUME }
++
+     /**
+      * Both places Android mounts the drive of [drive] at: "/mnt/media_rw/<id>" and "/storage/<id>". Its volume
+      * daemon looks for holders of each when the drive goes away, so the installer's look takes both.
+@@ -926,10 +952,20 @@ object F7InstallerRules {
+ 
+     /** Null, or what to say when E: already holds files of an earlier try. */
+     @JvmStatic
+-    fun earlierTryWords(bytes: Long): String? = if (bytes < (64L shl 20)) null else
++    fun earlierTryWords(bytes: Long, hasResume: Boolean? = null): String? = if (bytes < (64L shl 20)) null else
+         String.format(Locale.US, "E: already holds %.1f GB of an earlier try. ", bytes / GB) +
+-            "A setup whose programs were ended cannot carry on where it stopped: it starts from the beginning and writes over these files. " +
+-            "Deleting them first (Install folder E: › Delete what is installed in E:) gives the setup the free space it asks for."
++            if (hasResume == true) {
++                "Keep it. This Wine checks every file there against the setup's own archives (the CRC-32 each archive lists) " +
++                    "and unpacks only what is missing or damaged; an archive whose files all match is skipped. Checking reads each " +
++                    "file once, far quicker than unpacking it. Install into the same folder with the same choices in the setup " +
++                    "(with the Inno Setup box below ticked, that is E:\\Game). If the setup says it lacks disk space, the files already " +
++                    "there count toward it: the app says when Yes is safe. Delete them (Install folder E: › Delete what is installed in E:) only to start clean."
++            } else {
++                "This game's Wine " + (if (hasResume == false) "is older than F7 Wine $F7_WINE_RESUME" else "is not an F7 Wine") +
++                    ": the setup starts from the beginning and writes over these files. To keep them, set F7 Wine $F7_WINE_RESUME or later first " +
++                    "(Edit container › General › Wine Version) and start the setup again into the same folder. " +
++                    "Deleting them (Install folder E: › Delete what is installed in E:) gives the setup the free space it asks for."
++            }
+ 
+     // ---- space: the setup's own message, and an old copy of the setup ----
+ 
+@@ -948,12 +984,22 @@ object F7InstallerRules {
+ 
+     /** What to tell the owner at [spaceBox]: the two figures in GB, what is missing, and why "continue" ends badly. */
+     @JvmStatic
+-    fun spaceBoxWords(needKb: Long, haveKb: Long): String = String.format(
+-        Locale.US,
+-        "the setup needs %.1f GB on the drive it installs to and finds %.1f GB: %.1f GB short, before the room it unpacks in. " +
+-            "Answer No, free the space (or point E: at a drive with more) and start again: carried on, it fills the drive and fails near its end",
+-        needKb / 1048576.0, haveKb / 1048576.0, (needKb - haveKb) / 1048576.0,
+-    )
++    fun spaceBoxWords(needKb: Long, haveKb: Long, earlierBytes: Long = 0): String {
++        val earlierKb = earlierBytes / 1024
++        // the files of an earlier try are reused or written over in place: they count toward the space, with 1 GB to spare
++        if (earlierKb > 0 && haveKb + earlierKb >= needKb + (1L shl 20)) return String.format(
++            Locale.US,
++            "the setup needs %.1f GB on the drive it installs to and finds %.1f GB free, but %.1f GB of its files are already there " +
++                "from an earlier try, which this Wine checks and keeps. Answer Yes (continue anyway): they cover the %.1f GB it counts as short",
++            needKb / 1048576.0, haveKb / 1048576.0, earlierKb / 1048576.0, (needKb - haveKb) / 1048576.0,
++        )
++        return String.format(
++            Locale.US,
++            "the setup needs %.1f GB on the drive it installs to and finds %.1f GB: %.1f GB short, before the room it unpacks in. " +
++                "Answer No, free the space (or point E: at a drive with more) and start again: carried on, it fills the drive and fails near its end",
++            needKb / 1048576.0, haveKb / 1048576.0, (needKb - haveKb) / 1048576.0,
++        )
++    }
+ 
+     /**
+      * Null, or the line about a second copy of the setup's folder ([copyPath], [copyBytes]) left on the phone's own
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index 802d6b7..0208c2d 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -51,6 +51,19 @@ class F7DiagRulesTest {
+ 
+     private fun ev(vararg f: Pair<String, Any?>): Map<String, Any?> = mapOf(*f)
+ 
++    @Test
++    fun `what the setup reused is listed per archive`() {
++        val guest = listOf(
++            ev("ev" to "resume.check", "dt_ms" to 4000, "archive" to "data1.bin", "ok" to 812, "rest" to 3, "ok_mb" to 7700),
++            ev("ev" to "resume.rest", "dt_ms" to 9000, "archive" to "data1.bin", "ok" to 812, "rest" to 3, "names" to 6),
++            ev("ev" to "resume.skip", "dt_ms" to 1000, "archive" to "data0.bin", "how" to "checked", "files" to 90, "mb" to 2048),
++        )
++        val text = F7DiagRules.summary(input(guest, emptyList()))
++        assertTrue(text.contains("Picking the setup up where it stopped"))
++        assertTrue(text.contains("`data1.bin` rest: ok=812, rest=3, names=6"))
++        assertTrue(text.contains("`data0.bin` skip: how=checked"))
++    }
++
+     private fun input(guest: List<Map<String, Any?>>, host: List<Map<String, Any?>> = emptyList(), config: String = "", console: List<String> = emptyList()) =
+         F7DiagRules.Input(
+             sessionId = "20261213T100000Z-CUSTOM_GAME_1-ab12", app = "app.gamenative.f7 1.4.1", what = "S:\\setup.exe", endReason = "guest_terminated",
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index 95cb2e1..e22332b 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -664,6 +664,35 @@ class F7InstallerRulesTest {
+         assertNull(F7InstallerRules.earlierTryWords(10L shl 20))
+         val words = F7InstallerRules.earlierTryWords(61L shl 30)!!
+         assertTrue(words.contains("61.0 GB") && words.contains("starts from the beginning"))
++        val older = F7InstallerRules.earlierTryWords(61L shl 30, false)!!
++        assertTrue(older.contains("older than F7 Wine 7024") && older.contains("Edit container › General › Wine Version"))
++        val kept = F7InstallerRules.earlierTryWords((77L shl 30) / 10, true)!!
++        assertTrue(kept.contains("7.7 GB") && kept.startsWith("E: already holds") && kept.contains("Keep it"))
++        assertFalse(kept.contains("starts from the beginning"))
++    }
++
++    @Test
++    fun `the resume switch is on in installer sessions unless the container turns it off`() {
++        assertEquals("1", F7InstallerRules.resumeValue(null).first)
++        assertEquals("1", F7InstallerRules.resumeValue("").first)
++        assertNull(F7InstallerRules.resumeValue("0").first)
++        assertNull(F7InstallerRules.resumeValue("OFF").first)
++        assertEquals("C:\\j.txt", F7InstallerRules.resumeValue("C:\\j.txt").first)
++        assertTrue(F7InstallerRules.resumeValue(null).second.contains("CRC-32"))
++        assertEquals(true, F7InstallerRules.wineHasResume("proton-11.0-2-arm64ec-7024"))
++        assertEquals(false, F7InstallerRules.wineHasResume("proton-11.0-2-arm64ec-7023"))
++        assertNull(F7InstallerRules.wineHasResume("proton-11.0-2-arm64ec-13"))
++    }
++
++    @Test
++    fun `an earlier try that covers the shortfall makes the space box safe to pass`() {
++        // 60 GB needed, 55 GB free: 7.7 GB already there covers it with 1 GB to spare
++        val safe = F7InstallerRules.spaceBoxWords(60L shl 20, 55L shl 20, (77L shl 30) / 10)
++        assertTrue(safe.contains("Answer Yes") && safe.contains("7.7 GB"))
++        // 2 GB there does not
++        val short = F7InstallerRules.spaceBoxWords(60L shl 20, 55L shl 20, 2L shl 30)
++        assertTrue(short.contains("Answer No") && short.contains("5.0 GB short"))
++        assertTrue(F7InstallerRules.spaceBoxWords(60L shl 20, 55L shl 20).contains("Answer No"))
+     }
+ 
+     @Test
+-- 
+2.43.0
+
