@@ -25,7 +25,7 @@ struct wrap {
 };
 
 /* A frame that waits for its refresh: always a buffer of the picture part's own. */
-#define QUEUE_MAX 6
+#define QUEUE_MAX 10
 struct step { f7fg_buffer *buffer; int fence; int game; };
 
 /* The frame meter: the newest intervals between game frames (drawn) and between frames reaching the screen (shown). */
@@ -294,7 +294,7 @@ void f7fg_present_init(const f7fg_ops *ops)
     S.ops = *ops;
     S.ready = 1;
     if (!S.min_gap) S.min_gap = 22 * 1000000LL;
-    if (!S.max_gap) S.max_gap = 80 * 1000000LL;
+    if (!S.max_gap) S.max_gap = 100 * 1000000LL;
     pthread_mutex_unlock(&S.lock);
 }
 
@@ -448,11 +448,12 @@ void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer,
 {
     int width = 0, height = 0, game = 0, k = 1, plain = 1, idle, made, copy, i;
     f7fg_buffer *outs[F7FG_STEPS_MAX] = { NULL };
-    int out_fences[F7FG_STEPS_MAX] = { -1, -1, -1, -1 };
+    int out_fences[F7FG_STEPS_MAX];
     struct step head;
     int64_t now, gap, r, lead, late, base;
     uint64_t epoch;
 
+    for (i = 0; i < F7FG_STEPS_MAX; i++) out_fences[i] = -1;
     pthread_mutex_lock(&S.lock);
     if (!S.ready || !(S.enabled || S.watch)) goto pass_and_forget;
     if (!buffer || S.ops.buffer_describe(buffer, &width, &height) != 0 || width * height < MIN_AREA) {

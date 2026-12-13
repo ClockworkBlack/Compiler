@@ -39,7 +39,7 @@
 #include "f7fg_present.h"
 
 #define TAG "F7FG"
-#define RING 10 /* up to six frames queued, one on its way, one on screen, one just replaced, one to spare */
+#define RING 14 /* up to ten frames queued, one on its way, one on screen, one just replaced, one to spare */
 #define CACHE 12
 #define DAEMON_LIBRARY "libgamenative_drm.so"
 /* AHARDWAREBUFFER_USAGE_COMPOSER_OVERLAY: in the headers only from API 33, the bit itself is older. */

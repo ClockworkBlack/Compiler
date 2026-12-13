@@ -1,0 +1,477 @@
+From 734464ecee26f8106c4bb11a7887c483e19958d9 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 02:00:00 +0000
+Subject: [PATCH] F7: taps a slow game can see, frame generation down to 10
+ fps, GPU memory in the trace
+
+A pad's buttons reach the game as a state it reads once a frame, so at 12 to 19 fps an
+ordinary tap can fall between two reads. Every button and trigger change now stays at
+least 1.25 game frames + 10 ms (35 to 160 ms) before the opposite change goes through;
+a press still reaches the game at once. f7Test.tapPlain turns it off.
+
+Frame generation now covers game frames up to 100 ms apart (10 fps): the 12 Dec run sat
+near 15 fps, just under the old limit, and got almost no in-between frames.
+
+The F7 mem line adds GPU memory (dumpsys gpu --gpumem through Shizuku), the swap reading
+says when the shell may not read /proc/swaps, and f7Test.launcherTrim ends the Rockstar
+launcher's page processes a minute after the game starts. The report gives causes as
+shares, as the counts did not add up to the total.
+---
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   |   8 +-
+ .../main/java/app/gamenative/f7/F7Input.kt    |   2 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   |  89 +++++++++++++-
+ .../main/java/app/gamenative/f7/F7Meter.kt    |  12 +-
+ .../main/java/app/gamenative/f7/F7Session.kt  |   2 +
+ app/src/main/java/app/gamenative/f7/F7Tap.kt  | 113 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Tests.kt    |   4 +
+ .../com/winlator/winhandler/WinHandler.java   |  60 +++++++---
+ 8 files changed, 262 insertions(+), 28 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Tap.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+index c51adf4..43d017a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Fg.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -62,14 +62,14 @@ object F7Fg {
+         if (wanted) ensureLoaded()
+         val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
+         val on = wanted && gamescope && available
+-        if (available) runCatching { nativeConfigure(on, 22, 60, 0) }
++        if (available) runCatching { nativeConfigure(on, 22, 100, 0) }
+         return when {
+             !wanted -> "off"
+             !available -> "asked for, but $status"
+             !gamescope -> "asked for, but it needs the Gamescope display (set-up C); this session uses ${container.displayServer}"
+-            else -> "on: game frames 22 to 60 ms apart (17 to 45 a second) get as many in-between frames as the screen has refreshes to fill " +
+-                "(one at 30 fps on 60 Hz, two at 20), sent one a refresh from a queue kept one or two refreshes ahead; " +
+-                "slower frames pass as they are (an in-between frame of that much motion smears)"
++            else -> "on: game frames 22 to 100 ms apart (10 to 45 a second) get as many in-between frames as the screen has refreshes to fill " +
++                "(one at 30 fps on 60 Hz, two at 20, three at 15), sent one a refresh from a queue kept one or two refreshes ahead; " +
++                "slower frames pass as they are"
+         }
+     }
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7Input.kt b/app/src/main/java/app/gamenative/f7/F7Input.kt
+index e605dd8..9d0fbbe 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Input.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Input.kt
+@@ -154,7 +154,7 @@ object F7Input {
+             rsSwallowed, moved, if (rsSamples > 0) aimSamples * 100 / rsSamples else 0,
+             connected.entries.sortedBy { it.key }.joinToString(",") { "P${it.key + 1}=${it.value}" }.ifEmpty { "unset" },
+             runCatching { F7Aim.activeId() }.getOrDefault("?"),
+-        ) + "; " + bridge()
++        ) + "; " + F7Tap.summary() + "; " + bridge()
+         reset()
+         return line
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 1d9c2c6..7527afa 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -46,6 +46,10 @@ object F7Memory {
+ 
+     @Volatile private var lastPressureKill = 0L
+     @Volatile private var lastWatch = 0L
++    /** f7Test.launcherTrim: end the Rockstar launcher's page processes once the game has run for a minute. */
++    @Volatile @JvmField var launcherTrim = false
++    @Volatile private var trimState = 0 // 0 not yet, 1 done and to be checked, 2 checked
++    @Volatile private var trimAt = 0L
+     @Volatile private var cameBack = 0
+     @Volatile private var thirdParty: Set<String> = emptySet()
+ 
+@@ -232,7 +236,9 @@ object F7Memory {
+      * or a file on storage decides what it costs (CPU time to unpack, or slow reads and wear).
+      */
+     private fun swaps(): String {
+-        val out = sh("cat /proc/swaps") ?: return "unread (needs Shizuku)"
++        val out = sh("cat /proc/swaps 2>&1") ?: return "unread (needs Shizuku)"
++        // Without its header the file was not read: the shell may not open it on this firmware.
++        if ("Filename" !in out) return "not readable by the shell here (" + out.trim().take(60).ifEmpty { "no output" } + "); " + zram()
+         val rows = out.lines().drop(1).mapNotNull { line ->
+             val f = line.trim().split(Regex("\\s+"))
+             if (f.size < 4) return@mapNotNull null
+@@ -248,6 +254,73 @@ object F7Memory {
+         return if (rows.isEmpty()) "none listed" else rows.joinToString("; ")
+     }
+ 
++    /** What compressed swap really costs in RAM, if the shell may read it: zram's own count. */
++    private fun zram(): String {
++        val f = sh("cat /sys/block/zram0/mm_stat 2>/dev/null")?.trim()?.split(Regex("\\s+"))?.mapNotNull { it.toLongOrNull() }
++        return if (f != null && f.size >= 3 && f[0] > 0)
++            String.format(Locale.US, "zram0 (compressed RAM): %d MB of pages held in %d MB of RAM", f[0] shr 20, f[2] shr 20)
++        else "zram0's count not readable either"
++    }
++
++    /**
++     * GPU memory, which no process's RAM figure holds: the driver's allocations for textures and buffers.
++     * `dumpsys gpu --gpumem` reads the kernel's per-process count; null when the shell or the kernel gives none.
++     * Returns "N MB in all, M MB the game's and this app's".
++     */
++    private fun gpuMem(): String? {
++        val out = sh("dumpsys gpu --gpumem 2>/dev/null", 4_000) ?: return null
++        var total = -1L
++        var own = 0L
++        out.lineSequence().forEach { line ->
++            val t = line.trim()
++            when {
++                t.startsWith("Global total:") -> total = t.substringAfter(':').trim().toLongOrNull() ?: -1L
++                t.startsWith("Proc ") -> {
++                    val pid = t.removePrefix("Proc ").substringBefore(' ').toIntOrNull()
++                    val bytes = t.substringAfter("total:").trim().toLongOrNull() ?: 0L
++                    // An app sees only its own user's processes under /proc: that tells ours from the rest.
++                    if (pid != null && File("/proc/$pid").exists()) own += bytes
++                }
++            }
++        }
++        return if (total < 0) null else "${total shr 20} MB in all, ${own shr 20} MB the game's and this app's"
++    }
++
++    /**
++     * f7Test.launcherTrim. Rockstar's launcher keeps a browser (SocialClubHelper.exe) open beside the game: on
++     * 12 Dec its processes held 3.9 GB of RAM and swap against the game's 3.5 GB. This ends the page processes
++     * (Chromium's renderers, by the name of their main thread), which a browser survives; never its main
++     * process, its GPU process (a browser that loses it repeatedly quits) or the launcher.
++     */
++    private fun trimLauncher() {
++        var n = 0
++        var kb = 0L
++        File("/proc").listFiles()?.forEach { dir ->
++            val pid = dir.name.toIntOrNull() ?: return@forEach
++            runCatching {
++                var name = ""
++                var size = 0L
++                File(dir, "status").forEachLine { line ->
++                    when {
++                        line.startsWith("Name:") -> name = line.substringAfter(':').trim()
++                        line.startsWith("VmRSS:") || line.startsWith("VmSwap:") -> size += line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
++                    }
++                }
++                if (name == "CrRendererMain") {
++                    android.os.Process.killProcess(pid)
++                    n++
++                    kb += size
++                }
++            }
++        }
++        F7Trace.step("F7 mem trim", if (n == 0) "no page process of the launcher's browser found (CrRendererMain)"
++            else "ended $n page process(es) of the launcher's browser, ${kb / 1024} MB in RAM and swap; the next F7 mem lines show whether they came back and whether the game stayed")
++    }
++
++    private fun gameUp(): Boolean = File("/proc").listFiles()?.any { dir ->
++        dir.name.all { it.isDigit() } && runCatching { File(dir, "comm").readText().trim().startsWith("GTA5", ignoreCase = true) }.getOrDefault(false)
++    } == true
++
+     /** The memory menu's answer to "who has the memory": this app's tree, the others, and where swap lives. */
+     private fun holders(context: Context): String {
+         val m = mem()
+@@ -306,6 +379,7 @@ object F7Memory {
+         lastPressureKill = 0L
+         lastWatch = System.currentTimeMillis()
+         cameBack = 0
++        trimState = 0
+         Thread({
+             runCatching {
+                 F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
+@@ -323,9 +397,20 @@ object F7Memory {
+     @JvmStatic
+     fun tick(context: Context) {
+         runCatching {
+-            F7Trace.step("F7 mem", line())
++            F7Trace.step("F7 mem", line() + (gpuMem()?.let { "; GPU memory: $it" } ?: ""))
+             val available = mem().availableMb
+             val now = System.currentTimeMillis()
++            val seen = F7PadHold.gameSeenAtMs
++            if (launcherTrim && trimState == 0 && seen > 0 && android.os.SystemClock.elapsedRealtime() - seen > 60_000) {
++                trimState = 1
++                trimAt = now
++                trimLauncher()
++            } else if (trimState == 1 && now - trimAt > 55_000) {
++                trimState = 2
++                val t = tree()
++                F7Trace.step("F7 mem trim", "a minute later: game and app ${t.rssMb} MB in RAM, ${t.swapMb} MB in swap (by name: ${t.byName}); " +
++                    "the game is ${if (gameUp()) "still running" else "no longer running"}")
++            }
+             if (atPlay(context) && available in 1 until PRESSURE_MB && now - lastPressureKill > 60_000 && shell() == Shell.READY) {
+                 lastPressureKill = now
+                 sh("am kill-all")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+index 98da9e9..7bd37b3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Meter.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -394,8 +394,9 @@ object F7Meter {
+                 val causes = listOf(
+                     lateGame to "a game frame came late, after the frames kept in hand had run out. The game's own frame times are uneven (below: \"game frames … 99 % under\"). " +
+                         "What helps: a frame cap the game holds all the time (24 or 20 if it cannot hold 30), lower game settings, a cool phone.",
+-                    slowGame to "the game drew under 17 fps, where no in-between frames are made (they would smear). " +
+-                        "What helps: lower game settings; if free RAM is low below, it is memory.",
++                    slowGame to "the game's frames came over 100 ms apart (under 10 fps, or a stall), where no in-between frames are made. " +
++                        "Frame generation cannot hide a stall: the frames that would fill it do not exist yet. " +
++                        "What helps: a cool start, lower game settings; if free RAM is low below, it is memory.",
+                     lateShow to when {
+                         heard > refreshMs - 5f -> String.format(
+                             Locale.US, "frames were ready in time but reached the screen late: Android tells the app of each frame %.1f ms after it is shown, " +
+@@ -407,8 +408,11 @@ object F7Meter {
+                         else -> "frames were ready in time but Android showed them late: the phone was busy. If it repeats on a cool phone with apps closed, send this report."
+                     },
+                 ).filter { it.first > 0 }.sortedByDescending { it.first }
++                // The causes are counted where they happen and the total from the frames reported on screen, so the
++                // two do not add up exactly (12 Dec: 4,317 against 3,893): give each cause as a share of the causes.
++                val booked = (lateGame + slowGame + lateShow).coerceAtLeast(1L)
+                 causes.forEachIndexed { i, (n, text) ->
+-                    if (i == 0 || n * 10 >= missing) out += String.format(Locale.US, "%s (%d of the %d refreshes without a new frame): %s", if (i == 0) "Main cause" else "Also", n, missing, text)
++                    if (i == 0 || n * 10 >= booked) out += String.format(Locale.US, "%s (about %d %% of the refreshes without a new frame): %s", if (i == 0) "Main cause" else "Also", n * 100 / booked, text)
+                 }
+                 val rest = missing - lateGame - slowGame - lateShow
+                 if (causes.isEmpty() || rest * 3 > missing) out += String.format(
+@@ -506,7 +510,7 @@ object F7Meter {
+             append("  bad blocks  share of the picture where the two game frames did not match (more means more smearing)\n")
+             append("  overtaken   game frames thrown away with the frames in hand (they had fallen too far behind)\n")
+             append("  why     refreshes that got no new frame, by cause. game frame late: it came after the frames in hand ran out;\n")
+-            append("          game too slow: under 17 fps, no in-between frames are made; ready but shown late: Android or the GPU was late\n")
++            append("          game too slow: frames over 100 ms apart (under 10 fps, or a stall) get no in-between frames; ready but shown late: Android or the GPU was late\n")
+             append("  accuracy  about once a second a real game frame is held out, made again from the frames before and after it, and compared.\n")
+             append("          off by: the average difference, in % of full brightness (0 is perfect). clearly wrong: 32 px squares off by 4 % or more.\n")
+             append("          It spans twice the motion of a frame shown, so the screen is better than this reads. Frames are never held back for it.\n")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index f795404..adcc91f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -40,6 +40,8 @@ object F7Session {
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+         runCatching { F7Memory.sessionStart(context) }.onFailure { Timber.w(it, "F7 memory not started") }
++        runCatching { F7Memory.launcherTrim = container.getExtra("f7Test.launcherTrim", "") == "true" }
++        runCatching { F7Trace.step("F7 tap", F7Tap.load(container)) }.onFailure { Timber.w(it, "F7 tap not loaded") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
+         if (ownFg != "off") F7Trace.step("F7 fg", ownFg)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tap.kt b/app/src/main/java/app/gamenative/f7/F7Tap.kt
+new file mode 100644
+index 0000000..26cdc23
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Tap.kt
+@@ -0,0 +1,113 @@
++package app.gamenative.f7
++
++import app.gamenative.powercontrol.PowerManager
++import com.winlator.container.Container
++import java.util.Locale
++
++/**
++ * F7 build: a tap the game can see.
++ *
++ * A pad's buttons reach the game as a state, which the game reads once a frame. A tap that goes down and up
++ * between two reads is never seen. At 60 fps that takes a tap under 17 ms; at the 12 to 19 fps GTA V Enhanced
++ * drew on the Fold 7 on 12 Dec (frames 65 ms apart, one in twenty over 100 ms) an ordinary tap of 50 to 100 ms
++ * is lost often, on the on-screen pad and on a real one alike.
++ *
++ * Here every change of a button, and of a trigger past its first tenth, stays in the state for a minimum time
++ * before the opposite change is let through: one and a quarter game frames plus 10 ms, between 35 and 160 ms,
++ * from the app's own frame times. A press reaches the game at once, as before; only a release (or a second
++ * press) that follows too soon waits. Sticks are not touched. f7Test.tapPlain turns it off.
++ */
++object F7Tap {
++    private const val SLOTS = 4
++    private const val N = 17 // 15 buttons in SDL order, then the left and the right trigger
++    private val shown = Array(SLOTS) { BooleanArray(N) }
++    private val since = Array(SLOTS) { LongArray(N) }
++    private val owed = Array(SLOTS) { BooleanArray(N) }
++    private val lastLevel = Array(SLOTS) { FloatArray(2) }
++    @Volatile private var off = false
++    @Volatile private var holdMs = 60L
++    private var holdAt = 0L
++    private var changes = 0
++    private var kept = 0
++
++    @JvmStatic
++    fun load(container: Container): String {
++        off = container.getExtra("f7Test.tapPlain", "") == "true"
++        synchronized(this) {
++            for (s in 0 until SLOTS) { shown[s].fill(false); since[s].fill(0L); owed[s].fill(false); lastLevel[s].fill(0f) }
++            changes = 0; kept = 0; holdMs = 60L; holdAt = 0L
++        }
++        return if (off) "off (f7Test.tapPlain): buttons reach the game as they are"
++        else "on: every button change stays at least 1.25 game frames + 10 ms (35 to 160 ms), so a slow game sees quick taps"
++    }
++
++    private fun hold(now: Long): Long {
++        if (now - holdAt >= 2000L) {
++            holdAt = now
++            val fps = runCatching { PowerManager.latestMetrics?.fps }.getOrNull() ?: 0f
++            holdMs = if (fps > 1f) (1250f / fps + 10f).toLong().coerceIn(35L, 160L) else 60L
++        }
++        return holdMs
++    }
++
++    /** What the game should see for button [i] of a player, given whether it is pressed now. */
++    @JvmStatic
++    @Synchronized
++    fun see(slot: Int, i: Int, pressed: Boolean, now: Long): Boolean {
++        if (off || slot !in 0 until SLOTS || i !in 0 until N) return pressed
++        val v = shown[slot]
++        val h = hold(now)
++        if (pressed != v[i] && !owed[slot][i]) {
++            owed[slot][i] = true
++            changes++
++            if (now - since[slot][i] < h) kept++
++        }
++        if (owed[slot][i] && now - since[slot][i] >= h) {
++            v[i] = !v[i]
++            since[slot][i] = now
++            owed[slot][i] = pressed != v[i] // a tap that already ended: its release is owed next
++        }
++        return v[i]
++    }
++
++    /** The same for a trigger (0 the left, 1 the right): its value, held while its press is being kept visible. */
++    @JvmStatic
++    @Synchronized
++    fun level(slot: Int, trigger: Int, value: Float, now: Long): Float {
++        if (off || slot !in 0 until SLOTS || trigger !in 0..1) return value
++        val pressed = value > 0.12f
++        if (pressed) lastLevel[slot][trigger] = value
++        val v = see(slot, 15 + trigger, pressed, now)
++        return when {
++            v && pressed -> value
++            v -> lastLevel[slot][trigger]
++            pressed -> 0f
++            else -> value
++        }
++    }
++
++    /** Milliseconds until a change that is being held back is due for this player, or -1 when none is. */
++    @JvmStatic
++    @Synchronized
++    fun due(slot: Int, now: Long): Long {
++        if (off || slot !in 0 until SLOTS) return -1L
++        var d = -1L
++        for (i in 0 until N) {
++            if (!owed[slot][i]) continue
++            val w = (since[slot][i] + holdMs - now).coerceAtLeast(1L)
++            if (d < 0 || w < d) d = w
++        }
++        return d
++    }
++
++    /** For the 30 s input line; resets the counts. */
++    @JvmStatic
++    @Synchronized
++    fun summary(): String {
++        if (off) return "taps: as they are (f7Test.tapPlain)"
++        val line = String.format(Locale.US, "taps: %d button changes, %d held back so the game could see the one before (each stays %d ms)", changes, kept, holdMs)
++        changes = 0
++        kept = 0
++        return line
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 846c4a1..2314f5b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -76,6 +76,10 @@ object F7Tests {
+             "Under some wattage the heat reading levels off, over it it keeps rising. Play 5 minutes per arm and compare watts and rising / level."),
+         Test("padLate", "Pad reaches the game 90 s after it starts (the old timing) instead of 2 s",
+             "Only if Rockstar's launcher quits with the new timing. A pad that arrived during loading was ignored twice (9 Dec)."),
++        Test("tapPlain", "Button taps as they are: no minimum press time",
++            "By default every button change stays at least 1.25 game frames + 10 ms, so a slow game does not miss quick taps. Turn this on only if buttons feel sticky."),
++        Test("launcherTrim", "Close the Rockstar launcher's web pages 60 s after the game starts (untested idea)",
++            "On 12 Dec the launcher's browser held 3.9 GB beside the game's 3.5 GB. This ends its two page processes (about 1.6 GB), never the launcher itself. The trace says what came back and whether the game stayed up. Back off if the game closes."),
+         Test("padHud", "Live pad panel over the game (bottom left)",
+             "Shows the right stick raw, after GameNative's tuning and as sent, the buttons the game gets, recent key presses, and whether the pad is held back or connected."),
+         Test("padDebug", "Wine's pad logs (xinput, hid, winebus, dinput warnings) in guest-output",
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index 3da8e25..4c3115e 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -1494,7 +1494,12 @@ public class WinHandler {
+         }
+         if (f7PadHeld) { app.gamenative.f7.F7Input.write(slot, state, true, false); return; }
+         app.gamenative.f7.F7PadHold.input(slot, state);
+-        boolean changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
++        // F7: every button change stays long enough for a slow game to read it (F7Tap); a change held back is
++        // written when it is due, by f7TapLater below.
++        final long now = android.os.SystemClock.uptimeMillis();
++        boolean changed;
++        synchronized (f7TapLock) {
++        changed = putIntIfChanged(buffer, OFF_CONNECTED, 1);
+ 
+         // Axes: write by fixed offsets, not sequential position
+         changed |= putShortIfChanged(buffer, OFF_LX, (short) (state.thumbLX * 32767));
+@@ -1503,8 +1508,8 @@ public class WinHandler {
+         changed |= putShortIfChanged(buffer, OFF_RY, (short) (state.thumbRY * 32767));
+ 
+         // Triggers: curve and map to signed short range like your current code
+-        float rawL = Math.max(0f, Math.min(1f, state.triggerL));
+-        float rawR = Math.max(0f, Math.min(1f, state.triggerR));
++        float rawL = app.gamenative.f7.F7Tap.level(slot, 0, Math.max(0f, Math.min(1f, state.triggerL)), now);
++        float rawR = app.gamenative.f7.F7Tap.level(slot, 1, Math.max(0f, Math.min(1f, state.triggerR)), now);
+         float lCurve = (float)Math.sqrt(rawL);
+         float rCurve = (float)Math.sqrt(rawR);
+         int lAxis = Math.round(lCurve * 65_534f) - 32_767;  // 0 → -32 767, 1 → 32 767
+@@ -1513,28 +1518,49 @@ public class WinHandler {
+         changed |= putShortIfChanged(buffer, OFF_RT, (short)rAxis);
+ 
+         // Buttons: 15 bytes in SDL order starting at OFF_BTN
+-        changed |= putButtonIfChanged(buffer, 0, state.isPressed(0));   // A
+-        changed |= putButtonIfChanged(buffer, 1, state.isPressed(1));   // B
+-        changed |= putButtonIfChanged(buffer, 2, state.isPressed(2));   // X
+-        changed |= putButtonIfChanged(buffer, 3, state.isPressed(3));   // Y
+-        changed |= putButtonIfChanged(buffer, 4, state.isPressed(6));   // Back / Select
++        changed |= putButtonIfChanged(buffer, 0, app.gamenative.f7.F7Tap.see(slot, 0, state.isPressed(0), now));   // A
++        changed |= putButtonIfChanged(buffer, 1, app.gamenative.f7.F7Tap.see(slot, 1, state.isPressed(1), now));   // B
++        changed |= putButtonIfChanged(buffer, 2, app.gamenative.f7.F7Tap.see(slot, 2, state.isPressed(2), now));   // X
++        changed |= putButtonIfChanged(buffer, 3, app.gamenative.f7.F7Tap.see(slot, 3, state.isPressed(3), now));   // Y
++        changed |= putButtonIfChanged(buffer, 4, app.gamenative.f7.F7Tap.see(slot, 4, state.isPressed(6), now));   // Back / Select
+         changed |= putButtonIfChanged(buffer, 5, false);                // Guide
+-        changed |= putButtonIfChanged(buffer, 6, state.isPressed(7));   // Start
+-        changed |= putButtonIfChanged(buffer, 7, state.isPressed(8));   // L3
+-        changed |= putButtonIfChanged(buffer, 8, state.isPressed(9));   // R3
+-        changed |= putButtonIfChanged(buffer, 9, state.isPressed(4));   // LB
+-        changed |= putButtonIfChanged(buffer, 10, state.isPressed(5));  // RB
+-        changed |= putButtonIfChanged(buffer, 11, state.dpad[0]);       // Up
+-        changed |= putButtonIfChanged(buffer, 12, state.dpad[2]);       // Down
+-        changed |= putButtonIfChanged(buffer, 13, state.dpad[3]);       // Left
+-        changed |= putButtonIfChanged(buffer, 14, state.dpad[1]);       // Right
++        changed |= putButtonIfChanged(buffer, 6, app.gamenative.f7.F7Tap.see(slot, 6, state.isPressed(7), now));   // Start
++        changed |= putButtonIfChanged(buffer, 7, app.gamenative.f7.F7Tap.see(slot, 7, state.isPressed(8), now));   // L3
++        changed |= putButtonIfChanged(buffer, 8, app.gamenative.f7.F7Tap.see(slot, 8, state.isPressed(9), now));   // R3
++        changed |= putButtonIfChanged(buffer, 9, app.gamenative.f7.F7Tap.see(slot, 9, state.isPressed(4), now));   // LB
++        changed |= putButtonIfChanged(buffer, 10, app.gamenative.f7.F7Tap.see(slot, 10, state.isPressed(5), now));  // RB
++        changed |= putButtonIfChanged(buffer, 11, app.gamenative.f7.F7Tap.see(slot, 11, state.dpad[0], now));       // Up
++        changed |= putButtonIfChanged(buffer, 12, app.gamenative.f7.F7Tap.see(slot, 12, state.dpad[2], now));       // Down
++        changed |= putButtonIfChanged(buffer, 13, app.gamenative.f7.F7Tap.see(slot, 13, state.dpad[3], now));       // Left
++        changed |= putButtonIfChanged(buffer, 14, app.gamenative.f7.F7Tap.see(slot, 14, state.dpad[1], now));       // Right
+ 
+         // Hat at offset 31
+         changed |= putByteIfChanged(buffer, OFF_HAT, (byte)0);
+ 
++        }
+         // Notify native side that state changed
+         app.gamenative.f7.F7Input.write(slot, state, false, changed);
+         if (changed) notifyStateChanged(slot);
++        f7TapLater(slot, state, app.gamenative.f7.F7Tap.due(slot, now));
++    }
++
++    private final Object f7TapLock = new Object();
++    private final android.os.Handler f7TapHandler = new android.os.Handler(android.os.Looper.getMainLooper());
++    private final Runnable[] f7TapRuns = new Runnable[MAX_PLAYERS];
++
++    /** F7: writes a player's state again when a button change that F7Tap held back is due. */
++    private void f7TapLater(final int slot, final GamepadState state, long dueMs) {
++        if (slot < 0 || slot >= MAX_PLAYERS) return;
++        synchronized (f7TapRuns) {
++            if (f7TapRuns[slot] != null) f7TapHandler.removeCallbacks(f7TapRuns[slot]);
++            f7TapRuns[slot] = null;
++            if (dueMs < 0) return;
++            f7TapRuns[slot] = () -> {
++                MappedByteBuffer b = getGamepadBuffer(slot);
++                if (b != null) writeGamepadState(state, b, slot);
++            };
++            f7TapHandler.postDelayed(f7TapRuns[slot], dueMs);
++        }
+     }
+ 
+     private static boolean putIntIfChanged(MappedByteBuffer buffer, int offset, int value) {
+-- 
+2.43.0
+

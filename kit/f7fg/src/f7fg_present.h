@@ -32,7 +32,7 @@ typedef struct f7fg_txn f7fg_txn;       /* ASurfaceTransaction */
 typedef struct f7fg_done f7fg_done;     /* ASurfaceTransactionStats */
 typedef void (*f7fg_on_complete)(void *context, f7fg_done *stats);
 
-#define F7FG_STEPS_MAX 4 /* at most three frames between two game frames, and the game frame */
+#define F7FG_STEPS_MAX 6 /* at most five frames between two game frames, and the game frame: a 10 fps game on a 60 Hz screen */
 
 typedef struct f7fg_ops {
     /* The system's own functions. */

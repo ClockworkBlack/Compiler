@@ -240,8 +240,8 @@ static void reset_world(int64_t phase)
     memset(steps_seen, 0, sizeof(steps_seen));
     f7fg_present_watch(0);
     f7fg_present_refresh(REFRESH_NS);
-    f7fg_present_configure(0, 22, 60);
-    f7fg_present_configure(1, 22, 60);
+    f7fg_present_configure(0, 22, 100);
+    f7fg_present_configure(1, 22, 100);
 }
 
 /* Refreshes from log entry `from` on that got no new picture, the `tail` last ones left out. */
@@ -292,7 +292,10 @@ static int64_t gap_turns(int i) { return i % 2 ? FRAME_NS : 50000000LL; }
 static uint32_t lcg = 12345;
 static int64_t gap_uneven(int i) { (void)i; lcg = lcg * 1664525u + 1013904223u; return 24000000LL + (int64_t)((lcg >> 8) % 22000u) * 1000LL; } /* 24 to 46 ms */
 static int64_t gap_one_late(int i) { return i == 40 ? 58000000LL : FRAME_NS; }
-static int64_t gap_slow(int i) { (void)i; return 100000000LL; }
+static int64_t gap_slow(int i) { (void)i; return 8 * REFRESH_NS; } /* 7.5 fps */
+static int64_t gap15(int i) { (void)i; return 4 * REFRESH_NS; }
+static int64_t gap12(int i) { (void)i; return 5 * REFRESH_NS; }
+static int64_t gap_slow_uneven(int i) { (void)i; lcg = lcg * 1664525u + 1013904223u; return 55000000LL + (int64_t)((lcg >> 8) % 40000u) * 1000LL; } /* 55 to 95 ms */
 static int64_t gap_pairs(int i) { return i % 2 ? 12000000LL : 54666667LL; } /* two frames close together, then a wait: 30 a second on average */
 
 #define CHECK(cond, test) do { if (!(cond)) { printf("FAIL %s: %s (line %d)\n", test, #cond, __LINE__); exit(1); } } while (0)
@@ -340,6 +343,46 @@ int main(void)
         CHECK(screen[20].id > 0 && screen[20].id < 1000, "60 fps");
         leak_check("60 fps");
         printf("ok   a 60 fps game passes untouched\n");
+    }
+
+    /* 3a. A steady 15 and 12 fps (the phone's 23:55 UTC run sat near 15): three and four in-between frames a game
+       frame, still a new picture every refresh. */
+    {
+        reset_world(5000000LL);
+        play(60, gap15, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(in_order() && never_seen == 0, "steady 15");
+        CHECK(repeats(8, TAIL) == 0, "steady 15");
+        CHECK(steps_seen[4] >= 58, "steady 15");
+        CHECK(biggest_step(8, TAIL) < 0.26, "steady 15");
+        CHECK(c.lost_game_slow == 0 && c.queue_drops == 0, "steady 15");
+        leak_check("steady 15");
+        reset_world(5000000LL);
+        play(50, gap12, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(in_order() && never_seen == 0, "steady 12");
+        CHECK(repeats(10, TAIL) == 0, "steady 12");
+        CHECK(steps_seen[5] >= 48, "steady 12");
+        CHECK(c.lost_game_slow == 0 && c.queue_drops == 0, "steady 12");
+        leak_check("steady 12");
+        printf("ok   steady 15 and 12 fps: three and four in-between frames a game frame, a new picture every refresh\n");
+    }
+
+    /* 3b. Slow and uneven, 55 to 95 ms apart: nothing dropped, few repeats, every repeat on the books. */
+    {
+        int late, n;
+        reset_world(5000000LL);
+        lcg = 777;
+        play(300, gap_slow_uneven, clock_ns);
+        f7fg_present_counts(&c);
+        late = repeats(12, TAIL);
+        n = n_log - TAIL - 12;
+        CHECK(in_order() && never_seen == 0, "slow uneven");
+        CHECK(late * 100 < n * 4, "slow uneven");
+        CHECK(c.queue_drops == 0 && c.real_dropped == 0 && c.lost_game_slow == 0, "slow uneven");
+        CHECK(c.lost_game_late + c.lost_late_show >= (uint64_t)late, "slow uneven");
+        leak_check("slow uneven");
+        printf("ok   game frames 55 to 95 ms apart: %d of %d refreshes repeat, none dropped\n", late, n);
     }
 
     /* 3. A steady 20 fps: two in-between frames a game frame, still a new picture every refresh. */
@@ -440,15 +483,15 @@ int main(void)
         printf("ok   two frames close together, then a wait: none dropped, %d of %d refreshes repeat\n", repeats(60, TAIL), n_log - TAIL - 60);
     }
 
-    /* 10. A game under 17 fps: frames pass as they are, and the refreshes without a new picture are put down to the game. */
+    /* 10. A game under 10 fps: frames pass as they are, and the refreshes without a new picture are put down to the game. */
     {
         reset_world(5000000LL);
         play(20, gap_slow, clock_ns);
         f7fg_present_counts(&c);
         CHECK(c.generated == 0 && c.passed == 20, "slow game");
-        CHECK(c.lost_game_slow == 19 * 5 && c.lost_game_late == 0 && c.lost_late_show == 0, "slow game");
+        CHECK(c.lost_game_slow == 19 * 7 && c.lost_game_late == 0 && c.lost_late_show == 0, "slow game");
         leak_check("slow game");
-        printf("ok   a 10 fps game passes as it is; %llu refreshes without a new picture are counted as the game's\n",
+        printf("ok   a 7.5 fps game passes as it is; %llu refreshes without a new picture are counted as the game's\n",
                (unsigned long long)c.lost_game_slow);
     }
 
@@ -659,7 +702,7 @@ int main(void)
     /* 19. Switched off: everything passes through and no state is kept. */
     {
         reset_world(5000000LL);
-        f7fg_present_configure(0, 22, 60);
+        f7fg_present_configure(0, 22, 100);
         play(10, gap30, clock_ns);
         CHECK(on_game == 10 && steps_seen[1] + steps_seen[2] == 0, "off");
         leak_check("off");
@@ -670,7 +713,7 @@ int main(void)
     {
         int64_t end;
         reset_world(5000000LL);
-        f7fg_present_configure(0, 22, 60);
+        f7fg_present_configure(0, 22, 100);
         f7fg_present_watch(1);
         end = play(60, gap30, clock_ns);
         clock_ns = end + 20000000LL;
