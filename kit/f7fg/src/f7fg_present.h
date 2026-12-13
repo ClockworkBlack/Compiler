@@ -70,6 +70,17 @@ void f7fg_present_init(const f7fg_ops *ops);
  */
 void f7fg_present_configure(int enabled, int min_gap_ms, int max_gap_ms);
 
+/*
+ * The floor and the goal (13 Dec 2026).
+ * hold_gap_ms: generation is held (every frame passes as it is) while the game's frames are, smoothed, further
+ * apart than this, and comes back once they are under nine tenths of it: 50 holds it under 20 fps and brings it
+ * back at 22. One limit on each frame's own gap would switch frame by frame near the limit. 0: no floor.
+ * pace: how many screen refreshes each shown frame stays up. 1: a new frame every refresh (60 on a 60 Hz panel).
+ * 2: a new frame every second refresh (30 on a 60 Hz panel): half the in-between frames, each from the same
+ * search, and a game that draws 15 gets one in-between frame a game frame instead of three.
+ */
+void f7fg_present_tune(int hold_gap_ms, int pace);
+
 /* Called in place of the system's functions by the code that is being stood in for. */
 void f7fg_hook_set_buffer(f7fg_txn *txn, f7fg_layer *layer, f7fg_buffer *buffer, int fence);
 void f7fg_hook_set_on_complete(f7fg_txn *txn, void *context, f7fg_on_complete callback);
@@ -91,11 +102,15 @@ typedef struct f7fg_counts {
     uint64_t shrunk;        /* times one fewer, to catch up */
     uint64_t underruns;     /* game frames that came after the screen had already run out of new frames */
     /* Why a refresh got no new frame, counted in refreshes (the frame meter's "why"): */
+    /* With a pace of 2 they are counted in shown-frame slots of two refreshes: a slot that got no new frame. */
     uint64_t lost_game_late; /* the game's frame came after the queue had run dry, or too close to its refresh to make it */
-    uint64_t lost_game_slow; /* the game's frames were further apart than generation covers (or the first after a pause) */
+    uint64_t lost_game_slow; /* the game's frames were further apart than generation covers, or the floor held it */
     uint64_t lost_late_show; /* a frame handed over in good time reached the screen a refresh or more late */
     uint64_t lost_unseen;    /* frames that reached the screen in the same refresh as the next one: never seen */
     uint64_t queue_drops;    /* times the queue was thrown away with frames in it (overflow, a lost transaction) */
+    uint64_t held_slow;      /* game frames passed as they are because the game was under the floor (f7fg_present_tune) */
+    int slow;                /* 1 while the floor holds generation */
+    int pace;                /* refreshes a shown frame stays up: 1, or 2 for the 30 fps goal */
     int64_t refresh_ns;      /* one refresh of the panel: as Android states it, else as seen on screen */
     int64_t seen_ns;         /* the shortest time between two frames on screen lately; 0 when not known */
     int64_t gap_ns;         /* smoothed time between game frames */

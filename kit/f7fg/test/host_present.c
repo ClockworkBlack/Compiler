@@ -240,8 +240,23 @@ static void reset_world(int64_t phase)
     memset(steps_seen, 0, sizeof(steps_seen));
     f7fg_present_watch(0);
     f7fg_present_refresh(REFRESH_NS);
+    f7fg_present_tune(0, 1);
     f7fg_present_configure(0, 22, 100);
     f7fg_present_configure(1, 22, 100);
+}
+
+/* The longest and the shortest run of refreshes one picture stayed up, from log entry `from` on, the `tail` last ones left out. */
+static void stays(int from, int tail, int *shortest, int *longest)
+{
+    int i, run = 0, started = 0;
+    *shortest = 1 << 30; *longest = 0;
+    for (i = from; i < n_log - tail; i++) {
+        if (screen[i].fresh) {
+            if (started) { if (run < *shortest) *shortest = run; if (run > *longest) *longest = run; }
+            started = 1;
+            run = 1;
+        } else if (started) run++;
+    }
 }
 
 /* Refreshes from log entry `from` on that got no new picture, the `tail` last ones left out. */
@@ -296,6 +311,9 @@ static int64_t gap_slow(int i) { (void)i; return 8 * REFRESH_NS; } /* 7.5 fps */
 static int64_t gap15(int i) { (void)i; return 4 * REFRESH_NS; }
 static int64_t gap12(int i) { (void)i; return 5 * REFRESH_NS; }
 static int64_t gap_slow_uneven(int i) { (void)i; lcg = lcg * 1664525u + 1013904223u; return 55000000LL + (int64_t)((lcg >> 8) % 40000u) * 1000LL; } /* 55 to 95 ms */
+static int64_t gap18(int i) { (void)i; return 55555556LL; }
+static int64_t gap_falls(int i) { return i < 90 ? FRAME_NS : i < 180 ? 66666667LL : FRAME_NS; } /* 30 fps, then 15, then 30 again */
+static int64_t gap_stall(int i) { return i == 60 ? 900000000LL : FRAME_NS; }
 static int64_t gap_pairs(int i) { return i % 2 ? 12000000LL : 54666667LL; } /* two frames close together, then a wait: 30 a second on average */
 
 #define CHECK(cond, test) do { if (!(cond)) { printf("FAIL %s: %s (line %d)\n", test, #cond, __LINE__); exit(1); } } while (0)
@@ -763,6 +781,143 @@ int main(void)
         CHECK(c.generated >= made + 28 && on_game == 2000 + 90 && in_order(), "held");
         leak_check("held");
         printf("ok   held, frames pass straight through; released, generation goes on\n");
+    }
+
+    /* 23. The floor at 20 fps: a game at 18 passes as it is, with every repeat put down to the game; one at 30 is
+           filled as before; and a single stall of 900 ms does not hold generation for long. */
+    {
+        int late;
+        reset_world(5000000LL);
+        f7fg_present_tune(50, 1);
+        play(90, gap18, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(in_order() && never_seen == 0, "floor");
+        CHECK(c.slow == 1 && c.generated <= 10 && c.held_slow >= 80, "floor"); /* the first few frames come before the rate is known */
+        CHECK(c.lost_game_slow >= 80 * 2 && c.queue_drops == 0 && c.real_dropped == 0, "floor");
+        leak_check("floor");
+        reset_world(5000000LL);
+        f7fg_present_tune(50, 1);
+        play(120, gap30, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(c.slow == 0 && c.generated == 119 && c.held_slow == 0 && repeats(4, TAIL) == 0, "floor");
+        leak_check("floor");
+        reset_world(5000000LL);
+        f7fg_present_tune(50, 1);
+        play(180, gap_stall, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(in_order() && c.slow == 0 && c.held_slow <= 12, "floor");
+        CHECK(c.generated >= 160, "floor");
+        leak_check("floor");
+        late = (int)c.held_slow;
+        printf("ok   the floor at 20 fps: 18 fps passes as it is, 30 is filled, and a 900 ms stall holds generation for %d frames\n", late);
+    }
+
+    /* 24. The floor lets go and takes hold as the game's rate moves: 30 fps, 15, 30 again. No frame is dropped at
+           either change, and generation is back within a second. */
+    {
+        uint64_t made;
+        reset_world(5000000LL);
+        f7fg_present_tune(50, 1);
+        play(90, gap_falls, clock_ns);
+        f7fg_present_counts(&c);
+        made = c.generated;
+        CHECK(c.slow == 0 && made >= 88, "floor moves");
+        {
+            int64_t at = clock_ns;
+            for (i = 0; i < 90; i++) { at += 66666667LL; game_frame(at, i % 2); }
+            f7fg_present_counts(&c);
+            CHECK(c.slow == 1 && c.generated <= made + 3 * 8, "floor moves"); /* held within eight frames */
+            made = c.generated;
+            for (i = 0; i < 90; i++) { at += FRAME_NS; game_frame(at, i % 2); }
+            run_until(at + 100000000LL);
+        }
+        f7fg_present_counts(&c);
+        CHECK(c.slow == 0 && c.generated >= made + 60, "floor moves");
+        CHECK(in_order() && never_seen == 0 && c.real_dropped == 0 && c.queue_drops == 0, "floor moves");
+        leak_check("floor moves");
+        printf("ok   the floor takes hold when the game falls to 15 fps and lets go when it is back at 30; no frame dropped\n");
+    }
+
+    /* 25. The 30 fps goal on a 60 Hz screen (a pace of 2). A 15 fps game gets one in-between frame a game frame
+           and every picture stays up two refreshes; a 30 fps game passes as it is; the meter reads 30 shown. */
+    {
+        int lo, hi;
+        int64_t end;
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        f7fg_present_watch(1);
+        end = play(90, gap15, clock_ns);
+        f7fg_present_counts(&c);
+        stays(8, TAIL, &lo, &hi);
+        CHECK(in_order() && never_seen == 0 && c.lost_unseen == 0, "goal 30");
+        CHECK(steps_seen[2] >= 88 && steps_seen[4] == 0, "goal 30");
+        CHECK(lo == 2 && hi == 2, "goal 30");
+        CHECK(biggest_step(8, TAIL) < 0.51, "goal 30");
+        CHECK(c.generated >= 88 && c.real_shown >= 88 && c.queue_drops == 0 && c.real_dropped == 0, "goal 30");
+        CHECK(c.lost_game_late == 0 && c.lost_late_show == 0 && c.lost_game_slow == 0, "goal 30");
+        CHECK(c.pace == 2 && c.refresh_ns > 16000000 && c.refresh_ns < 17400000, "goal 30");
+        clock_ns = end + 20000000LL;
+        f7fg_present_meter(30000, &m);
+        CHECK(m.shown_p50 > 32.5 && m.shown_p50 < 34.2 && m.even > 0.97, "goal 30");
+        CHECK(m.shown_fps > 28.5 && m.shown_fps < 31.0, "goal 30");
+        leak_check("goal 30");
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        play(120, gap30, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(c.generated == 0 && in_order() && never_seen == 0 && c.real_dropped == 0, "goal 30");
+        CHECK(c.lost_game_slow == 0 && c.lost_game_late == 0, "goal 30");
+        leak_check("goal 30");
+        printf("ok   the 30 fps goal: a 15 fps game gets one in-between frame, every picture up two refreshes (%.1f shown); 30 fps passes\n", m.shown_fps);
+    }
+
+    /* 26. The 30 fps goal with 12 and 10 fps games and with the panel's rate not stated: the pictures made share
+           the refreshes out (two and three at 12 fps), in order, none unseen. */
+    {
+        int lo, hi;
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        play(60, gap12, clock_ns);
+        f7fg_present_counts(&c);
+        stays(10, TAIL, &lo, &hi);
+        CHECK(in_order() && never_seen == 0 && steps_seen[2] >= 58, "goal 30 slow");
+        CHECK(lo >= 2 && hi <= 3 && c.queue_drops == 0, "goal 30 slow");
+        leak_check("goal 30 slow");
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        f7fg_present_refresh(0);
+        play(90, gap15, clock_ns);
+        f7fg_present_counts(&c);
+        stays(12, TAIL, &lo, &hi);
+        CHECK(in_order() && never_seen == 0, "goal 30 slow");
+        CHECK(c.seen_ns > 16000000 && c.seen_ns < 17400000, "goal 30 slow"); /* a frame sent again still tells the refresh */
+        CHECK(lo == 2 && hi == 2, "goal 30 slow");
+        leak_check("goal 30 slow");
+        printf("ok   the 30 fps goal at 12 fps: pictures stay up two or three refreshes; the refresh is still learnt from the screen\n");
+    }
+
+    /* 27. The 30 fps goal with uneven slow frames (55 to 95 ms): nothing dropped or unseen, and the layer can go
+           while frames sent again still wait. */
+    {
+        int64_t at;
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        lcg = 4242;
+        play(300, gap_slow_uneven, clock_ns);
+        f7fg_present_counts(&c);
+        CHECK(in_order() && never_seen == 0 && c.lost_unseen == 0, "goal 30 uneven");
+        CHECK(c.queue_drops == 0 && c.real_dropped == 0 && c.generated >= 250, "goal 30 uneven");
+        leak_check("goal 30 uneven");
+        reset_world(5000000LL);
+        f7fg_present_tune(0, 2);
+        at = clock_ns;
+        game_frame(at, 0);
+        game_frame(at + 66666667LL, 1);
+        f7fg_hook_layer_release(&game);
+        run_until(at + 300000000LL);
+        leak_check("goal 30 uneven");
+        f7fg_present_tune(0, 1);
+        printf("ok   the 30 fps goal with frames 55 to 95 ms apart: none dropped or unseen; a released layer leaves nothing behind\n");
     }
 
     printf("all timing tests passed\n");

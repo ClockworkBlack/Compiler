@@ -91,6 +91,7 @@ static struct {
      * the sums since the last trace line.
      */
     int probe_pending;
+    int hold_gap_ms; /* the floor as the app set it (nativeTune), for the trace line */
     pthread_mutex_t probe_lock;
     struct probe_sums {
         unsigned n;
@@ -674,7 +675,7 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     f7fg_counts c;
     static const char *const region[9] = { "top left", "top centre", "top right", "middle left", "centre", "middle right",
                                            "bottom left", "bottom centre", "bottom right" };
-    char line[2480], problem[260] = "", quality[160] = "", gpu[120] = "", accuracy[840] = "";
+    char line[2720], problem[260] = "", quality[160] = "", gpu[120] = "", accuracy[840] = "", tune[220] = "";
     struct probe_sums ps;
     int64_t now = now_ns();
     double seconds;
@@ -686,6 +687,12 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
     pthread_mutex_lock(&A.note_lock);
     if (A.note[0]) snprintf(problem, sizeof(problem), "; last problem: %s", A.note);
     pthread_mutex_unlock(&A.note_lock);
+    if (A.hold_gap_ms > 0)
+        snprintf(tune, sizeof(tune), "; goal a new frame every %s; held while the game is under %.0f fps: %s, %llu game frames passed as they are for it",
+                 c.pace > 1 ? "second refresh" : "refresh", 1000.0 / (double)A.hold_gap_ms, c.slow ? "held now" : "not held now",
+                 (unsigned long long)(c.held_slow - A.last.held_slow));
+    else
+        snprintf(tune, sizeof(tune), "; goal a new frame every %s; no floor", c.pace > 1 ? "second refresh" : "refresh");
     if (A.samples)
         snprintf(quality, sizeof(quality), "; match error %.3f, badly matching blocks %.0f %%, taken for a cut %u of %u sampled",
                  (double)A.err_avg, (double)A.bad_avg * 100.0, A.cut_samples, A.samples);
@@ -718,7 +725,7 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
              "queued frames %.1f ms apart on screen, refresh %.1f ms (shortest seen %.1f), lead %.1f ms (aim %.1f), "
              "a frame on screen is heard of %.1f ms later; refreshes without a new frame since the last line: "
              "game frame late %llu, game too slow for in-between frames %llu, shown late %llu, frames never seen %llu, queue thrown away %llu times; "
-             "%.2f ms of work a frame%s%s%s%s",
+             "%.2f ms of work a frame%s%s%s%s%s",
              c.enabled ? "on" : "off", __builtin_popcount(A.taken),
              (double)(c.frames_in - A.last.frames_in) / seconds,
              (double)((c.generated - A.last.generated) + (c.real_shown - A.last.real_shown) + (c.passed - A.last.passed) + (c.failed - A.last.failed)) / seconds,
@@ -733,10 +740,22 @@ JNIEXPORT jstring JNICALL Java_app_gamenative_f7_F7Fg_nativeStats(JNIEnv *env, j
              (unsigned long long)(c.lost_game_late - A.last.lost_game_late), (unsigned long long)(c.lost_game_slow - A.last.lost_game_slow),
              (unsigned long long)(c.lost_late_show - A.last.lost_late_show), (unsigned long long)(c.lost_unseen - A.last.lost_unseen),
              (unsigned long long)(c.queue_drops - A.last.queue_drops),
-             (double)A.work_ns / 1e6, gpu, quality, accuracy, problem);
+             (double)A.work_ns / 1e6, tune, gpu, quality, accuracy, problem);
     A.last = c;
     A.last_ns = now;
     return (*env)->NewStringUTF(env, line);
+}
+
+/*
+ * The floor and the goal (f7fg_present_tune): generation is held while the game's frames are, smoothed, more than
+ * hold_gap_ms apart (0: no floor); pace is the refreshes a shown frame stays up, 1 or 2.
+ */
+JNIEXPORT void JNICALL Java_app_gamenative_f7_F7Fg_nativeTune(JNIEnv *env, jclass cls, jint hold_gap_ms, jint pace)
+{
+    (void)env;
+    (void)cls;
+    A.hold_gap_ms = hold_gap_ms > 0 ? hold_gap_ms : 0;
+    f7fg_present_tune(hold_gap_ms, pace);
 }
 
 /* The panel's refresh rate as Android states it (Display.getRefreshRate); 0 when not known. */
