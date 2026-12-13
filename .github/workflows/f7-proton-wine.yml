@@ -346,6 +346,8 @@ jobs:
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
             grep -c 'process.memory' "$kb" >/dev/null || { echo "no process.memory event in $kb (patch 0016)"; exit 1; }
             grep -c 'ram_cap_mb' "$kb" >/dev/null || { echo "no memory limit in $kb's process.memory (patch 0017)"; exit 1; }
+            grep -c 'host_cpus' "$kb" >/dev/null || { echo "no host processor count in $kb's process.memory (patch 0018)"; exit 1; }
+            grep -c 'fex_app_file' "$kb" >/dev/null || { echo "no FEX file check in $kb's process.start (patch 0018)"; exit 1; }
             grep -c 'sync.cs_timeout' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no lock-wait event in $dir/ntdll.dll (patch 0017)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
