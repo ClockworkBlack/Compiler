@@ -138,7 +138,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 ## The install that moved, slowly: patch 0068 (13 Dec 2026)
 
-**Written and tested here; not yet run on the phone.** The full review of the second request, with the steps for the phone, is [`../wine/INSTALLER-SPEED.md`](../wine/INSTALLER-SPEED.md).
+**Built (13 Dec, run 89: the app compiles, its unit tests pass, the side-by-side install check passes; APK `GameNative-F7-ffc0eb5`, SHA-256 `344684ba…a35ab36`, on `refs/builds/gamenative-f7`, handed to the owner); not yet run on the phone.** The full review of the second request, with the steps for the phone, is [`../wine/INSTALLER-SPEED.md`](../wine/INSTALLER-SPEED.md).
 
 **Why.** With F7 Wine 7019 the owner's setup got past 0.0 %: it started its 64-bit unpackers (`cls-magic2_x64.exe`, `CLS-srep_x64.exe`, `xtool.exe`, `rpf.exe`) and wrote 1.2–1.3 GB, at 0.3–0.6 MB a second, with the app's swap rising from 70 to 1,158 MB (13 Dec, the owner's account; the logs are not in this repository). Three things in that account have a cause that the code shows:
 
@@ -169,7 +169,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 - **The app's manifest is not changed.** Which configuration change rebuilt the screen is not known; the new trace line records it first.
 - **"60 s timeouts" were most likely 5 s waits.** Wine's first wait for a critical section is 5 s and its message names the *next* wait, 60 s [doc; shown on a desktop build]. F7 Wine 7020 records each with the seconds waited.
 
-**Checked here:** all 68 patches apply on `c1dc119`; the 37 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code (`F7Installer.kt`, `F7Diag.kt`, `XServerScreen.kt`) was read against the app's classes, not compiled here: the **GameNative F7 build** workflow compiles it. Not run on the phone: whether the unpack is faster is not measured.
+**Checked here:** all 68 patches apply on `c1dc119`; the 37 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code (`F7Installer.kt`, `F7Diag.kt`, `XServerScreen.kt`) was read against the app's classes, not compiled here: the **GameNative F7 build** workflow compiled it (run 89). Not run on the phone: whether the unpack is faster is not measured.
 
 ## The install that stood at 0.0 %: patch 0067 (13 Dec 2026)
 
