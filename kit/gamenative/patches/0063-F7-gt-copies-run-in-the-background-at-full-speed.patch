@@ -1,0 +1,412 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 03:02:07 +0000
+Subject: [PATCH] F7: gt's copies run in a foreground service, at full speed,
+ with the app in the background
+
+F7CopyService (data sync, CPU kept awake) runs the disc-image and folder copies, with progress and the result in
+its notification. A copy is in-kernel (FileChannel.transferTo) where the document opens as a file descriptor, else
+through a 4 MB buffer. A disc image already in the game's folder at the wrong size (a copy that stopped part-way)
+is copied again.
+---
+ app/src/main/AndroidManifest.xml              |   7 +
+ .../java/app/gamenative/f7/F7CopyService.kt   | 192 ++++++++++++++++++
+ app/src/main/java/app/gamenative/f7/F7Gt.kt   | 123 +++++------
+ 3 files changed, 255 insertions(+), 67 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7CopyService.kt
+
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 5f663b3..aa26a17 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -258,6 +258,13 @@
+             android:exported="false"
+             android:foregroundServiceType="dataSync" />
+ 
++        <!-- F7 build: gt's copies of disc images and folders, kept running in the background (F7CopyService.kt). -->
++        <service
++            android:name=".f7.F7CopyService"
++            android:enabled="true"
++            android:exported="false"
++            android:foregroundServiceType="dataSync" />
++
+         <service
+             android:name=".service.SupportReplyWatchService"
+             android:enabled="true"
+diff --git a/app/src/main/java/app/gamenative/f7/F7CopyService.kt b/app/src/main/java/app/gamenative/f7/F7CopyService.kt
+new file mode 100644
+index 0000000..63600f2
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7CopyService.kt
+@@ -0,0 +1,192 @@
++package app.gamenative.f7
++
++import android.app.Notification
++import android.app.NotificationChannel
++import android.app.NotificationManager
++import android.app.PendingIntent
++import android.app.Service
++import android.content.Context
++import android.content.Intent
++import android.content.pm.ServiceInfo
++import android.net.Uri
++import android.os.Build
++import android.os.IBinder
++import android.os.PowerManager
++import android.os.SystemClock
++import androidx.core.app.NotificationCompat
++import androidx.core.content.ContextCompat
++import app.gamenative.MainActivity
++import app.gamenative.R
++import java.io.File
++import java.io.FileInputStream
++import java.io.IOException
++import java.util.concurrent.ConcurrentLinkedQueue
++import java.util.concurrent.atomic.AtomicInteger
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.cancel
++import kotlinx.coroutines.launch
++
++/**
++ * F7 build: gt's copies run here, a foreground service (data sync) with the CPU kept awake, so a copy of disc images
++ * keeps going at full speed with the app in the background or the screen off. Its notification shows the progress
++ * and, at the end, the result. A job is plain code in this process; the service only keeps the process running and
++ * in front of Android's freezer while one is left.
++ */
++class F7CopyService : Service() {
++    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
++    private var wake: PowerManager.WakeLock? = null
++    private val running = AtomicInteger()
++
++    override fun onBind(intent: Intent?): IBinder? = null
++
++    override fun onCreate() {
++        super.onCreate()
++        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
++        nm.createNotificationChannel(NotificationChannel(CHANNEL, "F7 copies", NotificationManager.IMPORTANCE_LOW))
++    }
++
++    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
++        val first = notification("Copying…", 0, 0, true)
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
++            startForeground(ONGOING, first, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
++        } else {
++            startForeground(ONGOING, first)
++        }
++        if (wake == null) {
++            wake = (getSystemService(POWER_SERVICE) as PowerManager)
++                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "F7:copy").apply { setReferenceCounted(false); acquire(4 * 3600_000L) }
++        }
++        while (true) {
++            val job = queue.poll() ?: break
++            running.incrementAndGet()
++            scope.launch {
++                val result = runCatching { job.work(Progress(this@F7CopyService, job.title)) }
++                val text = result.getOrElse { "${job.title}: failed: ${it.message ?: it.javaClass.simpleName}" }
++                done(job.title, text)
++                runCatching { job.after(result.isSuccess, text) }
++                if (running.decrementAndGet() == 0 && queue.isEmpty()) stopNow()
++            }
++        }
++        if (running.get() == 0) stopNow()
++        return START_NOT_STICKY
++    }
++
++    private fun stopNow() {
++        wake?.let { if (it.isHeld) it.release() }
++        wake = null
++        stopForeground(STOP_FOREGROUND_REMOVE)
++        stopSelf()
++    }
++
++    override fun onDestroy() {
++        wake?.let { if (it.isHeld) it.release() }
++        scope.cancel()
++        super.onDestroy()
++    }
++
++    private fun open(): PendingIntent = PendingIntent.getActivity(
++        this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
++        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
++    )
++
++    private fun notification(text: String, done: Long, total: Long, ongoing: Boolean): Notification =
++        NotificationCompat.Builder(this, CHANNEL)
++            .setSmallIcon(R.drawable.ic_notification)
++            .setContentTitle("gt")
++            .setContentText(text)
++            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
++            .setPriority(NotificationCompat.PRIORITY_LOW)
++            .setOnlyAlertOnce(true)
++            .setOngoing(ongoing)
++            .setContentIntent(open())
++            .apply {
++                if (ongoing) {
++                    if (total > 0) setProgress(1000, ((done * 1000) / total).toInt().coerceIn(0, 1000), false) else setProgress(0, 0, true)
++                }
++            }
++            .build()
++
++    internal fun show(text: String, done: Long, total: Long) {
++        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(ONGOING, notification(text, done, total, true))
++    }
++
++    private fun done(title: String, text: String) {
++        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
++            .notify(DONE_BASE + (title.hashCode() and 0xfff), notification(text, 0, 0, false))
++    }
++
++    /** What a job reports through: the notification, at most twice a second. */
++    class Progress internal constructor(private val service: F7CopyService, private val title: String) {
++        private var last = 0L
++        fun report(text: String, done: Long, total: Long, force: Boolean = false) {
++            val now = SystemClock.elapsedRealtime()
++            if (!force && now - last < 500) return
++            last = now
++            service.show("$title: $text", done, total)
++        }
++    }
++
++    private class Job(val title: String, val work: suspend (Progress) -> String, val after: (Boolean, String) -> Unit)
++
++    companion object {
++        private const val CHANNEL = "f7_copies"
++        private const val ONGOING = 0xF7C0
++        private const val DONE_BASE = 0xF7D000
++        private val queue = ConcurrentLinkedQueue<Job>()
++
++        /**
++         * Runs [work] in the service; its return value is the closing notification's text. [after] then runs on the
++         * same IO thread with whether it worked and that text (show a snackbar, open the next dialog on the main thread).
++         */
++        @JvmStatic
++        fun run(context: Context, title: String, work: suspend (Progress) -> String, after: (Boolean, String) -> Unit) {
++            queue.add(Job(title, work, after))
++            ContextCompat.startForegroundService(context.applicationContext, Intent(context.applicationContext, F7CopyService::class.java))
++        }
++
++        /**
++         * Copies [src] to [out] as fast as the storage allows: in-kernel (FileChannel.transferTo) when the document
++         * opens as a file descriptor, else through a 4 MB buffer. Checks the size; returns the bytes written.
++         */
++        @JvmStatic
++        fun copyUri(context: Context, src: Uri, expected: Long, out: File, progress: (Long) -> Unit): Long {
++            var written = 0L
++            val pfd = runCatching { context.contentResolver.openFileDescriptor(src, "r") }.getOrNull()
++            if (pfd != null) {
++                pfd.use { fd ->
++                    FileInputStream(fd.fileDescriptor).channel.use { input ->
++                        out.outputStream().channel.use { output ->
++                            val size = input.size()
++                            while (written < size) {
++                                val n = input.transferTo(written, minOf(64L shl 20, size - written), output)
++                                if (n <= 0) break
++                                written += n
++                                progress(written)
++                            }
++                        }
++                    }
++                }
++            } else {
++                (context.contentResolver.openInputStream(src) ?: throw IOException("cannot open $src")).use { input ->
++                    out.outputStream().use { output ->
++                        val buf = ByteArray(4 shl 20)
++                        while (true) {
++                            val n = input.read(buf)
++                            if (n < 0) break
++                            output.write(buf, 0, n)
++                            written += n
++                            progress(written)
++                        }
++                    }
++                }
++            }
++            if (expected > 0 && written != expected) {
++                out.delete()
++                throw IOException("${out.name} copied short: $written of $expected bytes")
++            }
++            return written
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gt.kt b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+index f9d24e3..a8afa90 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gt.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gt.kt
+@@ -297,38 +297,39 @@ object F7Gt {
+         }.onFailure { SnackbarManager.show("gt: Settings did not open. Settings › Apps › GameNative F7 › All files access.") }
+     }
+ 
+-    /** Copies every disc image in the picked folder into [dest], leaving files of the same name there as they are. */
++    /**
++     * Copies every disc image in the picked folder into [dest], leaving files of the same name there as they are. The
++     * copy runs in F7CopyService, so it keeps going with the app in the background or the screen off.
++     */
+     private fun bringDiscs(context: Context, appId: String, uri: Uri, dest: File) {
+-        SnackbarManager.show("gt: copying the disc images…")
+-        CoroutineScope(Dispatchers.IO).launch {
+-            val message = runCatching {
+-                val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
+-                val images = src.listFiles().filter { !it.isDirectory && (it.name ?: "").substringAfterLast('.', "").lowercase(Locale.US) in DISC }
+-                if (images.isEmpty()) return@runCatching "gt: no disc images (.bin, .cue, .img, .iso and the like) in ${src.name}. Nothing copied."
+-                val copied = mutableListOf<String>()
+-                val kept = mutableListOf<String>()
+-                var bytes = 0L
+-                var lastNote = 0L
+-                for (f in images) {
+-                    val name = clean(f.name ?: continue)
+-                    val out = File(dest, name)
+-                    if (out.exists()) { kept += name; continue }
+-                    bytes += copyFile(context, f, out) { total ->
+-                        if (bytes + total - lastNote > 256L shl 20) {
+-                            lastNote = bytes + total
+-                            SnackbarManager.show("gt: copied ${(bytes + total) shr 20} MB… ($name)")
+-                        }
+-                    }
+-                    copied += name
++        SnackbarManager.show("gt: copying the disc images; it keeps going in the background (see the notification).")
++        F7CopyService.run(context, "Disc images", { p ->
++            val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
++            val images = src.listFiles().filter { !it.isDirectory && (it.name ?: "").substringAfterLast('.', "").lowercase(Locale.US) in DISC }
++            if (images.isEmpty()) return@run "no disc images (.bin, .cue, .img, .iso and the like) in ${src.name}. Nothing copied."
++            val total = images.sumOf { it.length() }
++            val copied = mutableListOf<String>()
++            val kept = mutableListOf<String>()
++            var bytes = 0L
++            val started = android.os.SystemClock.elapsedRealtime()
++            for (f in images) {
++                val name = clean(f.name ?: continue)
++                val out = File(dest, name)
++                if (out.exists() && out.length() == f.length()) { kept += name; continue }
++                // A file of the right name but the wrong size is a copy that stopped part-way: copy it again.
++                bytes += F7CopyService.copyUri(context, f.uri, f.length(), out) { done ->
++                    p.report("${(bytes + done) shr 20} of ${total shr 20} MB ($name)", bytes + done, total)
+                 }
+-                saveDiscs(context, appId, "A:\\")
+-                F7Trace.step("F7 gt", "disc images into ${dest.name}: copied ${copied.joinToString(", ").ifEmpty { "none" }}" +
+-                    (if (kept.isEmpty()) "" else "; already there, left as they are: ${kept.joinToString(", ")}") + ", ${bytes shr 20} MB")
+-                "gt: ${copied.size} disc image file(s) copied into the game's folder (${bytes shr 20} MB)" +
+-                    (if (kept.isEmpty()) "." else "; ${kept.size} were there already.") + " Next: Run a program from the game's folder."
+-            }.getOrElse { "gt: the disc images could not be copied: ${it.message ?: it.javaClass.simpleName}" }
+-            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
+-        }
++                copied += name
++            }
++            saveDiscs(context, appId, "A:\\")
++            val secs = ((android.os.SystemClock.elapsedRealtime() - started) / 1000).coerceAtLeast(1)
++            F7Trace.step("F7 gt", "disc images into ${dest.name}: copied ${copied.joinToString(", ").ifEmpty { "none" }}" +
++                (if (kept.isEmpty()) "" else "; already there, left as they are: ${kept.joinToString(", ")}") +
++                ", ${bytes shr 20} MB in $secs s (${(bytes shr 20) / secs} MB/s)")
++            "${copied.size} disc image file(s) copied into the game's folder (${bytes shr 20} MB, ${(bytes shr 20) / secs} MB/s)" +
++                (if (kept.isEmpty()) "." else "; ${kept.size} were there already.") + " Next: Run a program from the game's folder."
++        }) { ok, text -> SnackbarManager.show(if (ok) "gt: $text" else "gt: the disc images could not be copied: $text") }
+     }
+ 
+     /** The system's folder picker, registered for this one pick (the F7 menus are dialogs, not Compose). */
+@@ -376,48 +377,55 @@ object F7Gt {
+                     F7Trace.step("F7 gt", "folder used where it is: $path")
+                     path
+                 } else {
+-                    copyInto(context, uri)
++                    null
+                 }
+             }
+             withContext(Dispatchers.Main) {
+-                result.onSuccess { pickProgram(context, activity, appId, it) }
+-                    .onFailure { SnackbarManager.show("gt: the folder could not be read or copied: ${it.message ?: it.javaClass.simpleName}") }
++                result.onSuccess { if (it != null) pickProgram(context, activity, appId, it) else copyOver(context, activity, appId, uri) }
++                    .onFailure { SnackbarManager.show("gt: the folder could not be read: ${it.message ?: it.javaClass.simpleName}") }
+             }
+         }
+     }
+ 
+-    /** Copies the picked folder into Download/F7/gt, then lists its programs. */
++    /**
++     * Copies the picked folder into Download/F7/gt in F7CopyService (it keeps going in the background), then lists its
++     * programs if gt's screen is still open; otherwise the notification says to open gt again.
++     */
+     private fun copyOver(context: Context, activity: Activity, appId: String, uri: Uri) {
+-        SnackbarManager.show("gt: copying the folder…")
+-        CoroutineScope(Dispatchers.IO).launch {
+-            val result = runCatching { copyInto(context, uri) }
+-            withContext(Dispatchers.Main) {
+-                result.onSuccess { pickProgram(context, activity, appId, it) }
+-                    .onFailure { SnackbarManager.show("gt: the folder could not be copied: ${it.message ?: it.javaClass.simpleName}") }
++        SnackbarManager.show("gt: copying the folder; it keeps going in the background (see the notification).")
++        var dest: File? = null
++        F7CopyService.run(context, "Folder", { p ->
++            val d = copyInto(context, uri, p)
++            dest = d
++            "copied to Download/F7/gt/${d.name}. Open gt › Run a program from another folder… and pick it, or carry on in the list."
++        }) { ok, text ->
++            val d = dest
++            CoroutineScope(Dispatchers.Main).launch {
++                if (ok && d != null && !activity.isFinishing && !activity.isDestroyed) pickProgram(context, activity, appId, d)
++                else SnackbarManager.show(if (ok) "gt: $text" else "gt: the folder could not be copied: $text")
+             }
+         }
+     }
+ 
+-    private fun copyInto(context: Context, uri: Uri): File {
++    private fun copyInto(context: Context, uri: Uri, p: F7CopyService.Progress): File {
+         val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
+         val name = clean(src.name ?: "setup")
+         var dest = File(home(), name)
+         var n = 1
+         while (dest.exists()) dest = File(home(), "$name (${n++})")
+         dest.mkdirs()
++        val total = size(src)
+         var bytes = 0L
+-        var lastNote = 0L
+         copy(context, src, dest) { b, file ->
+             bytes += b
+-            if (bytes - lastNote > 256L shl 20) {
+-                lastNote = bytes
+-                SnackbarManager.show("gt: copied ${bytes shr 20} MB… ($file)")
+-            }
++            p.report("${bytes shr 20} of ${total shr 20} MB ($file)", bytes, total)
+         }
+         F7Trace.step("F7 gt", "folder copied to $dest, ${bytes shr 20} MB: Wine could not read it where it was")
+         return dest
+     }
+ 
++    private fun size(dir: DocumentFile): Long = dir.listFiles().sumOf { if (it.isDirectory) size(it) else it.length() }
++
+     private fun clean(raw: String): String =
+         raw.replace('/', '_').replace('\\', '_').trim().takeIf { it.isNotEmpty() && it != "." && it != ".." } ?: "setup"
+ 
+@@ -435,27 +443,8 @@ object F7Gt {
+     }
+ 
+     /** Copies one document to [out]; returns the bytes written. [progress] gets the running total. */
+-    private fun copyFile(context: Context, src: DocumentFile, out: File, progress: (Long) -> Unit): Long {
+-        val expected = src.length()
+-        var written = 0L
+-        (context.contentResolver.openInputStream(src.uri) ?: throw java.io.IOException("cannot open ${src.name}")).use { input ->
+-            out.outputStream().use { output ->
+-                val buf = ByteArray(1 shl 16)
+-                while (true) {
+-                    val n = input.read(buf)
+-                    if (n < 0) break
+-                    output.write(buf, 0, n)
+-                    written += n
+-                    progress(written)
+-                }
+-            }
+-        }
+-        if (expected > 0 && written != expected) {
+-            out.delete()
+-            throw java.io.IOException("${out.name} copied short: $written of $expected bytes")
+-        }
+-        return written
+-    }
++    private fun copyFile(context: Context, src: DocumentFile, out: File, progress: (Long) -> Unit): Long =
++        F7CopyService.copyUri(context, src.uri, src.length(), out, progress)
+ 
+     /** Lists the programs in [dir] (setup.exe first), then asks for arguments and arms the next Play. */
+     private fun pickProgram(context: Context, activity: Activity, appId: String, dir: File) {
+-- 
+2.43.0
+
