@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Sixty-nine patches (0001–0069) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Seventy patches (0001–0070) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,6 +136,33 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## An install that is never stopped and runs on in the background: patch 0070 (13 Dec 2026)
+
+**Why.** In a session on patch 0069 the owner's setup unpacked for minutes (13 Dec, the owner's account; the logs are not in this repository). When **Diag** opened Android's share sheet, the next 30-second line showed the Wine server and every program `stopped`, and the app's swap rose from 488 MB to 2.1 GB. The stop is GameNative's own: `MainActivity.onPause` calls `XEnvironment.onPause`, which sends `SIGSTOP` to every Wine program unless the container's **Suspend Behavior** is **Never suspend**; the default, **Suspend until Resume button**, keeps them stopped until **Resume**. The owner also wants the setup to run on at full speed with the app in the background. The full review, with the phone steps: [`../wine/INSTALLER-BACKGROUND-AND-STOPPED.md`](../wine/INSTALLER-BACKGROUND-AND-STOPPED.md).
+
+**What 0070 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| No stop | An installer session runs as **Never suspend** whatever the container says; the container's own setting is untouched. Every path that stopped Wine's programs (the activity pausing, the in-game menu, a start in the background) reads that one policy | `F7Installer.suspendPolicy`, read in `XServerScreen.kt` |
+| Pause | The strip's **Pause** stops Wine's programs so a hot phone can cool; a tap on the dark screen carries on | `F7Installer.setPaused`, `F7InstallerOverlay` |
+| A stop from anywhere else | Every 30 s the monitor counts Wine programs in the kernel's stopped state; if any are and the owner did not pause, it writes `WARNING: guest processes are in Linux stopped (T) state` and resumes them | `F7InstallerRules.stoppedWarning`, `F7Installer.monitorLoop` |
+| The background | The keep-awake service is of the **special-use** type: Android 15 and later end a data-sync service six hours after the app was last on screen and may end the app with it; special use has no such limit and needs one ordinary permission [doc: Android 16's `ActiveServices`, `ForegroundServiceTypePolicy`]. The wake lock belongs to the session and is renewed every half hour (it ended after six). The sheet opens Android's **Allow** dialog once when the app is not exempt from battery optimisation | `F7InstallService`, `AndroidManifest.xml`, `F7Installer.askBattery`, `F7InstallerRules.backgroundWarning` |
+| What the 30-second line measures | From `/proc/<pid>/io`: per busy program what it takes in and passes on through files and pipes, and for all Wine programs what storage read and wrote; the share of the setup's files read with a rough time for the rest; Android's thermal status and headroom; whether the app is on screen; the cpuset and processors of the busiest program; programs by their full names | `F7InstallerRules.procIo`, `hostClause`, `progressWords`, `thermalWords`, `placeWords` |
+| The strip | The busiest program, for example `rpf.exe 5.6 cores, out 3.1 MB/s`; speeds under 10 MB/s with one decimal | `F7InstallerRules.busyWords` |
+| Space | Inno Setup's "Not Enough Disk Space" box becomes a notice with both figures in GB and what is missing. With the setup on a drive, the pre-flight looks in Download (three folders deep, three seconds at most) for a file of the setup's name and size and names that folder and its size. Nothing is deleted | `F7InstallerRules.spaceBox`, `oldCopyWarning`, `F7Installer.oldCopy`, `messageBox` |
+| Defaults | Memory **All** and processors **All**: the settings of the one long unpack on the phone. 12, 10 and 6 GB and 6 and 4 processors stay on the sheet; the processor choice is saved under a new key | `RAM_DEFAULT_MB`, `CORES_DEFAULT`, `EXTRA_CORES` |
+| The owner's emulator options | The container variable `F7_INSTALLER_FEX` (`SMCChecks=0,TSOEnabled=0`) goes on top of the listed unpackers' files, with Standard and Fastest; six options are taken, the rest named in the trace; a WARNING for the two that give up a safeguard. With Fastest a busy program that is not on the list is named once | `F7InstallerRules.fexOverrides`, `unpackerConfig`, `unlistedBusy` |
+
+**Where it differs from the request, and why**
+
+- **TSO off is not the default for unpackers.** FEX's own text for the option is "Highly likely to break any multithreaded application if disabled", the unpackers run 14 threads, Rockstar's launcher failed on this phone with TSO off, and no measurement shows it is the brake. **Fastest** stays one tap away and can now be compared with Standard by the strip's figure.
+- **No `SMCChecks 0` and no code cache by default.** In FEX's source only the `full` mode adds work to translated code; page tracking acts on writable-and-executable memory only. The code cache needs a compile step after a first run and helps a second start, which an install does not have.
+- **No one-tap delete of the old setup copy.** The sheet names it; the owner deletes it.
+- **No processor limit for console programs only.** The default is All, as asked; a per-program limit needs new code where Wine starts a program, for a need nothing has shown.
+
+**Checked here:** all 70 patches apply on `c1dc119`; the 55 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow, not here. Not run on the phone.
+
 ## A setup and a game on a USB drive, and the install that failed in four seconds: patch 0069 (13 Dec 2026)
 
 **Built on 13 Dec (run 91: it compiles, its unit tests pass, the side-by-side install check passes; APK `GameNative-F7-4fe7a4d`, SHA-256 `436d464d…673df6`, on `refs/builds/gamenative-f7`, handed to the owner); not yet run on the phone. The build record is in [`../wine/INSTALLER-USB-AND-MEMORY.md`](../wine/INSTALLER-USB-AND-MEMORY.md), with the steps for the phone and the verdict on each point of the third request. Not yet run on the phone.**
@@ -150,8 +177,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 | E: on a drive, and a game run from one | **Install folder E: (…)…** › **Use … (USB drive or card) for E:** makes `GameNative-F7/<game>` on the drive after a write test. A changed E: now takes effect at once, in the container's drives and in the game's working folder (by the same relative path), so a game moved to the drive with a file manager runs from there; before, E: only followed at the next installer session | `F7Installer.targetMenu`, `setTarget` |
 | What the sheet and the trace say | Where the setup and E: are (the phone's storage, or a USB drive or card) with the filesystem from `/proc/mounts`; a warning for FAT32 (no file over 4 GB); a first read speed for a setup on a drive; the battery, as the drive holds the phone's only port; whether the app has the group that opens the drive | `F7InstallerRules.mountOf`, `fsWarning`, `storageWords`, `batteryWarning`, `F7Installer.readSpeed` |
 | A drive that is not there | A setup or E: on an unplugged drive: a message, the game starts as usual, the setup stays armed. A game whose folder is on an unplugged drive: a message at Play. A drive that goes missing during an install is reported once | `F7Installer.beforeWine`, `monitorLoop` |
-| Memory | The default is **10 GB**; the sheet offers 10 GB, 12 GB, All and 6 GB ⚠. 4 GB and 8 GB are gone, and a saved 4 or 8 falls back to 10. The variable is always set, `0` for All, so F7 Wine 7020's built-in 6 GB never applies; a value of 8192 or less from the container's Environment gets a WARNING line. The sheet says to leave a setup's own limit-memory box unticked | `F7InstallerRules.RAM_DEFAULT_MB`, `RAM_CHOICES`, `ramRisk` |
-| Processors | **4** of 8 by default (4, 6, All; saved under a new key, so the old default of All does not carry over). The container variable `WINE_F7_INSTALLER_MAX_CPUS` outranks the sheet (0: all). It is Wine's `WINE_CPU_TOPOLOGY` for the whole session, the setup included | `F7InstallerRules.coresOf`, `CPUS_VAR` |
+| Memory | (*Overturned by patch 0070: the default is All; 10 GB has never run.*) The default is **10 GB**; the sheet offers 10 GB, 12 GB, All and 6 GB ⚠. 4 GB and 8 GB are gone, and a saved 4 or 8 falls back to 10. The variable is always set, `0` for All, so F7 Wine 7020's built-in 6 GB never applies; a value of 8192 or less from the container's Environment gets a WARNING line. The sheet says to leave a setup's own limit-memory box unticked | `F7InstallerRules.RAM_DEFAULT_MB`, `RAM_CHOICES`, `ramRisk` |
+| Processors | (*Overturned by patch 0070: the default is All.*) **4** of 8 by default (4, 6, All; saved under a new key, so the old default of All does not carry over). The container variable `WINE_F7_INSTALLER_MAX_CPUS` outranks the sheet (0: all). It is Wine's `WINE_CPU_TOPOLOGY` for the whole session, the setup included | `F7InstallerRules.coresOf`, `CPUS_VAR` |
 | Emulator settings, turned round | The container's `Config.json` holds FEX's defaults with full x87 precision for **every** program; the setup's own names (the picked program, its `.tmp` copy, `unins000.exe`, `_iu14D2N.tmp`; as spelled, lower case and upper case) get the careful set through per-program files. **Careful**: the careful set in `Config.json` for all, no files. **Fastest**: also files without memory ordering for the 24 known unpackers, each `cls-` name as `CLS-` too. `SMCChecks` stays page tracking everywhere | `F7InstallerRules.sessionFexEnv`, `setupConfig`, `setupProgramNames`, `helperFileNames`, `F7Installer.writeProgramConfigs` |
 | The 30-second line | Programs come from the phone's process list when the guest's helper does not answer (it now waits 4 s); the battery is in the line | `F7InstallerRules.programName`, `programList`, `F7Installer.hostClause` |
 | Sound check | Its 20 s and 90 s count from the moment the app has started the sound server, not from the session's start | `F7SoundCheck.environmentStarted`, `XServerScreen.kt` |

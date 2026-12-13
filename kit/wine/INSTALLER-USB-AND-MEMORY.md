@@ -1,5 +1,7 @@
 # The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
 
+> **Corrected the same day, after the run on patch 0069:** told of all its memory and with no processor limit, the setup unpacked for minutes (the owner's account). The defaults of this page, **4 processors** and **10 GB**, never ran and are withdrawn: patch 0070 starts with **All** and **All**. The run also froze when the app's screen was covered; that, and installing in the background, are in [INSTALLER-BACKGROUND-AND-STOPPED.md](INSTALLER-BACKGROUND-AND-STOPPED.md).
+
 **The result first.**
 
 - **The setup and the game can now be on the USB drive.** GameNative F7 with patch 0069 reads a setup straight from a drive on the phone's USB port, can install onto the drive, and can run a game from it. Nothing of this has run on the phone yet.
@@ -22,8 +24,8 @@
 5. The game entry › the menu › **Run Installer / Setup.exe…**. A plugged-in drive has its own line: **Programs on … (USB drive or card)…**. Tap it and pick the setup from the list (it looks three folders deep). **Pick the setup's folder…** and **Pick the setup program…** work too.
 6. If the app asks for **All files access**, allow it. If it then says **The drive cannot be read yet**, close GameNative F7 completely (Recents, swipe it away), open it and pick the setup again: Android lets an app into a USB drive only from the app's next start.
 7. The sheet now says where things are, for example "read where it is, on a USB drive or card (exfat) (a first read: 310 MB/s)" and "E: is the app's own storage". Leave the choices as they come:
-   - **Processors the setup and its unpackers see:** `4`;
-   - **Memory Windows programs are told of:** `10 GB`;
+   - **Processors the setup and its unpackers see:** `4` (*withdrawn: now `All`*);
+   - **Memory Windows programs are told of:** `10 GB` (*withdrawn: now `All`*);
    - **Emulator settings for the programs the setup starts:** `Standard`.
 8. **Arm for the next Play**, then **Play**.
 9. **In the setup's own wizard, leave any "limit memory" box unticked** (for example *Limit installer to 2 GB of RAM usage*). If the setup ticks it by itself, untick it.

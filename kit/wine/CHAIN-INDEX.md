@@ -2,13 +2,14 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 8; cited by the chain: 4; not cited: 4.
-- Sections: 42; in the chain: 18; not cited yet: 24.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 3 ready to fold in, 19 need a label first, 2 hold nothing to fold in.
+- Files: 9; cited by the chain: 4; not cited: 5.
+- Sections: 50; in the chain: 18; not cited yet: 32.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 7 ready to fold in, 22 need a label first, 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
+- `INSTALLER-BACKGROUND-AND-STOPPED.md`: The install that froze behind the share sheet, and installing in the background: the fourth brief, checked and built (13 Dec 2026)
 - `INSTALLER-HANG.md`: The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
 - `INSTALLER-SPEED.md`: The install that unpacked at half a megabyte a second: the second brief, checked and built (13 Dec 2026)
 - `INSTALLER-USB-AND-MEMORY.md`: The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
@@ -34,6 +35,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Step 5: play | M15.6, D17.33 |
 | What to send after a run | D15.42 |
 | Afterwards: Legacy once more | D8.42 |
+
+### INSTALLER-BACKGROUND-AND-STOPPED.md
+
+- **Title:** The install that froze behind the share sheet, and installing in the background: the fourth brief, checked and built (13 Dec 2026)
+- **Labels used:** [F7] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| What to do on the phone | **not cited yet** |
+| What good looks like in the trace | **not cited yet** |
+| Each point of the brief, and what became of it | **not cited yet** |
+| The owner's own emulator options: F7_INSTALLER_FEX | **not cited yet** |
+| Installing in the background: what is known | **not cited yet** |
+| A lead, not a plan | **not cited yet** |
+| What was checked, and how | **not cited yet** |
+| The build | **not cited yet** |
 
 ### INSTALLER-HANG.md
 
