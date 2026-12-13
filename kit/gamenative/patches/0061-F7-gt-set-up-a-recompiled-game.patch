@@ -1,44 +1,46 @@
-From 4f0c68c5a34b2d43ea6fb8e3fbdff93feadf38eb Mon Sep 17 00:00:00 2001
+From 8d3e679707b5e20a413520cb7e388a1faf41e173 Mon Sep 17 00:00:00 2001
 From: f7-kit <f7-kit@users.noreply.github.com>
 Date: Sat, 12 Dec 2026 20:37:37 -0500
-Subject: [PATCH] F7: gt, run a setup.exe once in a game's container
+Subject: [PATCH] F7: gt, set up a recompiled game with its setup.exe and the
+ owner's disc images
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new item in an installed Steam game's menu, gt: run a setup.exe… (F7Gt.kt). Some projects, a
-recompilation's installer among them, ship a setup.exe that reads files beside it (.bin images
-and the like) and writes its result next to them. gt runs such a program once in the container
-of a game that is already set up, in place of the game:
+A new item in a custom game's menu, gt: run its setup.exe… (F7Gt.kt). A static recompilation
+such as OpenGTPS1 (Gran Turismo 2) ships no game data: a setup program reads the owner's disc
+images once and writes the prepared data beside the game. In GameNative such a port is a custom
+game whose folder the container sees as drive A:. gt does the one-off part in that container:
 
-- Pick the folder with the program and its files (the system folder picker). If Wine can read
-  every file where it is, through one of the container's drives, it runs there; otherwise the
-  folder is copied into Download/F7/gt/<name>, which is drive D: in the container and visible
-  in a file manager. Folders already there are offered again.
-- Pick the program (.exe, .msi, .bat or .cmd; setup.exe first) and its arguments, if any.
-- The next Play runs it instead of the game (getWineStartCommand), with its own folder as the
-  working folder and without the game's own launch arguments; the play after is the game again.
+- Copy disc images into the game's folder…: the system folder picker, then every disc image
+  (.bin, .cue, .img, .iso and the like) in the picked folder is copied next to the game's
+  programs; a file of the same name already there is left as it is.
+- Run a program from the game's folder…: setup first in the list, then its arguments if any.
+  The next Play runs it instead of the game (getWineStartCommand), once, in its own folder and
+  without the game's launch arguments; the Play after is the game again.
+- Run a program from another folder…: the same for a program outside the game, copied into
+  Download/F7/gt (drive D:) unless Wine can read it where it is.
 
 The trace's F7 gt lines say what was copied, armed and run. F7GtTest checks the Windows path a
 file gets through the drives.
 ---
- app/src/main/java/app/gamenative/f7/F7Gt.kt   | 312 ++++++++++++++++++
+ app/src/main/java/app/gamenative/f7/F7Gt.kt   | 375 ++++++++++++++++++
  .../gamenative/ui/enums/AppOptionMenuType.kt  |   1 +
- .../library/appscreen/SteamAppScreen.kt       |   7 +
+ .../library/appscreen/CustomGameAppScreen.kt  |  12 +
  .../library/components/GameOptionsPanel.kt    |   2 +
  .../ui/screen/xserver/XServerScreen.kt        |   4 +-
  app/src/main/res/values/strings.xml           |   1 +
  .../test/java/app/gamenative/f7/F7GtTest.kt   |  34 ++
- 7 files changed, 360 insertions(+), 1 deletion(-)
+ 7 files changed, 428 insertions(+), 1 deletion(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Gt.kt
  create mode 100644 app/src/test/java/app/gamenative/f7/F7GtTest.kt
 
 diff --git a/app/src/main/java/app/gamenative/f7/F7Gt.kt b/app/src/main/java/app/gamenative/f7/F7Gt.kt
 new file mode 100644
-index 0000000..6494860
+index 0000000..47ed80e
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7Gt.kt
-@@ -0,0 +1,312 @@
+@@ -0,0 +1,375 @@
 +package app.gamenative.f7
 +
 +import android.app.Activity
@@ -64,27 +66,30 @@ index 0000000..6494860
 +import kotlinx.coroutines.withContext
 +
 +/**
-+ * F7 build: "gt", run a setup.exe once in a game's container (the game's menu › gt: run a setup.exe…).
++ * F7 build: gt, set up a recompiled game that ships a setup.exe (the custom game's menu › gt: run its setup.exe…).
 + *
-+ * Some projects, a recompilation's installer among them, ship a setup.exe that reads files beside it (.bin
-+ * images and the like) and writes its result next to them. gt lets such a program run once in the container of a
-+ * game the owner already has set up (its Wine, FEX and graphics), in place of the game:
++ * A static recompilation such as OpenGTPS1 (Gran Turismo 2) ships no game data: a setup program reads the owner's
++ * own disc images (.bin and .cue, .img, .iso) once and writes the prepared data beside the game, and a second
++ * program is the game. In GameNative such a port is a custom game whose folder the container sees as drive A:.
++ * gt does the one-off part inside that same container, so the setup writes where the game will look:
 + *
-+ * 1. Pick the folder that holds setup.exe and its files.
-+ * 2. If Wine can read it where it is (a folder in Download that this app may read), it runs there. Otherwise,
-+ *    which is the usual case under Android's scoped storage, the folder is copied into Download/F7/gt/<name>: this
-+ *    app's own files there are readable by Wine through drive D: and visible to the owner in a file manager.
-+ * 3. Pick the program in it (.exe, .msi, .bat or .cmd) and, if it needs any, its arguments.
-+ * 4. Press Play: that one launch runs the program instead of the game, with its own folder as the working folder
-+ *    and without the game's own launch arguments. The next Play is the game again.
++ * - "Copy disc images into the game's folder…": the system folder picker, then every disc image file in the
++ *   picked folder is copied next to the game's programs (a file of the same name already there is left as it is).
++ *   Under Android's scoped storage Wine cannot read files another app put on the phone, so they must come in.
++ * - "Run a program from the game's folder…": the programs in it, setup first, then its arguments if any. The next
++ *   Play runs it instead of the game, once, in its own folder; the Play after that is the game again.
++ * - "Run a program from another folder…": the same for a program outside the game, copied into Download/F7/gt
++ *   (drive D: in the container) unless Wine can read it where it is.
 + *
-+ * What the program writes stays where it writes it; with the folder in Download/F7/gt that is visible on the phone.
-+ * The trace's `F7 gt` lines say what was armed, run and copied.
++ * The program to play stays the container's own (Edit container › General › Executable Path). The trace's
++ * `F7 gt` lines say what was copied, armed and run.
 + */
 +object F7Gt {
 +    const val EXTRA_EXE = "f7GtExe"
 +    const val EXTRA_ARGS = "f7GtArgs"
 +    private val RUNNABLE = setOf("exe", "msi", "bat", "cmd")
++    /** Disc image files a recompilation's setup reads. */
++    private val DISC = setOf("bin", "cue", "img", "iso", "ccd", "sub", "mdf", "mds", "chd", "ecm", "pbp")
 +
 +    /** Set while the launch being built is a gt run: XServerScreen then leaves the game's own arguments out. */
 +    @Volatile @JvmStatic var active = false
@@ -92,6 +97,19 @@ index 0000000..6494860
 +
 +    @JvmStatic
 +    fun applies(context: Context): Boolean = context.packageName.endsWith(".f7")
++
++    /** A setup program goes first in every list: setup.exe, then anything named setup or install. */
++    private fun setupFirst(files: List<File>): List<File> = files.sortedWith(
++        compareBy<File>(
++            { !it.name.equals("setup.exe", ignoreCase = true) },
++            { !(it.name.contains("setup", ignoreCase = true) || it.name.contains("install", ignoreCase = true)) },
++            { it.path.length },
++        ),
++    )
++
++    private fun programs(dir: File): List<File> = setupFirst(
++        dir.walkTopDown().maxDepth(4).filter { it.isFile && it.extension.lowercase(Locale.US) in RUNNABLE }.toList(),
++    )
 +
 +    private fun home(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "F7/gt")
 +
@@ -166,46 +184,56 @@ index 0000000..6494860
 +    private fun activityOf(context: Context): Activity? =
 +        generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
 +
-+    /** The game's menu › gt: run a setup.exe… */
++    /**
++     * The custom game's menu › gt: run its setup.exe… [gameFolder] is the game's own folder (drive A:), or null
++     * when it cannot be found; then only a program from another folder can be run.
++     */
 +    @JvmStatic
-+    fun show(context: Context, appId: String) {
++    fun show(context: Context, appId: String, gameFolder: String?) {
 +        val activity = activityOf(context) ?: return
++        val folder = gameFolder?.let(::File)?.takeIf { it.isDirectory }
 +        CoroutineScope(Dispatchers.Main).launch {
-+            val armed = withContext(Dispatchers.IO) {
-+                runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_EXE, "") }.getOrDefault("")
++            val (armed, found, discs) = withContext(Dispatchers.IO) {
++                Triple(
++                    runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA_EXE, "") }.getOrDefault(""),
++                    folder?.let(::programs) ?: emptyList(),
++                    folder?.walkTopDown()?.maxDepth(3)?.count { it.isFile && it.extension.lowercase(Locale.US) in DISC } ?: 0,
++                )
 +            }
-+            val kept = home().listFiles()?.filter { it.isDirectory }?.sortedByDescending { it.lastModified() } ?: emptyList()
-+            val items = mutableListOf("Pick a folder with a setup.exe…")
-+            kept.forEach { items += "Run from Download/F7/gt/${it.name}" }
-+            if (armed.isNotEmpty()) items += "Cancel: the next Play is the game again"
++            val first = found.firstOrNull()?.name
++            val actions = mutableListOf<Pair<String, () -> Unit>>()
++            if (folder != null) {
++                actions += "Copy disc images into the game's folder… ($discs there now)" to { pickFolder(context, activity) { uri -> bringDiscs(context, uri, folder) } }
++                actions += (if (first != null) "Run a program from the game's folder… ($first first)" else "Run a program from the game's folder… (none found)") to
++                    { pickProgram(context, activity, appId, folder) }
++            }
++            actions += "Run a program from another folder…" to { pickFolder(context, activity) { uri -> bring(context, activity, appId, uri) } }
++            if (armed.isNotEmpty()) actions += "Cancel: the next Play is the game again" to {
++                CoroutineScope(Dispatchers.IO).launch {
++                    runCatching {
++                        val c = ContainerUtils.getOrCreateContainer(context, appId)
++                        c.putExtra(EXTRA_EXE, null); c.putExtra(EXTRA_ARGS, null); c.saveData()
++                    }
++                    F7Trace.step("F7 gt", "cancelled")
++                    withContext(Dispatchers.Main) { SnackbarManager.show("gt cancelled: the next Play starts the game.") }
++                }
++                Unit
++            }
 +            if (activity.isFinishing || activity.isDestroyed) return@launch
 +            AlertDialog.Builder(activity)
-+                .setTitle("gt: run a setup.exe in this game's container" + if (armed.isNotEmpty()) " · armed: ${File(armed).name}" else "")
-+                .setItems(items.toTypedArray()) { _, which ->
-+                    when {
-+                        which == 0 -> pickFolder(context, activity, appId)
-+                        which <= kept.size -> pickProgram(context, activity, appId, kept[which - 1])
-+                        else -> CoroutineScope(Dispatchers.IO).launch {
-+                            runCatching {
-+                                val c = ContainerUtils.getOrCreateContainer(context, appId)
-+                                c.putExtra(EXTRA_EXE, null); c.putExtra(EXTRA_ARGS, null); c.saveData()
-+                            }
-+                            F7Trace.step("F7 gt", "cancelled")
-+                            withContext(Dispatchers.Main) { SnackbarManager.show("gt cancelled: the next Play starts the game.") }
-+                        }
-+                    }
-+                }
++                .setTitle("gt: set up this recompile" + if (armed.isNotEmpty()) " · next Play runs ${File(armed).name}" else "")
++                .setItems(actions.map { it.first }.toTypedArray()) { _, which -> actions[which].second() }
 +                .setNeutralButton("How it works") { _, _ ->
 +                    AlertDialog.Builder(activity)
 +                        .setTitle("gt")
 +                        .setMessage(
-+                            "Runs a Windows program (an installer, a setup.exe that turns .bin files into something) once, inside this game's container, " +
-+                                "with this game's Wine and graphics settings.\n\n" +
-+                                "1. Pick the folder with setup.exe and the files it needs. Unless Wine can read it where it is, it is copied to Download/F7/gt.\n" +
-+                                "2. Pick the program and type its arguments, if it needs any.\n" +
-+                                "3. Press Play. That one launch runs the program instead of the game; the next Play is the game again.\n\n" +
-+                                "Whatever it writes lands where it writes it: next to it, in Download/F7/gt, if it writes beside itself. " +
-+                                "In it, drive D: is your Download folder.",
++                            "For a recompiled game that ships a setup program and needs your own disc images.\n\n" +
++                                "1. Copy disc images into the game's folder: pick the folder that holds your .bin and .cue (or .img, .iso) files. " +
++                                "They are copied next to the game's programs, so its setup finds them; in the container that folder is drive A:.\n" +
++                                "2. Run a program from the game's folder: pick its setup (listed first) and press Play. That one launch runs the setup " +
++                                "instead of the game, in the same container, so what it writes lands where the game looks.\n" +
++                                "3. When the setup is done, Play starts the game again: the program set in Edit container › General › Executable Path " +
++                                "(for example GranTurismo2PC.exe, not the setup).",
 +                        )
 +                        .setPositiveButton("OK", null)
 +                        .show()
@@ -215,13 +243,46 @@ index 0000000..6494860
 +        }
 +    }
 +
++    /** Copies every disc image in the picked folder into [dest], leaving files of the same name there as they are. */
++    private fun bringDiscs(context: Context, uri: Uri, dest: File) {
++        SnackbarManager.show("gt: copying the disc images…")
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching {
++                val src = DocumentFile.fromTreeUri(context, uri) ?: throw IllegalArgumentException("not a folder")
++                val images = src.listFiles().filter { !it.isDirectory && (it.name ?: "").substringAfterLast('.', "").lowercase(Locale.US) in DISC }
++                if (images.isEmpty()) return@runCatching "gt: no disc images (.bin, .cue, .img, .iso and the like) in ${src.name}. Nothing copied."
++                val copied = mutableListOf<String>()
++                val kept = mutableListOf<String>()
++                var bytes = 0L
++                var lastNote = 0L
++                for (f in images) {
++                    val name = clean(f.name ?: continue)
++                    val out = File(dest, name)
++                    if (out.exists()) { kept += name; continue }
++                    bytes += copyFile(context, f, out) { total ->
++                        if (bytes + total - lastNote > 256L shl 20) {
++                            lastNote = bytes + total
++                            SnackbarManager.show("gt: copied ${(bytes + total) shr 20} MB… ($name)")
++                        }
++                    }
++                    copied += name
++                }
++                F7Trace.step("F7 gt", "disc images into ${dest.name}: copied ${copied.joinToString(", ").ifEmpty { "none" }}" +
++                    (if (kept.isEmpty()) "" else "; already there, left as they are: ${kept.joinToString(", ")}") + ", ${bytes shr 20} MB")
++                "gt: ${copied.size} disc image file(s) copied into the game's folder (${bytes shr 20} MB)" +
++                    (if (kept.isEmpty()) "." else "; ${kept.size} were there already.") + " Next: Run a program from the game's folder."
++            }.getOrElse { "gt: the disc images could not be copied: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
 +    /** The system's folder picker, registered for this one pick (the F7 menus are dialogs, not Compose). */
-+    private fun pickFolder(context: Context, activity: Activity, appId: String) {
++    private fun pickFolder(context: Context, activity: Activity, then: (Uri) -> Unit) {
 +        val owner = activity as? ComponentActivity ?: run { SnackbarManager.show("gt: this screen cannot open the folder picker."); return }
 +        lateinit var launcher: androidx.activity.result.ActivityResultLauncher<Uri?>
 +        launcher = owner.activityResultRegistry.register("f7gt-${System.nanoTime()}", ActivityResultContracts.OpenDocumentTree()) { uri ->
 +            launcher.unregister()
-+            if (uri != null) bring(context, activity, appId, uri)
++            if (uri != null) then(uri)
 +        }
 +        runCatching { launcher.launch(null) }.onFailure {
 +            launcher.unregister()
@@ -283,33 +344,37 @@ index 0000000..6494860
 +                copy(context, child, File(dest, name), onBytes)
 +                continue
 +            }
-+            val out = File(dest, name)
-+            val expected = child.length()
-+            var written = 0L
-+            (context.contentResolver.openInputStream(child.uri) ?: throw java.io.IOException("cannot open $name")).use { input ->
-+                out.outputStream().use { output ->
-+                    val buf = ByteArray(1 shl 16)
-+                    while (true) {
-+                        val n = input.read(buf)
-+                        if (n < 0) break
-+                        output.write(buf, 0, n)
-+                        written += n
-+                        onBytes(n.toLong(), name)
-+                    }
++            var seen = 0L
++            copyFile(context, child, File(dest, name)) { total -> onBytes(total - seen, name); seen = total }
++        }
++    }
++
++    /** Copies one document to [out]; returns the bytes written. [progress] gets the running total. */
++    private fun copyFile(context: Context, src: DocumentFile, out: File, progress: (Long) -> Unit): Long {
++        val expected = src.length()
++        var written = 0L
++        (context.contentResolver.openInputStream(src.uri) ?: throw java.io.IOException("cannot open ${src.name}")).use { input ->
++            out.outputStream().use { output ->
++                val buf = ByteArray(1 shl 16)
++                while (true) {
++                    val n = input.read(buf)
++                    if (n < 0) break
++                    output.write(buf, 0, n)
++                    written += n
++                    progress(written)
 +                }
 +            }
-+            if (expected > 0 && written != expected) {
-+                out.delete()
-+                throw java.io.IOException("$name copied short: $written of $expected bytes")
-+            }
 +        }
++        if (expected > 0 && written != expected) {
++            out.delete()
++            throw java.io.IOException("${out.name} copied short: $written of $expected bytes")
++        }
++        return written
 +    }
 +
 +    /** Lists the programs in [dir] (setup.exe first), then asks for arguments and arms the next Play. */
 +    private fun pickProgram(context: Context, activity: Activity, appId: String, dir: File) {
-+        val programs = dir.walkTopDown().maxDepth(4).filter { it.isFile && it.extension.lowercase(Locale.US) in RUNNABLE }
-+            .sortedWith(compareBy({ !it.name.equals("setup.exe", ignoreCase = true) }, { !it.name.startsWith("setup", ignoreCase = true) }, { it.path.length }))
-+            .toList()
++        val programs = programs(dir)
 +        if (activity.isFinishing || activity.isDestroyed) return
 +        if (programs.isEmpty()) {
 +            SnackbarManager.show("gt: no .exe, .msi, .bat or .cmd in ${dir.name}.")
@@ -342,7 +407,7 @@ index 0000000..6494860
 +                        c.putExtra(EXTRA_ARGS, args.takeIf { it.isNotEmpty() })
 +                        c.saveData()
 +                        F7Trace.step("F7 gt", "armed: $win${if (args.isEmpty()) "" else " $args"}")
-+                        "gt armed: press Play and $win runs once instead of the game. The next Play is the game again."
++                        "gt armed: press Play and $win runs once instead of the game. When it is done, the next Play is the game again."
 +                    }.getOrElse { "gt not armed: ${it.message ?: it.javaClass.simpleName}" }
 +                    withContext(Dispatchers.Main) { SnackbarManager.show(message) }
 +                }
@@ -363,24 +428,29 @@ index 2890bdc..8436003 100644
      ChangePreferredCopy(R.string.change_preferred_copy),
      AddToFavorites(R.string.option_add_to_favorites),
      RemoveFromFavorites(R.string.option_remove_from_favorites),
-diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-index a8dad4e..1550958 100644
---- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-+++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-@@ -987,6 +987,13 @@ class SteamAppScreen : BaseAppScreen() {
-             )
-         }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/CustomGameAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/CustomGameAppScreen.kt
+index 2a57550..49d2b83 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/CustomGameAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/CustomGameAppScreen.kt
+@@ -368,6 +368,18 @@ class CustomGameAppScreen : BaseAppScreen() {
+         // Fetch images from SteamGridDB for Custom Games
+         options.add(getFetchImagesOption(context, libraryItem))
  
-+        if (app.gamenative.f7.F7Gt.applies(context) && isInstalled) {
-+            options += AppMenuOption(
-+                AppOptionMenuType.F7Gt,
-+                onClick = { app.gamenative.f7.F7Gt.show(context, appId) },
++        // F7: gt, the one-off setup of a recompiled game (its setup.exe and the owner's disc images)
++        if (app.gamenative.f7.F7Gt.applies(context)) {
++            options.add(
++                AppMenuOption(
++                    optionType = AppOptionMenuType.F7Gt,
++                    onClick = {
++                        app.gamenative.f7.F7Gt.show(context, libraryItem.appId, CustomGameScanner.getFolderPathFromAppId(libraryItem.appId))
++                    },
++                ),
 +            )
 +        }
 +
-         if (!isInstalled || isDownloadInProgress) {
-             return options
-         }
+         return options
+     }
+ 
 diff --git a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
 index c4fbf34..e7fac41 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
@@ -424,14 +494,14 @@ index d9960e1..1b8c336 100644
      Timber.tag("XServerScreen").d("appLaunchInfo is $appLaunchInfo")
  
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index b6238fa..2ee4e80 100644
+index b6238fa..381777c 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -2523,6 +2523,7 @@
      <string name="option_browse_online_saves">Browse online saves</string>
      <string name="option_show_cd_key">Show CD key</string>
      <string name="option_f7_setups">Try a GTA V set-up</string>
-+    <string name="option_f7_gt">gt: run a setup.exe…</string>
++    <string name="option_f7_gt">gt: run its setup.exe…</string>
      <string name="cd_key_title">CD key</string>
      <string name="cd_key_asking">Asking Steam for the CD key</string>
      <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
