@@ -5,51 +5,45 @@
    "last_ok": null,
    "reason": "robots.txt asks crawlers not to read it",
    "url": "https://gitlab.com/Ph42oN/dxvk-gplasync"
-  },
-  {
-   "id": "feed:androidauthority",
-   "last_ok": "2026-12-05",
-   "reason": "the site blocks automated reading",
-   "url": "https://www.androidauthority.com/feed/"
   }
  ],
- "last_run": "2026-12-12T02:50:38+00:00",
- "rendered": "2026-12-12T02:53:02+00:00",
+ "last_run": "2026-12-13T01:36:37+00:00",
+ "rendered": "2026-12-13T01:36:46+00:00",
  "sources": {
   "feed:9to5google": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:46+00:00",
    "status": "ok"
   },
   "feed:android-developers-blog": {
-   "last_ok": "2026-12-05T18:24:57+00:00",
+   "last_ok": "2026-12-13T01:33:57+00:00",
    "status": "ok"
   },
   "feed:androidauthority": {
-   "last_ok": "2026-12-05T18:24:45+00:00",
-   "status": "the site blocks automated reading"
+   "last_ok": "2026-12-13T01:33:46+00:00",
+   "status": "ok"
   },
   "feed:fex-blog": {
-   "last_ok": "2026-12-05T18:24:57+00:00",
+   "last_ok": "2026-12-13T01:33:58+00:00",
    "status": "ok"
   },
   "feed:gamingonlinux": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:46+00:00",
    "status": "ok"
   },
   "feed:phoronix": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:46+00:00",
    "status": "ok"
   },
   "feed:sammyfans": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:46+00:00",
    "status": "ok"
   },
   "feed:xda": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:46+00:00",
    "status": "ok"
   },
   "fw:sm-f966u1": {
-   "last_ok": "2026-12-12T02:50:26+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "links:9to5google.com": {
@@ -2029,7 +2023,7 @@
    "status": "ok"
   },
   "p:adrenotools-drivers": {
-   "last_ok": "2026-12-05T18:24:57+00:00",
+   "last_ok": "2026-12-13T01:34:01+00:00",
    "status": "ok"
   },
   "p:agnostic-apollo-android-docs": {
@@ -2057,7 +2051,7 @@
    "status": "ok"
   },
   "p:anka-native": {
-   "last_ok": "2026-12-05T18:25:00+00:00",
+   "last_ok": "2026-12-13T01:34:01+00:00",
    "status": "ok"
   },
   "p:ant0-blase-gekkoaot": {
@@ -2117,11 +2111,11 @@
    "status": "ok"
   },
   "p:banana-native": {
-   "last_ok": "2026-12-12T02:50:28+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "p:banners-turnip": {
-   "last_ok": "2026-12-05T18:25:01+00:00",
+   "last_ok": "2026-12-13T01:34:04+00:00",
    "status": "ok"
   },
   "p:beginor-nx-native": {
@@ -2225,7 +2219,7 @@
    "status": "ok"
   },
   "p:dolphin": {
-   "last_ok": "2026-12-05T18:25:03+00:00",
+   "last_ok": "2026-12-13T01:34:09+00:00",
    "status": "ok"
   },
   "p:dreamboyn81-banananative": {
@@ -2245,11 +2239,11 @@
    "status": "ok"
   },
   "p:droiddeck-drivers": {
-   "last_ok": "2026-12-05T18:25:06+00:00",
+   "last_ok": "2026-12-13T01:34:14+00:00",
    "status": "ok"
   },
   "p:droidplay-core": {
-   "last_ok": "2026-12-05T18:25:16+00:00",
+   "last_ok": "2026-12-13T01:34:21+00:00",
    "status": "ok"
   },
   "p:dubrowgn-wattz": {
@@ -2261,7 +2255,7 @@
    "status": "ok"
   },
   "p:dxvk": {
-   "last_ok": "2026-12-05T18:25:16+00:00",
+   "last_ok": "2026-12-13T01:34:24+00:00",
    "status": "ok"
   },
   "p:edde746-plezy": {
@@ -2297,11 +2291,11 @@
    "status": "ok"
   },
   "p:fex": {
-   "last_ok": "2026-12-05T18:25:18+00:00",
+   "last_ok": "2026-12-13T01:34:38+00:00",
    "status": "ok"
   },
   "p:fex-k1r0h": {
-   "last_ok": "2026-12-05T18:25:43+00:00",
+   "last_ok": "2026-12-13T01:35:01+00:00",
    "status": "ok"
   },
   "p:flightlessmango-mangohud": {
@@ -2329,7 +2323,7 @@
    "status": "ok"
   },
   "p:gamenative": {
-   "last_ok": "2026-12-12T02:50:29+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "p:gamenative-fex": {
@@ -2397,11 +2391,11 @@
    "status": "ok"
   },
   "p:heylisten": {
-   "last_ok": "2026-12-05T18:25:55+00:00",
+   "last_ok": "2026-12-13T01:35:04+00:00",
    "status": "ok"
   },
   "p:hokkaido": {
-   "last_ok": "2026-12-05T18:25:55+00:00",
+   "last_ok": "2026-12-13T01:35:05+00:00",
    "status": "ok"
   },
   "p:home-assistant-android": {
@@ -2409,7 +2403,7 @@
    "status": "ok"
   },
   "p:hookshot": {
-   "last_ok": "2026-12-05T18:25:57+00:00",
+   "last_ok": "2026-12-13T01:35:14+00:00",
    "status": "ok"
   },
   "p:hrydgard-ppsspp": {
@@ -2437,7 +2431,7 @@
    "status": "ok"
   },
   "p:jfg-recompiled": {
-   "last_ok": "2026-12-05T18:26:09+00:00",
+   "last_ok": "2026-12-13T01:35:20+00:00",
    "status": "ok"
   },
   "p:jhaizhou-ops-s2arm": {
@@ -2493,7 +2487,7 @@
    "status": "ok"
   },
   "p:lamborghini-recomp": {
-   "last_ok": "2026-12-05T18:26:11+00:00",
+   "last_ok": "2026-12-13T01:35:22+00:00",
    "status": "ok"
   },
   "p:leggettc18-oot-recomp": {
@@ -2577,7 +2571,7 @@
    "status": "ok"
   },
   "p:longshot": {
-   "last_ok": "2026-12-05T18:26:12+00:00",
+   "last_ok": "2026-12-13T01:35:26+00:00",
    "status": "ok"
   },
   "p:loopnull3-hokkaido": {
@@ -2665,7 +2659,7 @@
    "status": "ok"
   },
   "p:n64recomp": {
-   "last_ok": "2026-12-05T18:26:18+00:00",
+   "last_ok": "2026-12-13T01:35:28+00:00",
    "status": "ok"
   },
   "p:niceandeevee-gamenative": {
@@ -2681,7 +2675,7 @@
    "status": "ok"
   },
   "p:ntsync-android": {
-   "last_ok": "2026-12-05T18:26:22+00:00",
+   "last_ok": "2026-12-13T01:35:34+00:00",
    "status": "ok"
   },
   "p:official-stockfish-stockfish": {
@@ -2693,11 +2687,11 @@
    "status": "ok"
   },
   "p:oot-native": {
-   "last_ok": "2026-12-05T18:26:24+00:00",
+   "last_ok": "2026-12-13T01:35:35+00:00",
    "status": "ok"
   },
   "p:oot-recompiled": {
-   "last_ok": "2026-12-05T18:26:28+00:00",
+   "last_ok": "2026-12-13T01:35:36+00:00",
    "status": "ok"
   },
   "p:optiscaler-optiscaler": {
@@ -2768,7 +2762,7 @@
    "status": "ok"
   },
   "p:proton-wine": {
-   "last_ok": "2026-12-12T02:50:29+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "p:ptitseb-box64": {
@@ -2796,7 +2790,7 @@
    "status": "ok"
   },
   "p:recompia": {
-   "last_ok": "2026-12-05T18:26:29+00:00",
+   "last_ok": "2026-12-13T01:35:38+00:00",
    "status": "ok"
   },
   "p:retrodeck-es-de": {
@@ -2804,7 +2798,7 @@
    "status": "ok"
   },
   "p:rexglue-sdk": {
-   "last_ok": "2026-12-05T18:26:34+00:00",
+   "last_ok": "2026-12-13T01:35:49+00:00",
    "status": "ok"
   },
   "p:rinto02-re5-android-recomp": {
@@ -2812,7 +2806,7 @@
    "status": "ok"
   },
   "p:roadrash64": {
-   "last_ok": "2026-12-05T18:26:38+00:00",
+   "last_ok": "2026-12-13T01:35:49+00:00",
    "status": "ok"
   },
   "p:robzombie91-gcn-recomp": {
@@ -2856,7 +2850,7 @@
    "status": "ok"
   },
   "p:shipwright-ports": {
-   "last_ok": "2026-12-05T18:26:40+00:00",
+   "last_ok": "2026-12-13T01:35:55+00:00",
    "status": "ok"
   },
   "p:shirai91-nx2android": {
@@ -2924,7 +2918,7 @@
    "status": "ok"
   },
   "p:stevenmxz-drivers": {
-   "last_ok": "2026-12-05T18:26:48+00:00",
+   "last_ok": "2026-12-13T01:35:58+00:00",
    "status": "ok"
   },
   "p:stevenmxz-winlator-ludashi": {
@@ -2932,7 +2926,7 @@
    "status": "ok"
   },
   "p:swap2-native": {
-   "last_ok": "2026-12-05T18:26:49+00:00",
+   "last_ok": "2026-12-13T01:35:59+00:00",
    "status": "ok"
   },
   "p:tangerineturtle1-nx2navi": {
@@ -2976,11 +2970,11 @@
    "status": "ok"
   },
   "p:unleashed-recomp": {
-   "last_ok": "2026-12-05T18:26:51+00:00",
+   "last_ok": "2026-12-13T01:36:02+00:00",
    "status": "ok"
   },
   "p:unleashed-recomp-android": {
-   "last_ok": "2026-12-05T18:26:54+00:00",
+   "last_ok": "2026-12-13T01:36:08+00:00",
    "status": "ok"
   },
   "p:utkarshdalal-fex": {
@@ -3016,7 +3010,7 @@
    "status": "ok"
   },
   "p:vkd3d-proton": {
-   "last_ok": "2026-12-05T18:27:00+00:00",
+   "last_ok": "2026-12-13T01:36:12+00:00",
    "status": "ok"
   },
   "p:waterdish-shipwright-android": {
@@ -3028,7 +3022,7 @@
    "status": "ok"
   },
   "p:wcw-nwo-world-tour": {
-   "last_ok": "2026-12-05T18:27:00+00:00",
+   "last_ok": "2026-12-13T01:36:13+00:00",
    "status": "ok"
   },
   "p:weab-chan-freedreno_turnip-ci": {
@@ -3060,7 +3054,7 @@
    "status": "ok"
   },
   "p:wine": {
-   "last_ok": "2026-12-05T18:27:01+00:00",
+   "last_ok": "2026-12-13T01:36:16+00:00",
    "status": "ok"
   },
   "p:winebox64-winlator": {
@@ -3104,11 +3098,11 @@
    "status": "ok"
   },
   "p:zelda64recomp": {
-   "last_ok": "2026-12-05T18:27:06+00:00",
+   "last_ok": "2026-12-13T01:36:20+00:00",
    "status": "ok"
   },
   "p:zelda64recomp-android": {
-   "last_ok": "2026-12-05T18:27:07+00:00",
+   "last_ok": "2026-12-13T01:36:24+00:00",
    "status": "ok"
   },
   "p:zeldawwhdrecomp-zeldawwhdrecomp": {
@@ -3144,7 +3138,7 @@
    "status": "ok"
   },
   "page:android-build-numbers": {
-   "last_ok": "2026-12-05T18:27:12+00:00",
+   "last_ok": "2026-12-13T01:36:26+00:00",
    "status": "ok"
   },
   "page:android-memory-limiter": {
@@ -3156,23 +3150,23 @@
    "status": "ok"
   },
   "page:fex-wiki-gtav-enhanced": {
-   "last_ok": "2026-12-05T18:27:16+00:00",
+   "last_ok": "2026-12-13T01:36:29+00:00",
    "status": "ok"
   },
   "page:gn-fold7": {
-   "last_ok": "2026-12-12T02:50:29+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "page:gn-gtav-enhanced": {
-   "last_ok": "2026-12-12T02:50:29+00:00",
+   "last_ok": "2026-12-13T01:33:49+00:00",
    "status": "ok"
   },
   "page:gn-gtav-legacy": {
-   "last_ok": "2026-12-05T18:27:18+00:00",
+   "last_ok": "2026-12-13T01:36:30+00:00",
    "status": "ok"
   },
   "page:gn-gtav-legacy-fold7": {
-   "last_ok": "2026-12-12T02:50:29+00:00",
+   "last_ok": "2026-12-13T01:33:51+00:00",
    "status": "ok"
   },
   "page:lossless-scaling-lsfg3": {
@@ -3184,27 +3178,27 @@
    "status": "ok"
   },
   "page:mesa-relnotes": {
-   "last_ok": "2026-12-05T18:27:18+00:00",
+   "last_ok": "2026-12-13T01:36:30+00:00",
    "status": "ok"
   },
   "page:nfl-street-reborn": {
-   "last_ok": "2026-12-05T18:27:19+00:00",
+   "last_ok": "2026-12-13T01:36:33+00:00",
    "status": "ok"
   },
   "page:nfl-street-reborn-blog": {
-   "last_ok": "2026-12-05T18:27:21+00:00",
+   "last_ok": "2026-12-13T01:36:34+00:00",
    "status": "ok"
   },
   "page:nxnative-platforms": {
-   "last_ok": "2026-12-05T18:27:22+00:00",
+   "last_ok": "2026-12-13T01:36:34+00:00",
    "status": "ok"
   },
   "page:ocarinarecomp-download": {
-   "last_ok": "2026-12-05T18:27:22+00:00",
+   "last_ok": "2026-12-13T01:36:35+00:00",
    "status": "ok"
   },
   "page:ocarinarecomp-wiki": {
-   "last_ok": "2026-12-05T18:27:25+00:00",
+   "last_ok": "2026-12-13T01:36:36+00:00",
    "status": "ok"
   },
   "page:pcgw-gtav": {
@@ -3228,15 +3222,15 @@
    "status": "ok"
   },
   "page:samsung-security-bulletin": {
-   "last_ok": "2026-12-05T18:27:25+00:00",
+   "last_ok": "2026-12-13T01:36:37+00:00",
    "status": "ok"
   },
   "steam:gtav-enhanced": {
-   "last_ok": "2026-12-12T02:50:38+00:00",
+   "last_ok": "2026-12-13T01:33:55+00:00",
    "status": "ok"
   },
   "steam:gtav-legacy": {
-   "last_ok": "2026-12-12T02:50:38+00:00",
+   "last_ok": "2026-12-13T01:33:56+00:00",
    "status": "ok"
   }
  }

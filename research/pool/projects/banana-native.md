@@ -177,7 +177,17 @@
 
 ## Merged in the last 30 days
 
+- [#956](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/956) “Fix Android tool suite failures on Windows” · 12 Dec 2026
+- [#955](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/955) “Register Mario Kart 8 Deluxe Switch 2 and support its movie and Mii data” · 12 Dec 2026
+- [#954](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/954) “Register Animal Crossing: New Horizons Switch 2 Edition 3.0.3” · 12 Dec 2026
+- [#953](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/953) “Add Android bring-up for Prince of Persia: The Lost Crown 1.4.2” · 12 Dec 2026
+- [#952](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/952) “Stream shader split results and keep scan checkpoints on disk” · 12 Dec 2026
+- [#951](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/951) “Stream UnityFS bundles during shader discovery” · 12 Dec 2026
+- [#950](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/950) “Keep Windows shader discovery and Oodle pipe handling portable” · 12 Dec 2026
+- [#949](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/949) “Keep Android thread names safe for MediaTek touch boosting” · 12 Dec 2026
+- [#948](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/948) “Pad the Vulkan command ring for Qualcomm driver reads” · 12 Dec 2026 · matches qualcomm-driver
 - [#944](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/944) “Add Android bring-up for Tears of the Kingdom Switch 2 Edition” · 12 Dec 2026
+- [#861](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/861) “android/input: add per-controller button mappings and quick face-layout presets (#634)” · 12 Dec 2026
 - [#943](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/943) “Fix the Android translator NativeAOT build” · 11 Dec 2026
 - [#942](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/942) “Drop obsolete shader prewarm records” · 11 Dec 2026
 - [#941](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/941) “Support Pokopia 3.0.0 alongside 2.0.1” · 11 Dec 2026
@@ -197,16 +207,6 @@
 - [#925](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/925) “Port Unity vblank and Android display pacing” · 9 Dec 2026
 - [#924](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/924) “Port elapsed-time stepping for Zelda” · 9 Dec 2026
 - [#923](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/923) “Support sibling program assets in Android packs” · 9 Dec 2026
-- [#922](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/922) “Apply explicit WriteTexels regions to GPU-written Vulkan images” · 9 Dec 2026
-- [#921](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/921) “Back large Android module BSS with sparse files on request” · 9 Dec 2026
-- [#918](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/918) “Read BioShock Infinite UE3 caches and id Tech IDCL render programs” · 9 Dec 2026
-- [#917](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/917) “Read DRP v4, DMXM, VPAK and loose NVN shader resources” · 9 Dec 2026
-- [#912](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/912) “Resolve NVN2 tessellation modes for Vulkan patch draws” · 9 Dec 2026
-- [#909](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/909) “Read Unity NVN2 shader programs” · 9 Dec 2026
-- [#908](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/908) “Mount read-only mod overlays for individual DLC indexes” · 9 Dec 2026
-- [#907](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/907) “Keep steady-clock contexts stable across host restarts” · 9 Dec 2026
-- [#906](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/906) “Resolve host return-address frames to the call site” · 9 Dec 2026
-- [#905](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/905) “Validate NVN descriptor pool ranges and registrations” · 9 Dec 2026
 
 ## Issues and pull requests that match our questions
 
@@ -223,8 +223,10 @@ Reports, not facts: what users or developers say, unchecked.
 - [#708](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/708) “Radv support exynos error” · open 28 Nov 2026 · matches "Samsung"
 - [#1](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1) “Adding Polish in the game” · closed 12 Nov 2026 · matches adreno-830, "8 Elite"
 
-## Commits that match our words (132 commits in the window)
+## Commits that match our words (151 commits in the window)
 
+- [5950236170e9](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/5950236170e9ed9ddf1eeba4908a87508344028f) “Merge pull request 'Pad the Vulkan command ring for Qualcomm driver reads' (#948) from android-fixes/port-qualcomm-encoder-ring into android” · 12 Dec 2026 · matches qualcomm-driver
+- [9229607e6360](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/9229607e6360cc9cfba959a6becc9b84b63808f2) “Pad the Vulkan command ring for Qualcomm driver reads” · 12 Dec 2026 · matches qualcomm-driver
 - [64159838d676](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/64159838d676097e3f5b982d75edf06f3013ce79) “Merge pull request 'Frame generation: keep the display at the generated rate, and present times on the refresh grid' (#875) from …” · 8 Dec 2026 · matches frame-generation, "frame generation"
 - [2c4edc88af98](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/2c4edc88af98d0ec0da547148cc8820be38d6feb) “Frame generation: check the display mode again when the rate changes” · 8 Dec 2026 · matches "frame generation"
 - [ec7612a9f0f3](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/ec7612a9f0f36a24590adddcdd6966c464ff65cb) “Frame generation: keep the part of a refresh between present times” · 8 Dec 2026 · matches "frame generation"

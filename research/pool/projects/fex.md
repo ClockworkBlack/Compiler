@@ -13,6 +13,8 @@
 
 ## Releases
 
+- [**FEX-2612.1**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612.1) “FEX Release FEX-2612.1” · 11 Dec 2026
+  - Minor point release. · Linux: Fixes a hang on fork when DiskCache is enabled · Steam/Linux: Avoid XDG directory to fix games running off long-path microsd cards. · WINE: Fixes CPU core reporting off by one error
 - [**FEX-2612**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612) “FEX Release FEX-2612” · 4 Dec 2026
   - Read the blog post at FEX-Emu's Site! It's the end of the year and we have a new release to gift you. A lot of random bug hunting this month so let's see what changed! Bunches of random JIT stuff Big news on the JIT front this month. This month we added support for the AVX-IFMA, AVX-VNNI-INT8, and …
 - [**FEX-2611.1**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1) “FEX Release FEX-2611.1” · 11 Nov 2026
@@ -31,8 +33,6 @@
   - Read the blog post at FEX-Emu's Site! We're not even going to do an intro this month, we got ourselves some new hardware this month to play with let's go! Various JIT fixes and performance improvements We can't keep getting away with it. An emulator optimizing and fixing bugs in its JIT? Unheard …
 - [**FEX-2604**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2604) “FEX Release FEX-2604” · 9 Apr 2026
   - Read the blog post at FEX-Emu's Site! We were a little bit late this month for this release. Turns out getting distracted trying to hunt bugs for a week does that. Let's jump in to what has changed! More memory savings This month we have had some memory saving changes land, which is vitally …
-- [**FEX-2603**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2603) “FEX Release FEX-2603” · 4 Mar 2026
-  - Read the blog post at FEX-Emu's Site! Welcome back, take off your shoes and relax, it's been a while since our last release. With all of the regression hunting sorted out, we now have around two months worth of changes to go over. Let's jump in to some of the changes that happened! Steamwebhelper …
 
 ## Pull requests and issues the research follows
 
@@ -45,6 +45,9 @@
 
 ## Merged in the last 30 days that match our words
 
+- [#6232](https://github.com/FEX-Emu/FEX/pull/6232) “Errata: Break false data dependency on Oryon-3” · 11 Dec 2026 · matches adreno-830, "Oryon"
+- [#6222](https://github.com/FEX-Emu/FEX/pull/6222) “Signals: Update sa\_mask correctly when entering and leaving signal handlers.” · 10 Dec 2026 · matches gtav-activation, "Rockstar"
+- [#6215](https://github.com/FEX-Emu/FEX/pull/6215) “CPUID: properly report 07h subleaf 1” · 8 Dec 2026 · matches "AVX"
 - [#6195](https://github.com/FEX-Emu/FEX/pull/6195) “Misc: Use software fallback on Oryon only for RDSEED” · 3 Dec 2026 · matches adreno-830, "Oryon"
 - [#6193](https://github.com/FEX-Emu/FEX/pull/6193) “InstcountCI: Fixes AVX-IFMA operations” · 1 Dec 2026 · matches "AVX"
 - [#6190](https://github.com/FEX-Emu/FEX/pull/6190) “AVX-IFMA support” · 1 Dec 2026 · matches "AVX"
@@ -61,6 +64,7 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#5932](https://github.com/FEX-Emu/FEX/issues/5932) “\[Diablo II: Resurrected\]: \[fails to start\]” · open 9 Dec 2026 · matches windows-arm, "arm64ec"
 - [#5948](https://github.com/FEX-Emu/FEX/issues/5948) “Upgrade x86 CI machine to Zen 6 when a suitable platform is available” · open 1 Dec 2026 · matches "AVX"
 - [#6188](https://github.com/FEX-Emu/FEX/pull/6188) “Misc: Split RDRAND and RDSEED CPU features” · closed 30 Nov 2026 · matches adreno-830, "Oryon"
 - [#5993](https://github.com/FEX-Emu/FEX/issues/5993) “Implement AVX for Wow64 wine” · closed 30 Nov 2026 · matches windows-arm, "arm64ec", "AVX"

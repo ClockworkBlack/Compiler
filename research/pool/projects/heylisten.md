@@ -31,12 +31,12 @@
 
 - [#50](https://github.com/Sacrappy/HeyListen/issues/50) issue: **closed** 20 Nov 2026 · “Grass doesnt have animations when you cut them” · cited in research/objects/sources.md
 - [#66](https://github.com/Sacrappy/HeyListen/issues/66) issue: **closed** 20 Nov 2026 · “Market: one-frame flashes after arriving (banners black for a frame, bloom around Navi) on RADV, RX 9070 XT” · cited in research/objects/sources.md
-- [#67](https://github.com/Sacrappy/HeyListen/issues/67) issue: **open** 20 Nov 2026 · “Visual glitches on gpus without mesh shaders” · cited in research/objects/sources.md
-- [#93](https://github.com/Sacrappy/HeyListen/issues/93) issue: **open** 24 Nov 2026 · “Flickering at night / dark scene” · cited in research/objects/sources.md
-- [#112](https://github.com/Sacrappy/HeyListen/issues/112) issue: **open** 1 Dec 2026 · “Weird black flickering while changing items” · cited in research/objects/sources.md
+- [#67](https://github.com/Sacrappy/HeyListen/issues/67) issue: **open** 11 Dec 2026 · “Visual glitches on gpus without mesh shaders” · cited in research/objects/sources.md
+- [#93](https://github.com/Sacrappy/HeyListen/issues/93) issue: **closed** 10 Dec 2026 · “Flickering at night / dark scene” · cited in research/objects/sources.md
+- [#112](https://github.com/Sacrappy/HeyListen/issues/112) issue: **open** 11 Dec 2026 · “Weird black flickering while changing items” · cited in research/objects/sources.md
 
 ## Code the research quotes
 
 The latest commit that touched each file on its branch.
 
-- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 5 Dec 2026 “perf(vk): small render-target images wait longer in the pool (64 MB), the collection skips …” · quoted in research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md
+- [`docs/SWITCHES.md` on main](https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md): 12 Dec 2026 “perf(vk): Windows' all-zero check skips the pages nothing touched (after Longshot de091ae29)” · quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md

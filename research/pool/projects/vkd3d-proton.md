@@ -43,6 +43,7 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#3573](https://github.com/HansKristian-Work/vkd3d-proton/issues/3573) “Workaround meant for UE5 globally disables mesh shaders if there is no bary support ("Mesh shaders are supported, but not barycentrics. …” · open 11 Dec 2026 · matches "mesh"
 - [#1712](https://github.com/HansKristian-Work/vkd3d-proton/issues/1712) “Cyberpunk 2077 2.0 Stuttering performance” · closed 2 Dec 2026 · matches "mesh"
 - [#1298](https://github.com/HansKristian-Work/vkd3d-proton/issues/1298) “Warhammer Darktide Mesh Issues” · closed 30 Nov 2026 · matches "mesh"
 - [#3539](https://github.com/HansKristian-Work/vkd3d-proton/issues/3539) “DXGI: dxgi\_vk\_swap\_chain\_create\_surface rejects mode-less Xlib (Xvfb) presentation — reproduces on 3.1.0, 3.2.0 and master; fine under …” · closed 29 Nov 2026 · matches "GTA"

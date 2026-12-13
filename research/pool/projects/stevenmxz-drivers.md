@@ -37,6 +37,8 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#16](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/16) “\[Bug\] Dying Light 2: Ray Traced Shadows broken on Adreno 840 (missing shadows, neon green/orange light bleed)” · open 11 Dec 2026 · matches adreno-830, d3d12-arm, ocarina-picture
+- [#15](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/15) “Crash on startup with Adreno 825 using Rutabaga v3 drivers” · open 11 Dec 2026 · matches adreno-830
 - [#12](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/12) “Request: full v891.17 driver” · closed 1 Dec 2026 · matches adreno-830
 - [#9](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/9) “Screen freeze (GPU hang) after 30–60 mins on Turnip v40” · open 25 Nov 2026 · matches adreno-830, d3d12-arm, windows-arm
 - [#10](https://github.com/StevenMXZ/Adreno-Tools-Drivers/issues/10) “\[Adreno 840\] Distant terrain/objects blinking black in Sekiro” · open 25 Nov 2026 · matches adreno-830, ocarina-picture
@@ -45,4 +47,4 @@ Reports, not facts: what users or developers say, unchecked.
 
 The latest commit that touched each file on its branch.
 
-- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 26 Nov 2026 “Update A825 GPU profile using Mesa MR !46716” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md
+- [`CREDITS.md` on A8xx](https://github.com/StevenMXZ/Adreno-Tools-Drivers/blob/A8xx/CREDITS.md): 12 Dec 2026 “turnip: build A7xx, A7xx OneUI, A8xx, A8xx Patched and Unified” · quoted in research/fps/notes/ocarina-adreno830-driver-mesh.md, research/turnip-adreno830/sources.md

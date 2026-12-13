@@ -44,19 +44,6 @@
 - [#546](https://github.com/enjoyerofslop/droidplay-core/pull/546) “Android: the GPU-written first timestamp is off by default (it slowed Link's Awakening on a Galaxy S25 Edge from 49 to 35 fps)” · 17 Nov 2026 · matches adreno-830
 - [#481](https://github.com/enjoyerofslop/droidplay-core/pull/481) “Android: a texture flush that meets a submission in flight no longer deadlocks with the Vulkan replay (TotK save hang, #457)” · 14 Nov 2026 · matches adreno-830
 - [#456](https://github.com/enjoyerofslop/droidplay-core/pull/456) “Game Status for 0.8.7: TTYD no longer waits on #337, Skyrim adds a Thor Pro run with #448 and #453, Crash Bandicoot boots” · 13 Nov 2026 · matches ocarina-picture
-- [#411](https://github.com/enjoyerofslop/droidplay-core/pull/411) “Android: task / mesh kernels in compute form store their attributes and read their payload in place (Ocarina of Time's foliage kernels −38 …” · 12 Nov 2026 · matches adreno-830
-- [#375](https://github.com/enjoyerofslop/droidplay-core/pull/375) “Android: compute dispatches are ordered by the game's barriers, not a full barrier before and after each (Ocarina of Time −2.5 % GPU on an …” · 12 Nov 2026 · matches adreno-830, ocarina-picture
-- [#374](https://github.com/enjoyerofslop/droidplay-core/pull/374) “Android: Ocarina of Time leaves its occlusion queries out, which cost more than the culling saved on an Adreno 830 (DM\_VK\_OCCLUSION)” · 12 Nov 2026 · matches adreno-830, ocarina-picture
-- [#370](https://github.com/enjoyerofslop/droidplay-core/pull/370) “A host write into guest memory no longer scans every pool range: Ocarina of Time's completion thread keeps up with the GPU” · 12 Nov 2026 · matches firmware
-- [#363](https://github.com/enjoyerofslop/droidplay-core/pull/363) “Android: texture slots in stencil mode read the stencil, so Xenoblade Chronicles 2 and 3 are lit without a stipple or stripes” · 12 Nov 2026 · matches adreno-830
-- [#348](https://github.com/enjoyerofslop/droidplay-core/pull/348) “Xenoblade Chronicles 2 is In-game, blocked on Android (Galaxy S25 Edge and Z Flip 7: no characters drawn)” · 12 Nov 2026 · matches adreno-830
-- [#347](https://github.com/enjoyerofslop/droidplay-core/pull/347) “Xenoblade Chronicles 3 is In-game, blocked on Android (Galaxy S25 Edge and Z Flip 7: no characters in gameplay, world striped)” · 12 Nov 2026 · matches adreno-830
-- [#346](https://github.com/enjoyerofslop/droidplay-core/pull/346) “Donkey Kong Country Returns HD is In-game on Android (Galaxy S25 Edge, 1-1 at 60 fps)” · 12 Nov 2026 · matches adreno-830
-- [#344](https://github.com/enjoyerofslop/droidplay-core/pull/344) “Blasphemous 2 is In-game on Android (Galaxy S25 Edge, into the weapon room at 60 fps)” · 12 Nov 2026 · matches adreno-830
-- [#343](https://github.com/enjoyerofslop/droidplay-core/pull/343) “Octopath Traveler II is Playable – major issues on Android (Galaxy S25 Edge and Z Flip 7, through Hikari's first battle)” · 12 Nov 2026 · matches adreno-830
-- [#342](https://github.com/enjoyerofslop/droidplay-core/pull/342) “Android: task and mesh draws run in compute form on Qualcomm's driver, so Ocarina of Time's distant canopy isn't torn on the Adreno 840” · 12 Nov 2026 · matches ocarina-picture
-- [#319](https://github.com/enjoyerofslop/droidplay-core/pull/319) “Android: a prof\_now frame's pass timestamps after the pass ends, and pieces of a cut pass marked and summed” · 12 Nov 2026 · matches adreno-830
-- [#172](https://github.com/enjoyerofslop/droidplay-core/pull/172) “Android: task / mesh draws in compute form on a GPU without VK\_EXT\_mesh\_shader” · 12 Nov 2026 · matches adreno-830
 
 ## Issues and pull requests that match our questions
 

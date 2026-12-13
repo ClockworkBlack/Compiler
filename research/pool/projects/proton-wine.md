@@ -63,6 +63,7 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#168](https://github.com/GameNative/proton-wine/pull/168) “android: take the Windows language from LC\_ALL” · open 12 Dec 2026 · matches windows-arm, "arm64ec"
 - [#167](https://github.com/GameNative/proton-wine/pull/167) “ntdll: retry free-area search within the effective address bounds” · open 12 Dec 2026 · matches "arm64ec"
 - [#159](https://github.com/GameNative/proton-wine/pull/159) “ci: Proton packages are version 2” · closed 3 Dec 2026 · matches windows-arm, "arm64ec"
 - [#154](https://github.com/GameNative/proton-wine/pull/154) “mfreadwrite: use system-memory video samples for Mokoko X” · open 29 Nov 2026 · matches "arm64ec"

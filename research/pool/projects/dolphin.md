@@ -33,19 +33,21 @@
 - [#14899](https://github.com/dolphin-emu/dolphin/pull/14899) pull request: **merged** 4 Oct 2026 · “VideoCommon: Work around Adreno TEV zero input miscompilation” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md
 - [#14958](https://github.com/dolphin-emu/dolphin/pull/14958) pull request: **merged** 31 Oct 2026 · “Vulkan: Allow custom drivers on Mali devices” · cited in research/adreno-830/notes/emulator-ecosystem.md
 - [#15071](https://github.com/dolphin-emu/dolphin/pull/15071) pull request: **merged** 2 Dec 2026 · “Android: Allow custom drivers regardless of GPU vendor” · cited in research/adreno-830/notes/emulator-ecosystem.md, research/adreno-830/notes/verification/emulator-ecosystem.verify.md
+- [#15089](https://github.com/dolphin-emu/dolphin/pull/15089) pull request: **open** 5 Dec 2026 · “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” · cited in chain-inbox/pool/README.md, chain-inbox/pool/pool.json
 
 ## Merged in the last 30 days that match our words
 
 - [#15050](https://github.com/dolphin-emu/dolphin/pull/15050) “Android: Add hotkey for opening the emulation menu” · 29 Nov 2026 · matches "Android"
 - [#15051](https://github.com/dolphin-emu/dolphin/pull/15051) “Android: Fix online system update after disc system update” · 25 Nov 2026 · matches "Android"
-- [#15011](https://github.com/dolphin-emu/dolphin/pull/15011) “DolphinQt: Fix use-after-free of FilesystemWidget context menu” · 13 Nov 2026 · matches gtav-activation
 - [#14976](https://github.com/dolphin-emu/dolphin/pull/14976) “WiimoteDevice: Don't send output reports to a null HID source” · 13 Nov 2026 · matches "Snapdragon", "Android"
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#15089](https://github.com/dolphin-emu/dolphin/pull/15089) “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” · open 5 Dec 2026 · matches "Android"
+- [#14721](https://github.com/dolphin-emu/dolphin/pull/14721) “Android: Set refresh rate to match the game” · open 8 Dec 2026 · matches "Android"
+- [#14561](https://github.com/dolphin-emu/dolphin/pull/14561) “Android: Improve NAND import progress dialog” · open 8 Dec 2026 · matches "Android"
+- [#15100](https://github.com/dolphin-emu/dolphin/pull/15100) “Nextgen/android ci baseline” · closed 7 Dec 2026 · matches "Android"
 - [#15062](https://github.com/dolphin-emu/dolphin/pull/15062) “Replace mbedTLS with wolfSSL” · open 5 Dec 2026 · matches "Android"
 - [#15078](https://github.com/dolphin-emu/dolphin/pull/15078) “DSP: ARAM cleanups.” · open 2 Dec 2026 · matches memory
 - [#15069](https://github.com/dolphin-emu/dolphin/pull/15069) “InputCommon/GCAdapter: Majorly overhauled to separate libUSB and Android code.” · open 27 Nov 2026 · matches "Android"

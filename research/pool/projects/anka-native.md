@@ -30,22 +30,22 @@
 
 - [#6](https://github.com/EddizEge/AnkaNative/issues/6) issue: **open** 15 Nov 2026 · “Objects invisible and see through walls in oot” · cited in research/objects/sources.md
 - [#10](https://github.com/EddizEge/AnkaNative/issues/10) issue: **open** 15 Nov 2026 · “\[OOT\] Stutters That Flash HQ” · cited in research/objects/sources.md
-- [#11](https://github.com/EddizEge/AnkaNative/pull/11) pull request: **open** 28 Nov 2026 · “Android (Adreno): free pool memory the driver kept, memory report and texture-pool count” · cited in research/07-closing-open-challenges-banana-anka.md
+- [#11](https://github.com/EddizEge/AnkaNative/pull/11) pull request: **open** 9 Dec 2026 · “Android (Adreno): free pool memory the driver kept, memory report and texture-pool count” · cited in research/07-closing-open-challenges-banana-anka.md
 - [#12](https://github.com/EddizEge/AnkaNative/issues/12) issue: **open** 15 Nov 2026 · “OoT 0400486024DEC000 crashes on boot, SIGSEGV main+0x4efb7c (Adreno 830, Turnip v32)” · cited in research/07-closing-open-challenges-banana-anka.md, research/fps/notes/prior-ocarina.md
 - [#14](https://github.com/EddizEge/AnkaNative/issues/14) issue: **open** 15 Nov 2026 · “The FPS is extremely low” · cited in research/objects/sources.md
 - [#15](https://github.com/EddizEge/AnkaNative/issues/15) issue: **closed** 27 Nov 2026 · “Android 12” · cited in research/06-switch-2-games-natively-alongside-windows-stack.md
 - [#16](https://github.com/EddizEge/AnkaNative/issues/16) issue: **open** 27 Nov 2026 · “Game crash” · cited in research/06-switch-2-games-natively-alongside-windows-stack.md, research/07-closing-open-challenges-banana-anka.md
-- [#19](https://github.com/EddizEge/AnkaNative/pull/19) pull request: **open** 28 Nov 2026 · “Android (Vulkan): retype float-typed sampled bindings of compute shaders fed integer textures” · cited in research/objects/sources.md
+- [#19](https://github.com/EddizEge/AnkaNative/pull/19) pull request: **open** 9 Dec 2026 · “Android (Vulkan): retype float-typed sampled bindings of compute shaders fed integer textures” · cited in research/objects/sources.md
 - [#20](https://github.com/EddizEge/AnkaNative/pull/20) pull request: **open** 28 Nov 2026 · “Android (Vulkan): mark mesh shader positions Invariant (white doorway); Vulkan library version 41e379b3dcee” · cited in research/objects/sources.md
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#21](https://github.com/EddizEge/AnkaNative/pull/21) “Android: thermal status and headroom for the frame step's thermal cap, off by default” · open 9 Dec 2026 · matches heat, "Ocarina"
+- [#18](https://github.com/EddizEge/AnkaNative/pull/18) “Android (Vulkan): draw into block-compressed colour targets through an uncompressed shadow” · open 9 Dec 2026 · matches "Ocarina"
+- [#17](https://github.com/EddizEge/AnkaNative/pull/17) “Android (Vulkan): clear integer colour targets instead of dropping them” · open 9 Dec 2026 · matches "Ocarina"
 - [#5](https://github.com/EddizEge/AnkaNative/issues/5) “GPU hang (device lost) when gameplay starts on Adreno 840” · open 30 Nov 2026 · matches "Ocarina"
-- [#21](https://github.com/EddizEge/AnkaNative/pull/21) “Android: thermal status and headroom for the frame step's thermal cap, off by default” · open 28 Nov 2026 · matches heat, "Ocarina"
-- [#18](https://github.com/EddizEge/AnkaNative/pull/18) “Android (Vulkan): draw into block-compressed colour targets through an uncompressed shadow” · open 28 Nov 2026 · matches "Ocarina"
-- [#17](https://github.com/EddizEge/AnkaNative/pull/17) “Android (Vulkan): clear integer colour targets instead of dropping them” · open 28 Nov 2026 · matches "Ocarina"
 - [#2](https://github.com/EddizEge/AnkaNative/issues/2) “Türkçe Dil Desteği” · closed 15 Nov 2026 · matches adreno-830, "8 Elite"
 - [#13](https://github.com/EddizEge/AnkaNative/issues/13) “Always failin at writing shader Library” · closed 11 Nov 2026 · matches "Samsung"
 
