@@ -1,0 +1,515 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 21:40:00 +0000
+Subject: [PATCH] F7 installer: a drive on the USB port may be unplugged, and a
+ low battery pauses the setup
+
+Android's volume daemon ends every process that holds a file, a mapping or
+its working directory on a drive that goes away (vold, ForceUnmount and
+KillProcessesWithOpenFiles: SIGINT, SIGTERM, then SIGKILL). A setup read
+from a drive on the phone's only port therefore died with the drive, and
+the phone could not be charged during an install that outlasts a battery.
+
+With F7 Wine 7022 or later (Wine patch 0019) the installer sets
+WINE_F7_DETACH to the drive's mount point when the setup's files are on a
+drive: Wine then reads them by name and waits for the drive instead of
+holding them open. The installer
+
+- notes the variable at the start, and warns when the game's Wine is older
+  than 7022 and does not know it; the owner's own value, or 0, is kept;
+- looks every thirty seconds, and after each Pause, for what the volume
+  daemon would find: its own processes with a file, a working directory or
+  a mapping on the drive, and writes "nothing holds the drive" or who does;
+- notes the drive going away and coming back (with the time away) in the
+  trace and the strip, and no longer calls the install lost;
+- pauses the setup when the battery is at 15 % or less and not charging
+  (once more at 5 %), with what to do on the pause screen;
+- says on the sheet whether the drive may be unplugged, and that files an
+  earlier try left in E: do not shorten a new run.
+
+A setup whose programs were ended cannot be continued: that is said in the
+sheet and the notes, not worked around.
+
+Rules and their tests: F7InstallerRules (detachValue, wineHasDetach,
+holdsDrive, mapOnDrive, holderWords, driveGoneWords, driveBackWords,
+batteryPause, driveNotice, earlierTryWords).
+---
+ .../java/app/gamenative/f7/F7Installer.kt     | 127 +++++++++++++++--
+ .../app/gamenative/f7/F7InstallerOverlay.kt   |   3 +-
+ .../app/gamenative/f7/F7InstallerRules.kt     | 132 ++++++++++++++++++
+ .../app/gamenative/f7/F7InstallerRulesTest.kt |  80 +++++++++++
+ 4 files changed, 327 insertions(+), 15 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index 734138f..4809190 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -131,7 +131,11 @@ object F7Installer {
+     val status = mutableStateOf("")
+     /** The owner paused the install with the strip's Pause: Wine's programs are stopped until Carry on. */
+     val paused = mutableStateOf(false)
++    /** A line for the pause screen: who holds the drive, or why the app paused the setup. */
++    val pauseNote = mutableStateOf("")
+     @Volatile private var pausedByOwner = false
++    @Volatile private var detachRoot: String? = null
++    @Volatile private var sessionHasDetach: Boolean? = null
+     @Volatile private var busyLine = ""
+     @Volatile private var readTotal = 0L
+     @Volatile private var stoppedSeen = 0
+@@ -203,8 +207,20 @@ object F7Installer {
+             runCatching {
+                 val env = app.gamenative.PluviaApp.xEnvironment
+                 if (on) env?.pauseGameProcesses() else env?.resumeGameProcesses()
+-                F7Trace.step(TAG, if (on) "paused by the owner (the strip's Pause): Wine's programs are stopped until Carry on"
++                F7Trace.step(TAG, if (on) "paused (the strip's Pause, or the app at a low battery): Wine's programs are stopped until Carry on"
+                     else "carried on by the owner: Wine's programs run again")
++                val drive = plan?.let { sessionDrive(it) }
++                if (!on) {
++                    pauseNote.value = ""
++                    if (drive != null && !File(drive).exists()) toast("Installer: the drive is still unplugged. The setup waits for it.")
++                } else if (drive != null) {
++                    // stopped programs keep what they hold: look once they have had time to finish a read
++                    Thread.sleep(1_500)
++                    val words = F7InstallerRules.holderWords(driveHolders(drive), sessionHasDetach)
++                    F7Trace.step(TAG, "paused: $words")
++                    if (pausedByOwner) pauseNote.value = (if (pauseNote.value.isEmpty()) "" else pauseNote.value + "\n") +
++                        words.replaceFirstChar { it.uppercase() }
++                }
+             }.onFailure { F7Trace.fail(TAG, if (on) "pause" else "carry on", it) }
+         }, "F7InstallerPause").start()
+     }
+@@ -640,7 +656,7 @@ object F7Installer {
+             val onPort = F7InstallerRules.onRemovable(src.path) || F7InstallerRules.onRemovable(target.path)
+             F7Trace.step(TAG, "storage: $srcLetter: is on ${F7InstallerRules.storageWords(src.path, srcFs)}, E: on ${F7InstallerRules.storageWords(target.path, targetFs)}; " +
+                 "battery ${if (pct < 0) "unknown" else "$pct %"}, ${if (charging) "charging" else "not charging"}" +
+-                (if (onPort) "; a drive on the USB port must stay plugged in for the whole session; this process " +
++                (if (onPort) "; a drive is on the USB port (whether it may be unplugged: the WINE_F7_DETACH note of this start); this process " +
+                     "${if (hasDriveGroup()) "has" else "LACKS"} the external_storage group that opens it" else ""))
+             F7InstallerRules.fsWarning(targetFs.orEmpty())?.let { F7Trace.step(TAG, "WARNING: E: $it") }
+             F7InstallerRules.batteryWarning(pct, charging, onPort)?.let { F7Trace.step(TAG, "WARNING: $it") }
+@@ -794,6 +810,14 @@ object F7Installer {
+                     notes += "no processor limit: Windows programs see all $total" +
+                         (if (cpusWas.isNullOrBlank()) "" else " (the container's ${F7InstallerRules.CPUS_VAR}=$cpusWas)")
+                 }
++                val detachWas = if (envVars.has(F7InstallerRules.DETACH_VAR)) envVars.get(F7InstallerRules.DETACH_VAR) else null
++                val (detach, detachNote) = F7InstallerRules.detachValue(detachWas, p.exe.path)
++                if (detach != null) envVars.put(F7InstallerRules.DETACH_VAR, detach) else envVars.remove(F7InstallerRules.DETACH_VAR)
++                detachRoot = detach
++                sessionHasDetach = F7InstallerRules.wineHasDetach(container?.wineVersion)
++                if (detachNote.isNotEmpty()) notes += detachNote +
++                    (if (detach != null && sessionHasDetach == false) ". WARNING: this game's Wine, ${container?.wineVersion}, is older than " +
++                        "${F7InstallerRules.F7_WINE_DETACH} and does not know the variable" else "")
+                 if (p.skipRedist) {
+                     envVars.put("WINE_F7_STUB", "dxwebsetup.exe")
+                     notes += "WINE_F7_STUB=dxwebsetup.exe (an F7 Wine with patch 0015 ends it with exit code 0; on an older Wine this app ends it when it appears)"
+@@ -815,6 +839,46 @@ object F7Installer {
+ 
+     @Volatile private var sessionHelpers: String? = null
+ 
++    /**
++     * What Android's volume daemon would find on [drive]: every process of this app (Wine's programs are its
++     * children) with an open file, its working directory or a mapping there. Those are the processes it ends when
++     * the drive goes away. Nothing is opened on the drive for this look.
++     */
++    private fun driveHolders(drive: String): List<F7InstallerRules.Holder> {
++        val found = ArrayList<F7InstallerRules.Holder>()
++        val roots = F7InstallerRules.driveRoots(drive)
++        fun onDrive(path: String) = roots.any { F7InstallerRules.holdsDrive(path, it) }
++        File("/proc").list()?.forEach { name ->
++            val pid = name.toIntOrNull() ?: return@forEach
++            val fds = File("/proc/$pid/fd").list() ?: return@forEach
++            var what = ""
++            for (fd in fds) {
++                val target = runCatching { Os.readlink("/proc/$pid/fd/$fd") }.getOrNull() ?: continue
++                if (onDrive(target)) {
++                    what = "file " + target.substringAfterLast('/')
++                    break
++                }
++            }
++            if (what.isEmpty()) {
++                val cwd = runCatching { Os.readlink("/proc/$pid/cwd") }.getOrNull()
++                if (cwd != null && onDrive(cwd)) what = "working directory"
++            }
++            if (what.isEmpty()) {
++                val mapped = runCatching { File("/proc/$pid/maps").readText() }.getOrNull()?.let { text -> roots.firstNotNullOfOrNull { F7InstallerRules.mapOnDrive(text, it) } }
++                if (mapped != null) what = "mapping " + mapped.substringAfterLast('/')
++            }
++            if (what.isEmpty()) return@forEach
++            val label = if (pid == Process.myPid()) "this app" else runCatching {
++                File("/proc/$pid/cmdline").readText().substringBefore('\u0000').substringAfterLast('\\').substringAfterLast('/')
++            }.getOrDefault("").ifEmpty { "pid $pid" }
++            found += F7InstallerRules.Holder(label, what)
++        }
++        return found
++    }
++
++    /** The drive this session's setup (or, failing that, its E:) is on, or null. */
++    private fun sessionDrive(p: Plan): String? = F7InstallerRules.driveRoot(p.exe.path) ?: F7InstallerRules.driveRoot(p.target.path)
++
+     private fun appConfigDir(context: Context): File = File(ImageFs.find(context).rootDir, "home/xuser/.fex-emu/AppConfig")
+ 
+     /** Removes the per-program FEX files the last installer session wrote; files GameNative or the owner put there stay. */
+@@ -1071,7 +1135,9 @@ object F7Installer {
+         var lastTarget = 0L
+         var slowWalk = false
+         var lastHostAt = SystemClock.elapsedRealtime()
+-        var driveGone = false
++        var driveGoneAt = 0L
++        var batteryPauses = 0
++        var outages = 0
+         var batteryWarned = false
+         var heatWarned = false
+         val unlistedSaid = HashSet<String>()
+@@ -1089,7 +1155,23 @@ object F7Installer {
+                 val rate = F7InstallerRules.rateMbPerSecond(0, (lastFree - free).coerceAtLeast(0), now - lastAt)
+                 lastFree = free
+                 lastAt = now
+-                val line = (if (pausedByOwner) "Paused" else "Installing") +
++                val drive = sessionDrive(p)
++                if (drive != null) {
++                    val gone = !File(drive).exists()
++                    if (gone && driveGoneAt == 0L) {
++                        driveGoneAt = now
++                        outages++
++                        val words = F7InstallerRules.driveGoneWords(detachRoot != null, sessionHasDetach, F7InstallerRules.onRemovable(p.target.path))
++                        F7Trace.step(TAG, "WARNING: $words (drives mounted now: ${removableVolumes(context).joinToString { it.second.path }.ifEmpty { "none" }})")
++                        toast("Installer: $words.")
++                    } else if (!gone && driveGoneAt != 0L) {
++                        val words = F7InstallerRules.driveBackWords(now - driveGoneAt)
++                        driveGoneAt = 0L
++                        F7Trace.step(TAG, "$words (time away number $outages of this session)")
++                        toast("Installer: $words.")
++                    }
++                }
++                val line = (if (pausedByOwner) "Paused" else if (driveGoneAt != 0L) "Drive unplugged: waiting" else "Installing") +
+                     String.format(Locale.US, if (rate < 10) " · %s written · %.1f MB/s · %s free" else " · %s written · %.0f MB/s · %s free",
+                         gb((free0 - free).coerceAtLeast(0)), rate, gb(free)) +
+                     (if (busyLine.isEmpty() || pausedByOwner) "" else " · $busyLine") + (if (startNotice.isEmpty()) "" else " · ⚠ $startNotice")
+@@ -1105,7 +1187,9 @@ object F7Installer {
+                 scratchPeak = maxOf(scratchPeak, scratch)
+                 val asked = handlerRef.get()?.let { runCatching { F7PadHold.processNames(it, 4_000) }.getOrNull() }
+                 val window = now - lastHostAt
+-                val host = runCatching { hostClause(window) }.getOrElse { "host processes not read (${it.message})" }
++                val host = runCatching { hostClause(window) }.getOrElse { "host processes not read (${it.message})" } +
++                    (if (drive == null) "" else if (driveGoneAt != 0L) "; the drive is unplugged"
++                    else "; " + runCatching { F7InstallerRules.holderWords(driveHolders(drive), sessionHasDetach) }.getOrDefault("the drive's holders were not read"))
+                 lastHostAt = now
+                 // the guest's helper is one of Wine's programs and waits its turn behind the unpackers; /proc never waits
+                 val names = asked ?: hostPrograms.takeIf { it.isNotEmpty() }
+@@ -1150,13 +1234,17 @@ object F7Installer {
+                     F7Trace.step(TAG, "WARNING: $it")
+                     toast("Installer: $it")
+                 }
+-                if (!driveGone && onPort && ((F7InstallerRules.onRemovable(p.exe.path) && !p.exe.isFile) ||
+-                        (F7InstallerRules.onRemovable(p.target.path) && !p.target.isDirectory))) {
+-                    driveGone = true
+-                    F7Trace.fail(TAG, "the USB drive is gone: " + (if (!p.exe.isFile) "${p.exe.path} is no longer there" else "${p.target.path} is no longer there") +
+-                        " (mounted now: ${removableVolumes(context).joinToString { it.second.path }.ifEmpty { "none" }}). The setup cannot go on: " +
+-                        "what it reads or writes there fails from here")
+-                    toast("Installer: the USB drive is no longer connected. The install cannot finish; end it, plug the drive in and start again.")
++                val canUnplug = detachRoot != null && sessionHasDetach != false && !F7InstallerRules.onRemovable(p.target.path)
++                // once at 15 % and once more at 5 %, so an owner who carries on without charging is not stopped every tick
++                if (charging) batteryPauses = 0
++                val pauseDue = if (batteryPauses == 0) true else batteryPauses == 1 && pct <= 5
++                F7InstallerRules.batteryPause(pct, charging, pausedByOwner, canUnplug)?.takeIf { pauseDue }?.let {
++                    batteryPauses++
++                    F7Trace.step(TAG, "WARNING: $it")
++                    pauseNote.value = "Battery $pct %: paused before the phone switches off. " +
++                        (if (canUnplug) "Unplug the drive, charge, plug it in again." else "Charge without unplugging the drive.")
++                    setPaused(true)
++                    toast("Installer: $it.")
+                 }
+                 if (p.skipRedist && names != null) {
+                     names.filter { it.equals("dxwebsetup.exe", ignoreCase = true) }.distinct().forEach {
+@@ -1224,6 +1312,8 @@ object F7Installer {
+         if (pausedByOwner) runCatching { app.gamenative.PluviaApp.xEnvironment?.resumeGameProcesses() }
+         pausedByOwner = false
+         paused.value = false
++        pauseNote.value = ""
++        detachRoot = null
+         runCatching { handlerRef.get()?.setF7PadHeld(false) }
+         runCatching { context?.let { F7InstallService.stop(it) } }
+         Handler(Looper.getMainLooper()).post {
+@@ -1532,7 +1622,13 @@ object F7Installer {
+                     "; E: ${target.path} on ${F7InstallerRules.storageWords(target.path, targetFs)} with ${gb(free)} free; " +
+                     "memory available ${gb(mem)}; battery ${if (pct < 0) "unknown" else "$pct %"}${if (charging) ", charging" else ""}; All files access ${allFilesAccess()}" +
+                     (if (copy == null) "" else "; a second copy of the setup is on the phone: ${copy.first.path} (${gb(copy.second)})"))
+-                Preflight(container, detection, archives, target, free, mem, newestF7Wine(context), srcFs, targetFs, pct, charging, speed, copy)
++                // files of an earlier try: counted for three seconds at most, as a setup's folder can hold a hundred thousand
++                val until = SystemClock.elapsedRealtime() + 3_000
++                val targetHas = runCatching {
++                    target.walkTopDown().takeWhile { SystemClock.elapsedRealtime() < until }.filter { it.isFile }.sumOf { it.length() }
++                }.getOrDefault(0L)
++                if (targetHas > 0) F7Trace.step(TAG, "pre-flight: E: already holds ${gb(targetHas)} (counted for at most 3 s)")
++                Preflight(container, detection, archives, target, free, mem, newestF7Wine(context), srcFs, targetFs, pct, charging, speed, copy, targetHas)
+             }
+             withContext(Dispatchers.Main) {
+                 if (activity.isFinishing || activity.isDestroyed) return@withContext
+@@ -1561,6 +1657,7 @@ object F7Installer {
+         val charging: Boolean,
+         val readMbS: Double?,
+         val oldCopy: Pair<File, Long>?,
++        val targetHas: Long,
+     )
+ 
+     private fun options(context: Context, activity: Activity, appId: String, exe: File, pre: Preflight) {
+@@ -1574,7 +1671,9 @@ object F7Installer {
+             pre.oldCopy?.let { F7InstallerRules.oldCopyWarning(it.first.path, it.second, spaceShort != null && !F7InstallerRules.onRemovable(pre.target.path)) },
+             F7InstallerRules.fsWarning(pre.targetFs.orEmpty())?.let { "E: $it." },
+             F7InstallerRules.batteryWarning(pre.batteryPct, pre.charging, onPort)?.let { "$it." },
+-            if (onPort) "A drive on the USB port must stay plugged in until the setup has closed: do not move the cable, and unfold or fold the phone gently." else null,
++            F7InstallerRules.driveNotice(F7InstallerRules.onRemovable(exe.path), F7InstallerRules.onRemovable(pre.target.path),
++                F7InstallerRules.wineHasDetach(c.wineVersion), false),
++            F7InstallerRules.earlierTryWords(pre.targetHas),
+             F7InstallerRules.backgroundWarning(batteryExempt(activity)),
+             F7InstallerRules.memoryNotice(pre.mem),
+             F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+index b77e3a4..8445d05 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+@@ -39,7 +39,8 @@ fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit, onPaus
+             modifier = Modifier.fillMaxSize().background(Color(0xE6000000)).clickable { F7Installer.setPaused(false) },
+             contentAlignment = Alignment.Center,
+         ) {
+-            Text("Install paused: Wine's programs are stopped so the phone can cool\n${F7Installer.status.value}\n\nTap to carry on",
++            Text("Install paused: Wine's programs are stopped\n${F7Installer.status.value}" +
++                (if (F7Installer.pauseNote.value.isEmpty()) "" else "\n\n" + F7Installer.pauseNote.value) + "\n\nTap to carry on",
+                 color = Color(0xFFB0C0D0), fontSize = 14.sp)
+         }
+         return
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index 5704b72..a414c5a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -799,6 +799,138 @@ object F7InstallerRules {
+         if (stopped <= 0 || pausedByOwner) null
+         else "guest processes are in Linux stopped (T) state: $stopped of $total Wine programs, and nobody paused the install. They are being resumed (SIGCONT)"
+ 
++    // ---- a drive that may be unplugged (F7 Wine 7022, WINE_F7_DETACH) ----
++
++    const val DETACH_VAR = "WINE_F7_DETACH"
++
++    /** The first F7 Wine that does not hold a drive's files open (patch 0019). */
++    const val F7_WINE_DETACH = 7022
++
++    /** At this battery level, with nothing charging the phone, the setup is paused. */
++    const val BATTERY_PAUSE_PERCENT = 15
++
++    /** The mount point of the drive [path] is on ("/mnt/media_rw/1234-ABCD"), or null on the phone's own storage. */
++    @JvmStatic
++    fun driveRoot(path: String): String? {
++        if (!onRemovable(path)) return null
++        val parts = path.split('/')
++        return when {
++            path.startsWith("/mnt/media_rw/") && parts.size >= 4 && parts[3].isNotEmpty() -> "/mnt/media_rw/" + parts[3]
++            path.startsWith("/storage/") && parts.size >= 3 && parts[2].isNotEmpty() -> "/storage/" + parts[2]
++            else -> null
++        }
++    }
++
++    /**
++     * What WINE_F7_DETACH is set to, and a note for the trace. Android's volume daemon ends every process that
++     * still has a file, a mapping or a working directory on a drive when the drive goes away; with this variable an
++     * F7 Wine from 7022 keeps none there for what it only reads, and a read waits for the drive. The owner's own
++     * value in the container is kept; "0", "off" or nothing switches it off.
++     */
++    @JvmStatic
++    fun detachValue(typed: String?, setupPath: String): Pair<String?, String> {
++        if (typed != null) {
++            val t = typed.trim()
++            return if (t.isEmpty() || t == "0" || t.equals("off", ignoreCase = true)) {
++                null to "$DETACH_VAR is switched off in the container: files on the drive are held open, and Android ends the setup if the drive is unplugged"
++            } else {
++                t to "$DETACH_VAR=$t is the container's own and is kept"
++            }
++        }
++        val drive = driveRoot(setupPath) ?: return null to ""
++        return drive to "$DETACH_VAR=$drive (F7 Wine $F7_WINE_DETACH and later: what the setup reads from the drive is not held open, " +
++            "so the drive can be unplugged and the setup waits for it; an older Wine holds the files open)"
++    }
++
++    /** Whether F7 Wine [wineVersion] has the drive mode: true, false, or null when it is not an F7 Wine by its name. */
++    @JvmStatic
++    fun wineHasDetach(wineVersion: String?): Boolean? = f7WineCode(wineVersion)?.let { it >= F7_WINE_DETACH }
++
++    /**
++     * Both places Android mounts the drive of [drive] at: "/mnt/media_rw/<id>" and "/storage/<id>". Its volume
++     * daemon looks for holders of each when the drive goes away, so the installer's look takes both.
++     */
++    @JvmStatic
++    fun driveRoots(drive: String): List<String> {
++        val id = drive.trimEnd('/').substringAfterLast('/')
++        return if (id.isEmpty()) listOf(drive) else listOf("/mnt/media_rw/$id", "/storage/$id")
++    }
++
++    /** Whether a /proc link or a mapped path is on the drive at [drive]. */
++    @JvmStatic
++    fun holdsDrive(target: String, drive: String): Boolean {
++        val d = drive.trimEnd('/')
++        return d.isNotEmpty() && (target == d || target.startsWith("$d/"))
++    }
++
++    /** The first path of a /proc/<pid>/maps text that is on the drive, or null. */
++    @JvmStatic
++    fun mapOnDrive(maps: String, drive: String): String? = maps.lineSequence()
++        .mapNotNull { line -> line.indexOf('/').takeIf { it >= 0 }?.let { line.substring(it).trim() } }
++        .firstOrNull { holdsDrive(it, drive) }
++
++    /** A program that has something on the drive, and what: "file big.bin", "mapping setup.exe", "working directory". */
++    class Holder(val name: String, val what: String)
++
++    /**
++     * What Android's volume daemon would find: the same look it takes before it signals a process (its open
++     * files, mappings and working directory). With none, the drive can go and come back.
++     */
++    @JvmStatic
++    fun holderWords(holders: List<Holder>, hasDetach: Boolean?): String = when {
++        holders.isEmpty() && hasDetach == false ->
++            "nothing holds the drive right now, but this game's Wine is older than $F7_WINE_DETACH: what the setup reads next fails if the drive is unplugged"
++        holders.isEmpty() -> "nothing holds the drive: it can be unplugged and plugged in again, and the setup waits for it"
++        else -> "${holders.size} program${if (holders.size == 1) " holds" else "s hold"} the drive, and Android ends " +
++            (if (holders.size == 1) "it" else "them") + " if it is unplugged: " +
++            holders.take(4).joinToString("; ") { "${it.name} (${it.what})" } + (if (holders.size > 4) "; and ${holders.size - 4} more" else "")
++    }
++
++    /** What the trace and the strip say when the drive goes away. */
++    @JvmStatic
++    fun driveGoneWords(detach: Boolean, hasDetach: Boolean?, targetOnDrive: Boolean): String = when {
++        targetOnDrive -> "the drive is unplugged and E: is on it: what the setup writes there is held open, so Android ends the setup's programs. " +
++            "End the session, plug the drive in and start the setup again"
++        detach && hasDetach != false -> "the drive is unplugged: the setup waits for it. Plug it in again to carry on" +
++            (if (hasDetach == null) " (this holds on F7 Wine $F7_WINE_DETACH or later)" else "")
++        else -> "the drive is unplugged and this session holds its files open" +
++            (if (hasDetach == false) " (this game's Wine is older than $F7_WINE_DETACH)" else "") +
++            ": Android ends the setup's programs. End the session, plug the drive in and start the setup again"
++    }
++
++    @JvmStatic
++    fun driveBackWords(awayMs: Long): String = "the drive is back after ${(awayMs / 1000).coerceAtLeast(0)} s: the setup carries on"
++
++    /** Null, or why the setup is being paused: the battery is nearly empty and nothing charges the phone. */
++    @JvmStatic
++    fun batteryPause(percent: Int, charging: Boolean, paused: Boolean, canUnplug: Boolean): String? =
++        if (paused || charging || percent !in 1..BATTERY_PAUSE_PERCENT) null
++        else "the battery is at $percent % and not charging, so the setup is paused before the phone switches off in the middle of it. " +
++            (if (canUnplug) "Unplug the drive, charge the phone, plug the drive in again, then tap the dark screen to carry on"
++            else "Charge the phone without unplugging the drive (a USB-C hub that passes power through, or a wireless charger), then tap the dark screen to carry on")
++
++    /** What the sheet says about a drive on the phone's port, before the setup starts. */
++    @JvmStatic
++    fun driveNotice(setupOnDrive: Boolean, targetOnDrive: Boolean, hasDetach: Boolean?, detachOff: Boolean): String? = when {
++        !setupOnDrive && !targetOnDrive -> null
++        targetOnDrive -> "E: is on the drive: what the setup writes there is held open, so the drive must stay plugged in until the setup has closed. " +
++            "Do not move the cable, and unfold or fold the phone gently."
++        detachOff -> "The drive must stay plugged in until the setup has closed ($DETACH_VAR is switched off in the container)."
++        hasDetach == false -> "The drive must stay plugged in until the setup has closed: this game's Wine holds its files open, and Android ends " +
++            "the setup if the drive goes away. F7 Wine $F7_WINE_DETACH or later lets the setup wait for the drive instead."
++        else -> "The drive may be unplugged while the setup runs, to charge the phone or by accident: the setup waits until it is plugged in again" +
++            (if (hasDetach == null) " (F7 Wine $F7_WINE_DETACH or later)" else "") + ". Press Pause first when you can. " +
++            "What cannot be carried on is a setup whose programs were ended (the app closed, the phone restarted or its battery empty): " +
++            "that one starts again from the beginning."
++    }
++
++    /** Null, or what to say when E: already holds files of an earlier try. */
++    @JvmStatic
++    fun earlierTryWords(bytes: Long): String? = if (bytes < (64L shl 20)) null else
++        String.format(Locale.US, "E: already holds %.1f GB of an earlier try. ", bytes / GB) +
++            "A setup whose programs were ended cannot carry on where it stopped: it starts from the beginning and writes over these files. " +
++            "Deleting them first (Install folder E: › Delete what is installed in E:) gives the setup the free space it asks for."
++
+     // ---- space: the setup's own message, and an old copy of the setup ----
+ 
+     /**
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index 0d79efc..95cb2e1 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -591,4 +591,84 @@ class F7InstallerRulesTest {
+         assertFalse(F7InstallerRules.hostClause(server, 0, 1, 0, 0, emptyList(), 0, 30_000).contains("busiest"))
+         assertEquals("wineserver: no such process", F7InstallerRules.hostClause(null, 0, 0, 0, 0, emptyList(), 0, 30_000))
+     }
++
++    @Test
++    fun `a drive's mount point is found for the Wine variable`() {
++        assertEquals("/mnt/media_rw/1A2B-3C4D", F7InstallerRules.driveRoot("/mnt/media_rw/1A2B-3C4D/Games/Setup/setup.exe"))
++        assertEquals("/storage/1A2B-3C4D", F7InstallerRules.driveRoot("/storage/1A2B-3C4D/setup.exe"))
++        assertNull(F7InstallerRules.driveRoot("/storage/emulated/0/Download/setup.exe"))
++        assertNull(F7InstallerRules.driveRoot("/data/user/0/app.gamenative.f7/files/x"))
++        val (value, note) = F7InstallerRules.detachValue(null, "/mnt/media_rw/1A2B-3C4D/Games/setup.exe")
++        assertEquals("/mnt/media_rw/1A2B-3C4D", value)
++        assertTrue(note.contains("7022"))
++        assertNull(F7InstallerRules.detachValue(null, "/storage/emulated/0/Download/setup.exe").first)
++        assertNull(F7InstallerRules.detachValue("0", "/mnt/media_rw/1A2B-3C4D/setup.exe").first)
++        assertNull(F7InstallerRules.detachValue("off", "/mnt/media_rw/1A2B-3C4D/setup.exe").first)
++        assertEquals("/mnt/x", F7InstallerRules.detachValue("/mnt/x", "/mnt/media_rw/1A2B-3C4D/setup.exe").first)
++    }
++
++    @Test
++    fun `the Wine that waits for a drive is 7022 or later`() {
++        assertEquals(true, F7InstallerRules.wineHasDetach("proton-11.0-2-arm64ec-7022"))
++        assertEquals(false, F7InstallerRules.wineHasDetach("proton-11.0-2-arm64ec-7021"))
++        assertNull(F7InstallerRules.wineHasDetach("proton-11.0-2-arm64ec-13"))
++        assertNull(F7InstallerRules.wineHasDetach(null))
++    }
++
++    @Test
++    fun `what holds a drive is read the way Android reads it`() {
++        val drive = "/mnt/media_rw/1A2B-3C4D"
++        assertTrue(F7InstallerRules.holdsDrive("/mnt/media_rw/1A2B-3C4D/Games/a.bin", drive))
++        assertTrue(F7InstallerRules.holdsDrive("/mnt/media_rw/1A2B-3C4D", drive))
++        assertFalse(F7InstallerRules.holdsDrive("/mnt/media_rw/1A2B-3C4DX/a.bin", drive))
++        assertFalse(F7InstallerRules.holdsDrive("/data/data/app/files/tmp/f7src-1-2 (deleted)", drive))
++        val maps = "7f00-7f10 r--p 00000000 fe:30 12 /data/app/lib/libc.so\n" +
++            "7f20-7f30 r--p 00000000 08:11 99 /mnt/media_rw/1A2B-3C4D/Games/setup.exe\n7f40-7f50 rw-p 00000000 00:00 0 [heap]\n"
++        assertEquals("/mnt/media_rw/1A2B-3C4D/Games/setup.exe", F7InstallerRules.mapOnDrive(maps, drive))
++        assertNull(F7InstallerRules.mapOnDrive("7f00-7f10 r--p 00000000 fe:30 12 /data/app/lib/libc.so\n", drive))
++        assertTrue(F7InstallerRules.holderWords(emptyList(), true).contains("can be unplugged"))
++        assertTrue(F7InstallerRules.holderWords(emptyList(), false).contains("older than 7022"))
++        val one = F7InstallerRules.holderWords(listOf(F7InstallerRules.Holder("wineserver", "file big.bin")), true)
++        assertTrue(one.contains("1 program holds the drive") && one.contains("wineserver (file big.bin)"))
++        val six = F7InstallerRules.holderWords((1..6).map { F7InstallerRules.Holder("p$it.exe", "file a") }, true)
++        assertTrue(six.contains("6 programs hold") && six.contains("and 2 more"))
++    }
++
++    @Test
++    fun `a drive that goes away is told by what this session can do about it`() {
++        assertTrue(F7InstallerRules.driveGoneWords(true, true, false).contains("the setup waits"))
++        assertTrue(F7InstallerRules.driveGoneWords(true, null, false).contains("7022 or later"))
++        assertTrue(F7InstallerRules.driveGoneWords(true, false, false).contains("Android ends"))
++        assertTrue(F7InstallerRules.driveGoneWords(false, true, false).contains("Android ends"))
++        assertTrue(F7InstallerRules.driveGoneWords(true, true, true).contains("E: is on it"))
++        assertTrue(F7InstallerRules.driveBackWords(42_000).contains("42 s"))
++        assertNull(F7InstallerRules.driveNotice(false, false, true, false))
++        assertTrue(F7InstallerRules.driveNotice(true, false, true, false)!!.contains("may be unplugged"))
++        assertTrue(F7InstallerRules.driveNotice(true, false, false, false)!!.contains("must stay plugged in"))
++        assertTrue(F7InstallerRules.driveNotice(true, true, true, false)!!.contains("E: is on the drive"))
++        assertTrue(F7InstallerRules.driveNotice(true, false, true, true)!!.contains("switched off"))
++    }
++
++    @Test
++    fun `a nearly empty battery pauses the setup once`() {
++        assertNull(F7InstallerRules.batteryPause(16, false, false, true))
++        assertNull(F7InstallerRules.batteryPause(10, true, false, true))
++        assertNull(F7InstallerRules.batteryPause(10, false, true, true))
++        assertNull(F7InstallerRules.batteryPause(-1, false, false, true))
++        assertTrue(F7InstallerRules.batteryPause(15, false, false, true)!!.contains("Unplug the drive, charge"))
++        assertTrue(F7InstallerRules.batteryPause(9, false, false, false)!!.contains("without unplugging"))
++    }
++
++    @Test
++    fun `files of an earlier try are named, and that a setup starts again`() {
++        assertNull(F7InstallerRules.earlierTryWords(10L shl 20))
++        val words = F7InstallerRules.earlierTryWords(61L shl 30)!!
++        assertTrue(words.contains("61.0 GB") && words.contains("starts from the beginning"))
++    }
++
++    @Test
++    fun `the holder look takes both of the drive's mount points`() {
++        assertEquals(listOf("/mnt/media_rw/1A2B-3C4D", "/storage/1A2B-3C4D"), F7InstallerRules.driveRoots("/mnt/media_rw/1A2B-3C4D"))
++        assertEquals(listOf("/mnt/media_rw/1A2B-3C4D", "/storage/1A2B-3C4D"), F7InstallerRules.driveRoots("/storage/1A2B-3C4D/"))
++    }
+ }
+-- 
+2.43.0
+
