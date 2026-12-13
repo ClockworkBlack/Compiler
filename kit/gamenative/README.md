@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Sixty-seven patches (0001–0067) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Sixty-eight patches (0001–0068) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,9 +136,44 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The install that moved, slowly: patch 0068 (13 Dec 2026)
+
+**Written and tested here; not yet run on the phone.** The full review of the second request, with the steps for the phone, is [`../wine/INSTALLER-SPEED.md`](../wine/INSTALLER-SPEED.md).
+
+**Why.** With F7 Wine 7019 the owner's setup got past 0.0 %: it started its 64-bit unpackers (`cls-magic2_x64.exe`, `CLS-srep_x64.exe`, `xtool.exe`, `rpf.exe`) and wrote 1.2–1.3 GB, at 0.3–0.6 MB a second, with the app's swap rising from 70 to 1,158 MB (13 Dec, the owner's account; the logs are not in this repository). Three things in that account have a cause that the code shows:
+
+- **Memory.** A 64-bit unpacker is told of all 15 GB and sizes itself by it: xtool's `-dm50p` is half of what Windows reports as installed memory [doc, xtool's source]. Android cannot give a Wine session that much.
+- **The emulator's settings.** Installer mode put its careful FEX settings in the environment, and FEX ranks the environment above its per-program files [doc, FEX's source], so every unpacker ran with the setup's settings: code checked before every run, no multiblock, the vector and memcpy ordering guards on.
+- **Two set-ups of one launch.** The trace shows Wine set up twice, about two seconds apart; the second one kills the first one's programs and its audio server. The app's X server screen starts a set-up whenever none has *finished*, so a second build of that screen within the first 18 seconds started another [doc, read in the app's code; what rebuilt the screen is not known].
+
+**What 0068 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| Memory | An installer session sets `WINE_F7_MAX_PHYS_RAM_MB` (F7 Wine 7020 obeys it): Windows programs are told of **6 GB** by default; the sheet offers 4 GB, 6 GB, 8 GB and All. A value in the container's own Environment is kept. The sheet, the trace and the strip say when the game's Wine is older than 7020 | `F7InstallerRules.ramCapMb`, `wineNotice`, `F7Installer.applyLaunchEnv` |
+| Unpackers' emulator settings | On an arm64ec Wine the installer's FEX settings go only into the container's `Config.json`, no longer into the environment, and 24 known unpackers each get a per-program file in `imagefs/home/xuser/.fex-emu/AppConfig/` with **FEX's own defaults plus full x87 precision** (**Standard**). The sheet also offers **Careful** (unpackers as the setup, no files) and **Fastest** (memory ordering off as well: can corrupt what a multi-threaded unpacker writes; only by hand). More names: container variable `F7_INSTALLER_HELPERS`, comma-separated. The files are removed at the next session start; a file the owner made is left alone | `F7InstallerRules.helperConfig`, `HELPER_PROGRAMS`, `F7Installer.writeHelperConfigs`, `clearHelperConfigs` |
+| Code checks | **Check code before every run** is now off by default (`mtrack`, FEX's default); on means `full` for the setup only | `F7InstallerRules.smcOf`, the sheet |
+| One set-up per launch | A second build of the X server screen while Wine is being set up reuses the first one's X server and starts nothing; the trace says so, and a line `xserver view: built (number N …)` records the screen's size, orientation and density at each build, to show what rebuilt it. Exiting before the set-up ends still cancels it | `XServerScreen.kt` (`WineSetupInFlight`) |
+| One monitor | A newer installer monitor stops an older one, so the 30-second line is written once | `F7Installer.startMonitor` |
+| The 30-second line | It now names the three busiest Wine programs with their share of a processor, threads and memory, the memory all Wine programs hold, and how much of what was written to E: is in the temp folders the setup unpacks into first | `F7InstallerRules.hostClause`, `F7Installer.targetBytes` |
+| Overlay log | `libgnoverlay.so`'s debug log is written only with **Log every file and process call** on (or `F7_OVERLAY_LOG` set); it was on for every installer session | `F7Diag.kt` |
+| Summary | `ai-summary.md` flags an installer session told of all the phone's memory, and counts F7 Wine 7020's `sync.cs_timeout` records: waits of 5 s are named slowness, 65 s or more a stall | `F7DiagRules.summary` |
+
+**Where it differs from the request, and why**
+
+- **The unpackers do not get reduced x87 precision, `SMCChecks` 0 or FEX's work-in-progress code cache.** Reduced precision is the fault that produced "Hile not fpund." (0065); with code checks off a program that rewrites its own code runs stale code; the cache is marked unfinished upstream. FEX's defaults are what every other program on the phone runs with.
+- **Memory ordering (TSO) stays on for the unpackers** unless the owner picks Fastest. FEX's own text on turning it off: "Highly likely to break any multithreaded application". A wrong byte in an unpacked archive shows only as a failed check hours later, or not at all.
+- **No processor variable of our own.** The sheet's Processors choice already sets `WINE_CPU_TOPOLOGY`, which Wine obeys.
+- **Nothing done to the audio socket.** GameNative already deletes and recreates its folder at every set-up; the refused connection came from the second set-up killing the first one's server.
+- **`libgnoverlay.so` is not rebuilt.** It is a checked-in binary, it costs a few `lstat` calls per file call and sees no reads or writes; only its log was a cost, and that is now off.
+- **The app's manifest is not changed.** Which configuration change rebuilt the screen is not known; the new trace line records it first.
+- **"60 s timeouts" were most likely 5 s waits.** Wine's first wait for a critical section is 5 s and its message names the *next* wait, 60 s [doc; shown on a desktop build]. F7 Wine 7020 records each with the seconds waited.
+
+**Checked here:** all 68 patches apply on `c1dc119`; the 37 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code (`F7Installer.kt`, `F7Diag.kt`, `XServerScreen.kt`) was read against the app's classes, not compiled here: the **GameNative F7 build** workflow compiles it. Not run on the phone: whether the unpack is faster is not measured.
+
 ## The install that stood at 0.0 %: patch 0067 (13 Dec 2026)
 
-**Not yet built or run.** The full review of the request behind it, with the steps for the phone, is [`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md).
+**Built; run on the phone on 13 Dec with F7 Wine 7019: the setup got past 0.0 % (the owner's account; patch 0068, above).** *Corrected 13 Dec 2026:* this line read "Not yet built or run". The full review of the request behind it, with the steps for the phone, is [`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md).
 
 **Why.** In an installer session (patches 0065 and 0066, below) the owner's setup got as far as its first file and then stood at 0.0 %, a processor busy, nothing written (the request's account of the trace; the logs are not in this repository). The likely cause is in Wine: a 32-bit program could reserve 2 GB of addresses in one piece, and the unpacker `unarc.dll` then searches for memory for ever. GameNative's Wine gives every 32-bit program 4 GB of addresses unless `WINE_LARGE_ADDRESS_AWARE` says otherwise. The run also used GameNative's own Wine (`proton-11.0-2-arm64ec-13`), which writes no event log, and nothing said so.
 
@@ -157,17 +192,17 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Where it differs from the request, and why**
 
-- **No memory limit.** A 32-bit unpacker already sees at most 4,095 MB (2,047 MB with the variable above), and an archive's dictionary size is fixed when it is made. If a run is ever killed for memory, the container variable `WINE_RAM_REPORTING_BIAS` = megabytes to hide is already in GameNative's Wine.
+- **No memory limit.** *Overturned 13 Dec 2026 by patch 0068:* the setup's unpackers are 64-bit programs, which see all the phone's memory. What was written: A 32-bit unpacker already sees at most 4,095 MB (2,047 MB with the variable above), and an archive's dictionary size is fixed when it is made. If a run is ever killed for memory, the container variable `WINE_RAM_REPORTING_BIAS` = megabytes to hide is already in GameNative's Wine.
 - **The Wine is named, not switched.** The container keeps the Wine its owner chose.
 - **`E:\Game` is not cleaned by the app.** It is the owner's folder: the menu › **Install folder E:…** › **Delete what is installed in E:**. The scratch folder T: was already emptied at every session start.
 - **No route around `libgnoverlay.so`** for the Wine server's files: with F7 Wine 7019 the server makes none.
 - **A USB-C drive needs nothing new:** a setup picked on one is read where it is (`/storage/<volume>/…`); `/mnt/media_rw` is not readable by an app.
 
-**Checked here:** all 67 patches apply on `c1dc119`; the 31 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 21, `F7DiagRulesTest` 10). The Android-side code (`F7Installer.kt`, `F7SoundCheck.kt`) was read against the app's classes, not compiled here; the **GameNative F7 build** workflow compiled it (run 49135301428, 13 Dec): the whole app builds, the unit tests pass, the APK is signed with the F7 key, and the side-by-side install check passes on an Android 15 emulator. The APK `GameNative-F7-6cfd2d8` (SHA-256 `7a5d768a…cb181`) waits on `refs/builds/gamenative-f7`, in two parts, and was handed to the owner. Not run on the phone.
+**Checked here:** all 67 patches apply on `c1dc119`; the 31 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 21, `F7DiagRulesTest` 10). The Android-side code (`F7Installer.kt`, `F7SoundCheck.kt`) was read against the app's classes, not compiled here; the **GameNative F7 build** workflow compiled it (run 49135301428, 13 Dec): the whole app builds, the unit tests pass, the APK is signed with the F7 key, and the side-by-side install check passes on an Android 15 emulator. The APK `GameNative-F7-6cfd2d8` (SHA-256 `7a5d768a…cb181`) was handed to the owner and ran on the phone the same day (above).
 
 ## Installer mode, and a folder of evidence per launch: patches 0065 and 0066 (13 Dec 2026)
 
-**Installer mode has run once on the phone** (13 Dec, the owner's account; the logs are not in this repository): the setup started and reached its first file, then stood at 0.0 % (patch 0067, above). *Corrected 13 Dec 2026 ([`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md)):* this line read "Neither has run on the phone". What was checked is at the end of this section.
+**Installer mode has run once on the phone** (13 Dec, the owner's account; the logs are not in this repository): the setup started and reached its first file, then stood at 0.0 % (patch 0067, above); with F7 Wine 7019 it then unpacked, slowly (patch 0068, at the top of these sections). *Corrected 13 Dec 2026 ([`../wine/INSTALLER-HANG.md`](../wine/INSTALLER-HANG.md)):* this line read "Neither has run on the phone". What was checked is at the end of this section.
 
 **Why.** The owner's `setup.exe` in `Download/gt` (32-bit, Inno Setup) showed **"Hile not fpund."** about a quarter of a second after it started and never unpacked itself (the owner's report of the launch trace and event log; the files are not in this repository). The wrong letters are the clue: `F` (0x46) became `H` (0x48) and `o` (0x6F) became `p` (0x70), the last byte of an 8-byte block rounded up. A Delphi program copies memory through the x87 unit as 64-bit integers, and FEX's **reduced x87 precision** keeps only 53 of the 64 bits [inferred from the bytes; not yet confirmed by a run with the setting off]. GameNative's default FEXCore preset (Intermediate) turns reduced precision on, and it writes its FEX options into the container's `Config.json`, not the environment, which is why the trace showed 18 `BOX64_*` variables and no `FEX_*` one. GameNative itself runs GOG's Inno Setup installers on its Stability preset, which turns it off.
 
@@ -177,7 +212,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 1. Put the setup and its files anywhere in the phone's storage (they are read where they are; nothing is copied).
 2. Open any game's page (for a new one: add a custom game with an empty folder) › the menu › **Run Installer / Setup.exe…** › **Pick the setup program…** (or **Pick the setup's folder…**, or **Programs in Download/gt…**). If the app cannot read the file it offers **Allow all files access**.
-3. A sheet says what the file is (for example "Inno Setup, 32-bit"), how big its folder is and how much room E: has, with a warning when free space is under 2.2 times the folder's size or free memory is under 10 GB. Options: Inno Setup defaults (on), **Check code before every run** (on; off is faster), **Skip DirectX's web setup** (on), **Log every file and process call** (off), processors **All / 4 / 6**, extra arguments. Tap **Arm for the next Play**.
+3. A sheet says what the file is (for example "Inno Setup, 32-bit"), how big its folder is and how much room E: has, with a warning when free space is under 2.2 times the folder's size or free memory is under 10 GB. Options: Inno Setup defaults (on), **Check code before every run** (off since patch 0068; it was on), memory **4 GB / 6 GB / 8 GB / All** and the unpackers' settings **Standard / Careful / Fastest** (both from 0068), **Skip DirectX's web setup** (on), **Log every file and process call** (off), processors **All / 4 / 6**, extra arguments. Tap **Arm for the next Play**.
 4. Press **Play**. That one launch runs the setup instead of the game. Install to **E:** (for Inno Setup `E:\Game` is already filled in). A strip at the bottom shows the amount written and the speed, with **Keyboard**, **Skip redist** (ends a Visual C++ or DirectX installer that hangs at the end), **Dim** (a black screen for a long unpack; tap to come back) and **Diag**.
 5. When the setup closes, a list shows the programs it left behind; pick the game. For a custom game that becomes its program (Edit container › General › Executable Path), started in its own folder. The next Play is the game, with the container's own display, controller and FEX preset.
 
@@ -185,7 +220,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 | Area | What | Where it is in the code |
 |---|---|---|
-| Emulator | `FEX_X87REDUCEDPRECISION=0`, `FEX_TSOENABLED=1`, `FEX_VECTORTSOENABLED=1`, `FEX_MEMCPYSETTSOENABLED=1`, `FEX_HALFBARRIERTSOENABLED=1`, `FEX_MULTIBLOCK=0`, `FEX_SMCCHECKS=full` (or `mtrack`): in the environment, so `setup.tmp` and every unpacker inherit them and no config file overrides them, and in the container's `Config.json` (`SMCChecks` as the number 2 or 1: FEX's JSON takes no word there) | `F7InstallerRules.fexEnv`, `F7Installer.applyLaunchEnv`, `syncFexConfig` |
+| Emulator | `FEX_X87REDUCEDPRECISION=0`, `FEX_TSOENABLED=1`, `FEX_VECTORTSOENABLED=1`, `FEX_MEMCPYSETTSOENABLED=1`, `FEX_HALFBARRIERTSOENABLED=1`, `FEX_MULTIBLOCK=0`, `FEX_SMCCHECKS=full` (or `mtrack`): in the environment, so `setup.tmp` and every unpacker inherit them and no config file overrides them, and in the container's `Config.json` (*changed by patch 0068:* on an arm64ec Wine only in `Config.json`, so that the unpackers' own files can apply) (`SMCChecks` as the number 2 or 1: FEX's JSON takes no word there) | `F7InstallerRules.fexEnv`, `F7Installer.applyLaunchEnv`, `syncFexConfig` |
 | Drives | **S:** the setup's folder (also the working folder of the Unix process and of Wine), **E:** `files/installed_games/<game>` in the app's storage or a folder you pick (the menu › **Install folder E:…**), **T:\Temp** as `TEMP` and `TMP` (`files/installer_tmp/<game>`, emptied when the session ends). The links are made before any Wine program runs. All three are outside the Wine prefix, so the overlay library has nothing to copy up | `F7Installer.beforeWine` |
 | Inno Setup | `/DIR="E:\Game" /LANG=english /NOICONS /LOG="D:\F7\inno-install.log"`; the wizard stays on screen | `F7InstallerRules.innoArgs` |
 | Screen and input | X11 (not Gamescope), the touch pointer as a trackpad with a visible cursor, no on-screen pad, player 1's connected flag off, F7 tap off | `F7Installer.wantsX11`, `sessionStart` |
@@ -204,7 +239,7 @@ Also in 0065: the 30-second `F7 perf` loop used to stop only when the *next* ses
 - **The processor limit is `WINE_CPU_TOPOLOGY`**, not `taskset`: binding threads to cores does not make an unpacker start fewer of them.
 - **"Write amplification" by `libgnoverlay.so` is not shown.** The library rewrites paths and copies a file up when it is first opened for writing; it does not see reads and writes. E: and TEMP are outside the prefix all the same, and 0066 records what the overlay did.
 - **E: is outside the container**, so deleting the container does not delete the game: the menu › **Install folder E:…** › **Delete what is installed in E:**.
-- **Code checks before every run (`full`) are slow** on a multi-hour unpack; `mtrack` is the faster setting and is one switch away. Which the setup needs is not known.
+- **Code checks before every run (`full`) are slow** on a multi-hour unpack; `mtrack` is the faster setting and is one switch away. Which the setup needs is not known. *Since patch 0068 `mtrack` is the default:* it is FEX's own default; no run of the setup has used it yet, so the first run on 0068 tests it.
 
 ### Patch 0066: a session folder, `ai-summary.md`, Export AI Diagnostics
 

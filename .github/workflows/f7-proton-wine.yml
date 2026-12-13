@@ -345,10 +345,14 @@ jobs:
             grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
             grep -c 'process.memory' "$kb" >/dev/null || { echo "no process.memory event in $kb (patch 0016)"; exit 1; }
+            grep -c 'ram_cap_mb' "$kb" >/dev/null || { echo "no memory limit in $kb's process.memory (patch 0017)"; exit 1; }
+            grep -c 'sync.cs_timeout' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no lock-wait event in $dir/ntdll.dll (patch 0017)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
           echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
+          grep -c 'WINE_F7_MAX_PHYS_RAM_MB' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no memory limit in ntdll.so (patch 0017)"; exit 1; }
+          echo "aarch64-unix/ntdll.so carries the limit on reported memory"
           # patch 0016: the server keeps anonymous mappings in memory, by the system call itself
           # (the C library of API level 28 has no memfd_create)
           ws=$(find "$out" -type f -name wineserver | head -1)

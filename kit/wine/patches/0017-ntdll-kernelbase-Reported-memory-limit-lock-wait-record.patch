@@ -1,0 +1,339 @@
+From 06fb577228793e7fc8d85a4d88c901cc024bb57b Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 17:40:00 +0000
+Subject: [PATCH] ntdll, kernelbase: A limit on the memory programs are told
+ of, and a record of waits for a lock (F7 builds).
+
+With patch 0016 a repacked installer got past 0.0 % on the phone and unpacked (13 Dec 2026,
+the owner's account of the session). It then ran at 0.3 to 0.6 MB/s with the phone short of
+memory: the setup's 64-bit unpackers held over 6 GB between them while Android had 2 GB left
+and was swapping.
+
+ntdll (Unix side): WINE_F7_MAX_PHYS_RAM_MB=<MB> limits the physical memory Windows programs
+are told of (SystemBasicInformation and SystemPerformanceInformation, so GlobalMemoryStatusEx
+and every other reader agree); 0 is no limit. Where it is not set, a process with
+WINE_F7_INSTALLER=1, which patch 0015 gives a setup program and all it starts, gets 6144.
+The memory reported as available is only held 512 MB under the total: it is never reduced
+otherwise, which is what sets this apart from WINE_RAM_REPORTING_BIAS (that one subtracts
+from both, down to nothing). The reason for it: the unpackers size themselves from the
+total. xtool's "-dm50p" is half of GlobalMemoryStatusEx's ullTotalPhys (xtool 0.7.9,
+precompressor/PrecompMain.pas), 7.5 GB on a 16 GB phone whose Android and host app already
+hold several GB; of 6144 MB it is 3 GB. A size the setup passes as a number ("-m4g") is
+not changed by this.
+
+ntdll: a wait for a critical section that times out is written to the event log as
+"sync.cs_timeout", with the thread ids in decimal, as that log has them, and in hex, as
+Wine's own message prints them, and with "waited_s", the whole wait so far. Wine's message
+"wait timed out ..., retrying (60 sec)" comes after the first 5 seconds; the 60 is the
+length of the next wait. A line with waited_s 5 is a lock held through slow work, one with
+65 or more a thread that is stuck. kernelbase writes the line; its entry is looked up only
+when the loader's section is free, so the lookup can never wait for a lock itself.
+
+kernelbase: process.memory gains "ram_cap_mb" (the limit in force), "host_phys_mb" and
+"host_avail_mb" (what the machine has, from /proc/meminfo) and "cpus"; a failed look for a
+file whose name starts with '-' is no longer logged as file.miss (xtool asks whether each
+of its options, "-t100p", "-dm50p", "-", is a file); the event log says "f7":17.
+
+Checked on a desktop build of this tree (x86-64 Linux, 16 GB): the kit's setup probe is
+told of 16087 MB without the variable, 6143 with WINE_F7_INSTALLER=1, 4095 with the
+variable at 4096, 16087 again with the variable at 0; a thread that waits 7 s for a
+critical section writes Wine's message and one sync.cs_timeout line with waited_s 5, in a
+32-bit and in a 64-bit program; three option-like names are counted as noise and a real
+missing file is still logged. Not yet run on the phone.
+---
+ dlls/kernelbase/f7diag.c       | 61 ++++++++++++++++++++++++++++++----
+ dlls/ntdll/sync.c              | 50 +++++++++++++++++++++++++++-
+ dlls/ntdll/unix/loader.c       | 14 ++++++++
+ dlls/ntdll/unix/system.c       |  8 +++++
+ dlls/ntdll/unix/unix_private.h |  1 +
+ dlls/ntdll/unix/virtual.c      |  1 +
+ 6 files changed, 127 insertions(+), 8 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index a519840..bee5f86 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -54,6 +54,7 @@
+ 
+ #include <stdarg.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
+ #include "ntstatus.h"
+@@ -418,7 +419,7 @@ static BOOL f7diag_tier0( const char *event )
+     {
+         "process.start", "process.spawn_fail", "process.exit", "process.stub", "msgbox.show",
+         "msgbox.closed", "exception.unhandled", "dll.load_fail", "overlay.error",
+-        "f7diag.limit_reached", "event.repeat", "process.memory",
++        "f7diag.limit_reached", "event.repeat", "process.memory", "sync.cs_timeout",
+     };
+     unsigned int i;
+ 
+@@ -980,16 +981,38 @@ static const char *f7diag_engine( USHORT machine )
+     return "native";
+ }
+ 
++/* The machine's own memory in MB, read from /proc/meminfo through Wine's \\?\unix\ names:
++ * what the host has, whatever limit this Wine puts on the figures Windows programs get. */
++static void f7diag_host_memory( unsigned long *total_mb, unsigned long *avail_mb )
++{
++    char text[2048], *p;
++    DWORD got = 0;
++    HANDLE file;
++
++    *total_mb = *avail_mb = 0;
++    file = CreateFileW( L"\\\\?\\unix\\proc\\meminfo", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
++                        OPEN_EXISTING, 0, NULL );
++    if (file == INVALID_HANDLE_VALUE) return;
++    if (!ReadFile( file, text, sizeof(text) - 1, &got, NULL )) got = 0;
++    CloseHandle( file );
++    text[got] = 0;
++    if ((p = strstr( text, "MemTotal:" ))) *total_mb = strtoul( p + 9, NULL, 10 ) >> 10;
++    if ((p = strstr( text, "MemAvailable:" ))) *avail_mb = strtoul( p + 13, NULL, 10 ) >> 10;
++}
++
+ /* The address space and the memory a program starts with: whether it is treated as
+  * large-address-aware (the image's flag, or WINE_LARGE_ADDRESS_AWARE, which this Wine takes as
+- * on when it is not set), the highest address it may use, the memory Windows reports and, for
++ * on when it is not set), the highest address it may use, the memory Windows reports with
++ * the limit on it ("ram_cap_mb") and what the machine really has ("host_"), the processors
++ * a program counts, and, for
+  * a 32-bit program, its largest free piece. "free_2g":1 says that a reservation of 0x7fffffff
+  * bytes succeeds, which sends FreeArc's memory search (unarc.dll) round for ever; on Windows
+  * it never does. */
+ static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
+ {
+     MEMORYSTATUSEX mem = { sizeof(mem) };
+-    char laa_env[16], bias[16];
++    char laa_env[16], bias[16], cap[16];
++    unsigned long host_mb, host_avail_mb;
+     SIZE_T largest = 0, largest_at = 0;
+     unsigned int free_2g = 0;
+     SYSTEM_INFO si;
+@@ -999,6 +1022,18 @@ static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
+     GlobalMemoryStatusEx( &mem );
+     f7diag_fex( laa_env, sizeof(laa_env), L"WINE_LARGE_ADDRESS_AWARE" );
+     f7diag_fex( bias, sizeof(bias), L"WINE_RAM_REPORTING_BIAS" );
++    /* the limit as ntdll works it out (hacks_init): the variable, else 6144 in a setup's session */
++    f7diag_env( cap, sizeof(cap), L"WINE_F7_MAX_PHYS_RAM_MB" );
++    if (!cap[0])
++    {
++        char installer[8];
++
++        f7diag_env( installer, sizeof(installer), L"WINE_F7_INSTALLER" );
++        strcpy( cap, !strcmp( installer, "1" ) ? "6144" : "none" );
++    }
++    else if (!strtoul( cap, NULL, 10 )) strcpy( cap, "none" );
++    else if (strtoul( cap, NULL, 10 ) < 1024) strcpy( cap, "1024" );
++    f7diag_host_memory( &host_mb, &host_avail_mb );
+ #ifndef _WIN64
+     {
+         MEMORY_BASIC_INFORMATION info;
+@@ -1026,12 +1061,14 @@ static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
+     f7diag_event( "kernelbase", "process.memory",
+                   "\"bits\":%u,\"laa_flag\":%u,\"laa_env\":\"%s\",\"user_top\":\"0x%Ix\","
+                   "\"largest_free_mb\":%lu,\"largest_free_at\":\"0x%Ix\",\"free_2g\":%u,"
+-                  "\"phys_mb\":%lu,\"avail_mb\":%lu,\"ram_bias_mb\":\"%s\"",
++                  "\"phys_mb\":%lu,\"avail_mb\":%lu,\"ram_bias_mb\":\"%s\",\"ram_cap_mb\":\"%s\","
++                  "\"host_phys_mb\":%lu,\"host_avail_mb\":%lu,\"cpus\":%lu",
+                   (unsigned int)(sizeof(void *) * 8),
+                   nt && (nt->FileHeader.Characteristics & IMAGE_FILE_LARGE_ADDRESS_AWARE) ? 1 : 0,
+                   laa_env, (ULONG_PTR)si.lpMaximumApplicationAddress,
+                   (unsigned long)(largest >> 20), (ULONG_PTR)largest_at, free_2g,
+-                  (unsigned long)(mem.ullTotalPhys >> 20), (unsigned long)(mem.ullAvailPhys >> 20), bias );
++                  (unsigned long)(mem.ullTotalPhys >> 20), (unsigned long)(mem.ullAvailPhys >> 20), bias, cap,
++                  host_mb, host_avail_mb, (unsigned long)si.dwNumberOfProcessors );
+ }
+ 
+ /* Called once from DllMain: what started, from where and how, so a run can be read
+@@ -1089,7 +1126,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":16,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":17,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"cwd_win\":\"%s\",\"cwd_unix\":\"%s\",\"cmdline\":\"%s\",\"argv\":[%s]",
+@@ -1177,6 +1214,16 @@ static int f7diag_file_class( const WCHAR *name )
+     return f7diag_extension_in( ext, key_exts, ARRAY_SIZE(key_exts) ) ? 2 : 1;
+ }
+ 
++/* A name whose last part starts with '-': a command-line tool looking whether one of its own
++ * options ("-t100p", "-dm50p", "-") is a file. xtool does it for every argument. */
++static BOOL f7diag_option_like( const WCHAR *name )
++{
++    const WCHAR *leaf = name, *p;
++
++    for (p = name; *p; p++) if (*p == '\\' || *p == '/') leaf = p + 1;
++    return leaf[0] == '-';
++}
++
+ /* Takes one file event from the process's allowance; FALSE when it is used up. */
+ static BOOL f7diag_file_allowance( int kind )
+ {
+@@ -1208,7 +1255,7 @@ void f7diag_file_fail( const char *op, const WCHAR *name, DWORD access, DWORD cr
+     if (!wcsncmp( name, L"\\\\.\\", 4 )) return;  /* devices and pipes */
+     if (!f7diag_enter( &owned )) return;
+ 
+-    if (!(kind = f7diag_file_class( name )))
++    if (!(kind = f7diag_file_class( name )) || f7diag_option_like( name ))
+     {
+         InterlockedIncrement( &f7diag_noise );
+         goto done;
+diff --git a/dlls/ntdll/sync.c b/dlls/ntdll/sync.c
+index 18e61e4..015889c 100644
+--- a/dlls/ntdll/sync.c
++++ b/dlls/ntdll/sync.c
+@@ -293,12 +293,58 @@ NTSTATUS WINAPI RtlDeleteCriticalSection( RTL_CRITICAL_SECTION *crit )
+ }
+ 
+ 
++/* F7 builds: a wait for a critical section that timed out, as one "sync.cs_timeout" line in
++ * the event log beside Wine's own message, with the ids in decimal as the rest of that log has
++ * them and in hex as Wine prints them. The first message comes after 5 seconds, each later
++ * one after 60 more: "waited_s" is the whole wait so far, so a lock that is merely held
++ * through slow work (5) can be told from a thread that is stuck (65 and up, repeating).
++ * kernelbase writes the line. Its entry is looked up once, and only when the loader's own
++ * section is free: its owner may be waiting for this thread. */
++static void f7_cs_timeout_event( RTL_CRITICAL_SECTION *crit, unsigned int waited, unsigned int next )
++{
++    static void (WINAPI *write_event)( const char *source, const char *event, const char *detail );
++    static LONG missing, busy;
++    const char *name = crit_section_get_name( crit );
++    char detail[320], safe[64];
++    unsigned int i;
++
++    if (missing) return;
++    if (!write_event)
++    {
++        RTL_CRITICAL_SECTION *loader = NtCurrentTeb()->Peb->LoaderLock;
++        UNICODE_STRING dll = RTL_CONSTANT_STRING( L"kernelbase.dll" );
++        ANSI_STRING func = RTL_CONSTANT_STRING( "F7DiagWriteEvent" );
++        HMODULE module;
++        void *proc;
++
++        if (crit == loader || !RtlTryEnterCriticalSection( loader )) return;
++        if (!LdrGetDllHandle( NULL, 0, &dll, &module ))
++        {
++            if (!LdrGetProcedureAddress( module, &func, 0, &proc )) write_event = proc;
++            else missing = 1;
++        }
++        RtlLeaveCriticalSection( loader );
++        if (!write_event) return;
++    }
++    if (InterlockedExchange( &busy, 1 )) return;
++    for (i = 0; name && i < sizeof(safe) - 1 && name[i]; i++)
++        safe[i] = (name[i] >= 0x20 && name[i] < 0x7f && name[i] != '"' && name[i] != '\\') ? name[i] : '_';
++    safe[i] = 0;
++    snprintf( detail, sizeof(detail),
++              "\"section\":\"%p\",\"name\":\"%s\",\"pid_hex\":\"%04lx\",\"tid_hex\":\"%04lx\","
++              "\"owner_tid\":%lu,\"owner_tid_hex\":\"%04lx\",\"waited_s\":%u,\"next_wait_s\":%u",
++              crit, safe, GetCurrentProcessId(), GetCurrentThreadId(), HandleToULong(crit->OwningThread),
++              HandleToULong(crit->OwningThread), waited, next );
++    write_event( "ntdll", "sync.cs_timeout", detail );
++    InterlockedExchange( &busy, 0 );
++}
++
+ /******************************************************************************
+  *      RtlpWaitForCriticalSection   (NTDLL.@)
+  */
+ NTSTATUS WINAPI RtlpWaitForCriticalSection( RTL_CRITICAL_SECTION *crit )
+ {
+-    unsigned int timeout = 5;
++    unsigned int timeout = 5, waited = 0;
+ 
+     /* Don't allow blocking on a critical section during process termination */
+     if (RtlDllShutdownInProgress())
+@@ -315,10 +361,12 @@ NTSTATUS WINAPI RtlpWaitForCriticalSection( RTL_CRITICAL_SECTION *crit )
+         if (status == STATUS_WAIT_0) break;
+         if (status != WAIT_TIMEOUT) return status;
+ 
++        waited += timeout;
+         timeout = (TRACE_ON(relay) ? 300 : 60);
+ 
+         ERR( "section %p %s wait timed out in thread %04lx, blocked by %04lx, retrying (%u sec)\n",
+              crit, debugstr_a(crit_section_get_name(crit)), GetCurrentThreadId(), HandleToULong(crit->OwningThread), timeout );
++        f7_cs_timeout_event( crit, waited, timeout );
+     }
+     if (crit_section_has_debuginfo( crit )) crit->DebugInfo->ContentionCount++;
+     return STATUS_SUCCESS;
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+index d59126c..7524e66 100644
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -2646,6 +2646,7 @@ BOOL simulate_writecopy;
+ BOOL wine_allocs_2g_limit;
+ SIZE_T kernel_stack_size = 0x100000;
+ long long ram_reporting_bias;
++unsigned long long f7_ram_cap;
+ char *release_reserved_memory_low_bound;
+ BOOL alert_simulate_sched_quantum;
+ BOOL fsync_simulate_sched_quantum;
+@@ -2661,6 +2662,19 @@ static void hacks_init(void)
+         ERR( "HACK: ram_reporting_bias %lldMB.\n", ram_reporting_bias / (1024 * 1024) );
+     }
+ 
++    /* F7 builds: the most memory Windows programs are told of. A repacked installer's unpackers
++     * size their dictionaries and caches from the machine's memory (xtool's -dm50p is half of
++     * it), and on a phone most of that memory is not theirs: Android and the app that runs Wine
++     * hold several GB, and what is left is compressed swap. WINE_F7_MAX_PHYS_RAM_MB sets the
++     * limit in MB, 0 none; where it is not set, a setup program's session (WINE_F7_INSTALLER=1)
++     * gets 6144. Unlike WINE_RAM_REPORTING_BIAS it never takes from the memory reported as
++     * available, beyond keeping that 512 MB under the total. */
++    if ((env_str = getenv("WINE_F7_MAX_PHYS_RAM_MB")))
++        f7_ram_cap = strtoull( env_str, NULL, 10 ) * 1024 * 1024;
++    else if ((env_str = getenv("WINE_F7_INSTALLER")) && env_str[0] == '1' && !env_str[1])
++        f7_ram_cap = 6144ull * 1024 * 1024;
++    if (f7_ram_cap && f7_ram_cap < 1024ull * 1024 * 1024) f7_ram_cap = 1024ull * 1024 * 1024;
++
+     if (inproc_device_fd >= 0)
+     {
+         env_str = getenv("WINE_SIMULATE_ASYNC_READ");
+diff --git a/dlls/ntdll/unix/system.c b/dlls/ntdll/unix/system.c
+index 1821c6e..0754177 100644
+--- a/dlls/ntdll/unix/system.c
++++ b/dlls/ntdll/unix/system.c
+@@ -2832,6 +2832,14 @@ static void get_performance_info( SYSTEM_PERFORMANCE_INFORMATION *info )
+                 freeswap -= min( bias, freeswap );
+                 freeram = 0;
+             }
++            /* F7 builds: the limit on reported memory (see hacks_init) */
++            if (f7_ram_cap && totalram > f7_ram_cap)
++            {
++                const unsigned long long keep = 512ull * 1024 * 1024;
++
++                totalram = f7_ram_cap;
++                if (freeram > totalram - keep) freeram = totalram - keep;
++            }
+         }
+     }
+ #elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__NetBSD__) || \
+diff --git a/dlls/ntdll/unix/unix_private.h b/dlls/ntdll/unix/unix_private.h
+index 5d1bb89..d9c159e 100644
+--- a/dlls/ntdll/unix/unix_private.h
++++ b/dlls/ntdll/unix/unix_private.h
+@@ -216,6 +216,7 @@ extern BOOL fsync_help_simulated_pulse;
+ extern BOOL localsystem_sid;
+ extern BOOL simulate_writecopy;
+ extern long long ram_reporting_bias;
++extern unsigned long long f7_ram_cap;
+ extern BOOL wine_allocs_2g_limit;
+ extern char *release_reserved_memory_low_bound;
+ extern BOOL alert_simulate_sched_quantum;
+diff --git a/dlls/ntdll/unix/virtual.c b/dlls/ntdll/unix/virtual.c
+index cdf54e1..45fe66c 100644
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -3978,6 +3978,7 @@ void virtual_get_system_info( SYSTEM_BASIC_INFORMATION *info, BOOL wow64 )
+     {
+         ULONG64 total = (ULONG64)sinfo.totalram * sinfo.mem_unit;
+         total -= min(total, ram_reporting_bias);
++        if (f7_ram_cap && total > f7_ram_cap) total = f7_ram_cap;
+         info->MmHighestPhysicalPage = max(1, total / page_size);
+     }
+ #elif defined(__APPLE__)
+-- 
+2.43.0
+

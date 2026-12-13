@@ -124,7 +124,9 @@ projects:
     known: {release: FEX-2611, note: "GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 on master)."}
     learned:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
-    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model]
+      - "Settings are read in layers and the environment (FEX_...) is on top of the per-program files (AppConfig/<program>.json): FEXCore/Source/Interface/Config/Config.cpp, LoadOrder; defaults and their warnings are in Config.json.in (read at 80efa77, 13 Dec 2026; kit/wine/INSTALLER-SPEED.md). A per-program file changes nothing while the same setting is in the environment."
+    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model, AppConfig, SMCChecks, Multiblock,
+               "x87", "code cache"]
     why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
 
   - id: vkd3d-proton

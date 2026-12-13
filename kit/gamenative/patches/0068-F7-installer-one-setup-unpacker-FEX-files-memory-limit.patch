@@ -1,0 +1,918 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 17:50:00 +0000
+Subject: [PATCH] F7: one Wine set-up per Play, unpackers on FEX's own
+ defaults, a limit on reported memory, and a fuller monitor line
+
+The install of 13 Dec got past 0.0% on F7 Wine 7019 and unpacked, at 0.3 to 0.6 MB/s. Its trace and the code
+show four things this app did to it.
+
+- Two set-ups for one Play. The game screen's view is built again whenever the screen is (the activity
+  recreated, a second navigation), and it starts Wine's set-up whenever PluviaApp.xEnvironment is null, which it
+  stays until the set-up returns, some 18 s on the Fold 7. The second set-up killed the first one's Wine,
+  gamescope and PulseAudio as stale processes, and both started an installer monitor: installer sessions take
+  their generation number at sessionStart, so the two monitors had the same one and both ran. Now a set-up in
+  flight is remembered with its X server and its cancel flag; a second build of the view shows that X server,
+  starts nothing, and makes Back or Exit end that set-up; a set-up whose launch was exited does not count, so
+  the next Play is still a launch of its own. Each build of the view writes one trace line with the screen's
+  configuration, which will show what rebuilt it. F7Installer starts one monitor and ends an older one.
+- The emulator settings in the environment. An installer session exported FEX_TSOENABLED, FEX_VECTORTSOENABLED,
+  FEX_MEMCPYSETTSOENABLED, FEX_HALFBARRIERTSOENABLED, FEX_MULTIBLOCK, FEX_X87REDUCEDPRECISION and FEX_SMCCHECKS.
+  The environment is FEX's last configuration layer (FEXCore's LoadOrder: main, per-app, arguments, user
+  override, environment), so every program the setup started ran with the setup's careful settings, the 64-bit
+  unpackers included, and no per-program file could change that. On an arm64ec Wine the settings now go only
+  into the container's Config.json, and the unpackers get FEX's own defaults through per-program files in
+  ~/.fex-emu/AppConfig (TSO on, vector and REP MOVS/STOS ordering off, Multiblock on, page tracking; x87 at
+  full precision). The files are written for a list of unpacker names (the four of that session first), more
+  through the container variable F7_INSTALLER_HELPERS, never for a setup's own name; they are removed at the
+  next session of any kind, and a file that was already there is left alone. The sheet has the choice:
+  Standard, Careful (as before), Fastest (TSO off, picked by hand only: an unpacker that goes wrong without
+  memory ordering writes bad data and reports nothing). Reduced x87 precision, SMCChecks 0 and FEX's code cache
+  are in none of them.
+- Code checks. The sheet's "Check code before every run" was on by default; FEX calls that mode slow and its
+  own default is page tracking, which is what the session that worked used. It is now off unless picked.
+- All the phone's memory. Windows programs were told of 15,102 MB. The session sets
+  WINE_F7_MAX_PHYS_RAM_MB (F7 Wine 7020, patch 0017) from a new choice in the sheet: 4, 6 (default), 8 GB or
+  all. The Wine notice says so when the game's Wine is older than 7020.
+
+The 30-second line now names the three busiest Wine programs with processor share, threads and resident
+memory, the memory of all Wine programs together, and how much of E: sits in the temp folders a setup unpacks
+into first. The overlay library's debug log (three unbuffered writes per folder made or file removed) is on
+only with "Log every file and process call" or F7_OVERLAY_LOG. The session summary flags waits for a lock (5 s
+is slowness, 65 s and up a stall) and a session that was told of all the memory.
+
+Not changed, with reasons: PulseAudio's socket is already removed and made again by every set-up
+(UnixSocketConfig.createSocket), and the refused connection of that session was the second set-up killing the
+first one's daemon; libgnoverlay.so is a checked-in binary with no build step, and a path under dosdevices/e:
+costs it a few lstat calls and no log write.
+
+Tests: 37 in F7InstallerRulesTest and F7DiagRulesTest.
+---
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  10 +-
+ .../java/app/gamenative/f7/F7DiagRules.kt     |  18 ++
+ .../java/app/gamenative/f7/F7Installer.kt     | 173 +++++++++++++++---
+ .../app/gamenative/f7/F7InstallerRules.kt     | 146 +++++++++++++--
+ .../ui/screen/xserver/XServerScreen.kt        |  32 +++-
+ .../BionicProgramLauncherComponent.java       |   3 +-
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt |  21 +++
+ .../app/gamenative/f7/F7InstallerRulesTest.kt |  88 ++++++++-
+ 8 files changed, 442 insertions(+), 49 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 50d80ee..5b6d3c3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -212,9 +212,13 @@ object F7Diag {
+             envVars.put("F7_EPOCH_UNIX_MS", t0Wall.toString())
+             val own = envVars.get("WINE_F7_EVENTLOG")
+             if (own.isEmpty()) envVars.put("WINE_F7_EVENTLOG", File(d, EVENTS).path)
+-            // The overlay library's own log (copy-ups, unlinks, renames, failures), in an installer session or when the
+-            // container sets F7_OVERLAY_LOG: its debug switch and log path are upstream's, nothing is rebuilt.
+-            if (envVars.has("GN_OVERLAY_UPPER") && (F7Installer.session || envVars.has("F7_OVERLAY_LOG"))) {
++            // The overlay library's own log (copy-ups, unlinks, renames, failures): three unbuffered writes for every
++            // folder made, file removed or renamed, so only in an installer session armed with "Log every file and
++            // process call", or when the container sets F7_OVERLAY_LOG. Its debug switch and log path are upstream's,
++            // nothing is rebuilt.
++            val overlayLog = envVars.has("F7_OVERLAY_LOG") ||
++                (F7Installer.session && container?.getExtra(F7Installer.EXTRA_VERBOSE, "") == "true")
++            if (envVars.has("GN_OVERLAY_UPPER") && overlayLog) {
+                 envVars.put("GN_OVERLAY_DEBUG", "1")
+                 envVars.put("GN_OVERLAY_LOG", File(d, "overlay-shim.log").path)
+             }
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 339ca27..0e4a44d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -239,6 +239,24 @@ object F7DiagRules {
+                     .joinToString(", ") { e -> "${e.key} (${e.value.sumOf { it.n("size_mb") ?: 0L }} MB)" } +
+                 ": kept in memory by F7 Wine 7019 and later, as tmpmap files on storage by older ones"
+         }
++        // F7 Wine 7020: the memory programs were told of, and waits for a lock. Wine's own line for such a wait says
++        // "retrying (60 sec)" after the first 5 seconds: only a wait of 65 s or more is a thread that is stuck.
++        val memory = g.filter { it.s("ev") == "process.memory" && (it.n("host_phys_mb") ?: 0L) > 0L }
++        val uncapped = memory.filter { (it.n("phys_mb") ?: 0L) + 64 >= (it.n("host_phys_mb") ?: 0L) }
++        if (input.installer && uncapped.isNotEmpty()) {
++            flags += "Windows programs were told of all ${uncapped.first().n("host_phys_mb")} MB of memory " +
++                "(${uncapped.map { it.s("exe") }.distinct().take(4).joinToString(", ")}): an unpacker that takes a share of memory takes it of that. " +
++                "The sheet's memory choice was All, or the container sets WINE_F7_MAX_PHYS_RAM_MB=0."
++        }
++        val waits = g.filter { it.s("ev") == "sync.cs_timeout" }
++        if (waits.isNotEmpty()) {
++            val longest = waits.maxByOrNull { it.n("waited_s") ?: 0L }!!
++            val stuck = (longest.n("waited_s") ?: 0L) >= 65
++            flags += (if (stuck) "**a thread waited ${longest.n("waited_s")} s for a lock**" else "${waits.size} wait(s) of 5 s for a lock") +
++                " in ${waits.map { it.s("exe") }.distinct().take(4).joinToString(", ")} (longest: thread ${longest.s("tid")} on thread ${longest.s("owner_tid")}, " +
++                "section ${longest.s("section")}): " +
++                (if (stuck) "that owner did not let go for over a minute, a stall or a deadlock" else "the owner was busy, which is slowness and not a stall")
++        }
+         if (spawnFails.isNotEmpty()) flags += "${spawnFails.size} program(s) could not be started (section 4)"
+         val realMisses = misses.filter { !it.s("asked").contains(":\\windows\\", ignoreCase = true) }
+         if (realMisses.isNotEmpty()) flags += "${realMisses.map { it.s("asked").lowercase(Locale.US) }.distinct().size} file(s) asked for outside C:\\windows and not found (section 5)"
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index 81eac7b..166e576 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -40,6 +40,7 @@ import com.winlator.container.Container
+ import com.winlator.contents.ContentsManager
+ import com.winlator.core.WineRegistryEditor
+ import com.winlator.core.envvars.EnvVars
++import com.winlator.xenvironment.ImageFs
+ import com.winlator.winhandler.WinHandler
+ import java.io.BufferedWriter
+ import java.io.File
+@@ -59,8 +60,11 @@ import timber.log.Timber
+  * F7InstallerRules.
+  *
+  * What an installer session changes, for that one launch:
+- * - **Emulator.** Full x87 precision, exact memory ordering, one block at a time and code checks, in the
+- *   environment (so setup.tmp and every unpacker the setup starts inherit them) and in the container's Config.json.
++ * - **Emulator.** Full x87 precision, exact memory ordering and one block at a time for the setup's own programs,
++ *   in the container's Config.json. The unpackers a setup starts (xtool, srep, rpf…) get FEX's own defaults through
++ *   per-program files, which only count because the environment no longer carries these settings.
++ * - **Memory.** Windows programs are told of 6 GB, not of all the phone has (F7 Wine 7020), so an unpacker that
++ *   takes half of memory takes 3 GB.
+  * - **Drives.** The setup's own folder is a drive of its own (S:), linked before Wine starts, and is the working
+  *   folder of the Unix process and of Wine, so setup-1.bin and helpers named without a path are found whatever the
+  *   folder is called. E: is this game's install folder, in the app's own storage and outside the Wine prefix.
+@@ -79,6 +83,16 @@ object F7Installer {
+     const val EXTRA_SMC = "f7InstSmc"
+     /** "4" or "6": how many processors Windows programs see and run on; empty for all. */
+     const val EXTRA_CORES = "f7InstCores"
++
++    /** How the unpackers a setup starts are emulated: empty standard, "careful" or "fast" (F7InstallerRules.helperConfig). */
++    const val EXTRA_HELPERS = "f7InstHelpers"
++
++    /** The memory Windows programs are told of, in MB: empty 6144, "0" all of it. */
++    const val EXTRA_RAM = "f7InstRam"
++
++    /** A container variable: more unpacker names for this setup, comma separated ("mytool.exe,other.exe"). */
++    const val HELPERS_VAR = "F7_INSTALLER_HELPERS"
++    private const val HELPER_MARKER = ".f7-installer-files"
+     /** "false": Inno Setup gets no arguments of ours. */
+     const val EXTRA_INNO = "f7InstInno"
+     /** "false": DirectX's web setup is left to run. */
+@@ -122,6 +136,8 @@ object F7Installer {
+         val smc: String,
+         val cores: Int,
+         val skipRedist: Boolean,
++        val helpers: String,
++        val ramMb: Int,
+     )
+ 
+     @Volatile private var plan: Plan? = null
+@@ -286,6 +302,7 @@ object F7Installer {
+     @JvmStatic
+     fun beforeWine(context: Context, container: Container) {
+         if (!applies(context)) return
++        clearHelperConfigs(context)
+         runCatching {
+             if (!session) {
+                 restore(context, container, "this Play is the game")
+@@ -354,9 +371,11 @@ object F7Installer {
+                 target = target,
+                 tmpRoot = tmpRoot,
+                 tmpWin = tmpWin,
+-                smc = if (container.getExtra(EXTRA_SMC, "") == F7InstallerRules.SMC_MTRACK) F7InstallerRules.SMC_MTRACK else F7InstallerRules.SMC_FULL,
++                smc = F7InstallerRules.smcOf(container.getExtra(EXTRA_SMC, "")),
+                 cores = container.getExtra(EXTRA_CORES, "").toIntOrNull() ?: 0,
+                 skipRedist = container.getExtra(EXTRA_SKIP_REDIST, "") != "false",
++                helpers = F7InstallerRules.helperMode(container.getExtra(EXTRA_HELPERS, "")),
++                ramMb = F7InstallerRules.ramCapMb(container.getExtra(EXTRA_RAM, "")),
+             )
+             plan = p
+             F7Trace.step(TAG, "setup: ${exe.path} (${detection.describe()}, ${exe.length() shr 20} MB)")
+@@ -453,18 +472,22 @@ object F7Installer {
+ 
+     /**
+      * Called by the launcher once every other variable is merged, so nothing overrides these. Puts the installer
+-     * session's emulator settings into the environment and into [fexConfig] (what GameNative writes to the
+-     * container's Config.json), and sets TEMP, the processor limit and Wine's log channels.
++     * session's emulator settings into [fexConfig] (what GameNative writes to the container's Config.json) and, on
++     * an arm64ec Wine, takes them out of the environment, so that FEX's per-program files count for the unpackers;
++     * writes those files; and sets TEMP, the memory and processor limits and Wine's log channels.
+      */
+     @JvmStatic
+     fun applyLaunchEnv(context: Context, container: Container?, envVars: EnvVars, fexConfig: EnvVars, first: Boolean) {
+         if (!session) return
+         runCatching {
+             val p = plan
+-            val fex = F7InstallerRules.fexEnv(p?.smc ?: F7InstallerRules.SMC_FULL)
++            val fex = F7InstallerRules.fexEnv(p?.smc ?: F7InstallerRules.SMC_MTRACK)
++            val arm64ec = container?.wineVersion?.contains("arm64ec", ignoreCase = true) == true
++            // the second call comes after GameNative wrote Config.json: if that failed, the environment has to carry them
++            val viaConfig = arm64ec && container != null && (first || File(container.rootDir, ".fex-emu/Config.json").isFile)
+             for ((name, value) in fex) {
+-                envVars.put(name, value)
+                 fexConfig.put(name, value)
++                if (viaConfig) envVars.remove(name) else envVars.put(name, value)
+             }
+             val debug = F7InstallerRules.wineDebug(container?.getExtra(EXTRA_VERBOSE, "") == "true")
+             envVars.put("WINEDEBUG", debug)
+@@ -479,6 +502,15 @@ object F7Installer {
+             } else {
+                 notes += "${F7InstallerRules.LAA_VAR}=$laaWas is the container's own and is kept"
+             }
++            val ramWas = if (envVars.has(F7InstallerRules.RAM_VAR)) envVars.get(F7InstallerRules.RAM_VAR) else null
++            val ram = F7InstallerRules.ramCapValue(ramWas, p?.ramMb ?: F7InstallerRules.RAM_DEFAULT_MB)
++            if (ram != null) {
++                envVars.put(F7InstallerRules.RAM_VAR, ram)
++                notes += "${F7InstallerRules.RAM_VAR}=$ram (Windows programs are told of ${F7InstallerRules.ramWords(ram.toInt())} of memory; " +
++                    "F7 Wine ${F7InstallerRules.F7_WINE_RAMCAP} and later, an older Wine reports all of it)"
++            } else {
++                notes += "${F7InstallerRules.RAM_VAR}=$ramWas is the container's own and is kept"
++            }
+             if (p != null) {
+                 envVars.put("WINETEMP", p.tmpWin)
+                 envVars.put("WINETMP", p.tmpWin)
+@@ -493,12 +525,56 @@ object F7Installer {
+                 }
+             }
+             if (!first) return
+-            F7Trace.step(TAG, "emulator settings for every program of this session, in the environment (inherited by each program " +
+-                "the setup starts) and in the container's Config.json: " + fex.entries.joinToString(" ") { "${it.key}=${it.value}" })
++            val extra = if (envVars.has(HELPERS_VAR)) envVars.get(HELPERS_VAR) else null
++            val helpers = if (viaConfig) writeHelperConfigs(context, p?.helpers ?: F7InstallerRules.HELPERS_STANDARD, extra)
++                else "no arm64ec Wine: FEX is not what runs this container, and the unpackers get no files"
++            F7Trace.step(TAG, "emulator settings of the setup's own programs, " +
++                (if (viaConfig) "in the container's Config.json and no longer in the environment (FEX ranks the environment above every per-program file): "
++                else "in the environment: ") + fex.entries.joinToString(" ") { "${it.key}=${it.value}" })
++            F7Trace.step(TAG, "unpackers: $helpers")
+             F7Trace.step(TAG, "WINEDEBUG=$debug into $LOG_NAME" + (if (notes.isEmpty()) "" else "; " + notes.joinToString("; ")))
+         }.onFailure { F7Trace.fail(TAG, "launch environment not applied", it) }
+     }
+ 
++    private fun appConfigDir(context: Context): File = File(ImageFs.find(context).rootDir, "home/xuser/.fex-emu/AppConfig")
++
++    /** Removes the per-program FEX files the last installer session wrote; files GameNative or the owner put there stay. */
++    private fun clearHelperConfigs(context: Context) {
++        runCatching {
++            val dir = appConfigDir(context)
++            val marker = File(dir, HELPER_MARKER)
++            if (!marker.isFile) return
++            marker.readLines().map { it.trim() }.filter { it.endsWith(".json") && !it.contains('/') && !it.contains("..") }
++                .forEach { File(dir, it).delete() }
++            marker.delete()
++        }.onFailure { Timber.w(it, "F7 installer: helper files not cleared") }
++    }
++
++    /**
++     * Writes one FEX file per unpacker name into the home folder's AppConfig, where FEX looks a program up by its
++     * file name, and remembers which it wrote. A name that already has a file there (GameNative's own list, or one
++     * the owner made) is left alone. Returns the line for the trace.
++     */
++    private fun writeHelperConfigs(context: Context, mode: String, extra: String?): String {
++        clearHelperConfigs(context)
++        val json = F7InstallerRules.helperConfigJson(mode)
++            ?: return "${F7InstallerRules.helperWords(mode)}; no per-program files"
++        val dir = appConfigDir(context).apply { mkdirs() }
++        val written = ArrayList<String>()
++        val kept = ArrayList<String>()
++        for (name in F7InstallerRules.helperPrograms(extra)) {
++            val file = File(dir, "$name.json")
++            val twin = dir.list()?.firstOrNull { it.equals(file.name, ignoreCase = true) }
++            if (twin != null) { kept += twin; continue }
++            if (runCatching { file.writeText(json); true }.getOrDefault(false)) written += file.name
++        }
++        if (written.isNotEmpty()) File(dir, HELPER_MARKER).writeText(written.joinToString("\n", postfix = "\n"))
++        return "${F7InstallerRules.helperWords(mode)}: ${json.replace(Regex("\\s+"), " ")} for ${written.size} program names in ${dir.path} (" +
++            written.take(6).joinToString(", ") { it.removeSuffix(".json") } + (if (written.size > 6) ", …" else "") + ")" +
++            (if (kept.isEmpty()) "" else "; left as they were: ${kept.joinToString(", ")}") +
++            (if (extra.isNullOrBlank()) "; more names: the container variable $HELPERS_VAR" else "; $HELPERS_VAR=$extra")
++    }
++
+     /** After GameNative wrote the container's Config.json: SMCChecks, which it does not write, as the number FEX's JSON takes. */
+     @JvmStatic
+     fun syncFexConfig(container: Container?) {
+@@ -510,7 +586,7 @@ object F7Installer {
+                 return
+             }
+             val old = file.readText()
+-            val new = F7InstallerRules.withConfigOption(old, "SMCChecks", F7InstallerRules.smcNumber(plan?.smc ?: F7InstallerRules.SMC_FULL))
++            val new = F7InstallerRules.withConfigOption(old, "SMCChecks", F7InstallerRules.smcNumber(plan?.smc ?: F7InstallerRules.SMC_MTRACK))
+             if (new != old) file.writeText(new)
+             F7Trace.step(TAG, "Config.json: " + new.replace(Regex("\\s+"), " "))
+         }.onFailure { F7Trace.step(TAG, "Config.json not completed: ${it.message}") }
+@@ -568,6 +644,19 @@ object F7Installer {
+ 
+     private fun dirBytes(dir: File): Long = runCatching { dir.walkTopDown().filter { it.isFile }.sumOf { it.length() } }.getOrDefault(0L)
+ 
++    /** E: in one walk: all its bytes, and those under a folder the setup unpacks into before it moves the files (temp-…). */
++    private fun targetBytes(dir: File): Pair<Long, Long> = runCatching {
++        var all = 0L
++        var staging = 0L
++        val root = dir.path.length + 1
++        dir.walkTopDown().filter { it.isFile }.forEach { f ->
++            val n = f.length()
++            all += n
++            if (f.path.length > root && f.path.substring(root).split('/').dropLast(1).any(F7InstallerRules::isStagingFolder)) staging += n
++        }
++        all to staging
++    }.getOrDefault(0L to 0L)
++
+     private fun availableMemory(context: Context): Long = runCatching {
+         ActivityManager.MemoryInfo().also { (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }.availMem
+     }.getOrDefault(0L)
+@@ -580,18 +669,20 @@ object F7Installer {
+     }.getOrNull()
+ 
+     /**
+-     * The Wine server and the busiest Wine program of this app, from /proc: state, processor time since the last look
+-     * and, for the server, its open files with those that are shared memory counted by kind. Only this app's own
++     * The Wine server and the three busiest Wine programs of this app, from /proc: state, processor time since the last
++     * look, threads and resident memory, the memory of all Wine programs together and, for the server, its open files
++     * with those that are shared memory counted by kind. Only this app's own
+      * processes can be read, which is all of Wine's. Nothing is sent to them, so a server that does not answer the
+      * guest's helper still shows here as running, waiting for storage, or gone.
+      */
+     private fun hostClause(windowMs: Long): String {
+         val tick = runCatching { Os.sysconf(OsConstants._SC_CLK_TCK) }.getOrDefault(100L).coerceAtLeast(1L)
++        val page = runCatching { Os.sysconf(OsConstants._SC_PAGESIZE) }.getOrDefault(4096L).coerceAtLeast(1L)
+         var server: F7InstallerRules.ProcStat? = null
+         var serverPid = 0
+         var serverMs = 0L
+-        var busiest: F7InstallerRules.ProcStat? = null
+-        var busiestMs = -1L
++        var rss = 0L
++        val programs = ArrayList<F7InstallerRules.Busy>()
+         val seen = HashSet<Int>()
+         File("/proc").list()?.forEach { name ->
+             val pid = name.toIntOrNull() ?: return@forEach
+@@ -605,8 +696,9 @@ object F7Installer {
+             seen += pid
+             val ms = stat.cpuTicks * 1000 / tick
+             val delta = synchronized(cpuSeen) { val was = cpuSeen.put(pid, ms); if (was == null) 0L else (ms - was).coerceAtLeast(0) }
++            rss += stat.rssPages * page
+             if (isServer) { server = stat; serverPid = pid; serverMs = delta }
+-            else if (delta > busiestMs) { busiest = stat; busiestMs = delta }
++            else programs += F7InstallerRules.Busy(stat, delta, stat.rssPages * page)
+         }
+         synchronized(cpuSeen) { cpuSeen.keys.retainAll(seen) }
+         var fds = 0
+@@ -617,11 +709,15 @@ object F7Installer {
+             val to = runCatching { Os.readlink("/proc/$serverPid/fd/$fd") }.getOrDefault("")
+             if (to.contains("memfd:wine-mapping")) mem++ else if (to.contains("tmpmap-")) tmp++
+         }
+-        return F7InstallerRules.hostClause(server, serverMs, fds, mem, tmp, busiest, busiestMs.coerceAtLeast(0), windowMs)
++        // the three that used the most processor time; with none busy, the three that hold the most memory
++        val top = programs.sortedWith(compareByDescending<F7InstallerRules.Busy> { it.cpuMs }.thenByDescending { it.rssBytes }).take(3)
++        return F7InstallerRules.hostClause(server, serverMs, fds, mem, tmp, top, rss, windowMs)
+     }
+ 
++    /** One monitor per session: a second start for the same session ends the first before it begins. */
+     private fun startMonitor(context: Context) {
+         val mine = gen
++        runCatching { monitor?.takeIf { it.isAlive }?.interrupt() }
+         monitor = Thread({ monitorLoop(context, mine) }, "F7Installer").apply { isDaemon = true; start() }
+     }
+ 
+@@ -641,9 +737,9 @@ object F7Installer {
+         synchronized(cpuSeen) { cpuSeen.clear() }
+         runCatching { hostClause(0) }
+         try {
+-            while (gen == mine && session) {
++            while (gen == mine && session && monitor === Thread.currentThread()) {
+                 Thread.sleep(TICK_MS)
+-                if (gen != mine) break
++                if (gen != mine || monitor !== Thread.currentThread()) break
+                 tick++
+                 val p = plan ?: continue
+                 val now = SystemClock.elapsedRealtime()
+@@ -657,7 +753,7 @@ object F7Installer {
+                 F7InstallService.update(line)
+                 if (tick % 6 != 0 || (slowWalk && tick % 24 != 0)) continue
+                 val t0 = SystemClock.elapsedRealtime()
+-                val target = dirBytes(p.target)
++                val (target, staging) = targetBytes(p.target)
+                 val scratch = dirBytes(p.tmpRoot)
+                 if (SystemClock.elapsedRealtime() - t0 > 2_000) slowWalk = true
+                 scratchPeak = maxOf(scratchPeak, scratch)
+@@ -665,8 +761,9 @@ object F7Installer {
+                 val host = runCatching { hostClause(now - lastHostAt) }.getOrElse { "host processes not read (${it.message})" }
+                 lastHostAt = now
+                 F7Trace.step(TAG, String.format(Locale.US,
+-                    "E: %s (%+d MB in the last %d s), scratch %s (peak %s), free %s, memory available %s, programs: %s; %s",
+-                    gb(target), (target - lastTarget) shr 20, if (slowWalk) 120 else 30, gb(scratch), gb(scratchPeak), gb(free),
++                    "E: %s (%+d MB in the last %d s; %s of it in temp folders the setup unpacks into first), scratch %s (peak %s), " +
++                        "free %s, memory available %s, programs: %s; %s",
++                    gb(target), (target - lastTarget) shr 20, if (slowWalk) 120 else 30, gb(staging), gb(scratch), gb(scratchPeak), gb(free),
+                     gb(availableMemory(context)), names?.groupingBy { it }?.eachCount()?.entries?.joinToString(", ") {
+                         if (it.value > 1) "${it.key} x${it.value}" else it.key
+                     } ?: "no answer from the guest's helper in time", host))
+@@ -1069,8 +1166,8 @@ object F7Installer {
+         }
+         if (pre.detection.kind == F7InstallerRules.Kind.INNO) box.addView(inno)
+         val full = CheckBox(activity).apply {
+-            text = "Check code before every run (FEX_SMCCHECKS=full: safest, slower). Off: page tracking (mtrack), faster"
+-            isChecked = c.getExtra(EXTRA_SMC, "") != F7InstallerRules.SMC_MTRACK
++            text = "Check code before every run (FEX_SMCCHECKS=full: much slower; for a setup that crashes as it starts). Off: page tracking, FEX's own default"
++            isChecked = F7InstallerRules.smcOf(c.getExtra(EXTRA_SMC, "")) == F7InstallerRules.SMC_FULL
+         }
+         box.addView(full)
+         val skip = CheckBox(activity).apply {
+@@ -1091,6 +1188,27 @@ object F7Installer {
+         val savedCores = c.getExtra(EXTRA_CORES, "").toIntOrNull() ?: 0
+         cores.check((ids.firstOrNull { it.second == savedCores } ?: ids.first()).first.id)
+         box.addView(cores)
++        box.addView(TextView(activity).apply { text = "\nMemory Windows programs are told of (an unpacker takes a share of it; needs F7 Wine 7020):" })
++        val ram = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
++        val ramIds = F7InstallerRules.RAM_CHOICES.map { mb ->
++            RadioButton(activity).apply { text = if (mb == 0) "All" else "${mb / 1024} GB"; id = android.view.View.generateViewId() }.also { ram.addView(it) } to mb
++        }
++        val savedRam = F7InstallerRules.ramCapMb(c.getExtra(EXTRA_RAM, ""))
++        ram.check((ramIds.firstOrNull { it.second == savedRam } ?: ramIds[1]).first.id)
++        box.addView(ram)
++        box.addView(TextView(activity).apply {
++            text = "\nUnpacking programs the setup starts (xtool, srep, rpf…). Standard: FEX's own defaults. Careful: as the setup itself, slowest. " +
++                "Fastest: no memory ordering, can write bad data without an error, so check the files afterwards:"
++        })
++        val helpers = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
++        val helperIds = listOf(
++            F7InstallerRules.HELPERS_STANDARD to "Standard", F7InstallerRules.HELPERS_CAREFUL to "Careful", F7InstallerRules.HELPERS_FAST to "Fastest",
++        ).map { (mode, label) ->
++            RadioButton(activity).apply { text = label; id = android.view.View.generateViewId() }.also { helpers.addView(it) } to mode
++        }
++        val savedHelpers = F7InstallerRules.helperMode(c.getExtra(EXTRA_HELPERS, ""))
++        helpers.check((helperIds.firstOrNull { it.second == savedHelpers } ?: helperIds.first()).first.id)
++        box.addView(helpers)
+         val args = EditText(activity).apply {
+             hint = "More arguments, if it needs any"
+             inputType = InputType.TYPE_CLASS_TEXT
+@@ -1103,6 +1221,8 @@ object F7Installer {
+             .setView(ScrollView(activity).apply { addView(box) })
+             .setPositiveButton("Arm for the next Play") { _, _ ->
+                 val picked = ids.firstOrNull { it.first.id == cores.checkedRadioButtonId }?.second ?: 0
++                val pickedRam = ramIds.firstOrNull { it.first.id == ram.checkedRadioButtonId }?.second ?: F7InstallerRules.RAM_DEFAULT_MB
++                val pickedHelpers = helperIds.firstOrNull { it.first.id == helpers.checkedRadioButtonId }?.second ?: F7InstallerRules.HELPERS_STANDARD
+                 val more = args.text?.toString()?.trim().orEmpty()
+                 CoroutineScope(Dispatchers.IO).launch {
+                     val message = runCatching {
+@@ -1110,7 +1230,9 @@ object F7Installer {
+                         container.putExtra(EXTRA_EXE, exe.absolutePath)
+                         container.putExtra(EXTRA_ARGS, more.takeIf { it.isNotEmpty() })
+                         container.putExtra(EXTRA_INNO, if (inno.isChecked) null else "false")
+-                        container.putExtra(EXTRA_SMC, if (full.isChecked) null else F7InstallerRules.SMC_MTRACK)
++                        container.putExtra(EXTRA_SMC, if (full.isChecked) F7InstallerRules.SMC_FULL else null)
++                        container.putExtra(EXTRA_RAM, if (pickedRam == F7InstallerRules.RAM_DEFAULT_MB) null else pickedRam.toString())
++                        container.putExtra(EXTRA_HELPERS, if (pickedHelpers == F7InstallerRules.HELPERS_STANDARD) null else pickedHelpers)
+                         container.putExtra(EXTRA_SKIP_REDIST, if (skip.isChecked) null else "false")
+                         container.putExtra(EXTRA_VERBOSE, if (verbose.isChecked) "true" else null)
+                         container.putExtra(EXTRA_CORES, if (picked > 0) picked.toString() else null)
+@@ -1119,7 +1241,8 @@ object F7Installer {
+                         container.putExtra(F7Gt.EXTRA_ARGS, null)
+                         container.saveData()
+                         F7Trace.step(TAG, "armed: ${exe.path} (${pre.detection.describe()}), code checks ${if (full.isChecked) "full" else "mtrack"}, " +
+-                            "processors ${if (picked > 0) picked.toString() else "all"}, skip dxwebsetup ${skip.isChecked}" +
++                            "processors ${if (picked > 0) picked.toString() else "all"}, memory told of ${F7InstallerRules.ramWords(pickedRam)}, " +
++                            "unpackers $pickedHelpers, skip dxwebsetup ${skip.isChecked}" +
+                             (if (more.isEmpty()) "" else ", arguments $more"))
+                         "Installer armed: press Play and ${exe.name} runs once instead of the game."
+                     }.getOrElse { "Installer not armed: ${it.message ?: it.javaClass.simpleName}" }
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index e0bb520..d289ac2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -140,9 +140,11 @@ object F7InstallerRules {
+     const val SMC_MTRACK = "mtrack"
+ 
+     /**
+-     * The FEX settings of an installer session, by their environment names. The environment is FEX's last layer, so
+-     * these win over the container's Config.json and over every per-program file, and every program the setup starts
+-     * inherits them (setup.tmp, the unpackers, msiexec). FEX_SMCCHECKS takes only the lower-case words.
++     * The FEX settings of an installer session's own programs (the setup, setup.tmp, msiexec), by their environment
++     * names: full x87 precision, every memory ordering exact, one block at a time. On an arm64ec Wine they go into
++     * the container's Config.json and are kept OUT of the environment: the environment is FEX's last layer and would
++     * win over every per-program file, so the unpackers could not be given settings of their own ([helperConfig]).
++     * FEX_SMCCHECKS takes only the lower-case words.
+      */
+     @JvmStatic
+     fun fexEnv(smc: String): LinkedHashMap<String, String> = linkedMapOf(
+@@ -159,6 +161,105 @@ object F7InstallerRules {
+     @JvmStatic
+     fun smcNumber(smc: String): String = if (smc == SMC_MTRACK) "1" else "2"
+ 
++    /** The session's code checks from what the sheet saved: page tracking (FEX's own default) unless "full" was picked. */
++    @JvmStatic
++    fun smcOf(saved: String?): String = if (saved == SMC_FULL) SMC_FULL else SMC_MTRACK
++
++    // ---- the unpackers ----
++
++    const val HELPERS_STANDARD = "standard"
++    const val HELPERS_CAREFUL = "careful"
++    const val HELPERS_FAST = "fast"
++
++    @JvmStatic
++    fun helperMode(saved: String?): String = if (saved == HELPERS_CAREFUL || saved == HELPERS_FAST) saved else HELPERS_STANDARD
++
++    /**
++     * Console programs a repacked setup starts to do the unpacking, by file name. The first four ran in the Fold 7's
++     * session of 13 Dec (cls-magic2_x64, CLS-srep_x64, xtool, rpf); the rest are the usual names of the same tools
++     * and their 32-bit twins. FEX looks a program's file up by its name alone, and Wine finds it whatever its case.
++     */
++    @JvmField
++    val HELPER_PROGRAMS: List<String> = listOf(
++        "cls-magic2_x64.exe", "cls-srep_x64.exe", "xtool.exe", "rpf.exe",
++        "cls-magic2_x86.exe", "cls-srep_x86.exe", "cls-lolz_x64.exe", "cls-lolz_x86.exe",
++        "srep.exe", "srep64.exe", "lolz.exe", "rz.exe", "rz-1.03.7-stdio.exe", "razor.exe",
++        "precomp.exe", "precomp64.exe", "oo2reck.exe", "pzlib3.exe", "bpk.exe", "zstd.exe",
++        "arc.exe", "unarc.exe", "7z.exe", "7za.exe",
++    )
++
++    private val SETUP_NAME = Regex("^(setup.*\\.exe|setup\\.tmp|install.*\\.exe|is-.*\\.tmp|msiexec\\.exe|unins.*\\.exe)$")
++
++    /**
++     * [HELPER_PROGRAMS] plus the names in [extra] (the container variable F7_INSTALLER_HELPERS, comma separated),
++     * lower-case and once each. A name with a path in it, one that is no .exe, and a setup's own name are left out:
++     * the setup keeps the careful settings whatever is typed.
++     */
++    @JvmStatic
++    fun helperPrograms(extra: String?): List<String> =
++        (HELPER_PROGRAMS + extra.orEmpty().split(',', ';').map { it.trim().lowercase(Locale.US) })
++            .filter { it.endsWith(".exe") && it.length in 5..80 && it.none { c -> c == '/' || c == '\\' || c == ':' || c == '"' || c < ' ' } }
++            .filter { !SETUP_NAME.matches(it) }
++            .distinct()
++
++    /**
++     * What an unpacker's own FEX file holds, by FEX's option names, or null when the unpackers run as the setup does.
++     * - standard: FEX's own defaults. Memory ordering stays exact for ordinary loads and stores (TSOEnabled); the
++     *   extra orderings for vector and REP MOVS/STOS copies, which FEX leaves off for every program, are off, blocks
++     *   are joined (Multiblock), code is checked by page tracking. x87 stays at full precision: reduced precision is
++     *   what garbled a Delphi setup's strings, and a 64-bit tool does not use x87 anyway.
++     * - fast: as standard with TSOEnabled off. FEX's own text: "Highly likely to break any multithreaded application
++     *   if disabled". An unpacker that goes wrong this way writes bad data without saying so, so it is only ever
++     *   picked by hand, and the setup's own file check (or Steam-style verification) must follow.
++     * Never in either: reduced x87 precision, SMCChecks 0 (a packed helper rewrites its own code as it starts) and
++     * FEX's code cache, which is unfinished and which GameNative switches by its own setting.
++     */
++    @JvmStatic
++    fun helperConfig(mode: String): LinkedHashMap<String, String>? = when (helperMode(mode)) {
++        HELPERS_CAREFUL -> null
++        else -> linkedMapOf(
++            "Multiblock" to "1",
++            "X87ReducedPrecision" to "0",
++            "TSOEnabled" to if (helperMode(mode) == HELPERS_FAST) "0" else "1",
++            "VectorTSOEnabled" to "0",
++            "MemcpySetTSOEnabled" to "0",
++            "HalfBarrierTSOEnabled" to "1",
++            "SMCChecks" to "1",
++        )
++    }
++
++    /** [helperConfig] as the text of a FEX per-program file, or null. */
++    @JvmStatic
++    fun helperConfigJson(mode: String): String? = helperConfig(mode)?.entries
++        ?.joinToString(",\n", "{\n  \"Config\": {\n", "\n  }\n}\n") { "    \"${it.key}\": \"${it.value}\"" }
++
++    @JvmStatic
++    fun helperWords(mode: String): String = when (helperMode(mode)) {
++        HELPERS_CAREFUL -> "careful (as the setup itself: every memory ordering exact, one block at a time)"
++        HELPERS_FAST -> "fastest (no memory ordering: check the installed files afterwards)"
++        else -> "standard (FEX's own defaults, full x87 precision)"
++    }
++
++    // ---- the memory Windows programs are told of ----
++
++    /** F7 Wine 7020's limit on reported memory, in MB; 0 is none. Unset, that Wine uses 6144 in a setup's session. */
++    const val RAM_VAR = "WINE_F7_MAX_PHYS_RAM_MB"
++    const val RAM_DEFAULT_MB = 6144
++
++    @JvmField
++    val RAM_CHOICES: List<Int> = listOf(4096, 6144, 8192, 0)
++
++    /** The limit from what the sheet saved: one of [RAM_CHOICES], 6144 when nothing or anything else is saved. */
++    @JvmStatic
++    fun ramCapMb(saved: String?): Int = saved?.toIntOrNull()?.takeIf { it in RAM_CHOICES } ?: RAM_DEFAULT_MB
++
++    /** The value an installer session gives [RAM_VAR], or null when the container already sets it ([existing]). */
++    @JvmStatic
++    fun ramCapValue(existing: String?, capMb: Int): String? = if (existing.isNullOrBlank()) capMb.toString() else null
++
++    @JvmStatic
++    fun ramWords(capMb: Int): String = if (capMb <= 0) "all of it" else "${capMb / 1024} GB"
++
+     /**
+      * [json] (FEX's Config.json: one flat "Config" object of string values) with [key] set to [value]. Returned
+      * unchanged when it has no "Config" object: a file FEX cannot parse ends every process that reads it.
+@@ -266,6 +367,9 @@ object F7InstallerRules {
+     const val F7_WINE_EVENTS = 7018
+     const val F7_WINE_MEMORY = 7019
+ 
++    /** The F7 Wine that limits the memory Windows programs are told of and records waits for a lock (patch 0017). */
++    const val F7_WINE_RAMCAP = 7020
++
+     /** The number of an F7 Wine package (proton-…-arm64ec-7018 gives 7018); null for any other, GameNative's own included. */
+     @JvmStatic
+     fun f7WineCode(wineVersion: String?): Int? =
+@@ -279,12 +383,15 @@ object F7InstallerRules {
+     @JvmStatic
+     fun wineNotice(wineVersion: String?, newestInstalled: String?): String? {
+         val code = f7WineCode(wineVersion)
+-        if (code != null && code >= F7_WINE_MEMORY) return null
++        if (code != null && code >= F7_WINE_RAMCAP) return null
+         val lacks = if (code == null || code < F7_WINE_EVENTS) {
+             "is not an F7 Wine from $F7_WINE_EVENTS up: this session has no Wine-side event log (session-events.jsonl stays empty), " +
+                 "no WINE_F7_STUB, and Wine keeps shared memory as tmpmap files on storage"
+-        } else {
++        } else if (code < F7_WINE_MEMORY) {
+             "is older than $F7_WINE_MEMORY: Wine keeps shared memory as tmpmap files on storage, and the event log has no memory lines"
++        } else {
++            "is older than $F7_WINE_RAMCAP: it tells the unpackers of all the phone's memory, so they size themselves for it " +
++                "(the limit picked below does nothing), and the event log has no lock-wait lines"
+         }
+         val newer = newestInstalled?.takeIf { (f7WineCode(it) ?: 0) > (code ?: 0) }
+         return "This game's Wine, ${wineVersion ?: "unknown"}, $lacks. " +
+@@ -292,8 +399,11 @@ object F7InstallerRules {
+             "Edit container › General › Wine Version."
+     }
+ 
+-    /** One process as /proc/<pid>/stat describes it: its name, state letter, processor time in ticks and threads. */
+-    data class ProcStat(val name: String, val state: Char, val cpuTicks: Long, val threads: Int)
++    /** One process as /proc/<pid>/stat describes it: its name, state letter, processor time in ticks, threads and resident pages. */
++    data class ProcStat(val name: String, val state: Char, val cpuTicks: Long, val threads: Int, val rssPages: Long = 0)
++
++    /** One Wine program for the trace line: what /proc says of it, its processor time over the window and its resident memory. */
++    data class Busy(val stat: ProcStat, val cpuMs: Long, val rssBytes: Long)
+ 
+     /** Parses /proc/<pid>/stat; the name sits in brackets and may hold spaces and brackets itself. */
+     @JvmStatic
+@@ -305,7 +415,7 @@ object F7InstallerRules {
+         if (f.size < 18 || f[0].length != 1) return null
+         val utime = f[11].toLongOrNull() ?: return null
+         val stime = f[12].toLongOrNull() ?: return null
+-        return ProcStat(text.substring(open + 1, close), f[0][0], utime + stime, f[17].toIntOrNull() ?: 0)
++        return ProcStat(text.substring(open + 1, close), f[0][0], utime + stime, f[17].toIntOrNull() ?: 0, f.getOrNull(21)?.toLongOrNull() ?: 0)
+     }
+ 
+     /** A state letter of /proc in words: D is the one that means waiting for storage. */
+@@ -320,22 +430,32 @@ object F7InstallerRules {
+     }
+ 
+     /**
+-     * What the Wine server is doing, in one clause for the installer's trace line. [cpuMs] is the processor time it
+-     * and the busiest Wine program used over [windowMs]; a program near one whole processor with nothing written is
+-     * a loop, a server waiting for storage is a stall, and a server that is gone is the only case that is "down".
++     * What the Wine server and the busiest Wine programs are doing, in one clause for the installer's trace line.
++     * [serverCpuMs] and each program's time are processor time over [windowMs]: 100% is one whole processor, so an
++     * unpacker with eight threads can read 800%. A program near 100% with nothing written is a loop, a server waiting
++     * for storage is a stall, and a server that is gone is the only case that is "down". [top] is the busiest first;
++     * [wineRssBytes] is the resident memory of every Wine program together, the figure to hold against the memory
++     * the phone has left.
+      */
+     @JvmStatic
+     fun hostClause(
+         server: ProcStat?, serverCpuMs: Long, fds: Int, memFds: Int, tmpmapFds: Int,
+-        busiest: ProcStat?, busiestCpuMs: Long, windowMs: Long,
++        top: List<Busy>, wineRssBytes: Long, windowMs: Long,
+     ): String {
+         if (server == null) return "wineserver: no such process"
+         val pct = { ms: Long -> if (windowMs > 0) ms * 100 / windowMs else 0 }
++        val mb = { bytes: Long -> bytes shr 20 }
+         return "wineserver ${stateWord(server.state)}, ${pct(serverCpuMs)}% of a processor, $fds files open " +
+             "(shared memory: $memFds in memory, $tmpmapFds tmpmap files)" +
+-            (if (busiest != null) "; busiest program ${busiest.name} ${stateWord(busiest.state)}, ${pct(busiestCpuMs)}% of a processor" else "")
++            (if (top.isEmpty()) "" else "; busiest programs: " + top.take(3).joinToString("; ") {
++                "${it.stat.name} ${stateWord(it.stat.state)}, ${pct(it.cpuMs)}% of a processor, ${it.stat.threads} threads, ${mb(it.rssBytes)} MB"
++            } + "; all Wine programs hold ${mb(wineRssBytes)} MB")
+     }
+ 
++    /** A folder a repacked setup unpacks into before it moves the files to their place ("temp-1a2b", "temp"). */
++    @JvmStatic
++    fun isStagingFolder(name: String): Boolean = name.equals("temp", ignoreCase = true) || name.startsWith("temp-", ignoreCase = true)
++
+     const val LOW_MEMORY_BYTES = 10L shl 30
+ 
+     /** Under 10 GB available: the notice to pick the setup's own low-memory option and a processor limit. */
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 8b619e7..0123f8b 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -316,6 +316,16 @@ private val isExiting = AtomicBoolean(false)
+ // Bumped per launch so a previous session's leftover processes can't end the current one.
+ private val guestSession = AtomicInteger(0)
+ 
++// F7: one Wine set-up at a time. The view below is built again whenever the screen is (the activity recreated by a
++// fold or a display change, a second navigation), and PluviaApp.xEnvironment stays null until the set-up returns,
++// some 18 s on the Fold 7. A second build inside that window started a second set-up, which killed the first one's
++// Wine, gamescope and PulseAudio as "stale" and left two installer monitors running (session of 13 Dec). The
++// second build now takes the X server of the set-up in flight and starts nothing. A set-up whose launch was
++// exited does not count: the next Play is a launch of its own, as before.
++private class WineSetupInFlight(val xServer: XServer, val cancel: AtomicBoolean)
++private val wineSetupInFlight = java.util.concurrent.atomic.AtomicReference<WineSetupInFlight?>(null)
++private val xServerViewBuilds = AtomicInteger(0)
++
+ // The current launch's cancel flag, set by exit(). Each launch has its own, so a new screen can't clear an older launch's.
+ @Volatile
+ private var launchCancelled = AtomicBoolean(false)
+@@ -2202,11 +2212,19 @@ fun XServerScreen(
+                 PluviaApp.xEnvironment
+                     ?.getComponent<XServerComponent>(XServerComponent::class.java)
+                     ?.xServer
+-            val xServerToUse = existingXServer ?: XServer(
++            val setupXServer = wineSetupInFlight.get()?.takeIf { existingXServer == null && !it.cancel.get() }?.xServer
++            val xServerToUse = existingXServer ?: setupXServer ?: XServer(
+                 ScreenInfo(xServerState.value.screenSize),
+                 usrGlibc,
+                 mouseDragCompatibility,
+             )
++            runCatching {
++                val cfg = context.resources.configuration
++                app.gamenative.f7.F7Trace.step("xserver view", "built (number ${xServerViewBuilds.incrementAndGet()} since the app started): " +
++                    (if (existingXServer != null) "a session is running, its X server is shown" else if (setupXServer != null) "Wine is being set up, that set-up's X server is shown" else "a new X server") +
++                    "; screen ${cfg.screenWidthDp}x${cfg.screenHeightDp} dp, smallest ${cfg.smallestScreenWidthDp}, orientation ${cfg.orientation}, " +
++                    "layout 0x${Integer.toHexString(cfg.screenLayout)}, density ${cfg.densityDpi}, uiMode 0x${Integer.toHexString(cfg.uiMode)}")
++            }
+ 
+             // VirGL containers always need GL (shared EGL context for the
+             // VirGL passthrough). Default to the legacy GL renderer for all
+@@ -2494,7 +2512,15 @@ fun XServerScreen(
+                 ui.windowModificationListener = wmListener
+                 mainRoot.tag = XServerViewReleaseBinding(this, wmListener, screenWidth = screenWidth)
+ 
+-                if (PluviaApp.xEnvironment == null) {
++                val setupRunning = wineSetupInFlight.get()?.takeIf { !it.cancel.get() }
++                if (PluviaApp.xEnvironment == null && setupRunning != null) {
++                    // Back or Exit on this screen now ends that set-up too
++                    launchCancelled = setupRunning.cancel
++                    app.gamenative.f7.F7Trace.step("launch", "a second start of this screen while Wine is being set up: nothing is started again " +
++                        "(before this guard it set Wine up a second time and ended the first one's programs)")
++                } else if (PluviaApp.xEnvironment == null) {
++                    val thisSetup = WineSetupInFlight(getxServer(), launchCancel)
++                    wineSetupInFlight.set(thisSetup)
+                     // Launch all blocking wine setup operations on a background thread to avoid blocking main thread
+                     val setupExecutor = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+                         Thread(r, "WineSetup-Thread").apply { isDaemon = false }
+@@ -2735,6 +2761,8 @@ fun XServerScreen(
+                             PluviaApp.xEnvironment = null
+                             if (!launchCancel.get()) onGameLaunchError?.invoke("Failed to setup wine: ${e.message}")
+                         } finally {
++                            // from here PluviaApp.xEnvironment says whether a session runs: set, or null after a failure
++                            wineSetupInFlight.compareAndSet(thisSetup, null)
+                             setupExecutor.shutdown()
+                         }
+                     }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index e7f41c6..347295f 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -498,7 +498,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+             }
+         }
+ 
+-        // F7: an installer session's emulator settings go into both places, after every other choice.
++        // F7: an installer session's emulator settings, after every other choice: into Config.json, and out of the
++        // environment so the per-app files of the unpackers override them too.
+         app.gamenative.f7.F7Installer.applyLaunchEnv(context, container, envVars, fexConfig, true);
+ 
+         // Through Config.json so the per-app files of the Steam client and launcher helpers override these options.
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index 79e5a59..c1dd95a 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -154,4 +154,25 @@ class F7DiagRulesTest {
+         assertTrue(text.contains("2 GB of addresses in one free piece** for setup.tmp (WINE_LARGE_ADDRESS_AWARE unset)"))
+         assertTrue(text.contains("1500 MB of shared memory with no file, in 1 piece(s), asked for by setup.tmp (1500 MB)"))
+     }
++
++    @Test
++    fun `a wait for a lock is slowness at 5 seconds and a stall from 65`() {
++        fun wait(seconds: Int) = ev("ev" to "sync.cs_timeout", "pid" to 36, "tid" to 760, "upid" to 9001, "exe" to "setup.tmp", "section" to "0011F8D8",
++            "owner_tid" to 736, "waited_s" to seconds, "next_wait_s" to 60)
++        val start = ev("ev" to "process.start", "pid" to 36, "upid" to 9001, "exe" to "setup.tmp", "image" to "T:\\Temp\\is-1.tmp\\setup.tmp", "engine" to "wow64fex", "fex_x87" to "unset")
++        val slow = F7DiagRules.summary(input(listOf(start, wait(5), wait(5)), emptyList()))
++        assertTrue(slow.contains("2 wait(s) of 5 s for a lock in setup.tmp (longest: thread 760 on thread 736, section 0011F8D8)"))
++        assertTrue(slow.contains("slowness and not a stall"))
++        val stuck = F7DiagRules.summary(input(listOf(start, wait(5), wait(65)), emptyList()))
++        assertTrue(stuck.contains("**a thread waited 65 s for a lock** in setup.tmp"))
++    }
++
++    @Test
++    fun `an installer session that was told of all the memory is flagged`() {
++        val start = ev("ev" to "process.start", "pid" to 40, "upid" to 9002, "exe" to "xtool.exe", "image" to "T:\\Temp\\xtool.exe", "engine" to "arm64ecfex", "fex_x87" to "unset")
++        fun memory(told: Int) = ev("ev" to "process.memory", "pid" to 40, "upid" to 9002, "exe" to "xtool.exe", "bits" to 64, "free_2g" to 0,
++            "phys_mb" to told, "host_phys_mb" to 15102, "ram_cap_mb" to if (told < 15000) "6144" else "none")
++        assertTrue(F7DiagRules.summary(input(listOf(start, memory(15102)), emptyList())).contains("told of all 15102 MB of memory (xtool.exe)"))
++        assertFalse(F7DiagRules.summary(input(listOf(start, memory(6143)), emptyList())).contains("told of all"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index 343e028..6ea63d2 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -88,6 +88,69 @@ class F7InstallerRulesTest {
+         assertEquals("full", F7InstallerRules.fexEnv("MTrack")["FEX_SMCCHECKS"])
+         assertEquals("2", F7InstallerRules.smcNumber("full"))
+         assertEquals("1", F7InstallerRules.smcNumber("mtrack"))
++        // page tracking, FEX's own default, unless the sheet saved "full"
++        assertEquals("mtrack", F7InstallerRules.smcOf(""))
++        assertEquals("mtrack", F7InstallerRules.smcOf(null))
++        assertEquals("mtrack", F7InstallerRules.smcOf("mtrack"))
++        assertEquals("full", F7InstallerRules.smcOf("full"))
++    }
++
++    @Test
++    fun `the unpackers get FEX's own defaults and never reduced precision`() {
++        val standard = F7InstallerRules.helperConfig("")!!
++        assertEquals("1", standard["TSOEnabled"])
++        assertEquals("0", standard["VectorTSOEnabled"])
++        assertEquals("0", standard["MemcpySetTSOEnabled"])
++        assertEquals("1", standard["HalfBarrierTSOEnabled"])
++        assertEquals("1", standard["Multiblock"])
++        assertEquals("1", standard["SMCChecks"])
++        val fast = F7InstallerRules.helperConfig(F7InstallerRules.HELPERS_FAST)!!
++        assertEquals("0", fast["TSOEnabled"])
++        for (config in listOf(standard, fast)) {
++            assertEquals("0", config["X87ReducedPrecision"])
++            assertFalse(config.containsKey("EnableCodeCachingWIP"))
++            assertTrue(config["SMCChecks"] != "0")
++        }
++        assertNull(F7InstallerRules.helperConfig(F7InstallerRules.HELPERS_CAREFUL))
++        assertNull(F7InstallerRules.helperConfigJson(F7InstallerRules.HELPERS_CAREFUL))
++        assertEquals(F7InstallerRules.HELPERS_STANDARD, F7InstallerRules.helperMode("anything else"))
++        val json = F7InstallerRules.helperConfigJson(F7InstallerRules.HELPERS_STANDARD)!!
++        assertTrue(json.startsWith("{\n  \"Config\": {\n    \"Multiblock\": \"1\",\n"))
++        assertTrue(json.endsWith("\"SMCChecks\": \"1\"\n  }\n}\n"))
++        // the same flat shape the session's own Config.json has, so the one editor fits both
++        assertTrue(F7InstallerRules.withConfigOption(json, "Multiblock", "0").contains("\"Multiblock\": \"0\""))
++    }
++
++    @Test
++    fun `unpacker names take the owner's additions but never a setup or a path`() {
++        val names = F7InstallerRules.helperPrograms(" MyTool.exe, ..\\evil.exe;setup.exe, Setup-1.exe ,notes.txt, xtool.exe, C:\\x.exe, unins000.exe ")
++        assertTrue(names.containsAll(listOf("xtool.exe", "rpf.exe", "cls-srep_x64.exe", "cls-magic2_x64.exe", "mytool.exe")))
++        assertEquals(1, names.count { it == "xtool.exe" })
++        assertTrue(names.none { it.contains("evil") || it.startsWith("setup") || it.startsWith("unins") || it.endsWith(".txt") || it.contains(':') })
++        assertEquals(F7InstallerRules.HELPER_PROGRAMS, F7InstallerRules.helperPrograms(null))
++        assertTrue(F7InstallerRules.HELPER_PROGRAMS.all { it == it.lowercase() })
++    }
++
++    @Test
++    fun `the memory limit is 6 GB unless the sheet or the container says otherwise`() {
++        assertEquals(6144, F7InstallerRules.ramCapMb(""))
++        assertEquals(6144, F7InstallerRules.ramCapMb(null))
++        assertEquals(6144, F7InstallerRules.ramCapMb("5000"))
++        assertEquals(4096, F7InstallerRules.ramCapMb("4096"))
++        assertEquals(0, F7InstallerRules.ramCapMb("0"))
++        assertEquals("6144", F7InstallerRules.ramCapValue(null, 6144))
++        assertEquals("0", F7InstallerRules.ramCapValue("", 0))
++        assertNull(F7InstallerRules.ramCapValue("12000", 6144))
++        assertEquals("6 GB", F7InstallerRules.ramWords(6144))
++        assertEquals("all of it", F7InstallerRules.ramWords(0))
++    }
++
++    @Test
++    fun `a folder the setup unpacks into first is told from the game's own`() {
++        assertTrue(F7InstallerRules.isStagingFolder("temp-3f2a"))
++        assertTrue(F7InstallerRules.isStagingFolder("Temp"))
++        assertFalse(F7InstallerRules.isStagingFolder("templates"))
++        assertFalse(F7InstallerRules.isStagingFolder("x64"))
+     }
+ 
+     @Test
+@@ -212,7 +275,11 @@ class F7InstallerRulesTest {
+ 
+     @Test
+     fun `the Wine notice names what the session goes without`() {
+-        assertNull(F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-7019", null))
++        assertNull(F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-7020", null))
++        val before = F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-7019", "proton-11.0-2-arm64ec-7020")!!
++        assertTrue(before.contains("older than 7020"))
++        assertTrue(before.contains("all the phone's memory"))
++        assertTrue(before.contains("proton-11.0-2-arm64ec-7020 is installed"))
+         val stock = F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-13", "proton-11.0-2-arm64ec-7018")!!
+         assertTrue(stock.contains("session-events.jsonl"))
+         assertTrue(stock.contains("proton-11.0-2-arm64ec-7018 is installed"))
+@@ -229,17 +296,28 @@ class F7InstallerRulesTest {
+         assertEquals('R', p.state)
+         assertEquals(3002L, p.cpuTicks)
+         assertEquals(9, p.threads)
++        assertEquals(200L, p.rssPages)
+         assertNull(F7InstallerRules.procStat("garbage"))
+     }
+ 
+     @Test
+     fun `the host clause tells a loop from a stall from a server that is gone`() {
+         val server = F7InstallerRules.ProcStat("wineserver", 'D', 0, 1)
+-        val setup = F7InstallerRules.ProcStat("setup.tmp", 'R', 0, 9)
+-        val line = F7InstallerRules.hostClause(server, 1_500, 412, 3, 37, setup, 29_700, 30_000)
++        val mb = 1L shl 20
++        val top = listOf(
++            F7InstallerRules.Busy(F7InstallerRules.ProcStat("xtool.exe", 'R', 0, 12), 216_000, 2_950 * mb),
++            F7InstallerRules.Busy(F7InstallerRules.ProcStat("cls-magic2_x64.exe", 'R', 0, 3), 29_700, 3_512 * mb),
++            F7InstallerRules.Busy(F7InstallerRules.ProcStat("setup.tmp", 'S', 0, 9), 300, 310 * mb),
++            F7InstallerRules.Busy(F7InstallerRules.ProcStat("explorer.exe", 'S', 0, 4), 0, 40 * mb),
++        )
++        val line = F7InstallerRules.hostClause(server, 1_500, 412, 3, 37, top, 6_270 * mb, 30_000)
+         assertTrue(line.contains("wineserver waiting for storage, 5% of a processor, 412 files open"))
+         assertTrue(line.contains("3 in memory, 37 tmpmap files"))
+-        assertTrue(line.contains("busiest program setup.tmp running, 99% of a processor"))
+-        assertEquals("wineserver: no such process", F7InstallerRules.hostClause(null, 0, 0, 0, 0, null, 0, 30_000))
++        assertTrue(line.contains("busiest programs: xtool.exe running, 720% of a processor, 12 threads, 2950 MB; " +
++            "cls-magic2_x64.exe running, 99% of a processor, 3 threads, 3512 MB; setup.tmp idle, 1% of a processor, 9 threads, 310 MB; " +
++            "all Wine programs hold 6270 MB"))
++        assertFalse(line.contains("explorer.exe"))
++        assertFalse(F7InstallerRules.hostClause(server, 0, 1, 0, 0, emptyList(), 0, 30_000).contains("busiest"))
++        assertEquals("wineserver: no such process", F7InstallerRules.hostClause(null, 0, 0, 0, 0, emptyList(), 0, 30_000))
+     }
+ }
+-- 
+2.43.0
+
