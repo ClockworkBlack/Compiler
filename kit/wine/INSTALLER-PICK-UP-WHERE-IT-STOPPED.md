@@ -69,5 +69,5 @@
 ## The builds
 
 - **F7 Wine 7024** (patches 0001–0021): run 142, prerelease `f7-proton-11.0-2-arm64ec-7024-run142`, file `proton-11.0-2-arm64ec-7024.wcp` (98,939,278 bytes), SHA-256 `c1491a701f195d305e31ce6371afb57ea930cdb42e98482fb1406c2da015bb10` (matches the build's `SHA256SUMS`). The build's checks pass, among them that the 32-bit `kernelbase.dll` holds the wrapper and the 32-bit `ntdll.dll` hands it out.
-- **GameNative F7** (patches 0001–0072, on `c1dc119`): built by the **GameNative F7 build** workflow from this commit; its file name and SHA-256 follow here when the build ends.
+- **GameNative F7** (patches 0001–0072, on `c1dc119`): run 94, `GameNative-F7-7e5354b-app-modern-release.apk` (168,723,947 bytes), SHA-256 `4bef93a4c0b048965f2cc8a80abb3e3ec6430383978cd01eb9e81a4b50217f5b` (matches the build's `SHA256SUMS`). Compiled, unit-tested and signed by the build; the install check beside the official app on an Android 15 emulator passed.
 - Nothing of either has run on the phone.

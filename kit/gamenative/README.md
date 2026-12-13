@@ -151,7 +151,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **What it does not do.** It changes nothing on a Wine older than 7024. The limits of the Wine side (only `unarc.dll` setups, 32-bit, `x` with `-o+`; the same folder and choices; a cut archive is unpacked again from the start of the solid block that holds the missing files) are in the owner's note.
 
-**Checked here:** all 72 patches apply on `c1dc119` and give the same tree as the branch they were made on; the 65 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code is compiled by the **GameNative F7 build** workflow (pending at this commit). Nothing of it has run on the phone.
+**Checked here:** all 72 patches apply on `c1dc119` and give the same tree as the branch they were made on; the 65 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow (run 94, `GameNative-F7-7e5354b-app-modern-release.apk`, SHA-256 `4bef93a4c0b048965f2cc8a80abb3e3ec6430383978cd01eb9e81a4b50217f5b`), whose emulator install check beside the official app passed. Nothing of it has run on the phone.
 
 ## A drive that may be unplugged, and a setup paused at a low battery: patch 0071 (13 Dec 2026)
 
