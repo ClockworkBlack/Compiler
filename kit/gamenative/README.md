@@ -161,7 +161,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 - **No one-tap delete of the old setup copy.** The sheet names it; the owner deletes it.
 - **No processor limit for console programs only.** The default is All, as asked; a per-program limit needs new code where Wine starts a program, for a need nothing has shown.
 
-**Checked here:** all 70 patches apply on `c1dc119`; the 55 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow, not here. Not run on the phone.
+**Checked here:** all 70 patches apply on `c1dc119`; the 55 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow (run 92, `GameNative-F7-d24f48a-app-modern-release.apk`, SHA-256 `88426f20aa74553385f1d7bce838cc9327fbb0075807dbba56b6edb540bf3ea7`), not here. Not run on the phone.
 
 ## A setup and a game on a USB drive, and the install that failed in four seconds: patch 0069 (13 Dec 2026)
 

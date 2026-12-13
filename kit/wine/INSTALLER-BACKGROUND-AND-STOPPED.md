@@ -116,4 +116,4 @@ If the Chromebook has an Intel or AMD processor, its Linux can run the same setu
 
 ## The build
 
-Recorded here when the build has finished.
+Built by the **GameNative F7 build** workflow, run 92, from commit `2455b79a` (GameNative `c1dc119`, patches 0001 to 0070): the unit tests, the signing check and the hand-over passed. The APK is `GameNative-F7-d24f48a-app-modern-release.apk` (168,707,735 bytes), SHA-256 `88426f20aa74553385f1d7bce838cc9327fbb0075807dbba56b6edb540bf3ea7`, joined from the two parts on `refs/builds/gamenative-f7` and checked against that ref's `SHA256SUMS`. Its install check next to the official app on an emulator was still running when this was written. Not run on the phone.
