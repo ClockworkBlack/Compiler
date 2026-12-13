@@ -40,7 +40,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
 | research | 7 | 125 | 21 |
-| kit/wine | 3 | 18 | 3 |
+| kit/wine | 3 | 19 | 2 |
 | kit/gamenative | 0 | 9 | 0 |
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 5 | 0 |
@@ -70,4 +70,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-13-installer-hang | 1 | 2 | 0 |
 | chain-inbox/2026-12-13-installer-mode | 1 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1560 | 936 | 229 |
+| all | 1560 | 937 | 228 |

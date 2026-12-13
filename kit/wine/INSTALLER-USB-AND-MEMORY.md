@@ -93,4 +93,7 @@
 
 ## The builds
 
-Made on 13 Dec 2026; the run numbers and file hashes are added here when the builds have finished.
+Made on 13 Dec 2026, both handed to the owner:
+
+- **F7 Wine 7021** (patch 0018): run 130, prerelease `f7-proton-11.0-2-arm64ec-7021-run130`, `proton-11.0-2-arm64ec-7021.wcp` SHA-256 `4f093682…683538e` (matches the build's `SHA256SUMS`). The build's checks pass, the new `host_cpus` and `fex_app_file` strings among them.
+- **GameNative F7 with patch 0069**: run 91 (it compiles, its unit tests pass, the side-by-side install check passes), `GameNative-F7-4fe7a4d`, SHA-256 `436d464d…673df6`, on `refs/builds/gamenative-f7`. Run 90 built the same patch before its last change (the group check for a drive that cannot be read yet); use run 91's file.

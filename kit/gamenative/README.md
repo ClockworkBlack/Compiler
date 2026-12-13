@@ -138,7 +138,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 ## A setup and a game on a USB drive, and the install that failed in four seconds: patch 0069 (13 Dec 2026)
 
-**Made on 13 Dec; the build record is in [`../wine/INSTALLER-USB-AND-MEMORY.md`](../wine/INSTALLER-USB-AND-MEMORY.md), with the steps for the phone and the verdict on each point of the third request. Not yet run on the phone.**
+**Built on 13 Dec (run 91: it compiles, its unit tests pass, the side-by-side install check passes; APK `GameNative-F7-4fe7a4d`, SHA-256 `436d464d…673df6`, on `refs/builds/gamenative-f7`, handed to the owner); not yet run on the phone. The build record is in [`../wine/INSTALLER-USB-AND-MEMORY.md`](../wine/INSTALLER-USB-AND-MEMORY.md), with the steps for the phone and the verdict on each point of the third request. Not yet run on the phone.**
 
 **Why.** With F7 Wine 7020 and patch 0068 the owner's setup failed within about four seconds of starting on one archive, with ISDone.dll's box "Unarc.dll returned an error code: -11" (13 Dec, the owner's account; the logs are not in this repository). On 7019, told of all 15 GB, the same archive had unpacked for minutes; 0068 told Windows programs of 6 GB. A repacked setup told of 8 GB or less may switch itself to a low-memory mode, and that mode failed [inferred from the two runs; the setup's script is unread]. The owner has since moved the setup's files to a drive on the USB port.
 
