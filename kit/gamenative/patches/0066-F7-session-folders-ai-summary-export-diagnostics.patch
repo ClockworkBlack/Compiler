@@ -1,0 +1,1472 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 06:18:43 +0000
+Subject: [PATCH] F7: one folder of evidence per launch, a summary of it, and
+ Export AI Diagnostics
+
+A failed launch left its evidence in four places with no common name: the launch trace, the guest output, F7
+Wine's wine-events.log (all launches in one file, cut off after 1,000 events a process) and Android's log. Which
+file a program asked for and did not find, from which working folder, through which drive link, was in none.
+
+Every launch is now a session: F7_SESSION_ID (<UTC time>-<appId>-<4 characters>) and a folder,
+Download/F7/sessions/<id>/ (the newest 12 are kept), exported to every process as F7_SESSION_ID, F7_SESSION_DIR,
+F7_EPOCH_MONO_MS and F7_EPOCH_UNIX_MS. In it:
+
+- fs-snapshot.json, written just before Wine starts: All files access and storage, the program (Unix path,
+  readable, length, PE machine, installer marker), every dosdevices link (target, real path, exists, free space,
+  file system), the overlay's lower and upper folders and the upper's size, the key environment, FEX's
+  Config.json, and the files beside the program with one level of folders.
+- session-events.jsonl: F7 Wine's event log, routed here with WINE_F7_EVENTLOG (the container's own value wins).
+- host-events.jsonl: this app's watcher, every 5 s: each process of the app's user as it appears and goes (peak
+  memory, bytes read and written), so a program that is killed and writes no exit record is still seen; a
+  heartbeat with disk traffic and free space; every 30 s memory and swap, and thermal status and the charger when
+  they change; Android's trim-memory calls; why Android ended the app's processes before.
+- wine-console.log, fex-runtime.log, display-input.log: the guest's output, FEX's lines of it, and the screen and
+  input steps of the trace, 5 MB each at most, the oldest half dropped first.
+- overlay-shim.log: libf7redirect's running count of rewrites (the 1st, 2nd, 4th ...), a summary at exit and a
+  line when the folder it rewrites into is missing; and, in an installer session or with F7_OVERLAY_LOG in the
+  container's environment, libgnoverlay's own log of copy-ups, unlinks, renames and failures (its upstream debug
+  switch and log path; the library is not rebuilt).
+- launch-trace.txt (a copy) and ai-summary.md at the session's end: six sections in under 300 lines, the verdict
+  first (how it ended, the main program's exit code, message boxes, reduced x87 precision on a 32-bit program,
+  programs that could not start, files asked for outside C:\windows and not found, processes that ended without
+  an exit record), then environment and drives, the process table, dialogs, files, and the last console lines.
+  The 18 BOX64_* variables an arm64ec launch carries and does not use are counted, not listed.
+
+A message box F7 Wine records is also put in the trace and shown as a notice, so a dialog behind another window is
+not missed. A game's menu > Export AI Diagnostics..., a hold on the round menu button, or Diag on the installer
+strip packs a session into Download/F7/diag-<id>.zip and opens the share sheet.
+
+Not done as asked: there is no socket between guest and host. Guest to host is the event file, read every 5 s;
+host to guest stays winhandler (End process, Skip redist) and the session's own exit. The summary rules have 9
+unit tests.
+---
+ app/src/main/cpp/f7redirect.c                 |  47 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt | 655 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 325 +++++++++
+ .../java/app/gamenative/f7/F7Installer.kt     |   2 +-
+ .../app/gamenative/f7/F7InstallerOverlay.kt   |   2 +
+ .../java/app/gamenative/f7/F7MenuButton.kt    |   4 +-
+ .../main/java/app/gamenative/f7/F7Trace.kt    |   3 +
+ .../gamenative/ui/enums/AppOptionMenuType.kt  |   1 +
+ .../screen/library/appscreen/BaseAppScreen.kt |  10 +-
+ .../library/components/GameOptionsPanel.kt    |   2 +
+ .../ui/screen/xserver/XServerScreen.kt        |   2 +
+ .../BionicProgramLauncherComponent.java       |   2 +
+ app/src/main/res/values/strings.xml           |   1 +
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 141 ++++
+ 14 files changed, 1192 insertions(+), 5 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Diag.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+
+diff --git a/app/src/main/cpp/f7redirect.c b/app/src/main/cpp/f7redirect.c
+index 2fe720a..23f3dc7 100644
+--- a/app/src/main/cpp/f7redirect.c
++++ b/app/src/main/cpp/f7redirect.c
+@@ -27,6 +27,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/stat.h>
++#include <sys/syscall.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
+@@ -39,6 +40,40 @@ static int g_nfrom;
+ static char g_to[256];
+ static size_t g_to_len;
+ static int g_logged;
++static char g_shim_log[PATH_MAX];
++
++/*
++ * One line in the session's overlay-shim.log (F7_SESSION_DIR, set by the app for every launch), through raw
++ * system calls so no hook of this or another preloaded library sees it. Opened and closed per line: lines are rare.
++ */
++static void shim_log(const char *fmt, ...)
++{
++    if (!g_shim_log[0]) return;
++    int e = errno;
++    char b[1280];
++    int n = snprintf(b, sizeof(b), "f7redirect[%d]: ", (int)getpid());
++    va_list ap;
++    va_start(ap, fmt);
++    int m = vsnprintf(b + n, sizeof(b) - n - 1, fmt, ap);
++    va_end(ap);
++    if (m > 0) {
++        n += m;
++        if (n > (int)sizeof(b) - 2) n = (int)sizeof(b) - 2;
++        b[n++] = '\n';
++        int fd = (int)syscall(SYS_openat, AT_FDCWD, g_shim_log, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
++        if (fd >= 0) {
++            if (syscall(SYS_write, fd, b, (size_t)n) < 0) { /* a log line lost is not an error of the caller */ }
++            syscall(SYS_close, fd);
++        }
++    }
++    errno = e;
++}
++
++__attribute__((destructor)) static void f7_done(void)
++{
++    int n = __atomic_load_n(&g_logged, __ATOMIC_RELAXED);
++    if (n > 0) shim_log("redirect.summary rewrites=%d to=%s", n, g_to);
++}
+ 
+ __attribute__((constructor)) static void f7_init(void)
+ {
+@@ -62,6 +97,13 @@ __attribute__((constructor)) static void f7_init(void)
+         if (!e) break;
+         p = e + 1;
+     }
++    const char *sd = getenv("F7_SESSION_DIR");
++    if (g_nfrom && sd && *sd == '/' && strlen(sd) + 20 < sizeof(g_shim_log)) {
++        snprintf(g_shim_log, sizeof(g_shim_log), "%s/overlay-shim.log", sd);
++        /* the folder every rewrite lands in must be there and searchable, or each rewritten open fails */
++        if (syscall(SYS_faccessat, AT_FDCWD, g_to, R_OK | X_OK) != 0)
++            shim_log("redirect.broken_target to=%s errno=%d (%s)", g_to, errno, strerror(errno));
++    }
+ }
+ 
+ /* Returns path, or a rewritten copy in buf. */
+@@ -74,8 +116,11 @@ static const char *fix(const char *path, char *buf)
+         if (g_to_len + strlen(rest) >= PATH_MAX) return path;
+         memcpy(buf, g_to, g_to_len);
+         strcpy(buf + g_to_len, rest);
+-        if (__atomic_fetch_add(&g_logged, 1, __ATOMIC_RELAXED) < LOG_LIMIT)
++        int n = __atomic_fetch_add(&g_logged, 1, __ATOMIC_RELAXED);
++        if (n < LOG_LIMIT)
+             dprintf(STDERR_FILENO, "[F7REDIRECT] %s -> %s\n", path, buf);
++        /* the 1st, 2nd, 4th, 8th ... rewrite of this process: a running count without a line per call */
++        if ((n & (n + 1)) == 0) shim_log("redirect.count n=%d last=%s -> %s", n + 1, path, buf);
+         return buf;
+     }
+     return path;
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+new file mode 100644
+index 0000000..b02b723
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -0,0 +1,655 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.ComponentCallbacks2
++import android.content.Context
++import android.content.ContextWrapper
++import android.content.Intent
++import android.content.IntentFilter
++import android.content.res.Configuration
++import android.os.BatteryManager
++import android.os.Build
++import android.os.Environment
++import android.os.Handler
++import android.os.Looper
++import android.os.PowerManager
++import android.os.Process
++import android.os.StatFs
++import android.os.SystemClock
++import androidx.core.content.FileProvider
++import app.gamenative.ui.util.SnackbarManager
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.BufferedWriter
++import java.io.File
++import java.io.FileOutputStream
++import java.io.RandomAccessFile
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import java.util.TimeZone
++import java.util.zip.ZipEntry
++import java.util.zip.ZipOutputStream
++import kotlin.random.Random
++import org.json.JSONArray
++import org.json.JSONObject
++import timber.log.Timber
++
++/**
++ * F7 build: one folder of evidence per launch, and a summary of it a person or an AI can read first.
++ *
++ * Every launch gets a session name (F7DiagRules.sessionId) and a folder, Download/F7/sessions/<name>/:
++ * - `fs-snapshot.json`, written before Wine starts: permissions and storage, the program (readable? which machine?
++ *   an installer?), every drive letter (link, real path, exists, free space, file system), the overlay's folders,
++ *   the key environment, FEX's Config.json, and the files beside the program.
++ * - `session-events.jsonl`: F7 Wine's own events (process starts and exits, message boxes, files asked for and not
++ *   found), routed here through WINE_F7_EVENTLOG and stamped with the session by an F7 Wine with patch 0015.
++ * - `host-events.jsonl`: what this app saw from outside every 5 s: each process of the session as it appears and
++ *   goes (peak memory, bytes read and written), a heartbeat with disk traffic and free space, memory, heat, the
++ *   charger, and Android's requests to trim memory.
++ * - `wine-console.log`, `fex-runtime.log`, `display-input.log`: the guest's output, FEX's lines of it, and this
++ *   app's screen and input notes, each at most 5 MB (the oldest half goes first).
++ * - `overlay-shim.log`: written by the two preloaded libraries themselves (failed file calls, copy-ups, redirects).
++ * - `launch-trace.txt` (a copy) and `ai-summary.md` (F7DiagRules.summary) when the session ends.
++ *
++ * A game's menu › Export AI Diagnostics…, or a hold on the round menu button during a session, packs the folder
++ * into Download/F7/diag-<name>.zip and opens Android's share sheet. The newest 12 folders are kept.
++ */
++object F7Diag {
++    private const val TAG = "F7 diag"
++    private const val KEEP = 12
++    private const val RING_BYTES = 5L shl 20
++    private const val TICK_MS = 5_000L
++    const val EVENTS = "session-events.jsonl"
++    private const val HOST = "host-events.jsonl"
++    private const val SNAPSHOT = "fs-snapshot.json"
++    private const val SUMMARY = "ai-summary.md"
++    private const val META = "session.json"
++
++    @Volatile var id = ""
++        private set
++    @Volatile private var dir: File? = null
++    @Volatile private var t0Wall = 0L
++    @Volatile private var t0Mono = 0L
++    @Volatile private var what = ""
++    @Volatile private var gen = 0
++    @Volatile private var watcher: Thread? = null
++    @Volatile private var appContext: Context? = null
++    private val hostLock = Any()
++    private var hostOut: BufferedWriter? = null
++    private val rings = HashMap<String, Ring>()
++    private val FEX_LINE = Regex("FEX|fexcore|libwow64fex|libarm64ecfex|Unhandled x86|SIGILL|SIGSEGV", RegexOption.IGNORE_CASE)
++    private val INPUT_STEP = Regex("^(F7 input|F7 pad|F7 tap|F7 screen|F7 aim|F7 heat step|F7 installer|session display|display|xserver|gamescope)", RegexOption.IGNORE_CASE)
++
++    /** A log of at most [max] bytes in two halves: when the current file is half full it becomes `.1` and a new one starts. */
++    private class Ring(val file: File, val max: Long) {
++        private var out: BufferedWriter? = null
++        private var bytes = 0L
++        @Synchronized fun write(line: String) {
++            runCatching {
++                if (out == null) { bytes = if (file.exists()) file.length() else 0L; out = FileOutputStream(file, true).bufferedWriter() }
++                if (bytes > max / 2) {
++                    out?.close()
++                    val old = File(file.path + ".1")
++                    old.delete()
++                    file.renameTo(old)
++                    bytes = 0
++                    out = FileOutputStream(file, false).bufferedWriter()
++                }
++                out?.write(line); out?.newLine()
++                bytes += line.length + 1
++            }
++        }
++        @Synchronized fun flush() { runCatching { out?.flush() } }
++        @Synchronized fun close() { runCatching { out?.close() }; out = null }
++        fun tail(lines: Int): List<String> {
++            flush()
++            val all = ArrayList<String>()
++            for (f in listOf(File(file.path + ".1"), file)) if (f.isFile) runCatching { all += tailOf(f, 256 * 1024) }
++            return all.takeLast(lines)
++        }
++    }
++
++    private fun tailOf(file: File, bytes: Int): List<String> = RandomAccessFile(file, "r").use { f ->
++        val from = (f.length() - bytes).coerceAtLeast(0)
++        f.seek(from)
++        val buf = ByteArray((f.length() - from).toInt())
++        f.readFully(buf)
++        String(buf, Charsets.UTF_8).lines().let { if (from > 0) it.drop(1) else it }.filter { it.isNotEmpty() }
++    }
++
++    private fun utc(ms: Long, pattern: String = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"): String =
++        SimpleDateFormat(pattern, Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
++
++    private fun sessionsRoot(context: Context): File? {
++        val base = F7Trace.folder() ?: context.getExternalFilesDir(null) ?: context.filesDir
++        return File(base, "sessions").takeIf { (it.isDirectory || it.mkdirs()) && it.canWrite() }
++            ?: File(context.filesDir, "sessions").takeIf { it.isDirectory || it.mkdirs() }
++    }
++
++    private fun mb(bytes: Long): Long = bytes shr 20
++
++    // ---- the session ----
++
++    /** A new launch: its name, its folder, and the record of why Android ended this app's processes before. */
++    @JvmStatic
++    fun begin(context: Context, launch: String) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            closeSession()
++            appContext = context.applicationContext
++            t0Wall = System.currentTimeMillis()
++            t0Mono = SystemClock.elapsedRealtime()
++            what = launch
++            val appId = launch.substringAfter("appId=", launch).substringBefore(' ')
++            id = F7DiagRules.sessionId(t0Wall, appId, Random.nextInt())
++            val root = sessionsRoot(context) ?: run { id = ""; return }
++            root.listFiles { f -> f.isDirectory }?.sortedByDescending { it.name }?.drop(KEEP - 1)?.forEach { it.deleteRecursively() }
++            dir = File(root, id).apply { mkdirs() }
++            F7Trace.step(TAG, "session $id: its evidence goes to ${dir?.path}")
++            host("session.begin", "launch" to launch, "app" to context.packageName, "start_utc" to utc(t0Wall))
++            runCatching { F7Memory.exitReasons(context).forEach { host("host.previous_exit", "text" to it) } }
++        }.onFailure { Timber.w(it, "F7 diag: session not started"); id = "" }
++    }
++
++    private fun closeSession() {
++        gen++
++        watcher?.interrupt()
++        watcher = null
++        synchronized(hostLock) { runCatching { hostOut?.close() }; hostOut = null }
++        synchronized(rings) { rings.values.forEach { it.close() }; rings.clear() }
++    }
++
++    private fun ring(name: String): Ring? {
++        val d = dir ?: return null
++        return synchronized(rings) { rings.getOrPut(name) { Ring(File(d, name), RING_BYTES) } }
++    }
++
++    /** One line of host-events.jsonl. */
++    private fun host(ev: String, vararg fields: Pair<String, Any?>) {
++        val d = dir ?: return
++        val all = linkedMapOf<String, Any?>("t" to utc(System.currentTimeMillis()), "sid" to id, "dt_ms" to SystemClock.elapsedRealtime() - t0Mono, "src" to "host", "ev" to ev)
++        all.putAll(fields)
++        synchronized(hostLock) {
++            runCatching {
++                val out = hostOut ?: FileOutputStream(File(d, HOST), true).bufferedWriter().also { hostOut = it }
++                out.write(F7DiagRules.line(all)); out.newLine(); out.flush()
++            }
++        }
++    }
++
++    /** A line of the guest's output: wine-console.log, and fex-runtime.log when it is FEX's. */
++    @JvmStatic
++    fun guestLine(line: String) {
++        if (id.isEmpty()) return
++        ring("wine-console.log")?.write(line)
++        if (FEX_LINE.containsMatchIn(line)) ring("fex-runtime.log")?.write(line)
++    }
++
++    /** A trace step: the screen and input ones are kept in display-input.log too. Called by F7Trace.step. */
++    @JvmStatic
++    fun note(step: String, detail: String) {
++        if (id.isEmpty() || !INPUT_STEP.containsMatchIn(step)) return
++        ring("display-input.log")?.write(String.format(Locale.US, "[%8.3f] %s: %s", (SystemClock.elapsedRealtime() - t0Mono) / 1000.0, step, detail))
++    }
++
++    /**
++     * Called by the launcher with the final environment: names the session to every process (F7 Wine and the two
++     * preloaded libraries read these) and routes F7 Wine's event log into the session's folder.
++     */
++    @JvmStatic
++    fun applyLaunchEnv(context: Context, container: Container?, envVars: EnvVars) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            if (id.isEmpty() || dir == null) begin(context, "appId=${container?.id ?: "unknown"}")
++            val d = dir ?: return
++            envVars.put("F7_SESSION_ID", id)
++            envVars.put("F7_SESSION_DIR", d.path)
++            envVars.put("F7_EPOCH_MONO_MS", t0Mono.toString())
++            envVars.put("F7_EPOCH_UNIX_MS", t0Wall.toString())
++            val own = envVars.get("WINE_F7_EVENTLOG")
++            if (own.isEmpty()) envVars.put("WINE_F7_EVENTLOG", File(d, EVENTS).path)
++            // The overlay library's own log (copy-ups, unlinks, renames, failures), in an installer session or when the
++            // container sets F7_OVERLAY_LOG: its debug switch and log path are upstream's, nothing is rebuilt.
++            if (envVars.has("GN_OVERLAY_UPPER") && (F7Installer.session || envVars.has("F7_OVERLAY_LOG"))) {
++                envVars.put("GN_OVERLAY_DEBUG", "1")
++                envVars.put("GN_OVERLAY_LOG", File(d, "overlay-shim.log").path)
++            }
++            val arm64ec = container?.wineVersion?.contains("arm64ec", ignoreCase = true) == true
++            val box64 = envVars.toStringArray().count { it.startsWith("BOX64_") }
++            F7Trace.step(TAG, "F7_SESSION_ID=$id, F7 Wine's events go to " + (if (own.isEmpty()) "$EVENTS in the session folder" else "$own (the container's own WINE_F7_EVENTLOG)") +
++                (if (arm64ec && box64 > 0) "; this Wine is arm64ec, so FEX translates and the $box64 BOX64_* variables in the next line are not used" else ""))
++        }.onFailure { Timber.w(it, "F7 diag: environment not set") }
++    }
++
++    // ---- the snapshot ----
++
++    private fun stat(path: File): JSONObject = JSONObject().apply {
++        put("path", path.path)
++        runCatching {
++            var p: File? = path
++            while (p != null && !p.exists()) p = p.parentFile
++            val s = StatFs((p ?: path).path)
++            put("total_mb", mb(s.totalBytes)); put("avail_mb", mb(s.availableBytes))
++        }
++    }
++
++    /** Bytes and files under [root], for at most [budgetMs]: a prefix can hold a hundred thousand files. */
++    private fun walk(root: File, budgetMs: Long): Triple<Long, Int, Boolean> {
++        var bytes = 0L; var files = 0
++        val stop = SystemClock.elapsedRealtime() + budgetMs
++        for (f in root.walkTopDown()) {
++            if (SystemClock.elapsedRealtime() > stop) return Triple(bytes, files, false)
++            if (f.isFile) { bytes += f.length(); files++ }
++        }
++        return Triple(bytes, files, true)
++    }
++
++    private val mounts: List<Pair<String, String>> by lazy {
++        runCatching { File("/proc/mounts").readLines().mapNotNull { l -> l.split(' ').takeIf { it.size >= 3 }?.let { it[1] to it[2] } } }.getOrDefault(emptyList())
++    }
++
++    private fun fsType(path: String): String = mounts.filter { path == it.first || path.startsWith(it.first.trimEnd('/') + "/") }.maxByOrNull { it.first.length }?.second ?: "?"
++
++    /** A Windows path through the container's drive links, or null. */
++    private fun unixOf(container: Container, win: String): File? {
++        if (win.length < 3 || win[1] != ':') return null
++        return File(container.rootDir, ".wine/dosdevices/${win[0].lowercaseChar()}:/" + win.substring(2).trimStart('\\').replace('\\', '/'))
++    }
++
++    /** Called by the launcher just before Wine starts: writes fs-snapshot.json and starts the watcher. */
++    @JvmStatic
++    fun beforeExec(context: Context, container: Container?, envVars: EnvVars, command: String, workingDir: File?, guestExecutable: String?) {
++        val d = dir ?: return
++        if (id.isEmpty() || container == null) return
++        runCatching {
++            val t = SystemClock.elapsedRealtime()
++            val env = envVars.toStringArray().mapNotNull { e -> e.indexOf('=').takeIf { it > 0 }?.let { e.substring(0, it) to e.substring(it + 1) } }.toMap()
++            val json = JSONObject()
++            json.put("session", id).put("time_utc", utc(System.currentTimeMillis())).put("launch", what)
++            json.put("app", context.packageName + " " + runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull())
++            json.put("installer_session", F7Installer.session)
++            json.put("permissions", JSONObject()
++                .put("all_files_access", Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager())
++                .put("shared_storage_state", Environment.getExternalStorageState())
++                .put("download_f7_writable", F7Trace.folder()?.canWrite() == true))
++            json.put("storage", JSONObject()
++                .put("app_files", stat(context.filesDir))
++                .put("shared", stat(Environment.getExternalStorageDirectory()))
++                .put("container", stat(container.rootDir)))
++
++            // the program
++            val guest = guestExecutable.orEmpty()
++            val win = Regex("\"([A-Za-z]:\\\\[^\"]+)\"").findAll(guest).map { it.groupValues[1] }.lastOrNull()
++            val exe = win?.let { unixOf(container, it) }
++            val program = JSONObject().put("command", command.take(2000)).put("guest_executable", guest.take(1000))
++                .put("working_dir", workingDir?.path).put("working_dir_exists", workingDir?.isDirectory == true)
++            if (win != null && exe != null) {
++                program.put("exe_win", win).put("exe_unix", exe.path).put("exists", exe.exists()).put("can_read", exe.canRead()).put("length", exe.length())
++                    .put("real_path", runCatching { exe.canonicalPath }.getOrNull())
++                if (exe.isFile && exe.canRead()) {
++                    val det = F7InstallerRules.detect(exe)
++                    program.put("pe_machine", String.format(Locale.US, "0x%04x", det.machine)).put("installer_kind", det.kind.name).put("installer_marker", det.marker)
++                }
++            }
++            json.put("program", program)
++
++            // drives
++            val drives = JSONArray()
++            val driveLines = ArrayList<String>()
++            File(container.rootDir, ".wine/dosdevices").listFiles()?.sortedBy { it.name }?.forEach { link ->
++                val o = JSONObject().put("name", link.name)
++                val target = runCatching { java.nio.file.Files.readSymbolicLink(link.toPath()).toString() }.getOrNull()
++                val real = runCatching { link.canonicalPath }.getOrNull()
++                o.put("target", target).put("real_path", real).put("exists", link.exists()).put("can_read", link.canRead())
++                if (link.exists() && real != null) {
++                    runCatching { StatFs(real).let { o.put("total_mb", mb(it.totalBytes)).put("avail_mb", mb(it.availableBytes)) } }
++                    o.put("fs", fsType(real))
++                }
++                drives.put(o)
++                driveLines += "${link.name.uppercase(Locale.US)} -> ${target ?: "?"} (${if (link.exists()) "exists, ${o.optLong("avail_mb") / 1024} GB free, ${o.optString("fs")}" else "MISSING"})"
++            }
++            json.put("dosdevices", drives)
++
++            // the overlay and temp
++            val overlay = JSONObject()
++            for (name in listOf("GN_OVERLAY_LOWER", "GN_OVERLAY_UPPER", "GN_OVERLAY_ALIASES", "GN_OVERLAY_HIDE", "LD_PRELOAD", "WINEPREFIX", "WINETEMP", "WINETMP", "TMPDIR")) {
++                env[name]?.let { overlay.put(name, it) }
++            }
++            var upperLine: String? = null
++            env["GN_OVERLAY_UPPER"]?.let { upper ->
++                val (bytes, files, whole) = walk(File(upper), 1_500)
++                overlay.put("upper_mb", mb(bytes)).put("upper_files", files).put("upper_counted_whole", whole)
++                upperLine = "overlay upper layer $upper at the start: ${mb(bytes)} MB in $files files" + if (whole) "" else " (counting stopped after 1.5 s)"
++            }
++            val tempDir = File(container.rootDir, ".wine/drive_c/users/xuser/AppData/Local/Temp")
++            overlay.put("c_temp", tempDir.path).put("c_temp_exists", tempDir.isDirectory)
++            json.put("overlay", overlay)
++
++            // environment and FEX
++            val keys = Regex("^(FEX_|WINE|F7_|GN_OVERLAY|HODLL|LD_PRELOAD|DXVK|VKD3D|MESA|TU_|TMPDIR|HOME$)")
++            val keyEnv = env.filterKeys { keys.containsMatchIn(it) }
++            json.put("env", JSONObject(keyEnv as Map<*, *>)).put("env_box64_count", env.keys.count { it.startsWith("BOX64_") }).put("env_total", env.size)
++            val fexConfig = File(container.rootDir, ".fex-emu/Config.json").takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() }.orEmpty()
++            json.put("fex_config_path", File(container.rootDir, ".fex-emu/Config.json").path).put("fex_config", fexConfig)
++            json.put("fex_app_configs", JSONArray(File(container.rootDir, ".fex-emu/AppConfig").list()?.sorted()?.take(60) ?: emptyList<String>()))
++
++            // the files beside the program: the folder itself and one level of its folders
++            (exe?.parentFile ?: workingDir)?.takeIf { it.isDirectory && it.path != container.rootDir.path }?.let { src ->
++                val entries = JSONArray()
++                var n = 0
++                fun add(f: File) {
++                    if (n++ >= 400) return
++                    entries.put(JSONObject().put("relative_path", f.relativeTo(src).path + if (f.isDirectory) "/" else "").put("size_bytes", if (f.isFile) f.length() else 0).put("readable", f.canRead()))
++                }
++                src.listFiles()?.sortedBy { it.name }?.forEach { f ->
++                    add(f)
++                    if (f.isDirectory) f.listFiles()?.sortedBy { it.name }?.forEach { add(it) }
++                }
++                json.put("source_dir", JSONObject().put("path", src.path).put("can_read", src.canRead()).put("listed", minOf(n, 400)).put("entries_total", n).put("entries", entries))
++            }
++            File(d, SNAPSHOT).writeText(json.toString(1))
++
++            val meta = JSONObject().put("id", id).put("launch", what).put("installer", F7Installer.session).put("start_utc", utc(t0Wall))
++                .put("what", win ?: guest.take(200)).put("env", JSONObject(keyEnv as Map<*, *>)).put("box64", env.keys.count { it.startsWith("BOX64_") })
++                .put("fex_config", fexConfig).put("drives", JSONArray(driveLines))
++                .put("storage", JSONArray(listOf(
++                    "app storage free at the start: ${mb(StatFs(context.filesDir.path).availableBytes) / 1024} GB",
++                    "shared storage free at the start: ${runCatching { mb(StatFs(Environment.getExternalStorageDirectory().path).availableBytes) / 1024 }.getOrDefault(-1)} GB",
++                    "All files access: ${Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()}",
++                ) + listOfNotNull(upperLine))).put("upper", env["GN_OVERLAY_UPPER"].orEmpty())
++            File(d, META).writeText(meta.toString(1))
++            F7Trace.step(TAG, "$SNAPSHOT written in ${SystemClock.elapsedRealtime() - t} ms: ${drives.length()} drive links" +
++                (if (exe != null) ", program ${exe.path} readable=${exe.canRead()}" else ", no program path in the command"))
++            startWatcher(context.applicationContext)
++        }.onFailure {
++            Timber.w(it, "F7 diag: snapshot not written")
++            F7Trace.step(TAG, "$SNAPSHOT not written: ${it.javaClass.simpleName}: ${it.message}")
++        }
++    }
++
++    // ---- the watcher ----
++
++    private class Proc(val pid: Int, val name: String, val cmdline: String, val wine: Boolean, val seenAt: Long) {
++        var ppid = 0; var rssKb = 0L; var peakKb = 0L; var read = 0L; var written = 0L
++    }
++
++    private val trim = object : ComponentCallbacks2 {
++        override fun onTrimMemory(level: Int) { host("host.trim_memory", "level" to level) }
++        override fun onConfigurationChanged(newConfig: Configuration) {}
++        @Deprecated("Deprecated in Java") override fun onLowMemory() { host("host.low_memory") }
++    }
++
++    private fun startWatcher(context: Context) {
++        val mine = ++gen
++        runCatching { context.unregisterComponentCallbacks(trim) }
++        runCatching { context.registerComponentCallbacks(trim) }
++        watcher = Thread({ watch(context, mine) }, "F7Diag").apply { isDaemon = true; start() }
++    }
++
++    private fun readProc(pid: Int, known: Proc?): Proc? {
++        val base = File("/proc/$pid")
++        val p = known ?: run {
++            val cmd = runCatching { File(base, "cmdline").readBytes().take(600).map { if (it.toInt() == 0) ' ' else it.toInt().toChar() }.joinToString("").trim() }.getOrNull() ?: return null
++            val comm = runCatching { File(base, "comm").readText().trim() }.getOrDefault("")
++            val exe = Regex("([^\\\\/ ]+\\.(?:exe|tmp|EXE|TMP))").find(cmd)?.groupValues?.get(1)
++            Proc(pid, exe ?: comm, cmd, exe != null || comm.contains("wine", ignoreCase = true), SystemClock.elapsedRealtime())
++        }
++        runCatching {
++            File(base, "status").forEachLine { l ->
++                when {
++                    l.startsWith("PPid:") -> p.ppid = l.substringAfter(':').trim().toIntOrNull() ?: 0
++                    l.startsWith("VmHWM:") -> p.peakKb = maxOf(p.peakKb, l.filter { it.isDigit() }.toLongOrNull() ?: 0)
++                    l.startsWith("VmRSS:") -> p.rssKb = l.filter { it.isDigit() }.toLongOrNull() ?: 0
++                }
++            }
++        }
++        runCatching {
++            File(base, "io").forEachLine { l ->
++                when {
++                    l.startsWith("rchar:") -> p.read = l.substringAfter(':').trim().toLongOrNull() ?: p.read
++                    l.startsWith("wchar:") -> p.written = l.substringAfter(':').trim().toLongOrNull() ?: p.written
++                }
++            }
++        }
++        return p
++    }
++
++    /**
++     * Every 5 s: which processes of this app's user exist (Android shows an app only its own), so each program of the
++     * session is seen appearing and going even when it is killed and writes no exit record itself. Also new message
++     * boxes from F7 Wine's log, a heartbeat, and every 30 s memory, heat and the charger.
++     */
++    private fun watch(context: Context, mine: Int) {
++        val me = Process.myPid()
++        val procs = HashMap<Int, Proc>()
++        var goneRead = 0L; var goneWritten = 0L
++        var lastRead = 0L; var lastWritten = 0L
++        var eventsAt = 0L
++        var tick = 0
++        var lastThermal = -1; var lastPlugged = -1
++        val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
++        fun scan(atEnd: Boolean) {
++            val now = File("/proc").list { _, n -> n.isNotEmpty() && n[0].isDigit() }?.mapNotNull { it.toIntOrNull() }?.filter { it != me }?.toSet().orEmpty()
++            for (pid in now) {
++                val known = procs[pid]
++                val p = readProc(pid, known) ?: continue
++                if (known == null) {
++                    procs[pid] = p
++                    host("proc.seen", "upid" to pid, "uppid" to p.ppid, "name" to p.name, "wine" to p.wine, "cmdline" to p.cmdline.take(400))
++                }
++            }
++            for (pid in procs.keys.filter { it !in now || atEnd }) {
++                val p = procs.remove(pid) ?: continue
++                goneRead += p.read; goneWritten += p.written
++                host(if (pid in now) "proc.at_end" else "proc.gone", "upid" to pid, "uppid" to p.ppid, "name" to p.name, "wine" to p.wine,
++                    "lived_ms" to SystemClock.elapsedRealtime() - p.seenAt, "peak_rss_mb" to p.peakKb / 1024, "read_mb" to mb(p.read), "write_mb" to mb(p.written))
++            }
++        }
++        try {
++            while (gen == mine) {
++                Thread.sleep(TICK_MS)
++                if (gen != mine) break
++                tick++
++                scan(false)
++                val read = goneRead + procs.values.sumOf { it.read }
++                val written = goneWritten + procs.values.sumOf { it.written }
++                host("io.heartbeat", "procs" to procs.size, "rss_mb" to procs.values.sumOf { it.rssKb } / 1024,
++                    "read_mb" to mb(read), "write_mb" to mb(written),
++                    "read_mb_s" to String.format(Locale.US, "%.1f", (read - lastRead) / 1048576.0 / (TICK_MS / 1000.0)),
++                    "write_mb_s" to String.format(Locale.US, "%.1f", (written - lastWritten) / 1048576.0 / (TICK_MS / 1000.0)),
++                    "app_free_mb" to runCatching { mb(StatFs(context.filesDir.path).availableBytes) }.getOrDefault(-1L))
++                lastRead = read; lastWritten = written
++                eventsAt = messageBoxes(eventsAt)
++                if (tick % 6 == 0) {
++                    val kb = runCatching { File("/proc/meminfo").readLines().associate { l -> l.substringBefore(':') to (l.filter { it.isDigit() }.toLongOrNull() ?: 0L) } }.getOrDefault(emptyMap())
++                    host("host.memory", "available_mb" to (kb["MemAvailable"] ?: 0) / 1024, "swap_free_mb" to (kb["SwapFree"] ?: 0) / 1024, "swap_total_mb" to (kb["SwapTotal"] ?: 0) / 1024)
++                    val thermal = if (Build.VERSION.SDK_INT >= 29) pm.currentThermalStatus else -1
++                    val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
++                    val plugged = battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
++                    if (thermal != lastThermal || plugged != lastPlugged) {
++                        host("host.heat_power", "thermal_status" to thermal, "plugged" to plugged,
++                            "battery_c" to (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0, "battery_pct" to (battery?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1))
++                        lastThermal = thermal; lastPlugged = plugged
++                    }
++                }
++            }
++        } catch (_: InterruptedException) {
++        } catch (t: Throwable) {
++            Timber.w(t, "F7 diag watcher stopped")
++        }
++        // the session is over: one last look, after Wine's programs have had two seconds to go
++        runCatching {
++            Thread.sleep(2_000)
++            scan(false)
++            scan(true)
++        }
++        runCatching { context.unregisterComponentCallbacks(trim) }
++    }
++
++    /** New `msgbox.show` lines of F7 Wine's log since [from]: each is put in the trace and shown, so a dialog hidden behind a window is not missed. */
++    private fun messageBoxes(from: Long): Long {
++        val f = File(dir ?: return from, EVENTS)
++        if (!f.isFile || f.length() <= from) return from
++        return runCatching {
++            RandomAccessFile(f, "r").use { r ->
++                r.seek(from)
++                val buf = ByteArray(minOf(r.length() - from, 1L shl 20).toInt())
++                r.readFully(buf)
++                val text = String(buf, Charsets.UTF_8)
++                val whole = text.lastIndexOf('\n')
++                if (whole < 0) return@use from
++                for (line in text.substring(0, whole).lineSequence()) {
++                    if (!line.contains("\"msgbox.show\"")) continue
++                    val e = F7DiagRules.parseLine(line) ?: continue
++                    val box = "${e["exe"]}: \"${e["caption"] ?: ""}\": ${e["text"] ?: ""}".take(300)
++                    F7Trace.step(TAG, "message box in $box")
++                    Handler(Looper.getMainLooper()).post { runCatching { SnackbarManager.show("The program shows a message: " + (e["text"] ?: e["caption"] ?: "").toString().take(160)) } }
++                }
++                from + text.substring(0, whole + 1).toByteArray(Charsets.UTF_8).size
++            }
++        }.getOrDefault(from)
++    }
++
++    // ---- the end, the summary, the bundle ----
++
++    /** Called when the session ends: stops the watcher, then writes the trace copy and ai-summary.md off the main thread. */
++    @JvmStatic
++    fun sessionEnd(context: Context, reason: String) {
++        if (id.isEmpty()) return
++        val d = dir ?: return
++        val session = id
++        val duration = SystemClock.elapsedRealtime() - t0Mono
++        host("session.end", "reason" to reason, "duration_ms" to duration)
++        val w = watcher
++        gen++
++        w?.interrupt()
++        watcher = null
++        Thread({
++            runCatching {
++                w?.join(6_000)
++                runCatching {
++                    File(d, META).takeIf { it.isFile }?.let { f ->
++                        val meta = JSONObject(f.readText()).put("end_reason", reason).put("duration_ms", duration)
++                        val storage = meta.optJSONArray("storage") ?: JSONArray()
++                        storage.put("app storage free at the end: ${mb(StatFs(context.filesDir.path).availableBytes) / 1024} GB")
++                        meta.optString("upper").takeIf { it.isNotEmpty() }?.let { upper ->
++                            val (bytes, files, whole) = walk(File(upper), 3_000)
++                            storage.put("overlay upper layer at the end: ${mb(bytes)} MB in $files files" + if (whole) "" else " (counting stopped after 3 s)")
++                        }
++                        f.writeText(meta.put("storage", storage).toString(1))
++                    }
++                }
++                val lines = writeSummary(d)
++                F7Trace.step(TAG, "session $session: $SUMMARY written ($lines lines) in ${d.path}; a game's menu › Export AI Diagnostics… packs and shares it")
++                runCatching { F7Trace.traceFile()?.copyTo(File(d, "launch-trace.txt"), overwrite = true) }
++            }.onFailure { Timber.w(it, "F7 diag: summary not written") }
++        }, "F7DiagEnd").start()
++    }
++
++    private fun events(file: File, max: Int = 40_000): List<Map<String, Any?>> {
++        if (!file.isFile) return emptyList()
++        val out = ArrayList<Map<String, Any?>>()
++        runCatching { file.useLines { seq -> for (l in seq) { if (out.size >= max) break; F7DiagRules.parseLine(l)?.let { out += it } } } }
++        return out
++    }
++
++    /** Builds ai-summary.md from what is in [d] now; returns its line count. */
++    private fun writeSummary(d: File): Int {
++        synchronized(rings) { rings.values.forEach { it.flush() } }
++        val meta = runCatching { JSONObject(File(d, META).readText()) }.getOrDefault(JSONObject())
++        fun strings(key: String): List<String> = meta.optJSONArray(key)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
++        val env = meta.optJSONObject("env")?.let { o -> o.keys().asSequence().associateWith { o.optString(it) } }.orEmpty().toMutableMap()
++        repeat(meta.optInt("box64")) { env["BOX64_$it"] = "" }
++        val guest = events(File(d, EVENTS)).filter { it["sid"] == null || it["sid"] == d.name }
++        val notes = ArrayList<String>()
++        val hostEvents = events(File(d, HOST))
++        hostEvents.filter { it["ev"] == "host.trim_memory" }.let { if (it.isNotEmpty()) notes += "Android asked this app to trim memory ${it.size} time(s) (highest level ${it.maxOf { e -> (e["level"] as? Long) ?: 0L }})" }
++        hostEvents.lastOrNull { it["ev"] == "host.heat_power" }?.let { if (((it["thermal_status"] as? Long) ?: 0L) >= 2) notes += "thermal status ${it["thermal_status"]} during the session" }
++        hostEvents.filter { it["ev"] == "host.previous_exit" }.take(2).forEach { e -> e["text"]?.toString()?.takeIf { it.contains("LOW MEMORY") || it.contains("crash") }?.let { notes += "an earlier run of the app ended: $it" } }
++        val trace = runCatching { (File(d, "launch-trace.txt").takeIf { it.isFile } ?: F7Trace.traceFile())?.readLines().orEmpty() }.getOrDefault(emptyList())
++        val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
++        val text = F7DiagRules.summary(F7DiagRules.Input(
++            sessionId = d.name,
++            app = runCatching { JSONObject(File(d, SNAPSHOT).readText()).optString("app") }.getOrDefault(""),
++            what = meta.optString("what").ifEmpty { meta.optString("launch") },
++            endReason = meta.optString("end_reason").ifEmpty { "still running when this was written" },
++            durationMs = meta.optLong("duration_ms", if (d.name == id) SystemClock.elapsedRealtime() - t0Mono else 0L),
++            installer = meta.optBoolean("installer"),
++            env = env,
++            fexConfig = meta.optString("fex_config"),
++            drives = strings("drives"),
++            storage = strings("storage"),
++            guest = guest,
++            host = hostEvents,
++            consoleTail = console,
++            traceFails = trace.filter { it.contains("FAIL ") || it.contains("WARNING") },
++            shimTail = File(d, "overlay-shim.log").takeIf { it.isFile }?.let { runCatching { tailOf(it, 64 * 1024) }.getOrNull() }.orEmpty(),
++            notes = notes,
++        ))
++        File(d, SUMMARY).writeText(text)
++        return text.lines().size
++    }
++
++    private fun activityOf(context: Context): Activity? =
++        generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
++
++    /** A game's menu › Export AI Diagnostics…: pick a session (the newest first), then it is packed and shared. */
++    @JvmStatic
++    fun showExport(context: Context) {
++        val activity = activityOf(context) ?: return
++        val sessions = sessionsRoot(context)?.listFiles { f -> f.isDirectory }?.sortedByDescending { it.name }.orEmpty()
++        if (sessions.isEmpty()) { SnackbarManager.show("No session has been recorded yet: press Play once."); return }
++        AlertDialog.Builder(activity)
++            .setTitle("Export AI Diagnostics: which session?")
++            .setItems(sessions.map { s -> s.name + if (File(s, SUMMARY).isFile) "" else " (no summary yet)" }.toTypedArray()) { _, which -> export(context, sessions[which]) }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    /** During a session: packs this session as it stands. */
++    @JvmStatic
++    fun exportNow(context: Context) {
++        val d = dir
++        if (id.isEmpty() || d == null) { showExport(context); return }
++        export(context, d)
++    }
++
++    private fun export(context: Context, d: File) {
++        SnackbarManager.show("Packing ${d.name}…")
++        Thread({
++            val result = runCatching {
++                if (d.name == id || !File(d, SUMMARY).isFile) writeSummary(d)
++                if (d.name == id) runCatching { F7Trace.traceFile()?.copyTo(File(d, "launch-trace.txt"), overwrite = true) }
++                val name = "diag-${d.name}.zip"
++                val cache = File(context.cacheDir, "f7diag").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
++                val zip = File(cache, name)
++                ZipOutputStream(zip.outputStream().buffered()).use { out ->
++                    d.walkTopDown().filter { it.isFile }.forEach { f ->
++                        out.putNextEntry(ZipEntry(d.name + "/" + f.relativeTo(d).path))
++                        f.inputStream().use { it.copyTo(out) }
++                        out.closeEntry()
++                    }
++                }
++                val shared = F7Trace.folder()?.let { File(it, name) }?.also { runCatching { zip.copyTo(it, overwrite = true) } }?.takeIf { it.isFile }
++                F7Trace.step(TAG, "packed ${d.name}: ${zip.length() shr 10} KB" + (shared?.let { ", also ${it.path}" } ?: ""))
++                zip to shared
++            }
++            Handler(Looper.getMainLooper()).post {
++                result.onFailure { SnackbarManager.show("Diagnostics not packed: ${it.message ?: it.javaClass.simpleName}") }
++                result.onSuccess { (zip, shared) ->
++                    SnackbarManager.show("Diagnostics packed" + (shared?.let { ": Download/F7/${it.name}" } ?: "") + ". Start with ai-summary.md in it.")
++                    runCatching {
++                        val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", zip)
++                        val send = Intent(Intent.ACTION_SEND).setType("application/zip").putExtra(Intent.EXTRA_STREAM, uri)
++                            .putExtra(Intent.EXTRA_SUBJECT, zip.name).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
++                        (activityOf(context) ?: context).startActivity(Intent.createChooser(send, "Share ${zip.name}").apply {
++                            if (activityOf(context) == null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
++                        })
++                    }.onFailure { Timber.w(it, "F7 diag: share sheet not opened") }
++                }
++            }
++        }, "F7DiagExport").start()
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+new file mode 100644
+index 0000000..f654b8f
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -0,0 +1,325 @@
++package app.gamenative.f7
++
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import java.util.TimeZone
++
++/**
++ * F7 build: the rules of the per-session diagnostics, as plain functions with their own tests (F7DiagRulesTest):
++ * the session's name, reading one event line, and the summary a person or an AI reads first (ai-summary.md).
++ * Nothing here touches Android.
++ */
++object F7DiagRules {
++    /** `<UTC yyyyMMddTHHmmssZ>-<appId>-<4 characters>`: sorts by time, names the game, never collides in one second. */
++    @JvmStatic
++    fun sessionId(utcMs: Long, appId: String, random: Int): String {
++        val stamp = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(utcMs))
++        val app = appId.replace(Regex("[^A-Za-z0-9_]"), "_").take(40).ifEmpty { "app" }
++        return "$stamp-$app-" + (random and 0xfffff).toString(36).padStart(4, '0').takeLast(4)
++    }
++
++    // ---- one event line ----
++
++    /**
++     * One JSON object on one line, as F7 Wine's event log and this app write them: string, number, true/false/null,
++     * arrays of those, and nested objects (kept as their text). Returns null for anything else.
++     */
++    @JvmStatic
++    fun parseLine(line: String): Map<String, Any?>? = runCatching {
++        val p = Parser(line.trim())
++        if (!p.eat('{')) return null
++        val out = LinkedHashMap<String, Any?>()
++        p.space()
++        if (p.eat('}')) return out
++        while (true) {
++            p.space()
++            val key = p.string() ?: return null
++            p.space()
++            if (!p.eat(':')) return null
++            out[key] = p.value()
++            p.space()
++            if (p.eat(',')) continue
++            if (p.eat('}')) return out
++            return null
++        }
++        @Suppress("UNREACHABLE_CODE")
++        null
++    }.getOrNull()
++
++    private class Parser(val s: String) {
++        var i = 0
++        fun space() { while (i < s.length && s[i].isWhitespace()) i++ }
++        fun eat(c: Char): Boolean = if (i < s.length && s[i] == c) { i++; true } else false
++        fun string(): String? {
++            if (!eat('"')) return null
++            val b = StringBuilder()
++            while (i < s.length) {
++                val c = s[i++]
++                when (c) {
++                    '"' -> return b.toString()
++                    '\\' -> {
++                        if (i >= s.length) return null
++                        when (val e = s[i++]) {
++                            'n' -> b.append('\n'); 'r' -> b.append('\r'); 't' -> b.append('\t')
++                            'b' -> b.append('\b'); 'f' -> b.append('\u000c')
++                            'u' -> { b.append(s.substring(i, i + 4).toInt(16).toChar()); i += 4 }
++                            else -> b.append(e)
++                        }
++                    }
++                    else -> b.append(c)
++                }
++            }
++            return null
++        }
++        fun value(): Any? {
++            space()
++            if (i >= s.length) throw IllegalArgumentException("short")
++            return when (s[i]) {
++                '"' -> string() ?: throw IllegalArgumentException("string")
++                '[' -> {
++                    i++
++                    val list = ArrayList<Any?>()
++                    space()
++                    if (eat(']')) return list
++                    while (true) {
++                        list.add(value())
++                        space()
++                        if (eat(',')) continue
++                        if (eat(']')) return list
++                        throw IllegalArgumentException("array")
++                    }
++                    @Suppress("UNREACHABLE_CODE")
++                    list
++                }
++                '{' -> {
++                    val from = i
++                    var depth = 0
++                    var inString = false
++                    while (i < s.length) {
++                        val c = s[i++]
++                        if (inString) { if (c == '\\') i++ else if (c == '"') inString = false }
++                        else if (c == '"') inString = true
++                        else if (c == '{') depth++
++                        else if (c == '}' && --depth == 0) return s.substring(from, i)
++                    }
++                    throw IllegalArgumentException("object")
++                }
++                else -> {
++                    val from = i
++                    while (i < s.length && s[i] != ',' && s[i] != '}' && s[i] != ']' && !s[i].isWhitespace()) i++
++                    when (val word = s.substring(from, i)) {
++                        "true" -> true
++                        "false" -> false
++                        "null" -> null
++                        else -> word.toLongOrNull() ?: word.toDoubleOrNull() ?: throw IllegalArgumentException(word)
++                    }
++                }
++            }
++        }
++    }
++
++    /** A string for a JSON line. */
++    @JvmStatic
++    fun quote(text: String): String {
++        val b = StringBuilder(text.length + 2).append('"')
++        for (c in text) when {
++            c == '"' -> b.append("\\\"")
++            c == '\\' -> b.append("\\\\")
++            c == '\n' -> b.append("\\n")
++            c == '\r' -> b.append("\\r")
++            c == '\t' -> b.append("\\t")
++            c < ' ' -> b.append(String.format(Locale.US, "\\u%04x", c.code))
++            else -> b.append(c)
++        }
++        return b.append('"').toString()
++    }
++
++    /** One event line from [fields]; numbers and booleans stay bare, lists become arrays of strings. */
++    @JvmStatic
++    fun line(fields: Map<String, Any?>): String = fields.entries.joinToString(",", "{", "}") { (k, v) ->
++        quote(k) + ":" + when (v) {
++            null -> "null"
++            is Number, is Boolean -> v.toString()
++            is Collection<*> -> v.joinToString(",", "[", "]") { quote(it.toString()) }
++            else -> quote(v.toString())
++        }
++    }
++
++    /** UTF-16 code units of [hex] (4 hex digits each, as F7 Wine writes `asked_hex` and `text_hex`) as text. */
++    @JvmStatic
++    fun fromHex(hex: String): String = runCatching { hex.chunked(4).map { it.toInt(16).toChar() }.joinToString("") }.getOrDefault("")
++
++    // ---- the summary ----
++
++    /** What the summary is built from. Events are parsed lines; [guest] from F7 Wine, [host] from this app's watcher. */
++    class Input(
++        val sessionId: String,
++        val app: String,
++        val what: String,
++        val endReason: String,
++        val durationMs: Long,
++        val installer: Boolean,
++        val env: Map<String, String>,
++        val fexConfig: String,
++        val drives: List<String>,
++        val storage: List<String>,
++        val guest: List<Map<String, Any?>>,
++        val host: List<Map<String, Any?>>,
++        val consoleTail: List<String>,
++        val traceFails: List<String>,
++        val shimTail: List<String>,
++        val notes: List<String> = emptyList(),
++    )
++
++    const val MAX_LINES = 290
++
++    private fun Map<String, Any?>.s(key: String): String = this[key]?.toString().orEmpty()
++    private fun Map<String, Any?>.n(key: String): Long? = (this[key] as? Number)?.toLong() ?: this[key]?.toString()?.toLongOrNull()
++    private fun cell(text: String, max: Int = 60): String =
++        text.replace('|', '/').replace('\n', ' ').let { if (it.length > max) it.take(max - 1) + "…" else it }
++    private fun base(path: String): String = path.substringAfterLast('\\').substringAfterLast('/')
++    private fun secs(ms: Long?): String = if (ms == null) "?" else String.format(Locale.US, "%.1f s", ms / 1000.0)
++
++    private val KEY_ENV = Regex("^(FEX_|WINE|F7_|GN_OVERLAY|HODLL|LD_PRELOAD|DXVK|VKD3D|TEMP|TMP|MESA|TU_)")
++
++    /** The process a record belongs to: Windows pid plus start time would be exact; pid and exe is what every record has. */
++    private fun procKey(e: Map<String, Any?>): String = e.s("pid") + ":" + e.s("upid")
++
++    /** ai-summary.md: six sections, at most [MAX_LINES] lines, the verdict first. */
++    @JvmStatic
++    fun summary(input: Input): String {
++        val g = input.guest
++        val starts = g.filter { it.s("ev") == "process.start" }
++        val exits = g.filter { it.s("ev") == "process.exit" }.associateBy(::procKey)
++        val boxes = g.filter { it.s("ev") == "msgbox.show" }
++        val spawnFails = g.filter { it.s("ev") == "process.spawn_fail" }
++        val dllFails = g.filter { it.s("ev") == "dll.load_fail" }
++        val exceptions = g.filter { it.s("ev").startsWith("exception.") }
++        val misses = g.filter { it.s("ev") == "file.miss" || it.s("ev") == "file.err" }
++        val repeats = g.filter { it.s("ev") == "event.repeat" }
++        val opens = g.filter { it.s("ev") == "file.open_ok" }
++        val gone = input.host.filter { it.s("ev") == "proc.gone" }
++        val hostByUpid = gone.associateBy { it.s("upid") }
++        val reduced = starts.filter { it.s("engine").contains("fex") && it.s("fex_x87") == "1" }
++        val x87Unknown = starts.filter { it.s("engine") == "wow64fex" && it.s("fex_x87") in setOf("", "unset") }
++        val configReduced = Regex("\"X87ReducedPrecision\"\\s*:\\s*\"1\"").containsMatchIn(input.fexConfig)
++        val out = ArrayList<String>()
++
++        // 1. the verdict
++        out += "# F7 session ${input.sessionId}"
++        out += ""
++        out += "## 1. Verdict"
++        out += "- **What ran:** ${input.what} (${input.app}); ${if (input.installer) "an installer session" else "a game session"}."
++        out += "- **How it ended:** ${input.endReason} after ${secs(input.durationMs)}."
++        val first = starts.firstOrNull { !it.s("image").contains("\\windows\\", ignoreCase = true) && base(it.s("image")).isNotEmpty() }
++        if (first != null) {
++            val exit = exits[procKey(first)]
++            out += "- **Main program:** `${cell(first.s("image"), 90)}` (${first.s("engine").ifEmpty { "machine " + first.s("machine") }}), " +
++                (if (exit != null) "exit code ${exit.s("exit_code")} (${exit.s("exit_hex")}) after ${secs(exit.n("elapsed_ms"))}." else "no exit record (still running, killed, or an older F7 Wine).")
++        }
++        val flags = ArrayList<String>()
++        if (boxes.isNotEmpty()) flags += "${boxes.size} message box(es); the first reads \"${cell(boxes.first().s("text").ifEmpty { boxes.first().s("caption") }, 80)}\""
++        if (reduced.isNotEmpty() || (x87Unknown.isNotEmpty() && configReduced)) {
++            flags += "**reduced x87 precision is ON** for ${(reduced + x87Unknown).map { base(it.s("image")) }.distinct().take(4).joinToString(", ")}: " +
++                "a Delphi or Inno Setup program then corrupts copied text (\"File not found\" with wrong letters). Run it through the game's menu › Run Installer / Setup.exe…"
++        }
++        if (spawnFails.isNotEmpty()) flags += "${spawnFails.size} program(s) could not be started (section 4)"
++        val realMisses = misses.filter { !it.s("asked").contains(":\\windows\\", ignoreCase = true) }
++        if (realMisses.isNotEmpty()) flags += "${realMisses.map { it.s("asked").lowercase(Locale.US) }.distinct().size} file(s) asked for outside C:\\windows and not found (section 5)"
++        val vanished = gone.filter { h -> h.s("wine") == "true" && exits.values.none { it.s("upid") == h.s("upid") } && g.any { it.s("upid") == h.s("upid") } }
++        if (vanished.isNotEmpty()) flags += "${vanished.size} Wine process(es) ended without an exit record (killed or crashed): ${vanished.take(4).joinToString(", ") { cell(it.s("name"), 30) }}"
++        if (exceptions.isNotEmpty()) flags += "${exceptions.size} exception record(s) (section 4)"
++        if (starts.isEmpty()) flags += "no process.start record: Wine never started a program, or its event log is off or not this session's (older F7 Wine writes no session stamps)"
++        input.notes.forEach { flags += it }
++        if (flags.isEmpty()) out += "- **Nothing flagged:** no message box, no failed start, no missing file outside C:\\windows."
++        flags.forEach { out += "- $it" }
++
++        // 2. environment, emulator, storage
++        out += ""
++        out += "## 2. Environment, emulator, storage"
++        val box64 = input.env.keys.count { it.startsWith("BOX64_") }
++        input.env.filterKeys { KEY_ENV.containsMatchIn(it) }.toSortedMap().entries.take(34).forEach { out += "- `${it.key}=${cell(it.value, 150)}`" }
++        if (box64 > 0) out += "- $box64 `BOX64_*` variables are set and unused: this Wine is arm64ec, FEX translates (libarm64ecfex.dll for 64-bit, libwow64fex.dll for 32-bit)."
++        out += "- FEX Config.json: `${cell(input.fexConfig.replace(Regex("\\s+"), " ").ifEmpty { "none" }, 400)}`"
++        out += "- Drives:"
++        input.drives.take(14).forEach { out += "  - ${cell(it, 170)}" }
++        input.storage.take(8).forEach { out += "- ${cell(it, 170)}" }
++
++        // 3. processes
++        out += ""
++        out += "## 3. Processes (${starts.size} started, ${exits.size} exit records)"
++        out += "| +s | pid | parent | unix | program | engine | x87 / tso / multiblock / smc | exit | ran | peak MB | read / written MB |"
++        out += "|---|---|---|---|---|---|---|---|---|---|---|"
++        val shownStarts = if (starts.size <= 40) starts else starts.take(25) + starts.takeLast(15)
++        shownStarts.forEach { p ->
++            val exit = exits[procKey(p)]
++            val h = hostByUpid[p.s("upid")]
++            out += "| " + listOf(
++                secs(p.n("dt_ms")).removeSuffix(" s"), p.s("pid"), p.s("ppid").ifEmpty { p.s("parent_pid") }, p.s("upid"),
++                cell(base(p.s("image")).ifEmpty { p.s("exe") }, 28), p.s("engine"),
++                listOf("fex_x87", "fex_tso", "fex_multiblock", "fex_smc").joinToString(" / ") { p.s(it).ifEmpty { "?" } },
++                exit?.let { it.s("exit_code") } ?: (if (h != null) "gone" else ""), exit?.let { secs(it.n("elapsed_ms")) } ?: h?.let { secs(it.n("lived_ms")) }.orEmpty(),
++                exit?.s("peak_rss_mb")?.ifEmpty { null } ?: h?.s("peak_rss_mb").orEmpty(),
++                h?.let { it.s("read_mb") + " / " + it.s("write_mb") }.orEmpty(),
++            ).joinToString(" | ") + " |"
++        }
++        if (starts.size > shownStarts.size) out += "(${starts.size - shownStarts.size} more in session-events.jsonl)"
++        starts.filter { it.s("cmdline").isNotEmpty() && !it.s("image").contains("\\windows\\", ignoreCase = true) }.take(8).forEach {
++            out += "- `${cell(base(it.s("image")), 30)}` command line `${cell(it.s("cmdline"), 200)}`, working folder `${cell(it.s("cwd_win"), 80)}` = `${cell(it.s("cwd_unix"), 100)}`"
++        }
++        val heavy = gone.sortedByDescending { it.n("write_mb") ?: 0 }.take(5).filter { (it.n("write_mb") ?: 0) + (it.n("read_mb") ?: 0) > 0 }
++        if (heavy.isNotEmpty()) out += "- Most disk traffic (host count): " + heavy.joinToString("; ") { "${cell(it.s("name"), 30)} read ${it.s("read_mb")} MB, wrote ${it.s("write_mb")} MB" }
++
++        // 4. dialogs, failed starts, exceptions
++        out += ""
++        out += "## 4. Message boxes, failed starts, exceptions"
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty()) out += "None recorded."
++        boxes.take(12).forEach { b ->
++            val hex = b.s("text_hex")
++            out += "- +${secs(b.n("dt_ms"))} `${cell(b.s("exe"), 30)}` message box \"${cell(b.s("caption"), 40)}\": \"${cell(b.s("text"), 160)}\"" +
++                (if (hex.isNotEmpty()) " (UTF-16: `${hex.take(160)}`)" else "")
++        }
++        spawnFails.take(10).forEach {
++            out += "- +${secs(it.n("dt_ms"))} `${cell(it.s("exe"), 30)}` could not start `${cell(it.s("app").ifEmpty { it.s("cmdline") }, 120)}` in `${cell(it.s("cwd_win"), 60)}`: error ${it.s("error")}"
++        }
++        dllFails.groupBy { it.s("name").lowercase(Locale.US) }.entries.take(12).forEach { (_, l) ->
++            out += "- library not loaded: `${cell(l.first().s("name"), 80)}` (error ${l.first().s("error")}) by ${l.map { it.s("exe") }.distinct().take(3).joinToString(", ")}"
++        }
++        exceptions.take(8).forEach { e ->
++            out += "- +${secs(e.n("dt_ms"))} `${cell(e.s("exe"), 30)}` ${e.s("ev")}: " + cell(e.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev") }.entries.joinToString(", ") { "${it.key}=${it.value}" }, 200)
++        }
++
++        // 5. files
++        out += ""
++        out += "## 5. Files asked for and not opened; archives read"
++        val repeatCount = repeats.associate { (it.s("of") + "|" + it.s("key").lowercase(Locale.US)) to (it.n("repeat_count") ?: 0) }
++        val grouped = misses.groupBy { it.s("asked").lowercase(Locale.US) }.values
++            .sortedBy { if (it.first().s("asked").contains(":\\windows\\", ignoreCase = true)) 1 else 0 }
++        if (grouped.isEmpty()) out += "No failed open recorded (an F7 Wine with patch 0015 writes them)."
++        grouped.take(28).forEach { l ->
++            val m = l.first()
++            val times = l.size + (repeatCount[m.s("ev") + "|" + m.s("asked").lowercase(Locale.US)] ?: 0)
++            out += "- `${cell(m.s("asked"), 120)}` ×$times by `${cell(m.s("exe"), 26)}` (${m.s("op")}, error ${m.s("error")}); working folder `${cell(m.s("cwd_win"), 60)}`; " +
++                "Unix path `${cell(m.s("unix").ifEmpty { "none: no drive or folder resolves" }, 120)}`" +
++                (m.s("asked_hex").let { if (it.isNotEmpty() && fromHex(it).any { c -> c.code < 0x20 || c.code > 0x7e }) "; UTF-16 `${it.take(120)}`" else "" })
++        }
++        if (grouped.size > 28) out += "(${grouped.size - 28} more paths in session-events.jsonl)"
++        opens.groupBy { it.s("asked").lowercase(Locale.US) }.values.take(14).forEach { l ->
++            out += "- opened: `${cell(l.first().s("asked"), 110)}` (${l.first().s("size_mb")} MB) by `${cell(l.first().s("exe"), 26)}`"
++        }
++
++        // 6. tails
++        out += ""
++        out += "## 6. Last lines"
++        if (input.traceFails.isNotEmpty()) { out += "Launch trace, failures:"; out += "```"; input.traceFails.takeLast(10).forEach { out += cell(it, 220) }; out += "```" }
++        if (input.shimTail.isNotEmpty()) { out += "overlay-shim.log:"; out += "```"; input.shimTail.takeLast(12).forEach { out += cell(it, 220) }; out += "```" }
++        out += "wine-console.log:"
++        out += "```"
++        val room = (MAX_LINES - out.size - 2).coerceIn(5, 40)
++        if (input.consoleTail.isEmpty()) out += "(empty)"
++        input.consoleTail.takeLast(room).forEach { out += cell(it, 220) }
++        out += "```"
++        return out.take(MAX_LINES).joinToString("\n") + "\n"
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index b8434d1..06d6f2f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -437,7 +437,7 @@ object F7Installer {
+                 }
+                 if (p.skipRedist) {
+                     envVars.put("WINE_F7_STUB", "dxwebsetup.exe")
+-                    notes += "WINE_F7_STUB=dxwebsetup.exe (F7 Wine 7018 and later end it with exit code 0; on an older Wine this app ends it when it appears)"
++                    notes += "WINE_F7_STUB=dxwebsetup.exe (an F7 Wine with patch 0015 ends it with exit code 0; on an older Wine this app ends it when it appears)"
+                 }
+             }
+             if (!first) return
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+index 242a8e7..5203b07 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
+ @Composable
+ fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit) {
+     if (!F7Installer.shown.value) return
++    val context = androidx.compose.ui.platform.LocalContext.current
+     var dimmed by remember { mutableStateOf(false) }
+     var small by remember { mutableStateOf(false) }
+     if (dimmed) {
+@@ -56,6 +57,7 @@ fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit) {
+             Text("Keyboard", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { onKeyboard() })
+             Text("Skip redist", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { F7Installer.skipRedist() })
+             Text("Dim", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { dimmed = true; F7Installer.dim(true) })
++            Text("Diag", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { F7Diag.exportNow(context) })
+         }
+     }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7MenuButton.kt b/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
+index 81476e6..f8086d9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
++++ b/app/src/main/java/app/gamenative/f7/F7MenuButton.kt
+@@ -32,7 +32,8 @@ import androidx.compose.ui.unit.sp
+  */
+ @Composable
+ fun BoxScope.F7MenuButton(visible: Boolean, onOpenMenu: () -> Unit, onCloseGame: () -> Unit) {
+-    if (!LocalContext.current.packageName.endsWith(".f7")) return
++    val context = LocalContext.current
++    if (!context.packageName.endsWith(".f7")) return
+     var hidden by rememberSaveable { mutableStateOf(false) }
+     var asking by rememberSaveable { mutableStateOf(false) }
+     if (visible && !hidden) {
+@@ -64,6 +65,7 @@ fun BoxScope.F7MenuButton(visible: Boolean, onOpenMenu: () -> Unit, onCloseGame:
+             },
+             dismissButton = {
+                 androidx.compose.foundation.layout.Row {
++                    TextButton(onClick = { asking = false; F7Diag.exportNow(context) }) { Text("Export AI Diagnostics") }
+                     TextButton(onClick = { asking = false; hidden = true }) { Text("Hide button") }
+                     TextButton(onClick = { asking = false }) { Text("Keep playing") }
+                 }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Trace.kt b/app/src/main/java/app/gamenative/f7/F7Trace.kt
+index 7b2569f..3ff6007 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Trace.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Trace.kt
+@@ -90,6 +90,8 @@ object F7Trace {
+                 File(d, GUEST).writeText("guest output (stdout and stderr of Wine, FEX, gamescope, the game), launch started ${utc(t0)}\n")
+             }
+         }
++        // every launch is a session with a folder of its own (F7Diag)
++        runCatching { F7Diag.begin(context, what) }
+     }
+ 
+     /** One step of the launch: shown in the trace with seconds since the launch started. */
+@@ -98,6 +100,7 @@ object F7Trace {
+     fun step(step: String, detail: String = "") {
+         Timber.tag("F7Trace").i("%s %s", step, detail)
+         if (!enabled) return
++        runCatching { F7Diag.note(step, detail) }
+         runCatching {
+             synchronized(lock) {
+                 val f = traceFile() ?: return
+diff --git a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+index 46a67db..ef3d339 100644
+--- a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
++++ b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+@@ -47,6 +47,7 @@ enum class AppOptionMenuType(@StringRes val title: Int) {
+     F7Setups(R.string.option_f7_setups),
+     F7Gt(R.string.option_f7_gt),
+     F7Installer(R.string.option_f7_installer),
++    F7Diagnostics(R.string.option_f7_diagnostics),
+     ChangePreferredCopy(R.string.change_preferred_copy),
+     AddToFavorites(R.string.option_add_to_favorites),
+     RemoveFromFavorites(R.string.option_remove_from_favorites),
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+index c86ff29..cac8a65 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+@@ -1421,8 +1421,8 @@ abstract class BaseAppScreen {
+         menuOptions.add(getSubmitFeedbackOption(context, libraryItem))
+         menuOptions.add(getGetSupportOption(context))
+ 
+-        // F7: installer mode (a setup program run once, with the settings a setup needs), on every game's menu
+-        // whatever its source.
++        // F7: installer mode (a setup program run once, with the settings a setup needs) and the diagnostics bundle,
++        // on every game's menu whatever its source.
+         if (app.gamenative.f7.F7Installer.applies(context)) {
+             menuOptions.add(
+                 AppMenuOption(
+@@ -1430,6 +1430,12 @@ abstract class BaseAppScreen {
+                     onClick = { app.gamenative.f7.F7Installer.show(context, libraryItem.appId) },
+                 ),
+             )
++            menuOptions.add(
++                AppMenuOption(
++                    optionType = AppOptionMenuType.F7Diagnostics,
++                    onClick = { app.gamenative.f7.F7Diag.showExport(context) },
++                ),
++            )
+         }
+ 
+         // Add any source-specific options
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+index e3327ff..db481c9 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+@@ -413,6 +413,7 @@ private fun getIconForOption(type: AppOptionMenuType): ImageVector {
+         AppOptionMenuType.F7Setups -> Icons.Default.Tune
+         AppOptionMenuType.F7Gt -> Icons.Default.Build
+         AppOptionMenuType.F7Installer -> Icons.Default.Build
++        AppOptionMenuType.F7Diagnostics -> Icons.Default.Link
+         AppOptionMenuType.ChangePreferredCopy -> Icons.Filled.Face4
+         AppOptionMenuType.AddToFavorites -> Icons.Filled.StarOutline
+         AppOptionMenuType.RemoveFromFavorites -> Icons.Filled.Star
+@@ -433,6 +434,7 @@ private fun groupOptions(options: List<AppMenuOption>): Map<OptionCategory, List
+             AppOptionMenuType.F7Setups,
+             AppOptionMenuType.F7Gt,
+             AppOptionMenuType.F7Installer,
++            AppOptionMenuType.F7Diagnostics,
+             AppOptionMenuType.EditContainer,
+             AppOptionMenuType.RunContainer,
+             AppOptionMenuType.AiDebugRun,
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 56e215d..3082d4c 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4677,6 +4677,7 @@ private fun setupXEnvironment(
+         GuestOutputTail.append(line)
+         app.gamenative.f7.F7Trace.guest(line)
+         app.gamenative.f7.F7Installer.guestLine(line)
++        app.gamenative.f7.F7Diag.guestLine(line)
+         if (captureLogs) {
+             logFile?.appendText(line + "\n")
+         }
+@@ -5765,6 +5766,7 @@ private fun exit(
+     // F7: the 30 s lines, the installer's monitor and service stop here, whatever ended the session.
+     runCatching { app.gamenative.f7.F7Session.end(reason) }
+     runCatching { app.gamenative.f7.F7Installer.sessionEnd(reason) }
++    runCatching { app.gamenative.f7.F7Diag.sessionEnd(context, reason) }
+ 
+     if (!isExiting.compareAndSet(false, true)) {
+         Timber.i("Exit already in progress, ignoring duplicate request")
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 6341398..e7f41c6 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -557,6 +557,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+ 
+         app.gamenative.f7.F7Installer.syncFexConfig(container);
+         app.gamenative.f7.F7Installer.applyLaunchEnv(context, container, envVars, fexConfig, false);
++        app.gamenative.f7.F7Diag.applyLaunchEnv(context, container, envVars);
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
+         app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+ 
+@@ -578,6 +579,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         // **Maybe remove this: Set execute permissions for box64 if necessary (Glibc/Proot artifact)
+         app.gamenative.f7.F7Trace.step("command", command);
+         app.gamenative.f7.F7Trace.step("working dir", String.valueOf(workingDir != null ? workingDir : rootDir));
++        app.gamenative.f7.F7Diag.beforeExec(context, container, envVars, command, workingDir != null ? workingDir : rootDir, guestExecutable);
+         File box64File = new File(rootDir, "/usr/bin/box64");
+         if (box64File.exists()) {
+             FileUtils.chmod(box64File, 0755);
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 02d041a..3b3d66d 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -2525,6 +2525,7 @@
+     <string name="option_f7_setups">Try a GTA V set-up</string>
+     <string name="option_f7_gt">gt: run its setup.exe…</string>
+     <string name="option_f7_installer">Run Installer / Setup.exe…</string>
++    <string name="option_f7_diagnostics">Export AI Diagnostics…</string>
+     <string name="cd_key_title">CD key</string>
+     <string name="cd_key_asking">Asking Steam for the CD key</string>
+     <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+new file mode 100644
+index 0000000..73cbdb1
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -0,0 +1,141 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7DiagRulesTest {
++    @Test
++    fun sessionIdSortsByTimeAndNamesTheGame() {
++        val id = F7DiagRules.sessionId(1797160245000L, "CUSTOM_GAME_12", 0x1234)
++        assertTrue(id, Regex("\\d{8}T\\d{6}Z-CUSTOM_GAME_12-[0-9a-z]{4}").matches(id))
++        assertEquals("the time is UTC", "20261213T", F7DiagRules.sessionId(1797160245000L, "x", 1).take(9))
++        assertFalse(F7DiagRules.sessionId(0, "a/b c", 1).contains('/'))
++        assertFalse(F7DiagRules.sessionId(0, "a/b c", 1).contains(' '))
++    }
++
++    @Test
++    fun readsAnEventLine() {
++        val e = F7DiagRules.parseLine(
++            """{"t":"2026-12-13T10:00:00.123Z","sid":"s","dt_ms":2400,"pid":36,"exe":"setup.exe","ev":"process.start",""" +
++                """"cmdline":"\"S:\\setup.exe\" /DIR=\"E:\\Game\"","argv":["S:\\setup.exe","/DIR=E:\\Game"],"ok":true,"nested":{"a":"}"},"none":null}""",
++        )
++        assertNotNull(e)
++        assertEquals(2400L, e!!["dt_ms"])
++        assertEquals("\"S:\\setup.exe\" /DIR=\"E:\\Game\"", e["cmdline"])
++        assertEquals(listOf("S:\\setup.exe", "/DIR=E:\\Game"), e["argv"])
++        assertEquals(true, e["ok"])
++        assertEquals("{\"a\":\"}\"}", e["nested"])
++        assertTrue(e.containsKey("none"))
++        assertNull(F7DiagRules.parseLine("not json"))
++        assertNull(F7DiagRules.parseLine("{\"cut\":\"off"))
++    }
++
++    @Test
++    fun writesWhatItReads() {
++        val fields = linkedMapOf<String, Any?>("ev" to "proc.gone", "name" to "a \"b\"\\c\n", "upid" to 4711, "wine" to true, "argv" to listOf("x y", "z"))
++        val back = F7DiagRules.parseLine(F7DiagRules.line(fields))!!
++        assertEquals("a \"b\"\\c\n", back["name"])
++        assertEquals(4711L, back["upid"])
++        assertEquals(listOf("x y", "z"), back["argv"])
++    }
++
++    @Test
++    fun hexIsUtf16() {
++        assertEquals("Hile", F7DiagRules.fromHex("00480069006c0065"))
++        assertEquals("", F7DiagRules.fromHex("zz"))
++    }
++
++    private fun ev(vararg f: Pair<String, Any?>): Map<String, Any?> = mapOf(*f)
++
++    private fun input(guest: List<Map<String, Any?>>, host: List<Map<String, Any?>> = emptyList(), config: String = "", console: List<String> = emptyList()) =
++        F7DiagRules.Input(
++            sessionId = "20261213T100000Z-CUSTOM_GAME_1-ab12", app = "app.gamenative.f7 1.4.1", what = "S:\\setup.exe", endReason = "guest_terminated",
++            durationMs = 61_000, installer = true,
++            env = mapOf("FEX_X87REDUCEDPRECISION" to "0", "BOX64_DYNAREC" to "1", "BOX64_LOG" to "0", "WINEDEBUG" to "err+all", "HOME" to "/x"),
++            fexConfig = config, drives = listOf("S: -> /storage/emulated/0/Download/gt (exists, 40 GB free)"), storage = listOf("free at the start 40 GB"),
++            guest = guest, host = host, consoleTail = console, traceFails = emptyList(), shimTail = emptyList(),
++        )
++
++    @Test
++    fun summaryNamesTheGarbledTextCause() {
++        val guest = listOf(
++            ev("ev" to "process.start", "pid" to 36, "upid" to 9001, "exe" to "setup.exe", "image" to "D:\\gt\\setup.exe", "engine" to "wow64fex",
++                "fex_x87" to "unset", "fex_tso" to "unset", "dt_ms" to 2100, "cmdline" to "\"D:\\gt\\setup.exe\"", "cwd_win" to "D:\\gt\\", "cwd_unix" to "/storage/emulated/0/Download/gt"),
++            ev("ev" to "msgbox.show", "pid" to 36, "upid" to 9001, "exe" to "setup.exe", "caption" to "Setup", "text" to "Hile not fpund.", "text_hex" to "00480069006c0065", "dt_ms" to 2340),
++            ev("ev" to "process.exit", "pid" to 36, "upid" to 9001, "exe" to "setup.exe", "exit_code" to 1, "exit_hex" to "0x00000001", "elapsed_ms" to 900),
++        )
++        val text = F7DiagRules.summary(input(guest, config = "{\"Config\": {\"X87ReducedPrecision\": \"1\", \"TSOEnabled\": \"1\"}}"))
++        assertTrue(text, text.contains("reduced x87 precision is ON"))
++        assertTrue(text.contains("Hile not fpund."))
++        assertTrue(text.contains("exit code 1 (0x00000001)"))
++        assertTrue("BOX64 is set apart", text.contains("2 `BOX64_*` variables are set and unused"))
++        assertFalse(text.contains("BOX64_DYNAREC"))
++        assertFalse("HOME is not a key variable", text.contains("`HOME="))
++        for (n in 1..6) assertTrue("section $n", text.contains("## $n. "))
++    }
++
++    @Test
++    fun summaryIsQuietWhenPrecisionIsFull() {
++        val guest = listOf(
++            ev("ev" to "process.start", "pid" to 36, "upid" to 9001, "exe" to "setup.exe", "image" to "S:\\setup.exe", "engine" to "wow64fex", "fex_x87" to "0", "fex_tso" to "1"),
++            ev("ev" to "process.exit", "pid" to 36, "upid" to 9001, "exe" to "setup.exe", "exit_code" to 0, "exit_hex" to "0x00000000", "elapsed_ms" to 5000),
++        )
++        val text = F7DiagRules.summary(input(guest, config = "{\"Config\": {\"X87ReducedPrecision\": \"0\"}}"))
++        assertFalse(text.contains("reduced x87 precision is ON"))
++        assertTrue(text.contains("Nothing flagged"))
++    }
++
++    @Test
++    fun summaryListsMissingFilesOnceWithTheirPaths() {
++        val guest = listOf(
++            ev("ev" to "process.start", "pid" to 40, "upid" to 9002, "exe" to "setup.tmp", "image" to "T:\\Temp\\is-AB12C.tmp\\setup.tmp", "engine" to "wow64fex", "fex_x87" to "0"),
++            ev("ev" to "file.miss", "pid" to 40, "upid" to 9002, "exe" to "setup.tmp", "op" to "CreateFileW", "asked" to "S:\\setup-1.bin", "error" to 2,
++                "cwd_win" to "C:\\windows\\system32\\", "unix" to "/storage/emulated/0/Download/gt/setup-1.bin"),
++            ev("ev" to "file.miss", "pid" to 40, "upid" to 9002, "exe" to "setup.tmp", "op" to "GetFileAttributesW", "asked" to "s:\\SETUP-1.bin", "error" to 2),
++            ev("ev" to "event.repeat", "pid" to 40, "upid" to 9002, "of" to "file.miss", "key" to "S:\\setup-1.bin", "repeat_count" to 7),
++            ev("ev" to "file.miss", "pid" to 40, "exe" to "setup.tmp", "op" to "CreateFileW", "asked" to "C:\\windows\\system32\\foo.dll", "error" to 2),
++            ev("ev" to "process.spawn_fail", "pid" to 40, "exe" to "setup.tmp", "app" to "S:\\MD5\\QuickSFV.EXE", "cwd_win" to "S:\\", "error" to 2),
++            ev("ev" to "file.open_ok", "pid" to 40, "exe" to "setup.tmp", "asked" to "S:\\setup-2.bin", "size_mb" to 4096),
++        )
++        val host = listOf(ev("ev" to "proc.gone", "upid" to 9002, "name" to "setup.tmp", "wine" to true, "read_mb" to 4100, "write_mb" to 9000, "peak_rss_mb" to 700, "lived_ms" to 60000))
++        val text = F7DiagRules.summary(input(guest, host))
++        assertEquals("one line for both spellings", 1, text.lines().count { it.startsWith("- `S:\\setup-1.bin`") })
++        assertTrue(text, text.contains("×9"))
++        assertTrue(text.contains("/storage/emulated/0/Download/gt/setup-1.bin"))
++        assertTrue(text.contains("1 file(s) asked for outside C:\\windows"))
++        assertTrue(text.contains("could not start `S:\\MD5\\QuickSFV.EXE`"))
++        assertTrue(text.contains("4100 / 9000"))
++        assertTrue(text.contains("ended without an exit record"))
++        assertTrue(text.contains("opened: `S:\\setup-2.bin` (4096 MB)"))
++    }
++
++    @Test
++    fun summaryStaysUnderThreeHundredLines() {
++        val guest = (1..3000).flatMap { i ->
++            listOf(
++                ev("ev" to "process.start", "pid" to i, "upid" to 10_000 + i, "exe" to "p$i.exe", "image" to "E:\\Game\\p$i.exe", "engine" to "arm64ecfex", "fex_x87" to "0",
++                    "cmdline" to "p$i.exe " + "x".repeat(500), "cwd_win" to "E:\\Game\\"),
++                ev("ev" to "file.miss", "pid" to i, "exe" to "p$i.exe", "op" to "CreateFileW", "asked" to "E:\\Game\\missing$i.dat", "error" to 2),
++                ev("ev" to "msgbox.show", "pid" to i, "exe" to "p$i.exe", "caption" to "c", "text" to "line1\nline2 | pipe"),
++                ev("ev" to "dll.load_fail", "pid" to i, "exe" to "p$i.exe", "name" to "lib$i.dll", "error" to 126),
++            )
++        }
++        val text = F7DiagRules.summary(input(guest, console = (1..5000).map { "err:module:import_dll line $it" }))
++        val lines = text.trimEnd().lines()
++        assertTrue("${lines.size} lines", lines.size < 300)
++        assertTrue(lines.none { it.length > 700 })
++        assertTrue("the newest console lines are kept", text.contains("line 5000"))
++        assertEquals("code fences are closed", 0, lines.count { it == "```" } % 2)
++    }
++
++    @Test
++    fun summaryOfAnEmptySessionSaysSo() {
++        val text = F7DiagRules.summary(input(emptyList()))
++        assertTrue(text.contains("no process.start record"))
++        assertTrue(text.contains("(empty)"))
++    }
++}
+-- 
+2.43.0
+

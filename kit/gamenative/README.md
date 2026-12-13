@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Sixty-four patches (0001–0064) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Sixty-six patches (0001–0066) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,72 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Installer mode, and a folder of evidence per launch: patches 0065 and 0066 (13 Dec 2026)
+
+**Neither has run on the phone.** What was checked is at the end of this section.
+
+**Why.** The owner's `setup.exe` in `Download/gt` (32-bit, Inno Setup) showed **"Hile not fpund."** about a quarter of a second after it started and never unpacked itself (the owner's report of the launch trace and event log; the files are not in this repository). The wrong letters are the clue: `F` (0x46) became `H` (0x48) and `o` (0x6F) became `p` (0x70), the last byte of an 8-byte block rounded up. A Delphi program copies memory through the x87 unit as 64-bit integers, and FEX's **reduced x87 precision** keeps only 53 of the 64 bits [inferred from the bytes; not yet confirmed by a run with the setting off]. GameNative's default FEXCore preset (Intermediate) turns reduced precision on, and it writes its FEX options into the container's `Config.json`, not the environment, which is why the trace showed 18 `BOX64_*` variables and no `FEX_*` one. GameNative itself runs GOG's Inno Setup installers on its Stability preset, which turns it off.
+
+### Patch 0065: Run Installer / Setup.exe…
+
+**How to use it**
+
+1. Put the setup and its files anywhere in the phone's storage (they are read where they are; nothing is copied).
+2. Open any game's page (for a new one: add a custom game with an empty folder) › the menu › **Run Installer / Setup.exe…** › **Pick the setup program…** (or **Pick the setup's folder…**, or **Programs in Download/gt…**). If the app cannot read the file it offers **Allow all files access**.
+3. A sheet says what the file is (for example "Inno Setup, 32-bit"), how big its folder is and how much room E: has, with a warning when free space is under 2.2 times the folder's size or free memory is under 10 GB. Options: Inno Setup defaults (on), **Check code before every run** (on; off is faster), **Skip DirectX's web setup** (on), processors **All / 4 / 6**, extra arguments. Tap **Arm for the next Play**.
+4. Press **Play**. That one launch runs the setup instead of the game. Install to **E:** (for Inno Setup `E:\Game` is already filled in). A strip at the bottom shows the amount written and the speed, with **Keyboard**, **Skip redist** (ends a Visual C++ or DirectX installer that hangs at the end), **Dim** (a black screen for a long unpack; tap to come back) and **Diag**.
+5. When the setup closes, a list shows the programs it left behind; pick the game. For a custom game that becomes its program (Edit container › General › Executable Path), started in its own folder. The next Play is the game, with the container's own display, controller and FEX preset.
+
+**What an installer session sets, for that launch only**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| Emulator | `FEX_X87REDUCEDPRECISION=0`, `FEX_TSOENABLED=1`, `FEX_VECTORTSOENABLED=1`, `FEX_MEMCPYSETTSOENABLED=1`, `FEX_HALFBARRIERTSOENABLED=1`, `FEX_MULTIBLOCK=0`, `FEX_SMCCHECKS=full` (or `mtrack`): in the environment, so `setup.tmp` and every unpacker inherit them and no config file overrides them, and in the container's `Config.json` (`SMCChecks` as the number 2 or 1: FEX's JSON takes no word there) | `F7InstallerRules.fexEnv`, `F7Installer.applyLaunchEnv`, `syncFexConfig` |
+| Drives | **S:** the setup's folder (also the working folder of the Unix process and of Wine), **E:** `files/installed_games/<game>` in the app's storage or a folder you pick (the menu › **Install folder E:…**), **T:\Temp** as `TEMP` and `TMP` (`files/installer_tmp/<game>`, emptied when the session ends). The links are made before any Wine program runs. All three are outside the Wine prefix, so the overlay library has nothing to copy up | `F7Installer.beforeWine` |
+| Inno Setup | `/DIR="E:\Game" /LANG=english /NOICONS /LOG="D:\F7\inno-install.log"`; the wizard stays on screen | `F7InstallerRules.innoArgs` |
+| Screen and input | X11 (not Gamescope), the touch pointer as a trackpad with a visible cursor, no on-screen pad, player 1's connected flag off, F7 tap off | `F7Installer.wantsX11`, `sessionStart` |
+| Staying alive | A foreground service with a partial wake lock (the notification repeats the strip's line); the processor limit is `WINE_CPU_TOPOLOGY` (Windows programs see 4 or 6 processors, so an unpacker starts fewer threads) | `F7InstallService` |
+| Records | `WINEDEBUG=err+all,warn+file,warn+loaddll,fixme-all` into `Download/F7/installer-wine.log` (16 MB at most); an `F7 installer` trace line every 30 s (E:'s size, the scratch folder, free space, memory, the programs running) in place of `F7 perf` | `F7Installer.guestLine`, `monitorLoop` |
+
+Also in 0065: the 30-second `F7 perf` loop used to stop only when the *next* session began, so it kept writing after `session end: guest_terminated`; it now stops at the session's end. **gt** (patches 0061–0064) hands a setup program to installer mode and keeps its disc-image copies.
+
+**Where it differs from the request, and why**
+
+- **The command still goes through `winhandler.exe`.** The `\"D:\gt\setup.exe\"` in the trace is how every GameNative game is started and is not a fault; the app needs winhandler for its process list, End process and the touch pointer. The path problems are met by S: and the working folder.
+- **The Inno log is `D:\F7\inno-install.log`**, not `Z:\storage\…`: in GameNative Z: is the app's Linux root, which has no `/storage`.
+- **No copy of Visual C++ runtimes is installed.** The trace says whether `vcruntime140.dll`, `msvcp140.dll` and `ucrtbase.dll` are in the prefix, 64-bit and 32-bit; GameNative's own pre-install steps put them there.
+- **The processor limit is `WINE_CPU_TOPOLOGY`**, not `taskset`: binding threads to cores does not make an unpacker start fewer of them.
+- **"Write amplification" by `libgnoverlay.so` is not shown.** The library rewrites paths and copies a file up when it is first opened for writing; it does not see reads and writes. E: and TEMP are outside the prefix all the same, and 0066 records what the overlay did.
+- **E: is outside the container**, so deleting the container does not delete the game: the menu › **Install folder E:…** › **Delete what is installed in E:**.
+- **Code checks before every run (`full`) are slow** on a multi-hour unpack; `mtrack` is the faster setting and is one switch away. Which the setup needs is not known.
+
+### Patch 0066: a session folder, `ai-summary.md`, Export AI Diagnostics
+
+Every launch (a game or a setup) is a **session** with a name, `F7_SESSION_ID` = `<UTC time>-<appId>-<4 characters>`, and a folder, **`Download/F7/sessions/<name>/`** (the newest 12 are kept):
+
+| File | Holds |
+|---|---|
+| `fs-snapshot.json` | Written just before Wine starts: All files access and free space; the program (Unix path, readable, size, PE machine, installer marker); every drive link (target, real path, exists, free space, file system); the overlay's folders and the upper layer's size; the key environment; FEX's `Config.json`; the files beside the program, one folder deep |
+| `session-events.jsonl` | F7 Wine's event log, routed here by `WINE_F7_EVENTLOG` (a value in the container's own Environment wins). With Wine patch 0015: every program's start (command line, arguments, working folder, FEX settings) and exit code, programs that could not start, and every file asked for and not found, with its Unix path |
+| `host-events.jsonl` | The app's own watch, every 5 s: each process as it appears and goes (peak memory, bytes read and written), so a killed program is still seen; disk traffic and free space; memory, heat and the charger; Android's requests to trim memory |
+| `wine-console.log`, `fex-runtime.log`, `display-input.log` | The guest's output, FEX's lines of it, and the screen and input steps of the trace; 5 MB each at most |
+| `overlay-shim.log` | `libf7redirect.so`'s count of rewritten paths and a line if its target folder is missing; in an installer session (or with `F7_OVERLAY_LOG=1` in the container's Environment) also `libgnoverlay.so`'s own log of copy-ups, deletes, renames and failures |
+| `launch-trace.txt`, `ai-summary.md` | At the session's end: a copy of the trace, and a summary under 300 lines, the verdict first |
+
+**To send a session to an AI or a person:** a game's menu › **Export AI Diagnostics…** and pick the session; or, during a session, hold the round **≡** button › **Export AI Diagnostics**; or **Diag** on the installer strip. It writes `Download/F7/diag-<name>.zip` and opens Android's share sheet. Start with `ai-summary.md`.
+
+A message box that F7 Wine records is also shown as a notice by the app, so a dialog behind another window is not missed.
+
+**Where it differs from the request**
+
+- **No socket between guest and host.** Guest to host is the event file, read every 5 s; host to guest stays winhandler (the quick menu's End process, the strip's Skip redist) and the session's own exit. A socket needs code on Wine's Unix side and was left out.
+- **One folder, not two.** The session folder is in `Download/F7` when that is writable, else in the app's own files.
+- **Bytes read and written per program are the host's count** (`/proc/<pid>/io`, the bytes that went through read and write calls), not Wine's; memory-mapped reads are not in it.
+- **`libgnoverlay.so` is not rebuilt** (it is a prebuilt file in GameNative's tree): its log is its own debug output, as upstream wrote it. `libf7redirect.so` is ours and has the new lines.
+- **No file fingerprints** in the snapshot's folder list: sizes and readability only.
+
+**Checked here:** all 66 patches apply on `c1dc119`; the 25 unit tests of the two rule files pass with Kotlin 2.0.21 (`F7InstallerRulesTest` 16: detection by name, PE machine and marker, the FEX values, `Config.json`, drives, space, the candidate list; `F7DiagRulesTest` 9: the session name, reading event lines, the summary's verdict, de-duplication and its 300-line limit); `f7redirect.c` passes `clang -Wall -Werror -fsyntax-only`. Whether the APK builds: see the *GameNative F7 build* workflow run for this commit. Not run: everything on the phone, including whether full x87 precision cures "Hile not fpund."
 
 ## Rockstar's service, and a registry that is kept: patches 0045 and 0046 (11 Dec 2026)
 
