@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 413; pass: 413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 783; pass: 783; fail: 0.
+- Lines that touch an existing chain line (compare them first): 17.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -24,18 +24,21 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| ERD1 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:11` | touches D8.24: compare before folding in |
+| ERD42 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52` | possible local clock time; touches C5.1: compare before folding in |
+| ERD45 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:55` | touches O10.2: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`)
+RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), ERD27 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:37`), ERD28 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:38`), ERD34 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:44`), ERD35 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:45`), ERD42 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52`)
 
 ## The queue (sections no chain line cites yet)
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 7 | 124 | 21 |
 | kit/wine | 0 | 3 | 0 |
-| kit/gamenative | 0 | 3 | 0 |
+| kit/gamenative | 0 | 9 | 0 |
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 5 | 0 |
 | expert | 10 | 29 | 2 |
@@ -60,5 +63,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
+| chain-inbox/2026-12-11-enhanced-launcher-7014 | 3 | 0 | 0 |
+| chain-inbox/2026-12-13-installer-mode | 1 | 2 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1556 | 918 | 226 |
