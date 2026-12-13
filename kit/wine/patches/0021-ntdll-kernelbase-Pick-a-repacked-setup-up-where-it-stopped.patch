@@ -1,0 +1,2186 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 23:00:00 +0000
+Subject: [PATCH] ntdll, kernelbase: Pick a repacked setup up where it stopped
+ (F7 builds).
+
+Setups made with Inno Setup and ISDone unpack their archives with
+FreeArc's unarc.dll, one FreeArcExtract call per archive. When such a
+setup is ended, a new run starts again at the first archive and unpacks
+every file again.
+
+With WINE_F7_RESUME set, a 32-bit program that looks up FreeArcExtract
+(by import or GetProcAddress) is given a wrapper in kernelbase:
+
+- after an extraction that succeeds, its files are written through to
+  storage and one block is appended to a journal (archive, options,
+  destination, and per file its size, file id and change time); a later
+  call with the same archive, options and destination whose files are
+  all unchanged is not made, and the setup is told the recorded progress;
+- for an 'x' call with -o+ and no file names that the journal does not
+  cover, the archive's own directory is read as unarc.dll reads it
+  (stored or LZMA, every block CRC-checked) and the files already in the
+  destination are checked against it by size and CRC-32. All of them
+  matching: the call is skipped. Some matching: unarc.dll is called with
+  the names of the rest, so it unpacks only the solid blocks that hold
+  them; the rest is then checked by CRC-32, and anything missing or
+  wrong makes the whole archive unpack as before. Files checked once are
+  remembered by size, file id and change time, so a later check does not
+  read them again.
+
+This also picks up a run made by a build without this patch. Anything
+the wrapper cannot read or match runs as before. The temporary-files
+option -w is left out of the comparison. The journal is
+C:\ProgramData\F7\resume-journal.txt, or the path the variable gives.
+Events: resume.skip, resume.check, resume.rest, resume.done, resume.run,
+resume.unrecorded.
+
+process.start says "f7":21. Unset, nothing changes.
+---
+ dlls/kernelbase/Makefile.in     |    1 +
+ dlls/kernelbase/f7diag.c        |    2 +-
+ dlls/kernelbase/f7resume.c      | 2021 +++++++++++++++++++++++++++++++
+ dlls/kernelbase/kernelbase.spec |    1 +
+ dlls/ntdll/loader.c             |   50 +-
+ 5 files changed, 2072 insertions(+), 3 deletions(-)
+ create mode 100644 dlls/kernelbase/f7resume.c
+
+diff --git a/dlls/kernelbase/Makefile.in b/dlls/kernelbase/Makefile.in
+index 61a11aa..89e0788 100644
+--- a/dlls/kernelbase/Makefile.in
++++ b/dlls/kernelbase/Makefile.in
+@@ -11,6 +11,7 @@ SOURCES = \
+ 	console.c \
+ 	debug.c \
+ 	f7diag.c \
++	f7resume.c \
+ 	file.c \
+ 	kernelbase.rc \
+ 	loader.c \
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index da6141c..65d6cb9 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1178,7 +1178,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":20,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":21,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/kernelbase/f7resume.c b/dlls/kernelbase/f7resume.c
+new file mode 100644
+index 0000000..4b4e327
+--- /dev/null
++++ b/dlls/kernelbase/f7resume.c
+@@ -0,0 +1,2021 @@
++/*
++ * Picking a repacked setup up where it stopped (F7 builds)
++ *
++ * Copyright 2026 The Compiler project authors
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++/*
++ * Setups made with Inno Setup and ISDone unpack their archives with FreeArc's unarc.dll:
++ * one call of FreeArcExtract( callback, "x", options..., archive, NULL ) per archive. Such a
++ * setup cannot start in the middle: when its programs are ended it begins again at the
++ * first archive, and unpacks every file again.
++ *
++ * With WINE_F7_RESUME set to anything but "0" or "off", ntdll's loader gives a 32-bit
++ * program that looks up FreeArcExtract this file's wrapper instead (F7UnarcRegister). Calls
++ * that are not extractions ('x' or 'e') pass through unchanged. For an extraction:
++ *
++ * 1. The journal. After an extraction that returns success, every file of it is written
++ *    through to storage (FlushFileBuffers) and one block is appended to the journal: the
++ *    archive (name, size, time), the options, the destination, and per file its size, file
++ *    id and change time. Before an extraction, if the last whole block with the same archive,
++ *    options and destination still matches every file (a write, a truncation, a rename or an
++ *    attribute change moves the change time), the call is not made: the setup is told the
++ *    recorded progress and gets success.
++ *
++ * 2. The archive's own list. A FreeArc archive ends with a directory that holds every
++ *    file's name, size and CRC-32 (read here as unarc.dll reads it; the directory is stored
++ *    or LZMA-compressed). For an 'x' call with -o+ and no file names, when the journal has
++ *    no match, the files already in the destination are checked against that list: same
++ *    size, then the CRC-32 of their contents (a file checked before, unchanged since, by its
++ *    size, file id and change time, is not read again). This picks up a run that stopped,
++ *    or a run of a build without this file:
++ *    - every file matches: the call is not made, and the archive is recorded;
++ *    - some match: unarc.dll is called with the names of the rest, so it unpacks only the
++ *      solid blocks that hold them; then the rest is checked by CRC-32 and the matching
++ *      files by size. If anything is missing or wrong, the whole archive is unpacked as
++ *      before.
++ *
++ * Anything else (no journal, a block torn by a power cut, an archive this file cannot read,
++ * a file changed or gone, a name that cannot be found) makes the call run as before. The
++ * temporary-files option -w is left out of the comparison: a setup gives each run a new
++ * temporary folder.
++ *
++ * The journal is C:\ProgramData\F7\resume-journal.txt, or the Windows path WINE_F7_RESUME
++ * gives when it holds a backslash. Events: "resume.skip", "resume.check", "resume.rest",
++ * "resume.done", "resume.run", "resume.unrecorded".
++ */
++
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "ntstatus.h"
++#define WIN32_NO_STATUS
++#include "windef.h"
++#include "winbase.h"
++#include "winnls.h"
++#include "winternl.h"
++
++#include "kernelbase.h"
++#include "wine/debug.h"
++
++#ifdef __i386__
++
++#define F7R_SLOTS       4
++#define F7R_ARGS        1000      /* unarc.dll's own limit */
++#define F7R_MAX_JOURNAL (64 * 1024 * 1024)
++#define F7R_CHUNK       (4 * 1024 * 1024)
++#define F7A_MAX_BLOCK   (256 * 1024 * 1024)
++#define F7A_MAX_FILES   (8 * 1024 * 1024)
++
++#define F7R_TERMINATED  (-10)     /* FREEARC_ERRCODE_OPERATION_TERMINATED */
++#define F7R_ANY_TIME    ((LONGLONG)0x8000000000000000ull)
++
++typedef int (__stdcall *f7r_callback)( char *what, int n1, int n2, char *str );
++typedef int (__cdecl *f7r_extract)( f7r_callback cb, ... );
++
++struct f7r_slot
++{
++    HMODULE     module;
++    f7r_extract real;
++};
++
++/* one extraction in progress */
++struct f7r_call
++{
++    f7r_callback cb;            /* the setup's own */
++    char       **names;         /* files the unpacker reported, in its encoding */
++    int          count;
++    int          size;
++    BOOL         overflow;
++    BOOL         stopped;       /* the setup asked to stop */
++    int          read_mb, read_total, write_mb;
++    int          write_add, write_cap;  /* shown progress when only the rest is unpacked */
++};
++
++/* what a call asks for */
++struct f7r_args
++{
++    char   cmd;
++    char  *archive;             /* as given */
++    WCHAR  archive_w[MAX_PATH];
++    WCHAR  outdir[MAX_PATH];    /* full path, no trailing backslash */
++    char  *key;                 /* UTF-8, lower case: what makes two calls the same */
++    BOOL   overwrite;           /* -o+ and not -o- */
++    BOOL   names;               /* the call names files */
++};
++
++static struct f7r_slot f7r_slots[F7R_SLOTS];
++static struct f7r_call *volatile f7r_current;
++
++static CRITICAL_SECTION f7r_section;
++static CRITICAL_SECTION_DEBUG f7r_section_debug =
++{
++    0, 0, &f7r_section,
++    { &f7r_section_debug.ProcessLocksList, &f7r_section_debug.ProcessLocksList },
++      0, 0, { (DWORD_PTR)(__FILE__ ": f7r_section") }
++};
++static CRITICAL_SECTION f7r_section = { &f7r_section_debug, -1, 0, 0, 0, 0 };
++
++static void *f7r_alloc( SIZE_T size )
++{
++    return HeapAlloc( GetProcessHeap(), 0, size );
++}
++
++static void f7r_free( void *p )
++{
++    if (p) HeapFree( GetProcessHeap(), 0, p );
++}
++
++static char *f7r_strdup( const char *s )
++{
++    size_t n = strlen( s ) + 1;
++    char *p = f7r_alloc( n );
++    if (p) memcpy( p, s, n );
++    return p;
++}
++
++/* a growing text buffer */
++struct f7r_buf
++{
++    char  *data;
++    size_t len, size;
++    BOOL   failed;
++};
++
++static void f7r_put( struct f7r_buf *b, const char *s, size_t n )
++{
++    if (b->failed) return;
++    if (b->len + n + 1 > b->size)
++    {
++        size_t size = b->size * 2 > b->len + n + 4096 ? b->size * 2 : b->len + n + 4096;
++        char *p = b->data ? HeapReAlloc( GetProcessHeap(), 0, b->data, size ) : f7r_alloc( size );
++        if (!p)
++        {
++            b->failed = TRUE;
++            return;
++        }
++        b->data = p;
++        b->size = size;
++    }
++    memcpy( b->data + b->len, s, n );
++    b->len += n;
++    b->data[b->len] = 0;
++}
++
++static void f7r_puts( struct f7r_buf *b, const char *s )
++{
++    f7r_put( b, s, strlen( s ));
++}
++
++static void f7r_putu( struct f7r_buf *b, ULONGLONG v )
++{
++    char tmp[24], *p = tmp + sizeof(tmp);
++
++    *--p = 0;
++    do *--p = '0' + (char)(v % 10); while ((v /= 10));
++    f7r_puts( b, p );
++}
++
++/* a decimal number at *s; moves *s past it and one separator */
++static ULONGLONG f7r_getu( const char **s )
++{
++    ULONGLONG v = 0;
++    const char *p = *s;
++
++    while (*p >= '0' && *p <= '9') v = v * 10 + (*p++ - '0');
++    if (*p == '\t') p++;
++    *s = p;
++    return v;
++}
++
++static void f7r_lower( char *s )
++{
++    for (; *s; s++) if (*s >= 'A' && *s <= 'Z') *s += 'a' - 'A';
++}
++
++/* UTF-8 (or the ANSI code page, when utf8 is FALSE) to UTF-16 */
++static BOOL f7r_widen( const char *s, WCHAR *dst, int count, BOOL utf8 )
++{
++    return MultiByteToWideChar( utf8 ? CP_UTF8 : CP_ACP, utf8 ? MB_ERR_INVALID_CHARS : 0, s, -1, dst, count ) > 0;
++}
++
++static int f7r_narrow( const WCHAR *s, char *dst, int size )
++{
++    return WideCharToMultiByte( CP_UTF8, 0, s, -1, dst, size, NULL, NULL );
++}
++
++static void f7r_event( const char *event, const struct f7r_args *a, const char *format, ... )
++{
++    char name[600], detail[1024];
++    va_list args;
++    const WCHAR *base = a ? wcsrchr( a->archive_w, '\\' ) : NULL;
++
++    name[0] = 0;
++    if (a) f7diag_json_w( name, sizeof(name), base ? base + 1 : a->archive_w, -1 );
++    va_start( args, format );
++    vsnprintf( detail, sizeof(detail), format, args );
++    va_end( args );
++    f7diag_event( "kernelbase", event, "\"archive\":\"%s\"%s%s", name, detail[0] ? "," : "", detail );
++}
++
++static BOOL f7r_wanted( WCHAR *journal, DWORD count )
++{
++    WCHAR value[MAX_PATH];
++    DWORD n = GetEnvironmentVariableW( L"WINE_F7_RESUME", value, ARRAY_SIZE(value) );
++
++    if (!n || n >= ARRAY_SIZE(value) || !wcscmp( value, L"0" ) || !wcsicmp( value, L"off" )) return FALSE;
++    if (wcschr( value, '\\' )) lstrcpynW( journal, value, count );
++    else lstrcpynW( journal, L"C:\\ProgramData\\F7\\resume-journal.txt", count );
++    return TRUE;
++}
++
++/***********************************************************************
++ * CRC-32, as FreeArc computes it (the zlib polynomial)
++ */
++
++static UINT32 f7c_table[8][256];
++static BOOL f7c_ready;
++
++static void f7c_init(void)
++{
++    unsigned i, j;
++
++    RtlEnterCriticalSection( &f7r_section );
++    if (!f7c_ready)
++    {
++        for (i = 0; i < 256; i++)
++        {
++            UINT32 c = i;
++            for (j = 0; j < 8; j++) c = (c & 1) ? (c >> 1) ^ 0xedb88320 : c >> 1;
++            f7c_table[0][i] = c;
++        }
++        for (i = 0; i < 256; i++)
++            for (j = 1; j < 8; j++)
++                f7c_table[j][i] = (f7c_table[j - 1][i] >> 8) ^ f7c_table[0][f7c_table[j - 1][i] & 0xff];
++        f7c_ready = TRUE;
++    }
++    RtlLeaveCriticalSection( &f7r_section );
++}
++
++/* crc starts at 0xffffffff; the result is crc ^ 0xffffffff */
++static UINT32 f7c_update( UINT32 crc, const BYTE *p, SIZE_T n )
++{
++    while (n && ((ULONG_PTR)p & 3))
++    {
++        crc = f7c_table[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
++        n--;
++    }
++    while (n >= 8)
++    {
++        UINT32 a = *(const UINT32 *)p ^ crc, b = *(const UINT32 *)(p + 4);
++        crc = f7c_table[7][a & 0xff] ^ f7c_table[6][(a >> 8) & 0xff] ^
++              f7c_table[5][(a >> 16) & 0xff] ^ f7c_table[4][a >> 24] ^
++              f7c_table[3][b & 0xff] ^ f7c_table[2][(b >> 8) & 0xff] ^
++              f7c_table[1][(b >> 16) & 0xff] ^ f7c_table[0][b >> 24];
++        p += 8;
++        n -= 8;
++    }
++    while (n--) crc = f7c_table[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
++    return crc;
++}
++
++static UINT32 f7c_crc( const BYTE *p, SIZE_T n )
++{
++    return f7c_update( 0xffffffff, p, n ) ^ 0xffffffff;
++}
++
++/***********************************************************************
++ * LZMA, as FreeArc stores its directory ("lzma:..."): a raw stream with no header, of a
++ * known unpacked size. Written from the format's description (Igor Pavlov's LZMA
++ * specification, public domain); the whole output is in memory, so no window is kept.
++ */
++
++struct f7z
++{
++    const BYTE *in, *end;
++    UINT32      range, code;
++    BOOL        bad;
++};
++
++struct f7z_len
++{
++    UINT16 choice, choice2, low[16][8], mid[16][8], high[256];
++};
++
++struct f7z_probs
++{
++    UINT16 is_match[12 << 4], is_rep[12], is_rep_g0[12], is_rep_g1[12], is_rep_g2[12];
++    UINT16 is_rep0_long[12 << 4], pos_slot[4][64], pos_special[115], align[16];
++    struct f7z_len len, rep_len;
++    UINT16 lit[1];              /* 0x300 << (lc + lp) of them */
++};
++
++static void f7z_norm( struct f7z *z )
++{
++    if (z->range >= (1u << 24)) return;
++    z->range <<= 8;
++    z->code <<= 8;
++    if (z->in < z->end) z->code |= *z->in++;
++    else z->bad = TRUE;
++}
++
++static unsigned f7z_bit( struct f7z *z, UINT16 *p )
++{
++    UINT32 bound = (z->range >> 11) * *p;
++    unsigned bit;
++
++    if (z->code < bound)
++    {
++        z->range = bound;
++        *p += (2048 - *p) >> 5;
++        bit = 0;
++    }
++    else
++    {
++        z->range -= bound;
++        z->code -= bound;
++        *p -= *p >> 5;
++        bit = 1;
++    }
++    f7z_norm( z );
++    return bit;
++}
++
++static UINT32 f7z_direct( struct f7z *z, unsigned n )
++{
++    UINT32 res = 0, t;
++
++    while (n--)
++    {
++        z->range >>= 1;
++        z->code -= z->range;
++        t = 0 - (z->code >> 31);
++        z->code += z->range & t;
++        if (z->code == z->range) z->bad = TRUE;
++        f7z_norm( z );
++        res = (res << 1) + (t + 1);
++    }
++    return res;
++}
++
++static unsigned f7z_tree( struct f7z *z, UINT16 *probs, unsigned bits )
++{
++    unsigned m = 1, i;
++
++    for (i = 0; i < bits; i++) m = (m << 1) + f7z_bit( z, &probs[m] );
++    return m - (1u << bits);
++}
++
++static unsigned f7z_rtree( struct f7z *z, UINT16 *probs, unsigned bits )
++{
++    unsigned m = 1, sym = 0, i, b;
++
++    for (i = 0; i < bits; i++)
++    {
++        b = f7z_bit( z, &probs[m] );
++        m = (m << 1) + b;
++        sym |= b << i;
++    }
++    return sym;
++}
++
++static unsigned f7z_length( struct f7z *z, struct f7z_len *l, unsigned ps )
++{
++    if (!f7z_bit( z, &l->choice )) return f7z_tree( z, l->low[ps], 3 );
++    if (!f7z_bit( z, &l->choice2 )) return 8 + f7z_tree( z, l->mid[ps], 3 );
++    return 16 + f7z_tree( z, l->high, 8 );
++}
++
++static BOOL f7z_decode( const BYTE *in, SIZE_T in_len, BYTE *out, SIZE_T out_len,
++                        unsigned lc, unsigned lp, unsigned pb )
++{
++    struct f7z z;
++    struct f7z_probs *p;
++    SIZE_T size, i, pos = 0;
++    UINT32 rep0 = 0, rep1 = 0, rep2 = 0, rep3 = 0;
++    unsigned state = 0;
++    BOOL ok = FALSE;
++
++    if (lc > 8 || lp > 4 || pb > 4 || in_len < 5 || in[0]) return FALSE;
++    size = sizeof(*p) + ((SIZE_T)0x300 << (lc + lp)) * sizeof(UINT16);
++    if (!(p = f7r_alloc( size ))) return FALSE;
++    for (i = 0; i < size / sizeof(UINT16); i++) ((UINT16 *)p)[i] = 1024;
++
++    z.in = in + 5;
++    z.end = in + in_len;
++    z.range = 0xffffffff;
++    z.code = ((UINT32)in[1] << 24) | ((UINT32)in[2] << 16) | ((UINT32)in[3] << 8) | in[4];
++    z.bad = (z.code == z.range);
++
++    while (pos < out_len && !z.bad)
++    {
++        unsigned ps = pos & ((1u << pb) - 1), len;
++
++        if (!f7z_bit( &z, &p->is_match[(state << 4) + ps] ))
++        {
++            unsigned prev = pos ? out[pos - 1] : 0, sym = 1;
++            UINT16 *probs = p->lit + 0x300 * (((pos & ((1u << lp) - 1)) << lc) + (prev >> (8 - lc)));
++
++            if (state >= 7)
++            {
++                unsigned match, mb, b;
++
++                if (rep0 >= pos) break;
++                match = out[pos - rep0 - 1];
++                do
++                {
++                    mb = (match >> 7) & 1;
++                    match <<= 1;
++                    b = f7z_bit( &z, &probs[((1 + mb) << 8) + sym] );
++                    sym = (sym << 1) | b;
++                } while (mb == b && sym < 0x100);
++            }
++            while (sym < 0x100) sym = (sym << 1) | f7z_bit( &z, &probs[sym] );
++            out[pos++] = (BYTE)sym;
++            state = state < 4 ? 0 : state < 10 ? state - 3 : state - 6;
++            continue;
++        }
++
++        if (f7z_bit( &z, &p->is_rep[state] ))
++        {
++            if (!pos) break;
++            if (!f7z_bit( &z, &p->is_rep_g0[state] ))
++            {
++                if (!f7z_bit( &z, &p->is_rep0_long[(state << 4) + ps] ))
++                {
++                    if (rep0 >= pos) break;
++                    state = state < 7 ? 9 : 11;
++                    out[pos] = out[pos - rep0 - 1];
++                    pos++;
++                    continue;
++                }
++            }
++            else
++            {
++                UINT32 dist;
++
++                if (!f7z_bit( &z, &p->is_rep_g1[state] )) dist = rep1;
++                else
++                {
++                    if (!f7z_bit( &z, &p->is_rep_g2[state] )) dist = rep2;
++                    else
++                    {
++                        dist = rep3;
++                        rep3 = rep2;
++                    }
++                    rep2 = rep1;
++                }
++                rep1 = rep0;
++                rep0 = dist;
++            }
++            len = f7z_length( &z, &p->rep_len, ps );
++            state = state < 7 ? 8 : 11;
++        }
++        else
++        {
++            unsigned slot;
++
++            rep3 = rep2;
++            rep2 = rep1;
++            rep1 = rep0;
++            len = f7z_length( &z, &p->len, ps );
++            state = state < 7 ? 7 : 10;
++            slot = f7z_tree( &z, p->pos_slot[len < 3 ? len : 3], 6 );
++            if (slot < 4) rep0 = slot;
++            else
++            {
++                unsigned bits = (slot >> 1) - 1;
++
++                rep0 = (2 | (slot & 1)) << bits;
++                if (slot < 14) rep0 += f7z_rtree( &z, p->pos_special + rep0 - slot, bits );
++                else
++                {
++                    rep0 += f7z_direct( &z, bits - 4 ) << 4;
++                    rep0 += f7z_rtree( &z, p->align, 4 );
++                }
++            }
++            if (rep0 == 0xffffffff) break;  /* the end mark */
++        }
++        if (rep0 >= pos) break;
++        len += 2;
++        if (len > out_len - pos) break;
++        for (i = 0; i < len; i++, pos++) out[pos] = out[pos - rep0 - 1];
++    }
++    ok = (pos == out_len && !z.bad);
++    f7r_free( p );
++    return ok;
++}
++
++/***********************************************************************
++ * A FreeArc archive's own list of its files (Unarc/ArcStructure.h of FreeArc 0.60): the
++ * footer's descriptor sits in the last 4 KB; the footer lists the control blocks; each
++ * directory block lists solid blocks and files.
++ */
++
++struct f7a_file
++{
++    char      *path;            /* UTF-8, relative to the destination, with backslashes */
++    const char *base;           /* the name alone, within path */
++    ULONGLONG  size;
++    UINT32     crc;
++    BOOL       dir;
++    BOOL       ok;
++};
++
++struct f7a_list
++{
++    struct f7a_file *files;
++    int        count, size;
++    ULONGLONG  total;           /* bytes of all files */
++    ULONGLONG  arcsize;
++};
++
++struct f7a_in
++{
++    const BYTE *p, *end;
++    BOOL        bad;
++};
++
++static ULONGLONG f7a_int( struct f7a_in *in )
++{
++    ULONGLONG v = 0;
++    unsigned n, i;
++    BYTE b;
++
++    if (in->bad || in->p >= in->end)
++    {
++        in->bad = TRUE;
++        return 0;
++    }
++    b = in->p[0];
++    if (!(b & 1)) n = 1;
++    else if ((b & 3) == 1) n = 2;
++    else if ((b & 7) == 3) n = 3;
++    else if ((b & 15) == 7) n = 4;
++    else if ((b & 31) == 15) n = 5;
++    else if ((b & 63) == 31) n = 6;
++    else if ((b & 127) == 63) n = 7;
++    else if (b == 127) n = 8;
++    else n = 9;
++    if ((SIZE_T)(in->end - in->p) < n)
++    {
++        in->bad = TRUE;
++        return 0;
++    }
++    if (n == 9)
++    {
++        for (i = 8; i >= 1; i--) v = (v << 8) | in->p[i];
++    }
++    else
++    {
++        for (i = n; i-- > 0;) v = (v << 8) | in->p[i];
++        v >>= n;
++    }
++    in->p += n;
++    return v;
++}
++
++static const char *f7a_str( struct f7a_in *in )
++{
++    const BYTE *e;
++    const char *s;
++
++    if (in->bad || !(e = memchr( in->p, 0, in->end - in->p )))
++    {
++        in->bad = TRUE;
++        return "";
++    }
++    s = (const char *)in->p;
++    in->p = e + 1;
++    return s;
++}
++
++static void f7a_skip( struct f7a_in *in, ULONGLONG n )
++{
++    if (in->bad || (ULONGLONG)(in->end - in->p) < n) in->bad = TRUE;
++    else in->p += n;
++}
++
++static UINT32 f7a_u32( struct f7a_in *in )
++{
++    UINT32 v;
++
++    if (in->bad || in->end - in->p < 4)
++    {
++        in->bad = TRUE;
++        return 0;
++    }
++    v = in->p[0] | (in->p[1] << 8) | (in->p[2] << 16) | ((UINT32)in->p[3] << 24);
++    in->p += 4;
++    return v;
++}
++
++static BOOL f7a_read_at( HANDLE file, ULONGLONG pos, void *buf, DWORD len )
++{
++    LARGE_INTEGER li;
++    DWORD got;
++
++    li.QuadPart = pos;
++    return SetFilePointerEx( file, li, NULL, FILE_BEGIN ) && ReadFile( file, buf, len, &got, NULL ) && got == len;
++}
++
++/* "storing", or LZMA alone ("lzma:1mb:normal:bt4:lc3:..."); any chain or other method is refused */
++static BOOL f7a_method( const char *m, BOOL *store, unsigned *lc, unsigned *lp, unsigned *pb )
++{
++    *store = FALSE;
++    *lc = 3;
++    *lp = 0;
++    *pb = 2;
++    if (!strcmp( m, "storing" ))
++    {
++        *store = TRUE;
++        return TRUE;
++    }
++    if (strncmp( m, "lzma", 4 ) || (m[4] && m[4] != ':') || strchr( m, '+' )) return FALSE;
++    m += 4;
++    while (*m == ':')
++    {
++        const char *s = ++m;
++        unsigned *which = NULL, v = 0;
++
++        if (*s == '*') s++;
++        if (s[0] == 'l' && s[1] == 'c') which = lc;
++        else if (s[0] == 'l' && s[1] == 'p') which = lp;
++        else if (s[0] == 'p' && s[1] == 'b') which = pb;
++        if (which)
++        {
++            s += 2;
++            if (*s < '0' || *s > '9') return FALSE;
++            while (*s >= '0' && *s <= '9' && v < 100) v = v * 10 + (*s++ - '0');
++            if (*s && *s != ':') return FALSE;
++            *which = v;
++        }
++        while (*m && *m != ':') m++;
++    }
++    return !*m && *lc <= 8 && *lp <= 4 && *pb <= 4;
++}
++
++/* a control block read, unpacked and checked; NULL and why when it cannot be */
++static BYTE *f7a_block( HANDLE file, ULONGLONG pos, const char *method, ULONGLONG orig, ULONGLONG comp,
++                        UINT32 crc, const char **why )
++{
++    BYTE *in = NULL, *out = NULL;
++    unsigned lc, lp, pb;
++    BOOL store;
++
++    if (!f7a_method( method, &store, &lc, &lp, &pb ))
++    {
++        *why = "the archive's list is packed in a way this build cannot read";
++        return NULL;
++    }
++    if (!orig || orig > F7A_MAX_BLOCK || !comp || comp > F7A_MAX_BLOCK || (store && comp != orig))
++    {
++        *why = "the archive's list has a strange size";
++        return NULL;
++    }
++    if (!(in = f7r_alloc( comp )) || !(out = f7r_alloc( orig + 8 )))
++    {
++        *why = "out of memory for the archive's list";
++        goto fail;
++    }
++    if (!f7a_read_at( file, pos, in, comp ))
++    {
++        *why = "the archive's list could not be read";
++        goto fail;
++    }
++    if (store) memcpy( out, in, comp );
++    else if (!f7z_decode( in, comp, out, orig, lc, lp, pb ))
++    {
++        *why = "the archive's list could not be unpacked";
++        goto fail;
++    }
++    if (f7c_crc( out, orig ) != crc)
++    {
++        *why = "the archive's list failed its CRC";
++        goto fail;
++    }
++    memset( out + orig, 0, 8 );
++    f7r_free( in );
++    return out;
++
++fail:
++    f7r_free( in );
++    f7r_free( out );
++    return NULL;
++}
++
++static void f7a_free( struct f7a_list *list )
++{
++    int i;
++
++    for (i = 0; i < list->count; i++) f7r_free( list->files[i].path );
++    f7r_free( list->files );
++    memset( list, 0, sizeof(*list) );
++}
++
++/* the files of one directory block */
++static BOOL f7a_dir( HANDLE file, ULONGLONG pos, const char *method, ULONGLONG orig, ULONGLONG comp,
++                     UINT32 crc, struct f7a_list *list, const char **why )
++{
++    struct f7a_in in, names, numbers, sizes;
++    const char **dirs = NULL;
++    const BYTE *times, *isdir, *crcs;
++    ULONGLONG blocks, total = 0, ndirs, i;
++    BYTE *data;
++    BOOL ok = FALSE;
++
++    if (!(data = f7a_block( file, pos, method, orig, comp, crc, why ))) return FALSE;
++    in.p = data;
++    in.end = data + orig;
++    in.bad = FALSE;
++
++    blocks = f7a_int( &in );
++    if (blocks > F7A_MAX_FILES) in.bad = TRUE;
++    for (i = 0; !in.bad && i < blocks; i++) total += f7a_int( &in );     /* files per solid block */
++    if (total > F7A_MAX_FILES) in.bad = TRUE;
++    for (i = 0; !in.bad && i < blocks; i++) f7a_str( &in );              /* methods */
++    for (i = 0; !in.bad && i < 2 * blocks; i++) f7a_int( &in );          /* offsets, packed sizes */
++    ndirs = f7a_int( &in );
++    if (ndirs > F7A_MAX_FILES + 1) in.bad = TRUE;
++    if (!in.bad && !(dirs = f7r_alloc( (ndirs ? ndirs : 1) * sizeof(*dirs) ))) in.bad = TRUE;
++    for (i = 0; !in.bad && i < ndirs; i++) dirs[i] = f7a_str( &in );
++
++    /* where each per-file array starts */
++    names = in;
++    for (i = 0; !in.bad && i < total; i++) f7a_str( &in );
++    numbers = in;
++    for (i = 0; !in.bad && i < total; i++) f7a_int( &in );
++    sizes = in;
++    for (i = 0; !in.bad && i < total; i++) f7a_int( &in );
++    times = in.p;
++    f7a_skip( &in, total * 4 );
++    isdir = in.p;
++    f7a_skip( &in, total );
++    crcs = in.p;
++    f7a_skip( &in, total * 4 );
++    (void)times;
++    if (in.bad)
++    {
++        *why = "the archive's list could not be understood";
++        goto done;
++    }
++
++    if (list->count + total > list->size)
++    {
++        int size = list->count + (int)total + 16;
++        struct f7a_file *p = list->files ? HeapReAlloc( GetProcessHeap(), 0, list->files, size * sizeof(*p) )
++                                         : f7r_alloc( size * sizeof(*p) );
++        if (!p)
++        {
++            *why = "out of memory for the archive's list";
++            goto done;
++        }
++        list->files = p;
++        list->size = size;
++    }
++    for (i = 0; i < total; i++)
++    {
++        const char *name = f7a_str( &names ), *dir;
++        ULONGLONG number = f7a_int( &numbers ), size = f7a_int( &sizes );
++        struct f7a_file *f = &list->files[list->count];
++        size_t dl, nl;
++        char *c;
++
++        if (names.bad || numbers.bad || sizes.bad || number >= ndirs || !name[0])
++        {
++            *why = "the archive's list could not be understood";
++            goto done;
++        }
++        dir = dirs[number];
++        dl = strlen( dir );
++        nl = strlen( name );
++        if (!(f->path = f7r_alloc( dl + 1 + nl + 1 )))
++        {
++            *why = "out of memory for the archive's list";
++            goto done;
++        }
++        memcpy( f->path, dir, dl );
++        if (dl) f->path[dl++] = '\\';
++        memcpy( f->path + dl, name, nl + 1 );
++        for (c = f->path; *c; c++) if (*c == '/') *c = '\\';
++        f->base = f->path + dl;
++        f->size = size;
++        f->dir = isdir[i] != 0;
++        f->crc = crcs[4 * i] | (crcs[4 * i + 1] << 8) | (crcs[4 * i + 2] << 16) | ((UINT32)crcs[4 * i + 3] << 24);
++        f->ok = FALSE;
++        list->total += size;
++        list->count++;
++    }
++    ok = TRUE;
++
++done:
++    f7r_free( dirs );
++    f7r_free( data );
++    return ok;
++}
++
++/* reads an archive's list of files; FALSE and why when it cannot */
++static BOOL f7a_read( const WCHAR *archive, struct f7a_list *list, const char **why )
++{
++    BYTE tail[4096], *footer = NULL;
++    struct f7a_in in;
++    HANDLE file;
++    LARGE_INTEGER size;
++    ULONGLONG descr_pos, footer_pos, orig, comp, blocks, i;
++    const char *method;
++    UINT32 crc;
++    int n, off;
++    BOOL ok = FALSE;
++
++    memset( list, 0, sizeof(*list) );
++    f7c_init();
++    file = CreateFileW( archive, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                        NULL, OPEN_EXISTING, 0, NULL );
++    if (file == INVALID_HANDLE_VALUE)
++    {
++        *why = "the archive could not be opened";
++        return FALSE;
++    }
++    if (!GetFileSizeEx( file, &size ) || size.QuadPart < 16)
++    {
++        *why = "the archive is too small";
++        goto done;
++    }
++    list->arcsize = size.QuadPart;
++    n = size.QuadPart < (LONGLONG)sizeof(tail) ? (int)size.QuadPart : (int)sizeof(tail);
++    if (!f7a_read_at( file, size.QuadPart - n, tail, n ))
++    {
++        *why = "the archive's end could not be read";
++        goto done;
++    }
++    for (off = n - 4; off >= 0; off--)
++        if (tail[off] == 'A' && tail[off + 1] == 'r' && tail[off + 2] == 'C' && tail[off + 3] == 1) break;
++    if (off < 0 || n - off < 13)
++    {
++        *why = "this is not a FreeArc archive";
++        goto done;
++    }
++    descr_pos = size.QuadPart - n + off;
++    in.p = tail + off;
++    in.end = tail + n - 4;
++    in.bad = FALSE;
++    if (f7c_crc( tail + off, n - off - 4 ) != (tail[n - 4] | (tail[n - 3] << 8) | (tail[n - 2] << 16) | ((UINT32)tail[n - 1] << 24)))
++    {
++        *why = "the archive's end failed its CRC";
++        goto done;
++    }
++    f7a_skip( &in, 4 );
++    if (f7a_int( &in ) != 4)        /* FOOTER_BLOCK */
++    {
++        *why = "the archive's end is not FreeArc's";
++        goto done;
++    }
++    method = f7a_str( &in );
++    orig = f7a_int( &in );
++    comp = f7a_int( &in );
++    crc = f7a_u32( &in );
++    if (in.bad || !comp || comp > descr_pos)
++    {
++        *why = "the archive's end could not be understood";
++        goto done;
++    }
++    footer_pos = descr_pos - comp;
++    if (!(footer = f7a_block( file, footer_pos, method, orig, comp, crc, why ))) goto done;
++
++    in.p = footer;
++    in.end = footer + orig;
++    in.bad = FALSE;
++    blocks = f7a_int( &in );
++    for (i = 0; !in.bad && i < blocks; i++)
++    {
++        ULONGLONG type = f7a_int( &in ), rel, borig, bcomp;
++        const char *bmethod = f7a_str( &in );
++        UINT32 bcrc;
++
++        rel = f7a_int( &in );
++        borig = f7a_int( &in );
++        bcomp = f7a_int( &in );
++        bcrc = f7a_u32( &in );
++        if (in.bad || type != 3) continue;      /* DIR_BLOCK */
++        if (rel > footer_pos)
++        {
++            in.bad = TRUE;
++            break;
++        }
++        if (!f7a_dir( file, footer_pos - rel, bmethod, borig, bcomp, bcrc, list, why )) goto done;
++    }
++    if (in.bad)
++    {
++        *why = "the archive's end could not be understood";
++        goto done;
++    }
++    if (!list->count)
++    {
++        *why = "the archive's list is empty";
++        goto done;
++    }
++    ok = TRUE;
++
++done:
++    if (!ok) f7a_free( list );
++    f7r_free( footer );
++    CloseHandle( file );
++    return ok;
++}
++
++/***********************************************************************
++ * The call and the journal
++ */
++
++/* the archive's file as unarc.dll would open it */
++static BOOL f7r_find_archive( struct f7r_args *a, BOOL noarcext, WIN32_FILE_ATTRIBUTE_DATA *info )
++{
++    int pass;
++
++    for (pass = 0; pass < 2; pass++)
++    {
++        WCHAR name[MAX_PATH];
++        const WCHAR *base;
++
++        if (!f7r_widen( a->archive, name, ARRAY_SIZE(name) - 4, !pass )) continue;
++        if (!GetFullPathNameW( name, ARRAY_SIZE(a->archive_w), a->archive_w, NULL )) continue;
++        if (GetFileAttributesExW( a->archive_w, GetFileExInfoStandard, info ) &&
++            !(info->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) return TRUE;
++        base = wcsrchr( a->archive_w, '\\' );
++        if (noarcext || wcschr( base ? base : a->archive_w, '.' ) ||
++            wcslen( a->archive_w ) + 4 >= ARRAY_SIZE(a->archive_w)) continue;
++        wcscat( a->archive_w, L".arc" );
++        if (GetFileAttributesExW( a->archive_w, GetFileExInfoStandard, info ) &&
++            !(info->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) return TRUE;
++    }
++    return FALSE;
++}
++
++/* reads a call's arguments as unarc.dll does; FALSE when it is not an extraction this file can resume */
++static BOOL f7r_parse( struct f7r_args *a, char **argv, int argc )
++{
++    WIN32_FILE_ATTRIBUTE_DATA info;
++    struct f7r_buf key = { 0 };
++    const char *outpath = NULL;
++    BOOL noarcext = FALSE, yes = FALSE, no = FALSE;
++    char narrow[MAX_PATH * 3];
++    int i, first_name = argc;
++
++    memset( a, 0, sizeof(*a) );
++    a->cmd = ' ';
++    for (i = 0; i < argc; i++)
++    {
++        char *arg = argv[i];
++
++        if (arg[0] == '-')
++        {
++            if (!strcmp( arg, "--noarcext" )) noarcext = TRUE;
++            else if (!strcmp( arg, "-o+" )) yes = TRUE;
++            else if (!strcmp( arg, "-o-" )) no = TRUE;
++            else if (!strncmp( arg, "-dp", 3 )) outpath = arg + 3;
++        }
++        else if (a->cmd == ' ')
++        {
++            if (arg[1]) return FALSE;
++            a->cmd = arg[0];
++        }
++        else if (!a->archive) a->archive = arg;
++        else
++        {
++            first_name = i;
++            break;
++        }
++    }
++    if ((a->cmd != 'x' && a->cmd != 'e') || !a->archive) return FALSE;
++    if (!f7r_find_archive( a, noarcext, &info )) return FALSE;
++    a->overwrite = yes && !no;
++    a->names = first_name < argc;
++
++    if (outpath && *outpath)
++    {
++        WCHAR dir[MAX_PATH];
++        if (!f7r_widen( outpath, dir, ARRAY_SIZE(dir), TRUE ) &&
++            !f7r_widen( outpath, dir, ARRAY_SIZE(dir), FALSE )) return FALSE;
++        if (!GetFullPathNameW( dir, ARRAY_SIZE(a->outdir), a->outdir, NULL )) return FALSE;
++    }
++    else if (!GetCurrentDirectoryW( ARRAY_SIZE(a->outdir), a->outdir )) return FALSE;
++    i = wcslen( a->outdir );
++    while (i > 3 && a->outdir[i - 1] == '\\') a->outdir[--i] = 0;
++    if (i + 2 >= MAX_PATH) return FALSE;
++
++    /* the key: command, the archive by name, size and time, the options but -w, the
++     * destination and any names asked for */
++    narrow[0] = a->cmd;
++    narrow[1] = 0;
++    f7r_puts( &key, narrow );
++    f7r_puts( &key, "|" );
++    if (!f7r_narrow( wcsrchr( a->archive_w, '\\' ) ? wcsrchr( a->archive_w, '\\' ) + 1 : a->archive_w,
++                     narrow, sizeof(narrow) )) goto fail;
++    f7r_puts( &key, narrow );
++    f7r_puts( &key, "|" );
++    f7r_putu( &key, ((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow );
++    f7r_puts( &key, "|" );
++    f7r_putu( &key, ((ULONGLONG)info.ftLastWriteTime.dwHighDateTime << 32) | info.ftLastWriteTime.dwLowDateTime );
++    for (i = 0; i < first_name; i++)
++    {
++        if (argv[i][0] != '-' || !strncmp( argv[i], "-w", 2 )) continue;
++        f7r_puts( &key, "|" );
++        f7r_puts( &key, argv[i] );
++    }
++    f7r_puts( &key, "|>" );
++    if (!f7r_narrow( a->outdir, narrow, sizeof(narrow) )) goto fail;
++    f7r_puts( &key, narrow );
++    for (i = first_name; i < argc; i++)
++    {
++        f7r_puts( &key, "|=" );
++        f7r_puts( &key, argv[i] );
++    }
++    if (key.failed || strchr( key.data, '\t' ) || strchr( key.data, '\n' ) || strchr( key.data, '\r' )) goto fail;
++    f7r_lower( key.data );
++    a->key = key.data;
++    return TRUE;
++
++fail:
++    f7r_free( key.data );
++    return FALSE;
++}
++
++/* where the unpacker put a file it named */
++static BOOL f7r_path( const struct f7r_args *a, const char *name, WCHAR *path, BOOL utf8 )
++{
++    WCHAR rel[MAX_PATH], *p;
++    const WCHAR *src = rel;
++    size_t n;
++
++    if (!f7r_widen( name, rel, ARRAY_SIZE(rel), utf8 )) return FALSE;
++    for (p = rel; *p; p++) if (*p == '/') *p = '\\';
++    if (a->cmd == 'e' && (p = wcsrchr( rel, '\\' ))) src = p + 1;
++    while (*src == '\\') src++;
++    if (!*src || (src[0] && src[1] == ':')) return FALSE;
++    n = wcslen( a->outdir );
++    if (n + 1 + wcslen( src ) + 1 > MAX_PATH) return FALSE;
++    memcpy( path, a->outdir, n * sizeof(WCHAR) );
++    path[n] = '\\';
++    wcscpy( path + n + 1, src );
++    return TRUE;
++}
++
++/* a file as the journal knows it: size, file id and change time */
++struct f7r_stamp
++{
++    ULONGLONG size, id;
++    LONGLONG  ctime;
++    BOOL      dir;
++};
++
++/* opened for reading and writing, which is how the file was opened when it was recorded:
++ * F7 Wine's drive mode gives a stand-in to a file opened only to read */
++static HANDLE f7r_open( const WCHAR *path )
++{
++    return CreateFileW( path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                        NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL );
++}
++
++static BOOL f7r_stamp( HANDLE file, struct f7r_stamp *st )
++{
++    BY_HANDLE_FILE_INFORMATION info;
++    FILE_BASIC_INFO basic;
++
++    if (!GetFileInformationByHandle( file, &info )) return FALSE;
++    if (!GetFileInformationByHandleEx( file, FileBasicInfo, &basic, sizeof(basic) )) return FALSE;
++    st->size  = ((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow;
++    st->id    = ((ULONGLONG)info.nFileIndexHigh << 32) | info.nFileIndexLow;
++    st->ctime = basic.ChangeTime.QuadPart;
++    st->dir   = !!(info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY);
++    return TRUE;
++}
++
++static int __cdecl f7r_cmp( const void *x, const void *y )
++{
++    return strcmp( *(char *const *)x, *(char *const *)y );
++}
++
++static void f7r_add_name( struct f7r_call *call, const char *name )
++{
++    if (call->overflow) return;
++    if (call->count == call->size)
++    {
++        int size = call->size ? call->size * 2 : 256;
++        char **p = call->names ? HeapReAlloc( GetProcessHeap(), 0, call->names, size * sizeof(*p) )
++                               : f7r_alloc( size * sizeof(*p) );
++        if (!p)
++        {
++            call->overflow = TRUE;
++            return;
++        }
++        call->names = p;
++        call->size = size;
++    }
++    if (!(call->names[call->count] = f7r_strdup( name ))) call->overflow = TRUE;
++    else call->count++;
++}
++
++static void f7r_clear_names( struct f7r_call *call )
++{
++    while (call->count) f7r_free( call->names[--call->count] );
++    f7r_free( call->names );
++    call->names = NULL;
++    call->size = 0;
++    call->overflow = FALSE;
++}
++
++static int __stdcall f7r_callback_hook( char *what, int n1, int n2, char *str )
++{
++    struct f7r_call *call = f7r_current;
++    int ret;
++
++    if (call && what)
++    {
++        if (!strcmp( what, "filename" ) && str && *str) f7r_add_name( call, str );
++        else if (!strcmp( what, "read" ))
++        {
++            call->read_mb = n1;
++            call->read_total = n2;
++        }
++        else if (!strcmp( what, "write" ))
++        {
++            call->write_mb = n1;
++            if (call->write_add)
++            {
++                n1 += call->write_add;
++                if (call->write_cap && n1 > call->write_cap) n1 = call->write_cap;
++            }
++        }
++    }
++    ret = call && call->cb ? call->cb( what, n1, n2, str ) : 0;
++    if (call && ret < 0 && what && strcmp( what, "timer" )) call->stopped = TRUE;
++    return ret;
++}
++
++/* the journal's text; at most its last 64 MB */
++static char *f7r_read_journal( const WCHAR *journal )
++{
++    HANDLE file;
++    LARGE_INTEGER size;
++    DWORD got = 0, len;
++    char *data = NULL;
++
++    file = CreateFileW( journal, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                        NULL, OPEN_EXISTING, 0, NULL );
++    if (file == INVALID_HANDLE_VALUE) return NULL;
++    if (GetFileSizeEx( file, &size ) && size.QuadPart > 0)
++    {
++        len = size.QuadPart < F7R_MAX_JOURNAL ? size.LowPart : F7R_MAX_JOURNAL;
++        if ((data = f7r_alloc( len + 1 )) && f7a_read_at( file, size.QuadPart - len, data, len ))
++        {
++            DWORD i;
++            got = len;
++            /* a power cut can leave zeros where a block was being written: they end lines */
++            for (i = 0; i < got; i++) if (!data[i]) data[i] = '\n';
++            data[got] = 0;
++            /* a cut-off first line is never a block's header */
++            if (len < size.QuadPart) data[0] = '\n';
++        }
++        else
++        {
++            f7r_free( data );
++            data = NULL;
++        }
++    }
++    CloseHandle( file );
++    return data;
++}
++
++/* the next line of text at *pos: NUL-terminated in place; NULL at the end */
++static char *f7r_line( char **pos )
++{
++    char *s = *pos, *e;
++
++    if (!s || !*s) return NULL;
++    if ((e = strchr( s, '\n' )))
++    {
++        *e = 0;
++        *pos = e + 1;
++    }
++    else *pos = s + strlen( s );
++    return s;
++}
++
++/* files checked by CRC before: the journal's whole V blocks */
++struct f7r_known
++{
++    const char *path;           /* lower case, full Windows path in UTF-8 */
++    ULONGLONG   size, id;
++    LONGLONG    ctime;
++    UINT32      crc;
++    int         order;
++};
++
++struct f7r_cache
++{
++    struct f7r_known *items;
++    int count, size;
++};
++
++static int __cdecl f7r_known_cmp( const void *x, const void *y )
++{
++    const struct f7r_known *a = x, *b = y;
++    int c = strcmp( a->path, b->path );
++    return c ? c : a->order - b->order;
++}
++
++/* reads the journal once: finds the last whole B block for this key, and gathers the C lines
++ * of whole V blocks. The text is cut into lines in place. */
++static char *f7r_scan( char *journal, const char *key, struct f7r_cache *cache )
++{
++    char *pos = journal, *line, *block = NULL, *found = NULL;
++    int declared = 0, seen = 0, first = 0, order = 0;
++    BOOL verified = FALSE;
++
++    while ((line = f7r_line( &pos )))
++    {
++        if ((line[0] == 'B' || line[0] == 'V') && line[1] == '\t')
++        {
++            const char *p = line + 2;
++
++            declared = (int)f7r_getu( &p );
++            seen = 0;
++            verified = line[0] == 'V';
++            if (verified)
++            {
++                block = line;
++                first = cache ? cache->count : 0;
++            }
++            else
++            {
++                f7r_getu( &p );
++                f7r_getu( &p );
++                f7r_getu( &p );
++                block = strcmp( p, key ) ? NULL : line;
++            }
++        }
++        else if (block && !verified && line[0] == 'F' && line[1] == '\t') seen++;
++        else if (block && verified && line[0] == 'C' && line[1] == '\t')
++        {
++            const char *p = line + 2;
++            struct f7r_known k;
++
++            seen++;
++            if (!cache) continue;
++            k.size  = f7r_getu( &p );
++            k.id    = f7r_getu( &p );
++            k.ctime = (LONGLONG)f7r_getu( &p );
++            k.crc   = (UINT32)f7r_getu( &p );
++            k.path  = p;
++            k.order = order++;
++            if (cache->count == cache->size)
++            {
++                int size = cache->size ? cache->size * 2 : 1024;
++                struct f7r_known *n = cache->items ? HeapReAlloc( GetProcessHeap(), 0, cache->items, size * sizeof(*n) )
++                                                   : f7r_alloc( size * sizeof(*n) );
++                if (!n) continue;
++                cache->items = n;
++                cache->size = size;
++            }
++            cache->items[cache->count++] = k;
++        }
++        else if (block && line[0] == 'E' && line[1] == '\t')
++        {
++            const char *p = line + 2;
++            BOOL whole = (int)f7r_getu( &p ) == declared && seen == declared && declared > 0;
++
++            if (!verified && whole) found = block;
++            if (verified && !whole && cache) cache->count = first;
++            block = NULL;
++        }
++        else
++        {
++            if (block && verified && cache) cache->count = first;
++            block = NULL;
++        }
++    }
++    if (block && verified && cache) cache->count = first;
++    if (cache && cache->count) qsort( cache->items, cache->count, sizeof(*cache->items), f7r_known_cmp );
++    return found;
++}
++
++/* TRUE when a file was checked before and has not changed since */
++static BOOL f7r_known( const struct f7r_cache *cache, const char *path, const struct f7r_stamp *st, UINT32 crc )
++{
++    int lo = 0, hi = cache->count - 1, at = -1;
++
++    while (lo <= hi)
++    {
++        int mid = (lo + hi) / 2, c = strcmp( cache->items[mid].path, path );
++        if (c < 0) lo = mid + 1;
++        else if (c > 0) hi = mid - 1;
++        else
++        {
++            at = mid;           /* the last line for a path counts */
++            lo = mid + 1;
++        }
++    }
++    if (at < 0) return FALSE;
++    return cache->items[at].size == st->size && cache->items[at].id == st->id &&
++           cache->items[at].ctime == st->ctime && cache->items[at].crc == crc;
++}
++
++/* checks each file of a block found by f7r_scan */
++static BOOL f7r_verify( const struct f7r_args *a, char *found, int *files, int *read_mb, int *read_total,
++                        int *write_mb, int *mismatch_at )
++{
++    const char *p = found + 2;
++    char *pos, *line;
++    int i;
++
++    *files      = (int)f7r_getu( &p );
++    *read_mb    = (int)f7r_getu( &p );
++    *read_total = (int)f7r_getu( &p );
++    *write_mb   = (int)f7r_getu( &p );
++    pos = found + strlen( found ) + 1;
++    for (i = 0; i < *files; i++)
++    {
++        struct f7r_stamp want, have;
++        WCHAR path[MAX_PATH];
++        HANDLE file;
++        BOOL ok;
++
++        line = pos;
++        pos = line + strlen( line ) + 1;
++        if (line[0] != 'F') return FALSE;
++        p = line + 2;
++        want.size  = f7r_getu( &p );
++        want.id    = f7r_getu( &p );
++        want.ctime = (LONGLONG)f7r_getu( &p );
++        if (!f7r_path( a, p, path, TRUE ) || (file = f7r_open( path )) == INVALID_HANDLE_VALUE)
++        {
++            *mismatch_at = i;
++            return FALSE;
++        }
++        ok = f7r_stamp( file, &have ) && !have.dir && have.size == want.size && have.id == want.id &&
++             have.ctime == want.ctime;
++        CloseHandle( file );
++        if (!ok)
++        {
++            *mismatch_at = i;
++            return FALSE;
++        }
++    }
++    return TRUE;
++}
++
++/* appends text to the journal on a line of its own, and writes it through to storage */
++static const char *f7r_append( const WCHAR *journal, const struct f7r_buf *text )
++{
++    const char *why = NULL;
++    HANDLE file;
++    WCHAR dir[MAX_PATH], *slash;
++    DWORD done;
++    LARGE_INTEGER size;
++
++    if (text->failed) return "out of memory for the journal";
++    lstrcpynW( dir, journal, ARRAY_SIZE(dir) );
++    for (slash = wcschr( dir + 3, '\\' ); slash; slash = wcschr( slash + 1, '\\' ))
++    {
++        *slash = 0;
++        CreateDirectoryW( dir, NULL );
++        *slash = '\\';
++    }
++    RtlEnterCriticalSection( &f7r_section );
++    file = CreateFileW( journal, FILE_APPEND_DATA | FILE_READ_ATTRIBUTES | SYNCHRONIZE,
++                        FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_ALWAYS, 0, NULL );
++    if (file == INVALID_HANDLE_VALUE) why = "the journal could not be opened";
++    else
++    {
++        /* a block torn by a power cut leaves a line without its end; start on a line of our own */
++        if (GetFileSizeEx( file, &size ) && !size.QuadPart)
++            WriteFile( file, "F7RESUME\t1\n", 11, &done, NULL );
++        else WriteFile( file, "\n", 1, &done, NULL );
++        if (!WriteFile( file, text->data, text->len, &done, NULL ) || done != text->len)
++            why = "the journal could not be written";
++        else if (!FlushFileBuffers( file )) why = "the journal could not be written through to storage";
++        CloseHandle( file );
++    }
++    RtlLeaveCriticalSection( &f7r_section );
++    return why;
++}
++
++/* writes the files of a finished call to storage and records them. start: the oldest change
++ * time a file may have (LLONG_MIN: the files were checked by CRC instead) */
++static void f7r_record( const struct f7r_args *a, char **names, int count, BOOL overflow, const WCHAR *journal,
++                        LONGLONG start, int read_mb, int read_total, int write_mb, const char *how )
++{
++    struct f7r_buf block = { 0 }, lines = { 0 };
++    const char *why = NULL;
++    int i, files = 0;
++
++    if (overflow) why = "out of memory for the list of files";
++    else if (!count) why = "the unpacker named no file";
++    if (!why) qsort( names, count, sizeof(*names), f7r_cmp );
++
++    for (i = 0; !why && i < count; i++)
++    {
++        struct f7r_stamp st;
++        WCHAR path[MAX_PATH];
++        char name[MAX_PATH * 3];
++        HANDLE file = INVALID_HANDLE_VALUE;
++        BOOL utf8;
++
++        if (i && !strcmp( names[i], names[i - 1] )) continue;
++        for (utf8 = 1; utf8 >= 0 && file == INVALID_HANDLE_VALUE; utf8--)
++            if (f7r_path( a, names[i], path, utf8 )) file = f7r_open( path );
++        if (file == INVALID_HANDLE_VALUE)
++        {
++            why = "a file the unpacker named was not found";
++            break;
++        }
++        if (!f7r_stamp( file, &st )) why = "a file could not be read";
++        else if (!st.dir)
++        {
++            if (st.ctime < start) why = "a file the unpacker named was not written by this call";
++            else if (!FlushFileBuffers( file )) why = "a file could not be written through to storage";
++            else if (!f7r_stamp( file, &st )) why = "a file could not be read";
++            else
++            {
++                /* the name as it will be read back: UTF-8 of where the file is */
++                if (!f7r_narrow( path + wcslen( a->outdir ) + 1, name, sizeof(name) ) ||
++                    strchr( name, '\t' ) || strchr( name, '\n' )) why = "a file name cannot be recorded";
++                else
++                {
++                    f7r_puts( &lines, "F\t" );
++                    f7r_putu( &lines, st.size );
++                    f7r_puts( &lines, "\t" );
++                    f7r_putu( &lines, st.id );
++                    f7r_puts( &lines, "\t" );
++                    f7r_putu( &lines, (ULONGLONG)st.ctime );
++                    f7r_puts( &lines, "\t" );
++                    f7r_puts( &lines, name );
++                    f7r_puts( &lines, "\n" );
++                    files++;
++                }
++            }
++        }
++        CloseHandle( file );
++    }
++    if (!why && !files) why = "the unpacker named only folders";
++    if (!why && lines.failed) why = "out of memory for the journal";
++
++    if (!why)
++    {
++        f7r_puts( &block, "B\t" );
++        f7r_putu( &block, files );
++        f7r_puts( &block, "\t" );
++        f7r_putu( &block, read_mb > 0 ? read_mb : 0 );
++        f7r_puts( &block, "\t" );
++        f7r_putu( &block, read_total > 0 ? read_total : 0 );
++        f7r_puts( &block, "\t" );
++        f7r_putu( &block, write_mb > 0 ? write_mb : 0 );
++        f7r_puts( &block, "\t" );
++        f7r_puts( &block, a->key );
++        f7r_puts( &block, "\n" );
++        f7r_put( &block, lines.data, lines.len );
++        f7r_puts( &block, "E\t" );
++        f7r_putu( &block, files );
++        f7r_puts( &block, "\n" );
++        why = f7r_append( journal, &block );
++    }
++
++    if (why) f7r_event( "resume.unrecorded", a, "\"why\":\"%s\",\"files\":%d", why, count );
++    else f7r_event( "resume.done", a, "\"how\":\"%s\",\"files\":%d,\"mb\":%d", how, files, write_mb );
++    f7r_free( block.data );
++    f7r_free( lines.data );
++}
++
++/* calls the real FreeArcExtract with the same arguments: unarc.dll reads up to the first NULL */
++#define F7R_A10(i)  v[i],v[i+1],v[i+2],v[i+3],v[i+4],v[i+5],v[i+6],v[i+7],v[i+8],v[i+9]
++#define F7R_A100(i) F7R_A10(i),F7R_A10(i+10),F7R_A10(i+20),F7R_A10(i+30),F7R_A10(i+40), \
++                    F7R_A10(i+50),F7R_A10(i+60),F7R_A10(i+70),F7R_A10(i+80),F7R_A10(i+90)
++static int f7r_call_real( f7r_extract real, f7r_callback cb, char **v )
++{
++    return real( cb, F7R_A100(0), F7R_A100(100), F7R_A100(200), F7R_A100(300), F7R_A100(400),
++                 F7R_A100(500), F7R_A100(600), F7R_A100(700), F7R_A100(800), F7R_A100(900), NULL );
++}
++
++/***********************************************************************
++ * Picking up by the archive's own list
++ */
++
++/* the CRC-32 of a file's contents, sending the setup a sign of life as it goes */
++static BOOL f7r_file_crc( HANDLE file, BYTE *buf, f7r_callback cb, UINT32 *crc )
++{
++    UINT32 c = 0xffffffff;
++    DWORD got;
++
++    for (;;)
++    {
++        if (!ReadFile( file, buf, F7R_CHUNK, &got, NULL )) return FALSE;
++        if (!got) break;
++        c = f7c_update( c, buf, got );
++        cb( (char *)"timer", 0, 0, (char *)"" );
++    }
++    *crc = c ^ 0xffffffff;
++    return TRUE;
++}
++
++static HANDLE f7r_open_any( const WCHAR *path )
++{
++    HANDLE file = f7r_open( path );
++
++    if (file == INVALID_HANDLE_VALUE)
++        file = CreateFileW( path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                            NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL );
++    return file;
++}
++
++/* the full path of a listed file in the journal's form: lower-case UTF-8 */
++static BOOL f7r_known_path( const WCHAR *path, char *dst, int size )
++{
++    if (!f7r_narrow( path, dst, size ) || strchr( dst, '\t' ) || strchr( dst, '\n' )) return FALSE;
++    f7r_lower( dst );
++    return TRUE;
++}
++
++/* checks one listed file in the destination; adds a C line for a file it read */
++static BOOL f7r_check_file( const struct f7r_args *a, struct f7a_file *f, const struct f7r_cache *cache,
++                            BYTE *buf, f7r_callback cb, struct f7r_buf *seen, BOOL *read )
++{
++    struct f7r_stamp st;
++    WCHAR path[MAX_PATH];
++    char known[MAX_PATH * 3];
++    HANDLE file;
++    UINT32 crc;
++    BOOL ok = FALSE;
++
++    *read = FALSE;
++    if (!f7r_path( a, f->path, path, TRUE )) return FALSE;
++    if (f->dir)
++    {
++        DWORD attr = GetFileAttributesW( path );
++        return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY);
++    }
++    if ((file = f7r_open_any( path )) == INVALID_HANDLE_VALUE) return FALSE;
++    if (!f7r_stamp( file, &st ) || st.dir || st.size != f->size) goto done;
++    if (!f->size)
++    {
++        ok = !f->crc;
++        goto done;
++    }
++    if (!f7r_known_path( path, known, sizeof(known) )) goto done;
++    if (f7r_known( cache, known, &st, f->crc ))
++    {
++        ok = TRUE;
++        goto done;
++    }
++    *read = TRUE;
++    if (!f7r_file_crc( file, buf, cb, &crc ) || crc != f->crc) goto done;
++    ok = TRUE;
++    f7r_puts( seen, "C\t" );
++    f7r_putu( seen, st.size );
++    f7r_puts( seen, "\t" );
++    f7r_putu( seen, st.id );
++    f7r_puts( seen, "\t" );
++    f7r_putu( seen, (ULONGLONG)st.ctime );
++    f7r_puts( seen, "\t" );
++    f7r_putu( seen, crc );
++    f7r_puts( seen, "\t" );
++    f7r_puts( seen, known );
++    f7r_puts( seen, "\n" );
++done:
++    CloseHandle( file );
++    return ok;
++}
++
++/* records the files checked by reading them, so a later check need not read them again */
++static void f7r_save_seen( const WCHAR *journal, struct f7r_buf *seen, int count )
++{
++    struct f7r_buf block = { 0 };
++
++    if (!count || seen->failed) return;
++    f7r_puts( &block, "V\t" );
++    f7r_putu( &block, count );
++    f7r_puts( &block, "\n" );
++    f7r_put( &block, seen->data, seen->len );
++    f7r_puts( &block, "E\t" );
++    f7r_putu( &block, count );
++    f7r_puts( &block, "\n" );
++    f7r_append( journal, &block );
++    f7r_free( block.data );
++}
++
++/* records an archive from its list, every file of which was checked */
++static void f7r_record_list( const struct f7r_args *a, const struct f7a_list *list, const WCHAR *journal,
++                             const char *how )
++{
++    struct f7r_buf seen = { 0 };
++    char **names;
++    int i, n = 0;
++    int arc_mb = (int)(list->arcsize >> 20), total_mb = (int)(list->total >> 20);
++
++    if (!(names = f7r_alloc( (list->count + 1) * sizeof(*names) )))
++    {
++        f7r_event( "resume.unrecorded", a, "\"why\":\"out of memory for the list of files\"" );
++        return;
++    }
++    for (i = 0; i < list->count; i++) if (!list->files[i].dir) names[n++] = list->files[i].path;
++    f7r_record( a, names, n, FALSE, journal, F7R_ANY_TIME, arc_mb, arc_mb, total_mb, how );
++    f7r_free( names );
++
++    /* every file was checked against its CRC (by unarc.dll as it wrote it, or here): a later
++     * check need not read them again */
++    n = 0;
++    for (i = 0; i < list->count; i++)
++    {
++        const struct f7a_file *f = &list->files[i];
++        struct f7r_stamp st;
++        WCHAR path[MAX_PATH];
++        char known[MAX_PATH * 3];
++        HANDLE file;
++
++        if (f->dir || !f->size || !f7r_path( a, f->path, path, TRUE ) || !f7r_known_path( path, known, sizeof(known) ))
++            continue;
++        if ((file = f7r_open_any( path )) == INVALID_HANDLE_VALUE) continue;
++        if (f7r_stamp( file, &st ) && !st.dir && st.size == f->size)
++        {
++            f7r_puts( &seen, "C\t" );
++            f7r_putu( &seen, st.size );
++            f7r_puts( &seen, "\t" );
++            f7r_putu( &seen, st.id );
++            f7r_puts( &seen, "\t" );
++            f7r_putu( &seen, (ULONGLONG)st.ctime );
++            f7r_puts( &seen, "\t" );
++            f7r_putu( &seen, f->crc );
++            f7r_puts( &seen, "\t" );
++            f7r_puts( &seen, known );
++            f7r_puts( &seen, "\n" );
++            n++;
++        }
++        CloseHandle( file );
++    }
++    f7r_save_seen( journal, &seen, n );
++    f7r_free( seen.data );
++}
++
++static BOOL f7r_has_arg( char **v, int n, const char *s )
++{
++    int i;
++    for (i = 0; i < n; i++) if (!strcmp( v[i], s )) return TRUE;
++    return FALSE;
++}
++
++/* unarc.dll's arguments for the files not yet there: each by its name alone (how FreeArc 0.60
++ * matches) and by its path (how a later unarc may); NULL when they do not fit */
++static char **f7r_rest_args( char **v, int argc, const struct f7a_list *list, int *added )
++{
++    char **r;
++    int i, n = argc;
++
++    if (!(r = f7r_alloc( (F7R_ARGS + 1) * sizeof(*r) ))) return NULL;
++    memset( r, 0, (F7R_ARGS + 1) * sizeof(*r) );
++    memcpy( r, v, argc * sizeof(*r) );
++    for (i = 0; i < list->count; i++)
++    {
++        const struct f7a_file *f = &list->files[i];
++        const char *forms[2];
++        int k;
++
++        if (f->ok) continue;
++        forms[0] = f->base;
++        forms[1] = f->base != f->path ? f->path : NULL;
++        for (k = 0; k < 2; k++)
++        {
++            if (!forms[k] || !forms[k][0] || f7r_has_arg( r + argc, n - argc, forms[k] )) continue;
++            if (n >= F7R_ARGS - 1)
++            {
++                f7r_free( r );
++                return NULL;
++            }
++            r[n++] = (char *)forms[k];
++        }
++    }
++    *added = n - argc;
++    return r;
++}
++
++/* the extraction when the archive's list could be read. Returns what the setup gets. */
++static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, const struct f7r_args *a,
++                        struct f7a_list *list, const WCHAR *journal, struct f7r_call *call )
++{
++    struct f7r_cache cache = { 0 };
++    struct f7r_buf seen = { 0 };
++    char *data;
++    BYTE *buf;
++    ULONGLONG ok_bytes = 0, read_bytes = 0;
++    int i, ok_files = 0, rest = 0, seen_count = 0, present = 0, last_mb = -1, added = 0, ret;
++    int total_mb = (int)(list->total >> 20), arc_mb = (int)(list->arcsize >> 20);
++    DWORD start = GetTickCount();
++    char **r;
++
++    /* a quick look first: is anything of it there at all? */
++    for (i = 0; i < list->count; i++)
++    {
++        struct f7a_file *f = &list->files[i];
++        WIN32_FILE_ATTRIBUTE_DATA info;
++        WCHAR path[MAX_PATH];
++
++        if (f->dir || !f->size || !f7r_path( a, f->path, path, TRUE )) continue;
++        if (GetFileAttributesExW( path, GetFileExInfoStandard, &info ) &&
++            !(info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) &&
++            (((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow) == f->size) present++;
++    }
++    if (!present)
++    {
++        f7r_event( "resume.run", a, "\"why\":\"nothing of it is there yet\",\"files\":%d", list->count );
++        goto full;
++    }
++
++    if (!(buf = f7r_alloc( F7R_CHUNK ))) goto full;
++    if ((data = f7r_read_journal( journal ))) f7r_scan( data, "", &cache );
++    f7r_event( "resume.check", a, "\"files\":%d,\"present\":%d,\"mb\":%d,\"known\":%d",
++               list->count, present, total_mb, cache.count );
++    for (i = 0; i < list->count; i++)
++    {
++        struct f7a_file *f = &list->files[i];
++        BOOL was_read;
++
++        f->ok = f7r_check_file( a, f, &cache, buf, cb, &seen, &was_read );
++        if (was_read)
++        {
++            read_bytes += f->size;
++            if (f->ok) seen_count++;
++        }
++        if (f->ok)
++        {
++            ok_files++;
++            ok_bytes += f->size;
++        }
++        else rest++;
++        if ((int)(ok_bytes >> 20) != last_mb)
++        {
++            last_mb = (int)(ok_bytes >> 20);
++            if (cb( (char *)"write", last_mb, 0, (char *)"" ) < 0)
++            {
++                f7r_save_seen( journal, &seen, seen_count );
++                f7r_event( "resume.check", a, "\"stopped\":true" );
++                f7r_free( buf );
++                f7r_free( cache.items );
++                f7r_free( data );
++                f7r_free( seen.data );
++                return F7R_TERMINATED;
++            }
++        }
++    }
++    f7r_save_seen( journal, &seen, seen_count );
++    f7r_free( buf );
++    f7r_free( cache.items );
++    f7r_free( data );
++    f7r_free( seen.data );
++    f7r_event( "resume.check", a, "\"ok\":%d,\"rest\":%d,\"ok_mb\":%d,\"read_mb\":%d,\"ms\":%lu",
++               ok_files, rest, (int)(ok_bytes >> 20), (int)(read_bytes >> 20), (unsigned long)(GetTickCount() - start) );
++
++    if (!rest)
++    {
++        f7r_record_list( a, list, journal, "checked" );
++        f7r_event( "resume.skip", a, "\"how\":\"checked\",\"files\":%d,\"mb\":%d", list->count, total_mb );
++        if (cb( (char *)"read", arc_mb, arc_mb, (char *)"" ) < 0) return F7R_TERMINATED;
++        if (cb( (char *)"write", total_mb, 0, (char *)"" ) < 0) return F7R_TERMINATED;
++        return 0;
++    }
++    if (!ok_files)
++    {
++        f7r_event( "resume.run", a, "\"why\":\"no file of it matched\",\"files\":%d", list->count );
++        goto full;
++    }
++
++    if (!(r = f7r_rest_args( v, argc, list, &added )))
++    {
++        f7r_event( "resume.run", a, "\"why\":\"too many files left to name\",\"rest\":%d", rest );
++        goto full;
++    }
++    f7r_event( "resume.rest", a, "\"ok\":%d,\"rest\":%d,\"names\":%d", ok_files, rest, added );
++    call->write_add = (int)(ok_bytes >> 20);
++    call->write_cap = total_mb;
++    ret = f7r_call_real( real, f7r_callback_hook, r );
++    call->write_add = call->write_cap = 0;
++    f7r_free( r );
++    if (!ret)
++    {
++        BYTE *buf2 = f7r_alloc( F7R_CHUNK );
++        struct f7r_cache none = { 0 };
++        int bad = buf2 ? 0 : 1;
++
++        for (i = 0; buf2 && i < list->count && !bad; i++)
++        {
++            struct f7a_file *f = &list->files[i];
++            BOOL was_read;
++
++            if (f->ok)
++            {
++                WIN32_FILE_ATTRIBUTE_DATA info;
++                WCHAR path[MAX_PATH];
++
++                if (f->dir) continue;
++                if (!f7r_path( a, f->path, path, TRUE ) ||
++                    !GetFileAttributesExW( path, GetFileExInfoStandard, &info ) ||
++                    (info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
++                    (((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow) != f->size) bad = i + 1;
++            }
++            else
++            {
++                struct f7r_buf ignore = { 0 };
++                if (!f7r_check_file( a, f, &none, buf2, cb, &ignore, &was_read )) bad = i + 1;
++                f7r_free( ignore.data );
++            }
++        }
++        f7r_free( buf2 );
++        if (!bad)
++        {
++            f7r_record_list( a, list, journal, "rest" );
++            return cb( (char *)"write", total_mb, 0, (char *)"" ) < 0 ? F7R_TERMINATED : 0;
++        }
++        f7r_event( "resume.run", a, "\"why\":\"file %d did not come out whole: unpacking all of it\"", bad );
++    }
++    else if (call->stopped) return ret;
++    else f7r_event( "resume.run", a, "\"why\":\"unpacking the rest failed (%d): unpacking all of it\"", ret );
++    f7r_clear_names( call );
++
++full:
++    ret = f7r_call_real( real, f7r_callback_hook, v );
++    if (!ret) f7r_record_list( a, list, journal, "all" );
++    return ret;
++}
++
++static int f7r_run( int slot, f7r_callback cb, va_list list )
++{
++    f7r_extract real = f7r_slots[slot].real;
++    char **v;
++    WCHAR journal[MAX_PATH];
++    struct f7r_args a;
++    struct f7r_call call;
++    int argc = 0, ret;
++    BOOL resume;
++
++    if (!(v = f7r_alloc( (F7R_ARGS + 1) * sizeof(*v) ))) return -1;
++    memset( v, 0, (F7R_ARGS + 1) * sizeof(*v) );
++    while (argc < F7R_ARGS)
++    {
++        char *arg = va_arg( list, char * );
++        if (!arg || !arg[0]) break;
++        v[argc++] = arg;
++    }
++
++    resume = cb && f7r_wanted( journal, ARRAY_SIZE(journal) ) && f7r_parse( &a, v, argc );
++    if (!resume)
++    {
++        ret = f7r_call_real( real, cb, v );
++        f7r_free( v );
++        return ret;
++    }
++
++    {
++        char *data = f7r_read_journal( journal ), *found;
++        int files = 0, read_mb = 0, read_total = 0, write_mb = 0, mismatch = -1;
++
++        if (data && (found = f7r_scan( data, a.key, NULL )) &&
++            f7r_verify( &a, found, &files, &read_mb, &read_total, &write_mb, &mismatch ))
++        {
++            f7r_free( data );
++            f7r_event( "resume.skip", &a, "\"how\":\"journal\",\"files\":%d,\"mb\":%d", files, write_mb );
++            if (read_total > 0 && cb( (char *)"read", read_mb, read_total, (char *)"" ) < 0) ret = F7R_TERMINATED;
++            else if (write_mb > 0 && cb( (char *)"write", write_mb, 0, (char *)"" ) < 0) ret = F7R_TERMINATED;
++            else ret = 0;
++            f7r_free( a.key );
++            f7r_free( v );
++            return ret;
++        }
++        f7r_free( data );
++        if (mismatch >= 0) f7r_event( "resume.run", &a, "\"why\":\"file %d of the recorded ones changed or is gone\"", mismatch + 1 );
++        else f7r_event( "resume.run", &a, "\"why\":\"not recorded as finished\"" );
++    }
++
++    memset( &call, 0, sizeof(call) );
++    call.cb = cb;
++    if (InterlockedCompareExchangePointer( (void **)&f7r_current, &call, NULL ))
++    {
++        /* another extraction is running on another thread: this one runs as before */
++        ret = f7r_call_real( real, cb, v );
++    }
++    else
++    {
++        struct f7a_list files;
++        const char *why = NULL;
++
++        if (a.cmd == 'x' && a.overwrite && !a.names && f7a_read( a.archive_w, &files, &why ))
++        {
++            ret = f7r_by_list( real, cb, v, argc, &a, &files, journal, &call );
++            f7a_free( &files );
++        }
++        else
++        {
++            FILETIME now;
++            LONGLONG start;
++
++            if (why) f7r_event( "resume.run", &a, "\"why\":\"%s\"", why );
++            GetSystemTimeAsFileTime( &now );
++            /* two seconds of leeway for the file system's clock */
++            start = (((LONGLONG)now.dwHighDateTime << 32) | now.dwLowDateTime) - 20000000;
++            ret = f7r_call_real( real, f7r_callback_hook, v );
++            if (!ret) f7r_record( &a, call.names, call.count, call.overflow, journal, start,
++                                  call.read_mb, call.read_total, call.write_mb, "all" );
++        }
++        f7r_current = NULL;
++    }
++    f7r_clear_names( &call );
++    f7r_free( a.key );
++    f7r_free( v );
++    return ret;
++}
++
++static int __cdecl f7r_extract_0( f7r_callback cb, ... )
++{
++    va_list list;
++    int ret;
++    va_start( list, cb );
++    ret = f7r_run( 0, cb, list );
++    va_end( list );
++    return ret;
++}
++
++static int __cdecl f7r_extract_1( f7r_callback cb, ... )
++{
++    va_list list;
++    int ret;
++    va_start( list, cb );
++    ret = f7r_run( 1, cb, list );
++    va_end( list );
++    return ret;
++}
++
++static int __cdecl f7r_extract_2( f7r_callback cb, ... )
++{
++    va_list list;
++    int ret;
++    va_start( list, cb );
++    ret = f7r_run( 2, cb, list );
++    va_end( list );
++    return ret;
++}
++
++static int __cdecl f7r_extract_3( f7r_callback cb, ... )
++{
++    va_list list;
++    int ret;
++    va_start( list, cb );
++    ret = f7r_run( 3, cb, list );
++    va_end( list );
++    return ret;
++}
++
++static void *const f7r_wrappers[F7R_SLOTS] = { f7r_extract_0, f7r_extract_1, f7r_extract_2, f7r_extract_3 };
++
++#endif  /* __i386__ */
++
++/***********************************************************************
++ *           F7UnarcRegister   (kernelbase.@)
++ *
++ * Called by ntdll's loader, under the loader lock, when a 32-bit program looks up
++ * FreeArcExtract and WINE_F7_RESUME is set: returns the wrapper to hand out instead,
++ * or NULL to hand out the real one.
++ */
++void * WINAPI F7UnarcRegister( HMODULE module, void *real )
++{
++#ifdef __i386__
++    int i;
++
++    if (!module || !real) return NULL;
++    for (i = 0; i < F7R_SLOTS; i++)
++    {
++        if (f7r_slots[i].module != module) continue;
++        f7r_slots[i].real = (f7r_extract)real;
++        return f7r_wrappers[i];
++    }
++    for (i = 0; i < F7R_SLOTS; i++)
++    {
++        if (f7r_slots[i].module) continue;
++        f7r_slots[i].real = (f7r_extract)real;
++        f7r_slots[i].module = module;
++        return f7r_wrappers[i];
++    }
++#endif
++    return NULL;
++}
+diff --git a/dlls/kernelbase/kernelbase.spec b/dlls/kernelbase/kernelbase.spec
+index 05e120a..517c2ec 100644
+--- a/dlls/kernelbase/kernelbase.spec
++++ b/dlls/kernelbase/kernelbase.spec
+@@ -353,6 +353,7 @@
+ @ stdcall ExpungeConsoleCommandHistoryW(wstr)
+ @ stdcall -private F7DiagProcessExit(long)
+ @ stdcall -private F7DiagWriteEvent(str str str)
++@ stdcall -private F7UnarcRegister(ptr ptr)
+ @ stdcall FatalAppExitA(long str)
+ @ stdcall FatalAppExitW(long wstr)
+ @ stdcall FileTimeToLocalFileTime(ptr ptr)
+diff --git a/dlls/ntdll/loader.c b/dlls/ntdll/loader.c
+index 83ed1ad..9378421 100644
+--- a/dlls/ntdll/loader.c
++++ b/dlls/ntdll/loader.c
+@@ -1093,6 +1093,50 @@ static int find_name_in_exports( HMODULE module, const IMAGE_EXPORT_DIRECTORY *e
+ }
+ 
+ 
++#ifdef __i386__
++/***********************************************************************
++ *           f7_resume_hook
++ *
++ * F7 builds: with WINE_F7_RESUME set, a lookup of FreeArcExtract (unarc.dll, the unpacker
++ * behind ISDone setups) gets kernelbase's wrapper, which records finished archives, checks
++ * files already unpacked against the archive's own CRCs, and unpacks only what is missing
++ * when the setup is run again (kernelbase/f7resume.c).
++ */
++static FARPROC f7_resume_hook( HMODULE module, const char *name, FARPROC proc )
++{
++    static int enabled = -1;
++    static void * (WINAPI *reg)( HMODULE, void * );
++    void *hook;
++
++    if (!proc || strcmp( name, "FreeArcExtract" )) return proc;
++    if (enabled == -1)
++    {
++        WCHAR value[MAX_PATH];
++        enabled = get_env( L"WINE_F7_RESUME", value, sizeof(value) ) && value[0] &&
++                  wcscmp( value, L"0" ) && wcsicmp( value, L"off" );
++    }
++    if (!enabled) return proc;
++    if (!reg)
++    {
++        WINE_MODREF *kb = find_basename_module( L"kernelbase.dll" );
++        const IMAGE_EXPORT_DIRECTORY *exports;
++        DWORD size;
++
++        if (!kb || kb->ldr.DllBase == module) return proc;
++        if (!(exports = RtlImageDirectoryEntryToData( kb->ldr.DllBase, TRUE, IMAGE_DIRECTORY_ENTRY_EXPORT, &size )))
++            return proc;
++        if (!(reg = (void *)find_named_export( kb->ldr.DllBase, exports, size, "F7UnarcRegister", -1,
++                                               NULL, kb, TRUE )))
++            return proc;
++    }
++    if (!(hook = reg( module, proc ))) return proc;
++    TRACE( "FreeArcExtract of %p: %p handed out for %p\n", module, hook, proc );
++    return hook;
++}
++#else
++static inline FARPROC f7_resume_hook( HMODULE module, const char *name, FARPROC proc ) { return proc; }
++#endif
++
+ /*************************************************************************
+  *		find_named_export
+  *
+@@ -1112,12 +1156,14 @@ static FARPROC find_named_export( HMODULE module, const IMAGE_EXPORT_DIRECTORY *
+     {
+         char *ename = get_rva( module, names[hint] );
+         if (!strcmp( ename, name ))
+-            return find_ordinal_export( module, exports, exp_size, ordinals[hint], load_path, importer, is_dynamic );
++            return f7_resume_hook( module, name, find_ordinal_export( module, exports, exp_size, ordinals[hint],
++                                                                      load_path, importer, is_dynamic ));
+     }
+ 
+     /* then do a binary search */
+     if ((ordinal = find_name_in_exports( module, exports, name )) == -1) return NULL;
+-    return find_ordinal_export( module, exports, exp_size, ordinal, load_path, importer, is_dynamic );
++    return f7_resume_hook( module, name, find_ordinal_export( module, exports, exp_size, ordinal, load_path,
++                                                              importer, is_dynamic ));
+ 
+ }
+ 
+-- 
+2.43.0
+
