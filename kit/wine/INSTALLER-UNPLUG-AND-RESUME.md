@@ -94,4 +94,6 @@
 
 ## The builds
 
-Filled in when the builds finish.
+- **F7 Wine 7023** (patches 0019 and 0020): run 139, prerelease `f7-proton-11.0-2-arm64ec-7023-run139`, file `proton-11.0-2-arm64ec-7023.wcp` (98,923,354 bytes), SHA-256 `f768a07e9fbed5ae06a9c067aaf443bbeec51081db3986372190a42522f467e0` (matches the build's `SHA256SUMS`). The build's checks pass. The earlier build, 7022 (run 137, patch 0019 only), is the same without the two minutes of patience: use 7023.
+- **GameNative F7** (patches 0001 to 0071, on `c1dc119`): run 93 on the same commit as the Wine build, `GameNative-F7-395fdbb-app-modern-release.apk` (168,719,387 bytes), SHA-256 `b9304582ad32ab5aff12cf0970e2051d9ef583c56788e94f143e6e0fc659d04b` (matches the build's `SHA256SUMS`). Compiled, unit-tested and signed by the build; the emulator install check beside the official app was still running when this was written.
+- Nothing of either has run on the phone.

@@ -152,7 +152,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **What it does not do.** It does not continue a setup after its programs ended, and it does not make use of files an earlier try left in E:. It does not protect an install *onto* the drive. Whether the phone's own power saving cuts the port during a pause is unknown.
 
-**Checked here:** all 71 patches apply on `c1dc119`; the 62 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code is compiled only by the **GameNative F7 build** workflow. Nothing of it has run on the phone.
+**Checked here:** all 71 patches apply on `c1dc119`; the 62 unit tests of the two rule files pass with Kotlin 2.0.21. The Android-side code was compiled by the **GameNative F7 build** workflow (run 93, `GameNative-F7-395fdbb-app-modern-release.apk`, SHA-256 `b9304582ad32ab5aff12cf0970e2051d9ef583c56788e94f143e6e0fc659d04b`). Nothing of it has run on the phone.
 
 ## An install that is never stopped and runs on in the background: patch 0070 (13 Dec 2026)
 
