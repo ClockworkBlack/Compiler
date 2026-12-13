@@ -43,7 +43,7 @@ unit tests.
 ---
  app/src/main/cpp/f7redirect.c                 |  47 +-
  app/src/main/java/app/gamenative/f7/F7Diag.kt | 659 ++++++++++++++++++
- .../java/app/gamenative/f7/F7DiagRules.kt     | 325 +++++++++
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 329 +++++++++
  .../java/app/gamenative/f7/F7Installer.kt     |   2 +-
  .../app/gamenative/f7/F7InstallerOverlay.kt   |   2 +
  .../java/app/gamenative/f7/F7MenuButton.kt    |   4 +-
@@ -54,8 +54,8 @@ unit tests.
  .../ui/screen/xserver/XServerScreen.kt        |   2 +
  .../BionicProgramLauncherComponent.java       |   2 +
  app/src/main/res/values/strings.xml           |   1 +
- .../java/app/gamenative/f7/F7DiagRulesTest.kt | 141 ++++
- 14 files changed, 1196 insertions(+), 5 deletions(-)
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 143 ++++
+ 14 files changed, 1202 insertions(+), 5 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7Diag.kt
  create mode 100644 app/src/main/java/app/gamenative/f7/F7DiagRules.kt
  create mode 100644 app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
@@ -807,10 +807,10 @@ index 0000000..50d80ee
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
 new file mode 100644
-index 0000000..f654b8f
+index 0000000..a3c3c4b
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
-@@ -0,0 +1,325 @@
+@@ -0,0 +1,329 @@
 +package app.gamenative.f7
 +
 +import java.text.SimpleDateFormat
@@ -1106,18 +1106,22 @@ index 0000000..f654b8f
 +        // 5. files
 +        out += ""
 +        out += "## 5. Files asked for and not opened; archives read"
-+        val repeatCount = repeats.associate { (it.s("of") + "|" + it.s("key").lowercase(Locale.US)) to (it.n("repeat_count") ?: 0) }
++        // F7 Wine writes a path's first failure, counts the rest, and at exit gives the total in event.repeat
++        val repeatTotal = HashMap<String, Long>()
++        repeats.forEach { r -> repeatTotal.merge(r.s("pid") + "|" + r.s("of") + "|" + r.s("key"), r.n("repeat_count") ?: 0L) { a, b -> a + b } }
 +        val grouped = misses.groupBy { it.s("asked").lowercase(Locale.US) }.values
 +            .sortedBy { if (it.first().s("asked").contains(":\\windows\\", ignoreCase = true)) 1 else 0 }
 +        if (grouped.isEmpty()) out += "No failed open recorded (an F7 Wine with patch 0015 writes them)."
 +        grouped.take(28).forEach { l ->
 +            val m = l.first()
-+            val times = l.size + (repeatCount[m.s("ev") + "|" + m.s("asked").lowercase(Locale.US)] ?: 0)
++            val times = l.groupBy { it.s("pid") + "|" + it.s("ev") + "|" + it.s("asked") }.entries.sumOf { (key, lines) -> maxOf(lines.size.toLong(), repeatTotal[key] ?: 0L) }
 +            out += "- `${cell(m.s("asked"), 120)}` ×$times by `${cell(m.s("exe"), 26)}` (${m.s("op")}, error ${m.s("error")}); working folder `${cell(m.s("cwd_win"), 60)}`; " +
 +                "Unix path `${cell(m.s("unix").ifEmpty { "none: no drive or folder resolves" }, 120)}`" +
 +                (m.s("asked_hex").let { if (it.isNotEmpty() && fromHex(it).any { c -> c.code < 0x20 || c.code > 0x7e }) "; UTF-16 `${it.take(120)}`" else "" })
 +        }
 +        if (grouped.size > 28) out += "(${grouped.size - 28} more paths in session-events.jsonl)"
++        val noise = exits.values.sumOf { it.n("noise_misses") ?: 0L }
++        if (noise > 0) out += "- $noise look-ups inside C:\\windows and bare library names failed and are only counted (the usual search for a library)."
 +        opens.groupBy { it.s("asked").lowercase(Locale.US) }.values.take(14).forEach { l ->
 +            out += "- opened: `${cell(l.first().s("asked"), 110)}` (${l.first().s("size_mb")} MB) by `${cell(l.first().s("exe"), 26)}`"
 +        }
@@ -1326,10 +1330,10 @@ index 02d041a..3b3d66d 100644
      <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
 diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
 new file mode 100644
-index 0000000..73cbdb1
+index 0000000..ce08744
 --- /dev/null
 +++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
-@@ -0,0 +1,141 @@
+@@ -0,0 +1,143 @@
 +package app.gamenative.f7
 +
 +import org.junit.Assert.assertEquals
@@ -1429,6 +1433,7 @@ index 0000000..73cbdb1
 +                "cwd_win" to "C:\\windows\\system32\\", "unix" to "/storage/emulated/0/Download/gt/setup-1.bin"),
 +            ev("ev" to "file.miss", "pid" to 40, "upid" to 9002, "exe" to "setup.tmp", "op" to "GetFileAttributesW", "asked" to "s:\\SETUP-1.bin", "error" to 2),
 +            ev("ev" to "event.repeat", "pid" to 40, "upid" to 9002, "of" to "file.miss", "key" to "S:\\setup-1.bin", "repeat_count" to 7),
++            ev("ev" to "process.exit", "pid" to 40, "upid" to 9002, "exe" to "setup.tmp", "exit_code" to 0, "exit_hex" to "0x00000000", "noise_misses" to 312),
 +            ev("ev" to "file.miss", "pid" to 40, "exe" to "setup.tmp", "op" to "CreateFileW", "asked" to "C:\\windows\\system32\\foo.dll", "error" to 2),
 +            ev("ev" to "process.spawn_fail", "pid" to 40, "exe" to "setup.tmp", "app" to "S:\\MD5\\QuickSFV.EXE", "cwd_win" to "S:\\", "error" to 2),
 +            ev("ev" to "file.open_ok", "pid" to 40, "exe" to "setup.tmp", "asked" to "S:\\setup-2.bin", "size_mb" to 4096),
@@ -1436,12 +1441,13 @@ index 0000000..73cbdb1
 +        val host = listOf(ev("ev" to "proc.gone", "upid" to 9002, "name" to "setup.tmp", "wine" to true, "read_mb" to 4100, "write_mb" to 9000, "peak_rss_mb" to 700, "lived_ms" to 60000))
 +        val text = F7DiagRules.summary(input(guest, host))
 +        assertEquals("one line for both spellings", 1, text.lines().count { it.startsWith("- `S:\\setup-1.bin`") })
-+        assertTrue(text, text.contains("×9"))
++        assertTrue("7 in all for one spelling, 1 for the other", text.contains("×8"))
++        assertTrue(text.contains("312 look-ups inside C:\\windows"))
 +        assertTrue(text.contains("/storage/emulated/0/Download/gt/setup-1.bin"))
 +        assertTrue(text.contains("1 file(s) asked for outside C:\\windows"))
 +        assertTrue(text.contains("could not start `S:\\MD5\\QuickSFV.EXE`"))
 +        assertTrue(text.contains("4100 / 9000"))
-+        assertTrue(text.contains("ended without an exit record"))
++        assertFalse("it has an exit record", text.contains("ended without an exit record"))
 +        assertTrue(text.contains("opened: `S:\\setup-2.bin` (4096 MB)"))
 +    }
 +
