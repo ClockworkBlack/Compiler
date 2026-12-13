@@ -4,7 +4,7 @@
 
 - **The main cause in the request is right, and it is now reproduced and cured on a computer.** On F7 Wine 7018's own source a 32-bit program can reserve 2 GB of addresses in one piece. FreeArc's `unarc.dll`, the unpacker behind ISDone, then searches for memory for ever: the install stands at 0 %, one processor busy, nothing written. With the fix the same test ends in 32 rounds. It has **not** run on the phone yet.
 - **You can try the cure today with no new build:** one container variable, `WINE_LARGE_ADDRESS_AWARE` = `0` (steps below). It cures a setup that does not carry the large-address flag itself, which is most of them.
-- **Three things are ready to build:** F7 Wine patch 0016 (for build 7019), GameNative F7 patch 0067, and a two-minute test program, `f7setupprobe`, to run before a long install.
+- **Three things are built:** F7 Wine 7019 with patch 0016 (the prerelease `f7-proton-11.0-2-arm64ec-7019-run123`, which downloads on the phone), GameNative F7 with patch 0067, and a two-minute test program, `f7setupprobe` (attached to the same prerelease), to run before a long install.
 - **Five points of the request were wrong or unproven** and are not built as asked: the "signed 32-bit" loop, the loop as the source of the `tmpmap` files, the meaning of `SERVER DOWN`, "F7 patch 13", and a fixed 4 GB memory limit. Each is in the table below with what replaced it.
 - **Not known:** what made the `tmpmap` files and the memory figures in that run. The logs of the run are not in this repository, so every figure from the phone here is the request's own, unchecked. The next run records what is needed to tell.
 
@@ -18,7 +18,7 @@
 4. Run the setup again (the menu › **Run Installer / Setup.exe…**). Within a few minutes of `-- File entry --` the strip's "written" figure should move.
 5. If it stands at 0.0 % for five minutes: **Diag** on the strip, and send the zip. Then the setup most likely carries the large-address flag itself, and it needs Wine 7019.
 
-**After the two builds** (F7 Wine 7019 and a GameNative F7 with patch 0067):
+**Then, with the two new builds** (F7 Wine 7019 and the GameNative F7 with patch 0067):
 
 1. Import 7019 and pick it as **Wine Version**. The app's sheet now says so when a setup's Wine is older.
 2. Run `f7setupprobe.exe` and `f7setupprobe-laa.exe` once, as a setup ([how](tools/setupprobe/README.md)). Good: "ends after 32 rounds", "refused, as on Windows", "holds the 4 bytes written". Send `Download/F7/setup-probe.txt` either way: it is the first reading of a 32-bit program's address space on this phone.
@@ -85,7 +85,7 @@ Wine's own bug page for the FreeArc report says the fix "also fixes a hang with 
 | Test | Passes when | State |
 |---|---|---|
 | `f7setupprobe`, both copies, on the desktop build | search ends, 2 GB refused, 4 bytes | **Passed** (13 Dec) |
-| The same with `memfd_create` hidden from the build | the server says `memfd`, its open files show `memfd:wine-mapping`, no `tmpmap` | **Passed** on the desktop; compiled for Android level 28, not run there |
+| The same with `memfd_create` hidden from the build | the server says `memfd`, its open files show `memfd:wine-mapping`, no `tmpmap` | **Passed** on the desktop; built for Android as 7019 (its configure step reads `checking for memfd_create... no`, and the new path is in the server), not run there |
 | The app's rule tests | 31 pass | **Passed** (the two rule files; the Android-side code of 0067 was read, not compiled here) |
 | `f7setupprobe`, both copies, on the phone | the same three lines; the trace's installer line shows `memfd` and no `tmpmap` | Open |
 | The setup on the phone | the strip's "written" figure moves after `-- File entry --`; the install finishes | Open |
