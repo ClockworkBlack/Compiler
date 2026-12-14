@@ -185,11 +185,13 @@ Each line says what it rests on, and what would overturn it.
 
 ## What to do on the phone, in order
 
-Nothing here jumps the queue in STATE.md. When GTA V's next run comes:
+Nothing here jumps the queue in STATE.md or the fork's own test order. Each step is one cool session.
 
-1. Install F7 Wine 7029 (the prerelease's `.wcp`, imported as the earlier packages were), and pick it in the game's menu › Edit container › General › Wine Version.
-2. Run once. Then `python3 kit/f7.py winediag collect --zip` and `python3 kit/f7.py winediag analyze` on its folder. Read the "How … runs" lines: the code type, TSO, Multiblock, `TU_DEBUG`, the variables that reached the game.
-3. Only after a cool-start baseline exists: the LRZ A/B (needs the F7 GameNative app with patch 0075 and a Turnip from after 4 Nov), then `VKD3D_SWAPCHAIN_PRESENT_MODE=FIFO` as one arm.
+1. Install the new GameNative F7 APK over the installed one (it is signed with the repository's keystore, like the builds before it, so it updates in place and keeps the containers).
+2. **Run log first, alone.** The game's menu › Try a GTA V set-up › More tests… › **Run log** on. Play five minutes in one busy place. Then the game's menu › **Export AI Diagnostics…** and send the zip: `f7-run.md` in it says where the busiest thread sat and what the clocks and caps were.
+3. **Hint session A/B.** More tests… › **Hint session A/B** on (it turns the other hint test off), Quick Menu › Power Control off. Stand in one busy place for five minutes or more. Export again. The first thing to read is `accepted` in the trace's `F7 adpf` line.
+4. **LRZ**, only after a baseline on the driver in use: Edit container › Graphics › **Turnip LRZ (F7)** On against Off, 21 minutes or more each, same place, noting the time to thermal status 2 (staged line GL6).
+5. F7 Wine 7029 is optional: install it (the prerelease's `.wcp`, imported as the earlier packages were) when a run's event log should show `pe_arch` and `process.env`. It is 7028 plus logging.
 
 ## Files
 
