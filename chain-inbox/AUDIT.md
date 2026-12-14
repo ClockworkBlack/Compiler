@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 413; pass: 413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 718; pass: 718; fail: 0.
+- Lines that touch an existing chain line (compare them first): 25.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -24,6 +24,17 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| GD1 | `chain-inbox/2026-12-14-gameplay-mode/README.md:17` | touches D13.56, S17.16: compare before folding in |
+| GD2 | `chain-inbox/2026-12-14-gameplay-mode/README.md:18` | touches D13.56, L13.12: compare before folding in |
+| GD4 | `chain-inbox/2026-12-14-gameplay-mode/README.md:20` | touches D4.11, L4.6: compare before folding in |
+| GD5 | `chain-inbox/2026-12-14-gameplay-mode/README.md:21` | touches D14.13, L14.10, S14.4: compare before folding in |
+| GD6 | `chain-inbox/2026-12-14-gameplay-mode/README.md:22` | touches D17.17, S14.3: compare before folding in |
+| GD7 | `chain-inbox/2026-12-14-gameplay-mode/README.md:23` | touches L17.4, S15.8: compare before folding in |
+| GD9 | `chain-inbox/2026-12-14-gameplay-mode/README.md:25` | touches L13.14: compare before folding in |
+| GD10 | `chain-inbox/2026-12-14-gameplay-mode/README.md:26` | touches C7.3: compare before folding in |
+| GD11 | `chain-inbox/2026-12-14-gameplay-mode/README.md:27` | touches S17.16: compare before folding in |
+| GD13 | `chain-inbox/2026-12-14-gameplay-mode/README.md:29` | touches C8.5: compare before folding in |
+| GD14 | `chain-inbox/2026-12-14-gameplay-mode/README.md:30` | touches B17.1, L17.2: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
@@ -33,7 +44,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 7 | 124 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -45,6 +56,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/13-measurement-gaps | 9 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 10 | 4 |
+| research/15-gameplay-mode-spec-check | 9 | 10 | 1 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -60,5 +72,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
+| chain-inbox/2026-12-14-gameplay-mode | 3 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1564 | 920 | 227 |
