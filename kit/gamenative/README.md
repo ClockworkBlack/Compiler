@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Seventy-nine patches (0001–0079) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-one patches (0001–0081) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,52 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, the shader model default, `d3dcompiler_47.dll`, a program that is not a Windows program: patches 0080 and 0081 (14 Dec 2026)
+
+**Why.** A third task spec of 14 Dec asked to bring in VKD3D-Proton 3.2, GameNative's wrapper of 12 Dec and DXVK 3.2.1, to stop `VKD3D_SHADER_MODEL=6_0` from hiding shader model 6.6, to route a game's own `d3dcompiler_47.dll` in, and to catch a container pointed at a console program. The spec arrived cut off after its Part 1.2. Each claim was checked at its source in [report 17](../../research/17-graphics-sync-spec-check/README.md); several were wrong, and the patches follow the sources, not the spec. **Nothing here has run on the phone.** No package and no DLL is stored in the repository or in the APK: the app fetches the packages on the phone.
+
+### Patch 0080: Graphics parts…
+
+Any game's menu › **Try a set-up (F7 tests)** › **Graphics parts…** (GTA V's menu has it too). The title shows what the container has now.
+
+| Item | What a tap does |
+|---|---|
+| **VKD3D-Proton 3.2 · x86-64 code** | Selects GameNative's own "VKD3D 3.2" (in its list since 11 Dec) for this game, fetching it first if needed. The same as Edit container › Graphics › **VKD3D Version**, in one tap |
+| **DXVK 3.2.1 · x86-64 code** | Fetches WinlatorWCPHub's package (GameNative's list ends at 3.1.1), installs it only when its SHA-256 is the one read on 14 Dec, and selects it as **DXVK Version**. Its `dxgi.dll` is the one a DirectX 12 game loads too. Async is switched off with it (3.x has no async patch) |
+| **VKD3D-Proton 3.2 · ARM64EC**, **DXVK 3.2.1 · ARM64EC** | The same from WinlatorWCPHub's ARM64EC packages, against their SHA-256. Refused unless the container's Wine is an arm64ec build. Untested: try them only after the x86-64 ones ran. For GTA V the menu adds why the x86-64 VKD3D stays the first choice (chain L15.9) |
+| **Back to VKD3D 3.1 and DXVK 2.4.1-gplasync** | GameNative's defaults again |
+| **VKD3D-Proton switches (VKD3D_CONFIG)…** | Tick boxes for `no_descriptor_heap` (3.2's way back from its new default; it changes nothing on today's Adreno drivers, which list no descriptor heaps), `nodxr`, `single_queue`, `skip_application_workarounds`, `skip_driver_workarounds`. Other words already in `VKD3D_CONFIG` are kept |
+| **Wrapper archives, for every game…** | *As tested* (the 27 Nov archives, the default) or *GameNative's newest* (Wrapper, Wrapper-v2, legacy and leegao of 4 Dec; Wrapper-gamenative of 12 Dec). One setting for the whole app; the archive is fetched at the next Play, and when it cannot be fetched that launch uses the 27 Nov one and says so |
+| **What the next Play gets** | The DX Wrapper, both versions, the shader model, the feature level, `VKD3D_CONFIG`, the driver and the wrapper set |
+
+**The shader model default.** GameNative writes `VKD3D_SHADER_MODEL=6_0` into every new container, and VKD3D-Proton then reports exactly 6.0, whatever the driver can do. From this build, at Play: when the container's DX Wrapper is VKD3D, the variable is still exactly `6_0`, and the container asks for feature level 12_1 or 12_2 or uses VKD3D-Proton 3.1 or newer, the variable is taken out, once per container, with a notice. Not for GTA V (its own defaults handle it). A shader model picked in **DirectX 12 level… › Shader model…** (patch 0077) is never touched, 6_0 included: to go back, pick 6_0 there.
+
+**The launch trace** gets one line, `F7 graphics`: the wrapper, both versions, the wrapper set, the shader model, the feature level, `VKD3D_CONFIG`.
+
+**Not built, and why** (report 17, "What was left out"): no cherry-pick of GameNative's manifest change (the app reads the list from GameNative's master); no swap of the wrapper archives for everyone (a choice instead); no newer `gn-vkshim` (it is part of the Gamescope payload, which upstream changed together with app code); no deleting of `vkd3d-proton.cache` (VKD3D-Proton refuses another build's cache by itself).
+
+### Patch 0081: what the program is, and which shader compiler it gets
+
+At Play, for a container whose program is a file the app can find (a custom game, a GOG or Epic game, a program picked in the menu; a Steam game started by its app id has none), the app reads the first 4 KB of the program and writes one trace line, `F7 program`.
+
+- **Not a Windows program.** A file with no PE header (an Xbox 360 or original Xbox program, a Switch program, a Linux program, an archive), a PE file whose subsystem is not Windows' (2 window, 3 console; 14 is Xbox), or one for a processor other than x86, x86-64 and Arm64, gets a notice that says what it is and what to pick: "made for Xbox (PE subsystem 14, x86-64), not for Windows… Pick the Windows .exe that runs the game". The launch is not stopped. The same sentence heads the dialog at game's menu › **Run Installer / Setup.exe…** › **Pick a program…**, whose title then reads **"X is not a Windows program"**.
+- **`d3dcompiler_47.dll`.** Wine already prefers a real copy over its own for this DLL (its build is marked prefer-native), so a copy beside the game works without any setting. The check looks for the file in any letter case beside the program and then in the container's `system32` (or `syswow64` for a 32-bit game):
+  - a real copy of the game's width: `d3dcompiler_47=n,b` is added to that launch's `WINEDLLOVERRIDES` (it changes nothing on this Wine and holds on any other), and the trace says "used first";
+  - a copy of the other width: a notice, as Wine cannot load it and silently uses its own compiler;
+  - a `WINEDLLOVERRIDES` entry of the owner's that says builtin or off for it: a notice, and the entry is left alone;
+  - no copy: the trace says "Wine's compiler".
+- **Where the copy comes from.** The owner's own Windows or the game's redistributables. Nothing of Microsoft's is fetched, bundled or stored by the app or this repository. Put it **beside the game's `.exe`**, not in `system32`.
+
+No Wine patch: F7 Wine already writes `process.spawn_fail` when a program cannot be created.
+
+### How 0080 and 0081 were checked
+
+- All 81 patches apply in order on `c1dc119` with `git am`.
+- The app's Kotlin and Java compile with both (Gradle, `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac`, the modern flavour the F7 build uses).
+- `F7GraphicsRulesTest` (7 tests) and `F7PeRulesTest` (7 tests) pass; the build workflow runs both.
+- The four packages were downloaded, their SHA-256 taken, unpacked and their DLL headers read (report 17, section 1). GameNative's own VKD3D 3.2 package is on a host the session could not reach and was not read.
+- Not checked: anything on the phone; that GameNative's server holds the 4 Dec and 12 Dec wrapper archives under the names upstream's list gives (the app falls back if not).
 
 ## The switcher on every game, playing from a drive, free space, ICU: patches 0077–0079 (14 Dec 2026)
 

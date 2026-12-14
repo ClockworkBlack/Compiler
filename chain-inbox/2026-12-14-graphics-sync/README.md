@@ -1,0 +1,50 @@
+# 14 Dec: VKD3D-Proton 3.2, DXVK 3.2.1, the wrapper archives, the shader model default, `d3dcompiler_47.dll`, a program that is not a Windows program
+
+Facts from [report 17](../../research/17-graphics-sync-spec-check/README.md), in the chain's form. Staged, not in the chain. IDs use an SY prefix (SYD data, SYL logic, SYO open items).
+
+**Result first.**
+- GameNative's list has had VKD3D-Proton 3.2 since 11 Dec, and the F7 app reads that list from GameNative's master branch, so it needed no patch. DXVK 3.2.1 is in no GameNative list; STATE.md's "3.2, imported as GameNative's list lacks it" still holds, and the F7 app now fetches 3.2.1 itself.
+- GameNative's `VKD3D_SHADER_MODEL=6_0` default lowers a driver's 6.6 to 6.0. The chain held the default (UD16), not what it does.
+- A game's own `d3dcompiler_47.dll` already wins on this Wine; no override is needed.
+- The wrapper rebuild of 12 Dec is for Mali, PowerVR and Xclipse; the Fold 7's wrapper was last rebuilt upstream on 4 Dec. The fork still ships the 27 Nov set.
+- GameNative F7 patches 0080 and 0081 are written and checked off the phone. Neither has run on it.
+
+Every [doc] line was read at its source on 14 Dec 2026; the files and commits are in the report's [sources](../../research/17-graphics-sync-spec-check/sources.md).
+
+## Data
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| SYD1 | GameNative `2be517fb5` (PR #2607, 11 Dec 2026) adds VKD3D id `3.2-0`, "VKD3D 3.2", `vkd3d-proton-3.2.wcp` to `manifest.json`; the app fetches that file from the master branch and caches it a day, so GameNative 1.4.1 and the F7 app list it without an update. Checked at the source; the package on GameNative's host was not read | [doc] | [report 17](../../research/17-graphics-sync-spec-check/sources.md), "GameNative" | link 15 (adds to D15.38: a newer entry; S15 settings); link 17 |
+| SYD2 | GameNative's manifest at master on 14 Dec lists DXVK up to 3.1.1; 3.2 and 3.2.1 are absent. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/sources.md), "GameNative" | link 14; link 17 (agrees with D17.38) |
+| SYD3 | Arihany/WinlatorWCPHub's `vkd3d-proton-3.2.wcp` (SHA-256 `402cad79…`), `vkd3d-proton-arm64ec-3.2.wcp` (`786e7a43…`), `dxvk-3.2.1.wcp` (`1dc6c01c…`) and `dxvk-arm64ec-3.2.1.wcp` (`bdcf677c…`), downloaded and unpacked on 14 Dec: the VKD3D packages hold `d3d12.dll` and `d3d12core.dll` in both widths and no `dxgi.dll`; the DXVK ones `d3d8`, `d3d9`, `d3d10core`, `d3d11`, `dxgi`; version names "3.2", "3.2-arm64ec", "3.2.1", "3.2.1-arm64ec". Header reads, nothing run | [doc] | [report 17](../../research/17-graphics-sync-spec-check/README.md), section 1 | link 14; link 15 (adds to D15.41: 3.2-era packages; a DirectX 12 game's `dxgi.dll` is the DXVK version's) |
+| SYD4 | VKD3D-Proton tag `v3.2` is `16ff748b` (4 Dec 2026). Between `v3.1` and `v3.2`: the legacy structurizer is removed (`71cae091`), descriptor heaps are on by default (`de580e75`; the option `descriptor_heap` becomes `no_descriptor_heap`), sample shading is no longer enabled explicitly (`87983f34`), two wave32 workarounds for named games. No commit subject names Turnip, Adreno or Qualcomm. Checked at the source; release notes not read | [doc] | [report 17](../../research/17-graphics-sync-spec-check/sources.md), "VKD3D-Proton" | link 15 |
+| SYD5 | VKD3D-Proton (`libs/vkd3d/device.c`, v3.1 and v3.2) sets the reported shader model to `VKD3D_SHADER_MODEL`'s value after the driver's own level is worked out: the variable raises as well as lowers. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/README.md), section 2 | link 15; link 17 (what UD16's default does) |
+| SYD6 | VKD3D-Proton stamps each cached pipeline blob and the cache file with its build and refuses another build's (`libs/vkd3d/cache.c`). Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/sources.md), "VKD3D-Proton" | link 15 (a version switch needs no cache clean-up) |
+| SYD7 | GameNative `27468b677` (PR #2562, 4 Dec 2026) rebuilt all five wrapper archives (20261127 to 20261204): custom drivers load again on Samsung and Xiaomi phones, the wrapper no longer needs `libandroid.so`. `b4854de66` (PR #2615, 12 Dec) rebuilt `wrapper-gamenative` alone (20261212), for Mali, PowerVR and Xclipse. The fork's `c1dc119` names the five of 27 Nov. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/sources.md), "GameNative" | link 16 (adds to D16.10, D16.50); link 12 |
+| SYD8 | `gn-vkshim` is part of GameNative's Gamescope payload (`GamescopePayload.VERSION` "20261121.1" at `c1dc119`, "20261213.3" on master after four bumps that each came with app code), not of the Vulkan wrapper archives. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/README.md), "The claims, one by one", row 3 | link 16 (adds to D16.49) |
+| SYD9 | Wine at `a23e5548d1` builds `d3dcompiler_47.dll` and `d3dcompiler_43.dll` with `--prefer-native`, and its default load order is native first: a real copy beside the program or in the system folder loads without any override. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/README.md), section 3 | link 13 |
+| SYD10 | Wine stores a PE image's `Subsystem` (`server/mapping.c`) and refuses no start on it; it refuses a processor it does not run. Checked at the source | [doc] | [report 17](../../research/17-graphics-sync-spec-check/README.md), section 4 | link 13 |
+| SYD11 | GameNative F7 patch 0080 (14 Dec): game's menu › Try a set-up (F7 tests) › **Graphics parts…** fetches and selects VKD3D-Proton 3.2 and DXVK 3.2.1 (x86-64 or ARM64EC; WinlatorWCPHub's files only against SYD3's SHA-256), sets `VKD3D_CONFIG` switches, and chooses the wrapper archive set for every game (27 Nov, the default, or upstream's of 4 and 12 Dec). At Play a DirectX 12 container that is not GTA V's loses the default `VKD3D_SHADER_MODEL=6_0` once. Compiled; its rules' tests pass. Not run on the phone | [doc] | [kit/gamenative/README.md](../../kit/gamenative/README.md), patch 0080 | link 16 (builds); link 17 (settings) |
+| SYD12 | GameNative F7 patch 0081 (14 Dec): at Play the app reads the program's PE header, writes an `F7 program` trace line, adds `d3dcompiler_47=n,b` when a real copy of the right width lies beside the program or in its system folder, and warns when the program is not a Windows program (subsystem not 2 or 3, a processor other than x86, x86-64 and Arm64, or no PE file); the same warning at Run Installer / Setup.exe… › Pick a program…. Compiled; its rules' tests pass. Not run on the phone | [doc] | [kit/gamenative/README.md](../../kit/gamenative/README.md), patch 0081 | link 16 (builds) |
+| SYD13 | A task spec of 14 Dec reports sessions in which a DirectX 12 game ended with exit code 3 under the default shader model, and a container pointed at a program with PE subsystem 14 whose session closed after about 11 s with status 0. No log was shared | [lead] | [report 17](../../research/17-graphics-sync-spec-check/README.md), opening | link 15; link 16 |
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| SYL1 | "Not set" is the only automatic shader model: any value replaces what the driver gives, so `6_6` on a driver that gives less would claim what it lacks. GameNative's `6_0` therefore hides shader model 6.1 to 6.6 from every DirectX 12 game in a container that kept the default | SYD5, UD16, D8.27 | link 15; link 17 |
+| SYL2 | The 12 Dec wrapper is not a change for this phone; the change that could matter here is the 4 Dec rebuild, and the 27 Nov set already loaded V30 for GTA V on this phone's Android 16, so the rebuild's fault does not show here [inferred]. It is an A/B arm, not a fix | SYD7, D16.50 | link 16 |
+| SYL3 | `no_descriptor_heap` changes nothing on this phone today: no Adreno driver, Turnip included, lists descriptor heaps, so 3.2's new default path is not taken [inferred from STATE's Vulkan paragraph] | SYD4 | link 15 |
+| SYL4 | An ARM64EC VKD3D-Proton 3.2 carries the hook fix D15.39 describes if it was built from the tag with a compiler that knows the attribute [inferred]; whether WinlatorWCPHub's build is one is unread. For GTA V Enhanced the x86-64 package stays the first choice (L15.9) | SYD3, D15.28, D15.39 | link 15 |
+| SYL5 | A game whose 3D is black with working menus is not fixed by an override on this Wine; what can be wrong is the copy's width, a builtin-only override, or a copy in `system32` that a new prefix overwrote | SYD9, UD6 | link 13 |
+
+## Open items
+
+| ID | The missing data | How to get it | Needs | It decides |
+|---|---|---|---|---|
+| SYO1 | Whether the DirectX 12 game that ended with exit code 3 starts once the shader model default is gone. We expect yes if 6.6 was all it missed [inferred] | Report 17, "On the phone", step 2; send `launch-trace.txt` | The F7 app with patch 0080 | SYL1; UO3's game |
+| SYO2 | VKD3D-Proton 3.2 against 3.1, and DXVK 3.2.1 against 2.4.1-gplasync, one change per cool session. We expect no frame-rate change from 3.2 on Turnip and cannot say for DXVK | Steps 3 and 4 | A game that runs; cool starts | STATE's open item 3 (the DXVK ladder gains a 3.2.1 step); link 14, link 15 |
+| SYO3 | Whether the ARM64EC builds load and what they change. We expect them to load under the arm64ec Wine and to lower CPU time in the DirectX layer [inferred]; a crash in GTA V Enhanced is possible (SYL4) | Step 5 | SYO2's baseline | Whether FEX-translated DirectX DLLs cost anything measurable |
+| SYO4 | Whether upstream's wrapper archives of 4 Dec load V30 on this phone. We expect yes [inferred from D16.50's Odin 3] | Step 6; look for "Found no drivers" | The F7 app with patch 0080 | SYL2; whether the fork's default should move |
+| SYO5 | What the `F7 program` line says for a game with black 3D, with and without a real `d3dcompiler_47.dll` beside it | Step 7 | The owner's copy of the DLL; the game | SYL5; SYD9 on the phone |

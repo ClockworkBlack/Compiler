@@ -2,6 +2,17 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 14 December 2026 by report 17 (VKD3D-Proton 3.2, DXVK 3.2.1, the shader model default)
+
+Read at the sources on 14 Dec ([report 17](17-graphics-sync-spec-check/README.md)). Staged for the chain in [chain-inbox/2026-12-14-graphics-sync](../chain-inbox/2026-12-14-graphics-sync/README.md).
+
+| File | Said | Now |
+|---|---|---|
+| GameNative F7's **More tests…** list, "VKD3D-Proton 3.2 instead of 3.1" (patch 0028's hint text) | 3.2 has to be imported by hand, from The412Banner/Nightlies' package | GameNative's own list has "VKD3D 3.2" since 11 Dec (PR #2607) and the app reads that list from GameNative's master branch; from patch 0080 **Graphics parts…** fetches and selects it in one tap, and the hint says so (staged SYD1) |
+| The task spec of 14 Dec, root cause 1 (never in a report) | The sessions' `gn-vkshim 202611211628` is the outdated Vulkan wrapper, and GameNative's wrapper of 12 Dec replaces it | `gn-vkshim` is part of the Gamescope payload; the 12 Dec archive is `wrapper-gamenative` alone, for Mali, PowerVR and Xclipse GPUs; this phone's **Wrapper** was last rebuilt upstream on 4 Dec (staged SYD7, SYD8) |
+| The task spec of 14 Dec, root cause 3 (never in a report) | Wine uses its own `d3dcompiler_47.dll` unless `WINEDLLOVERRIDES` names it native first, and letter case can hide a game's copy | This Wine builds its copy prefer-native, so a real copy beside the game loads with no override; what turns it off is a copy of the wrong width or a builtin-only override (staged SYD9, SYL5) |
+| The task spec of 14 Dec, Part 1.1 (never in a report) | A VKD3D-Proton version switch needs the old `vkd3d-proton.cache` deleted, or stale pipelines misrender | VKD3D-Proton stamps the cache with its build and refuses another build's itself (staged SYD6) |
+
 ## Stale statements fixed on 14 December 2026 by report 15 (the "Gameplay Mode" task)
 
 Read at the sources on 14 Dec ([report 15](15-gameplay-mode-spec-check/README.md)). The chain lines these touch are full and stay as they are until the staged lines in [chain-inbox/2026-12-14-gameplay-mode](../chain-inbox/2026-12-14-gameplay-mode/README.md) are folded in.
