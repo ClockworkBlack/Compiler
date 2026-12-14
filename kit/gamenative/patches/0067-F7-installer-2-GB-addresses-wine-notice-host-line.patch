@@ -1,0 +1,465 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 16:45:00 +0000
+Subject: [PATCH] F7: installer sessions give a setup 2 GB of addresses, name
+ the Wine they run on, and say what the Wine server is doing
+
+The install of 13 Dec stayed at 0.0% with nothing written. Three things in this app made that run harder to
+read than it had to be, and one made the hang itself likely.
+
+The hang. GameNative's Wine (Proton's code) treats every 32-bit program as large-address-aware unless
+WINE_LARGE_ADDRESS_AWARE says otherwise, and on this Wine the upper 2 GB of such a program is then one free
+piece. FreeArc's unarc.dll, the unpacker behind ISDone and most repacked installers, looks for the largest block
+it can reserve with a loop that never ends once 2 GB in one piece can be had (Wine bug 58698, fixed upstream in
+11.16; reproduced on a desktop build of F7 Wine's tree). An installer session now sets
+WINE_LARGE_ADDRESS_AWARE=0: a setup gets the 2 GB it has on Windows unless its own file asks for 4. A value in
+the container's own variables is kept. This needs no new Wine. F7 Wine 7019 (patch 0016) guards the 4 GB case
+too.
+
+The Wine. The run used GameNative's own proton-11.0-2-arm64ec-13, which knows none of the WINE_F7_ variables, so
+session-events.jsonl stayed empty and nothing said why. The sheet, the trace (as a WARNING line, which the
+summary picks up) and the end of the strip's line now say when the game's Wine is not an F7 Wine from 7018 up,
+or is older than 7019, name the newest F7 Wine that is installed, and give the menu path. Nothing is switched
+by itself: the game's container keeps the Wine its owner chose.
+
+The Wine server. "programs: no answer" meant only that winhandler in the guest did not reply in time. The 30 s
+F7 installer line now ends with what /proc shows of this app's Wine processes: the Wine server's state
+(running, idle, waiting for storage, gone), its share of a processor, its open files and how many of them are
+shared memory in memory (memfd:wine-mapping) or tmpmap files, and the busiest Wine program with its share of a
+processor. A program near 100% with nothing written is a loop; a server waiting for storage is a stall.
+
+The sound check. "F7 sound: SERVER DOWN" is about PulseAudio, not Wine's server, and it was also written when
+pactl merely gave up after its 5 s. It now reads AUDIO SERVER: NO ANSWER in 5 s in that case and AUDIO SERVER
+DOWN otherwise.
+
+The summary (ai-summary.md) flags F7 Wine 7019's new records: a 32-bit program that started with 2 GB free in
+one piece (process.memory), and 1 GB or more of shared memory with no file (section.anon) with the programs
+that asked for it.
+
+Low space is no longer only a line in the trace when a setup starts without the sheet (a custom game whose own
+program is a setup): the strip's line ends with "low on space" for the whole session.
+
+Not done from the request: the app does not clean E:\Game by itself (it is the owner's folder; the scratch
+folder was already emptied at every session start), and the overlay library is not rebuilt.
+
+6 new unit tests (31 in the two rule files).
+---
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 15 ++++
+ .../java/app/gamenative/f7/F7Installer.kt     | 86 ++++++++++++++++--
+ .../app/gamenative/f7/F7InstallerRules.kt     | 87 +++++++++++++++++++
+ .../java/app/gamenative/f7/F7SoundCheck.kt    |  9 +-
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 14 +++
+ .../app/gamenative/f7/F7InstallerRulesTest.kt | 49 +++++++++++
+ 6 files changed, 253 insertions(+), 7 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index a3c3c4b..339ca27 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -224,6 +224,21 @@ object F7DiagRules {
+             flags += "**reduced x87 precision is ON** for ${(reduced + x87Unknown).map { base(it.s("image")) }.distinct().take(4).joinToString(", ")}: " +
+                 "a Delphi or Inno Setup program then corrupts copied text (\"File not found\" with wrong letters). Run it through the game's menu › Run Installer / Setup.exe…"
+         }
++        // F7 Wine 7019: the address space each program started with, and its large sections with no file behind them
++        val twoGb = g.filter { it.s("ev") == "process.memory" && it.s("free_2g") == "1" }
++        if (twoGb.isNotEmpty()) {
++            flags += "**2 GB of addresses in one free piece** for ${twoGb.map { it.s("exe") }.distinct().take(4).joinToString(", ")} " +
++                "(WINE_LARGE_ADDRESS_AWARE ${twoGb.first().s("laa_env").ifEmpty { "?" }}): FreeArc's unarc.dll then searches for memory " +
++                "for ever and the install stays at 0%. Installer mode sets WINE_LARGE_ADDRESS_AWARE=0; on F7 Wine 7019 or later this line means its own guard did not work here."
++        }
++        val sections = g.filter { it.s("ev") == "section.anon" }
++        val sectionMb = sections.sumOf { it.n("size_mb") ?: 0L }
++        if (sectionMb >= 1024) {
++            flags += "$sectionMb MB of shared memory with no file, in ${sections.size} piece(s), asked for by " +
++                sections.groupBy { it.s("exe") }.entries.sortedByDescending { e -> e.value.sumOf { it.n("size_mb") ?: 0L } }.take(3)
++                    .joinToString(", ") { e -> "${e.key} (${e.value.sumOf { it.n("size_mb") ?: 0L }} MB)" } +
++                ": kept in memory by F7 Wine 7019 and later, as tmpmap files on storage by older ones"
++        }
+         if (spawnFails.isNotEmpty()) flags += "${spawnFails.size} program(s) could not be started (section 4)"
+         val realMisses = misses.filter { !it.s("asked").contains(":\\windows\\", ignoreCase = true) }
+         if (realMisses.isNotEmpty()) flags += "${realMisses.map { it.s("asked").lowercase(Locale.US) }.distinct().size} file(s) asked for outside C:\\windows and not found (section 5)"
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index cb831ca..81eac7b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -11,11 +11,14 @@ import android.os.Build
+ import android.os.Environment
+ import android.os.Handler
+ import android.os.Looper
++import android.os.Process
+ import android.os.StatFs
+ import android.os.SystemClock
+ import android.provider.DocumentsContract
+ import android.provider.OpenableColumns
+ import android.provider.Settings
++import android.system.Os
++import android.system.OsConstants
+ import android.text.InputType
+ import android.view.WindowManager
+ import android.widget.CheckBox
+@@ -34,6 +37,7 @@ import app.gamenative.ui.components.getPathFromTreeUri
+ import app.gamenative.ui.util.SnackbarManager
+ import app.gamenative.utils.ContainerUtils
+ import com.winlator.container.Container
++import com.winlator.contents.ContentsManager
+ import com.winlator.core.WineRegistryEditor
+ import com.winlator.core.envvars.EnvVars
+ import com.winlator.winhandler.WinHandler
+@@ -130,6 +134,9 @@ object F7Installer {
+     @Volatile private var activityRef = WeakReference<Activity>(null)
+     @Volatile private var appContext: Context? = null
+     @Volatile private var sessionAppId = ""
++    /** What the session started short of (space, the Wine build), shown at the end of the strip's line. */
++    @Volatile private var startNotice = ""
++    private val cpuSeen = HashMap<Int, Long>()
+     private val logLock = Any()
+     private var log: BufferedWriter? = null
+     private var logBytes = 0L
+@@ -357,7 +364,12 @@ object F7Installer {
+                 "E: = ${target.path} (${gb(freeBytes(target))} free), $tmpLetter: = ${tmpRoot.path}; TEMP and TMP = $tmpWin, $reg")
+             if (oldDrives != newDrives) F7Trace.step(TAG, "container drives were $oldDrives, are $newDrives")
+             val archives = F7InstallerRules.folderBytes(src)
+-            F7InstallerRules.spaceWarning(freeBytes(target), archives)?.let { F7Trace.step(TAG, "WARNING: $it") }
++            val space = F7InstallerRules.spaceWarning(freeBytes(target), archives)
++            space?.let { F7Trace.step(TAG, "WARNING: $it") }
++            val wine = F7InstallerRules.wineNotice(container.wineVersion, newestF7Wine(context))
++            wine?.let { F7Trace.step(TAG, "WARNING: $it") }
++            startNotice = listOfNotNull(if (space != null) "low on space" else null, if (wine != null) "not the newest F7 Wine" else null)
++                .joinToString(", ")
+         }.onFailure {
+             Timber.w(it, "F7 installer: drives not prepared")
+             F7Trace.fail(TAG, "drives not prepared: the game starts as usual", it)
+@@ -458,6 +470,15 @@ object F7Installer {
+             envVars.put("WINEDEBUG", debug)
+             envVars.put("WINE_F7_INSTALLER", "1")
+             val notes = mutableListOf<String>()
++            val laaWas = if (envVars.has(F7InstallerRules.LAA_VAR)) envVars.get(F7InstallerRules.LAA_VAR) else null
++            val laa = F7InstallerRules.addressSpaceValue(laaWas)
++            if (laa != null) {
++                envVars.put(F7InstallerRules.LAA_VAR, laa)
++                notes += "${F7InstallerRules.LAA_VAR}=$laa (a 32-bit setup gets 2 GB of addresses, as on Windows, unless its own file asks for 4: " +
++                    "with 4 for all, unarc.dll's memory search never ends)"
++            } else {
++                notes += "${F7InstallerRules.LAA_VAR}=$laaWas is the container's own and is kept"
++            }
+             if (p != null) {
+                 envVars.put("WINETEMP", p.tmpWin)
+                 envVars.put("WINETMP", p.tmpWin)
+@@ -551,6 +572,54 @@ object F7Installer {
+         ActivityManager.MemoryInfo().also { (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }.availMem
+     }.getOrDefault(0L)
+ 
++    /** The newest F7 Wine package installed in the app, e.g. proton-11.0-2-arm64ec-7019, or null. */
++    private fun newestF7Wine(context: Context): String? = runCatching {
++        val contents = ContentsManager(context).apply { syncContents() }
++        (99 downTo 1).map { String.format(Locale.US, "proton-11.0-2-arm64ec-70%02d", it) }
++            .firstOrNull { runCatching { contents.getProfileByEntryName(it) }.getOrNull() != null }
++    }.getOrNull()
++
++    /**
++     * The Wine server and the busiest Wine program of this app, from /proc: state, processor time since the last look
++     * and, for the server, its open files with those that are shared memory counted by kind. Only this app's own
++     * processes can be read, which is all of Wine's. Nothing is sent to them, so a server that does not answer the
++     * guest's helper still shows here as running, waiting for storage, or gone.
++     */
++    private fun hostClause(windowMs: Long): String {
++        val tick = runCatching { Os.sysconf(OsConstants._SC_CLK_TCK) }.getOrDefault(100L).coerceAtLeast(1L)
++        var server: F7InstallerRules.ProcStat? = null
++        var serverPid = 0
++        var serverMs = 0L
++        var busiest: F7InstallerRules.ProcStat? = null
++        var busiestMs = -1L
++        val seen = HashSet<Int>()
++        File("/proc").list()?.forEach { name ->
++            val pid = name.toIntOrNull() ?: return@forEach
++            if (pid == Process.myPid()) return@forEach
++            val stat = runCatching { File("/proc/$pid/stat").readText() }.getOrNull()?.let(F7InstallerRules::procStat) ?: return@forEach
++            val cmd = runCatching { File("/proc/$pid/cmdline").readText().substringBefore('\u0000') }.getOrDefault("")
++            val isServer = stat.name == "wineserver" || cmd.substringAfterLast('/') == "wineserver"
++            val isWine = isServer || cmd.contains(":\\") || cmd.endsWith(".exe", ignoreCase = true) || stat.name.endsWith(".exe", ignoreCase = true) ||
++                stat.name.endsWith(".tmp", ignoreCase = true)
++            if (!isWine) return@forEach
++            seen += pid
++            val ms = stat.cpuTicks * 1000 / tick
++            val delta = synchronized(cpuSeen) { val was = cpuSeen.put(pid, ms); if (was == null) 0L else (ms - was).coerceAtLeast(0) }
++            if (isServer) { server = stat; serverPid = pid; serverMs = delta }
++            else if (delta > busiestMs) { busiest = stat; busiestMs = delta }
++        }
++        synchronized(cpuSeen) { cpuSeen.keys.retainAll(seen) }
++        var fds = 0
++        var mem = 0
++        var tmp = 0
++        if (serverPid != 0) File("/proc/$serverPid/fd").list()?.forEach { fd ->
++            fds++
++            val to = runCatching { Os.readlink("/proc/$serverPid/fd/$fd") }.getOrDefault("")
++            if (to.contains("memfd:wine-mapping")) mem++ else if (to.contains("tmpmap-")) tmp++
++        }
++        return F7InstallerRules.hostClause(server, serverMs, fds, mem, tmp, busiest, busiestMs.coerceAtLeast(0), windowMs)
++    }
++
+     private fun startMonitor(context: Context) {
+         val mine = gen
+         monitor = Thread({ monitorLoop(context, mine) }, "F7Installer").apply { isDaemon = true; start() }
+@@ -568,6 +637,9 @@ object F7Installer {
+         var scratchPeak = 0L
+         var lastTarget = 0L
+         var slowWalk = false
++        var lastHostAt = SystemClock.elapsedRealtime()
++        synchronized(cpuSeen) { cpuSeen.clear() }
++        runCatching { hostClause(0) }
+         try {
+             while (gen == mine && session) {
+                 Thread.sleep(TICK_MS)
+@@ -580,7 +652,7 @@ object F7Installer {
+                 lastFree = free
+                 lastAt = now
+                 val line = String.format(Locale.US, "Installing · %s written · %.0f MB/s · %s free",
+-                    gb((free0 - free).coerceAtLeast(0)), rate, gb(free))
++                    gb((free0 - free).coerceAtLeast(0)), rate, gb(free)) + (if (startNotice.isEmpty()) "" else " · ⚠ $startNotice")
+                 status.value = line
+                 F7InstallService.update(line)
+                 if (tick % 6 != 0 || (slowWalk && tick % 24 != 0)) continue
+@@ -590,12 +662,14 @@ object F7Installer {
+                 if (SystemClock.elapsedRealtime() - t0 > 2_000) slowWalk = true
+                 scratchPeak = maxOf(scratchPeak, scratch)
+                 val names = handlerRef.get()?.let { runCatching { F7PadHold.processNames(it) }.getOrNull() }
++                val host = runCatching { hostClause(now - lastHostAt) }.getOrElse { "host processes not read (${it.message})" }
++                lastHostAt = now
+                 F7Trace.step(TAG, String.format(Locale.US,
+-                    "E: %s (%+d MB in the last %d s), scratch %s (peak %s), free %s, memory available %s, programs: %s",
++                    "E: %s (%+d MB in the last %d s), scratch %s (peak %s), free %s, memory available %s, programs: %s; %s",
+                     gb(target), (target - lastTarget) shr 20, if (slowWalk) 120 else 30, gb(scratch), gb(scratchPeak), gb(free),
+                     gb(availableMemory(context)), names?.groupingBy { it }?.eachCount()?.entries?.joinToString(", ") {
+                         if (it.value > 1) "${it.key} x${it.value}" else it.key
+-                    } ?: "no answer"))
++                    } ?: "no answer from the guest's helper in time", host))
+                 lastTarget = target
+                 runCatching { F7Memory.tick(context) }
+                 if (p.skipRedist && names != null) {
+@@ -948,7 +1022,7 @@ object F7Installer {
+                 val mem = availableMemory(context)
+                 F7Trace.step(TAG, "pre-flight: ${exe.path}: ${detection.describe()}; folder ${gb(archives)}; E: ${target.path} with ${gb(free)} free; " +
+                     "memory available ${gb(mem)}; All files access ${allFilesAccess()}")
+-                Preflight(container, detection, archives, target, free, mem)
++                Preflight(container, detection, archives, target, free, mem, newestF7Wine(context))
+             }
+             withContext(Dispatchers.Main) {
+                 if (activity.isFinishing || activity.isDestroyed) return@withContext
+@@ -969,6 +1043,7 @@ object F7Installer {
+         val target: File,
+         val free: Long,
+         val mem: Long,
++        val newestWine: String?,
+     )
+ 
+     private fun options(context: Context, activity: Activity, appId: String, exe: File, pre: Preflight) {
+@@ -978,6 +1053,7 @@ object F7Installer {
+         val warnings = listOfNotNull(
+             F7InstallerRules.spaceWarning(pre.free, pre.archives),
+             F7InstallerRules.memoryNotice(pre.mem),
++            F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+             if (pre.detection.installer) null else "This file has no installer marker and no setup-like name; it runs with the installer settings all the same.",
+         )
+         box.addView(TextView(activity).apply {
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index e6e0e85..e0bb520 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -249,6 +249,93 @@ object F7InstallerRules {
+ 
+     private const val GB = 1024.0 * 1024.0 * 1024.0
+ 
++    /**
++     * The variable that sets the address space of 32-bit programs. GameNative's Wine (Proton's code) treats every
++     * 32-bit program as large-address-aware, 4 GB, when it is unset, and on this Wine the upper 2 GB is then one free
++     * piece. FreeArc's unarc.dll, the unpacker behind most repacked installers, searches for the largest block it can
++     * reserve with a loop that never ends once 2 GB in one piece can be had (Wine bug 58698, fixed upstream in
++     * 11.16). "0" gives a setup the 2 GB it has on Windows unless its own file asks for more.
++     */
++    const val LAA_VAR = "WINE_LARGE_ADDRESS_AWARE"
++
++    /** The value an installer session gives [LAA_VAR], or null when the container already sets it ([existing]). */
++    @JvmStatic
++    fun addressSpaceValue(existing: String?): String? = if (existing.isNullOrBlank()) "0" else null
++
++    /** The F7 Wine with the event log for setup programs (patch 0015) and the one that keeps sections in memory (0016). */
++    const val F7_WINE_EVENTS = 7018
++    const val F7_WINE_MEMORY = 7019
++
++    /** The number of an F7 Wine package (proton-…-arm64ec-7018 gives 7018); null for any other, GameNative's own included. */
++    @JvmStatic
++    fun f7WineCode(wineVersion: String?): Int? =
++        wineVersion?.takeIf { it.contains("arm64ec", ignoreCase = true) }
++            ?.substringAfterLast('-')?.toIntOrNull()?.takeIf { it in 7001..7999 }
++
++    /**
++     * Null when the game's Wine has all an installer session uses; else what this session goes without, for the
++     * sheet, the trace and the summary. [newestInstalled] is the newest F7 Wine in the app, when there is one.
++     */
++    @JvmStatic
++    fun wineNotice(wineVersion: String?, newestInstalled: String?): String? {
++        val code = f7WineCode(wineVersion)
++        if (code != null && code >= F7_WINE_MEMORY) return null
++        val lacks = if (code == null || code < F7_WINE_EVENTS) {
++            "is not an F7 Wine from $F7_WINE_EVENTS up: this session has no Wine-side event log (session-events.jsonl stays empty), " +
++                "no WINE_F7_STUB, and Wine keeps shared memory as tmpmap files on storage"
++        } else {
++            "is older than $F7_WINE_MEMORY: Wine keeps shared memory as tmpmap files on storage, and the event log has no memory lines"
++        }
++        val newer = newestInstalled?.takeIf { (f7WineCode(it) ?: 0) > (code ?: 0) }
++        return "This game's Wine, ${wineVersion ?: "unknown"}, $lacks. " +
++            (if (newer != null) "$newer is installed: " else "Import the newest F7 Wine (Settings › Emulation › Wine/Proton Manager), then: ") +
++            "Edit container › General › Wine Version."
++    }
++
++    /** One process as /proc/<pid>/stat describes it: its name, state letter, processor time in ticks and threads. */
++    data class ProcStat(val name: String, val state: Char, val cpuTicks: Long, val threads: Int)
++
++    /** Parses /proc/<pid>/stat; the name sits in brackets and may hold spaces and brackets itself. */
++    @JvmStatic
++    fun procStat(text: String): ProcStat? {
++        val open = text.indexOf('(')
++        val close = text.lastIndexOf(')')
++        if (open < 0 || close <= open) return null
++        val f = text.substring(close + 1).trim().split(' ')
++        if (f.size < 18 || f[0].length != 1) return null
++        val utime = f[11].toLongOrNull() ?: return null
++        val stime = f[12].toLongOrNull() ?: return null
++        return ProcStat(text.substring(open + 1, close), f[0][0], utime + stime, f[17].toIntOrNull() ?: 0)
++    }
++
++    /** A state letter of /proc in words: D is the one that means waiting for storage. */
++    @JvmStatic
++    fun stateWord(state: Char): String = when (state) {
++        'R' -> "running"
++        'S', 'I' -> "idle"
++        'D' -> "waiting for storage"
++        'Z' -> "ended, not collected"
++        'T', 't' -> "stopped"
++        else -> state.toString()
++    }
++
++    /**
++     * What the Wine server is doing, in one clause for the installer's trace line. [cpuMs] is the processor time it
++     * and the busiest Wine program used over [windowMs]; a program near one whole processor with nothing written is
++     * a loop, a server waiting for storage is a stall, and a server that is gone is the only case that is "down".
++     */
++    @JvmStatic
++    fun hostClause(
++        server: ProcStat?, serverCpuMs: Long, fds: Int, memFds: Int, tmpmapFds: Int,
++        busiest: ProcStat?, busiestCpuMs: Long, windowMs: Long,
++    ): String {
++        if (server == null) return "wineserver: no such process"
++        val pct = { ms: Long -> if (windowMs > 0) ms * 100 / windowMs else 0 }
++        return "wineserver ${stateWord(server.state)}, ${pct(serverCpuMs)}% of a processor, $fds files open " +
++            "(shared memory: $memFds in memory, $tmpmapFds tmpmap files)" +
++            (if (busiest != null) "; busiest program ${busiest.name} ${stateWord(busiest.state)}, ${pct(busiestCpuMs)}% of a processor" else "")
++    }
++
+     const val LOW_MEMORY_BYTES = 10L shl 30
+ 
+     /** Under 10 GB available: the notice to pick the setup's own low-memory option and a processor limit. */
+diff --git a/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+index 7552a27..2092090 100644
+--- a/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
++++ b/app/src/main/java/app/gamenative/f7/F7SoundCheck.kt
+@@ -97,8 +97,13 @@ object F7SoundCheck {
+             val info = pactl(context, "info")
+             val up = info.contains("Server Name", true) || info.contains("Server String", true)
+             if (!up) {
+-                F7Trace.step("F7 sound $at", "SERVER DOWN socket=$socket: ${info.take(160).replace('\n', ' ')}")
+-                notify("Sound check: the audio server is not running (send launch-trace.txt)")
++                // pactl gave up after its 5 s: the audio server (PulseAudio, not Wine's server) is busy or the whole phone
++                // is, which is not the same as a server that is gone
++                val timedOut = info.contains("Process timeout", true)
++                F7Trace.step("F7 sound $at", (if (timedOut) "AUDIO SERVER: NO ANSWER in 5 s" else "AUDIO SERVER DOWN") +
++                    " socket=$socket: ${info.take(160).replace('\n', ' ')}")
++                notify(if (timedOut) "Sound check: the audio server did not answer in 5 s (send launch-trace.txt)"
++                    else "Sound check: the audio server is not running (send launch-trace.txt)")
+                 return
+             }
+             var sinks = pactl(context, "list short sinks")
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index ce08744..79e5a59 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -140,4 +140,18 @@ class F7DiagRulesTest {
+         assertTrue(text.contains("no process.start record"))
+         assertTrue(text.contains("(empty)"))
+     }
++
++    @Test
++    fun summaryNamesTheTwoGigabyteAddressSpace() {
++        val guest = listOf(
++            ev("ev" to "process.start", "pid" to 36, "upid" to 9001, "exe" to "setup.tmp", "image" to "T:\\Temp\\is-1.tmp\\setup.tmp", "engine" to "wow64fex",
++                "fex_x87" to "0", "fex_tso" to "1", "dt_ms" to 2100),
++            ev("ev" to "process.memory", "pid" to 36, "upid" to 9001, "exe" to "setup.tmp", "bits" to 32, "laa_flag" to 0, "laa_env" to "unset",
++                "largest_free_mb" to 2048, "free_2g" to 1),
++            ev("ev" to "section.anon", "pid" to 36, "upid" to 9001, "exe" to "setup.tmp", "size_mb" to 1500, "n" to 1),
++        )
++        val text = F7DiagRules.summary(input(guest, emptyList()))
++        assertTrue(text.contains("2 GB of addresses in one free piece** for setup.tmp (WINE_LARGE_ADDRESS_AWARE unset)"))
++        assertTrue(text.contains("1500 MB of shared memory with no file, in 1 piece(s), asked for by setup.tmp (1500 MB)"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index cdb42a1..343e028 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -193,4 +193,53 @@ class F7InstallerRulesTest {
+         assertEquals(50.0, F7InstallerRules.rateMbPerSecond(0, 1500L shl 20, 30_000), 0.001)
+         assertEquals(0.0, F7InstallerRules.rateMbPerSecond(100, 50, 30_000), 0.001)
+     }
++
++    @Test
++    fun `an installer session gives a 32-bit setup 2 GB unless the container says otherwise`() {
++        assertEquals("0", F7InstallerRules.addressSpaceValue(null))
++        assertEquals("0", F7InstallerRules.addressSpaceValue(""))
++        assertNull(F7InstallerRules.addressSpaceValue("1"))
++        assertNull(F7InstallerRules.addressSpaceValue("0"))
++    }
++
++    @Test
++    fun `only an F7 package counts as an F7 Wine`() {
++        assertEquals(7018, F7InstallerRules.f7WineCode("proton-11.0-2-arm64ec-7018"))
++        assertNull(F7InstallerRules.f7WineCode("proton-11.0-2-arm64ec-13"))
++        assertNull(F7InstallerRules.f7WineCode("proton-11.0-2-x86_64-7018"))
++        assertNull(F7InstallerRules.f7WineCode(null))
++    }
++
++    @Test
++    fun `the Wine notice names what the session goes without`() {
++        assertNull(F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-7019", null))
++        val stock = F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-13", "proton-11.0-2-arm64ec-7018")!!
++        assertTrue(stock.contains("session-events.jsonl"))
++        assertTrue(stock.contains("proton-11.0-2-arm64ec-7018 is installed"))
++        val old = F7InstallerRules.wineNotice("proton-11.0-2-arm64ec-7018", "proton-11.0-2-arm64ec-7018")!!
++        assertTrue(old.contains("older than 7019"))
++        assertTrue(old.contains("Import the newest F7 Wine"))
++    }
++
++    @Test
++    fun `a process line of proc is read past brackets and spaces in the name`() {
++        val stat = "4242 (setup (1).tmp) R 4100 4100 4100 0 -1 4194560 100 0 0 0 2990 12 0 0 20 0 9 0 123456 1000 200 18446744073709551615 0 0 0"
++        val p = F7InstallerRules.procStat(stat)!!
++        assertEquals("setup (1).tmp", p.name)
++        assertEquals('R', p.state)
++        assertEquals(3002L, p.cpuTicks)
++        assertEquals(9, p.threads)
++        assertNull(F7InstallerRules.procStat("garbage"))
++    }
++
++    @Test
++    fun `the host clause tells a loop from a stall from a server that is gone`() {
++        val server = F7InstallerRules.ProcStat("wineserver", 'D', 0, 1)
++        val setup = F7InstallerRules.ProcStat("setup.tmp", 'R', 0, 9)
++        val line = F7InstallerRules.hostClause(server, 1_500, 412, 3, 37, setup, 29_700, 30_000)
++        assertTrue(line.contains("wineserver waiting for storage, 5% of a processor, 412 files open"))
++        assertTrue(line.contains("3 in memory, 37 tmpmap files"))
++        assertTrue(line.contains("busiest program setup.tmp running, 99% of a processor"))
++        assertEquals("wineserver: no such process", F7InstallerRules.hostClause(null, 0, 0, 0, 0, null, 0, 30_000))
++    }
+ }
+-- 
+2.43.0
+

@@ -1,9 +1,11 @@
 """How each Windows program in a container runs, read from the F7 Wine build's events.
 
-F7 Wine from patch 0013 on writes, for every process: process.start with pe_arch and the size of
-the image's volatile metadata; fex.config with the text of FEX's Config.json and every FEX_*
-variable; fex.app with the per-program file from AppConfig, when there is one; and, for programs
-outside C:\\windows, process.env with the graphics, pacing and sync variables that reached it.
+F7 Wine from patch 0025 on (build 7029) writes, for every process: process.start with pe_arch and
+the size of the image's volatile metadata, beside the five FEX_* variables and fex_app_file that
+patch 0015 put there; and, for programs outside C:\\windows, process.env with the graphics, pacing
+and sync variables that reached it. That log does not hold Config.json: the F7 app's
+fs-snapshot.json does. The one-off build 7015 (14 Dec, off the fork's stack) wrote fex.config and
+fex.app events instead, with the files' text; both forms are read.
 
 This module turns those into what the program will actually get. FEX reads its settings in
 layers, later ones winning (FEX, Source/Common/Config.cpp, read at 5c82a4d, 13 Dec 2026):
@@ -43,6 +45,13 @@ ARCH_TEXT = {
     "arm64x": "ARM64X code: it runs as ARM64 code",
 }
 EMULATED = ("x86_64", "x86")
+
+# process.start's own FEX fields (F7 Wine patch 0015), as the variables they were read from
+_START_FIELDS = (
+    ("fex_tso", "FEX_TSOENABLED"), ("fex_vtso", "FEX_VECTORTSOENABLED"), ("fex_multiblock", "FEX_MULTIBLOCK"),
+    ("fex_smc", "FEX_SMCCHECKS"), ("fex_x87", "FEX_X87REDUCEDPRECISION"),
+)
+NOT_IN_LOG = "not set by a variable: Config.json or FEX's default (the session's fs-snapshot.json shows which)"
 
 SYNC_LINES = (
     ("ntsync: up and running", "kernel ntsync (/dev/ntsync)"),
@@ -111,7 +120,7 @@ def effective_fex(program: str, main_cfg: str = "", app_cfg: str = "", env: str 
 
 
 def programs(events: Iterable[Dict]) -> List[Dict]:
-    """One entry per process that wrote a process.start with pe_arch (F7 Wine with patch 0013)."""
+    """One entry per process that wrote a process.start with pe_arch (F7 Wine 7029 or newer, or 7015)."""
     by_pid: Dict[Tuple, Dict] = {}
     order: List[Tuple] = []
     for e in events:
@@ -123,7 +132,14 @@ def programs(events: Iterable[Dict]) -> List[Dict]:
                            "vmd_instructions": int(e.get("vmd_access") or 0),
                            "vmd_ranges": int(e.get("vmd_ranges") or 0),
                            "fex": None, "fex_dir": "", "has_main": None, "app_file": "", "vars": None,
-                           "main_cfg": "", "app_cfg": "", "fex_env": ""}
+                           "main_cfg": "", "app_cfg": "", "fex_env": "", "from_start": False}
+            if any(field in e for field, _var in _START_FIELDS):
+                p = by_pid[key]
+                p["from_start"] = True
+                p["fex_env"] = ";".join(f"{var}={e[field]}" for field, var in _START_FIELDS
+                                        if e.get(field) not in (None, "", "unset"))
+                if e.get("fex_app_file") == "found":
+                    p["app_file"] = f"AppConfig/{p['exe']}.json"
             order.append(key)
         elif key in by_pid and ev == "fex.config":
             p = by_pid[key]
@@ -139,6 +155,11 @@ def programs(events: Iterable[Dict]) -> List[Dict]:
         p = by_pid[key]
         if p["has_main"] is not None:
             p["fex"] = effective_fex(p["exe"], p["main_cfg"], p["app_cfg"], p["fex_env"])
+        elif p["from_start"]:
+            p["fex"] = effective_fex(p["exe"], env=p["fex_env"])
+            for option in p["fex"].values():
+                if option["from"] == "FEX's default":
+                    option["from"] = NOT_IN_LOG
         out.append(p)
     return out
 

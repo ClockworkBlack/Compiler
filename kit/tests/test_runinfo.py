@@ -1,5 +1,5 @@
-"""runinfo: how each Windows program runs, from F7 Wine's process.start, fex.config, fex.app and
-process.env events (patch 0013).
+"""runinfo: how each Windows program runs, from F7 Wine's process.start and process.env events
+(patch 0025, build 7029 on), and from the fex.config and fex.app events of the one-off build 7015.
 
 The events here are made up for the tests; none comes from a real phone or account."""
 
@@ -171,6 +171,38 @@ class FindingsTest(unittest.TestCase):
         report = winediag.format_report(rep)
         self.assertIn("TSO off (Config.json)", report)
         self.assertIn("pe_arch=x86_64", report)
+
+
+
+class ForkStackTest(unittest.TestCase):
+    """F7 Wine 7029: the FEX variables are fields of process.start, and there is no fex.config."""
+
+    def start(self, **fex):
+        fields = dict(fex_tso="1", fex_vtso="unset", fex_multiblock="1", fex_smc="unset", fex_x87="1",
+                      fex_app_file="none")
+        fields.update(fex)
+        return [event("process.start", 300, "GTA5_Enhanced.exe", pe_arch="x86_64", machine="0x8664",
+                      image="A:\\GTA5_Enhanced.exe", f7=25, vmd_access=50, vmd_ranges=9, **fields),
+                event("process.env", 300, "GTA5_Enhanced.exe", vars={"TU_DEBUG": "noconform", "WINEESYNC": "1"})]
+
+    def test_fields_of_process_start_become_the_fex_settings(self):
+        p = runinfo.programs(self.start())[0]
+        self.assertEqual(p["fex"]["TSOEnabled"], {"value": "1", "from": "a FEX_ variable"})
+        self.assertEqual(p["fex"]["X87ReducedPrecision"]["value"], "1")
+        # not set by a variable: the log cannot say whether Config.json or FEX's default decides
+        self.assertEqual(p["fex"]["SMCChecks"]["from"], runinfo.NOT_IN_LOG)
+        self.assertEqual(p["app_file"], "")
+        text = " ".join(t for _level, t in runinfo.notes(p))
+        self.assertIn("volatile metadata (50 instructions, 9 ranges)", text)
+        self.assertIn("TSO on (a FEX_ variable)", text)
+        self.assertIn("LRZ is on", text)
+        self.assertNotIn("no Config.json", text)
+
+    def test_tso_off_and_a_per_program_file_are_said(self):
+        p = runinfo.programs(self.start(fex_tso="0", fex_app_file="found"))[0]
+        notes = runinfo.notes(p)
+        self.assertTrue(any(level == "warn" and "TSO off" in t for level, t in notes))
+        self.assertTrue(any("AppConfig/GTA5_Enhanced.exe.json" in t for _level, t in notes))
 
 
 if __name__ == "__main__":

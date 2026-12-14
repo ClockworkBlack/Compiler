@@ -25,6 +25,69 @@ pages:
     about: GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
     why: "Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
 
+  - id: winehq-bugs-rockstar-launcher
+    url: https://bugs.winehq.org/buglist.cgi?quicksearch=Rockstar%20Games%20Launcher
+    label: report
+    tier: b
+    about: WineHQ's bug list for the Rockstar Games Launcher
+    why: "A new or fixed Wine bug on the launcher or its browser (the blank sign-in page of 11 Dec 2026) may name a work-around or a Wine commit to take into F7 Wine."
+
+  - id: winehq-bugs-freearc-installers
+    url: https://bugs.winehq.org/buglist.cgi?quicksearch=FreeArc
+    label: report
+    tier: b
+    about: WineHQ's bug list for FreeArc, the unpacker (unarc.dll) behind ISDone and most repacked installers
+    why: "Bug 59472 (FreeArc hangs under the new WoW64; a duplicate of 58698) explained the install that stood at 0.0 % on 13 Dec 2026 (kit/wine/INSTALLER-HANG.md). A new bug here may name the next Wine fix a setup needs."
+
+  - id: freearc-source
+    url: https://github.com/svn2github/freearc
+    label: doc
+    tier: c
+    about: A public mirror of FreeArc's Subversion tree, the source of unarc.dll (0.60), the unpacker behind ISDone and most repacked installers
+    why: "Its archive format (Unarc/ArcStructure.h), the FreeArcExtract call and its Inno Setup example made F7 Wine patch 0021 possible: each archive lists every file's size and CRC-32, so a stopped setup can be picked up (kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md, 13 Dec 2026). Its Unarc/unarcdll.cpp also showed that 0.60's unpacking thread sends its \"quit\" outside the lock its 10 ms timer thread takes, so a call can miss its own end (F7 Wine patch 0024, 14 Dec 2026); the 0.67 sources (the project freearc-067) have no timer thread. Read it before changing how a setup's unpacking is wrapped."
+
+  - id: xtool-source
+    url: https://github.com/Razor12911/xtool
+    label: doc
+    tier: c
+    about: The source of xtool, a precompressor that repacked installers start beside FreeArc (0.7.9, September 2023)
+    why: "Its memory and thread options are percentages of what Windows reports (-dm50p is half of GlobalMemoryStatusEx's total; -t100p all processors), which is why a limit on reported memory shapes an install (kit/wine/INSTALLER-SPEED.md, 13 Dec 2026). Read its option parser before guessing what a setup's unpacker will ask for."
+
+  - id: aosp-vold-public-volume
+    url: https://android.googlesource.com/platform/system/vold/+/refs/heads/android16-release/model/PublicVolume.cpp
+    label: doc
+    tier: c
+    about: Android 16's volume daemon, where a drive on the USB port or a card is mounted (/mnt/media_rw/<id>, exFAT or FAT32, which group owns it)
+    why: "It says where a USB drive really is and why an app needs All files access to read it by path; with frameworks/base ProcessList.computeGidsForProcess (the external_storage group, given when the app's process starts) it explained why a setup picked on a Samsung USB drive was not found (kit/wine/INSTALLER-USB-AND-MEMORY.md, 13 Dec 2026). Read it before assuming a drive is under /storage."
+
+  - id: aosp-vold-unmount-kill
+    url: https://android.googlesource.com/platform/system/vold/+/refs/heads/android16-release/Utils.cpp
+    label: doc
+    tier: c
+    about: Android 16's volume daemon, how a drive is unmounted (ForceUnmount, KillProcessesUsingPath) and which processes it signals first (with Process.cpp, KillProcessesWithOpenFiles)
+    why: "It says why a setup read from a USB drive dies when the drive loses contact: every process with a file, a mapping or a working directory under the mount point gets SIGINT, SIGTERM, then SIGKILL, five seconds apart. It is the ground for F7 Wine patches 0019 and 0020 and GameNative F7 patch 0071 (kit/wine/INSTALLER-UNPLUG-AND-RESUME.md, 13 Dec 2026). Read it before promising that a drive can be unplugged."
+
+  - id: aosp-foreground-service-time-limits
+    url: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/services/core/java/com/android/server/am/ActiveServices.java
+    label: doc
+    tier: c
+    about: Android 16's service manager, where foreground services are limited in time (onFgsTimeout, getTimeLimitedFgsType)
+    why: "It says which service types Android ends after six hours (data sync and media processing only), that the time counts from the app's last time on screen, and what happens to an app whose service does not stop: what a long install or download in the background has to be built around."
+
+  - id: inno-setup-default-messages
+    url: https://github.com/jrsoftware/issrc/blob/main/Files/Default.isl
+    label: doc
+    tier: c
+    about: Inno Setup's own message texts, the disk-space warning among them
+    why: "The exact wording of a setup's boxes (Not Enough Disk Space is a question that can be answered Yes), so the F7 app can recognise one and say what it means."
+
+  - id: crossover-rockstar-launcher
+    url: https://www.codeweavers.com/compatibility/crossover/forum/rockstar-games-launcher
+    label: report
+    tier: b
+    about: CrossOver's forum for the Rockstar Games Launcher (desktop Wine users; a post blames Chromium 143 for a blank window)
+    why: "The same launcher under Wine on desktops: a work-around posted here is a candidate for the phone, never a result for it."
+
   - id: gn-fold7
     url: https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
     label: report

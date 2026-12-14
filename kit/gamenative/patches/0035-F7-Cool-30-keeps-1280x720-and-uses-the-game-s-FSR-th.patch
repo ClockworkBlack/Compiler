@@ -1,0 +1,122 @@
+From ae3e5c054f1bc951c63ec8f1dd0063fbe6489737 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 21:38:29 +0000
+Subject: [PATCH] F7: Cool 30 keeps 1280x720 and uses the game's FSR; the
+ 960x540 test keeps its upscale; the guide logs why it did not show
+
+---
+ .../main/java/app/gamenative/f7/F7Guide.kt    | 20 ++++++++++++----
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 24 +++++++++++++------
+ 2 files changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+index d433884..17677d7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Guide.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -49,6 +49,16 @@ object F7Guide {
+             ),
+             "To undo: Back to baseline in the app, then Resolution 1280x720 here.",
+         ),
++        Guide(
++            "cool30", "Cool 30: set GTA V's own upscaling",
++            "The game draws fewer pixels and upscales them itself; Rockstar's launcher keeps its normal 1280x720 window.",
++            listOf(
++                Step(G + "Resolution", "1280x720", "The app's screen size. If the 960x540 test was on before, the game may still say 960x540.", "ScreenWidth") { it == 1280 },
++                Step(G + "Upscaling (FSR)", "FSR, Balanced", "About a third of the pixels drawn. Performance draws a quarter, if Balanced is not enough."),
++                Step(G + "VSync", "Off", "The app's cap paces 30.", "VSync") { it == 0 },
++            ),
++            "The labels are from guides to GTA V on PC; if FSR is under Settings › Advanced Graphics, set it there.",
++        ),
+         Guide(
+             "graphics", "GTA V settings to try",
+             "Change one per cool session, play the same stretch 10 minutes, then send the trace.",
+@@ -185,8 +195,10 @@ object F7Guide {
+     @JvmStatic
+     fun startOverGame(context: Context, container: Container) {
+         main.post { close("new session") }
+-        val g = guide(container.getExtra(EXTRA, "")) ?: return
+-        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        val g = guide(container.getExtra(EXTRA, ""))
++        if (g == null) { F7Trace.step("F7 guide", "none armed"); return }
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
++        if (activity == null) { F7Trace.step("F7 guide", "${g.id}: no window to show it on"); return }
+         fun read() = runCatching { settingsFile(context, container)?.readText() }.getOrNull()
+         fun done(state: List<Boolean?>) = state.any { it != null } && state.none { it == false }
+         if (done(check(g, read()))) {
+@@ -195,8 +207,8 @@ object F7Guide {
+             return
+         }
+         main.post {
+-            if (activity.isFinishing || activity.isDestroyed) return@post
+-            val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
++            val root = activity.findViewById<ViewGroup>(android.R.id.content)
++            if (activity.isFinishing || activity.isDestroyed || root == null) { F7Trace.step("F7 guide", "${g.id}: window gone, not shown"); return@post }
+             val (column, titles) = column(activity, g, true, "Tap here, or click both sticks together, to close.")
+             val card = ScrollView(activity).apply {
+                 addView(column)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 3e1d905..acb60a2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -51,7 +51,7 @@ object F7Tests {
+     private val tests = listOf(
+         Test("quietLogs", "Quiet logs for play: Wine, DXVK and VKD3D logging off",
+             "The last run wrote 186,000 log lines in 8 minutes; that is CPU work and heat. Turn it back off before a run you want me to read."),
+-        Test("res540", "Render 960x540, Gamescope's FSR upscales to 1280x720 (about 44 % fewer pixels)",
++        Test("res540", "Render 960x540, Gamescope's FSR upscales to 1280x720: the launcher quit once with it (9 Dec)",
+             "The game draws 960x540 and Gamescope upscales it with FSR. Set the game's own resolution to 960x540 too."),
+         Test("hz60", "Screen held at 60 Hz (the panel otherwise runs 120 Hz)",
+             "A 30 fps game gains nothing from 120 Hz; 60 Hz is less display work. Pacing: 2 refreshes per frame instead of 4."),
+@@ -141,7 +141,8 @@ object F7Tests {
+         val on = tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }.map { it.id }
+         val aim = F7Aim.preset(container).id
+         val warn = container.getExtra(F7Session.EXTRA_LOAD_STEP, "").ifEmpty { "off" }
+-        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn"
++        val guide = container.getExtra(F7Guide.EXTRA, "").ifEmpty { "none" }
++        return "set-up $setup, $driver, cap $cap, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -350,7 +351,11 @@ object F7Tests {
+                 note += if (on) " Wine debug logs off app-wide: launch traces keep working, guest-output gets short." else " Wine debug logs on again."
+             }
+             "res540" -> {
+-                updated = data.copy(screenSize = if (on) "960x540" else "1280x720")
++                // applyToContainer copies ContainerData.gamescopeOutputResolution over the extra, so it goes in the data too.
++                updated = data.copy(
++                    screenSize = if (on) "960x540" else "1280x720",
++                    gamescopeOutputResolution = if (on) "1280x720" else app.gamenative.display.GamescopeSettings.OUTPUT_RESOLUTION_OFF,
++                )
+                 if (on) {
+                     container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_OUTPUT_RESOLUTION, "1280x720")
+                     container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_FILTER, "fsr")
+@@ -431,17 +436,22 @@ object F7Tests {
+                 setTest(context, container, tests.first { it.id == "quietLogs" }, play)
+                 setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
+                 if (cool) {
+-                    listOf("res540", "hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
+-                    container.putExtra(F7Session.EXTRA_LOAD_STEP, "early"); container.saveData()
++                    // Not res540: Wine's desktop, and so Rockstar's launcher, would be 960x540 too, and the launcher
++                    // quit on the one run with it (9 Dec 21:35). The game's own FSR cuts the pixels instead.
++                    if (container.getExtra(TEST_PREFIX + "res540", "") == "true") setTest(context, container, tests.first { it.id == "res540" }, false)
++                    listOf("hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
++                    container.putExtra(F7Session.EXTRA_LOAD_STEP, "early")
++                    container.putExtra(F7Guide.EXTRA, "cool30")
++                    container.saveData()
+                 }
+                 F7Trace.step("F7 profile", if (cool) "cool30" else if (play) "play" else "diagnose")
+                 (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+-                    (if (cool) " Renders 960x540 (FSR to 1280x720), 60 Hz, dim, heat step. Now set the game to match (the blue pop-up)." else "")
++                    (if (cool) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)." else "")
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) {
+                 SnackbarManager.show(message)
+-                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "res540", arm = true) }
++                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "cool30") }
+             }
+         }
+     }
+-- 
+2.43.0
+

@@ -1,0 +1,633 @@
+From 7d0ea01e4db41ab85ded97d45f7da199c54dd887 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 23:30:00 +0000
+Subject: [PATCH] F7: the meter says why a refresh got no new frame; memory:
+ who holds it, and where swap lives
+
+Frame generation now makes as many in-between frames as the screen has refreshes to fill and sends
+one a refresh from a short queue (kit/f7fg in the Compiler repository). The meter reads the queue's
+books: each refresh that got no new frame is counted against its cause (the game's frame came late,
+the game was too slow for in-between frames, or a frame that was ready reached the screen late), in
+the trace line, the panel and the report, whose first lines now name the main cause and what helps.
+The panel's refresh rate goes to libf7fg at the start, every 30 s and on a screen change.
+
+Memory: 'What holds the memory now?' lists this app's tree, the stop-list apps that run, the
+owner's other apps and the system's by RAM, and where swap (RAM Plus) lives. While playing, apps
+from the stop list that started again are stopped again every two minutes, and the low-memory sweep
+starts at 1,500 MB available instead of 700.
+---
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   |  17 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 139 ++++++++++++-
+ .../main/java/app/gamenative/f7/F7Meter.kt    | 192 +++++++++++++++---
+ 3 files changed, 309 insertions(+), 39 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+index df6ef85..c51adf4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Fg.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -8,9 +8,11 @@ import timber.log.Timber
+  *
+  * In a Gamescope session GameNative's display daemon shows every game frame by putting its buffer on a
+  * surface layer. libf7fg stands in for five of the functions the daemon uses for that: for every game frame
+- * it draws the frame halfway between the one before and this one, shows that first and the game frame one
+- * refresh later, so a game capped at 30 is shown at 60. The picture is estimated from the two frames alone
+- * (a block-matching motion search in OpenGL ES): no Lossless Scaling, and no code from it or from lsfg-vk.
++ * it draws as many frames between the one before and this one as the screen has refreshes to fill (one at
++ * 30 fps on a 60 Hz screen, two at 20 fps), and sends one frame to the screen every refresh from a short queue,
++ * which it keeps one or two refreshes ahead so that unevenly spaced game frames still give a new picture every
++ * refresh. The picture is estimated from the two frames alone (a block-matching motion search in OpenGL ES):
++ * no Lossless Scaling, and no code from it or from lsfg-vk.
+  *
+  * Switched off, every frame passes through untouched.
+  */
+@@ -65,7 +67,9 @@ object F7Fg {
+             !wanted -> "off"
+             !available -> "asked for, but $status"
+             !gamescope -> "asked for, but it needs the Gamescope display (set-up C); this session uses ${container.displayServer}"
+-            else -> "on: frames 22 to 60 ms apart (17 to 45 a second) get an in-between frame; slower frames pass as they are (an in-between frame of that much motion smears)"
++            else -> "on: game frames 22 to 60 ms apart (17 to 45 a second) get as many in-between frames as the screen has refreshes to fill " +
++                "(one at 30 fps on 60 Hz, two at 20), sent one a refresh from a queue kept one or two refreshes ahead; " +
++                "slower frames pass as they are (an in-between frame of that much motion smears)"
+         }
+     }
+ 
+@@ -81,6 +85,10 @@ object F7Fg {
+     @JvmStatic
+     fun pause(paused: Boolean) { if (available) runCatching { nativePause(paused) } }
+ 
++    /** The panel's refresh rate as Android states it; the timing part counts its steps in refreshes. */
++    @JvmStatic
++    fun refresh(hz: Float) { if (available) runCatching { nativeRefresh(hz) } }
++
+     /** The meter's figures of the last [windowMs]; the order is fixed in kit/f7fg/src/f7fg_android.c. */
+     @JvmStatic
+     fun meter(windowMs: Int): FloatArray? = if (available) runCatching { nativeMeter(windowMs) }.getOrNull() else null
+@@ -88,6 +96,7 @@ object F7Fg {
+     @JvmStatic private external fun nativeInstall(): Int
+     @JvmStatic private external fun nativeConfigure(enabled: Boolean, minGapMs: Int, maxGapMs: Int, debug: Int)
+     @JvmStatic private external fun nativeStats(): String
++    @JvmStatic private external fun nativeRefresh(hz: Float)
+     @JvmStatic private external fun nativeWatch(on: Boolean)
+     @JvmStatic private external fun nativePause(paused: Boolean)
+     @JvmStatic private external fun nativeMeter(windowMs: Int): FloatArray?
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index dfbcdc8..1d9c2c6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -34,16 +34,20 @@ object F7Memory {
+     private const val KEY_AT_PLAY = "atPlay"
+     private const val KEY_STOP = "stop"
+     private const val KEY_HOLD = "hold"
+-    private const val PRESSURE_MB = 700L
++    private const val PRESSURE_MB = 1_500L // 700 until 12 Dec 2026: that day's run sat at 750 to 800 MB and never reached it
++    private const val WATCH_MS = 120_000L
+     private const val REQUEST = 7107
+     private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
+ 
+     enum class Shell { NOT_RUNNING, NO_PERMISSION, READY }
+ 
+     data class Mem(val totalMb: Long, val availableMb: Long, val swapTotalMb: Long, val swapFreeMb: Long)
+-    data class Tree(val processes: Int, val rssMb: Long, val swapMb: Long, val biggest: String)
++    data class Tree(val processes: Int, val rssMb: Long, val swapMb: Long, val biggest: String, val byName: String = "")
+ 
+     @Volatile private var lastPressureKill = 0L
++    @Volatile private var lastWatch = 0L
++    @Volatile private var cameBack = 0
++    @Volatile private var thirdParty: Set<String> = emptySet()
+ 
+     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+     private fun atPlay(context: Context) = prefs(context).getBoolean(KEY_AT_PLAY, false)
+@@ -76,6 +80,7 @@ object F7Memory {
+         var swap = 0L
+         var top = 0L
+         var topName = "?"
++        val names = HashMap<String, LongArray>() // name -> processes, MB in RAM and swap together (kB here)
+         runCatching {
+             File("/proc").listFiles()?.forEach { dir ->
+                 if (!dir.name.all { it.isDigit() }) return@forEach
+@@ -95,11 +100,15 @@ object F7Memory {
+                         rss += r
+                         swap += s
+                         if (r + s > top) { top = r + s; topName = name }
++                        names.getOrPut(name) { LongArray(2) }.let { it[0]++; it[1] += r + s }
+                     }
+                 }
+             }
+         }
+-        return Tree(count, rss / 1024, swap / 1024, "$topName ${top / 1024} MB")
++        // The five heaviest names, so the trace shows what the launcher's helpers hold beside the game.
++        val byName = names.entries.sortedByDescending { it.value[1] }.take(5)
++            .joinToString(", ") { "${it.key}${if (it.value[0] > 1) " x${it.value[0]}" else ""} ${it.value[1] / 1024}" }
++        return Tree(count, rss / 1024, swap / 1024, "$topName ${top / 1024} MB", byName)
+     }
+ 
+     /** One line for the trace. */
+@@ -109,8 +118,8 @@ object F7Memory {
+         val t = tree()
+         return String.format(
+             Locale.US,
+-            "available %d of %d MB, swap used %d of %d MB; game and app: %d processes, %d MB in RAM, %d MB in swap (largest: %s)",
+-            m.availableMb, m.totalMb, m.swapTotalMb - m.swapFreeMb, m.swapTotalMb, t.processes, t.rssMb, t.swapMb, t.biggest,
++            "available %d of %d MB, swap used %d of %d MB; game and app: %d processes, %d MB in RAM, %d MB in swap (largest: %s; RAM and swap by name, MB: %s)",
++            m.availableMb, m.totalMb, m.swapTotalMb - m.swapFreeMb, m.swapTotalMb, t.processes, t.rssMb, t.swapMb, t.biggest, t.byName,
+         )
+     }
+ 
+@@ -181,23 +190,127 @@ object F7Memory {
+         stopped.forEach { sh("am force-stop $it") }
+         runCatching { Thread.sleep(1_500) }
+         val after = mem()
++        // Checked, not assumed: which of the stopped apps still have a process, and what else holds RAM now.
++        val running = others(context)
++        val still = running.filter { it.pkg in stopped }.map { it.pkg }.distinct()
+         val text = String.format(
+-            Locale.US, "available RAM %d -> %d MB (%+d); background processes ended; %d apps stopped",
++            Locale.US, "available RAM %d -> %d MB (%+d); background processes ended; %d apps stopped%s",
+             before.availableMb, after.availableMb, after.availableMb - before.availableMb, stopped.size,
++            if (still.isEmpty()) "" else ", ${still.size} of them still running",
+         )
+-        F7Trace.step("F7 mem free", "$why: $text")
++        F7Trace.step("F7 mem free", "$why: $text" + (if (still.isEmpty()) "" else " (${still.take(6).joinToString(", ")})") +
++            "; heaviest other processes now, MB in RAM: " + heaviest(running, stopped.toSet()))
+         return "Memory: $text."
+     }
+ 
++    private data class Other(val name: String, val pkg: String, val rssMb: Long)
++
++    /** Every process that is not this app's, with the shell's eyes (`ps`); empty without Shizuku. */
++    private fun others(context: Context): List<Other> {
++        if (shell() != Shell.READY) return emptyList()
++        val out = sh("ps -A -o RSS,NAME") ?: return emptyList()
++        return out.lines().mapNotNull { line ->
++            val t = line.trim()
++            val kb = t.substringBefore(' ').toLongOrNull() ?: return@mapNotNull null
++            val name = t.substringAfter(' ').trim()
++            if (kb < 20_000 || name.isEmpty() || name.startsWith(context.packageName)) null
++            else Other(name, name.substringBefore(':'), kb / 1024)
++        }
++    }
++
++    /** The eight heaviest, each marked: on the stop list, one of the owner's own apps not on it (+), or the system's. */
++    private fun heaviest(all: List<Other>, stop: Set<String>): String {
++        if (all.isEmpty()) return "unread (needs Shizuku)"
++        val own = thirdPartyApps()
++        return all.groupBy { it.pkg }.map { (pkg, list) -> pkg to list.sumOf { it.rssMb } }
++            .sortedByDescending { it.second }.take(8)
++            .joinToString(", ") { (pkg, mb) -> "$pkg $mb" + when (pkg) { in stop -> " (on the stop list)"; in own -> " (+ yours, not on it)"; else -> "" } }
++    }
++
++    /**
++     * Where swap lives, with the shell's eyes: Samsung's RAM Plus is swap, and whether it is compressed RAM (zram)
++     * or a file on storage decides what it costs (CPU time to unpack, or slow reads and wear).
++     */
++    private fun swaps(): String {
++        val out = sh("cat /proc/swaps") ?: return "unread (needs Shizuku)"
++        val rows = out.lines().drop(1).mapNotNull { line ->
++            val f = line.trim().split(Regex("\\s+"))
++            if (f.size < 4) return@mapNotNull null
++            val size = (f[2].toLongOrNull() ?: 0L) / 1024
++            val used = (f[3].toLongOrNull() ?: 0L) / 1024
++            val kind = when {
++                "zram" in f[0] -> "compressed RAM"
++                f[1] == "file" -> "a file on storage"
++                else -> "storage"
++            }
++            "${f[0].substringAfterLast('/')}: $kind, $used of $size MB used"
++        }
++        return if (rows.isEmpty()) "none listed" else rows.joinToString("; ")
++    }
++
++    /** The memory menu's answer to "who has the memory": this app's tree, the others, and where swap lives. */
++    private fun holders(context: Context): String {
++        val m = mem()
++        val t = tree()
++        val stop = stopList(context).filter { it != context.packageName }.toSet()
++        val running = others(context)
++        val own = thirdPartyApps()
++        val list = running.groupBy { it.pkg }.map { (pkg, l) -> pkg to l.sumOf { it.rssMb } }.sortedByDescending { it.second }
++        val back = list.filter { it.first in stop }
++        val yours = list.filter { it.first in own && it.first !in stop }.take(8)
++        val system = list.filter { it.first !in own && it.first !in stop }.take(8)
++        fun rows(l: List<Pair<String, Long>>) = if (l.isEmpty()) "  none\n" else l.joinToString("") { "  ${it.second} MB  ${it.first}\n" }
++        val text = buildString {
++            append("Available ${m.availableMb} of ${m.totalMb} MB; swap used ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB\n")
++            append("Swap (RAM Plus): ${swaps()}\n\n")
++            append("This app, Wine and the game: ${t.processes} processes, ${t.rssMb} MB in RAM, ${t.swapMb} MB in swap\n")
++            append("  by name, RAM and swap together, MB: ${t.byName}\n\n")
++            if (running.isEmpty()) append("Other apps: unread. Shizuku must be ready (How to set up Shizuku).\n")
++            else {
++                append("On your stop list and running now:\n" + rows(back))
++                append("\nYour other apps, in RAM now (tick them in Apps to stop… if you do not need them while playing):\n" + rows(yours))
++                append("\nThe system's, in RAM now (cannot be stopped):\n" + rows(system))
++            }
++            append("\nGPU memory (textures) is in none of these figures. Memory already in swap does not show as RAM.")
++        }
++        F7Trace.step("F7 mem holders", text.replace("\n\n", " | ").replace("\n", "; "))
++        return text
++    }
++
++    private fun thirdPartyApps(): Set<String> {
++        if (thirdParty.isNotEmpty()) return thirdParty
++        val list = (sh("pm list packages -3") ?: "").lines().map { it.removePrefix("package:").trim() }.filter { PACKAGE.matches(it) }.toSet()
++        if (list.isNotEmpty()) thirdParty = list
++        return list
++    }
++
++    /**
++     * While playing, every two minutes: apps from the stop list that started again are stopped again (a stopped app
++     * can be woken by another app or a widget), and the trace gets the heaviest processes outside the game, so the
++     * next choice of apps rests on what holds RAM, not on a guess.
++     */
++    private fun watch(context: Context) {
++        val stop = stopList(context).filter { it != context.packageName }.toSet()
++        val running = others(context)
++        if (running.isEmpty()) return
++        val back = running.filter { it.pkg in stop }.map { it.pkg }.distinct()
++        back.forEach { sh("am force-stop $it") }
++        cameBack += back.size
++        F7Trace.step("F7 mem watch", (if (back.isEmpty()) "no stopped app came back" else "${back.size} stopped apps had started again and were stopped: ${back.take(8).joinToString(", ")}") +
++            "; heaviest other processes, MB in RAM: " + heaviest(running, stop))
++    }
++
+     /** At every game start: the last exits, the numbers, and the suppressor if it is armed. */
+     @JvmStatic
+     fun sessionStart(context: Context) {
+         lastPressureKill = 0L
++        lastWatch = System.currentTimeMillis()
++        cameBack = 0
+         Thread({
+             runCatching {
+                 F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
+                 F7Trace.step("F7 mem", "at start: " + line() + "; suppressor " +
+-                    (if (atPlay(context)) "armed" else "off") + ", Shizuku " + shell().name.lowercase(Locale.US))
++                    (if (atPlay(context)) "armed" else "off") + ", Shizuku " + shell().name.lowercase(Locale.US) + "; swap (RAM Plus): " + swaps())
+                 if (atPlay(context)) {
+                     val result = free(context, "at Play")
+                     runCatching { SnackbarManager.show(result) }
+@@ -218,6 +331,10 @@ object F7Memory {
+                 sh("am kill-all")
+                 F7Trace.step("F7 mem free", "low memory ($available MB available): background processes ended again; now ${mem().availableMb} MB")
+             }
++            if (atPlay(context) && now - lastWatch >= WATCH_MS) {
++                lastWatch = now
++                watch(context)
++            }
+         }
+     }
+ 
+@@ -242,6 +359,7 @@ object F7Memory {
+                 "Why did the last sessions end?",
+                 "Android's child-process limit (it can end Wine's processes)…",
+                 "Keep the chosen apps from running in the background: ${if (held(context).isEmpty()) "off" else "ON (${held(context).size})"}",
++                "What holds the memory now?",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
+@@ -279,6 +397,11 @@ object F7Memory {
+                         }
+                         6 -> childLimit(activity)
+                         7 -> background { hold(context, held(context).isEmpty()) }
++                        8 -> background(show = false) {
++                            val report = holders(context)
++                            withContext(Dispatchers.Main) { text(activity, "What holds the memory now", report) }
++                            ""
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+index b5db5fa..96047e5 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Meter.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -62,7 +62,7 @@ object F7Meter {
+     private const val REPORT = "frame-report.txt"
+     private const val PERIOD_MS = 30_000L
+     private const val SETTLE_MS = 2_000L
+-    private const val HEAD = 25
++    private const val HEAD = 42
+ 
+     private val main = Handler(Looper.getMainLooper())
+     @Volatile private var run = 0
+@@ -102,6 +102,22 @@ object F7Meter {
+         val generated = v[20].toLong()
+         val overtaken = v[21].toLong()
+         val failed = v[22].toLong()
++        // Why a refresh got no new frame, as totals since the session's start, counted in refreshes.
++        val dry = v[25].toLong()
++        val lateGame = v[26].toLong()
++        val slowGame = v[27].toLong()
++        val lateShow = v[28].toLong()
++        val unseen = v[29].toLong()
++        val drops = v[30].toLong()
++        val more = v[31].toLong()
++        val fewer = v[32].toLong()
++        val segments = v[33].toLong()
++        val stepsSum = v[34].toLong()
++        val leadMs = v[35]
++        val aimMs = v[36]
++        val refreshMs = v[37]
++        val heardMs = v[40]
++        val seenMs = v[41]
+         val recent: FloatArray = v.copyOfRange(HEAD, (HEAD + v[24].toInt()).coerceAtMost(v.size))
+         val with get() = on && !held
+         val mode get() = if (!on) "off" else if (held) "held" else "on"
+@@ -113,17 +129,61 @@ object F7Meter {
+     private data class Row(
+         val at: Long, val with: Boolean, val mode: String, val drawn: Float, val shown: Float, val even: Float, val hitches: Int,
+         val seconds: Float, val longest: Float, val line: String, val pre: Boolean = false,
++        val why: Why? = null, val freeMb: Long = -1, val swapMb: Long = -1, val status: Int = -1,
+     )
+ 
+-    /** Free RAM and swap in use, from /proc/meminfo: a game that slows down over minutes while swap grows is short of memory. */
+-    private fun memory(): String = runCatching {
++    /**
++     * Why the screen did not get a new frame every refresh in one window. libf7fg counts each refresh that went
++     * by without one against its cause: the game's frame came late (after the frames in hand ran out), the game
++     * was too slow for in-between frames at all, or a frame that was ready in time reached the screen late.
++     */
++    private class Why(
++        val refreshMs: Float, val refreshes: Int, val missing: Int,
++        val lateGame: Long, val slowGame: Long, val lateShow: Long, val unseen: Long, val failed: Long, val drops: Long,
++        val steps: Float, val more: Long, val fewer: Long, val leadMs: Float, val aimMs: Float, val heardMs: Float, val seenMs: Float, val gpuMs: Float,
++    ) {
++        fun text(): String = String.format(
++            Locale.US,
++            "why: screen %.0f Hz, %d of %d refreshes got no new frame (game frame late %d, game too slow for in-between frames %d, " +
++                "ready but shown late %d); %.2f refreshes a game frame (one more %d times, one fewer %d), %.1f ms in hand (aim %.1f), " +
++                "a frame is heard of %.1f ms after it is shown, frames in hand thrown away %d times, two in one refresh %d; ",
++            if (refreshMs > 1f) 1000f / refreshMs else 0f, missing, refreshes, lateGame, slowGame, lateShow,
++            steps, more, fewer, leadMs, aimMs, heardMs, drops, unseen,
++        )
++    }
++
++    private fun why(r: Reading, p: Reading?): Why? {
++        if (r.refreshMs < 2f) return null
++        val refreshes = (r.seconds * 1000f / r.refreshMs + 0.5f).toInt()
++        fun d(now: Long, before: Long?) = (now - (before ?: 0L)).coerceAtLeast(0L)
++        val segments = d(r.segments, p?.segments)
++        return Why(
++            r.refreshMs, refreshes, (refreshes - r.shownN).coerceAtLeast(0),
++            d(r.lateGame, p?.lateGame), d(r.slowGame, p?.slowGame), d(r.lateShow, p?.lateShow), d(r.unseen, p?.unseen),
++            d(r.failed, p?.failed), d(r.drops, p?.drops),
++            if (segments > 0) d(r.stepsSum, p?.stepsSum).toFloat() / segments else 0f, d(r.more, p?.more), d(r.fewer, p?.fewer),
++            r.leadMs, r.aimMs, r.heardMs, r.seenMs, r.gpuMs,
++        )
++    }
++
++    /** Free RAM and swap in use, MB, from /proc/meminfo; null when unread. */
++    private fun mem(): Pair<Long, Long>? = runCatching {
+         val kb = File("/proc/meminfo").readLines().associate { l ->
+             l.substringBefore(':').trim() to (l.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L)
+         }
+-        val avail = (kb["MemAvailable"] ?: 0L) / 1024
+-        val swap = ((kb["SwapTotal"] ?: 0L) - (kb["SwapFree"] ?: 0L)) / 1024
+-        "RAM free $avail MB, swap $swap MB"
+-    }.getOrDefault("RAM unread")
++        (kb["MemAvailable"] ?: 0L) / 1024 to ((kb["SwapTotal"] ?: 0L) - (kb["SwapFree"] ?: 0L)) / 1024
++    }.getOrNull()
++
++    /** The panel's refresh rate as Android states it, passed to libf7fg, which counts its steps in refreshes. */
++    private fun pushRefresh(context: Context) {
++        runCatching {
++            val dm = context.applicationContext.getSystemService(Context.DISPLAY_SERVICE) as android.hardware.display.DisplayManager
++            dm.getDisplay(android.view.Display.DEFAULT_DISPLAY)?.refreshRate?.let { if (it > 1f) F7Fg.refresh(it) }
++        }
++    }
++
++    /** Free RAM and swap in use, from /proc/meminfo: a game that slows down over minutes while swap grows is short of memory. */
++    private fun memory(): String = mem()?.let { "RAM free ${it.first} MB, swap ${it.second} MB" } ?: "RAM unread"
+ 
+     /** Called from F7Session.start after F7Fg.sessionStart; [fgOn] says whether frame generation runs in this session. */
+     @JvmStatic
+@@ -139,6 +199,7 @@ object F7Meter {
+         val native = wanted && F7Fg.available
+         F7Fg.pause(false)
+         F7Fg.watch(native)
++        if (native) pushRefresh(context)
+         abLine = ""
+         abOn = false
+         switchAt = 0L
+@@ -158,7 +219,8 @@ object F7Meter {
+         panelWanted = mode.isNotEmpty()
+         panelNative = native
+         if (panelWanted) showPanel(context, native) else hidePanel()
+-        Thread({ loop(mine, native, ab, describe(container, mode, fgOn, ab)) }, "F7Meter").apply { isDaemon = true }.start()
++        val app = context.applicationContext
++        Thread({ loop(mine, native, ab, describe(container, mode, fgOn, ab), app) }, "F7Meter").apply { isDaemon = true }.start()
+     }
+ 
+     private fun describe(container: Container, mode: String, fgOn: Boolean, ab: Boolean): String {
+@@ -171,13 +233,14 @@ object F7Meter {
+     private fun utc(ms: Long, pattern: String = "yyyy-MM-dd HH:mm 'UTC'"): String =
+         SimpleDateFormat(pattern, Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
+ 
+-    private fun loop(mine: Int, native: Boolean, ab: Boolean, what: String) {
++    private fun loop(mine: Int, native: Boolean, ab: Boolean, what: String, app: Context) {
+         val rows = mutableListOf<Row>()
+         val started = System.currentTimeMillis()
+         var held = false
+         var lastOvertaken = -1L
+         var lastGenerated = -1L
+         var lastFailed = -1L
++        var before: Reading? = null
+         try {
+             switchAt = android.os.SystemClock.elapsedRealtime()
+             while (run == mine) {
+@@ -188,12 +251,16 @@ object F7Meter {
+                 val heat = (m?.thermalHeadroom?.let { "%.2f".format(Locale.US, it) } ?: "?") + " status " + (ThermalHeadroom.latestStatus ?: "?")
+                 val refresh = m?.refreshRateHz?.let { "%.0f Hz".format(Locale.US, it) } ?: "? Hz"
+                 var row: Row? = null
++                val ram = mem()
++                val status = ThermalHeadroom.latestStatus ?: -1
+                 if (native) {
++                    pushRefresh(app)
+                     val r = read(PERIOD_MS - SETTLE_MS)
+                     if (r != null && r.drawnN >= 30 && r.shownN >= 30) {
+                         val overtaken = if (lastOvertaken >= 0) r.overtaken - lastOvertaken else 0
+                         val made = if (lastGenerated >= 0) r.generated - lastGenerated else 0
+                         val failed = if (lastFailed >= 0) r.failed - lastFailed else 0
++                        val cause = if (r.with) why(r, before) else null
+                         val line = String.format(
+                             Locale.US,
+                             "FG %-4s: drawn %.1f fps, shown %.1f fps, even %.0f %%, %d hitches, longest %.0f ms; " +
+@@ -202,16 +269,16 @@ object F7Meter {
+                             r.mode, r.drawn, r.shown, r.even * 100f, r.hitches, r.upMax,
+                             r.gap50, r.gap95, r.gap99, r.gapMax, r.up50, r.up95,
+                         ) + (if (r.with) String.format(
+-                            Locale.US, "in-between frames %d, game frames overtaken %d, failures %d, GPU %.1f ms each, badly matching blocks %.0f %%; ",
++                            Locale.US, "in-between frames %d, game frames thrown away %d, failures %d, GPU %.1f ms each, badly matching blocks %.0f %%; ",
+                             made, overtaken, failed, r.gpuMs, r.bad * 100f,
+-                        ) else "") + "heat $heat, screen $refresh, ${memory()}"
++                        ) else "") + (cause?.text() ?: "") + "heat $heat, screen $refresh, ${memory()}"
+                         // A window that began before the game's own process was seen measured the launcher, not the game.
+                         val seen = F7PadHold.gameSeenAtMs
+                         val pre = seen == 0L || (seen > 0L && seen > android.os.SystemClock.elapsedRealtime() - (PERIOD_MS - SETTLE_MS))
+                         row = Row(at, r.with, r.mode, r.drawn, r.shown, r.even, r.hitches, r.seconds, r.upMax,
+-                            (if (pre) "(before the game) " else "") + line, pre)
++                            (if (pre) "(before the game) " else "") + line, pre, cause, ram?.first ?: -1L, ram?.second ?: -1L, status)
+                     }
+-                    if (r != null) { lastOvertaken = r.overtaken; lastGenerated = r.generated; lastFailed = r.failed }
++                    if (r != null) { lastOvertaken = r.overtaken; lastGenerated = r.generated; lastFailed = r.failed; before = r }
+                 } else if (m != null && m.totalFrameCount >= 30) {
+                     val line = String.format(
+                         Locale.US, "FG off : drawn %.1f fps (the app's own counter), 95 %% of frames under %.1f ms, longest %.1f, slow %d of %d; heat %s, screen %s",
+@@ -220,7 +287,7 @@ object F7Meter {
+                     val seen = F7PadHold.gameSeenAtMs
+                     val pre = seen == 0L || (seen > 0L && seen > android.os.SystemClock.elapsedRealtime() - PERIOD_MS)
+                     row = Row(at, false, "off", m.fps, m.fps, -1f, 0, PERIOD_MS / 1000f, m.frameTimeMaxMs,
+-                        (if (pre) "(before the game) " else "") + line + ", " + memory(), pre)
++                        (if (pre) "(before the game) " else "") + line + ", " + memory(), pre, null, ram?.first ?: -1L, ram?.second ?: -1L, status)
+                 }
+                 if (row != null) {
+                     if (rows.size >= 480) rows.removeAt(0)
+@@ -261,15 +328,62 @@ object F7Meter {
+         return "with: ${one(w)} | without: ${one(o)}"
+     }
+ 
+-    /** A rule of thumb, so the first screen of the report already says something; the lines below it are the evidence. */
+-    private fun verdict(w: Side, o: Side): List<String> {
++    /**
++     * What the report says first: how close the screen came to a new frame every refresh, and when it fell short,
++     * which cause took how many refreshes and what helps against it. The lines below it are the evidence.
++     */
++    private fun verdict(w: Side, o: Side, rows: List<Row>): List<String> {
+         val out = mutableListOf<String>()
+-        if (w.n > 0) {
+-            val times = if (w.drawn > 1f) w.shown / w.drawn else 0f
+-            if (w.drawn < 28f) out += String.format(Locale.US, "The game drew %.0f fps under frame generation: it needs a steady 30 to look right.", w.drawn)
+-            if (times < 1.8f) out += String.format(Locale.US, "The screen got only %.2f times what the game drew (2.00 is the aim): in-between frames are being skipped or game frames overtaken.", times)
+-            else out += String.format(Locale.US, "The screen got %.2f times what the game drew: the doubling works.", times)
+-            if (w.even < 0.85f) out += String.format(Locale.US, "Only %.0f %% of shown frames stayed up the usual time: the pacing is uneven (seen as judder).", w.even * 100f)
++        val played = rows.filter { !it.pre }
++        val whys = played.mapNotNull { if (it.with) it.why else null }
++        if (w.n > 0 && whys.isNotEmpty()) {
++            val refreshes = whys.sumOf { it.refreshes }.coerceAtLeast(1)
++            val missing = whys.sumOf { it.missing }
++            val refreshMs = whys.map { it.refreshMs }.sorted()[whys.size / 2]
++            val hz = 1000f / refreshMs
++            val share = 1f - missing.toFloat() / refreshes
++            out += String.format(
++                Locale.US, "With frame generation the screen (%.0f Hz) got a new frame in %.0f %% of its refreshes: %.1f a second, %.0f is the aim. The game drew %.1f.",
++                hz, share * 100f, w.shown, hz, w.drawn,
++            )
++            if (share >= 0.97f) out += "That is smooth: nothing to fix in this run."
++            else {
++                val lateGame = whys.sumOf { it.lateGame }
++                val slowGame = whys.sumOf { it.slowGame }
++                val lateShow = whys.sumOf { it.lateShow }
++                val heard = whys.map { it.heardMs }.sorted()[whys.size / 2]
++                val gpu = whys.map { it.gpuMs }.sorted()[whys.size / 2]
++                val hottest = played.maxOfOrNull { it.status } ?: -1
++                val causes = listOf(
++                    lateGame to "a game frame came late, after the frames kept in hand had run out. The game's own frame times are uneven (below: \"game frames … 99 % under\"). " +
++                        "What helps: a frame cap the game holds all the time (24 or 20 if it cannot hold 30), lower game settings, a cool phone.",
++                    slowGame to "the game drew under 17 fps, where no in-between frames are made (they would smear). " +
++                        "What helps: lower game settings; if free RAM is low below, it is memory.",
++                    lateShow to when {
++                        heard > refreshMs - 5f -> String.format(
++                            Locale.US, "frames were ready in time but reached the screen late: Android tells the app of each frame %.1f ms after it is shown, " +
++                                "too late to send the next one for the next refresh (%.1f ms). That is a limit of this build's timing, not of the game: send this report.", heard, refreshMs)
++                        gpu > refreshMs * 0.5f -> String.format(
++                            Locale.US, "frames were ready late: an in-between frame takes %.1f ms of GPU time beside the game. " +
++                                "What helps: a lower game resolution or lighter settings, so the GPU has room.", gpu)
++                        hottest >= 2 -> "frames were ready in time but Android showed them late, and the phone was hot (thermal status $hottest): start cooler."
++                        else -> "frames were ready in time but Android showed them late: the phone was busy. If it repeats on a cool phone with apps closed, send this report."
++                    },
++                ).filter { it.first > 0 }.sortedByDescending { it.first }
++                causes.forEachIndexed { i, (n, text) ->
++                    if (i == 0 || n * 10 >= missing) out += String.format(Locale.US, "%s (%d of the %d refreshes without a new frame): %s", if (i == 0) "Main cause" else "Also", n, missing, text)
++                }
++                val rest = missing - lateGame - slowGame - lateShow
++                if (causes.isEmpty() || rest * 3 > missing) out += String.format(
++                    Locale.US, "%d refreshes without a new frame have no counted cause: the game stood still (a menu, loading) or frame generation was starting again.", rest.coerceAtLeast(0L))
++            }
++            val drops = whys.sumOf { it.drops }
++            if (drops > 0) out += "The frames kept in hand were thrown away $drops times (they had fallen too far behind): each is a jump in the motion."
++            val failed = whys.sumOf { it.failed }
++            if (failed > 0) out += "The picture part failed $failed times: those game frames were shown as they are."
++            if (w.even < 0.85f) out += String.format(Locale.US, "Only %.0f %% of shown frames stayed up the usual time: seen as judder.", w.even * 100f)
++        } else if (w.n > 0) {
++            out += String.format(Locale.US, "With frame generation the game drew %.1f fps and the screen got %.1f.", w.drawn, w.shown)
+         }
+         if (w.n > 0 && o.n > 0) {
+             if (o.drawn - w.drawn > 1.5f) out += String.format(Locale.US, "Frame generation costs the game %.1f fps (%.1f without, %.1f with).", o.drawn - w.drawn, o.drawn, w.drawn)
+@@ -277,7 +391,17 @@ object F7Meter {
+             if (o.hasEven && w.even < o.even - 0.08f) out += String.format(Locale.US, "Frames are less even with it (%.0f %% against %.0f %%).", w.even * 100f, o.even * 100f)
+             if (w.perMinute > o.perMinute * 1.5 + 2.0) out += String.format(Locale.US, "More hitches with it (%.0f a minute against %.0f).", w.perMinute, o.perMinute)
+         }
+-        if (w.n == 0 && o.n > 0) out += "Only measured without frame generation so far."
++        if (w.n == 0 && o.n > 0) out += String.format(Locale.US, "Only measured without frame generation: the screen gets what the game draws, %.1f fps.", o.drawn)
++        // Memory and heat, whichever side was measured: a fall in the game's own rate over minutes is usually one of them.
++        val ram = played.filter { it.freeMb >= 0 }
++        if (ram.size >= 2) {
++            val low = ram.minOf { it.freeMb }
++            val grew = ram.last().swapMb - ram.first().swapMb
++            if (low < 1000 || grew > 2000) out += "Memory: free RAM fell to $low MB and swap grew by $grew MB while playing. A game that slows over minutes this way is short of memory, " +
++                "not of GPU: Memory… › What holds the memory now? shows who has it; lower the game's texture quality."
++        }
++        val hottest = played.maxOfOrNull { it.status } ?: -1
++        if (hottest >= 2) out += "Heat: thermal status reached $hottest, so the phone was holding the CPU and GPU back. Rates from this run are a hot phone's."
+         if (out.isEmpty()) out += "Not enough play measured yet."
+         return out
+     }
+@@ -304,14 +428,18 @@ object F7Meter {
+             append(side("WITH frame generation", w))
+             append(side("WITHOUT", o))
+             append("\nIn short (a rule of thumb; the lines below are the evidence):\n")
+-            verdict(w, o).forEach { append("  - $it\n") }
++            verdict(w, o, rows).forEach { append("  - $it\n") }
+             append("\nHow to read it:\n")
+             append("  drawn   frames the game made each second\n")
+-            append("  shown   frames that reached the screen each second (with frame generation: about twice drawn)\n")
++            append("  shown   frames that reached the screen each second (with frame generation the aim is the screen's own rate, 60)\n")
+             append("  even    share of shown frames that stayed up the usual time, within 3 ms; 100 % is perfectly even\n")
+             append("  hitch   a shown frame that stayed up at least a quarter longer than usual\n")
+             append("  bad blocks  share of the picture where the two game frames did not match (more means more smearing)\n")
+-            append("  overtaken   game frames dropped because the next one arrived first\n")
++            append("  overtaken   game frames thrown away with the frames in hand (they had fallen too far behind)\n")
++            append("  why     refreshes that got no new frame, by cause. game frame late: it came after the frames in hand ran out;\n")
++            append("          game too slow: under 17 fps, no in-between frames are made; ready but shown late: Android or the GPU was late\n")
++            append("  in hand how far ahead of the screen the queue is when a game frame comes; it grows by itself after late frames (more delay, fewer repeats)\n")
++            append("  refreshes a game frame  2.00 is one in-between frame for each game frame, 3.00 two\n")
+             append("  Windows with fewer than 30 frames (loading, a paused game) are left out. Middle values of the windows are used.\n")
+             append("  RAM free, swap  if the game slows over minutes while swap grows and free RAM falls under 1 GB, the phone is short of memory, not of GPU\n")
+             append("\nEvery 30 s (minutes:seconds since the start):\n")
+@@ -391,6 +519,7 @@ object F7Meter {
+                 val now = screenOf(newConfig)
+                 if (now == lastScreen) return
+                 F7Trace.step("F7 screen", "changed from $lastScreen to $now (fold, unfold or turn); sound check in 2 s")
++                pushRefresh(app)
+                 lastScreen = now
+                 main.postDelayed({ if (live) F7SoundCheck.now(app, "after screen change") }, 2_000)
+             }
+@@ -440,6 +569,7 @@ object F7Meter {
+             panel = box
+             var quiet = 0 // ticks in a row without game frames: the panel hides after the game has gone
+             var seen = false
++            val past = ArrayDeque<Reading>() // the last 3 s of readings: their totals give the causes of the last 3 s
+             val tick = object : Runnable {
+                 override fun run() {
+                     if (panelRun != mine || box.parent == null) return
+@@ -453,10 +583,18 @@ object F7Meter {
+                                 strip.times = FloatArray(0)
+                             } else {
+                                 val left = ((PERIOD_MS - (android.os.SystemClock.elapsedRealtime() - switchAt)) / 1000).coerceIn(0, 30)
++                                past.addLast(r)
++                                if (past.size > 7) past.removeFirst()
++                                val c = if (r.with && past.size > 1) why(r, past.first()) else null
++                                val cause = when {
++                                    c == null -> ""
++                                    c.lateGame + c.slowGame + c.lateShow == 0L -> "\nno refresh missed"
++                                    else -> "\nmissed: game late ${c.lateGame}, too slow ${c.slowGame}, shown late ${c.lateShow}"
++                                }
+                                 text.text = String.format(
+                                     Locale.US, "FG %s  drawn %.0f  shown %.0f\neven %.0f %%  hitches %d  longest %.0f ms (last 3 s)",
+                                     if (r.with) "ON" else if (r.on) "HELD" else "OFF", r.drawn, r.shown, r.even * 100f, r.hitches, r.upMax,
+-                                ) + (if (abOn) "\ntest: ${if (r.held) "without" else "with"}, $left s left" else "") +
++                                ) + cause + (if (abOn) "\ntest: ${if (r.held) "without" else "with"}, $left s left" else "") +
+                                     (if (abLine.isNotEmpty()) "\n$abLine" else "")
+                                 strip.times = r.recent
+                                 strip.usual = if (r.up50 > 1f) r.up50 else 16.7f
+-- 
+2.43.0
+

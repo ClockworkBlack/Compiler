@@ -6,8 +6,8 @@ name: F7 proton-wine build
 # containers switched to it use it. No game files are in it or touched by it. kit/wine/README.md has
 # the install steps.
 #
-# The SHA-256 check and the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) build
-# on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
+# The SHA-256 check, the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) and the
+# setup probe (kit/wine/tools/setupprobe, artifact f7setupprobe) build on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
 # it compiling Wine three times: arm64ec, aarch64 and i386).
 
 on:
@@ -111,6 +111,48 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: f7d3d12probe
+          path: probe/
+          retention-days: 30
+
+  setupprobe:
+    name: Build the setup probe (f7setupprobe.exe, 32-bit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Install the 32-bit MinGW compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-mingw-w64-i686 binutils-mingw-w64-i686
+
+      # Two copies of one program: a setup is 32-bit and may or may not carry the large-address flag,
+      # and Wine treats the two differently once WINE_LARGE_ADDRESS_AWARE=0 is set.
+      - name: Compile
+        run: |
+          set -e
+          src=compiler/kit/wine/tools/setupprobe
+          mkdir -p probe
+          flags="-O2 -Wall -Wextra -Werror -municode -mwindows -static"
+          i686-w64-mingw32-gcc $flags -o probe/f7setupprobe.exe "$src/f7setupprobe.c" -luser32
+          i686-w64-mingw32-gcc $flags -Wl,--large-address-aware -o probe/f7setupprobe-laa.exe "$src/f7setupprobe.c" -luser32
+          for exe in f7setupprobe f7setupprobe-laa; do
+            i686-w64-mingw32-objdump -p "probe/$exe.exe" | grep -E 'file format|DLL Name|large address' || true
+          done
+          i686-w64-mingw32-objdump -p probe/f7setupprobe-laa.exe | grep -q 'large address aware' \
+            || { echo "f7setupprobe-laa.exe lacks the large-address flag"; exit 1; }
+          if i686-w64-mingw32-objdump -p probe/f7setupprobe.exe | grep -q 'large address aware'; then
+            echo "f7setupprobe.exe carries the large-address flag"; exit 1
+          fi
+          cp "$src/README.md" probe/README.md
+          (cd probe && sha256sum f7setupprobe.exe f7setupprobe-laa.exe | tee SHA256SUMS)
+
+      - name: Upload the probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7setupprobe
           path: probe/
           retention-days: 30
 
@@ -301,13 +343,41 @@ jobs:
             grep -c 'image_name.drive_case_fixed' "$kb" >/dev/null || { echo "no f7diag events in $kb"; exit 1; }
             grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
             grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
-            grep -c 'fex.config' "$kb" >/dev/null || { echo "no fex.config event in $kb"; exit 1; }
+            grep -c 'pe_arch' "$kb" >/dev/null || { echo "no pe_arch field in $kb"; exit 1; }
             grep -c 'process.env' "$kb" >/dev/null || { echo "no process.env event in $kb"; exit 1; }
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
+            grep -c 'process.memory' "$kb" >/dev/null || { echo "no process.memory event in $kb (patch 0016)"; exit 1; }
+            grep -c 'ram_cap_mb' "$kb" >/dev/null || { echo "no memory limit in $kb's process.memory (patch 0017)"; exit 1; }
+            grep -c 'host_cpus' "$kb" >/dev/null || { echo "no host processor count in $kb's process.memory (patch 0018)"; exit 1; }
+            grep -c 'fex_app_file' "$kb" >/dev/null || { echo "no FEX file check in $kb's process.start (patch 0018)"; exit 1; }
+            grep -c 'sync.cs_timeout' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no lock-wait event in $dir/ntdll.dll (patch 0017)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
+          # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
+          grep -c 'resume.check' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no setup resume in i386 kernelbase.dll (patch 0021)"; exit 1; }
+          grep -c 'F7UnarcRegister' "$out/lib/wine/i386-windows/ntdll.dll" >/dev/null || { echo "no FreeArcExtract hook in i386 ntdll.dll (patch 0021)"; exit 1; }
+          # patch 0022: calls without -o+, reasons for a call not picked up, the cost of what is left
+          grep -c 'ideal_mb' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no resume cost report in i386 kernelbase.dll (patch 0022)"; exit 1; }
+          # patch 0023: FitGirl's CRC-32, and the -o- pick-up when more files are left than unarc.dll takes by name
+          grep -c "FitGirl's" "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no FitGirl CRC in i386 kernelbase.dll (patch 0023)"; exit 1; }
+          grep -c '"keep":true' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no -o- pick-up in i386 kernelbase.dll (patch 0023)"; exit 1; }
+          # patch 0024: what was the same is not written again, and an unpacking that missed its own end is ended
+          grep -c 'resume.spot' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no exact-spot report in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'resume.unstuck' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no watch for unarc.dll's missed end in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'resume.unpacker' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no report of the unpacker's kind in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'WINE_F7_KEEP' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no keep-what-is-there file layer in ntdll.so (patch 0024)"; exit 1; }
+          grep -c 'WINE_F7_AHEAD' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no read-ahead for drive reads in ntdll.so (patch 0024)"; exit 1; }
+          echo "i386-windows: kernelbase and ntdll carry the setup resume"
           grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
           echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
+          grep -c 'WINE_F7_MAX_PHYS_RAM_MB' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no memory limit in ntdll.so (patch 0017)"; exit 1; }
+          echo "aarch64-unix/ntdll.so carries the limit on reported memory"
+          # patch 0016: the server keeps anonymous mappings in memory, by the system call itself
+          # (the C library of API level 28 has no memfd_create)
+          ws=$(find "$out" -type f -name wineserver | head -1)
+          [ -n "$ws" ] || { echo "no wineserver in $out"; exit 1; }
+          grep -c 'F7: anonymous mappings are kept in memory' "$ws" >/dev/null || { echo "no memfd path in $ws"; exit 1; }
+          echo "$ws carries the memfd path"
           for dll in rsaenh bcrypt; do
             if "$objdump" -d "$out/lib/wine/aarch64-windows/$dll.dll" > "$RUNNER_TEMP/$dll.txt" 2>&1; then
               n=$(grep -cE 'sha256(h|h2|su0|su1)' "$RUNNER_TEMP/$dll.txt" || true)
@@ -374,7 +444,7 @@ jobs:
   release:
     name: Attach the .wcp to a prerelease
     if: github.event_name == 'workflow_dispatch' && inputs.publish_release
-    needs: [build, d3d12probe]
+    needs: [build, d3d12probe, setupprobe]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -386,6 +456,10 @@ jobs:
         with:
           name: f7d3d12probe
           path: probe
+      - uses: actions/download-artifact@v4
+        with:
+          name: f7setupprobe
+          path: setupprobe
       - name: Create the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -394,4 +468,5 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
             --notes-file build-info.txt \
-            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe
+            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe \
+            setupprobe/f7setupprobe.exe setupprobe/f7setupprobe-laa.exe

@@ -71,4 +71,15 @@ At `a23e5548d1` (the F7 builds' base).
 |---|---|
 | LLVM MinGW 20250920 (`bylaws/llvm-mingw`, the F7 Wine workflow's toolchain) | Compiled the patched `dlls/kernelbase/f7diag.c` for arm64ec, aarch64 and i686 with Wine's warning flags: no warning |
 | `llvm-readobj --coff-load-config` on Ninja 1.12.1's `ninja.exe` (a public MSVC-built program, not kept) | `VolatileMetadataPointer` 0x14007D02C; the table gives 200 bytes of accesses and 72 of ranges, the 50 and 9 that `f7 classify` prints |
-| Kotlin compiler 2.1.0 with JUnit 4.13.2 | Compiled patch 0007's `TurnipLrzChoice` and ran its six tests: all pass |
+| Kotlin compiler 2.1.0 with JUnit 4.13.2 | Compiled patch 0075's `TurnipLrzChoice` and ran its eight tests, and patch 0076's `F7Math` and its eleven tests: all pass |
+| Gradle 8.12.1 with GameNative's own build files, Android SDK platform 36 | `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` on `c1dc119` with patches 0001–0076: both succeed. The unit-test task could not fetch Robolectric's runtime here (Maven Central answered 429), so the two test classes ran with the plain compiler above and in the workflow |
+
+## The second task (14 Dec, evening)
+
+| Source | What was read |
+|---|---|
+| GameNative/proton-wine, tag `proton-11.0-3-20261213` (`56dbfe52`, 13 Dec 2026), `android/patches/common/server_fsync_c.patch` | The fsync support check is still wrapped in `#if defined(__linux__) && !defined(__ANDROID__)`; the tree has no esync files |
+| GameNative at `c1dc119`, `FEXCorePresetManager` | `FEX_X87REDUCEDPRECISION`: 0 for Stability and Compatibility, 1 for Intermediate and Performance |
+| This repository, branch `claude/eloquent-carson-bjb6d9` at `0e7dbe5` (14 Dec 2026) | The fork as the owner runs it: `kit/gamenative/patches/0001`–`0074`, `kit/wine/patches/0001`–`0024`; its `F7Session`, `F7Tests`, `F7Diag` and `F7Trace`, which patches 0075 and 0076 build on |
+| AOSP `android-16.0.0_r1`, `PerformanceHintManager` and `HintManagerService` (as in section 6) | `createHintSession(int[] tids, long)`, `Session.setThreads` (API 34), `reportActualWorkDuration`; the service checks only that each thread belongs to the caller's uid |
+

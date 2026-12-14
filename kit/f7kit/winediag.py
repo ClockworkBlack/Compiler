@@ -264,7 +264,7 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
             "In GameNative, open the game's container settings and check that Wine version is "
             "proton-11.0-2-arm64ec-7001. Run collect again right after the problem, so logcat still has it."))
 
-    # How each program runs: its code type, FEX settings and run variables (F7 Wine patch 0013)
+    # How each program runs: its code type, FEX settings and run variables (F7 Wine patch 0025)
     for f in runinfo.findings(events, (text for _n, _k, text in inputs)):
         findings.append(_finding(f["level"], f["title"], f["detail"]))
 

@@ -74,10 +74,12 @@ projects:
       - "On a Fold 7 power control and the adaptive cap start switched off; Samsung phones get no pinning or per-cluster tuning (FPS 04)."
       - "Signed builds of master are posted to the project's Discord, not to GitHub."
       - "Forks cited for their findings (niceandeevee PRs #25 and #54, JuliusPinsker's release) are other projects, not release channels for GameNative."
-    track: [2520, 2552]
+      - "Its stand-in for Rockstar's launcher signs in through an Android window and is repaired by helper archive bumps (RockstarHelperArchive.kt): #2603 and #2609 (10 and 11 Dec 2026) for Social Club 2.4.0.319. The phone's launcher was 1.0.110.3150 on 1 Dec and 1.0.111.3202 with Social Club 2.4.0.319 (Chromium 143) on 11 Dec, from its own logs."
+    track: [2520, 2552, 2603, 2609]
     keywords: [Adreno 830, A830, 8 Elite, Fold 7, Fold7, SM-F966, Samsung, Activation Required, Rockstar, GTA,
                Enhanced, vkd3d, D3D12, DirectX 12, thermal, headroom, adaptive, FPS limiter, frame cap, power control,
-               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO]
+               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO, Social Club, helper archive, sign-in,
+               launcher]
     why: >-
       The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
       notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation
@@ -99,6 +101,21 @@ projects:
       lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild
       (STATE open item 6, the lean build).
 
+  - id: valve-proton
+    name: Proton (Valve)
+    forge: github
+    repo: ValveSoftware/Proton
+    tier: b
+    learned:
+      - "Not what the phone runs: GameNative builds its own Proton (GameNative/proton-wine). Read here for reports of Rockstar's launcher under Wine on desktop Linux, all [report] and none from a phone."
+    track: [10125]
+    keywords: [Rockstar Games Launcher, Rockstar, Social Club, SocialClubHelper, GTA V, Grand Theft Auto V, CEF,
+               Chromium, sign-in, sign in, blank, arm64ec]
+    why: >-
+      Rockstar's launcher stopped at a sign-in page with no form on the phone (11 Dec 2026; kit/gamenative/README,
+      patches 0049 and 0050; kit/wine patch 0014). A fix or work-around reported here for the launcher's browser
+      is a candidate for WINE_F7_CEF_ARGS or a Wine patch.
+
   - id: fex
     name: FEX
     forge: github
@@ -107,7 +124,10 @@ projects:
     known: {release: FEX-2611, note: "GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 on master)."}
     learned:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
-    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model]
+      - "Settings are read in layers and the environment (FEX_...) is on top of the per-program files (AppConfig/<program>.json): FEXCore/Source/Interface/Config/Config.cpp, LoadOrder; defaults and their warnings are in Config.json.in (read at 80efa77, 13 Dec 2026; kit/wine/INSTALLER-SPEED.md). A per-program file changes nothing while the same setting is in the environment."
+      - "On Windows the per-program file is named after the program's file name and opened through a DOS path with OBJ_CASE_INSENSITIVE, under the folder WINEHOMEDIR names (Source/Common/Config.cpp, Source/Windows/Common/WinAPI/IO.cpp, read at 80efa77, 13 Dec 2026), so under Wine a file in another letter case is found. GameNative's own FEX build is unread (kit/wine/INSTALLER-USB-AND-MEMORY.md)."
+    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model, AppConfig, SMCChecks, Multiblock,
+               "x87", "code cache"]
     why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
 
   - id: vkd3d-proton
@@ -146,8 +166,9 @@ projects:
     known: {release: wine-11.23}
     learned:
       - "Read through WineHQ's official GitHub mirror (tags and the master branch): gitlab.winehq.org refuses automated reading (settings.yaml refused_hosts). Merge requests live only on gitlab.winehq.org."
-    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust]
-    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
+      - "Fixed bugs are listed per release in ANNOUNCE.md at each tag, which names a bug's title without opening bugs.winehq.org. Two fixes newer than F7 Wine's base were taken into patch 0016: f4c5b04148 (11.16, bug 58698, a 2 GB free piece in a 32-bit program) and a811297907 (11.14, bug 60000, a byte-order mark in binary fopen)."
+    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust, wow64, "large address", memfd, "ccs=", "Inno Setup"]
+    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing. Since 13 Dec also: fixes for 32-bit installers under the new WoW64, which F7 Wine's base (11.0) predates (kit/wine/INSTALLER-HANG.md)."
 
   # ---------------------------------------------------------------- GPU drivers for the Adreno 830
   - id: mesa
@@ -222,3 +243,35 @@ projects:
       - "An x86-64 PC recompile; no project ships an Android build of it, and a Triforce or HOOKSHOT-ARM NDK port is on the do-not-build list (STATE)."
     keywords: [ARM64, aarch64, Android, Adreno, Snapdragon]
     why: "Watch only for an ARM64 or Android target: the PC build does not run on the phone."
+
+  # ---------------------------------------------------------------- Repacked installers (FreeArc archives)
+  - id: arc-unpacker
+    name: arc-unpacker (installs FitGirl-style repacks)
+    forge: github
+    repo: JoeyKhd/arc-unpacker
+    tier: b
+    learned:
+      - "Its src/fgcrc.rs gives the CRC-32 of FitGirl's modified unarc.dll: zlib's, with the reflected polynomial 0x0895171B; F7 Wine 7026 (patch 0023) reads such archives because of it (staged IHD61, 14 Dec 2026)."
+      - "Its src/format.rs reads a FreeArc archive's footer, directory and both checksum kinds; src/setup_script.rs reads ISDone's ISArcExtract call (FitGirl passes the unarc.dll path in the password slot)."
+    keywords: [unarc, FreeArc, ISDone, ISArcExtract, CRC, checksum, footer, resume, partial, password, Wine]
+    why: "A change to how it reads FitGirl's archives or ISDone's calls may mean the same change in F7 Wine's pick-up (kit/wine/patches/0023)."
+
+  - id: unfit
+    name: unfit (FitGirl repacks on Linux via Wine)
+    forge: github
+    repo: 0x031145/unfit
+    tier: c
+    learned:
+      - "Its README: stock unarc rejects FitGirl's .bin archives with 'descriptor failed CRC check', so only FitGirl's own unarc.dll unpacks them (staged IHD61, 14 Dec 2026)."
+    keywords: [unarc, FreeArc, CRC, Wine, ISDone]
+    why: "Another account of running FitGirl's unarc.dll under Wine: what fails there may fail on the phone."
+
+  - id: freearc-067
+    name: FreeArc 0.67 sources (mirror)
+    forge: github
+    repo: mirror/freearc
+    tier: c
+    learned:
+      - "The FreeArc 0.67 alpha sources. Unarc/ArcProcess.h: -o- skips an existing file before -o+ and before asking; ArcCommand.h: names matched alone; ArcStructure.h: the footer's descriptor CRC is the file's last 4 bytes, as in 0.60 (staged IHD62, 14 Dec 2026)."
+    keywords: [unarc, accept_file, outfile_open, footer, CRC]
+    why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."

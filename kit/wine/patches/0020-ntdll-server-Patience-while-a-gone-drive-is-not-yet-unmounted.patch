@@ -1,0 +1,288 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 21:50:00 +0000
+Subject: [PATCH] ntdll, server: Patience while a drive that is gone is not yet
+ unmounted (F7 builds).
+
+Between a drive leaving the port and Android unmounting it the mount point
+is still there, and every read or lookup that needs the device fails.
+Android's volume daemon can take up to about a minute over this when other
+programs hold the drive (rounds of signals, five seconds apart, for each of
+its mount points). The drive mode of the previous patch gave up after ten
+seconds in that state, and an open in it failed at once.
+
+With WINE_F7_DETACH set:
+
+- a read or an open by name that fails with a device error (EIO, ENODEV,
+  ENXIO, ENOTCONN, ESTALE, ENOMEDIUM) is tried again for two minutes while
+  the mount point is there; a file that is merely missing keeps ten seconds;
+- an open or attribute query on the drive's letter that fails with a device
+  status is tried again for the same two minutes; one that fails as "not
+  found" asks the drive first, with a direct read of one block of a file
+  read before, and is tried again only if the drive does not answer;
+- the server reports EIO on an open as STATUS_DEVICE_NOT_READY, not as an
+  access violation.
+
+process.start says "f7":20. Unset, nothing changes.
+---
+ dlls/kernelbase/f7diag.c |   2 +-
+ dlls/ntdll/unix/file.c   | 120 ++++++++++++++++++++++++++++++++-------
+ server/fd.c              |   2 +
+ 3 files changed, 103 insertions(+), 21 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index cb22538..da6141c 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1178,7 +1178,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":19,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":20,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/ntdll/unix/file.c b/dlls/ntdll/unix/file.c
+index 9bcfc45..0d6edea 100644
+--- a/dlls/ntdll/unix/file.c
++++ b/dlls/ntdll/unix/file.c
+@@ -2213,6 +2213,56 @@ static BOOL f7_drive_present(void)
+     return !prefix || !access( prefix, F_OK );
+ }
+ 
++/* F7: the seconds between a drive going and Android unmounting it. The mount point is still there and
++ * every read and lookup that needs the device fails. Android's volume daemon takes up to about a minute to
++ * take such a drive away when other programs hold it (four rounds of signals, five seconds apart, for each
++ * of its mount points), so errors from the device get two minutes; a file that is merely missing gets ten
++ * seconds, as before. */
++#define F7_TRIES_MISSING 20
++#define F7_TRIES_DEVICE  240
++
++static BOOL f7_device_errno( int err )
++{
++    switch (err)
++    {
++    case EIO:
++    case ENODEV:
++    case ENXIO:
++    case ENOTCONN:
++    case ESTALE:
++#ifdef ENOMEDIUM
++    case ENOMEDIUM:
++#endif
++        return TRUE;
++    }
++    return FALSE;
++}
++
++/* a file on the drive that was read before: the drive is asked through it */
++static char *f7_probe_path;
++
++/* does the drive answer? One block of that file is read past the cache, so a drive that is gone but not
++ * yet unmounted says so; anything else (no such file yet, no direct reads on this filesystem) counts as yes */
++static BOOL f7_drive_answers(void)
++{
++    BOOL ok = TRUE;
++#ifdef O_DIRECT
++    char *path = f7_probe_path;
++    void *buffer;
++    int fd;
++
++    if (!path) return TRUE;
++    if ((fd = open( path, O_RDONLY | O_DIRECT | O_CLOEXEC )) == -1) return !f7_device_errno( errno );
++    if (!posix_memalign( &buffer, 4096, 4096 ))
++    {
++        if (pread( fd, buffer, 4096, 0 ) == -1) ok = !f7_device_errno( errno );
++        free( buffer );
++    }
++    close( fd );
++#endif
++    return ok;
++}
++
+ /* wait until the drive is back; TRUE if it had been away */
+ static BOOL f7_wait_for_drive( const char *what )
+ {
+@@ -2235,19 +2285,26 @@ static BOOL f7_wait_for_drive( const char *what )
+ /* open a file or directory on the drive by name, waiting while the drive is away */
+ static int f7_open_real( const char *path, int flags )
+ {
+-    int fd, failures = 0;
++    int fd, err, failures = 0, said = 0;
+ 
+     for (;;)
+     {
+         if ((fd = open( path, flags | O_CLOEXEC )) != -1) return fd;
+-        if (errno == EINTR) continue;
++        if ((err = errno) == EINTR) continue;
+         if (f7_wait_for_drive( path ))
+         {
+             failures = 0;
+             continue;
+         }
+-        /* the drive is there and the file cannot be opened: ten seconds, then give up */
+-        if (++failures >= 20) return -1;
++        /* the drive is there and the file cannot be opened: ten seconds for a missing file, two minutes
++         * for a device that answers with errors, then give up */
++        if (f7_device_errno( err ) && !said++)
++            MESSAGE( "f7detach: the drive answers with errors, waiting for it (%s)\n", path );
++        if (++failures >= (f7_device_errno( err ) ? F7_TRIES_DEVICE : F7_TRIES_MISSING))
++        {
++            errno = err;
++            return -1;
++        }
+         usleep( 500000 );
+     }
+ }
+@@ -2305,7 +2362,7 @@ static NTSTATUS f7_detached_read( HANDLE handle, int fd, void *buffer, ULONG len
+     BOOL use_pos = !offset || offset->QuadPart == FILE_USE_FILE_POINTER_POSITION;
+     NTSTATUS status = STATUS_SUCCESS;
+     struct stat st, real_st;
+-    int real = -1, failures = 0;
++    int real = -1, failures = 0, err, said = 0;
+     UINT total = 0;
+     off_t pos;
+     char *path;
+@@ -2341,8 +2398,8 @@ static NTSTATUS f7_detached_read( HANDLE handle, int fd, void *buffer, ULONG len
+             continue;
+         }
+         if (!got) break;  /* end of file */
+-        if (errno == EINTR) continue;
+-        if (errno == EFAULT)
++        if ((err = errno) == EINTR) continue;
++        if (err == EFAULT)
+         {
+             status = STATUS_ACCESS_VIOLATION;
+             break;
+@@ -2351,14 +2408,24 @@ static NTSTATUS f7_detached_read( HANDLE handle, int fd, void *buffer, ULONG len
+         close( real );
+         real = -1;
+         if (f7_wait_for_drive( path )) failures = 0;
+-        else if (++failures >= 20)
++        else
+         {
+-            status = STATUS_DEVICE_NOT_READY;
+-            break;
++            if (f7_device_errno( err ) && !said++)
++                MESSAGE( "f7detach: the drive answers with errors, waiting for it (%s)\n", path );
++            if (++failures >= (f7_device_errno( err ) ? F7_TRIES_DEVICE : F7_TRIES_MISSING))
++            {
++                status = STATUS_DEVICE_NOT_READY;
++                break;
++            }
++            usleep( 500000 );
+         }
+-        else usleep( 500000 );
+     }
+     if (real != -1) close( real );
++    if (!status && total && !f7_probe_path)
++    {
++        char *probe = strdup( path );
++        if (probe && InterlockedCompareExchangePointer( (void **)&f7_probe_path, probe, NULL )) free( probe );
++    }
+     free( path );
+     if (status) return status;
+ 
+@@ -2427,8 +2494,8 @@ static BOOL f7_detach_gate( const OBJECT_ATTRIBUTES *attr )
+     return TRUE;
+ }
+ 
+-/* did an open on the drive fail because the drive went away? */
+-static BOOL f7_detach_lost( NTSTATUS status )
++/* did an open on the drive fail because the drive went away, or is going? TRUE: try it again */
++static BOOL f7_detach_lost( NTSTATUS status, int *tries )
+ {
+     if (!status) return FALSE;
+     if (!f7_drive_present()) return TRUE;
+@@ -2438,11 +2505,21 @@ static BOOL f7_detach_lost( NTSTATUS status )
+     case STATUS_NO_SUCH_DEVICE:
+     case STATUS_NO_MEDIA_IN_DEVICE:
+     case STATUS_IO_DEVICE_ERROR:
+-        /* the drive may be on its way out: look again in a moment */
+-        usleep( 1500000 );
+-        return !f7_drive_present();
++        break;
++    case STATUS_OBJECT_NAME_NOT_FOUND:
++    case STATUS_OBJECT_PATH_NOT_FOUND:
++    case STATUS_NO_SUCH_FILE:
++        /* a lookup on a drive that is on its way out fails like a missing file: ask the drive itself */
++        if (f7_drive_answers()) return FALSE;
++        break;
++    default:
++        return FALSE;
+     }
+-    return FALSE;
++    /* the drive is there but answers with errors: Android has not unmounted it yet */
++    if (++*tries > F7_TRIES_DEVICE) return FALSE;
++    if (*tries == 1) MESSAGE( "f7detach: the drive answers with errors, waiting for it (a file is being opened)\n" );
++    usleep( 500000 );
++    return TRUE;
+ }
+ 
+ static NTSTATUS server_get_name_info( HANDLE handle, FILE_NAME_INFORMATION *info, LONG *name_len )
+@@ -5292,12 +5369,13 @@ NTSTATUS WINAPI NtCreateFile( HANDLE *handle, ACCESS_MASK access, OBJECT_ATTRIBU
+ {
+     BOOL gated = f7_detach_gate( attr );
+     NTSTATUS status;
++    int tries = 0;
+ 
+     for (;;)
+     {
+         status = create_file_once( handle, access, attr, io, alloc_size, attributes, sharing,
+                                    disposition, options, ea_buffer, ea_length );
+-        if (!gated || !f7_detach_lost( status )) return status;
++        if (!gated || !f7_detach_lost( status, &tries )) return status;
+         f7_detach_gate( attr );
+     }
+ }
+@@ -5426,6 +5504,7 @@ NTSTATUS WINAPI NtQueryFullAttributesFile( const OBJECT_ATTRIBUTES *attr,
+     UNICODE_STRING nt_name;
+     OBJECT_ATTRIBUTES new_attr = *attr;
+     BOOL f7_gated = f7_detach_gate( attr );
++    int f7_tries = 0;
+ 
+ f7_again:
+     new_attr = *attr;
+@@ -5444,7 +5523,7 @@ f7_again:
+     else WARN( "%s not found (%x)\n", debugstr_us(attr->ObjectName), status );
+     free( unix_name );
+     free( nt_name.Buffer );
+-    if (f7_gated && f7_detach_lost( status ))
++    if (f7_gated && f7_detach_lost( status, &f7_tries ))
+     {
+         f7_detach_gate( attr );
+         goto f7_again;
+@@ -5463,6 +5542,7 @@ NTSTATUS WINAPI NtQueryAttributesFile( const OBJECT_ATTRIBUTES *attr, FILE_BASIC
+     UNICODE_STRING nt_name;
+     OBJECT_ATTRIBUTES new_attr = *attr;
+     BOOL f7_gated = f7_detach_gate( attr );
++    int f7_tries = 0;
+ 
+ f7_again:
+     new_attr = *attr;
+@@ -5481,7 +5561,7 @@ f7_again:
+     else WARN( "%s not found (%x)\n", debugstr_us(attr->ObjectName), status );
+     free( unix_name );
+     free( nt_name.Buffer );
+-    if (f7_gated && f7_detach_lost( status ))
++    if (f7_gated && f7_detach_lost( status, &f7_tries ))
+     {
+         f7_detach_gate( attr );
+         goto f7_again;
+diff --git a/server/fd.c b/server/fd.c
+index 403d8a6..3a45376 100644
+--- a/server/fd.c
++++ b/server/fd.c
+@@ -2132,6 +2132,8 @@ struct fd *open_fd( struct fd *root, const char *name, struct unicode_str nt_nam
+             /* check for trailing slash on file path */
+             if ((errno == ENOENT || (errno == ENOTDIR && !(options & FILE_DIRECTORY_FILE))) && name[strlen(name) - 1] == '/')
+                 set_error( STATUS_OBJECT_NAME_INVALID );
++            else if (errno == EIO && f7_detach_wanted())
++                set_error( STATUS_DEVICE_NOT_READY );  /* F7: a drive on its way out; the client waits */
+             else
+                 file_set_error();
+             goto error;
+-- 
+2.43.0
+

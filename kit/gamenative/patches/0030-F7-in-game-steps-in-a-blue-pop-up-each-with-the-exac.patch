@@ -1,0 +1,206 @@
+From 21bd6fba85caf2429b723b42a7bda9a5a319ca08 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:30:02 +0000
+Subject: [PATCH] F7: in-game steps in a blue pop-up, each with the exact menu
+ path
+
+---
+ .../main/java/app/gamenative/f7/F7Guide.kt    | 68 +++++++++++++++
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 87 +++++++++++--------
+ 2 files changed, 120 insertions(+), 35 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Guide.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+new file mode 100644
+index 0000000..39f3de6
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -0,0 +1,68 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.graphics.Color
++import android.graphics.Typeface
++import android.graphics.drawable.GradientDrawable
++import android.util.TypedValue
++import android.view.ViewGroup
++import android.widget.Button
++import android.widget.LinearLayout
++import android.widget.ScrollView
++import android.widget.TextView
++
++/**
++ * F7 build: the pop-up for anything the owner must set inside GTA V itself. A light blue a little darker
++ * than sky blue, white text; each step names the exact path through the game's menus, what to set, and why.
++ */
++object F7Guide {
++    /** One thing to set in the game: [path] through the menus, [set] the value, [why] one short reason. */
++    data class Step(val path: String, val set: String, val why: String = "")
++
++    private val BACKGROUND = Color.rgb(0x3A, 0x8E, 0xD4) // sky blue (#87CEEB) taken darker, so white text reads
++    private val PATH_BACKGROUND = Color.argb(0x33, 0x00, 0x20, 0x50)
++
++    @JvmStatic
++    fun show(activity: Activity, title: String, intro: String, steps: List<Step>, footer: String = "") {
++        if (activity.isFinishing || activity.isDestroyed) return
++        activity.runOnUiThread {
++            fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt()
++            fun text(s: String, sp: Float, bold: Boolean = false) = TextView(activity).apply {
++                text = s
++                setTextColor(Color.WHITE)
++                setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
++                if (bold) setTypeface(typeface, Typeface.BOLD)
++                setLineSpacing(0f, 1.15f)
++            }
++            val column = LinearLayout(activity).apply {
++                orientation = LinearLayout.VERTICAL
++                setPadding(dp(20), dp(18), dp(20), dp(8))
++            }
++            column.addView(text(title, 20f, bold = true))
++            if (intro.isNotEmpty()) column.addView(text(intro, 15f).apply { setPadding(0, dp(8), 0, dp(4)) })
++            steps.forEachIndexed { i, step ->
++                val card = LinearLayout(activity).apply {
++                    orientation = LinearLayout.VERTICAL
++                    setPadding(dp(12), dp(10), dp(12), dp(10))
++                    background = GradientDrawable().apply { setColor(PATH_BACKGROUND); cornerRadius = dp(10).toFloat() }
++                }
++                card.addView(text("${i + 1}. ${step.path}", 15f, bold = true))
++                card.addView(text("Set: ${step.set}", 16f).apply { setPadding(0, dp(4), 0, 0) })
++                if (step.why.isNotEmpty()) card.addView(text(step.why, 13.5f).apply { alpha = 0.92f; setPadding(0, dp(4), 0, 0) })
++                column.addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
++            }
++            if (footer.isNotEmpty()) column.addView(text(footer, 13.5f).apply { alpha = 0.92f; setPadding(0, dp(12), 0, 0) })
++            val scroll = ScrollView(activity).apply { addView(column) }
++            val dialog = AlertDialog.Builder(activity)
++                .setView(scroll)
++                .setPositiveButton("Got it", null)
++                .create()
++            dialog.window?.setBackgroundDrawable(GradientDrawable().apply { setColor(BACKGROUND); cornerRadius = dp(18).toFloat() })
++            dialog.setOnShowListener {
++                dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply { setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }
++            }
++            dialog.show()
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 1661e3b..5bca1b9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -202,22 +202,19 @@ object F7Tests {
+         }
+     }
+ 
+-    /** GTA V's own aim settings. Names as players' guides give them; check the exact words in the game. */
+-    private fun aimAdvice(activity: Activity) {
+-        AlertDialog.Builder(activity)
+-            .setTitle("GTA V's own aim settings")
+-            .setMessage(
+-                "Pause › Settings, then the controls and first-person pages (the labels below are from players' guides; the game's own words may differ a little).\n\n" +
+-                    "1. Targeting mode: Assisted Aim (Full or Partial) snaps to targets on the left trigger. The surest help at 20–30 fps; Free Aim is the hardest.\n" +
+-                    "2. First-person aim dead zone: lowest, when the app's Precise or Very precise curve is on (the app now does the dead zone).\n" +
+-                    "3. First-person look and aim sensitivity: start around a third to 40 %; lower if you overshoot.\n" +
+-                    "4. First-person aim acceleration: lower it for precise line-ups (high values speed up the longer you hold).\n" +
+-                    "5. Change one thing at a time, then play the same stretch.\n\n" +
+-                    "Most of the trouble at 16–21 fps is the frame rate: each frame shows the aim 50–60 ms late. The Cool 30 profile is the other half of the fix.",
+-            )
+-            .setPositiveButton("OK", null)
+-            .show()
+-    }
++    /** GTA V's own aim settings; labels from players' guides to Enhanced, unchecked in the game. */
++    private fun aimAdvice(activity: Activity) = F7Guide.show(
++        activity,
++        "GTA V aim settings",
++        "In the game press Start, then follow the path. Change one, play the same fight, then the next.",
++        listOf(
++            F7Guide.Step("Pause › Settings › Controls › Targeting Mode", "Assisted Aim - Full (or Partial)", "Snaps to targets on the left trigger: the surest help at 20–30 fps."),
++            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Deadzone", "lowest", "The app's Precise curve now does the dead zone; the game's would swallow its slow start."),
++            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Sensitivity", "about 30–40 %", "Lower if you overshoot."),
++            F7Guide.Step("Pause › Settings › Controls › First Person Aim/Look Acceleration", "lower, about 25–50 %", "High values speed up the longer you hold: hard for small line-ups."),
++        ),
++        "If the first-person lines are not under Controls, look under Settings › Camera. At 16–21 fps each frame shows your aim 50–60 ms late: the Cool 30 profile is the other half of the fix.",
++    )
+ 
+     private fun showSound(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+@@ -280,7 +277,11 @@ object F7Tests {
+                             if (changed.size > 1) "Changed ${changed.size} things at once: a run then cannot say which helped. " + notes.joinToString(" ")
+                             else notes.joinToString(" ").ifEmpty { "Nothing changed." }
+                         }.getOrElse { "Tests not changed: ${it.message ?: it.javaClass.simpleName}" }
+-                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                        val res540 = tests.indexOfFirst { it.id == "res540" }
++                        withContext(Dispatchers.Main) {
++                            SnackbarManager.show(message)
++                            if (res540 >= 0 && checked[res540] && !before[res540]) res540Guide(activity)
++                        }
+                     }
+                 }
+                 .setNeutralButton("What each does") { _, _ ->
+@@ -391,29 +392,45 @@ object F7Tests {
+                 F7Trace.step("F7 profile", if (cool) "cool30" else if (play) "play" else "diagnose")
+                 (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+-                    (if (cool) " Renders 960x540 (FSR to 1280x720), 60 Hz, dim, heat step. In the game set Resolution 960x540 and leave its own upscaling off." else "")
++                    (if (cool) " Renders 960x540 (FSR to 1280x720), 60 Hz, dim, heat step. Now set the game to match (the blue pop-up)." else "")
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+-            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++            withContext(Dispatchers.Main) {
++                SnackbarManager.show(message)
++                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { res540Guide(it) }
++            }
+         }
+     }
+ 
+     /** GTA V's own settings the app cannot set; one change per cool session, judged from the F7 perf lines. */
+-    private fun inGame(activity: Activity) {
+-        AlertDialog.Builder(activity)
+-            .setTitle("GTA V settings to try, one per session")
+-            .setMessage(
+-                "Settings › Graphics in the game. Leave everything else as it is; change one, play the same stretch 10 minutes, compare the F7 perf lines.\n\n" +
+-                    "1. Upscaling: FSR, Balanced (Steam Deck players hold 30 this way). Not together with the app's 960x540 test.\n" +
+-                    "2. Texture Quality: Normal (memory: RAM already reads 11.6–12.8 GB).\n" +
+-                    "3. Shadow Quality: Normal, Soft Shadows: Sharp.\n" +
+-                    "4. Grass Quality: Normal.\n" +
+-                    "5. Reflection Quality: Normal, Reflection MSAA off, MSAA off.\n" +
+-                    "6. Population Density and Variety, Distance Scaling: lower by a third.\n" +
+-                    "Keep VSync off and any ray tracing off. Frame generation: off (it adds latency and work).",
+-            )
+-            .setPositiveButton("OK", null)
+-            .show()
+-    }
++    private fun inGame(activity: Activity) = F7Guide.show(
++        activity,
++        "GTA V settings to try",
++        "In the game press Start (the pause menu), then follow the path. Change one per cool session, play the same stretch 10 minutes, then send the trace.",
++        listOf(
++            F7Guide.Step("Pause › Settings › Graphics › Upscaling (FSR)", "FSR, Balanced", "Steam Deck players hold 30 this way. Not together with the app's 960x540 test or the Cool 30 profile."),
++            F7Guide.Step("Pause › Settings › Graphics › Texture Quality", "Normal", "Less memory; the phone already reads 11.6–12.8 GB in use."),
++            F7Guide.Step("Pause › Settings › Graphics › Shadow Quality, then Soft Shadows", "Normal, then Sharp", "Shadows are a large share of the GPU's work."),
++            F7Guide.Step("Pause › Settings › Graphics › Grass Quality", "Normal"),
++            F7Guide.Step("Pause › Settings › Graphics › Reflection Quality, Reflection MSAA, MSAA", "Normal, Off, Off"),
++            F7Guide.Step("Pause › Settings › Graphics › Population Density, Population Variety, Distance Scaling", "each slider back by a third"),
++            F7Guide.Step("Pause › Settings › Graphics › VSync, ray tracing, frame generation", "all Off", "The app's cap paces 30; ray tracing and frame generation add work and delay."),
++        ),
++        "Most labels match GTA V on PC; if Enhanced moved one, look under Settings › Advanced Graphics.",
++    )
++
++    /** What the Cool 30 profile and the 960x540 test need inside the game. */
++    @JvmStatic
++    fun res540Guide(activity: Activity) = F7Guide.show(
++        activity,
++        "Now set GTA V to match",
++        "The app now draws the game at 960x540 and upscales it to 1280x720. The game must render the same size, or it renders more than the app shows.",
++        listOf(
++            F7Guide.Step("Pause › Settings › Graphics › Resolution", "960x540", "If 960x540 is not listed, pick the smallest 16:9 size."),
++            F7Guide.Step("Pause › Settings › Graphics › Upscaling (FSR)", "Off", "The app's FSR already upscales; two upscalers waste work."),
++            F7Guide.Step("Pause › Settings › Graphics › VSync", "Off"),
++        ),
++        "Do this once; it stays until you change it. To undo: Back to baseline here, then Resolution 1280x720 in the game.",
++    )
+ 
+     private fun baseline(context: Context, appId: String, gameId: Int) {
+         CoroutineScope(Dispatchers.IO).launch {
+-- 
+2.43.0
+

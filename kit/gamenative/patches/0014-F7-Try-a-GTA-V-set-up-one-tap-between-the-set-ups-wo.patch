@@ -1,0 +1,213 @@
+From bdeb1dca9fd38c026718f40becbfa1b531a559ec Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 00:16:18 +0000
+Subject: [PATCH] F7: Try a GTA V set-up, one tap between the set-ups worth
+ trying
+
+A new entry at the top of GTA V's menu (F7 build, Enhanced and Legacy):
+six set-ups, A to F, across Wine (7014 or GameNative's own), display
+server (Gamescope or X11) and Steam route (Valve's client or Bionic
+Steam). Each keeps Turnip Gen8 V30, VKD3D Feature Level 12_0 and every
+other setting, and touches neither the game's files nor the prefix.
+The dialog shows the set-up in use; the choice goes to the launch trace.
+---
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 113 ++++++++++++++++++
+ .../gamenative/ui/enums/AppOptionMenuType.kt  |   1 +
+ .../library/appscreen/SteamAppScreen.kt       |   7 ++
+ .../library/components/GameOptionsPanel.kt    |   3 +
+ app/src/main/res/values/strings.xml           |   1 +
+ 5 files changed, 125 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Setups.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+new file mode 100644
+index 000000000..a9d4f682c
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -0,0 +1,113 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.contents.ContentsManager
++import com.winlator.core.KeyValueSet
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: one tap to switch GTA V's container between the set-ups worth trying first, from the game's
++ * menu ("Try a GTA V set-up"). Each set-up changes only the settings named in it; the game's files, the
++ * Wine prefix and every other setting stay. The choice is written to the launch trace.
++ */
++object F7Setups {
++    private const val EXTRA = "f7Setup"
++    private const val F7_WINE = "proton-11.0-2-arm64ec-7014"
++
++    private data class Setup(
++        val id: String,
++        val title: String,
++        val wine: String?,          // null: keep the container's
++        val display: String,
++        val bionicSteam: Boolean,
++    )
++
++    private fun setups() = listOf(
++        Setup("A", "A · The probe's set-up (2 Dec): Wine 7014, Gamescope, Valve's Steam client", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, false),
++        Setup("B", "B · A on X11 (Wine started there in this app)", F7_WINE, Container.DISPLAY_SERVER_X11, false),
++        Setup("C", "C · A with Bionic Steam (the game starts without Valve's Windows client)", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, true),
++        Setup("D", "D · C on X11", F7_WINE, Container.DISPLAY_SERVER_X11, true),
++        Setup("E", "E · GameNative's own Wine (${Container.DEFAULT_WINE_VERSION}), Gamescope, Valve's client", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_GAMESCOPE, false),
++        Setup("F", "F · E on X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
++    )
++
++    /** Shown only in the F7 build, for GTA V Enhanced and Legacy. */
++    @JvmStatic
++    fun applies(context: Context, gameId: Int): Boolean =
++        context.packageName.endsWith(".f7") && (gameId == F7Defaults.GTA_V_ENHANCED || gameId == F7Defaults.GTA_V_LEGACY)
++
++    @JvmStatic
++    fun show(context: Context, appId: String, gameId: Int) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
++            .filterIsInstance<Activity>().firstOrNull()
++        if (activity == null || activity.isFinishing || activity.isDestroyed) return
++        CoroutineScope(Dispatchers.Main).launch {
++            val current = withContext(Dispatchers.IO) {
++                runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA, "") }.getOrDefault("")
++            }
++            val list = setups()
++            var picked = list.indexOfFirst { it.id == current }
++            AlertDialog.Builder(activity)
++                .setTitle("Try a GTA V set-up" + if (current.isNotEmpty()) " (now: $current)" else "")
++                .setSingleChoiceItems(list.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    if (picked >= 0) apply(context, appId, gameId, list[picked])
++                }
++                .setNeutralButton("How to choose") { _, _ ->
++                    SnackbarManager.show(
++                        "Start cool, one set-up per try, A first. After a failed try, send Download/F7/launch-trace.txt. " +
++                            "Driver Turnip Gen8 V30, VKD3D 12_0 and the FPS cap stay in every set-up.",
++                    )
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun apply(context: Context, appId: String, gameId: Int, setup: Setup) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching {
++                val container = ContainerUtils.getOrCreateContainer(context, appId)
++                val data = ContainerUtils.toContainerData(container)
++                val wine = setup.wine ?: data.wineVersion
++                if (wine != Container.DEFAULT_WINE_VERSION) {
++                    val contents = ContentsManager(context).apply { syncContents() }
++                    if (contents.getProfileByEntryName(wine) == null) {
++                        return@runCatching "Set-up ${setup.id} needs Wine $wine: install it first (Settings › Contents)"
++                    }
++                }
++                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", "Turnip Gen8 V30") }
++                val dx = KeyValueSet(data.dxwrapperConfig).apply { put("vkd3dFeatureLevel", "12_0") }
++                val updated = data.copy(
++                    wineVersion = wine,
++                    displayServer = setup.display,
++                    graphicsDriver = "Wrapper",
++                    graphicsDriverConfig = driver.toString(),
++                    dxwrapper = if (gameId == F7Defaults.GTA_V_ENHANCED) "vkd3d" else data.dxwrapper,
++                    dxwrapperConfig = dx.toString(),
++                    launchRealSteam = !setup.bionicSteam,
++                    launchBionicSteam = setup.bionicSteam,
++                    steamType = Container.STEAM_TYPE_NORMAL,
++                )
++                container.putExtra(EXTRA, setup.id)
++                ContainerUtils.applyToContainer(context, container, updated)
++                F7Trace.step(
++                    "F7 set-up ${setup.id}",
++                    "game=$gameId wine=${data.wineVersion}->$wine display=${data.displayServer}->${setup.display} " +
++                        "bionicSteam=${data.launchBionicSteam}->${setup.bionicSteam}",
++                )
++                "Set-up ${setup.id} applied. Press Play when the phone is cool."
++            }.getOrElse { "Set-up ${setup.id} not applied: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+index 556bfefa2..2890bdc3c 100644
+--- a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
++++ b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
+@@ -44,6 +44,7 @@ enum class AppOptionMenuType(@StringRes val title: Int) {
+     ManageMods(R.string.option_manage_mods),
+     ChangeBranch(R.string.change_branch),
+     ShowCdKey(R.string.option_show_cd_key),
++    F7Setups(R.string.option_f7_setups),
+     ChangePreferredCopy(R.string.change_preferred_copy),
+     AddToFavorites(R.string.option_add_to_favorites),
+     RemoveFromFavorites(R.string.option_remove_from_favorites),
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+index 420dc3996..a8dad4e07 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+@@ -980,6 +980,13 @@ class SteamAppScreen : BaseAppScreen() {
+             ),
+         )
+ 
++        if (app.gamenative.f7.F7Setups.applies(context, gameId)) {
++            options += AppMenuOption(
++                AppOptionMenuType.F7Setups,
++                onClick = { app.gamenative.f7.F7Setups.show(context, appId, gameId) },
++            )
++        }
++
+         if (!isInstalled || isDownloadInProgress) {
+             return options
+         }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+index bda169d76..c4fbf3445 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
+@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.CallSplit
+ import androidx.compose.material.icons.automirrored.filled.Help
+ import androidx.compose.material.icons.automirrored.filled.OpenInNew
+ import androidx.compose.material.icons.filled.AltRoute
++import androidx.compose.material.icons.filled.Tune
+ import androidx.compose.material.icons.filled.Apps
+ import androidx.compose.material.icons.filled.ArrowDownward
+ import androidx.compose.material.icons.filled.ArrowUpward
+@@ -409,6 +410,7 @@ private fun getIconForOption(type: AppOptionMenuType): ImageVector {
+         AppOptionMenuType.ManageMods -> Icons.Default.Extension
+         AppOptionMenuType.ChangeBranch -> Icons.AutoMirrored.Filled.CallSplit
+         AppOptionMenuType.ShowCdKey -> Icons.Default.Link
++        AppOptionMenuType.F7Setups -> Icons.Default.Tune
+         AppOptionMenuType.ChangePreferredCopy -> Icons.Filled.Face4
+         AppOptionMenuType.AddToFavorites -> Icons.Filled.StarOutline
+         AppOptionMenuType.RemoveFromFavorites -> Icons.Filled.Star
+@@ -426,6 +428,7 @@ private fun groupOptions(options: List<AppMenuOption>): Map<OptionCategory, List
+         when (option.optionType) {
+             // Quick Actions
+             AppOptionMenuType.Optimize,
++            AppOptionMenuType.F7Setups,
+             AppOptionMenuType.EditContainer,
+             AppOptionMenuType.RunContainer,
+             AppOptionMenuType.AiDebugRun,
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 86eca498f..b6238fa17 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -2522,6 +2522,7 @@
+     <string name="option_force_cloud_sync">Force cloud sync</string>
+     <string name="option_browse_online_saves">Browse online saves</string>
+     <string name="option_show_cd_key">Show CD key</string>
++    <string name="option_f7_setups">Try a GTA V set-up</string>
+     <string name="cd_key_title">CD key</string>
+     <string name="cd_key_asking">Asking Steam for the CD key</string>
+     <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
+-- 
+2.43.0
+

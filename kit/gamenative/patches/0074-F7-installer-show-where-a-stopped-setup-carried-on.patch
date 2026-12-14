@@ -1,0 +1,466 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 18:00:00 +0000
+Subject: [PATCH] F7 installer: show where a stopped setup carried on, and what
+ was not written again
+
+F7 Wine 7027 compares what a setup writes over a file with the file and
+writes only from the first byte that is missing or differs, and it ends a
+call of unarc.dll that missed its own end. The strip's Resume line and the
+Diag summary now read its events:
+
+- resume.rest with "same": "carrying on where it stopped", then how much was
+  found the same and not written again (resume.same) and the file and byte
+  where writing began again (resume.spot), with the reason;
+- a call the wrapper leaves alone but that runs over the file layer
+  (resume.run with "same") is no longer shown as "not picked up";
+- resume.unstuck: the unpacker missed its own end, Wine ended the call;
+- the headline says when the session's Wine is older than 7027.
+
+The sheet's words for files of an earlier try say what 7027 does, tell the
+owner not to stop with the setup's own Cancel, and offer 7027 when an older
+F7 Wine is set.
+---
+ .../java/app/gamenative/f7/F7DiagRules.kt     |   2 +-
+ .../java/app/gamenative/f7/F7Installer.kt     |   3 +-
+ .../app/gamenative/f7/F7InstallerRules.kt     |  35 +++++-
+ .../main/java/app/gamenative/f7/F7Resume.kt   |  94 +++++++++++++--
+ .../app/gamenative/f7/F7InstallerRulesTest.kt |  11 ++
+ .../java/app/gamenative/f7/F7ResumeTest.kt    | 112 ++++++++++++++++++
+ 6 files changed, 241 insertions(+), 16 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 23a27ca..849aaa3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -418,7 +418,7 @@ object F7DiagRules {
+         }
+ 
+         if (resumes.isNotEmpty()) {
+-            out += "- Picking the setup up where it stopped (F7 Wine 7024; skip: not unpacked, rest: only the files missing or damaged):"
++            out += "- Picking the setup up where it stopped (F7 Wine 7024; skip: not unpacked, rest: only the files missing or damaged; from 7027 same: MB found the same and not written again, spot: the file and byte where writing began again, unstuck: unarc.dll missed its own end and Wine ended the call):"
+             resumes.take(48).forEach { r ->
+                 out += "  - +${secs(r.n("dt_ms"))} `${cell(r.s("archive"), 40)}` ${r.s("ev").removePrefix("resume.")}: " +
+                     cell(r.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev", "archive") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index 3b6b0d7..f3e9da0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -1752,7 +1752,8 @@ object F7Installer {
+             F7InstallerRules.batteryWarning(pre.batteryPct, pre.charging, onPort)?.let { "$it." },
+             F7InstallerRules.driveNotice(F7InstallerRules.onRemovable(exe.path), F7InstallerRules.onRemovable(pre.target.path),
+                 F7InstallerRules.wineHasDetach(c.wineVersion), false),
+-            F7InstallerRules.earlierTryWords(pre.targetHas, F7InstallerRules.wineHasResume(c.wineVersion), F7InstallerRules.wineHasFullResume(c.wineVersion), switchTo),
++            F7InstallerRules.earlierTryWords(pre.targetHas, F7InstallerRules.wineHasResume(c.wineVersion), F7InstallerRules.wineHasFullResume(c.wineVersion), switchTo,
++                F7InstallerRules.wineHasExactResume(c.wineVersion)),
+             F7InstallerRules.backgroundWarning(batteryExempt(activity)),
+             F7InstallerRules.memoryNotice(pre.mem),
+             F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index ce56ca7..9097210 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -882,6 +882,17 @@ object F7InstallerRules {
+     @JvmStatic
+     fun wineHasFullResume(wineVersion: String?): Boolean? = f7WineCode(wineVersion)?.let { it >= F7_WINE_RESUME_FULL }
+ 
++    /**
++     * The first F7 Wine that writes nothing again that is already there (what a setup writes over a file is compared
++     * with it, and writing starts at the first byte that is missing or differs), and that ends a call of unarc.dll
++     * that missed its own end (patch 0024).
++     */
++    const val F7_WINE_RESUME_EXACT = 7027
++
++    /** Whether F7 Wine [wineVersion] carries a cut file on at its exact byte: true, false, or null when it is not an F7 Wine by its name. */
++    @JvmStatic
++    fun wineHasExactResume(wineVersion: String?): Boolean? = f7WineCode(wineVersion)?.let { it >= F7_WINE_RESUME_EXACT }
++
+     /**
+      * The F7 Wine the sheet offers to switch the game to, so that a stopped setup can be picked up: the newest one
+      * installed ([newestInstalled]) when it has the whole pick-up and the game's own ([wineVersion]) is an older one or
+@@ -997,12 +1008,24 @@ object F7InstallerRules {
+ 
+     /**
+      * Null, or what to say when E: already holds files of an earlier try. [hasResume] is [wineHasResume] of the game's
+-     * Wine, [hasFull] [wineHasFullResume], [switchTo] the F7 Wine the sheet offers to switch the game to ([winePickTarget]).
++     * Wine, [hasFull] [wineHasFullResume], [switchTo] the F7 Wine the sheet offers to switch the game to ([winePickTarget]),
++     * [hasExact] [wineHasExactResume].
+      */
+     @JvmStatic
+-    fun earlierTryWords(bytes: Long, hasResume: Boolean? = null, hasFull: Boolean? = hasResume, switchTo: String? = null): String? = if (bytes < (64L shl 20)) null else
++    fun earlierTryWords(bytes: Long, hasResume: Boolean? = null, hasFull: Boolean? = hasResume, switchTo: String? = null, hasExact: Boolean? = null): String? = if (bytes < (64L shl 20)) null else
+         String.format(Locale.US, "E: already holds %.1f GB of an earlier try. ", bytes / GB) +
+-            if (hasResume == true) {
++            if (hasExact == true) {
++                "Keep it. This Wine writes nothing again that is already there: what the setup unpacks is compared with the files on E:, " +
++                    "byte for byte, and writing starts at the first byte that is missing or differs, so a file that was cut carries on at its " +
++                    "exact spot. An archive whose files are all whole is skipped. The unpacker still has to read the cut archive from its start " +
++                    "to reach that spot (a solid archive cannot be entered in the middle), so the setup's bar runs over that part again at its " +
++                    "usual speed: nothing is written to E: while it does, and the Resume line on the strip says how much was the same and at " +
++                    "which byte writing began again. " +
++                    "Install into the same folder with the same choices in the setup (with the Inno Setup box below ticked, that is E:\\Game). " +
++                    "If the setup says it lacks disk space, the files already there count toward it: the app says when Yes is safe. " +
++                    "Do not press the setup's own Cancel to stop it (it may delete the file in hand): use Pause, or just close the app. " +
++                    "Delete them (Install folder E: › Delete what is installed in E:) only to start clean."
++            } else if (hasResume == true) {
+                 "Keep it. This Wine checks every file there against the setup's own archives (the CRC-32 each archive lists): an archive " +
+                     "whose files all match is skipped, and in the one that was cut only the missing or damaged files are written. Checking " +
+                     "reads each file once, far quicker than unpacking it. The unpacker still has to read the cut archive through up to the " +
+@@ -1014,7 +1037,11 @@ object F7InstallerRules {
+                         " This game's Wine is F7 Wine $F7_WINE_RESUME: it picks a setup up only when the setup's own call says to write over files " +
+                             "without asking, and F7 Wine $F7_WINE_RESUME_FULL picks up every call." +
+                             (if (switchTo != null) " Tick the box below to use $switchTo."
+-                            else " Import F7 Wine $F7_WINE_RESUME_FULL (Settings › Emulation › Wine/Proton Manager › Import .wcp) to get it."))
++                            else " Import F7 Wine $F7_WINE_RESUME_FULL (Settings › Emulation › Wine/Proton Manager › Import .wcp) to get it.")) +
++                    " F7 Wine $F7_WINE_RESUME_EXACT goes further: it writes nothing again that is already there, carries a file that was cut on " +
++                    "at its exact byte, and ends an unpacker that got stuck at the end of an archive" +
++                    (if (switchTo != null && (f7WineCode(switchTo) ?: 0) >= F7_WINE_RESUME_EXACT) " (tick the box below to use it)."
++                    else "; import it (Settings › Emulation › Wine/Proton Manager › Import .wcp), then open this sheet again.")
+             } else {
+                 "This game's Wine " + (if (hasResume == false) "is older than F7 Wine $F7_WINE_RESUME" else "is not an F7 Wine") +
+                     ": the setup starts from the beginning and writes over these files. To keep them, " +
+diff --git a/app/src/main/java/app/gamenative/f7/F7Resume.kt b/app/src/main/java/app/gamenative/f7/F7Resume.kt
+index 5a6351d..5c89ee1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Resume.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Resume.kt
+@@ -9,7 +9,7 @@ private fun Map<String, Any?>.text(key: String): String = this[key]?.toString().
+ private fun Map<String, Any?>.num(key: String): Long = (this[key] as? Number)?.toLong() ?: this[key]?.toString()?.toLongOrNull() ?: 0L
+ 
+ /**
+- * F7 build: what F7 Wine's setup pick-up (Wine patches 0021 and 0022) says it did, in plain words. Wine writes
++ * F7 build: what F7 Wine's setup pick-up (Wine patches 0021 to 0024) says it did, in plain words. Wine writes
+  * `resume.*` events to the session's event log, one or more for each archive the setup asks it to unpack; [State]
+  * folds those events (parsed lines of session-events.jsonl) into totals and the archive in hand. [State.line] is the
+  * line the strip shows, [headline] the sentence at the head of the Diag summary. Nothing here touches Android.
+@@ -19,6 +19,22 @@ object F7Resume {
+     @JvmStatic
+     fun size(mb: Long): String = if (mb >= 1024) String.format(Locale.US, "%.1f GB", mb / 1024.0) else "$mb MB"
+ 
++    /** "12,345,679". */
++    @JvmStatic
++    fun bytes(n: Long): String = String.format(Locale.US, "%,d", n)
++
++    /** The build marker of the first F7 Wine (7027) that compares instead of writing again and carries a cut file on at its byte. */
++    const val MARKER_EXACT = 23L
++
++    /** Why writing began again at a spot, in the words the owner reads. */
++    @JvmStatic
++    fun spotWords(why: String): String = when {
++        why.startsWith("what was there ended") -> "the file ended there"
++        why.startsWith("a byte differed") -> "the file differed from there on"
++        why.startsWith("what was there was longer") -> "the old file was longer and was cut there"
++        else -> why
++    }
++
+     /** A reason F7 Wine gives for unpacking an archive in full, in the words the owner reads. */
+     @JvmStatic
+     fun whyWords(why: String): String = when {
+@@ -57,12 +73,35 @@ object F7Resume {
+             var idealMb = 0L
+             var partial = false
+             var notPicked = false
++            var same = false        // 7027: the files already there are compared, not written again
++            var haveMb = 0L
++            var sameMb = 0L
++            var sameFiles = 0L
++            var atMb = 0L
++            var spots = 0
++            var spotFile = ""
++            var spotAt = 0L
++            var spotWhy = ""
++
++            fun spot(): String = if (spots == 0) "" else
++                "writing began again in $spotFile at byte ${F7Resume.bytes(spotAt)} (${F7Resume.spotWords(spotWhy)})" +
++                    (if (spots > 1) " and at ${spots - 1} more" else "")
++
++            private fun sameTail(): String = when {
++                spots > 0 -> "; ${F7Resume.size(sameMb)} found the same and not written again; ${spot()}"
++                sameMb > 0 -> "; ${F7Resume.size(sameMb)} found the same so far and not written again"
++                haveMb > 0 -> "; the ${F7Resume.size(haveMb)} already on E: are compared with what the setup unpacks, and only what is missing is written"
++                else -> ""
++            }
+ 
+             fun words(): String = when (stage) {
+                 "check" -> "$name: checking the ${if (files > 0) "$present of $files" else "$present"} files already on E: (reading them, not writing)"
+                 "checked" -> "$name: $ok of ${ok + rest} files are whole (${F7Resume.size(okMb)}; ${F7Resume.size(readMb)} read to check)"
+                 "rest" -> "$name: $ok files kept, unpacking the other $rest" +
+-                    (if (redoMb > 0) "; the unpacker reads ${F7Resume.size(redoMb)} of it again to reach them (not rewritten)" else "")
++                    (if (redoMb > 0) "; the unpacker reads ${F7Resume.size(redoMb)} of it again to reach them (not rewritten)" else "") +
++                    (if (spots > 0) "; ${spot()}" else "")
++                "same" -> "$name: carrying on where it stopped" + sameTail()
++                "runsame" -> "$name: the setup's own call runs (${F7Resume.whyWords(why)})" + sameTail()
+                 "new" -> "$name: nothing of it on E: yet, unpacking"
+                 "run" -> "$name: unpacking in full (${F7Resume.whyWords(why)})"
+                 "refused" -> "$name: not picked up (${F7Resume.whyWords(why)}${if (call.isEmpty()) "" else "; call $call"})"
+@@ -77,6 +116,7 @@ object F7Resume {
+         private var refusedCalls = 0
+         private var unrecorded = 0
+         private var unrecordedWhy = ""
++        private var unstuck = 0
+ 
+         /** How many resume events have been fed since the last [reset]. */
+         var events = 0
+@@ -90,6 +130,7 @@ object F7Resume {
+             refusedCalls = 0
+             unrecorded = 0
+             unrecordedWhy = ""
++            unstuck = 0
+             events = 0
+         }
+ 
+@@ -123,7 +164,11 @@ object F7Resume {
+                     }
+                 }
+                 "resume.rest" -> arc(name).apply {
+-                    stage = "rest"
++                    same = e["same"] == true
++                    haveMb = e.num("have_mb")
++                    sameMb = 0
++                    spots = 0
++                    stage = if (same) "same" else "rest"
+                     partial = true
+                     ok = e.num("ok")
+                     rest = e.num("rest")
+@@ -133,6 +178,20 @@ object F7Resume {
+                     idealMb = e.num("ideal_mb")
+                 }
+                 "resume.done" -> arc(name).apply { stage = "done"; how = e.text("how"); files = e.num("files"); mb = e.num("mb") }
++                "resume.same" -> if (name.isNotEmpty()) arc(name).apply {
++                    sameMb = e.num("same_mb")
++                    sameFiles = e.num("files")
++                    atMb = e.num("at_mb")
++                }
++                "resume.spot" -> if (name.isNotEmpty()) arc(name).apply {
++                    spots++
++                    if (spots == 1) {
++                        spotFile = e.text("file")
++                        spotAt = e.num("at")
++                        spotWhy = e.text("why")
++                    }
++                }
++                "resume.unstuck" -> unstuck++
+                 "resume.unrecorded" -> {
+                     unrecorded++
+                     unrecordedWhy = e.text("why")
+@@ -140,7 +199,10 @@ object F7Resume {
+                 "resume.run" -> {
+                     val why = e.text("why")
+                     val call = e.text("call")
+-                    if (call.isNotEmpty() || why.startsWith("another unpacking")) {
++                    if (e["same"] == true && name.isNotEmpty()) {
++                        // 7027: a call the wrapper leaves alone still runs over the file layer
++                        arc(name).apply { stage = "runsame"; this.why = why; this.call = call; same = true; sameMb = 0; spots = 0 }
++                    } else if (call.isNotEmpty() || why.startsWith("another unpacking")) {
+                         refusedCalls++
+                         refusals += F7Resume.whyWords(why) + (if (call.isEmpty()) "" else "; call $call")
+                         if (name.isNotEmpty()) arc(name).apply { stage = "refused"; this.why = why; this.call = call; notPicked = true }
+@@ -166,13 +228,17 @@ object F7Resume {
+             val parts = ArrayList<String>()
+             val skipped = all.filter { it.stage == "skip" }
+             if (skipped.isNotEmpty()) parts += plural(skipped.size, "archive") + " already done, skipped (" + F7Resume.size(skipped.sumOf { it.mb }) + ")"
+-            val inPart = all.filter { it.partial && it.stage == "done" }
++            val inPart = all.filter { it.partial && !it.same && it.stage == "done" }
+             if (inPart.isNotEmpty()) parts += plural(inPart.size, "archive") + " picked up in part"
+-            val fresh = all.count { !it.partial && !it.notPicked && it.stage == "done" }
++            val carried = all.filter { it.same && it.stage == "done" }
++            if (carried.isNotEmpty()) parts += plural(carried.size, "archive") + " carried on where " + (if (carried.size == 1) "it" else "they") +
++                " stopped (" + F7Resume.size(carried.sumOf { it.sameMb }) + " not written again)"
++            val fresh = all.count { !it.partial && !it.same && !it.notPicked && it.stage == "done" }
+             if (fresh > 0) parts += plural(fresh, "archive") + " unpacked in full"
+             val now = last?.takeIf { it.stage in NOW }
+             if (now != null) parts += now.words()
+             if (refusedCalls > 0 && now?.stage != "refused") parts += plural(refusedCalls, "call") + " not picked up (" + refusals.first() + ")"
++            if (unstuck > 0) parts += "the unpacker missed its own end " + (if (unstuck == 1) "once" else "$unstuck times") + ", Wine ended it"
+             if (parts.isEmpty()) parts += "on, waiting for the first archive"
+             return "Resume: " + parts.joinToString(" · ")
+         }
+@@ -183,22 +249,28 @@ object F7Resume {
+             if (events == 0) return null
+             val all = arcs.values.toList()
+             val skipped = all.filter { it.stage == "skip" }
+-            val partial = all.filter { it.partial }
+-            val full = all.filter { !it.partial && !it.notPicked && it.stage != "skip" && it.stage != "looking" && it.stage.isNotEmpty() }
++            val partial = all.filter { it.partial && !it.same }
++            val carried = all.filter { it.same }
++            val full = all.filter { !it.partial && !it.same && !it.notPicked && it.stage != "skip" && it.stage != "looking" && it.stage.isNotEmpty() }
+             val parts = ArrayList<String>()
+             parts += "${plural(skipped.size, "archive")} skipped as already done (${F7Resume.size(skipped.sumOf { it.mb })})"
+             parts += "${plural(partial.size, "archive")} picked up in part" + (if (partial.isEmpty()) "" else
+                 " (${partial.sumOf { it.ok }} files kept, ${partial.sumOf { it.rest }} unpacked; the unpacker read ${F7Resume.size(partial.sumOf { it.redoMb })} " +
+                     "again to reach them, ${F7Resume.size(partial.sumOf { it.idealMb })} if a solid block could be entered in the middle; " +
+                     "${partial.sumOf { it.hit }} of ${partial.sumOf { it.blocks }} solid blocks opened)")
++            if (carried.isNotEmpty()) parts += "${plural(carried.size, "archive")} carried on at the byte where " + (if (carried.size == 1) "it" else "they") +
++                " stopped (${F7Resume.size(carried.sumOf { it.sameMb })} found the same and not written again" +
++                carried.filter { it.spots > 0 }.take(3).joinToString("") { "; ${it.name}: ${it.spot()}" } + ")"
+             parts += "${plural(full.size, "archive")} unpacked in full"
+             if (refusedCalls > 0) parts += "$refusedCalls ${if (refusedCalls == 1) "call was" else "calls were"} not picked up: " + refusals.take(3).joinToString(" / ")
++            if (unstuck > 0) parts += "unarc.dll missed its own end ${if (unstuck == 1) "once" else "$unstuck times"} and would have waited for ever: Wine ended " +
++                (if (unstuck == 1) "that call" else "those calls") + " for it"
+             if (unrecorded > 0) parts += "$unrecorded not recorded for next time ($unrecordedWhy)"
+             return parts.joinToString(", ")
+         }
+ 
+         private companion object {
+-            val NOW = setOf("check", "checked", "rest", "new", "run", "refused", "stopped")
++            val NOW = setOf("check", "checked", "rest", "same", "runsame", "new", "run", "refused", "stopped")
+         }
+     }
+ 
+@@ -220,6 +292,8 @@ object F7Resume {
+         }
+         val state = State()
+         events.forEach { state.feed(it) }
+-        return state.verdict()
++        val older = if (marker != null && marker < MARKER_EXACT) ". This Wine (build marker f7=$marker) is older than F7 Wine 7027: it writes a file " +
++            "that was cut again from its first byte, and it waits for ever when unarc.dll misses its own end; F7 Wine 7027 carries on at the exact byte" else ""
++        return state.verdict()?.plus(older)
+     }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index 046d948..09ee26c 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -696,6 +696,17 @@ class F7InstallerRulesTest {
+         assertTrue(basicNone, basicNone.contains("Import F7 Wine 7025"))
+         val full = F7InstallerRules.earlierTryWords(61L shl 30, true, true, null)!!
+         assertTrue(full, !full.contains("F7 Wine 7024") && full.contains("read the cut archive through"))
++        // 7027: nothing that is there is written again
++        assertTrue(full, full.contains("F7 Wine 7027 goes further") && full.contains("import it (Settings › Emulation › Wine/Proton Manager › Import .wcp)"))
++        val offer = F7InstallerRules.earlierTryWords(61L shl 30, true, true, v + "7027")!!
++        assertTrue(offer, offer.contains("F7 Wine 7027 goes further") && offer.contains("(tick the box below to use it)"))
++        val exact = F7InstallerRules.earlierTryWords(61L shl 30, true, true, null, true)!!
++        assertTrue(exact, exact.contains("Keep it") && exact.contains("carries on at its exact spot") && exact.contains("E:\\Game") &&
++            exact.contains("Do not press the setup's own Cancel") && !exact.contains("goes further"))
++        assertEquals(true, F7InstallerRules.wineHasExactResume(v + "7027"))
++        assertEquals(false, F7InstallerRules.wineHasExactResume(v + "7026"))
++        assertNull(F7InstallerRules.wineHasExactResume("proton-11.0-2-arm64ec-13"))
++        assertEquals(v + "7027", F7InstallerRules.winePickTarget(v + "7026", v + "7027"))
+         assertFalse(full.contains("Tick the box"))
+     }
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7ResumeTest.kt b/app/src/test/java/app/gamenative/f7/F7ResumeTest.kt
+index 0f01a8d..299a17d 100644
+--- a/app/src/test/java/app/gamenative/f7/F7ResumeTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7ResumeTest.kt
+@@ -153,6 +153,118 @@ class F7ResumeTest {
+         assertEquals("Resume: data-1.bin: 812 files kept, unpacking the other 3", s.line())
+     }
+ 
++    @Test
++    fun `7027 carries a cut archive on at its byte and says how much it did not write again`() {
++        // the events of F7 Wine 7027's desktop run: two files whole, the third cut at byte 12,345,679
++        val s = F7Resume.State()
++        feed(
++            s,
++            line("resume.run", "fg-01.bin", """"why":"not recorded as finished""""),
++            line("resume.rest", "fg-01.bin", """"ok":2,"rest":3,"names":0,"blocks":1,"hit":1,"redo_mb":88,"ideal_mb":88,"total_mb":190,"same":true,"have_mb":88,"sum":"FitGirl's""""),
++        )
++        assertEquals(
++            "Resume: fg-01.bin: carrying on where it stopped; the 88 MB already on E: are compared with what the setup unpacks, and only what is missing is written",
++            s.line(),
++        )
++        feed(s, line("resume.same", "fg-01.bin", """"same_mb":40,"files":1,"cut":0,"at_mb":40"""))
++        assertEquals("Resume: fg-01.bin: carrying on where it stopped; 40 MB found the same so far and not written again", s.line())
++        feed(
++            s,
++            line("resume.spot", "fg-01.bin", """"file":"f3.bin","at":12345679,"old":12345679,"why":"what was there ended""""),
++            line("resume.same", "fg-01.bin", """"same_mb":88,"files":2,"cut":1,"at_mb":109"""),
++        )
++        assertEquals(
++            "Resume: fg-01.bin: carrying on where it stopped; 88 MB found the same and not written again; " +
++                "writing began again in f3.bin at byte 12,345,679 (the file ended there)",
++            s.line(),
++        )
++        feed(
++            s,
++            line("resume.same", "fg-01.bin", """"same_mb":88,"files":2,"cut":1,"at_mb":190,"end":true"""),
++            line("resume.done", "fg-01.bin", """"how":"same","files":5,"mb":190"""),
++        )
++        assertEquals("Resume: 1 archive carried on where it stopped (88 MB not written again)", s.line())
++        val v = s.verdict()!!
++        assertTrue(v, v.contains("1 archive carried on at the byte where it stopped (88 MB found the same and not written again; " +
++            "fg-01.bin: writing began again in f3.bin at byte 12,345,679 (the file ended there))"))
++        assertTrue(v, v.contains("0 archives picked up in part") && v.contains("0 archives unpacked in full"))
++    }
++
++    @Test
++    fun `a byte that differs and an old file that was longer are named as such`() {
++        val s = F7Resume.State()
++        feed(
++            s,
++            line("resume.rest", "a.bin", """"ok":2,"rest":3,"names":0,"blocks":1,"hit":1,"redo_mb":88,"ideal_mb":88,"same":true,"have_mb":88"""),
++            line("resume.spot", "a.bin", """"file":"f2.bin","at":20000001,"old":40000000,"why":"a byte differed""""),
++            line("resume.spot", "a.bin", """"file":"f3.bin","at":12345679,"old":12345679,"why":"what was there ended""""),
++            line("resume.same", "a.bin", """"same_mb":68,"files":1,"cut":2,"at_mb":111"""),
++        )
++        assertEquals(
++            "Resume: a.bin: carrying on where it stopped; 68 MB found the same and not written again; " +
++                "writing began again in f2.bin at byte 20,000,001 (the file differed from there on) and at 1 more",
++            s.line(),
++        )
++        assertEquals("the old file was longer and was cut there", F7Resume.spotWords("what was there was longer"))
++        assertEquals("12,345,679", F7Resume.bytes(12345679))
++    }
++
++    @Test
++    fun `files named to the unpacker and a cut file carried on are both said`() {
++        // two solid blocks: the first skipped by name, f4 of the second carried on at its byte
++        val s = F7Resume.State()
++        feed(
++            s,
++            line("resume.check", "two.bin", """"files":5,"present":3,"mb":190,"known":0,"sum":"FitGirl's","after":0"""),
++            line("resume.check", "two.bin", """"ok":3,"rest":2,"ok_mb":114,"read_mb":114,"ms":126"""),
++            line("resume.rest", "two.bin", """"ok":3,"rest":2,"names":4,"blocks":2,"hit":1,"redo_mb":76,"ideal_mb":76,"total_mb":190"""),
++            line("resume.spot", "two.bin", """"file":"f4.bin","at":7777777,"old":7777777,"why":"what was there ended""""),
++        )
++        assertEquals(
++            "Resume: two.bin: 3 files kept, unpacking the other 2; the unpacker reads 76 MB of it again to reach them (not rewritten); " +
++                "writing began again in f4.bin at byte 7,777,777 (the file ended there)",
++            s.line(),
++        )
++        feed(s, line("resume.same", "two.bin", """"same_mb":7,"files":0,"cut":1,"at_mb":76,"end":true"""), line("resume.done", "two.bin", """"how":"rest","files":5,"mb":190"""))
++        assertEquals("Resume: 1 archive picked up in part", s.line())
++    }
++
++    @Test
++    fun `a call the wrapper leaves alone still runs over the file layer on 7027`() {
++        val s = F7Resume.State()
++        feed(s, line("resume.run", "odd.bin", """"why":"the call names files","call":"x -o+ -dp -- _ _","same":true"""))
++        assertEquals("Resume: odd.bin: the setup's own call runs (the setup's call names the files itself)", s.line())
++        feed(s, line("resume.same", "odd.bin", """"same_mb":300,"files":12,"cut":0,"at_mb":300"""))
++        assertEquals("Resume: odd.bin: the setup's own call runs (the setup's call names the files itself); 300 MB found the same so far and not written again", s.line())
++        feed(s, line("resume.done", "odd.bin", """"how":"all","files":14,"mb":900"""))
++        assertEquals("Resume: 1 archive carried on where it stopped (300 MB not written again)", s.line())
++        assertFalse(s.verdict()!!.contains("not picked up"))
++        // the same call on 7026 and earlier is a refusal
++        val old = F7Resume.State()
++        feed(old, line("resume.run", "odd.bin", """"why":"the call names files","call":"x -o+ -dp -- _ _""""))
++        assertTrue(old.line(), old.line().contains("not picked up"))
++    }
++
++    @Test
++    fun `an unpacker that missed its own end is counted`() {
++        val s = F7Resume.State()
++        feed(s, line("resume.unstuck", "", """"call":"l","timers":40,"ms":507"""))
++        assertEquals("Resume: the unpacker missed its own end once, Wine ended it", s.line())
++        feed(s, line("resume.unstuck", "", """"call":"x","timers":50,"ms":505"""), line("resume.skip", "a.bin", """"how":"journal","files":1,"mb":5"""))
++        assertEquals("Resume: 1 archive already done, skipped (5 MB) · the unpacker missed its own end 2 times, Wine ended it", s.line())
++        assertTrue(s.verdict()!!, s.verdict()!!.contains("unarc.dll missed its own end 2 times and would have waited for ever: Wine ended those calls for it"))
++    }
++
++    @Test
++    fun `the headline says when the Wine is older than the one that carries on at the byte`() {
++        val events = listOfNotNull(F7DiagRules.parseLine(line("resume.skip", "a.bin", """"how":"journal","files":1,"mb":2048""")))
++        val old = F7Resume.headline(events, true, "1", 22)!!
++        assertTrue(old, old.contains("older than F7 Wine 7027") && old.contains("f7=22"))
++        val now = F7Resume.headline(events, true, "1", 23)!!
++        assertFalse(now, now.contains("older than"))
++        assertFalse(F7Resume.headline(events, true, "1", null)!!.contains("older than"))
++    }
++
+     @Test
+     fun `sizes are in the units the owner reads`() {
+         assertEquals("850 MB", F7Resume.size(850))
+-- 
+2.43.0
+
