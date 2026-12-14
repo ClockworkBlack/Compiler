@@ -3177,6 +3177,192 @@
    "notes": []
   },
   {
+   "id": "UD1",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD2",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD3",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD4",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD5",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD6",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD7",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD8",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD9",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD10",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD11",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD12",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD13",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD14",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UD15",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C15.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "UD16",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.16: compare before folding in"
+   ]
+  },
+  {
+   "id": "UD17",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UL1",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UL2",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UL3",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UL4",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UL5",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UO1",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UO2",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UO3",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "UO4",
+   "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -7044,6 +7230,11 @@
    "needs a label": 11,
    "nothing to fold in": 1
   },
+  "research/16-usb-gameplay-icu-spec-check": {
+   "ready": 8,
+   "needs a label": 8,
+   "nothing to fold in": 1
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -7135,6 +7326,11 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-14-gameplay-mode": {
+   "ready": 3,
+   "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-14-usb-gameplay-icu": {
    "ready": 3,
    "needs a label": 0,
    "nothing to fold in": 0

@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 971; pass: 971; fail: 0.
-- Lines that touch an existing chain line (compare them first): 33.
+- Staged lines: 997; pass: 997; fail: 0.
+- Lines that touch an existing chain line (compare them first): 35.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -43,6 +43,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | GD14 | `chain-inbox/2026-12-14-gameplay-mode/README.md:31` | touches B17.1, L17.2: compare before folding in |
 | GD17 | `chain-inbox/2026-12-14-gameplay-mode/README.md:34` | touches D13.56: compare before folding in |
 | GD18 | `chain-inbox/2026-12-14-gameplay-mode/README.md:35` | touches C5.13, D4.11: compare before folding in |
+| UD15 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:31` | touches C15.3: compare before folding in |
+| UD16 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:32` | touches D17.16: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
@@ -65,6 +67,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/13-wine-proton | 9 | 6 | 3 |
 | research/14-expert-measurement-gaps | 8 | 10 | 4 |
 | research/15-gameplay-mode-spec-check | 10 | 11 | 1 |
+| research/16-usb-gameplay-icu-spec-check | 8 | 8 | 1 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -84,5 +87,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-13-installer-hang | 3 | 0 | 0 |
 | chain-inbox/2026-12-13-installer-mode | 1 | 2 | 0 |
 | chain-inbox/2026-12-14-gameplay-mode | 3 | 0 | 0 |
+| chain-inbox/2026-12-14-usb-gameplay-icu | 3 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1583 | 960 | 229 |
+| all | 1594 | 968 | 230 |
