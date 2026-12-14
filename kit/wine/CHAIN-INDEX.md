@@ -3,15 +3,15 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 4; not cited: 7.
-- Sections: 62; in the chain: 18; not cited yet: 44.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 10 ready to fold in, 32 need a label first, 2 hold nothing to fold in.
+- Sections: 63; in the chain: 18; not cited yet: 45.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 10 ready to fold in, 33 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `INSTALLER-BACKGROUND-AND-STOPPED.md`: The install that froze behind the share sheet, and installing in the background: the fourth brief, checked and built (13 Dec 2026)
 - `INSTALLER-HANG.md`: The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
-- `INSTALLER-PICK-UP-WHERE-IT-STOPPED.md`: Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026)
+- `INSTALLER-PICK-UP-WHERE-IT-STOPPED.md`: Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec)
 - `INSTALLER-SPEED.md`: The install that unpacked at half a megabyte a second: the second brief, checked and built (13 Dec 2026)
 - `INSTALLER-UNPLUG-AND-RESUME.md`: Picking a setup up again after a stop or a lost drive: what can be built, and what cannot (13 Dec 2026)
 - `INSTALLER-USB-AND-MEMORY.md`: The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
@@ -72,13 +72,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ### INSTALLER-PICK-UP-WHERE-IT-STOPPED.md
 
-- **Title:** Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026)
+- **Title:** Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec)
 - **Labels used:** [other] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
 |---|---|
 | What to do on the phone | **not cited yet** |
+| Reading the Resume line | **not cited yet** |
 | What good looks like in the trace and the summary | **not cited yet** |
 | The limits, plainly | **not cited yet** |
 | What was checked, and how | **not cited yet** |

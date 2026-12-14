@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Seventy-two patches (0001–0072) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Seventy-three patches (0001–0073) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,6 +136,23 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## What the pick-up is doing, on screen, and the Wine that can do it: patch 0073 (14 Dec 2026)
+
+**Why.** After 0072 and F7 Wine 7024 the owner reported that the setup "seems to just rewrite or overwrite" what an earlier try left on E: when started again (no log came with it). Several causes look the same from the phone and the app could not tell them apart: the game's Wine older than 7024 (the 0072 sheet then says the setup "writes over these files", and the owner had to set the Wine by hand), a call with no overwrite option that 7024 did not pick up (Wine patch 0022, 7025, picks it up), and the unpacker reading a cut archive's compressed part again from its start, which writes nothing to E: but takes the time of unpacking it. 0073 makes the app say which, while the setup runs, and moves the game to the Wine that can pick a setup up. The owner's note: [kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](../wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).
+
+**What 0073 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| The Resume line | A line above the strip (and under the status on the pause and dim screens), refreshed every 5 s from the session's event log, read from where it stopped last time (4 MB at most per look): archives skipped, files kept and unpacked, how many GB the unpacker reads again to reach them, calls Wine did not pick up and why. With no event from Wine it says why: off in this container, Wine older than 7024, not an F7 Wine; after two minutes and more than 1 GB written it says the setup may unpack some other way | `F7Resume` (new, no Android), `F7InstallerRules.resumeStripLine`, `resumeOffWords`, `F7Installer.readResume`, `monitorLoop`, `F7InstallerOverlay` |
+| The sheet's switch | When the game's Wine is older than F7 Wine 7025 and a newer F7 Wine is installed: a ticked box that sets the container's Wine to the newest one, as Edit container › General › Wine Version does (GameNative then prepares the container's Windows folder again at the next Play); the message after "Arm for the next Play" says so | `F7InstallerRules.winePickTarget`, `wineHasFullResume`, `F7Installer` (the sheet) |
+| The earlier-try words | Three states: 7025 or later (keep it; the unpacker reads the cut archive through again and writes nothing meanwhile), 7024 (keep it, but only a call that says "write over everything" is picked up; the box or an import gets 7025), older or not an F7 Wine (tick the box or import 7025) | `F7InstallerRules.earlierTryWords` |
+| The summary and the trace | Section 1 of the Diag summary has a "Picking the setup up (F7 Wine)" line: what became of every archive, or why nothing was picked up. The trace has the Resume line every 30 s when it changed, and "resume at the end" when the session ends | `F7DiagRules.summary`, `F7Resume.headline`, `F7Installer` |
+
+**What it does not do.** It does not make the unpacker skip the compressed part it reads again (FreeArc cannot enter a part in the middle). It does not change a game's Wine without the box being ticked at "Arm for the next Play". The sheet's box shows only when a Wine with the whole pick-up is installed.
+
+**Checked here:** all 73 patches apply on `c1dc119` and give the same files as the branch they were made on; the unit tests of the three rule files (16 + 51 + 18, the new `F7ResumeTest` among them) pass on a desktop JVM with Kotlin 2.1.21. The Android-side parts (the sheet's box, the strip, the file reader in `F7Installer`, the overlay) are compiled by the **GameNative F7 build** workflow, not here. Nothing of it has run on the phone.
+
 ## Picking a setup up where it stopped, an earlier try included: patch 0072 (13 Dec 2026)
 
 **Why.** The owner asked that a setup be picked up where it left off in every case, the 7.7 GB an earlier build left on E: included, without root. F7 Wine 7024 (Wine patch 0021) does the work: it wraps `FreeArcExtract`, the call through which an ISDone setup hands each archive to `unarc.dll`, checks the files already in the destination against the archive's own list of sizes and CRC-32s, and unpacks only what is missing or damaged; finished archives go into a record and are skipped without reading. 0072 switches it on for installer sessions and makes the app's words fit. The owner's note: [kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](../wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).
@@ -145,7 +162,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 | Area | What | Where it is in the code |
 |---|---|---|
 | The switch | Installer sessions get `WINE_F7_RESUME=1`; the trace notes it, with a WARNING when the game's Wine is older than 7024. The container's own `0` or `off` switches it off; any other value of its own (a journal path) is kept | `F7InstallerRules.resumeValue`, `wineHasResume`, `F7Installer.applyLaunchEnv` |
-| The sheet's earlier try | On 7024 or later: "Keep it. This Wine checks every file there against the setup's own archives…", with the same folder and choices; on an older Wine: set 7024 first (Edit container › General › Wine Version), else the setup writes over the files | `F7InstallerRules.earlierTryWords`, `F7Installer` (the sheet) |
+| The sheet's earlier try | On 7024 or later: "Keep it. This Wine checks every file there against the setup's own archives…", with the same folder and choices; on an older Wine: set 7024 first (Edit container › General › Wine Version), else the setup writes over the files (*0073: a box on the sheet sets it*) | `F7InstallerRules.earlierTryWords`, `F7Installer` (the sheet) |
 | The setup's disk-space box | The files already on E: (counted for three seconds at most) are added to the free space: with 1 GB to spare "Answer Yes (continue anyway)", else "Answer No" as before | `F7InstallerRules.spaceBoxWords`, `F7Installer.messageBox` |
 | The summary | Section 5 lists the `resume.*` events per archive (skip, check, rest, done, run with its reason) | `F7DiagRules.summary` |
 
