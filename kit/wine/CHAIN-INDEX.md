@@ -11,7 +11,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - `INSTALLER-BACKGROUND-AND-STOPPED.md`: The install that froze behind the share sheet, and installing in the background: the fourth brief, checked and built (13 Dec 2026)
 - `INSTALLER-HANG.md`: The install that stood at 0.0 %: the proposed fix, checked and improved (13 Dec 2026)
-- `INSTALLER-PICK-UP-WHERE-IT-STOPPED.md`: Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec)
+- `INSTALLER-PICK-UP-WHERE-IT-STOPPED.md`: Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec: 7026)
 - `INSTALLER-SPEED.md`: The install that unpacked at half a megabyte a second: the second brief, checked and built (13 Dec 2026)
 - `INSTALLER-UNPLUG-AND-RESUME.md`: Picking a setup up again after a stop or a lost drive: what can be built, and what cannot (13 Dec 2026)
 - `INSTALLER-USB-AND-MEMORY.md`: The install that failed in four seconds, and installing from a USB drive: the third brief, checked and built (13 Dec 2026)
@@ -72,8 +72,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ### INSTALLER-PICK-UP-WHERE-IT-STOPPED.md
 
-- **Title:** Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec)
-- **Labels used:** [other] [doc] [inferred] [lead]
+- **Title:** Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec: 7026)
+- **Labels used:** [F7] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

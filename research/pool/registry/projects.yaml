@@ -243,3 +243,35 @@ projects:
       - "An x86-64 PC recompile; no project ships an Android build of it, and a Triforce or HOOKSHOT-ARM NDK port is on the do-not-build list (STATE)."
     keywords: [ARM64, aarch64, Android, Adreno, Snapdragon]
     why: "Watch only for an ARM64 or Android target: the PC build does not run on the phone."
+
+  # ---------------------------------------------------------------- Repacked installers (FreeArc archives)
+  - id: arc-unpacker
+    name: arc-unpacker (installs FitGirl-style repacks)
+    forge: github
+    repo: JoeyKhd/arc-unpacker
+    tier: b
+    learned:
+      - "Its src/fgcrc.rs gives the CRC-32 of FitGirl's modified unarc.dll: zlib's, with the reflected polynomial 0x0895171B; F7 Wine 7026 (patch 0023) reads such archives because of it (staged IHD61, 14 Dec 2026)."
+      - "Its src/format.rs reads a FreeArc archive's footer, directory and both checksum kinds; src/setup_script.rs reads ISDone's ISArcExtract call (FitGirl passes the unarc.dll path in the password slot)."
+    keywords: [unarc, FreeArc, ISDone, ISArcExtract, CRC, checksum, footer, resume, partial, password, Wine]
+    why: "A change to how it reads FitGirl's archives or ISDone's calls may mean the same change in F7 Wine's pick-up (kit/wine/patches/0023)."
+
+  - id: unfit
+    name: unfit (FitGirl repacks on Linux via Wine)
+    forge: github
+    repo: 0x031145/unfit
+    tier: c
+    learned:
+      - "Its README: stock unarc rejects FitGirl's .bin archives with 'descriptor failed CRC check', so only FitGirl's own unarc.dll unpacks them (staged IHD61, 14 Dec 2026)."
+    keywords: [unarc, FreeArc, CRC, Wine, ISDone]
+    why: "Another account of running FitGirl's unarc.dll under Wine: what fails there may fail on the phone."
+
+  - id: freearc-067
+    name: FreeArc 0.67 sources (mirror)
+    forge: github
+    repo: mirror/freearc
+    tier: c
+    learned:
+      - "The FreeArc 0.67 alpha sources. Unarc/ArcProcess.h: -o- skips an existing file before -o+ and before asking; ArcCommand.h: names matched alone; ArcStructure.h: the footer's descriptor CRC is the file's last 4 bytes, as in 0.60 (staged IHD62, 14 Dec 2026)."
+    keywords: [unarc, accept_file, outfile_open, footer, CRC]
+    why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."
