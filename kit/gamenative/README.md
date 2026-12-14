@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Seventy-six patches (0001–0076) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Seventy-nine patches (0001–0079) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,62 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## The switcher on every game, playing from a drive, free space, ICU: patches 0077–0079 (14 Dec 2026)
+
+**Why.** Two requests of 14 Dec: "Enable setup switcher for All Games", and a task spec written from that day's runs on F7 Wine 7029: a .NET 8 game that ended at start, a 156 MB game on a USB drive that ran as an installer session, and an **Add custom game** that copied over 150 GB into the app's storage until 0.9 GB was left. Each claim was checked at its source in [report 16](../../research/16-usb-gameplay-icu-spec-check/README.md). **Nothing here has run on the phone.** The menu the older sections below call **Try a GTA V set-up** is now **Try a set-up (F7 tests)**.
+
+### Patch 0077: the switcher on every game
+
+Any game's menu (Steam, GOG, Epic, Amazon or a custom game) › **Try a set-up (F7 tests)**. Until now only GTA V on the Steam screen had it.
+
+| | GTA V (Enhanced, Legacy) | Any other game |
+|---|---|---|
+| **Set-up…** | A–F, as before | **W1–W4**: only the Wine build (GameNative's own or the newest F7 Wine installed) and the display server (Gamescope or X11) change. The driver, the DirectX layer, its level and the Steam route stay as the container has them |
+| **Driver…** | as before | the same Turnip list, plus **System (Qualcomm)**: for DirectX 9 to 11 games; DirectX 12 games need Turnip on this phone (chain C15.2) |
+| **Frame cap…**, **Cooling method…**, **More tests…**, **Controller feel…**, **Controller check…**, **Early heat warning…**, **Memory…**, **Frame generation…**, **Frame meter…**, **FG 60 profile** | as before | the same, less what reads GTA V's own files: no launcher-memory trim, no low-memory graphics, no late pad, no FSR 3 arm (that one is GTA V's own menu) |
+| **Play**, **Diagnose**, **Cool 30** profiles, **Back to baseline** | as before (AIO driver, LRZ on, set-up C) | quiet logs or every log, cap 30, bare phone; **Wine, the driver and the DirectX 12 level stay** |
+| **Saves…**, **In-game settings to try…**, **Launcher memory…**, **Low-memory graphics** | as before | not shown |
+| **DirectX 12 level…** | not shown: GTA V Enhanced stays at Feature Level 12_0 (chain C15.3) | new, below |
+
+**DirectX 12 level…** (other games only):
+
+- **Shader model…** sets the container variable `VKD3D_SHADER_MODEL`: 6_6, 6_5, 6_0, or not set (VKD3D-Proton then reports the most the driver allows). GameNative's default for a new container is 6_0, and it had no picker for it.
+- **Feature level…** sets the same value as Edit container › Graphics › **VKD3D Feature Level** (`VKD3D_FEATURE_LEVEL`): 12_1, 12_0, 11_1, 11_0, and 12_2 last, labelled: 12_2 claims ray tracing, which Turnip does not have, and the owner's report of 14 Dec is that it crashes.
+- **DirectX 12 profile** in one tap: shader model 6_6, feature level 12_1, **Max Device Memory** 4096 MB, present mode fifo, frame cap 30 (**Frame cap…** has 40). 12_1 also claims something Turnip lacks (rasterizer-ordered views, chain C15.3): a game that uses them can draw wrongly; for a game that only checks the level it is the level that starts it [inferred; the owner's report].
+- **What the next Play gets** lists the wrapper, both levels, the driver, the memory cap, the present mode, `TU_DEBUG` and `VKD3D_CONFIG`. A run's own record is the `process.env` line of `f7-wine.jsonl` (F7 Wine 7029 or later; 7030 adds `VKD3D_FEATURE_LEVEL`, `WINEDLLOVERRIDES` and the .NET variables).
+
+Every game that is not GTA V also gets an **F7 pre-start** line in the trace at Play (thermal status, the phantom-process switch, battery, cable, free storage, what the container tests) and one notice when something is off. A low battery is a notice, never a stop.
+
+### Patch 0078: play where it is, free space before a copy, clean-up
+
+- **Library › + › Add custom game** now names two storage modes. **Continue** copies the folder into the app's own storage, as before. **Play where it is (nothing copied)** maps the folder where it stands (a USB drive, a card, a folder) and needs All files access; it is what GameNative's legacy flavour always did.
+- **Before a copy** the folder is measured (the dialog reads **Measuring the folder…**). The copy starts only if the folder's size plus 10 GB is free. Otherwise nothing is written and **Not copied: too little free space** offers **Play where it is**.
+- **A running copy** stops when under 2 GB is left. A failed copy deletes its half-made folder at once (a failed move keeps it, since its source files are already gone). Every copy carries the marker `.f7-import-unfinished` until it is whole.
+- **Settings › Debug › F7 storage clean-up** lists what the app's own storage holds for custom games and setups (`CustomGames/`, `files/installed_games/`, `files/installer_tmp/`) with sizes and what each folder is: an unfinished copy, a folder no library entry points at, a setup's leftovers, or a game in use. Unfinished copies and leftovers come ticked; a game in use never does. Only a real folder directly under one of those three roots can be deleted, never a link. The pre-start notice points here when under 5 GB is free.
+- **The game's menu › Run Installer / Setup.exe… › Pick a program…**: a program with no installer marker and no setup-like name is no longer armed as a setup. The app says **"X is not a setup program"** and offers **Play it where it is** (a normal game session: the pad works, Edit container › General › **Exec Arguments** are passed, the container's own FEX preset and Suspend Behavior apply, no `WINE_F7_INSTALLER`, `WINE_F7_DETACH` or `WINE_F7_RESUME`, no pause at a low battery) and, as its own button, **Run as a setup**. For a custom game, Play then starts that program in its own folder through a drive letter of its own; for a Steam, GOG, Epic or Amazon game, the program's folder is added to the library as a custom game and the first game stays as it is. A container an older build armed with a non-setup is disarmed at the next Play.
+
+**Not built:** a storage-mode switch in **Edit container** for a game already copied. Moving 150 GB back out is a file manager's job; add the game again with **Play where it is** and delete the copy in the clean-up.
+
+### Patch 0079: the ICU guard
+
+Before Wine starts, the app looks in the container's `system32` and `syswow64`, and in the Wine package's base prefix, for Wine's `icu.dll` and the three ICU 68 libraries it forwards to. The trace gets one **F7 icu** line.
+
+| What it finds | What it does |
+|---|---|
+| no `icu.dll`, or all of ICU 68 beside it | nothing |
+| ICU 68 missing, and the Wine package has it (Proton's `lib/wine/icu/x86_64-windows` and `i386-windows`, or where F7 Wine 7030 puts it) | links the missing libraries in (copies when a link fails) |
+| ICU 68 missing, no package has it (F7 Wine up to 7029) | sets `DOTNET_SYSTEM_GLOBALIZATION_USENLS=1` for this launch: .NET then uses the Windows NLS tables and never opens `icu.dll` |
+| the owner typed `DOTNET_SYSTEM_GLOBALIZATION_USENLS` in Edit container › Environment | leaves it as typed |
+
+So a .NET 5–9 game starts on any Wine the container uses: on 7030 through the libraries (and, without them, through patch 0026's loader rule), on older builds through the variable.
+
+### How they were checked
+
+- All 79 patches apply to `c1dc119` with `git am`; the tree they give compiled here (`:app:compileModernDebugKotlin`, `:app:compileModernDebugJavaWithJavac`).
+- The three rule files (`F7Scope`, `F7StorageRules`, `F7IcuRules`) and their 22 tests were compiled with Kotlin 2.1.21 and run with JUnit here: all pass. One test caught a real slip (a game program in a sub-folder of a drive's top folder gave the whole drive as its game folder), fixed before the patch was written out.
+- GameNative's own unit-test task did not run here (the build host's Maven mirror refused one test library with HTTP 429); the workflow runs the three new test classes with the others.
+- Not checked anywhere: the dialogs on a screen, a game started from a drive, the clean-up on real folders, the ICU links in a real prefix.
 
 ## A Turnip LRZ switch, and a run log with a hint-session test: patches 0075 and 0076 (14 Dec 2026)
 

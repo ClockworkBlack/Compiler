@@ -28,6 +28,9 @@ on:
         description: "Also attach the .wcp to a prerelease of this repository, for a direct download on the phone"
         type: boolean
         default: false
+      icu_ref:
+        description: "ValveSoftware/Proton commit to take the ICU 68 libraries from (icu/icu-6.8.2-*.tar.xz); empty for a package without them"
+        default: "e91ca2be0df2cef4c230cbbc0b86604d73a0bbf6"
 
 permissions:
   contents: read
@@ -165,6 +168,7 @@ jobs:
     env:
       VERSION_CODE: ${{ inputs.version_code }}
       PREFIX_PACK_REF: ${{ inputs.prefix_pack_ref }}
+      ICU_REF: ${{ inputs.icu_ref }}
       PROTON_VERSION: "11.0-2"
     steps:
       - name: Free disk space
@@ -331,6 +335,56 @@ jobs:
         working-directory: wine
         run: bash build-scripts/build-step-arm64ec.sh --install
 
+      # Wine's icu.dll only forwards to ICU 68 (icuuc68.dll, icuin68.dll, data in icudt68.dll). Proton ships
+      # those as prebuilt Windows libraries (icu/ in ValveSoftware/Proton, Unicode licence) in lib/wine/icu and
+      # its launcher script links them into each prefix. GameNative starts bin/wine directly, and builds a
+      # package's base prefix by copying every file of lib/wine/aarch64-windows into system32 and of
+      # lib/wine/i386-windows into syswow64 (ContainerManager.extractCommonDlls). So the libraries go there:
+      # the base prefix then holds them, and every container of this package sees them. Wine itself ignores
+      # them in those folders (they are not builtins) and loads the copies in the prefix as native libraries.
+      # Without them (icu_ref empty) patch 0026 keeps the forwarder from loading, and .NET uses Windows NLS.
+      - name: Add the ICU 68 libraries (from ValveSoftware/Proton)
+        if: env.ICU_REF != ''
+        run: |
+          set -e
+          out="$HOME/compiled-files-aarch64"
+          objdump="$HOME/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64/bin/llvm-objdump"
+          work="$RUNNER_TEMP/icu"; mkdir -p "$work"; cd "$work"
+          base="https://raw.githubusercontent.com/ValveSoftware/Proton/$ICU_REF/icu"
+          for f in icu-6.8.2-x86_64.tar.xz icu-6.8.2-x86.tar.xz LICENSE; do
+            wget -q --tries=4 --waitretry=15 "$base/$f" -O "$f"
+          done
+          sha256sum -c - <<'SUMS'
+          5fc3a5cf3af42d96f11c59db3033401ebd9488a2807175dd1931c873ca9a3387  icu-6.8.2-x86_64.tar.xz
+          baca946cfcd542ef6db86193660dfd65040673ce293ee46ad9442fdd3286b640  icu-6.8.2-x86.tar.xz
+          SUMS
+          put() {  # tarball, folder under lib/wine, the machine llvm-objdump must report
+            mkdir -p "$work/$2"
+            tar --no-same-owner -xf "$1" -C "$work/$2"
+            for dll in icuuc68.dll icuin68.dll icudt68.dll; do
+              [ -f "$work/$2/$dll" ] || { echo "$1 holds no $dll"; exit 1; }
+              [ ! -e "$out/lib/wine/$2/$dll" ] || { echo "the Wine build already has $2/$dll"; exit 1; }
+              "$objdump" -f "$work/$2/$dll" | grep -q "$3" || { echo "$2/$dll is not $3 code"; "$objdump" -f "$work/$2/$dll"; exit 1; }
+              install -m 644 "$work/$2/$dll" "$out/lib/wine/$2/$dll"
+            done
+            [ -f "$out/lib/wine/$2/icu.dll" ] || { echo "no icu.dll in $2: nothing forwards to ICU 68 there"; exit 1; }
+          }
+          put icu-6.8.2-x86_64.tar.xz aarch64-windows x86-64
+          put icu-6.8.2-x86.tar.xz i386-windows i386
+          # every library icu.dll forwards to is now beside it
+          for dir in aarch64-windows i386-windows; do
+            strings -n 6 "$out/lib/wine/$dir/icu.dll" | grep -oE '^icu[a-z]+[0-9]+\.' | sort -u | tee "$work/$dir.forwards"
+            while read -r lib; do
+              [ -f "$out/lib/wine/$dir/${lib}dll" ] || { echo "$dir/icu.dll forwards to ${lib}dll, which is missing"; exit 1; }
+            done < "$work/$dir.forwards"
+            [ -s "$work/$dir.forwards" ] || { echo "found no forward in $dir/icu.dll"; exit 1; }
+          done
+          mkdir -p "$out/share/doc/icu"
+          install -m 644 LICENSE "$out/share/doc/icu/LICENSE"
+          echo "ICU 68.2 from ValveSoftware/Proton $ICU_REF: icuuc68.dll, icuin68.dll, icudt68.dll (x86_64 and x86); licence in share/doc/icu/LICENSE" \
+            | tee "$out/share/doc/icu/SOURCE"
+          du -sh "$out/lib/wine/aarch64-windows" "$out/lib/wine/i386-windows"
+
       - name: Check that the patched code is in the build
         run: |
           set -e
@@ -351,6 +405,10 @@ jobs:
             grep -c 'host_cpus' "$kb" >/dev/null || { echo "no host processor count in $kb's process.memory (patch 0018)"; exit 1; }
             grep -c 'fex_app_file' "$kb" >/dev/null || { echo "no FEX file check in $kb's process.start (patch 0018)"; exit 1; }
             grep -c 'sync.cs_timeout' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no lock-wait event in $dir/ntdll.dll (patch 0017)"; exit 1; }
+            grep -c 'dll.forward_fail' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no forward-failure event in $dir/ntdll.dll (patch 0026)"; exit 1; }
+            grep -c 'dll.icu_hidden' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no ICU guard in $dir/ntdll.dll (patch 0026)"; exit 1; }
+            grep -c 'size_bytes' "$kb" >/dev/null || { echo "no size_bytes in $kb's section.anon (patch 0026)"; exit 1; }
+            grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' "$kb" >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
@@ -397,12 +455,14 @@ jobs:
           wget -q "https://github.com/GameNative/bionic-prefix-files/raw/$PREFIX_PACK_REF/prefixPack-arm64ec-11.txz" \
             -O "$out/prefixPack.txz"
           patches=$(cd compiler/kit/wine/patches && ls *.patch | sed 's/^[0-9]*-//; s/\.patch$//' | paste -sd ';' -)
+          if [ -f "$out/lib/wine/aarch64-windows/icuuc68.dll" ]; then ICU_NOTE="included (ValveSoftware/Proton ${ICU_REF::12})"
+          else ICU_NOTE="not included, so icu.dll is kept from loading"; fi
           cat > "$out/profile.json" <<EOF
           {
             "type": "Proton",
             "versionName": "$PROTON_VERSION-arm64ec",
             "versionCode": $VERSION_CODE,
-            "description": "F7: GameNative Proton $PROTON_VERSION arm64ec ($BASE_REF) with the Compiler kit's Wine patches: lowercase drive letters in QueryFullProcessImageNameW (Rockstar Games Launcher service), ARMv8 SHA-256 in rsaenh/bcrypt, and an event log (WINE_F7_EVENTLOG). Built from ClockworkBlack/Compiler ${GITHUB_SHA::12}.",
+            "description": "F7: GameNative Proton $PROTON_VERSION arm64ec ($BASE_REF) with the Compiler kit's Wine patches: lowercase drive letters in QueryFullProcessImageNameW (Rockstar Games Launcher service), ARMv8 SHA-256 in rsaenh/bcrypt, and an event log (WINE_F7_EVENTLOG). ICU 68: $ICU_NOTE. Built from ClockworkBlack/Compiler ${GITHUB_SHA::12}.",
             "files": [],
             "wine": {
               "binPath": "bin",
@@ -421,6 +481,7 @@ jobs:
             echo "patched tree: $WINE_COMMIT"
             echo "patches: $patches"
             echo "prefixPack: GameNative/bionic-prefix-files $PREFIX_PACK_REF"
+            echo "ICU 68: $ICU_NOTE"
             echo "compiler: $GITHUB_SHA"
             echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > build-info.txt
@@ -428,6 +489,10 @@ jobs:
           cat build-info.txt SHA256SUMS
           ls -la "$name.wcp"
           tar -I zstd -tf "$name.wcp" | grep -E '^(profile.json|prefixPack.txz|lib/wine/aarch64-windows/kernelbase.dll)$'
+          if [ -n "$ICU_REF" ]; then
+            n=$(tar -I zstd -tf "$name.wcp" | grep -cE '^lib/wine/(aarch64|i386)-windows/icu(uc|in|dt)68\.dll$')
+            [ "$n" = 6 ] || { echo "the package holds $n of the 6 ICU 68 libraries"; exit 1; }
+          fi
           echo "WCP_NAME=$name" >> "$GITHUB_ENV"
 
       - name: Upload the package

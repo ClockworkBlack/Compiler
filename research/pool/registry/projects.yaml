@@ -108,9 +108,10 @@ projects:
     tier: b
     learned:
       - "Not what the phone runs: GameNative builds its own Proton (GameNative/proton-wine). Read here for reports of Rockstar's launcher under Wine on desktop Linux, all [report] and none from a phone."
+      - "Its proton script does prefix work GameNative must do itself: it links the ICU 68 libraries (icu/icu-6.8.2-*.tar.xz) into system32 and syswow64, without which Wine's icu.dll ends every .NET 5+ program at start (report 16, 14 Dec 2026). F7 Wine 7030 takes those archives from here at a pinned commit (icu_ref in .github/workflows/f7-proton-wine.yml)."
     track: [10125]
     keywords: [Rockstar Games Launcher, Rockstar, Social Club, SocialClubHelper, GTA V, Grand Theft Auto V, CEF,
-               Chromium, sign-in, sign in, blank, arm64ec]
+               Chromium, sign-in, sign in, blank, arm64ec, icu]
     why: >-
       Rockstar's launcher stopped at a sign-in page with no form on the phone (11 Dec 2026; kit/gamenative/README,
       patches 0049 and 0050; kit/wine patch 0014). A fix or work-around reported here for the launcher's browser

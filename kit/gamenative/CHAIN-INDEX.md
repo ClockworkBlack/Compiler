@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 58; in the chain: 49; not cited yet: 9.
+- Sections: 63; in the chain: 54; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -68,6 +68,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| The switcher on every game, playing from a drive, free space, ICU: patches 0077–0079 (14 Dec 2026) | (by its parent section) |
+| · Patch 0077: the switcher on every game | (by its parent section) |
+| · Patch 0078: play where it is, free space before a copy, clean-up | (by its parent section) |
+| · Patch 0079: the ICU guard | (by its parent section) |
+| · How they were checked | (by its parent section) |
 | A Turnip LRZ switch, and a run log with a hint-session test: patches 0075 and 0076 (14 Dec 2026) | (by its parent section) |
 | · Patch 0075: Turnip LRZ (F7) | (by its parent section) |
 | · Patch 0076: the run log and the hint-session test | (by its parent section) |

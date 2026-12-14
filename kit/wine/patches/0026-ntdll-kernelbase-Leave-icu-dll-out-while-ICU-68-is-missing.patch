@@ -1,0 +1,301 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:30:00 +0000
+Subject: [PATCH] ntdll, kernelbase: Leave icu.dll out while ICU 68 is missing,
+ and log a forward that fails (F7 builds)
+
+Wine's icu.dll holds no code: each export forwards to ICU 68 (icuuc68.dll,
+icuin68.dll, with their data in icudt68.dll). Proton ships those in
+lib/wine/icu and its launcher script links them into the prefix; a Wine that
+is started directly has the forwarder alone. .NET 5 and later take a loadable
+icu.dll for a working ICU and end themselves with exit code 3 at the first
+forward that does not resolve ("module not found for forward
+'icuuc68.u_charsToUChars_68'"), where without icu.dll they use the Windows
+NLS tables.
+
+The loader now reports the system directory's icu.dll as not found while
+icuuc68.dll or icuin68.dll is missing beside it, and writes one
+"dll.icu_hidden" line. Only Wine's own builtin in system32 or syswow64 is
+treated so; WINE_F7_ICU=keep loads it all the same. With the ICU 68 libraries
+in the prefix (the F7 package carries them from 7030 on) nothing changes.
+
+A forward that cannot be resolved is written to the event log as
+"dll.forward_fail" beside Wine's own message: the library that forwards, the
+forward, the library it names and whether that library or the function is
+missing. The first 16 of a process.
+
+section.anon gains size_bytes, reserve and sec beside size_mb. size_mb was
+already bytes / 1048576: the 2,097,152 logged for a .NET 8 program is the
+2 TiB of address room CoreCLR reserves (SEC_RESERVE) for its code, not a
+unit slip.
+
+process.env also lists VKD3D_FEATURE_LEVEL, WINEDLLOVERRIDES,
+DOTNET_SYSTEM_GLOBALIZATION_USENLS, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT and
+WINE_F7_ICU. process.start's "f7" mark becomes 26.
+---
+ dlls/kernelbase/f7diag.c     |  20 +++--
+ dlls/kernelbase/kernelbase.h |   2 +-
+ dlls/kernelbase/sync.c       |   2 +-
+ dlls/ntdll/loader.c          | 138 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 154 insertions(+), 8 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 6c0416d..4939cc6 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1190,9 +1190,11 @@ static void f7diag_run_env( const UNICODE_STRING *image )
+         L"VKD3D_FRAME_RATE", L"DXVK_FRAME_RATE", L"VKD3D_CONFIG", L"VKD3D_SHADER_MODEL",
+         L"DXVK_CONFIG", L"DXVK_CONFIG_FILE", L"DXVK_ASYNC", L"WINEESYNC", L"WINEFSYNC",
+         L"PROTON_NO_NTSYNC", L"PROTON_NO_KERNEL_NTSYNC", L"WINE_SEMAPHORE_RECYCLE",
++        L"VKD3D_FEATURE_LEVEL", L"WINEDLLOVERRIDES", L"DOTNET_SYSTEM_GLOBALIZATION_USENLS",
++        L"DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", L"WINE_F7_ICU",
+     };
+     static const WCHAR system_dir[] = L"\\windows\\";
+-    char vars[1100], name[48], value[200];
++    char vars[1500], name[48], value[200];
+     WCHAR buffer[160];
+     const int dir_len = ARRAY_SIZE(system_dir) - 1;
+     int i, j, pos = 0, len = image->Length / sizeof(WCHAR);
+@@ -1297,7 +1299,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":25,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":26,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+@@ -1507,8 +1509,12 @@ done:
+ 
+ /* Memory with no file behind it, made with CreateFileMapping: each one of 16 MB or more, the
+  * first 64 a process makes. wineserver keeps such a section in memory (memfd) or, without
+- * that, as a tmpmap file in the prefix; this names the program that asks for them. */
+-void f7diag_section_anon( ULONGLONG size, DWORD protect, BOOL named, NTSTATUS status )
++ * that, as a tmpmap file in the prefix; this names the program that asks for them.
++ * "size_mb" is the size in MiB (bytes / 1048576) and "size_bytes" the same in bytes, so a
++ * large figure cannot be taken for a unit slip. "reserve" is 1 for SEC_RESERVE: address room
++ * only, with no memory behind it until pages are committed. .NET's runtime reserves 2 TiB
++ * that way for its code (size_mb 2097152, protect 0x40) and commits a few MiB of it. */
++void f7diag_section_anon( ULONGLONG size, DWORD protect, DWORD sec_type, BOOL named, NTSTATUS status )
+ {
+     static LONG count;
+     DWORD error = NtCurrentTeb()->LastErrorValue;
+@@ -1517,8 +1523,10 @@ void f7diag_section_anon( ULONGLONG size, DWORD protect, BOOL named, NTSTATUS st
+     if (!f7diag_files || size < 16 * 1024 * 1024) return;
+     if ((n = InterlockedIncrement( &count )) > 64) return;
+     f7diag_event( "kernelbase", "section.anon",
+-                  "\"size_mb\":%lu,\"protect\":\"0x%lx\",\"named\":%u,\"status\":\"0x%08lx\",\"n\":%ld",
+-                  (unsigned long)(size >> 20), protect, named ? 1 : 0, (unsigned long)status, n );
++                  "\"size_mb\":%lu,\"size_bytes\":%I64u,\"reserve\":%u,\"sec\":\"0x%lx\","
++                  "\"protect\":\"0x%lx\",\"named\":%u,\"status\":\"0x%08lx\",\"n\":%ld",
++                  (unsigned long)(size >> 20), size, (sec_type & SEC_RESERVE) ? 1 : 0, sec_type,
++                  protect, named ? 1 : 0, (unsigned long)status, n );
+     NtCurrentTeb()->LastErrorValue = error;
+ }
+ 
+diff --git a/dlls/kernelbase/kernelbase.h b/dlls/kernelbase/kernelbase.h
+index 2566922..6a02c30 100644
+--- a/dlls/kernelbase/kernelbase.h
++++ b/dlls/kernelbase/kernelbase.h
+@@ -67,7 +67,7 @@ extern void f7diag_spawn_fail( const WCHAR *app, const WCHAR *cmdline, const WCH
+ extern void f7diag_file_fail( const char *op, const WCHAR *name, DWORD access, DWORD creation );
+ extern void f7diag_file_ok( const char *op, const WCHAR *name, HANDLE handle );
+ extern void f7diag_dll_fail( const WCHAR *name, DWORD flags );
+-extern void f7diag_section_anon( ULONGLONG size, DWORD protect, BOOL named, NTSTATUS status );
++extern void f7diag_section_anon( ULONGLONG size, DWORD protect, DWORD sec_type, BOOL named, NTSTATUS status );
+ extern void f7r_thread_made( HANDLE thread );
+ 
+ #endif /* __WINE_KERNELBASE_H */
+diff --git a/dlls/kernelbase/sync.c b/dlls/kernelbase/sync.c
+index f6ca730..f4eb6f4 100644
+--- a/dlls/kernelbase/sync.c
++++ b/dlls/kernelbase/sync.c
+@@ -1094,7 +1094,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateFileMappingW( HANDLE file, LPSECURITY_ATTR
+         SetLastError( ERROR_ALREADY_EXISTS );
+     else
+         SetLastError( RtlNtStatusToDosError(status) );
+-    if (!file) f7diag_section_anon( size.QuadPart, protect, name != NULL, status );
++    if (!file) f7diag_section_anon( size.QuadPart, protect, sec_type, name != NULL, status );
+     return ret;
+ }
+ 
+diff --git a/dlls/ntdll/loader.c b/dlls/ntdll/loader.c
+index 9378421..6fe0775 100644
+--- a/dlls/ntdll/loader.c
++++ b/dlls/ntdll/loader.c
+@@ -957,6 +957,65 @@ static NTSTATUS walk_node_dependencies( LDR_DDAG_NODE *node, void *context,
+     return status;
+ }
+ 
++/* F7 builds: one line in the event log (kernelbase's f7diag.c) from the loader, which holds
++ * its own section here (it is recursive). kernelbase is asked only once it has been attached:
++ * the loader may be in the middle of loading it. */
++static void f7_loader_event( const char *event, const char *detail )
++{
++    static void (WINAPI *write_event)( const char *source, const char *event, const char *detail );
++    static LONG busy;
++
++    if (!write_event)
++    {
++        ANSI_STRING func = RTL_CONSTANT_STRING( "F7DiagWriteEvent" );
++        WINE_MODREF *kb = find_basename_module( L"kernelbase.dll" );
++        void *proc;
++
++        if (!kb || !(kb->ldr.Flags & LDR_PROCESS_ATTACHED)) return;
++        if (LdrGetProcedureAddress( kb->ldr.DllBase, &func, 0, &proc ) || !proc) return;
++        write_event = proc;
++    }
++    if (InterlockedExchange( &busy, 1 )) return;
++    write_event( "ntdll", event, detail );
++    InterlockedExchange( &busy, 0 );
++}
++
++/* a Windows name as the text of a JSON string: 7-bit, with quotes and backslashes escaped */
++static void f7_json_name( char *dst, int size, const WCHAR *src )
++{
++    int pos = 0;
++
++    for (; src && *src && pos < size - 3; src++)
++    {
++        if (*src == '\\' || *src == '"') dst[pos++] = '\\';
++        dst[pos++] = (*src >= 0x20 && *src < 0x7f) ? (char)*src : '_';
++    }
++    dst[pos] = 0;
++}
++
++/* F7 builds: an export that forwards to another library could not be resolved, as one
++ * "dll.forward_fail" line beside Wine's own message: which library forwards, to what, and
++ * whether the library it names is missing or lacks the function. The first 16 of a process. */
++static void f7_forward_fail( HMODULE module, const char *forward, const WCHAR *target, const char *why )
++{
++    static LONG count;
++    WINE_MODREF *imp = get_modref( module );
++    char detail[900], importer[400], fwd[160], mod[160];
++    unsigned int i;
++    LONG n;
++
++    if ((n = InterlockedIncrement( &count )) > 16) return;
++    f7_json_name( importer, sizeof(importer), imp ? imp->ldr.FullDllName.Buffer : NULL );
++    f7_json_name( mod, sizeof(mod), target );
++    for (i = 0; forward[i] && i < sizeof(fwd) - 1; i++)
++        fwd[i] = (forward[i] >= 0x20 && forward[i] < 0x7f && forward[i] != '"' && forward[i] != '\\') ? forward[i] : '_';
++    fwd[i] = 0;
++    snprintf( detail, sizeof(detail), "\"importer\":\"%s\",\"forward\":\"%s\",\"module\":\"%s\",\"why\":\"%s\",\"n\":%ld",
++              importer, fwd, mod, why, n );
++    f7_loader_event( "dll.forward_fail", detail );
++}
++
++
+ /*************************************************************************
+  *		find_forwarded_export
+  *
+@@ -984,6 +1043,7 @@ static FARPROC find_forwarded_export( HMODULE module, const char *forward, LPCWS
+         {
+             ERR( "module not found for forward '%s' used by %s\n",
+                  forward, debugstr_w(imp->ldr.FullDllName.Buffer) );
++            f7_forward_fail( module, forward, mod_name, "module not found" );
+             return NULL;
+         }
+         wm_loaded = TRUE;
+@@ -1023,6 +1083,7 @@ static FARPROC find_forwarded_export( HMODULE module, const char *forward, LPCWS
+             " If you are using builtin %s, try using the native one instead.\n",
+             forward, debugstr_w(get_modref(module)->ldr.FullDllName.Buffer),
+             debugstr_w(get_modref(module)->ldr.BaseDllName.Buffer) );
++        f7_forward_fail( module, forward, mod_name, "function not found" );
+     }
+     return proc;
+ }
+@@ -3543,6 +3604,77 @@ static NTSTATUS find_dll_file( const WCHAR *load_path, const WCHAR *libname, UNI
+ }
+ 
+ 
++/* F7 builds: Wine's own icu.dll holds no code. Each of its exports forwards to ICU 68
++ * (icuuc68.dll and icuin68.dll, with their data in icudt68.dll), which Proton's launcher
++ * script links into a prefix from lib/wine/icu and which a Wine that is started directly
++ * does not have. A program that finds icu.dll takes it for a working ICU: .NET 5 and later
++ * end themselves (exit code 3) at the first forward that does not resolve, where without
++ * icu.dll they use the Windows NLS tables. So the forwarder in the system directory is not
++ * loaded while icuuc68.dll or icuin68.dll is missing beside it. Another icu.dll (not a Wine
++ * builtin, or in another folder) is left alone, and WINE_F7_ICU=keep loads the forwarder
++ * all the same. */
++static BOOL f7_icu_without_targets( const UNICODE_STRING *nt_name )
++{
++    static const WCHAR *const dirs[] = { L"\\??\\C:\\windows\\system32\\", L"\\??\\C:\\windows\\syswow64\\" };
++    static const WCHAR *const targets[] = { L"icuuc68.dll", L"icuin68.dll" };
++    static LONG told;
++    static const char signature[] = "Wine builtin DLL";
++    char header[sizeof(IMAGE_DOS_HEADER) + sizeof(signature)];
++    FILE_BASIC_INFORMATION info;
++    LARGE_INTEGER offset;
++    OBJECT_ATTRIBUTES attr;
++    UNICODE_STRING name;
++    IO_STATUS_BLOCK io;
++    WCHAR path[64], value[8];
++    const WCHAR *dir = NULL, *missing = NULL;
++    unsigned int i, len = nt_name->Length / sizeof(WCHAR);
++    HANDLE file;
++    BOOL builtin = FALSE;
++
++    for (i = 0; i < ARRAY_SIZE(dirs); i++)
++    {
++        unsigned int dir_len = wcslen( dirs[i] );
++        if (len == dir_len + 7 && !wcsnicmp( nt_name->Buffer, dirs[i], dir_len ) &&
++            !wcsnicmp( nt_name->Buffer + dir_len, L"icu.dll", 7 )) dir = dirs[i];
++    }
++    if (!dir) return FALSE;
++    if (get_env( L"WINE_F7_ICU", value, sizeof(value) ) && !wcsicmp( value, L"keep" )) return FALSE;
++
++    InitializeObjectAttributes( &attr, (UNICODE_STRING *)nt_name, OBJ_CASE_INSENSITIVE, 0, NULL );
++    if (NtOpenFile( &file, GENERIC_READ | SYNCHRONIZE, &attr, &io, FILE_SHARE_READ | FILE_SHARE_DELETE,
++                    FILE_SYNCHRONOUS_IO_NONALERT | FILE_NON_DIRECTORY_FILE )) return FALSE;
++    offset.QuadPart = 0;
++    if (!NtReadFile( file, 0, NULL, NULL, &io, header, sizeof(header), &offset, NULL ) &&
++        io.Information == sizeof(header))
++        builtin = !memcmp( header + sizeof(IMAGE_DOS_HEADER), signature, sizeof(signature) );
++    NtClose( file );
++    if (!builtin) return FALSE;
++
++    for (i = 0; i < ARRAY_SIZE(targets) && !missing; i++)
++    {
++        wcscpy( path, dir );
++        wcscat( path, targets[i] );
++        RtlInitUnicodeString( &name, path );
++        InitializeObjectAttributes( &attr, &name, OBJ_CASE_INSENSITIVE, 0, NULL );
++        if (NtQueryAttributesFile( &attr, &info )) missing = targets[i];
++    }
++    if (!missing) return FALSE;
++
++    WARN( "icu.dll only forwards to ICU 68 and %s is not in the prefix: not loaded\n", debugstr_w(missing) );
++    if (!InterlockedExchange( &told, 1 ))
++    {
++        char detail[300], lib[64], gone[32];
++
++        f7_json_name( lib, sizeof(lib), nt_name->Buffer + 4 );
++        f7_json_name( gone, sizeof(gone), missing );
++        snprintf( detail, sizeof(detail), "\"name\":\"%s\",\"missing\":\"%s\","
++                  "\"effect\":\"icu.dll reported as not found, so the program uses Windows NLS\"", lib, gone );
++        f7_loader_event( "dll.icu_hidden", detail );
++    }
++    return TRUE;
++}
++
++
+ /***********************************************************************
+  *	load_dll  (internal)
+  *
+@@ -3584,6 +3716,12 @@ static NTSTATUS load_dll( const WCHAR *load_path, const WCHAR *libname, DWORD fl
+ 
+     if (nts && nts != STATUS_INVALID_IMAGE_NOT_MZ) goto done;
+ 
++    if (!nts && f7_icu_without_targets( &nt_name ))
++    {
++        nts = STATUS_DLL_NOT_FOUND;
++        goto done;
++    }
++
+     prev = NtCurrentTeb()->Tib.ArbitraryUserPointer;
+     NtCurrentTeb()->Tib.ArbitraryUserPointer = nt_name.Buffer + 4;
+ 
+-- 
+2.43.0
+

@@ -57,7 +57,7 @@ It works only in a **Gamescope session** (GTA V's set-up C), because it works on
 
 ## In the app
 
-GTA V's menu › **Try a GTA V set-up** › **Frame generation…** › **F7 frame generation 2x**, or **FG 60 profile** (Cool 30 plus this). It sets the frame cap to 30 and holds the screen at 60 Hz. The app's own counter keeps counting drawn frames (30); the trace gets an `F7 fg` line every 30 s with both rates. To see both rates and the smoothness on screen, with and without it, use the frame meter (next section).
+the game's menu › **Try a set-up (F7 tests)** › **Frame generation…** › **F7 frame generation 2x**, or **FG 60 profile** (Cool 30 plus this). It sets the frame cap to 30 and holds the screen at 60 Hz. The app's own counter keeps counting drawn frames (30); the trace gets an `F7 fg` line every 30 s with both rates. To see both rates and the smoothness on screen, with and without it, use the frame meter (next section).
 
 ## Third round: pacing, 12 Dec 2026
 
@@ -191,7 +191,7 @@ Desktop timing tests added (`test/host_present.c`, 27 cases now, ASan and UBSan;
 
 Built and tested on a desktop; ran on the phone on 12 Dec (21:39 UTC run). It is in APK builds from GameNative patch 0055 on; 0056 adds free RAM and swap to each window, keeps the panel through a fold or unfold, and leaves windows from before the game out of the summary; 0057 (not yet run) adds why a refresh got no new frame, as in the fourth round above.
 
-GTA V's menu › **Try a GTA V set-up** › **Frame meter…**, then one of:
+the game's menu › **Try a set-up (F7 tests)** › **Frame meter…**, then one of:
 
 - **Panel over the game (top left)**: measures whatever the session runs, frame generation or not.
 - **With and without test**: frame generation runs 30 s, is held 30 s, and so on, in one session, at the same heat and in the same place. Choose **Frame generation…** › **F7 frame generation 2x** first. Stay in one place or drive one road for 4 minutes or more.
