@@ -354,6 +354,8 @@ jobs:
           # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
           grep -c 'resume.check' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no setup resume in i386 kernelbase.dll (patch 0021)"; exit 1; }
           grep -c 'F7UnarcRegister' "$out/lib/wine/i386-windows/ntdll.dll" >/dev/null || { echo "no FreeArcExtract hook in i386 ntdll.dll (patch 0021)"; exit 1; }
+          # patch 0022: calls without -o+, reasons for a call not picked up, the cost of what is left
+          grep -c 'ideal_mb' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no resume cost report in i386 kernelbase.dll (patch 0022)"; exit 1; }
           echo "i386-windows: kernelbase and ntdll carry the setup resume"
           grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
           echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
