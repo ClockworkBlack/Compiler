@@ -2,6 +2,20 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 14 December 2026 by report 15 (the "Gameplay Mode" task)
+
+Read at the sources on 14 Dec ([report 15](15-gameplay-mode-spec-check/README.md)). The chain lines these touch are full and stay as they are until the staged lines in [chain-inbox/2026-12-14-gameplay-mode](../chain-inbox/2026-12-14-gameplay-mode/README.md) are folded in.
+
+| File | Said | Now |
+|---|---|---|
+| `research/11-claude-fact-check-of-gemini-f7rk-unified.md` (claim D10a; section 5; the opening note) | A hint session can only hold threads of the calling process, so one over Wine's threads is impossible | In doubt: Android 16's `HintManagerService.checkTidValid` accepts any thread of the caller's UID ("tids can belong to different application processes"). Read in the code, untried. Chain D4.11 still carries the old wording; staged as GD4, GL2 |
+| `research/README.md` (the kit/wine row) | F7 Wine patches 0001–0012 | 0001–0013 |
+| `research/STATE.md` (Kit; "Last updated") | 183 tests pass; last updated 4 December | 222 tests pass (14 Dec); the page still holds the facts of 4 Dec, and the opening line now says report 15's facts also wait in the inbox |
+| `kit/gamenative/README.md` (first line; the patch table) | "Five patches", with no row for 0006 | Seven patches; rows for 0006 and 0007 |
+| `chain/13-wine-proton-fex.md` D13.56 (not edited: staged as GD1, GD2) | GameNative's Proton "fsync needs `WINEFSYNC=1`" | fsync cannot turn on at all on Android: `fsync_check_support` is compiled out there, and ntsync is tried first |
+| `chain/14-dxvk.md` S14.4 (not edited: staged as GD5, GL3) | With `dxgi.maxDeviceMemory` "games are told 2 GB" | Only the adapter description is clamped; the budget a streaming game reads is not. Max Device Memory reaches both APIs |
+| `chain/17-gamenative-settings.md` B17.1 (not edited: staged as GD14) | "idea: a small F7 patch" | Built on 14 Dec as GameNative F7 patch 0007; in no APK, not run |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

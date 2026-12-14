@@ -1,0 +1,151 @@
+From c08e6f961b121228642e83d7eb006444e1df87b3 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 19:00:00 +0000
+Subject: [PATCH] Let a container keep Turnip's LRZ on a gen8 driver
+
+GameNative adds nolrz to TU_DEBUG for every graphics driver whose version
+name contains "gen8", whatever the container says. That turns the Adreno's
+low-resolution depth test off for every game on those drivers, and no
+setting can undo it, so the test's cost or gain cannot be measured.
+
+A container can now set the environment variable F7_TURNIP_LRZ=on
+(Edit container > Environment) to launch without the added nolrz. Without
+the variable, or with any other value, the launch is as before. A nolrz
+typed into TU_DEBUG stays. The variable is taken out of the game's
+environment, and the choice and the final TU_DEBUG go to the log.
+
+The rule moves into TurnipLrzChoice, with unit tests.
+---
+ .../ui/screen/xserver/XServerScreen.kt        | 14 ++++--
+ .../app/gamenative/utils/TurnipLrzChoice.kt   | 30 ++++++++++++
+ .../gamenative/utils/TurnipLrzChoiceTest.kt   | 49 +++++++++++++++++++
+ 3 files changed, 88 insertions(+), 5 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/utils/TurnipLrzChoice.kt
+ create mode 100644 app/src/test/java/app/gamenative/utils/TurnipLrzChoiceTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 13775e2b9..dc44abc42 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -156,6 +156,7 @@ import app.gamenative.ui.widget.PerformanceHudView
+ import app.gamenative.utils.AssetUtils
+ import app.gamenative.utils.AppExitRecorder
+ import app.gamenative.utils.ContainerUtils
++import app.gamenative.utils.TurnipLrzChoice
+ import app.gamenative.utils.downloader.CoreDriverDownloader
+ import app.gamenative.utils.protonFixes.CommonControlsV6
+ import app.gamenative.utils.CustomGameScanner
+@@ -4742,11 +4743,14 @@ private fun setupXEnvironment(
+         }
+ 
+         val graphicsDriverConfig = KeyValueSet(container.getGraphicsDriverConfig())
+-        if (graphicsDriverConfig.get("version").lowercase(Locale.getDefault()).contains("gen8")) {
+-            var tuDebug = envVars.get("TU_DEBUG")
+-            if (!tuDebug.contains("nolrz")) tuDebug = (if (!tuDebug.isEmpty()) "$tuDebug," else "") + "nolrz"
+-            envVars.put("TU_DEBUG", tuDebug)
+-        }
++        // F7: the container variable F7_TURNIP_LRZ=on keeps the depth test that
++        // GameNative turns off (nolrz) on every "gen8" Turnip; without it nothing changes.
++        val lrzChoice = if (envVars.has(TurnipLrzChoice.ENV_NAME)) envVars.get(TurnipLrzChoice.ENV_NAME) else null
++        envVars.remove(TurnipLrzChoice.ENV_NAME)
++        val tuDebugBefore = envVars.get("TU_DEBUG")
++        val tuDebugAfter = TurnipLrzChoice.tuDebugFor(graphicsDriverConfig.get("version"), tuDebugBefore, lrzChoice)
++        if (tuDebugAfter != tuDebugBefore) envVars.put("TU_DEBUG", tuDebugAfter)
++        Timber.i("F7 Turnip LRZ: choice=%s TU_DEBUG=%s", lrzChoice ?: "default", tuDebugAfter)
+ 
+         // Timber.d("3 Container drives: ${container.drives}")
+         val bindingPaths = mutableListOf<String>()
+diff --git a/app/src/main/java/app/gamenative/utils/TurnipLrzChoice.kt b/app/src/main/java/app/gamenative/utils/TurnipLrzChoice.kt
+new file mode 100644
+index 000000000..417affa9e
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/utils/TurnipLrzChoice.kt
+@@ -0,0 +1,30 @@
++package app.gamenative.utils
++
++import java.util.Locale
++
++/**
++ * F7: whether a launch adds `nolrz` to TU_DEBUG.
++ *
++ * GameNative adds it for every graphics driver whose version name contains "gen8"
++ * (Turnip on the Adreno 8xx), which turns the GPU's low-resolution depth test off.
++ * A container can now keep that test on by setting the environment variable
++ * F7_TURNIP_LRZ to "on" (Edit container > Environment). Anything else, or no
++ * variable, keeps GameNative's rule. A `nolrz` the user typed into TU_DEBUG stays.
++ */
++object TurnipLrzChoice {
++    const val ENV_NAME = "F7_TURNIP_LRZ"
++
++    fun keepsLrz(choice: String?): Boolean =
++        when (choice?.trim()?.lowercase(Locale.ROOT)) {
++            "on", "1", "true", "yes" -> true
++            else -> false
++        }
++
++    /** TU_DEBUG as the launch should carry it. */
++    fun tuDebugFor(driverVersion: String?, tuDebug: String?, choice: String?): String {
++        val current = tuDebug ?: ""
++        val gen8 = (driverVersion ?: "").lowercase(Locale.ROOT).contains("gen8")
++        if (!gen8 || keepsLrz(choice) || current.contains("nolrz")) return current
++        return if (current.isEmpty()) "nolrz" else "$current,nolrz"
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/utils/TurnipLrzChoiceTest.kt b/app/src/test/java/app/gamenative/utils/TurnipLrzChoiceTest.kt
+new file mode 100644
+index 000000000..0cdb33c61
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/utils/TurnipLrzChoiceTest.kt
+@@ -0,0 +1,49 @@
++package app.gamenative.utils
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class TurnipLrzChoiceTest {
++
++    @Test
++    fun `without the variable a gen8 driver still gets nolrz`() {
++        assertEquals("nolrz", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "", null))
++        assertEquals("noconform,nolrz", TurnipLrzChoice.tuDebugFor("turnip_gen8_v38", "noconform", null))
++        assertEquals("noconform,nolrz", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "noconform", "off"))
++    }
++
++    @Test
++    fun `nolrz is not added twice`() {
++        assertEquals("nolrz", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "nolrz", null))
++        assertEquals("noconform,nolrz", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "noconform,nolrz", null))
++    }
++
++    @Test
++    fun `on keeps the depth test for a gen8 driver`() {
++        assertEquals("", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "", "on"))
++        assertEquals("noconform", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "noconform", " ON "))
++    }
++
++    @Test
++    fun `a nolrz the user typed stays even with on`() {
++        assertEquals("nolrz", TurnipLrzChoice.tuDebugFor("Turnip-Gen8-V30", "nolrz", "on"))
++    }
++
++    @Test
++    fun `other drivers are left alone`() {
++        assertEquals("", TurnipLrzChoice.tuDebugFor("System", "", null))
++        assertEquals("noconform", TurnipLrzChoice.tuDebugFor("Banners-AIO-26.4", "noconform", null))
++        assertEquals("", TurnipLrzChoice.tuDebugFor(null, null, null))
++    }
++
++    @Test
++    fun `only clear yes words keep the depth test`() {
++        assertTrue(TurnipLrzChoice.keepsLrz("on"))
++        assertTrue(TurnipLrzChoice.keepsLrz("1"))
++        assertFalse(TurnipLrzChoice.keepsLrz(""))
++        assertFalse(TurnipLrzChoice.keepsLrz("auto"))
++        assertFalse(TurnipLrzChoice.keepsLrz(null))
++    }
++}
+-- 
+2.43.0
+

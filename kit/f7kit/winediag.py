@@ -24,7 +24,7 @@ import time
 import zipfile
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import log
+from . import log, runinfo
 from .adb import quote
 
 F7_PREFIX = "f7diag: "
@@ -101,7 +101,8 @@ def events_from_texts(texts: Iterable[str]) -> List[Dict]:
 
 
 _DETAIL_ORDER = ("reason", "file", "path", "target_pid", "ms", "result", "status", "code", "module", "offset",
-                 "message", "parent_pid", "image", "cmdline", "dll_overrides", "build")
+                 "message", "pe_arch", "parent_pid", "image", "cmdline", "dll_overrides", "build", "app_file",
+                 "app_cfg", "main_cfg", "env", "vars")
 
 
 def describe_event(ev: Dict, width: int = 160) -> str:
@@ -115,6 +116,8 @@ def describe_event(ev: Dict, width: int = 160) -> str:
             v = ev[k]
             if k == "result" and isinstance(v, str):
                 v = f"{v} ({code_name(v)})" if code_name(v) else v
+            if isinstance(v, dict):
+                v = ",".join(f"{name}={value}" for name, value in v.items())
             parts.append(f"{k}={v}")
     line = head + (" " + " ".join(parts) if parts else "")
     return line if len(line) <= width else line[:width - 3] + "..."
@@ -260,6 +263,10 @@ def analyze(inputs: List[Tuple[str, str, str]]) -> Dict:
             "Either the container still runs another Wine version, or the events went somewhere not collected.",
             "In GameNative, open the game's container settings and check that Wine version is "
             "proton-11.0-2-arm64ec-7001. Run collect again right after the problem, so logcat still has it."))
+
+    # How each program runs: its code type, FEX settings and run variables (F7 Wine patch 0013)
+    for f in runinfo.findings(events, (text for _n, _k, text in inputs)):
+        findings.append(_finding(f["level"], f["title"], f["detail"]))
 
     # Image names (the Rockstar service's check of the launcher)
     fixed = [e for e in events if e.get("ev") == "image_name.drive_case_fixed"]

@@ -301,6 +301,8 @@ jobs:
             grep -c 'image_name.drive_case_fixed' "$kb" >/dev/null || { echo "no f7diag events in $kb"; exit 1; }
             grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
             grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
+            grep -c 'fex.config' "$kb" >/dev/null || { echo "no fex.config event in $kb"; exit 1; }
+            grep -c 'process.env' "$kb" >/dev/null || { echo "no process.env event in $kb"; exit 1; }
             grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
