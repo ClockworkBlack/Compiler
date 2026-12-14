@@ -44,7 +44,7 @@ pages:
     label: doc
     tier: c
     about: A public mirror of FreeArc's Subversion tree, the source of unarc.dll (0.60), the unpacker behind ISDone and most repacked installers
-    why: "Its archive format (Unarc/ArcStructure.h), the FreeArcExtract call and its Inno Setup example made F7 Wine patch 0021 possible: each archive lists every file's size and CRC-32, so a stopped setup can be picked up (kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md, 13 Dec 2026). Read it before changing how a setup's unpacking is wrapped."
+    why: "Its archive format (Unarc/ArcStructure.h), the FreeArcExtract call and its Inno Setup example made F7 Wine patch 0021 possible: each archive lists every file's size and CRC-32, so a stopped setup can be picked up (kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md, 13 Dec 2026). Its Unarc/unarcdll.cpp also showed that 0.60's unpacking thread sends its \"quit\" outside the lock its 10 ms timer thread takes, so a call can miss its own end (F7 Wine patch 0024, 14 Dec 2026); the 0.67 sources (the project freearc-067) have no timer thread. Read it before changing how a setup's unpacking is wrapped."
 
   - id: xtool-source
     url: https://github.com/Razor12911/xtool

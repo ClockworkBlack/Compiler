@@ -150,7 +150,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **What it does not do.** It changes nothing on a Wine older than 7027 except the words. It shows what Wine reports; the comparing itself is Wine's.
 
-**Checked here:** all 74 patches apply on `c1dc119` and give the same tree as the branch they were made on; the unit tests of the three rule files (16 + 51 + 24) and the real-events check pass on a desktop JVM with Kotlin 2.1.21, the new ones fed with the event lines of 7027's desktop runs. The Android-side change is one call's extra argument in `F7Installer`; the **GameNative F7 build** workflow compiles it (run and hash: added when the build is done). Nothing of it has run on the phone.
+**Checked here:** all 74 patches apply on `c1dc119` and give the same tree as the branch they were made on; the unit tests of the three rule files (16 + 51 + 24) and the real-events check pass on a desktop JVM with Kotlin 2.1.21, the new ones fed with the event lines of 7027's desktop runs. The Android-side change is one call's extra argument in `F7Installer`; the **GameNative F7 build** workflow compiled it and ran the app's own unit tests (run 96: `GameNative-F7-c2202a2-app-modern-release.apk`, 168,751,655 bytes, SHA-256 `26df845ef582d4dde3fffff6be6e6c31199e24c9bda990774b4ed2f57268d0a1`; the install check beside the official app on an Android 15 emulator passed). Nothing of it has run on the phone.
 
 ## What the pick-up is doing, on screen, and the Wine that can do it: patch 0073 (14 Dec 2026)
 

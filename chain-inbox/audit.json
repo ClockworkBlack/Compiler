@@ -2248,428 +2248,568 @@
    "notes": []
   },
   {
-   "id": "IHL1",
+   "id": "IHD66",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:74",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD67",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD68",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:76",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD69",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:77",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD70",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:78",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHD71",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:79",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL2",
+   "id": "IHD72",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:80",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL3",
+   "id": "IHD73",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:81",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL4",
+   "id": "IHD74",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:82",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL5",
+   "id": "IHD75",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:83",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL6",
+   "id": "IHD76",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:84",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL7",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:85",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHL8",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:86",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHL9",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:87",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHL10",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:88",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHL11",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:89",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHL12",
+   "id": "IHL1",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:90",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL13",
+   "id": "IHL2",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:91",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL14",
+   "id": "IHL3",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:92",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL15",
+   "id": "IHL4",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:93",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL16",
+   "id": "IHL5",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:94",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL17",
+   "id": "IHL6",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:95",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL18",
+   "id": "IHL7",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:96",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL19",
+   "id": "IHL8",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:97",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL20",
+   "id": "IHL9",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:98",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL21",
+   "id": "IHL10",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:99",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL22",
+   "id": "IHL11",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:100",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL23",
+   "id": "IHL12",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:101",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL24",
+   "id": "IHL13",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:102",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL25",
+   "id": "IHL14",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:103",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL26",
+   "id": "IHL15",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:104",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL27",
+   "id": "IHL16",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:105",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL28",
+   "id": "IHL17",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:106",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL29",
+   "id": "IHL18",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:107",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL30",
+   "id": "IHL19",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:108",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL31",
+   "id": "IHL20",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:109",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL32",
+   "id": "IHL21",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:110",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL33",
+   "id": "IHL22",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:111",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHL34",
+   "id": "IHL23",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:112",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO1",
+   "id": "IHL24",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:113",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL25",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:114",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL26",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:115",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL27",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:116",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL28",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:117",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHL29",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:118",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO2",
+   "id": "IHL30",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:119",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO3",
+   "id": "IHL31",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:120",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO4",
+   "id": "IHL32",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:121",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO5",
+   "id": "IHL33",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:122",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO6",
+   "id": "IHL34",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:123",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO7",
+   "id": "IHL35",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:124",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO8",
+   "id": "IHL36",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:125",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO9",
+   "id": "IHL37",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:126",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO10",
+   "id": "IHL38",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:127",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO11",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:128",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO12",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:129",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO13",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:130",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO14",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:131",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO15",
-   "where": "chain-inbox/2026-12-13-installer-hang/README.md:132",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "IHO16",
+   "id": "IHO1",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:133",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO17",
+   "id": "IHO2",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:134",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO18",
+   "id": "IHO3",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:135",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO19",
+   "id": "IHO4",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:136",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO20",
+   "id": "IHO5",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:137",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO21",
+   "id": "IHO6",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:138",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO22",
+   "id": "IHO7",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:139",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO23",
+   "id": "IHO8",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:140",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO24",
+   "id": "IHO9",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:141",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO25",
+   "id": "IHO10",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:142",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO26",
+   "id": "IHO11",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:143",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "IHO27",
+   "id": "IHO12",
    "where": "chain-inbox/2026-12-13-installer-hang/README.md:144",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO13",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:145",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO14",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:146",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO15",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:147",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO16",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:148",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO17",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:149",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO18",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:150",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO19",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:151",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO20",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:152",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO21",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:153",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO22",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:154",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO23",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:155",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO24",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:156",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO25",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:157",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO26",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:158",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO27",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:159",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO28",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:160",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO29",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:161",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO30",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:162",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO31",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:163",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "IHO32",
+   "where": "chain-inbox/2026-12-13-installer-hang/README.md:164",
    "ok": true,
    "problems": [],
    "notes": []
