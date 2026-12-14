@@ -105,11 +105,12 @@ Off the phone, on 14 Dec:
 | The app's Kotlin and Java compile with 0080 and 0081 (Gradle, the modern flavour the F7 build uses) | Pass |
 | `F7GraphicsRulesTest` (7 tests: the parts and their hashes, the installed-part lookup, the ARM64EC refusal, the wrapper archive names, the switch merge, version reading, the shader model rule) | Pass, compiled and run alone with the same Kotlin compiler: Gradle's test task could not fetch its test libraries (Maven answered 429). The build workflow runs it |
 | `F7PeRulesTest` (7 tests on made-up PE headers: Windows programs, subsystem 14, an Arm 32-bit program, non-PE files, the compiler copy's width, Wine's own DLL told from a real one, the override reading) | Pass, the same way. It found one slip before any build: "builtin" read as an order with native in it |
+| The build workflow, tests only (run 49420672189 on GitHub, 14 Dec): the 81 patches applied on `c1dc119` and the app's unit tests, both new classes included | Pass |
 | The kit's tests and the chain's checks | Pass |
 
 Not checked:
 
-- **Anything on the phone.** No build of the APK was made in this session either; the build workflow has not run with these patches.
+- **Anything on the phone.** No APK was built with these patches: a build replaces the APK on `refs/builds/gamenative-f7`, where the build of patches 0001–0079 of 14 Dec waits, so it is the owner's call.
 - That GameNative's server holds `wrapper-20261204.tzst` and its four siblings under the names upstream's list gives (the host is outside this session's network). If one is missing, that launch says so and uses the 27 Nov archive.
 - GameNative's own `vkd3d-proton-3.2.wcp` (the same host). The menu installs it through GameNative's own installer.
 - The menus themselves: dialogs cannot be run off the phone.

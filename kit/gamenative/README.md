@@ -178,7 +178,7 @@ No Wine patch: F7 Wine already writes `process.spawn_fail` when a program cannot
 
 - All 81 patches apply in order on `c1dc119` with `git am`.
 - The app's Kotlin and Java compile with both (Gradle, `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac`, the modern flavour the F7 build uses).
-- `F7GraphicsRulesTest` (7 tests) and `F7PeRulesTest` (7 tests) pass; the build workflow runs both.
+- `F7GraphicsRulesTest` (7 tests) and `F7PeRulesTest` (7 tests) pass, here and in the build workflow's tests-only run 49420672189 (14 Dec). No APK holds these two patches yet: the newest is run 98's, patches 0001–0079.
 - The four packages were downloaded, their SHA-256 taken, unpacked and their DLL headers read (report 17, section 1). GameNative's own VKD3D 3.2 package is on a host the session could not reach and was not read.
 - Not checked: anything on the phone; that GameNative's server holds the 4 Dec and 12 Dec wrapper archives under the names upstream's list gives (the app falls back if not).
 
