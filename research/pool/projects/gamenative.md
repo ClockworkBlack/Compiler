@@ -132,6 +132,8 @@
 
 ## Merged in the last 30 days
 
+- [#2619](https://github.com/utkarshdalal/GameNative/pull/2619) “Membership: plan and purchase steps in usage analytics” · 13 Dec 2026
+- [#2613](https://github.com/utkarshdalal/GameNative/pull/2613) “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles” · 13 Dec 2026 · matches adreno-830, qualcomm-driver, "Adreno 830", "8 Elite", "Android 17", "Gamescope"
 - [#2617](https://github.com/utkarshdalal/GameNative/pull/2617) “Manage DLC: list owned DLC that has no download as included with the game” · 12 Dec 2026
 - [#2615](https://github.com/utkarshdalal/GameNative/pull/2615) “wrapper-gamenative 20261212: vkd3d-proton 3.2 and DXVK 3 on Mali, PowerVR and Xclipse” · 12 Dec 2026 · matches d3d12-arm, "vkd3d", "D3D12", "Android 17"
 - [#2609](https://github.com/utkarshdalal/GameNative/pull/2609) “Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319” · 11 Dec 2026 · matches gtav-activation, "Rockstar", "GTA"
@@ -160,14 +162,11 @@
 - [#2526](https://github.com/utkarshdalal/GameNative/pull/2526) “fix: the library and app screens stay under ART's method limit, so they compile again” · 30 Nov 2026
 - [#2359](https://github.com/utkarshdalal/GameNative/pull/2359) “feat: Connectivity notification toggle to GameNative” · 30 Nov 2026
 - [#2535](https://github.com/utkarshdalal/GameNative/pull/2535) “Cloud saves: sync the sibling files a Steam rule lists” · 29 Nov 2026
-- [#2534](https://github.com/utkarshdalal/GameNative/pull/2534) “Cloud saves: the \*.\* pattern matches files without an extension” · 29 Nov 2026
-- [#2531](https://github.com/utkarshdalal/GameNative/pull/2531) “Optimize: outcomes say which candidate path found the file, and the Unreal project is the game's folder” · 29 Nov 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#2613](https://github.com/utkarshdalal/GameNative/pull/2613) “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles” · open 12 Dec 2026 · matches adreno-830, qualcomm-driver, "Adreno 830", "8 Elite", "Android 17", "Gamescope"
 - [#2612](https://github.com/utkarshdalal/GameNative/pull/2612) “Emulation: run cross86 in place of FEXCore on arm64ec prefixes” · open 11 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2546](https://github.com/utkarshdalal/GameNative/pull/2546) “Add Proton 11.0-3 to the component manifest” · closed 1 Dec 2026 · matches windows-arm, "arm64ec"
 - [#2525](https://github.com/utkarshdalal/GameNative/pull/2525) “feat: raise vm.max\_map\_count on Retroid & AYN devices to support large game” · closed 29 Nov 2026 · matches memory, d3d12-arm, "vkd3d", "D3D12"
@@ -185,8 +184,9 @@ Reports, not facts: what users or developers say, unchecked.
 - [#1759](https://github.com/utkarshdalal/GameNative/pull/1759) “Implement resolution enhancements and adaptive scaling” · closed 18 Nov 2026 · matches "adaptive"
 - [#2431](https://github.com/utkarshdalal/GameNative/pull/2431) “Run gamescope sessions on Wine's root desktop with Proton 11 or newer” · closed 15 Nov 2026 · matches "Gamescope"
 
-## Commits that match our words (59 commits in the window)
+## Commits that match our words (61 commits in the window)
 
+- [1bcd8bd07e03](https://github.com/utkarshdalal/GameNative/commit/1bcd8bd07e032d6a1d403115fc51427d1e0a7d6e) “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles (#2613)” · 13 Dec 2026 · matches qualcomm-driver, "Android 17", "Gamescope"
 - [b4854de66993](https://github.com/utkarshdalal/GameNative/commit/b4854de669932a1f3bd769c5604389cf614d6d4a) “wrapper-gamenative 20261212: vkd3d-proton 3.2 and DXVK 3 on Mali, PowerVR and Xclipse (#2615)” · 12 Dec 2026 · matches d3d12-arm, "vkd3d"
 - [54d010e741b1](https://github.com/utkarshdalal/GameNative/commit/54d010e741b1aa274b1fe5304a06b57fb0cf7857) “Rockstar helper archive 20261211: sign-in on Social Club 2.4.0.319 (#2609)” · 11 Dec 2026 · matches gtav-activation, "Rockstar"
 - [90447ce0cdad](https://github.com/utkarshdalal/GameNative/commit/90447ce0cdadadea2888af36bb2e144c51aeb100) “Gamescope: send the 32-bit CPU list only when it was set explicitly (#2608)” · 11 Dec 2026 · matches "Gamescope"

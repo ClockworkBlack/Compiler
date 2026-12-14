@@ -43,7 +43,6 @@
 - [#471](https://github.com/enjoyerofslop/droidplay-core/pull/471) “Android: a byte budget for the images (DM\_VK\_IMAGE\_BUDGET\_MB) evicts the least recently looked-up ones where memory pressure can't be read” · 24 Nov 2026 · matches memory
 - [#546](https://github.com/enjoyerofslop/droidplay-core/pull/546) “Android: the GPU-written first timestamp is off by default (it slowed Link's Awakening on a Galaxy S25 Edge from 49 to 35 fps)” · 17 Nov 2026 · matches adreno-830
 - [#481](https://github.com/enjoyerofslop/droidplay-core/pull/481) “Android: a texture flush that meets a submission in flight no longer deadlocks with the Vulkan replay (TotK save hang, #457)” · 14 Nov 2026 · matches adreno-830
-- [#456](https://github.com/enjoyerofslop/droidplay-core/pull/456) “Game Status for 0.8.7: TTYD no longer waits on #337, Skyrim adds a Thor Pro run with #448 and #453, Crash Bandicoot boots” · 13 Nov 2026 · matches ocarina-picture
 
 ## Issues and pull requests that match our questions
 
@@ -57,10 +56,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#507](https://github.com/enjoyerofslop/droidplay-core/issues/507) “Super Mario 3D All-Stars v1.1.1 reportedly fails Windows engine build on generated profile macros” · open 15 Nov 2026 · matches firmware
 - [#487](https://github.com/enjoyerofslop/droidplay-core/issues/487) “Dragon Quest III HD-2D Remake on Poco F7 reportedly has unstable frame pacing and briefly black objects during shader loading” · open 15 Nov 2026 · matches frame-cap
 - [#485](https://github.com/enjoyerofslop/droidplay-core/issues/485) “Dragon Quest III HD-2D Remake on Android reportedly has severe audio crackling and frame-rate drops” · closed 14 Nov 2026 · matches frame-cap
-- [#452](https://github.com/enjoyerofslop/droidplay-core/issues/452) “Skyrim on Android reportedly has severe light flickering inside Helgen Keep” · closed 13 Nov 2026 · matches qualcomm-driver, ocarina-picture
-- [#408](https://github.com/enjoyerofslop/droidplay-core/issues/408) “Android: expose optional per-game frame-rate and pacing controls in the app UI” · open 13 Nov 2026 · matches frame-cap
-- [#376](https://github.com/enjoyerofslop/droidplay-core/pull/376) “Android: a SetRenderTargets that names the open pass's own targets keeps the pass open, and passes count why they end (no GPU change on …” · closed 13 Nov 2026 · matches adreno-830, ocarina-picture
-- [#241](https://github.com/enjoyerofslop/droidplay-core/pull/241) “Divinity is Playable – minor issues through Fort Joy's beach: the lifeboat's release mechanism is the way off the ship” · closed 13 Nov 2026 · matches adreno-830
 
 ## Code the research quotes
 

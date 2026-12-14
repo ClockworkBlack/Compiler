@@ -2161,7 +2161,7 @@
   },
   "banana-native": {
    "commits": {
-    "count": 151,
+    "count": 157,
     "matches": [
      {
       "date": "2026-12-12",
@@ -4813,7 +4813,29 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
+     "key": "#970",
+     "kind": "pull",
+     "state": "open",
+     "title": "Compare render targets by texture serial so repeated SetRenderTargets keeps passes open",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/970",
+     "why": [
+      "\"occlusion\""
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "key": "#963",
+     "kind": "pull",
+     "state": "open",
+     "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963",
+     "why": [
+      "\"occlusion\""
+     ]
+    },
+    {
+     "date": "2026-12-13",
      "key": "#932",
      "kind": "pull",
      "state": "open",
@@ -4936,6 +4958,12 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-13",
+     "key": "#892",
+     "title": "Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/892"
+    },
     {
      "date": "2026-12-12",
      "key": "#956",
@@ -5112,12 +5140,6 @@
      "key": "#924",
      "title": "Port elapsed-time stepping for Zelda",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/924"
-    },
-    {
-     "date": "2026-12-09",
-     "key": "#923",
-     "title": "Support sibling program assets in Android packs",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/923"
     }
    ],
    "name": "Banana Native",
@@ -8142,28 +8164,6 @@
      "why": [
       "\"Android\""
      ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#14616",
-     "kind": "pull",
-     "state": "open",
-     "title": "Allow the GBA core to load a GBC boot ROM",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/14616",
-     "why": [
-      "\"Android\""
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#12035",
-     "kind": "pull",
-     "state": "open",
-     "title": "Add closed-loop latency control for Vulkan vsync",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/12035",
-     "why": [
-      "heat"
-     ]
     }
    ],
    "merged": [
@@ -8182,16 +8182,6 @@
      "title": "Android: Fix online system update after disc system update",
      "url": "https://github.com/dolphin-emu/dolphin/pull/15051",
      "why": [
-      "\"Android\""
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#14976",
-     "title": "WiimoteDevice: Don't send output reports to a null HID source",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/14976",
-     "why": [
-      "\"Snapdragon\"",
       "\"Android\""
      ]
     }
@@ -9244,52 +9234,6 @@
      "why": [
       "frame-cap"
      ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#452",
-     "kind": "issue",
-     "state": "closed",
-     "title": "Skyrim on Android reportedly has severe light flickering inside Helgen Keep",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/issues/452",
-     "why": [
-      "qualcomm-driver",
-      "ocarina-picture"
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#408",
-     "kind": "issue",
-     "state": "open",
-     "title": "Android: expose optional per-game frame-rate and pacing controls in the app UI",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/issues/408",
-     "why": [
-      "frame-cap"
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#376",
-     "kind": "pull",
-     "state": "closed",
-     "title": "Android: a SetRenderTargets that names the open pass's own targets keeps the pass open, and passes count why they end (no GPU change on Ocarina of Time alone)",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/376",
-     "why": [
-      "adreno-830",
-      "ocarina-picture"
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#241",
-     "kind": "pull",
-     "state": "closed",
-     "title": "Divinity is Playable – minor issues through Fort Joy's beach: the lifeboat's release mechanism is the way off the ship",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/241",
-     "why": [
-      "adreno-830"
-     ]
     }
    ],
    "merged": [
@@ -9336,15 +9280,6 @@
      "url": "https://github.com/enjoyerofslop/droidplay-core/pull/481",
      "why": [
       "adreno-830"
-     ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#456",
-     "title": "Game Status for 0.8.7: TTYD no longer waits on #337, Skyrim adds a Thor Pro run with #448 and #453, Crash Bandicoot boots",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/456",
-     "why": [
-      "ocarina-picture"
      ]
     }
    ],
@@ -10884,18 +10819,6 @@
       "windows-arm",
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#6127",
-     "kind": "issue",
-     "state": "closed",
-     "title": "ARM64EC: MonoHacks breaks Harmony/MonoMod-modded Unity Mono games, stale code runs after detours are (re)written (wrong call targets / access violations)",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6127",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
     }
    ],
    "merged": [
@@ -11622,8 +11545,19 @@
   },
   "gamenative": {
    "commits": {
-    "count": 59,
+    "count": 61,
     "matches": [
+     {
+      "date": "2026-12-13",
+      "sha": "1bcd8bd07e03",
+      "title": "Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles (#2613)",
+      "url": "https://github.com/utkarshdalal/GameNative/commit/1bcd8bd07e032d6a1d403115fc51427d1e0a7d6e",
+      "why": [
+       "qualcomm-driver",
+       "\"Android 17\"",
+       "\"Gamescope\""
+      ]
+     },
      {
       "date": "2026-12-12",
       "sha": "b4854de66993",
@@ -13219,22 +13153,6 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-12",
-     "key": "#2613",
-     "kind": "pull",
-     "state": "open",
-     "title": "Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2613",
-     "why": [
-      "adreno-830",
-      "qualcomm-driver",
-      "\"Adreno 830\"",
-      "\"8 Elite\"",
-      "\"Android 17\"",
-      "\"Gamescope\""
-     ]
-    },
-    {
      "date": "2026-12-11",
      "key": "#2612",
      "kind": "pull",
@@ -13423,6 +13341,26 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-13",
+     "key": "#2619",
+     "title": "Membership: plan and purchase steps in usage analytics",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2619"
+    },
+    {
+     "date": "2026-12-13",
+     "key": "#2613",
+     "title": "Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2613",
+     "why": [
+      "adreno-830",
+      "qualcomm-driver",
+      "\"Adreno 830\"",
+      "\"8 Elite\"",
+      "\"Android 17\"",
+      "\"Gamescope\""
+     ]
+    },
     {
      "date": "2026-12-12",
      "key": "#2617",
@@ -13626,18 +13564,6 @@
      "key": "#2535",
      "title": "Cloud saves: sync the sibling files a Steam rule lists",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2535"
-    },
-    {
-     "date": "2026-11-29",
-     "key": "#2534",
-     "title": "Cloud saves: the *.* pattern matches files without an extension",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2534"
-    },
-    {
-     "date": "2026-11-29",
-     "key": "#2531",
-     "title": "Optimize: outcomes say which candidate path found the file, and the Unreal project is the game's folder",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2531"
     }
    ],
    "name": "GameNative",
@@ -22518,7 +22444,7 @@
   },
   "proton-wine": {
    "commits": {
-    "count": 11,
+    "count": 12,
     "matches": [
      {
       "date": "2026-12-03",
@@ -22659,18 +22585,6 @@
    },
    "label": "doc",
    "matches": [
-    {
-     "date": "2026-12-12",
-     "key": "#168",
-     "kind": "pull",
-     "state": "open",
-     "title": "android: take the Windows language from LC_ALL",
-     "url": "https://github.com/GameNative/proton-wine/pull/168",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
     {
      "date": "2026-12-12",
      "key": "#167",
@@ -22856,21 +22770,19 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
+    }
+   ],
+   "merged": [
     {
-     "date": "2026-10-13",
-     "key": "#47",
-     "kind": "pull",
-     "state": "closed",
-     "title": "ntdll, sechost: ARM64EC fixes for Blizzard games (Diablo II: Resurrected, Overwatch 2)",
-     "url": "https://github.com/GameNative/proton-wine/pull/47",
+     "date": "2026-12-13",
+     "key": "#168",
+     "title": "android: take the Windows language from LC_ALL",
+     "url": "https://github.com/GameNative/proton-wine/pull/168",
      "why": [
       "windows-arm",
       "\"arm64ec\""
      ]
-    }
-   ],
-   "merged": [
+    },
     {
      "date": "2026-12-08",
      "key": "#164",
@@ -22950,15 +22862,6 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-13",
-     "key": "#128",
-     "title": "ntdll: let userspace ntsync wait-any take the same object more than once",
-     "url": "https://github.com/GameNative/proton-wine/pull/128",
-     "why": [
-      "\"ntsync\""
-     ]
     }
    ],
    "name": "GameNative proton-wine",
@@ -22966,6 +22869,14 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-13",
+     "files": 4,
+     "name": "Proton Wine 11.0-3 (proton-11.0-3-20261213)",
+     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-3 Built from commit: 56dbfe52632ac463e0407b167ba2ba1e4057b8f3 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
+     "tag": "proton-11.0-3-20261213",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261213"
+    },
     {
      "date": "2026-12-08",
      "files": 4,
@@ -23037,14 +22948,6 @@
      "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-2 Built from commit: e4651fed55e6d7af8e430677e132f34dabe7a701 Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
      "tag": "proton-11.0-2-20261113",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-2-20261113"
-    },
-    {
-     "date": "2026-11-10",
-     "files": 4,
-     "name": "Proton Wine 11.0-2 (proton-11.0-2-20261110)",
-     "notes": "Caution: This version is provided for testing purposes only. It may lead to game instability or crashes. Use at your own risk. Proton Wine Build based on Valve Wine Proton Version: 11.0-2 Built from commit: e33fbce5ec1a2feaabf18a8ce6136cce09e51c7c Architectures · x86_64 (Intel/AMD 64-bit) · arm64ec …",
-     "tag": "proton-11.0-2-20261110",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-2-20261110"
     }
    ],
    "repo": {
@@ -23053,6 +22956,11 @@
     "status": "ok"
    },
    "tags": [
+    {
+     "date": "2026-12-13",
+     "tag": "proton-11.0-3-20261213",
+     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261213"
+    },
     {
      "date": "2026-12-08",
      "tag": "proton-11.0-3-20261208",
@@ -23092,10 +23000,6 @@
     {
      "tag": "proton-11.0-2-20261120",
      "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-2-20261120"
-    },
-    {
-     "tag": "proton-11.0-2-20261115",
-     "url": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-2-20261115"
     }
    ],
    "tier": "a",

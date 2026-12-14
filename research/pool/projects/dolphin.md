@@ -39,7 +39,6 @@
 
 - [#15050](https://github.com/dolphin-emu/dolphin/pull/15050) “Android: Add hotkey for opening the emulation menu” · 29 Nov 2026 · matches "Android"
 - [#15051](https://github.com/dolphin-emu/dolphin/pull/15051) “Android: Fix online system update after disc system update” · 25 Nov 2026 · matches "Android"
-- [#14976](https://github.com/dolphin-emu/dolphin/pull/14976) “WiimoteDevice: Don't send output reports to a null HID source” · 13 Nov 2026 · matches "Snapdragon", "Android"
 
 ## Issues and pull requests that match our questions
 
@@ -56,8 +55,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#14935](https://github.com/dolphin-emu/dolphin/pull/14935) “USBGecko: Reduce idle CPU usage” · closed 20 Nov 2026 · matches heat
 - [#15035](https://github.com/dolphin-emu/dolphin/pull/15035) “Externals: Update zlib-ng to 2.3.3 and use FetchContent” · open 18 Nov 2026 · matches "Android"
 - [#14605](https://github.com/dolphin-emu/dolphin/pull/14605) “Android: GBA systems added” · open 18 Nov 2026 · matches "Android"
-- [#14616](https://github.com/dolphin-emu/dolphin/pull/14616) “Allow the GBA core to load a GBC boot ROM” · open 13 Nov 2026 · matches "Android"
-- [#12035](https://github.com/dolphin-emu/dolphin/pull/12035) “Add closed-loop latency control for Vulkan vsync” · open 13 Nov 2026 · matches heat
 
 ## Code the research quotes
 

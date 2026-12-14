@@ -6,11 +6,36 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 13 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1387 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 14 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1386 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
 - **Ph42oN/dxvk-gplasync** (gitlab.com/Ph42oN/dxvk-gplasync): robots.txt asks crawlers not to read it; never read yet
+
+## 14 December 2026
+
+### Needs a look
+
+- **GameNative** merged #2613 “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles” (13 Dec 2026) [doc] · matches adreno-830, qualcomm-driver, "Adreno 830", "8 Elite", "Android 17", "Gamescope" https://github.com/utkarshdalal/GameNative/pull/2613
+  - *Why it matters:* Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]. Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm.
+- **GameNative proton-wine** released **proton-11.0-3-20261213** “Proton Wine 11.0-3 (proton-11.0-3-20261213)” (13 Dec 2026) · newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261213
+  - *Why it matters:* F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build). Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+- **GameNative proton-wine** merged #168 “android: take the Windows language from LC\_ALL” (13 Dec 2026) [doc] · matches windows-arm, "arm64ec" https://github.com/GameNative/proton-wine/pull/168
+  - *Why it matters:* Rule windows-arm: F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6).
+
+### Merged lately
+
+- **Banana Native** merged #892 “Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android” (13 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/892
+- **GameNative** merged #2619 “Membership: plan and purchase steps in usage analytics” (13 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2619
+
+### Issues and pull requests that match our questions
+
+- **Banana Native** #963 “Start Vulkan occlusion counting on the first SAMPLES\_PASSED report” (open, 13 Dec 2026) [report] · matches "occlusion" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963
+- **Banana Native** #970 “Compare render targets by texture serial so repeated SetRenderTargets keeps passes open” (open, 13 Dec 2026) [report] · matches "occlusion" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/970
+
+### Commits that match our words
+
+- **GameNative** commit 1bcd8bd07e03 “Gamescope: lower CPU and GPU usage, fix start-up and HDR on Android 17, and support the Qualcomm driver for DX11 titles …” (13 Dec 2026) [doc] · matches qualcomm-driver, "Android 17", "Gamescope" https://github.com/utkarshdalal/GameNative/commit/1bcd8bd07e032d6a1d403115fc51427d1e0a7d6e
 
 ## 13 December 2026
 

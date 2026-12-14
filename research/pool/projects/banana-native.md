@@ -177,6 +177,7 @@
 
 ## Merged in the last 30 days
 
+- [#892](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/892) “Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android” · 13 Dec 2026
 - [#956](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/956) “Fix Android tool suite failures on Windows” · 12 Dec 2026
 - [#955](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/955) “Register Mario Kart 8 Deluxe Switch 2 and support its movie and Mii data” · 12 Dec 2026
 - [#954](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/954) “Register Animal Crossing: New Horizons Switch 2 Edition 3.0.3” · 12 Dec 2026
@@ -206,13 +207,14 @@
 - [#910](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/910) “Add the Silksong Switch 2 build profile” · 10 Dec 2026
 - [#925](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/925) “Port Unity vblank and Android display pacing” · 9 Dec 2026
 - [#924](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/924) “Port elapsed-time stepping for Zelda” · 9 Dec 2026
-- [#923](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/923) “Support sibling program assets in Android packs” · 9 Dec 2026
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#932](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932) “vk\_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU” · open 12 Dec 2026 · matches frame-generation, "frame generation"
+- [#970](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/970) “Compare render targets by texture serial so repeated SetRenderTargets keeps passes open” · open 13 Dec 2026 · matches "occlusion"
+- [#963](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963) “Start Vulkan occlusion counting on the first SAMPLES\_PASSED report” · open 13 Dec 2026 · matches "occlusion"
+- [#932](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/932) “vk\_android: FSR 4.1.1 upscaling and ML frame generation on the Hexagon NPU” · open 13 Dec 2026 · matches frame-generation, "frame generation"
 - [#930](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/930) “vk\_android,android: relieve the GPU clock floor and the encoder spin when the phone is hot” · open 12 Dec 2026 · matches heat, frame-generation, "thermal", "GPU clock", "clock floor", "frame generation"
 - [#888](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/888) “Star Fox: Prepare is killed by lmkd ("critical pressure") at 3.4–4.8 GB on a 16 GB AYN Thor with ~12 GB free” · open 12 Dec 2026 · matches memory
 - [#820](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/820) “vk\_android: replay CPU cost per draw (~sets: walk) regressed between a15d676b and b301579e on Adreno 840” · open 12 Dec 2026 · matches adreno-830, "8 Elite"
@@ -223,7 +225,7 @@ Reports, not facts: what users or developers say, unchecked.
 - [#708](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/708) “Radv support exynos error” · open 28 Nov 2026 · matches "Samsung"
 - [#1](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/1) “Adding Polish in the game” · closed 12 Nov 2026 · matches adreno-830, "8 Elite"
 
-## Commits that match our words (151 commits in the window)
+## Commits that match our words (157 commits in the window)
 
 - [5950236170e9](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/5950236170e9ed9ddf1eeba4908a87508344028f) “Merge pull request 'Pad the Vulkan command ring for Qualcomm driver reads' (#948) from android-fixes/port-qualcomm-encoder-ring into android” · 12 Dec 2026 · matches qualcomm-driver
 - [9229607e6360](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/9229607e6360cc9cfba959a6becc9b84b63808f2) “Pad the Vulkan command ring for Qualcomm driver reads” · 12 Dec 2026 · matches qualcomm-driver
