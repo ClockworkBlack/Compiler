@@ -73,7 +73,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### INSTALLER-PICK-UP-WHERE-IT-STOPPED.md
 
 - **Title:** Picking the setup up where it stopped, the 7.7 GB already on E: included (13 Dec 2026, updated 14 Dec)
-- **Labels used:** [other] [doc] [inferred]
+- **Labels used:** [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
