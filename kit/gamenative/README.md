@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Seventy-three patches (0001–0073) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Seventy-four patches (0001–0074) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,22 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Where a stopped setup carried on, and what was not written again: patch 0074 (14 Dec 2026)
+
+**Why.** The owner's third report on the setup: "we want to continue at the exact spot where we left off no matter what; it keeps restarting back to 2 %". F7 Wine 7027 (Wine patch 0024) answers it below the unpacker: what a setup writes over a file that is already there is compared with the file and written only from the first byte that is missing or differs, and a call of `unarc.dll` that missed its own end is ended instead of waiting for ever. 0074 makes the app read 7027's new events and say so. The owner's note: [kit/wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md](../wine/INSTALLER-PICK-UP-WHERE-IT-STOPPED.md).
+
+**What 0074 changes**
+
+| Area | What | Where it is in the code |
+|---|---|---|
+| The Resume line | For an archive that 7027 carries on: "carrying on where it stopped", then how much was found the same and not written again (`resume.same`) and the file and byte where writing began again (`resume.spot`), with the reason (the file ended there, the file differed from there on, the old file was longer). Finished ones count as "carried on where it stopped (… not written again)". A call the wrapper leaves alone but that runs over 7027's file layer (`resume.run` with `same`) is no longer shown as "not picked up". `resume.unstuck` shows as "the unpacker missed its own end …, Wine ended it" | `F7Resume.State` (`feed`, `line`, `verdict`), `F7Resume.spotWords`, `bytes` |
+| The summary | The headline names the archives carried on at their byte, with the first three spots, and the missed ends; with events from a Wine whose marker is below 23 it adds that this Wine is older than 7027. Section 5's heading explains `same`, `spot` and `unstuck` | `F7Resume.headline`, `MARKER_EXACT`, `F7DiagRules.summary` |
+| The earlier-try words | On 7027 or later: "Keep it. This Wine writes nothing again that is already there…", that the setup's bar runs again over the part the unpacker reads to reach the spot, and not to stop with the setup's own Cancel (it may delete the file in hand). On an older F7 Wine: the old words plus what 7027 adds and how to get it (the sheet's box when 7027 is installed, else Import .wcp) | `F7InstallerRules.earlierTryWords`, `wineHasExactResume`, `F7_WINE_RESUME_EXACT` |
+
+**What it does not do.** It changes nothing on a Wine older than 7027 except the words. It shows what Wine reports; the comparing itself is Wine's.
+
+**Checked here:** all 74 patches apply on `c1dc119` and give the same tree as the branch they were made on; the unit tests of the three rule files (16 + 51 + 24) and the real-events check pass on a desktop JVM with Kotlin 2.1.21, the new ones fed with the event lines of 7027's desktop runs. The Android-side change is one call's extra argument in `F7Installer`; the **GameNative F7 build** workflow compiles it (run and hash: added when the build is done). Nothing of it has run on the phone.
 
 ## What the pick-up is doing, on screen, and the Wine that can do it: patch 0073 (14 Dec 2026)
 
