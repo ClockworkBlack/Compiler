@@ -408,7 +408,8 @@ jobs:
             grep -c 'dll.forward_fail' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no forward-failure event in $dir/ntdll.dll (patch 0026)"; exit 1; }
             grep -c 'dll.icu_hidden' "$out/lib/wine/$dir/ntdll.dll" >/dev/null || { echo "no ICU guard in $dir/ntdll.dll (patch 0026)"; exit 1; }
             grep -c 'size_bytes' "$kb" >/dev/null || { echo "no size_bytes in $kb's section.anon (patch 0026)"; exit 1; }
-            grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' "$kb" >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
+            # the variable names are wide strings in the DLL: read them as UTF-16
+            strings -el "$kb" | grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
