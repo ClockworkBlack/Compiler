@@ -27,23 +27,25 @@ unplugged (WINE_F7_DETACH) opened the file by name for every read. Reads that
 follow one another are now served from a window filled by one open (256 KB,
 doubling to 8 MB). WINE_F7_AHEAD=0 turns it off.
 
-3. kernelbase: unarc.dll's FreeArcExtract can miss its own end. Its unpacking
+3. kernelbase: FreeArc 0.60's unarc.dll can miss its own end. Its unpacking
 thread writes "quit" and signals without the lock its timer thread takes; a
 timer request in that gap writes "timer" over it and the calling thread waits
-for ever, with the setup's window still answering. The wrapper watches for
-it (of exactly two threads the call made, one ended with code 0 and only
-timer callbacks still come, three in a row over half a second) and ends the
-call with the result it would have had. WINE_F7_UNSTICK=0 turns it off.
+for ever, with the setup's window still answering. (The 0.67 sources have no
+timer thread.) The wrapper watches for it (of exactly two threads the call
+made, one ended with code 0 and only timer callbacks still come, three in a
+row over half a second) and ends the call with the result it would have had.
+WINE_F7_UNSTICK=0 turns it off. "resume.unpacker" says once which kind of
+unarc.dll a setup has.
 
 With the file layer on, f7resume names files to the unpacker only when that
 saves decoding a whole solid block, and makes no check beforehand when the
 first block has to be decoded anyway. New events: "resume.same" (how much
 was the same and not written), "resume.spot" (the file and byte where
-writing began again) and "resume.unstuck"; "resume.*" events are no longer
-dropped by the per-process cap. Build marker 23.
+writing began again), "resume.unstuck" and "resume.unpacker"; "resume.*"
+events are no longer dropped by the per-process cap. Build marker 23.
 ---
  dlls/kernelbase/f7diag.c       |   5 +-
- dlls/kernelbase/f7resume.c     | 337 ++++++++++++++++-
+ dlls/kernelbase/f7resume.c     | 347 ++++++++++++++++-
  dlls/kernelbase/kernelbase.h   |   1 +
  dlls/kernelbase/thread.c       |   1 +
  dlls/ntdll/unix/file.c         | 668 ++++++++++++++++++++++++++++++++-
@@ -52,7 +54,7 @@ dropped by the per-process cap. Build marker 23.
  dlls/ntdll/unix/sync.c         |   2 +
  dlls/ntdll/unix/thread.c       |   1 +
  dlls/ntdll/unix/unix_private.h |   5 +
- 10 files changed, 999 insertions(+), 28 deletions(-)
+ 10 files changed, 1009 insertions(+), 28 deletions(-)
 
 diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
 index f9670f6..3536cee 100644
@@ -78,10 +80,10 @@ index f9670f6..3536cee 100644
                    "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
                    "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
 diff --git a/dlls/kernelbase/f7resume.c b/dlls/kernelbase/f7resume.c
-index 3e9459f..20497c2 100644
+index 3e9459f..9fabd0e 100644
 --- a/dlls/kernelbase/f7resume.c
 +++ b/dlls/kernelbase/f7resume.c
-@@ -58,9 +58,20 @@
+@@ -58,9 +58,21 @@
   * temporary-files option -w is left out of the comparison: a setup gives each run a new
   * temporary folder.
   *
@@ -99,11 +101,12 @@ index 3e9459f..20497c2 100644
   * The journal is C:\ProgramData\F7\resume-journal.txt, or the Windows path WINE_F7_RESUME
   * gives when it holds a backslash. Events: "resume.skip", "resume.check", "resume.rest",
 - * "resume.done", "resume.run", "resume.unrecorded".
-+ * "resume.done", "resume.run", "resume.unrecorded", "resume.same", "resume.spot", "resume.unstuck".
++ * "resume.done", "resume.run", "resume.unrecorded", "resume.same", "resume.spot", "resume.unstuck",
++ * "resume.unpacker".
   */
  
  #include <stdarg.h>
-@@ -73,10 +84,12 @@
+@@ -73,10 +85,12 @@
  #include "windef.h"
  #include "winbase.h"
  #include "winnls.h"
@@ -116,7 +119,7 @@ index 3e9459f..20497c2 100644
  
  #ifdef __i386__
  
-@@ -110,8 +123,34 @@ struct f7r_call
+@@ -110,8 +124,34 @@ struct f7r_call
      BOOL         stopped;       /* the setup asked to stop */
      int          read_mb, read_total, write_mb;
      int          write_add, write_cap;  /* shown progress when only the rest is unpacked */
@@ -151,7 +154,7 @@ index 3e9459f..20497c2 100644
  /* what a call asks for */
  struct f7r_args
  {
-@@ -1327,11 +1366,96 @@ static void f7r_clear_names( struct f7r_call *call )
+@@ -1327,11 +1367,96 @@ static void f7r_clear_names( struct f7r_call *call )
      call->overflow = FALSE;
  }
  
@@ -248,7 +251,7 @@ index 3e9459f..20497c2 100644
      if (call && what)
      {
          if (!strcmp( what, "filename" ) && str && *str) f7r_add_name( call, str );
-@@ -1693,12 +1817,126 @@ static void f7r_record( const struct f7r_args *a, char **names, int count, BOOL
+@@ -1693,12 +1818,135 @@ static void f7r_record( const struct f7r_args *a, char **names, int count, BOOL
  #define F7R_A10(i)  v[i],v[i+1],v[i+2],v[i+3],v[i+4],v[i+5],v[i+6],v[i+7],v[i+8],v[i+9]
  #define F7R_A100(i) F7R_A10(i),F7R_A10(i+10),F7R_A10(i+20),F7R_A10(i+30),F7R_A10(i+40), \
                      F7R_A10(i+50),F7R_A10(i+60),F7R_A10(i+70),F7R_A10(i+80),F7R_A10(i+90)
@@ -262,9 +265,11 @@ index 3e9459f..20497c2 100644
 +/***********************************************************************
 + * The end that unarc.dll can miss.
 + *
-+ * FreeArcExtract runs the unpacking on a thread of its own, and a second thread that asks for a
-+ * "timer" callback a hundred times a second; the calling thread waits for requests from either
-+ * and makes the callbacks. Every request takes a lock, except the last one: the unpacking
++ * In FreeArc 0.60's unarc.dll (unarcdll.cpp from July 2009 on), FreeArcExtract runs the unpacking
++ * on a thread of its own, and a second thread that asks for a "timer" callback a hundred times
++ * a second; the calling thread waits for requests from either and makes the callbacks. (The
++ * 0.67 sources have no timer thread, and nothing to miss.) Every request takes a lock, except
++ * the last one: the unpacking
 + * thread writes "quit", signals and ends without it. A timer request that lands between that
 + * signal and the calling thread's waking writes "timer" over "quit": the calling thread makes
 + * one more timer callback and then waits for ever. The unpacking is over and its thread is
@@ -275,7 +280,8 @@ index 3e9459f..20497c2 100644
 + * has ended with code 0, and timer callbacks still come, three in a row over half a second and
 + * nothing else between them. Then the call is ended from the callback with the result it would
 + * have had, 0 ("resume.unstuck"). Any other shape is left alone. WINE_F7_UNSTICK=0 turns the
-+ * watch off.
++ * watch off. Which kind of unarc.dll a setup has is said once ("resume.unpacker": the threads
++ * its call made and whether timer callbacks came).
 + */
 +struct f7r_guard
 +{
@@ -285,6 +291,7 @@ index 3e9459f..20497c2 100644
 +    HANDLE         threads[2];  /* the threads that thread made during the call */
 +    int            made;
 +    unsigned int   timers;
++    unsigned int   ticks;       /* timer callbacks of this call */
 +    int            dead;        /* timer callbacks in a row since one of the two was found ended */
 +    DWORD          dead_tick;
 +    void          *frames;
@@ -301,7 +308,7 @@ index 3e9459f..20497c2 100644
 +    if (g->tid == GetCurrentThreadId())
 +    {
 +        if (!what || strcmp( what, "timer" )) g->dead = 0;
-+        else if (g->made == 2 && g->threads[0] && g->threads[1] && (g->dead || !(g->timers++ & 7)))
++        else if (g->ticks++, g->made == 2 && g->threads[0] && g->threads[1] && (g->dead || !(g->timers++ & 7)))
 +        {
 +            DWORD code = 1;
 +            int i, ended = 0;
@@ -338,7 +345,9 @@ index 3e9459f..20497c2 100644
 +
 +static int f7r_call_real( f7r_extract real, f7r_callback cb, char **v )
 +{
++    static LONG said;
 +    struct f7r_guard guard;
++    DWORD start = GetTickCount();
 +    int i, ret;
 +
 +    if (!cb || !f7r_guard_on()) return f7r_call_args( real, cb, v );
@@ -358,6 +367,9 @@ index 3e9459f..20497c2 100644
 +    }
 +    f7r_guarded = NULL;
 +    for (i = 0; i < 2; i++) if (guard.threads[i]) CloseHandle( guard.threads[i] );
++    /* once, after a call long enough to tell: which kind of unarc.dll this is */
++    if ((guard.ticks || GetTickCount() - start >= 1000) && !InterlockedExchange( &said, 1 ))
++        f7r_event( "resume.unpacker", NULL, "\"threads\":%d,\"timer\":%s", guard.made, guard.ticks ? "true" : "false" );
 +    return ret;
 +}
 +
@@ -376,7 +388,7 @@ index 3e9459f..20497c2 100644
  /***********************************************************************
   * Picking up by the archive's own list
   */
-@@ -2020,31 +2258,56 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+@@ -2020,31 +2268,56 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
      struct f7r_buf seen = { 0 };
      char *data;
      BYTE *buf;
@@ -441,7 +453,7 @@ index 3e9459f..20497c2 100644
  
      if (!(buf = f7r_alloc( F7R_CHUNK ))) goto full;
      if ((data = f7r_read_journal( journal ))) f7r_scan( data, "", &cache );
-@@ -2104,7 +2367,18 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+@@ -2104,7 +2377,18 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
          goto full;
      }
  
@@ -461,7 +473,7 @@ index 3e9459f..20497c2 100644
      {
          const char *why = NULL;
          int gone;
-@@ -2114,7 +2388,6 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+@@ -2114,7 +2398,6 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
              f7r_event( "resume.run", a, "\"why\":\"%s\",\"rest\":%d", why, rest );
              goto full;
          }
@@ -469,7 +481,7 @@ index 3e9459f..20497c2 100644
          f7r_event( "resume.rest", a, "\"ok\":%d,\"rest\":%d,\"names\":0,\"blocks\":%d,\"hit\":%d,\"redo_mb\":%d,"
                     "\"ideal_mb\":%d,\"total_mb\":%d,\"o\":\"-\",\"keep\":true,\"removed\":%d", ok_files, rest, list->blocks,
                     list->blocks, total_mb, (int)(ideal >> 20), total_mb, gone );
-@@ -2133,14 +2406,13 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+@@ -2133,14 +2416,13 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
          memmove( r + 1, r, (argc + added) * sizeof(*r) );
          r[0] = (char *)"-o+";
      }
@@ -485,7 +497,7 @@ index 3e9459f..20497c2 100644
      call->write_add = call->write_cap = 0;
      f7r_free( r );
      if (!ret)
-@@ -2185,9 +2457,24 @@ run:
+@@ -2185,9 +2467,24 @@ run:
      f7r_clear_names( call );
  
  full:
@@ -511,7 +523,7 @@ index 3e9459f..20497c2 100644
  }
  
  static int f7r_run( int slot, f7r_callback cb, va_list list )
-@@ -2277,12 +2564,13 @@ static int f7r_run( int slot, f7r_callback cb, va_list list )
+@@ -2277,12 +2574,13 @@ static int f7r_run( int slot, f7r_callback cb, va_list list )
                  char opts[128];
  
                  f7r_opts( v, argc, opts, sizeof(opts) );
@@ -527,7 +539,7 @@ index 3e9459f..20497c2 100644
              if (!ret) f7r_record( &a, call.names, call.count, call.overflow, journal, start,
                                    call.read_mb, call.read_total, call.write_mb, "all" );
          }
-@@ -2338,6 +2626,21 @@ static void *const f7r_wrappers[F7R_SLOTS] = { f7r_extract_0, f7r_extract_1, f7r
+@@ -2338,6 +2636,21 @@ static void *const f7r_wrappers[F7R_SLOTS] = { f7r_extract_0, f7r_extract_1, f7r
  
  #endif  /* __i386__ */
  

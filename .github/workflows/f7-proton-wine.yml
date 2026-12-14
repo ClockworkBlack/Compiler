@@ -362,6 +362,7 @@ jobs:
           # patch 0024: what was the same is not written again, and an unpacking that missed its own end is ended
           grep -c 'resume.spot' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no exact-spot report in i386 kernelbase.dll (patch 0024)"; exit 1; }
           grep -c 'resume.unstuck' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no watch for unarc.dll's missed end in i386 kernelbase.dll (patch 0024)"; exit 1; }
+          grep -c 'resume.unpacker' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no report of the unpacker's kind in i386 kernelbase.dll (patch 0024)"; exit 1; }
           grep -c 'WINE_F7_KEEP' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no keep-what-is-there file layer in ntdll.so (patch 0024)"; exit 1; }
           grep -c 'WINE_F7_AHEAD' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no read-ahead for drive reads in ntdll.so (patch 0024)"; exit 1; }
           echo "i386-windows: kernelbase and ntdll carry the setup resume"
