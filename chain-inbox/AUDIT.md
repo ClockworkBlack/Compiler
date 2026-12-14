@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 997; pass: 997; fail: 0.
-- Lines that touch an existing chain line (compare them first): 35.
+- Staged lines: 1020; pass: 1020; fail: 0.
+- Lines that touch an existing chain line (compare them first): 40.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -43,6 +43,11 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | GD14 | `chain-inbox/2026-12-14-gameplay-mode/README.md:31` | touches B17.1, L17.2: compare before folding in |
 | GD17 | `chain-inbox/2026-12-14-gameplay-mode/README.md:34` | touches D13.56: compare before folding in |
 | GD18 | `chain-inbox/2026-12-14-gameplay-mode/README.md:35` | touches C5.13, D4.11: compare before folding in |
+| SYD1 | `chain-inbox/2026-12-14-graphics-sync/README.md:18` | touches D15.38: compare before folding in |
+| SYD2 | `chain-inbox/2026-12-14-graphics-sync/README.md:19` | touches D17.38: compare before folding in |
+| SYD3 | `chain-inbox/2026-12-14-graphics-sync/README.md:20` | touches D15.41: compare before folding in |
+| SYD7 | `chain-inbox/2026-12-14-graphics-sync/README.md:24` | touches D16.10, D16.50: compare before folding in |
+| SYD8 | `chain-inbox/2026-12-14-graphics-sync/README.md:25` | touches D16.49: compare before folding in |
 | UD15 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:31` | touches C15.3: compare before folding in |
 | UD16 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:32` | touches D17.16: compare before folding in |
 
@@ -54,7 +59,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 125 | 21 |
+| research | 8 | 126 | 21 |
 | kit/wine | 10 | 33 | 2 |
 | kit/gamenative | 0 | 9 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -68,6 +73,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/14-expert-measurement-gaps | 8 | 10 | 4 |
 | research/15-gameplay-mode-spec-check | 10 | 11 | 1 |
 | research/16-usb-gameplay-icu-spec-check | 8 | 8 | 1 |
+| research/17-graphics-sync-spec-check | 8 | 6 | 0 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -87,6 +93,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-13-installer-hang | 3 | 0 | 0 |
 | chain-inbox/2026-12-13-installer-mode | 1 | 2 | 0 |
 | chain-inbox/2026-12-14-gameplay-mode | 3 | 0 | 0 |
+| chain-inbox/2026-12-14-graphics-sync | 3 | 0 | 0 |
 | chain-inbox/2026-12-14-usb-gameplay-icu | 3 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1594 | 968 | 230 |
+| all | 1605 | 975 | 230 |

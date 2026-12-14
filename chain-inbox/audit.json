@@ -3177,6 +3177,177 @@
    "notes": []
   },
   {
+   "id": "SYD1",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.38: compare before folding in"
+   ]
+  },
+  {
+   "id": "SYD2",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.38: compare before folding in"
+   ]
+  },
+  {
+   "id": "SYD3",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "SYD4",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD5",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD6",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD7",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.10, D16.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "SYD8",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.49: compare before folding in"
+   ]
+  },
+  {
+   "id": "SYD9",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD10",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD11",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD12",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYD13",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYL1",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYL2",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYL3",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYL4",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYL5",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYO1",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYO2",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYO3",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYO4",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SYO5",
+   "where": "chain-inbox/2026-12-14-graphics-sync/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "UD1",
    "where": "chain-inbox/2026-12-14-usb-gameplay-icu/README.md:17",
    "ok": true,
@@ -7167,7 +7338,7 @@
  "queue": {
   "research": {
    "ready": 8,
-   "needs a label": 125,
+   "needs a label": 126,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -7234,6 +7405,11 @@
    "ready": 8,
    "needs a label": 8,
    "nothing to fold in": 1
+  },
+  "research/17-graphics-sync-spec-check": {
+   "ready": 8,
+   "needs a label": 6,
+   "nothing to fold in": 0
   },
   "research/adreno-830": {
    "ready": 39,
@@ -7326,6 +7502,11 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-14-gameplay-mode": {
+   "ready": 3,
+   "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-14-graphics-sync": {
    "ready": 3,
    "needs a label": 0,
    "nothing to fold in": 0
