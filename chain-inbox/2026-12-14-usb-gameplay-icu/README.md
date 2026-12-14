@@ -4,7 +4,7 @@ Facts from [report 16](../../research/16-usb-gameplay-icu-spec-check/README.md),
 
 **Result first.**
 - Wine's `icu.dll` is only forwards to ICU 68, and no GameNative or F7 Wine package up to 7029 carries ICU 68. .NET 5 and later abort at start on that; without `icu.dll` they start on Windows' NLS tables. The chain held nothing on this.
-- F7 Wine patch 0026 and build 7030 (ICU 68 in the package), and GameNative F7 patches 0077–0079 (the switcher on every game, play where it is, a free-space gate and clean-up, a launch-time ICU guard) are written and checked off the phone. None has run on it.
+- F7 Wine patch 0026 and build 7030 (ICU 68 in the package), and GameNative F7 patches 0077–0079 (the switcher on every game, play where it is, a free-space gate and clean-up, a launch-time ICU guard) are written, built in CI (UD18) and checked off the phone. None has run on it.
 - Report 15's line that the custom-game copy needs nothing built (GD12) is overturned: the copy had no free-space check and filled the phone on 14 Dec.
 - The owner reports a DirectX 12 game that needed Feature Level 12_1 and crashed at 12_2 on Turnip. C15.3 (12_0, never 12_1) was written for GTA V Enhanced and should say so.
 
@@ -31,6 +31,7 @@ Every [doc] line was read at its source on 14 Dec 2026; the files and commits ar
 | UD15 | The owner reports that a DirectX 12 game on Turnip needed `VKD3D_SHADER_MODEL=6_6` with Feature Level 12_1, and that 12_2 crashed. The game is not named and no log was shared | [lead] | [report 16](../../research/16-usb-gameplay-icu-spec-check/README.md), section 4 | link 15 (C15.3 was written for GTA V Enhanced; S15 settings) |
 | UD16 | At `c1dc119` a new container's variables hold `TU_DEBUG=noconform` and `VKD3D_SHADER_MODEL=6_0`; the feature level picker's default is 12_1. Checked at the source | [doc] | [report 16](../../research/16-usb-gameplay-icu-spec-check/sources.md), "GameNative" | link 17 (agrees with D17.16's neighbours; adds the shader model's default) |
 | UD17 | A session's top process is Wine's `explorer /desktop=shell` with `winhandler.exe`; the session ends only when no Windows process that is not a helper remains, so a game started by a launcher is already followed. Checked at the source | [doc] | [report 16](../../research/16-usb-gameplay-icu-spec-check/README.md), "The claims, one by one", row 7 | link 16 |
+| UD18 | Built in CI on 14 Dec from `claude/practical-ritchie-jdy5qb`: F7 Wine 7030 (patches 0001–0026 and ICU 68.2; run 167, `proton-11.0-2-arm64ec-7030.wcp`, 118,608,562 bytes, SHA-256 `a8035b98a6243b824504fbaa8b821214db5551143b5607d69f03d446a82bf16e`; its checks passed, among them six ICU libraries in the package and the new events in both `ntdll.dll` files), and GameNative F7 with patches 0001–0079 (run 98, `GameNative-F7-ff2809e-app-modern-release.apk`, SHA-256 `c3ab4daabdb5563430162dc448d7877d6a971a699a2853b022d663428047c4c0`; its unit tests, the 22 new ones among them, and the emulator install check passed). Neither has run on the phone | [doc] | [report 16](../../research/16-usb-gameplay-icu-spec-check/README.md), "What was checked" | link 13 (builds); link 16 (builds) |
 
 ## Logic
 

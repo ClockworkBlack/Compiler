@@ -189,7 +189,8 @@ So a .NET 5–9 game starts on any Wine the container uses: on 7030 through the 
 
 - All 79 patches apply to `c1dc119` with `git am`; the tree they give compiled here (`:app:compileModernDebugKotlin`, `:app:compileModernDebugJavaWithJavac`).
 - The three rule files (`F7Scope`, `F7StorageRules`, `F7IcuRules`) and their 22 tests were compiled with Kotlin 2.1.21 and run with JUnit here: all pass. One test caught a real slip (a game program in a sub-folder of a drive's top folder gave the whole drive as its game folder), fixed before the patch was written out.
-- GameNative's own unit-test task did not run here (the build host's Maven mirror refused one test library with HTTP 429); the workflow runs the three new test classes with the others.
+- GameNative's own unit-test task did not run on the desk (the Maven mirror refused one test library with HTTP 429); it passed in the workflow, the 22 new tests among them.
+- **Built on 14 Dec** (run 98): `GameNative-F7-ff2809e-app-modern-release.apk`, 168,879,059 bytes, SHA-256 `c3ab4daabdb5563430162dc448d7877d6a971a699a2853b022d663428047c4c0`, signed with the repository's keystore like the builds before it (it installs over the installed F7 build and keeps its containers), on `refs/builds/gamenative-f7` in two parts and in the run's artifacts. The side-by-side install check on an emulator passed.
 - Not checked anywhere: the dialogs on a screen, a game started from a drive, the clean-up on real folders, the ICU links in a real prefix.
 
 ## A Turnip LRZ switch, and a run log with a hint-session test: patches 0075 and 0076 (14 Dec 2026)

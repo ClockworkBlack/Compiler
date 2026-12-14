@@ -13,7 +13,7 @@ Labels as everywhere: [F7] this phone's own logs (here: the lines the owner quot
 - **The log figure is not a bug.** `"size_mb":2097152` is 2 TiB, and that is what CoreCLR really reserves [doc]. The line now also carries `size_bytes`, `reserve` and `sec`, so it explains itself.
 - **The switcher is on every game (patch 0077):** any game's menu › **Try a set-up (F7 tests)**.
 - **Child process tracking was already there.** Nothing built.
-- **Nothing here has run on the phone.** What was checked off the phone is in [What was checked](#what-was-checked).
+- **Both are built (14 Dec), and nothing has run on the phone.** F7 Wine **7030** (run 167, prerelease `f7-proton-11.0-2-arm64ec-7030-run167`: `proton-11.0-2-arm64ec-7030.wcp`, 118,608,562 bytes, SHA-256 `a8035b98a6243b824504fbaa8b821214db5551143b5607d69f03d446a82bf16e`) and the GameNative F7 app with patches 0001–0079 (run 98: `GameNative-F7-ff2809e-app-modern-release.apk`, 168,879,059 bytes, SHA-256 `c3ab4daabdb5563430162dc448d7877d6a971a699a2853b022d663428047c4c0`, on `refs/builds/gamenative-f7` in two parts). What was checked off the phone is in [What was checked](#what-was-checked).
 
 ## The claims, one by one
 
@@ -110,8 +110,9 @@ Nothing here jumps STATE.md's queue. Each numbered step stands alone.
 | The app at patch 0079: `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` | pass |
 | The three new rule files and their 22 tests, compiled with Kotlin 2.1.21 and run with JUnit | pass |
 | The kit's tests (228, four new for the ICU findings of `f7 winediag analyze`) | pass |
-| GameNative's own unit-test task | **not run here** (the Maven mirror refused one test library, HTTP 429); the workflow runs it |
-| The full Wine build with the workflow's toolchain; the APK | see STATE.md for the builds |
+| GameNative's own unit-test task | not run on the desk (the Maven mirror refused one test library, HTTP 429); **passed in the workflow** (run 98), the 22 new tests among them |
+| The Wine build with the workflow's toolchain (run 167) | pass: the six ICU 68 libraries are in the `.wcp`, both `icu.dll` files forward only to `icuuc68` and `icuin68`, and both `ntdll.dll` and `kernelbase.dll` files hold the new events and fields |
+| The APK (run 98) | built and signed with the repository's keystore; the workflow's side-by-side install check on an emulator passed |
 | Anything on the phone | **not run** |
 
 ## Files
