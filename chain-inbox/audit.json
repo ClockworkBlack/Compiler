@@ -3072,99 +3072,106 @@
    "notes": []
   },
   {
-   "id": "GL1",
-   "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:42",
+   "id": "GD20",
+   "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL2",
+   "id": "GL1",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:43",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL3",
+   "id": "GL2",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:44",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL4",
+   "id": "GL3",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:45",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL5",
+   "id": "GL4",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:46",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL6",
+   "id": "GL5",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:47",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL7",
+   "id": "GL6",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:48",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GL8",
+   "id": "GL7",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:49",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO1",
-   "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:55",
+   "id": "GL8",
+   "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:50",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO2",
+   "id": "GO1",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:56",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO3",
+   "id": "GO2",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:57",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO4",
+   "id": "GO3",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:58",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO5",
+   "id": "GO4",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:59",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "GO6",
+   "id": "GO5",
    "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO6",
+   "where": "chain-inbox/2026-12-14-gameplay-mode/README.md:61",
    "ok": true,
    "problems": [],
    "notes": []
