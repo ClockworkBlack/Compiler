@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Ninety-one patches (0001–0091) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Ninety-two patches (0001–0092) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,28 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Files…: copy, paste and edit inside a game's container, version 1.4.7: patch 0092 (15 Dec 2026)
+
+**Why.** The owner asked to copy and paste files and folders into a container's game and home folders, update binaries and runners several files and folders at a time, and edit `.ini` files for start-up options and ordinary PC upkeep. GameNative's own Import Files takes single files only, into the game folder, C:, Documents or AppData, and nothing can be edited, renamed or deleted.
+
+**Where:** a game's menu › **Files… (edit, copy, paste, .ini editor)**. The **Place ▾** button switches between:
+
+- the game's folder, **C:**, the Windows user folder (Documents, AppData), `C:\windows\system32` (64-bit DLLs) and `syswow64` (32-bit);
+- the container's own folder (its Linux home, with `.wine` and `.config`) and each drive letter the container has (A:, D:, E:…);
+- marked **shared**, as a change there reaches every container that uses it: the Wine or Proton runtime this container runs, every installed content (Wine, DXVK, VKD3D, drivers) and the system image (Z:).
+
+**What it does** (`F7Files`, `F7FileOps`, `F7FilesRules`):
+
+- **Select** with a long-press or the tick box; Back clears the selection, then goes up. **Select all** selects the whole folder.
+- **Copy** or **Cut**, open another folder, **Paste**. The clipboard stays when Files… closes, so files go from one game's container to another's. A folder pasted onto a folder of the same name **merges** into it: a runner, a DLL set or a mod's folder tree is updated in one paste. If a name is already there it asks: **Replace** (files replaced, each keeping its permissions, so a runner's binary stays executable), **Skip** (what is there stays) or **Keep both** (`name (2).ini`).
+- **Rename**, **Delete** (with a list and a warning, no undo), **New…** (folder, text file), **Import…** (several files, or a whole folder with everything in it, from the phone's picker), **Export…** (to a folder the picker opens), **Details** (Windows path, size of a folder, permissions), **Make executable** (a Linux program or script in a runner).
+- **Edit**: tap a text file (`.ini`, `.cfg`, `.json`, `.xml`, `.reg`, `.bat`, `.txt`, `.toml`, `.yaml`, `.vdf` and more; any other file up to 4 MB as **Edit as text**). The editor shows the encoding and line endings and writes the file back the same way: UTF-8 with or without its mark, UTF-16 as Windows writes `.reg` and many `.ini` files, or the single-byte ANSI code page, and CRLF or LF. **Find** and **Next** search (case ignored), **Wrap** wraps long lines. The first save keeps the original beside it as `name.f7-original`; the file's menu › **Restore original** puts it back. A file that is not text opens read-only.
+- **Safety:** a copy or a delete never follows a link (a prefix's `dosdevices` links reach the whole image: `z:` is `/`), a folder cannot be pasted into itself, a file is written to a temporary file and renamed into place, so nothing is left half-written, and the trace records each paste, delete and save as `F7 files`.
+
+**Version:** `versionName` 1.4.7, `versionCode` 36, the same signing key. It installs over 1.4.6.
+
+**Checked:** 0001–0092 apply on `c1dc119` (`git am`); `F7FilesTest` passes outside Gradle (12 tests: UTF-8, UTF-16 with and without its mark, ANSI and binary round trips, names, a folder merged with Replace keeping a binary executable, Skip and Keep both, links copied and deleted as links, a folder into itself refused, move and Stop). Not run on the phone.
 
 ## Game mode: stop every app that is not essential while you play, version 1.4.6: patch 0091 (15 Dec 2026)
 
