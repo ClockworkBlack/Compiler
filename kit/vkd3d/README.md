@@ -43,3 +43,12 @@ The same workflow's `arm64x` job builds the patched vkd3d-proton by upstream's r
 It is on by default; `VKD3D_CONFIG=no_relax_wave_size` turns it off. **The risk:** a shader written for exactly 32 lanes may compute wrong results (a picture error) where stock crashes. It spends one reserved config bit.
 
 Built here with mingw-w64 13 (x64, 15 Dec): `d3d12core.dll` 6,279,168 bytes, `d3d12.dll` 167,936. The workflow builds the x64 and ARM64X packages: `vkd3d-proton-3.2-f7relax-x64-9320.wcp` and `vkd3d-proton-3.2-f7relax-arm64x-9320.wcp`. A run by hand with *publish_release* attaches both to a prerelease. GameNative F7 patch 0085 fetches them from there on the phone. **Not run on the phone.**
+
+**Published (run 12, 15 Dec):** prerelease `f7-vkd3d-v3.2-f7relax-9320-run12`. Both packages were downloaded and checked: their profiles, machine types and the switch's name in `d3d12core.dll`. Patch 0085 pins them by these SHA-256 values:
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7relax-x64-9320.wcp` (versionName `3.2-f7relax`) | 2,137,694 | `652f1d71d3bacad8b11cd032b9eb5dea8178b349033d7e5a407d90694f6eef87` |
+| `vkd3d-proton-3.2-f7relax-arm64x-9320.wcp` (versionName `3.2-f7relax-arm64x`) | 4,318,490 | `f53fd853a8923c235965c4b44a6d92665cf95e278e6eae57c0eeafd49974b6c9` |
+
+A new release under another tag needs a new patch to the app's pins.

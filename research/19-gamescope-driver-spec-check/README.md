@@ -7,7 +7,7 @@
 - **Gamescope can run its own Turnip instead of the driver you picked.** Under Gamescope, GameNative's payload loads the driver itself. If it cannot load the one you picked, it falls back to the Turnip it ships, and by default it says nothing. In payloads before 20261212.2 this happens to every packaged Qualcomm driver. The F7 fork and the official 1.4.1 on the phone use payload 20261121.1. GameNative 1.4.2 uses 20261205.1, also before the fix. [doc]
 - **On an Adreno phone a new container starts in Gamescope** (Edit container › Graphics › Display Server), in 1.4.1, 1.4.2 and today's master. [doc]
 - **Under Gamescope the wrapper's settings do nothing,** Max Device Memory (`WRAPPER_VMEM_MAX_SIZE`) included, because the wrapper is not loaded. [doc]
-- **The WaveSize(32) stop cannot be fixed on this phone.** The game's FidelityFX code asks for 32-wide waves; the Adreno runs only 64. The only route is to turn that FSR/FidelityFX off in the game. [doc] for the check, [report] for the game's line.
+- **The WaveSize(32) stop cannot be fixed on this phone.** The game's FidelityFX code asks for 32-wide waves; the Adreno runs only 64. The only route is to turn that FSR/FidelityFX off in the game. [doc] for the check, [report] for the game's line. *Overruled the same day by [report 20](../20-fsr-runner-wave-size/README.md): the F7 build of VKD3D-Proton 3.2 (`relax_wave_size`) runs such a shader at 64, at a correctness risk.*
 - **Stale DirectX DLLs are real.** GameNative copies them again only when the picked name changes. [doc]
 - **Patch 0084:**
   - says in the launch trace and in a notice which driver a Gamescope session asked for and which one ran;

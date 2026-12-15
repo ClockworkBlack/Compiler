@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-four patches (0001–0084) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-five patches (0001–0085) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,37 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## The FSR runner's FidelityFX DLLs, VKD3D-Proton 3.2 relax_wave_size in every container, version 1.4.2: patch 0085 (15 Dec 2026)
+
+**Why.** Run `5gsr`, quoted in a follow-up spec of 15 Dec, stopped twice. First, error 126 for `amd_fidelityfx_upscaler_dx12.dll` and `amd_fidelityfx_framegeneration_dx12.dll` after `LARP_FSR_PATH` moved to another folder. Then "Required WaveSize range [32, 32]" and a crash, with the container still holding GameNative's `d3d12core.dll`. Each claim was checked in [report 20](../../research/20-fsr-runner-wave-size/README.md). **Nothing here has run on the phone.**
+
+**What it does on every start:**
+
+| Where | What | Launch-trace line |
+|---|---|---|
+| A program that runs FSR (`LARP_FSR_PATH` set, `vodka.exe`, or `amd_fidelityfx_*` beside it) | Copies the two FidelityFX DLLs (x86-64, not empty) from anywhere on the game's drive, three folders deep, into the program's folder and `LARP_FSR_PATH`, with the other `amd_fidelityfx_*.dll`, `libxess.dll`, `d3dcompiler_47.dll` and `SDL3.dll` of their folder; `d3dcompiler_47.dll` and `SDL3.dll` also from the program's sibling folders. A notice names any DLL not found | `F7 fsr: staged N FidelityFX/runtime DLLs into <folder> and <fsr folder>` |
+| The same program | msvcp140, vcruntime140, vcruntime140_1, concrt140 and d3dcompiler_47: a 32-bit copy in the container's upper layer is removed when the one below is 64-bit; a missing one is named | `F7 fsr runtimes` |
+| `LARP_DATA_DIR` | Deletes `*/temp/00000000-0000-0000-0000-000000000000.dmp` | `F7 larp` |
+| A container on VKD3D 3.2 | Puts this repository's relax_wave_size build (x86-64, or ARM64X where system32 holds ARM64X) over `d3d12.dll` and `d3d12core.dll` when they differ by SHA-256. No container wipe. The build is fetched once (about 2 MB) and checked against its SHA-256 | `F7 vkd3d: synced d3d12core.dll (<bytes> B, relax_wave_size=default_on)` |
+
+`relax_wave_size` runs a shader that asks for 32-wide waves at 64 instead of refusing it. It can give a wrong picture instead of a crash. Two ways out:
+- for one game, the game's menu › Try a set-up (F7 tests) › Graphics parts… › **relax_wave_size on VKD3D 3.2 for this game** (tap to turn off);
+- any game, `VKD3D_CONFIG=no_relax_wave_size`.
+
+f7diag's DLL load failures now say whether the file exists, its machine and which of its imports are missing.
+
+**Not bundled:** AMD's DLLs. The repository holds no binaries, and the split DLLs are FidelityFX SDK 2.x, not 1.1.4 as the spec said. Keep your own copies anywhere on the game's drive.
+
+**Version:** `versionName` 1.4.2 (`versionCode` 29), as asked, with the same signing key, so it installs over the earlier F7 APK. The code is still GameNative `c1dc119` (1.4.1's), and GameNative 1.4.2's own changes are not in it.
+
+### How 0085 was checked
+
+- All 85 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
+- `F7RunnerRulesTest` (7), `F7GraphicsRulesTest`, `F7GamescopeRulesTest` and `F7DiagRulesTest` (40 in all) pass, compiled and run outside Gradle; the workflow runs the first three.
+- The two VKD3D packages were downloaded from their release and their SHA-256, profiles, machine types and switch name checked.
+- Not checked: anything on a device.
 
 ## Gamescope and the driver, stale DirectX DLLs, leftover processes: patch 0084 (15 Dec 2026)
 

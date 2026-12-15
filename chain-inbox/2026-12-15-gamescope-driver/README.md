@@ -28,7 +28,7 @@ Facts from [report 19](../../research/19-gamescope-driver-spec-check/README.md),
 | GSL1 | On this phone a container left at its default runs Gamescope, and with a Qualcomm package picked it ran the payload's Turnip, in the F7 app and the official 1.4.1 alike. Any driver A/B must set Display Server to X11 first, or read the driver check, or the two arms may run the same driver | GSD1, GSD3, GSD4 | link 12 (O12.2's driver A/B); link 17 |
 | GSL2 | Under Gamescope the wrapper's memory cap is gone: a DirectX 12 game sees the driver's 11,327 MiB heap. Patch 0084's `dxgi.maxDeviceMemory` changes only what DXGI reports [inferred] | GSD2, GSD6 | link 14; link 15 |
 | GSL3 | The 2 Dec DirectX 12 probe (D8.27) ran in 1.4.1, where a new container defaults to Gamescope; its record names no Display Server, and its DXVK heap of 11,327 MB (D14.15) is also what the payload's Turnip reports. So the probe's driver was V30 under X11, or whichever Turnip the shim loaded under Gamescope: not decided [inferred] | GSD1, GSD4, GSD6, D8.27, D14.15 | link 8; link 15 |
-| GSL4 | A shader that demands 32-wide waves cannot run on an Adreno under VKD3D-Proton 3.2; the only route is the game's own setting (its FSR/FidelityFX off) | GSD5, GSD6 | link 15 |
+| GSL4 | A shader that demands 32-wide waves cannot run on an Adreno under VKD3D-Proton 3.2; the only route is the game's own setting (its FSR/FidelityFX off). **Replaced by FRL2** for the F7 build | GSD5, GSD6 | link 15 |
 
 ## Open items
 

@@ -1,0 +1,11 @@
+{
+ "folder": "research/20-fsr-runner-wave-size",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "research/20-fsr-runner-wave-size/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 2, "[inferred]": 2, "[report]": 2}, "level": 2, "line": 5, "lines_with_figures": 6, "links": [15], "section": "1. Result first", "sources": 0, "status": "ready", "words": 367},
+  {"file": "research/20-fsr-runner-wave-size/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 2, "[inferred]": 2}, "level": 2, "line": 14, "lines_with_figures": 7, "links": [3, 15], "section": "2. The claims, one by one", "sources": 0, "status": "ready", "words": 322},
+  {"file": "research/20-fsr-runner-wave-size/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 26, "lines_with_figures": 8, "links": [15, 3], "section": "3. What to do on the phone", "sources": 0, "status": "needs a label", "words": 154},
+  {"file": "research/20-fsr-runner-wave-size/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 37, "lines_with_figures": 2, "links": [], "section": "4. Not checked", "sources": 0, "status": "needs a label", "words": 48}
+ ]
+}

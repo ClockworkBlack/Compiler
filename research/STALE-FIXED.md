@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 15 December 2026 by report 20 (the FSR runner, relax_wave_size)
+
+| File | Said | Now |
+|---|---|---|
+| [Report 19](19-gamescope-driver-spec-check/README.md), section 1, and staged GSL4 | The WaveSize(32) stop cannot be fixed on this phone; the only route is the game's FSR/FidelityFX off | The F7 build of VKD3D-Proton 3.2 (`relax_wave_size`, on by default) runs such a shader at 64, at a correctness risk; GameNative F7 patch 0085 puts it into existing containers (staged FRD3, FRL2) |
+
 ## Stale statements fixed on 14 December 2026 by report 17 (VKD3D-Proton 3.2, DXVK 3.2.1, the shader model default)
 
 Read at the sources on 14 Dec ([report 17](17-graphics-sync-spec-check/README.md)). Staged for the chain in [chain-inbox/2026-12-14-graphics-sync](../chain-inbox/2026-12-14-graphics-sync/README.md).
