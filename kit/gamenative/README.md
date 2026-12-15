@@ -138,7 +138,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 ## What became of a game's sound output, in `ai-summary.md`, version 1.4.5: patch 0090 (15 Dec 2026)
 
-**Why.** One title breaks at the same place in every run on the Fold 7: frame 82, an `int3` when its own audio command buffer is full. The minidump of session `fa1u` holds no running Wine audio stream [F7], and no log says which audio call went wrong ([report 24](../../research/24-wrapper-loader-and-console/README.md), section 5). F7 Wine 7034 (patch 0030 in [`kit/wine`](../wine/README.md)) writes every audio call with its result to the session's event log; this patch puts those lines where the owner reads them.
+**Why.** One title breaks at the same place in every run on the Fold 7: frame 82, an `int3` when its own audio command buffer is full. The minidump of session `fa1u` holds no running Wine audio stream [F7], and no log says which audio call went wrong ([report 24](../../research/24-wrapper-loader-and-console/README.md), section 7). F7 Wine 7034 (patch 0030 in [`kit/wine`](../wine/README.md)) writes every audio call with its result to the session's event log; this patch puts those lines where the owner reads them.
 
 **What it does** (`F7DiagRules.audioFlag`, `audioSection`):
 
