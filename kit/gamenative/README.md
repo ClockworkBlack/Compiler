@@ -151,6 +151,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Version:** `versionName` 1.4.5, `versionCode` 34, the same signing key. It installs over 1.4.4.
 
+**Built 15 Dec 2026:** `GameNative-F7-64d4872-app-modern-release.apk` (workflow run 109, from `65942ee2`), 169,545,682 bytes, SHA-256 `f14176c91a6d442b919f72025ab1c98d02bf74be726fdf03623bcf282c59a455`, `versionCode` 34 / `versionName` 1.4.5, `libf7vkcap.so` inside; the workflow's unit tests, signing check and install check passed (an earlier run of this version, 108, was cancelled to add the code-bytes section).
+
 **Checked:** 0001–0090 apply on `c1dc119` (`git am`); `F7DiagRulesTest` passes outside Gradle (28 tests, two new: a stream never started, a full device buffer, a healthy stream, a long list that keeps its failure; and the code bytes listed in full without counting as exceptions). Not run on the phone.
 
 ## GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026)
