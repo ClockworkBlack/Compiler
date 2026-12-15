@@ -4210,6 +4210,13 @@
    "notes": []
   },
   {
+   "id": "WLO5",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "XSD1",
    "where": "chain-inbox/2026-12-15-xstate-fault/README.md:15",
    "ok": true,
@@ -8253,7 +8260,7 @@
   },
   "research/24-wrapper-loader-and-console": {
    "ready": 4,
-   "needs a label": 3,
+   "needs a label": 4,
    "nothing to fold in": 1
   },
   "research/adreno-830": {
