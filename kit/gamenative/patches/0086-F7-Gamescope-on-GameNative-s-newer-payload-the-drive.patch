@@ -1,0 +1,739 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 06:30:00 +0000
+Subject: [PATCH] F7: Gamescope on GameNative's newer payload, the driver read
+ from the game's memory map, a runner's stale pipeline cache
+
+- Gamescope payload 20261213.3 (GameNative #2613) with the daemon library
+  built for it, which the build workflow adds as libgamenative_drm_n.so. Its
+  shim takes drivers the 20261121.1 shim refused and says when a package did
+  not load. The older pair stays as a way back: tests > Gamescope and the
+  driver > Gamescope files (F7GsPayload; decided when the app starts).
+- About 25 and 70 seconds into a Gamescope session, the launch trace gets
+  which driver library each process has mapped (/proc/<pid>/maps): the picked
+  driver, Gamescope's own Turnip or the phone's driver. A notice when the
+  picked one is not running.
+- The F7 VKD3D-Proton build's "F7: driver ..., subgroup sizes [a, b]" line is
+  read into the trace as "F7 vkd3d driver".
+- VKD3D-Proton 3.2 F7 build 2 pinned (upstream's wave32 quirk for every game).
+- A runner's LARP_CACHE_DIR gets a mark of the driver and d3d12core.dll it was
+  made with; when they differ, or no mark exists, pipelines/ alone is removed
+  once (F7_KEEP_PIPELINES=1 keeps it). shaders/ and dstorage/ stay.
+- One "F7 preflight" line; the sync line carries the DLL's SHA-256;
+  msvcp140_1 and msvcp140_2 are checked for bitness when present.
+- The WaveSize notice no longer says no driver offers 32-wide waves.
+- A test pins that a ';' inside a variable's value survives the F7 editor and
+  GameNative's own storage.
+---
+ app/build.gradle.kts                          |  2 +-
+ app/src/main/java/app/gamenative/PluviaApp.kt |  1 +
+ .../app/gamenative/display/GameNativeDrm.kt   |  3 +-
+ .../gamenative/display/GamescopePayload.kt    |  5 +-
+ .../java/app/gamenative/f7/F7Gamescope.kt     | 79 ++++++++++++++-
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 99 ++++++++++++++++++-
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 17 ++--
+ .../java/app/gamenative/f7/F7GsPayload.kt     | 62 ++++++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   | 54 ++++++++--
+ .../java/app/gamenative/f7/F7RunnerRules.kt   |  8 ++
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  | 15 +++
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt | 76 ++++++++++++++
+ .../app/gamenative/f7/F7RunnerRulesTest.kt    |  7 ++
+ 13 files changed, 399 insertions(+), 29 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7GsPayload.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index c506249cc..bc47b8e1c 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,7 +73,7 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 29
++        versionCode = 30
+         versionName = "1.4.2"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index 8e05bc1b3..bac1c889f 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -113,6 +113,7 @@ class PluviaApp : SplitCompatApplication() {
+         // where it can be read on the phone without adb.
+         if (packageName.endsWith(".f7")) startF7LogCopy()
+         app.gamenative.f7.F7Trace.init(this)
++        app.gamenative.f7.F7GsPayload.init(this)
+         // F7: Rockstar titles start through Rockstar's own launcher (GameNative's stand-in runs only in app.gamenative).
+         // Unless the owner asked for the stand-in (container variable F7_ROCKSTAR_STANDIN, remembered in a marker file).
+         app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly =
+diff --git a/app/src/main/java/app/gamenative/display/GameNativeDrm.kt b/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
+index 962be0b76..503ee71e2 100644
+--- a/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
++++ b/app/src/main/java/app/gamenative/display/GameNativeDrm.kt
+@@ -12,7 +12,8 @@ import com.winlator.widget.FrameRating
+ /** JNI binding for `libgamenative_drm.so` (Gamescope display-server mode); failures are logged under `GN_DRM`. */
+ object GameNativeDrm {
+     init {
+-        System.loadLibrary("gamenative_drm")
++        // F7: the daemon library that belongs to the payload in use (F7GsPayload).
++        app.gamenative.f7.F7GsPayload.loadDaemon()
+         // F7: the project's own frame generation stands in for five surface functions the daemon looks up
+         // lazily, so it has to be in place before the daemon's first call.
+         runCatching { app.gamenative.f7.F7Fg.install() }
+diff --git a/app/src/main/java/app/gamenative/display/GamescopePayload.kt b/app/src/main/java/app/gamenative/display/GamescopePayload.kt
+index 54ca01630..90ffac7f6 100644
+--- a/app/src/main/java/app/gamenative/display/GamescopePayload.kt
++++ b/app/src/main/java/app/gamenative/display/GamescopePayload.kt
+@@ -11,8 +11,9 @@ import java.io.File
+ 
+ /** Versioned gamescope payload (gamescope, XWayland, scaling clients), fetched on the first gamescope launch. */
+ object GamescopePayload {
+-    const val VERSION = "20261121.1"
+-    const val ARCHIVE = "gamescope-gamenative-$VERSION.tzst"
++    // F7: the payload this app process runs, GameNative's 20261121.1 or master's 20261213.3 (F7GsPayload).
++    val VERSION: String get() = app.gamenative.f7.F7GsPayload.version()
++    val ARCHIVE: String get() = "gamescope-gamenative-$VERSION.tzst"
+     private const val STAMP = ".payload.version"
+ 
+     fun directory(filesDir: File): File = GamescopeSettings.gamescopeDir(filesDir)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+index 346d8b941..9ad9c8dd0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+@@ -27,7 +27,9 @@ import kotlinx.coroutines.withContext
+  *  - on every start reads the driver DXVK or VKD3D-Proton names, and the lines that end a DirectX 12 start for a
+  *    known reason, and writes one verdict line ("gn-vkshim: loaded custom driver '<path>' -> <driver>" or
+  *    "FALLBACK: …") to the launch trace, with a notice when the driver surely is not the one asked for.
+- * The shim binary is not changed here: that needs the payload of 20261212.2 or later (GameNative #2613).
++ * From patch 0086 the app runs GameNative master's payload 20261213.3 with its daemon library (F7GsPayload), whose
++ * shim takes the drivers the older one refused; and about 25 and 70 seconds into a session this reads which driver
++ * library each of the session's processes has mapped (/proc/<pid>/maps), which needs no log at all.
+  */
+ object F7Gamescope {
+     const val EXTRA_CHECK = "f7GsDriverCheck"
+@@ -40,6 +42,10 @@ object F7Gamescope {
+     @Volatile private var seen: String? = null
+     @Volatile private var lastVerdict = ""
+     @Volatile private var noticed = false
++    @Volatile private var askedFile: String? = null
++    @Volatile private var askedName: String? = null
++    @Volatile private var mapsRun = 0
++    @Volatile private var lastMaps = ""
+     private val decisions = mutableListOf<F7GamescopeRules.Decision>()
+     private val stops = mutableSetOf<String>()
+ 
+@@ -60,6 +66,8 @@ object F7Gamescope {
+         }
+         val plan = F7GamescopeRules.plan(path, name, exists, GamescopePayload.VERSION, ignoredKeys)
+         asked = plan.asked
++        askedFile = file; askedName = name
++        scheduleMapsCheck(context.applicationContext)
+         val vmem = envVars.get("WRAPPER_VMEM_MAX_SIZE").toIntOrNull() ?: 0
+         if (vmem > 0) envVars.put("DXVK_CONFIG", F7GamescopeRules.withMaxDeviceMemory(envVars.get("DXVK_CONFIG"), vmem))
+         val check = container?.getExtra(EXTRA_CHECK, "") == "next"
+@@ -72,7 +80,7 @@ object F7Gamescope {
+         when (plan.prediction) {
+             F7GamescopeRules.Prediction.PAYLOAD_TURNIP_KNOWN -> notice(
+                 "Gamescope will run its own Turnip, not ${File(plan.asked).parentFile?.name ?: "the Qualcomm driver"}: this app's Gamescope " +
+-                    "files (${GamescopePayload.VERSION}) refuse Qualcomm driver packages. For that driver: the game's tests › Gamescope and the driver › Use X11.")
++                    "files (${GamescopePayload.VERSION}) refuse Qualcomm driver packages. Choose the newer files or X11: the game's tests › Gamescope and the driver.")
+             F7GamescopeRules.Prediction.PAYLOAD_TURNIP_MISSING_FILE -> notice(
+                 "The picked driver's file is not on the phone, so Gamescope will run its own Turnip. Pick the driver again in Edit container › Graphics.")
+             else -> {}
+@@ -103,6 +111,13 @@ object F7Gamescope {
+                 notice(why)
+             }
+         }
++        F7GamescopeRules.vkd3dDriverLine(line)?.let { v ->
++            val first = synchronized(decisions) { stops.add("vkd3d:$v") }
++            if (first) {
++                F7Trace.step("F7 vkd3d driver", v)
++                app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()?.putString("last_vkd3d", v)?.apply()
++            }
++        }
+         if (!active) return
+         val d = F7GamescopeRules.decision(line)
+         val s = if (d == null) F7GamescopeRules.seenDriver(line) else null
+@@ -127,7 +142,49 @@ object F7Gamescope {
+ 
+     /** At the end of a session: nothing more to read. */
+     @JvmStatic
+-    fun sessionEnd() { active = false; session = false }
++    fun sessionEnd() { active = false; session = false; mapsRun++ }
++
++    /**
++     * Which driver library the session's processes have mapped, read twice (the game may start late). The app's
++     * own process is left out: it holds no guest driver. Any process of this app's user can be read.
++     */
++    private fun scheduleMapsCheck(context: Context) {
++        val run = ++mapsRun
++        Thread({
++            for (wait in longArrayOf(25_000, 45_000)) {
++                runCatching { Thread.sleep(wait) }
++                if (run != mapsRun || !active) return@Thread
++                runCatching { mapsCheck(context) }
++            }
++        }, "f7-gs-maps").apply { isDaemon = true }.start()
++    }
++
++    private fun mapsCheck(context: Context) {
++        val me = android.os.Process.myPid().toString()
++        val mapped = LinkedHashMap<String, MutableList<String>>()
++        var read = 0
++        File("/proc").listFiles { f -> f.isDirectory && f.name.all(Char::isDigit) && f.name != me }?.forEach { p ->
++            val lines = runCatching { File(p, "maps").readLines() }.getOrNull() ?: return@forEach
++            read++
++            val comm = runCatching { File(p, "comm").readText().trim() }.getOrDefault("pid ${p.name}")
++            val seenHere = HashSet<String>()
++            for (line in lines) {
++                val lib = F7GamescopeRules.mappedDriver(line, askedName) ?: continue
++                if (seenHere.add(lib)) mapped.getOrPut(lib) { ArrayList() } += comm
++            }
++        }
++        val (text, miss) = F7GamescopeRules.mapsVerdict(askedFile, mapped)
++        val line = "mapped ($read processes read): $text"
++        if (line == lastMaps) return
++        lastMaps = line
++        F7Trace.step("F7 gamescope driver", line)
++        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("last_maps", line).apply()
++        if (miss == true && mapped.isNotEmpty() && !noticed) {
++            noticed = true
++            notice("Gamescope did not load your driver (read from the game's own memory map). " +
++                "To use your driver: the game's tests › Gamescope and the driver › Use X11.")
++        }
++    }
+ 
+     private fun notice(message: String) {
+         runCatching { CoroutineScope(Dispatchers.Main).launch { SnackbarManager.show(message) } }
+@@ -137,7 +194,11 @@ object F7Gamescope {
+         CoroutineScope(Dispatchers.Main).launch {
+             val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
+             if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
+-            val last = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("last", null) ?: "no Gamescope start read yet"
++            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++            val last = listOfNotNull(prefs.getString("last", null), prefs.getString("last_maps", null), prefs.getString("last_vkd3d", null)?.let { "VKD3D-Proton saw: $it" }).joinToString("\n\n")
++                .ifEmpty { "no Gamescope start read yet" }
++            val wantBase = F7GsPayload.wantsBase(context)
++            val running = GamescopePayload.VERSION
+             val gs = container.getDisplayServer().equals(Container.DISPLAY_SERVER_GAMESCOPE, ignoreCase = true)
+             val check = container.getExtra(EXTRA_CHECK, "") == "next"
+             val items = arrayOf(
+@@ -145,9 +206,11 @@ object F7Gamescope {
+                 "Use X11 for this game (the picked driver always loads; Gamescope's upscaling and HDR go)",
+                 "Use Gamescope for this game",
+                 "The last start's driver line",
++                if (wantBase) "Gamescope files: GameNative's older ${F7GamescopeRules.PAYLOAD_BASE} is chosen (tap for the newer ${F7GamescopeRules.PAYLOAD_NEWER})"
++                else "Gamescope files: the newer ${F7GamescopeRules.PAYLOAD_NEWER} (tap to go back to ${F7GamescopeRules.PAYLOAD_BASE}, for every game)",
+             )
+             AlertDialog.Builder(activity)
+-                .setTitle("Gamescope and the driver · now: ${if (gs) "Gamescope" else "X11"}")
++                .setTitle("Gamescope and the driver · now: ${if (gs) "Gamescope" else "X11"} · files $running")
+                 .setItems(items) { _, which ->
+                     when (which) {
+                         0 -> change(context, appId) { c ->
+@@ -157,6 +220,12 @@ object F7Gamescope {
+                         1 -> change(context, appId) { c -> display(context, c, Container.DISPLAY_SERVER_X11) }
+                         2 -> change(context, appId) { c -> display(context, c, Container.DISPLAY_SERVER_GAMESCOPE) }
+                         3 -> AlertDialog.Builder(activity).setTitle("The last Gamescope start").setMessage(last).setPositiveButton("Close", null).show()
++                        4 -> {
++                            F7GsPayload.setWantsBase(context, !wantBase)
++                            F7Trace.step("F7 gamescope", "payload choice -> ${if (!wantBase) F7GamescopeRules.PAYLOAD_BASE else F7GamescopeRules.PAYLOAD_NEWER} (from the next start of the app)")
++                            SnackbarManager.show("Close GameNative F7 fully and open it again: the next Gamescope start then fetches the " +
++                                "${if (!wantBase) "older" else "newer"} Gamescope files (about 18 MB). This is for every game.")
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index 9164c7127..3dfc47134 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -17,12 +17,26 @@ package app.gamenative.f7
+  *  - Payloads before 20261212.2 refuse a driver with neither VK_KHR_wayland_surface nor
+  *    VK_EXT_headless_surface, which is every packaged Qualcomm driver (vulkan.adreno.so): each process of the
+  *    session then ran the payload's Turnip while the container named the Qualcomm driver (gamenative-drm #85,
+- *    measured on an Odin 3). This build's payload is 20261121.1.
++ *    measured on an Odin 3). GameNative c1dc119's payload is 20261121.1 (PAYLOAD_BASE).
++ *  - From patch 0086 the F7 app runs GameNative master's payload of 13 Dec, 20261213.3 (PAYLOAD_NEWER, GameNative
++ *    #2613), with the daemon library built for it; its shim carries a driver without Mesa's window system or
++ *    dma-buf export (#85) and says, whatever the log setting, when a package did not load (#88). The older pair
++ *    stays in the APK as a way back (F7GsPayload).
++ *  - Which driver a process really runs is read from /proc/<pid>/maps, where the driver library is mapped
++ *    under its own path: the picked package's folder, the payload's lib folder, or the phone's /vendor.
+  */
+ object F7GamescopeRules {
+     /** The first payload measured running a Qualcomm package (GameNative #2613: 20261212.2 on an Odin 3, after gamenative-drm #85). */
+     const val PAYLOAD_TAKES_QUALCOMM = "20261212.2"
+ 
++    /** GameNative c1dc119's own Gamescope payload, and the one GameNative master ran on 13 Dec (#2613). */
++    const val PAYLOAD_BASE = "20261121.1"
++    const val PAYLOAD_NEWER = "20261213.3"
++
++    /** Which payload a start uses: the newer one unless the owner chose the older or its daemon library is not in the APK. */
++    fun payloadFor(wantBase: Boolean, newerLibPresent: Boolean, newerLibFailed: Boolean): String =
++        if (wantBase || !newerLibPresent || newerLibFailed) PAYLOAD_BASE else PAYLOAD_NEWER
++
+     /** The library name a packaged Qualcomm driver ships under. */
+     const val QUALCOMM_LIB = "vulkan.adreno.so"
+ 
+@@ -117,12 +131,28 @@ object F7GamescopeRules {
+         return null
+     }
+ 
++    private val F7_DRIVER = Regex("""F7: driver ("[^"]*" \([^\n]*?\)), subgroup sizes \[(\d+), (\d+)\]""")
++
++    /**
++     * The line the F7 VKD3D-Proton build writes for each device: the driver that really runs and its subgroup
++     * sizes. Returns it with what the sizes mean, or null for any other line.
++     */
++    fun vkd3dDriverLine(line: String): String? {
++        val m = F7_DRIVER.find(line) ?: return null
++        val min = m.groupValues[2].toIntOrNull() ?: return null
++        val max = m.groupValues[3].toIntOrNull() ?: return null
++        val meaning = if (min <= 32) "32-wide waves offered: a [WaveSize(32)] shader runs as written"
++        else "no 32-wide waves: a [WaveSize(32)] shader runs only through the wave32 quirk or relax_wave_size"
++        return "driver ${m.groupValues[1]}, subgroup=[$min..$max] ($meaning)"
++    }
++
+     /** Lines that end a DirectX 12 start for a known reason, with what the owner can do. */
+     fun knownStop(line: String): String? = when {
+         line.contains("Required WaveSize range [32, 32]") ->
+-            "The game asked for 32-wide GPU waves; the Adreno runs only 64 (VKD3D-Proton refuses the shader, and the game " +
+-                "then crashes). It is the game's own AMD FidelityFX code: turn the game's FSR / FidelityFX upscaling off. " +
+-                "No driver or setting gives an Adreno 32-wide waves."
++            "The game asked for 32-wide GPU waves and this driver runs only 64, so VKD3D-Proton refused the shader (the game " +
++                "then crashes). The F7 VKD3D-Proton 3.2 build lets it run (tests › Graphics parts: relax_wave_size is off, or " +
++                "VKD3D is not 3.2). A Banners-AIO Turnip offers 32-wide waves itself; under Gamescope check that it loaded " +
++                "(tests › Gamescope and the driver)."
+         line.contains("Lacking support for single texel alignment") ->
+             "VKD3D-Proton 3.2 needs single-texel buffer alignment, which this driver path does not report. Use a Turnip " +
+                 "driver (Edit container › Graphics › Graphics Driver Version), or turn Gamescope off for this game."
+@@ -211,4 +241,65 @@ object F7GamescopeRules {
+     fun leftoverLine(ended: List<Proc>): String =
+         if (ended.isEmpty()) "none" else "${ended.size}: " + ended.groupBy { it.name }.entries
+             .sortedByDescending { it.value.size }.joinToString(", ") { (n, l) -> if (l.size > 1) "$n x${l.size}" else n }
++
++    // ---- which driver library a process has mapped ----
++
++    enum class Mapped { PICKED, PAYLOAD_TURNIP, SYSTEM, OTHER }
++
++    /**
++     * The Vulkan driver library a /proc/<pid>/maps line maps as code, or null: libvulkan_freedreno.so, a
++     * vulkan.<name>.so, or the picked driver's own file name. The loader (libvulkan.so), the shim and
++     * libadrenotools' patched copies under temp/ are not drivers.
++     */
++    fun mappedDriver(line: String, askedName: String?): String? {
++        val parts = line.trim().split(Regex("\\s+"), limit = 6)
++        if (parts.size < 6 || !parts[1].contains('x')) return null
++        val path = parts[5].removeSuffix(" (deleted)")
++        if (!path.startsWith("/")) return null
++        val name = path.substringAfterLast('/')
++        if (path.contains("/temp/") && name.endsWith("_patched.so")) return null
++        val driver = name == "libvulkan_freedreno.so" || (name.startsWith("vulkan.") && name.endsWith(".so")) ||
++            (!askedName.isNullOrEmpty() && name == askedName)
++        return if (driver) path else null
++    }
++
++    /** Where a mapped driver library comes from. "/data/user/0/<pkg>" and "/data/data/<pkg>" are one folder. */
++    fun mappedKind(path: String, asked: String?): Mapped {
++        val tail = asked?.trimEnd('/')?.split('/')?.filter { it.isNotEmpty() }?.takeLast(2)?.joinToString("/")
++        return when {
++            tail != null && tail.contains('/') && (path == asked || path.endsWith("/$tail")) -> Mapped.PICKED
++            path.contains("/gamescope/lib/") -> Mapped.PAYLOAD_TURNIP
++            path.startsWith("/vendor/") || path.startsWith("/apex/") || path.startsWith("/system/") || path.startsWith("/odm/") -> Mapped.SYSTEM
++            else -> Mapped.OTHER
++        }
++    }
++
++    /**
++     * One line for what the session's processes have mapped ([mapped]: library path to the process names),
++     * and whether the picked driver is surely not the one running in [game] processes (null: cannot tell).
++     */
++    fun mapsVerdict(asked: String?, mapped: Map<String, Collection<String>>): Pair<String, Boolean?> {
++        if (mapped.isEmpty()) return "no process of the session has a Vulkan driver mapped yet" to null
++        val kinds = mapped.keys.associateWith { mappedKind(it, asked) }
++        val text = mapped.entries.joinToString("; ") { (path, comms) ->
++            val what = when (kinds.getValue(path)) {
++                Mapped.PICKED -> "the picked driver"
++                Mapped.PAYLOAD_TURNIP -> "Gamescope's own Turnip" + if (asked != null) ", NOT the picked driver" else ""
++                Mapped.SYSTEM -> "the phone's own driver" + if (asked != null) ", NOT the picked driver" else ""
++                Mapped.OTHER -> "another driver"
++            }
++            "$path ($what) in ${comms.distinct().take(6).joinToString(", ")}"
++        }
++        val miss = if (asked == null) null else kinds.values.none { it == Mapped.PICKED }
++        return text to miss
++    }
++
++    // ---- the runner's pipeline cache ----
++
++    /** What a pipeline cache was made with: display server and payload, the driver asked for, VKD3D's d3d12core.dll. */
++    fun fingerprint(displayServer: String, payload: String?, driver: String?, d3d12coreSha: String?): String =
++        listOf(displayServer.lowercase() + (payload?.let { "@$it" } ?: ""), driver ?: "system", d3d12coreSha ?: "none").joinToString("|")
++
++    /** True when the stored fingerprint is missing or differs: the pipelines made under it are refreshed once. */
++    fun pipelinesStale(stored: String?, now: String): Boolean = stored?.trim() != now
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index b09542b70..e850c256a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -61,22 +61,23 @@ object F7GraphicsRules {
+         ),
+     )
+ 
+-    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax-9320-run12"
++    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax2-9321-run15"
+ 
+     /**
+-     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 12 on 15 Dec 2026).
++     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 15 on 15 Dec 2026:
++     * build 2 also gives every game upstream's wave32 quirk and names the driver and its subgroup sizes in the log).
+      * F7Runner.syncVkd3d puts the one that matches the container's 3.2 over it on every start; the menu can also pick it.
+      */
+     val relaxParts = listOf(
+         Part(
+-            "vkd3d32relax", VKD3D, "3.2-f7relax", "VKD3D-Proton 3.2 F7 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64 instead of being refused)",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax-x64-9320.wcp",
+-            "652f1d71d3bacad8b11cd032b9eb5dea8178b349033d7e5a407d90694f6eef87", false,
++            "vkd3d32relax", VKD3D, "3.2-f7relax2", "VKD3D-Proton 3.2 F7 build 2 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64 instead of being refused)",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax2-x64-9321.wcp",
++            "a4ffa0ee250aa1b3daa4ebe7946e0e6e5874b7e3135d56a54baa2cffbd4ad48a", false,
+         ),
+         Part(
+-            "vkd3d32relaxec", VKD3D, "3.2-f7relax-arm64x", "VKD3D-Proton 3.2 F7 · ARM64X, relax_wave_size. Untested here",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax-arm64x-9320.wcp",
+-            "f53fd853a8923c235965c4b44a6d92665cf95e278e6eae57c0eeafd49974b6c9", true,
++            "vkd3d32relaxec", VKD3D, "3.2-f7relax2-arm64x", "VKD3D-Proton 3.2 F7 build 2 · ARM64X, relax_wave_size. Untested here",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax2-arm64x-9321.wcp",
++            "d3825b17cb192d35f22179ed01c677352e97645f33bcb17e54c348055a898f68", true,
+         ),
+     )
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7GsPayload.kt b/app/src/main/java/app/gamenative/f7/F7GsPayload.kt
+new file mode 100644
+index 000000000..b628a6456
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7GsPayload.kt
+@@ -0,0 +1,62 @@
++package app.gamenative.f7
++
++import android.content.Context
++import java.io.File
++
++/**
++ * F7 build: which Gamescope payload this app process runs.
++ *
++ * GameNative c1dc119 pins payload 20261121.1, whose driver shim refuses every packaged Qualcomm driver and
++ * says nothing when it runs its own Turnip instead of the picked one. GameNative master's payload of 13 Dec,
++ * 20261213.3 (#2613), fixes both (gamenative-drm #85, #88). A payload and the app's daemon library
++ * (libgamenative_drm.so) are a pair, so the build workflow adds master's library as libgamenative_drm_n.so and
++ * this picks one pair when the app starts: the newer, unless the owner chose the older (the tests menu ›
++ * Gamescope and the driver) or the newer library is not in this APK. The two libraries export the same JNI
++ * functions and call the same app methods (compared on 15 Dec), and the app's Gamescope code is unchanged
++ * between the two GameNative commits. A change of pair takes effect at the next start of the app; the payload
++ * of the other version is fetched again (about 18 MB) on the next Gamescope launch.
++ */
++object F7GsPayload {
++    const val LIB_BASE = "gamenative_drm"
++    const val LIB_NEWER = "gamenative_drm_n"
++    private const val PREFS = "f7_gamescope"
++    private const val KEY_BASE = "payload_base"
++
++    @Volatile private var decided: String? = null
++    @Volatile private var libFailed = false
++
++    /** Called once from the application's onCreate, before anything loads the daemon library. */
++    @JvmStatic
++    fun init(context: Context) {
++        if (decided != null) return
++        val f7 = context.packageName.endsWith(".f7")
++        val wantBase = !f7 || wantsBase(context)
++        val present = File(context.applicationInfo.nativeLibraryDir, "lib$LIB_NEWER.so").isFile
++        decided = F7GamescopeRules.payloadFor(wantBase, present, libFailed)
++    }
++
++    /** The payload version of this app process; GameNative's own until [init] has run (unit tests). */
++    @JvmStatic
++    fun version(): String = decided ?: F7GamescopeRules.PAYLOAD_BASE
++
++    @JvmStatic
++    fun newer(): Boolean = version() == F7GamescopeRules.PAYLOAD_NEWER
++
++    /** Loads the daemon library that belongs to [version]; falls back to GameNative's own pair if the newer one does not load. */
++    @JvmStatic
++    fun loadDaemon() {
++        if (newer()) {
++            if (runCatching { System.loadLibrary(LIB_NEWER) }.isSuccess) return
++            libFailed = true
++            decided = F7GamescopeRules.PAYLOAD_BASE
++        }
++        System.loadLibrary(LIB_BASE)
++    }
++
++    fun wantsBase(context: Context): Boolean =
++        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_BASE, false)
++
++    fun setWantsBase(context: Context, base: Boolean) {
++        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_BASE, base).commit()
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index e874abe7a..50d3c7b16 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -51,18 +51,21 @@ object F7Runner {
+             system32 = File(container.rootDir, ".wine/drive_c/windows/system32")
+             val env = envVars.toStringArray().mapNotNull { e -> e.indexOf('=').takeIf { it > 0 }?.let { e.substring(0, it) to e.substring(it + 1) } }.toMap()
+             cleanDumps(container, env)
++            runCatching { pipelineCache(container, env) }
++                .onFailure { F7Trace.step("F7 cache", "not checked: ${it.message ?: it.javaClass.simpleName}") }
+             val win = F7RunnerRules.programPath(guestExecutable.orEmpty()) ?: return
+             val exe = unixOf(container, win) ?: return
+             val exeDir = exe.parentFile ?: return
+             val beside = exeDir.list()?.toList().orEmpty()
+             if (!F7RunnerRules.isRunner(env, exe.name, beside)) return
+-            stage(container, env, win, exeDir)
+-            runtimes(container)
++            val staged = stage(container, env, win, exeDir)
++            val notes = runtimes(container)
++            F7Trace.step("F7 preflight", F7RunnerRules.preflightLine(staged, notes))
+         }.onFailure { F7Trace.step("F7 fsr", "not checked: ${it.message ?: it.javaClass.simpleName}") }
+     }
+ 
+-    private fun stage(container: Container, env: Map<String, String>, win: String, exeDir: File) {
+-        val drive = F7RunnerRules.splitWin(win)?.first ?: return
++    private fun stage(container: Container, env: Map<String, String>, win: String, exeDir: File): Int {
++        val drive = F7RunnerRules.splitWin(win)?.first ?: return 0
+         val root = File(container.rootDir, ".wine/dosdevices/$drive:")
+         val fsrDir = env["LARP_FSR_PATH"]?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) }
+         fsrDir?.mkdirs()
+@@ -103,6 +106,7 @@ object F7Runner {
+         if (missing.isNotEmpty()) runCatching {
+             app.gamenative.ui.util.SnackbarManager.show("${missing.joinToString(" and ")} not found on the game's drive: the runner will fall back to the game's own FidelityFX code.")
+         }
++        return staged.size
+     }
+ 
+     /** Copies of [name] under the drive's root, three folders deep at most, in at most 4,000 folders. */
+@@ -121,11 +125,11 @@ object F7Runner {
+         return out
+     }
+ 
+-    private fun runtimes(container: Container) {
++    private fun runtimes(container: Container): Int {
+         val notes = ArrayList<String>()
+         val upper = ContainerFiles.upperDir(container)
+         val lower = ContainerFiles.lowerDir(container)
+-        for (dll in F7RunnerRules.runtimes) {
++        for (dll in F7RunnerRules.runtimes + F7RunnerRules.optionalRuntimes) {
+             val rel = "drive_c/windows/system32/$dll"
+             val up = File(upper, rel)
+             val upProblem = if (up.isFile) F7RunnerRules.runtimeProblem(up.length(), machine(up)) else null
+@@ -137,10 +141,44 @@ object F7Runner {
+                     notes += "$dll: the container's copy was $upProblem; ${if (healed) "removed, the base's 64-bit copy serves" else "could not be removed"}"
+                 }
+                 upProblem != null -> notes += "$dll: $upProblem (no good copy to fall back on)"
+-                !up.isFile && !lowOk -> notes += "$dll: not in system32 (Wine's builtin, if it has one, is used)"
++                !up.isFile && !lowOk && dll !in F7RunnerRules.optionalRuntimes -> notes += "$dll: not in system32 (Wine's builtin, if it has one, is used)"
+             }
+         }
+         F7Trace.step("F7 fsr runtimes", if (notes.isEmpty()) "msvcp140, vcruntime140, vcruntime140_1, concrt140, d3dcompiler_47: 64-bit copies in place" else notes.joinToString("; "))
++        return notes.size
++    }
++
++    /**
++     * A runner's pipeline cache (LARP_CACHE_DIR/pipelines: driver-made blobs and the list of pipelines made) is
++     * only good for the driver and VKD3D-Proton build it was made with. A mark file beside it records both; when
++     * they change, or on the first check, pipelines/ alone is removed, once. shaders/ (translated shaders) and
++     * dstorage/ stay. F7_KEEP_PIPELINES=1 in the container's variables keeps the folder.
++     */
++    private fun pipelineCache(container: Container, env: Map<String, String>) {
++        val dir = env["LARP_CACHE_DIR"]?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) } ?: return
++        if (!dir.isDirectory) return
++        val gs = container.getDisplayServer().equals(Container.DISPLAY_SERVER_GAMESCOPE, ignoreCase = true)
++        val driver = F7GamescopeRules.driverFile(env["ADRENOTOOLS_DRIVER_PATH"], env["ADRENOTOOLS_DRIVER_NAME"])
++            ?.trimEnd('/')?.split('/')?.takeLast(2)?.joinToString("/")
++            ?: listOf(container.getGraphicsDriver(), container.getGraphicsDriverConfig()).joinToString(":").hashCode().toString(16)
++        val core = sha(File(container.rootDir, ".wine/drive_c/windows/system32/d3d12core.dll"))?.take(16)
++        val now = F7GamescopeRules.fingerprint(if (gs) "gamescope" else "x11",
++            if (gs) app.gamenative.display.GamescopePayload.VERSION else null, driver, core)
++        val mark = File(dir, ".f7-vk-fingerprint")
++        val stored = runCatching { mark.readText().trim() }.getOrNull()
++        if (!F7GamescopeRules.pipelinesStale(stored, now)) return
++        val pipelines = File(dir, "pipelines")
++        val keep = env["F7_KEEP_PIPELINES"] == "1"
++        val what = when {
++            !pipelines.isDirectory -> "no pipelines/ folder to refresh"
++            keep -> "pipelines/ kept (F7_KEEP_PIPELINES=1)"
++            else -> {
++                val files = pipelines.walkTopDown().count { it.isFile }
++                if (pipelines.deleteRecursively()) "removed pipelines/ ($files files); shaders/ and dstorage/ kept" else "pipelines/ could not be removed"
++            }
++        }
++        runCatching { mark.writeText(now + "\n") }
++        F7Trace.step("F7 cache", "driver or VKD3D differs from the cache's mark (${stored ?: "no mark yet"} -> $now): $what")
+     }
+ 
+     private fun cleanDumps(container: Container, env: Map<String, String>) {
+@@ -216,7 +254,7 @@ object F7Runner {
+             }
+             val core = File(sys32, "d3d12core.dll")
+             val marker = hasMarker(core)
+-            F7Trace.step(TAG, "synced d3d12core.dll (${core.length()} B, " +
++            F7Trace.step(TAG, "synced d3d12core.dll (${core.length()} B, sha256=${sha(core)?.take(12) ?: "unread"}, " +
+                 "relax_wave_size=${if (marker) "default_on" else "MISSING: not the F7 build"}) from ${part.verName} over VKD3D $version " +
+                 "(${if (arm) "ARM64X" else "x64"}; ${if (copied > 0) "$copied file(s) copied" else "already current"})")
+         }.onFailure { F7Trace.step(TAG, "relax_wave_size build not put in place: ${it.message ?: it.javaClass.simpleName}") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+index 678dc5046..35f05d791 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+@@ -20,6 +20,9 @@ object F7RunnerRules {
+     /** The 64-bit runtime DLLs a FidelityFX DLL imports; a missing one is error 126 as well. */
+     val runtimes = listOf("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll", "concrt140.dll", "d3dcompiler_47.dll")
+ 
++    /** Checked for bitness when present; missing is normal and not reported. */
++    val optionalRuntimes = listOf("msvcp140_1.dll", "msvcp140_2.dll")
++
+     const val MACHINE_X64 = 0x8664
+     const val MACHINE_I386 = 0x014c
+     private val machines64 = setOf(MACHINE_X64, 0xAA64, 0xA641, 0xA64E)
+@@ -145,4 +148,9 @@ object F7RunnerRules {
+     fun stagedLine(staged: List<String>, exeDir: String, fsrDir: String?): String =
+         "staged ${staged.size} FidelityFX/runtime DLLs into $exeDir" + (fsrDir?.let { " and $it" } ?: "") +
+             if (staged.isEmpty()) "" else " (" + staged.joinToString(", ") + ")"
++
++    /** The one line the launch trace gets for the whole check. */
++    fun preflightLine(staged: Int, runtimeNotes: Int): String =
++        "staged FidelityFX ($staged DLLs) + " +
++            if (runtimeNotes == 0) "verified x64 vcrun140/d3dcompiler_47" else "$runtimeNotes runtime DLL note(s), see F7 fsr runtimes"
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 956a79b1d..3579e656c 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -85,4 +85,19 @@ class F7EnvRulesTest {
+         assertTrue(F7EnvRules.namesDrive("x \"S:\\y\""))
+         assertFalse(F7EnvRules.namesDrive("A:\\y"))
+     }
++
++    @Test
++    fun aSemicolonInsideAValueStaysInTheValue() {
++        val p = F7EnvRules.parse("DXVK_CONFIG=dxgi.maxDeviceMemory = 2048; dxgi.maxSharedMemory = 1024\nWINEDLLOVERRIDES=d3d12=n;d3d12core=n")
++        assertEquals(
++            listOf("DXVK_CONFIG" to "dxgi.maxDeviceMemory = 2048; dxgi.maxSharedMemory = 1024", "WINEDLLOVERRIDES" to "d3d12=n;d3d12core=n"),
++            p.set,
++        )
++        assertTrue(p.rejected.isEmpty())
++        val env = com.winlator.core.envvars.EnvVars()
++        for ((k, v) in p.set) env.put(k, v)
++        val back = com.winlator.core.envvars.EnvVars(env.toString())
++        assertEquals("dxgi.maxDeviceMemory = 2048; dxgi.maxSharedMemory = 1024", back.get("DXVK_CONFIG"))
++        assertEquals("d3d12=n;d3d12core=n", back.get("WINEDLLOVERRIDES"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 147abe983..7b2b96220 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -116,4 +116,80 @@ class F7GamescopeRulesTest {
+         assertEquals(listOf(10, 11, 14), left.map { it.pid })
+         assertEquals("3: wineserver, vodka.exe, linker64", F7GamescopeRules.leftoverLine(left))
+     }
++
++    @Test
++    fun theNewerPayloadRunsUnlessChosenOtherwiseOrItsLibraryIsMissing() {
++        assertEquals(F7GamescopeRules.PAYLOAD_NEWER, F7GamescopeRules.payloadFor(false, true, false))
++        assertEquals(F7GamescopeRules.PAYLOAD_BASE, F7GamescopeRules.payloadFor(true, true, false))
++        assertEquals(F7GamescopeRules.PAYLOAD_BASE, F7GamescopeRules.payloadFor(false, false, false))
++        assertEquals(F7GamescopeRules.PAYLOAD_BASE, F7GamescopeRules.payloadFor(false, true, true))
++        assertTrue(F7GamescopeRules.compareVersions(F7GamescopeRules.PAYLOAD_NEWER, F7GamescopeRules.PAYLOAD_TAKES_QUALCOMM) >= 0)
++        val qcom = F7GamescopeRules.plan("/x/qcom-849/", "vulkan.adreno.so", true, F7GamescopeRules.PAYLOAD_NEWER, emptyList())
++        assertEquals(F7GamescopeRules.Prediction.PACKAGE, qcom.prediction)
++    }
++
++    @Test
++    fun aMapsLineNamesTheDriverLibraryAndWhereItComesFrom() {
++        val asked = "/data/user/0/app.gamenative.f7/files/contents/adrenotools/Banners-AIO (all SoC) v27.0.0-20261209-r2/libvulkan_freedreno.so"
++        val picked = "7a20000000-7a20900000 r-xp 00000000 fd:2e 5151                    " +
++            "/data/data/app.gamenative.f7/files/contents/adrenotools/Banners-AIO (all SoC) v27.0.0-20261209-r2/libvulkan_freedreno.so"
++        val payload = "7a1d000000-7a1d800000 r-xp 00000000 fd:2e 1717 /data/data/app.gamenative.f7/files/gamescope/lib/libvulkan_freedreno.so"
++        val vendor = "7a1d000000-7a1d800000 r-xp 00000000 fe:05 1717 /vendor/lib64/hw/vulkan.adreno.so"
++        val hook = "7a1c000000-7a1c100000 r-xp 00000000 fd:2e 4242 /data/data/app.gamenative.f7/files/contents/adrenotools/qcom-849/temp/0_patched.so"
++        val data = "7a1d800000-7a1d900000 rw-p 00800000 fd:2e 1717 /data/data/app.gamenative.f7/files/gamescope/lib/libvulkan_freedreno.so"
++        val loader = "7a1b000000-7a1b100000 r-xp 00000000 fe:05 99 /system/lib64/libvulkan.so"
++        val name = "libvulkan_freedreno.so"
++
++        val p = F7GamescopeRules.mappedDriver(picked, name)!!
++        assertTrue(p.endsWith("r2/libvulkan_freedreno.so"))
++        assertEquals(F7GamescopeRules.Mapped.PICKED, F7GamescopeRules.mappedKind(p, asked))
++        assertEquals(F7GamescopeRules.Mapped.PAYLOAD_TURNIP, F7GamescopeRules.mappedKind(F7GamescopeRules.mappedDriver(payload, name)!!, asked))
++        assertEquals(F7GamescopeRules.Mapped.SYSTEM, F7GamescopeRules.mappedKind(F7GamescopeRules.mappedDriver(vendor, name)!!, asked))
++        assertNull(F7GamescopeRules.mappedDriver(hook, name))
++        assertNull(F7GamescopeRules.mappedDriver(data, name))
++        assertNull(F7GamescopeRules.mappedDriver(loader, name))
++        assertNull(F7GamescopeRules.mappedDriver("7a1e000000-7a1e001000 rw-p 00000000 00:00 0 ", name))
++    }
++
++    @Test
++    fun theMapsVerdictSaysWhenThePickedDriverIsNotRunning() {
++        val asked = "/data/user/0/app.gamenative.f7/files/contents/adrenotools/qcom-849/vulkan.adreno.so"
++        val payload = "/data/data/app.gamenative.f7/files/gamescope/lib/libvulkan_freedreno.so"
++        val (text, miss) = F7GamescopeRules.mapsVerdict(asked, mapOf(payload to listOf("vodka.exe", "gamescope", "vodka.exe")))
++        assertTrue(text, text.contains("NOT the picked driver") && text.contains("vodka.exe, gamescope"))
++        assertEquals(true, miss)
++        val ok = F7GamescopeRules.mapsVerdict(asked, mapOf("/data/data/app.gamenative.f7/files/contents/adrenotools/qcom-849/vulkan.adreno.so" to listOf("vodka.exe")))
++        assertEquals(false, ok.second)
++        assertTrue(ok.first.contains("the picked driver"))
++        assertNull(F7GamescopeRules.mapsVerdict(asked, emptyMap()).second)
++        assertNull(F7GamescopeRules.mapsVerdict(null, mapOf(payload to listOf("gamescope"))).second)
++    }
++
++    @Test
++    fun aPipelineCacheIsRefreshedWhenItsFingerprintChanges() {
++        val a = F7GamescopeRules.fingerprint("Gamescope", "20261213.3", "Banners/libvulkan_freedreno.so", "abc")
++        assertEquals("gamescope@20261213.3|Banners/libvulkan_freedreno.so|abc", a)
++        assertEquals("x11|system|none", F7GamescopeRules.fingerprint("x11", null, null, null))
++        assertTrue(F7GamescopeRules.pipelinesStale(null, a))
++        assertFalse(F7GamescopeRules.pipelinesStale(a + "\n", a))
++        assertTrue(F7GamescopeRules.pipelinesStale(a, F7GamescopeRules.fingerprint("Gamescope", "20261213.3", "Banners/libvulkan_freedreno.so", "abd")))
++    }
++
++    @Test
++    fun theWaveSizeStopNamesTheWayOut() {
++        val why = F7GamescopeRules.knownStop("err:vkd3d-proton:d3d12_device_validate_shader_meta: Required WaveSize range [32, 32], but supported range is [64, 64].")!!
++        assertTrue(why.contains("relax_wave_size") && why.contains("Banners-AIO"))
++    }
++
++    @Test
++    fun theF7Vkd3dLineGivesTheDriverAndItsWaveSizes() {
++        val banners = "0124:info:vkd3d-proton:d3d12_device_caps_init_feature_options1: F7: driver \"turnip Mesa driver\" (Mesa 27.0.0-devel (git-d8a8e18)), subgroup sizes [32, 64], required-size stages 0x30, relax_wave_size on."
++        val payload = "0124:info:vkd3d-proton:d3d12_device_caps_init_feature_options1: F7: driver \"turnip Mesa driver\" (Mesa 26.2.3), subgroup sizes [64, 64], required-size stages 0x7fffffff, relax_wave_size on."
++        val a = F7GamescopeRules.vkd3dDriverLine(banners)!!
++        assertTrue(a, a.contains("Mesa 27.0.0") && a.contains("subgroup=[32..64]") && a.contains("runs as written"))
++        val b = F7GamescopeRules.vkd3dDriverLine(payload)!!
++        assertTrue(b, b.contains("subgroup=[64..64]") && b.contains("no 32-wide waves"))
++        assertNull(F7GamescopeRules.vkd3dDriverLine("info:vkd3d-proton: something else"))
++        assertEquals("Turnip (Mesa 26.2.3)", F7GamescopeRules.seenDriver(payload))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+index 1701146f0..f36f58f2f 100644
+--- a/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+@@ -93,4 +93,11 @@ class F7RunnerRulesTest {
+         assertEquals("staged 2 FidelityFX/runtime DLLs into /e and /f (a.dll, b.dll)", F7RunnerRules.stagedLine(listOf("a.dll", "b.dll"), "/e", "/f"))
+         assertEquals("staged 0 FidelityFX/runtime DLLs into /e", F7RunnerRules.stagedLine(emptyList(), "/e", null))
+     }
++
++    @Test
++    fun thePreflightLineCountsWhatWasStagedAndSaysWhenARuntimeNeedsALook() {
++        assertEquals("staged FidelityFX (2 DLLs) + verified x64 vcrun140/d3dcompiler_47", F7RunnerRules.preflightLine(2, 0))
++        assertTrue(F7RunnerRules.preflightLine(0, 2).contains("2 runtime DLL note(s)"))
++        assertTrue("msvcp140_2.dll" in F7RunnerRules.optionalRuntimes && "msvcp140_2.dll" !in F7RunnerRules.runtimes)
++    }
+ }
+-- 
+2.43.0
+

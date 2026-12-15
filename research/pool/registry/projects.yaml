@@ -215,8 +215,29 @@ projects:
     tier: b
     learned:
       - "Community A8xx Turnip builds (Mesa, MIT). Experimental. Vortek may crash on Android 17 and has no source in GameNative (reports 08, 11)."
-    keywords: [A830, a830, Adreno 830, 8 Elite, mesh]
+    keywords: [A830, a830, Adreno 830, 8 Elite, mesh, wave32, subgroup]
     why: "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+
+  - id: gamenative-drm
+    name: gamenative-drm (GameNative's Gamescope payload, its daemon and its driver shim)
+    forge: github
+    repo: GameNative/gamenative-drm
+    tier: b
+    learned:
+      - "The shim (icd_shim) decides which driver a Gamescope session runs. #85 (12 Dec 2026) made it take drivers without Mesa's window system or dma-buf export; #88 (13 Dec) made it say when a package did not load (report 21)."
+      - "A payload and GameNative's libgamenative_drm.so are a pair: GameNative's pull request that raises GamescopePayload.VERSION also replaces the library."
+    keywords: [icd_shim, adrenotools, Adreno 830, Odin 3, qcom, Turnip, fallback, payload]
+    why: "The F7 app runs GameNative master's payload from patch 0086: a newer payload with a driver or memory fix is the next step for Gamescope sessions."
+
+  - id: nightlies
+    name: The412Banner Nightlies (VKD3D-Proton, DXVK and FEX packages)
+    forge: github
+    repo: The412Banner/Nightlies
+    tier: c
+    learned:
+      - "Holds a relax_wave_size patch for VKD3D-Proton (patches/vkd3d-proton-relax-wave-size.patch, against d01924b6): it clamps the required subgroup size into the device's range. The F7 patch for v3.2 sets no required size (report 21)."
+    keywords: [relax_wave_size, WaveSize, vkd3d, Adreno]
+    why: "A second implementation of the WaveSize relaxation to compare the F7 VKD3D-Proton build against."
 
   - id: adrenotools-drivers
     name: AdrenoToolsDrivers (Qualcomm driver packages)

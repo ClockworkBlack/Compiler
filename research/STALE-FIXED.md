@@ -2,6 +2,15 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 15 December 2026 by report 21 (Gamescope's newer payload, wave32)
+
+| File | Said | Now |
+|---|---|---|
+| [Report 19](19-gamescope-driver-spec-check/README.md), sections 2 and 3; `kit/gamenative/README.md`, patch 0084 | "An Adreno runs 64- or 128-wide waves, never 32"; "an Adreno has no 32-wide waves"; nothing can make an Adreno run 32-wide waves | Banners' A8xx Turnip carries a patch that offers 32-wide waves on A8XX (half a wave as a subgroup); Mesa's own Turnip and the Gamescope payload's do not (staged GPD1) |
+| [Report 19](19-gamescope-driver-spec-check/README.md), section 3; `kit/gamenative/README.md`, patch 0084 | The shim's fixes need payload 20261212.2 or later and its library, which means moving the fork's base | GameNative F7 patch 0086 brings payload 20261213.3 and its library into the `c1dc119` app; the two libraries export the same functions (staged GPD2, GPL3) |
+| Staged GSD5; [report 19](19-gamescope-driver-spec-check/README.md), section 2 | VKD3D-Proton 3.2's one exception to the WaveSize check is a 32-thread group asking for 32 | That exception applies only where the wave32 quirk is set, in v3.2 for a few listed games; F7 build 2 sets it for every game (staged GPD3, GPD4) |
+| GameNative F7 patch 0085's notice text for "Required WaveSize range [32, 32]" | "No driver or setting gives an Adreno 32-wide waves" | Patch 0086 rewords it: the F7 VKD3D-Proton build lets the shader run, and a Banners-AIO Turnip offers 32-wide waves itself |
+
 ## Stale statements fixed on 15 December 2026 by report 20 (the FSR runner, relax_wave_size)
 
 | File | Said | Now |

@@ -59,6 +59,20 @@ jobs:
         run: |
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/gamenative/patches/*.patch
           git log --oneline -4 | tee -a ../upstream.txt
+      - name: Add GameNative's newer Gamescope daemon library (pairs with payload 20261213.3)
+        working-directory: gn
+        env:
+          # GameNative #2613 (13 Dec 2026), the commit that set payload 20261213.3; the library is its own
+          # prebuilt file, built from gamenative-drm. Not stored in this repository: fetched and checked here.
+          DRM_COMMIT: 1bcd8bd07e032d6a1d403115fc51427d1e0a7d6e
+          DRM_SHA256: d0df8ddf49134e9725e865b5667b517c3f73199fa3a3681902744c42eadcca7a
+        run: |
+          lib=app/src/main/jniLibs/arm64-v8a
+          git fetch --depth 1 origin "$DRM_COMMIT"
+          git show "FETCH_HEAD:$lib/libgamenative_drm.so" > "$lib/libgamenative_drm_n.so"
+          echo "$DRM_SHA256  $lib/libgamenative_drm_n.so" | sha256sum -c -
+          chmod 755 "$lib/libgamenative_drm_n.so"
+          ls -l "$lib"/libgamenative_drm*.so | tee -a ../upstream.txt
       - name: Separate package name (side by side)
         if: ${{ inputs.side_by_side }}
         working-directory: gn

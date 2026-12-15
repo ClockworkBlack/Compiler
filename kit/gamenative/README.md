@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-five patches (0001–0085) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-six patches (0001–0086) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,6 +136,39 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Gamescope on GameNative's newer files, the driver read from the game's memory map, a pipeline cache made new once: patch 0086 (15 Dec 2026)
+
+**Why.** A third spec of 15 Dec said the picked Banners-AIO driver was still passed over under Gamescope ("supported range is [64, 64]"), and asked for a list of guards with acceptance lines. Each claim was checked in [report 21](../../research/21-gamescope-payload-and-wave32/README.md). **Nothing here has run on the phone.**
+
+**What changes:**
+
+| What | Detail | Launch-trace line |
+|---|---|---|
+| Gamescope's files | The app now fetches GameNative's payload **20261213.3** (was 20261121.1) and loads the daemon library that belongs to it. Its driver shim takes drivers the old one refused and reports a driver package that did not load. The first Gamescope start downloads about 18 MB | `F7 gamescope: payload 20261213.3; …` |
+| Which driver really runs | About 25 and 70 seconds into a Gamescope session, the app reads every session process's memory map and names the Vulkan driver library loaded there. A notice appears when it is not the picked one | `F7 gamescope driver: mapped (N processes read): <path> (the picked driver) in <programs>` or `… (Gamescope's own Turnip, NOT the picked driver) …` |
+| What VKD3D-Proton saw | From the F7 VKD3D build 2's own line: the driver's name and its wave sizes | `F7 vkd3d driver: driver "…" (…), subgroup=[32..64] (…)` |
+| The FSR runner's pipeline cache | `<LARP_CACHE_DIR>/pipelines/` is removed once when the driver, the Gamescope payload or `d3d12core.dll` differs from the mark in `.f7-vk-fingerprint`, and at the first check. `shaders/` and `dstorage/` stay. `F7_KEEP_PIPELINES=1` (a container variable) keeps it | `F7 cache` |
+| One line for the checks before a start | The count of staged DLLs and the runtime check; `msvcp140_1.dll` and `msvcp140_2.dll` are checked for bitness too | `F7 preflight: staged FidelityFX (N DLLs) + verified x64 vcrun140/d3dcompiler_47` |
+| The VKD3D line | Now with the file's SHA-256 | `F7 vkd3d: synced d3d12core.dll (<bytes> B, sha256=<12 hex>, relax_wave_size=default_on) …` |
+| VKD3D-Proton 3.2 F7 | Pinned to build 2 (`3.2-f7relax2`, [kit/vkd3d](../vkd3d/README.md)); fetched once, about 2 MB | |
+
+**The way back.** Any game's menu › Try a set-up (F7 tests) › Gamescope and the driver… › **Gamescope files**: tap to go back to GameNative's older 20261121.1, for every game. Close GameNative F7 fully and open it again; the next Gamescope start fetches the other files. If the newer library cannot load, the app goes back by itself. The menu's title shows the files in use.
+
+**How the newer library gets in.** The build workflow fetches `libgamenative_drm.so` from GameNative's commit `1bcd8bd0` into the APK as `libgamenative_drm_n.so` and checks its SHA-256 (`d0df8ddf…`). It is not in this repository. The older library stays beside it. The two export the same 20 JNI functions.
+
+**Not done:** a memory cap and a new log line inside Gamescope's driver shim. Both need a rebuilt Gamescope payload, which this repository does not build. The checklist lines `gn-vkshim: guest driver=…` and `Memory Heap[0]: Size: 4096 MiB` will therefore not appear; the two `F7 … driver` lines above carry the same facts, and the game is still told the cap through DXGI (patch 0084).
+
+**Version:** `versionName` 1.4.2, `versionCode` 30, the same signing key.
+
+### How 0086 was checked
+
+- All 86 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
+- `F7RunnerRulesTest`, `F7GamescopeRulesTest`, `F7GraphicsRulesTest`, `F7DiagRulesTest` (47 in all) and `F7EnvRulesTest` pass, compiled and run outside Gradle. One new test pins that a semicolon inside a variable's value stays in the value.
+- Both payload archives answered on GameNative's download host (15 Dec). The newer library's exported functions and the Java method names it calls were compared with the older one's: the same.
+- The two VKD3D packages were downloaded from their release and their SHA-256, profiles and strings checked.
+- Not checked: anything on a device, the newer payload in this app included.
+
 ## The FSR runner's FidelityFX DLLs, VKD3D-Proton 3.2 relax_wave_size in every container, version 1.4.2: patch 0085 (15 Dec 2026)
 
 **Why.** Run `5gsr`, quoted in a follow-up spec of 15 Dec, stopped twice. First, error 126 for `amd_fidelityfx_upscaler_dx12.dll` and `amd_fidelityfx_framegeneration_dx12.dll` after `LARP_FSR_PATH` moved to another folder. Then "Required WaveSize range [32, 32]" and a crash, with the container still holding GameNative's `d3d12core.dll`. Each claim was checked in [report 20](../../research/20-fsr-runner-wave-size/README.md). **Nothing here has run on the phone.**
@@ -190,11 +223,11 @@ There are two notices, one before a known refusal and one after a fallback. Max 
 
 On every start:
 
-- "Required WaveSize range [32, 32]" (turn the game's FSR/FidelityFX off; an Adreno has no 32-wide waves) and "Lacking support for single texel alignment" (use a Turnip, or X11) get a notice.
+- "Required WaveSize range [32, 32]" (*corrected 15 Dec 2026*, reports 20 and 21: this said to turn FSR off as "an Adreno has no 32-wide waves"; the F7 VKD3D-Proton 3.2 build runs such a shader, and Banners' A8xx Turnip offers 32-wide waves) and "Lacking support for single texel alignment" (use a Turnip, or X11) get a notice.
 - The DirectX DLLs are copied again when the container's differ by SHA-256 from the picked package's, or a built-in archive comes from another app build.
 - Orphaned linker64 processes from earlier sessions are ended (SIGTERM, then SIGKILL; never a shader-cache replay).
 
-The Gamescope shim itself is not changed: its fixes need payload 20261212.2 or later with its matching `libgamenative_drm.so` (GameNative #2613), which means moving the fork's base.
+The Gamescope shim itself is not changed: its fixes need payload 20261212.2 or later with its matching `libgamenative_drm.so` (GameNative #2613). *Corrected 15 Dec 2026:* this said that means moving the fork's base; patch 0086 brings payload 20261213.3 and its library to the app without that.
 
 ### How 0084 was checked
 

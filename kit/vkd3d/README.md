@@ -52,3 +52,22 @@ Built here with mingw-w64 13 (x64, 15 Dec): `d3d12core.dll` 6,279,168 bytes, `d3
 | `vkd3d-proton-3.2-f7relax-arm64x-9320.wcp` (versionName `3.2-f7relax-arm64x`) | 4,318,490 | `f53fd853a8923c235965c4b44a6d92665cf95e278e6eae57c0eeafd49974b6c9` |
 
 A new release under another tag needs a new patch to the app's pins.
+
+## Build 2: the wave32 quirk first, and a line that names the driver (15 Dec 2026)
+
+`patches-3.2/0002`, on top of 0001. Three changes:
+
+- **Upstream's own fix comes first.** VKD3D-Proton 3.2 already has a quirk for ARC Raiders and a few other games (`699aa4df`, 27 Oct 2026): when a `[WaveSize(32)]` compute shader's thread group has 32 threads, the shader is compiled so that it sees 32 lanes on a 64-wide GPU, and is accepted. Build 2 gives that quirk to every game while `relax_wave_size` is on. Such a shader then runs correctly, not just without a crash. Only a shader outside that case falls to `relax_wave_size`.
+- **The relax message shows by default** (INFO level; build 1 wrote it at WARN, which VKD3D-Proton's default log level hides).
+- **One line names the driver:** `F7: driver "<name>" (<info>), subgroup sizes [min, max], required-size stages 0x…, relax_wave_size on|off.` GameNative F7 patch 0086 copies it to the launch trace as `F7 vkd3d driver`. Under Gamescope it shows whether the picked driver ran: Banners' A8xx Turnip reports [32, 64], Mesa's own [64, 64].
+
+`VKD3D_CONFIG=no_relax_wave_size` turns the quirk and the relaxation off together.
+
+**Published (run 15, 15 Dec):** prerelease `f7-vkd3d-v3.2-f7relax2-9321-run15`. Both packages were downloaded and checked (`sha256sum -c`, profiles, machine types, the three strings). Patch 0086 pins them:
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7relax2-x64-9321.wcp` (versionName `3.2-f7relax2`) | 2,139,219 | `a4ffa0ee250aa1b3daa4ebe7946e0e6e5874b7e3135d56a54baa2cffbd4ad48a` |
+| `vkd3d-proton-3.2-f7relax2-arm64x-9321.wcp` (versionName `3.2-f7relax2-arm64x`) | 4,321,837 | `d3825b17cb192d35f22179ed01c677352e97645f33bcb17e54c348055a898f68` |
+
+**Not run on the phone.**

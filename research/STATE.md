@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 4 Dec 2026: all branches merged; their new facts and the runs of 3–4 Dec wait in [chain-inbox/](../chain-inbox/), **not yet in this page or the chain**: read it first. 14 Dec: setup resume (7028), run log, hint test, LRZ switch, reports 16-20 staged (19: Gamescope may skip the driver; 20: WaveSize 32 runs at 64).
+**Last updated:** 4 Dec 2026: all branches merged; their new facts and the runs of 3–4 Dec wait in [chain-inbox/](../chain-inbox/), **not yet in this page or the chain**: read it first. 14 Dec: setup resume (7028), run log, hint test, LRZ switch, reports 16-21 staged (19, 21: Gamescope's driver; 20: WaveSize 32 runs at 64).
 
 ## The phone (from its own logs)
 
