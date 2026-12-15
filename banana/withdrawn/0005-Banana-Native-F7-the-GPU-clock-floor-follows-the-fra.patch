@@ -1,0 +1,182 @@
+From a802f655ed13b485a2092a427d40fad1eed2f658 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:39:15 +0000
+Subject: [PATCH 05/13] Banana Native F7: the GPU clock floor follows the frame
+ on host DCVS
+
+On a Galaxy Z Fold 7 (Adreno 830, Qualcomm 0x80320027) the GPU clock floor is the KGSL
+constraint on a host-DCVS kernel, which takes only "highest" (log3 L147 "host DCVS: highest
+clock only", L240 "100 % (highest)"). So Ocarina's title, menus, file select and loading ran
+at the system's cap, 443-660 MHz, with the GPU busy at most 2.7 ms a frame (p90) and a span
+p90 of 2.3-5.7 ms against the 33.3 ms period at the 30 fps limit: 38 s of log1 (pace
+L503-L841) and 25 s of log2 (pace L521-L767), every window "GPU clock floor KGSL 100 % (0)".
+
+- DM_VK_GPU_FLOOR_AUTO unset is now 1, the floor follows the frame, where the floor is the
+  KGSL constraint on a host-DCVS kernel and Keep GPU clock up is off (DM_VK_ADPF_SPAN_ANY=1,
+  what the launcher's Game settings toggle sends at launch); else 0, the fixed floor, as
+  before. The default is read at each call, not cached with the switch, so
+  DM_VK_ADPF_SPAN_ANY=1 set live brings the fixed floor back at the next frame, and
+  floor_mode stays -1 until vka_kgsl_after has found the kernel's form.
+- floor_auto takes upstream android's host-DCVS form (HEAD 56e0a6da, 2 Dec): one step between
+  0 and DM_VK_GPU_FLOOR, a raise only above the period less 1 ms (DM_VK_GPU_FLOOR_HI default
+  1 there), and a drop taken back within 300 frames, not 60, starts the back-off. The queue
+  hint and a GMU-DCVS kernel keep steps of 25 %, 2 ms and 60 frames, unchanged.
+- In that form a light frame already at 0 no longer counts as a step down. Upstream's
+  floor_auto records one at every such frame, so the raise as gameplay follows any menu is a
+  drop taken back within a few frames, and the back-off doubles to 4,800 frames and never
+  resets (each frame at 0 moves the drop on, the raise clears it). In a simulation of
+  floor_auto (menu spans of 2.3-5.7 ms, gameplay spans above the period, 600 frames of play
+  then a 20 s pause each time) upstream's form kept the highest clock through 6 of the 8
+  pauses from the third on; this one drops in each after 30 frames. A drop that fails backs
+  off as before (in a borderline scene the drops come at the same frames, holds of 300
+  doubling to 4,800).
+- The KGSL line says so: "host DCVS: highest clock only; the floor follows the frame
+  (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock up)", or "...; the floor
+  does not follow the frame (Keep GPU clock up, or DM_VK_GPU_FLOOR_AUTO set)" when it does
+  not at device creation.
+
+Menus then go to the governor after 30-60 light frames, and a span p90 above 32.3 ms takes
+the highest clock at once, so gameplay (spans 80-640 ms) keeps today's clocks. A menu left
+within 300 frames of its drop (one shorter than about 11 s at 30 fps) still counts as a drop
+taken back, as upstream: the next drop waits 300 frames, doubling up to 4,800 while that
+repeats, and a drop that holds (600 frames) sets it back to 300. The power saved is not
+measured on this phone; at thermal status 4 (log3, 160 MHz cap) nothing changes. Not
+PR #710's floor_def (024b2509): its unset DM_VK_GPU_FLOOR of 0 there also makes the auto
+floor's top 0.
+
+Off: DM_VK_GPU_FLOOR_AUTO=0 (live), or Game settings > Keep GPU clock up (at launch). Rows in
+docs/env_switches.tsv (DM_VK_GPU_FLOOR_AUTO, DM_VK_GPU_FLOOR_HI, DM_VK_ADPF_SPAN_ANY);
+docs/advanced_settings.tsv unchanged (advanced_switches.py).
+---
+ dm/gfx/vk_android/vka_dev.c | 46 +++++++++++++++++++++++++++++--------
+ docs/env_switches.tsv       |  6 ++---
+ 2 files changed, 39 insertions(+), 13 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_dev.c b/dm/gfx/vk_android/vka_dev.c
+index 083c1b4..ab6846c 100644
+--- a/dm/gfx/vk_android/vka_dev.c
++++ b/dm/gfx/vk_android/vka_dev.c
+@@ -1133,7 +1133,7 @@ void vka_up_stats(uint64_t *batches, uint64_t *waits, double *wait_ms) { if (bat
+ // decides between its 20 and 30 fps: in one live session (CPU capped at 2.23 GHz) 85 % of the frames at 30 fps with the floor at 100, 0-16 % at 70 or with the
+ // driver's governor. The cost is power while a frame's GPU work runs; a lower floor or 0 gives it back
+ // A hint is the queue's state until changed; the kernel takes the highest of all queues' floors
+-// DM_VK_GPU_FLOOR_AUTO=1 (live; default 0 = the fixed floor): the floor follows what the frame needs, between 0 and DM_VK_GPU_FLOOR. Each frame's span from the start of the replay's
++// DM_VK_GPU_FLOOR_AUTO=1 (live; default 0 = the fixed floor, 1 where the floor is the KGSL constraint on a host-DCVS kernel: floor_mode): the floor follows what the frame needs, between 0 and DM_VK_GPU_FLOOR. Each frame's span from the start of the replay's
+ // recording of its first submission to the GPU end of its last (vka_exec.c, vka_floor_span: recording plus the GPU tail) is held against the period the frame aims at: the game's
+ // shortest period (vka_floor_period_ns), not the period it presents at now. Over the last 30 frames: the 90th percentile within 2 ms of the period raises the floor a step (within
+ // 0.5 ms: to DM_VK_GPU_FLOOR at once); more than 5 ms below it (DM_VK_GPU_FLOOR_LO; raise: DM_VK_GPU_FLOOR_HI, 2 ms) for 60 frames since the last change lowers it a step. Steps of 25 %
+@@ -1165,6 +1165,7 @@ void vka_floor_span(uint64_t frame, uint64_t ns) {           // the completion t
+ }
+ uint64_t vka_floor_span_of(uint64_t frame) { unsigned k = frame % FSPAN; return atomic_load(&g_fspan_f[k]) == frame ? atomic_load(&g_fspan[k]) : 0; }   // 0 = not in (vka_perf.c DM_VK_ADPF_SPAN)
+ static int cmp_u64(const void *a, const void *b) { uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b; return x < y ? -1 : x > y; }
++static int g_kg_host;   // KGSL host DCVS: only "highest" (1) or default governor (0)
+ static int floor_auto(int top, uint64_t f) {
+     static int cur = -1; static uint64_t last_f, changed_f;
+     if (cur < 0 || cur > top) cur = top;
+@@ -1177,14 +1178,24 @@ static int floor_auto(int top, uint64_t f) {
+     double p90 = v[n * 9 / 10] / 1e6, per = vka_floor_period_ns() / 1e6;
+     int was = cur;
+     g_p90_sum += p90; g_p90_n++;
+-    double hi = VKA_ENVF("DM_VK_GPU_FLOOR_HI", 2.0), lo = VKA_ENVF("DM_VK_GPU_FLOOR_LO", 5.0);   // ms below the period: raise above per - hi, lower below per - lo
+-    // A step down that has to be taken back within 60 frames is not tried again for a while (300 frames, doubling up to 4,800 each time it fails again): on the Adreno
+-    // 840 a floor of 75 instead of 100 added 5-15 ms to the level's span at once, and the controller went up and down every few frames
++    // Banana Native F7 (upstream android's form, 2026-12-02): where the floor is the KGSL constraint on a host-DCVS kernel (host_bin) the kernel takes only 0 (the governor)
++    // and "highest" (kg_apply), so of the 25 % steps only the one to or from 0 changes the clock. There the floor moves in one step between 0 and DM_VK_GPU_FLOOR, a raise
++    // (always to the highest clock) waits for a span p90 above the period less 1 ms (DM_VK_GPU_FLOOR_HI), and a drop taken back within 300 frames, not 60, starts the
++    // back-off below (upstream: the kernel's idle hysteresis and the 30-frame window can take 100-150 frames to show a failed drop). The queue hint and a GMU-DCVS kernel as before
++    int host_bin = !V.perf_hint && g_kg_host;
++    double hi = VKA_ENVF("DM_VK_GPU_FLOOR_HI", host_bin ? 1.0 : 2.0), lo = VKA_ENVF("DM_VK_GPU_FLOOR_LO", 5.0);   // ms below the period: raise above per - hi, lower below per - lo
++    // A step down that has to be taken back within 60 frames (300 with host_bin) is not tried again for a while (300 frames, doubling up to 4,800 each time it fails again):
++    // on the Adreno 840 a floor of 75 instead of 100 added 5-15 ms to the level's span at once, and the controller went up and down every few frames
++    // Banana Native F7: with host_bin a light frame already at 0 is no step down (upstream records one at each such frame). Else every raise as gameplay follows a menu is
++    // a step down taken back within a few frames, and the back-off never resets (each frame at 0 moves lowered_f on, the raise clears it). Run on menu spans of 2.3-5.7 ms
++    // (log2 pace L521-L767) and gameplay spans above the period, 600 frames of play then a 20 s pause (600 frames) each time, upstream's form kept the highest clock through
++    // 6 of the 8 pauses from the third on; this form drops in each after 30 frames. The queue hint and a GMU-DCVS kernel keep upstream's form
+     static uint64_t hold_until, backoff = 300, lowered_f;
++    int step = host_bin ? top : 25;
+     if (p90 > per - 0.5) cur = top;
+-    else if (p90 > per - hi) cur = cur + 25 > top ? top : cur + 25;
+-    else if (p90 < per - lo && f - changed_f >= 60 && f >= hold_until) { cur = cur - 25 < 0 ? 0 : cur - 25; lowered_f = f; }
+-    if (cur > was && lowered_f && f - lowered_f < 60) { hold_until = f + backoff; backoff = backoff * 2 > 4800 ? 4800 : backoff * 2; lowered_f = 0; }
++    else if (p90 > per - hi) cur = cur + step > top ? top : cur + step;
++    else if (p90 < per - lo && f - changed_f >= 60 && f >= hold_until && (cur > 0 || !host_bin)) { cur = cur - step < 0 ? 0 : cur - step; lowered_f = f; }
++    if (cur > was && lowered_f && f - lowered_f < (host_bin ? 300u : 60u)) { hold_until = f + backoff; backoff = backoff * 2 > 4800 ? 4800 : backoff * 2; lowered_f = 0; }
+     if (lowered_f && f - lowered_f > 600) { backoff = 300; lowered_f = 0; }   // a step down that held
+     if (cur != was) { changed_f = f; if (VKA_ENV("DM_VK_GPU_FLOOR_LOG", 0)) VLOG("GPU clock floor %d -> %d %%: frame %llu, span p90 %.1f ms of %.1f", was, cur, (unsigned long long)f, p90, per); }
+     g_floor_frames[cur / 25 < 5 ? cur / 25 : 4]++;
+@@ -1220,7 +1231,7 @@ struct kgsl_gp { unsigned int type; void *value; size_t sizebytes; };
+ #define KGSL_IOCTL_SETPROPERTY _IOW(0x09, 0x32, struct kgsl_gp)
+ enum { KG_FDS = 4, KG_IDS = 1024, KG_CTX = 8 };
+ static int g_kg_fd[KG_FDS], g_kg_nfd; static uint8_t g_kg_own[KG_FDS][KG_IDS / 8];
+-static struct { int fd; unsigned id; } g_kg[KG_CTX]; static int g_kg_n, g_kg_host;   // the queue's contexts; host DCVS: only "highest"
++static struct { int fd; unsigned id; } g_kg[KG_CTX]; static int g_kg_n;   // the queue's contexts
+ static int kg_set(int fd, unsigned id, int type, unsigned level) {
+     unsigned lv = level; struct kgsl_dc c = {(unsigned)type, id, &lv, sizeof lv}; struct kgsl_gp g = {0x12, &c, sizeof c};   // KGSL_PROP_PWR_CONSTRAINT
+     int r; do r = ioctl(fd, KGSL_IOCTL_SETPROPERTY, &g); while (r < 0 && (errno == EINTR || errno == EAGAIN));
+@@ -1322,6 +1333,7 @@ void vka_kgsl_before(int has_ext) {   // (not with the queue hint's extension: i
+     kg_filter();
+     kg_scan(0); g_kg_wasn = g_kg_nfd; memcpy(g_kg_wasfd, g_kg_fd, sizeof g_kg_fd); memcpy(g_kg_was, g_kg_own, sizeof g_kg_own);
+ }
++static int floor_mode(void);   // (below)
+ void vka_kgsl_after(int has_hint) {
+     if (has_hint) return;   // the queue hint does it
+     if (!g_kg_tried) { VLOG("GPU clock floor through KGSL: off (DM_VK_GPU_FLOOR_KGSL=0, or the queue hint's extension without its feature)"); return; }
+@@ -1337,7 +1349,10 @@ void vka_kgsl_after(int has_hint) {
+     }
+     char b[96]; size_t o = 0; b[0] = 0; for (int k = 0; k < g_kg_n && o < sizeof b; k++) o += (size_t)snprintf(b + o, sizeof b - o, "%s%u", k ? "," : "", g_kg[k].id);
+     if (g_kg_n) VLOG("GPU clock floor through KGSL: the queue's kernel context%s %s (%d descriptor%s on /dev/kgsl-3d0; %s), DM_VK_GPU_FLOOR (DM_VK_GPU_FLOOR_KGSL)",
+-                     g_kg_n > 1 ? "s" : "", b, g_kg_nfd, g_kg_nfd == 1 ? "" : "s", g_kg_host ? "host DCVS: highest clock only" : "GMU DCVS: floor in % of the highest clock");
++                     g_kg_n > 1 ? "s" : "", b, g_kg_nfd, g_kg_nfd == 1 ? "" : "s",
++                     g_kg_host ? (floor_mode() == 1 ? "host DCVS: highest clock only; the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock up)"
++                                                    : "host DCVS: highest clock only; the floor does not follow the frame (Keep GPU clock up, or DM_VK_GPU_FLOOR_AUTO set)")
++                               : "GMU DCVS: floor in % of the highest clock");
+     else VLOG("GPU clock floor through KGSL: %s", g_kg_nfd ? "no kernel context of the device's own (the ADPF floor)" : "no /dev/kgsl-3d0 descriptor (not an Adreno with KGSL; the ADPF floor)");
+     if (g_kg_n && g_kf_nmark >= 0)
+         VLOG("GPU clock floor through KGSL: the driver's ioctl through the host in %d librar%s; %u kernel context%s created, KGSL_CONTEXT_PWR_CONSTRAINT added to %u (DM_VK_KGSL_FILTER)",
+@@ -1384,7 +1399,18 @@ static void floor_set_(int s, int tail, int again) {   // again: send it even if
+ // every such submission handed over has completed. A submission is counted when its span op is posted (vka_floor_tail_add) and the count is given back by that op on
+ // completion, so the two always pair: before 2026-11-03 every completed submission with draws took one off, also those committed before a live switch to mode 2 or whose
+ // end failed, and the floor could drop with a counted submission still on the GPU
+-static int floor_mode(void) { return V.perf_hint || g_kg_n ? VKA_ENV("DM_VK_GPU_FLOOR_AUTO", 0) : -1; }
++// The floor's mode: -1 none here (no queue hint, no KGSL constraint: the ADPF floor or nothing), 0 the fixed floor, 1 the floor follows the frame (floor_auto), 2 the tail
++// Banana Native F7: DM_VK_GPU_FLOOR_AUTO unset is 1 where the floor is the KGSL constraint on a host-DCVS kernel and Keep GPU clock up (DM_VK_ADPF_SPAN_ANY=1) is off,
++// else 0 as upstream (the queue hint, a GMU-DCVS kernel). There any floor above 0 is the highest clock the system allows (kg_apply), whatever the frame needs: on a Galaxy
++// Z Fold 7 (Adreno 830, Qualcomm 0x80320027, 2026-12-01) Ocarina's title, menus and loading held the system's cap (443-660 MHz) with the GPU busy at most 2.7 ms a
++// frame (p90) and a span p90 of 2.3-5.7 ms against the 33.3 ms period (the 30 fps limit), 25-38 s a session. Following the frame they go to the governor after 30-60
++// such frames (not while floor_auto's back-off holds: a menu left within 300 frames of its drop counts as a drop taken back), and a span p90 above the period less 1 ms
++// (32.3 ms; gameplay: 80-640 ms) takes the highest clock at once. Not upstream's floor 0 there (PR #710, floor_def): it also makes the auto floor's top 0, and frames
++// near the period then run on the governor alone (DKB stayed at 20 fps with the floor at 0, docs/reference/frame-rate.md). The default is read at each call, not cached
++// with the switch: DM_VK_ADPF_SPAN_ANY=1 set live (Keep GPU clock up sends it at launch) brings the fixed floor back at the next frame, and floor_mode is -1 until
++// vka_kgsl_after has found the kernel's form (device creation)
++static int floor_auto_def(void) { return !V.perf_hint && g_kg_n && g_kg_host && !VKA_ENV("DM_VK_ADPF_SPAN_ANY", 0) ? 1 : 0; }
++static int floor_mode(void) { if (!V.perf_hint && !g_kg_n) return -1; int m = VKA_ENV("DM_VK_GPU_FLOOR_AUTO", -1); return m < 0 ? floor_auto_def() : m; }
+ static int floor_top(void) { int s = VKA_ENV("DM_VK_GPU_FLOOR", 100); return s < 0 ? 0 : s > 100 ? 100 : s; }
+ // The floor without VK_QCOM_queue_perf_hint and without the KGSL constraint above (a driver that is not on KGSL, or DM_VK_GPU_FLOOR_KGSL=0): the ADPF session (vka_perf.c) reports each frame's span (recording start to the GPU end of
+ // its last submission) with its GPU time against the shortest period, so the system raises the clocks the frame's work runs on when the frame takes longer than the period
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 0a7a077..ceb3c8b 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -475,7 +475,7 @@ DM_VK_ADPF	switch	`0` (Android, restart, on) no ADPF performance hint session (`
+ DM_VK_ADPF_GPU	switch	`0` (Android, live, 1) ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)
+ DM_VK_ADPF_PIPELINE	switch	`0` (Android, restart, default 1) the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)
+ DM_VK_ADPF_SPAN	diagnostic	`=<p>` (Android, live; unset: 100 when the ADPF session is the GPU clock floor, or with `DM_VK_ADPF_SPAN_ANY=1` when any floor is on (the queue hint, KGSL or ADPF); else 0): ADPF reports each frame's span (recording start to the GPU end of its last submission) against p % of the game's shortest period (`DM_VK_GPU_FLOOR_PERIOD`) instead of the period against the period; `0` the old reports; set, it wins over `DM_VK_ADPF_SPAN_ANY`
+-DM_VK_ADPF_SPAN_ANY	switch	`1` (Android, live, default 0; Game settings › Keep GPU clock up) the ADPF reports carry the frame's span against the game's shortest period (`DM_VK_ADPF_SPAN` 100) with any GPU clock floor on, not only the ADPF one: keeps a host-DCVS Adreno's GPU cap from walking down in a menu (a game stuck at 20 fps after it), at the cost of a higher GPU clock in menus for every game (heat) ([frame-rate.md](reference/frame-rate.md#the-gpu-stays-at-a-low-clock-after-a-menu-the-systems-cap-moved-by-the-adpf-reports-android))
++DM_VK_ADPF_SPAN_ANY	switch	`1` (Android, live, default 0; Game settings › Keep GPU clock up) the ADPF reports carry the frame's span against the game's shortest period (`DM_VK_ADPF_SPAN` 100) with any GPU clock floor on, not only the ADPF one: keeps a host-DCVS Adreno's GPU cap from walking down in a menu (a game stuck at 20 fps after it), at the cost of a higher GPU clock in menus for every game (heat) ([frame-rate.md](reference/frame-rate.md#the-gpu-stays-at-a-low-clock-after-a-menu-the-systems-cap-moved-by-the-adpf-reports-android)); in Banana Native F7 it also keeps the KGSL floor of a host-DCVS kernel fixed (`DM_VK_GPU_FLOOR_AUTO` unset: 0 instead of 1)
+ DM_VK_AFF_ALL	diagnostic	`=<mask>` (Android, live, 0 = untouched) sets the CPU affinity of every thread of the process to that CPU bit mask when the value changes (`sched_setaffinity`); logs the thread count
+ DM_VK_AFF_REPLAY	diagnostic	`=<mask>` (Android, live, 0 = untouched) sets the replay worker thread's CPU affinity to that CPU bit mask when the value changes
+ DM_VK_BANDS	switch	`0` (Android, live: the next re-upload, 1) a tracked block-linear 2D texture whose storage the CPU wrote is re-uploaded whole instead of only the bands (one row of block rows, a range of its storage) with a written page (`vka_tex.c` `upload_bands_tracked`)
+@@ -554,8 +554,8 @@ DM_VK_GPUPROF_LIST	diagnostic	`1` (Android, live, off) with `DM_VK_GPUPROF`, log
+ DM_VK_GPUPROF_SPLIT	diagnostic	`=<n>` (Android, live, 0 = off) with `DM_VK_GPUPROF`, ends each render pass of the timed frame after every n draws and opens it again (loadOp LOAD), so each step times n draws (one with n = 1): `gpu prof split:` lines give each vertex / pixel key pair and each pixel key its GPU time above the pass shape's cheapest step (the split's own load / store). The timed frame itself gets much slower
+ DM_VK_GPU_FLOOR	switch	`=<pct>` (Android, live, default 100) the GPU clock floor: through `VK_QCOM_queue_perf_hint` in % of the highest clock (`0` the driver's governor); without it (Turnip, other drivers) through ADPF, on for any value above 0 (`DM_VK_GPU_FLOOR_ADPF`); the cost is power ([rendering.md](reference/rendering.md#gpu-end-held-back-by-recording-and-a-clocked-down-gpu-on-the-vulkan-replay), [frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
+ DM_VK_GPU_FLOOR_ADPF	switch	`0` (Android, live, default 1) no GPU clock floor without `VK_QCOM_queue_perf_hint`; with 1 the ADPF session reports each frame's span and GPU time against the game's shortest period ([frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
+-DM_VK_GPU_FLOOR_AUTO	switch	`1` / `2` (Android, live, default 0 = the fixed floor) `1`: the floor follows each frame's span (recording start to GPU end, p90 over 30 frames) against its period, in steps of 25 % between 0 and `DM_VK_GPU_FLOOR`; `2`: the floor only while a submission with draws is on the GPU, the governor otherwise
+-DM_VK_GPU_FLOOR_HI	switch	`=<ms>` (Android, live, default 2) `DM_VK_GPU_FLOOR_AUTO=1` raises the floor a step when the span's p90 is within that many ms of the period
++DM_VK_GPU_FLOOR_AUTO	switch	`1` / `2` (Android, live; default 1 in Banana Native F7 where the floor is the KGSL constraint on a host-DCVS kernel and Keep GPU clock up is off, else 0 = the fixed floor) `1`: the floor follows each frame's span (recording start to GPU end, p90 over 30 frames) against its period, in steps of 25 % between 0 and `DM_VK_GPU_FLOOR` (one step, 0 or the highest, on a host-DCVS kernel); `2`: the floor only while a submission with draws is on the GPU, the governor otherwise
++DM_VK_GPU_FLOOR_HI	switch	`=<ms>` (Android, live, default 1 where the floor is the KGSL constraint on a host-DCVS kernel, 2 otherwise) `DM_VK_GPU_FLOOR_AUTO=1` raises the floor a step when the span's p90 is within that many ms of the period
+ DM_VK_GPU_FLOOR_KGSL	switch	`0` (Android, restart, default 1) no GPU clock floor through KGSL (a power constraint on the queue's kernel context, for drivers without `VK_QCOM_queue_perf_hint`: Turnip on Adreno); the ADPF floor then ([frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
+ DM_VK_GPU_FLOOR_LO	switch	`=<ms>` (Android, live, default 5) `DM_VK_GPU_FLOOR_AUTO=1` lowers the floor a step when the span's p90 is more than that many ms below the period (at most every 60 frames)
+ DM_VK_GPU_FLOOR_LOG	diagnostic	`1` / `2` (Android, live, off) `1` logs each change of the automatic GPU clock floor (frame, span p90, period); `2` also every floor the queue is given
+-- 
+2.43.0
+

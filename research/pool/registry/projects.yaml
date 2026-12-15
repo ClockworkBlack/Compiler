@@ -171,6 +171,28 @@ projects:
     keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust, wow64, "large address", memfd, "ccs=", "Inno Setup"]
     why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing. Since 13 Dec also: fixes for 32-bit installers under the new WoW64, which F7 Wine's base (11.0) predates (kit/wine/INSTALLER-HANG.md)."
 
+  # ---------------------------------------------------------------- Platform lead: temporary (ephemeral) root
+  # Not a dependency. A tracked [lead] only. The Fold 7's bootloader is locked for good (chain C10.2, B10.7),
+  # but 2026 kernel CVEs give in-memory root that lasts until reboot, without unlocking. Unconfirmed on this
+  # exact build. If it ever works it conditionally reopens C10.2/B10.7/D12.3/S12.15 (per boot) and the heat
+  # lever C5.11; it does NOT reopen B13.11 (kernel ntsync still needs a custom kernel, which needs an
+  # unlocked bootloader; temp root roots the running kernel, it does not let a different one boot).
+  - id: temp-root-samsung
+    name: Samsung temporary root (ecosystem aggregator)
+    forge: github
+    repo: fynks/awesome-temporary-root
+    tier: c
+    keywords: [SM-F966, F966U1, Fold 7, Fold7, 6.6.57, DirtyFrag, DFRoot, SamTimer, GhostLock,
+               CVE-2026-43284, CVE-2026-98260, CVE-2026-43499, KernelSU, payload, patched]
+    learned:
+      - "A [lead], not a result: community exploit tooling (unofficial GitHub/XDA). Never trust or commit a payload."
+      - "CVE-2026-43284 (DirtyFrag) is real: Android Security Bulletin Nov 2026, kernel EoP High, fixed at patch level 2026-11-05. The exploits are offset-specific per firmware build (symbols/offsets matched to the exact kernel)."
+      - "The feeds list SM-F966U1 only as an unverified profile on F966USQU9BZDN (kernel 6.6.98); the owner's build is F966U1UES... on 6.6.57, with no documented hardware run."
+    why: >-
+      Watch for two things only: (a) an offset-matched payload for the owner's exact build
+      (F966U1UES.../6.6.57), and (b) the security-patch level that closes CVE-2026-43284 / CVE-2026-98260.
+      The go/no-go gate is the phone's own SPL (STATE open item 1). Kernel ntsync stays out regardless (B13.11).
+
   # ---------------------------------------------------------------- GPU drivers for the Adreno 830
   - id: mesa
     name: Mesa (Turnip)

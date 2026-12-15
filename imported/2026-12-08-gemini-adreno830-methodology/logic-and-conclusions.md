@@ -1,0 +1,49 @@
+# Logic and conclusions: Gemini's Adreno 830 methodology report, checked (8 Dec)
+
+Staged, not in the chain. Where these lines and [report 15](../../research/15-gemini-adreno830-methodology/README.md) disagree, these win: they rest on the sources as read on 8 Dec ([claims ledger](claims-ledger.md)) and on the phone's staged lines.
+
+## Logic
+
+| ID | What follows | From | Belongs to |
+|---|---|---|---|
+| GL1 | Report 15's plan for separating core work from memory work (fit T = a/f_core + b/f_mem + c over five to seven GPU steps, with steps that share one bandwidth vote) assumes the vote is fixed per step. On the phone's kernel it is not: Samsung's bus governor moves the DDR request within each step's range (D11.6), on gen 8 the GMU itself casts the vote (GD3), and 967 MHz is not on the top vote (GD2). Only 1,050, 1,100 and 1,200 MHz (4,761) and 160 and 222 MHz (547) share a fixed vote. So f_mem must be measured, not read from the table; the clean pairs are those two, as staged XO8 already proposes [inferred] | GD1, GD2, GD3, D11.6 | link 11; corrects report 15 section 2a; adds to XO8 |
+| GL2 | On Samsung's default votes the three-step set 443, 734, 967 MHz is less collinear than report 15 says (VIF 146, not 1,055) but still unusable for a three-term fit; its six-step sets give VIF 6.6 and 17.2 (report 15: 6.49 and 14.71). Whatever the votes, three steps leave no degrees of freedom for three terms [inferred] | GD2, GD24 | link 11 |
+| GL3 | The phone's one pair at two clocks fits report 15's model only at its low end. The porch took 76.0 ms of GPU time at a median 734 MHz (run A) and 48.6 ms at 1,200 (run E): a ratio of 0.639, 4.5 % above 1/f at 734 MHz and 9.6–16.3 % above it if run A's real clock sat at 700–660 MHz (its interquartile range). Report 15's band at 734 MHz is 0.665–0.748 (8.7–22.3 % above 1/f). Taken at 734 MHz, the pair allows at most a 7 % fixed share. The pair is two sessions (bare and cooled) of a native Vulkan runner, not a translated game, so it bounds the band; it does not test it [inferred] | XD1, XD2, XD3, GD25, [derived.txt](derived.txt) section 3 | link 11; beside XL1, XL3 |
+| GL4 | So report 15's first finding (1/f misstates the 1,200 MHz time) agrees with XC1 (α about 0.85, not 1), but its numbers are not findings: the 0.422–0.544 band at 443 MHz is two assumed share mixes (GD25). Where only one hot step exists, give the 1/f figure with the measured α (XL1) beside it, not report 15's band [inferred] | GD25, GL3, XL1 | link 11; adds to L11.3 |
+| GL5 | Report 15's reading of D18.13's 1.2×, 1.9× and 1.14× as possibly cold-cache artefacts fits only fps figures. The Odin 3 pair is GPU time (46 against 38 ms), which a compile stall does not inflate: in GD14 a 584 ms frame held 16.3 ms of GPU work. Banana Native keeps one pipeline cache per driver and starts empty only for another driver's build (D3.21), and Turnip's own cache is off on Android unless asked for (GD7). Whether the POCO's 1.9× (fps, Kokiri's heaviest view) included compiles is not recorded; the chain's cause, mesh compute (D12.46), stands. Report 15 rightly notes that each ratio is one run per scene on another phone and driver build, as D18.13 already says [inferred] | D18.13, D3.21, D12.46, GD7, GD14 | link 18; adds to D18.13 |
+| GL6 | Report 15's audit of the "+35 %" is of the wrong patch. The chain's +35 % (D13.3) is GameNative Wine's PR #142, which recycles private unnamed Win32 semaphores in ntdll without a wineserver round trip (D13.2): Windows sync objects, not Vulkan semaphores. DXVK's BinSem pool (GD12) and the Mesa wait fix (GD8) bear on GPU waits and do not make #142 redundant. What stands of the audit: one launch per arm on a fan-cooled Odin 3 is no evidence of +35 % (D13.3 already says one launch per arm) [inferred] | D13.2, D13.3, GD8, GD12 | link 13; corrects report 15 section 2c |
+| GL7 | For GameNative the shader-cache gap report 15 warns of is half closed: the default container sets `MESA_SHADER_CACHE_DISABLE=false`, which lifts Android's default-off (GD7), so Turnip's cache should persist across launches, in Mesa's default folder inside the container, unread. Report 15's `MESA_SHADER_CACHE_DIR` per driver would keep two Turnips apart; Mesa keys its cache by driver build, so a second Turnip misses, not corrupts. A property set by adb needs the `debug.mesa.` prefix on Android 16 [inferred] | GD7, GD11 | link 12, link 17; adds to S17.20, L14.6 |
+| GL8 | Report 15's "one thing to measure next", a rootless Perfetto trace with GPU frequency and render stages, is not assured on this phone: Android 16 requires those traces only of a device that declares `graphics.gpu.profiler.support` (GD19), the Fold 7's vendor side is frozen at Android 15, and no Samsung phone was found with a render-stage source (D10.33). So read the property and `perfetto --query` first (O11.3); until then the GPU clock comes from the apps' own logs (C11.5) [inferred] | GD19, D10.33, C11.5 | link 10, link 11; adds to O11.3 |
+| GL9 | Turnip builds move week to week: Mesa main of 19–20 Nov 2026 hung every app on an Adreno 840 (GD9), the KGSL wait fix is in 26.3.0 (GD8), and Banners' 8 Dec build is untested on any device (GD10). A driver A/B must name the build and its Mesa commit, and a Turnip built from main between d6007622 and 901c006e is out [inferred] | GD8, GD9, GD10 | link 12; adds to O12.1 |
+| GL10 | Report 15's start gate (battery at or below 30 °C, thermal 0, before every run) comes from one blog on a Pixel 8a (GD21). The kit's gate is 35 °C with headroom 0.70 (D5.43). Neither is calibrated on the Fold 7; keep 35 °C until the heat table is read (O9.1), and log the battery temperature at every start so a stricter gate can be set from data [inferred] | GD21, D5.43, O9.1 | link 5; beside C5.7 |
+| GL11 | Report 15's statistics are sound and agree with the staged ones: the run, never the frame, is the unit; at least 6 pairs (or 4 against 4) before any test can reach 0.05 (XL12); medians and ratios on frame times, never fps. Its advised 8 pairs (16 runs) assumes a run-to-run CV of 5 % or less; at 10 % a 10 % effect needs about 20 pairs (11 if blocking halves the variance), and a phone at thermal status 0 has shown 11–25 % (GD23). The size must come from a measured spread (XO7) [inferred] | GD23, GD24, XL12, XO7 | link 9; adds to XL12 |
+| GL12 | Timing tools: Turnip's timestamps tick at a fixed 19.2 MHz (GD4), so GPU time from timestamp queries does not depend on the GPU clock; one custom Turnip was seen with wrong timestamps (GD15). Before any frame time comes from queries, check them against the app's own GPU busy time on the same driver [inferred] | GD4, GD15 | link 12 |
+| GL13 | `cmd power set-fixed-performance-mode-enabled` is a cheap way to try holding a middle GPU step for XO8, but on another phone it did not lock the GPU clock (GD20): try it once and read the clock from the app's log, never assume it held [inferred] | GD20, XO8 | link 10 |
+
+## Conclusions
+
+| ID | From | Conclusion | Status |
+|---|---|---|---|
+| GC1 | GD24, GL2, GL11 | Report 15's method is usable: a three-term clock fit over steps that share a vote, the run as the unit, ratios on log frame times with exact rank intervals, randomised AB/BA blocks, a cool start before every run. Its arithmetic reproduces | Holds, as method |
+| GC2 | GL1, GL3, GL4, GD25 | Its findings about this phone are not measurements: the band for 1,200 MHz is assumed, and its plateau table is mainline Linux's, not the phone's. On the phone the bandwidth vote must be measured or pinned; the clean pairs are 1,050–1,200 and 160–222 MHz | Holds; no chain conclusion moves |
+| GC3 | GL5, GL6 | Its two audits of the project's figures miss: D18.13's Odin pair is GPU time, which compiles do not inflate, and D13.3's +35 % is a Win32 semaphore patch, not a Vulkan one. D13.3 stays a single launch per arm, as the chain already says | Holds |
+| GC4 | GL7, GL8, GL12 | Three facts change what the kit should do: GameNative already keeps Turnip's shader cache; Perfetto's GPU frequency and render stages are not assured without the profiler property; Turnip timestamps run at a fixed 19.2 MHz. Read the property before building on Perfetto | Holds; GO1 and GO2 test it |
+| GC5 | GD26 | Report 15 is reliable on code it quotes and unreliable on dates and on the papers it summarises: of 62 claims, 28 confirmed or recomputed (13 of the confirmed with a qualifier in the ledger: a date, source, device or condition), 19 partly right, 8 corrected, 7 unreachable or not found. Use it only through these lines | Holds |
+
+## What this changes, when folded in
+
+| Chain or staged line | Change | From |
+|---|---|---|
+| D11.3, D11.6 | Add mainline's table and its one difference: 967 MHz votes the top there, 4,224 MHz on Samsung's kernel | GD1, GD2 |
+| D11.37 | Add Mesa's 3 slices | GD5 |
+| D15.15, L14.4 | Add the autotuner's other rules: passes under 5 draws stay direct; the ×11/10 weight | GD6 |
+| S17.20 | Note that GameNative's default container already turns Mesa's cache on (512 MiB) | GD7, GL7 |
+| D12.67 (the KGSL fix in 26.3.0) | Name the commit (e984ef29, !44838) and that 26.3.1 carries it too | GD8 |
+| O12.1 | A Turnip from Mesa main between 19 and 20 Nov is out; record each driver's Mesa commit | GD9, GL9 |
+| D12.22 | Now read at Banners' patch, not only in its report | GD10 |
+| D18.13 | Say which pairs are GPU time and which are fps; a compile stall can inflate only the latter | GL5 |
+| D13.3 | Unchanged; note that report 15's BinSem audit does not apply | GL6 |
+| D10.33, O11.3 | Add the CDD's condition (`graphics.gpu.profiler.support`) and read the property first | GD19, GL8 |
+| C5.7 | Keep 35 °C; log the battery at every start | GL10 |
+| Staged XO8 | Name the clean steps: 1,050, 1,100, 1,200 MHz (and 160, 222) | GL1 |
+| Staged XL12, XO7 | Add report 15's sizes for 10 % effects and the 11–25 % CV seen at status 0 on another phone | GL11 |

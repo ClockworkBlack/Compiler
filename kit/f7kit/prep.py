@@ -102,7 +102,9 @@ def staged_rows(path: Path):
             continue
         if cells and set("".join(cells)) <= set("-: "):
             continue
-        if cells and STAGED_ID.match(cells[0]):
+        # Only a table whose first column is "ID" defines staged lines; one that lists changes to lines
+        # ("line | change") names IDs without defining them.
+        if cells and header and header[0] == "id" and STAGED_ID.match(cells[0]):
             yield n, dict(zip(header, cells))
 
 
