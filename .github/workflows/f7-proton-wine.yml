@@ -410,8 +410,11 @@ jobs:
             grep -c 'size_bytes' "$kb" >/dev/null || { echo "no size_bytes in $kb's section.anon (patch 0026)"; exit 1; }
             # the variable names are wide strings in the DLL: read them as UTF-16
             strings -el "$kb" | grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
+            grep -c '"frames":' "$kb" >/dev/null || { echo "no caller frames in $kb's exception.unhandled (patch 0027)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
+          # patch 0027: the x64-to-ARM context conversion lives in the ARM64EC side only
+          grep -c 'F7 context:' "$out/lib/wine/aarch64-windows/ntdll.dll" >/dev/null || { echo "no AVX-block guard in aarch64 ntdll.dll (patch 0027)"; exit 1; }
           # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
           grep -c 'resume.check' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no setup resume in i386 kernelbase.dll (patch 0021)"; exit 1; }
           grep -c 'F7UnarcRegister' "$out/lib/wine/i386-windows/ntdll.dll" >/dev/null || { echo "no FreeArcExtract hook in i386 ntdll.dll (patch 0021)"; exit 1; }

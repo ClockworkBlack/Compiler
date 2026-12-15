@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-seven patches (0001–0087) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-eight patches (0001–0088) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,30 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## The runner's own logs in the session folder, and the callers of a fault: patch 0088 (15 Dec 2026)
+
+**Why.** A fifth spec of 15 Dec parsed the minidump of the FSR runner's crash and read the fault at `ntdll.dll+0xDBC08` as `RtlEnterCriticalSection(NULL)`. It is not: it is Wine's conversion of an x64 context with no AVX block, which F7 Wine 7031 (patch 0027) guards ([report 23](../../research/23-xstate-context-fault/README.md)). This patch puts what is needed to follow such a crash in the session folder. **Nothing here has run on the phone.**
+
+**What changes:**
+
+| What | Detail | Where to read it |
+|---|---|---|
+| The runner's logs | At each session's end, before anything is cleaned up: `play.log` (LARP's `logs` folder beside `bin` and `data`, the program's folder, `LARP_DATA_DIR\logs`, `%LOCALAPPDATA%\larp\logs`), each title folder's `crashes.log` and `temp\*.crash.log`, `stalls.log`, and a crash dump of this session up to 32 MB. A log over 2 MB keeps its last 2 MB | the session folder's `runner/`, listed in `runner/index.tsv`; the trace line `F7 diag: runner logs: N found, M written during this session` |
+| A dump left by a session that never ended | When `F7 larp` removes a stale dump at a start, it is copied into the new session's `runner/` first, with the `.crash.log` files beside it | `runner/earlier-dump-…` |
+| ai-summary.md, section 4 | "Runner logs": which logs were found and whether this session wrote them; LARP's `host device` lines (what it found the GPU can do); the lines about refused work; the last 40 WARN and ERROR lines of this session's `play.log`; the last lines of `crashes.log`, a `.crash.log` and `stalls.log` | Export AI Diagnostics… |
+| The callers of a fault | On F7 Wine 7031, `exception.unhandled` carries `frames` and `stack` (`module+0xoffset`); each gets a line of its own under the exception | section 4, `  - frames: …` |
+| Wine's own context line | `F7 context: CONTEXT_XSTATE without an AVX block …` (patch 0027) is read from the whole `wine-console.log` and listed with the errors | section 4 |
+
+**Version:** `versionName` 1.4.3, `versionCode` 32, the same signing key. It installs over the 1.4.3 of patch 0087.
+
+### How 0088 was checked
+
+- All 88 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass, with no warnings from the changed files.
+- `F7DiagRulesTest` and `F7RunnerRulesTest` (29 in all) pass, compiled and run outside Gradle; four new tests cover the frames lines, Wine's context line, where LARP's logs are looked for, and the runner part of section 4 (the fresh `play.log` chosen, colour codes taken out, the last 40 of 51 warnings).
+- LARP's log places were read in its source (`larpcity/larp` at `7a30928`); its `temp\*.crash.log` was not found there and is looked for because the spec names it.
+- Not checked: anything on a device; the copy itself on Android's storage.
 
 ## Inline ray queries that never hit, DirectX DLLs kept native, a Gamescope driver preflight, version 1.4.3: patch 0087 (15 Dec 2026)
 
