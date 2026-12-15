@@ -153,6 +153,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Version:** `versionName` 1.4.6, `versionCode` 35, the same signing key. It installs over 1.4.5.
 
+**Built 15 Dec 2026:** `GameNative-F7-53fd505-app-modern-release.apk` (workflow run 111, from `b8259d51`; its first run, 110, failed on a name clash in `F7GameMode.kt`, and 111's first try on a Maven Central 429), SHA-256 `c1660a583c947f472ac61c27e245a0bf5507f2b7f2ae295e350cd9f4dc559638`, `versionCode` 35 / `versionName` 1.4.6; the unit tests, signing check and install check passed.
+
 **Checked:** 0001–0091 apply on `c1dc119` (`git am`). Not run on the phone.
 
 ## What became of a game's sound output, and the code at a fault, in `ai-summary.md`, version 1.4.5: patch 0090 (15 Dec 2026)
