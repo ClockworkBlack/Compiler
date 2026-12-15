@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
-| What became of a game's sound output, in ai-summary.md, version 1.4.5: patch 0090 (15 Dec 2026) | (by its parent section) |
+| What became of a game's sound output, and the code at a fault, in ai-summary.md, version 1.4.5: patch 0090 (15 Dec 2026) | (by its parent section) |
 | GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026) | (by its parent section) |
 | · How 0089 was checked | (by its parent section) |
 | The runner's own logs in the session folder, and the callers of a fault: patch 0088 (15 Dec 2026) | (by its parent section) |
