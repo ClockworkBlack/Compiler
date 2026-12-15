@@ -91,3 +91,18 @@ A new release under another tag needs a new patch to the app's pins.
 | `vkd3d-proton-3.2-f7relax3-arm64x-9322.wcp` (versionName `3.2-f7relax3-arm64x`) | 4,319,154 | `68f351ca8b96ededa99972df47118ccd99b1ae8aff32eb565d82eb82d0d53e5f` |
 
 **Not run on the phone.** [Report 22](../../research/22-ray-query-stub-and-dx-sync/README.md) has the checks.
+
+## Build 4: mesh shaders for LARP, and a reason before each refusal (15 Dec 2026)
+
+`patches-3.2/0004`, on top of 0001–0003. Version `3.2-f7relax4`, versionCode 9323.
+
+- **Why.** In the 7036 run of 15 Dec, Banners-AIO (Mesa 27.0.0-devel) listed `VK_EXT_mesh_shader`, yet LARP logged `host device: mesh shaders supported=false` [F7]. VKD3D-Proton 3.2 turns mesh shaders off on any GPU that lacks `VK_KHR_fragment_shader_barycentric` (`device_workarounds.c`, a global Unreal Engine 5 workaround; upstream issue #3573), and no driver on this phone has that extension. LARP emulates barycentrics itself, so the workaround only takes mesh shaders away from it.
+- **What it does.**
+  - `vodka.exe` and `larp.exe` get `MESH_SHADER_WITHOUT_BARYCENTRICS` in the application database, as `AlanWake2.exe` has upstream.
+  - `VKD3D_CONFIG=force_mesh_shaders` keeps mesh shaders for any program; `no_force_mesh_shaders` turns the workaround back on, the two LARP programs included.
+  - D3D12 reports mesh shader tier 1 only when the driver has both mesh and task shaders. Whether Banners' emulated mesh path offers task shaders is not known yet; the build line shows it.
+- **A reason before each `E_INVALIDARG`.** GameNative runs VKD3D-Proton at `VKD3D_DEBUG=err`, so a `WARN` never reaches the log. Every message that explains a refused root signature or pipeline is raised to `ERR` and starts `F7 refused (E_INVALIDARG):`; the four returns with no message get one. 30 lines in `state.c` and `device.c`. The game itself sees the same result as before.
+- **One line, now at ERR:** `F7: build 3.2-f7relax4, mesh shader tier 0x…, (mesh 0|1, task 0|1), barycentrics native|emulated|none, ray_query=…, ray tracing tier 0x…, stub_rayquery …, relax_wave_size …, heap0 <N> MiB.` The driver line of build 2 is at ERR too, so GameNative F7 can copy both to the launch trace without changing the log level.
+- **What to look for.** In `wine-console.log`: `F7: mesh shaders kept without barycentrics` and a build line with `mesh shader tier 0x1`; in LARP's own output, `mesh shaders supported=true`. If the build line reads `task 0`, the tier stays 0 and LARP still says false: then the driver is the limit, not VKD3D-Proton.
+
+**Not run on the phone.**
