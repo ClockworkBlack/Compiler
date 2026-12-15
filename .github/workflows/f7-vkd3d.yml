@@ -21,10 +21,10 @@ on:
         default: "patches-3.2"
       label:
         description: "a word for the package names and versionName"
-        default: "f7relax"
+        default: "f7relax2"
       version_code:
         description: "versionCode in profile.json"
-        default: "9320"
+        default: "9321"
       publish_release:
         description: "Also attach both .wcp files to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -36,8 +36,8 @@ permissions:
 env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
-  LABEL: ${{ inputs.label || 'f7relax' }}
-  CODE: ${{ inputs.version_code || '9320' }}
+  LABEL: ${{ inputs.label || 'f7relax2' }}
+  CODE: ${{ inputs.version_code || '9321' }}
 
 jobs:
   build:
