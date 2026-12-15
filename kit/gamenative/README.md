@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-six patches (0001–0086) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-seven patches (0001–0087) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,38 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Inline ray queries that never hit, DirectX DLLs kept native, a Gamescope driver preflight, version 1.4.3: patch 0087 (15 Dec 2026)
+
+**Why.** A fourth spec of 15 Dec quoted a crash of the FSR runner under Gamescope (`ntdll.dll+0xdbc08`, at 38 s) and put it down to "Requested rayquery but not exposed by device", a shader with an inline ray query (DirectX Raytracing 1.1) refused by VKD3D-Proton. Each claim was checked in [report 22](../../research/22-ray-query-stub-and-dx-sync/README.md). **Nothing here has run on the phone.**
+
+**What changes:**
+
+| What | Detail | Launch-trace line |
+|---|---|---|
+| VKD3D-Proton 3.2 F7 | Pinned to build 3 (`3.2-f7relax3`, 9322, [kit/vkd3d](../vkd3d/README.md)): an inline ray query compiles as a ray that never hits, on any driver here. Fetched once, about 2 MB | `F7 vkd3d: synced d3d12core.dll (…, relax_wave_size=default_on, stub_rayquery=default_on) …`; then `F7 vkd3d driver: build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery=on, relax_wave_size=on, heap0=<N>MiB` |
+| The DirectX DLLs | When `dxgi.dll`, `d3d11.dll`, `d3d12.dll` or `d3d12core.dll` in the container is one of Wine's own (builtin or placeholder), the launch copies the wrapper's again. One line names each with its size and SHA-256. `WINEDLLOVERRIDES` gets `dxgi=n,b;d3d12=n,b;d3d12core=n,b` (VKD3D) or `dxgi=n,b;d3d11=n,b` (DXVK) for the names the owner's own entry does not mention | `F7 dxgi: synced native dxgi.dll, d3d12.dll, d3d12core.dll (already in place): …`, or `F7 dxgi: NOT native: …` |
+| The runner's cache folder | `LARP_CACHE_DIR=A:\vodka-cache` resolves through Edit container › Drives when the prefix's drive link is missing; a folder that cannot be found is said, not skipped. Build 3's new `d3d12core.dll` changes the cache mark, so `pipelines/` is removed once | `F7 cache: driver or VKD3D differs … removed pipelines/ (N files); shaders/ and dstorage/ kept` |
+| Gamescope, before the start | Whether `libadrenotools.so` is on `LD_LIBRARY_PATH`, the two hook libraries are in `ADRENOTOOLS_HOOKS_PATH`, the picked driver's file is there, and its soname | `F7 gamescope preflight: libadrenotools.so …; hooks …; driver '…' (on the phone, soname …): nothing in the way` |
+| Gamescope, during it | The shim's own lines (`gn-vkshim: …`, its reasons are always written) go to the trace. When the memory map shows the picked driver was not loaded, the shim's full log is armed for the next start, once | `F7 vkshim: gn-vkshim: …`; `F7 gamescope driver: the shim's own log … is armed for the next start …` |
+| ai-summary.md, section 4 | The whole `wine-console.log` (not its last lines) is read for VKD3D-Proton's errors, warnings and F7 lines and the shim's lines, each once with its count, errors first | a line such as ×2 err:vkd3d-proton:… |
+| Launch arguments | Line breaks typed or pasted into Launch arguments become spaces | |
+
+**Not done, and why** (report 22 has the evidence):
+
+- **`LD_LIBRARY_PATH` without Gamescope's own folder for the game.** Gamescope's Vulkan file names its shim library by bare name, and the shim needs the Wayland and xcb libraries in that folder, so the game could no longer find its Vulkan driver at all. The spec's cause (a soname clash) does not fit how libadrenotools loads a driver either; the preflight line and the shim's own lines now name the cause on the phone.
+- **The heap clamp and the `gn-vkshim: guest driver=…` line inside the shim.** Both need a rebuilt Gamescope payload, which this repository does not build (as for 0086). VKD3D-Proton's own line gives `heap0`, and DXVK's DXGI is still told the cap (`dxgi.maxDeviceMemory`, patch 0084).
+- **FSR DLLs into the program's folder and `LARP_FSR_PATH`**: already done by 0085.
+
+**Version:** `versionName` 1.4.3, `versionCode` 31, the same signing key. It installs over 1.4.2.
+
+### How 0087 was checked
+
+- All 87 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass, with no new warnings.
+- `F7GamescopeRulesTest`, `F7PeRulesTest`, `F7DiagRulesTest`, `F7RunnerRulesTest`, `F7GraphicsRulesTest` and a test of the launch-argument cleanup (61 in all) pass, compiled and run outside Gradle. New tests cover the soname reader (on a made-up ELF file), the preflight line, build 3's log line, the ray-query stop, Wine's DLL marks, the DLL overrides and the whole-log scan.
+- The two build 3 packages were downloaded from their release and their SHA-256, profiles, machine types and strings checked.
+- Not checked: anything on a device.
 
 ## Gamescope on GameNative's newer files, the driver read from the game's memory map, a pipeline cache made new once: patch 0086 (15 Dec 2026)
 

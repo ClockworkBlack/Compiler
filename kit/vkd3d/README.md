@@ -82,3 +82,12 @@ A new release under another tag needs a new patch to the app's pins.
 - **The cache.** The quirk is part of VKD3D-Proton's shader interface key, so a pipeline cache made by build 2 is not reused by build 3.
 - **One line:** `F7: build 3.2-f7relax3, ray_query=<0|1>, ray tracing tier 0x…, stub_rayquery on|off…, relax_wave_size on|off, heap0 <N> MiB.` `heap0` is the first device-local heap as the driver reports it: a size clamp in the Gamescope shim (not in this build) would show here.
 - **Tested on the bench, not on the phone.** dxil-spirv's own CLI with the quirk, on three DXC 1.8 shaders (a compute shader with a full `Proceed` loop and every getter, one using `ResourceDescriptorHeap`, a pixel shader), in four binding modes: every conversion passes `spirv-val` for Vulkan 1.3 and holds no ray-query instruction. Without the quirk the output is byte-identical to stock. VKD3D-Proton x64 builds with no warnings.
+
+**Published (run 18, 15 Dec):** prerelease `f7-vkd3d-v3.2-f7relax3-9322-run18`. Both packages were downloaded and checked (`sha256sum -c`, profiles, machine types, the build line and `hw_rayquery` in `d3d12core.dll`). GameNative F7 patch 0087 pins them. The release lacks the dxil-spirv patch as a file of its own (the workflow attaches it from the next run on); it is in this repository at the release's commit.
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7relax3-x64-9322.wcp` (versionName `3.2-f7relax3`) | 2,139,586 | `f7b2493edb9b2035616b16ae92861473d87dc2839d83465bc7635063fb40e212` |
+| `vkd3d-proton-3.2-f7relax3-arm64x-9322.wcp` (versionName `3.2-f7relax3-arm64x`) | 4,319,154 | `68f351ca8b96ededa99972df47118ccd99b1ae8aff32eb565d82eb82d0d53e5f` |
+
+**Not run on the phone.** [Report 22](../../research/22-ray-query-stub-and-dx-sync/README.md) has the checks.

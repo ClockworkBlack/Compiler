@@ -238,6 +238,8 @@ jobs:
         run: |
           set -e
           cat x64/SHA256SUMS arm64x/SHA256SUMS > SHA256SUMS
+          # the dxil-spirv half of the patches, under a name that says where it applies
+          for f in x64/source/dxil-spirv/*.patch; do [ -f "$f" ] && cp "$f" "x64/source/dxil-spirv-$(basename "$f")"; done
           cp x64/source/upstream.txt upstream.txt
           { echo "vkd3d-proton ${{ inputs.ref }} with the F7 kit's ${{ inputs.patches }}, x64 and ARM64X. Test build; not run on the phone."; \
             echo; echo "Upstream: $(cat upstream.txt)"; echo; echo "SHA-256:"; cat SHA256SUMS; } > notes.txt

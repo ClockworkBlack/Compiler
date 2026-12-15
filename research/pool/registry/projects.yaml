@@ -140,6 +140,26 @@ projects:
     keywords: [arm64ec, ARM64, aarch64, GTA, Rockstar, Adreno, Turnip, Qualcomm, tiled resources, sparse, mesh]
     why: "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
 
+  - id: dxil-spirv
+    name: dxil-spirv (VKD3D-Proton's DXIL to SPIR-V compiler)
+    forge: github
+    repo: HansKristian-Work/dxil-spirv
+    tier: b
+    learned:
+      - "VKD3D-Proton 3.2 F7 build 3 patches it (StubRayQuery: an inline ray query becomes a ray that never hits), applied inside VKD3D-Proton's submodule (report 22)."
+    keywords: [RayQuery, ray query, DXR, WaveSize, quirk, Adreno, Turnip, SPIR-V]
+    why: "A change to its ray-query or wave-size code can make build 3's dxil-spirv patch fail to apply or become unneeded."
+
+  - id: libadrenotools
+    name: libadrenotools (loads a driver package in its own linker namespace)
+    forge: github
+    repo: bylaws/libadrenotools
+    tier: c
+    learned:
+      - "It loads the picked driver by name into a namespace whose search path is the driver's folder, and falls back to the phone's own driver on failure (report 22)."
+    keywords: [adrenotools, namespace, hook, driver, Turnip, Qualcomm, Gamescope]
+    why: "Gamescope's driver shim and GameNative's Wrapper load picked drivers through it."
+
   - id: dxvk
     name: DXVK
     forge: github
