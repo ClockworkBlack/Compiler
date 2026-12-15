@@ -18,10 +18,10 @@ active standby bucket, and the child-process limit is turned off. Every
 end background running, the whitelist and the bucket are given back.
 ---
  app/build.gradle.kts                          |   4 +-
- .../main/java/app/gamenative/f7/F7GameMode.kt | 206 ++++++++++++++++++
- .../main/java/app/gamenative/f7/F7Memory.kt   |  73 +++++++
+ .../main/java/app/gamenative/f7/F7GameMode.kt | 207 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Memory.kt   |  73 ++++++
  .../main/java/app/gamenative/f7/F7Session.kt  |   1 +
- 4 files changed, 282 insertions(+), 2 deletions(-)
+ 4 files changed, 283 insertions(+), 2 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7GameMode.kt
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
@@ -41,13 +41,14 @@ index 8435babf9..83f4c1646 100644
          fun secret(name: String) =
 diff --git a/app/src/main/java/app/gamenative/f7/F7GameMode.kt b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
 new file mode 100644
-index 000000000..b4fbbafae
+index 000000000..9b4a97974
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
-@@ -0,0 +1,206 @@
+@@ -0,0 +1,207 @@
 +package app.gamenative.f7
 +
 +import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
 +import java.util.Locale
 +
 +/**
@@ -149,7 +150,7 @@ index 000000000..b4fbbafae
 +        if (!isOn(context)) return
 +        if (F7Memory.shell() != F7Memory.Shell.READY) {
 +            F7Trace.step("F7 game mode", "not applied: Shizuku is ${F7Memory.shell().name.lowercase(Locale.US)} (Memory… › How to set up Shizuku)")
-+            runCatching { app.gamenative.ui.util.SnackbarManager.show("Game mode not applied: Shizuku is not ready.") }
++            runCatching { SnackbarManager.show("Game mode not applied: Shizuku is not ready.") }
 +            return
 +        }
 +        val before = F7Memory.mem().availableMb
@@ -177,7 +178,7 @@ index 000000000..b4fbbafae
 +            apps.size, apps.size - held.size, before, after, after - before,
 +        )
 +        F7Trace.step("F7 game mode", "on: $text; kept: ${(essentials(context) + keepList(context)).sorted().take(12).joinToString(", ")}")
-+        runCatching { app.gamenative.ui.util.SnackbarManager.show("Game mode: ${apps.size} apps stopped, ${after - before} MB freed.") }
++        runCatching { SnackbarManager.show("Game mode: ${apps.size} apps stopped, ${after - before} MB freed.") }
 +    }
 +
 +    /** This app first: battery whitelist, active bucket, no child-process limit. What it changed is undone at the end. */
