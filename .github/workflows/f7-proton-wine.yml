@@ -420,6 +420,8 @@ jobs:
             strings -el "$out/lib/wine/$dir/mmdevapi.dll" | grep -c 'WINE_F7_AUDIO_STRICT' >/dev/null || { echo "no strict switch in $dir/mmdevapi.dll (patch 0030)"; exit 1; }
             grep -c 'WINE_F7_SPATIAL_FRAMES' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no spatial frame cap in $dir/mmdevapi.dll (patch 0032)"; exit 1; }
             grep -c 'buffer_frames' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no buffer_frames in $dir/mmdevapi.dll (patch 0032)"; exit 1; }
+            pso=$(find "$out/lib/wine" -name winepulse.so | head -1)
+            [ -n "$pso" ] && grep -c 'WINE_F7_PULSE_PERIOD_MS' "$pso" >/dev/null || { echo "no F7 period in winepulse.so (patch 0033)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           # patch 0027: the x64-to-ARM context conversion lives in the ARM64EC side only

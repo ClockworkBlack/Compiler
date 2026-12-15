@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 21:00:00 +0000
+Subject: [PATCH] winepulse: Keep Wine's period at 10 ms when
+ PULSE_LATENCY_MSEC is set (F7 builds)
+
+The device probe asks the server for a 1-frame request and takes ten of what
+it gets as the device period. PULSE_LATENCY_MSEC (GameNative's containers set
+144 by default) makes libpulse ask for the server's choice instead, the server
+picks 20 ms, and the period becomes about 200 ms: 9,600 frames at 48 kHz in
+every update, more than a title's own audio buffers may hold.
+
+With the variable set, the period is now 10 ms; the variable still sets the
+server's buffer, its latency. WINE_F7_PULSE_PERIOD_MS=n (1 to 100) sets the
+period for any device, 0 keeps the probe's. A line on stderr says which.
+---
+ dlls/winepulse.drv/pulse.c | 40 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+index c051a9a..fc9b346 100644
+--- a/dlls/winepulse.drv/pulse.c
++++ b/dlls/winepulse.drv/pulse.c
+@@ -25,6 +25,7 @@
+ 
+ #include "config.h"
+ #include <stdarg.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <stdint.h>
+ #include <pthread.h>
+@@ -814,6 +815,32 @@ static void convert_channel_map(const pa_channel_map *pa_map, WAVEFORMATEXTENSIB
+     fmt->dwChannelMask = pa_mask;
+ }
+ 
++/* F7 builds: the period Wine's own clock runs at, or 0 to keep the probe's.
++ *
++ * The probe asks the server for a 1-frame request and takes ten of what it gets as the device
++ * period. With PULSE_LATENCY_MSEC set (GameNative sets 144 by default), libpulse replaces that
++ * request with "server's choice", the server picks 20 ms, and the period becomes about 200 ms:
++ * 9,600 frames at 48 kHz in every update, more than a title's own audio buffers may hold. The
++ * variable still sets the server's buffer (its latency, which is what it is for); Wine's clock
++ * then runs at 10 ms. WINE_F7_PULSE_PERIOD_MS=n (1 to 100) sets that clock for any device,
++ * 0 keeps the probe's period even with the variable set. */
++static REFERENCE_TIME f7_pulse_period(void)
++{
++    const char *e = getenv("WINE_F7_PULSE_PERIOD_MS");
++    long ms;
++
++    if (e && *e)
++    {
++        ms = strtol(e, NULL, 10);
++        if (ms <= 0) return 0;
++        if (ms > 100) ms = 100;
++        return (REFERENCE_TIME)ms * 10000;
++    }
++    e = getenv("PULSE_LATENCY_MSEC");
++    if (e && *e) return 100000;
++    return 0;
++}
++
+ static void pulse_probe_settings(int render, const char *pulse_name, WAVEFORMATEXTENSIBLE *fmt, REFERENCE_TIME *def_period, REFERENCE_TIME *min_period)
+ {
+     WAVEFORMATEX *wfx = &fmt->Format;
+@@ -871,6 +898,19 @@ static void pulse_probe_settings(int render, const char *pulse_name, WAVEFORMATE
+     if (length)
+         *def_period = *min_period = pa_bytes_to_usec(10 * length, &ss);
+ 
++    {
++        REFERENCE_TIME f7 = f7_pulse_period();
++
++        if (f7)
++        {
++            fprintf(stderr, "F7 winepulse: %s period %.1f ms (the probe gave %.1f ms; PULSE_LATENCY_MSEC=%s, WINE_F7_PULSE_PERIOD_MS=%s)\n",
++                    render ? "render" : "capture", f7 / 10000.0, *def_period / 10000.0,
++                    getenv("PULSE_LATENCY_MSEC") ? getenv("PULSE_LATENCY_MSEC") : "unset",
++                    getenv("WINE_F7_PULSE_PERIOD_MS") ? getenv("WINE_F7_PULSE_PERIOD_MS") : "unset");
++            *def_period = *min_period = f7;
++        }
++    }
++
+     wfx->wFormatTag = WAVE_FORMAT_EXTENSIBLE;
+     wfx->cbSize = sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX);
+ 
+-- 
+2.43.0
+
