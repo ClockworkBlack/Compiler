@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-three patches (0001–0083) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-four patches (0001–0084) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,42 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Gamescope and the driver, stale DirectX DLLs, leftover processes: patch 0084 (15 Dec 2026)
+
+**Why.** A task spec of 15 Dec, cut off after its first change, reported that under Gamescope the picked driver (a Banners-AIO Turnip, the Qualcomm package `qcom-849`) was ignored for the payload's own Turnip, that Max Device Memory did nothing, that a game stopped on a 32-wide-wave shader, that old `d3d12.dll` files stayed in containers and that `linker64` processes piled up. Each claim was checked at its source in [report 19](../../research/19-gamescope-driver-spec-check/README.md). **Nothing here has run on the phone.**
+
+**What to do now.** For a game that must run the driver you picked: Edit container › Graphics › **Display Server** › **X11**. New containers on this phone start in Gamescope, and this app's Gamescope files (payload 20261121.1) refuse Qualcomm driver packages.
+
+Any game's menu › Try a set-up (F7 tests) › **Gamescope and the driver…**:
+
+| Item | What it does |
+|---|---|
+| **Driver check for the next start** | Turns on the Gamescope driver shim's own log for one start (`GNDRM_LOG_VKSHIM=1`; slower, as it logs every frame), then turns itself off |
+| **Use X11 for this game** / **Use Gamescope for this game** | The same setting as Edit container › Graphics › Display Server. X11: your driver always loads, Gamescope's upscaling and HDR go |
+| **The last start's driver line** | `gn-vkshim: loaded custom driver '<path>' -> <driver>`, or `FALLBACK: …` with the shim's reason, or which driver DXVK or VKD3D-Proton saw |
+
+On a Gamescope start, the launch trace gets two lines:
+
+- `F7 gamescope`: the payload, the driver asked for (full path), the prediction, and the wrapper settings that do nothing there.
+- `F7 gamescope driver`: the verdict.
+
+There are two notices, one before a known refusal and one after a fallback. Max Device Memory is carried over to `DXVK_CONFIG` `dxgi.maxDeviceMemory`, which changes only what the game is told.
+
+On every start:
+
+- "Required WaveSize range [32, 32]" (turn the game's FSR/FidelityFX off; an Adreno has no 32-wide waves) and "Lacking support for single texel alignment" (use a Turnip, or X11) get a notice.
+- The DirectX DLLs are copied again when the container's differ by SHA-256 from the picked package's, or a built-in archive comes from another app build.
+- Orphaned linker64 processes from earlier sessions are ended (SIGTERM, then SIGKILL; never a shader-cache replay).
+
+The Gamescope shim itself is not changed: its fixes need payload 20261212.2 or later with its matching `libgamenative_drm.so` (GameNative #2613), which means moving the fork's base.
+
+### How 0084 was checked
+
+- All 84 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
+- `F7GamescopeRulesTest` (10) and `F7ScopeTest` (9) pass, compiled and run outside Gradle; the workflow runs both. GTA V's tests menu now has 25 items, any other game's 27.
+- Not checked: anything on a device; the shim's log lines on payload 20261121.1 (read from its 21 Nov source).
 
 ## Variables and launch arguments in one place, and every tests-menu item on every game: patches 0082 and 0083 (15 Dec 2026)
 

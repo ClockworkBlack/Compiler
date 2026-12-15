@@ -144,7 +144,7 @@ jobs:
                 --tests 'app.gamenative.f7.F7AimTest' --tests 'app.gamenative.f7.F7GuideTest' --tests 'app.gamenative.f7.F7InputTest' --tests 'app.gamenative.f7.F7MemoryTest' --tests 'app.gamenative.f7.F7GameSettingsTest' --tests 'app.gamenative.f7.F7GtTest' --tests 'app.gamenative.f7.F7InstallerRulesTest' --tests 'app.gamenative.f7.F7DiagRulesTest' \
                 --tests 'app.gamenative.utils.TurnipLrzChoiceTest' --tests 'app.gamenative.f7.F7MathTest' \
                 --tests 'app.gamenative.f7.F7ScopeTest' --tests 'app.gamenative.f7.F7StorageRulesTest' --tests 'app.gamenative.f7.F7IcuRulesTest' \
-                --tests 'app.gamenative.f7.F7GraphicsRulesTest' --tests 'app.gamenative.f7.F7PeRulesTest' --tests 'app.gamenative.f7.F7EnvRulesTest' 2>&1 | tee ../unit-tests.log; then
+                --tests 'app.gamenative.f7.F7GraphicsRulesTest' --tests 'app.gamenative.f7.F7PeRulesTest' --tests 'app.gamenative.f7.F7EnvRulesTest' --tests 'app.gamenative.f7.F7GamescopeRulesTest' 2>&1 | tee ../unit-tests.log; then
               break
             fi
             [ "$try" = 3 ] && exit 1
