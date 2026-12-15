@@ -3870,6 +3870,90 @@
    "notes": []
   },
   {
+   "id": "RQD1",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQD2",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQD3",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQD4",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQD5",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQD6",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQL1",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQL2",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQL3",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQL4",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQO1",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RQO2",
+   "where": "chain-inbox/2026-12-15-ray-query-stub/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -7782,6 +7866,11 @@
    "needs a label": 2,
    "nothing to fold in": 0
   },
+  "research/22-ray-query-stub-and-dx-sync": {
+   "ready": 2,
+   "needs a label": 3,
+   "nothing to fold in": 1
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -7905,6 +7994,11 @@
   "chain-inbox/2026-12-15-gamescope-payload": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-15-ray-query-stub": {
+   "ready": 2,
+   "needs a label": 1,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
