@@ -3632,6 +3632,69 @@
    "notes": []
   },
   {
+   "id": "FRD1",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRD2",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRD3",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRD4",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRL1",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRL2",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRL3",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRO1",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "FRO2",
+   "where": "chain-inbox/2026-12-15-fsr-runner/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "GSD1",
    "where": "chain-inbox/2026-12-15-gamescope-driver/README.md:15",
    "ok": true,
@@ -7534,7 +7597,7 @@
  "queue": {
   "research": {
    "ready": 8,
-   "needs a label": 126,
+   "needs a label": 127,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -7631,6 +7694,11 @@
    "ready": 3,
    "needs a label": 1,
    "nothing to fold in": 1
+  },
+  "research/20-fsr-runner-wave-size": {
+   "ready": 2,
+   "needs a label": 2,
+   "nothing to fold in": 0
   },
   "research/adreno-830": {
    "ready": 39,
@@ -7738,6 +7806,11 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-15-any-game-options": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-15-fsr-runner": {
    "ready": 2,
    "needs a label": 1,
    "nothing to fold in": 0
