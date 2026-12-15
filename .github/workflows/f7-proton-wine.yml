@@ -415,6 +415,8 @@ jobs:
           done
           # patch 0027: the x64-to-ARM context conversion lives in the ARM64EC side only
           grep -c 'F7 context:' "$out/lib/wine/aarch64-windows/ntdll.dll" >/dev/null || { echo "no AVX-block guard in aarch64 ntdll.dll (patch 0027)"; exit 1; }
+          # patch 0028: the unwinder leaves the AVX area alone for an x64 caller
+          grep -c 'F7 context: unwinding' "$out/lib/wine/aarch64-windows/ntdll.dll" >/dev/null || { echo "no unwinder guard in aarch64 ntdll.dll (patch 0028)"; exit 1; }
           # patch 0021: the setup resume lives in the 32-bit side only (unarc.dll is 32-bit)
           grep -c 'resume.check' "$out/lib/wine/i386-windows/kernelbase.dll" >/dev/null || { echo "no setup resume in i386 kernelbase.dll (patch 0021)"; exit 1; }
           grep -c 'F7UnarcRegister' "$out/lib/wine/i386-windows/ntdll.dll" >/dev/null || { echo "no FreeArcExtract hook in i386 ntdll.dll (patch 0021)"; exit 1; }
