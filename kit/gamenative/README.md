@@ -156,6 +156,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Version:** `versionName` 1.4.4, `versionCode` 33, the same signing key. It installs over 1.4.3.
 
+**Built 15 Dec 2026:** `GameNative-F7-46c1a27-app-modern-release.apk` (workflow run 107, id 49494910781, from `0ee60456`), 169,540,002 bytes, SHA-256 `ba2396d95e4e811431e868c25fbceec1b32132f05a8eff987ba3e4f0f276f93e`; `libf7vkcap.so` is inside and needs `libc.so` alone; the workflow's unit tests (`F7VkCapRulesTest` among them) and its emulator install beside the official app passed. On `refs/builds/gamenative-f7` in two parts. Not run on the phone.
+
 ### How 0089 was checked
 
 - All 89 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
