@@ -412,6 +412,9 @@ jobs:
             strings -el "$kb" | grep -c 'DOTNET_SYSTEM_GLOBALIZATION_USENLS' >/dev/null || { echo "no .NET globalization variable in $kb's process.env (patch 0026)"; exit 1; }
             grep -c '"frames":' "$kb" >/dev/null || { echo "no caller frames in $kb's exception.unhandled (patch 0027)"; exit 1; }
             strings -el "$kb" | grep -c 'WINE_F7_CONSOLE_LOG' >/dev/null || { echo "no console log variable in $kb (patch 0029)"; exit 1; }
+            grep -c 'audio\.' "$kb" >/dev/null || { echo "no audio events kept past the limit in $kb (patch 0030)"; exit 1; }
+            grep -c 'spatial.begin' "$out/lib/wine/$dir/mmdevapi.dll" >/dev/null || { echo "no spatial audio events in $dir/mmdevapi.dll (patch 0030)"; exit 1; }
+            strings -el "$out/lib/wine/$dir/mmdevapi.dll" | grep -c 'WINE_F7_AUDIO_STRICT' >/dev/null || { echo "no strict switch in $dir/mmdevapi.dll (patch 0030)"; exit 1; }
             echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
           # patch 0027: the x64-to-ARM context conversion lives in the ARM64EC side only
