@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1134; pass: 1134; fail: 0.
+- Staged lines: 1139; pass: 1139; fail: 0.
 - Lines that touch an existing chain line (compare them first): 41.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -84,7 +84,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/21-gamescope-payload-and-wave32 | 3 | 2 | 0 |
 | research/22-ray-query-stub-and-dx-sync | 2 | 3 | 1 |
 | research/23-xstate-context-fault | 5 | 1 | 1 |
-| research/24-wrapper-loader-and-console | 4 | 4 | 1 |
+| research/24-wrapper-loader-and-console | 5 | 4 | 1 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -114,4 +114,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-15-wrapper-loader-console | 3 | 0 | 0 |
 | chain-inbox/2026-12-15-xstate-fault | 2 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1712 | 1025 | 246 |
+| all | 1713 | 1025 | 246 |
