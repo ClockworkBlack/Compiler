@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
-| Variables and launch arguments in one place, and every tests-menu item on every game: patch 0082 (15 Dec 2026) | (by its parent section) |
+| Variables and launch arguments in one place, and every tests-menu item on every game: patches 0082 and 0083 (15 Dec 2026) | (by its parent section) |
 | · What is where | (by its parent section) |
 | · How 0082 was checked | (by its parent section) |
 | VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, the shader model default, d3dcompiler_47.dll, a program that is not a Windows program: patches 0080 and 0081 (14 Dec 2026) | (by its parent section) |
