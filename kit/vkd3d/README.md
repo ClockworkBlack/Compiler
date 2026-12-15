@@ -32,3 +32,14 @@ Whether a runtime's first 3D scene works: `rayTraversalPrimitiveCulling` stays o
 ## ARM64X package (10 Dec 2026)
 
 The same workflow's `arm64x` job builds the patched vkd3d-proton by upstream's recipe (`build-arm64x.txt`, llvm-mingw 20260908) and packs `vkd3d-proton-f7-arm64x-v3.1-<code>.wcp` (`system32`: ARM64X `d3d12.dll`, `d3d12core.dll`; `syswow64`: x86), on `refs/builds/f7-vkd3d-arm64x`. The CI log shows both DLLs as `COFF-ARM64X` (machine 0xA64E) with ARM64 and ARM64EC code maps. **Not run on the phone.** Only an ARM64 or ARM64EC program loads it natively; x86 games under FEX use the x64 package. Test it with the ARM64EC probe (`f7d3d12probe-arm64ec.exe`, probe version 10): import the `.wcp`, set VKD3D Version to `v3.1-f7-arm64x-9001`, run the probe; the report line "Probe code: native ARM64EC" confirms the build, and the device sections show whether d3d12 loaded.
+
+## relax_wave_size on VKD3D-Proton 3.2 (15 Dec 2026)
+
+`patches-3.2/0001` (on `v3.2`, `16ff748b`). A game's compute shader can demand a wave size with SM 6.6 `[WaveSize(32)]`. When an Adreno's subgroups are all 64 wide, stock VKD3D-Proton refuses that shader ("Required WaveSize range [32, 32], but supported range is [64, 64]"), and the game crashes after the failed `CreateComputePipelineState` (report 19). With the patch:
+
+- the check warns, at most eight times, and lets the shader through;
+- the pipeline sets no required subgroup size, so the driver runs the shader at its own size.
+
+It is on by default; `VKD3D_CONFIG=no_relax_wave_size` turns it off. **The risk:** a shader written for exactly 32 lanes may compute wrong results (a picture error) where stock crashes. It spends one reserved config bit.
+
+Built here with mingw-w64 13 (x64, 15 Dec): `d3d12core.dll` 6,279,168 bytes, `d3d12.dll` 167,936. The workflow builds the x64 and ARM64X packages: `vkd3d-proton-3.2-f7relax-x64-9320.wcp` and `vkd3d-proton-3.2-f7relax-arm64x-9320.wcp`. A run by hand with *publish_release* attaches both to a prerelease. GameNative F7 patch 0085 fetches them from there on the phone. **Not run on the phone.**
