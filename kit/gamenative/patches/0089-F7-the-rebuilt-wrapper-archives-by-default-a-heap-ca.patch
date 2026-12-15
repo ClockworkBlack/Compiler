@@ -1,0 +1,1855 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 13:00:00 +0000
+Subject: [PATCH] F7: the rebuilt wrapper archives by default, a heap cap under
+ Gamescope, the runner's crash report and console output in ai-summary.md
+ (1.4.4)
+
+The driver loader. This fork's own wrapper archives are those of 27 Nov,
+whose libadrenotools.so and libhook_impl.so list libandroid.so as needed. On
+a phone whose libandroid.so pulls in a system library that wants a symbol
+imagefs's own libcrypto.so (OpenSSL 3) does not have, the loader's dlopen
+fails ("cannot locate symbol OpenSSL_add_all_algorithms referenced by
+/system/lib64/libsqlite.so") and no custom driver loads, in the X11 path and
+in Gamescope's gn-vkshim alike. GameNative rebuilt the archives on 4 Dec
+(#2562) without that dependency. They are now the default for every game
+(SHA-256 checked after the download and before every use); the 27 Nov ones
+stay selectable in Graphics parts. At every start the app reads what the
+unpacked loader libraries need and says so in f7-launch-trace.txt, with a
+notice when one needs anything outside libc, libdl, liblog and libm; a
+"dlopen libadrenotools.so failed" line of the shim gets the same advice.
+
+The heap cap. libf7vkcap.so is a small Vulkan layer (instance functions
+only). In a Gamescope session the app writes its manifest into the
+container's implicit layer folder and sets F7_VKCAP=1 and F7_VKCAP_HEAP_MB to
+the container's Max Device Memory, so device-local heaps and their budgets
+read no more than that in the game's processes; Gamescope's own processes
+are never capped. Each process writes one line with the driver, the
+subgroup sizes, mesh shaders and heap 0 as the driver and as the game see
+it; the lines go into the trace and the summary. Off: the container variable
+F7_VKCAP=0.
+
+The summary. For a runner's crashes.log it now shows the last whole crash
+report (the exception line, "known cause", "what helps", registers, frames)
+instead of the file's last lines, the first 45 lines of the newest title
+crash log plus later pool lines with a count, and a plain sentence when the
+known cause is about sound. WINE_F7_CONSOLE_LOG (F7 Wine 7033, patch 0029)
+points at guest-stdout.log in the session folder, kept under 24 MB; its
+sound lines, warnings and last 60 lines are in the summary. The VKD3D line
+says which build really runs when F7 build 3 is put over a picked 3.2.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/cpp/f7vkcap.c                    | 432 ++++++++++++++++++
+ app/src/main/java/app/gamenative/f7/F7Diag.kt | 102 ++++-
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 158 ++++++-
+ .../java/app/gamenative/f7/F7Gamescope.kt     |  14 +-
+ .../app/gamenative/f7/F7GamescopeRules.kt     |  51 ++-
+ .../main/java/app/gamenative/f7/F7Graphics.kt |  70 ++-
+ .../java/app/gamenative/f7/F7GraphicsRules.kt |  80 +++-
+ .../main/java/app/gamenative/f7/F7VkCap.kt    |  55 +++
+ .../java/app/gamenative/f7/F7VkCapRules.kt    |  88 ++++
+ .../downloader/GraphicsDriverDownloader.kt    |  12 +-
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 123 ++++-
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt |  44 ++
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  |  66 ++-
+ .../app/gamenative/f7/F7VkCapRulesTest.kt     |  70 +++
+ tools/build-f7-vkcap.sh                       |  26 ++
+ 16 files changed, 1334 insertions(+), 61 deletions(-)
+ create mode 100644 app/src/main/cpp/f7vkcap.c
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7VkCap.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7VkCapRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7VkCapRulesTest.kt
+ create mode 100755 tools/build-f7-vkcap.sh
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index f2e51ff72..e876530b5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 32
+-        versionName = "1.4.3"
++        versionCode = 33
++        versionName = "1.4.4"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/cpp/f7vkcap.c b/app/src/main/cpp/f7vkcap.c
+new file mode 100644
+index 000000000..7c4a7e95c
+--- /dev/null
++++ b/app/src/main/cpp/f7vkcap.c
+@@ -0,0 +1,432 @@
++/*
++ * libf7vkcap.so: a small Vulkan layer for the F7 build's Gamescope sessions.
++ *
++ * In Gamescope mode GameNative's wrapper ICD is not loaded, so Edit container > Graphics > Max Device Memory
++ * (WRAPPER_VMEM_MAX_SIZE) does nothing: a game is told the driver's whole heap (11,327 MiB on an Adreno 830
++ * under Turnip). The payload's own ICD reads no such setting, and this repository does not build the payload.
++ * A layer sits above any ICD, so this one does the two things asked of the shim without touching it:
++ *
++ *  - it lowers what vkGetPhysicalDeviceMemoryProperties, vkGetPhysicalDeviceMemoryProperties2 and
++ *    vkGetPhysicalDeviceMemoryProperties2KHR report: every device-local heap larger than F7_VKCAP_HEAP_MB
++ *    is reported at that size, and its VK_EXT_memory_budget budget is no larger. Nothing is refused: an
++ *    allocation past the reported size still goes to the driver, exactly as with the wrapper's setting;
++ *  - once per process and physical device it writes one line to stderr with what the driver below really
++ *    is: its name and build, the device, the subgroup sizes, whether it lists VK_EXT_mesh_shader, and the
++ *    first heap as the driver gave it and as reported.
++ *
++ * It is an instance layer only (no device functions), like Mesa's device-select layer. F7VkCap writes its
++ * manifest where GameNative puts its own layers' (the container's .local/share/vulkan/implicit_layer.d, which
++ * is $HOME's for every guest process), and the loader enables it only where F7_VKCAP=1; a loader that cannot
++ * load an implicit layer skips it. F7_VKCAP_HEAP_MB=0 or unset: report only. Gamescope's own processes
++ * (gamescope, Xwayland) get the line and never the cap.
++ *
++ * Only vulkan.h is needed; the three loader structures are spelled out below (vk_layer.h, Apache-2.0).
++ */
++#include <vulkan/vulkan.h>
++
++#include <fcntl.h>
++#include <pthread.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#define F7_EXPORT __attribute__((visibility("default")))
++
++/* ---- the loader's layer interface (vk_layer.h) ---- */
++
++typedef enum F7LayerFunction { F7_LAYER_LINK_INFO = 0 } F7LayerFunction;
++
++typedef struct F7LayerInstanceLink {
++    struct F7LayerInstanceLink *pNext;
++    PFN_vkGetInstanceProcAddr pfnNextGetInstanceProcAddr;
++    void *pfnNextGetPhysicalDeviceProcAddr;
++} F7LayerInstanceLink;
++
++typedef struct F7LayerInstanceCreateInfo {
++    VkStructureType sType; /* VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO */
++    const void *pNext;
++    F7LayerFunction function;
++    union {
++        F7LayerInstanceLink *pLayerInfo;
++        void *other;
++    } u;
++} F7LayerInstanceCreateInfo;
++
++typedef struct F7NegotiateLayerInterface {
++    int sType; /* LAYER_NEGOTIATE_INTERFACE_STRUCT = 1 */
++    void *pNext;
++    uint32_t loaderLayerInterfaceVersion;
++    PFN_vkGetInstanceProcAddr pfnGetInstanceProcAddr;
++    PFN_vkGetDeviceProcAddr pfnGetDeviceProcAddr;
++    void *pfnGetPhysicalDeviceProcAddr;
++} F7NegotiateLayerInterface;
++
++/* ---- what is kept per instance ---- */
++
++#define F7_MAX_INSTANCES 8
++#define F7_MAX_DEVICES 8
++
++typedef struct F7Instance {
++    VkInstance instance;
++    PFN_vkGetInstanceProcAddr next_gipa;
++    PFN_vkDestroyInstance destroy;
++    PFN_vkGetPhysicalDeviceMemoryProperties mem;
++    PFN_vkGetPhysicalDeviceMemoryProperties2 mem2;
++    PFN_vkGetPhysicalDeviceMemoryProperties2 mem2khr;
++    PFN_vkGetPhysicalDeviceProperties props;
++    PFN_vkGetPhysicalDeviceProperties2 props2;
++    PFN_vkEnumerateDeviceExtensionProperties dev_exts;
++    VkPhysicalDevice devices[F7_MAX_DEVICES];
++    uint32_t device_count;
++    uint32_t reported; /* one bit per entry of devices; bit 31 for a device not in the list */
++} F7Instance;
++
++static pthread_mutex_t f7_lock = PTHREAD_MUTEX_INITIALIZER;
++static F7Instance f7_instances[F7_MAX_INSTANCES];
++static uint32_t f7_last; /* index of the newest instance, for a handle this layer has not seen */
++
++static int f7_compositor(void);
++
++static uint64_t f7_cap_bytes(void)
++{
++    static int read_once;
++    static uint64_t cap;
++    if (!read_once) {
++        const char *v = getenv("F7_VKCAP_HEAP_MB");
++        unsigned long long mb = v ? strtoull(v, NULL, 10) : 0;
++        /* below 256 MiB is a mistake, not a setting: a game told that little would not start */
++        cap = (mb >= 256 && mb <= (1ull << 22) && !f7_compositor()) ? mb << 20 : 0;
++        read_once = 1;
++    }
++    return cap;
++}
++
++/* The copy is taken under the lock, so a hook never reads an entry another thread is clearing. */
++static int f7_find(VkPhysicalDevice pd, F7Instance *out, uint32_t *slot, uint32_t *dev)
++{
++    int found = 0;
++    pthread_mutex_lock(&f7_lock);
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES && !found; i++) {
++        if (!f7_instances[i].instance) continue;
++        for (uint32_t d = 0; d < f7_instances[i].device_count; d++) {
++            if (f7_instances[i].devices[d] == pd) {
++                *out = f7_instances[i]; *slot = i; *dev = d; found = 1;
++                break;
++            }
++        }
++    }
++    /* A device this layer did not list (enumerated after a hot-plug, or more than F7_MAX_DEVICES):
++     * the instance whose dispatch table the handle carries, else the newest one. */
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES && !found; i++) {
++        if (f7_instances[i].instance && pd && *(void **)pd == *(void **)f7_instances[i].instance) {
++            *out = f7_instances[i]; *slot = i; *dev = 31; found = 1;
++        }
++    }
++    if (!found && f7_instances[f7_last].instance) {
++        *out = f7_instances[f7_last]; *slot = f7_last; *dev = 31; found = 1;
++    }
++    pthread_mutex_unlock(&f7_lock);
++    return found;
++}
++
++static int f7_first_report(uint32_t slot, uint32_t dev, VkInstance instance)
++{
++    int first = 0;
++    pthread_mutex_lock(&f7_lock);
++    if (f7_instances[slot].instance == instance && !(f7_instances[slot].reported & (1u << dev))) {
++        f7_instances[slot].reported |= 1u << dev;
++        first = 1;
++    }
++    pthread_mutex_unlock(&f7_lock);
++    return first;
++}
++
++/* ---- the report line ---- */
++
++/* The program's name: the first argument's last path part, or the second's when the first is Android's
++ * linker (every guest program of GameNative is started as "/system/bin/linker64 <program> ..."). */
++static void f7_program(char *out, size_t size)
++{
++    char buf[1024];
++    ssize_t n = -1;
++    int fd = open("/proc/self/cmdline", O_RDONLY | O_CLOEXEC);
++    if (fd >= 0) {
++        n = read(fd, buf, sizeof(buf) - 2);
++        close(fd);
++    }
++    if (n <= 0) {
++        snprintf(out, size, "?");
++        return;
++    }
++    buf[n] = 0;
++    buf[n + 1] = 0; /* so a second argument that was cut off still ends */
++    const char *arg = buf;
++    for (int pass = 0; pass < 2; pass++) {
++        const char *base = arg;
++        for (const char *p = arg; *p; p++)
++            if (*p == '/' || *p == '\\') base = p + 1;
++        const char *next = arg + strlen(arg) + 1;
++        if (pass == 0 && (!strcmp(base, "linker64") || !strcmp(base, "linker")) && next < buf + n && *next) {
++            arg = next;
++            continue;
++        }
++        size_t j = 0;
++        for (const char *p = base; *p && j + 1 < size && j < 48; p++)
++            out[j++] = (*p >= 0x20 && *p < 0x7f && *p != '"') ? *p : '?';
++        out[j] = 0;
++        if (!j) snprintf(out, size, "?");
++        return;
++    }
++}
++
++/* Gamescope's own processes get the line but never the cap: the cap is for what a game is told. */
++static int f7_compositor(void)
++{
++    static int known = -1;
++    if (known < 0) {
++        char program[64];
++        f7_program(program, sizeof(program));
++        known = !strncmp(program, "gamescope", 9) || !strncmp(program, "Xwayland", 8) || !strncmp(program, "xkbcomp", 7);
++    }
++    return known;
++}
++
++static void f7_report(const F7Instance *in, VkPhysicalDevice pd, uint64_t real_mb, uint64_t shown_mb, int have_heap)
++{
++    VkPhysicalDeviceProperties p;
++    memset(&p, 0, sizeof(p));
++    if (in->props) in->props(pd, &p);
++
++    char driver[VK_MAX_DRIVER_NAME_SIZE + VK_MAX_DRIVER_INFO_SIZE + 8] = "?";
++    char subgroup[48] = "subgroup=?";
++    if (in->props2 && p.apiVersion >= VK_API_VERSION_1_2) {
++        VkPhysicalDeviceVulkan13Properties v13;
++        VkPhysicalDeviceDriverProperties drv;
++        VkPhysicalDeviceProperties2 p2;
++        memset(&v13, 0, sizeof(v13));
++        memset(&drv, 0, sizeof(drv));
++        memset(&p2, 0, sizeof(p2));
++        v13.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES;
++        drv.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES;
++        p2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2;
++        p2.pNext = &drv;
++        if (p.apiVersion >= VK_API_VERSION_1_3) drv.pNext = &v13;
++        in->props2(pd, &p2);
++        drv.driverName[VK_MAX_DRIVER_NAME_SIZE - 1] = 0;
++        drv.driverInfo[VK_MAX_DRIVER_INFO_SIZE - 1] = 0;
++        snprintf(driver, sizeof(driver), "%s (%s)", drv.driverName[0] ? drv.driverName : "?", drv.driverInfo);
++        if (p.apiVersion >= VK_API_VERSION_1_3)
++            snprintf(subgroup, sizeof(subgroup), "subgroup=[%u..%u]", v13.minSubgroupSize, v13.maxSubgroupSize);
++    }
++
++    int mesh = -1;
++    if (in->dev_exts) {
++        uint32_t count = 0;
++        if (in->dev_exts(pd, NULL, &count, NULL) == VK_SUCCESS && count && count < 4096) {
++            VkExtensionProperties *e = calloc(count, sizeof(*e));
++            if (e) {
++                VkResult r = in->dev_exts(pd, NULL, &count, e);
++                if (r == VK_SUCCESS || r == VK_INCOMPLETE) {
++                    mesh = 0;
++                    for (uint32_t i = 0; i < count; i++)
++                        if (!strcmp(e[i].extensionName, "VK_EXT_mesh_shader")) mesh = 1;
++                }
++                free(e);
++            }
++        }
++    }
++
++    char program[64], heap[96], line[768];
++    f7_program(program, sizeof(program));
++    p.deviceName[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE - 1] = 0;
++    if (!have_heap)
++        snprintf(heap, sizeof(heap), "no device-local heap");
++    else if (shown_mb != real_mb)
++        snprintf(heap, sizeof(heap), "heap0 %llu MiB reported as %llu MiB (Max Device Memory)",
++                 (unsigned long long)real_mb, (unsigned long long)shown_mb);
++    else if (f7_cap_bytes())
++        snprintf(heap, sizeof(heap), "heap0 %llu MiB (within the cap of %llu MiB)",
++                 (unsigned long long)real_mb, (unsigned long long)(f7_cap_bytes() >> 20));
++    else
++        snprintf(heap, sizeof(heap), "heap0 %llu MiB (%s)", (unsigned long long)real_mb,
++                 f7_compositor() ? "never capped: Gamescope's own process" : "no cap set");
++    int n = snprintf(line, sizeof(line),
++                     "F7 vkcap: in \"%s\": driver \"%s\", device \"%s\", Vulkan %u.%u.%u, %s, mesh_shader=%s, %s\n",
++                     program, driver, p.deviceName, VK_API_VERSION_MAJOR(p.apiVersion), VK_API_VERSION_MINOR(p.apiVersion),
++                     VK_API_VERSION_PATCH(p.apiVersion), subgroup, mesh < 0 ? "?" : (mesh ? "1" : "0"), heap);
++    if (n > 0) {
++        if ((size_t)n >= sizeof(line)) n = sizeof(line) - 1;
++        ssize_t w = write(STDERR_FILENO, line, (size_t)n); /* one write: the line stays whole among other output */
++        (void)w;
++    }
++}
++
++/* ---- the hooks ---- */
++
++/* Lowers the device-local heaps over the cap; returns the first device-local heap's size before and after. */
++static int f7_clamp(VkPhysicalDeviceMemoryProperties *m, uint64_t *real, uint64_t *shown, uint32_t *clamped_mask)
++{
++    uint64_t cap = f7_cap_bytes();
++    int have = 0;
++    *clamped_mask = 0;
++    if (m->memoryHeapCount > VK_MAX_MEMORY_HEAPS) return 0;
++    for (uint32_t i = 0; i < m->memoryHeapCount; i++) {
++        if (!(m->memoryHeaps[i].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)) continue;
++        uint64_t before = m->memoryHeaps[i].size;
++        if (cap && before > cap) {
++            m->memoryHeaps[i].size = cap;
++            *clamped_mask |= 1u << i;
++        }
++        if (!have) {
++            *real = before; *shown = m->memoryHeaps[i].size; have = 1;
++        }
++    }
++    return have;
++}
++
++static void f7_after(const F7Instance *in, uint32_t slot, uint32_t dev, VkPhysicalDevice pd,
++                     VkPhysicalDeviceMemoryProperties *m, void *chain)
++{
++    uint64_t real = 0, shown = 0;
++    uint32_t mask = 0;
++    int have = f7_clamp(m, &real, &shown, &mask);
++    for (VkBaseOutStructure *s = chain; s && mask; s = s->pNext) {
++        if (s->sType != VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT) continue;
++        VkPhysicalDeviceMemoryBudgetPropertiesEXT *b = (void *)s;
++        for (uint32_t i = 0; i < m->memoryHeapCount; i++)
++            if ((mask & (1u << i)) && b->heapBudget[i] > m->memoryHeaps[i].size) b->heapBudget[i] = m->memoryHeaps[i].size;
++    }
++    if (f7_first_report(slot, dev, in->instance)) f7_report(in, pd, real >> 20, shown >> 20, have);
++}
++
++static VKAPI_ATTR void VKAPI_CALL f7_GetPhysicalDeviceMemoryProperties(VkPhysicalDevice pd, VkPhysicalDeviceMemoryProperties *m)
++{
++    F7Instance in;
++    uint32_t slot = 0, dev = 0;
++    if (!f7_find(pd, &in, &slot, &dev) || !in.mem) return;
++    in.mem(pd, m);
++    if (m) f7_after(&in, slot, dev, pd, m, NULL);
++}
++
++static VKAPI_ATTR void VKAPI_CALL f7_GetPhysicalDeviceMemoryProperties2(VkPhysicalDevice pd, VkPhysicalDeviceMemoryProperties2 *m)
++{
++    F7Instance in;
++    uint32_t slot = 0, dev = 0;
++    if (!f7_find(pd, &in, &slot, &dev)) return;
++    PFN_vkGetPhysicalDeviceMemoryProperties2 next = in.mem2 ? in.mem2 : in.mem2khr;
++    if (!next) return;
++    next(pd, m);
++    if (m) f7_after(&in, slot, dev, pd, &m->memoryProperties, m->pNext);
++}
++
++static VKAPI_ATTR void VKAPI_CALL f7_GetPhysicalDeviceMemoryProperties2KHR(VkPhysicalDevice pd, VkPhysicalDeviceMemoryProperties2 *m)
++{
++    F7Instance in;
++    uint32_t slot = 0, dev = 0;
++    if (!f7_find(pd, &in, &slot, &dev)) return;
++    PFN_vkGetPhysicalDeviceMemoryProperties2 next = in.mem2khr ? in.mem2khr : in.mem2;
++    if (!next) return;
++    next(pd, m);
++    if (m) f7_after(&in, slot, dev, pd, &m->memoryProperties, m->pNext);
++}
++
++static VKAPI_ATTR VkResult VKAPI_CALL f7_CreateInstance(const VkInstanceCreateInfo *info, const VkAllocationCallbacks *alloc, VkInstance *instance)
++{
++    F7LayerInstanceCreateInfo *link = (F7LayerInstanceCreateInfo *)info->pNext;
++    while (link && !(link->sType == VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO && link->function == F7_LAYER_LINK_INFO))
++        link = (F7LayerInstanceCreateInfo *)link->pNext;
++    if (!link || !link->u.pLayerInfo) return VK_ERROR_INITIALIZATION_FAILED;
++
++    PFN_vkGetInstanceProcAddr gipa = link->u.pLayerInfo->pfnNextGetInstanceProcAddr;
++    link->u.pLayerInfo = link->u.pLayerInfo->pNext; /* the next layer reads its own link */
++    PFN_vkCreateInstance create = (PFN_vkCreateInstance)gipa(VK_NULL_HANDLE, "vkCreateInstance");
++    if (!create) return VK_ERROR_INITIALIZATION_FAILED;
++    VkResult r = create(info, alloc, instance);
++    if (r != VK_SUCCESS) return r;
++
++    F7Instance in;
++    memset(&in, 0, sizeof(in));
++    in.instance = *instance;
++    in.next_gipa = gipa;
++    in.destroy = (PFN_vkDestroyInstance)gipa(*instance, "vkDestroyInstance");
++    in.mem = (PFN_vkGetPhysicalDeviceMemoryProperties)gipa(*instance, "vkGetPhysicalDeviceMemoryProperties");
++    in.mem2 = (PFN_vkGetPhysicalDeviceMemoryProperties2)gipa(*instance, "vkGetPhysicalDeviceMemoryProperties2");
++    in.mem2khr = (PFN_vkGetPhysicalDeviceMemoryProperties2)gipa(*instance, "vkGetPhysicalDeviceMemoryProperties2KHR");
++    in.props = (PFN_vkGetPhysicalDeviceProperties)gipa(*instance, "vkGetPhysicalDeviceProperties");
++    in.props2 = (PFN_vkGetPhysicalDeviceProperties2)gipa(*instance, "vkGetPhysicalDeviceProperties2");
++    in.dev_exts = (PFN_vkEnumerateDeviceExtensionProperties)gipa(*instance, "vkEnumerateDeviceExtensionProperties");
++    PFN_vkEnumeratePhysicalDevices list = (PFN_vkEnumeratePhysicalDevices)gipa(*instance, "vkEnumeratePhysicalDevices");
++    if (list) {
++        uint32_t count = F7_MAX_DEVICES;
++        VkResult lr = list(*instance, &count, in.devices);
++        in.device_count = (lr == VK_SUCCESS || lr == VK_INCOMPLETE) ? (count > F7_MAX_DEVICES ? F7_MAX_DEVICES : count) : 0;
++    }
++
++    pthread_mutex_lock(&f7_lock);
++    uint32_t slot = F7_MAX_INSTANCES;
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES; i++)
++        if (!f7_instances[i].instance) { slot = i; break; }
++    if (slot < F7_MAX_INSTANCES) {
++        f7_instances[slot] = in;
++        f7_last = slot;
++    }
++    pthread_mutex_unlock(&f7_lock);
++    /* A ninth live instance is not tracked: its memory queries go through the newest tracked one's driver
++     * functions, which are the same driver's. */
++    return VK_SUCCESS;
++}
++
++static VKAPI_ATTR void VKAPI_CALL f7_DestroyInstance(VkInstance instance, const VkAllocationCallbacks *alloc)
++{
++    PFN_vkDestroyInstance destroy = NULL;
++    if (!instance) return;
++    pthread_mutex_lock(&f7_lock);
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES; i++) {
++        if (f7_instances[i].instance != instance) continue;
++        destroy = f7_instances[i].destroy;
++        memset(&f7_instances[i], 0, sizeof(f7_instances[i]));
++    }
++    /* an untracked instance: every instance of this process has the same chain below this layer */
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES && !destroy; i++)
++        if (f7_instances[i].instance) destroy = f7_instances[i].destroy;
++    pthread_mutex_unlock(&f7_lock);
++    if (destroy) destroy(instance, alloc);
++}
++
++/* Exported too: a loader that does not negotiate finds the layer through this name in the manifest. */
++F7_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL f7vkcap_GetInstanceProcAddr(VkInstance instance, const char *name)
++{
++    if (!name) return NULL;
++    if (!strcmp(name, "vkGetInstanceProcAddr")) return (PFN_vkVoidFunction)f7vkcap_GetInstanceProcAddr;
++    if (!strcmp(name, "vkCreateInstance")) return (PFN_vkVoidFunction)f7_CreateInstance;
++    if (!strcmp(name, "vkDestroyInstance")) return (PFN_vkVoidFunction)f7_DestroyInstance;
++    if (!strcmp(name, "vkGetPhysicalDeviceMemoryProperties")) return (PFN_vkVoidFunction)f7_GetPhysicalDeviceMemoryProperties;
++    if (!instance) return NULL;
++
++    PFN_vkGetInstanceProcAddr next = NULL;
++    pthread_mutex_lock(&f7_lock);
++    for (uint32_t i = 0; i < F7_MAX_INSTANCES; i++)
++        if (f7_instances[i].instance == instance) next = f7_instances[i].next_gipa;
++    if (!next && f7_instances[f7_last].instance) next = f7_instances[f7_last].next_gipa;
++    pthread_mutex_unlock(&f7_lock);
++    if (!next) return NULL;
++
++    PFN_vkVoidFunction below = next(instance, name);
++    /* the two newer queries only where the chain below has them: a name it lacks stays absent */
++    if (below && !strcmp(name, "vkGetPhysicalDeviceMemoryProperties2")) return (PFN_vkVoidFunction)f7_GetPhysicalDeviceMemoryProperties2;
++    if (below && !strcmp(name, "vkGetPhysicalDeviceMemoryProperties2KHR")) return (PFN_vkVoidFunction)f7_GetPhysicalDeviceMemoryProperties2KHR;
++    return below;
++}
++
++F7_EXPORT VKAPI_ATTR VkResult VKAPI_CALL f7vkcap_NegotiateLoaderLayerInterfaceVersion(F7NegotiateLayerInterface *v)
++{
++    if (!v || v->sType != 1 /* LAYER_NEGOTIATE_INTERFACE_STRUCT */) return VK_ERROR_INITIALIZATION_FAILED;
++    if (v->loaderLayerInterfaceVersion < 2) return VK_ERROR_INITIALIZATION_FAILED;
++    v->loaderLayerInterfaceVersion = 2;
++    v->pfnGetInstanceProcAddr = f7vkcap_GetInstanceProcAddr;
++    v->pfnGetDeviceProcAddr = NULL; /* an instance layer: no device function is touched */
++    v->pfnGetPhysicalDeviceProcAddr = NULL;
++    return VK_SUCCESS;
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 0962984e9..7f1194bee 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -225,6 +225,15 @@ object F7Diag {
+             envVars.put("F7_EPOCH_UNIX_MS", t0Wall.toString())
+             val own = envVars.get("WINE_F7_EVENTLOG")
+             if (own.isEmpty()) envVars.put("WINE_F7_EVENTLOG", File(d, EVENTS).path)
++            // 1.4.4: what console programs print. Started through winhandler.exe they get a console of their own, and
++            // their output goes to its window and is lost; F7 Wine 7033 (patch 0029) appends it to this file instead.
++            // An older Wine ignores the variable. Off: the container's F7_CONSOLE_LOG=0. The container's own
++            // WINE_F7_CONSOLE_LOG is left as it is (and then not read here).
++            stdoutFile = null
++            if (envVars.get("F7_CONSOLE_LOG") != "0" && !envVars.has(CONSOLE_VAR)) {
++                envVars.put(CONSOLE_VAR, File(d, STDOUT).path)
++                stdoutFile = File(d, STDOUT)
++            }
+             // The overlay library's own log (copy-ups, unlinks, renames, failures): three unbuffered writes for every
+             // folder made, file removed or renamed, so only in an installer session armed with "Log every file and
+             // process call", or when the container sets F7_OVERLAY_LOG. Its debug switch and log path are upstream's,
+@@ -238,7 +247,8 @@ object F7Diag {
+             val arm64ec = container?.wineVersion?.contains("arm64ec", ignoreCase = true) == true
+             val box64 = envVars.toStringArray().count { it.startsWith("BOX64_") }
+             F7Trace.step(TAG, "F7_SESSION_ID=$id, F7 Wine's events go to " + (if (own.isEmpty()) "$EVENTS in the session folder" else "$own (the container's own WINE_F7_EVENTLOG)") +
+-                (if (arm64ec && box64 > 0) "; this Wine is arm64ec, so FEX translates and the $box64 BOX64_* variables in the next line are not used" else ""))
++                (if (arm64ec && box64 > 0) "; this Wine is arm64ec, so FEX translates and the $box64 BOX64_* variables in the next line are not used" else "") +
++                (if (stdoutFile != null) "; what console programs print goes to $STDOUT there (F7 Wine 7033 or newer; an older one leaves it empty)" else ""))
+         }.onFailure { Timber.w(it, "F7 diag: environment not set") }
+     }
+ 
+@@ -487,6 +497,7 @@ object F7Diag {
+                 lastRead = read; lastWritten = written
+                 eventsAt = messageBoxes(eventsAt)
+                 if (tick % 6 == 0) {
++                    trimStdout()
+                     val kb = runCatching { File("/proc/meminfo").readLines().associate { l -> l.substringBefore(':') to (l.filter { it.isDigit() }.toLongOrNull() ?: 0L) } }.getOrDefault(emptyMap())
+                     host("host.memory", "available_mb" to (kb["MemAvailable"] ?: 0) / 1024, "swap_free_mb" to (kb["SwapFree"] ?: 0) / 1024, "swap_total_mb" to (kb["SwapTotal"] ?: 0) / 1024)
+                     val thermal = if (Build.VERSION.SDK_INT >= 29) pm.currentThermalStatus else -1
+@@ -595,6 +606,79 @@ object F7Diag {
+         }, "F7DiagEnd").start()
+     }
+ 
++    // ---- what console programs printed ----
++
++    private const val CONSOLE_VAR = "WINE_F7_CONSOLE_LOG"
++    private const val STDOUT = "guest-stdout.log"
++    private const val STDOUT_HEAD = "guest-stdout.head.log"
++    private const val STDOUT_PREV = "guest-stdout.prev.log"
++    private const val STDOUT_CUT = "guest-stdout.cut"
++    private const val STDOUT_CAP = 24L shl 20
++    private const val STDOUT_KEEP = 2 shl 20
++    @Volatile private var stdoutFile: File? = null
++
++    /**
++     * A runner prints tens of megabytes a minute. Past 24 MB the file is cut back to nothing: its first megabyte is
++     * kept once (guest-stdout.head.log: the start-up lines), its last two megabytes each time (guest-stdout.prev.log),
++     * and guest-stdout.cut counts what went. Wine writes through an append-only handle, so its next line starts the
++     * file again.
++     */
++    private fun trimStdout() {
++        val f = stdoutFile ?: return
++        val len = f.length()
++        if (len <= STDOUT_CAP) return
++        runCatching {
++            val dir = f.parentFile ?: return
++            RandomAccessFile(f, "rw").use { r ->
++                val head = File(dir, STDOUT_HEAD)
++                if (!head.exists()) {
++                    val b = ByteArray(1 shl 20)
++                    r.seek(0); r.readFully(b)
++                    head.writeBytes(b)
++                }
++                val b = ByteArray(STDOUT_KEEP)
++                r.seek(len - b.size); r.readFully(b)
++                File(dir, STDOUT_PREV).writeBytes(b)
++                r.setLength(0)
++            }
++            val cut = File(dir, STDOUT_CUT)
++            cut.writeText(((cut.takeIf { it.isFile }?.readText()?.trim()?.toLongOrNull() ?: 0L) + len).toString())
++        }
++    }
++
++    /** guest-stdout.log for the summary: null when this session did not ask Wine for it. */
++    private fun guestStdout(d: File, asked: Boolean): F7DiagRules.GuestStdout? {
++        val f = File(d, STDOUT)
++        if (!asked && !f.isFile) return null
++        val cut = File(d, STDOUT_CUT).takeIf { it.isFile }?.readText()?.trim()?.toLongOrNull() ?: 0L
++        fun text(file: File, bytes: Int, fromEnd: Boolean): List<String> = runCatching {
++            if (!file.isFile) return emptyList()
++            RandomAccessFile(file, "r").use { r ->
++                val n = minOf(bytes.toLong(), r.length()).toInt()
++                val from = if (fromEnd) r.length() - n else 0L
++                val b = ByteArray(n); r.seek(from); r.readFully(b)
++                val lines = String(b, Charsets.UTF_8).lines().filter { it.isNotBlank() }
++                when {
++                    fromEnd && from > 0 -> lines.drop(1)
++                    !fromEnd && n < r.length() -> lines.dropLast(1)
++                    else -> lines
++                }
++            }
++        }.getOrDefault(emptyList())
++        val lines = ArrayList<String>()
++        if (cut > 0) {
++            lines += text(File(d, STDOUT_HEAD), 512 shl 10, false).take(3_000)
++            lines += text(File(d, STDOUT_PREV), 1 shl 20, true)
++            lines += text(f, 2 shl 20, true)
++        } else if (f.length() <= (3L shl 20)) {
++            lines += text(f, 3 shl 20, false)
++        } else {
++            lines += text(f, 512 shl 10, false).take(3_000)
++            lines += text(f, 2 shl 20, true)
++        }
++        return F7DiagRules.GuestStdout(cut + (if (f.isFile) f.length() else 0L), cut > 0 || f.length() > (3L shl 20), lines)
++    }
++
+     // ---- the runner's own logs ----
+ 
+     private const val RUNNER = "runner"
+@@ -629,9 +713,11 @@ object F7Diag {
+             val copy = File(out, "${i + 1}-${p.kind}-${f.name}")
+             if (p.kind == "dump") f.copyTo(copy, overwrite = true)
+             else RandomAccessFile(f, "r").use { r ->
+-                val from = maxOf(0L, r.length() - TEXT_MAX)
++                // A title's own crash log says what failed at its start; every other log is read from its end.
++                val from = if (p.kind == "crash") 0L else maxOf(0L, r.length() - TEXT_MAX)
++                var left = TEXT_MAX
+                 r.seek(from)
+-                FileOutputStream(copy).use { o -> val buf = ByteArray(64 * 1024); while (true) { val n = r.read(buf); if (n <= 0) break; o.write(buf, 0, n) } }
++                FileOutputStream(copy).use { o -> val buf = ByteArray(64 * 1024); while (left > 0) { val n = r.read(buf, 0, minOf(buf.size.toLong(), left).toInt()); if (n <= 0) break; o.write(buf, 0, n); left -= n } }
+             }
+             rows += listOf(p.kind, copy.name, p.label, f.length(), fresh).joinToString("\t")
+         }
+@@ -660,13 +746,18 @@ object F7Diag {
+         }
+     }
+ 
+-    /** The copies [harvestRunner] made, with the last 4,000 lines of each text log. */
++    /** The copies [harvestRunner] made, with the last 4,000 lines of each text log (the first 4,000 of a title's crash log). */
+     private fun runnerLogs(d: File): List<F7DiagRules.RunnerLog> {
+         val index = File(d, "$RUNNER/$RUNNER_INDEX").takeIf { it.isFile } ?: return emptyList()
+         return index.readLines().mapNotNull { row ->
+             val c = row.split('\t').takeIf { it.size >= 5 } ?: return@mapNotNull null
+             val copy = c[1].takeIf { it.isNotEmpty() }?.let { File(d, "$RUNNER/$it") }
+-            val lines = if (c[0] == "dump" || copy == null || !copy.isFile) emptyList() else runCatching { tailOf(copy, 1 shl 20).takeLast(4_000) }.getOrDefault(emptyList())
++            val lines = when {
++                c[0] == "dump" || copy == null || !copy.isFile -> emptyList()
++                // the title's crash log: from its first line; the others: their end
++                c[0] == "crash" -> runCatching { copy.useLines { seq -> seq.take(4_000).toList() } }.getOrDefault(emptyList())
++                else -> runCatching { tailOf(copy, 1 shl 20).takeLast(4_000) }.getOrDefault(emptyList())
++            }
+             F7DiagRules.RunnerLog(c[0], c[2], c[3].toLongOrNull() ?: 0L, c[4] == "true", lines)
+         }
+     }
+@@ -721,6 +812,7 @@ object F7Diag {
+             notes = notes,
+             consoleKey = consoleKey,
+             runner = runCatching { runnerLogs(d) }.getOrDefault(emptyList()),
++            guestStdout = runCatching { guestStdout(d, env.containsKey(CONSOLE_VAR)) }.getOrNull(),
+         ))
+         File(d, SUMMARY).writeText(text)
+         return text.lines().size
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index a73ba765f..0baf24d0d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -174,12 +174,20 @@ object F7DiagRules {
+         val consoleKey: List<String> = emptyList(),
+         /** The runner's own logs (LARP and its kind), copied into the session folder at its end. */
+         val runner: List<RunnerLog> = emptyList(),
++        /** What the session's console programs printed (guest-stdout.log, F7 Wine 7033 on); null when it was not asked for. */
++        val guestStdout: GuestStdout? = null,
+     )
+ 
++    /**
++     * guest-stdout.log: [bytes] written in all (the file is cut back when it grows past its cap, so [lines] is its
++     * kept start followed by its end), [cut] whether that happened.
++     */
++    class GuestStdout(val bytes: Long, val cut: Boolean, val lines: List<String>)
++
+     /** One log a runner wrote, as copied: its kind (play, crashes, crash, stalls, dump), where it was, its size, whether this session wrote it. */
+     class RunnerLog(val kind: String, val from: String, val bytes: Long, val fresh: Boolean, val lines: List<String>)
+ 
+-    const val MAX_LINES = 290
++    const val MAX_LINES = 420
+ 
+     private fun Map<String, Any?>.s(key: String): String = this[key]?.toString().orEmpty()
+     private fun Map<String, Any?>.n(key: String): Long? = (this[key] as? Number)?.toLong() ?: this[key]?.toString()?.toLongOrNull()
+@@ -381,9 +389,9 @@ object F7DiagRules {
+         // 4. dialogs, failed starts, exceptions
+         out += ""
+         out += "## 4. Message boxes, failed starts, exceptions"
+-        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty()) out += "None recorded."
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty() && input.guestStdout == null) out += "None recorded."
+         if (input.consoleKey.isNotEmpty()) {
+-            out += "VKD3D-Proton and the Gamescope shim (the whole wine-console.log, each line once with its count, errors first):"
++            out += "VKD3D-Proton, the Gamescope shim and the F7 vkcap layer (the whole wine-console.log, each line once with its count, errors first):"
+             out += input.consoleKey
+         }
+         if (leadUp.isNotEmpty()) {
+@@ -409,6 +417,10 @@ object F7DiagRules {
+             e.s("stack").takeIf { it.isNotBlank() }?.let { out += "  - stack: `${cell(it, 600)}`" }
+         }
+         if (input.runner.isNotEmpty()) out += runnerSection(input.runner)
++        input.guestStdout?.let { g ->
++            val crashFile = input.runner.any { it.kind == "crashes" && it.fresh && crashBlock(it.lines).isNotEmpty() }
++            out += guestStdoutSection(g, crashFile)
++        }
+ 
+         // 5. files
+         out += ""
+@@ -467,13 +479,13 @@ object F7DiagRules {
+         val counts = LinkedHashMap<String, Int>()
+         for (raw in lines) {
+             val t = raw.trim()
+-            val keep = t.contains("err:vkd3d-proton:") || t.contains("warn:vkd3d-proton:") || t.contains("gn-vkshim:") ||
++            val keep = t.contains("err:vkd3d-proton:") || t.contains("warn:vkd3d-proton:") || t.contains("gn-vkshim:") || t.contains("F7 vkcap:") ||
+                 (t.contains("vkd3d-proton:") && t.contains("F7:")) || t.contains("F7 context:")
+             if (!keep) continue
+             val key = t.replace(Regex("^[0-9a-fA-F]{4,8}:"), "").take(220)
+             counts[key] = (counts[key] ?: 0) + 1
+         }
+-        fun rank(k: String) = when { k.contains("err:") || k.contains("F7 context:") -> 0; k.contains("gn-vkshim:") -> 1; k.contains("warn:") -> 2; else -> 3 }
++        fun rank(k: String) = when { k.contains("err:") || k.contains("F7 context:") -> 0; k.contains("gn-vkshim:") || k.contains("F7 vkcap:") -> 1; k.contains("warn:") -> 2; else -> 3 }
+         return counts.entries.sortedBy { rank(it.key) }.take(max).map { (k, n) -> "- ×$n `${k.replace('`', '\'')}`" } +
+             (if (counts.size > max) listOf("- (${counts.size - max} more kinds of line in wine-console.log)") else emptyList())
+     }
+@@ -485,13 +497,13 @@ object F7DiagRules {
+     private val REFUSED = Regex("refus", RegexOption.IGNORE_CASE)
+ 
+     /** A runner's log line as shown: colour codes out, one line, at most 220 characters, no backticks. */
+-    fun plain(line: String): String = cell(line.replace(ANSI, "").trim(), 220).replace('`', '\'')
++    fun plain(line: String, width: Int = 220): String = cell(line.replace(ANSI, "").trim(), width).replace('`', '\'')
+ 
+     /** Each line once, with how often it came, in order of first appearance. */
+-    private fun counted(lines: List<String>, max: Int): List<String> {
++    private fun counted(lines: List<String>, max: Int, width: Int = 220): List<String> {
+         val counts = LinkedHashMap<String, Int>()
+         // the time and level a tracing line starts with differ from line to line: counted without them
+-        lines.forEach { l -> val k = plain(l).replace(Regex("^\\S*\\d{2}:\\d{2}:\\d{2}\\S*\\s+"), ""); counts[k] = (counts[k] ?: 0) + 1 }
++        lines.forEach { l -> val k = plain(l, width).replace(Regex("^\\S*\\d{2}:\\d{2}:\\d{2}\\S*\\s+"), ""); counts[k] = (counts[k] ?: 0) + 1 }
+         return counts.entries.take(max).map { (k, n) -> "- ×$n `$k`" } +
+             (if (counts.size > max) listOf("- (${counts.size - max} more)") else emptyList())
+     }
+@@ -557,11 +569,131 @@ object F7DiagRules {
+             out += "play.log, last ${minOf(40, warn.size)} of ${warn.size} WARN and ERROR lines:"
+             if (warn.isNotEmpty()) { out += "```"; warn.takeLast(40).forEach { out += plain(it) }; out += "```" }
+         }
+-        listOf("crashes" to 15, "crash" to 10, "stalls" to 6).forEach { (kind, n) ->
+-            val l = logs.filter { it.kind == kind && it.lines.isNotEmpty() }.let { all -> all.firstOrNull { it.fresh } ?: all.firstOrNull() } ?: return@forEach
+-            out += "${base(l.from)}, last ${minOf(n, l.lines.size)} lines" + (if (l.fresh) ":" else " (older than this session):")
+-            out += "```"; l.lines.takeLast(n).forEach { out += plain(it) }; out += "```"
++        fun newest(kind: String) = logs.filter { it.kind == kind && it.lines.isNotEmpty() }.let { all -> all.firstOrNull { it.fresh } ?: all.firstOrNull() }
++        // crashes.log: the whole last report, not the file's last lines (which are the report's deepest frames).
++        newest("crashes")?.let { l ->
++            val block = crashBlock(l.lines)
++            val shown = block.ifEmpty { l.lines.takeLast(15) }
++            knownCause(shown).forEach { out += it }
++            out += "${base(l.from)}, " + (if (block.isEmpty()) "last ${shown.size} lines (no report found in it)" else "its last crash report, ${block.size} lines") +
++                (if (l.fresh) ":" else " (older than this session):")
++            out += "```"; shown.forEach { out += plain(it) }; out += "```"
++        }
++        // The title's own crash log: its start says what failed; its end is tables of counters.
++        newest("crash")?.let { l ->
++            val head = l.lines.take(CRASH_HEAD)
++            val pools = l.lines.drop(CRASH_HEAD).filter { POOL.containsMatchIn(it) && NONZERO.containsMatchIn(it.replace(HEXWORD, "")) }
++            out += "${base(l.from)}, first ${head.size} of ${l.lines.size} lines" + (if (l.fresh) ":" else " (older than this session):")
++            out += "```"; head.forEach { out += plain(it) }; out += "```"
++            if (pools.isNotEmpty()) {
++                out += "Its later pool lines with a count above 0 (${pools.size}):"
++                out += "```"; pools.take(16).forEach { out += plain(it) }; out += "```"
++            }
++        }
++        newest("stalls")?.let { l ->
++            out += "${base(l.from)}, last ${minOf(6, l.lines.size)} lines" + (if (l.fresh) ":" else " (older than this session):")
++            out += "```"; l.lines.takeLast(6).forEach { out += plain(it) }; out += "```"
++        }
++        return out
++    }
++
++    // ---- a runner's crash report (LARP's crash.rs, read 15 Dec 2026) ----
++
++    const val CRASH_HEAD = 45
++    private const val CRASH_MAX = 72
++    private val ENTRY = Regex("^unix time \\d+, process \\d+")
++    private val REPORT = Regex("larp: .*\\b(exception|panicked|panic)\\b|^thread '.*' panicked")
++    private val POOL = Regex("pool", RegexOption.IGNORE_CASE)
++    private val NONZERO = Regex("\\b[1-9]\\d*\\b")
++    private val HEXWORD = Regex("0x[0-9a-fA-F]+")
++
++    /**
++     * The last crash report in a crashes.log: LARP appends "unix time N, process P", then the report (the exception
++     * and where, "known cause:" and "what helps:" for an ending it knows, the registers, "#0" onwards, for a
++     * breakpoint the title's thread-local block, then what the title said). The entry after a report only names
++     * the memory dump; it is added. A long report keeps its start and its last lines. Empty when no report is there.
++     */
++    fun crashBlock(lines: List<String>): List<String> {
++        val starts = lines.indices.filter { ENTRY.containsMatchIn(lines[it]) }
++        if (starts.isEmpty()) return emptyList()
++        fun entry(i: Int): List<String> = lines.subList(starts[i], if (i + 1 < starts.size) starts[i + 1] else lines.size).filter { it.isNotBlank() }
++        val at = starts.indices.lastOrNull { i -> entry(i).any { REPORT.containsMatchIn(it) } } ?: return emptyList()
++        val block = ArrayList(entry(at))
++        if (block.size > CRASH_MAX) {
++            val left = block.size - CRASH_MAX
++            val head = block.take(CRASH_MAX - 6); val tail = block.takeLast(6)
++            block.clear(); block += head; block += "  (… $left lines of this report left out; the whole of it is in runner/)"; block += tail
++        }
++        if (at + 1 < starts.size) entry(at + 1).filter { it.contains("memory dump") }.take(2).forEach { block += it }
++        return block
++    }
++
++    /** "The runner names the cause" lines for a report that holds LARP's known cause, with what it means here. */
++    fun knownCause(report: List<String>): List<String> {
++        val cause = report.firstOrNull { it.trimStart().startsWith("known cause:") }?.substringAfter("known cause:")?.trim() ?: return emptyList()
++        val helps = report.firstOrNull { it.trimStart().startsWith("what helps:") }?.substringAfter("what helps:")?.trim()
++        val sound = Regex("audio|playback device|sound", RegexOption.IGNORE_CASE).containsMatchIn(cause)
++        return listOfNotNull(
++            "**The runner names this ending's cause:** ${plain(cause)}",
++            helps?.let { "- What it says helps (on Windows): ${plain(it)}" },
++            if (sound) "- This ending is about sound set-up, not graphics: another GPU driver or memory cap will not get past it. " +
++                "Look for `audio: spatial init failed` (its `failing_step` and `hresult`) and `hook: audio mix lock not patched` below." else null,
++        )
++    }
++
++    // ---- what console programs printed (guest-stdout.log) ----
++
++    private val TRACE_LEVEL = Regex("\\b(WARN|ERROR)\\b")
++    private val WORTH = Regex("refus|assert|fatal|panick", RegexOption.IGNORE_CASE)
++
++    /** The last "larp: … exception …" report in a console program's output: that line and the indented lines after it. */
++    fun consoleCrash(lines: List<String>): List<String> {
++        val at = lines.indexOfLast { it.contains("larp: ") && REPORT.containsMatchIn(it) }
++        if (at < 0) return emptyList()
++        val block = arrayListOf(lines[at])
++        var misses = 0
++        for (i in at + 1 until lines.size) {
++            val l = lines[i].replace(ANSI, "")
++            if (l.startsWith("  ") && l.isNotBlank()) { block += lines[i]; misses = 0 } else if (++misses > 3) break
++            if (block.size >= CRASH_MAX) break
++        }
++        return block
++    }
++
++    /**
++     * Section 4's part for guest-stdout.log: what the session's console programs printed (a runner writes its log and
++     * its crash reports only there). The sound set-up lines, the "host device" lines, refused work, warnings and
++     * errors each once with a count; the last crash report unless crashes.log already gave it; the last 60 lines.
++     */
++    fun guestStdoutSection(g: GuestStdout, crashFileShown: Boolean): List<String> {
++        val out = ArrayList<String>()
++        out += "Console programs' own output (guest-stdout.log, ${String.format(Locale.US, "%,d", g.bytes)} bytes written" +
++            (if (g.cut) "; the file was cut back while it grew, so this is its start and its end" else "") + "):"
++        if (g.lines.isEmpty()) {
++            out += "- Empty. Either no console program printed anything, or this Wine does not keep such output: F7 Wine 7033 or newer does " +
++                "(WINE_F7_CONSOLE_LOG); with an older one a console program's output goes to a console window and is lost."
++            return out
++        }
++        val clean = g.lines.map { it.replace(ANSI, "") }
++        val crash = consoleCrash(clean)
++        if (!crashFileShown) {
++            if (crash.isNotEmpty()) {
++                knownCause(crash).forEach { out += it }
++                out += "Its last crash report, ${crash.size} lines:"
++                out += "```"; crash.forEach { out += plain(it) }; out += "```"
++            }
+         }
++        val audio = clean.filter { it.contains("audio:") || it.contains("audio mix lock") }
++        if (audio.isNotEmpty()) { out += "Sound set-up lines (${audio.size}):"; out += counted(audio, 10, 700) }
++        val host = clean.filter { it.contains("host device") }
++        if (host.isNotEmpty()) { out += "`host device` lines:"; out += counted(host, 12) }
++        val worth = clean.filter { (TRACE_LEVEL.containsMatchIn(it) || WORTH.containsMatchIn(it)) && it !in audio }
++        if (worth.isNotEmpty()) { out += "Warnings, errors, refused work and assertions (${worth.size} lines, each kind once):"; out += counted(worth, 24) }
++        // The report is shown once (above, or from crashes.log): the end is what came before and after it.
++        val reported = crash.toHashSet()
++        val rest = if (reported.isEmpty()) clean else clean.filterNot { it in reported }
++        out += "Its last ${minOf(60, rest.size)} lines" + (if (reported.isEmpty()) ":" else ", the crash report left out:")
++        out += "```"; rest.takeLast(60).forEach { out += plain(it) }; out += "```"
+         return out
+     }
+-}
++}
+\ No newline at end of file
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+index d5940f6a4..9310a144d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+@@ -65,7 +65,8 @@ object F7Gamescope {
+         val exists = file != null && File(file).isFile
+         val ignoredKeys = F7GamescopeRules.wrapperOnly.map { it.first }.filter { key ->
+             val v = envVars.get(key)
+-            v.isNotEmpty() && v != "0" && !(key == "WRAPPER_EMULATE_BCN" && v == "1")
++            // 1.4.4: Max Device Memory is applied under Gamescope too, by the F7 vkcap layer.
++            key != "WRAPPER_VMEM_MAX_SIZE" && v.isNotEmpty() && v != "0" && !(key == "WRAPPER_EMULATE_BCN" && v == "1")
+         }
+         val plan = F7GamescopeRules.plan(path, name, exists, GamescopePayload.VERSION, ignoredKeys)
+         asked = plan.asked
+@@ -98,7 +99,7 @@ object F7Gamescope {
+         F7Trace.step("F7 gamescope", "payload ${GamescopePayload.VERSION}; driver asked '${plan.asked}' (on the phone: $exists); " +
+             "prediction ${plan.prediction}; shim log ${if (check) "on for this start" else "off"}" +
+             (if (plan.ignored.isEmpty()) "" else "; not applied under Gamescope: " + plan.ignored.joinToString(", ")) +
+-            (if (vmem > 0) "; Max Device Memory $vmem MB carried to DXVK_CONFIG dxgi.maxDeviceMemory (what the game sees only)" else ""))
++            (if (vmem > 0) "; Max Device Memory $vmem MB carried to DXVK_CONFIG dxgi.maxDeviceMemory (DXGI's figure) and, through the F7 vkcap layer, to the Vulkan heap every game process is told" else ""))
+         when (plan.prediction) {
+             F7GamescopeRules.Prediction.PAYLOAD_TURNIP_KNOWN -> notice(
+                 "Gamescope will run its own Turnip, not ${File(plan.asked).parentFile?.name ?: "the Qualcomm driver"}: this app's Gamescope " +
+@@ -144,6 +145,12 @@ object F7Gamescope {
+             // The shim's own reasons (always written) and, with its log on, every step: the first 24 different ones.
+             val first = synchronized(decisions) { shimLines < 24 && stops.add("shim:$v") }
+             if (first) { shimLines++; F7Trace.step("F7 vkshim", v) }
++            F7GamescopeRules.shimAdvice(v)?.let { advice -> if (synchronized(decisions) { stops.add("advice:shim") }) notice(advice) }
++        }
++        F7VkCapRules.layerLine(line)?.let { v ->
++            // One line per process and device: the driver below, its subgroup sizes, mesh shaders, the heap as told.
++            val first = synchronized(decisions) { stops.size < 400 && stops.add("vkcap:$v") }
++            if (first) { F7VkCap.seen(); F7Trace.step("F7 vkcap", v) }
+         }
+         if (!active) return
+         val d = F7GamescopeRules.decision(line)
+@@ -206,6 +213,9 @@ object F7Gamescope {
+         lastMaps = line
+         F7Trace.step("F7 gamescope driver", line)
+         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("last_maps", line).apply()
++        if (mapped.isNotEmpty()) F7VkCapRules.missing(F7VkCap.decision, F7VkCap.lines)?.let { why ->
++            if (synchronized(decisions) { stops.add("vkcap:missing") }) F7Trace.step("F7 vkcap", why)
++        }
+         if (miss == true && mapped.isNotEmpty()) armCheck()
+         if (miss == true && mapped.isNotEmpty() && !noticed) {
+             noticed = true
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index 25237479e..fedcedc7f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -323,11 +323,14 @@ object F7GamescopeRules {
+     /** The hook libraries libadrenotools loads from ADRENOTOOLS_HOOKS_PATH. */
+     val hookLibs = listOf("libhook_impl.so", "libmain_hook.so")
+ 
++    /** What a library's dynamic section says: its own name and the libraries it needs, in file order. */
++    data class Dynamic(val soname: String?, val needed: List<String>)
++
+     /**
+-     * DT_SONAME of a 64-bit little-endian ELF library, read through [read] (offset, length) so a large driver
+-     * need not be loaded whole; null when the file is not such a library or names no soname.
++     * DT_SONAME and the DT_NEEDED list of a 64-bit little-endian ELF library, read through [read] (offset,
++     * length) so a large driver need not be loaded whole; null when the file is not such a library.
+      */
+-    fun soname(read: (Long, Int) -> ByteArray): String? = runCatching {
++    fun dynamic(read: (Long, Int) -> ByteArray): Dynamic? = runCatching {
+         fun u16(b: ByteArray, o: Int) = (b[o].toInt() and 0xff) or ((b[o + 1].toInt() and 0xff) shl 8)
+         fun u64(b: ByteArray, o: Int): Long { var v = 0L; for (i in 7 downTo 0) v = (v shl 8) or (b[o + i].toLong() and 0xff); return v }
+         val h = read(0, 64)
+@@ -346,19 +349,39 @@ object F7GamescopeRules {
+         val dyn = segs.firstOrNull { it.type == 2 } ?: return null
+         val d = read(dyn.off, minOf(dyn.filesz, 64L * 1024).toInt())
+         var strtab = -1L; var son = -1L
++        val need = ArrayList<Long>()
+         var i = 0
+         while (i + 16 <= d.size) {
+             val tag = u64(d, i); val v = u64(d, i + 8)
+             if (tag == 0L) break
+             if (tag == 5L) strtab = v
+             if (tag == 14L) son = v
++            if (tag == 1L && need.size < 64) need += v
+             i += 16
+         }
+-        if (strtab < 0 || son < 0) return null
++        if (strtab < 0) return null
+         val load = segs.firstOrNull { it.type == 1 && strtab >= it.vaddr && strtab < it.vaddr + it.filesz } ?: return null
+-        val s = read(load.off + (strtab - load.vaddr) + son, 256)
+-        val end = s.indexOf(0).takeIf { it >= 0 } ?: s.size
+-        String(s, 0, end, Charsets.US_ASCII).ifEmpty { null }
++        fun str(at: Long): String? {
++            val s = read(load.off + (strtab - load.vaddr) + at, 256)
++            val end = s.indexOf(0).takeIf { it >= 0 } ?: s.size
++            return String(s, 0, end, Charsets.US_ASCII).ifEmpty { null }
++        }
++        Dynamic(if (son < 0) null else str(son), need.mapNotNull { str(it) })
++    }.getOrNull()
++
++    /** DT_SONAME alone; null when the file is not a 64-bit ELF library or names no soname. */
++    fun soname(read: (Long, Int) -> ByteArray): String? = dynamic(read)?.soname
++
++    /** [dynamic] for a file on disk; null when it is missing or unreadable. */
++    fun dynamicOf(file: java.io.File): Dynamic? = runCatching {
++        if (!file.isFile) return null
++        java.io.RandomAccessFile(file, "r").use { r ->
++            dynamic { off, len ->
++                if (off < 0 || off >= r.length()) ByteArray(0) else {
++                    r.seek(off); ByteArray(minOf(len.toLong(), r.length() - off).toInt()).also { r.readFully(it) }
++                }
++            }
++        }
+     }.getOrNull()
+ 
+     /** What the launch found before the session. */
+@@ -386,6 +409,20 @@ object F7GamescopeRules {
+         return (if (problems.isEmpty()) "$line: nothing in the way" else "$line. In the way: ${problems.joinToString("; ")}") to problems
+     }
+ 
++    /**
++     * What to tell the owner about one of the shim's lines, or null. The one known case: the driver loader itself
++     * did not load. With the 27 Nov wrapper files it needs libandroid.so, which pulls in the phone's libsqlite.so and,
++     * through the guest's library path, imagefs's OpenSSL 3 libcrypto.so in place of the phone's (GameNative #2562).
++     */
++    fun shimAdvice(shimText: String): String? = when {
++        !shimText.contains("dlopen libadrenotools.so failed") -> null
++        shimText.contains("cannot locate symbol") || shimText.contains("libandroid") || shimText.contains("libsqlite") ->
++            "Gamescope could not load the driver loader (libadrenotools.so), so it runs its own Turnip: the loader pulled in the phone's " +
++                "libandroid.so, which fails inside a game on Samsung and Xiaomi phones. Those are the 27 Nov wrapper files; GameNative's rebuilt " +
++                "ones fix it: the game's menu › Try a set-up (F7 tests) › Graphics parts… › Wrapper archives."
++        else -> "Gamescope could not load the driver loader (libadrenotools.so), so it runs its own Turnip. The reason is in the launch trace (F7 vkshim)."
++    }
++
+     /** A line of the shim's own output, as the shim writes it to stderr ("gn-vkshim: …"); null when it is not one. */
+     fun shimLine(line: String): String? {
+         val i = line.indexOf("gn-vkshim:")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Graphics.kt b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+index b28c870b1..3ae7cd021 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Graphics.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+@@ -43,22 +43,38 @@ object F7Graphics {
+ 
+     @JvmStatic
+     fun wrapperSet(context: Context): String =
+-        if (isF7(context)) F7GraphicsRules.wrapperSet(prefs(context).getString(KEY_WRAPPERS, null)) else F7GraphicsRules.WRAPPER_TESTED
++        if (isF7(context)) F7GraphicsRules.wrapperSet(prefs(context).getString(KEY_WRAPPERS, null)) else F7GraphicsRules.WRAPPER_OLD
+ 
+     /** The archive GraphicsDriverDownloader fetches for a component: the build's own, or upstream's newer one. */
+     @JvmStatic
+     fun archiveName(context: Context, componentId: String, builtIn: String): String =
+         runCatching { F7GraphicsRules.archiveName(componentId, builtIn, wrapperSet(context)) }.getOrDefault(builtIn)
+ 
+-    /** GraphicsDriverDownloader's word on a newer wrapper archive: fetched, or why not (the launch then used the build's own). */
++    /**
++     * GraphicsDriverDownloader's question before it uses a rebuilt wrapper archive, cached or just fetched: is the
++     * file the one read on 15 Dec 2026? A file that differs (a cut-off download, or another file under the name)
++     * is not unpacked: the caller deletes it and, after a fresh fetch, falls back to the build's own archive.
++     */
++    @JvmStatic
++    fun wrapperUsable(file: File, archiveName: String): Boolean = runCatching {
++        val sum = sha256(file)
++        val ok = F7GraphicsRules.wrapperShaOk(archiveName, sum)
++        if (!ok) F7Trace.step(TAG, "wrapper archive $archiveName: sha256 $sum is not ${F7GraphicsRules.upstreamWrapperSha[archiveName]}: not used")
++        ok
++    }.getOrDefault(false)
++
++    /** GraphicsDriverDownloader's word on a rebuilt wrapper archive: fetched, or why not (the launch then used the build's own). */
+     @JvmStatic
+     fun wrapperFetched(archiveName: String, error: String?) {
+         runCatching {
+             if (error == null) {
+-                F7Trace.step(TAG, "wrapper archive $archiveName fetched")
++                F7Trace.step(TAG, "wrapper archive $archiveName fetched (sha256 as read on 15 Dec)")
+             } else {
+-                F7Trace.step(TAG, "wrapper archive $archiveName not fetched ($error): this launch uses the 27 Nov archive")
+-                SnackbarManager.show("The newer wrapper archive could not be fetched ($error). This launch uses the 27 Nov one.")
++                F7Trace.step(TAG, "wrapper archive $archiveName not fetched ($error): this launch uses the 27 Nov archive, whose driver loader fails on Samsung and Xiaomi phones")
++                SnackbarManager.show(
++                    "GameNative's rebuilt wrapper files could not be fetched ($error). This launch uses the 27 Nov ones: " +
++                        "with them a picked driver (Turnip) does not load on this phone. Connect to the internet and press Play again.",
++                )
+             }
+         }
+     }
+@@ -69,11 +85,12 @@ object F7Graphics {
+             .mapNotNull { p -> p.verName?.let { it to p.verCode } }
+     }
+ 
+-    /** "VKD3D 3.1-gn1-0, DXVK 2.4.1-gplasync, wrappers as tested (27 Nov)": for the menu and the launch trace. */
++    /** "VKD3D 3.1-gn1-0, DXVK 2.4.1-gplasync, wrappers GameNative's rebuilt ones (…)": for the menu and the launch trace. */
+     @JvmStatic
+     fun now(context: Context, container: Container): String = runCatching {
+         val dx = KeyValueSet(container.getDXWrapperConfig())
+-        "VKD3D ${dx.get("vkd3dVersion").ifEmpty { "?" }}, DXVK ${dx.get("version").ifEmpty { "?" }}, wrappers ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))}"
++        val vkd3d = F7GraphicsRules.vkd3dLabel(dx.get("vkd3dVersion"), container.getDXWrapper().orEmpty(), container.getExtra(F7Runner.EXTRA_RELAX, "") == "off")
++        "VKD3D $vkd3d, DXVK ${dx.get("version").ifEmpty { "?" }}, wrappers ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))}"
+     }.getOrDefault("unread")
+ 
+     /**
+@@ -102,6 +119,8 @@ object F7Graphics {
+                 note = "; took GameNative's default $SM=6_0 out of the container (once): the driver's own maximum now shows"
+                 runCatching { SnackbarManager.show(F7GraphicsRules.SM_DROPPED_NOTICE) }
+             }
++            loaderCheck(context, envVars)
++            F7VkCap.applyLaunch(context, container, envVars)
+             F7Trace.step(
+                 TAG,
+                 "dx=$wrapper ${now(context, container)}; shader model ${envVars.get(SM).ifEmpty { "not set" }}, feature level $level, " +
+@@ -110,6 +129,25 @@ object F7Graphics {
+         }.onFailure { F7Trace.step(TAG, "not checked: ${it.message ?: it.javaClass.simpleName}") }
+     }
+ 
++    /**
++     * 1.4.4, every start, X11 or Gamescope: what the two libraries that load a picked driver need from the phone,
++     * read from the files this start just unpacked. A loader that needs libandroid.so cannot load inside a game
++     * on a Samsung or Xiaomi phone, and then no picked driver loads: say so before the game does without it.
++     */
++    private fun loaderCheck(context: Context, envVars: EnvVars) {
++        runCatching {
++            val dirs = envVars.get("LD_LIBRARY_PATH").split(':').filter { it.isNotBlank() }.map { File(it) }
++            val dir = dirs.firstOrNull { File(it, "libadrenotools.so").isFile } ?: run {
++                F7Trace.step("F7 driver loader", "libadrenotools.so is in no folder of LD_LIBRARY_PATH (this start's driver is not a wrapper one)")
++                return
++            }
++            val needed = F7GraphicsRules.loaderLibs.associateWith { F7GamescopeRules.dynamicOf(File(dir, it))?.needed }
++            val (line, problem) = F7GraphicsRules.loaderCheck(needed, wrapperSet(context))
++            F7Trace.step("F7 driver loader", "$dir: $line" + if (problem == null) ": loads without the phone's framework" else "")
++            if (problem != null) runCatching { SnackbarManager.show(problem) }
++        }.onFailure { F7Trace.step("F7 driver loader", "not read: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
+     fun show(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
+@@ -149,7 +187,7 @@ object F7Graphics {
+         val env = EnvVars(container.envVars)
+         val driver = KeyValueSet(container.graphicsDriverConfig)
+         return "DX Wrapper: ${container.getDXWrapper()} (a DirectX 12 game needs VKD3D: Edit container › Graphics › DX Wrapper)\n" +
+-            "VKD3D Version: ${dx.get("vkd3dVersion").ifEmpty { "?" }} (d3d12.dll and d3d12core.dll)\n" +
++            "VKD3D Version: ${F7GraphicsRules.vkd3dLabel(dx.get("vkd3dVersion"), container.getDXWrapper().orEmpty(), container.getExtra(F7Runner.EXTRA_RELAX, "") == "off")} (d3d12.dll and d3d12core.dll)\n" +
+             "DXVK Version: ${dx.get("version").ifEmpty { "?" }} (Direct3D 8 to 11, and dxgi.dll for DirectX 12 too)\n" +
+             "Shader model (VKD3D_SHADER_MODEL): ${env.get(SM).ifEmpty { "not set: the driver's maximum" }}\n" +
+             "Feature level: ${dx.get("vkd3dFeatureLevel", "12_1")}\n" +
+@@ -280,24 +318,22 @@ object F7Graphics {
+     }
+ 
+     private fun showWrappers(context: Context, activity: Activity) {
+-        val values = listOf(F7GraphicsRules.WRAPPER_TESTED, F7GraphicsRules.WRAPPER_UPSTREAM)
++        val values = listOf(F7GraphicsRules.WRAPPER_UPSTREAM, F7GraphicsRules.WRAPPER_OLD)
+         val titles = arrayOf(
+-            "As tested · the archives of 27 Nov this build was made with; every run so far used them",
+-            "GameNative's newest · Wrapper, Wrapper-v2, legacy and leegao of 4 Dec (PR #2562: custom drivers load again on Samsung and Xiaomi), " +
+-                "Wrapper-gamenative of 12 Dec (PR #2615: for Mali, PowerVR and Xclipse). Fetched at the next Play; needs the internet once",
++            "GameNative's rebuilt ones (the default from 1.4.4) · Wrapper, Wrapper-v2, legacy and leegao of 4 Dec (PR #2562: custom drivers load " +
++                "again on Samsung and Xiaomi), Wrapper-gamenative of 12 Dec (PR #2615). Fetched once, at the next Play",
++            "The 27 Nov ones this build was made with · their driver loader needs libandroid.so, which fails inside a game on this phone, " +
++                "so a picked driver (Turnip) does not load. Only to compare",
+         )
+         var picked = values.indexOf(wrapperSet(context))
+         AlertDialog.Builder(activity)
+             .setTitle("Wrapper archives, for every game")
+             .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
+             .setPositiveButton("Apply") { _, _ ->
+-                val value = values.getOrElse(picked) { F7GraphicsRules.WRAPPER_TESTED }
++                val value = values.getOrElse(picked) { F7GraphicsRules.WRAPPER_UPSTREAM }
+                 prefs(context).edit().putString(KEY_WRAPPERS, value).apply()
+                 F7Trace.step(TAG, "wrapper archives: $value")
+-                SnackbarManager.show(
+-                    "Wrapper archives: ${F7GraphicsRules.wrapperSetWords(value)}, for every game from the next Play. " +
+-                        "If a game then shows no picture or stops at start, set this back: nothing else was changed.",
+-                )
++                SnackbarManager.show("Wrapper archives: ${F7GraphicsRules.wrapperSetWords(value)}, for every game from the next Play.")
+             }
+             .setNegativeButton("Close", null)
+             .show()
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index deae7aa06..456169bd3 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -84,6 +84,24 @@ object F7GraphicsRules {
+ 
+     fun part(id: String): Part? = (parts + relaxParts).firstOrNull { it.id == id }
+ 
++    /** The F7 build that F7Runner.syncVkd3d puts over a container's VKD3D 3.2 at every start. */
++    val relaxBuild: String get() = relaxParts.first().verName
++
++    /**
++     * How a container's picked VKD3D reads in the menu, the trace and ai-summary.md. The picked name alone
++     * misled: a container that still names an older F7 build (3.2-f7relax2-9321) runs build 3 all the same,
++     * since every start puts it over any 3.2 unless relax_wave_size is off for the game.
++     */
++    fun vkd3dLabel(picked: String, dxWrapper: String, relaxOff: Boolean): String {
++        val name = picked.ifEmpty { "?" }
++        val synced = dxWrapper.contains(VKD3D, ignoreCase = true) && picked.startsWith("3.2") && !relaxOff
++        return when {
++            !synced -> name
++            picked.startsWith(relaxBuild) -> "$name (F7 build 3)"
++            else -> "$name as picked, run as $relaxBuild (F7 build 3, put over any 3.2 at every start)"
++        }
++    }
++
+     /** The dxwrapperConfig key a part's version goes into. */
+     fun configKey(type: String): String = if (type == VKD3D) "vkd3dVersion" else "version"
+ 
+@@ -111,8 +129,19 @@ object F7GraphicsRules {
+ 
+     // ---- wrapper archives ----
+ 
++    /**
++     * 1.4.4: GameNative's rebuilt archives are the default. The 27 Nov archives this build names hold a
++     * libadrenotools.so and libhook_impl.so that list libandroid.so as needed (read with readelf on 15 Dec),
++     * and loading libandroid.so in a guest process fails on Samsung and Xiaomi phones: on the Fold 7 with
++     * 'cannot locate symbol "OpenSSL_add_all_algorithms" referenced by "/system/lib64/libsqlite.so"', as the
++     * guest's library path puts imagefs's OpenSSL 3 libcrypto.so before the phone's BoringSSL. So no picked
++     * driver loads there, through the wrapper or through Gamescope's shim. GameNative #2562 (27468b6, 4 Dec)
++     * relinked the two libraries without it: nothing else in the archives changed (same hashes).
++     * WRAPPER_TESTED is what builds up to 1.4.3 saved for "as tested (27 Nov)"; it now counts as the default.
++     */
+     const val WRAPPER_TESTED = "tested"
+     const val WRAPPER_UPSTREAM = "upstream"
++    const val WRAPPER_OLD = "old27nov"
+ 
+     /** The five wrapper archives as GameNative ships them since 12 Dec 2026 (graphics_driver_download.json at b4854de). */
+     val upstreamWrappers = mapOf(
+@@ -123,14 +152,59 @@ object F7GraphicsRules {
+         "wrapper-leegao" to "wrapper-leegao-20261204.tzst",
+     )
+ 
+-    fun wrapperSet(saved: String?): String = if (saved == WRAPPER_UPSTREAM) WRAPPER_UPSTREAM else WRAPPER_TESTED
++    /** SHA-256 of each of those archives as downloads.gamenative.app served it on 15 Dec 2026. */
++    val upstreamWrapperSha = mapOf(
++        "wrapper-20261204.tzst" to "300cf9a54833d24363d1ac386ce163242f49de06b3b2be8e6045d6deccab8848",
++        "wrapper-v2-20261204.tzst" to "afd8fed75006ed003f94d819af5fd7aa74c2477098e20a27b8f16aee021e8497",
++        "wrapper-gamenative-20261212.tzst" to "a6fb9e2948d4133cb603a9138ea2e422a6c462f834ef384a2a4fd2ab571e2557",
++        "wrapper-legacy-20261204.tzst" to "c3b8a86451f3dec1b439d49b993207f471899c6b3f05dcf90225c5318e6d8981",
++        "wrapper-leegao-20261204.tzst" to "fe5da21cac50e2130f403f05e7c139bff7801d25451c8e8d77743079d9ebb6d2",
++    )
++
++    /** Whether a fetched archive is the one read on 15 Dec; an archive this build has no hash for passes. */
++    fun wrapperShaOk(archiveName: String, sha256: String): Boolean =
++        upstreamWrapperSha[archiveName]?.equals(sha256, ignoreCase = true) ?: true
+ 
+-    /** The archive a launch fetches and unpacks for [componentId]: the build's own name unless upstream's set is chosen. */
++    /** The set in use: GameNative's rebuilt archives unless the owner chose the 27 Nov ones in 1.4.4's menu. */
++    fun wrapperSet(saved: String?): String = if (saved == WRAPPER_OLD) WRAPPER_OLD else WRAPPER_UPSTREAM
++
++    /** The archive a launch fetches and unpacks for [componentId]: upstream's rebuilt one unless the 27 Nov set is chosen. */
+     fun archiveName(componentId: String, builtIn: String, set: String?): String =
+         if (wrapperSet(set) == WRAPPER_UPSTREAM) upstreamWrappers[componentId.lowercase()] ?: builtIn else builtIn
+ 
+     fun wrapperSetWords(set: String?): String =
+-        if (wrapperSet(set) == WRAPPER_UPSTREAM) "GameNative's newest (4 Dec; wrapper-gamenative 12 Dec)" else "as tested (27 Nov)"
++        if (wrapperSet(set) == WRAPPER_UPSTREAM) "GameNative's rebuilt ones (4 Dec; wrapper-gamenative 12 Dec)"
++        else "the 27 Nov ones (no picked driver loads with them on a Samsung phone)"
++
++    // ---- what a library needs from the phone (DT_NEEDED) ----
++
++    /** The only system libraries GameNative's wrapper build lets its loader libraries need since #2562. */
++    val loaderMayNeed = setOf("libc.so", "libdl.so", "liblog.so", "libm.so")
++
++    /** The two libraries that load a picked driver: in the wrapper archive, unpacked into imagefs/usr/lib at every start. */
++    val loaderLibs = listOf("libadrenotools.so", "libhook_impl.so")
++
++    /**
++     * The trace line for what the loader libraries need, and a sentence for the owner when one needs a library
++     * of the phone's framework (libandroid.so pulls in libsqlite.so and with it the wrong libcrypto.so).
++     * [needed]: library name to its DT_NEEDED list, null when the file is missing or unreadable.
++     */
++    fun loaderCheck(needed: Map<String, List<String>?>, set: String?): Pair<String, String?> {
++        val line = loaderLibs.joinToString("; ") { lib ->
++            val n = needed[lib]
++            when {
++                n == null -> "$lib not read"
++                else -> "$lib needs ${n.joinToString(", ").ifEmpty { "nothing" }}" + (n.filter { it !in loaderMayNeed }.takeIf { it.isNotEmpty() }?.let { " (NOT SAFE: ${it.joinToString(", ")})" } ?: "")
++            }
++        }
++        val bad = loaderLibs.filter { lib -> needed[lib]?.any { it !in loaderMayNeed } == true }
++        val problem = if (bad.isEmpty()) null else
++            "The driver loader in this start's wrapper files (${bad.joinToString(" and ")}) needs ${bad.flatMap { needed[it].orEmpty() }.filter { it !in loaderMayNeed }.distinct().joinToString(", ")}, " +
++                "which fails to load inside a game on Samsung and Xiaomi phones: the picked driver will not load (GameNative #2562). " +
++                (if (wrapperSet(set) == WRAPPER_OLD) "The 27 Nov wrapper files are chosen: the game's menu › Try a set-up (F7 tests) › Graphics parts… › Wrapper archives › GameNative's rebuilt ones."
++                else "GameNative's rebuilt wrapper files were not fetched: connect to the internet and press Play again.")
++        return line to problem
++    }
+ 
+     // ---- VKD3D-Proton switches (VKD3D_CONFIG) ----
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7VkCap.kt b/app/src/main/java/app/gamenative/f7/F7VkCap.kt
+new file mode 100644
+index 000000000..25db6ab43
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7VkCap.kt
+@@ -0,0 +1,55 @@
++package app.gamenative.f7
++
++import android.content.Context
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++
++/**
++ * F7 build, 1.4.4: Max Device Memory in a Gamescope session, through the layer libf7vkcap.so (F7VkCapRules says
++ * why a layer). At every start it writes or removes the layer's manifest in the container's own layer folder and
++ * sets the two variables the layer reads; the layer's line per process comes back through F7Gamescope.guestLine.
++ */
++object F7VkCap {
++    private const val TAG = "F7 vkcap"
++
++    @Volatile var decision: F7VkCapRules.Decision = F7VkCapRules.Decision(false, 0, "no start yet")
++        private set
++    @Volatile var lines = 0
++        private set
++
++    /** Called by F7Graphics.applyLaunch for every start, with the launch's merged environment. */
++    @JvmStatic
++    fun applyLaunch(context: Context, container: Container, envVars: EnvVars) {
++        lines = 0
++        val manifest = File(File(container.rootDir, F7VkCapRules.LAYER_DIR), F7VkCapRules.MANIFEST)
++        runCatching {
++            // Only applyGamescopeEnv sets the daemon's socket: this is how a start knows its display server here.
++            val gamescope = envVars.has("GAMENATIVE_DRM_SOCKET")
++            val lib = File(context.applicationInfo.nativeLibraryDir, F7VkCapRules.LIB)
++            val vmem = envVars.get("WRAPPER_VMEM_MAX_SIZE").toIntOrNull() ?: 0
++            val d = F7VkCapRules.decide(gamescope, lib.isFile, envVars.get(F7VkCapRules.ENABLE), vmem)
++            decision = d
++            if (!d.on) {
++                manifest.delete()
++                envVars.remove(F7VkCapRules.ENABLE)
++                envVars.remove(F7VkCapRules.HEAP)
++                if (gamescope) F7Trace.step(TAG, F7VkCapRules.line(d))
++                return
++            }
++            manifest.parentFile?.mkdirs()
++            manifest.writeText(F7VkCapRules.manifest(lib.path))
++            envVars.put(F7VkCapRules.ENABLE, "1")
++            if (d.capMb > 0) envVars.put(F7VkCapRules.HEAP, d.capMb.toString()) else envVars.remove(F7VkCapRules.HEAP)
++            F7Trace.step(TAG, F7VkCapRules.line(d))
++        }.onFailure {
++            decision = F7VkCapRules.Decision(false, 0, "not set up: ${it.message ?: it.javaClass.simpleName}")
++            runCatching { manifest.delete() }
++            envVars.remove(F7VkCapRules.ENABLE)
++            F7Trace.step(TAG, "layer off: ${decision.why}")
++        }
++    }
++
++    /** One of the layer's lines was read from the session's output. */
++    fun seen() { lines++ }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7VkCapRules.kt b/app/src/main/java/app/gamenative/f7/F7VkCapRules.kt
+new file mode 100644
+index 000000000..b285b1918
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7VkCapRules.kt
+@@ -0,0 +1,88 @@
++package app.gamenative.f7
++
++/**
++ * F7 build, 1.4.4: the rules behind F7VkCap, the Vulkan layer (libf7vkcap.so, app/src/main/cpp/f7vkcap.c) that
++ * gives a Gamescope session what the wrapper gives an X11 one: Edit container › Graphics › Max Device Memory.
++ *
++ * Read at the sources on 15 Dec 2026:
++ *  - In Gamescope mode the Vulkan driver is reached through the payload's ICD (gn-vkshim), which reads no
++ *    WRAPPER_VMEM_MAX_SIZE; this repository does not build the payload. A Vulkan layer sits above any ICD.
++ *  - GameNative already puts its own implicit layers (Fossilize, lsfg-vk) into
++ *    <container>/.local/share/vulkan/implicit_layer.d, which is $HOME's for every guest process, and its
++ *    Fossilize layer records in Gamescope sessions from there. The manifest goes to the same folder.
++ *  - An implicit layer is loaded only where its enable_environment variable is set (F7_VKCAP=1).
++ * Pure, so the unit tests can check them.
++ */
++object F7VkCapRules {
++    const val LIB = "libf7vkcap.so"
++    const val LAYER_DIR = ".local/share/vulkan/implicit_layer.d"
++    const val MANIFEST = "VkLayer_F7_vkcap.json"
++    const val ENABLE = "F7_VKCAP"
++    const val HEAP = "F7_VKCAP_HEAP_MB"
++
++    /** Below this the layer ignores the value: a game told so little memory would not start. */
++    const val MIN_MB = 256
++
++    private fun json(text: String): String = buildString {
++        for (c in text) when {
++            c == '"' -> append("\\\"")
++            c == '\\' -> append("\\\\")
++            c.code < 0x20 -> append(String.format("\\u%04x", c.code))
++            else -> append(c)
++        }
++    }
++
++    /** The layer's manifest for the library at [libraryPath] (the APK's native library folder, which moves with every update). */
++    fun manifest(libraryPath: String): String = """{
++  "file_format_version": "1.1.0",
++  "layer": {
++    "name": "VK_LAYER_F7_vkcap",
++    "type": "GLOBAL",
++    "library_path": "${json(libraryPath)}",
++    "api_version": "1.3.0",
++    "implementation_version": "1",
++    "description": "F7: Max Device Memory under Gamescope, and one line naming the driver",
++    "functions": {
++      "vkNegotiateLoaderLayerInterfaceVersion": "f7vkcap_NegotiateLoaderLayerInterfaceVersion",
++      "vkGetInstanceProcAddr": "f7vkcap_GetInstanceProcAddr"
++    },
++    "enable_environment": { "$ENABLE": "1" },
++    "disable_environment": { "F7_VKCAP_OFF": "1" }
++  }
++}
++"""
++
++    /** What a start does with the layer. [capMb] 0: the layer only writes its line. */
++    data class Decision(val on: Boolean, val capMb: Int, val why: String)
++
++    /**
++     * [gamescope]: the session's display server; [libPresent]: the library is in this APK; [ownerSwitch]: the
++     * container's own F7_VKCAP ("0" turns the layer off); [maxDeviceMemoryMb]: Edit container › Graphics ›
++     * Max Device Memory, 0 for none.
++     */
++    fun decide(gamescope: Boolean, libPresent: Boolean, ownerSwitch: String, maxDeviceMemoryMb: Int): Decision = when {
++        !gamescope -> Decision(false, 0, "X11: the wrapper applies Max Device Memory itself")
++        ownerSwitch.trim() == "0" -> Decision(false, 0, "turned off by the container's $ENABLE=0")
++        !libPresent -> Decision(false, 0, "$LIB is not in this APK")
++        maxDeviceMemoryMb >= MIN_MB -> Decision(true, maxDeviceMemoryMb, "Max Device Memory $maxDeviceMemoryMb MB")
++        maxDeviceMemoryMb > 0 -> Decision(true, 0, "Max Device Memory $maxDeviceMemoryMb MB is below $MIN_MB MB and is not applied; the layer only names the driver")
++        else -> Decision(true, 0, "no Max Device Memory set; the layer only names the driver")
++    }
++
++    /** The trace line for a start. */
++    fun line(d: Decision): String =
++        if (!d.on) "layer off: ${d.why}"
++        else "layer on: ${d.why}" + (if (d.capMb > 0) "; every game process is told a device-local heap of at most ${d.capMb} MiB (size and memory budget), " +
++            "Gamescope's own processes never" else "") + "; its line per process follows as \"F7 vkcap\""
++
++    /** The layer's own line in the session's output ("F7 vkcap: in "…": driver …"), or null. */
++    fun layerLine(line: String): String? {
++        val i = line.indexOf("F7 vkcap: ")
++        return if (i < 0) null else line.substring(i + "F7 vkcap: ".length).trim().take(300)
++    }
++
++    /** What to say about the layer some seconds into a session: null while all is as planned. */
++    fun missing(d: Decision, linesSeen: Int): String? =
++        if (d.on && linesSeen == 0) "no \"F7 vkcap\" line came: the Vulkan loader did not load the layer in any process" +
++            (if (d.capMb > 0) ", so Max Device Memory is NOT applied in this Gamescope session" else "") else null
++}
+diff --git a/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt b/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
+index d46556c7e..dbcb25b86 100644
+--- a/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
++++ b/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
+@@ -63,12 +63,15 @@ object GraphicsDriverDownloader {
+         // Check if already downloaded and cached
+ 
+         // Use the actual filename from manifest (handles .tar.xz case)
+-        // F7: the wrapper archives may be upstream's newer ones (the game's menu › Try a set-up › Graphics parts…).
+-        // When a newer one cannot be fetched, the launch uses the archive this build names, as before.
++        // F7: the wrapper archives are GameNative's rebuilt ones (#2562) unless the 27 Nov set is chosen (the game's menu ›
++        // Try a set-up › Graphics parts…). When one cannot be fetched, the launch uses the archive this build names.
+         val archiveName = app.gamenative.f7.F7Graphics.archiveName(context, component.id, component.name)
+         if (archiveName != component.name) {
+             val newer = File(context.filesDir, "$GRAPHICS_DRIVER_CACHE_DIR/$archiveName")
+-            if (newer.exists() && newer.length() > 0) return@withContext newer
++            if (newer.exists() && newer.length() > 0) {
++                if (app.gamenative.f7.F7Graphics.wrapperUsable(newer, archiveName)) return@withContext newer
++                newer.delete()
++            }
+             newer.parentFile?.mkdirs()
+             try {
+                 SteamService.Companion.fetchFileWithFallback(
+@@ -77,6 +80,9 @@ object GraphicsDriverDownloader {
+                     context = context,
+                     onProgress = onProgress
+                 )
++                if (!app.gamenative.f7.F7Graphics.wrapperUsable(newer, archiveName)) {
++                    throw java.io.IOException("the downloaded file is not the one this app knows (its SHA-256 differs)")
++                }
+                 app.gamenative.f7.F7Graphics.wrapperFetched(archiveName, null)
+                 return@withContext newer
+             } catch (e: Exception) {
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index 3e3f43cf8..e9b2e8f51 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -338,7 +338,7 @@ class F7DiagRulesTest {
+         assertFalse("colour codes are taken out", text.contains(esc))
+         assertFalse(text.contains("pipeline 10 failed"))
+         assertTrue(text.contains("pipeline 50 failed 'E_INVALIDARG'"))
+-        assertTrue(text.contains("crashes.log, last 2 lines:"))
++        assertTrue(text, text.contains("crashes.log, last 2 lines (no report found in it):"))
+         assertTrue(text.contains("#0 vodka.exe+0x84ef8c"))
+         val summary = F7DiagRules.summary(input(emptyList()).let {
+             F7DiagRules.Input(it.sessionId, it.app, it.what, it.endReason, it.durationMs, it.installer, it.env, it.fexConfig, it.drives, it.storage,
+@@ -347,4 +347,125 @@ class F7DiagRulesTest {
+         assertTrue(summary.contains("Runner logs (copied into runner/"))
+         assertFalse(summary.contains("## 4. Message boxes, failed starts, exceptions\nNone recorded."))
+     }
++
++    /** A crashes.log as LARP's crash.rs writes it: two reports, the newer one followed by its dump entry. */
++    private fun crashesLog(frames: Int = 19): List<String> =
++        listOf(
++            "unix time 1797300000, process 100",
++            "larp: unhandled exception 0xc0000005 at ntdll.dll+0xdbc08",
++            "  rax 0x1 rbx 0x2 rcx 0x0 rdx 0x4 rsi 0x5 rdi 0x6 rsp 0x7 rbp 0x8",
++            "  #0  ntdll.dll+0xdbc08",
++            "",
++            "unix time 1797303600, process 392",
++            "larp: unhandled exception 0x80000003 at larp-image-b99f876b74d4a77f.dll+0x4dcbc9d",
++            "  known cause: the title could not set up the default playback device, went on without an audio output, and one of its audio command buffers filled",
++            "  what helps: set Spatial sound on the playback device once, then start again (docs/troubleshooting-and-crashes.md, +0x4dcbc9d)",
++            "  rax 0x1 rbx 0x2 rcx 0x3 rdx 0x4 rsi 0x5 rdi 0x6 rsp 0x7 rbp 0x8",
++            "  r8 0x1 r9 0x2 r10 0x3 r11 0x4 r12 0x5 r13 0x6 r14 0x7 r15 0x8",
++        ) + (0 until frames).map { "  #${it.toString().padEnd(2)} larp-image-b99f876b74d4a77f.dll+0x${(0x4dcbc9d + it).toString(16)}" } + listOf(
++            "  the title's thread-local block at 0x5ff0000000, +0x180 to +0x1c8: 0x0 0x0 0x1",
++            "  title said: aud_cmdbuf_write_q: full",
++            "",
++            "unix time 1797303601, process 392",
++            "larp: memory dump written: A:\\vodka-cache\\7952987A\\temp\\larp-392.dmp (31 MB)",
++        )
++
++    @Test
++    fun theLastCrashReportIsShownWholeFromItsHeader() {
++        val block = F7DiagRules.crashBlock(crashesLog())
++        assertEquals("unix time 1797303600, process 392", block.first())
++        assertTrue(block[1].contains("0x80000003 at larp-image-b99f876b74d4a77f.dll+0x4dcbc9d"))
++        assertTrue(block.any { it.startsWith("  rax ") } && block.any { it.startsWith("  r8 ") })
++        assertTrue("frames #0 to #18", (0..18).all { n -> block.any { it.startsWith("  #${n.toString().padEnd(2)} ") } })
++        assertTrue(block.any { it.contains("thread-local block") } && block.any { it.contains("title said:") })
++        assertTrue("the dump entry that follows is added", block.last().contains("memory dump written"))
++        assertFalse("the older report is not shown", block.any { it.contains("ntdll.dll+0xdbc08") })
++        // A report with a hundred frames keeps its start and its end.
++        val long = F7DiagRules.crashBlock(crashesLog(frames = 100))
++        assertTrue(long.size <= 76)
++        assertTrue(long.any { it.contains("lines of this report left out") } && long.any { it.startsWith("  #0 ") } && long.any { it.contains("title said:") })
++        // Nothing that reads as a report: nothing shown as one.
++        assertTrue(F7DiagRules.crashBlock(listOf("#5 x", "#6 y")).isEmpty())
++        assertTrue(F7DiagRules.crashBlock(listOf("unix time 1, process 2", "larp: memory dump written: x")).isEmpty())
++    }
++
++    @Test
++    fun theRunnersKnownCauseComesFirstAndSoundIsToldFromGraphics() {
++        val cause = F7DiagRules.knownCause(crashesLog())
++        assertTrue(cause[0], cause[0].startsWith("**The runner names this ending's cause:** the title could not set up the default playback device"))
++        assertTrue(cause[1].contains("What it says helps (on Windows)"))
++        assertTrue(cause[2], cause[2].contains("not graphics") && cause[2].contains("failing_step"))
++        assertTrue(F7DiagRules.knownCause(listOf("larp: unhandled exception 0xc0000005 at x+0x1")).isEmpty())
++        assertEquals(1, F7DiagRules.knownCause(listOf("  known cause: the streaming pool ran out")).size)
++    }
++
++    @Test
++    fun runnerSectionShowsTheReportAndTheTitlesCrashLogFromItsStart() {
++        val title = (1..60).map { if (it == 1) "Fault: breakpoint in aud_cmdbuf_write_q" else "state line $it" } +
++            listOf("POOL PEDS 0/0", "POOL VEHICLES 0/0", "Pool TileHeap 12/4096", "ANIMMISC 0", "pool at 0x00000010 0/0")
++        val logs = listOf(
++            F7DiagRules.RunnerLog("crashes", "LARP_DATA_DIR/7952987A/crashes.log", 4_000, true, crashesLog()),
++            F7DiagRules.RunnerLog("crash", "LARP_DATA_DIR/7952987A/temp/game_scarlett_master-1.crash.log", 9_000, true, title),
++        )
++        val text = F7DiagRules.runnerSection(logs).joinToString("\n")
++        assertTrue(text, text.contains("crashes.log, its last crash report, 28 lines:"))
++        assertTrue(text.contains("**The runner names this ending's cause:**"))
++        assertTrue(text.contains("larp: unhandled exception 0x80000003 at larp-image-b99f876b74d4a77f.dll+0x4dcbc9d"))
++        assertTrue(text.contains("game_scarlett_master-1.crash.log, first 45 of 65 lines:"))
++        assertTrue(text.contains("Fault: breakpoint in aud_cmdbuf_write_q") && text.contains("state line 45"))
++        assertFalse(text.contains("state line 46"))
++        // Of the later lines only the pools with a count above 0; an address is not a count.
++        assertTrue(text.contains("Its later pool lines with a count above 0 (1):") && text.contains("Pool TileHeap 12/4096"))
++        assertFalse(text.contains("POOL PEDS 0/0") || text.contains("ANIMMISC") || text.contains("pool at 0x00000010"))
++    }
++
++    @Test
++    fun guestStdoutSectionShowsSoundLinesTheReportAndTheEnd() {
++        val esc = "\u001B"
++        val lines = listOf(
++            "2026-12-15T10:00:00.000Z  INFO larp_gpu::host: host device: \"Turnip Adreno (TM) 830\", wave lanes 32..64",
++            "2026-12-15T10:00:01.000Z $esc[33m WARN$esc[0m larp_hle::spatial_fallback: audio: spatial init failed on default endpoint endpoint=\"Speakers\" failing_step=\"ActivateSpatialAudioStream\" hresult=0x80070057",
++            "2026-12-15T10:00:01.500Z  WARN larp_hle::spatial_fallback: audio: spatial init failed on default endpoint endpoint=\"Speakers\" failing_step=\"ActivateSpatialAudioStream\" hresult=0x80070057",
++            "2026-12-15T10:00:02.000Z  WARN larp_game::hooks: hook: audio mix lock not patched",
++            "2026-12-15T10:00:03.000Z  INFO larp_gpu::pipeline: host pipeline: refused 3 of 120",
++        ) + (1..70).map { "2026-12-15T10:00:04.000Z  INFO larp_gpu::frame: frame $it" } +
++            crashesLog().drop(6).take(24)
++        val g = F7DiagRules.GuestStdout(27_000_000, false, lines)
++        val text = F7DiagRules.guestStdoutSection(g, crashFileShown = false).joinToString("\n")
++        assertTrue(text, text.contains("guest-stdout.log, 27,000,000 bytes written"))
++        assertTrue(text.contains("Sound set-up lines (3):"))
++        assertTrue(text, text.contains("- ×2 `WARN larp_hle::spatial_fallback: audio: spatial init failed on default endpoint endpoint=\"Speakers\" failing_step=\"ActivateSpatialAudioStream\" hresult=0x80070057`"))
++        assertTrue(text.contains("hook: audio mix lock not patched"))
++        assertTrue(text.contains("`host device` lines:") && text.contains("wave lanes 32..64"))
++        assertTrue(text.contains("host pipeline: refused 3 of 120"))
++        assertTrue(text.contains("Its last crash report, ") && text.contains("**The runner names this ending's cause:**"))
++        assertTrue(text, text.contains("Its last 60 lines, the crash report left out:"))
++        assertEquals("the report once", 1, Regex("larp: unhandled exception 0x80000003").findAll(text).count())
++        assertFalse(text.contains(esc))
++        // crashes.log already gave the report: it is not printed twice.
++        val again = F7DiagRules.guestStdoutSection(g, crashFileShown = true).joinToString("\n")
++        assertFalse(again.contains("Its last crash report"))
++        // An empty file says what it takes.
++        val empty = F7DiagRules.guestStdoutSection(F7DiagRules.GuestStdout(0, false, emptyList()), false).joinToString("\n")
++        assertTrue(empty, empty.contains("F7 Wine 7033 or newer"))
++        // In the whole summary, with the sections before it, and within its length.
++        val summary = F7DiagRules.summary(input(emptyList()).let {
++            F7DiagRules.Input(it.sessionId, it.app, it.what, it.endReason, it.durationMs, it.installer, it.env, it.fexConfig, it.drives, it.storage,
++                it.guest, it.host, it.consoleTail, it.traceFails, it.shimTail, guestStdout = g,
++                runner = listOf(F7DiagRules.RunnerLog("crashes", "LARP_DATA_DIR/7952987A/crashes.log", 4_000, true, crashesLog())))
++        })
++        assertTrue(summary.contains("Console programs' own output (guest-stdout.log"))
++        assertEquals("the report once, from crashes.log", 1, Regex("larp: unhandled exception 0x80000003").findAll(summary).count())
++        assertTrue(summary.lines().size <= F7DiagRules.MAX_LINES)
++    }
++
++    @Test
++    fun theLayersLineIsAKeyLineOfTheConsoleLog() {
++        val key = F7DiagRules.keyLines(sequenceOf(
++            "F7 vkcap: in \"vodka.exe\": driver \"turnip Mesa driver (Mesa 27.0.0)\", device \"Turnip Adreno (TM) 830\", Vulkan 1.4.335, subgroup=[32..64], mesh_shader=1, heap0 11327 MiB reported as 2048 MiB (Max Device Memory)",
++            "some other line",
++        ))
++        assertEquals(1, key.size)
++        assertTrue(key[0], key[0].contains("heap0 11327 MiB reported as 2048 MiB"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 6eb0de628..a21a90b45 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -217,6 +217,50 @@ class F7GamescopeRulesTest {
+         assertNull(F7GamescopeRules.soname { off, len -> notElf.copyOfRange(off.toInt().coerceAtMost(128), (off + len).toInt().coerceAtMost(128)) })
+     }
+ 
++    /** A library with a soname and two needed libraries, as a linker writes them: NEEDED entries first. */
++    private fun elfNeeding(soname: String, first: String, second: String): ByteArray {
++        val b = ByteArray(640)
++        fun u16(o: Int, v: Int) { b[o] = v.toByte(); b[o + 1] = (v shr 8).toByte() }
++        fun u32(o: Int, v: Int) { for (i in 0..3) b[o + i] = (v shr (8 * i)).toByte() }
++        fun u64(o: Int, v: Long) { for (i in 0..7) b[o + i] = (v shr (8 * i)).toByte() }
++        b[0] = 0x7f; b[1] = 'E'.code.toByte(); b[2] = 'L'.code.toByte(); b[3] = 'F'.code.toByte(); b[4] = 2; b[5] = 1
++        u64(0x20, 64); u16(0x36, 56); u16(0x38, 2)
++        u32(64, 1); u64(64 + 8, 0); u64(64 + 16, 0); u64(64 + 32, 640)
++        u32(120, 2); u64(120 + 8, 200); u64(120 + 16, 200); u64(120 + 32, 80)
++        val strtab = 300
++        val o1 = 1; val o2 = o1 + first.length + 1; val o3 = o2 + second.length + 1
++        u64(200, 1); u64(208, o1.toLong()); u64(216, 1); u64(224, o2.toLong())
++        u64(232, 14); u64(240, o3.toLong()); u64(248, 5); u64(256, strtab.toLong())
++        first.toByteArray().copyInto(b, strtab + o1)
++        second.toByteArray().copyInto(b, strtab + o2)
++        soname.toByteArray().copyInto(b, strtab + o3)
++        return b
++    }
++
++    @Test
++    fun neededLibrariesAreReadInFileOrder() {
++        val bytes = elfNeeding("libadrenotools.so", "libandroid.so", "liblog.so")
++        val d = F7GamescopeRules.dynamic { off, len -> bytes.copyOfRange(off.toInt().coerceAtMost(bytes.size), (off + len).toInt().coerceAtMost(bytes.size)) }!!
++        assertEquals("libadrenotools.so", d.soname)
++        assertEquals(listOf("libandroid.so", "liblog.so"), d.needed)
++        // The older reader's answer is unchanged, and a library with no soname still gives its needed list.
++        val plain = elf("libvulkan_freedreno.so")
++        val p = F7GamescopeRules.dynamic { off, len -> plain.copyOfRange(off.toInt().coerceAtMost(plain.size), (off + len).toInt().coerceAtMost(plain.size)) }!!
++        assertEquals("libvulkan_freedreno.so", p.soname)
++        assertTrue(p.needed.isEmpty())
++        assertNull(F7GamescopeRules.dynamic { _, len -> ByteArray(minOf(len, 16)) })
++    }
++
++    @Test
++    fun theShimsLoaderFailureGetsItsAdvice() {
++        val ahod = "dlopen libadrenotools.so failed: dlopen failed: cannot locate symbol \"OpenSSL_add_all_algorithms\" referenced by \"/system/lib64/libsqlite.so\"..."
++        assertEquals(F7GamescopeRules.Kind.SKIPPED, F7GamescopeRules.decision("gn-vkshim: $ahod")!!.kind)
++        val advice = F7GamescopeRules.shimAdvice(ahod)!!
++        assertTrue(advice, advice.contains("27 Nov wrapper files") && advice.contains("Wrapper archives"))
++        assertTrue(F7GamescopeRules.shimAdvice("dlopen libadrenotools.so failed: library \"libadrenotools.so\" not found")!!.contains("launch trace"))
++        assertNull(F7GamescopeRules.shimAdvice("using adrenotools driver /x/libvulkan_freedreno.so"))
++    }
++
+     @Test
+     fun preflightNamesWhatStandsInTheWay() {
+         val ok = F7GamescopeRules.preflight(F7GamescopeRules.Preflight("/imagefs/usr/lib/libadrenotools.so", "/imagefs/usr/lib",
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index 800935765..e38c6e2db 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -49,18 +49,68 @@ class F7GraphicsRulesTest {
+     }
+ 
+     @Test
+-    fun theWrapperArchivesStayAsTestedUnlessUpstreamsAreChosen() {
+-        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", null))
+-        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "tested"))
+-        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "anything else"))
+-        assertEquals("wrapper-20261204.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "upstream"))
+-        assertEquals("wrapper-v2-20261204.tzst", F7GraphicsRules.archiveName("Wrapper-v2", "wrapper-v2-20261127.tzst", "upstream"))
+-        assertEquals("wrapper-gamenative-20261212.tzst", F7GraphicsRules.archiveName("wrapper-gamenative", "wrapper-gamenative-20261127.tzst", "upstream"))
++    fun theWrapperArchivesAreGameNativesRebuiltOnesUnlessThe27NovSetIsChosen() {
++        // 1.4.4: the default, and what 1.4.3 saved as "tested", is upstream's rebuilt set (its loader needs no libandroid.so).
++        for (saved in listOf(null, "tested", "upstream", "anything else"))
++            assertEquals(saved, "wrapper-20261204.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", saved))
++        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", F7GraphicsRules.WRAPPER_OLD))
++        assertEquals("wrapper-v2-20261204.tzst", F7GraphicsRules.archiveName("Wrapper-v2", "wrapper-v2-20261127.tzst", null))
++        assertEquals("wrapper-gamenative-20261212.tzst", F7GraphicsRules.archiveName("wrapper-gamenative", "wrapper-gamenative-20261127.tzst", null))
+         assertEquals("wrapper-legacy-20261204.tzst", F7GraphicsRules.archiveName("wrapper-legacy", "x", "upstream"))
+         assertEquals("wrapper-leegao-20261204.tzst", F7GraphicsRules.archiveName("wrapper-leegao", "x", "upstream"))
+         // Anything that is not one of the five wrappers keeps the build's own archive.
+         assertEquals("extra_libs-20261120.tzst", F7GraphicsRules.archiveName("extra_libs", "extra_libs-20261120.tzst", "upstream"))
+-        assertEquals("adrenotools-v805.tzst", F7GraphicsRules.archiveName("adrenotools-v805", "adrenotools-v805.tzst", "upstream"))
++        assertEquals("adrenotools-v805.tzst", F7GraphicsRules.archiveName("adrenotools-v805", "adrenotools-v805.tzst", null))
++        assertTrue(F7GraphicsRules.wrapperSetWords(null).contains("rebuilt"))
++        assertTrue(F7GraphicsRules.wrapperSetWords(F7GraphicsRules.WRAPPER_OLD).contains("27 Nov"))
++    }
++
++    @Test
++    fun everyRebuiltArchiveHasItsSha256AndOnlyThatFilePasses() {
++        assertEquals(F7GraphicsRules.upstreamWrappers.values.toSet(), F7GraphicsRules.upstreamWrapperSha.keys)
++        for ((name, sha) in F7GraphicsRules.upstreamWrapperSha) {
++            assertTrue(name, Regex("^[0-9a-f]{64}$").matches(sha))
++            assertTrue(F7GraphicsRules.wrapperShaOk(name, sha.uppercase()))
++            assertFalse(F7GraphicsRules.wrapperShaOk(name, sha.reversed()))
++        }
++        // An archive this build has no hash for is not judged.
++        assertTrue(F7GraphicsRules.wrapperShaOk("wrapper-20270101.tzst", "00"))
++    }
++
++    @Test
++    fun theLoaderCheckNamesALibraryThatNeedsThePhonesFramework() {
++        val rebuilt = mapOf("libadrenotools.so" to listOf("liblog.so", "libdl.so", "libc.so"), "libhook_impl.so" to listOf("liblog.so", "libdl.so", "libc.so"))
++        val (line, problem) = F7GraphicsRules.loaderCheck(rebuilt, null)
++        assertNull(problem)
++        assertTrue(line, line.contains("libadrenotools.so needs liblog.so, libdl.so, libc.so") && !line.contains("NOT SAFE"))
++        // The 27 Nov files, as readelf showed them on 15 Dec.
++        val old = mapOf(
++            "libadrenotools.so" to listOf("libandroid.so", "liblog.so", "libdl.so", "libm.so", "libc.so"),
++            "libhook_impl.so" to listOf("libandroid.so", "liblog.so", "libdl.so", "libm.so", "libc.so"),
++        )
++        val (oldLine, why) = F7GraphicsRules.loaderCheck(old, F7GraphicsRules.WRAPPER_OLD)
++        assertTrue(oldLine, oldLine.contains("(NOT SAFE: libandroid.so)"))
++        assertTrue(why!!, why.contains("libandroid.so") && why.contains("#2562") && why.contains("Wrapper archives"))
++        // The rebuilt set chosen, yet the old files unpacked: the fetch failed.
++        assertTrue(F7GraphicsRules.loaderCheck(old, null).second!!.contains("press Play again"))
++        // A file that could not be read is said, and is no problem by itself.
++        val (unread, none) = F7GraphicsRules.loaderCheck(mapOf("libadrenotools.so" to null), null)
++        assertTrue(unread.contains("libadrenotools.so not read") && unread.contains("libhook_impl.so not read"))
++        assertNull(none)
++    }
++
++    @Test
++    fun theVkd3dLabelSaysWhichBuildRuns() {
++        // The trace of 15 Dec said "VKD3D 3.2-f7relax2-9321" while build 3 ran: the picked name alone.
++        val stale = F7GraphicsRules.vkd3dLabel("3.2-f7relax2-9321", "vkd3d", false)
++        assertTrue(stale, stale.startsWith("3.2-f7relax2-9321 as picked, run as 3.2-f7relax3"))
++        assertEquals("3.2-f7relax3-9322 (F7 build 3)", F7GraphicsRules.vkd3dLabel("3.2-f7relax3-9322", "vkd3d", false))
++        assertTrue(F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", false).contains("run as 3.2-f7relax3"))
++        // Not synced: relax_wave_size off, an older VKD3D, or another DX wrapper.
++        assertEquals("3.2-0", F7GraphicsRules.vkd3dLabel("3.2-0", "vkd3d", true))
++        assertEquals("3.1-gn1-0", F7GraphicsRules.vkd3dLabel("3.1-gn1-0", "vkd3d", false))
++        assertEquals("3.2-0", F7GraphicsRules.vkd3dLabel("3.2-0", "dxvk", false))
++        assertEquals("?", F7GraphicsRules.vkd3dLabel("", "vkd3d", false))
+     }
+ 
+     @Test
+diff --git a/app/src/test/java/app/gamenative/f7/F7VkCapRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7VkCapRulesTest.kt
+new file mode 100644
+index 000000000..366a516a4
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7VkCapRulesTest.kt
+@@ -0,0 +1,70 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7VkCapRulesTest {
++    @Test
++    fun theLayerIsForGamescopeSessionsOnly() {
++        val x11 = F7VkCapRules.decide(gamescope = false, libPresent = true, ownerSwitch = "", maxDeviceMemoryMb = 2048)
++        assertFalse(x11.on)
++        assertTrue(x11.why.contains("wrapper"))
++        val gs = F7VkCapRules.decide(true, true, "", 2048)
++        assertTrue(gs.on)
++        assertEquals(2048, gs.capMb)
++        assertTrue(F7VkCapRules.line(gs).contains("at most 2048 MiB"))
++    }
++
++    @Test
++    fun theOwnerCanTurnItOffAndAMissingLibraryIsSaid() {
++        assertFalse(F7VkCapRules.decide(true, true, "0", 2048).on)
++        val missing = F7VkCapRules.decide(true, false, "", 2048)
++        assertFalse(missing.on)
++        assertTrue(missing.why.contains("libf7vkcap.so"))
++        assertTrue(F7VkCapRules.line(missing).startsWith("layer off"))
++    }
++
++    @Test
++    fun withoutAUsableCapTheLayerOnlyNamesTheDriver() {
++        val none = F7VkCapRules.decide(true, true, "", 0)
++        assertTrue(none.on)
++        assertEquals(0, none.capMb)
++        // Below 256 MB the layer would ignore the value: say so instead of promising a cap.
++        val small = F7VkCapRules.decide(true, true, "1", 128)
++        assertTrue(small.on)
++        assertEquals(0, small.capMb)
++        assertTrue(small.why.contains("below 256"))
++        assertFalse(F7VkCapRules.line(none).contains("at most"))
++    }
++
++    @Test
++    fun theManifestNamesTheLibraryAndItsTwoFunctions() {
++        val text = F7VkCapRules.manifest("/data/app/~~a\\b==/app.gamenative.f7-x \"y\"/lib/arm64/libf7vkcap.so")
++        // A backslash and a quote in the path are escaped, so the file stays JSON.
++        assertTrue(text, text.contains("\"library_path\": \"/data/app/~~a\\\\b==/app.gamenative.f7-x \\\"y\\\"/lib/arm64/libf7vkcap.so\""))
++        assertTrue(text.contains("\"name\": \"VK_LAYER_F7_vkcap\"") && text.contains("\"type\": \"GLOBAL\""))
++        // The two functions the library exports, by the names in f7vkcap.c; manifest version 1.1.0, which lets a layer name them.
++        assertTrue(text.contains("\"vkNegotiateLoaderLayerInterfaceVersion\": \"f7vkcap_NegotiateLoaderLayerInterfaceVersion\""))
++        assertTrue(text.contains("\"vkGetInstanceProcAddr\": \"f7vkcap_GetInstanceProcAddr\""))
++        assertTrue(text.contains("\"file_format_version\": \"1.1.0\""))
++        // Implicit, and loaded only where the launch asks for it.
++        assertTrue(text.contains("\"enable_environment\": { \"F7_VKCAP\": \"1\" }"))
++        assertTrue(text.contains("\"disable_environment\""))
++        assertEquals(text.count { it == '{' }, text.count { it == '}' })
++    }
++
++    @Test
++    fun theLayersLineIsReadAndItsAbsenceIsSaid() {
++        val line = "0124:F7 vkcap: in \"vodka.exe\": driver \"turnip Mesa driver (Mesa 27.0.0)\", heap0 11327 MiB reported as 2048 MiB (Max Device Memory)"
++        assertTrue(F7VkCapRules.layerLine(line)!!.startsWith("in \"vodka.exe\": driver"))
++        assertNull(F7VkCapRules.layerLine("gn-vkshim: using adrenotools driver"))
++        val capped = F7VkCapRules.decide(true, true, "", 2048)
++        assertTrue(F7VkCapRules.missing(capped, 0)!!.contains("NOT applied"))
++        assertNull(F7VkCapRules.missing(capped, 2))
++        assertNull(F7VkCapRules.missing(F7VkCapRules.decide(false, true, "", 2048), 0))
++        assertFalse(F7VkCapRules.missing(F7VkCapRules.decide(true, true, "", 0), 0)!!.contains("NOT applied"))
++    }
++}
+diff --git a/tools/build-f7-vkcap.sh b/tools/build-f7-vkcap.sh
+new file mode 100755
+index 000000000..ffe3ff311
+--- /dev/null
++++ b/tools/build-f7-vkcap.sh
+@@ -0,0 +1,26 @@
++#!/usr/bin/env bash
++# Builds libf7vkcap.so (the F7 build's Vulkan layer for Gamescope sessions: Max Device Memory and one line
++# naming the driver, app/src/main/cpp/f7vkcap.c) for arm64 into app/src/main/jniLibs, which is what the app
++# packages. Same toolchain and flags as tools/build-f7-redirect.sh. It links nothing but libc: a game process
++# must not load a system library that pulls others in (GameNative #2562).
++set -euo pipefail
++
++APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++NDK="${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk/27.3.13750724}"
++HOST_TAG="${HOST_TAG:-$(ls "$NDK/toolchains/llvm/prebuilt" | head -n 1)}"
++BIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG/bin"
++out="$APP/app/src/main/jniLibs/arm64-v8a/libf7vkcap.so"
++
++cd "$APP/app/src/main/cpp"
++"$BIN/clang" --target=aarch64-linux-android26 -shared -fPIC -O2 -Wall -Wextra -Werror -fvisibility=hidden \
++    -Wl,-z,max-page-size=16384 -Wl,--as-needed \
++    -o "$out" f7vkcap.c
++
++for needed in $("$BIN/llvm-readelf" -d "$out" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
++    case "$needed" in
++        libc.so|libdl.so|libm.so) ;;
++        *) echo "libf7vkcap.so needs $needed, which game processes must not load" >&2; exit 1 ;;
++    esac
++done
++"$BIN/llvm-nm" -D --defined-only "$out" | grep -q f7vkcap_NegotiateLoaderLayerInterfaceVersion
++echo "built: $out"
+-- 
+2.43.0
+

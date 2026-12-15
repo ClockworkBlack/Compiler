@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-eight patches (0001–0088) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-nine patches (0001–0089) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,35 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026)
+
+**Why.** After the run on F7 Wine 7032 two task documents asked for an app 1.4.4. Checked at the sources ([report 24](../../research/24-wrapper-loader-and-console/README.md)): the picked driver never loaded because this fork's wrapper archives of 27 Nov hold a driver loader that needs `libandroid.so`, which fails inside a game on a Samsung phone (GameNative fixed it on 4 Dec, #2562); the crash at `larp-image-…dll+0x4dcbc9d` is LARP's known sound ending, not a graphics one; and what the runner printed was thrown away by Wine's console. **Nothing here has run on the phone.**
+
+**What changes:**
+
+| What | Detail | Where to read it |
+|---|---|---|
+| Wrapper archives | GameNative's rebuilt ones (Wrapper, Wrapper-v2, legacy and leegao of 4 Dec; Wrapper-gamenative of 12 Dec) are the default for every game. Each is fetched at the next Play and checked by SHA-256 after the download and before every use; a file that fails is deleted and fetched again, and a start that cannot fetch uses the 27 Nov archive and says so. The 27 Nov set stays selectable | the game's menu › **Try a set-up (F7 tests)** › **Graphics parts…** › **Wrapper archives, for every game…** |
+| Loader check | At every start the app reads what the unpacked driver-loader libraries need. One that needs anything outside `libc`, `libdl`, `liblog` and `libm` gets a notice with the menu path | `f7-launch-trace.txt`: `F7 driver loader …` |
+| The shim's failure | A `dlopen libadrenotools.so failed` line gets a notice naming the cause | on screen, once a session |
+| Max Device Memory under Gamescope | `libf7vkcap.so`, a Vulkan layer with instance functions only (`app/src/main/cpp/f7vkcap.c`, built by `tools/build-f7-vkcap.sh`, linked against `libc` alone). The app writes its manifest into the container's `.local/share/vulkan/implicit_layer.d` at every Gamescope start and removes it otherwise. Device-local heaps and their budgets read no more than the container's Max Device Memory in the game's processes; `gamescope*`, `Xwayland*` and `xkbcomp*` are never capped. Off: container variable `F7_VKCAP=0` | `F7 vkcap: in "…": driver "…", device "…", Vulkan x.y.z, subgroup=[a..b], mesh_shader=0 or 1, heap0 N MiB reported as M MiB (…)` in the trace and section 4; a trace line when no such line came |
+| The crash report | For a runner's `crashes.log`: the last whole report (exception, *known cause*, *what helps*, registers, frames) with the known cause first, and a plain sentence when it is about sound. For the title's crash log: its first 45 lines, then only pool lines with a count | `ai-summary.md`, section 4 |
+| Console output | `WINE_F7_CONSOLE_LOG` = `<session folder>/guest-stdout.log` (F7 Wine 7033, patch 0029; an older Wine leaves the file empty). Past 24 MB it is trimmed: the first 1 MB is kept once as `guest-stdout.head.log`, the last 2 MB as `guest-stdout.prev.log`. Section 4 shows its sound lines at full width, `host device` lines, warnings and errors, and the last 60 lines. Off: container variable `F7_CONSOLE_LOG=0` | `ai-summary.md`, section 4, "What console programs printed" |
+| The VKD3D line | Says what is picked and what runs: "… as picked, run as 3.2-f7relax3 (F7 build 3, put over any 3.2 at every start)" | `F7 graphics:` in the trace; Graphics parts… |
+
+**Not done, and why:** no rebuild of GameNative's Gamescope payload or its shim (the cause is in the wrapper archive, and the layer does the heap cap and the driver line); no change to the game's library path (report 22); no `cmd` wrapper around the game's command (it would change how every game starts; Wine 7033 does it for every console program instead); no VKD3D rebuild.
+
+**Version:** `versionName` 1.4.4, `versionCode` 33, the same signing key. It installs over 1.4.3.
+
+### How 0089 was checked
+
+- All 89 patches apply to a clean `c1dc119`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
+- `F7DiagRulesTest`, `F7GraphicsRulesTest`, `F7GamescopeRulesTest` and the new `F7VkCapRulesTest` (62 in all) pass, compiled and run outside Gradle. New tests cover the wrapper default and its SHA-256 list, the loader check, the VKD3D label, reading a library's needed list, the shim advice, the crash report cut from `crashes.log`, the sound sentence, the console part and the layer's manifest and decision.
+- The loader libraries of all five rebuilt archives were read with `readelf -d`: `liblog`, `libdl`, `libc` only. The 27 Nov ones list `libandroid.so`.
+- The layer, built for the desktop, was run under Mesa's software driver through a `$HOME/.local/share/vulkan/implicit_layer.d` folder: heap size and budget read the cap, a process named `gamescope-wl` is left alone, a program started through `linker64` is named rightly, and without `F7_VKCAP=1` nothing is loaded. A stress program under the address and undefined-behaviour sanitizers reported nothing. Its Android build runs only in the workflow, which fails if the library needs more than `libc`, `libdl` and `libm` or is missing from the APK.
+- **Not checked:** whether the phone's Vulkan loaders load the layer; whether a picked Turnip loads with the rebuilt archives; anything on the phone.
 
 ## The runner's own logs in the session folder, and the callers of a fault: patch 0088 (15 Dec 2026)
 
@@ -339,7 +368,7 @@ Any game's menu › **Try a set-up (F7 tests)** › **Graphics parts…** (GTA V
 | **VKD3D-Proton 3.2 · ARM64EC**, **DXVK 3.2.1 · ARM64EC** | The same from WinlatorWCPHub's ARM64EC packages, against their SHA-256. Refused unless the container's Wine is an arm64ec build. Untested: try them only after the x86-64 ones ran. For GTA V the menu adds why the x86-64 VKD3D stays the first choice (chain L15.9) |
 | **Back to VKD3D 3.1 and DXVK 2.4.1-gplasync** | GameNative's defaults again |
 | **VKD3D-Proton switches (VKD3D_CONFIG)…** | Tick boxes for `no_descriptor_heap` (3.2's way back from its new default; it changes nothing on today's Adreno drivers, which list no descriptor heaps), `nodxr`, `single_queue`, `skip_application_workarounds`, `skip_driver_workarounds`. Other words already in `VKD3D_CONFIG` are kept |
-| **Wrapper archives, for every game…** | *As tested* (the 27 Nov archives, the default) or *GameNative's newest* (Wrapper, Wrapper-v2, legacy and leegao of 4 Dec; Wrapper-gamenative of 12 Dec). One setting for the whole app; the archive is fetched at the next Play, and when it cannot be fetched that launch uses the 27 Nov one and says so |
+| **Wrapper archives, for every game…** | *(Corrected 15 Dec 2026, patch 0089: from 1.4.4 GameNative's rebuilt archives are the default; the 27 Nov ones load no picked driver on this phone, report 24.)* *As tested* (the 27 Nov archives, the default) or *GameNative's newest* (Wrapper, Wrapper-v2, legacy and leegao of 4 Dec; Wrapper-gamenative of 12 Dec). One setting for the whole app; the archive is fetched at the next Play, and when it cannot be fetched that launch uses the 27 Nov one and says so |
 | **What the next Play gets** | The DX Wrapper, both versions, the shader model, the feature level, `VKD3D_CONFIG`, the driver and the wrapper set |
 
 **The shader model default.** GameNative writes `VKD3D_SHADER_MODEL=6_0` into every new container, and VKD3D-Proton then reports exactly 6.0, whatever the driver can do. From this build, at Play: when the container's DX Wrapper is VKD3D, the variable is still exactly `6_0`, and the container asks for feature level 12_1 or 12_2 or uses VKD3D-Proton 3.1 or newer, the variable is taken out, once per container, with a notice. Not for GTA V (its own defaults handle it). A shader model picked in **DirectX 12 level… › Shader model…** (patch 0077) is never touched, 6_0 included: to go back, pick 6_0 there.

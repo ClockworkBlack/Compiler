@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 4 Dec 2026: all branches merged; their facts and the runs of 3–4 Dec wait in [chain-inbox/](../chain-inbox/), **not yet in this page or the chain**: read it first. 14 Dec: setup resume (7028), run log, hint test, LRZ switch, reports 16-23 staged (19, 21: Gamescope's driver; 20: WaveSize 32 runs at 64; 22: ray queries stubbed; 23: Wine's AVX fault).
+**Last updated:** 4 Dec 2026: all branches merged; their facts and the runs of 3–4 Dec wait in [chain-inbox/](../chain-inbox/), **not yet in this page or the chain**: read it first. 14 Dec: setup resume (7028), run log, hint test, LRZ switch, reports 16-24 staged (19, 21: Gamescope's driver; 20: wave size; 22: ray-query stub; 23: Wine's AVX fault; 24: the F7 app's wrappers load no driver, the crash is sound).
 
 ## The phone (from its own logs)
 
@@ -108,7 +108,7 @@ Statements that newer work overturned, and where each was corrected: [STALE-FIXE
 
 ## Housekeeping
 
-- **The chain of thought** (`chain/`, loaded next to this file) shows why; this file stays the authority on what is true now. Every link was checked at its sources on 3 Dec. The exam (`chain/exam/`): 52 questions graded at the sources, 16 correct, 35 partly, none wrong. Link 9 keeps the record of predictions, regraded by the audit; all are desk reads so far.
+- **The chain of thought** (`chain/`) shows why; this file stays the authority on what is true now. Every link was checked at its sources on 3 Dec. The exam (`chain/exam/`): 52 questions: 16 correct, 35 partly, none wrong. Link 9 keeps the record of predictions, regraded by the audit; all are desk reads so far.
 - **Branches.** The default branch `claude/fold7-research` holds 4 Dec's state. The fork the owner runs (GameNative F7 0006–0076, F7 Wine 0013–0025) is on `claude/beautiful-knuth-ao3ker`; adding it needs the owner's word.
 - **Privacy.** The repository is public. On 2 December evening every branch's history was rewritten and force-pushed to remove the 23:30 Ocarina log's dump file name, signer fingerprint and time zone; older commit hashes changed. Owner, on GitHub (Claude sessions cannot write tags): delete the prerelease `f7-proton-11.0-2-arm64ec-7014-run46` and its tag, which point at an old commit, so a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head. Not covered (found 3 Dec): the local UTC offset in the dates of the commits of 30 November and 1 December, of seven of 2 December (`58fd6ce`, `a0699bb`, `cbb6557`, `98bd5c1`, `7a93032`, `094f5cd`, `dc62082`) and in the `Date:` lines of 16 patch files (in history only: the files read UTC now). New ones read UTC since 3 Dec; changing history takes another rewrite and force-push, the owner's call. Local times written next to public Actions times also narrow the zone down.
 - **Ground rules:**
