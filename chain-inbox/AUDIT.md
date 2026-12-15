@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1057; pass: 1057; fail: 0.
+- Staged lines: 1068; pass: 1068; fail: 0.
 - Lines that touch an existing chain line (compare them first): 40.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -59,7 +59,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 127 | 21 |
+| research | 8 | 128 | 21 |
 | kit/wine | 10 | 33 | 2 |
 | kit/gamenative | 0 | 9 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -80,6 +80,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/18-any-game-options-and-frame-generation | 3 | 2 | 1 |
 | research/19-gamescope-driver-spec-check | 3 | 1 | 1 |
 | research/20-fsr-runner-wave-size | 2 | 2 | 0 |
+| research/21-gamescope-payload-and-wave32 | 3 | 2 | 0 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -104,5 +105,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-15-any-game-options | 2 | 1 | 0 |
 | chain-inbox/2026-12-15-fsr-runner | 2 | 1 | 0 |
 | chain-inbox/2026-12-15-gamescope-driver | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-gamescope-payload | 3 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1687 | 1013 | 243 |
+| all | 1693 | 1016 | 243 |
