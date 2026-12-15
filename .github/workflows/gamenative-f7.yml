@@ -166,7 +166,7 @@ jobs:
               break
             fi
             [ "$try" = 3 ] && exit 1
-            grep -q 'status code 429\|Could not download' ../unit-tests.log || exit 1
+            grep -q 'status code 429\|Could not download\|AssertionError at MavenArtifactFetcher' ../unit-tests.log || exit 1
             echo "Dependency download failed (try $try); waiting 120 s"; sleep 120
           done
       - name: Build the modern release APK

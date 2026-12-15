@@ -156,7 +156,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Version:** `versionName` 1.4.7, `versionCode` 36, the same signing key. It installs over 1.4.6.
 
-**Checked:** 0001–0092 apply on `c1dc119` (`git am`); `F7FilesTest` passes outside Gradle (12 tests: UTF-8, UTF-16 with and without its mark, ANSI and binary round trips, names, a folder merged with Replace keeping a binary executable, Skip and Keep both, links copied and deleted as links, a folder into itself refused, move and Stop). Not run on the phone.
+**Checked:** 0001–0092 apply on `c1dc119` (`git am`); `F7FilesTest` passes outside Gradle and in the workflow's Gradle run (12 tests: UTF-8, UTF-16 with and without its mark, ANSI and binary round trips, names, a folder merged with Replace keeping a binary executable, Skip and Keep both, links copied and deleted as links, a folder into itself refused, move and Stop). Not run on the phone.
 
 ## Game mode: stop every app that is not essential while you play, version 1.4.6: patch 0091 (15 Dec 2026)
 
