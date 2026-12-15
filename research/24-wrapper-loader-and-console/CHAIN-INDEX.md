@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 1; cited by the chain: 0; not cited: 1.
-- Sections: 8; in the chain: 0; not cited yet: 8.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/24-wrapper-loader-and-console`): 4 ready to fold in, 3 need a label first, 1 hold nothing to fold in.
+- Sections: 9; in the chain: 0; not cited yet: 9.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/24-wrapper-loader-and-console`): 4 ready to fold in, 4 need a label first, 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -28,4 +28,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. What to do on the phone | **not cited yet** |
 | 6. Not checked | **not cited yet** |
 | 7. The fa1u minidump, and what 7034 and 1.4.5 add (15 Dec 2026) | **not cited yet** |
+| 8. Reading the code at the break: F7 Wine 7035 and app 1.4.5 (15 Dec 2026) | **not cited yet** |
 | Sources | **not cited yet** |

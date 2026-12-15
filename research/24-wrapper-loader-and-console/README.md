@@ -108,6 +108,28 @@ The owner sent the minidump of session `fa1u` (app 1.4.4, Wine 7033), `crashes.l
 | `spatial.start` succeeded, then `spatial.release` before the break | The game tore its output down; the `begin` and `end` lines before it say why | From those lines |
 | No `spatial.` line at all, only `device.activate` and `client.` lines | The game takes another path to sound than LARP's notes say | From those lines |
 
+## 8. Reading the code at the break: F7 Wine 7035 and app 1.4.5 (15 Dec 2026)
+
+A request for a read-only disassembly of the prepared image, the original program and `vodka.exe` around `+0x4dcbc9d` and its four callers arrived the same day. Those files are in the app's private folder on the phone, which this session cannot reach, so nothing was disassembled. What the sources already read say [doc; F7]: the trap is most likely the game's own `int3` (upstream LARP places no patch near the address, and calls a breakpoint "a title assertion"); the failed check is "the write fits" with 0x50 bytes free and 0x6c0 asked; the caller chain is in `crashes.log` (section 7). The exact bytes are in no file: LARP prints code bytes only for an illegal instruction or an access violation, and Wine's minidump leaves out the memory LARP asks for.
+
+**So 7035 writes them.** F7 Wine patch 0031 follows every `exception.unhandled` event with `exception.code` events: 80 bytes before and 80 from the fault, 80 before and 16 from each caller found (the frame chain and the stack values that point into code), each as hex with its `module+offset`; `WINE_F7_CODE_AT` names more places. App 1.4.5 lists them in full in `ai-summary.md`, section 4 ("Code bytes").
+
+**To use it** (nothing has run on the phone):
+
+1. Install **GameNative F7 1.4.5** over 1.4.4 and import **F7 Wine 7035**; pick it for the game (Edit container › General › Wine Version).
+2. Edit container › Environment › **+**: Name `WINE_F7_CODE_AT`, Value `larp-image-b99f876b74d4a77f.dll+0x4dcbc9d,larp-image-b99f876b74d4a77f.dll+0x4e52a83,larp-image-b99f876b74d4a77f.dll+0x4e529c4,larp-image-b99f876b74d4a77f.dll+0x5ab13ed,larp-image-b99f876b74d4a77f.dll+0x53ec079`. This makes the callers certain; the fault and whatever the stack scan finds are written without it. Add `vodka.exe+0x…` entries to read the runner's own code at addresses of your choosing.
+3. Play to the break, then **Export AI Diagnostics** and paste section 4's "Code bytes" lines into the chat. Do not commit them: they are the game's code.
+
+**How the bytes are read** (the first line is `role fault`; its address is `before` = 80 bytes into the hex, so byte 80 is the instruction at the fault):
+
+| What the bytes show | It means |
+|---|---|
+| Byte 80 of the fault's hex is `cc`, and the bytes around it match the original program's | The game's own `int3`: its assertion. The code before it (the compare of `0x50` with `0x6c0`) says which check, and the fix is the audio path (the sound list of 7034) |
+| Byte 80 is `cc` but the original program has other bytes there | `vodka.exe` or the loader put a trap there: a LARP report with the bytes, and `vodka.exe`'s patch list |
+| Byte 80 is not `cc` | The report points one instruction away: the exception is raised by a call just before (a helper that traps), and the bytes before the address show it |
+
+The comparison with the original program needs the same range read from `game_scarlett_master.exe` on the phone (for example `xxd -s <file offset> -l 160`), which the owner or a session with the phone attached can do; the file offset is the RVA minus the section's virtual-to-raw difference.
+
 ## Sources
 
 - GameNative `27468b677` (PR #2562, 4 Dec 2026) and the archives on its download host, read with `readelf -d` (data, not committed). SHA-256: `wrapper-20261204.tzst` `300cf9a5…8848`, `wrapper-v2-20261204.tzst` `afd8fed7…8497`, `wrapper-gamenative-20261212.tzst` `a6fb9e29…2557`, `wrapper-legacy-20261204.tzst` `c3b8a864…8981`, `wrapper-leegao-20261204.tzst` `fe5da21c…b6d2` (in full in patch 0089, `F7GraphicsRules.upstreamWrapperSha`).
