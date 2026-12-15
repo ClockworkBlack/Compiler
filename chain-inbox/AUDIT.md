@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1033; pass: 1033; fail: 0.
+- Staged lines: 1034; pass: 1034; fail: 0.
 - Lines that touch an existing chain line (compare them first): 40.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -65,13 +65,16 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 5 | 0 |
 | expert | 10 | 29 | 2 |
-| research/12-fold7-heat-fix | 2 | 128 | 16 |
+| research/12-fold7-heat-fix | 8 | 133 | 18 |
 | research/13-banana-native | 9 | 15 | 8 |
 | research/13-fold7-firmware-and-android | 10 | 8 | 3 |
 | research/13-measurement-gaps | 9 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
-| research/14-expert-measurement-gaps | 8 | 10 | 4 |
+| research/14-expert-measurement-gaps | 12 | 13 | 6 |
+| research/14-gemini-measurement-gaps | 39 | 0 | 7 |
 | research/15-gameplay-mode-spec-check | 10 | 11 | 1 |
+| research/15-gemini-adreno830-methodology | 0 | 8 | 0 |
+| research/15-gemini-platform-and-observability | 19 | 13 | 0 |
 | research/16-usb-gameplay-icu-spec-check | 8 | 8 | 1 |
 | research/17-graphics-sync-spec-check | 8 | 6 | 0 |
 | research/18-any-game-options-and-frame-generation | 3 | 2 | 1 |
@@ -98,4 +101,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-14-usb-gameplay-icu | 3 | 0 | 0 |
 | chain-inbox/2026-12-15-any-game-options | 2 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1610 | 978 | 231 |
+| all | 1678 | 1007 | 242 |

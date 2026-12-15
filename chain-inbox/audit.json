@@ -3548,78 +3548,85 @@
    "notes": []
   },
   {
-   "id": "AOD2",
+   "id": "AOD8",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:15",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOD3",
+   "id": "AOD2",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:16",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOD4",
+   "id": "AOD3",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:17",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOD5",
+   "id": "AOD4",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:18",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOD6",
+   "id": "AOD5",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:19",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOD7",
+   "id": "AOD6",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:20",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOL1",
-   "where": "chain-inbox/2026-12-15-any-game-options/README.md:26",
+   "id": "AOD7",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:21",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOL2",
+   "id": "AOL1",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "AOL3",
+   "id": "AOL2",
    "where": "chain-inbox/2026-12-15-any-game-options/README.md:28",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
+   "id": "AOL3",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "AOO1",
-   "where": "chain-inbox/2026-12-15-any-game-options/README.md:34",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:35",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "AOO2",
-   "where": "chain-inbox/2026-12-15-any-game-options/README.md:35",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:36",
    "ok": true,
    "problems": [],
    "notes": []
@@ -7458,9 +7465,9 @@
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
-   "ready": 2,
-   "needs a label": 128,
-   "nothing to fold in": 16
+   "ready": 8,
+   "needs a label": 133,
+   "nothing to fold in": 18
   },
   "research/13-banana-native": {
    "ready": 9,
@@ -7483,14 +7490,29 @@
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
-   "ready": 8,
-   "needs a label": 10,
-   "nothing to fold in": 4
+   "ready": 12,
+   "needs a label": 13,
+   "nothing to fold in": 6
+  },
+  "research/14-gemini-measurement-gaps": {
+   "ready": 39,
+   "needs a label": 0,
+   "nothing to fold in": 7
   },
   "research/15-gameplay-mode-spec-check": {
    "ready": 10,
    "needs a label": 11,
    "nothing to fold in": 1
+  },
+  "research/15-gemini-adreno830-methodology": {
+   "ready": 0,
+   "needs a label": 8,
+   "nothing to fold in": 0
+  },
+  "research/15-gemini-platform-and-observability": {
+   "ready": 19,
+   "needs a label": 13,
+   "nothing to fold in": 0
   },
   "research/16-usb-gameplay-icu-spec-check": {
    "ready": 8,
