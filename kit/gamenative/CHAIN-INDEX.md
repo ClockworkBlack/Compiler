@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 82; in the chain: 73; not cited yet: 9.
+- Sections: 83; in the chain: 74; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -58,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** GameNative patches (F7 build)
-- **Labels used:** [other] [doc] [report] [inferred]
+- **Labels used:** [F7] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** D4.17, D4.36
 
 | Section | Chain lines |
@@ -68,6 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| What became of a game's sound output, in ai-summary.md, version 1.4.5: patch 0090 (15 Dec 2026) | (by its parent section) |
 | GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026) | (by its parent section) |
 | · How 0089 was checked | (by its parent section) |
 | The runner's own logs in the session folder, and the callers of a fault: patch 0088 (15 Dec 2026) | (by its parent section) |

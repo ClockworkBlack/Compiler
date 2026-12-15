@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-nine patches (0001–0089) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Ninety patches (0001–0090) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,22 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## What became of a game's sound output, in `ai-summary.md`, version 1.4.5: patch 0090 (15 Dec 2026)
+
+**Why.** One title breaks at the same place in every run on the Fold 7: frame 82, an `int3` when its own audio command buffer is full. The minidump of session `fa1u` holds no running Wine audio stream [F7], and no log says which audio call went wrong ([report 24](../../research/24-wrapper-loader-and-console/README.md), section 5). F7 Wine 7034 (patch 0030 in [`kit/wine`](../wine/README.md)) writes every audio call with its result to the session's event log; this patch puts those lines where the owner reads them.
+
+**What it does** (`F7DiagRules.audioFlag`, `audioSection`):
+
+- **Section 1, the verdict,** gets one line on sound when something is wrong: **no sound stream was ever opened**, **a sound stream was opened but never started**, the number of failed audio calls with the first one's name and result in plain words, or how often the device's buffer was full (F7 Wine then gives the game an empty update instead of an error).
+- **Section 4** lists the audio events, oldest first: the driver picked, each interface asked of the device, each stream's `initialize`, `start`, `stop` and `release`, and every spatial-audio call (`spatial.stream` with its static mask, object counts, format and period, `spatial.begin` when its result changes, `spatial.not_implemented` for a call Wine does not have). Every failed call is kept (16 at most) and marked **failed** with its meaning; the rest up to 28 lines.
+- Nothing changes for a session on an F7 Wine before 7034: it writes no `audio.` events, so the summary has no sound lines.
+
+**To use it:** the game's menu › Edit container › General › Wine version, pick `proton-11.0-2-arm64ec-7034` (Settings › Contents imports the `.wcp` first), start the game once, then share `ai-summary.md` from Download/F7/sessions/ as before.
+
+**Version:** `versionName` 1.4.5, `versionCode` 34, the same signing key. It installs over 1.4.4.
+
+**Checked:** 0001–0090 apply on `c1dc119` (`git am`); `F7DiagRulesTest` passes outside Gradle (27 tests, one new: a stream never started, a full device buffer, a healthy stream, a long list that keeps its failure). Not run on the phone.
 
 ## GameNative's rebuilt wrapper files by default, Max Device Memory under Gamescope, the runner's crash report and console output, version 1.4.4: patch 0089 (15 Dec 2026)
 
