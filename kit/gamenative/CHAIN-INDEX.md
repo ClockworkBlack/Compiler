@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 67; in the chain: 58; not cited yet: 9.
+- Sections: 70; in the chain: 61; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -68,6 +68,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| Variables and launch arguments in one place, and every tests-menu item on every game: patch 0082 (15 Dec 2026) | (by its parent section) |
+| · What is where | (by its parent section) |
+| · How 0082 was checked | (by its parent section) |
 | VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, the shader model default, d3dcompiler_47.dll, a program that is not a Windows program: patches 0080 and 0081 (14 Dec 2026) | (by its parent section) |
 | · Patch 0080: Graphics parts… | (by its parent section) |
 | · Patch 0081: what the program is, and which shader compiler it gets | (by its parent section) |

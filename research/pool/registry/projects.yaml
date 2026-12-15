@@ -276,3 +276,14 @@ projects:
       - "The FreeArc 0.67 alpha sources. Unarc/ArcProcess.h: -o- skips an existing file before -o+ and before asking; ArcCommand.h: names matched alone; ArcStructure.h: the footer's descriptor CRC is the file's last 4 bytes, as in 0.60 (staged IHD62, 14 Dec 2026)."
     keywords: [unarc, accept_file, outfile_open, footer, CRC]
     why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."
+
+  - id: larp
+    name: LARP (runs a console build of a game on Windows)
+    forge: github
+    repo: larpcity/larp
+    tier: c
+    learned:
+      - "Its docs/troubleshooting-and-crashes.md: a GPU without SV_Barycentrics or shader model 6.6 mesh shaders stops it at start with exit code 78, and LARP_ALLOW_NO_RT does not bypass that gate (staged AOD5, 15 Dec 2026)."
+      - "Its docs/frame-generation.md: FSR frame generation is 2x, its own generator (MVFG) up to 6x (staged AOD4). Its docs/environment-variables.md is the list of its variables (staged AOD3)."
+    keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
+    why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."

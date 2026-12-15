@@ -1,0 +1,13 @@
+{
+ "folder": "research/18-any-game-options-and-frame-generation",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 5, "lines_with_figures": 4, "links": [17], "section": "The result first", "sources": 0, "status": "ready", "words": 290},
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 12, "lines_with_figures": 7, "links": [17, 8], "section": "1. Patch 0082: what changed in the menu", "sources": 0, "status": "needs a label", "words": 490},
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 5, "[report]": 2}, "level": 2, "line": 33, "lines_with_figures": 7, "links": [18, 17], "section": "2. \"FSR ×3\"", "sources": 0, "status": "ready", "words": 287},
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 1, "[inferred]": 1}, "level": 2, "line": 46, "lines_with_figures": 11, "links": [17, 15], "section": "3. The screenshot's settings, checked against LARP's own documents", "sources": 0, "status": "ready", "words": 441},
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 65, "lines_with_figures": 4, "links": [], "section": "4. On the phone, when wanted", "sources": 0, "status": "needs a label", "words": 98},
+  {"file": "research/18-any-game-options-and-frame-generation/README.md", "file_labels": ["[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[report]": 1}, "level": 2, "line": 72, "lines_with_figures": 5, "links": [16], "section": "Sources", "sources": 1, "status": "nothing to fold in", "words": 84}
+ ]
+}

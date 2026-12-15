@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-one patches (0001–0081) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-two patches (0001–0082) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,36 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Variables and launch arguments in one place, and every tests-menu item on every game: patch 0082 (15 Dec 2026)
+
+**Why.** The owner asked that every option GTA V has in the tests menu, the switcher included, be usable on any game, and for an option to set environment variables and launch arguments (a list of seven variables and a launch line came as a screenshot). The answers on frame generation ("FSR ×3") and on that list are in [report 18](../../research/18-any-game-options-and-frame-generation/README.md). **Nothing here has run on the phone.**
+
+### What is where
+
+Any game's menu › **Try a set-up (F7 tests)**:
+
+| Item | What it does |
+|---|---|
+| **Variables and launch arguments…** (every game, GTA V too) | **Add or change variables…**: type or paste `NAME=value`, one per line or several on a line; bullets, code marks and a leading `set` or `export` are dropped, a Windows path keeps its backslashes, `NAME=` with nothing after it removes the variable, a line that is not a pair is left out and named. **Remove variables…**: tick and remove. **Launch arguments…**: one field, the same as Edit container › General › **Exec Arguments**. **Show everything the next Play gets**: the program, the arguments, every variable |
+| **This game's program…** (games that are not GTA V) | The start of the name of the game's own program, without folders or `.exe`. Empty: the container's program. Type it when a launcher or a runner starts the game. Launcher memory… and the late-pad test wait for a program of that name; after 150 s without one the app says so |
+| **Saves…** | GTA V: as before. Any other game: **Choose the save folders…** once (the list offers the folders under the Windows user's Documents, Documents/My Games, Saved Games and AppData; Windows' and Wine's own are left out), then **Snapshot the saves now** and **Restore: …**. A snapshot records where each part belongs; a restore first keeps the saves of that moment. A ticked set over 1 GB is refused as a cache. A game that saves beside its program is not covered |
+| **In-game settings to try…**, **Controller feel…** › In-game aim settings, the 960x540 and Cool 30 pop-ups | GTA V: its own menus, with ticks read from its settings file. Any other game: the same advice in general words, nothing read back, closed by a tap |
+| **Launcher memory…** | Any other game: Off, Pages only, The whole browser. They end the processes of a launcher's built-in Chromium browser 60 s after the game's program starts. Not for a game that draws its own menus with a built-in browser |
+| **Low-memory graphics** | GTA V: writes its settings file, as before. Any other game: a guide of the same steps |
+| **Frame generation…** | Every arm on every game, the game's own FSR 3 included (a general guide; only for a game whose menu offers it) |
+| **More tests…** | Pad late and launcher pages are listed on every game; only "low memory", the writer of GTA V's settings file, stays GTA V's |
+
+GTA V's menu has 24 items, any other game's 26. GTA V's behaviour is unchanged: its program prefix is still `GTA5`, its guides and save folder the ones it had. Set-ups A–F and their driver defaults stay GTA V's; other games set the same things one at a time (Set-up… W1–W4, **Driver…**, **DirectX 12 level…**, **Graphics parts…**).
+
+The pad is held back on another game only with **More tests…** › pad late. With Launcher memory… set and pad late off, the app only watches for the game's program and leaves the pad alone.
+
+### How 0082 was checked
+
+- All 82 patches apply to a clean `c1dc119` with `git am`, and the result is the tree that was compiled.
+- `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
+- `F7EnvRulesTest` (6) and `F7ScopeTest` (9) pass, compiled and run outside Gradle; the workflow runs both.
+- Not checked: any dialog on a device; launcher memory on a launcher other than Rockstar's; Saves on a second game.
 
 ## VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, the shader model default, `d3dcompiler_47.dll`, a program that is not a Windows program: patches 0080 and 0081 (14 Dec 2026)
 

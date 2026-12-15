@@ -341,7 +341,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Research index
-- **Labels used:** none
+- **Labels used:** [report]
 - **Cited as a whole by:** D4.3
 
 | Section | Chain lines |
