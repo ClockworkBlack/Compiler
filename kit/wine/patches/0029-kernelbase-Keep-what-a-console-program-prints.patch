@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:00:00 +0000
+Subject: [PATCH] kernelbase: Keep what a console program prints, in
+ WINE_F7_CONSOLE_LOG (F7 builds)
+
+A console program started by a window program has no console to inherit:
+init_console() gives it a new one (alloc_console) and, as its parent set no
+STARTF_USESTDHANDLES, replaces its stdout and stderr with that console's.
+GameNative starts every game through winhandler.exe under explorer /desktop,
+so a console-subsystem program's whole output goes to conhost's window, which
+nobody sees behind a game and nothing keeps. A runner of console builds
+(LARP's vodka.exe) writes its log, its sound and graphics set-up and its
+crash reports to stderr only: on the phone all of it was lost (26 MB in one
+session, as its export was read); by this mechanism none of it reaches the
+session's console log.
+
+With WINE_F7_CONSOLE_LOG set to a file, a program that was about to get the
+new console's handles has its stdout and stderr appended to that file
+instead. The console stays, for a program that draws on it. The value is a
+Windows path or a Unix path (opened through \\?\unix). A program started with
+handles of its own keeps them; children inherit the file as any handle; when
+the file cannot be opened nothing changes. The handle is opened for
+FILE_APPEND_DATA alone, so every write goes to the file's end and the app
+may cut the file short while the program runs.
+
+Not set: nothing changes.
+---
+ dlls/kernelbase/console.c | 56 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/dlls/kernelbase/console.c b/dlls/kernelbase/console.c
+index 4816ce8..b67c888 100644
+--- a/dlls/kernelbase/console.c
++++ b/dlls/kernelbase/console.c
+@@ -2357,6 +2357,58 @@ static BOOL is_tty_handle( HANDLE handle )
+     return ((UINT_PTR)handle & 3) == 1;
+ }
+ 
++/* F7 builds: keep what a console program prints.
++ *
++ * A console program started by a window program (GameNative starts every game through
++ * winhandler.exe, under explorer /desktop) has no console to inherit, so it is given a new one
++ * and its stdout and stderr become that console's: the text goes to conhost's window, which
++ * nobody sees behind a game and nothing keeps. A runner that reports its crashes and its sound
++ * and graphics set-up on stderr then says it all to nobody.
++ *
++ * With WINE_F7_CONSOLE_LOG set to a file, such a program's stdout and stderr are appended to
++ * that file instead; the console itself stays, for a program that draws on it. The value is a
++ * Windows path, or a Unix path (it starts with '/'), which is opened through \\?\unix. Only a
++ * program that was about to get the new console's handles is touched: one started with handles
++ * of its own (a pipe, a redirection in cmd) keeps them. Its children inherit the file as usual.
++ * When the file cannot be opened nothing changes.
++ */
++static void f7_console_log(void)
++{
++    static const WCHAR unix_prefix[] = L"\\\\?\\unix";
++    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
++    WCHAR value[1024], path[1040];
++    HANDLE out, err;
++    STARTUPINFOW si;
++    DWORD i, len;
++
++    len = GetEnvironmentVariableW( L"WINE_F7_CONSOLE_LOG", value, ARRAY_SIZE(value) );
++    if (!len || len >= ARRAY_SIZE(value)) return;
++    GetStartupInfoW( &si );
++    if (si.dwFlags & STARTF_USESTDHANDLES) return;
++
++    if (value[0] == '/')
++    {
++        wcscpy( path, unix_prefix );
++        wcscat( path, value );
++        for (i = ARRAY_SIZE(unix_prefix) - 1; path[i]; i++) if (path[i] == '/') path[i] = '\\';
++    }
++    else wcscpy( path, value );
++
++    out = CreateFileW( path, FILE_APPEND_DATA | SYNCHRONIZE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                       &sa, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL );
++    if (out == INVALID_HANDLE_VALUE)
++    {
++        WARN( "F7: cannot open %s for the console's output: error %lu\n", debugstr_w(path), GetLastError() );
++        return;
++    }
++    if (!DuplicateHandle( GetCurrentProcess(), out, GetCurrentProcess(), &err, 0, TRUE, DUPLICATE_SAME_ACCESS ))
++        err = out;
++    /* the console's own output handle stays open: FreeConsole must not close the file in its place */
++    console_flags &= ~(CONSOLE_OUTPUT_HANDLE | CONSOLE_ERROR_HANDLE);
++    SetStdHandle( STD_OUTPUT_HANDLE, out );
++    SetStdHandle( STD_ERROR_HANDLE, err );
++}
++
+ void init_console( void )
+ {
+     RTL_USER_PROCESS_PARAMETERS *params = RtlGetCurrentPeb()->ProcessParameters;
+@@ -2404,7 +2456,9 @@ void init_console( void )
+         HMODULE mod = GetModuleHandleW( NULL );
+         params->ConsoleHandle = NULL;
+         if (RtlImageNtHeader( mod )->OptionalHeader.Subsystem == IMAGE_SUBSYSTEM_WINDOWS_CUI)
+-            alloc_console( no_window );
++        {
++            if (alloc_console( no_window )) f7_console_log();
++        }
+     }
+     else if (params->ConsoleHandle && params->ConsoleHandle != CONSOLE_HANDLE_SHELL_NO_WINDOW)
+     {
+-- 
+2.43.0
+
