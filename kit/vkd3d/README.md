@@ -71,3 +71,14 @@ A new release under another tag needs a new patch to the app's pins.
 | `vkd3d-proton-3.2-f7relax2-arm64x-9321.wcp` (versionName `3.2-f7relax2-arm64x`) | 4,321,837 | `d3825b17cb192d35f22179ed01c677352e97645f33bcb17e54c348055a898f68` |
 
 **Not run on the phone.**
+
+## Build 3: stub_rayquery, a ray query that never hits (15 Dec 2026)
+
+`patches-3.2/0003` plus `patches-3.2/dxil-spirv/0001`, which the workflow applies inside VKD3D-Proton's `subprojects/dxil-spirv` before the other patches.
+
+- **Why.** VKD3D-Proton 3.2 accepts a shader with an inline ray query (DirectX Raytracing 1.1, `RayQuery`) only at ray tracing tier 1.1, and its tier 1.1 also needs ray-tracing pipelines (`device.c`, `d3d12_device_determine_ray_tracing_tier`). No driver on this phone has them, Banners-AIO included, so such a pipeline fails with `Requested rayquery but not exposed by device.` and `E_INVALIDARG` on every driver.
+- **What it does.** Below tier 1.1, the device sets dxil-spirv's new `StubRayQuery` quirk. Each ray query then compiles to constants: `Proceed` false, nothing committed (status 0), candidate type 0, ray T `FLT_MAX`, every other value 0 or false; acceleration structures declare nothing, and no `RayQueryKHR` capability is emitted. The shader runs as if every ray missed. That is right for shadow and occlusion rays, which then light everything. It is wrong for anything that needs a hit (reflections, some AO). On a GPU with tier 1.1 nothing changes.
+- **The switch.** `VKD3D_CONFIG=hw_rayquery` keeps real ray queries on a driver with `VK_KHR_ray_query` but no ray-tracing pipelines, and warns once. Untested; no driver on this phone is known to offer `rayQuery` without pipelines.
+- **The cache.** The quirk is part of VKD3D-Proton's shader interface key, so a pipeline cache made by build 2 is not reused by build 3.
+- **One line:** `F7: build 3.2-f7relax3, ray_query=<0|1>, ray tracing tier 0x…, stub_rayquery on|off…, relax_wave_size on|off, heap0 <N> MiB.` `heap0` is the first device-local heap as the driver reports it: a size clamp in the Gamescope shim (not in this build) would show here.
+- **Tested on the bench, not on the phone.** dxil-spirv's own CLI with the quirk, on three DXC 1.8 shaders (a compute shader with a full `Proceed` loop and every getter, one using `ResourceDescriptorHeap`, a pixel shader), in four binding modes: every conversion passes `spirv-val` for Vulkan 1.3 and holds no ray-query instruction. Without the quirk the output is byte-identical to stock. VKD3D-Proton x64 builds with no warnings.

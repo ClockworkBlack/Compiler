@@ -4,7 +4,8 @@ name: F7 VKD3D-Proton build
 # imports (Settings > Contents, or the container's Graphics > VKD3D Version > Import). Runs on a push that changes
 # kit/vkd3d, or by hand. Two patch sets:
 #   kit/vkd3d/patches      v3.1: ray tracing tier 1.1 without ray-tracing pipelines (10 Dec, ccr-efbcff19)
-#   kit/vkd3d/patches-3.2  v3.2: relax_wave_size, on by default (15 Dec)
+#   kit/vkd3d/patches-3.2  v3.2: relax_wave_size, on by default (15 Dec); stub_rayquery (build 3, 15 Dec),
+#                          with its dxil-spirv half in patches-3.2/dxil-spirv/, applied inside that submodule
 # vkd3d-proton is LGPL-2.1-or-later; the exact patches and the upstream commit go with every package
 # (artifact "source", and the prerelease). A test build: nothing here has run on the phone.
 
@@ -17,14 +18,14 @@ on:
         description: "vkd3d-proton tag or commit to patch"
         default: "v3.2"
       patches:
-        description: "the kit's patch folder: patches-3.2 (relax_wave_size) or patches (v3.1 ray query)"
+        description: "the kit's patch folder: patches-3.2 (relax_wave_size, stub_rayquery) or patches (v3.1 ray query)"
         default: "patches-3.2"
       label:
         description: "a word for the package names and versionName"
-        default: "f7relax2"
+        default: "f7relax3"
       version_code:
         description: "versionCode in profile.json"
-        default: "9321"
+        default: "9322"
       publish_release:
         description: "Also attach both .wcp files to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -36,8 +37,8 @@ permissions:
 env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
-  LABEL: ${{ inputs.label || 'f7relax2' }}
-  CODE: ${{ inputs.version_code || '9321' }}
+  LABEL: ${{ inputs.label || 'f7relax3' }}
+  CODE: ${{ inputs.version_code || '9322' }}
 
 jobs:
   build:
@@ -63,6 +64,9 @@ jobs:
           git checkout "$REF"
           git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
           git log -1 --format='%H %cd %s' | tee ../upstream.txt
+          if [ -d ../compiler/kit/vkd3d/$PATCHES/dxil-spirv ]; then
+            git -C subprojects/dxil-spirv -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am "$PWD/../compiler/kit/vkd3d/$PATCHES/dxil-spirv/"*.patch
+          fi
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/$PATCHES/*.patch
           git log --oneline -3
 
@@ -98,6 +102,7 @@ jobs:
           (cd pkg && tar --owner=0 --group=0 --numeric-owner -I 'zstd -T0 -19' -cf "$GITHUB_WORKSPACE/$name.wcp" system32 profile.json)
           sha256sum "$name.wcp" | tee SHA256SUMS
           mkdir -p source && cp compiler/kit/vkd3d/$PATCHES/*.patch upstream.txt source/
+          if [ -d compiler/kit/vkd3d/$PATCHES/dxil-spirv ]; then cp -r compiler/kit/vkd3d/$PATCHES/dxil-spirv source/; fi
 
       - name: Hand the package over (refs/builds/f7-vkd3d)
         run: |
@@ -141,6 +146,9 @@ jobs:
           cd vkd3d
           git checkout "$REF"
           git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
+          if [ -d ../compiler/kit/vkd3d/$PATCHES/dxil-spirv ]; then
+            git -C subprojects/dxil-spirv -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am "$PWD/../compiler/kit/vkd3d/$PATCHES/dxil-spirv/"*.patch
+          fi
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/$PATCHES/*.patch
           git log -1 --format='%H %cd %s' | tee ../upstream.txt
 
@@ -192,6 +200,7 @@ jobs:
           (cd pkg && tar --owner=0 --group=0 --numeric-owner -I 'zstd -T0 -19' -cf "$GITHUB_WORKSPACE/$name.wcp" system32 syswow64 profile.json)
           sha256sum "$name.wcp" | tee SHA256SUMS
           mkdir -p source && cp compiler/kit/vkd3d/$PATCHES/*.patch upstream.txt machines.txt source/
+          if [ -d compiler/kit/vkd3d/$PATCHES/dxil-spirv ]; then cp -r compiler/kit/vkd3d/$PATCHES/dxil-spirv source/; fi
 
       - name: Hand the package over (refs/builds/f7-vkd3d-arm64x)
         run: |
