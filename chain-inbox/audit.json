@@ -3541,6 +3541,90 @@
    "notes": []
   },
   {
+   "id": "AOD1",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD2",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD3",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD4",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD5",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD6",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOD7",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOL1",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOL2",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOL3",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOO1",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "AOO2",
+   "where": "chain-inbox/2026-12-15-any-game-options/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -7418,6 +7502,11 @@
    "needs a label": 6,
    "nothing to fold in": 0
   },
+  "research/18-any-game-options-and-frame-generation": {
+   "ready": 3,
+   "needs a label": 2,
+   "nothing to fold in": 1
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -7521,6 +7610,11 @@
   "chain-inbox/2026-12-14-usb-gameplay-icu": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-15-any-game-options": {
+   "ready": 2,
+   "needs a label": 1,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
