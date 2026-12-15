@@ -130,6 +130,20 @@ A request for a read-only disassembly of the prepared image, the original progra
 
 The comparison with the original program needs the same range read from `game_scarlett_master.exe` on the phone (for example `xxd -s <file offset> -l 160`), which the owner or a session with the phone attached can do; the file offset is the RVA minus the section's virtual-to-raw difference.
 
+## 9. A second dump, `vodka.exe` and an incomplete upload of the game's program (15 Dec 2026, evening)
+
+The owner uploaded a newer minidump, `vodka.exe`, and two zip files meant to hold the prepared image and the original program, with another chat's reading of the game's code. None of it is in the repository.
+
+**The two zips cannot be opened.** Each is the last piece (7.7 MB, disk 6 of 6) of a split archive of 57.7 MB: the first five pieces (`.z01` to `.z05`) are missing, so neither 120 MB file unpacks, and the tail alone would cover only the file's last megabytes, past the code [inferred from the sizes]. The other chat's code readings (the `int3` and the size compare at the break, a gate that wants 0x400 free in every output buffer, an output thread waiting 100 ms on events) are therefore **not checked here** [lead].
+
+**What the new dump shows [F7]** (569,525 bytes; Wine's files in it were built on 14 Dec 23:14 UTC, so it is not a 7034 or 7035 run): the same picture as section 7. The exception record is a later access violation in `ntdll` on the game's main thread, during the crash report. One thread sleeps 1 ms from title+0x1e951bb (the audio loop), one waits from title+0x43adeda (called from +0x43add8d), `audio_client_main` runs inside the PulseAudio driver's loop, and there is again **no `audio_client_timer` thread**: no stream of Wine's was ever started. No stack holds an audio error code.
+
+**What `vodka.exe` shows [F7; doc]** (30,202,880 bytes, built 14 Dec 17:30 UTC): it carries LARP's two sound hooks for this game build (the mix's unlocking exit and the spatial-sound initializer's fallback), LARP's host list (the game's COM calls pass to the host's `ole32`, so its sound goes to Wine's `mmdevapi` with no layer of the runner's between: `crates/larp-hle/src/host.rs`, `modules/audio.rs`), and at `vodka.exe+0x85b627` a handler that only logs a breakpoint as a "first-chance exception". So the runner has no sound shim to repair, and the side to look at is Wine's sound [inferred].
+
+**What this leaves open.** With LARP's guard in place a game with *no* output runs silent (LARP's own note), yet here the audio loop idles and the buffer still fills. The likeliest reading is that the game's output set-up succeeded on Wine and the stream then never started or never called back [inferred]; which call is missing or failed is exactly what 7034's `audio.` events record, and no such run's lines have reached this session. Nothing was built.
+
+**Next, either of:** the "Sound, from F7 Wine's audio events" lines (or `session-events.jsonl`) of one run on F7 Wine 7034 or 7035; or all six pieces of one of the two archives (the prepared image is enough).
+
 ## Sources
 
 - GameNative `27468b677` (PR #2562, 4 Dec 2026) and the archives on its download host, read with `readelf -d` (data, not committed). SHA-256: `wrapper-20261204.tzst` `300cf9a5…8848`, `wrapper-v2-20261204.tzst` `afd8fed7…8497`, `wrapper-gamenative-20261212.tzst` `a6fb9e29…2557`, `wrapper-legacy-20261204.tzst` `c3b8a864…8981`, `wrapper-leegao-20261204.tzst` `fe5da21c…b6d2` (in full in patch 0089, `F7GraphicsRules.upstreamWrapperSha`).
