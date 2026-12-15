@@ -136,6 +136,30 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## VKD3D-Proton build 4, a play service, Game mode when memory is low, refusal reasons, LARP presets, version 1.4.8: patch 0093 (15 Dec 2026)
+
+**Why.** The owner's upgrade spec of 15 Dec, checked against the 7036 run's own logs first. That run [F7]: Banners-AIO listed `VK_EXT_mesh_shader`, yet LARP printed `host device: mesh shaders supported=false`; 3,967 MB was available at Play with swap full, 1,577 MB a minute later; no reason for any Direct3D 12 refusal reached a log, as GameNative runs VKD3D-Proton at `VKD3D_DEBUG=err` and VKD3D-Proton writes most reasons at WARN.
+
+**What changes:**
+
+- **VKD3D-Proton F7 build 4** (`3.2-f7relax4`, 9323; `kit/vkd3d/README.md`, Build 4) is put over any VKD3D 3.2 at every start, as build 3 was: mesh shaders without barycentrics for `vodka.exe` and `larp.exe`, and an `F7 refused (E_INVALIDARG): <reason>` line at ERR before each refusal. The launch trace copies each reason (`F7 vkd3d refused`, the first 12), VKD3D-Proton's word on mesh shaders (`F7 vkd3d mesh`) and the build line with its mesh fields (`F7 vkd3d driver`); the d3d12core.dll sync says whether build 4's marker is there.
+- **A foreground service for the whole session** (`F7PlayService`, special use): from Play to the session's end, with a quiet notification "Playing: <game>". It matters when the owner switches to another app: the game is then a foreground service, not a cached app Android ends first. No wake lock. At Play the trace also gets `F7 battery` (Unrestricted or Optimized); when Optimized and Game mode is off, a notice names Settings › Apps › GameNative F7 › Battery › Unrestricted.
+- **Game mode when memory is low.** Under 8,500 MB available at Play, Game mode runs for that session by itself if Shizuku is ready (the game's menu › Memory… › **Game mode by itself when under 8,500 MB is free at Play**, on by default). Without Shizuku a notice says how much is free. The trace line is `F7 mem guard`.
+- **ai-summary.md:** the verdict counts the refusals (`E_INVALIDARG`, `0x80070057`) and gives the first reason; section 4 lists each reason once with its count, from `wine-console.log` and `guest-stdout.log` together, and the mesh shader lines; the verdict also says whether the program saw mesh shaders and, if not, why (VKD3D-Proton's workaround, or a driver without task shaders). The guest output section adds its first 30 lines.
+- **LARP presets** (Try a set-up › Variables and launch arguments… › **Presets for LARP runners**): four sets from LARP's own `docs/environment-variables.md`, each opening the Add dialog filled in, set only on Apply: `LARP_PIPELINE_WAIT_MS=8`; `LARP_PRELOAD_THREADS=low` with `LARP_KEEP_DRAWN_PIPELINES=0`; `LARP_STALL_S=5`; `LARP_MEMORY_ORPHANS=1` (experimental in LARP's own words). Whether vodka.exe reads each one is not known.
+
+**Already true, or left out, and why:**
+
+- *TU_DEBUG without `sysmem`:* already so on the Wrapper path (the 7036 trace: `TU_DEBUG=noconform`); GameNative adds `sysmem` only for Turnip 25.2/25.3 and VirGL.
+- *No VECTORTSO and MEMCPYSETTSO under Intermediate:* GameNative's Intermediate preset already sets both to 0. The 7036 run used **Stability**, which turns them on: Edit container › Emulation › FEXCore Preset.
+- *`NTSYNC_NO_SIGUSR1_BLOCK=1`:* not read anywhere, in our Wine source or the app, so not set.
+- *`LARP_KEEP_DRAWN`, `LARP_PLACE_MOVE`:* the first is `LARP_KEEP_DRAWN_PIPELINES`; the second is not in LARP's source.
+- *"Mesh shaders supported=true on Banners-AIO at 12_1":* expected only if Banners' emulated mesh path also offers task shaders, as Direct3D 12 needs both for mesh shader tier 1; the new build line says which.
+
+**Version:** `versionName` 1.4.8, `versionCode` 37, the same signing key. It installs over 1.4.7.
+
+**Checked:** 0001–0093 apply on `c1dc119` (`git am`) and give the same tree as the build branch; `F7DiagRulesTest`, `F7GamescopeRulesTest`, `F7GraphicsRulesTest` and `F7EnvRulesTest` pass outside Gradle (71 tests). Not run on the phone.
+
 ## Files…: copy, paste and edit inside a game's container, version 1.4.7: patch 0092 (15 Dec 2026)
 
 **Why.** The owner asked to copy and paste files and folders into a container's game and home folders, update binaries and runners several files and folders at a time, and edit `.ini` files for start-up options and ordinary PC upkeep. GameNative's own Import Files takes single files only, into the game folder, C:, Documents or AppData, and nothing can be edited, renamed or deleted.

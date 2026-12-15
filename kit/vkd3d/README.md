@@ -105,4 +105,11 @@ A new release under another tag needs a new patch to the app's pins.
 - **One line, now at ERR:** `F7: build 3.2-f7relax4, mesh shader tier 0x…, (mesh 0|1, task 0|1), barycentrics native|emulated|none, ray_query=…, ray tracing tier 0x…, stub_rayquery …, relax_wave_size …, heap0 <N> MiB.` The driver line of build 2 is at ERR too, so GameNative F7 can copy both to the launch trace without changing the log level.
 - **What to look for.** In `wine-console.log`: `F7: mesh shaders kept without barycentrics` and a build line with `mesh shader tier 0x1`; in LARP's own output, `mesh shaders supported=true`. If the build line reads `task 0`, the tier stays 0 and LARP still says false: then the driver is the limit, not VKD3D-Proton.
 
+**Published (run 21, 15 Dec):** prerelease `f7-vkd3d-v3.2-f7relax4-9323-run21`, built with no compiler warnings. Both packages were downloaded and checked (`sha256sum -c`, profiles, machine types; in each `d3d12core.dll` the build line, the mesh marker, the `vodka.exe` entry and the refusal messages). GameNative F7 patch 0093 pins them:
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7relax4-x64-9323.wcp` (versionName `3.2-f7relax4`) | 2,139,142 | `71bb5cc3f9e7165707d2c47ea46af0265796b4db699838fd437b14d995a02002` |
+| `vkd3d-proton-3.2-f7relax4-arm64x-9323.wcp` (versionName `3.2-f7relax4-arm64x`) | 4,320,438 | `940409d77ac9e7a19b655d3823a7356e6185b0110567f4182ce3240db5a35e5a` |
+
 **Not run on the phone.**
