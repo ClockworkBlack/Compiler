@@ -158,6 +158,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Version:** `versionName` 1.4.8, `versionCode` 37, the same signing key. It installs over 1.4.7.
 
+**Built (run 114, 15 Dec):** `GameNative-F7-009b683-app-modern-release.apk`, 169,664,747 bytes, SHA-256 `901a963d981140ef4e302e28a73260303e5250d29ae091d648b83198cf4b5846`, from `7f0a7ad8` on `refs/builds/gamenative-f7`. It also carries 1.4.7's Files….
+
 **Checked:** 0001–0093 apply on `c1dc119` (`git am`) and give the same tree as the build branch; `F7DiagRulesTest`, `F7GamescopeRulesTest`, `F7GraphicsRulesTest` and `F7EnvRulesTest` pass outside Gradle (71 tests). Not run on the phone.
 
 ## Files…: copy, paste and edit inside a game's container, version 1.4.7: patch 0092 (15 Dec 2026)
