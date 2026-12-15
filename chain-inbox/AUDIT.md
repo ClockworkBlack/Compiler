@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 1115; pass: 1115; fail: 0.
+- Staged lines: 1121; pass: 1121; fail: 0.
 - Lines that touch an existing chain line (compare them first): 41.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -111,7 +111,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-15-gamescope-driver | 2 | 1 | 0 |
 | chain-inbox/2026-12-15-gamescope-payload | 3 | 0 | 0 |
 | chain-inbox/2026-12-15-ray-query-stub | 2 | 1 | 0 |
-| chain-inbox/2026-12-15-wrapper-loader-console | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-wrapper-loader-console | 3 | 0 | 0 |
 | chain-inbox/2026-12-15-xstate-fault | 2 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1710 | 1025 | 246 |
+| all | 1711 | 1024 | 246 |

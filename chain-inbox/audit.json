@@ -4040,43 +4040,85 @@
    "notes": []
   },
   {
+   "id": "WLD13",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLD14",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLD15",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLD16",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "WLL1",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:33",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "WLL2",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:34",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:38",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "WLL3",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:35",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:39",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "WLL4",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:36",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLL5",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:41",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "WLO1",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:42",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:47",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "WLO2",
-   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:43",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WLO3",
+   "where": "chain-inbox/2026-12-15-wrapper-loader-console/README.md:49",
    "ok": true,
    "problems": [],
    "notes": []
@@ -8259,8 +8301,8 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-15-wrapper-loader-console": {
-   "ready": 2,
-   "needs a label": 1,
+   "ready": 3,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-15-xstate-fault": {
