@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Eighty-two patches (0001–0082) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Eighty-three patches (0001–0083) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,7 +136,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
-## Variables and launch arguments in one place, and every tests-menu item on every game: patch 0082 (15 Dec 2026)
+## Variables and launch arguments in one place, and every tests-menu item on every game: patches 0082 and 0083 (15 Dec 2026)
 
 **Why.** The owner asked that every option GTA V has in the tests menu, the switcher included, be usable on any game, and for an option to set environment variables and launch arguments (a list of seven variables and a launch line came as a screenshot). The answers on frame generation ("FSR ×3") and on that list are in [report 18](../../research/18-any-game-options-and-frame-generation/README.md). **Nothing here has run on the phone.**
 
@@ -157,13 +157,15 @@ Any game's menu › **Try a set-up (F7 tests)**:
 
 GTA V's menu has 24 items, any other game's 26. GTA V's behaviour is unchanged: its program prefix is still `GTA5`, its guides and save folder the ones it had. Set-ups A–F and their driver defaults stay GTA V's; other games set the same things one at a time (Set-up… W1–W4, **Driver…**, **DirectX 12 level…**, **Graphics parts…**).
 
+**S: becomes A: (patch 0083).** GameNative mounts the game's own install folder as **A:** (it starts a game as `A:\…` and sets `WINEPATH=A:\`). A set-up written for another PC often names S:. A variable value or launch argument pasted here that names an S: path gets A: instead, unless the container has an S: drive of its own (Edit container › **Drives**); the message names what changed. **Point S: paths at A:, the game's drive** (the last line of Variables and launch arguments…) does the same to what the container already holds. Only S: is moved, and only where it starts a path (after a space, a quote, `=`, `;`, `,` or `(`).
+
 The pad is held back on another game only with **More tests…** › pad late. With Launcher memory… set and pad late off, the app only watches for the game's program and leaves the pad alone.
 
 ### How 0082 was checked
 
-- All 82 patches apply to a clean `c1dc119` with `git am`, and the result is the tree that was compiled.
+- All 83 patches apply to a clean `c1dc119` with `git am`, and the result is the tree that was compiled.
 - `:app:compileModernDebugKotlin` and `:app:compileModernDebugJavaWithJavac` pass.
-- `F7EnvRulesTest` (6) and `F7ScopeTest` (9) pass, compiled and run outside Gradle; the workflow runs both.
+- `F7EnvRulesTest` (7, the S:-to-A: rule included) and `F7ScopeTest` (9) pass, compiled and run outside Gradle; the workflow runs both.
 - Not checked: any dialog on a device; launcher memory on a launcher other than Rockstar's; Saves on a second game.
 
 ## VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, the shader model default, `d3dcompiler_47.dll`, a program that is not a Windows program: patches 0080 and 0081 (14 Dec 2026)

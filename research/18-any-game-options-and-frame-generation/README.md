@@ -47,6 +47,21 @@ Generated frames do not make a game respond faster; on a base under 30 they add 
 
 Read on 14 Dec from the project's `README.md`, `docs/environment-variables.md`, `docs/frame-generation.md` and `docs/troubleshooting-and-crashes.md` (two copies of the repository carry the same README). All [doc] unless marked. LARP runs a console build of a game on Windows; the files are the user's own dump, and none belong in this repository.
 
+**S: or A:?** The screenshot's paths are on S:. In GameNative the game's own install folder is **A:** (the app starts games as `A:\…`), so with patch 0083 the F7 app writes every S: path it is given as A:, unless the container has an S: drive of its own. The list as it reads on this phone:
+
+```
+Launch arguments:  run "A:\game\<game file>" --console series-s --execute --stream-budget 1800
+LARP_DATA_DIR=A:\Vodka\data
+LARP_CACHE_DIR=A:\Vodka\cache
+LARP_FSR_PATH=A:\Vodka\fsr
+LARP_ALLOW_NO_RT=1
+LARP_DSTORAGE_WORKERS=2
+LARP_ASYNC_COMPUTE=0      (in none of LARP's documents)
+LARP_RT_FALLBACK=no-bvh   (in none of LARP's documents)
+```
+
+This assumes the folders `game` and `Vodka` sit inside the game's install folder, the one GameNative shows for the game. If they sit elsewhere, add that folder as a drive in Edit container › **Drives** and use its letter.
+
 | Setting in the screenshot | In LARP's documents? | Where to set it in the F7 app |
 |---|---|---|
 | Launch line `run "S:\game\<game file>" --console series-s --execute --stream-budget 1800` | Yes: `larp.exe run "<game file>" --execute`, with `--console series-x` or `series-s` and `--stream-budget <MB>` | The container's program must be `larp.exe`; everything after it goes into **Variables and launch arguments…** › Launch arguments… |
@@ -64,7 +79,7 @@ Read on 14 Dec from the project's `README.md`, `docs/environment-variables.md`, 
 
 ## 4. On the phone, when wanted
 
-1. Install the F7 build with patches 0001–0082 (it replaces the build with 0001–0079).
+1. Install the F7 build with patches 0001–0083 (it replaces the build with 0001–0079).
 2. On any second game: **Try a set-up (F7 tests)** shows 26 items; GTA V shows 24.
 3. **Variables and launch arguments…** › Add or change variables…: paste two lines, Apply, then Show everything the next Play gets. Edit container › Environment must list the same two.
 4. For a runner: set its program as the container's program, the rest in Launch arguments…, start once, and send `launch-trace.txt`: the `F7 program` line says what the program is, the `F7 wine` lines which programs ran.
