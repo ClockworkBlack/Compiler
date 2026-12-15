@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v9.3.2-ports.3**](https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.3.2-ports.3) “Ship of Harkinian — 9.3.2-ports.3” · 13 Dec 2026 · 3 files
+  - Ship of Harkinian — 9.3.2-ports.3 Android, iOS, and tvOS · Fixes PR and Wind Waker HUD controller bindings when multiple controllers or partial controllers are connected. · Makes matching controller bindings follow the selected ABXY/BAYX button labels. · Preserves custom controller bindings and …
 - [**v9.3.2-ports.2**](https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.3.2-ports.2) “Ship of Harkinian — 9.3.2-ports.2” · 11 Dec 2026 · 3 files
   - Ship of Harkinian — 9.3.2-ports.2 Android, iOS, and tvOS · Adds themed controller HUDs with themed item buttons, ammo counts, D-pad items, Navi, and pause-menu prompts with optional controller bindings. · Improves gyro selection with an Enable Gyro checkbox and named gyro-capable controllers. · …
 - [**v9.3.2-ports.1**](https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.3.2-ports.1) “Ship of Harkinian — 9.3.2” · 7 Dec 2026 · 3 files
@@ -24,8 +26,6 @@
   - Downloads For most players, choose Regular SOH. It most closely follows the standard Ship of Harkinian experience. The other APKs are alternative forks for players who specifically want their changes. · Regular SOH — v9.2.3-android.14: Android port of Harbour Masters' Ship of Harkinian. Unchanged …
 - [**v9.2.3-android.14**](https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.2.3-android.14) “Ship of Harkinian Android - Touch Controls Update” · 18 Aug 2026 · 4 files
   - Downloads For most players, choose Regular SOH. It most closely follows the standard Ship of Harkinian experience. The other APKs are alternative forks for players who specifically want their changes. · Regular SOH — recommended for most players: direct port of upstream Harbour Masters · …
-- [**v9.2.3-android.13**](https://github.com/linkzenic/Shipwright-Ports/releases/tag/v9.2.3-android.13) “Ship of Harkinian Android - Touch Controls Update” · 15 Aug 2026 · 4 files
-  - Downloads For most players, choose Regular SOH. It most closely follows the standard Ship of Harkinian experience. The other APKs are alternative forks for players who specifically want their changes. · Regular SOH — recommended for most players: direct port of Upstream Harbour Masters · Celshade …
 
 ## Code the research quotes
 

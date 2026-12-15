@@ -8,6 +8,8 @@
 
 ## Releases
 
+- [**v0.15.0**](https://github.com/rexglue/rexglue-sdk/releases/tag/v0.15.0) · 13 Dec 2026 · 4 files
+  - Summary This release adds variants. One project can run several releases of a title. It adds core modules that stay loaded across a reload in the same process, title events for modules, and a module declaration in the class body. It also brings some Xenos GPU improvements. \[!CAUTION\] This release …
 - [**nightly-20261212-9882047b**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261212-9882047b) “Nightly 0.15.0-dev.g9882047b” · 13 Dec 2026 · pre-release · 3 files
   - Changes since previous nightly (1f288172): · docs(kernel): document title.update\_root as the update: mount only (9882047b) · test(app): select another variant after a reload (00ff242a) · docs(app): document the module lists as sets (4603464f) · feat(kernel): require the XAM interfaces at Connect …
 - [**nightly-20261212-1f288172**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261212-1f288172) “Nightly 0.14.0-dev.g1f288172” · 12 Dec 2026 · pre-release · 3 files
@@ -26,12 +28,9 @@
   - Changes since previous nightly (890687a8): · cicd: add workflow dispatch to all builds (e912788a) · build: update ccache to 1.2.27 (895e6dfd) · test: catch a settings reset failure in the title and console test destructors (c6a2915b) · fix(build): disable Tracy crash handler on non-Windows …
 - [**v0.13.0**](https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0) · 4 Dec 2026 · 4 files
   - Summary This release fixes many kernel, XAM, GPU and macOS issues and adds new settings, input, and filesystem features. \[!CAUTION\] This release has breaking changes. Migration steps are at the bottom. Settings · A syntax error or invalid value in a setting file now logs a warning and keeps the …
-- [**nightly-20261204-890687a8**](https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261204-890687a8) “Nightly 0.13.0-dev.g890687a8” · 4 Dec 2026 · pre-release · 3 files
-  - Changes since previous nightly (d8a4ee05): · docs: app.cache\_root meaning clarification (890687a8) · ci: take the release notes from the release pull request (4e38fc85) · fix(base): flush to disk only in settings Save, not on every host file write (798e6c87) · chore(base): raise the audio, …
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
-- [#497](https://github.com/rexglue/rexglue-sdk/pull/497) “fix(xam): don't sleep in XMPGetPlaybackController” · closed 14 Nov 2026 · matches heat
 - [#411](https://github.com/rexglue/rexglue-sdk/pull/411) “\[Feature\] Win-ARM64” · closed 13 Nov 2026 · matches d3d12-arm

@@ -64,6 +64,8 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#6238](https://github.com/FEX-Emu/FEX/pull/6238) “Implement full x86-64-v4 (AVX-512F/CD/DQ/BW/VL) support with tests” · closed 14 Dec 2026 · matches "AVX"
+- [#6237](https://github.com/FEX-Emu/FEX/pull/6237) “Implement x87 precision control for reduced precision mode” · open 14 Dec 2026 · matches "GTA"
 - [#5932](https://github.com/FEX-Emu/FEX/issues/5932) “\[Diablo II: Resurrected\]: \[fails to start\]” · open 9 Dec 2026 · matches windows-arm, "arm64ec"
 - [#5948](https://github.com/FEX-Emu/FEX/issues/5948) “Upgrade x86 CI machine to Zen 6 when a suitable platform is available” · open 1 Dec 2026 · matches "AVX"
 - [#6188](https://github.com/FEX-Emu/FEX/pull/6188) “Misc: Split RDRAND and RDSEED CPU features” · closed 30 Nov 2026 · matches adreno-830, "Oryon"

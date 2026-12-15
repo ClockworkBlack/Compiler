@@ -76,9 +76,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#137](https://github.com/GameNative/proton-wine/pull/137) “dotAGE: bounded XInput state capture in normal debug runs” · open 15 Nov 2026 · matches windows-arm, "arm64ec"
 - [#136](https://github.com/GameNative/proton-wine/pull/136) “dotAGE: bound XInput return-state diagnostics” · open 15 Nov 2026 · matches windows-arm, "arm64ec", "FEX"
 - [#134](https://github.com/GameNative/proton-wine/pull/134) “xinput: diagnose returned controller state for Alice” · open 15 Nov 2026 · matches windows-arm, "arm64ec"
-- [#131](https://github.com/GameNative/proton-wine/pull/131) “ntdll: let system calls write into RWX pages the emulator write-protected” · open 15 Nov 2026 · matches windows-arm, "arm64ec", "FEX"
-- [#130](https://github.com/GameNative/proton-wine/pull/130) “ntdll: leave the caller's stack alone on x64 syscall instructions” · open 15 Nov 2026 · matches "arm64ec"
-- [#129](https://github.com/GameNative/proton-wine/pull/129) “ntdll: keep RtlIsEcCode inside the ARM64EC code bitmap” · open 15 Nov 2026 · matches "arm64ec"
 
 ## Commits that match our words (12 commits in the window)
 
