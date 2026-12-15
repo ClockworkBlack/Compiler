@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Ninety patches (0001–0090) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Ninety-one patches (0001–0091) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,25 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Game mode: stop every app that is not essential while you play, version 1.4.6: patch 0091 (15 Dec 2026)
+
+**Why.** The owner asked for the fork to close every non-essential app when a game starts, keep them closed while it runs and protect the game. The Memory menu could already stop a hand-ticked list (patches before 0091); Game mode does it for every app the owner installed, by itself.
+
+**What it does** (`F7GameMode`, through Shizuku; nothing is disabled or uninstalled):
+
+- **At Play,** every app the owner installed (`pm list packages -3`) loses background running (Android's Restricted mode: `appops RUN_ANY_IN_BACKGROUND ignore`), then is force-stopped; then `am kill-all` ends every idle cached process, the system's included.
+- **Never stopped:** GameNative and its F7 build, Shizuku, the keyboard, the home screen, the phone and messages apps, accessibility services, notification listeners (a watch's companion app, for example) and the voice assistant, all read from the phone's settings at each start, plus the owner's own keep list. System apps are never stopped.
+- **The game is protected:** this app goes on the battery whitelist and into the active standby bucket, and Android's child-process limit is turned off (as Developer options › Disable child process restrictions does).
+- **While playing,** every 30 s any stopped app that has a process again is stopped again, and the trace says which.
+- **At the session's end** every app gets its background running back, and the whitelist and standby bucket are set back; the child-process limit stays off. If the app was closed before it could give them back, the next Play does it, or Memory… › Game mode: give back now.
+- A stopped app sends no notifications until it is opened again, so put a messenger you need on the keep list.
+
+**To use it:** Shizuku running and allowed (Memory… › How to set up Shizuku). Then a game's menu › Memory… › **Game mode at every Play** (switches on and off), **Game mode: apps to keep running…** (tick music, voice chat or a controller's app), **Game mode: what it would stop now** (the list, before you trust it), **Game mode: give back now**. The session's `trace` shows each step as `F7 game mode`.
+
+**Version:** `versionName` 1.4.6, `versionCode` 35, the same signing key. It installs over 1.4.5.
+
+**Checked:** 0001–0091 apply on `c1dc119` (`git am`). Not run on the phone.
 
 ## What became of a game's sound output, and the code at a fault, in `ai-summary.md`, version 1.4.5: patch 0090 (15 Dec 2026)
 
