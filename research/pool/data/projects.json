@@ -2162,7 +2162,26 @@
   "banana-native": {
    "commits": {
     "count": 30,
-    "matches": []
+    "matches": [
+     {
+      "date": "2026-12-15",
+      "sha": "9d7d16d4114e",
+      "title": "Merge pull request 'Start Vulkan occlusion counting on the first SAMPLES_PASSED report' (#963) from mircowuffwuff/BananaNative:vk-occlusion-first-report into android",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/9d7d16d4114e25a082f3f2772b18958203d30253",
+      "why": [
+       "\"occlusion\""
+      ]
+     },
+     {
+      "date": "2026-12-14",
+      "sha": "851916bdf8ee",
+      "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/851916bdf8ee3e91969b9a9096ea30b447bfdcf8",
+      "why": [
+       "\"occlusion\""
+      ]
+     }
+    ]
    },
    "files": {
     "android:.github/ISSUE_TEMPLATE/android_bug.yml": {
@@ -2501,12 +2520,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "6130018875f4",
+     "commit": "851916bdf8ee",
      "date": "2026-12-14",
      "path": "dm/gfx/vk_android/vka_exec.c",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Raise submission command-buffer slot ring to 64 (DM_VK_SUB_SLOTS)' (#969) from mircowuffwuff/BananaNative:vk-sub-slots-64 into android",
+     "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
     },
     "android:dm/gfx/vk_android/vka_memu.c": {
@@ -2718,12 +2737,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "6130018875f4",
-     "date": "2026-12-14",
+     "commit": "0fabaa02c8af",
+     "date": "2026-12-15",
      "path": "docs/advanced_settings.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Raise submission command-buffer slot ring to 64 (DM_VK_SUB_SLOTS)' (#969) from mircowuffwuff/BananaNative:vk-sub-slots-64 into android",
+     "title": "Merge pull request 'Read controller motion from a DSU server on Android' (#940) from JoeGeC/BananaNative:dsu-motion into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
     },
     "android:docs/agents/04-graphics.md": {
@@ -2770,12 +2789,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "8aa33a43632c",
-     "date": "2026-12-14",
+     "commit": "0fabaa02c8af",
+     "date": "2026-12-15",
      "path": "docs/agents/symptoms.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Route whole depth/stencil clears through a render pass on Qualcomm' (#966) from mircowuffwuff/BananaNative:vk-qcom-ds-clear-pass into …",
+     "title": "Merge pull request 'Read controller motion from a DSU server on Android' (#940) from JoeGeC/BananaNative:dsu-motion into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
     },
     "android:docs/env_switches.tsv": {
@@ -2791,12 +2810,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "6130018875f4",
-     "date": "2026-12-14",
+     "commit": "0fabaa02c8af",
+     "date": "2026-12-15",
      "path": "docs/env_switches.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Raise submission command-buffer slot ring to 64 (DM_VK_SUB_SLOTS)' (#969) from mircowuffwuff/BananaNative:vk-sub-slots-64 into android",
+     "title": "Merge pull request 'Read controller motion from a DSU server on Android' (#940) from JoeGeC/BananaNative:dsu-motion into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
     },
     "android:docs/guides/pc-mac-packing.md": {
@@ -2951,12 +2970,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "8aa33a43632c",
+     "commit": "851916bdf8ee",
      "date": "2026-12-14",
      "path": "docs/reference/rendering.md",
      "ref": "android",
      "status": "ok",
-     "title": "Merge pull request 'Route whole depth/stencil clears through a render pass on Qualcomm' (#966) from mircowuffwuff/BananaNative:vk-qcom-ds-clear-pass into …",
+     "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
     },
     "android:docs/reference/services.md": {
@@ -2965,12 +2984,12 @@
       "chain-inbox/pool/pool.json",
       "research/objects/sources.md"
      ],
-     "commit": "cc1296cafe62",
-     "date": "2026-12-13",
+     "commit": "9548e721ea96",
+     "date": "2026-12-15",
      "path": "docs/reference/services.md",
      "ref": "android",
      "status": "ok",
-     "title": "0400453019AA8001: Xenoblade Chronicles X: Definitive Edition - Nintendo Switch 2 Edition on Android",
+     "title": "Give each player one DSU slot",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
     },
     "android:docs/reference/shaders.md": {
@@ -4071,7 +4090,7 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "date": "2026-12-02",
+     "date": "2026-12-15",
      "kind": "issue",
      "state": "open",
      "title": "No update of banana native???",
@@ -4532,17 +4551,6 @@
    "label": "doc",
    "matches": [
     {
-     "date": "2026-12-14",
-     "key": "#963",
-     "kind": "pull",
-     "state": "open",
-     "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963",
-     "why": [
-      "\"occlusion\""
-     ]
-    },
-    {
      "date": "2026-12-13",
      "key": "#932",
      "kind": "pull",
@@ -4609,6 +4617,27 @@
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-15",
+     "key": "#963",
+     "title": "Start Vulkan occlusion counting on the first SAMPLES_PASSED report",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963",
+     "why": [
+      "\"occlusion\""
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "key": "#958",
+     "title": "Scan embedded FromSoftware CGSB shaders and skip non-shader DCX assets",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/958"
+    },
+    {
+     "date": "2026-12-15",
+     "key": "#940",
+     "title": "Read controller motion from a DSU server on Android",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/940"
+    },
     {
      "date": "2026-12-14",
      "key": "#972",
@@ -4776,24 +4805,6 @@
      "key": "#935",
      "title": "Inherit the guest creator floating-point state in CreateThread",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/935"
-    },
-    {
-     "date": "2026-12-11",
-     "key": "#934",
-     "title": "Read KPKA v4.2 hash tables before archive blocks",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/934"
-    },
-    {
-     "date": "2026-12-10",
-     "key": "#928",
-     "title": "Correct Android resolution labels for three Switch 2 games",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/928"
-    },
-    {
-     "date": "2026-12-10",
-     "key": "#927",
-     "title": "Avoid unnecessary triangle-list index compaction in Vulkan replay",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/927"
     }
    ],
    "name": "Banana Native",
@@ -4888,7 +4899,7 @@
    ],
    "repo": {
     "default_branch": "android",
-    "pushed": "2026-12-14",
+    "pushed": "2026-12-15",
     "status": "ok"
    },
    "tags": [],
@@ -9749,12 +9760,12 @@
       "research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md",
       "research/12-fold7-heat-fix/sources.md"
      ],
-     "commit": "5274828c9c9c",
-     "date": "2026-11-16",
+     "commit": "bdfc5a1207d8",
+     "date": "2026-12-14",
      "path": "src/common/settings.h",
      "ref": "master",
      "status": "ok",
-     "title": "[network] Remove old multiplayer JWT/auth/token code and fix a few bugs (#4731)",
+     "title": "[common] C++20 Named Modules port (#4883)",
      "url": "https://git.eden-emu.dev/eden-emu/eden/src/branch/master/src/common/settings.h"
     }
    },
@@ -9774,19 +9785,19 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-12-04",
+     "date": "2026-12-07",
      "kind": "pull",
      "state": "open",
-     "title": "[video_core] preserve occlusion query publication order",
+     "title": "[video_core] preserve occlusion query publication order (endermag)",
      "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4736"
     },
     "#4759": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-11-30",
+     "date": "2026-12-09",
      "kind": "pull",
-     "state": "open",
+     "state": "merged",
      "title": "[video_core] Fence counter reports left over at the end of a command list",
      "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4759"
     },
@@ -9794,9 +9805,9 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "kind": "pull",
-     "state": "open",
+     "state": "merged",
      "title": "[texture_cache] async ASTC-decode writes to an image already removed",
      "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4807"
     }
@@ -9892,7 +9903,7 @@
    ],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-05",
+    "pushed": "2026-12-15",
     "status": "ok"
    },
    "tags": [],
@@ -18660,9 +18671,9 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-12-06",
+     "date": "2026-12-12",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "Game: Lavender plants fade out as Link approaches in Hyrule Field",
      "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues/2042"
     },
@@ -18691,9 +18702,9 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "date": "2026-11-15",
+     "date": "2026-12-11",
      "kind": "issue",
-     "state": "open",
+     "state": "closed",
      "title": "Menu 3D previews show speckled/dotted holes across models (Link, Slingshot, Deku Stick)",
      "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues/584"
     }
@@ -18707,98 +18718,99 @@
    "read": true,
    "releases": [
     {
-     "date": "2026-12-06",
-     "files": 19,
-     "name": "Longshot nightly-1227-568c1307",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-16",
+     "files": 20,
+     "name": "Longshot nightly-1595-861e0447",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1595-861e0447 (2026-12-16), new since …",
      "prerelease": true,
-     "tag": "nightly-1227-568c1307",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1227-568c1307"
+     "tag": "nightly-1595-861e0447",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1595-861e0447"
     },
     {
-     "date": "2026-12-06",
-     "files": 11,
-     "name": "Longshot v4.0.0",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux the launcher's newest stable release Don't download the files below: they're the builder the launcher installs for you. --- :tada: 419 pull requests were merged in this version! What's new in …",
-     "tag": "v4.0.0",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/v4.0.0"
+     "date": "2026-12-16",
+     "files": 20,
+     "name": "Longshot nightly-1594-52c9fdf8",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1594-52c9fdf8 (2026-12-16), new since …",
+     "prerelease": true,
+     "tag": "nightly-1594-52c9fdf8",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1594-52c9fdf8"
     },
     {
-     "date": "2026-12-06",
-     "files": 17,
-     "name": "Longshot nightly-1226-6c06d981",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-16",
+     "files": 20,
+     "name": "Longshot nightly-1588-f7f7f5a2",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1588-f7f7f5a2 (2026-12-16), new since …",
      "prerelease": true,
-     "tag": "nightly-1226-6c06d981",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1226-6c06d981"
+     "tag": "nightly-1588-f7f7f5a2",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1588-f7f7f5a2"
     },
     {
-     "date": "2026-12-06",
-     "files": 17,
-     "name": "Longshot nightly-1219-4891753a",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-16",
+     "files": 20,
+     "name": "Longshot nightly-1587-c3c6161d",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1587-c3c6161d (2026-12-16), new since …",
      "prerelease": true,
-     "tag": "nightly-1219-4891753a",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1219-4891753a"
+     "tag": "nightly-1587-c3c6161d",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1587-c3c6161d"
     },
     {
-     "date": "2026-12-06",
-     "files": 17,
-     "name": "Longshot nightly-1217-74cb12ba",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1542-8517336a",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1542-8517336a (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1217-74cb12ba",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1217-74cb12ba"
+     "tag": "nightly-1542-8517336a",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1542-8517336a"
     },
     {
-     "date": "2026-12-05",
-     "files": 17,
-     "name": "Longshot nightly-1179-bb5a5682",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1539-74de38be",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1539-74de38be (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1179-bb5a5682",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1179-bb5a5682"
+     "tag": "nightly-1539-74de38be",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1539-74de38be"
     },
     {
-     "date": "2026-12-05",
-     "files": 17,
-     "name": "Longshot nightly-1158-9af476a5",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1538-d172fc0f",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1538-d172fc0f (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1158-9af476a5",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1158-9af476a5"
+     "tag": "nightly-1538-d172fc0f",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1538-d172fc0f"
     },
     {
-     "date": "2026-12-05",
-     "files": 17,
-     "name": "Longshot nightly-1123-2500534d",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1537-db977e25",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1537-db977e25 (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1123-2500534d",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1123-2500534d"
+     "tag": "nightly-1537-db977e25",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1537-db977e25"
     },
     {
-     "date": "2026-12-05",
-     "files": 17,
-     "name": "Longshot nightly-1119-7bc53f84",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1536-336ce320",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1536-336ce320 (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1119-7bc53f84",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1119-7bc53f84"
+     "tag": "nightly-1536-336ce320",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1536-336ce320"
     },
     {
-     "date": "2026-12-05",
-     "files": 17,
-     "name": "Longshot nightly-1118-3a0f7d8f",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "date": "2026-12-14",
+     "files": 20,
+     "name": "Longshot nightly-1535-72553833",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- nightly-1535-72553833 (2026-12-14), new since …",
      "prerelease": true,
-     "tag": "nightly-1118-3a0f7d8f",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1118-3a0f7d8f"
+     "tag": "nightly-1535-72553833",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1535-72553833"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-06",
+    "pushed": "2026-12-16",
     "status": "ok"
    },
    "tags": [],
@@ -20909,7 +20921,7 @@
    "releases": [],
    "repo": {
     "default_branch": "android",
-    "pushed": "2026-12-01",
+    "pushed": "2026-12-12",
     "status": "ok"
    },
    "tags": [

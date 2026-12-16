@@ -1,6 +1,242 @@
 {
  "events": [
   {
+   "date": "2026-12-16",
+   "id": "merged:banana-native:#940",
+   "section": "merged",
+   "title": "**Banana Native** merged #940 “Read controller motion from a DSU server on Android” (15 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/940"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "merged:banana-native:#958",
+   "section": "merged",
+   "title": "**Banana Native** merged #958 “Scan embedded FromSoftware CGSB shaders and skip non-shader DCX assets” (15 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/958"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "merged:banana-native:#963",
+   "section": "merged",
+   "title": "**Banana Native** merged #963 “Start Vulkan occlusion counting on the first SAMPLES\\_PASSED report” (15 Dec 2026) [doc] · matches \"occlusion\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/963"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "commit:banana-native:851916bdf8ee",
+   "section": "commit",
+   "title": "**Banana Native** commit 851916bdf8ee “Start Vulkan occlusion counting on the first SAMPLES\\_PASSED report” (14 Dec 2026) [doc] · matches \"occlusion\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/851916bdf8ee3e91969b9a9096ea30b447bfdcf8"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "commit:banana-native:9d7d16d4114e",
+   "section": "commit",
+   "title": "**Banana Native** commit 9d7d16d4114e “Merge pull request 'Start Vulkan occlusion counting on the first SAMPLES\\_PASSED report' (#963) from …” (15 Dec 2026) [doc] · matches \"occlusion\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/9d7d16d4114e25a082f3f2772b18958203d30253"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_exec.c:851916bdf8ee",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_exec.c` (android) changed: “Start Vulkan occlusion counting on the first SAMPLES\\_PASSED report” (14 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:docs/advanced_settings.tsv:0fabaa02c8af",
+   "section": "file",
+   "title": "**Banana Native** `docs/advanced_settings.tsv` (android) changed: “Merge pull request 'Read controller motion from a DSU server on Android' (#940) from …” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:docs/agents/symptoms.md:0fabaa02c8af",
+   "section": "file",
+   "title": "**Banana Native** `docs/agents/symptoms.md` (android) changed: “Merge pull request 'Read controller motion from a DSU server on Android' (#940) from …” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:docs/env_switches.tsv:0fabaa02c8af",
+   "section": "file",
+   "title": "**Banana Native** `docs/env_switches.tsv` (android) changed: “Merge pull request 'Read controller motion from a DSU server on Android' (#940) from …” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:docs/reference/rendering.md:851916bdf8ee",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/rendering.md` (android) changed: “Start Vulkan occlusion counting on the first SAMPLES\\_PASSED report” (14 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:banana-native:android:docs/reference/services.md:9548e721ea96",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/services.md` (android) changed: “Give each player one DSU slot” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "item:eden-emu-eden:#4759:merged:2026-12-09",
+   "section": "look",
+   "title": "**eden-emu/eden** #4759 “\\[video\\_core\\] Fence counter reports left over at the end of a command list”: open → **merged** (9 Dec 2026) [doc]. Cited in research/objects/sources.md. https://git.eden-emu.dev/eden-emu/eden/pulls/4759"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "item:eden-emu-eden:#4807:merged:2026-12-09",
+   "section": "look",
+   "title": "**eden-emu/eden** #4807 “\\[texture\\_cache\\] async ASTC-decode writes to an image already removed”: open → **merged** (9 Dec 2026) [doc]. Cited in research/objects/sources.md. https://git.eden-emu.dev/eden-emu/eden/pulls/4807"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:eden-emu-eden:master:src/common/settings.h:bdfc5a1207d8",
+   "section": "file",
+   "title": "**eden-emu/eden** `src/common/settings.h` (master) changed: “\\[common\\] C++20 Named Modules port (#4883)” (14 Dec 2026) [doc]. Quoted in research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md, research/12-fold7-heat-fix/sources.md. https://git.eden-emu.dev/eden-emu/eden/src/branch/master/src/common/settings.h"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1535-72553833",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1535-72553833** (pre-release) “Longshot nightly-1535-72553833” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1535-72553833"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1536-336ce320",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1536-336ce320** (pre-release) “Longshot nightly-1536-336ce320” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1536-336ce320"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1537-db977e25",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1537-db977e25** (pre-release) “Longshot nightly-1537-db977e25” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1537-db977e25"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1538-d172fc0f",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1538-d172fc0f** (pre-release) “Longshot nightly-1538-d172fc0f” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1538-d172fc0f"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1539-74de38be",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1539-74de38be** (pre-release) “Longshot nightly-1539-74de38be” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1539-74de38be"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1542-8517336a",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1542-8517336a** (pre-release) “Longshot nightly-1542-8517336a” (14 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1542-8517336a"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1587-c3c6161d",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1587-c3c6161d** (pre-release) “Longshot nightly-1587-c3c6161d” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1587-c3c6161d"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1588-f7f7f5a2",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1588-f7f7f5a2** (pre-release) “Longshot nightly-1588-f7f7f5a2” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1588-f7f7f5a2"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1594-52c9fdf8",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1594-52c9fdf8** (pre-release) “Longshot nightly-1594-52c9fdf8” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1594-52c9fdf8"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "release:magicbeandev-longshot:nightly-1595-861e0447",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1595-861e0447** (pre-release) “Longshot nightly-1595-861e0447” (16 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1595-861e0447"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "item:magicbeandev-longshot:#2042:closed:2026-12-12",
+   "section": "look",
+   "title": "**MagicBeanDev/Longshot** #2042 “Game: Lavender plants fade out as Link approaches in Hyrule Field”: open → **closed** (12 Dec 2026) [report]. Cited in research/objects/sources.md. https://git.magicbean.dev/MagicBeanDev/Longshot/issues/2042"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "item:magicbeandev-longshot:#584:closed:2026-12-11",
+   "section": "look",
+   "title": "**MagicBeanDev/Longshot** #584 “Menu 3D previews show speckled/dotted holes across models (Link, Slingshot, Deku Stick)”: open → **closed** (11 Dec 2026) [report]. Cited in research/objects/sources.md. https://git.magicbean.dev/MagicBeanDev/Longshot/issues/584",
+   "why": "Rule ocarina-picture: Ocarina's picture problems (research/objects): the flicker A/B decides whether Keep cave walls stays on (STATE open item 2)."
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:gn-gtav-legacy-fold7:f86750acfd5931fe",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:gn-fold7:83531e35c8b92bc3",
+   "section": "page",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,256 games tested** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:gn-gtav-enhanced:5941abf77c1cd077",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:gn-gtav-legacy:495cbdcfc527e702",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 183 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:fex-wiki-gtav-enhanced:0575aa9033f8a4df",
+   "section": "page",
+   "title": "**Grand Theft Auto V Enhanced - FEX-Emu Wiki** changed (the earlier text was not kept, so no line comparison) [doc] https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:pcgw-gtav:9be9a950711acbe8",
+   "section": "page",
+   "title": "**Grand Theft Auto V** changed (the earlier text was not kept, so no line comparison) [report] https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:pcgw-gtav-enhanced:7bd473735569a66c",
+   "section": "page",
+   "title": "**Grand Theft Auto V Enhanced** changed (the earlier text was not kept, so no line comparison) [report] https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:recompendium-recomps:cf321b223ea8696b",
+   "section": "page",
+   "title": "**Recomps — Recompendium** changed (the earlier text was not kept, so no line comparison) [report] https://recompendium.com/en/recomps/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:nfl-street-reborn:11e6c986f5762974",
+   "section": "page",
+   "title": "**NFL Street Reborn** changed (the earlier text was not kept, so no line comparison) [doc] https://www.nflstreetreborn.com/"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:nfl-street-reborn-blog:7eb7ca4ce6ab2e6b",
+   "section": "page",
+   "title": "**Blog · NFL Street Reborn** changed (the earlier text was not kept, so no line comparison) [doc] https://www.nflstreetreborn.com/blog"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "page:android-memory-limiter:9870dfc733c859cb",
+   "section": "page",
+   "title": "**Memory Limiter \\| Android OS core topics \\| Android Open Source Project** changed (the earlier text was not kept, so no line comparison) [doc] https://source.android.com/docs/core/perf/memory-limiter"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "news:androidauthority|https://www.androidauthority.com/motorola-razr-fold-android-17-update-us-3746598/",
+   "section": "look",
+   "title": "Android Authority: “Motorola Razr Fold’s Android 17 update is now rolling out in the US” (15 Dec 2026) [lead] · firmware https://www.androidauthority.com/motorola-razr-fold-android-17-update-us-3746598/",
+   "why": "Rule firmware: STATE: the phone runs Android 16; One UI 9 / Android 17 exists and is not installed. Do not update until a cool-start baseline exists."
+  },
+  {
+   "date": "2026-12-16",
+   "id": "news:gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/",
+   "section": "news",
+   "title": "GamingOnLinux: “GE-Proton 11-19 hotfix released to fix up missing patches” (15 Dec 2026) [lead] · translation https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/"
+  },
+  {
    "date": "2026-12-15",
    "id": "merged:banana-native:#929",
    "section": "merged",

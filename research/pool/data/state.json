@@ -1,2810 +1,4566 @@
 {
  "failing": [
   {
-   "id": "page:nfl-street-reborn",
+   "id": "p:gamenative",
    "last_ok": null,
-   "reason": "the site blocks automated reading",
-   "url": "https://www.nflstreetreborn.com/"
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/utkarshdalal/GameNative"
   },
   {
-   "id": "page:nfl-street-reborn-blog",
+   "id": "p:proton-wine",
    "last_ok": null,
-   "reason": "the site blocks automated reading",
-   "url": "https://www.nflstreetreborn.com/blog"
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/proton-wine"
+  },
+  {
+   "id": "p:fex",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/FEX-Emu/FEX"
+  },
+  {
+   "id": "p:vkd3d-proton",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/HansKristian-Work/vkd3d-proton"
+  },
+  {
+   "id": "p:dxvk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/doitsujin/dxvk"
+  },
+  {
+   "id": "p:ntsync-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/ntsync-android"
+  },
+  {
+   "id": "p:wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/wine-mirror/wine"
+  },
+  {
+   "id": "p:banners-turnip",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/The412Banner/Banners-Turnip"
+  },
+  {
+   "id": "p:adrenotools-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/K11MCH1/AdrenoToolsDrivers"
+  },
+  {
+   "id": "p:dolphin",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/dolphin-emu/dolphin"
+  },
+  {
+   "id": "p:anka-native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/EddizEge/AnkaNative"
+  },
+  {
+   "id": "p:hookshot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ItsNotRexed/Hookshot"
+  },
+  {
+   "id": "p:fex-k1r0h",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/K1r0h/FEX"
+  },
+  {
+   "id": "p:stevenmxz-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers"
+  },
+  {
+   "id": "p:droiddeck-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Droid-Deck/Drivers"
+  },
+  {
+   "id": "p:swap2-native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mamcjr/Swap2-Native"
+  },
+  {
+   "id": "p:oot-native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/P1R4N351/oot-android"
+  },
+  {
+   "id": "p:droidplay-core",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/enjoyerofslop/droidplay-core"
+  },
+  {
+   "id": "p:hokkaido",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/pavelgajdo/Hokkaido"
+  },
+  {
+   "id": "p:recompia",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Dittobyte/Recompia"
+  },
+  {
+   "id": "p:longshot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/longshot-hookshot/Longshot-Ocarina-Recomp"
+  },
+  {
+   "id": "p:heylisten",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Sacrappy/HeyListen"
+  },
+  {
+   "id": "p:zelda64recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Zelda64Recomp/Zelda64Recomp"
+  },
+  {
+   "id": "p:zelda64recomp-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/linkzenic/Zelda64Recomp-Android"
+  },
+  {
+   "id": "p:shipwright-ports",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/linkzenic/Shipwright-Ports"
+  },
+  {
+   "id": "p:oot-recompiled",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/JonB-Dev/oot-recompiled"
+  },
+  {
+   "id": "p:jfg-recompiled",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/VibinToast/JetForceGemini-Recompiled"
+  },
+  {
+   "id": "p:roadrash64",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/linkssy2/RoadRash64Recompiled"
+  },
+  {
+   "id": "p:wcw-nwo-world-tour",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/jessetbh/WCWvsNWOWorldTourRecomp"
+  },
+  {
+   "id": "p:lamborghini-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/alondero/automobililamborghini-recomp"
+  },
+  {
+   "id": "p:unleashed-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/hedge-dev/UnleashedRecomp"
+  },
+  {
+   "id": "p:unleashed-recomp-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/SansNope/UnleashedRecomp-Android"
+  },
+  {
+   "id": "p:rexglue-sdk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/rexglue/rexglue-sdk"
+  },
+  {
+   "id": "p:n64recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/N64Recomp/N64Recomp"
+  },
+  {
+   "id": "p:9klips-gta-v",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/9klips/GTA-V"
+  },
+  {
+   "id": "p:aanze-wow-arm64-armada",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aanze/wow-arm64-armada"
+  },
+  {
+   "id": "p:adesyaefull-winlatormaliplus",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/adesyaefull/WinlatorMaliPlus"
+  },
+  {
+   "id": "p:agnostic-apollo-android-docs",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/agnostic-apollo/Android-Docs"
+  },
+  {
+   "id": "p:aidencantcode-switchunative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aidencantcode/SwitchUNative"
+  },
+  {
+   "id": "p:airidosas252-turnip-patches",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/airidosas252/turnip-patches"
+  },
+  {
+   "id": "p:android-adpf-unreal-plugin",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/android/adpf-unreal-plugin"
+  },
+  {
+   "id": "p:android-games-samples",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/android/games-samples"
+  },
+  {
+   "id": "p:android-ndk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/android/ndk"
+  },
+  {
+   "id": "p:ant0-blase-gekkoaot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ant0-blase/GekkoAOT"
+  },
+  {
+   "id": "p:aosp-mirror-platform_build",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aosp-mirror/platform_build"
+  },
+  {
+   "id": "p:aosp-mirror-platform_frameworks_base",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aosp-mirror/platform_frameworks_base"
+  },
+  {
+   "id": "p:aosp-mirror-platform_packages_apps_settings",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_Settings"
+  },
+  {
+   "id": "p:aosp-mirror-platform_system_core",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/aosp-mirror/platform_system_core"
+  },
+  {
+   "id": "p:arcanite24-pinyon-shift",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/arcanite24/pinyon-shift"
+  },
+  {
+   "id": "p:arihany-winlatorwcphub",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Arihany/WinlatorWCPHub"
+  },
+  {
+   "id": "p:arm-accuracy-super-resolution-generic-library",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/arm/accuracy-super-resolution-generic-library"
+  },
+  {
+   "id": "p:artixforliving-frameguard",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ArtixForLiving/FrameGuard"
+  },
+  {
+   "id": "p:asadsi-ocarina-of-time-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/AsadSi/ocarina-of-time-recomp"
+  },
+  {
+   "id": "p:athei-mach9",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/athei/mach9"
+  },
+  {
+   "id": "p:azahar-emu-azahar",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/azahar-emu/azahar"
+  },
+  {
+   "id": "p:azkali-phosh-termux-gpu",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Azkali/phosh-termux-gpu"
+  },
+  {
+   "id": "p:baldurk-renderdoc",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/baldurk/renderdoc"
+  },
+  {
+   "id": "p:beginor-nx-native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/beginor/nx-native"
+  },
+  {
+   "id": "p:bevyengine-bevy",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/bevyengine/bevy"
+  },
+  {
+   "id": "p:bottlesdevs-bottles",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/bottlesdevs/Bottles"
+  },
+  {
+   "id": "p:brunodev85-winlator",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/brunodev85/winlator"
+  },
+  {
+   "id": "p:bryanthaboi-gen1recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/bryanthaboi/gen1recomp"
+  },
+  {
+   "id": "p:busung-dev-root-my-galaxy",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/BuSung-dev/Root-My-Galaxy"
+  },
+  {
+   "id": "p:bylaws-libadrenotools",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/bylaws/libadrenotools"
+  },
+  {
+   "id": "p:bylaws-liblinkernsbypass",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/bylaws/liblinkernsbypass"
+  },
+  {
+   "id": "p:c1nderc0ated-dcx-neo",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/C1nderC0ated/DCX-neo"
+  },
+  {
+   "id": "p:carsongoodwin32-rosetta2_avx_dive",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/carsongoodwin32/rosetta2_avx_dive"
+  },
+  {
+   "id": "p:catapult-project-catapult",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/catapult-project/catapult"
+  },
+  {
+   "id": "p:chaotic-cx-mesa-mirror",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/chaotic-cx/mesa-mirror"
+  },
+  {
+   "id": "p:codebuffai-freebuff",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/CodebuffAI/freebuff"
+  },
+  {
+   "id": "p:coop-deluxe-sm64coopdx",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/coop-deluxe/sm64coopdx"
+  },
+  {
+   "id": "p:cranebeaker-coop-anything",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/cranebeaker/coop-anything"
+  },
+  {
+   "id": "p:crueter-gamehub-8elite-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/crueter/GameHub-8Elite-Drivers"
+  },
+  {
+   "id": "p:darkaxt-shipwright-android-dual-screen-bleeding-edge",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge"
+  },
+  {
+   "id": "p:deathkhan-nx2android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/DeathKhan/nx2android"
+  },
+  {
+   "id": "p:deaththoughts-oneos-test",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/DeathThoughts/OneOS-test"
+  },
+  {
+   "id": "p:digger1955-dxvk-gplall",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Digger1955/dxvk-gplall"
+  },
+  {
+   "id": "p:dji-sdk-mobile-sdk-android-v5",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/dji-sdk/Mobile-SDK-Android-V5"
+  },
+  {
+   "id": "p:doctormckay-node-steam-user",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/DoctorMcKay/node-steam-user"
+  },
+  {
+   "id": "p:doitsujin-dxbc-spirv",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/doitsujin/dxbc-spirv"
+  },
+  {
+   "id": "p:dreamucxe-gamecore",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Dreamucxe/GameCore"
+  },
+  {
+   "id": "p:droid-deck-droiddeck",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Droid-Deck/DroidDeck"
+  },
+  {
+   "id": "p:droid-deck-droiddeck-proton",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Droid-Deck/DroidDeck-Proton"
+  },
+  {
+   "id": "p:dubrowgn-wattz",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/dubrowgn/wattz"
+  },
+  {
+   "id": "p:ducvd89-bloodframe",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ducvd89/bloodframe"
+  },
+  {
+   "id": "p:edde746-plezy",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/edde746/plezy"
+  },
+  {
+   "id": "p:eddizege-anka",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/EddizEge/Anka"
+  },
+  {
+   "id": "p:eden-emulator-gamehub-8elite-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/eden-emulator/GameHub-8Elite-Drivers"
+  },
+  {
+   "id": "p:eden-emulator-issue-reports",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/eden-emulator/Issue-Reports"
+  },
+  {
+   "id": "p:eden-emulator-mirror",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/eden-emulator/mirror"
+  },
+  {
+   "id": "p:evilmfkr-hookshot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/evilmfkr/Hookshot"
+  },
+  {
+   "id": "p:faux123-turnip-faux123-driver",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/faux123/turnip-faux123-driver"
+  },
+  {
+   "id": "p:flightlessmango-mangohud",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/flightlessmango/MangoHud"
+  },
+  {
+   "id": "p:fortifying-nfsmw-recompiled-mobile",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/fortifying/nfsmw-recompiled-mobile"
+  },
+  {
+   "id": "p:frankbarretta-lsfg-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/FrankBarretta/LSFG-Android"
+  },
+  {
+   "id": "p:frankea-whisky",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/frankea/Whisky"
+  },
+  {
+   "id": "p:frenklinfish-banananative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/FrenklinFish/BananaNative"
+  },
+  {
+   "id": "p:gamehublite-gamehub-oss",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/gamehublite/gamehub-oss"
+  },
+  {
+   "id": "p:gamenative-fex",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/FEX"
+  },
+  {
+   "id": "p:gamenative-gamescope",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/gamescope"
+  },
+  {
+   "id": "p:gamenative-lsfg-vk-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/lsfg-vk-android"
+  },
+  {
+   "id": "p:gamenative-mesa",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GameNative/mesa"
+  },
+  {
+   "id": "p:ggml-org-llama.cpp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+   "id": "p:ggml-org-whisper.cpp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ggml-org/whisper.cpp"
+  },
+  {
+   "id": "p:google-ai-edge-litert",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/google-ai-edge/LiteRT"
+  },
+  {
+   "id": "p:google-agi",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/google/agi"
+  },
+  {
+   "id": "p:google-perfetto",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/google/perfetto"
+  },
+  {
+   "id": "p:gorhanhee-android_kernel_samsung_sm8750_pa2q",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q"
+  },
+  {
+   "id": "p:gpuopen-drivers-amdvlk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GPUOpen-Drivers/AMDVLK"
+  },
+  {
+   "id": "p:grapheneos-platform_build_release",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GrapheneOS/platform_build_release"
+  },
+  {
+   "id": "p:grapheneos-platform_frameworks_native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/GrapheneOS/platform_frameworks_native"
+  },
+  {
+   "id": "p:hedge-dev-hedgemodmanager",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/hedge-dev/HedgeModManager"
+  },
+  {
+   "id": "p:hedge-dev-xenonrecomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/hedge-dev/XenonRecomp"
+  },
+  {
+   "id": "p:helloklf-scheduler",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/helloklf/scheduler"
+  },
+  {
+   "id": "p:home-assistant-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/home-assistant/android"
+  },
+  {
+   "id": "p:hrydgard-ppsspp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/hrydgard/ppsspp"
+  },
+  {
+   "id": "p:iannitram-acnh-universal",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/iannitram/ACNH-Universal"
+  },
+  {
+   "id": "p:iannitram-gamenative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/iannitram/GameNative"
+  },
+  {
+   "id": "p:igawa6-peanuts-native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/igawa6/peanuts-native"
+  },
+  {
+   "id": "p:igorcv88-dfreroot-s25u",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/igorcv88/DFReroot-S25U"
+  },
+  {
+   "id": "p:jhaizhou-ops-s2arm",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/jhaizhou-ops/S2Arm"
+  },
+  {
+   "id": "p:jostinvaron-substrateos-s25",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/JostinVaron/substrateos-s25"
+  },
+  {
+   "id": "p:juanfunkin-shipwrightandroid",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/JuanFunkin/ShipwrightAndroid"
+  },
+  {
+   "id": "p:juliuspinsker-gamenative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/JuliusPinsker/GameNative"
+  },
+  {
+   "id": "p:k1r0h-fex-xla",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/K1r0h/FEX-xla"
+  },
+  {
+   "id": "p:kaminofilms-banananative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/kaminofilms/BananaNative"
+  },
+  {
+   "id": "p:khronosgroup-spirv-registry",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/KhronosGroup/SPIRV-Registry"
+  },
+  {
+   "id": "p:khronosgroup-vulkan-docs",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/KhronosGroup/Vulkan-Docs"
+  },
+  {
+   "id": "p:khronosgroup-vulkan-headers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/KhronosGroup/Vulkan-Headers"
+  },
+  {
+   "id": "p:khronosgroup-vulkan-loader",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/KhronosGroup/Vulkan-Loader"
+  },
+  {
+   "id": "p:kingdariusstim-lswtcs-360-to-switch-port",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/KingDariusStim/LSWTCS-360-to-Switch-Port"
+  },
+  {
+   "id": "p:kite7928-nxnativecc",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Kite7928/nxnativecc"
+  },
+  {
+   "id": "p:leggettc18-oot-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/leggettc18/oot-recomp"
+  },
+  {
+   "id": "p:leodas-code-gtav-config",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Leodas-code/GTAV-Config"
+  },
+  {
+   "id": "p:lfdevs-mesa-for-android-container",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/lfdevs/mesa-for-android-container"
+  },
+  {
+   "id": "p:lfdevs-termux-packages",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/lfdevs/termux-packages"
+  },
+  {
+   "id": "p:lineageos-android_art",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_art"
+  },
+  {
+   "id": "p:lineageos-android_build_release",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_build_release"
+  },
+  {
+   "id": "p:lineageos-android_device_google_caimito",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_device_google_caimito"
+  },
+  {
+   "id": "p:lineageos-android_device_oneplus_sm8750-common",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_device_oneplus_sm8750-common"
+  },
+  {
+   "id": "p:lineageos-android_device_qcom_sepolicy_vndr",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_device_qcom_sepolicy_vndr"
+  },
+  {
+   "id": "p:lineageos-android_frameworks_base",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_frameworks_base"
+  },
+  {
+   "id": "p:lineageos-android_frameworks_native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_frameworks_native"
+  },
+  {
+   "id": "p:lineageos-android_hardware_interfaces",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_hardware_interfaces"
+  },
+  {
+   "id": "p:lineageos-android_kernel_oneplus_sm8250",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_kernel_oneplus_sm8250"
+  },
+  {
+   "id": "p:lineageos-android_kernel_oneplus_sm8750-devicetrees",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees"
+  },
+  {
+   "id": "p:lineageos-android_kernel_oneplus_sm8750-modules",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_kernel_oneplus_sm8750-modules"
+  },
+  {
+   "id": "p:lineageos-android_kernel_qcom_sm8750-devicetrees",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_kernel_qcom_sm8750-devicetrees"
+  },
+  {
+   "id": "p:lineageos-android_packages_apps_settings",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_packages_apps_Settings"
+  },
+  {
+   "id": "p:lineageos-android_packages_modules_adb",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_packages_modules_adb"
+  },
+  {
+   "id": "p:lineageos-android_system_sepolicy",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/LineageOS/android_system_sepolicy"
+  },
+  {
+   "id": "p:llvm-llvm-project",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/llvm/llvm-project"
+  },
+  {
+   "id": "p:loopnull3-hokkaido",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/loopnull3/Hokkaido"
+  },
+  {
+   "id": "p:loopnull3-loopnull2",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/loopnull3/loopnull2"
+  },
+  {
+   "id": "p:lz4-lz4",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/lz4/lz4"
+  },
+  {
+   "id": "p:mahmutaunal-adaptive-hz",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mahmutaunal/Adaptive-Hz"
+  },
+  {
+   "id": "p:mamcjr-swap2-turnip",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mamcjr/Swap2-Turnip"
+  },
+  {
+   "id": "p:maniscat2-sm64coopdx",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ManIsCat2/sm64coopdx"
+  },
+  {
+   "id": "p:mastag-linux-cachyos-bc250",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MastaG/linux-cachyos-bc250"
+  },
+  {
+   "id": "p:maxjivi05-ps3native",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/maxjivi05/PS3Native"
+  },
+  {
+   "id": "p:metalsharp-metalsharp-wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/metalsharp/MetalSharp-Wine"
+  },
+  {
+   "id": "p:methanepowered-methanekit",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MethanePowered/MethaneKit"
+  },
+  {
+   "id": "p:microsoft-directx-headers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/microsoft/DirectX-Headers"
+  },
+  {
+   "id": "p:microsoftdocs-sdk-api",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MicrosoftDocs/sdk-api"
+  },
+  {
+   "id": "p:mihsian77-wine-proton-builder",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mihsian77/wine-proton-builder"
+  },
+  {
+   "id": "p:misobadev-neostation-frontend",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/misobadev/neostation-frontend"
+  },
+  {
+   "id": "p:misteralex95-xrecomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MisterAlex95/Xrecomp"
+  },
+  {
+   "id": "p:mobdon-rustcube",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mobdon/RustCube"
+  },
+  {
+   "id": "p:mohitkyadav-gta-v-fps-fix-patch",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/mohitkyadav/GTA-V-FPS-fix-Patch"
+  },
+  {
+   "id": "p:mrpurple666-purple-turnip",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MrPurple666/purple-turnip"
+  },
+  {
+   "id": "p:mythosofs-orchid",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/MythosOfs/Orchid"
+  },
+  {
+   "id": "p:n64hub-oot-recompiled-web",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/n64hub/oot-recompiled-web"
+  },
+  {
+   "id": "p:niceandeevee-gamenative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/niceandeevee/GameNative"
+  },
+  {
+   "id": "p:notrexed-hookshot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/NotRexed/Hookshot"
+  },
+  {
+   "id": "p:novaoot-oot-pc",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/NovaOOT/OOT-PC"
+  },
+  {
+   "id": "p:official-stockfish-stockfish",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/official-stockfish/Stockfish"
+  },
+  {
+   "id": "p:optiscaler-optiscaler",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/optiscaler/OptiScaler"
+  },
+  {
+   "id": "p:otpr26-ocarina-retuned",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/OTPR26/Ocarina-ReTuned"
+  },
+  {
+   "id": "p:pancaketas-lsfg-vk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/PancakeTAS/lsfg-vk"
+  },
+  {
+   "id": "p:pareshvpk-bhashabridgev4-arm-ai-optimization",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/pareshvpk/BhashaBridgeV4-ARM-AI-Optimization"
+  },
+  {
+   "id": "p:pepelespooder-proton-arm64-nightlies",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Pepelespooder/proton-arm64-nightlies"
+  },
+  {
+   "id": "p:petarkirov-sparkles",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/PetarKirov/sparkles"
+  },
+  {
+   "id": "p:peterknecht93-samsungsiopcrypt",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/PeterKnecht93/SamsungSIOPCrypt"
+  },
+  {
+   "id": "p:phforner0-xendroid-plus",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/phforner0/Xendroid-Plus"
+  },
+  {
+   "id": "p:picklehik3-tlstore",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/PickleHik3/tlstore"
+  },
+  {
+   "id": "p:piperella-piperella-turnip",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Piperella/Piperella-Turnip"
+  },
+  {
+   "id": "p:pipetto-crypto-mesa",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Pipetto-crypto/mesa"
+  },
+  {
+   "id": "p:pixl27-projectrelink",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/pixl27/ProjectReLink"
+  },
+  {
+   "id": "p:praydog-reframework",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/praydog/REFramework"
+  },
+  {
+   "id": "p:prodante69-gamenative67",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ProDanTe69/GameNative67"
+  },
+  {
+   "id": "p:producdevity-gamehub-lite",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Producdevity/gamehub-lite"
+  },
+  {
+   "id": "p:ptitseb-box64",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ptitSeb/box64"
+  },
+  {
+   "id": "p:pythonlover02-dxvk-sarek",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/pythonlover02/DXVK-Sarek"
+  },
+  {
+   "id": "p:qemu-qemu",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/qemu/qemu"
+  },
+  {
+   "id": "p:qualcomm-linux-kgsl",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/qualcomm-linux/kgsl"
+  },
+  {
+   "id": "p:ravindu644--android_kernel_sm_s931b",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ravindu644/-android_kernel_sm_s931b"
+  },
+  {
+   "id": "p:rdevz-ph-fps-meter-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/rdevz-ph/FPS-Meter-Android"
+  },
+  {
+   "id": "p:retrodeck-es-de",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/RetroDECK/ES-DE"
+  },
+  {
+   "id": "p:rinto02-re5-android-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Rinto02/RE5-Android-Recomp"
+  },
+  {
+   "id": "p:robzombie91-gcn-recomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/robzombie91/gcn-recomp"
+  },
+  {
+   "id": "p:rt64-rt64",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/rt64/rt64"
+  },
+  {
+   "id": "p:ruban0-banananative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ruban0/BananaNative"
+  },
+  {
+   "id": "p:sabamdarif-termux-desktop",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sabamdarif/termux-desktop"
+  },
+  {
+   "id": "p:sargunv-orbis",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sargunv/orbis"
+  },
+  {
+   "id": "p:sebsth-fex",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sebsth/FEX"
+  },
+  {
+   "id": "p:seedds-nxnative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/seedds/nxnative"
+  },
+  {
+   "id": "p:shader-slang-slang",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/shader-slang/slang"
+  },
+  {
+   "id": "p:shamonj03-banananative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/shamonj03/BananaNative"
+  },
+  {
+   "id": "p:shineex1-a8xx-mesa-turnip",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ShineeX1/A8xx-Mesa-Turnip"
+  },
+  {
+   "id": "p:shirai91-nx2android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/shirai91/nx2android"
+  },
+  {
+   "id": "p:shizcalev-quiver-launcher",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ShizCalev/quiver-launcher"
+  },
+  {
+   "id": "p:sikarugir-app-sikarugir",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Sikarugir-App/Sikarugir"
+  },
+  {
+   "id": "p:simdjson-simdjson",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/simdjson/simdjson"
+  },
+  {
+   "id": "p:slickdaddyy-gamehub-oss",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/slickdaddyy/gamehub-oss"
+  },
+  {
+   "id": "p:slopization-wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/slopization/wine"
+  },
+  {
+   "id": "p:snapdragongamestudios-adreno-neural-fusion",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/SnapdragonGameStudios/adreno-neural-fusion"
+  },
+  {
+   "id": "p:snapdragongamestudios-snapdragon-gsr",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/SnapdragonGameStudios/snapdragon-gsr"
+  },
+  {
+   "id": "p:sodrooome-debloat-samsung-and-genshin",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sodrooome/debloat-samsung-and-genshin"
+  },
+  {
+   "id": "p:solarwolf07-dualkinian",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/solarwolf07/Dualkinian"
+  },
+  {
+   "id": "p:sp00nznet-ikaruga",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sp00nznet/ikaruga"
+  },
+  {
+   "id": "p:sp00nznet-rt64",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sp00nznet/rt64"
+  },
+  {
+   "id": "p:sp00nznet-ww",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/sp00nznet/ww"
+  },
+  {
+   "id": "p:spacefarergames-redtunic",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/spacefarergames/RedTunic"
+  },
+  {
+   "id": "p:sporif-dxvk-async",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Sporif/dxvk-async"
+  },
+  {
+   "id": "p:stenzek-duckstation",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/stenzek/duckstation"
+  },
+  {
+   "id": "p:stevenmxz-winlator-ludashi",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/StevenMXZ/Winlator-Ludashi"
+  },
+  {
+   "id": "p:tangerineturtle1-nx2navi",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/tangerineturtle1/NX2navi"
+  },
+  {
+   "id": "p:tapiocafox-daijishou",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/TapiocaFox/Daijishou"
+  },
+  {
+   "id": "p:tarikbc-gtav-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/tarikbc/gtav-android"
+  },
+  {
+   "id": "p:termux-termux-packages",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/termux/termux-packages"
+  },
+  {
+   "id": "p:the-gekko-gekko-adb",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/The-Gekko/gekko-adb"
+  },
+  {
+   "id": "p:the412banner-bannerlator",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/The412Banner/Bannerlator"
+  },
+  {
+   "id": "p:the412banner-nightlies",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/The412Banner/Nightlies"
+  },
+  {
+   "id": "p:the412banner-proton-wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/The412Banner/proton-wine"
+  },
+  {
+   "id": "p:thebcd69-bcd-games",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/thebcd69/bcd-games"
+  },
+  {
+   "id": "p:torvalds-linux",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/torvalds/linux"
+  },
+  {
+   "id": "p:utkarshdalal-fex",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/utkarshdalal/FEX"
+  },
+  {
+   "id": "p:utkarshdalal-gamenative-landing-page",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/utkarshdalal/gamenative-landing-page"
+  },
+  {
+   "id": "p:utkarshdalal-vkd3d-proton",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/utkarshdalal/vkd3d-proton"
+  },
+  {
+   "id": "p:valvesoftware-dxvk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ValveSoftware/dxvk"
+  },
+  {
+   "id": "p:valvesoftware-proton",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ValveSoftware/Proton"
+  },
+  {
+   "id": "p:valvesoftware-wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ValveSoftware/wine"
+  },
+  {
+   "id": "p:vauzi-17-proton-wine",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Vauzi-17/proton-wine"
+  },
+  {
+   "id": "p:vita3k-vita3k",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Vita3K/Vita3K"
+  },
+  {
+   "id": "p:waterdish-shipwright-android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Waterdish/Shipwright-Android"
+  },
+  {
+   "id": "p:wcandillon-react-native-skia",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/wcandillon/react-native-skia"
+  },
+  {
+   "id": "p:weab-chan-freedreno_turnip-ci",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/Weab-chan/freedreno_turnip-CI"
+  },
+  {
+   "id": "p:whitebelyash-adrenotoolsdrivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/whitebelyash/AdrenoToolsDrivers"
+  },
+  {
+   "id": "p:whitebelyash-freedreno_turnip-ci",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/whitebelyash/freedreno_turnip-CI"
+  },
+  {
+   "id": "p:whitebelyash-mesa-tu8",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/whitebelyash/mesa-tu8"
+  },
+  {
+   "id": "p:whitebelyash-mesa-unified",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/whitebelyash/mesa-unified"
+  },
+  {
+   "id": "p:wiki-doitsujin",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/wiki/doitsujin"
+  },
+  {
+   "id": "p:winebox64-winlator",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/winebox64/winlator"
+  },
+  {
+   "id": "p:winnative-emu-components",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/WinNative-Emu/Components"
+  },
+  {
+   "id": "p:winnative-emu-drivers",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/WinNative-Emu/Drivers"
+  },
+  {
+   "id": "p:winnative-emu-winnative",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/WinNative-Emu/WinNative"
+  },
+  {
+   "id": "p:wintersnowfall-d7vk",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/WinterSnowfall/d7vk"
+  },
+  {
+   "id": "p:xdanfr-raymanoriginsrecomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/XDanfr/RaymanOriginsRecomp"
+  },
+  {
+   "id": "p:xlulx-droiddeck-proton",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/xlulx/DroidDeck-Proton"
+  },
+  {
+   "id": "p:yoshirodriguez-longshot",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/YoshiRodriguez/Longshot"
+  },
+  {
+   "id": "p:yurnayt-yurnlator",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/YurNayt/YurNLator"
+  },
+  {
+   "id": "p:zeldawwhdrecomp-zeldawwhdrecomp",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp"
+  },
+  {
+   "id": "p:zfitness-gow3_android",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zFitness/gow3_android"
+  },
+  {
+   "id": "p:zfitness-nixport",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zFitness/nixport"
+  },
+  {
+   "id": "p:zfitness-nx2androidx",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zFitness/nx2androidX"
+  },
+  {
+   "id": "p:zoerakk-qualcomm-adreno-driver",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zoerakk/qualcomm-adreno-driver"
+  },
+  {
+   "id": "p:zorrobyte-razr-fold-2026-lindroid",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zorrobyte/razr-fold-2026-lindroid"
+  },
+  {
+   "id": "p:zortos293-lichii",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://github.com/zortos293/Lichii"
+  },
+  {
+   "id": "p:ph42on-dxvk-gplasync",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://gitlab.com/Ph42oN/dxvk-gplasync"
   }
  ],
- "last_run": "2026-12-15T07:32:36+00:00",
- "rendered": "2026-12-15T07:33:41+00:00",
+ "last_run": "2026-12-16T04:53:43+00:00",
+ "rendered": "2026-12-16T05:00:59+00:00",
  "sources": {
   "feed:9to5google": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "feed:android-developers-blog": {
-   "last_ok": "2026-12-15T07:02:45+00:00",
+   "last_ok": "2026-12-16T04:31:30+00:00",
    "status": "ok"
   },
   "feed:androidauthority": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "feed:fex-blog": {
-   "last_ok": "2026-12-15T07:02:46+00:00",
+   "last_ok": "2026-12-16T04:31:31+00:00",
    "status": "ok"
   },
   "feed:gamingonlinux": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "feed:phoronix": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "feed:sammyfans": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "feed:xda": {
-   "last_ok": "2026-12-15T07:02:36+00:00",
+   "last_ok": "2026-12-16T04:31:25+00:00",
    "status": "ok"
   },
   "fw:sm-f966u1": {
-   "last_ok": "2026-12-15T07:02:39+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "links:9to5google.com": {
-   "last_ok": "2026-12-15T07:05:27+00:00",
+   "last_ok": "2026-12-16T04:31:54+00:00",
    "status": "ok"
   },
   "links:abit.ee": {
-   "last_ok": "2026-12-15T07:05:27+00:00",
+   "last_ok": "2026-12-16T04:31:54+00:00",
    "status": "ok"
   },
   "links:adaptiva.com": {
-   "last_ok": "2026-12-15T07:05:27+00:00",
+   "last_ok": "2026-12-16T04:31:56+00:00",
    "status": "ok"
   },
   "links:allrecomps.com": {
-   "last_ok": "2026-12-15T07:05:30+00:00",
+   "last_ok": "2026-12-16T04:31:57+00:00",
    "status": "ok"
   },
   "links:android-developers.googleblog.com": {
-   "last_ok": "2026-12-15T07:05:31+00:00",
+   "last_ok": "2026-12-16T04:31:58+00:00",
    "status": "ok"
   },
   "links:android.gadgethacks.com": {
-   "last_ok": "2026-12-15T07:05:31+00:00",
+   "last_ok": "2026-12-16T04:32:00+00:00",
    "status": "ok"
   },
   "links:android.googlesource.com": {
-   "status": "partial (api full): 46 new / 46 seen (time budget)"
+   "last_ok": "2026-12-16T04:32:01+00:00",
+   "status": "ok"
   },
   "links:android.ithome.com": {
-   "last_ok": "2026-12-15T07:05:37+00:00",
+   "last_ok": "2026-12-16T04:32:02+00:00",
    "status": "ok"
   },
   "links:androidauthority.com": {
-   "last_ok": "2026-12-15T07:05:38+00:00",
+   "last_ok": "2026-12-16T04:32:03+00:00",
    "status": "ok"
   },
   "links:androidperformance.com": {
-   "last_ok": "2026-12-15T07:05:41+00:00",
+   "last_ok": "2026-12-16T04:32:06+00:00",
    "status": "ok"
   },
   "links:aop3d.com": {
-   "last_ok": "2026-12-15T07:05:44+00:00",
+   "last_ok": "2026-12-16T04:32:07+00:00",
    "status": "ok"
   },
   "links:apkpure.com": {
-   "last_ok": "2026-12-15T07:05:47+00:00",
+   "last_ok": "2026-12-16T04:32:09+00:00",
    "status": "ok"
   },
   "links:ar5iv.labs.arxiv.org": {
-   "last_ok": "2026-12-15T07:05:50+00:00",
+   "last_ok": "2026-12-16T04:32:10+00:00",
    "status": "ok"
   },
   "links:arbinkumarmahara.com.np": {
-   "last_ok": "2026-12-15T07:05:54+00:00",
+   "last_ok": "2026-12-16T04:32:12+00:00",
    "status": "ok"
   },
   "links:arch.readthedocs.io": {
-   "last_ok": "2026-12-15T07:05:57+00:00",
+   "last_ok": "2026-12-16T04:32:13+00:00",
    "status": "ok"
   },
   "links:arda.pw": {
-   "last_ok": "2026-12-15T07:06:00+00:00",
+   "last_ok": "2026-12-16T04:32:15+00:00",
    "status": "ok"
   },
   "links:armsx3.com": {
-   "last_ok": "2026-12-15T07:06:03+00:00",
+   "last_ok": "2026-12-16T04:32:16+00:00",
    "status": "ok"
   },
   "links:arxiv.org": {
-   "last_ok": "2026-12-15T07:06:06+00:00",
+   "last_ok": "2026-12-16T04:32:19+00:00",
    "status": "ok"
   },
   "links:asawicki.info": {
-   "last_ok": "2026-12-15T07:06:13+00:00",
+   "last_ok": "2026-12-16T04:32:19+00:00",
    "status": "ok"
   },
   "links:aur.archlinux.org": {
-   "last_ok": "2026-12-15T07:06:16+00:00",
+   "last_ok": "2026-12-16T04:32:22+00:00",
    "status": "ok"
   },
   "links:averagetechnerds.com": {
-   "last_ok": "2026-12-15T07:06:19+00:00",
+   "last_ok": "2026-12-16T04:32:26+00:00",
    "status": "ok"
   },
   "links:bandicootlab.com": {
-   "last_ok": "2026-12-15T07:06:34+00:00",
+   "last_ok": "2026-12-16T04:32:41+00:00",
    "status": "ok"
   },
   "links:basic-tutorials.com": {
-   "last_ok": "2026-12-15T07:06:40+00:00",
+   "last_ok": "2026-12-16T04:32:47+00:00",
    "status": "ok"
   },
   "links:batteryuniversity.com": {
-   "last_ok": "2026-12-15T07:06:43+00:00",
+   "last_ok": "2026-12-16T04:32:52+00:00",
    "status": "ok"
   },
   "links:bayton.org": {
-   "last_ok": "2026-12-15T07:06:50+00:00",
+   "last_ok": "2026-12-16T04:33:01+00:00",
    "status": "ok"
   },
   "links:beebom.com": {
-   "last_ok": "2026-12-15T07:06:53+00:00",
+   "last_ok": "2026-12-16T04:33:04+00:00",
    "status": "ok"
   },
   "links:benchmarks.ul.com": {
-   "last_ok": "2026-12-15T07:06:53+00:00",
+   "last_ok": "2026-12-16T04:33:11+00:00",
    "status": "ok"
   },
   "links:blog.4dpipeline.com": {
-   "last_ok": "2026-12-15T07:06:59+00:00",
+   "last_ok": "2026-12-16T04:33:11+00:00",
    "status": "ok"
   },
   "links:blog.csdn.net": {
-   "last_ok": "2026-12-15T07:07:02+00:00",
+   "last_ok": "2026-12-16T04:33:14+00:00",
    "status": "ok"
   },
   "links:blog.google": {
-   "last_ok": "2026-12-15T07:07:02+00:00",
+   "last_ok": "2026-12-16T04:33:17+00:00",
    "status": "ok"
   },
   "links:blogs.remobjects.com": {
-   "last_ok": "2026-12-15T07:07:08+00:00",
+   "last_ok": "2026-12-16T04:33:20+00:00",
    "status": "ok"
   },
   "links:blogs.sw.siemens.com": {
-   "last_ok": "2026-12-15T07:07:10+00:00",
+   "last_ok": "2026-12-16T04:33:23+00:00",
    "status": "ok"
   },
   "links:blurbusters.com": {
-   "last_ok": "2026-12-15T07:07:11+00:00",
+   "last_ok": "2026-12-16T04:33:23+00:00",
    "status": "ok"
   },
   "links:blurt.blog": {
-   "last_ok": "2026-12-15T07:07:14+00:00",
+   "last_ok": "2026-12-16T04:33:27+00:00",
    "status": "ok"
   },
   "links:boilingsteam.com": {
-   "last_ok": "2026-12-15T07:07:15+00:00",
+   "last_ok": "2026-12-16T04:33:28+00:00",
    "status": "ok"
   },
   "links:box86.org": {
-   "last_ok": "2026-12-15T07:07:18+00:00",
+   "last_ok": "2026-12-16T04:33:31+00:00",
    "status": "ok"
   },
   "links:bpb-us-e1.wpmucdn.com": {
-   "last_ok": "2026-12-15T07:07:18+00:00",
+   "last_ok": "2026-12-16T04:33:32+00:00",
    "status": "ok"
   },
   "links:brandons-journal.com": {
-   "last_ok": "2026-12-15T07:07:24+00:00",
+   "last_ok": "2026-12-16T04:33:39+00:00",
    "status": "ok"
   },
   "links:browser.geekbench.com": {
-   "last_ok": "2026-12-15T07:07:28+00:00",
+   "last_ok": "2026-12-16T04:33:42+00:00",
    "status": "ok"
   },
   "links:bugs.dolphin-emu.org": {
-   "last_ok": "2026-12-15T07:07:31+00:00",
+   "last_ok": "2026-12-16T04:33:45+00:00",
    "status": "ok"
   },
   "links:bugs.winehq.org": {
    "status": "partial (api full): 4 new / 4 seen (time budget)"
   },
   "links:buymeacoffee.com": {
-   "last_ok": "2026-12-15T07:07:39+00:00",
+   "last_ok": "2026-12-16T04:34:22+00:00",
    "status": "ok"
   },
   "links:chipsandcheese.com": {
-   "last_ok": "2026-12-15T07:07:39+00:00",
+   "last_ok": "2026-12-16T04:34:22+00:00",
    "status": "ok"
   },
   "links:cj.sina.com.cn": {
-   "last_ok": "2026-12-15T07:07:42+00:00",
+   "last_ok": "2026-12-16T04:34:25+00:00",
    "status": "ok"
   },
   "links:clang.llvm.org": {
-   "last_ok": "2026-12-15T07:07:46+00:00",
+   "last_ok": "2026-12-16T04:34:29+00:00",
    "status": "ok"
   },
   "links:clip.dor.gg": {
-   "last_ok": "2026-12-15T07:07:50+00:00",
+   "last_ok": "2026-12-16T04:34:32+00:00",
    "status": "ok"
   },
   "links:cloudloadout.com": {
-   "last_ok": "2026-12-15T07:07:54+00:00",
+   "last_ok": "2026-12-16T04:34:36+00:00",
    "status": "ok"
   },
   "links:cloudplay.now": {
-   "last_ok": "2026-12-15T07:07:57+00:00",
+   "last_ok": "2026-12-16T04:34:39+00:00",
    "status": "ok"
   },
   "links:code.vance.land": {
-   "last_ok": "2026-12-15T07:08:32+00:00",
+   "last_ok": "2026-12-16T04:34:46+00:00",
    "status": "ok"
   },
   "links:community.samsung.com": {
-   "status": "partial (api full): 26 new / 26 seen (time budget)"
+   "last_ok": "2026-12-16T04:34:49+00:00",
+   "status": "ok"
   },
   "links:connection.com": {
-   "last_ok": "2026-12-15T07:08:37+00:00",
+   "last_ok": "2026-12-16T04:35:50+00:00",
    "status": "ok"
   },
   "links:consumerrights.wiki": {
-   "last_ok": "2026-12-15T07:08:37+00:00",
+   "last_ok": "2026-12-16T04:35:50+00:00",
    "status": "ok"
   },
   "links:counterpointresearch.com": {
-   "last_ok": "2026-12-15T07:08:41+00:00",
+   "last_ok": "2026-12-16T04:35:53+00:00",
    "status": "ok"
   },
   "links:cryptobriefing.com": {
-   "last_ok": "2026-12-15T07:08:44+00:00",
+   "last_ok": "2026-12-16T04:35:54+00:00",
    "status": "ok"
   },
   "links:daily.dev": {
-   "last_ok": "2026-12-15T07:08:47+00:00",
+   "last_ok": "2026-12-16T04:35:56+00:00",
    "status": "ok"
   },
   "links:deckpointer.com": {
-   "last_ok": "2026-12-15T07:08:59+00:00",
+   "last_ok": "2026-12-16T04:35:57+00:00",
    "status": "ok"
   },
   "links:deepwiki.com": {
-   "last_ok": "2026-12-15T07:09:02+00:00",
+   "last_ok": "2026-12-16T04:36:00+00:00",
    "status": "ok"
   },
   "links:dev.to": {
-   "last_ok": "2026-12-15T07:09:10+00:00",
+   "last_ok": "2026-12-16T04:36:08+00:00",
    "status": "ok"
   },
   "links:developer.android.com": {
-   "last_ok": "2026-12-15T07:09:13+00:00",
+   "last_ok": "2026-12-16T04:36:11+00:00",
    "status": "ok"
   },
   "links:developer.arm.com": {
-   "last_ok": "2026-12-15T07:10:51+00:00",
+   "last_ok": "2026-12-16T04:36:18+00:00",
    "status": "ok"
   },
   "links:developer.qualcomm.com": {
-   "last_ok": "2026-12-15T07:10:54+00:00",
+   "last_ok": "2026-12-16T04:36:19+00:00",
    "status": "ok"
   },
   "links:developer.samsung.com": {
-   "last_ok": "2026-12-15T07:11:15+00:00",
+   "last_ok": "2026-12-16T04:36:22+00:00",
    "status": "ok"
   },
   "links:developers.google.com": {
-   "last_ok": "2026-12-15T07:12:25+00:00",
+   "last_ok": "2026-12-16T04:36:40+00:00",
    "status": "ok"
   },
   "links:doc.samsungmobile.com": {
-   "last_ok": "2026-12-15T07:12:28+00:00",
+   "last_ok": "2026-12-16T04:36:44+00:00",
    "status": "ok"
   },
   "links:docs.andronix.app": {
-   "last_ok": "2026-12-15T07:12:29+00:00",
+   "last_ok": "2026-12-16T04:36:45+00:00",
    "status": "ok"
   },
   "links:docs.clice.io": {
-   "last_ok": "2026-12-15T07:12:32+00:00",
+   "last_ok": "2026-12-16T04:36:48+00:00",
    "status": "ok"
   },
   "links:docs.kernel.org": {
-   "last_ok": "2026-12-15T07:12:35+00:00",
+   "last_ok": "2026-12-16T04:36:51+00:00",
    "status": "ok"
   },
   "links:docs.mesa3d.org": {
-   "last_ok": "2026-12-15T07:12:50+00:00",
+   "last_ok": "2026-12-16T04:36:58+00:00",
    "status": "ok"
   },
   "links:docs.qualcomm.com": {
-   "last_ok": "2026-12-15T07:13:12+00:00",
+   "last_ok": "2026-12-16T04:37:03+00:00",
    "status": "ok"
   },
   "links:docs.samsungknox.com": {
-   "last_ok": "2026-12-15T07:13:27+00:00",
+   "last_ok": "2026-12-16T04:37:18+00:00",
    "status": "ok"
   },
   "links:docs.unity3d.com": {
-   "last_ok": "2026-12-15T07:13:30+00:00",
+   "last_ok": "2026-12-16T04:37:20+00:00",
    "status": "ok"
   },
   "links:docs.vulkan.org": {
-   "last_ok": "2026-12-15T07:13:34+00:00",
+   "last_ok": "2026-12-16T04:37:21+00:00",
    "status": "ok"
   },
   "links:dolphin.ci": {
-   "last_ok": "2026-12-15T07:13:34+00:00",
+   "last_ok": "2026-12-16T04:37:21+00:00",
    "status": "ok"
   },
   "links:dragonwingdocs.qualcomm.com": {
-   "last_ok": "2026-12-15T07:13:36+00:00",
+   "last_ok": "2026-12-16T04:37:23+00:00",
    "status": "ok"
   },
   "links:dri.es": {
-   "last_ok": "2026-12-15T07:13:37+00:00",
+   "last_ok": "2026-12-16T04:37:24+00:00",
    "status": "ok"
   },
   "links:droid-developers.com": {
-   "last_ok": "2026-12-15T07:13:39+00:00",
+   "last_ok": "2026-12-16T04:37:26+00:00",
    "status": "ok"
   },
   "links:droiddeck.cc": {
-   "last_ok": "2026-12-15T07:13:40+00:00",
+   "last_ok": "2026-12-16T04:37:28+00:00",
    "status": "ok"
   },
   "links:droiddeck.org": {
-   "last_ok": "2026-12-15T07:13:43+00:00",
+   "last_ok": "2026-12-16T04:37:28+00:00",
    "status": "ok"
   },
   "links:droidports.com": {
-   "last_ok": "2026-12-15T07:13:43+00:00",
+   "last_ok": "2026-12-16T04:37:29+00:00",
    "status": "ok"
   },
   "links:droidwin.com": {
-   "last_ok": "2026-12-15T07:13:46+00:00",
+   "last_ok": "2026-12-16T04:37:31+00:00",
    "status": "ok"
   },
   "links:droix.net": {
-   "last_ok": "2026-12-15T07:13:46+00:00",
+   "last_ok": "2026-12-16T04:37:31+00:00",
    "status": "ok"
   },
   "links:dxvk.dev": {
-   "last_ok": "2026-12-15T07:13:52+00:00",
+   "last_ok": "2026-12-16T04:37:33+00:00",
    "status": "ok"
   },
   "links:electronics.alibaba.com": {
-   "last_ok": "2026-12-15T07:13:53+00:00",
+   "last_ok": "2026-12-16T04:37:36+00:00",
    "status": "ok"
   },
   "links:emulation.gametechwiki.com": {
-   "last_ok": "2026-12-15T07:13:55+00:00",
+   "last_ok": "2026-12-16T04:37:37+00:00",
    "status": "ok"
   },
   "links:en.androidayuda.com": {
-   "last_ok": "2026-12-15T07:13:55+00:00",
+   "last_ok": "2026-12-16T04:37:37+00:00",
    "status": "ok"
   },
   "links:en.gamegpu.com": {
-   "last_ok": "2026-12-15T07:13:56+00:00",
+   "last_ok": "2026-12-16T04:37:37+00:00",
    "status": "ok"
   },
   "links:en.kalvo.com": {
-   "last_ok": "2026-12-15T07:13:58+00:00",
+   "last_ok": "2026-12-16T04:37:39+00:00",
    "status": "ok"
   },
   "links:en.linuxadictos.com": {
-   "last_ok": "2026-12-15T07:14:04+00:00",
+   "last_ok": "2026-12-16T04:37:40+00:00",
    "status": "ok"
   },
   "links:en.wikipedia.org": {
-   "last_ok": "2026-12-15T07:14:09+00:00",
+   "last_ok": "2026-12-16T04:37:46+00:00",
    "status": "ok"
   },
   "links:eprints.soton.ac.uk": {
-   "last_ok": "2026-12-15T07:14:11+00:00",
+   "last_ok": "2026-12-16T04:37:47+00:00",
    "status": "ok"
   },
   "links:eu.community.samsung.com": {
-   "last_ok": "2026-12-15T07:14:14+00:00",
+   "last_ok": "2026-12-16T04:37:50+00:00",
    "status": "ok"
   },
   "links:experts.illinois.edu": {
-   "last_ok": "2026-12-15T07:16:13+00:00",
+   "last_ok": "2026-12-16T04:37:51+00:00",
    "status": "ok"
   },
   "links:f-droid.org": {
-   "last_ok": "2026-12-15T07:16:13+00:00",
+   "last_ok": "2026-12-16T04:37:51+00:00",
    "status": "ok"
   },
   "links:fauxvkdb.canonspike.com": {
-   "last_ok": "2026-12-15T07:16:16+00:00",
+   "last_ok": "2026-12-16T04:37:55+00:00",
    "status": "ok"
   },
   "links:fex-emu.com": {
-   "last_ok": "2026-12-15T07:17:20+00:00",
+   "last_ok": "2026-12-16T04:37:57+00:00",
    "status": "ok"
   },
   "links:finance.sina.com.cn": {
-   "last_ok": "2026-12-15T07:17:29+00:00",
+   "last_ok": "2026-12-16T04:38:06+00:00",
    "status": "ok"
   },
   "links:forum.developer.samsung.com": {
-   "last_ok": "2026-12-15T07:17:33+00:00",
+   "last_ok": "2026-12-16T04:38:10+00:00",
    "status": "ok"
   },
   "links:forums.anandtech.com": {
-   "last_ok": "2026-12-15T07:17:42+00:00",
+   "last_ok": "2026-12-16T04:38:19+00:00",
    "status": "ok"
   },
   "links:forums.developer.nvidia.com": {
-   "last_ok": "2026-12-15T07:17:54+00:00",
+   "last_ok": "2026-12-16T04:38:31+00:00",
    "status": "ok"
   },
   "links:forums.macrumors.com": {
-   "last_ok": "2026-12-15T07:17:57+00:00",
+   "last_ok": "2026-12-16T04:38:34+00:00",
    "status": "ok"
   },
   "links:g2a.com": {
-   "last_ok": "2026-12-15T07:18:01+00:00",
+   "last_ok": "2026-12-16T04:38:37+00:00",
    "status": "ok"
   },
   "links:gadgets.beebom.com": {
-   "last_ok": "2026-12-15T07:18:17+00:00",
+   "last_ok": "2026-12-16T04:38:55+00:00",
    "status": "ok"
   },
   "links:galaxystore.samsung.com": {
-   "last_ok": "2026-12-15T07:18:32+00:00",
+   "last_ok": "2026-12-16T04:39:10+00:00",
    "status": "ok"
   },
   "links:game8.co": {
-   "last_ok": "2026-12-15T07:18:36+00:00",
+   "last_ok": "2026-12-16T04:39:14+00:00",
    "status": "ok"
   },
   "links:gamebanana.com": {
-   "last_ok": "2026-12-15T07:18:39+00:00",
+   "last_ok": "2026-12-16T04:39:17+00:00",
    "status": "ok"
   },
   "links:gamehelptech.com": {
-   "last_ok": "2026-12-15T07:18:42+00:00",
+   "last_ok": "2026-12-16T04:39:20+00:00",
    "status": "ok"
   },
   "links:gamenative.app": {
-   "last_ok": "2026-12-15T07:19:01+00:00",
+   "last_ok": "2026-12-16T04:39:26+00:00",
    "status": "ok"
   },
   "links:gamerant.com": {
-   "last_ok": "2026-12-15T07:19:02+00:00",
+   "last_ok": "2026-12-16T04:39:35+00:00",
    "status": "ok"
   },
   "links:gamersnexus.net": {
-   "last_ok": "2026-12-15T07:19:05+00:00",
+   "last_ok": "2026-12-16T04:39:37+00:00",
    "status": "ok"
   },
   "links:games.gg": {
-   "last_ok": "2026-12-15T07:19:08+00:00",
+   "last_ok": "2026-12-16T04:39:38+00:00",
    "status": "ok"
   },
   "links:gamrconnect.vgchartz.com": {
-   "last_ok": "2026-12-15T07:19:14+00:00",
+   "last_ok": "2026-12-16T04:39:41+00:00",
    "status": "ok"
   },
   "links:gardinerbryant.com": {
-   "last_ok": "2026-12-15T07:19:18+00:00",
+   "last_ok": "2026-12-16T04:39:43+00:00",
    "status": "ok"
   },
   "links:geekculture.co": {
-   "last_ok": "2026-12-15T07:19:21+00:00",
+   "last_ok": "2026-12-16T04:39:44+00:00",
    "status": "ok"
   },
   "links:gist.github.com": {
-   "last_ok": "2026-12-15T07:19:24+00:00",
+   "last_ok": "2026-12-16T04:39:46+00:00",
    "status": "ok"
   },
   "links:git.codelinaro.org": {
-   "last_ok": "2026-12-15T07:19:30+00:00",
+   "last_ok": "2026-12-16T04:39:46+00:00",
    "status": "ok"
   },
   "links:git.triforceproject.com": {
-   "last_ok": "2026-12-15T07:19:31+00:00",
+   "last_ok": "2026-12-16T04:39:48+00:00",
    "status": "ok"
   },
   "links:github.blog": {
-   "last_ok": "2026-12-15T07:19:34+00:00",
+   "last_ok": "2026-12-16T04:39:50+00:00",
    "status": "ok"
   },
   "links:github.com": {
-   "last_ok": "2026-12-15T07:19:34+00:00",
+   "last_ok": "2026-12-16T04:39:51+00:00",
    "status": "ok"
   },
   "links:gittrend.io": {
-   "last_ok": "2026-12-15T07:19:37+00:00",
+   "last_ok": "2026-12-16T04:39:52+00:00",
    "status": "ok"
   },
   "links:glitchmod.com": {
-   "last_ok": "2026-12-15T07:19:40+00:00",
+   "last_ok": "2026-12-16T04:39:55+00:00",
    "status": "ok"
   },
   "links:global.techradar.com": {
-   "last_ok": "2026-12-15T07:19:43+00:00",
+   "last_ok": "2026-12-16T04:39:56+00:00",
    "status": "ok"
   },
   "links:goldcall.co": {
-   "last_ok": "2026-12-15T07:19:44+00:00",
+   "last_ok": "2026-12-16T04:39:56+00:00",
    "status": "ok"
   },
   "links:gpuopen.com": {
-   "last_ok": "2026-12-15T07:19:50+00:00",
+   "last_ok": "2026-12-16T04:39:57+00:00",
    "status": "ok"
   },
   "links:groups.google.com": {
-   "last_ok": "2026-12-15T07:19:59+00:00",
+   "last_ok": "2026-12-16T04:39:58+00:00",
    "status": "ok"
   },
   "links:gta-zone.com": {
-   "last_ok": "2026-12-15T07:20:05+00:00",
+   "last_ok": "2026-12-16T04:39:59+00:00",
    "status": "ok"
   },
   "links:gta.com.ua": {
-   "last_ok": "2026-12-15T07:20:09+00:00",
+   "last_ok": "2026-12-16T04:40:00+00:00",
    "status": "ok"
   },
   "links:guibai.dev": {
-   "last_ok": "2026-12-15T07:20:12+00:00",
+   "last_ok": "2026-12-16T04:40:02+00:00",
    "status": "ok"
   },
   "links:hackaday.com": {
-   "last_ok": "2026-12-15T07:20:15+00:00",
+   "last_ok": "2026-12-16T04:40:03+00:00",
    "status": "ok"
   },
   "links:hauntystech.com": {
-   "last_ok": "2026-12-15T07:20:19+00:00",
+   "last_ok": "2026-12-16T04:40:04+00:00",
    "status": "ok"
   },
   "links:heise.de": {
-   "last_ok": "2026-12-15T07:20:24+00:00",
+   "last_ok": "2026-12-16T04:40:05+00:00",
    "status": "ok"
   },
   "links:heldgames.com": {
-   "last_ok": "2026-12-15T07:20:30+00:00",
+   "last_ok": "2026-12-16T04:40:06+00:00",
    "status": "ok"
   },
   "links:hmc-tech.com": {
-   "last_ok": "2026-12-15T07:21:39+00:00",
+   "last_ok": "2026-12-16T04:40:06+00:00",
    "status": "ok"
   },
   "links:hone.gg": {
-   "last_ok": "2026-12-15T07:21:42+00:00",
+   "last_ok": "2026-12-16T04:40:09+00:00",
    "status": "ok"
   },
   "links:hothardware.com": {
-   "last_ok": "2026-12-15T07:21:43+00:00",
+   "last_ok": "2026-12-16T04:40:10+00:00",
    "status": "ok"
   },
   "links:howmanyfps.com": {
-   "last_ok": "2026-12-15T07:21:51+00:00",
+   "last_ok": "2026-12-16T04:40:13+00:00",
    "status": "ok"
   },
   "links:htor.inf.ethz.ch": {
-   "last_ok": "2026-12-15T07:21:54+00:00",
+   "last_ok": "2026-12-16T04:40:15+00:00",
    "status": "ok"
   },
   "links:hwbusters.com": {
-   "last_ok": "2026-12-15T07:21:58+00:00",
+   "last_ok": "2026-12-16T04:40:16+00:00",
    "status": "ok"
   },
   "links:ieeexplore.ieee.org": {
-   "last_ok": "2026-12-15T07:22:01+00:00",
+   "last_ok": "2026-12-16T04:40:18+00:00",
    "status": "ok"
   },
   "links:igalia.com": {
-   "last_ok": "2026-12-15T07:22:05+00:00",
+   "last_ok": "2026-12-16T04:40:20+00:00",
    "status": "ok"
   },
   "links:image-us.samsung.com": {
-   "last_ok": "2026-12-15T07:22:07+00:00",
+   "last_ok": "2026-12-16T04:40:20+00:00",
    "status": "ok"
   },
   "links:indico.freedesktop.org": {
-   "last_ok": "2026-12-15T07:22:11+00:00",
+   "last_ok": "2026-12-16T04:40:22+00:00",
    "status": "ok"
   },
   "links:infozme.com": {
-   "last_ok": "2026-12-15T07:22:11+00:00",
+   "last_ok": "2026-12-16T04:40:24+00:00",
    "status": "ok"
   },
   "links:innoreviews.com": {
-   "last_ok": "2026-12-15T07:22:24+00:00",
+   "last_ok": "2026-12-16T04:40:25+00:00",
    "status": "ok"
   },
   "links:isitported.com": {
-   "last_ok": "2026-12-15T07:22:27+00:00",
+   "last_ok": "2026-12-16T04:40:27+00:00",
    "status": "ok"
   },
   "links:itch.io": {
-   "last_ok": "2026-12-15T07:22:33+00:00",
+   "last_ok": "2026-12-16T04:40:27+00:00",
    "status": "ok"
   },
   "links:jacobg44.sg-host.com": {
-   "last_ok": "2026-12-15T07:22:36+00:00",
+   "last_ok": "2026-12-16T04:40:28+00:00",
    "status": "ok"
   },
   "links:jqjo.com": {
-   "last_ok": "2026-12-15T07:22:39+00:00",
+   "last_ok": "2026-12-16T04:40:30+00:00",
    "status": "ok"
   },
   "links:junubgames.com": {
-   "last_ok": "2026-12-15T07:22:43+00:00",
+   "last_ok": "2026-12-16T04:40:32+00:00",
    "status": "ok"
   },
   "links:k.sina.cn": {
-   "last_ok": "2026-12-15T07:22:45+00:00",
+   "last_ok": "2026-12-16T04:40:33+00:00",
    "status": "ok"
   },
   "links:kar.kent.ac.uk": {
-   "last_ok": "2026-12-15T07:22:49+00:00",
+   "last_ok": "2026-12-16T04:40:34+00:00",
    "status": "ok"
   },
   "links:kernel.org": {
-   "last_ok": "2026-12-15T07:22:53+00:00",
+   "last_ok": "2026-12-16T04:40:36+00:00",
    "status": "ok"
   },
   "links:launchpad.net": {
-   "last_ok": "2026-12-15T07:22:55+00:00",
+   "last_ok": "2026-12-16T04:40:37+00:00",
    "status": "ok"
   },
   "links:learn.microsoft.com": {
-   "last_ok": "2026-12-15T07:22:56+00:00",
+   "last_ok": "2026-12-16T04:40:38+00:00",
    "status": "ok"
   },
   "links:lin.in.ua": {
-   "last_ok": "2026-12-15T07:22:59+00:00",
+   "last_ok": "2026-12-16T04:40:39+00:00",
    "status": "ok"
   },
   "links:list.winehq.org": {
-   "last_ok": "2026-12-15T07:23:02+00:00",
+   "last_ok": "2026-12-16T04:40:41+00:00",
    "status": "ok"
   },
   "links:lists.freedesktop.org": {
-   "last_ok": "2026-12-15T07:23:03+00:00",
+   "last_ok": "2026-12-16T04:40:42+00:00",
    "status": "ok"
   },
   "links:lists.infradead.org": {
-   "last_ok": "2026-12-15T07:23:11+00:00",
+   "last_ok": "2026-12-16T04:40:42+00:00",
    "status": "ok"
   },
   "links:lkml.iu.edu": {
-   "last_ok": "2026-12-15T07:23:17+00:00",
+   "last_ok": "2026-12-16T04:40:44+00:00",
    "status": "ok"
   },
   "links:lkml.org": {
-   "last_ok": "2026-12-15T07:23:18+00:00",
+   "last_ok": "2026-12-16T04:40:44+00:00",
    "status": "ok"
   },
   "links:lkml.rescloud.iu.edu": {
-   "last_ok": "2026-12-15T07:23:18+00:00",
+   "last_ok": "2026-12-16T04:40:45+00:00",
    "status": "ok"
   },
   "links:lore.kernel.org": {
-   "last_ok": "2026-12-15T07:23:21+00:00",
+   "last_ok": "2026-12-16T04:40:48+00:00",
    "status": "ok"
   },
   "links:lovegame.space": {
-   "last_ok": "2026-12-15T07:23:21+00:00",
+   "last_ok": "2026-12-16T04:40:48+00:00",
    "status": "ok"
   },
   "links:lutris.net": {
-   "last_ok": "2026-12-15T07:23:28+00:00",
+   "last_ok": "2026-12-16T04:40:48+00:00",
    "status": "ok"
   },
   "links:lwn.net": {
-   "last_ok": "2026-12-15T07:23:31+00:00",
+   "last_ok": "2026-12-16T04:40:51+00:00",
    "status": "ok"
   },
   "links:m.gsmarena.com": {
-   "last_ok": "2026-12-15T07:23:31+00:00",
+   "last_ok": "2026-12-16T04:40:52+00:00",
    "status": "ok"
   },
   "links:m.mydrivers.com": {
-   "last_ok": "2026-12-15T07:23:35+00:00",
+   "last_ok": "2026-12-16T04:40:55+00:00",
    "status": "ok"
   },
   "links:m.youtube.com": {
-   "last_ok": "2026-12-15T07:23:39+00:00",
+   "last_ok": "2026-12-16T04:40:57+00:00",
    "status": "ok"
   },
   "links:macmyths.com": {
-   "last_ok": "2026-12-15T07:23:40+00:00",
+   "last_ok": "2026-12-16T04:40:58+00:00",
    "status": "ok"
   },
   "links:man7.org": {
-   "last_ok": "2026-12-15T07:23:42+00:00",
+   "last_ok": "2026-12-16T04:41:00+00:00",
    "status": "ok"
   },
   "links:manpages.debian.org": {
-   "last_ok": "2026-12-15T07:23:43+00:00",
+   "last_ok": "2026-12-16T04:41:01+00:00",
    "status": "ok"
   },
   "links:mc-stan.org": {
-   "last_ok": "2026-12-15T07:23:45+00:00",
+   "last_ok": "2026-12-16T04:41:02+00:00",
    "status": "ok"
   },
   "links:medium.com": {
-   "last_ok": "2026-12-15T07:23:47+00:00",
+   "last_ok": "2026-12-16T04:41:03+00:00",
    "status": "ok"
   },
   "links:memeburn.com": {
-   "last_ok": "2026-12-15T07:23:48+00:00",
+   "last_ok": "2026-12-16T04:41:05+00:00",
    "status": "ok"
   },
   "links:missoutpc.com": {
-   "last_ok": "2026-12-15T07:23:48+00:00",
+   "last_ok": "2026-12-16T04:41:06+00:00",
    "status": "ok"
   },
   "links:mobile.zol.com.cn": {
-   "last_ok": "2026-12-15T07:23:50+00:00",
+   "last_ok": "2026-12-16T04:41:07+00:00",
    "status": "ok"
   },
   "links:mpedram.com": {
-   "last_ok": "2026-12-15T07:23:51+00:00",
+   "last_ok": "2026-12-16T04:41:07+00:00",
    "status": "ok"
   },
   "links:multicoreperformance.com": {
-   "last_ok": "2026-12-15T07:23:52+00:00",
+   "last_ok": "2026-12-16T04:41:08+00:00",
    "status": "ok"
   },
   "links:my.biggo.com": {
-   "last_ok": "2026-12-15T07:23:53+00:00",
+   "last_ok": "2026-12-16T04:41:08+00:00",
    "status": "ok"
   },
   "links:mymobile.com.pk": {
-   "last_ok": "2026-12-15T07:23:55+00:00",
+   "last_ok": "2026-12-16T04:41:10+00:00",
    "status": "ok"
   },
   "links:mysupport.razer.com": {
-   "last_ok": "2026-12-15T07:23:56+00:00",
+   "last_ok": "2026-12-16T04:41:10+00:00",
    "status": "ok"
   },
   "links:nanoreview.net": {
-   "last_ok": "2026-12-15T07:23:56+00:00",
+   "last_ok": "2026-12-16T04:41:10+00:00",
    "status": "ok"
   },
   "links:nasilemaktech.com": {
-   "last_ok": "2026-12-15T07:23:59+00:00",
+   "last_ok": "2026-12-16T04:41:10+00:00",
    "status": "ok"
   },
   "links:ncc.nesdis.noaa.gov": {
-   "last_ok": "2026-12-15T07:23:59+00:00",
+   "last_ok": "2026-12-16T04:41:11+00:00",
    "status": "ok"
   },
   "links:nerdschalk.com": {
-   "last_ok": "2026-12-15T07:24:03+00:00",
+   "last_ok": "2026-12-16T04:41:12+00:00",
    "status": "ok"
   },
   "links:newreleases.io": {
-   "last_ok": "2026-12-15T07:24:06+00:00",
+   "last_ok": "2026-12-16T04:41:12+00:00",
    "status": "ok"
   },
   "links:news.mydrivers.com": {
-   "last_ok": "2026-12-15T07:24:17+00:00",
+   "last_ok": "2026-12-16T04:41:13+00:00",
    "status": "ok"
   },
   "links:news.qq.com": {
-   "last_ok": "2026-12-15T07:24:20+00:00",
+   "last_ok": "2026-12-16T04:41:13+00:00",
    "status": "ok"
   },
   "links:news.samsung.com": {
-   "last_ok": "2026-12-15T07:24:24+00:00",
+   "last_ok": "2026-12-16T04:41:14+00:00",
    "status": "ok"
   },
   "links:news.samsungsemiconductor.com": {
-   "last_ok": "2026-12-15T07:24:36+00:00",
+   "last_ok": "2026-12-16T04:41:15+00:00",
    "status": "ok"
   },
   "links:news.xbox.com": {
-   "last_ok": "2026-12-15T07:24:40+00:00",
+   "last_ok": "2026-12-16T04:41:16+00:00",
    "status": "ok"
   },
   "links:news.ycombinator.com": {
-   "last_ok": "2026-12-15T07:24:46+00:00",
+   "last_ok": "2026-12-16T04:41:17+00:00",
    "status": "ok"
   },
   "links:nflstreetreborn.com": {
-   "last_ok": "2026-12-15T07:25:07+00:00",
+   "last_ok": "2026-12-16T04:41:21+00:00",
    "status": "ok"
   },
   "links:nintendoeverything.com": {
-   "last_ok": "2026-12-15T07:25:10+00:00",
+   "last_ok": "2026-12-16T04:41:22+00:00",
    "status": "ok"
   },
   "links:nio03.github.io": {
-   "last_ok": "2026-12-15T07:25:13+00:00",
+   "last_ok": "2026-12-16T04:41:26+00:00",
    "status": "ok"
   },
   "links:nmsl.kaist.ac.kr": {
-   "last_ok": "2026-12-15T07:25:19+00:00",
+   "last_ok": "2026-12-16T04:41:34+00:00",
    "status": "ok"
   },
   "links:nokiamob.net": {
-   "last_ok": "2026-12-15T07:25:22+00:00",
+   "last_ok": "2026-12-16T04:41:35+00:00",
    "status": "ok"
   },
   "links:nokiapoweruser.com": {
-   "last_ok": "2026-12-15T07:25:24+00:00",
+   "last_ok": "2026-12-16T04:41:39+00:00",
    "status": "ok"
   },
   "links:none.cs.umass.edu": {
-   "last_ok": "2026-12-15T07:25:26+00:00",
+   "last_ok": "2026-12-16T04:41:41+00:00",
    "status": "ok"
   },
   "links:nostr.com": {
-   "last_ok": "2026-12-15T07:25:28+00:00",
+   "last_ok": "2026-12-16T04:41:42+00:00",
    "status": "ok"
   },
   "links:nxnative.org": {
-   "last_ok": "2026-12-15T07:25:29+00:00",
+   "last_ok": "2026-12-16T04:41:45+00:00",
    "status": "ok"
   },
   "links:ocarinarecomp.wiki": {
-   "last_ok": "2026-12-15T07:25:30+00:00",
+   "last_ok": "2026-12-16T04:41:54+00:00",
    "status": "ok"
   },
   "links:officialaptivi.wordpress.com": {
-   "last_ok": "2026-12-15T07:25:38+00:00",
+   "last_ok": "2026-12-16T04:41:59+00:00",
    "status": "ok"
   },
   "links:openbenchmarking.org": {
-   "last_ok": "2026-12-15T07:25:39+00:00",
+   "last_ok": "2026-12-16T04:42:03+00:00",
    "status": "ok"
   },
   "links:opensource.samsung.com": {
-   "last_ok": "2026-12-15T07:25:41+00:00",
+   "last_ok": "2026-12-16T04:42:06+00:00",
    "status": "ok"
   },
   "links:outputlag.com": {
-   "last_ok": "2026-12-15T07:25:42+00:00",
+   "last_ok": "2026-12-16T04:42:07+00:00",
    "status": "ok"
   },
   "links:overclocked-gamma.vercel.app": {
-   "last_ok": "2026-12-15T07:25:42+00:00",
+   "last_ok": "2026-12-16T04:42:08+00:00",
    "status": "ok"
   },
   "links:overclockedhq.com": {
-   "last_ok": "2026-12-15T07:25:45+00:00",
+   "last_ok": "2026-12-16T04:42:13+00:00",
    "status": "ok"
   },
   "links:p.codekk.com": {
-   "last_ok": "2026-12-15T07:25:55+00:00",
+   "last_ok": "2026-12-16T04:42:14+00:00",
    "status": "ok"
   },
   "links:packages.cachyos.org": {
-   "last_ok": "2026-12-15T07:25:58+00:00",
+   "last_ok": "2026-12-16T04:42:15+00:00",
    "status": "ok"
   },
   "links:particle.news": {
-   "last_ok": "2026-12-15T07:26:01+00:00",
+   "last_ok": "2026-12-16T04:42:17+00:00",
    "status": "ok"
   },
   "links:patch-diff.githubusercontent.com": {
-   "last_ok": "2026-12-15T07:26:01+00:00",
+   "last_ok": "2026-12-16T04:42:18+00:00",
    "status": "ok"
   },
   "links:patchew.org": {
-   "last_ok": "2026-12-15T07:26:01+00:00",
+   "last_ok": "2026-12-16T04:42:20+00:00",
    "status": "ok"
   },
   "links:peanutsnative.com": {
-   "last_ok": "2026-12-15T07:26:04+00:00",
+   "last_ok": "2026-12-16T04:42:21+00:00",
    "status": "ok"
   },
   "links:perfetto.dev": {
-   "last_ok": "2026-12-15T07:26:04+00:00",
+   "last_ok": "2026-12-16T04:42:21+00:00",
    "status": "ok"
   },
   "links:phforner0.github.io": {
-   "last_ok": "2026-12-15T07:26:07+00:00",
+   "last_ok": "2026-12-16T04:42:24+00:00",
    "status": "ok"
   },
   "links:phonedb.net": {
-   "last_ok": "2026-12-15T07:26:10+00:00",
+   "last_ok": "2026-12-16T04:42:27+00:00",
    "status": "ok"
   },
   "links:phoneverdict.com": {
-   "last_ok": "2026-12-15T07:26:19+00:00",
+   "last_ok": "2026-12-16T04:42:43+00:00",
    "status": "ok"
   },
   "links:phoronix.com": {
-   "last_ok": "2026-12-15T07:26:25+00:00",
+   "last_ok": "2026-12-16T04:42:46+00:00",
    "status": "ok"
   },
   "links:physics.nist.gov": {
-   "last_ok": "2026-12-15T07:26:32+00:00",
+   "last_ok": "2026-12-16T04:42:52+00:00",
    "status": "ok"
   },
   "links:piunikaweb.com": {
-   "last_ok": "2026-12-15T07:26:41+00:00",
+   "last_ok": "2026-12-16T04:43:01+00:00",
    "status": "ok"
   },
   "links:pixelkit-labs.github.io": {
-   "last_ok": "2026-12-15T07:26:44+00:00",
+   "last_ok": "2026-12-16T04:43:04+00:00",
    "status": "ok"
   },
   "links:play.google.com": {
-   "last_ok": "2026-12-15T07:26:47+00:00",
+   "last_ok": "2026-12-16T04:43:07+00:00",
    "status": "ok"
   },
   "links:pmc.ncbi.nlm.nih.gov": {
-   "last_ok": "2026-12-15T07:26:50+00:00",
+   "last_ok": "2026-12-16T04:43:20+00:00",
    "status": "ok"
   },
   "links:pocket-gaming.org": {
-   "last_ok": "2026-12-15T07:26:53+00:00",
+   "last_ok": "2026-12-16T04:43:23+00:00",
    "status": "ok"
   },
   "links:pokde.net": {
-   "last_ok": "2026-12-15T07:26:57+00:00",
+   "last_ok": "2026-12-16T04:43:37+00:00",
    "status": "ok"
   },
   "links:portedgames.com": {
-   "last_ok": "2026-12-15T07:27:00+00:00",
+   "last_ok": "2026-12-16T04:43:40+00:00",
    "status": "ok"
   },
   "links:printserver.ink": {
-   "last_ok": "2026-12-15T07:27:01+00:00",
+   "last_ok": "2026-12-16T04:43:44+00:00",
    "status": "ok"
   },
   "links:prismix.dev": {
-   "last_ok": "2026-12-15T07:27:03+00:00",
+   "last_ok": "2026-12-16T04:43:47+00:00",
    "status": "ok"
   },
   "links:pro-gamer.gg": {
-   "last_ok": "2026-12-15T07:27:04+00:00",
+   "last_ok": "2026-12-16T04:43:51+00:00",
    "status": "ok"
   },
   "links:proandroiddev.com": {
-   "last_ok": "2026-12-15T07:27:06+00:00",
+   "last_ok": "2026-12-16T04:43:54+00:00",
    "status": "ok"
   },
   "links:project-zero.issues.chromium.org": {
-   "last_ok": "2026-12-15T07:27:07+00:00",
+   "last_ok": "2026-12-16T04:43:54+00:00",
    "status": "ok"
   },
   "links:pubs.acs.org": {
-   "last_ok": "2026-12-15T07:27:07+00:00",
+   "last_ok": "2026-12-16T04:43:54+00:00",
    "status": "ok"
   },
   "links:qualcomm.com": {
-   "last_ok": "2026-12-15T07:27:10+00:00",
+   "last_ok": "2026-12-16T04:43:57+00:00",
    "status": "ok"
   },
   "links:r.datuan.dev": {
-   "last_ok": "2026-12-15T07:27:13+00:00",
+   "last_ok": "2026-12-16T04:44:01+00:00",
    "status": "ok"
   },
   "links:r1.community.samsung.com": {
-   "last_ok": "2026-12-15T07:27:13+00:00",
+   "last_ok": "2026-12-16T04:44:01+00:00",
    "status": "ok"
   },
   "links:r2.community.samsung.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:44:01+00:00",
+   "status": "ok"
   },
   "links:ratatoskr.run": {
-   "last_ok": "2026-12-15T07:27:43+00:00",
+   "last_ok": "2026-12-16T04:44:07+00:00",
    "status": "ok"
   },
   "links:raw.githubusercontent.com": {
-   "last_ok": "2026-12-15T07:27:46+00:00",
+   "last_ok": "2026-12-16T04:44:11+00:00",
    "status": "ok"
   },
   "links:realworldtech.com": {
-   "last_ok": "2026-12-15T07:28:07+00:00",
+   "last_ok": "2026-12-16T04:44:32+00:00",
    "status": "ok"
   },
   "links:recomp.gg": {
-   "last_ok": "2026-12-15T07:28:13+00:00",
+   "last_ok": "2026-12-16T04:44:38+00:00",
    "status": "ok"
   },
   "links:recompedia.com": {
-   "last_ok": "2026-12-15T07:28:17+00:00",
+   "last_ok": "2026-12-16T04:44:42+00:00",
    "status": "ok"
   },
   "links:recompendium.com": {
-   "last_ok": "2026-12-15T07:28:20+00:00",
+   "last_ok": "2026-12-16T04:44:44+00:00",
    "status": "ok"
   },
   "links:recomphub.com": {
-   "last_ok": "2026-12-15T07:28:29+00:00",
+   "last_ok": "2026-12-16T04:44:45+00:00",
    "status": "ok"
   },
   "links:redmagic.tech": {
-   "last_ok": "2026-12-15T07:28:29+00:00",
+   "last_ok": "2026-12-16T04:44:45+00:00",
    "status": "ok"
   },
   "links:registry.khronos.org": {
-   "last_ok": "2026-12-15T07:28:32+00:00",
+   "last_ok": "2026-12-16T04:44:47+00:00",
    "status": "ok"
   },
   "links:reporanking.com": {
-   "last_ok": "2026-12-15T07:28:32+00:00",
+   "last_ok": "2026-12-16T04:44:47+00:00",
    "status": "ok"
   },
   "links:researchrepository.ul.ie": {
-   "last_ok": "2026-12-15T07:28:36+00:00",
+   "last_ok": "2026-12-16T04:44:49+00:00",
    "status": "ok"
   },
   "links:retroarchemu.gitlab.io": {
-   "last_ok": "2026-12-15T07:28:41+00:00",
+   "last_ok": "2026-12-16T04:44:50+00:00",
    "status": "ok"
   },
   "links:retrobroker.com": {
-   "last_ok": "2026-12-15T07:28:44+00:00",
+   "last_ok": "2026-12-16T04:44:50+00:00",
    "status": "ok"
   },
   "links:retrohandhelds.gg": {
-   "last_ok": "2026-12-15T07:28:44+00:00",
+   "last_ok": "2026-12-16T04:44:50+00:00",
    "status": "ok"
   },
   "links:rockforgestudios.com": {
-   "last_ok": "2026-12-15T07:29:14+00:00",
+   "last_ok": "2026-12-16T04:44:53+00:00",
    "status": "ok"
   },
   "links:rockstarintel.com": {
-   "last_ok": "2026-12-15T07:29:17+00:00",
+   "last_ok": "2026-12-16T04:44:53+00:00",
    "status": "ok"
   },
   "links:rog.asus.com": {
-   "last_ok": "2026-12-15T07:29:21+00:00",
+   "last_ok": "2026-12-16T04:44:56+00:00",
    "status": "ok"
   },
   "links:rootfs.fex-emu.gg": {
-   "last_ok": "2026-12-15T07:29:25+00:00",
+   "last_ok": "2026-12-16T04:44:59+00:00",
    "status": "ok"
   },
   "links:rosetta.to": {
-   "last_ok": "2026-12-15T07:29:28+00:00",
+   "last_ok": "2026-12-16T04:45:02+00:00",
    "status": "ok"
   },
   "links:s3.amazonaws.com": {
-   "last_ok": "2026-12-15T07:29:29+00:00",
+   "last_ok": "2026-12-16T04:45:04+00:00",
    "status": "ok"
   },
   "links:samdb.org": {
-   "last_ok": "2026-12-15T07:29:29+00:00",
+   "last_ok": "2026-12-16T04:45:04+00:00",
    "status": "ok"
   },
   "links:samfirm.shop": {
-   "last_ok": "2026-12-15T07:29:31+00:00",
+   "last_ok": "2026-12-16T04:45:06+00:00",
    "status": "ok"
   },
   "links:samfrew.com": {
-   "last_ok": "2026-12-15T07:29:31+00:00",
+   "last_ok": "2026-12-16T04:45:08+00:00",
    "status": "ok"
   },
   "links:samfw.com": {
-   "last_ok": "2026-12-15T07:29:32+00:00",
+   "last_ok": "2026-12-16T04:45:09+00:00",
    "status": "ok"
   },
   "links:sammobile.com": {
-   "last_ok": "2026-12-15T07:29:35+00:00",
+   "last_ok": "2026-12-16T04:45:12+00:00",
    "status": "ok"
   },
   "links:sammyguru.com": {
-   "last_ok": "2026-12-15T07:29:35+00:00",
+   "last_ok": "2026-12-16T04:45:12+00:00",
    "status": "ok"
   },
   "links:samsung.gadgethacks.com": {
-   "last_ok": "2026-12-15T07:29:38+00:00",
+   "last_ok": "2026-12-16T04:45:17+00:00",
    "status": "ok"
   },
   "links:samsungmagazine.eu": {
-   "last_ok": "2026-12-15T07:29:41+00:00",
+   "last_ok": "2026-12-16T04:45:20+00:00",
    "status": "ok"
   },
   "links:samsungmobilepress.com": {
-   "last_ok": "2026-12-15T07:29:41+00:00",
+   "last_ok": "2026-12-16T04:45:24+00:00",
    "status": "ok"
   },
   "links:samupdater.com": {
-   "last_ok": "2026-12-15T07:29:44+00:00",
+   "last_ok": "2026-12-16T04:45:27+00:00",
    "status": "ok"
   },
   "links:sbcwiki.com": {
-   "last_ok": "2026-12-15T07:29:45+00:00",
+   "last_ok": "2026-12-16T04:45:32+00:00",
    "status": "ok"
   },
   "links:shader-slang.org": {
-   "last_ok": "2026-12-15T07:29:48+00:00",
+   "last_ok": "2026-12-16T04:45:35+00:00",
    "status": "ok"
   },
   "links:shattered.io": {
-   "last_ok": "2026-12-15T07:29:48+00:00",
+   "last_ok": "2026-12-16T04:45:38+00:00",
    "status": "ok"
   },
   "links:shiftdelete.net": {
-   "last_ok": "2026-12-15T07:29:51+00:00",
+   "last_ok": "2026-12-16T04:45:39+00:00",
    "status": "ok"
   },
   "links:smartphones.gadgethacks.com": {
-   "last_ok": "2026-12-15T07:29:51+00:00",
+   "last_ok": "2026-12-16T04:45:42+00:00",
    "status": "ok"
   },
   "links:source.android.com": {
-   "last_ok": "2026-12-15T07:29:54+00:00",
+   "last_ok": "2026-12-16T04:45:42+00:00",
    "status": "ok"
   },
   "links:sourceforge.net": {
-   "last_ok": "2026-12-15T07:29:54+00:00",
+   "last_ok": "2026-12-16T04:45:45+00:00",
    "status": "ok"
   },
   "links:sportskeeda.com": {
-   "last_ok": "2026-12-15T07:30:06+00:00",
+   "last_ok": "2026-12-16T04:45:54+00:00",
    "status": "ok"
   },
   "links:steamcommunity.com": {
-   "last_ok": "2026-12-15T07:30:13+00:00",
+   "last_ok": "2026-12-16T04:45:55+00:00",
    "status": "ok"
   },
   "links:steamdeckhq.com": {
-   "last_ok": "2026-12-15T07:30:14+00:00",
+   "last_ok": "2026-12-16T04:46:07+00:00",
    "status": "ok"
   },
   "links:store.steampowered.com": {
-   "last_ok": "2026-12-15T07:30:17+00:00",
+   "last_ok": "2026-12-16T04:46:10+00:00",
    "status": "ok"
   },
   "links:support.benchmarks.ul.com": {
-   "last_ok": "2026-12-15T07:30:20+00:00",
+   "last_ok": "2026-12-16T04:46:13+00:00",
    "status": "ok"
   },
   "links:support.google.com": {
-   "last_ok": "2026-12-15T07:30:26+00:00",
+   "last_ok": "2026-12-16T04:46:19+00:00",
    "status": "ok"
   },
   "links:support.rockstargames.com": {
-   "last_ok": "2026-12-15T07:30:37+00:00",
+   "last_ok": "2026-12-16T04:46:27+00:00",
    "status": "ok"
   },
   "links:switch2e.com": {
-   "last_ok": "2026-12-15T07:30:38+00:00",
+   "last_ok": "2026-12-16T04:46:28+00:00",
    "status": "ok"
   },
   "links:sysapps.bayton.org": {
-   "last_ok": "2026-12-15T07:30:41+00:00",
+   "last_ok": "2026-12-16T04:46:32+00:00",
    "status": "ok"
   },
   "links:t.me": {
-   "last_ok": "2026-12-15T07:30:47+00:00",
+   "last_ok": "2026-12-16T04:46:37+00:00",
    "status": "ok"
   },
   "links:taketalkbd.com": {
-   "last_ok": "2026-12-15T07:30:51+00:00",
+   "last_ok": "2026-12-16T04:46:38+00:00",
    "status": "ok"
   },
   "links:tech-insider.org": {
-   "last_ok": "2026-12-15T07:30:54+00:00",
+   "last_ok": "2026-12-16T04:46:40+00:00",
    "status": "ok"
   },
   "links:tech.slashdot.org": {
-   "last_ok": "2026-12-15T07:30:57+00:00",
+   "last_ok": "2026-12-16T04:46:41+00:00",
    "status": "ok"
   },
   "links:tech.yahoo.com": {
-   "last_ok": "2026-12-15T07:31:01+00:00",
+   "last_ok": "2026-12-16T04:46:43+00:00",
    "status": "ok"
   },
   "links:techibee.in": {
-   "last_ok": "2026-12-15T07:31:02+00:00",
+   "last_ok": "2026-12-16T04:46:45+00:00",
    "status": "ok"
   },
   "links:techloverhd.com": {
-   "last_ok": "2026-12-15T07:31:06+00:00",
+   "last_ok": "2026-12-16T04:46:50+00:00",
    "status": "ok"
   },
   "links:technastic.com": {
-   "last_ok": "2026-12-15T07:31:08+00:00",
+   "last_ok": "2026-12-16T04:46:53+00:00",
    "status": "ok"
   },
   "links:techpana.com": {
-   "last_ok": "2026-12-15T07:31:09+00:00",
+   "last_ok": "2026-12-16T04:46:55+00:00",
    "status": "ok"
   },
   "links:techpp.com": {
-   "last_ok": "2026-12-15T07:31:12+00:00",
+   "last_ok": "2026-12-16T04:46:56+00:00",
    "status": "ok"
   },
   "links:techspot.com": {
-   "last_ok": "2026-12-15T07:31:12+00:00",
+   "last_ok": "2026-12-16T04:46:59+00:00",
    "status": "ok"
   },
   "links:techwiser.com": {
-   "last_ok": "2026-12-15T07:31:13+00:00",
+   "last_ok": "2026-12-16T04:46:59+00:00",
    "status": "ok"
   },
   "links:tecnobits.com": {
-   "last_ok": "2026-12-15T07:31:15+00:00",
+   "last_ok": "2026-12-16T04:47:01+00:00",
    "status": "ok"
   },
   "links:testerhome.com": {
-   "last_ok": "2026-12-15T07:31:17+00:00",
+   "last_ok": "2026-12-16T04:47:03+00:00",
    "status": "ok"
   },
   "links:thenextweb.com": {
-   "last_ok": "2026-12-15T07:31:18+00:00",
+   "last_ok": "2026-12-16T04:47:04+00:00",
    "status": "ok"
   },
   "links:thinborne.com": {
-   "last_ok": "2026-12-15T07:31:19+00:00",
+   "last_ok": "2026-12-16T04:47:05+00:00",
    "status": "ok"
   },
   "links:torrentfreak.com": {
-   "last_ok": "2026-12-15T07:31:21+00:00",
+   "last_ok": "2026-12-16T04:47:06+00:00",
    "status": "ok"
   },
   "links:triforcerecomp.wiki": {
-   "last_ok": "2026-12-15T07:31:22+00:00",
+   "last_ok": "2026-12-16T04:47:08+00:00",
    "status": "ok"
   },
   "links:tweakers.net": {
-   "last_ok": "2026-12-15T07:31:22+00:00",
+   "last_ok": "2026-12-16T04:47:08+00:00",
    "status": "ok"
   },
   "links:twistedvoxel.com": {
-   "last_ok": "2026-12-15T07:31:24+00:00",
+   "last_ok": "2026-12-16T04:47:09+00:00",
    "status": "ok"
   },
   "links:ubuntuhandbook.org": {
-   "last_ok": "2026-12-15T07:31:25+00:00",
+   "last_ok": "2026-12-16T04:47:11+00:00",
    "status": "ok"
   },
   "links:ui.perfetto.dev": {
-   "last_ok": "2026-12-15T07:31:25+00:00",
+   "last_ok": "2026-12-16T04:47:12+00:00",
    "status": "ok"
   },
   "links:unboxdiaries.com": {
-   "last_ok": "2026-12-15T07:31:28+00:00",
+   "last_ok": "2026-12-16T04:47:14+00:00",
    "status": "ok"
   },
   "links:unfite.co.in": {
-   "status": "partial (api full): 1 new / 1 seen"
+   "last_ok": "2026-12-16T04:47:15+00:00",
+   "status": "ok"
   },
   "links:us.amazon.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:16+00:00",
+   "status": "ok"
   },
   "links:us.community.samsung.com": {
-   "last_ok": "2026-12-15T07:31:32+00:00",
+   "last_ok": "2026-12-16T04:47:17+00:00",
    "status": "ok"
   },
   "links:users.cs.northwestern.edu": {
-   "last_ok": "2026-12-15T07:31:32+00:00",
+   "last_ok": "2026-12-16T04:47:18+00:00",
    "status": "ok"
   },
   "links:utw10235.utweb.utexas.edu": {
-   "last_ok": "2026-12-15T07:31:35+00:00",
+   "last_ok": "2026-12-16T04:47:19+00:00",
    "status": "ok"
   },
   "links:vcpkg.link": {
-   "last_ok": "2026-12-15T07:31:38+00:00",
+   "last_ok": "2026-12-16T04:47:22+00:00",
    "status": "ok"
   },
   "links:vgtimes.com": {
-   "last_ok": "2026-12-15T07:31:38+00:00",
+   "last_ok": "2026-12-16T04:47:23+00:00",
    "status": "ok"
   },
   "links:videocardz.com": {
-   "last_ok": "2026-12-15T07:31:41+00:00",
+   "last_ok": "2026-12-16T04:47:25+00:00",
    "status": "ok"
   },
   "links:vphoneos.com": {
-   "last_ok": "2026-12-15T07:31:41+00:00",
+   "last_ok": "2026-12-16T04:47:26+00:00",
    "status": "ok"
   },
   "links:vulkan.gpuinfo.org": {
-   "last_ok": "2026-12-15T07:31:45+00:00",
+   "last_ok": "2026-12-16T04:47:27+00:00",
    "status": "ok"
   },
   "links:vulkan.lunarg.com": {
-   "last_ok": "2026-12-15T07:31:46+00:00",
+   "last_ok": "2026-12-16T04:47:28+00:00",
    "status": "ok"
   },
   "links:vulkan.org": {
-   "last_ok": "2026-12-15T07:31:49+00:00",
+   "last_ok": "2026-12-16T04:47:30+00:00",
    "status": "ok"
   },
   "links:warwick.ac.uk": {
-   "status": "partial (api full): 1 new / 1 seen"
+   "last_ok": "2026-12-16T04:47:30+00:00",
+   "status": "ok"
   },
   "links:wccftech.com": {
-   "last_ok": "2026-12-15T07:31:50+00:00",
+   "last_ok": "2026-12-16T04:47:31+00:00",
    "status": "ok"
   },
   "links:wesolveall.com": {
-   "last_ok": "2026-12-15T07:32:03+00:00",
+   "last_ok": "2026-12-16T04:47:36+00:00",
    "status": "ok"
   },
   "links:wiki.dolphin-emu.org": {
-   "last_ok": "2026-12-15T07:32:04+00:00",
+   "last_ok": "2026-12-16T04:47:39+00:00",
    "status": "ok"
   },
   "links:wiki.fex-emu.com": {
-   "last_ok": "2026-12-15T07:32:06+00:00",
+   "last_ok": "2026-12-16T04:47:43+00:00",
    "status": "ok"
   },
   "links:windowsforum.com": {
-   "last_ok": "2026-12-15T07:32:10+00:00",
+   "last_ok": "2026-12-16T04:47:46+00:00",
    "status": "ok"
   },
   "links:winlatorapp.pro": {
-   "status": "partial (api full): 1 new / 1 seen"
+   "last_ok": "2026-12-16T04:47:46+00:00",
+   "status": "ok"
   },
   "links:www.163.com": {
-   "last_ok": "2026-12-15T07:32:22+00:00",
+   "last_ok": "2026-12-16T04:47:48+00:00",
    "status": "ok"
   },
   "links:www.91mobiles.com": {
-   "last_ok": "2026-12-15T07:32:25+00:00",
+   "last_ok": "2026-12-16T04:47:50+00:00",
    "status": "ok"
   },
   "links:www.adriancourreges.com": {
-   "last_ok": "2026-12-15T07:32:28+00:00",
+   "last_ok": "2026-12-16T04:47:51+00:00",
    "status": "ok"
   },
   "links:www.amazon.de": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:54+00:00",
+   "status": "ok"
   },
   "links:www.androidauthority.com": {
-   "last_ok": "2026-12-15T07:32:29+00:00",
+   "last_ok": "2026-12-16T04:47:57+00:00",
    "status": "ok"
   },
   "links:www.androidcentral.com": {
-   "status": "partial (api full): 2 new / 2 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:57+00:00",
+   "status": "ok"
   },
   "links:www.androidheadlines.com": {
-   "status": "partial (api full): 1 new / 1 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:57+00:00",
+   "status": "ok"
   },
   "links:www.androidpolice.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:57+00:00",
+   "status": "ok"
   },
   "links:www.androidsage.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:58+00:00",
+   "status": "ok"
   },
   "links:www.apkmirror.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:47:58+00:00",
+   "status": "ok"
   },
   "links:www.appbrain.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:01+00:00",
+   "status": "ok"
   },
   "links:www.batteryuniversity.com": {
-   "last_ok": "2026-12-15T07:32:35+00:00",
+   "last_ok": "2026-12-16T04:48:01+00:00",
    "status": "ok"
   },
   "links:www.bbc.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:01+00:00",
+   "status": "ok"
   },
   "links:www.bgr.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:03+00:00",
+   "status": "ok"
   },
   "links:www.bipm.org": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:04+00:00",
+   "status": "ok"
   },
   "links:www.capframex.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:05+00:00",
+   "status": "ok"
   },
   "links:www.channelnews.com.au": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:06+00:00",
+   "status": "ok"
   },
   "links:www.chasms.com": {
-   "last_ok": "2026-12-15T07:32:36+00:00",
+   "last_ok": "2026-12-16T04:48:08+00:00",
    "status": "ok"
   },
   "links:www.citronneo.org": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:11+00:00",
+   "status": "ok"
   },
   "links:www.collabora.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:13+00:00",
+   "status": "ok"
   },
   "links:www.comp.nus.edu.sg": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:13+00:00",
+   "status": "ok"
   },
   "links:www.cpu-monkey.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:15+00:00",
+   "status": "ok"
   },
   "links:www.destructoid.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:16+00:00",
+   "status": "ok"
   },
   "links:www.devicespecifications.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:17+00:00",
+   "status": "ok"
   },
   "links:www.dexerto.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:19+00:00",
+   "status": "ok"
   },
   "links:www.digit.in": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:20+00:00",
+   "status": "ok"
   },
   "links:www.digitalfoundry.net": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:21+00:00",
+   "status": "ok"
   },
   "links:www.digitaltrends.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:21+00:00",
+   "status": "ok"
   },
   "links:www.digitbin.com": {
-   "status": "partial (api full): 0 new / 0 seen (time budget)"
+   "last_ok": "2026-12-16T04:48:21+00:00",
+   "status": "ok"
   },
   "links:www.displaymate.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:22+00:00",
+   "status": "ok"
   },
   "links:www.droid-life.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:23+00:00",
+   "status": "ok"
   },
   "links:www.ea.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:23+00:00",
+   "status": "ok"
   },
   "links:www.eclipse.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:25+00:00",
+   "status": "ok"
   },
   "links:www.electronics-cooling.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:25+00:00",
+   "status": "ok"
   },
   "links:www.engadget.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:28+00:00",
+   "status": "ok"
   },
   "links:www.esper.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:33+00:00",
+   "status": "ok"
   },
   "links:www.everysamsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:34+00:00",
+   "status": "ok"
   },
   "links:www.facebook.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:35+00:00",
+   "status": "ok"
   },
   "links:www.forbes.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:35+00:00",
+   "status": "ok"
   },
   "links:www.gamepressure.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:36+00:00",
+   "status": "ok"
   },
   "links:www.gamespot.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:38+00:00",
+   "status": "ok"
   },
   "links:www.gamesradar.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:38+00:00",
+   "status": "ok"
   },
   "links:www.gamingonlinux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:40+00:00",
+   "status": "ok"
   },
   "links:www.geekpark.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:40+00:00",
+   "status": "ok"
   },
   "links:www.geeky-gadgets.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:41+00:00",
+   "status": "ok"
   },
   "links:www.ghacks.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:44+00:00",
+   "status": "ok"
   },
   "links:www.gizchina.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:44+00:00",
+   "status": "ok"
   },
   "links:www.gizmochina.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:46+00:00",
+   "status": "ok"
   },
   "links:www.griplux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:47+00:00",
+   "status": "ok"
   },
   "links:www.gsmarena.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:48+00:00",
+   "status": "ok"
   },
   "links:www.gta5-mods.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:49+00:00",
+   "status": "ok"
   },
   "links:www.gtaboom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:50+00:00",
+   "status": "ok"
   },
   "links:www.hawxtech.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:53+00:00",
+   "status": "ok"
   },
   "links:www.heise.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:54+00:00",
+   "status": "ok"
   },
   "links:www.hk01.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:58+00:00",
+   "status": "ok"
   },
   "links:www.ifixit.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:58+00:00",
+   "status": "ok"
   },
   "links:www.igalia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:58+00:00",
+   "status": "ok"
   },
   "links:www.ign.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:48:59+00:00",
+   "status": "ok"
   },
   "links:www.igorslab.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:01+00:00",
+   "status": "ok"
   },
   "links:www.intel.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:01+00:00",
+   "status": "ok"
   },
   "links:www.inverse.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:04+00:00",
+   "status": "ok"
   },
   "links:www.ithome.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:04+00:00",
+   "status": "ok"
   },
   "links:www.iwocl.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:07+00:00",
+   "status": "ok"
   },
   "links:www.jamesfmackenzie.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:08+00:00",
+   "status": "ok"
   },
   "links:www.joeysretrohandhelds.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:10+00:00",
+   "status": "ok"
   },
   "links:www.keengamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:11+00:00",
+   "status": "ok"
   },
   "links:www.kernel.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:11+00:00",
+   "status": "ok"
   },
   "links:www.khronos.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:14+00:00",
+   "status": "ok"
   },
   "links:www.kryozon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:16+00:00",
+   "status": "ok"
   },
   "links:www.lei.chat": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:20+00:00",
+   "status": "ok"
   },
   "links:www.linuxcompatible.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:23+00:00",
+   "status": "ok"
   },
   "links:www.linuxtoday.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:23+00:00",
+   "status": "ok"
   },
   "links:www.lttlabs.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:24+00:00",
+   "status": "ok"
   },
   "links:www.lunarg.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:26+00:00",
+   "status": "ok"
   },
   "links:www.macgameslist.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:27+00:00",
+   "status": "ok"
   },
   "links:www.macrumors.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:31+00:00",
+   "status": "ok"
   },
   "links:www.macwelt.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:34+00:00",
+   "status": "ok"
   },
   "links:www.makeuseof.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:34+00:00",
+   "status": "ok"
   },
   "links:www.mi.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:38+00:00",
+   "status": "ok"
   },
   "links:www.mjdousti.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:38+00:00",
+   "status": "ok"
   },
   "links:www.mobilissimo.ro": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:40+00:00",
+   "status": "ok"
   },
   "links:www.mobygames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:42+00:00",
+   "status": "ok"
   },
   "links:www.mountguys.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:42+00:00",
+   "status": "ok"
   },
   "links:www.neogaf.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:44+00:00",
+   "status": "ok"
   },
   "links:www.neoteo.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:44+00:00",
+   "status": "ok"
   },
   "links:www.newegg.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:45+00:00",
+   "status": "ok"
   },
   "links:www.nflstreetreborn.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:45+00:00",
+   "status": "ok"
   },
   "links:www.nintendolife.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:46+00:00",
+   "status": "ok"
   },
   "links:www.nintendoreporters.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:47+00:00",
+   "status": "ok"
   },
   "links:www.nist.gov": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:48+00:00",
+   "status": "ok"
   },
   "links:www.notebookcheck.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:50+00:00",
+   "status": "ok"
   },
   "links:www.nuget.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:50+00:00",
+   "status": "ok"
   },
   "links:www.nvidia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:53+00:00",
+   "status": "ok"
   },
   "links:www.oled-a.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:54+00:00",
+   "status": "ok"
   },
   "links:www.ootrecompiled.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:54+00:00",
+   "status": "ok"
   },
   "links:www.opennet.ru": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:56+00:00",
+   "status": "ok"
   },
   "links:www.pcgamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:57+00:00",
+   "status": "ok"
   },
   "links:www.pcgameshardware.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:57+00:00",
+   "status": "ok"
   },
   "links:www.pcgamingwiki.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:49:59+00:00",
+   "status": "ok"
   },
   "links:www.pcguide.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:01+00:00",
+   "status": "ok"
   },
   "links:www.pcmag.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:03+00:00",
+   "status": "ok"
   },
   "links:www.pcworld.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:03+00:00",
+   "status": "ok"
   },
   "links:www.phonearena.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:03+00:00",
+   "status": "ok"
   },
   "links:www.phonerepairguru.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:04+00:00",
+   "status": "ok"
   },
   "links:www.phoronix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:06+00:00",
+   "status": "ok"
   },
   "links:www.pixelzones.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:07+00:00",
+   "status": "ok"
   },
   "links:www.polygon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:08+00:00",
+   "status": "ok"
   },
   "links:www.qualcomm.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:09+00:00",
+   "status": "ok"
   },
   "links:www.respec.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:10+00:00",
+   "status": "ok"
   },
   "links:www.revu.com.ph": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:13+00:00",
+   "status": "ok"
   },
   "links:www.samflux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:13+00:00",
+   "status": "ok"
   },
   "links:www.sammyfans.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:14+00:00",
+   "status": "ok"
   },
   "links:www.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:15+00:00",
+   "status": "ok"
   },
   "links:www.sciencedirect.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:16+00:00",
+   "status": "ok"
   },
   "links:www.scribd.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:17+00:00",
+   "status": "ok"
   },
   "links:www.servethehome.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:20+00:00",
+   "status": "ok"
   },
   "links:www.shi.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:23+00:00",
+   "status": "ok"
   },
   "links:www.sina.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:23+00:00",
+   "status": "ok"
   },
   "links:www.slashgear.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:26+00:00",
+   "status": "ok"
   },
   "links:www.smartprix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:26+00:00",
+   "status": "ok"
   },
   "links:www.socpk.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:29+00:00",
+   "status": "ok"
   },
   "links:www.softpedia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:33+00:00",
+   "status": "ok"
   },
   "links:www.sogi.com.tw": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:35+00:00",
+   "status": "ok"
   },
   "links:www.sourceforge.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:35+00:00",
+   "status": "ok"
   },
   "links:www.switchbladegaming.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:36+00:00",
+   "status": "ok"
   },
   "links:www.t3.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:39+00:00",
+   "status": "ok"
   },
   "links:www.talkandroid.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:39+00:00",
+   "status": "ok"
   },
   "links:www.techadvisor.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:43+00:00",
+   "status": "ok"
   },
   "links:www.techarp.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:45+00:00",
+   "status": "ok"
   },
   "links:www.techinsights.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:48+00:00",
+   "status": "ok"
   },
   "links:www.technetbooks.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:48+00:00",
+   "status": "ok"
   },
   "links:www.techpowerup.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:48+00:00",
+   "status": "ok"
   },
   "links:www.techradar.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:48+00:00",
+   "status": "ok"
   },
   "links:www.techrepublic.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:51+00:00",
+   "status": "ok"
   },
   "links:www.techspot.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:51+00:00",
+   "status": "ok"
   },
   "links:www.techtimes.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:50:54+00:00",
+   "status": "ok"
   },
   "links:www.thegamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:00+00:00",
+   "status": "ok"
   },
   "links:www.thelec.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:00+00:00",
+   "status": "ok"
   },
   "links:www.thenews.com.pk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:02+00:00",
+   "status": "ok"
   },
   "links:www.theverge.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:04+00:00",
+   "status": "ok"
   },
   "links:www.threads.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:04+00:00",
+   "status": "ok"
   },
   "links:www.tomsguide.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:04+00:00",
+   "status": "ok"
   },
   "links:www.tomshardware.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:05+00:00",
+   "status": "ok"
   },
   "links:www.trustedreviews.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:07+00:00",
+   "status": "ok"
   },
   "links:www.tweaktown.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:09+00:00",
+   "status": "ok"
   },
   "links:www.usenix.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:10+00:00",
+   "status": "ok"
   },
   "links:www.verizon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:10+00:00",
+   "status": "ok"
   },
   "links:www.vphoneos.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:13+00:00",
+   "status": "ok"
   },
   "links:www.warp2search.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:13+00:00",
+   "status": "ok"
   },
   "links:www.whats-on-netflix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:14+00:00",
+   "status": "ok"
   },
   "links:www.windowscentral.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:17+00:00",
+   "status": "ok"
   },
   "links:www.winehq.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:17+00:00",
+   "status": "ok"
   },
   "links:www.wirelessplace.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:17+00:00",
+   "status": "ok"
   },
   "links:www.xbox.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:20+00:00",
+   "status": "ok"
   },
   "links:www.xda-developers.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:20+00:00",
+   "status": "ok"
   },
   "links:www.youtube.com": {
-   "status": "not read yet"
+   "status": "partial (api full): 16 new / 16 seen (time budget)"
   },
   "links:www.ytechb.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:22+00:00",
+   "status": "ok"
   },
   "links:www.zeldaxtreme.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:25+00:00",
+   "status": "ok"
   },
   "links:x.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:26+00:00",
+   "status": "ok"
   },
   "links:xdaforums.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:27+00:00",
+   "status": "ok"
   },
   "links:xenospectrum.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:27+00:00",
+   "status": "ok"
   },
   "links:youtu.be": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:28+00:00",
+   "status": "ok"
   },
   "links:yuzu-mirror.github.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:31+00:00",
+   "status": "ok"
   },
   "links:zelda.fandom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:35+00:00",
+   "status": "ok"
   },
   "links:zhuanlan.zhihu.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:36+00:00",
+   "status": "ok"
   },
   "p:9klips-gta-v": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aanze-wow-arm64-armada": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:adesyaefull-winlatormaliplus": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:adrenotools-drivers": {
-   "last_ok": "2026-12-15T07:02:49+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:agnostic-apollo-android-docs": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aidencantcode-switchunative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:airidosas252-turnip-patches": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:android-adpf-unreal-plugin": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:android-games-samples": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:android-ndk": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:anka-native": {
-   "last_ok": "2026-12-15T07:02:49+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ant0-blase-gekkoaot": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aosp-mirror-platform_build": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aosp-mirror-platform_frameworks_base": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aosp-mirror-platform_packages_apps_settings": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:aosp-mirror-platform_system_core": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:arcanite24-pinyon-shift": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:arihany-winlatorwcphub": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:arm-accuracy-super-resolution-generic-library": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:artixforliving-frameguard": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:asadsi-ocarina-of-time-recomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:athei-mach9": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:azahar-emu-azahar": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:azkali-phosh-termux-gpu": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:baldurk-renderdoc": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:banana-native": {
-   "last_ok": "2026-12-15T07:02:39+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "p:banners-turnip": {
-   "last_ok": "2026-12-15T07:02:51+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:beginor-nx-native": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:bevyengine-bevy": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:bottlesdevs-bottles": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:brunodev85-winlator": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:bryanthaboi-gen1recomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:busung-dev-root-my-galaxy": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:bylaws-libadrenotools": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:bylaws-liblinkernsbypass": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:c1nderc0ated-dcx-neo": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:carsongoodwin32-rosetta2_avx_dive": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:catapult-project-catapult": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:chaotic-cx-mesa-mirror": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:claytown-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:53+00:00",
+   "status": "ok"
   },
   "p:codebuffai-freebuff": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:coop-deluxe-sm64coopdx": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:cranebeaker-coop-anything": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:crueter-gamehub-8elite-drivers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:darkaxt-shipwright-android-dual-screen-bleeding-edge": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:deathkhan-nx2android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:deaththoughts-oneos-test": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:digger1955-dxvk-gplall": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:dji-sdk-mobile-sdk-android-v5": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:docko-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:57+00:00",
+   "status": "ok"
   },
   "p:doctormckay-node-steam-user": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:doitsujin-dxbc-spirv": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:dolphin": {
-   "last_ok": "2026-12-15T07:02:55+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:dreamboyn81-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:51:59+00:00",
+   "status": "ok"
   },
   "p:dreamucxe-gamecore": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:droid-deck-droiddeck": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:droid-deck-droiddeck-proton": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:droiddeck-drivers": {
-   "last_ok": "2026-12-15T07:03:02+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:droidplay-core": {
-   "last_ok": "2026-12-15T07:03:07+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:dubrowgn-wattz": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ducvd89-bloodframe": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:dxvk": {
-   "last_ok": "2026-12-15T07:03:08+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:edde746-plezy": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:eddizege-anka": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:eden-emu-eden": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:02+00:00",
+   "status": "ok"
   },
   "p:eden-emulator-gamehub-8elite-drivers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:eden-emulator-issue-reports": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:eden-emulator-mirror": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:evilmfkr-hookshot": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:faux123-turnip-faux123-driver": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:fex": {
-   "last_ok": "2026-12-15T07:03:12+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:fex-k1r0h": {
-   "last_ok": "2026-12-15T07:03:40+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:flightlessmango-mangohud": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:fortifying-nfsmw-recompiled-mobile": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:frankbarretta-lsfg-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:frankea-whisky": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:frenklinfish-banananative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamehublite-gamehub-oss": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamenative": {
-   "last_ok": "2026-12-15T07:02:39+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamenative-fex": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamenative-gamescope": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamenative-lsfg-vk-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gamenative-mesa": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ggml-org-llama.cpp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ggml-org-whisper.cpp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:google-agi": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:google-ai-edge-litert": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:google-perfetto": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gorhanhee-android_kernel_samsung_sm8750_pa2q": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:gpuopen-drivers-amdvlk": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:grapheneos-platform_build_release": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:grapheneos-platform_frameworks_native": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hedge-dev-hedgemodmanager": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hedge-dev-xenonrecomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:helloklf-scheduler": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:heylisten": {
-   "last_ok": "2026-12-15T07:03:44+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hokkaido": {
-   "last_ok": "2026-12-15T07:03:49+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:home-assistant-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hookshot": {
-   "last_ok": "2026-12-15T07:03:52+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hrydgard-ppsspp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:hukachaga-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:17+00:00",
+   "status": "ok"
   },
   "p:iannitram-acnh-universal": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:iannitram-gamenative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:igawa6-peanuts-native": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:igorcv88-dfreroot-s25u": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:jfg-recompiled": {
-   "last_ok": "2026-12-15T07:04:01+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:jhaizhou-ops-s2arm": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:jostinvaron-substrateos-s25": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:juanfunkin-shipwrightandroid": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:juliuspinsker-gamenative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:juniorbocchini-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:21+00:00",
+   "status": "ok"
   },
   "p:k1r0h-fex-xla": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:kaminofilms-banananative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:khronosgroup-spirv-registry": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:khronosgroup-vulkan-docs": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:khronosgroup-vulkan-headers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:khronosgroup-vulkan-loader": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:kingdariusstim-lswtcs-360-to-switch-port": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:kite7928-nxnativecc": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lamborghini-recomp": {
-   "last_ok": "2026-12-15T07:04:02+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:leggettc18-oot-recomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:leodas-code-gtav-config": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lfdevs-mesa-for-android-container": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lfdevs-termux-packages": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_art": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_build_release": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_device_google_caimito": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_device_oneplus_sm8750-common": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_device_qcom_sepolicy_vndr": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_frameworks_base": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_frameworks_native": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_hardware_interfaces": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_kernel_oneplus_sm8250": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_kernel_oneplus_sm8750-devicetrees": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_kernel_oneplus_sm8750-modules": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_kernel_qcom_sm8750-devicetrees": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_packages_apps_settings": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_packages_modules_adb": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lineageos-android_system_sepolicy": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:llvm-llvm-project": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:longshot": {
-   "last_ok": "2026-12-15T07:04:08+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:loopnull3-hokkaido": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:loopnull3-loopnull2": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:lz4-lz4": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:magicbeandev-longshot": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:40+00:00",
+   "status": "ok"
   },
   "p:mahmutaunal-adaptive-hz": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mamcjr-swap2-turnip": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:maniscat2-sm64coopdx": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mastag-linux-cachyos-bc250": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:maxjivi05-ps3native": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:metalsharp-metalsharp-wine": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:methanepowered-methanekit": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:microsoft-directx-headers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:microsoftdocs-sdk-api": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mihsian77-wine-proton-builder": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:misobadev-neostation-frontend": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:misteralex95-xrecomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mobdon-rustcube": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mohitkyadav-gta-v-fps-fix-patch": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mrpurple666-purple-turnip": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:mythosofs-orchid": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:n64hub-oot-recompiled-web": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:n64recomp": {
-   "last_ok": "2026-12-15T07:04:11+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:niceandeevee-gamenative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:notrexed-hookshot": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:novaoot-oot-pc": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ntsync-android": {
-   "last_ok": "2026-12-15T07:04:16+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:official-stockfish-stockfish": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:omnicrash-banananative-fork": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:51+00:00",
+   "status": "ok"
   },
   "p:oot-native": {
-   "last_ok": "2026-12-15T07:04:17+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:oot-recompiled": {
-   "last_ok": "2026-12-15T07:04:18+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:optiscaler-optiscaler": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:otpr26-ocarina-retuned": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:p1r4n351-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:52:52+00:00",
+   "status": "ok"
   },
   "p:pancaketas-lsfg-vk": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:pareshvpk-bhashabridgev4-arm-ai-optimization": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:pepelespooder-proton-arm64-nightlies": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:petarkirov-sparkles": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:peterknecht93-samsungsiopcrypt": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ph42on-dxvk-gplasync": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:phforner0-xendroid-plus": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:picklehik3-tlstore": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:piperella-piperella-turnip": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:pipetto-crypto-mesa": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:pixl27-projectrelink": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:praydog-reframework": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:prodante69-gamenative67": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:producdevity-gamehub-lite": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:proton-wine": {
-   "last_ok": "2026-12-15T07:02:40+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ptitseb-box64": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:pythonlover02-dxvk-sarek": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:qemu-qemu": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:qualcomm-linux-kgsl": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ravindu644--android_kernel_sm_s931b": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:rdevz-ph-fps-meter-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:recompia": {
-   "last_ok": "2026-12-15T07:04:21+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:retrodeck-es-de": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:rexglue-sdk": {
-   "last_ok": "2026-12-15T07:04:27+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:rinto02-re5-android-recomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:roadrash64": {
-   "last_ok": "2026-12-15T07:04:30+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:robzombie91-gcn-recomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:rt64-rt64": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:ruban0-banananative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sabamdarif-termux-desktop": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sargunv-orbis": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sebsth-fex": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:seedds-nxnative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shader-slang-slang": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shamonj03-banananative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shineex1-a8xx-mesa-turnip": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shipwright-ports": {
-   "last_ok": "2026-12-15T07:04:31+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shirai91-nx2android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:shizcalev-quiver-launcher": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sikarugir-app-sikarugir": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:simdjson-simdjson": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:slickdaddyy-gamehub-oss": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:slopization-wine": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:snapdragongamestudios-adreno-neural-fusion": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:snapdragongamestudios-snapdragon-gsr": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sodrooome-debloat-samsung-and-genshin": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:solarwolf07-dualkinian": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sp00nznet-ikaruga": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sp00nznet-rt64": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sp00nznet-ww": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:spacefarergames-redtunic": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:sporif-dxvk-async": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:stenzek-duckstation": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:stevenmxz-drivers": {
-   "last_ok": "2026-12-15T07:04:42+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:stevenmxz-winlator-ludashi": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:swap2-native": {
-   "last_ok": "2026-12-15T07:04:43+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:tangerineturtle1-nx2navi": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:tapiocafox-daijishou": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:tarikbc-gtav-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:termux-termux-packages": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:the-gekko-gekko-adb": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:the412banner-bannerlator": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:the412banner-nightlies": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:the412banner-proton-wine": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:thebcd69-bcd-games": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:torvalds-linux": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:unleashed-recomp": {
-   "last_ok": "2026-12-15T07:04:44+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:unleashed-recomp-android": {
-   "last_ok": "2026-12-15T07:04:44+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:utkarshdalal-fex": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:utkarshdalal-gamenative-landing-page": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:utkarshdalal-vkd3d-proton": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:valvesoftware-dxvk": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:valvesoftware-proton": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:valvesoftware-wine": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:vauzi-17-proton-wine": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:vita3k-vita3k": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:vkd3d-proton": {
-   "last_ok": "2026-12-15T07:04:54+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:waterdish-shipwright-android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wcandillon-react-native-skia": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wcw-nwo-world-tour": {
-   "last_ok": "2026-12-15T07:04:55+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:weab-chan-freedreno_turnip-ci": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:whitebelyash-adrenotoolsdrivers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:whitebelyash-freedreno_turnip-ci": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:whitebelyash-mesa-tu8": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:whitebelyash-mesa-unified": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wick3dphant0m-banananativefork": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:31+00:00",
+   "status": "ok"
   },
   "p:wiki-doitsujin": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wine": {
-   "last_ok": "2026-12-15T07:04:57+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:winebox64-winlator": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:winnative-emu-components": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:winnative-emu-drivers": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:winnative-emu-winnative": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wintersnowfall-d7vk": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:wraphs-banananative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:33+00:00",
+   "status": "ok"
   },
   "p:xdanfr-raymanoriginsrecomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:xlulx-droiddeck-proton": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:yoshirodriguez-longshot": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:yurnayt-yurnlator": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zelda64recomp": {
-   "last_ok": "2026-12-15T07:05:00+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zelda64recomp-android": {
-   "last_ok": "2026-12-15T07:05:08+00:00",
-   "status": "ok"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zeldawwhdrecomp-zeldawwhdrecomp": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zfitness-gow3_android": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zfitness-nixport": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zfitness-nx2androidx": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zoerakk-qualcomm-adreno-driver": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zorrobyte-razr-fold-2026-lindroid": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:zortos293-lichii": {
-   "status": "not read yet"
+   "status": "robots.txt asks crawlers not to read it"
   },
   "page:android-adpf-thermal": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:39+00:00",
+   "status": "ok"
   },
   "page:android-build-numbers": {
-   "last_ok": "2026-12-15T07:05:17+00:00",
+   "last_ok": "2026-12-16T04:31:47+00:00",
    "status": "ok"
   },
   "page:android-memory-limiter": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:39+00:00",
+   "status": "ok"
   },
   "page:android-thermal-mitigation": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:39+00:00",
+   "status": "ok"
   },
   "page:fex-wiki-gtav-enhanced": {
-   "last_ok": "2026-12-15T07:05:19+00:00",
+   "last_ok": "2026-12-16T04:31:48+00:00",
    "status": "ok"
   },
   "page:gn-fold7": {
-   "last_ok": "2026-12-15T07:02:40+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "page:gn-gtav-enhanced": {
-   "last_ok": "2026-12-15T07:02:40+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "page:gn-gtav-legacy": {
-   "last_ok": "2026-12-15T07:05:21+00:00",
+   "last_ok": "2026-12-16T04:31:48+00:00",
    "status": "ok"
   },
   "page:gn-gtav-legacy-fold7": {
-   "last_ok": "2026-12-15T07:02:42+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "page:lossless-scaling-lsfg3": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:40+00:00",
+   "status": "ok"
   },
   "page:mesa-freedreno-doc": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:40+00:00",
+   "status": "ok"
   },
   "page:mesa-relnotes": {
-   "last_ok": "2026-12-15T07:05:21+00:00",
+   "last_ok": "2026-12-16T04:31:48+00:00",
    "status": "ok"
   },
   "page:nfl-street-reborn": {
-   "status": "the site blocks automated reading"
+   "last_ok": "2026-12-16T04:31:49+00:00",
+   "status": "ok"
   },
   "page:nfl-street-reborn-blog": {
-   "status": "the site blocks automated reading"
+   "last_ok": "2026-12-16T04:31:49+00:00",
+   "status": "ok"
   },
   "page:nxnative-platforms": {
-   "last_ok": "2026-12-15T07:05:24+00:00",
+   "last_ok": "2026-12-16T04:31:51+00:00",
    "status": "ok"
   },
   "page:ocarinarecomp-download": {
-   "last_ok": "2026-12-15T07:05:24+00:00",
+   "last_ok": "2026-12-16T04:31:51+00:00",
    "status": "ok"
   },
   "page:ocarinarecomp-wiki": {
-   "last_ok": "2026-12-15T07:05:24+00:00",
+   "last_ok": "2026-12-16T04:31:52+00:00",
    "status": "ok"
   },
   "page:pcgw-gtav": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:40+00:00",
+   "status": "ok"
   },
   "page:pcgw-gtav-enhanced": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:41+00:00",
+   "status": "ok"
   },
   "page:recompendium-recomps": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:41+00:00",
+   "status": "ok"
   },
   "page:samsung-perf-sdk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:42+00:00",
+   "status": "ok"
   },
   "page:samsung-perf-sdk-faq": {
-   "status": "not read yet"
+   "last_ok": "2026-12-16T04:53:43+00:00",
+   "status": "ok"
   },
   "page:samsung-security-bulletin": {
-   "last_ok": "2026-12-15T07:05:27+00:00",
+   "last_ok": "2026-12-16T04:31:52+00:00",
    "status": "ok"
   },
   "steam:gtav-enhanced": {
-   "last_ok": "2026-12-15T07:02:43+00:00",
+   "last_ok": "2026-12-16T04:31:28+00:00",
    "status": "ok"
   },
   "steam:gtav-legacy": {
-   "last_ok": "2026-12-15T07:02:43+00:00",
+   "last_ok": "2026-12-16T04:31:29+00:00",
    "status": "ok"
   }
  }

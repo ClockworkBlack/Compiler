@@ -33,6 +33,20 @@
    "title": "GameNative now puts your Snapdragon device’s NPU to good use for upscaling graphics",
    "url": "https://www.androidauthority.com/gamenative-anticheat-fsr-upscaling-3742912/"
   },
+  "androidauthority|https://www.androidauthority.com/motorola-razr-fold-android-17-update-us-3746598/": {
+   "date": "2026-12-15",
+   "feed": "androidauthority",
+   "groups": [
+    "firmware"
+   ],
+   "label": "lead",
+   "rules": [
+    "firmware"
+   ],
+   "site": "Android Authority",
+   "title": "Motorola Razr Fold’s Android 17 update is now rolling out in the US",
+   "url": "https://www.androidauthority.com/motorola-razr-fold-android-17-update-us-3746598/"
+  },
   "fex-blog|https://fex-emu.com/FEX-2611": {
    "date": "2026-11-05",
    "feed": "fex-blog",
@@ -128,6 +142,18 @@
    "site": "GamingOnLinux",
    "title": "GE-Proton 11-18 brings improvements for Controllers, Wayland, Video Playback",
    "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-18-brings-improvements-for-controllers-wayland-video-playback/"
+  },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/": {
+   "date": "2026-12-15",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "GE-Proton 11-19 hotfix released to fix up missing patches",
+   "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-19-hotfix-released-to-fix-up-missing-patches/"
   },
   "gamingonlinux|https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/": {
    "date": "2026-12-04",

@@ -103,7 +103,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [ducvd89/bloodframe](ducvd89-bloodframe.md) · github.com/ducvd89/bloodframe
 - [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · newest 3.0.0-beta.5 (5 Dec 2026) · 1 followed (0 open)
 - [EddizEge/Anka](eddizege-anka.md) · github.com/EddizEge/Anka · newest anka-v1.1.2 (11 Nov 2026)
-- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 4 followed (4 open)
+- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 4 followed (2 open)
 - [eden-emulator/GameHub-8Elite-Drivers](eden-emulator-gamehub-8elite-drivers.md) · github.com/eden-emulator/GameHub-8Elite-Drivers · newest 842.8 (27 Oct 2025)
 - [eden-emulator/Issue-Reports](eden-emulator-issue-reports.md) · github.com/eden-emulator/Issue-Reports · 2 followed (2 open)
 - [eden-emulator/mirror](eden-emulator-mirror.md) · github.com/eden-emulator/mirror · newest test-tag2 (no date)
@@ -174,7 +174,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [loopnull3/Hokkaido](loopnull3-hokkaido.md) · github.com/loopnull3/Hokkaido
 - [loopnull3/loopnull2](loopnull3-loopnull2.md) · github.com/loopnull3/loopnull2
 - [lz4/lz4](lz4-lz4.md) · github.com/lz4/lz4 · newest v1.11.1 (10 Nov 2026)
-- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1227-568c1307 (6 Dec 2026) · 5 followed (2 open)
+- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1595-861e0447 (16 Dec 2026) · 5 followed (0 open)
 - [mahmutaunal/Adaptive-Hz](mahmutaunal-adaptive-hz.md) · github.com/mahmutaunal/Adaptive-Hz · newest 2.4.0 (14 Sep 2026)
 - [mamcjr/Swap2-Turnip](mamcjr-swap2-turnip.md) · github.com/mamcjr/Swap2-Turnip · newest v0.1.1 (28 Nov 2026)
 - [ManIsCat2/sm64coopdx](maniscat2-sm64coopdx.md) · github.com/ManIsCat2/sm64coopdx · newest Av1.5.1 (1 Jun 2026)
