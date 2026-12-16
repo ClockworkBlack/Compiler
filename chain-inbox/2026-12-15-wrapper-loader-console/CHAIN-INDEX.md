@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 15 Dec: the 27 Nov wrappers load no driver, the breakpoint is LARP's sound ending, Wine discards console output; F7 Wine 0029 and GameNative F7 0089
-- **Labels used:** [F7] [doc] [inferred] [lead]
+- **Labels used:** [F7] [other] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
