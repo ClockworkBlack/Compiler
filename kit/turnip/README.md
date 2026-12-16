@@ -8,6 +8,7 @@
 |---|---|
 | `patches/0001-ir3-spill-keep-next-use-distances-only-for-the-value.patch` | Mesa `src/freedreno/ir3/ir3_spill.c`: `next_use_start` and `next_use_end` become per-block lists of (value, distance) sorted by value, with only the finite distances; one dense scratch array per walk, reset only where written; predecessors updated by a sorted merge; `handle_live_in` looks up by binary search. Written against Mesa `3ce7068f30` (the commit Banners-AIO v27.0.0-20261215-r2 built), and applies to Mesa main of 16 Dec (`e768003f`), whose `ir3_spill.c` is the same |
 | `patches/0002-tu-kgsl-VK_EXT_external_memory_host-over-the-applica.patch` | Mesa `src/freedreno/vulkan`: the Vulkan extension `VK_EXT_external_memory_host` on KGSL, so the GPU can use memory the game already holds instead of a second copy of it (the single-copy project, below). Written against Mesa `3ce7068f30`; **not run on a device** |
+| `patches/0003-tu-a-census-of-the-driver-s-GPU-memory-by-kind.patch` | Mesa `src/freedreno/vulkan`: counts every GPU buffer the driver allocates, by kind, and writes the totals to `turnip-memory.log` in the session folder every 30 s and when spill memory grows. Diagnosis only: nothing else changes. Written against Banners-AIO r2's tree with 0001 and 0002; compiled at the desk; **not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -55,6 +56,27 @@ The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs a
 **Checks at the desk.** Applies with no fuzz after patch 0001 on Mesa `3ce7068f30`; its hunks stay clear of the lines Banners' AIO scripts and patch change (`a8xx_gen8.patch`, `one_fixes.py`, `one_gpu_gates.py`, `malu.py`). Compiled only by the workflow.
 
 **A new driver build makes every pipeline again** (the blobs are named by the driver's cache key): about 53 minutes once, as on 16 Dec. Install it only for the single-copy test, not before.
+
+## Patch 0003: what the driver's own GPU memory is (16 Dec, not run on the phone)
+
+**Why.** In the run of 16 Dec 22:37 UTC the runner's Vulkan figure for the card was 5,515 MB, but Android counted 6,937 MB of GPU memory for the game's process and 7,997 MB for the game in all (`dumpsys gpu --gpumem`). That memory is pinned and cannot be swapped. Vulkan's budget counts only what the game allocates itself (`vk_memory_budget_used`, [doc: Mesa `3ce7068f30`]), so the 1.4–2.5 GB between the two figures is the driver's own memory, and nothing says what it is. The run had 3 GB too little RAM and thrashed swap at 300–500 MB/s each way.
+
+**What it could be** (read in Turnip's source, not measured):
+- **Spill memory (`pvtmem`).** A shader that spills needs private memory for every fiber the GPU can run at once. On the A830 that is 6 SPs × 4,096 fibers, rounded up to a power of two per fiber: a shader that needs 20 KiB a fiber gets 32 KiB × 24,576 = 768 MB, and 40 KiB gets 1.5 GB. When a bigger one comes, the old buffer stays alive as long as any pipeline made with it lives, so up to twice that can be held (`tu_setup_pvtmem`). GTA VI has the huge spilling compute shader that patch 0001 is about, so this is the first suspect.
+- **Shader code and pipeline state** (`pipeline_suballoc`): kept for every live pipeline; the runner keeps 2,680 compute and 475 preloaded pipelines plus those drawn. VKD3D-Proton gives each pipeline its own cache, so the driver's internal cache does not keep released ones ([doc: vkd3d-proton v3.2 `libs/vkd3d/state.c`]).
+- **Descriptor pools, command streams, queries, the visibility stream.**
+
+**What the patch does.** It counts every buffer the kernel backs, by kind, at allocation and at release (the same hook `TU_DEBUG=bos` uses, but always on and cheap), and the live pieces of `pipeline_suballoc`. It writes a line after a submit when 30 s have passed or the total has moved by 256 MB, and a line each time spill memory grows, with the size the shader needs and the size it gets. The lines go to **`turnip-memory.log` in the session folder** (`Download/F7/sessions/<session>/`); `TU_F7_MEM_LOG` names another file, `0` turns it off. A line reads:
+
+`22:41:07.512Z pid 300 F7 tu mem: 152.3 s: 1422 MB in 9876 BOs (peak 1500 MB), MB/BOs by kind: app 0/0, …, pipeline 412/3300, pvtmem 768/1, …; pipeline pieces live 380 MB in 21000; pvtmem a fiber: per-fiber layout 32768 B, per-wave 0 B`
+
+(The figures in that line are made up to show the form.) `app` is what the game allocated through Vulkan; on GameNative's wrapper most of the game's memory may reach Turnip as imports or as `app`, so read the other kinds first.
+
+**What it decides.** If `pvtmem` holds most of the gap, the next patch sizes spill memory exactly (multiples of 512 B, as Mesa did before it shared these buffers) and frees the old buffer when no pipeline uses it. If `pipeline` does, the runner should keep fewer pipelines alive. If `descriptor` does, the descriptor heap sizes are the lever.
+
+**Checks at the desk.** Applies with no fuzz on Banners-AIO r2's tree (Mesa `3ce7068f30`, `apply_common.sh` with the A8xx series, `a8xx_gen8.patch` and the AIO leg's seven scripts) after 0001 and 0002. The patched driver compiles for a Linux host (`-Dvulkan-drivers=freedreno -Dfreedreno-kmds=kgsl`), with no warning in the files it touches. Not run on a device.
+
+**It is a new driver build:** the first start on it makes every pipeline again (about 53 minutes once, as on 16 Dec). It also carries 0002, so the same build serves the single-copy probe later (`kit/wine/tools/d3d12probe`, version 3) with no second rebuild.
 
 ## Build record
 
