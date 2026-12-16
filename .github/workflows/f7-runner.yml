@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.3"
+        default: "f7.4"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.3' }}
+  LABEL: ${{ inputs.label || 'f7.4' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -116,10 +116,12 @@ jobs:
           set -euo pipefail
           mkdir out
           cp vl/vodka-integration/target/release/vodka.exe out/vodka-legacy.exe
-          # the build names itself, and the new switch is in it
+          # the build names itself, and each patch's switch is in it (0001, 0003, then 0004's two)
           grep -a -c "VODKA-BUILD-ID:v0.8.5-vodka-$LABEL;" out/vodka-legacy.exe
           grep -a -c "LARP_LAZY_ZERO" out/vodka-legacy.exe
           grep -a -c "LARP_F7_MOST_DROP" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_ALIAS_TILED_WINE" out/vodka-legacy.exe
+          grep -a -c "LARP_STREAM_TOTAL_CAP" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {
