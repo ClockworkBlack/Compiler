@@ -136,6 +136,18 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Banners-AIO v27.0.0-20261215-r2 from the driver menu, version 1.4.9: patch 0094 (16 Dec 2026)
+
+**Why.** The owner asked for the Banners-AIO of 15 Dec on the fork. The app cannot carry the driver (no GPU driver blobs in this repository), so a game's menu › Try a set-up (F7 tests) › **Driver…** gets an arm, **Banners-AIO v27.0.0-20261215-r2 · downloads 2.7 MB on first use**. Picking it and tapping Apply downloads the project's own release zip, installs it into GameNative's driver list (what Settings › Emulation › Driver Manager › Import ZIP does) and sets it for that game with `TU_DEBUG` `noconform,nolrz`, as every driver arm does. Nothing is fetched until you tap Apply.
+
+**The pin.** The zip is installed only if its SHA-256 is `3de1fb7f892f6cc2bd1e0408f6507a71a15c8d60ce59946008f831395edff487` (`Turnip-v27.0.0-20261215-r2-Banners-AIO.zip`, 2,671,682 bytes, read 16 Dec 2026; its `meta.json` names it `Banners-AIO (all SoC) v27.0.0-20261215-r2`, Vulkan 1.4.370, `libvulkan_freedreno.so` reports Mesa 27.0.0-devel git-3ce7068f30). If the project replaces the file, the install is refused and nothing changes; the pin is then moved by a new patch after the new file is read.
+
+**What the release holds** [doc, the project's own source, read 16 Dec 2026]: its `patches/one/one_fixes.py` says that on 13 Dec 2026 it ported DroidDeck's v1.6.0 fixes, `1abc5c7` ("AIO: add the DD-Turnip v1.6.0 fixes our AIO lacked", 13 Dec 23:19 in the author's zone): command-stream BOs released on reset (the "CS BO leak" fix), retained link-time-optimisation NIR kept serialized, pipeline layout sets mapped onto hardware slots (the "multi-set slot mapping"), an alpha-precision fix for A8xx under KGSL, a device-local-only memory type, and `VK_EXT_descriptor_heap` only behind `TU_EXPERIMENTAL=descriptor_heap`. So the first AIO tag with them is 20261214; the 15 Dec r2 has them too. From Mesa itself, between the 9 Dec build the 7036 run used (`8eea9f60f7`) and r2: `tu: don't close vm_bind_fence_fd before finishing remaining BOs`, `tu/a8xx: QCTDD11454083_indexed_draw_degenerate_prims quirk` (11 Dec) and `freedreno,tu: don't dereference fs->compiler in emit_fs_inputs()` (11 Dec). Whether any of this helps GTA V or LARP on the Adreno 830 is untested.
+
+**Not changed:** the mesh and task shader question (V30 and Banners drivers differ there); the `F7 vkd3d driver` build line of VKD3D build 4 records it for the next run.
+
+**Version:** `versionName` 1.4.9, `versionCode` 38, the same signing key. Checked: 0001–0094 apply on `c1dc119` with the same tree as the build branch; `F7GraphicsRulesTest` passes outside Gradle. Not run on the phone.
+
 ## VKD3D-Proton build 4, a play service, Game mode when memory is low, refusal reasons, LARP presets, version 1.4.8: patch 0093 (15 Dec 2026)
 
 **Why.** The owner's upgrade spec of 15 Dec, checked against the 7036 run's own logs first. That run [F7]: Banners-AIO listed `VK_EXT_mesh_shader`, yet LARP printed `host device: mesh shaders supported=false`; 3,967 MB was available at Play with swap full, 1,577 MB a minute later; no reason for any Direct3D 12 refusal reached a log, as GameNative runs VKD3D-Proton at `VKD3D_DEBUG=err` and VKD3D-Proton writes most reasons at WARN.

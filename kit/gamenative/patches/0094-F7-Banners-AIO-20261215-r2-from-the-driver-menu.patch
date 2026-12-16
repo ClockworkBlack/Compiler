@@ -1,0 +1,154 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 02:00:00 +0000
+Subject: [PATCH] F7: Banners-AIO v27.0.0-20261215-r2 from the driver menu,
+ downloaded and checked on the phone (1.4.9)
+
+The Driver menu (a game's menu > Try a set-up) gets an arm that downloads
+the project's own release zip (2.7 MB), refuses it unless its SHA-256 is
+the pinned one, installs it into GameNative's driver list and applies it
+to the game with TU_DEBUG noconform,nolrz as every other arm does. The
+zip is not in the repository.
+---
+ app/build.gradle.kts                          |  4 +--
+ .../main/java/app/gamenative/f7/F7Graphics.kt | 27 +++++++++++++++++++
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 16 +++++++++++
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 13 +++++++--
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 12 +++++++++
+ 5 files changed, 68 insertions(+), 4 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index aa1e99647..ca6298d70 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 37
+-        versionName = "1.4.8"
++        versionCode = 38
++        versionName = "1.4.9"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Graphics.kt b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+index 3ae7cd021..6a478e8e1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Graphics.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+@@ -266,6 +266,33 @@ object F7Graphics {
+         }
+     }
+ 
++    /**
++     * Fetches the pinned Banners-AIO zip and installs it into GameNative's driver list (what Settings › Emulation ›
++     * Driver Manager › Import ZIP does). Returns null when it is installed, else the words for the owner. A zip
++     * whose SHA-256 differs is not installed; nothing changes then.
++     */
++    internal suspend fun installAio(context: Context): String? {
++        if (com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers().any { F7GraphicsRules.isPinnedAio(it) }) return null
++        val file = File(context.cacheDir, "f7-" + F7GraphicsRules.AIO_URL.substringAfterLast('/'))
++        try {
++            SteamService.fetchFile(F7GraphicsRules.AIO_URL, file) { }
++            val sum = sha256(file)
++            if (!sum.equals(F7GraphicsRules.AIO_SHA256, ignoreCase = true)) {
++                F7Trace.step(TAG, "Banners-AIO: sha256 $sum is not ${F7GraphicsRules.AIO_SHA256}: not installed")
++                return "Banners-AIO not installed: the downloaded file is not the one this app knows (its SHA-256 differs). Nothing changed."
++            }
++            val installed = com.winlator.contents.AdrenotoolsManager(context).installDriver(Uri.fromFile(file))
++            if (installed.isEmpty()) return "Banners-AIO not installed: GameNative refused the zip (no meta.json, or the name is already used). Nothing changed."
++            F7Trace.step(TAG, "Banners-AIO: installed as \"$installed\" (sha256 ok, ${file.length()} bytes)")
++            return if (F7GraphicsRules.isPinnedAio(installed)) null else "Banners-AIO installed as \"$installed\", not the name this app expects. Pick it in Edit container › Graphics › Graphics Driver Version."
++        } catch (e: Exception) {
++            F7Trace.step(TAG, "Banners-AIO: ${e.message ?: e.javaClass.simpleName}")
++            return "Banners-AIO not downloaded: ${e.message ?: e.javaClass.simpleName}. Nothing changed."
++        } finally {
++            file.delete()
++        }
++    }
++
+     private fun sha256(file: File): String {
+         val digest = MessageDigest.getInstance("SHA-256")
+         file.inputStream().use { input ->
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index 1a237d048..bc37706fe 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -61,6 +61,22 @@ object F7GraphicsRules {
+         ),
+     )
+ 
++    /**
++     * The Banners-AIO Turnip the app can fetch itself (the zip is not in this repository: it is downloaded on the
++     * phone, from the project's own release, and installed only if its SHA-256 is this one). Read on 16 Dec 2026:
++     * `Turnip-v27.0.0-20261215-r2-Banners-AIO.zip`, 2,671,682 bytes, Mesa 27.0.0-devel git-3ce7068f30 (15 Dec),
++     * Vulkan 1.4.370; its meta.json names it [AIO_NAME], which is also the name the driver list shows. Since the
++     * 13 Dec port of DroidDeck's v1.6.0 fixes: command-stream BOs released on reset, retained link-time NIR kept
++     * serialized, pipeline layout sets mapped onto hardware slots (patches/one/one_fixes.py in the project).
++     */
++    const val AIO_NAME = "Banners-AIO (all SoC) v27.0.0-20261215-r2"
++    const val AIO_URL = "https://github.com/The412Banner/Banners-Turnip/releases/download/v27.0.0-20261215-r2/Turnip-v27.0.0-20261215-r2-Banners-AIO.zip"
++    const val AIO_SHA256 = "3de1fb7f892f6cc2bd1e0408f6507a71a15c8d60ce59946008f831395edff487"
++    const val AIO_BYTES = 2_671_682L
++
++    /** Whether a driver name from the installed list is this exact Banners-AIO release. */
++    fun isPinnedAio(name: String): Boolean = name.equals(AIO_NAME, ignoreCase = true)
++
+     private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax4-9323-run21"
+ 
+     /**
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index acf1aadd4..c6abbf5fc 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -154,8 +154,8 @@ object F7Setups {
+         installed.filter { !it.equals(V30, true) && !it.equals(V38, true) }.sorted().forEach {
+             arms += DriverArm("other:$it", "$it · imported" + (if (it.contains("AIO", true) || it.contains("Banner", true)) " (the A/B's B arm)" else ""), it, false)
+         }
+-        if (installed.none { it.contains("AIO", true) || it.contains("Banner", true) }) {
+-            arms += DriverArm("import", "Banners-AIO: not installed. Import the zip: Settings › Emulation › Driver Manager › Import ZIP", "", false)
++        if (installed.none { F7GraphicsRules.isPinnedAio(it) }) {
++            arms += DriverArm("aio-download", "Banners-AIO v27.0.0-20261215-r2 · downloads 2.7 MB on first use (Mesa 27.0.0-devel git-3ce7068f30, 15 Dec)", F7GraphicsRules.AIO_NAME, false)
+         }
+         if (gameId == F7Defaults.GTA_V_LEGACY && gtaV) arms += DriverArm("System", "System (Qualcomm) · Legacy's DirectX 11 fallback only", "System", false)
+         // Any other game: Qualcomm's own driver is a fair arm for DirectX 11 and older; it has no sparse
+@@ -186,6 +186,15 @@ object F7Setups {
+                         SnackbarManager.show("Import the Banners-AIO zip first: Settings › Emulation › Driver Manager › Import ZIP from device")
+                         return@setPositiveButton
+                     }
++                    if (arm.id == "aio-download") {
++                        SnackbarManager.show("Banners-AIO: downloading 2.7 MB…")
++                        CoroutineScope(Dispatchers.IO).launch {
++                            val failed = F7Graphics.installAio(context)
++                            if (failed != null) withContext(Dispatchers.Main) { SnackbarManager.show(failed) }
++                            else applyDriver(context, appId, arm.copy(id = "other:${arm.version}"))
++                        }
++                        return@setPositiveButton
++                    }
+                     applyDriver(context, appId, arm)
+                 }
+                 .setNeutralButton("How to test") { _, _ ->
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index 68957654f..dda19269f 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -163,4 +163,16 @@ class F7GraphicsRulesTest {
+         assertFalse(drop(gtaV = true))
+         assertFalse(drop(settled = true))
+     }
++
++    @Test
++    fun theBannersAioPinNamesOneReleaseAndOneFile() {
++        assertTrue(F7GraphicsRules.isPinnedAio("Banners-AIO (all SoC) v27.0.0-20261215-r2"))
++        assertFalse(F7GraphicsRules.isPinnedAio("Banners-AIO (all SoC) v27.0.0-20261209-r2"))
++        assertFalse(F7GraphicsRules.isPinnedAio("Turnip Gen8 V30"))
++        // The zip's name carries the same tag as its meta.json name, and the digest is 64 lower-case hex digits.
++        assertTrue(F7GraphicsRules.AIO_URL.endsWith("/v27.0.0-20261215-r2/Turnip-v27.0.0-20261215-r2-Banners-AIO.zip"))
++        assertTrue(F7GraphicsRules.AIO_NAME.endsWith("v27.0.0-20261215-r2"))
++        assertTrue(Regex("[0-9a-f]{64}").matches(F7GraphicsRules.AIO_SHA256))
++        assertTrue(F7GraphicsRules.AIO_URL.startsWith("https://github.com/"))
++    }
+ }
+-- 
+2.43.0
+
