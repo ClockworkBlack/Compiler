@@ -152,6 +152,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Not changed:** VKD3D-Proton build 4 stays. Its app names do not match `vodka-legacy.exe`, so mesh shaders are off for it as before; a build that turned them on would change the cached pipelines in the middle of this test.
 
+**Built (run 116, 16 Dec):** `GameNative-F7-263ed4b-app-modern-release.apk`, 169,685,059 bytes, SHA-256 `02486caa5ffe206543a806f3af1d1d8383c123e9e13954143f5487be14af5d7d`, from `6e7311e1` on `refs/builds/gamenative-f7`; the build job passed, the side-by-side install check was still queued when this was written.
+
 **Version:** `versionName` 1.4.10, `versionCode` 39, the same signing key. Checked: 0001–0095 apply on `c1dc119` with the same tree as the build branch; `F7MemoryRulesTest`, `F7RunnerRulesTest`, `F7EnvRulesTest` and `F7DiagRulesTest` pass outside Gradle. Not run on the phone.
 
 ## Banners-AIO v27.0.0-20261215-r2 from the driver menu, version 1.4.9: patch 0094 (16 Dec 2026)
