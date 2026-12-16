@@ -1,0 +1,382 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 18:55:00 +0000
+Subject: [PATCH] F7: a fixed GPU memory budget for a LARP runner, and its own
+ count in the summary (1.4.15)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A LARP runner holds its streamed textures and geometry under the budget
+Direct3D reports and thins far textures as the use nears it. Turnip's
+budget is the memory in use plus nine tenths of what the phone has free
+(Mesa tu_get_budget_memory), so it rises with the use and never holds
+the runner back. On 16 Dec 2026 (the first run past the pipelines, on
+the F7spill1 driver) a world load took the runner's count from 2,539 to
+6,906 MB under a budget of 6,504 to 7,489 MB, streaming pressure 0
+throughout; the phone's GPU memory reached 8.5 GB, the game kept 1.2 GB
+of RAM for 8.8 GB of memory, and Android ended the app after six
+minutes at 0 fps.
+
+- F7CardRules: at launch a LARP runner's "run" line gets the runner's
+  own --card-budget, 30 % of the phone's RAM in whole hundreds (4500 on
+  the Fold 7), before a bare "--" or at the end. F7_CARD_BUDGET_MB in
+  the container's environment sets another figure, 0 none; a
+  --card-budget typed in the launch arguments is left alone. The trace
+  says so in "F7 card budget".
+- ai-summary.md, section 4: the runner's own count of GPU memory from
+  its "card memory summary" and "session watch" lines (first, most,
+  last), its budget's range, the highest streaming pressure level, the
+  process's commit, and whether the budget moved with free memory or a
+  fixed one held.
+- Environment…: a note for F7_CARD_BUDGET_MB.
+- versionCode 44, versionName 1.4.15. 8 new tests (F7CardRulesTest).
+---
+ app/build.gradle.kts                          |   4 +-
+ .../java/app/gamenative/f7/F7CardRules.kt     | 132 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7DiagRules.kt     |   2 +
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |   1 +
+ .../main/java/app/gamenative/f7/F7Runner.kt   |  16 +++
+ .../BionicProgramLauncherComponent.java       |   6 +-
+ .../java/app/gamenative/f7/F7CardRulesTest.kt |  94 +++++++++++++
+ 7 files changed, 251 insertions(+), 4 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7CardRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7CardRulesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 18d0d8353..e80da8f92 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 43
+-        versionName = "1.4.14"
++        versionCode = 44
++        versionName = "1.4.15"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7CardRules.kt b/app/src/main/java/app/gamenative/f7/F7CardRules.kt
+new file mode 100644
+index 000000000..884d5711b
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7CardRules.kt
+@@ -0,0 +1,132 @@
++package app.gamenative.f7
++
++/**
++ * A LARP runner's budget of GPU ("card") memory on a phone (1.4.15).
++ *
++ * The runner holds its streamed textures and geometry under the budget Direct3D reports, and thins far textures as
++ * the use nears it. A PC's card has a fixed size. Turnip reports the memory in use plus nine tenths of what the
++ * phone has free (Mesa `tu_get_budget_memory`), so the budget rises with the use, and the phone frees memory for it
++ * by swapping the game itself out. On 16 Dec 2026 a world load took the runner's count from 2,539 to 6,906 MB under
++ * a budget that went from 6,504 to 7,489 MB, its streaming pressure at level 0 throughout; GPU memory cannot be
++ * swapped, the game was left 1.2 GB of RAM for 8.8 GB of memory, and Android ended the app after six minutes at
++ * 0 fps. The runner's own launch argument `--card-budget MB` gives it a fixed budget (the lower of it and the
++ * system's holds). Pure rules, tested off the device.
++ */
++object F7CardRules {
++    /** The container's own word on it: megabytes, or 0 (or off) for none. Read by the app, not by Wine. */
++    const val VAR = "F7_CARD_BUDGET_MB"
++    const val ARG = "--card-budget"
++
++    /** The share of the phone's RAM the budget is by default, and its bounds. */
++    const val SHARE_PCT = 30
++    const val LEAST_MB = 2000
++    const val MOST_MB = 8000
++
++    /** The default budget for a phone of [ramMb]: three tenths of it, in whole hundreds. */
++    @JvmStatic
++    fun autoMb(ramMb: Long): Int = ((ramMb * SHARE_PCT / 100) / 100 * 100).toInt().coerceIn(LEAST_MB, MOST_MB)
++
++    /** A launch line with its budget: [command] to run, [mb] the budget, [why] where the figure came from. */
++    class Budget(val command: String, val mb: Int, val why: String)
++
++    private val HAS_ARG = Regex("(^|\\s)--card-budget(=|\\s|$)")
++    private val RUN = Regex("\\.exe\"?\\s+run\\s", RegexOption.IGNORE_CASE)
++    private val TITLE_ARGS = Regex("\\s--(\\s|$)")
++
++    /**
++     * The launch line with `--card-budget` added, or null to leave it alone: not a LARP runner's `run`, the owner's
++     * own `--card-budget` is in it, or [VAR] says 0. The argument goes before a bare `--` (what follows is the
++     * title's own), else at the end.
++     */
++    @JvmStatic
++    fun withBudget(command: String, env: Map<String, String>, ramMb: Long): Budget? {
++        if (F7RunnerRules.programNames(command).none { F7MemoryRules.isLarpName(it) }) return null
++        if (!RUN.containsMatchIn(command) || HAS_ARG.containsMatchIn(command)) return null
++        val typed = env[VAR]?.trim()
++        val (mb, why) = when {
++            typed == null || typed.isEmpty() ->
++                (if (ramMb > 0) autoMb(ramMb) else return null) to "$SHARE_PCT % of the phone's $ramMb MB"
++            typed.equals("off", ignoreCase = true) || typed == "0" -> return null
++            else -> (typed.toIntOrNull()?.takeIf { it in 512..65536 } ?: return null) to "$VAR in the container's environment"
++        }
++        val cut = TITLE_ARGS.find(command)
++        val out = if (cut != null) command.substring(0, cut.range.first) + " $ARG $mb" + command.substring(cut.range.first)
++        else command.trimEnd() + " $ARG $mb"
++        return Budget(out, mb, why)
++    }
++
++    /** The trace's line for an added budget. */
++    @JvmStatic
++    fun line(b: Budget): String =
++        "$ARG ${b.mb} added to the runner's launch line (${b.why}): the runner holds its GPU memory under a fixed budget, " +
++            "as Turnip's own is the memory in use plus nine tenths of what the phone has free and never holds it back. " +
++            "$VAR in the game's menu › Environment… sets another figure (0: none); a $ARG typed in the launch arguments wins"
++
++    // ---- what the runner's log says of its card memory ----
++
++    private val CARD = Regex("\\bcard_mb=(\\d+)")
++    private val BUDGET = Regex("\\bbudget_mb=(\\d+)")
++    private val LEVEL = Regex("\\blevel=(\\d+)")
++    private val WATCH_USE = Regex("the card's own in use (\\d+)")
++    private val WATCH_BUDGET = Regex("its budget (\\d+)")
++    private val WATCH_COMMIT = Regex("the process's commit (\\d+)")
++    private val WATCH_ROOM = Regex("system commit headroom (\\d+)")
++    private val ASKED = Regex("card memory: budget (\\d+) MB \\(--card-budget\\)")
++    private val THINNED = Regex("far streamed textures thinned to level (\\d+)")
++
++    /** The budget is taken to have followed the use when it moved by this much with no `--card-budget`. */
++    private const val MOVED_MB = 512
++
++    private fun Regex.num(line: String): Long? = find(line)?.groupValues?.get(1)?.toLongOrNull()
++
++    /**
++     * The summary's lines on a LARP runner's card memory, from its own `card memory summary` and `session watch`
++     * lines ([clean]: guest-stdout.log with the colour codes taken out); empty when it printed neither.
++     */
++    @JvmStatic
++    fun story(clean: List<String>): List<String> {
++        val use = ArrayList<Long>()
++        val budget = ArrayList<Long>()
++        var level = 0L
++        var commit: Long? = null
++        var room: Long? = null
++        var asked: Long? = null
++        for (l in clean) {
++            when {
++                l.contains("card memory summary") -> {
++                    CARD.num(l)?.let { use += it }
++                    BUDGET.num(l)?.let { budget += it }
++                    LEVEL.num(l)?.let { level = maxOf(level, it) }
++                }
++                l.contains("session watch") -> {
++                    WATCH_USE.num(l)?.let { use += it }
++                    WATCH_BUDGET.num(l)?.let { budget += it }
++                    WATCH_COMMIT.num(l)?.let { commit = it }
++                    WATCH_ROOM.num(l)?.let { room = it }
++                }
++                else -> {
++                    ASKED.num(l)?.let { asked = it }
++                    THINNED.num(l)?.let { level = maxOf(level, it) }
++                }
++            }
++        }
++        if (use.isEmpty() || budget.isEmpty()) return emptyList()
++        val out = ArrayList<String>()
++        out += "GPU memory by the runner's own count (${use.size} of its lines): ${use.first()} MB at first, ${use.max()} MB at most, " +
++            "${use.last()} MB at the end; its budget ${budget.min()} to ${budget.max()} MB, ${budget.last()} MB at the end; " +
++            "streaming pressure level $level of 4 at most" +
++            (commit?.let { c -> "; the process's commit $c MB at the end" + (room?.let { ", $it MB of commit still free" } ?: "") } ?: "")
++        val a = asked
++        out += when {
++            a != null -> "- A fixed budget of $a MB was asked for ($ARG); " +
++                (if (use.max() > a) "the use went ${use.max() - a} MB past it: what the title cannot do without is not held back, so try a higher figure only if memory allows"
++                else "the use stayed under it")
++            budget.max() - budget.min() >= MOVED_MB ->
++                "- **The budget moved with the phone's free memory** (no $ARG): Turnip reports the memory in use plus nine tenths of what is free, " +
++                    "so the runner is never held back and the phone frees RAM for it by swapping the game out. This app adds $ARG by itself " +
++                    "from 1.4.15 (the trace's `F7 card budget` line); in an older one type `$ARG ${autoMb(15102)}` at the end of the launch arguments"
++            else -> "- No $ARG, and the budget stayed put"
++        }
++        return out
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index a52922c04..e2fc1d0ba 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -867,6 +867,8 @@ object F7DiagRules {
+         }
+         val audio = clean.filter { it.contains("audio:") || it.contains("audio mix lock") }
+         if (audio.isNotEmpty()) { out += "Sound set-up lines (${audio.size}):"; out += counted(audio, 10, 700) }
++        // 1.4.15: a LARP runner's own count of GPU memory against its budget, and whether that budget held it back.
++        F7CardRules.story(clean).forEach { out += it }
+         val host = clean.filter { it.contains("host device") }
+         if (host.isNotEmpty()) { out += "`host device` lines:"; out += counted(host, 12) }
+         val worth = clean.filter { (TRACE_LEVEL.containsMatchIn(it) || WORTH.containsMatchIn(it)) && it !in audio }
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index c48db0e05..5af8e9822 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -68,6 +68,7 @@ object F7EnvRules {
+         F7MemoryRules.WATCH_VAR -> "set to 2048 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept, and an empty one gives Wine's one page a write. Read by F7 Wine 7040 or newer"
+         F7HeapRules.VAR -> "1: a test run in which Android's allocator records who asks for big native blocks (F7 heap lines in the trace); the game runs slower. Take it out afterwards"
+         F7HeapRules.MALLOC_VAR -> "Android's allocator's own debug switch: ${F7HeapRules.VAR}=1 sets it for a run; typed here, the app leaves it alone and asks for no list"
++        F7CardRules.VAR -> "megabytes of GPU memory a LARP runner may hold (its --card-budget); without it the app gives ${F7CardRules.SHARE_PCT} % of the phone's RAM, and 0 gives none. Read by this app at launch, not by Wine"
+         F7MemoryRules.SWAP_VAR -> "set to 0 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept. Read by F7 Wine 7038 or newer"
+         else -> null
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 027c54235..5b9d8e8b0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -50,6 +50,22 @@ object F7Runner {
+ 
+     private fun machine(file: File): Int = if (file.isFile) F7RunnerRules.machine(head(file)) else -1
+ 
++    /**
++     * 1.4.15: the launch line with a fixed GPU memory budget for a LARP runner (F7CardRules), or the line as it was.
++     * Called by the launcher after [prepare], before the command is put together.
++     */
++    @JvmStatic
++    fun cardBudget(context: Context, container: Container?, envVars: EnvVars, guestExecutable: String?): String? {
++        if (!context.packageName.endsWith(".f7") || container == null || guestExecutable == null) return guestExecutable
++        return runCatching {
++            val env = envVars.toStringArray().mapNotNull { e -> e.indexOf('=').takeIf { it > 0 }?.let { e.substring(0, it) to e.substring(it + 1) } }.toMap()
++            F7CardRules.withBudget(guestExecutable, env, F7Memory.mem().totalMb)?.let { b ->
++                F7Trace.step("F7 card budget", F7CardRules.line(b))
++                b.command
++            } ?: guestExecutable
++        }.getOrDefault(guestExecutable)
++    }
++
+     /** Called by the launcher with the final environment, before Wine starts. */
+     @JvmStatic
+     fun prepare(context: Context, container: Container?, envVars: EnvVars, guestExecutable: String?) {
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index b6dbdf4b8..74a1bbca0 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -566,6 +566,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         app.gamenative.f7.F7Graphics.applyLaunch(context, container, envVars);
+         // F7: a runner's FidelityFX DLLs from the owner's own copies on A:, the runtimes they import, its stale crash dump.
+         app.gamenative.f7.F7Runner.prepare(context, container, envVars, guestExecutable);
++        // F7 1.4.15: a LARP runner goes by the GPU memory budget, and Turnip's follows the phone's free memory: a fixed one.
++        final String f7Guest = app.gamenative.f7.F7Runner.cardBudget(context, container, envVars, guestExecutable);
+         app.gamenative.f7.F7Diag.applyLaunchEnv(context, container, envVars);
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
+         app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+@@ -582,13 +584,13 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+             command = command.trim();
+         }
+         else {
+-            command = getFinalCommand(winePath, emulator, envVars, imageFs.getBinDir(), guestExecutable, gamescopeMode);
++            command = getFinalCommand(winePath, emulator, envVars, imageFs.getBinDir(), f7Guest, gamescopeMode);
+         }
+ 
+         // **Maybe remove this: Set execute permissions for box64 if necessary (Glibc/Proot artifact)
+         app.gamenative.f7.F7Trace.step("command", command);
+         app.gamenative.f7.F7Trace.step("working dir", String.valueOf(workingDir != null ? workingDir : rootDir));
+-        app.gamenative.f7.F7Diag.beforeExec(context, container, envVars, command, workingDir != null ? workingDir : rootDir, guestExecutable);
++        app.gamenative.f7.F7Diag.beforeExec(context, container, envVars, command, workingDir != null ? workingDir : rootDir, f7Guest);
+         File box64File = new File(rootDir, "/usr/bin/box64");
+         if (box64File.exists()) {
+             FileUtils.chmod(box64File, 0755);
+diff --git a/app/src/test/java/app/gamenative/f7/F7CardRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7CardRulesTest.kt
+new file mode 100644
+index 000000000..373bea4f7
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7CardRulesTest.kt
+@@ -0,0 +1,94 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7CardRulesTest {
++    private val line = "winhandler.exe \"A:\\vodka-legacy-vodka-patch\\vodka-legacy.exe\" run \"A:\\game\\game_scarlett_master.exe\" --execute --console series-s"
++
++    @Test
++    fun theDefaultIsThreeTenthsOfThePhoneInWholeHundreds() {
++        assertEquals(4500, F7CardRules.autoMb(15102))
++        assertEquals(3500, F7CardRules.autoMb(11700))
++        assertEquals(F7CardRules.LEAST_MB, F7CardRules.autoMb(3800))
++        assertEquals(F7CardRules.MOST_MB, F7CardRules.autoMb(64000))
++    }
++
++    @Test
++    fun aLarpRunnersRunGetsTheBudgetAtItsEnd() {
++        val b = F7CardRules.withBudget(line, emptyMap(), 15102)
++        assertNotNull(b)
++        assertEquals("$line --card-budget 4500", b!!.command)
++        assertEquals(4500, b.mb)
++        assertTrue(F7CardRules.line(b), F7CardRules.line(b).contains("--card-budget 4500 added"))
++    }
++
++    @Test
++    fun theTitlesOwnArgumentsStayLast() {
++        val b = F7CardRules.withBudget("$line -- -someflag 1", emptyMap(), 15102)!!
++        assertEquals("$line --card-budget 4500 -- -someflag 1", b.command)
++    }
++
++    @Test
++    fun theOwnersWordWins() {
++        assertNull(F7CardRules.withBudget("$line --card-budget 6000", emptyMap(), 15102))
++        assertNull(F7CardRules.withBudget("$line --card-budget=6000", emptyMap(), 15102))
++        assertNull(F7CardRules.withBudget(line, mapOf(F7CardRules.VAR to "0"), 15102))
++        assertNull(F7CardRules.withBudget(line, mapOf(F7CardRules.VAR to "off"), 15102))
++        assertEquals(5000, F7CardRules.withBudget(line, mapOf(F7CardRules.VAR to " 5000 "), 15102)!!.mb)
++        // A figure that is no figure changes nothing, rather than guess.
++        assertNull(F7CardRules.withBudget(line, mapOf(F7CardRules.VAR to "lots"), 15102))
++        assertNull(F7CardRules.withBudget(line, mapOf(F7CardRules.VAR to "12"), 15102))
++    }
++
++    @Test
++    fun otherProgramsAndOtherCommandsAreLeftAlone() {
++        assertNull(F7CardRules.withBudget("winhandler.exe \"C:\\Games\\GTA5.exe\" run --execute", emptyMap(), 15102))
++        assertNull(F7CardRules.withBudget("winhandler.exe \"A:\\v\\vodka-legacy.exe\" prepare-shaders \"A:\\game\"", emptyMap(), 15102))
++        assertNull(F7CardRules.withBudget("winhandler.exe \"A:\\v\\vodka-legacy.exe\" config", emptyMap(), 15102))
++        assertNull(F7CardRules.withBudget(line, emptyMap(), 0))
++        assertNotNull(F7CardRules.withBudget("winhandler.exe A:\\larp\\larp.exe run A:\\game\\t.exe --execute", emptyMap(), 15102))
++    }
++
++    private fun summary(card: Int, budget: Int, level: Int = 0) =
++        "2026-12-16T18:35:14.267262Z  INFO larp_gpu::cardmem: card memory summary pools=AliasPool 1094 card_mb=$card budget_mb=$budget target_mb=1 " +
++            "stream_target_mb=1 card_limit=0 heaps_mb=164 pool_mb=271 pool_budget_mb=3977 refused=0 level=$level pipelines=2677"
++    private fun watch(card: Int, budget: Int) =
++        "2026-12-16T18:42:52.795522Z  INFO larp_gpu::sessionwatch: session watch (LARP_SESSION_WATCH=0 for none): minute 58: in the world 0.0 fps; " +
++            "MB and counts now: the card's own in use $card (+128), its budget $budget (+93), on the card in no pool 1180, " +
++            "the process's commit 7700 (+60), the system's commit 14455 (+39), system commit headroom 647 (-39)"
++
++    @Test
++    fun aBudgetThatFollowedTheUseIsSaid() {
++        val s = F7CardRules.story(listOf("other", summary(2539, 6504), summary(4625, 5935), watch(6906, 7489)))
++        assertEquals(2, s.size)
++        assertTrue(s[0], s[0].contains("2539 MB at first, 6906 MB at most, 6906 MB at the end"))
++        assertTrue(s[0], s[0].contains("its budget 5935 to 7489 MB, 7489 MB at the end"))
++        assertTrue(s[0], s[0].contains("level 0 of 4"))
++        assertTrue(s[0], s[0].contains("the process's commit 7700 MB at the end, 647 MB of commit still free"))
++        assertTrue(s[1], s[1].contains("moved with the phone's free memory"))
++        assertTrue(s[1], s[1].contains("--card-budget 4500"))
++    }
++
++    @Test
++    fun aFixedBudgetIsSaidWithWhetherItHeld() {
++        val asked = "2026-12-16T17:42:39Z  INFO larp_gpu::cardmem: card memory: budget 4500 MB (--card-budget); the lower of it and the system's holds"
++        val held = F7CardRules.story(listOf(asked, summary(2539, 4500), summary(4300, 4500, 3)))
++        assertTrue(held[0], held[0].contains("level 3 of 4"))
++        assertTrue(held[1], held[1].contains("A fixed budget of 4500 MB") && held[1].contains("stayed under it"))
++        val past = F7CardRules.story(listOf(asked, summary(2539, 4500), summary(4900, 4500, 4)))
++        assertTrue(past[1], past[1].contains("400 MB past it"))
++        val thinned = F7CardRules.story(listOf(summary(2539, 4500), "x streaming pressure: far streamed textures thinned to level 2 of 4 (0: as the title chooses)"))
++        assertTrue(thinned[0], thinned[0].contains("level 2 of 4"))
++        assertTrue(thinned[1], thinned[1].contains("the budget stayed put"))
++    }
++
++    @Test
++    fun aLogWithoutTheRunnersLinesSaysNothing() {
++        assertTrue(F7CardRules.story(listOf("hello", "world")).isEmpty())
++        assertTrue(F7CardRules.story(emptyList()).isEmpty())
++    }
++}
+-- 
+2.43.0
+

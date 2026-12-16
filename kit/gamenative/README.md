@@ -136,6 +136,20 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## A fixed GPU memory budget for a LARP runner, version 1.4.15: patch 0100 (16 Dec 2026)
+
+**Why.** The run of 16 Dec, 17:42 UTC (1.4.14, F7 Wine 7041, the F7spill1 driver) was the first past the pipelines: all 2,705 were made in 53 minutes with no memory burst, so the driver fix holds [F7]. It then froze as the world loaded, and Android ended the app six minutes later. The runner's own count of GPU memory went from 2,539 to 6,906 MB and the phone's GPU memory to 8.5 GB, which cannot be swapped; the game was left about 1.2 GB of RAM for 8.8 GB of memory and stood at 0 fps [F7]. The runner thins far textures as its use nears the budget Direct3D reports, but Turnip's budget is the memory in use plus nine tenths of what the phone has free [doc: Mesa `tu_get_budget_memory`], so it rose from 6,504 to 7,489 MB with the use and the runner's streaming pressure stayed at level 0 (chain-inbox WLD97–WLD100, WLL32).
+
+**What it does.**
+
+- **At launch a LARP runner gets a fixed budget.** A `vodka*.exe` or `larp*.exe` launch line with `run` gets the runner's own `--card-budget`, 30 % of the phone's RAM in whole hundreds: **4500** on the Fold 7. The trace says so (`F7 card budget: --card-budget 4500 added …`).
+- **Another figure:** a game's menu › **Environment…** › add `F7_CARD_BUDGET_MB` with the megabytes (`0`: no budget added). A `--card-budget` typed in the launch arguments is left alone.
+- **`ai-summary.md`, section 4,** gives the runner's own count of GPU memory (first, most, last), its budget's range, the highest streaming pressure level and the process's commit, and says whether the budget moved with free memory or a fixed one held.
+
+**What to expect (untested).** The budget is a target, not a wall: the runner still places what the title needs past it [doc: `texheap.rs`, `cardmem.rs` `may_grow`]. In the 17:42 run about 4.1 GB of the 6.9 GB was neither streamed textures nor geometry, so the count should pass 4,500 and settle near 5 to 5.5 GB, with the streaming pressure at level 3 or 4 (far textures coarser) where it was 0, and the phone should keep more RAM for the game. Whether that is enough to play is what the run shows. If the picture is too coarse and memory allows, try 5500; a lower figure than 4500 changes little, as the pressure is already at its highest.
+
+**Version:** `versionName` 1.4.15, `versionCode` 44, the same signing key. Checked: 0001–0100 apply on `c1dc119` with the same tree as the build branch; `F7CardRulesTest` (8 new tests) and the `F7DiagRulesTest`, `F7RunnerRulesTest`, `F7MemoryRulesTest` and `F7HeapRulesTest` sets (79 tests in all) pass outside Gradle.
+
 ## The F7spill Turnip from the driver menu, version 1.4.14: patch 0099 (16 Dec 2026)
 
 **Why.** The naming run of 16 Dec, 16:02 UTC (1.4.13, F7 Wine 7041, `F7_NAME_BLOCKS=1`) answered who asks for the big native blocks [F7]: the Vulkan driver, 8,876 of 8,879 MB, and not for uploads. They are Turnip's shader compiler: when a huge compute shader runs short of registers, its spiller builds two tables for every basic block, each with an entry for every value. One shader of GTA VI had 8,592 blocks and 135,196 values: 8.9 GB, and Android ended the game. Every Turnip has this code, so the project rebuilt Banners-AIO r2 with a fix ([kit/turnip/README.md](../turnip/README.md); chain-inbox WLD92–WLD95, WLL30).
