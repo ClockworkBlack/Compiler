@@ -360,5 +360,6 @@ projects:
       - "Its docs/frame-generation.md: FSR frame generation is 2x, its own generator (MVFG) up to 6x (staged AOD4). Its docs/environment-variables.md is the list of its variables (staged AOD3)."
       - "Its crates/larp-gpu/src/host.rs (7a30928): mesh_shaders_supported and require_ray_queries are separate start checks; its logs are crashes.log in <LARP_DATA_DIR>/<title id>/, stalls.log in LARP_DATA_DIR, play.log in Larp/logs (staged XSD5, XSD6, 15 Dec 2026)."
       - "Its crates/larp-game/src/hooks.rs (AudioMixUnlock) and apps/larp/src/hooks.rs: title+0x4dcbc9d is aud_cmdbuf_write_q, a full audio command buffer after the mix kept the stream lock; guarded since commit 18229595, first in v1.1.3 (staged WLD13, WLD15, 15 Dec 2026)."
+      - "Its docs at d48a918f (15 Dec): console titles expect 16 GB of shared memory; LARP_UMA_SINGLE_COPY skips mirrored GPU shadow buffers on a shared-memory host, a switch the 14 Dec vodka fork lacks. On 16 Dec the repository answered not found to this project's GitHub access (staged WLD63)."
     keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
     why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."

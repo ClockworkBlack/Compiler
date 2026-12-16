@@ -235,6 +235,13 @@ pages:
     tier: c
     about: Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
 
+  - id: ms-spatialaudio-static-position
+    url: https://learn.microsoft.com/en-us/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getstaticobjectposition
+    label: doc
+    tier: c
+    about: Microsoft's page for ISpatialAudioClient::GetStaticObjectPosition (axes, units, E_INVALIDARG); its source is MicrosoftDocs/sdk-api
+    why: "F7 Wine patch 0035 answers this call by the page's axes (staged WLD62); a change to the axes or return codes means the patch must follow."
+
 # Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
 # never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
 by_hand:
