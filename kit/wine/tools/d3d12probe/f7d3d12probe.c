@@ -12,6 +12,8 @@
  * - the same again with VKD3D_FEATURE_LEVEL and VKD3D_SHADER_MODEL removed, when the
  *   container sets them: vkd3d-proton raises its reported abilities to match a forced
  *   feature level, so only the second pass shows what the GPU and driver themselves support;
+ * - (version 2) whether the GPU can read and write the program's own memory, the single-copy
+ *   path a runtime on unified memory would use (ID3D12Device3::OpenExistingHeapFromAddress);
  * - a present test: a window, a flip-model swap chain on a D3D12 queue, and three seconds
  *   of cleared frames, so a broken swap chain shows up before a game download does;
  * - the CPU features the emulator exposes (AVX, AVX2 and others) and the memory Windows sees.
@@ -36,7 +38,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "1"
+#define PROBE_VERSION "2"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -149,6 +151,8 @@ static const GUID IID_ID3D12GraphicsCommandList_ = {0x5b160d0f, 0xac1b, 0x4185, 
 static const GUID IID_ID3D12DescriptorHeap_ = {0x8efb471d, 0x616c, 0x4f49, {0x90, 0xf7, 0x12, 0x7b, 0xb7, 0x63, 0xfa, 0x51}};
 static const GUID IID_ID3D12Fence_ = {0x0a753dcf, 0xc4d8, 0x4b91, {0xad, 0xf6, 0xbe, 0x5a, 0x60, 0xd9, 0x5a, 0x76}};
 static const GUID IID_ID3D12Resource_ = {0x696442be, 0xa72e, 0x4059, {0xbc, 0x79, 0x5b, 0x5c, 0x98, 0x04, 0x0f, 0xad}};
+static const GUID IID_ID3D12Device3_ = {0x81dadc15, 0x2bad, 0x4392, {0x93, 0xc5, 0x10, 0x13, 0x45, 0xc4, 0xaa, 0x98}};
+static const GUID IID_ID3D12Heap_ = {0x6b3b2502, 0x6e51, 0x45b3, {0x90, 0xee, 0x98, 0x84, 0x26, 0x5e, 0x8d, 0xf3}};
 static const GUID IID_ID3D12SDKConfiguration_ = {0xe9eb5314, 0x33aa, 0x42b2, {0xa7, 0x18, 0xd7, 0x7f, 0x58, 0xb1, 0xf1, 0xc7}};
 static const GUID CLSID_D3D12SDKConfiguration_ = {0x7cda6aca, 0xa03e, 0x49c8, {0x94, 0x58, 0x03, 0x34, 0xd2, 0x0e, 0x07, 0xce}};
 
@@ -251,6 +255,9 @@ enum
 #define DEV_GetDescriptorHandleIncrementSize(d, type) METHOD(d, 15, UINT (WINAPI *)(void *, int))(d, type)
 #define DEV_CreateRenderTargetView(d, res, handle) METHOD(d, 20, void (WINAPI *)(void *, void *, const void *, F7_CPU_HANDLE))(d, res, NULL, handle)
 #define DEV_CreateCommittedResource(d, heap, desc, state, out) METHOD(d, 27, HRESULT (WINAPI *)(void *, const F7_HEAP_PROPERTIES *, int, const F7_RESOURCE_DESC *, int, const void *, const GUID *, void **))(d, heap, 0, desc, state, NULL, &IID_ID3D12Resource_, out)
+#define DEV_CreatePlacedResource(d, heap, offset, desc, state, out) METHOD(d, 29, HRESULT (WINAPI *)(void *, void *, UINT64, const F7_RESOURCE_DESC *, int, const void *, const GUID *, void **))(d, heap, offset, desc, state, NULL, &IID_ID3D12Resource_, out)
+/* ID3D12Device3::OpenExistingHeapFromAddress is method 48 */
+#define DEV3_OpenExistingHeapFromAddress(d, address, out) METHOD(d, 48, HRESULT (WINAPI *)(void *, const void *, const GUID *, void **))(d, address, &IID_ID3D12Heap_, out)
 #define DEV_CreateReservedResource(d, desc, state, out) METHOD(d, 30, HRESULT (WINAPI *)(void *, const F7_RESOURCE_DESC *, int, const void *, const GUID *, void **))(d, desc, state, NULL, &IID_ID3D12Resource_, out)
 #define DEV_CreateFence(d, out) METHOD(d, 36, HRESULT (WINAPI *)(void *, UINT64, int, const GUID *, void **))(d, 0, 0, &IID_ID3D12Fence_, out)
 #define DEV_GetDeviceRemovedReason(d) METHOD(d, 37, HRESULT (WINAPI *)(void *))(d)
@@ -817,6 +824,136 @@ done:
 
 /* ---- main ---- */
 
+/* ---- the game's own memory read and written by the GPU (single copy) ---- */
+
+/*
+ * A runtime on a phone, where the CPU and the GPU share one memory, can let the GPU read the
+ * game's own pages instead of keeping a second copy on the "card": Direct3D 12's
+ * ID3D12Device3::OpenExistingHeapFromAddress, which vkd3d-proton builds on Vulkan's
+ * VK_EXT_external_memory_host. This test opens 4 MB of private memory and 4 MB of a section
+ * view (as a runtime's "physical pages" are) as heaps, writes a pattern with the CPU after the
+ * heap exists, has the GPU copy the first half to the second, and checks the CPU sees it.
+ */
+struct hostmem
+{
+    BOOL ran, device3;
+    HRESULT open[2], copy[2];
+    int result[2];          /* 0 not run, 1 the copy matches, 2 a mismatch, 3 timed out */
+    size_t bad_at[2];
+};
+
+#define HOSTMEM_SIZE (4u << 20)
+
+static int hostmem_round( void *device, void *queue, void *allocator, void *list, void *fence, HANDLE event,
+                          UINT64 *fence_value, unsigned char *base, HRESULT *open_hr, HRESULT *copy_hr, size_t *bad_at )
+{
+    void *heap = NULL, *buffer = NULL;
+    F7_RESOURCE_DESC desc;
+    size_t half = HOSTMEM_SIZE / 2, i;
+    int result = 0;
+
+    stage = "host memory: open heap";
+    *open_hr = DEV3_OpenExistingHeapFromAddress( device, base, &heap );
+    if (FAILED(*open_hr)) return 0;
+    memset( &desc, 0, sizeof(desc) );
+    desc.Dimension = 1; /* BUFFER */
+    desc.Width = HOSTMEM_SIZE;
+    desc.Height = 1;
+    desc.DepthOrArraySize = 1;
+    desc.MipLevels = 1;
+    desc.SampleDesc.Count = 1;
+    desc.Layout = 1; /* ROW_MAJOR */
+    stage = "host memory: placed buffer";
+    *copy_hr = DEV_CreatePlacedResource( device, heap, 0, &desc, 0 /* COMMON */, &buffer );
+    if (FAILED(*copy_hr)) goto done;
+    /* written by the CPU after the heap exists: what a runtime does every frame */
+    for (i = 0; i < half; i++) base[i] = (unsigned char)(i * 7 + (i >> 12) + 1);
+    memset( base + half, 0, half );
+    stage = "host memory: GPU copy";
+    METHOD( allocator, 8, HRESULT (WINAPI *)(void *) )( allocator );
+    METHOD( list, 10, HRESULT (WINAPI *)(void *, void *, void *) )( list, allocator, NULL );
+    /* ID3D12GraphicsCommandList::CopyBufferRegion is method 15 */
+    METHOD( list, 15, void (WINAPI *)(void *, void *, UINT64, void *, UINT64, UINT64) )( list, buffer, half, buffer, 0, half );
+    if (FAILED(*copy_hr = METHOD( list, 9, HRESULT (WINAPI *)(void *) )( list ))) goto done;
+    METHOD( queue, 10, void (WINAPI *)(void *, UINT, void *const *) )( queue, 1, &list );
+    (*fence_value)++;
+    METHOD( queue, 14, HRESULT (WINAPI *)(void *, void *, UINT64) )( queue, fence, *fence_value );
+    if (METHOD( fence, 8, UINT64 (WINAPI *)(void *) )( fence ) < *fence_value)
+    {
+        METHOD( fence, 9, HRESULT (WINAPI *)(void *, UINT64, HANDLE) )( fence, *fence_value, event );
+        if (WaitForSingleObject( event, 5000 ) != WAIT_OBJECT_0) { result = 3; goto done; }
+    }
+    result = 1;
+    for (i = 0; i < half; i++)
+        if (base[half + i] != base[i]) { result = 2; *bad_at = i; break; }
+done:
+    release( buffer );
+    release( heap );
+    return result;
+}
+
+static void hostmem_test( struct hostmem *h )
+{
+    static const char *const what[4] = { "not run", "works: the GPU read and wrote the CPU's own pages",
+                                         "MISMATCH: the GPU's copy differs", "the GPU did not finish within 5 s" };
+    static const char *const kinds[2] = { "private memory (VirtualAlloc)", "a section view (CreateFileMapping)" };
+    void *device = NULL, *device3 = NULL, *queue = NULL, *allocator = NULL, *list = NULL, *fence = NULL;
+    F7_COMMAND_QUEUE_DESC queue_desc;
+    HANDLE event = NULL, section = NULL;
+    unsigned char *mem[2] = { NULL, NULL };
+    UINT64 fence_value = 0;
+    int k;
+
+    memset( h, 0, sizeof(*h) );
+    h->ran = TRUE;
+    say( "\nThe game's own memory used by the GPU (ID3D12Device3::OpenExistingHeapFromAddress)\n" );
+    stage = "host memory: device";
+    if (!first_adapter || FAILED(create_device( first_adapter, FL_11_0, &IID_ID3D12Device_, &device )))
+    {
+        say( "  no device\n" );
+        return;
+    }
+    h->device3 = SUCCEEDED(query( device, &IID_ID3D12Device3_, &device3 ));
+    say( "  ID3D12Device3: %s\n", h->device3 ? "yes" : "no" );
+    if (!h->device3) goto done;
+    memset( &queue_desc, 0, sizeof(queue_desc) );
+    if (FAILED(DEV_CreateCommandQueue( device, &queue_desc, &queue )) || FAILED(DEV_CreateCommandAllocator( device, 0, &allocator )) ||
+        FAILED(DEV_CreateCommandList( device, allocator, &list )) || FAILED(DEV_CreateFence( device, &fence )))
+    {
+        say( "  could not make a queue, list or fence\n" );
+        goto done;
+    }
+    METHOD( list, 9, HRESULT (WINAPI *)(void *) )( list ); /* Close */
+    event = CreateEventW( NULL, FALSE, FALSE, NULL );
+    mem[0] = VirtualAlloc( NULL, HOSTMEM_SIZE, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE );
+    section = CreateFileMappingW( INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, HOSTMEM_SIZE, NULL );
+    if (section) mem[1] = MapViewOfFile( section, FILE_MAP_ALL_ACCESS, 0, 0, HOSTMEM_SIZE );
+    for (k = 0; k < 2; k++)
+    {
+        if (!mem[k]) { say( "  %s: could not allocate\n", kinds[k] ); continue; }
+        h->result[k] = hostmem_round( device3, queue, allocator, list, fence, event, &fence_value, mem[k],
+                                      &h->open[k], &h->copy[k], &h->bad_at[k] );
+        say( "  %s: open 0x%08lx, buffer and copy 0x%08lx: %s", kinds[k], h->open[k], h->copy[k], what[h->result[k]] );
+        if (h->result[k] == 2) say( " (first at byte %lu)", (unsigned long)h->bad_at[k] );
+        say( "\n" );
+    }
+    if (FAILED(h->open[0]))
+        say( "  A failed open most likely means the driver lacks VK_EXT_external_memory_host, or a layer between "
+             "(the Vulkan wrapper, Wine) hides it; vkd3d-proton's log (VKD3D_DEBUG=info) says which\n" );
+done:
+    stage = "host memory: cleanup";
+    if (mem[0]) VirtualFree( mem[0], 0, MEM_RELEASE );
+    if (mem[1]) UnmapViewOfFile( mem[1] );
+    if (section) CloseHandle( section );
+    if (event) CloseHandle( event );
+    release( fence );
+    release( list );
+    release( allocator );
+    release( queue );
+    release( device3 );
+    release( device );
+}
+
 static void restore_env( const char *name, const char *value )
 {
     SetEnvironmentVariableA( name, value && *value ? value : NULL );
@@ -828,6 +965,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     BOOL fl_set, sm_set, real_pass;
     struct caps configured, real;
     struct present present;
+    struct hostmem hostmem;
     PFN_GET_INTERFACE get_interface;
     HMODULE d3d12;
     BOOL ok12, real12;
@@ -882,6 +1020,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
         restore_env( "VKD3D_SHADER_MODEL", sm_set ? sm_env : NULL );
     }
 
+    hostmem_test( &hostmem );
     if (!quiet) present_test( &present );
     else memset( &present, 0, sizeof(present) );
 
@@ -910,6 +1049,11 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
                              present.seconds > 0 ? present.frames / present.seconds : 0.0 );
         else sum( "Present test FAILED: %s\n", present.failed );
     }
+    if (hostmem.ran)
+        sum( "GPU on the game's own memory: %s\n", !hostmem.device3 ? "NO (no ID3D12Device3)" :
+             hostmem.result[0] == 1 && hostmem.result[1] == 1 ? "works (private memory and section views)" :
+             hostmem.result[0] == 1 ? "works for private memory, NOT for section views" :
+             FAILED(hostmem.open[0]) ? "NO (the heap cannot be opened)" : "FAILS (see the report)" );
     sum( "Video memory reported: %llu MB (Enhanced lists 4096 MB)\n", (unsigned long long)first_desc.DedicatedVideoMemory >> 20 );
     sum( "CPU as emulated: AVX %s, AVX2 %s\n", yes( cpu_avx ), yes( cpu_avx2 ) );
 
