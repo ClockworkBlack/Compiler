@@ -242,6 +242,13 @@ pages:
     about: Microsoft's page for ISpatialAudioClient::GetStaticObjectPosition (axes, units, E_INVALIDARG); its source is MicrosoftDocs/sdk-api
     why: "F7 Wine patch 0035 answers this call by the page's axes (staged WLD62); a change to the axes or return codes means the patch must follow."
 
+  - id: aosp-lmkd-android16
+    url: https://android.googlesource.com/platform/system/memory/lmkd/+/refs/heads/android16-release/lmkd.cpp
+    label: doc
+    tier: c
+    about: "Android 16's low-memory killer (lmkd.cpp; lmkd.rc beside it), with its kill reasons, thrashing figure and lmkd_native settings"
+    why: "Android ended three of the five GTA VI runs of 16 Dec; this says what it counts and which settings the shell can change (staged WLD70)."
+
 # Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
 # never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
 by_hand:

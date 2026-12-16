@@ -127,6 +127,7 @@ projects:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
       - "Settings are read in layers and the environment (FEX_...) is on top of the per-program files (AppConfig/<program>.json): FEXCore/Source/Interface/Config/Config.cpp, LoadOrder; defaults and their warnings are in Config.json.in (read at 80efa77, 13 Dec 2026; kit/wine/INSTALLER-SPEED.md). A per-program file changes nothing while the same setting is in the environment."
       - "On Windows the per-program file is named after the program's file name and opened through a DOS path with OBJ_CASE_INSENSITIVE, under the folder WINEHOMEDIR names (Source/Common/Config.cpp, Source/Windows/Common/WinAPI/IO.cpp, read at 80efa77, 13 Dec 2026), so under Wine a file in another letter case is found. GameNative's own FEX build is unread (kit/wine/INSTALLER-USB-AND-MEMORY.md)."
+      - "CLZERO is implemented and reported when the host's DC ZVA block is 64 bytes; the HostFeatures setting takes enableclzero and disableclzero (Source/Common/HostFeatures.cpp, Config.json.in at 5c82a4d; staged WLD68, 16 Dec 2026)."
     keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model, AppConfig, SMCChecks, Multiblock,
                "x87", "code cache"]
     why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
@@ -349,6 +350,28 @@ projects:
       - "The FreeArc 0.67 alpha sources. Unarc/ArcProcess.h: -o- skips an existing file before -o+ and before asking; ArcCommand.h: names matched alone; ArcStructure.h: the footer's descriptor CRC is the file's last 4 bytes, as in 0.60 (staged IHD62, 14 Dec 2026)."
     keywords: [unarc, accept_file, outfile_open, footer, CRC]
     why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."
+
+  - id: vodka
+    name: Vodka (a public fork of LARP)
+    forge: github
+    repo: skuza-oss/vodka
+    tier: c
+    learned:
+      - "GPL-3.0; Rust 1.98.1, target x86_64-pc-windows-msvc. The owner's 14 Dec vodka.exe is its commit 8ae22b0 (v0.7.3); v0.7.0 is ad61e457, the base Vodka Legacy v0.8.5 merges (staged WLD67, 16 Dec 2026)."
+    keywords: [vodka, LARP, clzero, Series S, mesh shaders]
+    why: "The upstream of the runner the owner uses (Vodka Legacy): the F7 runner build fetches two of its commits (kit/xbox-series/runner)."
+
+  - id: vodka-legacy
+    name: Vodka Legacy (Vodka for GPUs without mesh shaders)
+    forge: github
+    repo: cgz12345/vodka-legacy
+    tier: b
+    known: {release: v0.8.7, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches."}
+    learned:
+      - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
+      - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
+    keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
+    why: "The runner on the phone. A new tag means a decision: move the F7 runner build to it, or stay (kit/xbox-series/runner/README.md)."
 
   - id: larp
     name: LARP (runs a console build of a game on Windows)
