@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Ninety-six patches (0001–0096) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Ninety-seven patches (0001–0097) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -136,6 +136,31 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## What the game's mappings are, version 1.4.12: patch 0097 (16 Dec 2026)
+
+**Why.** The run of 16 Dec, 07:08 UTC (1.4.11, runner f7.1) was not ended by memory [F7]. 1.4.11's own lines show it: the kernel killed nothing, Android's killer wrote no kill line, the memory brake paused the game three times and the phone came through 19 GB of swap traffic. What ended it is the kernel's limit on mappings: the game's process held 40,964 at 51 s, 64,359 at 62 s and 65,523 at 73 s, of 65,530 allowed (`vm.max_map_count`, which an app cannot raise). At about 75 s the runner logged `physical pages: mapping failed … Not enough memory`, and the title stopped at its own breakpoint (chain-inbox WLD74–WLD76).
+
+**What it does.** It measures; it changes nothing about how a game runs.
+
+- **A census of the game's mappings.** Every 10 s the memory watch reads the game process's list of mappings and, when the count has grown (first from 5,000, then every 10,000 more, every 1,000 from 55,000), writes one trace line, `F7 mem maps`: the seven largest kinds by count, each with its protection, its size and how many are exactly 64 KiB or smaller.
+- **What keeps neighbours apart.** The kernel joins two mappings that touch only when they have the same protection and, with a file behind them, show places in it that follow one another. The line counts the neighbours that fail each test: protection alone, a jump in the file, the same page shown again, protection with no file behind, and neighbours alike in all the list shows. It also names the file place that is mapped most often.
+- **A note in `ai-summary.md`** when a session came within a tenth of the limit.
+
+**How to read the line.** Each source has its own mark, and each has a different fix (chain-inbox WLO20):
+
+| The line shows mostly | It is most likely | The fix would be in |
+|---|---|---|
+| `no name` with `rw-p` and `r--p` in turn, many under 64 KiB, "without a file, by protection" high | Wine's write watch, one 4 KiB page at a write; the runner asks for it on all of the title's memory (chain-inbox WLD79) | F7 Wine 7040's test switch, `WINE_F7_WATCH_BLOCK_KB=2048` (the game's menu › **Environment…**; [kit/wine/README.md](../wine/README.md), row 0036) |
+| `no name` with `rw-p` and `---p` in turn | an allocator, or the title itself, committing and giving back memory in pieces | the runner (its allocator's settings) or F7 Wine; nothing built yet |
+| `memfd:…` with `r--s` and `rw-s`, many of 64 KiB, "by protection alone" high | the runner's write guards on views of the title's pages | the runner (coarser guards); nothing built yet |
+| `memfd:…`, "a jump in the file" or "the same page again" high | the title's pages mapped out of order, or one page shown at many addresses | the runner (how it places pages); nothing built yet |
+
+**Privacy.** A kind is a name (`memfd:…`, a library's file name, `[anon:…]`), never a folder path.
+
+**Built (run 118, 16 Dec):** `GameNative-F7-999a664-app-modern-release.apk`, 169,709,531 bytes, SHA-256 `b5507222fb2b92c0cf02d7905368ae5a7aaff1b808b62d31df72bc0b3456ab10`, from `a43d339f` on `refs/builds/gamenative-f7`; `aapt2` reads package `app.gamenative.f7`, version 1.4.12 (code 41). The first try of the run failed before compiling (Maven Central answered "Could not find" for a library it holds); the same commit built on the second, and the workflow now retries on that answer. The side-by-side install check passed.
+
+**Version:** `versionName` 1.4.12, `versionCode` 41, the same signing key. Checked: 0001–0097 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (21 tests, 5 new). Not run on the phone.
+
 ## Who ended the run, and what the game's memory is made of, version 1.4.11: patch 0096 (16 Dec 2026)
 
 **Why.** Five runs of 1.4.10 on 16 Dec ended three ways [F7]: Android's memory killer three times, the runner's exit code 3 once, and once the game's process was gone with no record (chain-inbox WLD65, WLD66). The trace could not say which of the killer's rules acted, whether the kernel itself killed a process, or what the game's 15 GB were made of. This patch records those; it changes nothing about how a game runs. The fix that is being tried is in the runner: [kit/xbox-series/runner/](../xbox-series/runner/README.md).
@@ -150,9 +175,9 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Privacy.** The killer's lines name the apps it ended, so a trace or an export now holds the names of other apps on the phone: take them out before sharing one in public. Times in those lines are UTC.
 
-**Built (run 117, 16 Dec):** `GameNative-F7-a215386-app-modern-release.apk`, 169,702,923 bytes, SHA-256 `7058b64599c7bcfa5919a0d3ab5c8e6760ddde36f606c10e30373a7b17717b92`, from `8c4a6857` on `refs/builds/gamenative-f7`; the build job passed and `aapt2` reads package `app.gamenative.f7`, version 1.4.11 (code 40); the side-by-side install check was still running when this was written.
+**Built (run 117, 16 Dec):** `GameNative-F7-a215386-app-modern-release.apk`, 169,702,923 bytes, SHA-256 `7058b64599c7bcfa5919a0d3ab5c8e6760ddde36f606c10e30373a7b17717b92`, from `8c4a6857` on `refs/builds/gamenative-f7`; the build job passed and `aapt2` reads package `app.gamenative.f7`, version 1.4.11 (code 40); the side-by-side install check passed.
 
-**Version:** `versionName` 1.4.11, `versionCode` 40, the same signing key. Checked: 0001–0096 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (16 tests, 7 new). Not run on the phone: the form of Samsung's killer lines and whether its settings are readable through Shizuku are unknown until the first trace.
+**Version:** `versionName` 1.4.11, `versionCode` 40, the same signing key. Checked: 0001–0096 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (16 tests, 7 new). Run on the phone on 16 Dec (07:08 UTC): the killer's settings were readable through Shizuku (Samsung's `ro.slmk.*`), the kernel's counters and the game's parts were written, and the mapping count named what ended the run (the 1.4.12 section above); no kill line of Samsung's killer has been seen yet, as it ended nothing in that session.
 
 ## Memory that tells the truth to a LARP runner, and a record when Android ends the app, version 1.4.10: patch 0095 (16 Dec 2026)
 

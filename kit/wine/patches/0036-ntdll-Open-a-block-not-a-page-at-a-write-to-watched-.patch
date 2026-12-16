@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Wed, 16 Dec 2026 07:50:00 +0000
+Date: Wed, 16 Dec 2026 07:36:00 +0000
 Subject: [PATCH] ntdll: Open a block, not a page, at a write to watched memory
  (WINE_F7_WATCH_BLOCK_KB; F7 builds)
 

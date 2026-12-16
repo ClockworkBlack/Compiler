@@ -267,3 +267,9 @@ by_hand:
     url: https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
     label: vendor
     about: Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
+
+  - id: kernel-sysctl-vm-max-map-count
+    url: https://docs.kernel.org/admin-guide/sysctl/vm.html
+    label: doc
+    about: "The Linux kernel's vm sysctls: max_map_count (default 65530), overcommit, swappiness"
+    why: "A Fold 7 run of 16 Dec ended at 65,523 mappings (chain-inbox WLD74, WLD78): the limit and what counts against it."
