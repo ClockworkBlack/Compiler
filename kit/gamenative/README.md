@@ -142,7 +142,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **What it does.** The game's page › ⋮ › **Try a set-up (F7 tests)** › **Driver…** › any driver: if the container is not bionic, the app now writes what the Config's own switch to bionic writes: Container Variant bionic, the newest F7 Wine installed (7014 or newer; none installed: nothing is changed and the message says so), box64 0.3.7, the Wrapper's defaults with Max Device Memory 0, and DX Wrapper VKD3D with VKD3D 3.2 (GameNative's id `3.2-0`, which the F7 build 5 is put over at every start) at Feature Level 12_0. The message after Apply names the Wine and the VKD3D. A bionic container is changed as before (only the driver).
 
-**Version:** `versionName` 1.4.18, `versionCode` 47, the same signing key. Checked: 0001–0103 apply on `c1dc119` with the same tree as the patch branch. The change is in `F7Setups.kt`, which needs the app's classes and was not compiled outside Gradle. Not run on the phone.
+**Version:** `versionName` 1.4.18, `versionCode` 47, the same signing key. Checked: 0001–0103 apply on `c1dc119` with the same tree as the patch branch. The change is in `F7Setups.kt`, which needs the app's classes and was not compiled outside Gradle. **Built (run 125, 16 Dec):** `GameNative-F7-5a886f9-app-modern-release.apk`, 169,751,335 bytes, SHA-256 `66ef0eb31ebb14209b3f62ddb61affb2eedb9a9aea906839aa9f7733ff352735`, from `9a43f02c` on `refs/builds/gamenative-f7` (`d993f122`); `aapt2` reads package `app.gamenative.f7`, version 1.4.18 (code 47). Sent to the owner. Not run on the phone.
 
 ## Memory savers one tap each, the F7host1 driver and VKD3D-Proton build 5, version 1.4.17: patch 0102 (16 Dec 2026)
 

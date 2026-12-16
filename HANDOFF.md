@@ -22,7 +22,7 @@ App 1.4.17 adds, under the game's page › its ⋮ menu › **Try a set-up (F7 t
 
 ## Still to do, in order
 
-0. **App 1.4.18 (patch 0103):** Driver… makes a glibc container bionic (the probe's container could not be switched in its Config). Check its build, send the APK, then the owner runs the probe.
+0. **App 1.4.18 (patch 0103):** Driver… makes a glibc container bionic (the probe's container could not be switched in its Config). Built (run 125) and sent to the owner; the owner runs the probe next.
 
 Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (`kit/gamenative/README.md`, 1.4.17's Version line); the owner has the ranked plan below with the prerelease links; `.github/workflows/f7-runner.yml` defaults to `f7.4` and stops a build that lacks `LARP_F7_ALIAS_TILED_WINE` or `LARP_STREAM_TOTAL_CAP` (the published f7.4 holds both). Both items left wait on the phone:
 
@@ -38,7 +38,7 @@ Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (
 
 ## Notes for the next session
 
-- Next free staged IDs: **WLD121, WLL41, WLO31**. `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
+- Next free staged IDs: **WLD123, WLL42, WLO33** (WLD121–122, WLL41 and WLO31–32 are taken on branch `claude/inspiring-fermat-ijre86`, which also built the Turnip F7mem1, a GPU memory census, prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem1-run6`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
 - Scratch work trees (`gnf7`, `vl085-src`, `mesa-r2`, `vk5`) live in the session's scratchpad and are gone with it; every patch is in `kit/`, so rebuild them from the patches.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
 - Check `date -u` before any commit or patch date: three future dates were caught this stretch.
