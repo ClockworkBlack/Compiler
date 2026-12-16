@@ -12,7 +12,7 @@ Nothing below has run on the phone yet.
 
 | What | Where | File, size, SHA-256 |
 |---|---|---|
-| App 1.4.17 (patch 0102), versionCode 46 | `refs/builds/gamenative-f7` (`6c8ecb49`), workflow run 49893343262 (run 124) | `GameNative-F7-795092a-app-modern-release.apk`, 169,749,663 bytes, `bca1ae089a2253ee9583c9d6975ca8426fdbb0a2915355bec9f4a439af52e677`. The emulator install check was still running at hand-over: read its result. **Not yet sent to the owner** |
+| App 1.4.17 (patch 0102), versionCode 46 | `refs/builds/gamenative-f7` (`6c8ecb49`), workflow run 49893343262 (run 124) | `GameNative-F7-795092a-app-modern-release.apk`, 169,749,663 bytes, `bca1ae089a2253ee9583c9d6975ca8426fdbb0a2915355bec9f4a439af52e677`. The emulator install check was still running at hand-over: read its result. Sent to the owner at 20:37 UTC |
 | Runner f7.4 (patches 0001–0004) | prerelease `f7-runner-vodka-legacy-0.8.5-f7.4-run12` | `vodka-legacy.exe`, 29,172,224 bytes, `62aa8f790d1166713f98d475c25311a8df244acfe2991b84eab5d33b64d1f7ab` |
 | Turnip F7host1 (Banners-AIO r2 + patches 0001 spill fix, 0002 host-memory import) | prerelease `f7-turnip-v27.0.0-20261215-r2-F7host1-run4` | zip 2,673,184 bytes, `dcdfc5b01e169d599d18ca7f4cf97f04af6d76b7cd780efaa82b6e800535ea72` |
 | VKD3D-Proton 3.2 F7 build 5 (`f7host5`, versionCode 9324) | prerelease `f7-vkd3d-v3.2-f7host5-9324-run24` | x64 `.wcp` `55071d79e01af169ee7db0915df162e3117a539a5475d18d19b13a524cb264a4`; arm64x `18c2acb7312ca377fdf795336bef63133590381d8faa329c0f36d6902d888d0a` |
@@ -22,7 +22,7 @@ App 1.4.17 adds, in the game's menu › Environment… › Presets, five memory 
 
 ## Still to do, in order
 
-1. **Hand the APK to the owner.** Fetch `refs/builds/gamenative-f7`, join the two parts, check `SHA256SUMS` and `aapt2` (1.4.17, code 46), and confirm the install check of run 49893343262 passed (record it in `kit/gamenative/README.md`, 1.4.17's Version line).
+1. **The APK is with the owner.** Confirm the install check of run 49893343262 passed (record it in `kit/gamenative/README.md`, 1.4.17's Version line).
 2. **Give the owner the ranked plan** (below) in plain words, with these prerelease links.
 3. **`.github/workflows/f7-runner.yml`:** default label `f7.4`, and grep checks for `LARP_F7_ALIAS_TILED_WINE` and `LARP_STREAM_TOTAL_CAP` in the built exe. Push it only when no publishing run is going.
 4. **When the owner's runs come back:** read them and fold the results into the chain (WLO27–WLO30 say what we expect).
