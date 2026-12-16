@@ -5544,6 +5544,225 @@
    "notes": []
   },
   {
+   "id": "MRD1",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD2",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD3",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD4",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD5",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD6",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD7",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD8",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD9",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD10",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD11",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD12",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD13",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.17, D10.55: compare before folding in"
+   ]
+  },
+  {
+   "id": "MRD14",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD15",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRD16",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL1",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL2",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL3",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL4",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL5",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL6",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRL7",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO1",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO2",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO3",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO4",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO5",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO6",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO7",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO8",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -9607,6 +9826,11 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-15-xstate-fault": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-16-memory-research": {
    "ready": 2,
    "needs a label": 1,
    "nothing to fold in": 0
