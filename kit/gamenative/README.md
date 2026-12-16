@@ -150,6 +150,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Privacy.** The killer's lines name the apps it ended, so a trace or an export now holds the names of other apps on the phone: take them out before sharing one in public. Times in those lines are UTC.
 
+**Built (run 117, 16 Dec):** `GameNative-F7-a215386-app-modern-release.apk`, 169,702,923 bytes, SHA-256 `7058b64599c7bcfa5919a0d3ab5c8e6760ddde36f606c10e30373a7b17717b92`, from `8c4a6857` on `refs/builds/gamenative-f7`; the build job passed and `aapt2` reads package `app.gamenative.f7`, version 1.4.11 (code 40); the side-by-side install check was still running when this was written.
+
 **Version:** `versionName` 1.4.11, `versionCode` 40, the same signing key. Checked: 0001–0096 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (16 tests, 7 new). Not run on the phone: the form of Samsung's killer lines and whether its settings are readable through Shizuku are unknown until the first trace.
 
 ## Memory that tells the truth to a LARP runner, and a record when Android ends the app, version 1.4.10: patch 0095 (16 Dec 2026)
