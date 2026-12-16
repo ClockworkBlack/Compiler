@@ -82,7 +82,7 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | Command | What it does |
 |---|---|
 | `doctor` | Device baseline and fix list; writes `doctor.json` |
-| `classify PATH...` | Identifies files, archives and folders by their headers |
+| `classify PATH...` | Identifies files, archives and folders by their headers; for a Windows x64 program also its volatile metadata (the table that lets FEX relax memory ordering safely) |
 | `plan` | Ranks the ways to run a release and drafts its manifest |
 | `sources` | Every kind of game you own that the kit can bring to the phone, and how |
 | `import PATH` | Puts a PC game folder, copied Steam install, APK, disc image, ROM or dump on the phone (`--dry-run` shows the plan) |

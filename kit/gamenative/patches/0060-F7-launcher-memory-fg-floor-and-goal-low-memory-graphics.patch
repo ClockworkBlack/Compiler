@@ -1,0 +1,952 @@
+From eaf05a688a96975a295bb128a95186cb7112ed05 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 01:29:21 +0000
+Subject: [PATCH] F7: launcher memory in steps, frame generation's floor and 30
+ goal, low-memory graphics
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+From the 13 Dec 2026 00:52 UTC run (GTA V Enhanced, 10 minutes, the meter's with and without
+test): free RAM fell from 8.6 GB to 0.7 GB and swap grew from 2.1 to 12.2 GB, the game fell
+from 26 to 10 fps, the launcher's browser held 3.4 GB for the whole session, the game held
+6.3 GB of GPU memory, and the generated frames read 5 to 9 % wrong at 22 to 26 fps but 30 to
+46 % wrong at 10 to 15 fps.
+
+Launcher memory… (F7Memory): one choice per container of what is ended 60 s after the game's
+process is seen: off, pages only (the old f7Test.launcherTrim), the whole browser (every
+SocialClubHelper process, by the name of its main thread), or the launcher too (a test: on a
+PC the game goes with its launcher). The parts are ended again if they come back, three times
+at most; the trace says what was ended, what came back and whether the game stayed, and the
+menu shows the last verdict.
+
+F7 frame generation: goal and floor… (F7FrameGen, F7Fg): the floor is the slowest game rate
+that still gets in-between frames, 20 fps unless chosen otherwise (10, 15, 20, 25), acting on
+the smoothed rate with a tenth of give; one frame's own gap may be half as long again. The 30
+goal shows a new frame every second refresh, for a game at 10 to 17 fps. libf7fg gets both
+through nativeTune. The meter's report counts in turns of two refreshes with the 30 goal and
+names the floor.
+
+Low-memory graphics (F7GameSettings, f7Test.lowMem): Texture Quality 0 and every ray tracing
+switch false in the game's own settings.xml, only for entries the file holds, at the switch
+and at every Play; the values from before are kept beside the file and put back when it is
+switched off. A profile leaves it on; Back to baseline undoes it.
+
+With Wine's logs on, the keyboard-layout stub's fixme lines are left out (146,730 lines in
+that run).
+---
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   |  55 +++++-
+ .../main/java/app/gamenative/f7/F7FrameGen.kt |  54 +++++-
+ .../java/app/gamenative/f7/F7GameSettings.kt  | 170 +++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 177 +++++++++++++++---
+ .../main/java/app/gamenative/f7/F7Meter.kt    |  21 ++-
+ .../main/java/app/gamenative/f7/F7Session.kt  |   3 +-
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  67 ++++++-
+ .../ui/screen/xserver/XServerScreen.kt        |   5 +
+ .../app/gamenative/f7/F7GameSettingsTest.kt   |  72 +++++++
+ 9 files changed, 572 insertions(+), 52 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7GameSettings.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7GameSettingsTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+index 43d017a..bcfb155 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Fg.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -11,7 +11,8 @@ import timber.log.Timber
+  * it draws as many frames between the one before and this one as the screen has refreshes to fill (one at
+  * 30 fps on a 60 Hz screen, two at 20 fps), and sends one frame to the screen every refresh from a short queue,
+  * which it keeps one or two refreshes ahead so that unevenly spaced game frames still give a new picture every
+- * refresh. The picture is estimated from the two frames alone (a block-matching motion search in OpenGL ES):
++ * refresh. Under a floor (20 fps unless the container says otherwise) it stands aside, because in-between frames
++ * across that much motion are wrong too often; with the 30 goal it shows a new frame every second refresh. The picture is estimated from the two frames alone (a block-matching motion search in OpenGL ES):
+  * no Lossless Scaling, and no code from it or from lsfg-vk.
+  *
+  * Switched off, every frame passes through untouched.
+@@ -55,6 +56,35 @@ object F7Fg {
+         if (slots <= 0) runCatching { app.gamenative.display.GameNativeDrm.gameContentSeen }
+     }
+ 
++    /** The slowest game rate that still gets in-between frames (container extra [EXTRA_FLOOR]); under it frames pass as they are. */
++    const val EXTRA_FLOOR = "f7FgFloor"
++    /** What the screen is to get: "60" a new frame every refresh, "30" every second refresh (container extra). */
++    const val EXTRA_GOAL = "f7FgGoal"
++    val FLOORS = listOf(10, 15, 20, 25)
++    const val FLOOR_DEFAULT = 20
++
++    /** This session's floor in fps and its pace (refreshes a shown frame stays up), for the meter's report. */
++    @Volatile var floorFps = FLOOR_DEFAULT
++        private set
++    @Volatile var pace = 1
++        private set
++
++    @JvmStatic
++    fun goal30(container: Container): Boolean = container.getExtra(EXTRA_GOAL, "") == "30"
++
++    /**
++     * The floor in fps. With the 30 goal it is always 10: that goal only makes frames for a game under about
++     * 17 fps, so a higher floor would leave it nothing to do.
++     */
++    @JvmStatic
++    fun floor(container: Container): Int =
++        if (goal30(container)) FLOORS.first()
++        else container.getExtra(EXTRA_FLOOR, "").toIntOrNull()?.takeIf { it in FLOORS } ?: FLOOR_DEFAULT
++
++    /** "goal 60, from 20 fps up": for the menus and the pre-start line. */
++    @JvmStatic
++    fun tuning(container: Container): String = "goal ${if (goal30(container)) 30 else 60}, from ${floor(container)} fps up"
++
+     /** At every session start: on only for a container that asks for it, in a Gamescope session. Returns a line for the trace. */
+     @JvmStatic
+     fun sessionStart(container: Container): String {
+@@ -62,14 +92,28 @@ object F7Fg {
+         if (wanted) ensureLoaded()
+         val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
+         val on = wanted && gamescope && available
+-        if (available) runCatching { nativeConfigure(on, 22, 100, 0) }
++        val floor = floor(container)
++        val slow = goal30(container)
++        // The floor acts on the game's smoothed rate, with a tenth of give, so it does not switch frame by frame.
++        // One frame's own gap may be half as long again before that frame passes as it is: 75 ms at a floor of 20.
++        val holdGapMs = 1000 / floor
++        val maxGapMs = (holdGapMs * 3 / 2).coerceAtMost(100)
++        floorFps = floor
++        pace = if (slow) 2 else 1
++        if (available) runCatching {
++            nativeConfigure(on, 22, maxGapMs, 0)
++            nativeTune(holdGapMs, pace)
++        }
+         return when {
+             !wanted -> "off"
+             !available -> "asked for, but $status"
+             !gamescope -> "asked for, but it needs the Gamescope display (set-up C); this session uses ${container.displayServer}"
+-            else -> "on: game frames 22 to 100 ms apart (10 to 45 a second) get as many in-between frames as the screen has refreshes to fill " +
+-                "(one at 30 fps on 60 Hz, two at 20, three at 15), sent one a refresh from a queue kept one or two refreshes ahead; " +
+-                "slower frames pass as they are"
++            slow -> "on, goal 30: a new frame every second refresh. A game that draws about 11 to 17 fps gets one in-between frame a game " +
++                "frame, about 10 fps two; at 17 fps or more its own frames are shown as they are. Under $floor fps (smoothed; back on at " +
++                "${floor * 10 / 9}), and for a single frame over $maxGapMs ms late, frames pass as they are"
++            else -> "on, goal 60: while the game draws $floor fps or more (smoothed; back on at ${floor * 10 / 9}) each game frame gets as many " +
++                "in-between frames as the screen has refreshes to fill (one at 30 fps on 60 Hz, two at 20), sent one a refresh from a queue " +
++                "kept one or two refreshes ahead; under $floor fps, and for a single frame over $maxGapMs ms late, frames pass as they are"
+         }
+     }
+ 
+@@ -95,6 +139,7 @@ object F7Fg {
+ 
+     @JvmStatic private external fun nativeInstall(): Int
+     @JvmStatic private external fun nativeConfigure(enabled: Boolean, minGapMs: Int, maxGapMs: Int, debug: Int)
++    @JvmStatic private external fun nativeTune(holdGapMs: Int, pace: Int)
+     @JvmStatic private external fun nativeStats(): String
+     @JvmStatic private external fun nativeRefresh(hz: Float)
+     @JvmStatic private external fun nativeWatch(on: Boolean)
+diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+index 2d11911..0f51b3b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
++++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+@@ -38,7 +38,7 @@ object F7FrameGen {
+ 
+     val arms = listOf(
+         Arm("off", "Off · the baseline, and every floor test", 0),
+-        Arm(F7Fg.ARM, "F7 frame generation 2x · ours, no Lossless Scaling needed: 30 drawn, 60 shown (new: test it)", 0),
++        Arm(F7Fg.ARM, "F7 frame generation · ours, no Lossless Scaling needed: 30 drawn, 60 shown; its goal and floor are the next item of the tests menu", 0),
+         Arm("lsfg2", "LSFG 2x · 30 rendered, 60 shown: the first try (flow 0.50, performance mode, mailbox)", 2),
+         Arm("lsfg2q", "LSFG 2x quality · flow 0.80, performance mode off: smoother, more GPU work", 2, "0.80", false),
+         Arm("lsfg2fifo", "LSFG 2x FIFO · if mailbox tears or stutters (cap × 2 = 60 Hz)", 2, present = "fifo"),
+@@ -103,6 +103,52 @@ object F7FrameGen {
+         }
+     }
+ 
++    /** One choice in "F7 frame generation: goal and floor…": what the screen is to get, and the slowest game rate it works at. */
++    data class Tune(val goal30: Boolean, val floor: Int, val title: String)
++
++    val tunes = listOf(
++        Tune(false, 20, "Goal 60, from 20 fps up · the default. Under 20 fps the game's own frames are shown: in-between frames across that much motion were 30 to 46 % wrong (13 Dec)"),
++        Tune(false, 25, "Goal 60, from 25 fps up · the most accurate: only near the 30 cap, where 5 to 9 % read wrong"),
++        Tune(false, 15, "Goal 60, from 15 fps up · smoother numbers, more doubled picture"),
++        Tune(false, 10, "Goal 60, from 10 fps up · the 13 Dec range: up to five in-between frames a game frame"),
++        Tune(true, 10, "Goal 30, for a game at 10 to 17 fps · a new frame every second refresh: one in-between frame a game frame, not three. At 17 fps or more the game's own frames"),
++    )
++
++    /** The game's menu › Try a GTA V set-up › F7 frame generation: goal and floor… Applies from the next Play. */
++    fun showTuning(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (now, arm) = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    tunes.indexOfFirst { it.goal30 == F7Fg.goal30(c) && (it.goal30 || it.floor == F7Fg.floor(c)) } to current(c)
++                }.getOrDefault(0 to "off")
++            }
++            var picked = now.coerceAtLeast(0)
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("F7 frame generation: goal and floor" + if (arm == F7Fg.ARM) "" else " · it is not chosen yet (Frame generation…)")
++                .setSingleChoiceItems(tunes.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    val t = tunes.getOrNull(picked) ?: return@setPositiveButton
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra(F7Fg.EXTRA_GOAL, if (t.goal30) "30" else "60")
++                            if (!t.goal30) c.putExtra(F7Fg.EXTRA_FLOOR, t.floor.toString())
++                            c.saveData()
++                            F7Trace.step("F7 frame generation tuning", F7Fg.tuning(c))
++                            "F7 frame generation, from the next Play: ${F7Fg.tuning(c)}." +
++                                (if (t.goal30) " The screen stays at 60 Hz; each frame is shown for two refreshes. The frame meter's aim becomes 30." else "") +
++                                (if (current(c) != F7Fg.ARM) " It is not switched on: Frame generation… › F7 frame generation." else "")
++                        }.getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
+     /** Applies one arm to the container; returns a note for the snackbar. Call off the main thread. */
+     fun apply(context: Context, container: Container, arm: Arm): String {
+         val lsfg = arm.multiplier >= 2
+@@ -145,12 +191,12 @@ object F7FrameGen {
+         // The game's own frame generation is judged with vkd3d-proton's queues as they ship; a single-queue arm is a test of its own.
+         F7Trace.step(
+             "F7 frame generation ${arm.id}",
+-            if (lsfg) "lsfg x${arm.multiplier} flow ${arm.flow} perf ${arm.performance} ${arm.present}, cap 30" else if (own) "ours x2, lsfg off, cap 30, 60 Hz" else "lsfg off",
++            if (lsfg) "lsfg x${arm.multiplier} flow ${arm.flow} perf ${arm.performance} ${arm.present}, cap 30" else if (own) "ours, ${F7Fg.tuning(container)}, lsfg off, cap 30, 60 Hz" else "lsfg off",
+         )
+         return when {
+             arm.id == "off" -> "Frame generation off from the next Play."
+-            own -> "F7 frame generation from the next Play: 30 drawn, 60 shown. The app's counter keeps counting drawn frames (30); " +
+-                "the F7 fg lines in the trace show both." + (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
++            own -> "F7 frame generation from the next Play (${F7Fg.tuning(container)}): 30 drawn, 60 shown. The app's counter keeps counting drawn frames (30); " +
++                "the F7 fg lines in the trace show both. Goal and floor: the item under Frame generation… in this menu." + (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
+             arm.id == "fsr3" -> "LSFG off. In the game set Frame Generation to FSR (the blue pop-up shows where). Never with LSFG."
+             else -> "LSFG ${arm.multiplier}x from the next Play: 30 rendered, ${arm.multiplier * 30} shown. Quick Menu (Back) › LSFG-VK changes it live." +
+                 (if (notes.isEmpty()) "" else " " + notes.joinToString("; ") + ".")
+diff --git a/app/src/main/java/app/gamenative/f7/F7GameSettings.kt b/app/src/main/java/app/gamenative/f7/F7GameSettings.kt
+new file mode 100644
+index 0000000..d8101cc
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7GameSettings.kt
+@@ -0,0 +1,170 @@
++package app.gamenative.f7
++
++import android.content.Context
++import com.winlator.container.Container
++import java.io.File
++
++/**
++ * F7 build, GTA V: the low-memory graphics switch (the game's menu › Try a GTA V set-up › Low-memory graphics, or
++ * More tests › lowMem). On 13 Dec 2026 GTA V Enhanced held 6.3 GB of GPU memory at 1280x720 on a phone with
++ * 15 GB in all, and the game fell from 26 to 10 fps as the rest was pushed into swap.
++ *
++ * The switch writes two things into the game's own settings.xml (Documents/Rockstar Games/<game>/settings.xml of
++ * the container's Wine user), the file the game reads at its start and rewrites when it closes:
++ *
++ * - `TextureQuality` to 0, which the game's menu shows as Normal;
++ * - every ray tracing switch the file holds (`Raytracing_Enabled`, `RTShadows_Enabled`, and the like) to false.
++ *
++ * Only entries the file already has are changed, and only their values: nothing is added, so a game version that
++ * names things differently is left as it is and the note says what was not found. The values before the first
++ * change are kept beside the file ([BACKUP]); switching off puts those back. While the switch is on it is applied
++ * again at every Play, because the game writes its own values back when it closes and resets the file after a crash.
++ *
++ * The names of the ray tracing entries were read in one player's Enhanced settings.xml posted on the web
++ * (version 34, 8 Sep 2025), not in the owner's file: the trace says which of them this game's file holds.
++ */
++object F7GameSettings {
++    const val TEST = "lowMem"
++    const val BACKUP = "settings.xml.f7-before-lowmem"
++
++    /** `<Name value="…" />` for one entry; group 1 is everything up to the value, group 2 the value. */
++    private fun entry(name: String) = Regex("(<$name\\s+value=\")([^\"]*)(\")")
++    private val RAY_SWITCH = Regex("<((?:Raytracing_|RT)[A-Za-z0-9_]*Enabled)\\s+value=\"([^\"]*)\"")
++
++    /** What one pass changed or found, for the snackbar and the trace. */
++    data class Result(val text: String, val notes: List<String>, val changed: Int)
++
++    /** The values the switch cares about, as the file has them now: "TextureQuality 2, ray tracing on in 3 of 12 entries". */
++    @JvmStatic
++    fun describe(xml: String): String {
++        val texture = entry("TextureQuality").find(xml)?.groupValues?.get(2)
++        val rays = RAY_SWITCH.findAll(xml).toList()
++        val on = rays.count { it.groupValues[2].equals("true", ignoreCase = true) }
++        return (if (texture == null) "no TextureQuality entry" else "TextureQuality $texture" + if (texture == "0") " (Normal)" else "") +
++            (if (rays.isEmpty()) ", no ray tracing entries" else ", ray tracing on in $on of ${rays.size} entries")
++    }
++
++    /** Texture quality to Normal and every ray tracing switch off; entries the text does not hold are left out. */
++    @JvmStatic
++    fun lowMemory(xml: String): Result {
++        val notes = mutableListOf<String>()
++        var changed = 0
++        var out = xml
++        val texture = entry("TextureQuality")
++        val was = texture.find(out)?.groupValues?.get(2)
++        when (was) {
++            null -> notes += "no TextureQuality entry in the file"
++            "0" -> notes += "Texture Quality was Normal already"
++            else -> {
++                out = texture.replace(out) { it.groupValues[1] + "0" + it.groupValues[3] }
++                notes += "Texture Quality $was → 0 (Normal)"
++                changed++
++            }
++        }
++        val rays = RAY_SWITCH.findAll(out).toList()
++        val on = rays.filter { it.groupValues[2].equals("true", ignoreCase = true) }.map { it.groupValues[1] }
++        if (rays.isEmpty()) notes += "no ray tracing entries in the file"
++        else if (on.isEmpty()) notes += "ray tracing was off already (${rays.size} entries)"
++        else {
++            out = RAY_SWITCH.replace(out) { m -> if (m.groupValues[2].equals("true", ignoreCase = true)) "<${m.groupValues[1]} value=\"false\"" else m.value }
++            notes += "ray tracing off: " + on.joinToString(", ")
++            changed += on.size
++        }
++        return Result(out, notes, changed)
++    }
++
++    /** Puts back, entry by entry, the values [backup] holds for what [lowMemory] changes; the rest of [xml] stays. */
++    @JvmStatic
++    fun restore(xml: String, backup: String): Result {
++        val notes = mutableListOf<String>()
++        var changed = 0
++        var out = xml
++        val texture = entry("TextureQuality")
++        val old = texture.find(backup)?.groupValues?.get(2)
++        val now = texture.find(out)?.groupValues?.get(2)
++        if (old != null && now != null && old != now) {
++            out = texture.replace(out) { it.groupValues[1] + old + it.groupValues[3] }
++            notes += "Texture Quality back to $old"
++            changed++
++        }
++        val before = RAY_SWITCH.findAll(backup).associate { it.groupValues[1] to it.groupValues[2] }
++        val back = mutableListOf<String>()
++        out = RAY_SWITCH.replace(out) { m ->
++            val v = before[m.groupValues[1]]
++            if (v != null && v != m.groupValues[2]) { back += m.groupValues[1]; "<${m.groupValues[1]} value=\"$v\"" } else m.value
++        }
++        if (back.isNotEmpty()) { notes += "ray tracing entries back as they were: " + back.joinToString(", "); changed += back.size }
++        if (changed == 0) notes += "nothing to put back: the file already has the values from before"
++        return Result(out, notes, changed)
++    }
++
++    /** The newest settings.xml under Documents/Rockstar Games of the container's Wine user; null before the game's first run. */
++    @JvmStatic
++    fun file(context: Context, container: Container): File? = listOf(
++        File(context.filesDir, "imagefs_shared/home/xuser-${container.id}/.wine/drive_c/users"),
++        File(context.filesDir, "imagefs/home/xuser/.wine/drive_c/users"),
++    ).flatMap { users ->
++        users.listFiles()?.flatMap { user ->
++            File(user, "Documents/Rockstar Games").listFiles()?.map { File(it, "settings.xml") }?.filter { it.isFile } ?: emptyList()
++        } ?: emptyList()
++    }.maxByOrNull { it.lastModified() }
++
++    /** "TextureQuality 2, ray tracing on in 0 of 12 entries", or why it cannot be read. */
++    @JvmStatic
++    fun now(context: Context, container: Container): String {
++        return try {
++            val f = file(context, container) ?: return "the game has not written its settings.xml yet (start it once)"
++            "${f.parentFile?.name}: " + describe(f.readText())
++        } catch (e: Exception) {
++            "unread (${e.message ?: e.javaClass.simpleName})"
++        }
++    }
++
++    /**
++     * Switches it on or off in the game's file, now. Returns a note for the snackbar. Call with the game closed:
++     * the game writes its own values when it closes.
++     */
++    @JvmStatic
++    fun set(context: Context, container: Container, on: Boolean): String {
++        try {
++            val f = file(context, container)
++                ?: return if (on) "The game has not written its settings.xml yet: it will be set at the next Play, as soon as the file is there." else "No settings.xml to put back."
++            val backup = File(f.parentFile, BACKUP)
++            val xml = f.readText()
++            val r = if (on) {
++                if (!backup.exists()) backup.writeText(xml)
++                lowMemory(xml)
++            } else {
++                if (!backup.exists()) return "Nothing was kept from before, so nothing is put back: set Texture Quality in the game's menu."
++                restore(xml, backup.readText()).also { backup.delete() }
++            }
++            if (r.changed > 0) f.writeText(r.text)
++            F7Trace.step("F7 game settings", "low-memory graphics ${if (on) "on" else "off"} in ${f.parentFile?.name}/settings.xml: " + r.notes.joinToString("; "))
++            return r.notes.joinToString("; ").replaceFirstChar { it.uppercase() } + "."
++        } catch (e: Exception) {
++            F7Trace.step("F7 game settings", "not written: ${e.message ?: e.javaClass.simpleName}")
++            return "The game's settings.xml could not be written: ${e.message ?: e.javaClass.simpleName}."
++        }
++    }
++
++    /** At every Play while the switch is on (F7Session): the game may have written its own values back. */
++    @JvmStatic
++    fun atPlay(context: Context, container: Container) {
++        if (container.getExtra("f7Test.$TEST", "") != "true") return
++        try {
++            val f = file(context, container)
++            if (f == null) {
++                F7Trace.step("F7 game settings", "low-memory graphics on, but the game has no settings.xml yet: nothing written this Play")
++                return
++            }
++            val backup = File(f.parentFile, BACKUP)
++            val xml = f.readText()
++            if (!backup.exists()) backup.writeText(xml)
++            val r = lowMemory(xml)
++            if (r.changed > 0) f.writeText(r.text)
++            F7Trace.step("F7 game settings", "low-memory graphics, ${f.parentFile?.name}/settings.xml: " + r.notes.joinToString("; "))
++        } catch (e: Exception) {
++            F7Trace.step("F7 game settings", "not written: ${e.message ?: e.javaClass.simpleName}")
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 7527afa..b97adb0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -7,6 +7,8 @@ import android.content.Context
+ import android.content.pm.PackageManager
+ import android.os.Build
+ import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
+ import java.io.File
+ import java.util.Locale
+ import kotlinx.coroutines.CoroutineScope
+@@ -46,10 +48,35 @@ object F7Memory {
+ 
+     @Volatile private var lastPressureKill = 0L
+     @Volatile private var lastWatch = 0L
+-    /** f7Test.launcherTrim: end the Rockstar launcher's page processes once the game has run for a minute. */
+-    @Volatile @JvmField var launcherTrim = false
+-    @Volatile private var trimState = 0 // 0 not yet, 1 done and to be checked, 2 checked
++    private const val KEY_TRIM_VERDICT = "launcherTrimVerdict"
++    const val EXTRA_LAUNCHER = "f7LauncherTrim"
++
++    /**
++     * Launcher memory: how much of Rockstar's launcher is ended once the game has run for a minute. The launcher
++     * (Launcher.exe) starts the game and stays; beside it runs its browser, a set of SocialClubHelper.exe processes
++     * (one main process, a GPU process, a network process and one per page), which on 13 Dec 2026 held 3.4 GB of
++     * RAM and swap for the whole session against the game's 4.4 GB.
++     */
++    enum class Launcher(val id: String, val title: String) {
++        OFF("", "off"),
++        PAGES("pages", "pages only"),
++        BROWSER("browser", "the whole browser"),
++        ALL("all", "the launcher too"),
++    }
++
++    /** The container's choice; the older More tests › launcherTrim switch counts as pages only. */
++    @JvmStatic
++    fun launcherLevel(container: Container): Launcher {
++        val id = container.getExtra(EXTRA_LAUNCHER, "")
++        return Launcher.values().firstOrNull { it.id.isNotEmpty() && it.id == id }
++            ?: if (container.getExtra("f7Test.launcherTrim", "") == "true") Launcher.PAGES else Launcher.OFF
++    }
++
++    /** This session's level, set at its start (F7Session). */
++    @Volatile @JvmField var launcher = Launcher.OFF
++    @Volatile private var trimState = 0 // 0 not yet, 1 done and to be checked, 2 checked, 3 the game went
+     @Volatile private var trimAt = 0L
++    @Volatile private var trims = 0
+     @Volatile private var cameBack = 0
+     @Volatile private var thirdParty: Set<String> = emptySet()
+ 
+@@ -286,17 +313,23 @@ object F7Memory {
+         return if (total < 0) null else "${total shr 20} MB in all, ${own shr 20} MB the game's and this app's"
+     }
+ 
+-    /**
+-     * f7Test.launcherTrim. Rockstar's launcher keeps a browser (SocialClubHelper.exe) open beside the game: on
+-     * 12 Dec its processes held 3.9 GB of RAM and swap against the game's 3.5 GB. This ends the page processes
+-     * (Chromium's renderers, by the name of their main thread), which a browser survives; never its main
+-     * process, its GPU process (a browser that loses it repeatedly quits) or the launcher.
+-     */
+-    private fun trimLauncher() {
+-        var n = 0
+-        var kb = 0L
++    /** The launcher's processes by the name of their main thread, which is what /proc shows for a Wine process. */
++    private fun launcherPart(name: String): Launcher? = when {
++        name == "CrRendererMain" -> Launcher.PAGES // one per page of the launcher's browser
++        name == "CrBrowserMain" || name == "CrGpuMain" || name.contains("CrUtili") -> Launcher.BROWSER // its main, GPU and network processes
++        name.equals("launcher.exe", ignoreCase = true) -> Launcher.ALL
++        else -> null
++    }
++
++    private class Part(val pid: Int, val name: String, val level: Launcher, val kb: Long)
++
++    /** The launcher's processes that [level] covers, the browser's main process first, with their RAM and swap. */
++    private fun launcherParts(level: Launcher): List<Part> {
++        val mine = android.os.Process.myPid()
++        val out = mutableListOf<Part>()
+         File("/proc").listFiles()?.forEach { dir ->
+             val pid = dir.name.toIntOrNull() ?: return@forEach
++            if (pid == mine) return@forEach
+             runCatching {
+                 var name = ""
+                 var size = 0L
+@@ -306,15 +339,60 @@ object F7Memory {
+                         line.startsWith("VmRSS:") || line.startsWith("VmSwap:") -> size += line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
+                     }
+                 }
+-                if (name == "CrRendererMain") {
+-                    android.os.Process.killProcess(pid)
+-                    n++
+-                    kb += size
+-                }
++                val part = launcherPart(name)
++                if (part != null && part.ordinal <= level.ordinal) out += Part(pid, name, part, size)
+             }
+         }
+-        F7Trace.step("F7 mem trim", if (n == 0) "no page process of the launcher's browser found (CrRendererMain)"
+-            else "ended $n page process(es) of the launcher's browser, ${kb / 1024} MB in RAM and swap; the next F7 mem lines show whether they came back and whether the game stayed")
++        // The browser's main process first: it starts a page process again when one goes while it still runs.
++        return out.sortedBy { if (it.name == "CrBrowserMain") 0 else if (it.level == Launcher.ALL) 2 else 1 }
++    }
++
++    /**
++     * Ends the part of Rockstar's launcher that [level] names. Pages only: the browser's page processes, which a
++     * browser survives (it may load the page again). The whole browser: every SocialClubHelper process; the launcher
++     * loses its window's content and is expected to stay, with the game. The launcher too: Launcher.exe as well,
++     * which on a PC takes the game with it. Never the game, the Rockstar service or this app.
++     */
++    private fun trimLauncher(level: Launcher, why: String) {
++        val parts = launcherParts(level)
++        var kb = 0L
++        parts.forEach { runCatching { android.os.Process.killProcess(it.pid); kb += it.kb } }
++        F7Trace.step("F7 mem trim", if (parts.isEmpty()) "$why, ${level.title}: none of the launcher's processes found"
++            else "$why, ${level.title}: ended ${parts.size} process(es), ${kb / 1024} MB in RAM and swap (" +
++                parts.groupBy { it.name }.map { (n, l) -> "$n${if (l.size > 1) " x${l.size}" else ""} ${l.sumOf { it.kb } / 1024}" }.joinToString(", ") +
++                "); the next lines show whether they came back and whether the game stayed")
++    }
++
++    /** A minute after a trim, and every 30 s after that: did the game stay, and did the launcher start its parts again? */
++    private fun trimCheck(context: Context, now: Long) {
++        val up = gameUp()
++        val back = launcherParts(launcher)
++        val backMb = back.sumOf { it.kb } / 1024
++        val t = tree()
++        val first = trimState == 1
++        if (!up) {
++            // Only a game that goes within two minutes of a trim is put down to it; later it is the player closing the game.
++            if (now - trimAt < 120_000) {
++                val verdict = "${launcher.title}: the game was no longer running ${(now - trimAt) / 1000} s after the trim. If you did not quit it yourself, the trim closed it: go back one step in Launcher memory…"
++                F7Trace.step("F7 mem trim", verdict)
++                prefs(context).edit().putString(KEY_TRIM_VERDICT, verdict).apply()
++                runCatching { SnackbarManager.show(verdict) }
++            }
++            trimState = 3
++            return
++        }
++        if (first) {
++            val verdict = "${launcher.title}: a minute later the game was still running; the launcher's ended parts held $backMb MB again in ${back.size} process(es)"
++            F7Trace.step("F7 mem trim", "$verdict; game and app ${t.rssMb} MB in RAM, ${t.swapMb} MB in swap (by name: ${t.byName})")
++            prefs(context).edit().putString(KEY_TRIM_VERDICT, verdict).apply()
++            trimState = 2
++        }
++        // The launcher may start its browser again and let it grow: end it again, three times in all, two minutes apart.
++        if (backMb >= 300 && trims < 3 && now - trimAt > 115_000) {
++            trims++
++            trimAt = now
++            trimLauncher(launcher, "came back ($backMb MB), trim $trims of 3")
++        }
+     }
+ 
+     private fun gameUp(): Boolean = File("/proc").listFiles()?.any { dir ->
+@@ -380,6 +458,7 @@ object F7Memory {
+         lastWatch = System.currentTimeMillis()
+         cameBack = 0
+         trimState = 0
++        trims = 0
+         Thread({
+             runCatching {
+                 F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
+@@ -401,15 +480,15 @@ object F7Memory {
+             val available = mem().availableMb
+             val now = System.currentTimeMillis()
+             val seen = F7PadHold.gameSeenAtMs
+-            if (launcherTrim && trimState == 0 && seen > 0 && android.os.SystemClock.elapsedRealtime() - seen > 60_000) {
+-                trimState = 1
+-                trimAt = now
+-                trimLauncher()
+-            } else if (trimState == 1 && now - trimAt > 55_000) {
+-                trimState = 2
+-                val t = tree()
+-                F7Trace.step("F7 mem trim", "a minute later: game and app ${t.rssMb} MB in RAM, ${t.swapMb} MB in swap (by name: ${t.byName}); " +
+-                    "the game is ${if (gameUp()) "still running" else "no longer running"}")
++            if (launcher != Launcher.OFF && seen > 0) {
++                if (trimState == 0 && android.os.SystemClock.elapsedRealtime() - seen > 60_000) {
++                    trimState = 1
++                    trimAt = now
++                    trims = 1
++                    trimLauncher(launcher, "60 s after the game started")
++                } else if ((trimState == 1 && now - trimAt > 55_000) || trimState == 2) {
++                    trimCheck(context, now)
++                }
+             }
+             if (atPlay(context) && available in 1 until PRESSURE_MB && now - lastPressureKill > 60_000 && shell() == Shell.READY) {
+                 lastPressureKill = now
+@@ -423,6 +502,48 @@ object F7Memory {
+         }
+     }
+ 
++    /** The game's menu › Try a GTA V set-up › Launcher memory… One choice per container, from the next Play. */
++    @JvmStatic
++    fun showLauncher(context: Context, activity: Activity, appId: String) {
++        val levels = Launcher.values()
++        val titles = arrayOf(
++            "Off · the launcher and its browser stay as they are (3.4 GB beside the game on 13 Dec)",
++            "Pages only · ends the browser's page processes (about 1.6 GB). The mildest; the browser may load a page again",
++            "The whole browser · ends every SocialClubHelper process: pages, GPU, network and its main process (about 3.4 GB). " +
++                "Launcher.exe and the game are left alone. Not run on the phone yet: the trace says whether the game stayed",
++            "The launcher too · a test, save first: also ends Launcher.exe (about 0.5 GB more). On a PC the game closes when its launcher goes, so expect that here",
++        )
++        CoroutineScope(Dispatchers.Main).launch {
++            val current = withContext(Dispatchers.IO) {
++                runCatching { launcherLevel(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault(Launcher.OFF)
++            }
++            val last = prefs(context).getString(KEY_TRIM_VERDICT, null)
++            var picked = current.ordinal
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("Launcher memory: what is ended 60 s after the game starts" + (if (last == null) "" else " · last time, $last"))
++                .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
++                .setPositiveButton("Apply") { _, _ ->
++                    val level = levels.getOrNull(picked) ?: return@setPositiveButton
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra(EXTRA_LAUNCHER, level.id.takeIf { it.isNotEmpty() })
++                            if (level == Launcher.OFF) c.putExtra("f7Test.launcherTrim", "false")
++                            c.saveData()
++                            F7Trace.step("F7 launcher memory", level.title)
++                            if (level == Launcher.OFF) "Launcher memory: off."
++                            else "Launcher memory: ${level.title}, from the next Play. It acts once the game has run for a minute, again if the parts come back (three times at most), " +
++                                "and writes F7 mem trim lines to the trace. If the game closes a minute after it starts, go back one step here."
++                        }.getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
+     // ---- the menu ----
+ 
+     @JvmStatic
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+index 7bd37b3..fc29751 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Meter.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -146,7 +146,8 @@ object F7Meter {
+     ) {
+         fun text(): String = String.format(
+             Locale.US,
+-            "why: screen %.0f Hz, %d of %d refreshes got no new frame (game frame late %d, game too slow for in-between frames %d, " +
++            "why: screen %.0f Hz" + (if (F7Fg.pace > 1) ", goal a new frame every second refresh" else "") +
++                ", %d of %d " + (if (F7Fg.pace > 1) "turns of two refreshes" else "refreshes") + " got no new frame (game frame late %d, game too slow for in-between frames %d, " +
+                 "ready but shown late %d); %.2f refreshes a game frame (one more %d times, one fewer %d), %.1f ms in hand (aim %.1f), " +
+                 "a frame is heard of %.1f ms after it is shown, frames in hand thrown away %d times, two in one refresh %d; ",
+             if (refreshMs > 1f) 1000f / refreshMs else 0f, missing, refreshes, lateGame, slowGame, lateShow,
+@@ -190,7 +191,8 @@ object F7Meter {
+ 
+     private fun why(r: Reading, p: Reading?): Why? {
+         if (r.refreshMs < 2f) return null
+-        val refreshes = (r.seconds * 1000f / r.refreshMs + 0.5f).toInt()
++        // With the 30 goal a shown frame has two refreshes: the count is of those turns, as libf7fg's causes are.
++        val refreshes = (r.seconds * 1000f / (r.refreshMs * F7Fg.pace) + 0.5f).toInt()
+         fun d(now: Long, before: Long?) = (now - (before ?: 0L)).coerceAtLeast(0L)
+         val segments = d(r.segments, p?.segments)
+         return Why(
+@@ -263,7 +265,7 @@ object F7Meter {
+         val capOn = container.getExtra("fpsLimiterEnabled", "true") != "false"
+         val cap = if (capOn) container.getExtra("fpsLimiterTarget", "60") else "off"
+         return (if (ab) "with and without test (30 s each)" else "frame generation ${if (fgOn) "on" else "off"}") +
+-            ", frame cap $cap" + (if (mode.isEmpty()) "" else ", panel shown")
++            ", frame cap $cap" + (if (fgOn) ", " + F7Fg.tuning(container) else "") + (if (mode.isEmpty()) "" else ", panel shown")
+     }
+ 
+     private fun utc(ms: Long, pattern: String = "yyyy-MM-dd HH:mm 'UTC'"): String =
+@@ -380,8 +382,9 @@ object F7Meter {
+             val hz = 1000f / refreshMs
+             val share = 1f - missing.toFloat() / refreshes
+             out += String.format(
+-                Locale.US, "With frame generation the screen (%.0f Hz) got a new frame in %.0f %% of its refreshes: %.1f a second, %.0f is the aim. The game drew %.1f.",
+-                hz, share * 100f, w.shown, hz, w.drawn,
++                Locale.US, "With frame generation the screen (%.0f Hz) got a new frame in %.0f %% of its " + (if (F7Fg.pace > 1) "turns (a turn is two refreshes: the 30 goal)" else "refreshes") +
++                    ": %.1f a second, %.0f is the aim. The game drew %.1f.",
++                hz, share * 100f, w.shown, hz / F7Fg.pace, w.drawn,
+             )
+             if (share >= 0.97f) out += "That is smooth: nothing to fix in this run."
+             else {
+@@ -394,8 +397,8 @@ object F7Meter {
+                 val causes = listOf(
+                     lateGame to "a game frame came late, after the frames kept in hand had run out. The game's own frame times are uneven (below: \"game frames … 99 % under\"). " +
+                         "What helps: a frame cap the game holds all the time (24 or 20 if it cannot hold 30), lower game settings, a cool phone.",
+-                    slowGame to "the game's frames came over 100 ms apart (under 10 fps, or a stall), where no in-between frames are made. " +
+-                        "Frame generation cannot hide a stall: the frames that would fill it do not exist yet. " +
++                    slowGame to "the game drew under ${F7Fg.floorFps} fps, or stalled, and there no in-between frames are made: across that much motion they are wrong too often " +
++                        "(the floor: F7 frame generation: goal and floor…). Frame generation cannot hide a stall either: the frames that would fill it do not exist yet. " +
+                         "What helps: a cool start, lower game settings; if free RAM is low below, it is memory.",
+                     lateShow to when {
+                         heard > refreshMs - 5f -> String.format(
+@@ -504,13 +507,13 @@ object F7Meter {
+             verdict(w, o, rows).forEach { append("  - $it\n") }
+             append("\nHow to read it:\n")
+             append("  drawn   frames the game made each second\n")
+-            append("  shown   frames that reached the screen each second (with frame generation the aim is the screen's own rate, 60)\n")
++            append("  shown   frames that reached the screen each second (with frame generation the aim is the screen's own rate, 60; half of it with the 30 goal)\n")
+             append("  even    share of shown frames that stayed up the usual time, within 3 ms; 100 % is perfectly even\n")
+             append("  hitch   a shown frame that stayed up at least a quarter longer than usual\n")
+             append("  bad blocks  share of the picture where the two game frames did not match (more means more smearing)\n")
+             append("  overtaken   game frames thrown away with the frames in hand (they had fallen too far behind)\n")
+             append("  why     refreshes that got no new frame, by cause. game frame late: it came after the frames in hand ran out;\n")
+-            append("          game too slow: frames over 100 ms apart (under 10 fps, or a stall) get no in-between frames; ready but shown late: Android or the GPU was late\n")
++            append("          game too slow: under the floor (${F7Fg.floorFps} fps in this run), or a stall: no in-between frames are made; ready but shown late: Android or the GPU was late\n")
+             append("  accuracy  about once a second a real game frame is held out, made again from the frames before and after it, and compared.\n")
+             append("          off by: the average difference, in % of full brightness (0 is perfect). clearly wrong: 32 px squares off by 4 % or more.\n")
+             append("          It spans twice the motion of a frame shown, so the screen is better than this reads. Frames are never held back for it.\n")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index adcc91f..fb3fa4b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -40,7 +40,8 @@ object F7Session {
+         runCatching { F7Guide.startOverGame(context, container) }.onFailure { Timber.w(it, "F7 guide not shown") }
+         runCatching { F7Input.start(context, container) }.onFailure { Timber.w(it, "F7 input monitor not started") }
+         runCatching { F7Memory.sessionStart(context) }.onFailure { Timber.w(it, "F7 memory not started") }
+-        runCatching { F7Memory.launcherTrim = container.getExtra("f7Test.launcherTrim", "") == "true" }
++        runCatching { F7Memory.launcher = F7Memory.launcherLevel(container) }
++        runCatching { F7GameSettings.atPlay(context, container) }.onFailure { Timber.w(it, "F7 game settings not applied") }
+         runCatching { F7Trace.step("F7 tap", F7Tap.load(container)) }.onFailure { Timber.w(it, "F7 tap not loaded") }
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 2314f5b..3142d9b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -78,8 +78,11 @@ object F7Tests {
+             "Only if Rockstar's launcher quits with the new timing. A pad that arrived during loading was ignored twice (9 Dec)."),
+         Test("tapPlain", "Button taps as they are: no minimum press time",
+             "By default every button change stays at least 1.25 game frames + 10 ms, so a slow game does not miss quick taps. Turn this on only if buttons feel sticky."),
+-        Test("launcherTrim", "Close the Rockstar launcher's web pages 60 s after the game starts (untested idea)",
+-            "On 12 Dec the launcher's browser held 3.9 GB beside the game's 3.5 GB. This ends its two page processes (about 1.6 GB), never the launcher itself. The trace says what came back and whether the game stayed up. Back off if the game closes."),
++        Test("launcherTrim", "Close the Rockstar launcher's web pages 60 s after the game starts (the first step of Launcher memory…)",
++            "The same as Launcher memory… › Pages only: it ends the browser's page processes (about 1.6 GB), never the launcher itself. Launcher memory… has the stronger steps."),
++        Test(F7GameSettings.TEST, "Low-memory graphics: GTA V's Texture Quality to Normal and ray tracing off, written into the game's settings",
++            "On 13 Dec the game held 6.3 GB of GPU memory at 1280x720 and fell from 26 to 10 fps as the phone ran out of RAM. This writes Texture Quality 0 (Normal) " +
++                "and every ray tracing switch off into the game's settings.xml, now and at every Play; off puts the old values back. Switch it with the game closed."),
+         Test("padHud", "Live pad panel over the game (bottom left)",
+             "Shows the right stick raw, after GameNative's tuning and as sent, the buttons the game gets, recent key presses, and whether the pad is held back or connected."),
+         Test("padDebug", "Wine's pad logs (xinput, hid, winebus, dinput warnings) in guest-output",
+@@ -106,7 +109,12 @@ object F7Tests {
+             .filterIsInstance<Activity>().firstOrNull()
+         if (activity == null || activity.isFinishing || activity.isDestroyed) return
+         CoroutineScope(Dispatchers.Main).launch {
+-            val now = withContext(Dispatchers.IO) { summary(context, appId) }
++            val (now, state) = withContext(Dispatchers.IO) {
++                summary(context, appId) to runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    Triple(F7Fg.tuning(c), F7Memory.launcherLevel(c).title, c.getExtra(TEST_PREFIX + F7GameSettings.TEST, "") == "true")
++                }.getOrDefault(Triple("?", "?", false))
++            }
+             val items = arrayOf(
+                 "Set-up (A–F)…",
+                 "Frame cap…",
+@@ -127,6 +135,9 @@ object F7Tests {
+                 "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)",
+                 "FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)",
+                 "Frame meter… (fps and smoothness, with and without frame generation; a report to share)",
++                "F7 frame generation: goal and floor… (now: ${state.first})",
++                "Launcher memory… (now: ${state.second})",
++                "Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -154,6 +165,9 @@ object F7Tests {
+                         16 -> F7FrameGen.show(context, activity, appId, gameId)
+                         17 -> profile(context, appId, play = true, cool = true, frameGen = true)
+                         18 -> F7Meter.show(context, activity, appId)
++                        19 -> F7FrameGen.showTuning(context, activity, appId)
++                        20 -> F7Memory.showLauncher(context, activity, appId)
++                        21 -> showLowMem(context, activity, appId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -179,8 +193,10 @@ object F7Tests {
+         val warn = container.getExtra(F7Session.EXTRA_LOAD_STEP, "").ifEmpty { "off" }
+         val guide = container.getExtra(F7Guide.EXTRA, "").ifEmpty { "none" }
+         val fg = F7FrameGen.current(container).let { if (it != "off" && container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_ARMED, "false") == "true") "$it x" + container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_MULTIPLIER, "2") else it }
++        val fgTune = if (F7FrameGen.current(container) == F7Fg.ARM) " (" + F7Fg.tuning(container) + ")" else ""
++        val launcher = F7Memory.launcherLevel(container).let { if (it.id.isEmpty()) "" else ", launcher memory ${it.id}" }
+         val meter = when (container.getExtra(F7Meter.EXTRA, "")) { "panel" -> ", frame meter panel"; "ab" -> ", frame meter with and without test"; else -> "" }
+-        return "set-up $setup, $driver, cap $cap, frame gen $fg$meter, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
++        return "set-up $setup, $driver, cap $cap, frame gen $fg$fgTune$meter$launcher, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -248,6 +264,42 @@ object F7Tests {
+         }
+     }
+ 
++    /** Low-memory graphics (F7GameSettings): what the game's settings.xml holds now, and the switch. */
++    private fun showLowMem(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (on, now) = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    (c.getExtra(TEST_PREFIX + F7GameSettings.TEST, "") == "true") to F7GameSettings.now(context, c)
++                }.getOrDefault(false to "unread")
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            val set = { want: Boolean ->
++                CoroutineScope(Dispatchers.IO).launch {
++                    val message = runCatching {
++                        setTest(context, ContainerUtils.getOrCreateContainer(context, appId), tests.first { it.id == F7GameSettings.TEST }, want)
++                    }.getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++                    withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                }
++                Unit
++            }
++            AlertDialog.Builder(activity)
++                .setTitle("Low-memory graphics · ${if (on) "ON" else "off"}")
++                .setMessage(
++                    "The game's file now: $now.\n\n" +
++                        "On: Texture Quality is written as Normal and every ray tracing switch as off, into the game's own settings.xml, now and again at every Play " +
++                        "(the game writes its own values back when it closes). The game held 6.3 GB of GPU memory on 13 Dec; how much of that is textures is not measured, " +
++                        "and this run finds out. Ray tracing should be off already on this driver (it offers none); the line above says what the file holds.\n\n" +
++                        "Off: the values from before are put back.\n\n" +
++                        "Switch it with the game closed. The next trace's F7 game settings line says what was written, and its F7 mem lines whether GPU memory fell.",
++                )
++                .setPositiveButton(if (on) "Keep on" else "Turn on") { _, _ -> if (!on) set(true) }
++                .setNeutralButton(if (on) "Turn off" else "Leave off") { _, _ -> if (on) set(false) }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
+     /** Shows a guide in the menu; its "Show over the game" button arms it for the next Play. */
+     private fun guide(context: Context, activity: Activity, appId: String, id: String, arm: Boolean = false) {
+         val g = F7Guide.guide(id) ?: return
+@@ -501,6 +553,7 @@ object F7Tests {
+                 PrefManager.fexCodeMapUploadEnabled = !on
+                 note += " (app-wide: Settings › Emulation)"
+             }
++            F7GameSettings.TEST -> note += " " + F7GameSettings.set(context, container, on)
+         }
+         container.putExtra(TEST_PREFIX + test.id, if (on) "true" else "false")
+         if (updated !== data) ContainerUtils.applyToContainer(context, container, updated) else container.saveData()
+@@ -519,7 +572,8 @@ object F7Tests {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+                 val aio = runCatching { com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
+                     .filter { it.contains("AIO", true) || it.contains("Banner", true) }.maxOrNull()
+-                tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" && it.id != "quietLogs" && it.id != "lrzOn" }
++                // Low-memory graphics is a setting of the game, not an arm of a test: a profile leaves it as it is.
++                tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" && it.id != "quietLogs" && it.id != "lrzOn" && it.id != F7GameSettings.TEST }
+                     .forEach { setTest(context, container, it, false) }
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+@@ -565,6 +619,9 @@ object F7Tests {
+                 container.putExtra("f7Driver", "V30")
+                 container.putExtra(F7Session.EXTRA_LOAD_STEP, null)
+                 container.putExtra(F7Meter.EXTRA, null)
++                container.putExtra(F7Memory.EXTRA_LAUNCHER, null)
++                container.putExtra(F7Fg.EXTRA_FLOOR, null)
++                container.putExtra(F7Fg.EXTRA_GOAL, null)
+                 F7FrameGen.off(container)
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index a40376b..d9960e1 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4647,6 +4647,11 @@ private fun setupXEnvironment(
+         val base = envVars.get("WINEDEBUG").orEmpty().ifEmpty { "-all" }
+         envVars.put("WINEDEBUG", "$base,err+xinput,warn+xinput,err+hid,warn+hid,err+winebus,warn+winebus,err+dinput,warn+dinput")
+     }
++    // F7: Wine's keyboard-layout stub wrote two fixme lines per call, 146,730 lines in the 13 Dec run (about 250 a
++    // second): with Wine's logs on, that one channel's fixme lines are left out; every other line stays.
++    envVars.get("WINEDEBUG").orEmpty().let {
++        if (it.isNotEmpty() && it != "-all" && !it.contains("keyboard")) envVars.put("WINEDEBUG", "$it,fixme-keyboard")
++    }
+     // capture debug output to file if either Wine or Box86/64 logging is enabled
+     var logFile: File? = null
+     val captureLogs = debugRun || enableWineDebug || enableBox86Logs
+diff --git a/app/src/test/java/app/gamenative/f7/F7GameSettingsTest.kt b/app/src/test/java/app/gamenative/f7/F7GameSettingsTest.kt
+new file mode 100644
+index 0000000..9d56830
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7GameSettingsTest.kt
+@@ -0,0 +1,72 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7GameSettingsTest {
++    private val xml = """<?xml version="1.0" encoding="UTF-8"?>
++<Settings>
++  <version value="34" />
++  <graphics>
++    <ShadowQuality value="2" />
++    <TextureQuality value="2" />
++    <Raytracing_Enabled value="true" />
++    <Raytracing_StaticBvhRadius value="300.000000" />
++    <Raytracing_TreeBvhEnabled value="true" />
++    <RTShadows_Enabled value="true" />
++    <RTShadows_Quality value="2" />
++    <RTReflection_Enabled value="false" />
++    <DeferredReflectionsEnabled value="true" />
++  </graphics>
++  <video>
++    <ScreenWidth value="1280" />
++    <VSync value="0" />
++  </video>
++</Settings>
++"""
++
++    @Test
++    fun lowMemorySetsTexturesToNormalAndEveryRayTracingSwitchOff() {
++        val r = F7GameSettings.lowMemory(xml)
++        assertEquals(4, r.changed)
++        assertTrue(r.text.contains("<TextureQuality value=\"0\" />"))
++        assertTrue(r.text.contains("<Raytracing_Enabled value=\"false\" />"))
++        assertTrue(r.text.contains("<Raytracing_TreeBvhEnabled value=\"false\" />"))
++        assertTrue(r.text.contains("<RTShadows_Enabled value=\"false\" />"))
++        // Nothing else moves: numbers, other switches, the rest of the file.
++        assertTrue(r.text.contains("<RTShadows_Quality value=\"2\" />"))
++        assertTrue(r.text.contains("<Raytracing_StaticBvhRadius value=\"300.000000\" />"))
++        assertTrue(r.text.contains("<DeferredReflectionsEnabled value=\"true\" />"))
++        assertTrue(r.text.contains("<ShadowQuality value=\"2\" />"))
++        assertEquals(xml.length + 3, r.text.length) // three "true" became "false"; the "2" became a "0"
++        assertEquals("TextureQuality 0 (Normal), ray tracing on in 0 of 4 entries", F7GameSettings.describe(r.text))
++    }
++
++    @Test
++    fun aSecondPassChangesNothing() {
++        val once = F7GameSettings.lowMemory(xml).text
++        val twice = F7GameSettings.lowMemory(once)
++        assertEquals(0, twice.changed)
++        assertEquals(once, twice.text)
++    }
++
++    @Test
++    fun restorePutsBackOnlyWhatTheSwitchChanged() {
++        val low = F7GameSettings.lowMemory(xml).text.replace("<VSync value=\"0\" />", "<VSync value=\"1\" />")
++        val r = F7GameSettings.restore(low, xml)
++        assertEquals(4, r.changed)
++        assertEquals(xml.replace("<VSync value=\"0\" />", "<VSync value=\"1\" />"), r.text) // the player's own later change stays
++    }
++
++    @Test
++    fun aFileWithoutTheEntriesIsLeftAsItIs() {
++        val legacy = "<Settings>\n  <graphics>\n    <ShadowQuality value=\"1\" />\n  </graphics>\n</Settings>\n"
++        val r = F7GameSettings.lowMemory(legacy)
++        assertEquals(0, r.changed)
++        assertEquals(legacy, r.text)
++        assertFalse(r.notes.isEmpty())
++        assertEquals("no TextureQuality entry, no ray tracing entries", F7GameSettings.describe(legacy))
++    }
++}
+-- 
+2.43.0
+

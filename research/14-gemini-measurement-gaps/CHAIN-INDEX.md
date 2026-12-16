@@ -1,0 +1,96 @@
+# Chain index: research/14-gemini-measurement-gaps
+
+Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
+
+- Files: 4; cited by the chain: 0; not cited: 4.
+- Sections: 46; in the chain: 0; not cited yet: 46.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/14-gemini-measurement-gaps`): 39 ready to fold in, 0 need a label first, 7 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `01-gemini-report-as-received.md`: Report 14, part 01 (Gemini): the measurement-gaps report as received
+- `02-verification.md`: Report 14, part 02: each Gemini finding checked
+- `README.md`: Report 14 (Gemini, checked by Claude): error bars, the CPU side of the heat, three tools, platform and licence
+- `claims-ledger.md`: Report 14: claims ledger
+
+## Files
+
+### 01-gemini-report-as-received.md
+
+- **Title:** Report 14, part 01 (Gemini): the measurement-gaps report as received
+- **Labels used:** [report]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Part E: error bars | **not cited yet** |
+| · E1. Uncertainty statements and minimum repeats | **not cited yet** |
+| · E2. Modeling GPU time against clock | **not cited yet** |
+| · E3. Pooling disparate pairs | **not cited yet** |
+| · E4. Run-to-run coefficient of variation | **not cited yet** |
+| Part C: the CPU side of the heat budget | **not cited yet** |
+| · C1. Banana Native's threading model | **not cited yet** |
+| · C2. SM8750 sysfs CPU cap nodes | **not cited yet** |
+| · C3. Throttling at status 0, lifting at status 1–2 | **not cited yet** |
+| · C4. Proving a single thread is clock-limited, read-only | **not cited yet** |
+| · C5. SM8750 Oryon power figures and energy model | **not cited yet** |
+| · C6. Dolphin and GTA V compared | **not cited yet** |
+| Part T: three tools we have not used | **not cited yet** |
+| · T1. Perfetto trace config and SQL | **not cited yet** |
+| · T2. vulkan.gpuinfo.org for the Adreno 830 | **not cited yet** |
+| · T3. AOSP display timing tools | **not cited yet** |
+| Part L: platform and licence | **not cited yet** |
+| · L1. Android 16 explicit broadcasts and certificate pinning | **not cited yet** |
+| · L2. GPLv3 Corresponding Source obligations | **not cited yet** |
+| · L3. Banana Native's archival status | **not cited yet** |
+| Gemini's summary lists | **not cited yet** |
+| · Five findings most likely to change our plan (Gemini's words) | **not cited yet** |
+| · Questions Gemini could not answer, and why (Gemini's words) | **not cited yet** |
+| · Claims resting on a single source (Gemini's words) | **not cited yet** |
+
+### 02-verification.md
+
+- **Title:** Report 14, part 02: each Gemini finding checked
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| E1. Uncertainty statements and minimum repeats | **not cited yet** |
+| E2. Modelling GPU time against clock | **not cited yet** |
+| E3. Pooling ratios across devices | **not cited yet** |
+| E4. Run-to-run variation | **not cited yet** |
+| C1. Banana Native's threading model | **not cited yet** |
+| C2. CPU cap files | **not cited yet** |
+| C3. A CPU cut at status 0 as Samsung policy | **not cited yet** |
+| C4. Showing that one thread is clock-limited, without root | **not cited yet** |
+| C5. Per-core power figures | **not cited yet** |
+| C6. Dolphin and GTA V | **not cited yet** |
+| T1. Perfetto config and SQL | **not cited yet** |
+| T2. vulkan.gpuinfo.org and the Adreno 830 | **not cited yet** |
+| T3. Display timing tools | **not cited yet** |
+| L1. Explicit broadcasts and certificate pinning | **not cited yet** |
+| L2. GPLv3 Corresponding Source | **not cited yet** |
+| L3. Banana Native's archives | **not cited yet** |
+| Sources read for this check | **not cited yet** |
+
+### README.md
+
+- **Title:** Report 14 (Gemini, checked by Claude): error bars, the CPU side of the heat, three tools, platform and licence
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| The result first | **not cited yet** |
+| Files | **not cited yet** |
+| How it was checked | **not cited yet** |
+| What it changes | **not cited yet** |
+
+### claims-ledger.md
+
+- **Title:** Report 14: claims ledger
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line

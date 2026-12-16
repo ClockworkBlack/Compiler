@@ -1,0 +1,174 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 18:40:00 +0000
+Subject: [PATCH] ntdll, kernelbase: No limit on reported memory unless one is
+ asked for (F7 builds).
+
+7020 capped the memory Windows programs are told of at 6144 MB in every
+setup program's session. A repacked installer that is told of 8 GB or
+less may switch itself to a low-memory mode of its own, and on the phone
+(13 Dec 2026, the owner's account) the unpack then failed within four
+seconds (Unarc.dll, error -11) where it had run for minutes when told of
+all 15 GB. WINE_F7_MAX_PHYS_RAM_MB still sets a limit; without it there
+is none. The app that starts the setup picks the figure.
+
+The event log:
+- process.memory: "host_cpus", the processors the machine has, beside
+  "cpus", the number Windows programs are given (WINE_CPU_TOPOLOGY);
+  "ram_cap_mb" is "none" without the variable.
+- process.start: "fex_app_file", whether FEX has a file of settings for
+  this program's name, looked up the way FEX looks it up (a DOS path
+  under WINEHOMEDIR, without regard to letter case), and "subsystem"
+  (2 a windowed program, 3 a console one); "f7":18.
+---
+ dlls/kernelbase/f7diag.c | 77 +++++++++++++++++++++++++++++++++-------
+ dlls/ntdll/unix/loader.c | 10 +++---
+ 2 files changed, 70 insertions(+), 17 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index bee5f86..6c1a2ff 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1000,6 +1000,26 @@ static void f7diag_host_memory( unsigned long *total_mb, unsigned long *avail_mb
+     if ((p = strstr( text, "MemAvailable:" ))) *avail_mb = strtoul( p + 13, NULL, 10 ) >> 10;
+ }
+ 
++/* The processors the machine has, from the kernel's own list ("0-7"), whatever number this
++ * Wine gives Windows programs (WINE_CPU_TOPOLOGY); 0 when it cannot be read. */
++static unsigned long f7diag_host_cpus(void)
++{
++    char text[64], *p, *last;
++    DWORD got = 0;
++    HANDLE file;
++
++    file = CreateFileW( L"\\\\?\\unix\\sys\\devices\\system\\cpu\\present", GENERIC_READ,
++                        FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL );
++    if (file == INVALID_HANDLE_VALUE) return 0;
++    if (!ReadFile( file, text, sizeof(text) - 1, &got, NULL )) got = 0;
++    CloseHandle( file );
++    text[got] = 0;
++    if (!got) return 0;
++    /* the highest number in "0-7" or "0-3,6-7" */
++    for (p = last = text; *p; p++) if (*p == '-' || *p == ',') last = p + 1;
++    return strtoul( last, NULL, 10 ) + 1;
++}
++
+ /* The address space and the memory a program starts with: whether it is treated as
+  * large-address-aware (the image's flag, or WINE_LARGE_ADDRESS_AWARE, which this Wine takes as
+  * on when it is not set), the highest address it may use, the memory Windows reports with
+@@ -1022,15 +1042,9 @@ static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
+     GlobalMemoryStatusEx( &mem );
+     f7diag_fex( laa_env, sizeof(laa_env), L"WINE_LARGE_ADDRESS_AWARE" );
+     f7diag_fex( bias, sizeof(bias), L"WINE_RAM_REPORTING_BIAS" );
+-    /* the limit as ntdll works it out (hacks_init): the variable, else 6144 in a setup's session */
++    /* the limit as ntdll works it out (hacks_init): the variable, and none without it */
+     f7diag_env( cap, sizeof(cap), L"WINE_F7_MAX_PHYS_RAM_MB" );
+-    if (!cap[0])
+-    {
+-        char installer[8];
+-
+-        f7diag_env( installer, sizeof(installer), L"WINE_F7_INSTALLER" );
+-        strcpy( cap, !strcmp( installer, "1" ) ? "6144" : "none" );
+-    }
++    if (!cap[0]) strcpy( cap, "none" );
+     else if (!strtoul( cap, NULL, 10 )) strcpy( cap, "none" );
+     else if (strtoul( cap, NULL, 10 ) < 1024) strcpy( cap, "1024" );
+     f7diag_host_memory( &host_mb, &host_avail_mb );
+@@ -1062,13 +1076,49 @@ static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
+                   "\"bits\":%u,\"laa_flag\":%u,\"laa_env\":\"%s\",\"user_top\":\"0x%Ix\","
+                   "\"largest_free_mb\":%lu,\"largest_free_at\":\"0x%Ix\",\"free_2g\":%u,"
+                   "\"phys_mb\":%lu,\"avail_mb\":%lu,\"ram_bias_mb\":\"%s\",\"ram_cap_mb\":\"%s\","
+-                  "\"host_phys_mb\":%lu,\"host_avail_mb\":%lu,\"cpus\":%lu",
++                  "\"host_phys_mb\":%lu,\"host_avail_mb\":%lu,\"cpus\":%lu,\"host_cpus\":%lu",
+                   (unsigned int)(sizeof(void *) * 8),
+                   nt && (nt->FileHeader.Characteristics & IMAGE_FILE_LARGE_ADDRESS_AWARE) ? 1 : 0,
+                   laa_env, (ULONG_PTR)si.lpMaximumApplicationAddress,
+                   (unsigned long)(largest >> 20), (ULONG_PTR)largest_at, free_2g,
+                   (unsigned long)(mem.ullTotalPhys >> 20), (unsigned long)(mem.ullAvailPhys >> 20), bias, cap,
+-                  host_mb, host_avail_mb, (unsigned long)si.dwNumberOfProcessors );
++                  host_mb, host_avail_mb, (unsigned long)si.dwNumberOfProcessors, f7diag_host_cpus() );
++}
++
++/* Whether FEX has a file of settings for this program: "found" when
++ * <home>\.fex-emu\AppConfig\<the program's file name>.json is there for a lookup made the
++ * way FEX makes it (a DOS path without regard to letter case, the attributes asked of
++ * ntdll), "none" when it is not, "unknown" where the home folder is not told as a DOS path
++ * (WINEHOMEDIR). Such a file outranks the container's Config.json for the program, and the
++ * FEX_ variables outrank both. The answer is the same for a program FEX does not run. */
++static const char *f7diag_fex_app_file( const UNICODE_STRING *image_path )
++{
++    static const WCHAR dir[] = L"\\.fex-emu\\AppConfig\\";
++    WCHAR home[320], path[640];
++    const WCHAR *name, *end, *p;
++    FILE_BASIC_INFORMATION info;
++    OBJECT_ATTRIBUTES attr;
++    UNICODE_STRING nt_name;
++    NTSTATUS status;
++    DWORD len;
++
++    if (!image_path->Buffer) return "unknown";
++    len = GetEnvironmentVariableW( L"WINEHOMEDIR", home, ARRAY_SIZE(home) );
++    if (len < 5 || len >= ARRAY_SIZE(home) || wcsncmp( home, L"\\??\\", 4 )) return "unknown";
++    /* FEX drops the \??\ and uses the rest as a DOS path; \??\unix\... makes none */
++    if (!wcsnicmp( home + 4, L"unix\\", 5 )) return "unknown";
++    end = image_path->Buffer + image_path->Length / sizeof(WCHAR);
++    for (name = p = image_path->Buffer; p < end; p++) if (*p == '\\' || *p == '/') name = p + 1;
++    if (name >= end || len + ARRAY_SIZE(dir) + (end - name) + 6 >= ARRAY_SIZE(path)) return "unknown";
++    wcscpy( path, home + 4 );
++    wcscat( path, dir );
++    wcsncat( path, name, end - name );
++    wcscat( path, L".json" );
++    if (!RtlDosPathNameToNtPathName_U( path, &nt_name, NULL, NULL )) return "unknown";
++    InitializeObjectAttributes( &attr, &nt_name, OBJ_CASE_INSENSITIVE, NULL, NULL );
++    status = NtQueryAttributesFile( &attr, &info );
++    RtlFreeUnicodeString( &nt_name );
++    return status ? "none" : "found";
+ }
+ 
+ /* Called once from DllMain: what started, from where and how, so a run can be read
+@@ -1126,14 +1176,17 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":17,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":18,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
++                  "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+                   "\"cwd_win\":\"%s\",\"cwd_unix\":\"%s\",\"cmdline\":\"%s\",\"argv\":[%s]",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+                   build, image, overrides, fex_tso, vkd3d_fl, vkd3d_log, dxvk_log,
+                   f7diag_engine( nt ? nt->FileHeader.Machine : 0 ), fex_x87, fex_vtso, fex_multiblock,
+-                  fex_smc, cwd_win, cwd_unix, full_cmdline, argv );
++                  fex_smc, f7diag_fex_app_file( &params->ImagePathName ),
++                  nt ? (unsigned int)nt->OptionalHeader.Subsystem : 0,
++                  cwd_win, cwd_unix, full_cmdline, argv );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
+     f7diag_process_memory( nt );
+     f7diag_watch_modules();
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+index 7524e66..5859186 100644
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -2666,13 +2666,13 @@ static void hacks_init(void)
+      * size their dictionaries and caches from the machine's memory (xtool's -dm50p is half of
+      * it), and on a phone most of that memory is not theirs: Android and the app that runs Wine
+      * hold several GB, and what is left is compressed swap. WINE_F7_MAX_PHYS_RAM_MB sets the
+-     * limit in MB, 0 none; where it is not set, a setup program's session (WINE_F7_INSTALLER=1)
+-     * gets 6144. Unlike WINE_RAM_REPORTING_BIAS it never takes from the memory reported as
+-     * available, beyond keeping that 512 MB under the total. */
++     * limit in MB, 0 none. There is no limit unless the variable asks for one: a setup that is
++     * told of 8 GB or less may switch itself to a low-memory mode of its own, and a build that
++     * capped every setup's session at 6144 MB (7020) sent one into a mode that failed. Unlike
++     * WINE_RAM_REPORTING_BIAS it never takes from the memory reported as available, beyond
++     * keeping that 512 MB under the total. */
+     if ((env_str = getenv("WINE_F7_MAX_PHYS_RAM_MB")))
+         f7_ram_cap = strtoull( env_str, NULL, 10 ) * 1024 * 1024;
+-    else if ((env_str = getenv("WINE_F7_INSTALLER")) && env_str[0] == '1' && !env_str[1])
+-        f7_ram_cap = 6144ull * 1024 * 1024;
+     if (f7_ram_cap && f7_ram_cap < 1024ull * 1024 * 1024) f7_ram_cap = 1024ull * 1024 * 1024;
+ 
+     if (inproc_device_fd >= 0)
+-- 
+2.43.0
+

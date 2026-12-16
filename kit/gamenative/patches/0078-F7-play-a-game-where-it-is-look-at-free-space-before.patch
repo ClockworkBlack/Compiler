@@ -1,0 +1,965 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:50:00 +0000
+Subject: [PATCH] F7: play a game where it is, look at free space before a
+ copy, clean up unfinished copies
+
+On 14 Dec 2026 Add custom game copied a game of over 150 GB from a USB drive
+into the app's own storage without looking at the free space; /data fell to
+0.9 GB, the app crashed and the half-made copy stayed. And a 156 MB game
+program picked from the installer menu ran as an installer session although
+the classifier said it was no setup.
+
+- Add custom game (the dialog before the folder picker): a second storage
+  mode, Play where it is (nothing copied), which maps the folder in place as
+  GameNative's legacy flavour does; it needs All files access.
+- Before a copy the folder is measured (the picker's own listing, no
+  permission) and the copy starts only if the folder plus 10 GB is free; else
+  nothing is written and a dialog offers Play where it is.
+- A running copy stops when under 2 GB is left; a failed plain copy removes
+  its half-made folder at once; every copy carries a marker until it is whole.
+- Settings > Debug > F7 storage clean-up lists the folders under CustomGames,
+  files/installed_games and files/installer_tmp with sizes and what each is;
+  only direct children of those roots can be deleted, never a link. The
+  pre-start line warns under 5 GB free.
+- Run Installer / Setup.exe: a program with no installer marker is no longer
+  armed as a setup. It gets Play it where it is (a normal game session: the
+  pad, the game's arguments, the container's FEX preset and Suspend Behavior)
+  and, as an explicit button, Run as a setup. A container armed with a
+  non-setup by an older build is disarmed at the next Play.
+- F7StorageRules holds the rules; F7StorageRulesTest checks them.
+---
+ .../java/app/gamenative/f7/F7Installer.kt     |  96 ++++++++-
+ .../main/java/app/gamenative/f7/F7PreStart.kt |   3 +
+ .../main/java/app/gamenative/f7/F7Storage.kt  | 185 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7StorageRules.kt  | 155 +++++++++++++++
+ .../gamenative/ui/model/LibraryViewModel.kt   |  34 +++-
+ .../ui/screen/library/LibraryScreen.kt        | 106 ++++++++--
+ .../ui/screen/settings/SettingsGroupDebug.kt  |  13 ++
+ .../gamenative/utils/CustomGameImporter.kt    |  23 +++
+ .../app/gamenative/f7/F7StorageRulesTest.kt   | 105 ++++++++++
+ 9 files changed, 697 insertions(+), 23 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Storage.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7StorageRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7StorageRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index f3e9da0..e4affe7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -85,6 +85,8 @@ import timber.log.Timber
+  */
+ object F7Installer {
+     const val EXTRA_EXE = "f7InstExe"
++    /** "true": the owner chose Run as a setup for a program that carries no installer marker (patch 0078). */
++    private const val EXTRA_FORCED = "f7InstForced"
+     const val EXTRA_ARGS = "f7InstArgs"
+     /** "mtrack" for page tracking; anything else is the check before every run ("full"). */
+     const val EXTRA_SMC = "f7InstSmc"
+@@ -240,6 +242,7 @@ object F7Installer {
+     @JvmStatic
+     fun wantsX11(context: Context, container: Container?): Boolean {
+         if (container == null || !applies(context)) return false
++        if (armed(container) && !session) runCatching { dropNonSetup(container) }
+         if (!armed(container) && !session) runCatching { autoArm(container) }
+         if (!armed(container)) return false
+         runCatching { touchProfile(container) }
+@@ -248,6 +251,25 @@ object F7Installer {
+ 
+     private val autoSeen = HashMap<String, Boolean>()
+ 
++    /**
++     * A container armed with a program that is not a setup, and not by the owner's "Run as a setup" (so armed by
++     * a build before patch 0078): it is disarmed, and the Play is the game. The file is read once per size.
++     */
++    private fun dropNonSetup(container: Container) {
++        if (container.getExtra(EXTRA_FORCED, "") == "true") return
++        val file = File(container.getExtra(EXTRA_EXE, ""))
++        if (!file.isFile) return
++        val key = file.path + ":" + file.length()
++        val detection = F7InstallerRules.detect(file)
++        synchronized(autoSeen) { autoSeen[key] = detection.installer }
++        if (detection.installer) return
++        container.putExtra(EXTRA_EXE, null)
++        container.saveData()
++        F7Trace.step(TAG, "${file.path} was armed but is no setup program (${detection.describe()}): disarmed, this Play is the game. " +
++            "To play that program: the game's menu › Run Installer / Setup.exe… › pick it › Play it where it is")
++        toast("${file.name} is not a setup: this Play is the game. Pick it again and choose Play it where it is.")
++    }
++
+     /**
+      * A custom game whose own program is a setup (a folder with setup.exe added as a game): Play is an installer
+      * session without the menu, with the options as last chosen. "f7InstAuto" = "false" in the container switches
+@@ -1513,7 +1535,7 @@ object F7Installer {
+             if (info == null) { SnackbarManager.show("Installer: this game's container could not be opened."); return@launch }
+             val (armedExe, target, targetBytes) = info
+             val actions = mutableListOf<Pair<String, () -> Unit>>()
+-            actions += "Pick the setup program… (setup.exe, .msi, .bat)" to { pickFile(context, activity, appId) }
++            actions += "Pick a program… (a setup: setup.exe, .msi, .bat; or a game, to play it where it is)" to { pickFile(context, activity, appId) }
+             actions += "Pick the setup's folder… (lists its programs)" to { pickFolder(activity) { uri -> fromFolder(context, activity, appId, uri) } }
+             val dl = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "gt")
+             if (dl.isDirectory) actions += "Programs in Download/gt…" to { listPrograms(context, activity, appId, dl) }
+@@ -1738,7 +1760,76 @@ object F7Installer {
+         val targetHas: Long,
+     )
+ 
++    /**
++     * What a picked program gets. A setup program goes to the setup sheet. Anything else is a game or a tool:
++     * it is never put into an installer session by itself (14 Dec 2026: a 156 MB game program on a USB drive
++     * ran with the setup's slow emulator settings, without its arguments and with the pad held back). It is
++     * played where it is, as a normal game session; the installer settings are one explicit button away.
++     */
+     private fun options(context: Context, activity: Activity, appId: String, exe: File, pre: Preflight) {
++        if (pre.detection.installer) { setupOptions(context, activity, appId, exe, pre, forced = false); return }
++        val custom = ContainerUtils.extractGameSourceFromContainerId(pre.container.id) == GameSource.CUSTOM_GAME
++        val root = F7StorageRules.gameRoot(exe.absolutePath)
++        F7Trace.step(TAG, "${exe.path}: ${pre.detection.describe()}: not armed as a setup; offered as a game played where it is (folder $root)")
++        AlertDialog.Builder(activity)
++            .setTitle("${exe.name} is not a setup program")
++            .setMessage(
++                "${pre.detection.describe()}\n\n" +
++                    "Play it where it is: a normal game session. " + F7StorageRules.inPlaceNote(exe.absolutePath) + " " +
++                    "The pad works, the game's arguments (Edit container › General › Exec Arguments) are passed, and the container's own FEX preset, " +
++                    "display and Suspend Behavior are used. " +
++                    (if (custom) "Play of this game then starts it, in its own folder."
++                    else "Its folder (${File(root).name}) is added to the library as a game of its own; this game stays as it is.") +
++                    "\n\nRun as a setup: only if this really is an installer. It then runs with the installer settings: slow, careful emulation, no pad, no arguments of the game.",
++            )
++            .setPositiveButton("Play it where it is") { _, _ -> playInPlace(context, appId, exe, custom) }
++            .setNeutralButton("Run as a setup") { _, _ -> setupOptions(context, activity, appId, exe, pre, forced = true) }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    /**
++     * A program played from where it is. In a custom game's container: its folder becomes a drive that stays,
++     * the program the game's own, started in its own folder. From any other game's menu: the folder is added
++     * to the library as a custom game mapped in place (GameNative's own way for a folder that is not copied).
++     */
++    private fun playInPlace(context: Context, appId: String, exe: File, custom: Boolean) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val text = runCatching {
++                val root = F7StorageRules.gameRoot(exe.absolutePath)
++                if (!custom) {
++                    if (app.gamenative.utils.CustomGameScanner.createLibraryItemFromFolder(root) == null) {
++                        return@runCatching "GameNative finds no game program in $root: nothing was added."
++                    }
++                    val folders = app.gamenative.PrefManager.customGameManualFolders.toMutableSet()
++                    if (folders.add(root)) app.gamenative.PrefManager.customGameManualFolders = folders
++                    app.gamenative.utils.CustomGameScanner.invalidateCache()
++                    F7Trace.step(TAG, "$root added to the library as a custom game played where it is (nothing copied)")
++                    return@runCatching "${File(root).name} is in the library now, played where it is: nothing was copied. " +
++                        "Open it there (pull the library down to refresh it) and press Play. " + F7StorageRules.inPlaceNote(root)
++                }
++                val c = ContainerUtils.getOrCreateContainer(context, appId)
++                var all = drives(c)
++                var win = F7Gt.windowsPath(all, exe.absolutePath)
++                if (win == null) {
++                    val letter = F7InstallerRules.driveFor(all, root, 'G') ?: error("no drive letter is free")
++                    c.drives = F7InstallerRules.drivesWith(all, letter, root)
++                    all = drives(c)
++                    win = F7Gt.windowsPath(all, exe.absolutePath) ?: error("$root did not become a drive")
++                }
++                c.executablePath = win
++                c.putExtra(EXTRA_GAME_DIR, exe.parent)
++                c.putExtra(EXTRA_EXE, null)
++                c.putExtra(EXTRA_FORCED, null)
++                c.saveData()
++                F7Trace.step(TAG, "the game's program is now $win, played where it is (${exe.path}); working folder ${exe.parent}; no installer session")
++                "Play now starts $win where it is: a normal game session, nothing copied. " + F7StorageRules.inPlaceNote(exe.absolutePath)
++            }.getOrElse { "Not set: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(text) }
++        }
++    }
++
++    private fun setupOptions(context: Context, activity: Activity, appId: String, exe: File, pre: Preflight, forced: Boolean) {
+         val c = pre.container
+         val pad = (16 * activity.resources.displayMetrics.density).toInt()
+         val box = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad / 2, pad, 0) }
+@@ -1757,7 +1848,7 @@ object F7Installer {
+             F7InstallerRules.backgroundWarning(batteryExempt(activity)),
+             F7InstallerRules.memoryNotice(pre.mem),
+             F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+-            if (pre.detection.installer) null else "This file has no installer marker and no setup-like name; it runs with the installer settings all the same.",
++            if (pre.detection.installer) null else "This file has no installer marker and no setup-like name; you chose Run as a setup, so it runs with the installer settings.",
+         )
+         box.addView(TextView(activity).apply {
+             text = "${pre.detection.describe()}\n" +
+@@ -1867,6 +1958,7 @@ object F7Installer {
+                             }
+                         }
+                         container.putExtra(EXTRA_EXE, exe.absolutePath)
++                        container.putExtra(EXTRA_FORCED, if (forced) "true" else null)
+                         container.putExtra(EXTRA_ARGS, more.takeIf { it.isNotEmpty() })
+                         container.putExtra(EXTRA_INNO, if (inno.isChecked) null else "false")
+                         container.putExtra(EXTRA_SMC, if (full.isChecked) F7InstallerRules.SMC_FULL else null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7PreStart.kt b/app/src/main/java/app/gamenative/f7/F7PreStart.kt
+index 736e6a3..43c4270 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PreStart.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PreStart.kt
+@@ -52,6 +52,9 @@ object F7PreStart {
+                 (if (free >= 0) "${free shr 20} MiB" else "unread") + "; tests: ${F7Tests.summary(container)}"
+             if (plugged && container.getExtra(F7Tests.EXTRA_COOLING, "") !in setOf("charging", "bypass")) warnings += "unplug the phone for a heat reading"
+             if (level in 0..19) warnings += "battery at $level %: Android limits the CPU when low, so this run reads low"
++            if (free in 0 until F7StorageRules.LOW_DATA_BYTES) {
++                warnings += "only ${F7StorageRules.size(free)} free on the phone: Settings › Debug › F7 storage clean-up lists what unfinished copies hold"
++            }
+         }
+         F7Trace.step("F7 pre-start", notes.joinToString("; ") + if (warnings.isEmpty()) "" else " | WARN: " + warnings.joinToString("; "))
+         val now = System.currentTimeMillis()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Storage.kt b/app/src/main/java/app/gamenative/f7/F7Storage.kt
+new file mode 100644
+index 0000000..840f919
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Storage.kt
+@@ -0,0 +1,185 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
++import android.net.Uri
++import android.os.StatFs
++import android.provider.DocumentsContract
++import app.gamenative.service.DownloadService
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.CustomGameScanner
++import com.winlator.container.ContainerManager
++import java.io.File
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: the Android side of F7StorageRules. Measures a picked folder before it is copied, watches
++ * free space while a copy runs, and lists what the app's own storage holds that nothing uses
++ * (Settings › Debug › F7 storage clean-up): unfinished copies in CustomGames, what setups wrote for
++ * containers that are gone, and setups' working files. Nothing outside those three folders is ever
++ * listed or deleted, so a game played where it is cannot be touched from here.
++ */
++object F7Storage {
++    private const val TAG = "F7 storage"
++
++    @JvmStatic
++    fun freeBytes(path: String): Long = runCatching {
++        var dir: File? = File(path)
++        while (dir != null && !dir.exists()) dir = dir.parentFile
++        StatFs((dir ?: return@runCatching -1L).path).availableBytes
++    }.getOrDefault(-1L)
++
++    /**
++     * The bytes under a folder picked with Android's folder picker, read from the picker's own listing
++     * (one query per folder, sizes included), which needs no storage permission. -1 when it cannot be
++     * read or takes over [budgetMs].
++     */
++    @JvmStatic
++    fun treeBytes(context: Context, treeUri: Uri, budgetMs: Long = 60_000): Long = runCatching {
++        val until = android.os.SystemClock.elapsedRealtime() + budgetMs
++        var total = 0L
++        val pending = ArrayDeque<String>()
++        pending += DocumentsContract.getTreeDocumentId(treeUri)
++        val columns = arrayOf(
++            DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE,
++        )
++        while (pending.isNotEmpty()) {
++            if (android.os.SystemClock.elapsedRealtime() > until) return@runCatching -1L
++            val children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, pending.removeFirst())
++            context.contentResolver.query(children, columns, null, null, null)?.use { c ->
++                while (c.moveToNext()) {
++                    if (c.getString(1) == DocumentsContract.Document.MIME_TYPE_DIR) pending += c.getString(0)
++                    else if (!c.isNull(2)) total += c.getLong(2)
++                }
++            } ?: return@runCatching -1L
++        }
++        total
++    }.getOrDefault(-1L)
++
++    // ---- unfinished copies: the marker ----
++
++    @JvmStatic
++    fun markStarted(dest: File, move: Boolean, source: String?) {
++        runCatching { File(dest, F7StorageRules.MARKER).writeText("move=$move\nsource=${source ?: ""}\nstarted=${System.currentTimeMillis()}\n") }
++    }
++
++    @JvmStatic
++    fun markDone(dest: File) {
++        runCatching { File(dest, F7StorageRules.MARKER).delete() }
++    }
++
++    // ---- the clean-up ----
++
++    data class Entry(val dir: File, val bytes: Long, val kind: F7StorageRules.Kind, val detail: String = "")
++
++    private fun roots(context: Context): Triple<List<File>, File, File> {
++        val custom = LinkedHashSet<File>()
++        custom += File(DownloadService.baseDataDirPath.ifEmpty { context.dataDir.path }, "CustomGames")
++        runCatching { custom += File(CustomGameScanner.importRootPath) }
++        return Triple(custom.toList(), File(context.filesDir, "installed_games"), File(context.filesDir, "installer_tmp"))
++    }
++
++    private fun dirBytes(dir: File): Long = runCatching { dir.walkTopDown().filter { it.isFile }.sumOf { it.length() } }.getOrDefault(-1L)
++
++    private fun safeId(id: String): String = id.replace(Regex("[^A-Za-z0-9._-]"), "_")
++
++    /** Every folder the clean-up may show, with its size and what it is. Reads sizes: call off the main thread. */
++    @JvmStatic
++    fun scan(context: Context): List<Entry> {
++        val (custom, installed, tmp) = roots(context)
++        val out = mutableListOf<Entry>()
++        // Only the app's own storage: a CustomGames folder on a drive or card is the owner's to manage.
++        for (root in custom.filter { it.path.startsWith(context.dataDir.path) || it.path.contains("/Android/data/${context.packageName}") }) {
++            root.listFiles { f -> f.isDirectory }?.forEach { dir ->
++                val marker = File(dir, F7StorageRules.MARKER)
++                val text = if (marker.isFile) runCatching { marker.readText() }.getOrDefault("") else ""
++                val inLibrary = !marker.isFile && runCatching { CustomGameScanner.createLibraryItemFromFolder(dir.absolutePath) != null }.getOrDefault(true)
++                val kind = F7StorageRules.customKind(marker.isFile, text.contains("move=true"), inLibrary)
++                val source = text.lineSequence().firstOrNull { it.startsWith("source=") }?.removePrefix("source=").orEmpty()
++                out += Entry(dir, dirBytes(dir), kind, if (source.isEmpty()) "" else "from $source")
++            }
++        }
++        val containers = runCatching { ContainerManager(context).containers.map { safeId(it.id) }.toSet() }.getOrNull()
++        installed.listFiles { f -> f.isDirectory }?.forEach { dir ->
++            // If the containers cannot be listed, nothing here counts as orphaned.
++            val kind = if (containers == null || dir.name in containers) F7StorageRules.Kind.INSTALLED_GAME else F7StorageRules.Kind.INSTALLED_ORPHAN
++            out += Entry(dir, dirBytes(dir), kind, "container ${dir.name}")
++        }
++        tmp.listFiles { f -> f.isDirectory }?.forEach { dir ->
++            out += Entry(dir, dirBytes(dir), F7StorageRules.Kind.INSTALLER_TMP, "container ${dir.name}")
++        }
++        return out.filter { it.bytes != 0L || it.kind != F7StorageRules.Kind.INSTALLER_TMP }.sortedByDescending { it.bytes }
++    }
++
++    /** Deletes [entries]; each path is checked against the app's own roots once more. Returns the bytes freed and what failed. */
++    @JvmStatic
++    fun delete(context: Context, entries: List<Entry>): Pair<Long, List<String>> {
++        val (custom, installed, tmp) = roots(context)
++        val allowed = (custom + installed + tmp).map { it.absolutePath }
++        var freed = 0L
++        val failed = mutableListOf<String>()
++        for (e in entries) {
++            // A link is never followed: only a real folder directly under one of the three roots goes.
++            val link = runCatching { java.nio.file.Files.isSymbolicLink(e.dir.toPath()) }.getOrDefault(true)
++            val ok = !link && F7StorageRules.deletable(e.dir.absolutePath, allowed) && e.dir.deleteRecursively()
++            if (ok) { freed += e.bytes.coerceAtLeast(0L); F7Trace.step(TAG, "deleted ${e.dir.path} (${F7StorageRules.size(e.bytes)}, ${F7StorageRules.label(e.kind)})") }
++            else { failed += e.dir.name; F7Trace.step(TAG, "NOT deleted ${e.dir.path}") }
++        }
++        runCatching { CustomGameScanner.invalidateCache() }
++        return freed to failed
++    }
++
++    /** Settings › Debug › F7 storage clean-up, and the pre-start notice's target. */
++    @JvmStatic
++    fun showCleanup(context: Context) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        SnackbarManager.show("Measuring the app's own game folders…")
++        CoroutineScope(Dispatchers.Main).launch {
++            val (entries, free) = withContext(Dispatchers.IO) { scan(context) to freeBytes(context.filesDir.path) }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (entries.isEmpty()) {
++                AlertDialog.Builder(activity).setTitle("F7 storage clean-up")
++                    .setMessage("${F7StorageRules.size(free)} free on the phone. The app's own CustomGames, installed_games and installer_tmp folders hold nothing.")
++                    .setPositiveButton("Close", null).show()
++                return@launch
++            }
++            val running = F7Installer.active
++            val checked = entries.map { F7StorageRules.preselected(it.kind, running) }.toBooleanArray()
++            val labels = entries.map { e ->
++                "${e.dir.name} · ${F7StorageRules.size(e.bytes)}\n${F7StorageRules.label(e.kind)}" + (if (e.detail.isEmpty()) "" else " · ${e.detail}")
++            }.toTypedArray()
++            AlertDialog.Builder(activity)
++                .setTitle("F7 storage clean-up · ${F7StorageRules.size(free)} free")
++                .setMultiChoiceItems(labels, checked) { _, which, isChecked -> checked[which] = isChecked }
++                .setPositiveButton("Delete the ticked") { _, _ ->
++                    val picked = entries.filterIndexed { i, _ -> checked[i] }
++                    if (picked.isEmpty()) return@setPositiveButton
++                    val risky = picked.filter { it.kind == F7StorageRules.Kind.IN_LIBRARY || it.kind == F7StorageRules.Kind.UNFINISHED_MOVE || it.kind == F7StorageRules.Kind.INSTALLED_GAME }
++                    AlertDialog.Builder(activity)
++                        .setTitle("Delete ${picked.size} folder(s), ${F7StorageRules.size(picked.sumOf { it.bytes.coerceAtLeast(0L) })}?")
++                        .setMessage(picked.joinToString("\n") { "• ${it.dir.name} (${F7StorageRules.label(it.kind)})" } +
++                            (if (risky.isEmpty()) "" else "\n\n⚠ ${risky.size} of these are a game in the library or hold the only copy of files. They cannot be brought back.") +
++                            "\n\nA game played where it is, on a drive or in shared storage, is not in this list and is not touched.")
++                        .setPositiveButton("Delete") { _, _ ->
++                            CoroutineScope(Dispatchers.IO).launch {
++                                val (freed, failed) = delete(context, picked)
++                                val now = freeBytes(context.filesDir.path)
++                                withContext(Dispatchers.Main) {
++                                    SnackbarManager.show("Freed ${F7StorageRules.size(freed)}; ${F7StorageRules.size(now)} free now." +
++                                        (if (failed.isEmpty()) "" else " Not deleted: ${failed.joinToString()}."))
++                                }
++                            }
++                        }
++                        .setNegativeButton("Cancel", null)
++                        .show()
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7StorageRules.kt b/app/src/main/java/app/gamenative/f7/F7StorageRules.kt
+new file mode 100644
+index 0000000..307a1f9
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7StorageRules.kt
+@@ -0,0 +1,155 @@
++package app.gamenative.f7
++
++import java.util.Locale
++
++/**
++ * F7 build: the rules that keep the phone's own storage (/data) from filling up when a game is added,
++ * and that say what the storage clean-up may offer to delete. Pure rules, no Android classes.
++ *
++ * Why: on 14 Dec 2026 Add custom game copied a game of 150 GB and more from a USB drive into the app's
++ * own storage without looking at the free space, /data fell to 0.9 GB free, the app crashed three times
++ * and the half-made copy stayed.
++ */
++object F7StorageRules {
++    const val GIB = 1L shl 30
++
++    /** A copy may start only if this much stays free afterwards. */
++    const val COPY_RESERVE_BYTES = 10 * GIB
++
++    /** Under this much free on /data the pre-start line warns and names the clean-up. */
++    const val LOW_DATA_BYTES = 5 * GIB
++
++    /** A running copy stops when free space falls under this, whatever the estimate said. */
++    const val STOP_COPY_BYTES = 2 * GIB
++
++    /** Written into a copy's folder when it starts and removed when it is whole. */
++    const val MARKER = ".f7-import-unfinished"
++
++    data class CopyVerdict(val allowed: Boolean, val needBytes: Long, val shortBytes: Long, val sizeKnown: Boolean)
++
++    /**
++     * May a folder of [sourceBytes] be copied where [freeBytes] are free? Needs the folder plus the
++     * reserve. A size that could not be read (negative) passes only on the reserve alone, and the
++     * copy's own stop at [STOP_COPY_BYTES] guards the rest.
++     */
++    fun copyVerdict(sourceBytes: Long, freeBytes: Long): CopyVerdict {
++        val known = sourceBytes >= 0
++        val need = (if (known) sourceBytes else 0L) + COPY_RESERVE_BYTES
++        val short = (need - freeBytes).coerceAtLeast(0L)
++        return CopyVerdict(freeBytes >= 0 && short == 0L, need, short, known)
++    }
++
++    /** True when a running copy has to stop: free space is known and under the stop mark. */
++    fun mustStopCopy(freeBytes: Long): Boolean = freeBytes in 0 until STOP_COPY_BYTES
++
++    /** "12.3 GB" (binary gigabytes, as Android's storage page counts them from 2 GB up), "640 MB" below one. */
++    fun size(bytes: Long): String = when {
++        bytes < 0 -> "unread"
++        bytes >= GIB -> String.format(Locale.US, "%.1f GB", bytes.toDouble() / GIB)
++        else -> "${bytes shr 20} MB"
++    }
++
++    /** A USB drive or SD card: the app reads it directly, not through the phone's shared-storage layer. */
++    fun isRemovable(path: String): Boolean =
++        path.startsWith("/mnt/media_rw/") || (path.startsWith("/storage/") && !path.startsWith("/storage/emulated/") && !path.startsWith("/storage/self/"))
++
++    /**
++     * What to tell the owner before a game is played where it is. The phone's own shared storage
++     * (/storage/emulated) goes through Android's media layer, which GameNative found to stop when Wine
++     * walks a game folder; a drive does not.
++     */
++    fun inPlaceNote(path: String): String = when {
++        isRemovable(path) -> "It stays on the drive: nothing is copied. Keep the drive plugged in while you play; saves the game writes into its own folder go to the drive."
++        path.startsWith("/storage/emulated/") -> "It stays in the phone's shared storage: nothing is copied. This storage is slow for games and has stopped Wine before; if the game will not start, copy it instead."
++        else -> "It stays where it is: nothing is copied."
++    }
++
++    private val binFolders = setOf("bin", "bin64", "bin32", "x64", "x86", "x86_64", "win64", "win32", "binaries", "retail", "release", "shipping")
++
++    /** The root of the drive, card or shared storage a path is on ("/mnt/media_rw/1234-ABCD"); "" for any other path. */
++    fun volumeRoot(path: String): String {
++        val parts = path.split('/').filter { it.isNotEmpty() }
++        val n = when {
++            path.startsWith("/mnt/media_rw/") -> 3
++            path.startsWith("/storage/emulated/") -> 3
++            path.startsWith("/storage/") -> 2
++            else -> return ""
++        }
++        return if (parts.size >= n) "/" + parts.take(n).joinToString("/") else ""
++    }
++
++    /**
++     * The folder to map as the game's drive when its program is played where it is: the program's own
++     * folder, or, when that is a build folder (Game/Binaries/Win64, Game/bin/x64), the first folder
++     * above that is not one, so a program that reads ..\Content finds it on the same drive. Never a
++     * volume's root (a whole drive is not a game), and never above the third folder of any other path.
++     */
++    fun gameRoot(exePath: String): String {
++        var dir = exePath.trimEnd('/').substringBeforeLast('/', "")
++        val volume = volumeRoot(exePath)
++        while (dir.substringAfterLast('/').lowercase(Locale.US) in binFolders) {
++            val up = dir.substringBeforeLast('/', "")
++            if (up == volume || up.count { it == '/' } < 3) break
++            dir = up
++        }
++        return dir
++    }
++
++    enum class Kind {
++        /** A copy that never finished; its source was left whole. */
++        UNFINISHED_COPY,
++
++        /** A copy that never finished with "remove the original" on: some files exist only here. */
++        UNFINISHED_MOVE,
++
++        /** In CustomGames but no game program in it, so it is not in the library. */
++        NO_PROGRAM,
++
++        /** A game in the library: listed so its size shows, never ticked. */
++        IN_LIBRARY,
++
++        /** What a setup wrote for a game that still has its container. */
++        INSTALLED_GAME,
++
++        /** What a setup wrote for a container that is gone. */
++        INSTALLED_ORPHAN,
++
++        /** A setup's working files (extracted archives, temporary folders). */
++        INSTALLER_TMP,
++    }
++
++    fun customKind(marker: Boolean, markerSaysMove: Boolean, inLibrary: Boolean): Kind = when {
++        marker && markerSaysMove -> Kind.UNFINISHED_MOVE
++        marker -> Kind.UNFINISHED_COPY
++        inLibrary -> Kind.IN_LIBRARY
++        else -> Kind.NO_PROGRAM
++    }
++
++    /** Ticked when the list opens: only what nothing else needs and what is not the only copy of anything. */
++    fun preselected(kind: Kind, installerRunning: Boolean = false): Boolean = when (kind) {
++        Kind.UNFINISHED_COPY, Kind.NO_PROGRAM, Kind.INSTALLED_ORPHAN -> true
++        Kind.INSTALLER_TMP -> !installerRunning
++        Kind.UNFINISHED_MOVE, Kind.IN_LIBRARY, Kind.INSTALLED_GAME -> false
++    }
++
++    fun label(kind: Kind): String = when (kind) {
++        Kind.UNFINISHED_COPY -> "unfinished copy; the original was left whole"
++        Kind.UNFINISHED_MOVE -> "unfinished move: SOME FILES EXIST ONLY HERE"
++        Kind.NO_PROGRAM -> "no game program in it; not in the library"
++        Kind.IN_LIBRARY -> "a game in the library"
++        Kind.INSTALLED_GAME -> "installed by a setup; its game is in the library"
++        Kind.INSTALLED_ORPHAN -> "installed by a setup; its game is gone"
++        Kind.INSTALLER_TMP -> "a setup's working files"
++    }
++
++    /**
++     * A path may be deleted by the clean-up only when it is a direct child of one of the app's own
++     * three roots, never a root itself and never anything outside them (a game played where it is
++     * lives outside and is never touched).
++     */
++    fun deletable(path: String, roots: List<String>): Boolean {
++        val p = path.trimEnd('/')
++        if (p.contains("/../") || p.endsWith("/..")) return false
++        return roots.map { it.trimEnd('/') }.any { root -> root.isNotEmpty() && p.startsWith("$root/") && !p.removePrefix("$root/").contains('/') }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/model/LibraryViewModel.kt b/app/src/main/java/app/gamenative/ui/model/LibraryViewModel.kt
+index e83f72e..3596d43 100644
+--- a/app/src/main/java/app/gamenative/ui/model/LibraryViewModel.kt
++++ b/app/src/main/java/app/gamenative/ui/model/LibraryViewModel.kt
+@@ -801,8 +801,18 @@ class LibraryViewModel @Inject constructor(
+     data class CustomGameImportState(
+         val isImporting: Boolean = false,
+         val progress: CustomGameImporter.Progress? = null,
++        // F7: the folder is being measured before the copy; and a copy that was refused for lack of space.
++        val measuring: Boolean = false,
++        val blocked: ImportBlocked? = null,
+     )
+ 
++    /** F7: a copy that did not start: the folder's size, what is free, and the folder's own path if it has one. */
++    data class ImportBlocked(val name: String, val sourceBytes: Long, val freeBytes: Long, val needBytes: Long, val path: String?)
++
++    fun dismissImportBlocked() {
++        if (!_importState.value.isImporting) _importState.value = CustomGameImportState()
++    }
++
+     private val _importState = MutableStateFlow(CustomGameImportState())
+     val importState: StateFlow<CustomGameImportState> = _importState.asStateFlow()
+ 
+@@ -810,8 +820,25 @@ class LibraryViewModel @Inject constructor(
+     // composition would abort a "remove original" import partway through the move
+     fun importCustomGame(uri: Uri, removeOriginal: Boolean) {
+         if (_importState.value.isImporting) return
+-        _importState.value = CustomGameImportState(isImporting = true)
++        _importState.value = CustomGameImportState(isImporting = true, measuring = true)
+         viewModelScope.launch(Dispatchers.IO) {
++            // F7: look before the copy. It needs the folder's size plus 10 GB free where it goes; if that is
++            // not there nothing is written, and the dialog offers to play the game where it is.
++            val source = app.gamenative.f7.F7Storage.treeBytes(context, uri)
++            val free = app.gamenative.f7.F7Storage.freeBytes(CustomGameScanner.importRootPath)
++            val verdict = app.gamenative.f7.F7StorageRules.copyVerdict(source, free)
++            app.gamenative.f7.F7Trace.step(
++                "F7 storage",
++                "add custom game: folder ${app.gamenative.f7.F7StorageRules.size(source)}, free ${app.gamenative.f7.F7StorageRules.size(free)} at " +
++                    "${CustomGameScanner.importRootPath}, needs ${app.gamenative.f7.F7StorageRules.size(verdict.needBytes)}: " + if (verdict.allowed) "copy starts" else "copy refused",
++            )
++            if (!verdict.allowed) {
++                val name = runCatching { androidx.documentfile.provider.DocumentFile.fromTreeUri(context, uri)?.name }.getOrNull() ?: "The folder"
++                val path = runCatching { app.gamenative.ui.components.getPathFromTreeUri(context, uri) }.getOrNull()
++                _importState.value = CustomGameImportState(blocked = ImportBlocked(name, source, free, verdict.needBytes, path))
++                return@launch
++            }
++            _importState.value = CustomGameImportState(isImporting = true)
+             var lastShown = 0L
+             val result = CustomGameImporter.importFromTreeUri(context, uri, removeOriginal) { progress ->
+                 if (progress.copiedBytes - lastShown > 8_000_000L) {
+@@ -824,7 +851,10 @@ class LibraryViewModel @Inject constructor(
+                 addCustomGameFolder(path)
+                 SnackbarManager.show(context.getString(R.string.custom_game_import_success))
+             }.onFailure {
+-                SnackbarManager.show(context.getString(R.string.custom_game_import_failed))
++                SnackbarManager.show(
++                    context.getString(R.string.custom_game_import_failed) +
++                        (it.message?.takeIf { m -> m.startsWith("Stopped:") }?.let { m -> " $m. Nothing of the copy was kept." } ?: ""),
++                )
+             }
+         }
+     }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/LibraryScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/LibraryScreen.kt
+index 54abeef..53be910 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/LibraryScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/LibraryScreen.kt
+@@ -172,6 +172,7 @@ fun HomeLibraryScreen(
+         state = state,
+         importState = importState,
+         onImportCustomGame = viewModel::importCustomGame,
++        onDismissImportBlocked = viewModel::dismissImportBlocked,
+         listState = viewModel.listState,
+         sheetState = sheetState,
+         onFilterChanged = viewModel::onFilterChanged,
+@@ -224,6 +225,7 @@ private fun LibraryScreenContent(
+     sheetState: SheetState,
+     importState: LibraryViewModel.CustomGameImportState = LibraryViewModel.CustomGameImportState(),
+     onImportCustomGame: (Uri, Boolean) -> Unit = { _, _ -> },
++    onDismissImportBlocked: () -> Unit = {},
+     onFilterChanged: (AppFilter) -> Unit,
+     onPageChange: (Int) -> Unit,
+     onModalBottomSheet: (Boolean) -> Unit,
+@@ -645,25 +647,32 @@ private fun LibraryScreenContent(
+         contract = ActivityResultContracts.RequestMultiplePermissions(),
+     ) { }
+ 
+-    val folderPicker = rememberCustomGameFolderPicker(
+-        onPathSelected = { path ->
+-            // When a folder is selected via OpenDocumentTree, the user has already granted
+-            // URI permissions for that specific folder. We should verify we can access it
+-            // rather than checking for broad storage permissions.
+-            val folder = java.io.File(path)
+-            val canAccess = try {
+-                folder.exists() && (folder.isDirectory && folder.canRead())
+-            } catch (e: Exception) {
+-                false
+-            }
++    // A folder added where it is (mapped, not copied); also the F7 "Play where it is" paths.
++    val addInPlace: (String) -> Unit = { path ->
++        // When a folder is selected via OpenDocumentTree, the user has already granted
++        // URI permissions for that specific folder. We should verify we can access it
++        // rather than checking for broad storage permissions.
++        val folder = java.io.File(path)
++        val canAccess = try {
++            folder.exists() && (folder.isDirectory && folder.canRead())
++        } catch (e: Exception) {
++            false
++        }
+ 
+-            // Only request permissions if we can't access the folder AND it's outside the sandbox
+-            // (folders selected via OpenDocumentTree should already be accessible)
+-            if (!canAccess && !CustomGameScanner.hasStoragePermission(context, path)) {
+-                requestPermissionsForPath(context, path, storagePermissionLauncher)
+-            }
+-            onAddCustomGameFolder(path)
+-        },
++        // Only request permissions if we can't access the folder AND it's outside the sandbox
++        // (folders selected via OpenDocumentTree should already be accessible)
++        if (!canAccess && !CustomGameScanner.hasStoragePermission(context, path)) {
++            requestPermissionsForPath(context, path, storagePermissionLauncher)
++        }
++        if (app.gamenative.f7.F7Installer.applies(context)) {
++            app.gamenative.f7.F7Trace.step("F7 storage", "add custom game where it is: $path (nothing copied; readable now: $canAccess)")
++            SnackbarManager.show(app.gamenative.f7.F7StorageRules.inPlaceNote(path))
++        }
++        onAddCustomGameFolder(path)
++    }
++
++    val folderPicker = rememberCustomGameFolderPicker(
++        onPathSelected = { path -> addInPlace(path) },
+         onFailure = {
+             SnackbarManager.show(context.getString(R.string.custom_game_folder_add_failed))
+         },
+@@ -1582,6 +1591,23 @@ private fun LibraryScreenContent(
+                         ) {
+                             Text(stringResource(R.string.custom_game_import_remove_original))
+                         }
++                        // F7: the second storage mode. Nothing is copied; the game is read from its drive or folder.
++                        if (app.gamenative.f7.F7Installer.applies(context)) {
++                            Spacer(modifier = Modifier.height(12.dp))
++                            Text(
++                                "Storage mode. Continue copies the folder into the app's own storage: it needs the folder's size plus 10 GB free, " +
++                                    "and is refused before anything is written if that is not there. " +
++                                    "Play where it is copies nothing: the game runs from its USB drive, card or folder, and needs All files access.",
++                            )
++                            RingTextButton(
++                                onClick = {
++                                    showModernImportDialog = false
++                                    folderPicker.launchPicker()
++                                },
++                            ) {
++                                Text("Play where it is (nothing copied)")
++                            }
++                        }
+                     }
+                 },
+                 confirmButton = {
+@@ -1605,11 +1631,53 @@ private fun LibraryScreenContent(
+             )
+         }
+ 
++        // F7: a copy that was refused before it started, with the way to play without one.
++        importState.blocked?.let { blocked ->
++            ThemedAlertDialog(
++                onDismissRequest = onDismissImportBlocked,
++                title = { Text("Not copied: too little free space") },
++                text = {
++                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
++                        Text(
++                            "${blocked.name} is ${app.gamenative.f7.F7StorageRules.size(blocked.sourceBytes)}. A copy needs " +
++                                "${app.gamenative.f7.F7StorageRules.size(blocked.needBytes)} free (the folder plus 10 GB), and " +
++                                "${app.gamenative.f7.F7StorageRules.size(blocked.freeBytes)} is free. Nothing was written.",
++                        )
++                        Spacer(modifier = Modifier.height(8.dp))
++                        Text(
++                            if (blocked.path != null) app.gamenative.f7.F7StorageRules.inPlaceNote(blocked.path)
++                            else "This folder has no path Wine could open, so it cannot be played where it is. Free space (Settings › Debug › F7 storage clean-up) or pick a folder on a drive.",
++                        )
++                    }
++                },
++                confirmButton = {
++                    if (blocked.path != null) {
++                        RingTextButton(
++                            onClick = {
++                                onDismissImportBlocked()
++                                addInPlace(blocked.path)
++                            },
++                        ) {
++                            Text("Play where it is")
++                        }
++                    }
++                },
++                dismissButton = {
++                    RingTextButton(onClick = onDismissImportBlocked) {
++                        Text(stringResource(R.string.cancel))
++                    }
++                },
++                containerColor = PluviaTheme.dialogContainerColor,
++                titleContentColor = PluviaTheme.dialogTitleColor,
++                textContentColor = PluviaTheme.dialogTextColor,
++            )
++        }
++
+         // Import progress dialog (modern add path)
+         if (importState.isImporting) {
+             ThemedAlertDialog(
+                 onDismissRequest = { },
+-                title = { Text(stringResource(R.string.custom_game_importing)) },
++                title = { Text(if (importState.measuring) "Measuring the folder…" else stringResource(R.string.custom_game_importing)) },
+                 text = {
+                     Row(verticalAlignment = Alignment.CenterVertically) {
+                         CircularProgressIndicator(color = PluviaTheme.progressColor)
+diff --git a/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt b/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
+index a9d968e..3cdc886 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
+@@ -206,6 +206,19 @@ fun SettingsGroupDebug() {
+     }
+ 
+     SettingsGroup() {
++        if (app.gamenative.f7.F7Installer.applies(context)) {
++            SettingsMenuLink(
++                colors = settingsTileColors(),
++                title = { Text(text = "F7 storage clean-up") },
++                subtitle = {
++                    Text(
++                        text = "Lists what the app's own storage holds for custom games and setups, with sizes: unfinished copies, " +
++                            "folders no game uses, a setup's working files. You tick what goes. Games played where they are are never listed.",
++                    )
++                },
++                onClick = { app.gamenative.f7.F7Storage.showCleanup(context) },
++            )
++        }
+         if (app.gamenative.f7.F7Trace.enabled) {
+             SettingsMenuLink(
+                 colors = settingsTileColors(),
+diff --git a/app/src/main/java/app/gamenative/utils/CustomGameImporter.kt b/app/src/main/java/app/gamenative/utils/CustomGameImporter.kt
+index fee5add..9d5428c 100644
+--- a/app/src/main/java/app/gamenative/utils/CustomGameImporter.kt
++++ b/app/src/main/java/app/gamenative/utils/CustomGameImporter.kt
+@@ -30,6 +30,7 @@ object CustomGameImporter {
+         deleteSource: Boolean,
+         onProgress: (Progress) -> Unit = {},
+     ): Result<String> = withContext(Dispatchers.IO) {
++        var partial: File? = null
+         try {
+             val src = DocumentFile.fromTreeUri(context, treeUri)
+             if (src == null || !src.isDirectory) {
+@@ -45,12 +46,25 @@ object CustomGameImporter {
+                 suffix++
+             }
+             dest.mkdirs()
++            partial = dest
++            // F7: a marker that says this copy is not whole yet; the storage clean-up reads it after a crash.
++            app.gamenative.f7.F7Storage.markStarted(dest, deleteSource, src.name)
+ 
+             var copied = 0L
++            var checkedAt = 0L
+             moveTree(context, src, dest, deleteSource) { bytes, fileName ->
+                 copied += bytes
++                // F7: never fill the phone. Every 256 MB, stop if under 2 GB is left, whatever the estimate said.
++                if (copied - checkedAt >= (256L shl 20)) {
++                    checkedAt = copied
++                    val free = app.gamenative.f7.F7Storage.freeBytes(dest.path)
++                    if (app.gamenative.f7.F7StorageRules.mustStopCopy(free)) {
++                        throw java.io.IOException("Stopped: only ${app.gamenative.f7.F7StorageRules.size(free)} free")
++                    }
++                }
+                 onProgress(Progress(copied, fileName))
+             }
++            app.gamenative.f7.F7Storage.markDone(dest)
+             if (deleteSource) {
+                 if (!src.delete()) {
+                     Timber.tag("CustomGameImporter").w("Could not remove source root ${src.uri}")
+@@ -62,6 +76,15 @@ object CustomGameImporter {
+         } catch (e: Exception) {
+             // Keep the destination: with deleteSource, already-moved files exist only there
+             Timber.tag("CustomGameImporter").e(e, "Import failed")
++            // F7: a plain copy that failed left its source whole, so the half-made copy goes at once
++            // and its space comes back; a move's is kept (and marked) as it holds the only copy.
++            val half = partial
++            if (!deleteSource && half != null) {
++                val gone = runCatching { half.deleteRecursively() }.getOrDefault(false)
++                app.gamenative.f7.F7Trace.step("F7 storage", "copy failed (${e.message}): the half-made copy ${half.path} " + if (gone) "was removed" else "could NOT be removed")
++            } else if (half != null) {
++                app.gamenative.f7.F7Trace.step("F7 storage", "move failed (${e.message}): ${half.path} is kept, it holds the files already moved")
++            }
+             Result.failure(e)
+         }
+     }
+diff --git a/app/src/test/java/app/gamenative/f7/F7StorageRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7StorageRulesTest.kt
+new file mode 100644
+index 0000000..a041b6d
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7StorageRulesTest.kt
+@@ -0,0 +1,105 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7StorageRulesTest {
++    private val gib = F7StorageRules.GIB
++
++    @Test
++    fun theCopyOf14DecIsRefused() {
++        // 150 GB into roughly 151 GB free: it fitted, and left 0.9 GB.
++        val v = F7StorageRules.copyVerdict(150 * gib, 151 * gib)
++        assertFalse(v.allowed)
++        assertEquals(160 * gib, v.needBytes)
++        assertEquals(9 * gib, v.shortBytes)
++    }
++
++    @Test
++    fun aCopyNeedsTheFolderPlusTenGib() {
++        assertTrue(F7StorageRules.copyVerdict(20 * gib, 30 * gib).allowed)
++        assertFalse(F7StorageRules.copyVerdict(20 * gib, 30 * gib - 1).allowed)
++        assertTrue(F7StorageRules.copyVerdict(0, 10 * gib).allowed)
++    }
++
++    @Test
++    fun anUnreadSizePassesOnlyOnTheReserve() {
++        val v = F7StorageRules.copyVerdict(-1, 12 * gib)
++        assertTrue(v.allowed)
++        assertFalse(v.sizeKnown)
++        assertFalse(F7StorageRules.copyVerdict(-1, 9 * gib).allowed)
++        // Free space that cannot be read never allows a copy.
++        assertFalse(F7StorageRules.copyVerdict(1 * gib, -1).allowed)
++    }
++
++    @Test
++    fun aRunningCopyStopsUnderTwoGib() {
++        assertTrue(F7StorageRules.mustStopCopy(2 * gib - 1))
++        assertFalse(F7StorageRules.mustStopCopy(2 * gib))
++        assertFalse(F7StorageRules.mustStopCopy(-1))
++    }
++
++    @Test
++    fun sizes() {
++        assertEquals("150.0 GB", F7StorageRules.size(150 * gib))
++        assertEquals("921 MB", F7StorageRules.size(921L shl 20))
++        assertEquals("unread", F7StorageRules.size(-1))
++    }
++
++    @Test
++    fun drivesAndSharedStorage() {
++        assertTrue(F7StorageRules.isRemovable("/mnt/media_rw/1234-ABCD/Games/Game"))
++        assertTrue(F7StorageRules.isRemovable("/storage/1234-ABCD/Games/Game"))
++        assertFalse(F7StorageRules.isRemovable("/storage/emulated/0/Download/Game"))
++        assertFalse(F7StorageRules.isRemovable("/data/user/0/app.gamenative.f7/CustomGames/Game"))
++        assertTrue(F7StorageRules.inPlaceNote("/mnt/media_rw/1234-ABCD/Game").contains("drive"))
++        assertTrue(F7StorageRules.inPlaceNote("/storage/emulated/0/Game").contains("copy it instead"))
++    }
++
++    @Test
++    fun whatTheCleanUpTicks() {
++        assertEquals(F7StorageRules.Kind.UNFINISHED_COPY, F7StorageRules.customKind(marker = true, markerSaysMove = false, inLibrary = true))
++        assertEquals(F7StorageRules.Kind.UNFINISHED_MOVE, F7StorageRules.customKind(marker = true, markerSaysMove = true, inLibrary = false))
++        assertEquals(F7StorageRules.Kind.IN_LIBRARY, F7StorageRules.customKind(marker = false, markerSaysMove = false, inLibrary = true))
++        assertEquals(F7StorageRules.Kind.NO_PROGRAM, F7StorageRules.customKind(marker = false, markerSaysMove = false, inLibrary = false))
++        assertTrue(F7StorageRules.preselected(F7StorageRules.Kind.UNFINISHED_COPY))
++        assertTrue(F7StorageRules.preselected(F7StorageRules.Kind.NO_PROGRAM))
++        assertTrue(F7StorageRules.preselected(F7StorageRules.Kind.INSTALLED_ORPHAN))
++        assertTrue(F7StorageRules.preselected(F7StorageRules.Kind.INSTALLER_TMP))
++        // Never ticked: the only copy of moved files, a game in the library, a running setup's files.
++        assertFalse(F7StorageRules.preselected(F7StorageRules.Kind.UNFINISHED_MOVE))
++        assertFalse(F7StorageRules.preselected(F7StorageRules.Kind.IN_LIBRARY))
++        assertFalse(F7StorageRules.preselected(F7StorageRules.Kind.INSTALLED_GAME))
++        assertFalse(F7StorageRules.preselected(F7StorageRules.Kind.INSTALLER_TMP, installerRunning = true))
++        for (kind in F7StorageRules.Kind.values()) assertTrue(F7StorageRules.label(kind).isNotEmpty())
++    }
++
++    @Test
++    fun onlyDirectChildrenOfTheAppsRootsCanBeDeleted() {
++        val roots = listOf("/data/user/0/app.gamenative.f7/CustomGames", "/data/user/0/app.gamenative.f7/files/installed_games/")
++        assertTrue(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/CustomGames/Game", roots))
++        assertTrue(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/files/installed_games/STEAM_1/", roots))
++        assertFalse(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/CustomGames", roots))
++        assertFalse(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/CustomGames/Game/sub", roots))
++        assertFalse(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/CustomGames/../files", roots))
++        assertFalse(F7StorageRules.deletable("/mnt/media_rw/1234-ABCD/Game", roots))
++        assertFalse(F7StorageRules.deletable("/data/user/0/app.gamenative.f7/CustomGamesX/Game", roots))
++        assertFalse(F7StorageRules.deletable("/x/Game", listOf("")))
++    }
++
++    @Test
++    fun theGameRootOfAProgram() {
++        assertEquals("/mnt/media_rw/1234-ABCD/Games/Game", F7StorageRules.gameRoot("/mnt/media_rw/1234-ABCD/Games/Game/game.exe"))
++        assertEquals("/mnt/media_rw/1234-ABCD/Games/Game", F7StorageRules.gameRoot("/mnt/media_rw/1234-ABCD/Games/Game/bin/x64/game.exe"))
++        assertEquals("/mnt/media_rw/1234-ABCD/Game/Engine", F7StorageRules.gameRoot("/mnt/media_rw/1234-ABCD/Game/Engine/Binaries/Win64/game.exe"))
++        // Never up to the volume's root.
++        assertEquals("/mnt/media_rw/1234-ABCD/bin", F7StorageRules.gameRoot("/mnt/media_rw/1234-ABCD/bin/game.exe"))
++        assertEquals("/storage/1234-ABCD/Game", F7StorageRules.gameRoot("/storage/1234-ABCD/Game/x64/game.exe"))
++        assertEquals("/storage/1234-ABCD/x64", F7StorageRules.gameRoot("/storage/1234-ABCD/x64/game.exe"))
++        assertEquals("/storage/emulated/0/Games", F7StorageRules.gameRoot("/storage/emulated/0/Games/bin/game.exe"))
++        assertEquals("/mnt/media_rw/1234-ABCD", F7StorageRules.volumeRoot("/mnt/media_rw/1234-ABCD/Game/game.exe"))
++        assertEquals("", F7StorageRules.volumeRoot("/data/user/0/app/CustomGames/Game"))
++    }
++}
+-- 
+2.43.0
+

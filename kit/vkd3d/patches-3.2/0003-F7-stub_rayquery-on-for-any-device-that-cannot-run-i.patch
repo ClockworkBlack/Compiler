@@ -1,0 +1,154 @@
+From 8335aec80b781ea6491edf7ee8508fb2c33ead52 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 05:44:07 +0000
+Subject: [PATCH] F7: stub_rayquery, on for any device that cannot run inline
+ ray queries
+
+VKD3D-Proton 3.2 gates inline ray queries on ray tracing tier 1.1, which
+also needs ray-tracing pipelines, so on a device without them every
+pipeline with a DXR 1.1 shader fails with "Requested rayquery but not
+exposed by device" and E_INVALIDARG. Below tier 1.1 the device now sets
+dxil-spirv's StubRayQuery quirk: the shader compiles with a ray query
+that never hits. VKD3D_CONFIG=hw_rayquery keeps real ray queries on a
+device with VK_KHR_ray_query (warned once). One INFO line names the
+build, ray_query, the tier, stub_rayquery, relax_wave_size and the first
+device-local heap. Needs the dxil-spirv patch in dxil-spirv/.
+---
+ include/private/config_flag_decl.h |  1 +
+ include/private/config_flags.h     |  2 +-
+ include/vkd3d_shader.h             |  5 ++-
+ libs/vkd3d-shader/dxil.c           |  1 +
+ libs/vkd3d/device.c                | 53 ++++++++++++++++++++++++++++--
+ 5 files changed, 58 insertions(+), 4 deletions(-)
+
+diff --git a/include/private/config_flag_decl.h b/include/private/config_flag_decl.h
+index 1356c83e..f2291f5f 100644
+--- a/include/private/config_flag_decl.h
++++ b/include/private/config_flag_decl.h
+@@ -77,3 +77,4 @@ VKD3D_DECL_CONFIG("descriptor_heap_robustness", DESCRIPTOR_HEAP_ROBUSTNESS)
+ VKD3D_DECL_CONFIG("no_default_heap_robustness", NO_DEFAULT_HEAP_ROBUSTNESS)
+ VKD3D_DECL_CONFIG("clear_table_offsets_on_rebind", CLEAR_TABLE_OFFSETS_ON_REBIND)
+ VKD3D_DECL_CONFIG("no_relax_wave_size", NO_RELAX_WAVE_SIZE)
++VKD3D_DECL_CONFIG("hw_rayquery", HW_RAYQUERY)
+diff --git a/include/private/config_flags.h b/include/private/config_flags.h
+index 361c54dd..d1fa7821 100644
+--- a/include/private/config_flags.h
++++ b/include/private/config_flags.h
+@@ -31,7 +31,7 @@ struct vkd3d_config_flags_bitfield
+ 	 * we may end up with stray uninitialized bits which can subtly break bitwise operations later.
+ 	 * Adding more configs will cause the static assert below to fail,
+ 	 * which indicates the need to subtract a reserved bit. */
+-	uint32_t reserved0 : 19;
++	uint32_t reserved0 : 18;
+ };
+ 
+ STATIC_ASSERT(sizeof(struct vkd3d_config_flags_bitfield) == 12);
+diff --git a/include/vkd3d_shader.h b/include/vkd3d_shader.h
+index 55d51501..4a94feba 100644
+--- a/include/vkd3d_shader.h
++++ b/include/vkd3d_shader.h
+@@ -595,7 +595,10 @@ enum vkd3d_shader_target_extension
+  * where denorms really matter to visual output. */
+ #define VKD3D_SHADER_QUIRK_FORCE_DENORM_LEGACY_FP16_CONVERSIONS (1ull << 40)
+ 
+-/* Bit 41 vacant */
++/* F7: inline ray queries become a query that never hits (Proceed false, nothing committed,
++ * ray T FLT_MAX) and acceleration structures declare nothing, so DXR 1.1 shaders compile on a
++ * device without ray tracing. Set per device when it cannot run ray queries itself. */
++#define VKD3D_SHADER_QUIRK_STUB_RAY_QUERY (1ull << 41)
+ 
+ #define VKD3D_SHADER_QUIRK_LEGACY_MEMORY_MODEL_COHERENT_IMAGES (1ull << 42)
+ 
+diff --git a/libs/vkd3d-shader/dxil.c b/libs/vkd3d-shader/dxil.c
+index 4ede97dd..2da353e1 100644
+--- a/libs/vkd3d-shader/dxil.c
++++ b/libs/vkd3d-shader/dxil.c
+@@ -710,6 +710,7 @@ static const struct vkd3d_quirk_to_dxil_mapping
+     { VKD3D_SHADER_QUIRK_FORCE_NONUNIFORM_RT, DXIL_SPV_SHADER_QUIRK_FORCE_NONUNIFORM },
+     { VKD3D_SHADER_QUIRK_FORCE_DENORM_LEGACY_FP16_CONVERSIONS, DXIL_SPV_SHADER_QUIRK_FORCE_DENORM_PRESERVE_FP16_CONVERSIONS },
+     { VKD3D_SHADER_QUIRK_LEGACY_MEMORY_MODEL_COHERENT_IMAGES, DXIL_SPV_SHADER_QUIRK_FORCE_LEGACY_MEMORY_MODEL_COHERENT_IMAGES },
++    { VKD3D_SHADER_QUIRK_STUB_RAY_QUERY, DXIL_SPV_SHADER_QUIRK_STUB_RAY_QUERY },
+ };
+ 
+ static bool vkd3d_dxil_converter_set_quirks(dxil_spv_converter converter,
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index e532feed..d8b86215 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10426,6 +10426,40 @@ static void vkd3d_init_shader_extensions(struct d3d12_device *device)
+     }
+ }
+ 
++/* F7: stub_rayquery, on by default. A device that cannot run inline ray queries itself (below tier
++ * 1.1, and no hw_rayquery with VK_KHR_ray_query) compiles them as a query that never hits, instead
++ * of failing the pipeline with E_INVALIDARG. The quirk enters the shader interface key, so cached
++ * pipelines built without it are not reused. */
++static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
++{
++    const VkPhysicalDeviceMemoryProperties *mem = &device->memory_properties;
++    bool ray_query = device->device_info.ray_query_features.rayQuery;
++    uint64_t heap0 = 0;
++    unsigned int i;
++    bool stub;
++
++    /* The first device-local heap, as the app's driver reports it (a clamp in the ICD shows here). */
++    for (i = 0; i < mem->memoryHeapCount; i++)
++    {
++        if (mem->memoryHeaps[i].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)
++        {
++            heap0 = mem->memoryHeaps[i].size;
++            break;
++        }
++    }
++
++    stub = device->d3d12_caps.options5.RaytracingTier < D3D12_RAYTRACING_TIER_1_1 &&
++            !(VKD3D_CONFIG_FLAG_IS_SET(HW_RAYQUERY) && ray_query);
++    if (stub)
++        device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
++
++    INFO("F7: build 3.2-f7relax3, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB.\n",
++            ray_query ? 1u : 0u, device->d3d12_caps.options5.RaytracingTier,
++            stub ? "on" : (VKD3D_CONFIG_FLAG_IS_SET(HW_RAYQUERY) ? "off (hw_rayquery)" : "off (tier 1.1)"),
++            VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE) ? "off" : "on",
++            heap0 >> 20);
++}
++
+ static void vkd3d_compute_shader_interface_key(struct d3d12_device *device)
+ {
+     /* This key needs to hold all state which could potentially affect shader compilation.
+@@ -10830,6 +10864,7 @@ static HRESULT d3d12_device_init(struct d3d12_device *device,
+         IUnknown_AddRef(device->parent);
+ 
+     d3d12_device_caps_init(device);
++    d3d12_device_f7_ray_query_policy(device);
+ 
+     vkd3d_init_shader_extensions(device);
+     vkd3d_compute_shader_interface_key(device);
+@@ -11053,8 +11088,22 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+     {
+         if (device->d3d12_caps.options5.RaytracingTier < D3D12_RAYTRACING_TIER_1_1)
+         {
+-            ERR("Requested rayquery but not exposed by device.\n");
+-            return false;
++            /* F7: hw_rayquery lets a device with VK_KHR_ray_query but no ray-tracing pipelines run
++             * inline ray queries itself (tier 1.1 also asks for pipelines). */
++            if (VKD3D_CONFIG_FLAG_IS_SET(HW_RAYQUERY) && device->device_info.ray_query_features.rayQuery)
++            {
++                static bool once;
++                if (!once)
++                {
++                    WARN("F7: hw_rayquery: a shader uses inline ray queries below ray tracing tier 1.1.\n");
++                    once = true;
++                }
++            }
++            else
++            {
++                ERR("Requested rayquery but not exposed by device.\n");
++                return false;
++            }
+         }
+     }
+ 
+-- 
+2.43.0
+

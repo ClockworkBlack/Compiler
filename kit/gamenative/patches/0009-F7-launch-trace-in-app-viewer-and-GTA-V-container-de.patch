@@ -1,0 +1,571 @@
+From 3b155c0d1ee305a928e8ee3146fb7d5f8e4910fe Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 20:00:00 +0000
+Subject: [PATCH] F7: launch trace, in-app viewer, and GTA V container defaults
+
+Observability (side-by-side build only):
+- F7Trace writes Download/F7/launch-trace.txt: every boot phase, the
+  gamescope payload and file checks, the DRM daemon's start code (it was
+  ignored), the full command and redacted environment, the guest's exit
+  status, the reason the session ended, and failures with stack traces.
+  The previous launch is kept as launch-trace.prev.txt.
+- Everything Wine, FEX, gamescope and the game print goes to
+  Download/F7/guest-output.txt, whether or not Wine logging is on.
+- A failed launch now shows a message instead of only a hidden log line.
+- Settings > Debug > F7 launch trace shows the trace and the end of the
+  guest output, with Save.
+- First start turns on Enable Wine Debug Logs and the performance HUD.
+
+GTA V defaults: a new container for GTA V Enhanced or Legacy gets
+1280x720, Wrapper with Turnip Gen8 V30, DXVK 2.4.1-gplasync, VKD3D 3.1
+when installed and feature level 12_0, Wine 7014 when installed, FEX
+Intermediate, Valve's Steam client (Normal), FPS limiter 30, and DXVK and
+VKD3D logging.
+---
+ app/src/main/java/app/gamenative/PluviaApp.kt |   2 +
+ .../display/GamescopeServerComponent.java     |   1 +
+ .../main/java/app/gamenative/f7/F7Defaults.kt |  93 +++++++++++
+ .../main/java/app/gamenative/f7/F7Trace.kt    | 147 ++++++++++++++++++
+ .../main/java/app/gamenative/ui/PluviaMain.kt |   2 +
+ .../app/gamenative/ui/model/MainViewModel.kt  |   4 +
+ .../ui/screen/settings/SettingsGroupDebug.kt  |  42 +++++
+ .../ui/screen/xserver/XServerScreen.kt        |   9 ++
+ .../java/app/gamenative/utils/BootProgress.kt |   1 +
+ .../app/gamenative/utils/ContainerUtils.kt    |   5 +
+ .../java/com/winlator/widget/XServerView.java |   3 +-
+ .../BionicProgramLauncherComponent.java       |   7 +
+ 12 files changed, 315 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Defaults.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Trace.kt
+
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index 1e869bd..e43f838 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -112,6 +112,7 @@ class PluviaApp : SplitCompatApplication() {
+         // F7: in the side-by-side build, keep a rolling copy of this app's own log in Download/F7,
+         // where it can be read on the phone without adb.
+         if (packageName.endsWith(".f7")) startF7LogCopy()
++        app.gamenative.f7.F7Trace.init(this)
+         // F7: Rockstar titles start through Rockstar's own launcher (GameNative's stand-in runs only in app.gamenative).
+         app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly = packageName.endsWith(".f7")
+ 
+@@ -128,6 +129,7 @@ class PluviaApp : SplitCompatApplication() {
+ 
+         // Init our datastore preferences.
+         PrefManager.init(this)
++        app.gamenative.f7.F7Defaults.applyOnce(this)
+         app.gamenative.theme.ThemeManager.init(this) { spec -> app.gamenative.ui.theme.preloadThemeFont(spec.fontFile) }
+         app.gamenative.theme.sound.SoundPackManager.init(this)
+         PlayBilling.init(this)
+diff --git a/app/src/main/java/app/gamenative/display/GamescopeServerComponent.java b/app/src/main/java/app/gamenative/display/GamescopeServerComponent.java
+index 50341d5..14f4d25 100644
+--- a/app/src/main/java/app/gamenative/display/GamescopeServerComponent.java
++++ b/app/src/main/java/app/gamenative/display/GamescopeServerComponent.java
+@@ -40,6 +40,7 @@ public class GamescopeServerComponent extends EnvironmentComponent {
+         int rc = GameNativeDrm.nativeInjectorStart(xdgRunDir.getAbsolutePath(), "gamescope-0");
+         if (rc != 0) {
+             Timber.w("GameNativeDrm.nativeInjectorStart failed: $rc");
++            app.gamenative.f7.F7Trace.fail("gamescope input injector", "rc=" + rc, null);
+             return;
+         }
+         // The injector connects to gamescope's wayland socket a moment after it starts; a command sent
+diff --git a/app/src/main/java/app/gamenative/f7/F7Defaults.kt b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+new file mode 100644
+index 0000000..e984ebe
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Defaults.kt
+@@ -0,0 +1,93 @@
++package app.gamenative.f7
++
++import android.content.Context
++import app.gamenative.PrefManager
++import com.winlator.container.Container
++import com.winlator.container.ContainerData
++import com.winlator.contents.ContentProfile
++import com.winlator.contents.ContentsManager
++import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
++import timber.log.Timber
++
++/**
++ * F7 defaults, only in the side-by-side build (package ending ".f7").
++ *
++ * - [applyOnce]: once per install, turn on what makes a failed launch readable:
++ *   Settings › Debug › Enable Wine Debug Logs, and the performance overlay.
++ * - [forGtaV]: a new container for GTA V Enhanced (3240220) or Legacy (271590) starts with the
++ *   project's settings (kit/wine/ENHANCED.md step 4), each one only when it can work here.
++ */
++object F7Defaults {
++    const val GTA_V_ENHANCED = 3240220
++    const val GTA_V_LEGACY = 271590
++    private const val F7_WINE = "proton-11.0-2-arm64ec-7014"
++
++    @JvmStatic
++    fun applyOnce(context: Context) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            val prefs = context.getSharedPreferences("f7_defaults", Context.MODE_PRIVATE)
++            if (prefs.getBoolean("applied_v1", false)) return
++            PrefManager.enableWineDebug = true
++            PrefManager.showFps = true
++            prefs.edit().putBoolean("applied_v1", true).apply()
++            Timber.i("F7 defaults applied: Wine debug logs on, performance overlay on")
++        }.onFailure { Timber.w(it, "F7 defaults not applied") }
++    }
++
++    /** Returns [data] with GTA V's settings, and sets the container's FPS limiter to 30. */
++    @JvmStatic
++    fun forGtaV(context: Context, gameId: Int, container: Container, data: ContainerData): ContainerData {
++        if (!context.packageName.endsWith(".f7") || (gameId != GTA_V_ENHANCED && gameId != GTA_V_LEGACY)) return data
++        return runCatching {
++            val contents = ContentsManager(context).apply { syncContents() }
++            val notes = mutableListOf<String>()
++
++            val wine = if (contents.getProfileByEntryName(F7_WINE) != null) F7_WINE else data.wineVersion.also {
++                notes += "Wine $F7_WINE is not installed: kept ${data.wineVersion}"
++            }
++
++            val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", "Turnip Gen8 V30") }
++
++            val dx = KeyValueSet(data.dxwrapperConfig).apply {
++                put("version", "2.4.1-gplasync")
++                put("vkd3dFeatureLevel", "12_0")
++                val vkd3d31 = contents.getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D)
++                    ?.filter { it.verName?.startsWith("3.1") == true }
++                    ?.maxByOrNull { it.verCode }
++                if (vkd3d31 != null) put("vkd3dVersion", "${vkd3d31.verName}-${vkd3d31.verCode}")
++                else notes += "VKD3D 3.1 is not installed: kept ${get("vkd3dVersion")}"
++            }
++
++            val env = EnvVars(data.envVars).apply {
++                put("DXVK_LOG_LEVEL", "info")
++                put("VKD3D_DEBUG", "warn")
++                put("VKD3D_SHADER_DEBUG", "warn")
++            }
++
++            container.putExtra("fpsLimiterEnabled", true)
++            container.putExtra("fpsLimiterTarget", 30)
++
++            val out = data.copy(
++                wineVersion = wine,
++                screenSize = "1280x720",
++                graphicsDriver = "Wrapper",
++                graphicsDriverConfig = driver.toString(),
++                dxwrapper = if (gameId == GTA_V_ENHANCED) "vkd3d" else data.dxwrapper,
++                dxwrapperConfig = dx.toString(),
++                fexcorePreset = "INTERMEDIATE",
++                // GameNative's headless Steam host runs only in the official app; the F7 app uses Valve's client.
++                launchRealSteam = true,
++                launchBionicSteam = false,
++                steamType = Container.STEAM_TYPE_NORMAL,
++                envVars = env.toString(),
++            )
++            F7Trace.step("F7 GTA V defaults", "game=$gameId wine=$wine dx=${out.dxwrapper} ${dx} ${notes.joinToString("; ")}")
++            out
++        }.getOrElse {
++            Timber.w(it, "F7 GTA V defaults not applied")
++            data
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Trace.kt b/app/src/main/java/app/gamenative/f7/F7Trace.kt
+new file mode 100644
+index 0000000..7b2569f
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Trace.kt
+@@ -0,0 +1,147 @@
++package app.gamenative.f7
++
++import android.content.Context
++import android.os.Build
++import android.os.Environment
++import java.io.File
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import java.util.TimeZone
++import timber.log.Timber
++
++/**
++ * F7 launch trace: a plain-text record of every step of a game launch, written where it can be
++ * read on the phone without adb (Download/F7, else the app's external files folder).
++ *
++ * - `launch-trace.txt`: one timestamped line per launch step, the command line, exit codes and
++ *   the reason the session ended. The previous launch is kept as `launch-trace.prev.txt`.
++ * - `guest-output.txt`: everything Wine, FEX, gamescope and the game print to stdout/stderr,
++ *   for the current launch (previous launch kept as `guest-output.prev.txt`).
++ *
++ * Only active in the side-by-side F7 build (package ending ".f7"). Never throws.
++ */
++object F7Trace {
++    @Volatile
++    @JvmStatic
++    var enabled: Boolean = false
++        private set
++
++    @Volatile
++    private var dir: File? = null
++    private val lock = Any()
++
++    @Volatile
++    private var t0: Long = System.currentTimeMillis()
++
++    @Volatile
++    @JvmStatic
++    var lastFailure: String? = null
++        private set
++
++    private const val TRACE = "launch-trace.txt"
++    private const val GUEST = "guest-output.txt"
++    private const val GUEST_MAX_BYTES = 32L * 1024 * 1024
++
++    @JvmStatic
++    fun init(context: Context) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            val shared = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "F7")
++            dir = if ((shared.isDirectory || shared.mkdirs()) && shared.canWrite()) shared else context.getExternalFilesDir(null)
++            enabled = dir != null
++        }
++    }
++
++    @JvmStatic
++    fun folder(): File? = dir
++
++    @JvmStatic
++    fun traceFile(): File? = dir?.let { File(it, TRACE) }
++
++    @JvmStatic
++    fun guestFile(): File? = dir?.let { File(it, GUEST) }
++
++    private fun utc(ms: Long): String =
++        SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS 'UTC'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
++
++    /** Starts a new launch record and keeps the previous one as *.prev.txt. */
++    @JvmStatic
++    fun newLaunch(context: Context, what: String) {
++        if (!enabled) return
++        runCatching {
++            synchronized(lock) {
++                val d = dir ?: return
++                for (name in listOf(TRACE, GUEST)) {
++                    val f = File(d, name)
++                    if (f.exists()) f.renameTo(File(d, name.replace(".txt", ".prev.txt")))
++                }
++                t0 = System.currentTimeMillis()
++                lastFailure = null
++                val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
++                File(d, TRACE).writeText(
++                    "F7 launch trace\n" +
++                        "start: ${utc(t0)}\n" +
++                        "app: ${context.packageName} $version\n" +
++                        "device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\n" +
++                        "launch: $what\n" +
++                        "times are seconds since the start\n\n",
++                )
++                File(d, GUEST).writeText("guest output (stdout and stderr of Wine, FEX, gamescope, the game), launch started ${utc(t0)}\n")
++            }
++        }
++    }
++
++    /** One step of the launch: shown in the trace with seconds since the launch started. */
++    @JvmStatic
++    @JvmOverloads
++    fun step(step: String, detail: String = "") {
++        Timber.tag("F7Trace").i("%s %s", step, detail)
++        if (!enabled) return
++        runCatching {
++            synchronized(lock) {
++                val f = traceFile() ?: return
++                val s = String.format(Locale.US, "%8.3f", (System.currentTimeMillis() - t0) / 1000.0)
++                f.appendText("[$s] $step" + (if (detail.isNotEmpty()) ": $detail" else "") + "\n")
++            }
++        }
++    }
++
++    /** A failure: written to the trace marked FAIL and kept for the next screen to show. */
++    @JvmStatic
++    fun fail(what: String, detail: String, error: Throwable? = null) {
++        lastFailure = "$what: $detail" + (error?.let { " (${it.javaClass.simpleName}: ${it.message})" } ?: "")
++        step("FAIL $what", detail + (error?.let { "\n" + it.stackTraceToString().lines().take(25).joinToString("\n") { l -> "          $l" } } ?: ""))
++    }
++
++    /** A line of the guest's stdout or stderr. */
++    @JvmStatic
++    fun guest(line: String) {
++        if (!enabled) return
++        runCatching {
++            synchronized(lock) {
++                val f = guestFile() ?: return
++                if (f.length() > GUEST_MAX_BYTES) return
++                f.appendText(line + "\n")
++            }
++        }
++    }
++
++    /** The last [lines] lines of a file, for the in-app viewer. */
++    @JvmStatic
++    fun tail(file: File?, lines: Int = 400): String {
++        if (file == null || !file.exists()) return "(no file yet: ${file?.path ?: "no F7 folder"})"
++        return runCatching {
++            val all = file.readLines()
++            (if (all.size > lines) listOf("… ${all.size - lines} earlier lines in ${file.path}") else emptyList<String>())
++                .plus(all.takeLast(lines)).joinToString("\n")
++        }.getOrElse { "(cannot read ${file.path}: ${it.message})" }
++    }
++
++    /** The trace and the end of the guest output, in one text for the in-app viewer. */
++    @JvmStatic
++    fun report(): String =
++        "Folder: ${dir?.path ?: "(none)"}\n\n" +
++            "=== launch-trace.txt ===\n" + tail(traceFile(), 300) +
++            "\n\n=== guest-output.txt (last 200 lines) ===\n" + tail(guestFile(), 200)
++}
+diff --git a/app/src/main/java/app/gamenative/ui/PluviaMain.kt b/app/src/main/java/app/gamenative/ui/PluviaMain.kt
+index 9bbb1ff..53f1787 100644
+--- a/app/src/main/java/app/gamenative/ui/PluviaMain.kt
++++ b/app/src/main/java/app/gamenative/ui/PluviaMain.kt
+@@ -2583,6 +2583,8 @@ fun preLaunchApp(
+     isOffline: Boolean = false,
+     bootToContainer: Boolean = false,
+ ) {
++    app.gamenative.f7.F7Trace.newLaunch(context, "appId=$appId")
++    app.gamenative.f7.F7Trace.step("preLaunchApp", "appId=$appId")
+     if (retryCount == 0) UiSoundCues.launch()
+     setLoadingDialogVisible(true)
+     // TODO: add a way to cancel
+diff --git a/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt b/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
+index 222abd4..2b2f109 100644
+--- a/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
++++ b/app/src/main/java/app/gamenative/ui/model/MainViewModel.kt
+@@ -1214,6 +1214,10 @@ class MainViewModel @Inject constructor(
+ 
+             // You could also show an error dialog here if needed
+             Timber.tag("MainViewModel").e("Game launch error: $error")
++            app.gamenative.f7.F7Trace.fail("launch error", error)
++            if (app.gamenative.f7.F7Trace.enabled) {
++                app.gamenative.ui.util.SnackbarManager.show("Launch failed: $error. Settings › Debug › F7 launch trace")
++            }
+         }
+     }
+ 
+diff --git a/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt b/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
+index d959c14..a9d968e 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/settings/SettingsGroupDebug.kt
+@@ -164,6 +164,34 @@ fun SettingsGroupDebug() {
+         }
+     }
+ 
++    /* F7 launch trace viewer (side-by-side build only) */
++    var showF7TraceDialog by rememberSaveable { mutableStateOf(false) }
++    val saveF7TraceContract = rememberLauncherForActivityResult(
++        contract = ActivityResultContracts.CreateDocument("text/plain"),
++    ) { resultUri ->
++        try {
++            resultUri?.let { uri ->
++                context.contentResolver.openOutputStream(uri)?.use { output ->
++                    output.write(app.gamenative.f7.F7Trace.report().toByteArray())
++                }
++            }
++        } catch (e: Exception) {
++            SnackbarManager.show("Failed to save the F7 launch trace")
++        }
++    }
++    if (showF7TraceDialog) {
++        val traceText by produceState("Loading...") {
++            value = withContext(Dispatchers.IO) { app.gamenative.f7.F7Trace.report() }
++        }
++        CrashLogDialog(
++            visible = true,
++            fileName = "F7 launch trace",
++            fileText = traceText,
++            onSave = { saveF7TraceContract.launch("f7-launch-trace.txt") },
++            onDismissRequest = { showF7TraceDialog = false },
++        )
++    }
++
+     if (showWineLogDialog && latestWineLogFile != null) {
+         val wineText by produceState("Loading...", latestWineLogFile) {
+             value = withContext(Dispatchers.IO) { readTail(latestWineLogFile) }
+@@ -178,6 +206,20 @@ fun SettingsGroupDebug() {
+     }
+ 
+     SettingsGroup() {
++        if (app.gamenative.f7.F7Trace.enabled) {
++            SettingsMenuLink(
++                colors = settingsTileColors(),
++                title = { Text(text = "F7 launch trace") },
++                subtitle = {
++                    Text(
++                        text = (app.gamenative.f7.F7Trace.lastFailure?.let { "Last failure: $it\n" } ?: "") +
++                            "Every step of the last launch, its command, exit codes and the game's output. Files: " +
++                            (app.gamenative.f7.F7Trace.folder()?.path ?: "none"),
++                    )
++                },
++                onClick = { showF7TraceDialog = true },
++            )
++        }
+         SettingsMenuLink(
+             colors = settingsTileColors(),
+             title = { Text(text = stringResource(R.string.settings_save_logcat_title)) },
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index bbb66be..b486f0c 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -2578,6 +2578,7 @@ fun XServerScreen(
+                             if (isGamescopeSession) {
+                                 runBlocking {
+                                     var lastPercent = -1
++                                    app.gamenative.f7.F7Trace.step("gamescope payload", "checking")
+                                     GamescopePayload.ensure(context) { progress ->
+                                         val percent = (progress * 100).toInt()
+                                         if (percent != lastPercent) {
+@@ -2612,6 +2613,7 @@ fun XServerScreen(
+ 
+                             changeWineAudioDriver(xServerState.value.audioDriver, container, ImageFs.find(context))
+                             setImagefsContainerVariant(context, container)
++                            app.gamenative.f7.F7Trace.step("setupXEnvironment", "display=${container.displayServer} wine=${container.wineVersion} driver=${container.graphicsDriver} dx=${container.getDXWrapper()}")
+                             PluviaApp.xEnvironment = setupXEnvironment(
+                                 context,
+                                 appId,
+@@ -2696,6 +2698,7 @@ fun XServerScreen(
+                             }
+                         } catch (e: Exception) {
+                             Timber.e(e, "Error during wine setup operations")
++                            app.gamenative.f7.F7Trace.fail("wine setup", e.message ?: e.javaClass.simpleName, e)
+                             try {
+                                 PluviaApp.xEnvironment?.stopEnvironmentComponents()
+                             } catch (cleanupEx: Exception) {
+@@ -4620,6 +4623,7 @@ private fun setupXEnvironment(
+     GuestOutputTail.reset()
+     ProcessHelper.addDebugCallback { line ->
+         GuestOutputTail.append(line)
++        app.gamenative.f7.F7Trace.guest(line)
+         if (captureLogs) {
+             logFile?.appendText(line + "\n")
+         }
+@@ -4901,6 +4905,7 @@ private fun setupXEnvironment(
+             Timber.w("Ignoring termination of a previous game session (status %d)", status)
+             return@Callback
+         }
++        app.gamenative.f7.F7Trace.step("guest program exited", "status=$status")
+         if (status != 0) {
+             Timber.e("Guest program terminated with status: $status")
+             onGameLaunchError?.invoke("Game terminated with error status: $status")
+@@ -5034,13 +5039,16 @@ private fun setupXEnvironment(
+     xServer.winHandler.start()
+     try {
+         immersiveHooks?.windowsVr?.beforeGuestProcessStart()
++        app.gamenative.f7.F7Trace.step("startEnvironmentComponents")
+         environment.startEnvironmentComponents()
++        app.gamenative.f7.F7Trace.step("environment components started")
+         immersiveHooks?.windowsVr?.onEnvironmentStarted()
+         if (container != null && !bootToContainer) {
+             CoroutineScope(Dispatchers.IO).launch { GameFileDetection.ensure(context, container) }
+         }
+     } catch (e: Exception) {
+         Timber.e(e, "Failed to start environment components, cleaning up")
++        app.gamenative.f7.F7Trace.fail("start environment components", e.message ?: e.javaClass.simpleName, e)
+         runCatching { xServer.winHandler.stop() }
+         try {
+             environment.stopEnvironmentComponents()
+@@ -5685,6 +5693,7 @@ private fun exit(
+     reason: String,
+ ) {
+     Timber.i("Exit called: $reason")
++    app.gamenative.f7.F7Trace.step("session end", reason)
+ 
+     if (!isExiting.compareAndSet(false, true)) {
+         Timber.i("Exit already in progress, ignoring duplicate request")
+diff --git a/app/src/main/java/app/gamenative/utils/BootProgress.kt b/app/src/main/java/app/gamenative/utils/BootProgress.kt
+index a5e51c9..be13e88 100644
+--- a/app/src/main/java/app/gamenative/utils/BootProgress.kt
++++ b/app/src/main/java/app/gamenative/utils/BootProgress.kt
+@@ -137,6 +137,7 @@ object BootProgress {
+      * [legacy] overrides the phase's own legacy text for call sites that said something else.
+      */
+     fun phase(next: Phase, detail: String? = null, legacy: String? = next.legacy) {
++        app.gamenative.f7.F7Trace.step("phase " + next.name, detail ?: "")
+         if (!verbose) {
+             legacy?.let { emitLegacy(it) }
+             return
+diff --git a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+index b8000f8..0542aea 100644
+--- a/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
++++ b/app/src/main/java/app/gamenative/utils/ContainerUtils.kt
+@@ -1348,6 +1348,11 @@ object ContainerUtils {
+             }
+         }
+ 
++        // F7: GTA V's settings for a new GTA V container (side-by-side build only).
++        if (gameSource == GameSource.STEAM) {
++            containerData = app.gamenative.f7.F7Defaults.forGtaV(context, extractGameIdFromContainerId(appId), container, containerData)
++        }
++
+         // If custom config is provided, just apply it and return
+         if (customConfig?.dxwrapper != null) {
+             applyToContainer(context, container, containerData)
+diff --git a/app/src/main/java/com/winlator/widget/XServerView.java b/app/src/main/java/com/winlator/widget/XServerView.java
+index ae8c0ed..99d128e 100644
+--- a/app/src/main/java/com/winlator/widget/XServerView.java
++++ b/app/src/main/java/com/winlator/widget/XServerView.java
+@@ -95,7 +95,8 @@ public class XServerView extends SurfaceView implements SurfaceHolder.Callback,
+                 } catch (ErrnoException e) {
+                     Timber.w(e, "Could not set GNDRM_SCANOUT_LAYOUT");
+                 }
+-                GameNativeDrm.nativeStart("gndrm", holder.getSurface(), defaultSize[0], defaultSize[1]);
++                int f7rc = GameNativeDrm.nativeStart("gndrm", holder.getSurface(), defaultSize[0], defaultSize[1]);
++                app.gamenative.f7.F7Trace.step("gamescope DRM daemon start", "rc=" + f7rc + " size=" + defaultSize[0] + "x" + defaultSize[1]);
+             }
+             return;
+         }
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index db1d0fc..90f239f 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -534,6 +534,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         }
+         catch (IllegalStateException e) {
+             Log.e("BionicProgramLauncherComponent", e.getMessage());
++            app.gamenative.f7.F7Trace.fail("container overlay", String.valueOf(e.getMessage()), e);
+             return -1;
+         }
+ 
+@@ -542,6 +543,7 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         }
+ 
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
++        app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+ 
+         String emulator = container.getEmulator();
+ 
+@@ -559,12 +561,15 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         }
+ 
+         // **Maybe remove this: Set execute permissions for box64 if necessary (Glibc/Proot artifact)
++        app.gamenative.f7.F7Trace.step("command", command);
++        app.gamenative.f7.F7Trace.step("working dir", String.valueOf(workingDir != null ? workingDir : rootDir));
+         File box64File = new File(rootDir, "/usr/bin/box64");
+         if (box64File.exists()) {
+             FileUtils.chmod(box64File, 0755);
+         }
+ 
+         return ProcessHelper.exec(command, envVars.toStringArray(), workingDir != null ? workingDir : rootDir, (status) -> {
++            app.gamenative.f7.F7Trace.step("process exited", "status=" + status + (gamescopeMode ? " (gamescope, the parent of Wine)" : ""));
+             synchronized (lock) {
+                 pid = -1;
+             }
+@@ -654,6 +659,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         if (nested != null)
+             envVars.put("GNDRM_SCANOUT_NESTED", nested[0] + "x" + nested[1]);
+ 
++        app.gamenative.f7.F7Trace.step("gamescope files", "bin=" + new File(gsDir, "bin/gamescope").exists() + " shim="
++                + new File(gsDir, "lib/libgndrm_shim.so").exists() + " xwayland=" + new File(gsDir, "bin/Xwayland").exists());
+         Log.i("BionicProgramLauncherComponent", "Gamescope display server active; bin="
+                 + new File(gsDir, "bin/gamescope").exists() + " shim="
+                 + new File(gsDir, "lib/libgndrm_shim.so").exists() + " xwayland="
+-- 
+2.43.0
+

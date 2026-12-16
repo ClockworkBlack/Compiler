@@ -1,0 +1,1199 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 00:05:00 +0000
+Subject: [PATCH] F7: variables and launch arguments in one place, and every
+ test-menu item on every game
+
+The game's menu > Try a set-up (F7 tests) gains two items and loses its last GTA V-only ones.
+
+Variables and launch arguments... (every game): type or paste a whole list of NAME=value
+lines (several on a line, bullets, code marks, a leading "set" or "export" are read; a
+Windows path keeps its backslashes; "NAME=" removes), remove by ticking, set the launch
+arguments in one field, and see what the next Play gets. The same two container fields
+as Edit container > Environment and Edit container > General > Exec Arguments.
+
+This game's program... (games that are not GTA V): the start of the name of the game's
+own program, for the items that wait for the game and not its launcher. Empty means the
+container's program.
+
+Now on every game: Saves... (over save folders the owner ticks once, under the Wine
+user's Documents, My Games, Saved Games and AppData; a snapshot records where each part
+belongs), In-game settings to try... and the aim, 960x540, Cool 30 and FSR 3 guides
+(general wording, nothing read back), Launcher memory... (the page and browser
+processes of any Chromium-based launcher, 60 s after the game's program starts),
+the late-pad test, the game's own FSR 3 arm of Frame generation..., and Low-memory
+graphics as a guide. Only the writer of GTA V's own settings file stays with GTA V.
+
+GTA V's behaviour is unchanged: its program prefix stays GTA5, its guides and its
+save folder are the ones it had.
+---
+ app/src/main/java/app/gamenative/f7/F7Env.kt  | 210 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  74 ++++++
+ .../main/java/app/gamenative/f7/F7FrameGen.kt |  10 +-
+ .../main/java/app/gamenative/f7/F7Guide.kt    |  71 +++++-
+ .../main/java/app/gamenative/f7/F7Memory.kt   |  26 ++-
+ .../main/java/app/gamenative/f7/F7PadHold.kt  |  53 +++--
+ .../main/java/app/gamenative/f7/F7Saves.kt    | 130 +++++++++++
+ .../main/java/app/gamenative/f7/F7Scope.kt    |  74 ++++--
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  29 ++-
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  |  73 ++++++
+ .../java/app/gamenative/f7/F7ScopeTest.kt     |  79 +++++--
+ 11 files changed, 755 insertions(+), 74 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Env.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Env.kt b/app/src/main/java/app/gamenative/f7/F7Env.kt
+new file mode 100644
+index 000000000..63512a608
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Env.kt
+@@ -0,0 +1,210 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.text.InputType
++import android.view.Gravity
++import android.widget.EditText
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: the game's menu › Try a set-up (F7 tests) › Variables and launch arguments…, on every game.
++ * The same two container fields as Edit container › Environment and Edit container › General › Exec
++ * Arguments, with one difference: a whole list can be typed or pasted at once (one NAME=value per line,
++ * or several on a line, bullets and code marks as a chat gives them), and the launch arguments are one
++ * field that takes a wrapped paste. F7EnvRules reads the text; nothing else of the container changes.
++ * Also: the name of the game's own program, which the launcher-memory and pad-timing tests wait for on a
++ * game that is not GTA V.
++ */
++object F7Env {
++    private const val TAG = "F7 variables"
++    const val EXTRA_PROGRAM = "f7GameExe"
++
++    @JvmStatic
++    fun now(container: Container): String = runCatching {
++        F7EnvRules.summary(EnvVars(container.envVars).count(), container.execArgs ?: "")
++    }.getOrDefault("unread")
++
++    private fun field(activity: Activity, text: String, hint: String, lines: Int) = EditText(activity).apply {
++        setText(text)
++        setHint(hint)
++        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
++        minLines = lines
++        maxLines = 12
++        gravity = Gravity.TOP or Gravity.START
++        setHorizontallyScrolling(false)
++        val pad = (16 * activity.resources.displayMetrics.density).toInt()
++        setPadding(pad, pad / 2, pad, pad / 2)
++    }
++
++    private fun change(context: Context, appId: String, block: (Container) -> String) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching { block(ContainerUtils.getOrCreateContainer(context, appId)) }
++                .getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
++    fun show(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++            if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val env = EnvVars(container.envVars)
++            val args = container.execArgs ?: ""
++            val items = arrayOf(
++                "Add or change variables… (type or paste NAME=value lines)",
++                "Remove variables… (${env.count()} now)",
++                "Launch arguments… (now: ${args.ifBlank { "none" }.let { if (it.length > 60) it.take(60) + "…" else it }})",
++                "Show everything the next Play gets",
++            )
++            AlertDialog.Builder(activity)
++                .setTitle("Variables and launch arguments · ${now(container)}")
++                .setItems(items) { _, which ->
++                    when (which) {
++                        0 -> showAdd(context, activity, appId)
++                        1 -> showRemove(context, activity, appId, env)
++                        2 -> showArguments(context, activity, appId, container)
++                        else -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(container)).setPositiveButton("Close", null).show()
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun details(container: Container): String {
++        val env = EnvVars(container.envVars)
++        val names = env.toList()
++        return "Program: ${container.executablePath.ifEmpty { "(the store's own start)" }}\n" +
++            "Launch arguments: ${(container.execArgs ?: "").ifBlank { "none" }}\n\n" +
++            "Variables (${names.size}):\n" + (if (names.isEmpty()) "none" else names.joinToString("\n") { "$it=${env.get(it)}" }) +
++            "\n\nThe app adds its own at launch (the driver, the display server, the tests of this menu); a run's full list is the " +
++            "process.env line of f7-wine.jsonl (Export AI Diagnostics)."
++    }
++
++    private fun showAdd(context: Context, activity: Activity, appId: String) {
++        val input = field(activity, "", "NAME=value, one per line\nNAME= (nothing after the sign) removes it", 5)
++        AlertDialog.Builder(activity)
++            .setTitle("Add or change variables")
++            .setMessage("Type or paste. Several on one line are fine; bullets, code marks and a leading \"set\" or \"export\" are dropped; a Windows path keeps its backslashes.")
++            .setView(input)
++            .setPositiveButton("Apply") { _, _ ->
++                val parsed = F7EnvRules.parse(input.text.toString())
++                if (parsed.set.isEmpty() && parsed.remove.isEmpty()) {
++                    SnackbarManager.show("Nothing to set: no line read as NAME=value." + (if (parsed.rejected.isEmpty()) "" else " Left out: ${parsed.rejected.joinToString(" | ").take(200)}"))
++                    return@setPositiveButton
++                }
++                change(context, appId) { c ->
++                    val data = ContainerUtils.toContainerData(c)
++                    val env = EnvVars(data.envVars)
++                    val gone = parsed.remove.filter { env.has(it) }
++                    gone.forEach { env.remove(it) }
++                    parsed.set.forEach { (name, value) -> env.put(name, value) }
++                    // A shader model typed here is the owner's pick: the once-only removal of GameNative's default leaves it.
++                    if (parsed.set.any { it.first == "VKD3D_SHADER_MODEL" }) c.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
++                    ContainerUtils.applyToContainer(context, c, data.copy(envVars = env.toString()))
++                    F7Trace.step(TAG, "set ${parsed.set.joinToString(" ") { "${it.first}=${it.second}" }}" + (if (gone.isEmpty()) "" else "; removed ${gone.joinToString(" ")}") +
++                        (if (parsed.rejected.isEmpty()) "" else "; left out ${parsed.rejected.size} unclear line(s)"))
++                    val notes = parsed.set.mapNotNull { (name, _) -> F7EnvRules.note(name)?.let { "$name: $it" } }
++                    "${parsed.set.size} variable(s) set" + (if (gone.isEmpty()) "" else ", ${gone.size} removed") + ", from the next Play." +
++                        (if (parsed.rejected.isEmpty()) "" else " Left out as unclear: ${parsed.rejected.joinToString(" | ").take(160)}.") +
++                        (if (notes.isEmpty()) "" else " " + notes.joinToString(". ") + ".")
++                }
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    private fun showRemove(context: Context, activity: Activity, appId: String, env: EnvVars) {
++        val names = env.toList()
++        if (names.isEmpty()) { SnackbarManager.show("This container has no variables of its own."); return }
++        val checked = BooleanArray(names.size)
++        AlertDialog.Builder(activity)
++            .setTitle("Remove variables: tick the ones to take out")
++            .setMultiChoiceItems(names.map { "$it=${env.get(it)}" }.toTypedArray(), checked) { _, which, on -> checked[which] = on }
++            .setPositiveButton("Remove") { _, _ ->
++                val gone = names.filterIndexed { i, _ -> checked[i] }
++                if (gone.isEmpty()) return@setPositiveButton
++                change(context, appId) { c ->
++                    val data = ContainerUtils.toContainerData(c)
++                    val now = EnvVars(data.envVars)
++                    gone.forEach { now.remove(it) }
++                    ContainerUtils.applyToContainer(context, c, data.copy(envVars = now.toString()))
++                    F7Trace.step(TAG, "removed ${gone.joinToString(" ")}")
++                    "Removed ${gone.joinToString(", ")}, from the next Play. GameNative's own defaults are among them if you ticked them: Edit container › Environment puts one back."
++                }
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    private fun showArguments(context: Context, activity: Activity, appId: String, container: Container) {
++        val input = field(activity, container.execArgs ?: "", "what follows the program's name, e.g. -windowed --config \"D:\\my file.ini\"", 3)
++        AlertDialog.Builder(activity)
++            .setTitle("Launch arguments")
++            .setMessage(
++                "Passed to the container's program (${container.executablePath.ifEmpty { "the store's own start" }}) at every Play; the same field as " +
++                    "Edit container › General › Exec Arguments. Keep the quotes around a path with spaces. A runner that takes the game as an argument " +
++                    "(runner.exe run \"S:\\game\\game.exe\" …) needs the runner as the container's program and the rest here.",
++            )
++            .setView(input)
++            .setPositiveButton("Apply") { _, _ ->
++                val value = F7EnvRules.arguments(input.text.toString())
++                change(context, appId) { c ->
++                    val data = ContainerUtils.toContainerData(c)
++                    ContainerUtils.applyToContainer(context, c, data.copy(execArgs = value))
++                    F7Trace.step(TAG, "launch arguments: ${value.ifEmpty { "(none)" }}")
++                    if (value.isEmpty()) "Launch arguments cleared, from the next Play." else "Launch arguments set, from the next Play: $value"
++                }
++            }
++            .setNeutralButton("Clear") { _, _ ->
++                change(context, appId) { c ->
++                    ContainerUtils.applyToContainer(context, c, ContainerUtils.toContainerData(c).copy(execArgs = ""))
++                    F7Trace.step(TAG, "launch arguments: (none)")
++                    "Launch arguments cleared, from the next Play."
++                }
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    /** The name of the game's own program (no path), for the tests that wait for the game on a game that is not GTA V. */
++    @JvmStatic
++    fun program(container: Container): String =
++        F7Scope.programPrefix(F7Tests.gtaV(container), container.getExtra(EXTRA_PROGRAM, ""), container.executablePath ?: "")
++
++    fun showProgram(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++            if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val input = field(activity, container.getExtra(EXTRA_PROGRAM, ""), "e.g. Game.exe (empty: the container's own program)", 1)
++            AlertDialog.Builder(activity)
++                .setTitle("This game's program · now: ${program(container).ifEmpty { "not known" }}")
++                .setMessage(
++                    "Launcher memory… and the late-pad test act once the game itself runs, not its launcher. They know it by the start of its " +
++                        "program's name. Empty: the container's own program. Type a name when the game is started by a launcher or a runner: " +
++                        "the \"F7 wine\" lines of the launch trace list the programs of a run.",
++                )
++                .setView(input)
++                .setPositiveButton("Apply") { _, _ ->
++                    val typed = input.text.toString().trim()
++                    change(context, appId) { c ->
++                        c.putExtra(EXTRA_PROGRAM, typed.ifEmpty { null })
++                        c.saveData()
++                        F7Trace.step(TAG, "game program: ${program(c).ifEmpty { "(not known)" }}")
++                        "The game's program: ${program(c).ifEmpty { "not known: the tests that wait for the game stay off" }}."
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+new file mode 100644
+index 000000000..b68e30e1b
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -0,0 +1,74 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: the rules of the variables and launch-arguments editor (F7Env), kept free of Android so the
++ * unit tests can run them. Text typed or pasted by the owner becomes NAME=value pairs: a chat or a guide
++ * gives them as a bulleted list, several to a line, in code marks, with "set" or "export" in front.
++ */
++object F7EnvRules {
++    private val NAME = Regex("[A-Za-z_][A-Za-z0-9_]*")
++    /** White space that is followed by the next NAME= starts a new pair; any other space belongs to the value. */
++    private val NEXT_PAIR = Regex("\\s+(?=[A-Za-z_][A-Za-z0-9_]*=)")
++    private val LEAD = Regex("^(?:[\\u2022\\u00b7*>-]+\\s*|\\d+[.)]\\s+)+")
++
++    data class Parsed(val set: List<Pair<String, String>>, val remove: List<String>, val rejected: List<String>)
++
++    fun validName(name: String): Boolean = NAME.matches(name)
++
++    private fun unquote(v: String): String {
++        val t = v.trim()
++        return if (t.length >= 2 && (t.first() == '"' && t.last() == '"' || t.first() == '\'' && t.last() == '\'')) t.substring(1, t.length - 1) else t
++    }
++
++    /**
++     * NAME=value sets, NAME= (nothing after the sign) removes. Bullets, numbering, code marks, a leading
++     * "set", "export" or "env", a label before the first pair and quotes around a value are dropped; backslashes stay as typed, so a
++     * Windows path such as S:\data\cache is kept. A later pair for a name wins over an earlier one.
++     */
++    fun parse(text: String): Parsed {
++        val set = LinkedHashMap<String, String>()
++        val remove = LinkedHashSet<String>()
++        val rejected = mutableListOf<String>()
++        for (raw in text.replace("\r", "").split('\n')) {
++            var line = raw.replace("`", "").trim()
++            line = LEAD.replace(line, "").trim()
++            line = line.replace(Regex("^(?:export|set|env|setx)\\s+", RegexOption.IGNORE_CASE), "")
++            if (line.isEmpty()) continue
++            if (!line.contains('=')) { rejected += line; continue }
++            var parts = NEXT_PAIR.split(line)
++            // Words before the first pair: a label ("Environment Variables:") is dropped, anything else makes the
++            // line unclear ("has space=3"), and an unclear line is left out whole rather than guessed at.
++            if (!parts.first().contains('=')) {
++                if (!parts.first().trim().endsWith(":")) { rejected += line; continue }
++                parts = parts.drop(1)
++            }
++            for (part in parts) {
++                val p = part.trim()
++                if (p.isEmpty()) continue
++                val name = p.substringBefore('=').trim()
++                val value = unquote(p.substringAfter('=', ""))
++                if (!validName(name)) { rejected += p; continue }
++                if (value.isEmpty()) { set.remove(name); remove += name } else { remove.remove(name); set[name] = value }
++            }
++        }
++        return Parsed(set.toList(), remove.toList(), rejected)
++    }
++
++    /** Launch arguments on one line: line breaks from a wrapped paste become spaces, code marks go, quotes stay. */
++    fun arguments(text: String): String =
++        text.replace("`", "").replace('\u201c', '"').replace('\u201d', '"').split(Regex("[\\r\\n]+")).joinToString(" ") { it.trim() }.trim()
++
++    /** Variables this build sets or reads itself: changing one by hand is allowed, and said. */
++    fun note(name: String): String? = when (name) {
++        "VKD3D_SHADER_MODEL" -> "also set by DirectX 12 level… › Shader model…; a value typed here is kept"
++        "VKD3D_CONFIG" -> "also set by Graphics parts… › VKD3D-Proton switches…"
++        "TU_DEBUG" -> "GameNative adds nolrz for a \"gen8\" driver whatever this says, unless Turnip LRZ (F7) is On"
++        "DXVK_FRAME_RATE" -> "GameNative takes this one out before launch: use Frame cap…"
++        "WINEDLLOVERRIDES" -> "one entry here applies to every program of the container"
++        else -> null
++    }
++
++    fun summary(count: Int, arguments: String): String =
++        (if (count == 0) "no variables" else if (count == 1) "1 variable" else "$count variables") +
++            ", " + (if (arguments.isBlank()) "no arguments" else "arguments set")
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+index 83c5d5a99..c6ff37f2b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
++++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+@@ -65,8 +65,10 @@ object F7FrameGen {
+             val now = withContext(Dispatchers.IO) {
+                 runCatching { current(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault("off")
+             }
+-            // The game's own FSR 3 arm opens a GTA V guide: any other game gets the arms that name no game.
+-            val arms = arms.filter { F7Scope.frameGenArmShown(it.id, F7Scope.isGtaV(gameId, F7Tests.steam(appId))) }
++            // Every arm on every game: the game's own FSR 3 arm opens GTA V's guide there and a general one elsewhere.
++            val gtaV = F7Scope.isGtaV(gameId, F7Tests.steam(appId))
++            val guideId = F7Scope.guideId("fsrfg", gtaV)
++            val arms = arms.filter { F7Scope.frameGenArmShown(it.id, gtaV) }
+             var picked = arms.indexOfFirst { it.id == now }.coerceAtLeast(0)
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+@@ -79,12 +81,12 @@ object F7FrameGen {
+                             .getOrElse { "Frame generation not changed: ${it.message ?: it.javaClass.simpleName}" }
+                         withContext(Dispatchers.Main) {
+                             SnackbarManager.show(message)
+-                            if (arm.id == "fsr3") F7Guide.guide("fsrfg")?.let { g ->
++                            if (arm.id == "fsr3") F7Guide.guide(guideId)?.let { g ->
+                                 F7Guide.show(activity, g) {
+                                     CoroutineScope(Dispatchers.IO).launch {
+                                         runCatching {
+                                             val c = ContainerUtils.getOrCreateContainer(context, appId)
+-                                            c.putExtra(F7Guide.EXTRA, "fsrfg"); c.saveData()
++                                            c.putExtra(F7Guide.EXTRA, guideId); c.saveData()
+                                         }
+                                     }
+                                     Unit
+diff --git a/app/src/main/java/app/gamenative/f7/F7Guide.kt b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+index dc904bcb2..59e57dfc9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Guide.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Guide.kt
+@@ -37,6 +37,8 @@ object F7Guide {
+ 
+     private const val G = "Pause › Settings › Graphics › "
+     private const val C = "Pause › Settings › Controls › "
++    private const val A = "The game's graphics settings › "
++    private const val I = "The game's controller settings › "
+ 
+     val guides = listOf(
+         Guide(
+@@ -96,6 +98,73 @@ object F7Guide {
+             ),
+             "If Targeting Mode is greyed out, you are not in Story Mode. The app cannot read these back, so close this yourself.",
+         ),
++        // ---- the same guides for any other game: no menu of one game named, nothing read back ----
++        Guide(
++            "any-res540", "Now set the game to match",
++            "The app draws the game at 960x540 and upscales it to 1280x720. The game must render the same size.",
++            listOf(
++                Step(A + "Resolution", "960x540", "If it is not listed, pick the smallest 16:9 size."),
++                Step(A + "Upscaling (FSR, DLSS, XeSS, TAAU)", "Off", "The app's FSR already upscales; two upscalers waste work."),
++                Step(A + "VSync", "Off", "The app's cap paces the frames."),
++            ),
++            "To undo: Back to baseline in the app, then Resolution 1280x720 in the game. The app cannot read this game's settings, so close this yourself.",
++        ),
++        Guide(
++            "any-cool30", "Cool 30: set the game's own upscaling",
++            "If the game has an upscaler, it draws fewer pixels and the phone stays cooler at the same cap.",
++            listOf(
++                Step(A + "Resolution", "1280x720", "The app's screen size."),
++                Step(A + "Upscaling (FSR, XeSS, TAAU)", "Balanced, or Performance", "FSR 2 or 3 if offered. DLSS needs an Nvidia GPU and is greyed out here."),
++                Step(A + "VSync", "Off", "The app's cap paces 30."),
++            ),
++            "A game with no upscaler: lower its render scale or resolution instead. The app cannot read this game's settings, so close this yourself.",
++        ),
++        Guide(
++            "any-fsrfg", "The game's own frame generation (FSR 3)",
++            "Only for a game whose own menu offers FSR 3 frame generation. A compatibility test on a held 30: the game makes every second frame itself. The app's LSFG is off for this.",
++            listOf(
++                Step(A + "Upscaling", "FSR 3, Balanced", "Most games allow FSR frame generation only with FSR upscaling (or native AA) on."),
++                Step(A + "Frame Generation", "FSR 3 (AMD)", "If it is greyed out or missing, the game does not offer it on this GPU: set it back and stop."),
++                Step(A + "VSync", "Off", "The app's cap paces the rendered 30."),
++            ),
++            "AMD's FSR frame generation doubles frames (2x); it has no 3x mode. The app's frame counter then counts generated frames too. Stop at a crash or a frozen picture: " +
++                "More tests › VKD3D one queue is the next try. Turn Frame Generation off in the game before any floor test.",
++        ),
++        Guide(
++            "any-graphics", "In-game settings to try",
++            "Change one per cool session, play the same stretch 10 minutes, then send the trace. Names differ from game to game.",
++            listOf(
++                Step(A + "Upscaling (FSR, XeSS, TAAU)", "Balanced", "Not together with the app's 960x540 test."),
++                Step(A + "Texture quality", "Medium or lower", "Less memory: the phone shares 16 GB between the game, Windows' layers and Android."),
++                Step(A + "Shadow quality", "Low", "Shadows are a large share of the GPU's work."),
++                Step(A + "Anti-aliasing (MSAA)", "Off, or the game's TAA", "MSAA costs a tile-based phone GPU the most."),
++                Step(A + "Draw distance, crowd or traffic density, foliage", "each back by a third", "These load the CPU, which runs through a translator here."),
++                Step(A + "VSync, ray tracing, frame generation", "all Off", "The app's cap paces 30; Turnip has no ray tracing."),
++            ),
++            "The app cannot read this game's settings, so close this yourself.",
++        ),
++        Guide(
++            "any-lowmem", "Low-memory graphics",
++            "For a game that closes by itself after some minutes, or when Memory… shows little free RAM. The app can write these only for GTA V; here they are set in the game.",
++            listOf(
++                Step(A + "Texture quality", "the lowest but one", "Textures are most of a game's graphics memory."),
++                Step(A + "Ray tracing", "Off", "Turnip has none; a game that tries pays in memory and may crash."),
++                Step(A + "Texture streaming budget or VRAM limit", "4 GB or less, if the game has one", "The driver reports about 11 GB, far more than the phone can spare."),
++                Step(A + "Resolution or render scale", "1280x720, scale 100 % or less"),
++            ),
++            "Then in the app: Memory… › stop other apps at Play, and Launcher memory… if a launcher's browser stays beside the game.",
++        ),
++        Guide(
++            "any-aim", "In-game aim settings",
++            "Change one, play the same fight, then the next. Names differ from game to game.",
++            listOf(
++                Step(I + "Aim assist", "On, the strongest", "The surest help at 20–30 fps."),
++                Step(I + "Stick dead zone", "the lowest", "The app's Precise curve already does the dead zone."),
++                Step(I + "Aim and look sensitivity", "about 30–40 %", "Lower if you overshoot."),
++                Step(I + "Aim acceleration", "low or off", "High values speed up the longer you hold."),
++            ),
++            "The app cannot read these back, so close this yourself.",
++        ),
+     )
+ 
+     @JvmStatic fun guide(id: String) = guides.firstOrNull { it.id == id }
+@@ -147,7 +216,7 @@ object F7Guide {
+     fun show(activity: Activity, g: Guide, overGame: (() -> Unit)? = null) {
+         if (activity.isFinishing || activity.isDestroyed) return
+         activity.runOnUiThread {
+-            val scroll = ScrollView(activity).apply { addView(column(activity, g, false, "In the game press Start (the pause menu), then follow each path.").first) }
++            val scroll = ScrollView(activity).apply { addView(column(activity, g, false, if (g.id.startsWith("any-")) "In the game open its settings, then go through each line." else "In the game press Start (the pause menu), then follow each path.").first) }
+             val builder = AlertDialog.Builder(activity).setView(scroll).setPositiveButton("Got it", null)
+             if (overGame != null) builder.setNeutralButton("Show over the game") { _, _ -> overGame() }
+             val dialog = builder.create()
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index b97adb0ae..c89909cf7 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -396,7 +396,7 @@ object F7Memory {
+     }
+ 
+     private fun gameUp(): Boolean = File("/proc").listFiles()?.any { dir ->
+-        dir.name.all { it.isDigit() } && runCatching { File(dir, "comm").readText().trim().startsWith("GTA5", ignoreCase = true) }.getOrDefault(false)
++        dir.name.all { it.isDigit() } && runCatching { F7Scope.isGameProcess(File(dir, "comm").readText().trim(), F7PadHold.gamePrefix, cut = true) }.getOrDefault(false)
+     } == true
+ 
+     /** The memory menu's answer to "who has the memory": this app's tree, the others, and where swap lives. */
+@@ -502,11 +502,20 @@ object F7Memory {
+         }
+     }
+ 
+-    /** The game's menu › Try a GTA V set-up › Launcher memory… One choice per container, from the next Play. */
++    /**
++     * The game's menu › Try a set-up › Launcher memory… One choice per container, from the next Play. On a game that is
++     * not GTA V the same two browser levels act on any launcher built on the Chromium browser (their process names are
++     * Chromium's, not one launcher's); "the launcher too" names Rockstar's program and is left out there.
++     */
+     @JvmStatic
+-    fun showLauncher(context: Context, activity: Activity, appId: String) {
+-        val levels = Launcher.values()
+-        val titles = arrayOf(
++    fun showLauncher(context: Context, activity: Activity, appId: String, gtaV: Boolean = true) {
++        val levels = if (gtaV) Launcher.values().toList() else listOf(Launcher.OFF, Launcher.PAGES, Launcher.BROWSER)
++        val titles = if (!gtaV) arrayOf(
++            "Off · the launcher and its built-in browser stay as they are",
++            "Pages only · ends the browser's page processes 60 s after the game's program starts. The mildest; the browser may load a page again",
++            "The whole browser · also its main, GPU and network processes. The launcher's program and the game are left alone. " +
++                "Not for a game that draws its own menus with a built-in browser: it would lose them",
++        ) else arrayOf(
+             "Off · the launcher and its browser stay as they are (3.4 GB beside the game on 13 Dec)",
+             "Pages only · ends the browser's page processes (about 1.6 GB). The mildest; the browser may load a page again",
+             "The whole browser · ends every SocialClubHelper process: pages, GPU, network and its main process (about 3.4 GB). " +
+@@ -518,10 +527,13 @@ object F7Memory {
+                 runCatching { launcherLevel(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault(Launcher.OFF)
+             }
+             val last = prefs(context).getString(KEY_TRIM_VERDICT, null)
+-            var picked = current.ordinal
++            var picked = levels.indexOf(current)
++            val program = if (gtaV) "" else withContext(Dispatchers.IO) { runCatching { F7Env.program(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault("") }
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+-                .setTitle("Launcher memory: what is ended 60 s after the game starts" + (if (last == null) "" else " · last time, $last"))
++                .setTitle("Launcher memory: what is ended 60 s after the game starts" +
++                    (if (gtaV) "" else if (program.isEmpty()) " · the game's program is not known: set This game's program… first" else " · the game is $program*.exe") +
++                    (if (last == null) "" else " · last time, $last"))
+                 .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
+                 .setPositiveButton("Apply") { _, _ ->
+                     val level = levels.getOrNull(picked) ?: return@setPositiveButton
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 762fddda3..41775bfb2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -3,9 +3,7 @@ package app.gamenative.f7
+ import android.content.Context
+ import android.os.Handler
+ import android.os.Looper
+-import app.gamenative.data.GameSource
+ import app.gamenative.ui.util.SnackbarManager
+-import app.gamenative.utils.ContainerUtils
+ import com.winlator.container.Container
+ import com.winlator.winhandler.OnGetProcessInfoListener
+ import com.winlator.winhandler.WinHandler
+@@ -17,7 +15,9 @@ import java.util.concurrent.atomic.AtomicInteger
+ import timber.log.Timber
+ 
+ /**
+- * F7 build, GTA V only: hold the controller back from the guest until the game itself is running.
++ * F7 build: hold the controller back from the guest until the game itself is running. On GTA V by default;
++ * on any other game only with More tests › padLate, and by the name of its program (F7Env.program). On another
++ * game with Launcher memory… set, the same watcher runs without touching the pad, to tell when the game started.
+  *
+  * With a virtual pad present when Rockstar's launcher starts, its Steam start-up failed twice and the
+  * launcher quit ("Unable to launch game"); with the pad off it went on, and a pad connected in story
+@@ -93,6 +93,10 @@ object F7PadHold {
+     @Volatile var gameSeenAtMs = -1L
+         private set
+ 
++    /** This session's game program, by the start of its name: GTA V's, or what F7Env.program gave. */
++    @Volatile var gamePrefix = "GTA5"
++        private set
++
+     @JvmStatic
+     fun start(context: Context, container: Container, winHandler: WinHandler) {
+         val mine = generation.incrementAndGet()
+@@ -100,18 +104,29 @@ object F7PadHold {
+         runCatching {
+             if (!context.packageName.endsWith(".f7")) return
+             if (container.getExtra(EXTRA, "true") == "false") return
+-            if (ContainerUtils.extractGameSourceFromContainerId(container.id) != GameSource.STEAM) return
+-            val gameId = ContainerUtils.extractGameIdFromContainerId(container.id)
+-            if (gameId != F7Defaults.GTA_V_ENHANCED && gameId != F7Defaults.GTA_V_LEGACY) return
++            val gtaV = F7Tests.gtaV(container)
+             val late = container.getExtra("f7Test.padLate", "") == "true"
++            val prefix = F7Env.program(container)
++            // Any other game: the pad is held only when the owner asked (padLate); the watcher alone runs for launcher memory.
++            val hold = gtaV || late
++            if (!hold && F7Memory.launcherLevel(container) == F7Memory.Launcher.OFF) return
++            if (prefix.isEmpty()) {
++                F7Trace.step("F7 pad hold", "off: this game's program is not known (Try a set-up › This game's program…)")
++                return
++            }
+             val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: if (late) LATE_SECONDS else DEFAULT_SECONDS).coerceIn(0, 600)
+ 
+-            handlerRef = WeakReference(winHandler)
++            gamePrefix = prefix
+             gameSeenAtMs = 0L
+-            inputLogged = false
+-            winHandler.setF7PadHeld(true)
+-            F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after GTA5*.exe starts")
+-            Thread({ watch(mine, winHandler, seconds) }, "F7PadHold").apply { isDaemon = true }.start()
++            if (hold) {
++                handlerRef = WeakReference(winHandler)
++                inputLogged = false
++                winHandler.setF7PadHeld(true)
++                F7Trace.step("F7 pad hold", "on: the controller reaches the game ${seconds}s after $prefix*.exe starts")
++            } else {
++                F7Trace.step("F7 game watch", "waiting for $prefix*.exe (launcher memory acts 60 s after it starts); the controller is not held")
++            }
++            Thread({ watch(mine, winHandler, seconds, prefix, hold) }, "F7PadHold").apply { isDaemon = true }.start()
+         }.onFailure { Timber.w(it, "F7 pad hold not started") }
+     }
+ 
+@@ -121,7 +136,7 @@ object F7PadHold {
+         else names.groupingBy { it }.eachCount().toSortedMap(String.CASE_INSENSITIVE_ORDER).entries
+             .joinToString(", ") { if (it.value > 1) "${it.key} x${it.value}" else it.key }
+ 
+-    private fun watch(mine: Int, winHandler: WinHandler, seconds: Int) {
++    private fun watch(mine: Int, winHandler: WinHandler, seconds: Int, prefix: String, hold: Boolean) {
+         val began = System.currentTimeMillis()
+         var seenAt = 0L
+         var lastKey = ""
+@@ -134,7 +149,7 @@ object F7PadHold {
+                 val now = System.currentTimeMillis()
+                 if (now - began > GIVE_UP_MS) break
+                 val names = processNames(winHandler)
+-                val running = names?.any { it.startsWith("GTA5", ignoreCase = true) } == true
++                val running = names?.any { F7Scope.isGameProcess(it, prefix) } == true
+                 // Which Wine processes exist, every time the set changes (at most one line in 5 s, 60 a session): a launcher
+                 // that stalls shows what it is waiting on (the 10 Dec runs: no GTA5 process after 7 minutes, nothing else known).
+                 val key = summary(names)
+@@ -146,13 +161,19 @@ object F7PadHold {
+                 }
+                 if (!running && !noGameNoted && now - began > 150_000L) {
+                     noGameNoted = true
+-                    F7Trace.step("F7 launcher", "no GTA5 process 150 s after Play; the guest has: $key")
++                    F7Trace.step("F7 launcher", "no $prefix process 150 s after Play; the guest has: $key")
++                    // Any other game: the name is the owner's or the container's program, and may be the wrong one.
++                    if (prefix != "GTA5") Handler(Looper.getMainLooper()).post {
++                        runCatching { SnackbarManager.show("No program named $prefix… has started yet. If the game is up, its program has another name: Try a set-up › This game's program…" + (if (hold) " Hold Select + Start for 2 s to connect the controller now." else "")) }
++                    }
+                 }
+                 if (running) {
+                     if (seenAt == 0L) {
+                         seenAt = now
+                         if (gameSeenAtMs == 0L) gameSeenAtMs = android.os.SystemClock.elapsedRealtime()
+-                        F7Trace.step("F7 pad hold", "game process seen: ${names?.firstOrNull { it.startsWith("GTA5", ignoreCase = true) }}")
++                        F7Trace.step(if (hold) "F7 pad hold" else "F7 game watch", "game process seen: ${names?.firstOrNull { F7Scope.isGameProcess(it, prefix) }}")
++                        // Nothing held: the start time is all this session wanted.
++                        if (!hold) return
+                     }
+                     if (now - seenAt >= seconds * 1000L) {
+                         reason = "the game has run for ${seconds}s"
+@@ -195,7 +216,7 @@ object F7PadHold {
+                         winHandler.setF7PadHeld(false)
+                         inputLogged = false
+                         F7Trace.step("F7 pad hold", "re-plugged ${REPLUG_AFTER_SECONDS}s after release; ${describe(winHandler)}")
+-                        SnackbarManager.show("Controller reconnected. If GTA ignores it, hold Select + Start for 2 s.")
++                        SnackbarManager.show("Controller reconnected. If the game ignores it, hold Select + Start for 2 s.")
+                     }
+                 }, 1500)
+             }.onFailure { Timber.w(it, "F7 pad re-plug failed") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Saves.kt b/app/src/main/java/app/gamenative/f7/F7Saves.kt
+index ca4f5568d..0d068ac31 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Saves.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Saves.kt
+@@ -5,6 +5,7 @@ import android.app.AlertDialog
+ import android.content.Context
+ import app.gamenative.ui.util.SnackbarManager
+ import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
+ import java.io.File
+ import java.text.SimpleDateFormat
+ import java.util.Date
+@@ -22,6 +23,12 @@ import kotlinx.coroutines.withContext
+  * upper layer first and the raw prefix second. It cannot save in the middle of a mission: GTA V
+  * writes a save only at its own save points and autosaves; a snapshot keeps the last one it wrote.
+  * Use it with the game closed. Restore first snapshots the current saves ("before-restore").
++ *
++ * Any other game (patch 0082): the same, over folders the owner ticks once. Windows games keep saves
++ * under the user's Documents, Documents/My Games, Saved Games or AppData; the list offers what the
++ * prefix holds there. A game that saves beside its program, or only to its store's cloud folder, is
++ * not covered. A snapshot records which folder each part came from (folders.txt), so a restore puts
++ * it back there even after the ticks changed.
+  */
+ object F7Saves {
+     private val stamp get() = SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).apply { timeZone = TimeZone.getDefault() }.format(Date())
+@@ -49,6 +56,7 @@ object F7Saves {
+     private fun count(dir: File) = dir.walkTopDown().count { it.isFile }
+ 
+     fun show(context: Context, activity: Activity, appId: String, gameId: Int) {
++        if (!F7Scope.isGtaV(gameId, F7Tests.steam(appId))) { showOther(context, activity, appId); return }
+         CoroutineScope(Dispatchers.Main).launch {
+             val (dirs, snaps) = withContext(Dispatchers.IO) {
+                 val container = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
+@@ -93,4 +101,126 @@ object F7Saves {
+         F7Trace.step("F7 saves", "restored ${snap.name}")
+         return "Restored ${snap.name} (your saves from just now are kept as a 'before-restore' snapshot). In the game: Load Game, pick the newest."
+     }
++
++    // ---- any other game ----
++
++    const val EXTRA_DIRS = "f7SaveDirs"
++    private const val FOLDERS = "folders.txt"
++    /** Above this a ticked folder is most likely a cache or the game itself, not saves. */
++    private const val MAX_MB = 1024L
++
++    /** The users folder of this container's prefix: the overlay's upper layer first, the raw prefix when it is this container's. */
++    private fun usersRoot(context: Context, container: Container): File? {
++        val upper = File(context.filesDir, "imagefs_shared/home/xuser-${container.id}/.wine/drive_c/users")
++        if (upper.isDirectory) return upper
++        return File(container.rootDir, ".wine/drive_c/users").takeIf { it.isDirectory }
++    }
++
++    private fun mb(dir: File) = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() } / (1024 * 1024)
++
++    /** Every folder offered: "user/Documents/My Games/Name" and the like, relative to the users folder. */
++    private fun candidates(root: File): List<String> {
++        val out = mutableListOf<String>()
++        root.listFiles()?.filter { it.isDirectory && !it.name.equals("Public", true) }?.forEach { user ->
++            for (parent in F7Scope.saveParents) {
++                File(user, parent).listFiles()?.filter { it.isDirectory && F7Scope.saveFolderOffered(it.name) && (it.list()?.isNotEmpty() == true) }
++                    ?.forEach { out += "${user.name}/$parent/${it.name}" }
++            }
++        }
++        return out.sorted()
++    }
++
++    private fun showOther(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            class State(val container: Container, val root: File?, val chosen: List<String>, val snaps: List<File>)
++            val st = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    val root = usersRoot(context, c)
++                    val chosen = F7Scope.saveFolders(c.getExtra(EXTRA_DIRS, "")).filter { root != null && File(root, it).isDirectory }
++                    State(c, root, chosen, File(context.filesDir, "f7saves/" + F7Scope.saveStore(c.id)).listFiles()?.filter { it.isDirectory }?.sortedByDescending { it.name } ?: emptyList())
++                }.getOrNull()
++            }
++            if (st == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val items = mutableListOf("Choose the save folders… (${st.chosen.size} ticked)", "Snapshot the saves now")
++            items += st.snaps.map { "Restore: ${it.name} (${count(it) - 1} files)" }
++            AlertDialog.Builder(activity)
++                .setTitle(if (st.chosen.isEmpty()) "Saves: tick this game's save folders first" else "Saves · ${st.chosen.size} folder(s), game closed")
++                .setItems(items.toTypedArray()) { _, which ->
++                    if (which == 0) { choose(context, activity, appId, st.root, st.chosen); return@setItems }
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val root = st.root ?: return@runCatching "This game's Windows folders do not exist yet: start it once, reach a save point, then come back."
++                            val store = File(context.filesDir, "f7saves/" + F7Scope.saveStore(st.container.id))
++                            if (which == 1) {
++                                if (st.chosen.isEmpty()) "No folder ticked: Choose the save folders… first."
++                                else snapshotOther(root, store, st.chosen, "")
++                            } else restoreOther(root, store, st.snaps[which - 2])
++                        }.getOrElse { "Saves: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun choose(context: Context, activity: Activity, appId: String, root: File?, chosen: List<String>) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val all = withContext(Dispatchers.IO) { if (root == null) emptyList() else (candidates(root) + chosen).distinct().sorted() }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (all.isEmpty()) {
++                SnackbarManager.show("No folders found under this game's Windows user yet: start the game once and reach a save point. A game that saves beside its program is not covered.")
++                return@launch
++            }
++            val checked = BooleanArray(all.size) { all[it] in chosen }
++            AlertDialog.Builder(activity)
++                .setTitle("Tick the folders this game saves to")
++                .setMultiChoiceItems(all.map { it.substringAfter('/') }.toTypedArray(), checked) { _, which, on -> checked[which] = on }
++                .setPositiveButton("Apply") { _, _ ->
++                    val picked = all.filterIndexed { i, _ -> checked[i] }
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra(EXTRA_DIRS, picked.joinToString("\n").ifEmpty { null })
++                            c.saveData()
++                            F7Trace.step("F7 saves", "folders: ${picked.joinToString(", ").ifEmpty { "(none)" }}")
++                            if (picked.isEmpty()) "No save folder ticked." else "${picked.size} folder(s) ticked. Snapshot the saves now copies them; use it with the game closed."
++                        }.getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun snapshotOther(root: File, store: File, folders: List<String>, suffix: String): String {
++        val dirs = folders.map { it to File(root, it) }.filter { it.second.isDirectory }
++        if (dirs.isEmpty()) return "None of the ticked folders exists now: choose the save folders again."
++        val size = dirs.sumOf { mb(it.second) }
++        if (size > MAX_MB) return "The ticked folders hold $size MB, more than saves do (limit $MAX_MB MB): one of them is a cache or the game itself. Untick it in Choose the save folders…"
++        val target = File(store, stamp + suffix)
++        target.mkdirs()
++        dirs.forEachIndexed { i, (_, dir) -> dir.copyRecursively(File(target, "$i"), overwrite = true) }
++        File(target, FOLDERS).writeText(dirs.joinToString("\n") { it.first })
++        F7Trace.step("F7 saves", "snapshot ${target.name}: ${count(target) - 1} files, $size MB, from ${dirs.joinToString { it.first.substringAfter('/') }}")
++        return "Snapshot ${target.name}: ${count(target) - 1} files, $size MB. Restore it from Saves… whenever a test should start there."
++    }
++
++    private fun restoreOther(root: File, store: File, snap: File): String {
++        val folders = F7Scope.saveFolders(runCatching { File(snap, FOLDERS).readText() }.getOrDefault(""))
++        if (folders.isEmpty()) return "This snapshot does not say where its folders belong (no $FOLDERS): nothing restored."
++        val before = snapshotOther(root, store, folders, " before-restore")
++        if (!before.startsWith("Snapshot") && folders.any { File(root, it).isDirectory }) return "Not restored: the saves of just now could not be kept first. $before"
++        folders.forEachIndexed { i, rel ->
++            val from = File(snap, "$i")
++            if (!from.isDirectory) return@forEachIndexed
++            val dir = File(root, rel)
++            dir.listFiles()?.forEach { it.deleteRecursively() }
++            from.copyRecursively(dir, overwrite = true)
++        }
++        F7Trace.step("F7 saves", "restored ${snap.name}")
++        return "Restored ${snap.name} (your saves from just now are kept as a 'before-restore' snapshot). In the game, load the newest save."
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Scope.kt b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+index 31569e779..3f9379c00 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Scope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+@@ -2,9 +2,11 @@ package app.gamenative.f7
+ 
+ /**
+  * F7 build: which switches of the tests menu (the game's menu › Try a set-up) a game gets. The menu
+- * began as GTA V's; from patch 0077 it is on every game. What reads or writes GTA V's own files, or
+- * Rockstar's launcher, stays with GTA V; the rest names nothing of one game. Pure rules, no Android
+- * classes, so the unit tests can check them.
++ * began as GTA V's; from patch 0077 it is on every game, and from patch 0082 every item is: saves, the
++ * in-game settings guides, launcher memory and the late-pad test work on any game by the name of its
++ * program and the folders it saves to. Only what writes GTA V's own settings file stays with GTA V,
++ * and there the other games get the same steps as a guide. Pure rules, no Android classes, so the
++ * unit tests can check them.
+  */
+ object F7Scope {
+     const val GTA_V_ENHANCED = 3240220
+@@ -17,35 +19,79 @@ object F7Scope {
+     enum class Hub {
+         SETUP, CAP, DRIVER, COOLING, TESTS, SOUND, SAVES, PLAY, DIAGNOSE, GUIDE, BASELINE, COOL30, AIM,
+         LOAD_STEP, PAD_CHECK, MEMORY, FRAME_GEN, FG60, METER, FG_TUNE, LAUNCHER_MEM, LOW_MEM, DX12, GRAPHICS,
++        ENV, PROGRAM,
+     }
+ 
+-    /** Saves, the in-game settings guide, launcher memory and low-memory graphics read GTA V's own files. */
+-    private val gtaOnlyHub = setOf(Hub.SAVES, Hub.GUIDE, Hub.LAUNCHER_MEM, Hub.LOW_MEM)
+-
+     /**
+      * GTA V's DirectX 12 level is fixed by its defaults (feature level 12_0, no shader model override:
+-     * the probe of 2 Dec), so the picker is for the other games.
++     * the probe of 2 Dec), and its program's name is known, so those two pickers are for the other games.
+      */
+-    private val otherOnlyHub = setOf(Hub.DX12)
++    private val otherOnlyHub = setOf(Hub.DX12, Hub.PROGRAM)
+ 
+-    fun hub(gtaV: Boolean): List<Hub> =
+-        Hub.values().filter { if (gtaV) it !in otherOnlyHub else it !in gtaOnlyHub }
++    /** Every item is on every game; GTA V only lacks the two pickers whose answer is fixed for it. */
++    fun hub(gtaV: Boolean): List<Hub> = Hub.values().filter { !gtaV || it !in otherOnlyHub }
+ 
+-    /** Tests that act on Rockstar's launcher, GTA V's settings file or GTA V's process name. */
+-    private val gtaOnlyTests = setOf("launcherTrim", "lowMem", "padLate")
++    /** The one test that writes a game's own settings file, which only GTA V's writer knows. */
++    private val gtaOnlyTests = setOf("lowMem")
+ 
+     fun testShown(id: String, gtaV: Boolean): Boolean = gtaV || id !in gtaOnlyTests
+ 
+     /** A test's title for a game that is not GTA V, where the GTA V wording would mislead; null keeps it. */
+     fun otherTitle(id: String): String? = when (id) {
++        "launcherTrim" -> "Launcher memory, pages only: ends the page processes of the launcher's built-in browser 60 s after the game starts"
++        "padLate" -> "Controller late: the pad reaches the game 90 s after its program starts, and once more 90 s later (for a launcher that fails with a pad present)"
+         "launcherLogs" -> "Start-up logs: Wine's service, process and DLL-load channels in guest-output (for a game or launcher that quits at start)"
+         "res540" -> "Render 960x540, Gamescope's FSR upscales to 1280x720"
+         "vkd3d214" -> "VKD3D 2.14.1 instead of 3.1 (the older DirectX 12 layer)"
+         else -> null
+     }
+ 
+-    /** The game's own FSR 3 arm opens a GTA V guide; the others work on any game. */
+-    fun frameGenArmShown(id: String, gtaV: Boolean): Boolean = gtaV || id != "fsr3"
++    /** Every arm is on every game: the game's own FSR 3 arm opens GTA V's guide there and a general one elsewhere. */
++    @Suppress("UNUSED_PARAMETER")
++    fun frameGenArmShown(id: String, gtaV: Boolean): Boolean = true
++
++    /** A guide's id for this game: GTA V's guides name its menus, the "any-" ones name none. */
++    fun guideId(id: String, gtaV: Boolean): String = if (gtaV || id.startsWith("any-")) id else "any-$id"
++
++    /**
++     * The start of the name of the game's own program, which launcher memory and the late-pad test wait for.
++     * GTA V's is fixed. Elsewhere: what the owner typed, else the container's program; no folders, no ".exe".
++     * Empty when neither is known: those tests then stay off.
++     */
++    fun programPrefix(gtaV: Boolean, typed: String, executablePath: String): String {
++        if (gtaV) return "GTA5"
++        fun base(s: String) = s.trim().trim('"').replace('\\', '/').substringAfterLast('/').trim()
++            .let { if (it.endsWith(".exe", ignoreCase = true)) it.dropLast(4) else it }.trim()
++        return base(typed).ifEmpty { base(executablePath) }
++    }
++
++    /** Whether a Wine process name is the game's: by the prefix, any case. /proc cuts a name at 15 letters. */
++    fun isGameProcess(name: String, prefix: String, cut: Boolean = false): Boolean {
++        val p = if (cut) prefix.take(15) else prefix
++        return p.isNotEmpty() && name.startsWith(p, ignoreCase = true)
++    }
++
++    // ---- saves of a game that is not GTA V: which folders of the Wine user are offered ----
++
++    /** Where Windows games keep saves, under the Wine user's folder; "" is the folder itself. */
++    val saveParents = listOf("Documents", "Documents/My Games", "Saved Games", "AppData/Roaming", "AppData/Local", "AppData/LocalLow")
++
++    private val notSaves = setOf(
++        "my games", "my music", "my pictures", "my videos", "microsoft", "wine", "temp", "packages", "d3dscache", "cache", "caches",
++        "crashdumps", "crashreportclient", "nvidia", "nvidia corporation", "amd", "intel", "mozilla", "google", "cef", "steam",
++    )
++
++    /** A folder under one of [saveParents] is offered unless it is Windows' or Wine's own, a cache, or hidden. */
++    fun saveFolderOffered(name: String): Boolean =
++        name.isNotEmpty() && !name.startsWith(".") && name.lowercase() !in notSaves
++
++    /** The chosen folders as stored in the container: paths under the users folder, one per line, no ".." and no root. */
++    fun saveFolders(stored: String): List<String> =
++        stored.split('\n').map { it.trim().replace('\\', '/').trim('/') }
++            .filter { it.isNotEmpty() && it.split('/').none { part -> part == ".." || part == "." || part.isEmpty() } }.distinct()
++
++    /** A container id as a folder name for its snapshots. */
++    fun saveStore(containerId: String): String = "c-" + containerId.map { if (it.isLetterOrDigit() || it == '-' || it == '_') it else '_' }.joinToString("")
+ 
+     /** Set-up ids: A–F are GTA V's (they also set the driver, the DirectX layer and the Steam route). */
+     val plainSetups = listOf("W1", "W2", "W3", "W4")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index eecb8f989..119899d93 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -119,10 +119,14 @@ object F7Tests {
+         if (activity == null || activity.isFinishing || activity.isDestroyed) return
+         CoroutineScope(Dispatchers.Main).launch {
+             var dx12 = "?"
++            var env = "?"
++            var program = ""
+             val (now, state) = withContext(Dispatchers.IO) {
+                 summary(context, appId) to runCatching {
+                     val c = ContainerUtils.getOrCreateContainer(context, appId)
+                     dx12 = F7Dx12.now(c)
++                    env = F7Env.now(c)
++                    program = F7Env.program(c)
+                     Triple(F7Fg.tuning(c), F7Memory.launcherLevel(c).title, c.getExtra(TEST_PREFIX + F7GameSettings.TEST, "") == "true")
+                 }.getOrDefault(Triple("?", "?", false))
+             }
+@@ -134,10 +138,10 @@ object F7Tests {
+                 F7Scope.Hub.COOLING to ("Cooling method…" to { showCooling(context, activity, appId) }),
+                 F7Scope.Hub.TESTS to ("More tests…" to { showTests(context, activity, appId, gtaV) }),
+                 F7Scope.Hub.SOUND to ("Sound…" to { showSound(context, activity, appId) }),
+-                F7Scope.Hub.SAVES to ("Saves… (snapshot and restore GTA V's saves)" to { F7Saves.show(context, activity, appId, gameId) }),
++                F7Scope.Hub.SAVES to ((if (gtaV) "Saves… (snapshot and restore GTA V's saves)" else "Saves… (snapshot and restore this game's save folders)") to { F7Saves.show(context, activity, appId, gameId) }),
+                 F7Scope.Hub.PLAY to ((if (gtaV) "Play profile (AIO, LRZ on, quiet logs, cap 30, bare phone)" else "Play profile (quiet logs, cap 30, bare phone; the driver stays)") to { profile(context, appId, play = true, gtaV = gtaV) }),
+                 F7Scope.Hub.DIAGNOSE to ("Diagnose profile (the same with every log on)" to { profile(context, appId, play = false, gtaV = gtaV) }),
+-                F7Scope.Hub.GUIDE to ("In-game settings to try…" to { guide(context, activity, appId, "graphics") }),
++                F7Scope.Hub.GUIDE to ("In-game settings to try…" to { guide(context, activity, appId, F7Scope.guideId("graphics", gtaV)) }),
+                 F7Scope.Hub.BASELINE to ((if (gtaV) "Back to baseline (C, V30, cap 30, bare phone, no tests)" else "Back to baseline (cap 30, bare phone, no tests; Wine and the driver stay)") to { baseline(context, appId, gameId, gtaV) }),
+                 F7Scope.Hub.COOL30 to ((if (gtaV) "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)" else "Cool 30 profile (Play + 60 Hz, dim, heat step, early warning)") to { profile(context, appId, play = true, cool = true, gtaV = gtaV) }),
+                 F7Scope.Hub.AIM to ("Controller feel… (finer aiming)" to { showAim(context, activity, appId, gtaV) }),
+@@ -150,14 +154,17 @@ object F7Tests {
+                     Unit
+                 }),
+                 F7Scope.Hub.MEMORY to ("Memory… (free RAM, stop other apps, why a session ended)" to { F7Memory.show(context, activity) }),
+-                F7Scope.Hub.FRAME_GEN to ((if (gtaV) "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)" else "Frame generation… (ours or LSFG: on a held 30)") to { F7FrameGen.show(context, activity, appId, gameId) }),
++                F7Scope.Hub.FRAME_GEN to ("Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)" to { F7FrameGen.show(context, activity, appId, gameId) }),
+                 F7Scope.Hub.FG60 to ("FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)" to { profile(context, appId, play = true, cool = true, frameGen = true, gtaV = gtaV) }),
+                 F7Scope.Hub.METER to ("Frame meter… (fps and smoothness, with and without frame generation; a report to share)" to { F7Meter.show(context, activity, appId) }),
+                 F7Scope.Hub.FG_TUNE to ("F7 frame generation: goal and floor… (now: ${state.first})" to { F7FrameGen.showTuning(context, activity, appId) }),
+-                F7Scope.Hub.LAUNCHER_MEM to ("Launcher memory… (now: ${state.second})" to { F7Memory.showLauncher(context, activity, appId) }),
+-                F7Scope.Hub.LOW_MEM to ("Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…" to { showLowMem(context, activity, appId) }),
++                F7Scope.Hub.LAUNCHER_MEM to ("Launcher memory… (now: ${state.second})" to { F7Memory.showLauncher(context, activity, appId, gtaV) }),
++                F7Scope.Hub.LOW_MEM to (if (gtaV) "Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…" to { showLowMem(context, activity, appId) }
++                    else "Low-memory graphics… (what to set in the game: the app writes only GTA V's settings file)" to { guide(context, activity, appId, "any-lowmem") }),
+                 F7Scope.Hub.DX12 to ("DirectX 12 level… (now: ${dx12})" to { F7Dx12.show(context, activity, appId) }),
+                 F7Scope.Hub.GRAPHICS to ("Graphics parts… (VKD3D 3.2, DXVK 3.2.1, VKD3D switches, wrapper archives)" to { F7Graphics.show(context, activity, appId) }),
++                F7Scope.Hub.ENV to ("Variables and launch arguments… (now: $env)" to { F7Env.show(context, activity, appId) }),
++                F7Scope.Hub.PROGRAM to ("This game's program… (now: ${program.ifEmpty { "not known" }}; launcher memory and the late pad wait for it)" to { F7Env.showProgram(context, activity, appId) }),
+             )
+             val shown = F7Scope.hub(gtaV).mapNotNull { entries[it] }
+             AlertDialog.Builder(activity)
+@@ -265,7 +272,7 @@ object F7Tests {
+                     }
+                     dialog.dismiss()
+                 }
+-                .apply { if (gtaV) setNeutralButton("In-game aim settings") { _, _ -> guide(context, activity, appId, "aim") } }
++                .setNeutralButton("In-game aim settings") { _, _ -> guide(context, activity, appId, F7Scope.guideId("aim", gtaV)) }
+                 .setNegativeButton("Close", null)
+                 .show()
+         }
+@@ -422,8 +429,8 @@ object F7Tests {
+                         val res540 = list.indexOfFirst { it.id == "res540" }
+                         withContext(Dispatchers.Main) {
+                             SnackbarManager.show(message)
+-                            // The 960x540 guide names GTA V's own menus.
+-                            if (gtaV && res540 >= 0 && checked[res540] && !before[res540]) guide(context, activity, appId, "res540", arm = true)
++                            // GTA V's guide names its own menus; any other game gets the general one.
++                            if (res540 >= 0 && checked[res540] && !before[res540]) guide(context, activity, appId, F7Scope.guideId("res540", gtaV), arm = true)
+                         }
+                     }
+                 }
+@@ -615,7 +622,7 @@ object F7Tests {
+                     if (container.getExtra(TEST_PREFIX + "res540", "") == "true") setTest(context, container, tests.first { it.id == "res540" }, false)
+                     listOf("hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
+                     container.putExtra(F7Session.EXTRA_LOAD_STEP, "early")
+-                    if (gtaV) container.putExtra(F7Guide.EXTRA, "cool30")
++                    container.putExtra(F7Guide.EXTRA, F7Scope.guideId("cool30", gtaV))
+                     container.saveData()
+                 }
+                 val fgNote = if (frameGen) " " + F7FrameGen.apply(context, container, F7FrameGen.arms.first { it.id == F7Fg.ARM }) else ""
+@@ -624,12 +631,12 @@ object F7Tests {
+                     (if (gtaV) "${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " else "the driver as it was, ") +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+                     (if (cool && gtaV) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)."
+-                    else if (cool) " 60 Hz, dim, heat step, early warning. If the game has an upscaler (FSR, DLSS off), set it to Performance in its own menu."
++                    else if (cool) " 60 Hz, dim, heat step, early warning. If the game has an upscaler, set it in its own menu (the blue pop-up; it shows over the game too)."
+                     else "") + fgNote
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) {
+                 SnackbarManager.show(message)
+-                if (cool && gtaV) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "cool30") }
++                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, F7Scope.guideId("cool30", gtaV)) }
+             }
+         }
+     }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+new file mode 100644
+index 000000000..294cf259a
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -0,0 +1,73 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7EnvRulesTest {
++    @Test
++    fun aBulletedListFromAChatBecomesPairs() {
++        val p = F7EnvRules.parse(
++            "\u2022 Environment Variables:\n" +
++                "  `APP_DATA_DIR=S:\\Runner\\data` `APP_CACHE_DIR=S:\\Runner\\cache`\n" +
++                "- APP_WORKERS=2\n" +
++                "3. export APP_MODE=\"safe mode\"\n",
++        )
++        assertEquals(
++            listOf("APP_DATA_DIR" to "S:\\Runner\\data", "APP_CACHE_DIR" to "S:\\Runner\\cache", "APP_WORKERS" to "2", "APP_MODE" to "safe mode"),
++            p.set,
++        )
++        assertTrue(p.remove.isEmpty())
++        assertEquals(listOf("Environment Variables:"), p.rejected)
++        // The label and the pairs on one line, as a copied paragraph gives them.
++        assertEquals(listOf("A" to "1", "B" to "x y"), F7EnvRules.parse("\u2022 Environment Variables: `A=1` `B=x y`").set)
++    }
++
++    @Test
++    fun aValueKeepsItsSpacesAndBackslashes() {
++        val p = F7EnvRules.parse("GAME_DIR=C:\\Program Files\\Some Game NEXT=1")
++        assertEquals(listOf("GAME_DIR" to "C:\\Program Files\\Some Game", "NEXT" to "1"), p.set)
++        // A value with an equals sign of its own stays whole.
++        assertEquals(listOf("WINEDLLOVERRIDES" to "dxgi=n,b;d3d11=n"), F7EnvRules.parse("WINEDLLOVERRIDES=dxgi=n,b;d3d11=n").set)
++    }
++
++    @Test
++    fun anEmptyValueRemovesAndALaterPairWins() {
++        val p = F7EnvRules.parse("A=1\nB=\nA=2\nC=3\nC=")
++        assertEquals(listOf("A" to "2"), p.set)
++        assertEquals(listOf("B", "C"), p.remove)
++        val q = F7EnvRules.parse("B=\nB=5")
++        assertEquals(listOf("B" to "5"), q.set)
++        assertTrue(q.remove.isEmpty())
++    }
++
++    @Test
++    fun aBadNameIsRejectedNotGuessed() {
++        val p = F7EnvRules.parse("1ST=1\nGOOD_ONE=yes\nhas space=3\n=4")
++        assertEquals(listOf("GOOD_ONE" to "yes"), p.set)
++        assertEquals(3, p.rejected.size)
++        assertTrue(F7EnvRules.validName("_X9"))
++        assertFalse(F7EnvRules.validName("X-Y"))
++        assertFalse(F7EnvRules.validName(""))
++    }
++
++    @Test
++    fun launchArgumentsBecomeOneLineAndKeepTheirQuotes() {
++        assertEquals(
++            "run \"S:\\game\\program.exe\" --mode small --budget 1800",
++            F7EnvRules.arguments("`run \u201cS:\\game\\program.exe\u201d --mode small`\n   --budget\n1800  "),
++        )
++        assertEquals("", F7EnvRules.arguments("  \n "))
++    }
++
++    @Test
++    fun notesAndTheSummary() {
++        assertNull(F7EnvRules.note("SOMETHING_ELSE"))
++        assertTrue(F7EnvRules.note("DXVK_FRAME_RATE")!!.contains("Frame cap"))
++        assertEquals("no variables, no arguments", F7EnvRules.summary(0, " "))
++        assertEquals("1 variable, arguments set", F7EnvRules.summary(1, "-x"))
++        assertEquals("7 variables, no arguments", F7EnvRules.summary(7, ""))
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+index a9a00b33d..a670ddfb2 100644
+--- a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+@@ -30,41 +30,78 @@ class F7ScopeTest {
+     }
+ 
+     @Test
+-    fun gtaVOnlyItemsStayWithGtaV() {
++    fun everyItemIsOnEveryGame() {
+         val other = F7Scope.hub(gtaV = false)
+         val gta = F7Scope.hub(gtaV = true)
+-        for (item in listOf(F7Scope.Hub.SAVES, F7Scope.Hub.GUIDE, F7Scope.Hub.LAUNCHER_MEM, F7Scope.Hub.LOW_MEM)) {
+-            assertFalse("$item", item in other)
++        // Patch 0082: saves, the in-game guide, launcher memory and low-memory graphics are on every game.
++        for (item in listOf(F7Scope.Hub.SAVES, F7Scope.Hub.GUIDE, F7Scope.Hub.LAUNCHER_MEM, F7Scope.Hub.LOW_MEM, F7Scope.Hub.ENV)) {
++            assertTrue("$item", item in other)
+             assertTrue("$item", item in gta)
+         }
+-        // GTA V keeps the 22 items it had, in the same order, then Graphics parts (patch 0080); its DirectX 12
+-        // level is fixed by its defaults.
+-        assertEquals(23, gta.size)
+-        assertEquals(F7Scope.Hub.GRAPHICS, gta.last())
+-        assertFalse(F7Scope.Hub.DX12 in gta)
+-        assertTrue(F7Scope.Hub.GRAPHICS in gta)
+-        assertEquals(F7Scope.Hub.values().toList() - F7Scope.Hub.DX12, gta)
++        assertEquals(F7Scope.Hub.values().toList(), other)
++        // GTA V keeps its items in the same order, then Graphics parts (0080) and Variables (0082). Its DirectX 12
++        // level is fixed by its defaults and its program's name is known, so it lacks those two pickers.
++        assertEquals(24, gta.size)
++        assertEquals(F7Scope.Hub.ENV, gta.last())
++        assertEquals(F7Scope.Hub.values().toList() - F7Scope.Hub.DX12 - F7Scope.Hub.PROGRAM, gta)
+     }
+ 
+     @Test
+-    fun testsThatTouchRockstarOrGtaFilesAreHiddenElsewhere() {
+-        for (id in listOf("launcherTrim", "lowMem", "padLate")) {
+-            assertFalse(id, F7Scope.testShown(id, gtaV = false))
+-            assertTrue(id, F7Scope.testShown(id, gtaV = true))
+-        }
+-        for (id in listOf("quietLogs", "hz60", "dim", "noPrime", "nocb", "runLog", "launcherLogs", "padHud")) {
++    fun onlyTheSettingsFileWriterStaysWithGtaV() {
++        assertFalse(F7Scope.testShown("lowMem", gtaV = false))
++        assertTrue(F7Scope.testShown("lowMem", gtaV = true))
++        for (id in listOf("launcherTrim", "padLate", "quietLogs", "hz60", "dim", "noPrime", "nocb", "runLog", "launcherLogs", "padHud")) {
+             assertTrue(id, F7Scope.testShown(id, gtaV = false))
+         }
+         assertTrue(F7Scope.otherTitle("launcherLogs")!!.startsWith("Start-up logs"))
++        // The two that named Rockstar's launcher or GTA V's program get wording that names neither.
++        for (id in listOf("launcherTrim", "padLate")) {
++            val title = F7Scope.otherTitle(id)!!
++            assertFalse(id, title.contains("Rockstar") || title.contains("GTA"))
++        }
+         assertNull(F7Scope.otherTitle("hz60"))
+     }
+ 
+     @Test
+-    fun frameGenerationArms() {
+-        assertFalse(F7Scope.frameGenArmShown("fsr3", gtaV = false))
+-        assertTrue(F7Scope.frameGenArmShown("fsr3", gtaV = true))
+-        assertTrue(F7Scope.frameGenArmShown("lsfg2", gtaV = false))
+-        assertTrue(F7Scope.frameGenArmShown("off", gtaV = false))
++    fun frameGenerationArmsAndGuides() {
++        for (id in listOf("fsr3", "lsfg2", "lsfg3", "off")) {
++            assertTrue(id, F7Scope.frameGenArmShown(id, gtaV = false))
++            assertTrue(id, F7Scope.frameGenArmShown(id, gtaV = true))
++        }
++        assertEquals("fsrfg", F7Scope.guideId("fsrfg", gtaV = true))
++        assertEquals("any-fsrfg", F7Scope.guideId("fsrfg", gtaV = false))
++        assertEquals("any-lowmem", F7Scope.guideId("any-lowmem", gtaV = false))
++    }
++
++    @Test
++    fun theGamesProgram() {
++        assertEquals("GTA5", F7Scope.programPrefix(true, "Other.exe", "x/y.exe"))
++        assertEquals("Game", F7Scope.programPrefix(false, "", "bin\\x64\\Game.exe"))
++        assertEquals("Game", F7Scope.programPrefix(false, "", "bin/x64/Game.EXE"))
++        // What the owner typed wins over the container's program (a launcher or a runner starts the game).
++        assertEquals("game_master", F7Scope.programPrefix(false, " \"S:\\game\\game_master.exe\" ", "runner.exe"))
++        assertEquals("", F7Scope.programPrefix(false, "", ""))
++        assertTrue(F7Scope.isGameProcess("Game.exe", "Game"))
++        assertTrue(F7Scope.isGameProcess("game-Win64-Shipping.exe", "Game"))
++        assertFalse(F7Scope.isGameProcess("Launcher.exe", "Game"))
++        assertFalse(F7Scope.isGameProcess("anything.exe", ""))
++        // /proc cuts a name at 15 letters: a long prefix is cut the same way.
++        assertTrue(F7Scope.isGameProcess("AVeryLongProgra", "AVeryLongProgramName", cut = true))
++        assertFalse(F7Scope.isGameProcess("AVeryLongProgra", "AVeryLongProgramName"))
++    }
++
++    @Test
++    fun saveFoldersOfAnyGame() {
++        assertTrue("Saved Games" in F7Scope.saveParents)
++        assertTrue(F7Scope.saveFolderOffered("Some Studio"))
++        for (name in listOf("Microsoft", "wine", "Temp", "My Games", ".cache", "D3DSCache", "")) assertFalse(name, F7Scope.saveFolderOffered(name))
++        assertEquals(
++            listOf("xuser/Documents/My Games/A Game", "xuser/Saved Games/B"),
++            F7Scope.saveFolders("xuser/Documents/My Games/A Game\n\n /xuser\\Saved Games\\B/ \nxuser/../../etc\nxuser/Documents/My Games/A Game"),
++        )
++        assertEquals(emptyList<String>(), F7Scope.saveFolders(""))
++        assertEquals("c-STEAM_12345", F7Scope.saveStore("STEAM_12345"))
++        assertEquals("c-a_b_c", F7Scope.saveStore("a/b c"))
+     }
+ 
+     @Test
+-- 
+2.43.0
+

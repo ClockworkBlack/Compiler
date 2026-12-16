@@ -30,7 +30,9 @@ PRIVATE = {
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
     "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
     "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/|/storage/emulated/\d/(?!Download/F7))"),
-    "device serial": re.compile(r"\b(R[A-Z0-9]{10}|serialno[=:]\s*\w+)\b", re.I),
+    # A Samsung serial is an upper-case R and ten capitals or digits, at least one a digit (R5CX…); case
+    # matters, or every 11-letter word that starts with r ("reservation", "resolutions") reads as one.
+    "device serial": re.compile(r"\bR(?=[A-Z]*\d)[A-Z0-9]{10}\b|(?i:serialno)[=:]\s*\w+"),
 }
 
 
@@ -100,7 +102,9 @@ def staged_rows(path: Path):
             continue
         if cells and set("".join(cells)) <= set("-: "):
             continue
-        if cells and STAGED_ID.match(cells[0]):
+        # Only a table whose first column is "ID" defines staged lines; one that lists changes to lines
+        # ("line | change") names IDs without defining them.
+        if cells and header and header[0] == "id" and STAGED_ID.match(cells[0]):
             yield n, dict(zip(header, cells))
 
 

@@ -24,6 +24,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 
 ## Working rules
 
+- **The start rule in [AGENTS.md](AGENTS.md), loaded below, comes first:** the chain, the pool and the web before any analysis, fix or build.
 - **Newer evidence wins.** A measurement from the phone's own logs beats any report. Newer reports beat older ones. Raw Gemini reports (09, 10) are unchecked.
 - **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead].
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
@@ -33,3 +34,5 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **Keep the indexes current.** Every research folder has a `CHAIN-INDEX.md`, written by `python3 kit/f7.py chain index --write`: each file and section against the chain lines that cite it. Run it after editing a report or a link, and read a folder's index before its reports. Beside each index it writes `CHAIN-QUEUE.json`, the sections no chain line cites yet, each with its likely link and whether it is ready to fold in (`python3 kit/f7.py chain queue`).
 - **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`; the source pool: `cd kit/pool/tests && python3 -m unittest` (after `pip install -r kit/pool/requirements.txt`).
 - **Git:** push only to the branch the session is given; open a pull request only when the owner asks.
+
+@AGENTS.md

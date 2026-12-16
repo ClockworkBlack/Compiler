@@ -1,0 +1,226 @@
+From 69e47f3ace50ae120db98f05691b89b6be374065 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7@example.invalid>
+Date: Thu, 10 Dec 2026 03:17:26 +0000
+Subject: [PATCH] F7: report DirectX ray tracing tier 1.1 from acceleration
+ structures and ray queries alone, for drivers without ray-tracing pipelines
+ (Turnip on Adreno 830)
+
+---
+ libs/vkd3d/acceleration_structure.c |  2 +-
+ libs/vkd3d/command.c                | 17 +++++++-------
+ libs/vkd3d/device.c                 | 36 +++++++++++++++++++++++------
+ libs/vkd3d/resource.c               |  4 ++--
+ libs/vkd3d/state.c                  |  4 ++--
+ libs/vkd3d/vkd3d_private.h          |  2 ++
+ 6 files changed, 45 insertions(+), 20 deletions(-)
+
+diff --git a/libs/vkd3d/acceleration_structure.c b/libs/vkd3d/acceleration_structure.c
+index 3d89bf6..a49819a 100644
+--- a/libs/vkd3d/acceleration_structure.c
++++ b/libs/vkd3d/acceleration_structure.c
+@@ -655,7 +655,7 @@ D3D12_GPU_VIRTUAL_ADDRESS vkd3d_get_null_rtas_va(struct d3d12_device *device)
+ 
+     va = vkd3d_atomic_uint64_load_explicit(&device->null_rtas_allocation.va, vkd3d_memory_order_acquire);
+ 
+-    if (va || !d3d12_device_supports_ray_tracing_tier_1_0(device))
++    if (va || !d3d12_device_supports_acceleration_structures(device))
+         goto end;
+ 
+     /* Spinlock is weird here, but it avoids lots of ugly init code
+diff --git a/libs/vkd3d/command.c b/libs/vkd3d/command.c
+index c6f6ee8..f30e5d9 100644
+--- a/libs/vkd3d/command.c
++++ b/libs/vkd3d/command.c
+@@ -6317,7 +6317,7 @@ static void vk_access_and_stage_flags_from_d3d12_resource_state(const struct d3d
+                 *stages |= queue_shader_stages | VK_PIPELINE_STAGE_2_CLEAR_BIT;
+                 *access |= VK_ACCESS_2_SHADER_READ_BIT | VK_ACCESS_2_SHADER_WRITE_BIT | VK_ACCESS_2_TRANSFER_WRITE_BIT;
+                 if ((vk_queue_flags & VK_QUEUE_COMPUTE_BIT) &&
+-                        d3d12_device_supports_ray_tracing_tier_1_0(device))
++                        d3d12_device_supports_acceleration_structures(device))
+                 {
+                     /* UNORDERED_ACCESS state is also used for scratch buffers.
+                      * Acceleration structures cannot transition their state,
+@@ -6330,10 +6330,11 @@ static void vk_access_and_stage_flags_from_d3d12_resource_state(const struct d3d
+ 
+             case D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE:
+                 if ((vk_queue_flags & VK_QUEUE_COMPUTE_BIT) &&
+-                        d3d12_device_supports_ray_tracing_tier_1_0(device))
++                        d3d12_device_supports_acceleration_structures(device))
+                 {
+-                    *stages |= VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR |
+-                            VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR;
++                    *stages |= VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR;
++                    if (d3d12_device_supports_ray_tracing_tier_1_0(device))
++                        *stages |= VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR;
+                     *access |= VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR |
+                             VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR;
+                 }
+@@ -6357,7 +6358,7 @@ static void vk_access_and_stage_flags_from_d3d12_resource_state(const struct d3d
+                 *stages |= queue_shader_stages & ~VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
+                 *access |= VK_ACCESS_2_SHADER_READ_BIT;
+                 if ((vk_queue_flags & VK_QUEUE_COMPUTE_BIT) &&
+-                        d3d12_device_supports_ray_tracing_tier_1_0(device))
++                        d3d12_device_supports_acceleration_structures(device))
+                 {
+                     /* Vertex / index / transform buffer inputs are NON_PIXEL_SHADER_RESOURCES in DXR.
+                      * They access SHADER_READ_BIT in Vulkan, so just need to add the stage. */
+@@ -21679,7 +21680,7 @@ static void STDMETHODCALLTYPE d3d12_command_list_BuildRaytracingAccelerationStru
+     /* NON_PIXEL_SHADER_RESOURCE can be for VBO/IBO/Transfer buffer. */
+     d3d12_command_list_end_transfer_batch(list, true);
+ 
+-    if (!d3d12_device_supports_ray_tracing_tier_1_0(list->device))
++    if (!d3d12_device_supports_acceleration_structures(list->device))
+     {
+         WARN("Acceleration structure is not supported. Calling this is invalid.\n");
+         return;
+@@ -21740,7 +21741,7 @@ static void STDMETHODCALLTYPE d3d12_command_list_EmitRaytracingAccelerationStruc
+     d3d12_command_list_check_render_pass_validation(list, "EmitRaytracingAccelerationStructurePostbuildInfo called within a render pass.\n", true);
+     d3d12_command_list_flush_dgc_batch(list);
+ 
+-    if (!d3d12_device_supports_ray_tracing_tier_1_0(list->device))
++    if (!d3d12_device_supports_acceleration_structures(list->device))
+     {
+         WARN("Acceleration structure is not supported. Calling this is invalid.\n");
+         return;
+@@ -21780,7 +21781,7 @@ static void STDMETHODCALLTYPE d3d12_command_list_CopyRaytracingAccelerationStruc
+     d3d12_command_list_check_render_pass_validation(list, "CopyRaytracingAccelerationStructure called within a render pass.\n", true);
+     d3d12_command_list_flush_dgc_batch(list);
+ 
+-    if (!d3d12_device_supports_ray_tracing_tier_1_0(list->device))
++    if (!d3d12_device_supports_acceleration_structures(list->device))
+     {
+         WARN("Acceleration structure is not supported. Calling this is invalid.\n");
+         return;
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 14ed4f8..18e2d04 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -962,6 +962,12 @@ bool d3d12_device_supports_ray_tracing_tier_1_0(const struct d3d12_device *devic
+             device->d3d12_caps.options5.RaytracingTier >= D3D12_RAYTRACING_TIER_1_0;
+ }
+ 
++bool d3d12_device_supports_acceleration_structures(const struct d3d12_device *device)
++{
++    return device->device_info.acceleration_structure_features.accelerationStructure &&
++            device->d3d12_caps.options5.RaytracingTier >= D3D12_RAYTRACING_TIER_1_0;
++}
++
+ bool d3d12_device_supports_variable_shading_rate_tier_1(struct d3d12_device *device)
+ {
+     const struct vkd3d_physical_device_info *info = &device->device_info;
+@@ -1362,17 +1368,21 @@ static void vkd3d_physical_device_info_init(struct vkd3d_physical_device_info *i
+         vk_prepend_struct(&info->features2, &info->image_view_min_lod_features);
+     }
+ 
+-    if (vulkan_info->KHR_acceleration_structure && vulkan_info->KHR_ray_tracing_pipeline &&
+-        vulkan_info->KHR_deferred_host_operations)
++    /* F7: acceleration structures and ray queries do not need the pipeline extension; chain them alone
++     * (Adreno 830 on Turnip has no VK_KHR_ray_tracing_pipeline). */
++    if (vulkan_info->KHR_acceleration_structure && vulkan_info->KHR_deferred_host_operations)
+     {
+         info->acceleration_structure_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR;
+         info->acceleration_structure_properties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR;
+-        info->ray_tracing_pipeline_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR;
+-        info->ray_tracing_pipeline_properties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR;
+         vk_prepend_struct(&info->features2, &info->acceleration_structure_features);
+-        vk_prepend_struct(&info->features2, &info->ray_tracing_pipeline_features);
+         vk_prepend_struct(&info->properties2, &info->acceleration_structure_properties);
+-        vk_prepend_struct(&info->properties2, &info->ray_tracing_pipeline_properties);
++        if (vulkan_info->KHR_ray_tracing_pipeline)
++        {
++            info->ray_tracing_pipeline_features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR;
++            info->ray_tracing_pipeline_properties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR;
++            vk_prepend_struct(&info->features2, &info->ray_tracing_pipeline_features);
++            vk_prepend_struct(&info->properties2, &info->ray_tracing_pipeline_properties);
++        }
+     }
+ 
+     if (vulkan_info->KHR_ray_query)
+@@ -7978,7 +7988,7 @@ static void STDMETHODCALLTYPE d3d12_device_GetRaytracingAccelerationStructurePre
+ 
+     TRACE("iface %p, desc %p, info %p!\n", iface, desc, info);
+ 
+-    if (!d3d12_device_supports_ray_tracing_tier_1_0(device))
++    if (!d3d12_device_supports_acceleration_structures(device))
+     {
+         ERR("Acceleration structure is not supported. Calling this is invalid.\n");
+         memset(info, 0, sizeof(*info));
+@@ -9111,6 +9121,18 @@ static D3D12_RAYTRACING_TIER d3d12_device_determine_ray_tracing_tier(struct d3d1
+         }
+     }
+ 
++    /* F7: no ray-tracing pipelines (Turnip on Adreno 830): inline ray tracing only. Report 1.1 when the
++     * acceleration structures, ray queries and the 1.1 vertex formats are there. DispatchRays and state objects
++     * then fail with E_NOTIMPL / DEVICE_REMOVED-free errors (see d3d12_device_supports_ray_tracing_tier_1_0). */
++    if (tier == D3D12_RAYTRACING_TIER_NOT_SUPPORTED && !info->ray_tracing_pipeline_features.rayTracingPipeline &&
++            info->acceleration_structure_features.accelerationStructure && info->ray_query_features.rayQuery &&
++            d3d12_device_supports_rtas_formats(device, required_vbo_formats, ARRAY_SIZE(required_vbo_formats)) &&
++            d3d12_device_supports_rtas_formats(device, required_vbo_formats_tier_11, ARRAY_SIZE(required_vbo_formats_tier_11)))
++    {
++        INFO("DXR 1.1 reported with inline ray tracing only (F7: no ray-tracing pipelines).\n");
++        tier = D3D12_RAYTRACING_TIER_1_1;
++    }
++
+     if (tier == D3D12_RAYTRACING_TIER_1_1 && info->supports_opacity_micromap)
+     {
+         INFO("DXR 1.2 support enabled.\n");
+diff --git a/libs/vkd3d/resource.c b/libs/vkd3d/resource.c
+index 25754b7..a2c3cbe 100644
+--- a/libs/vkd3d/resource.c
++++ b/libs/vkd3d/resource.c
+@@ -230,7 +230,7 @@ HRESULT vkd3d_create_buffer(struct d3d12_device *device,
+                 | VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT;
+     }
+ 
+-    if (d3d12_device_supports_ray_tracing_tier_1_0(device))
++    if (d3d12_device_supports_acceleration_structures(device))
+     {
+         /* Allows us to place GENERIC acceleration structures on top of VkBuffers.
+          * This should only be allowed on non-host visible heaps. UPLOAD / READBACK is banned
+@@ -6704,7 +6704,7 @@ static void vkd3d_create_buffer_srv(vkd3d_cpu_descriptor_va_t desc_va,
+         if (!va)
+             va = vkd3d_get_null_rtas_va(device);
+ 
+-        if (d3d12_device_supports_ray_tracing_tier_1_0(device))
++        if (d3d12_device_supports_acceleration_structures(device))
+         {
+             /* We implement this as a raw VA in the aux buffer. */
+             VkDeviceAddress *raw_addresses = d.heap->raw_va_aux_buffer.host_ptr;
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 1945f15..5da9650 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -1003,7 +1003,7 @@ static HRESULT d3d12_root_signature_init_root_descriptor_tables(struct d3d12_roo
+             vk_mapping->resourceMask = VK_SPIRV_RESOURCE_TYPE_UNIFORM_BUFFER_BIT_EXT |
+                     VK_SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT |
+                     VK_SPIRV_RESOURCE_TYPE_READ_ONLY_STORAGE_BUFFER_BIT_EXT;
+-            if (d3d12_device_supports_ray_tracing_tier_1_0(root_signature->device))
++            if (d3d12_device_supports_acceleration_structures(root_signature->device))
+                 vk_mapping->resourceMask |= VK_SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT;
+ 
+             if (local_root_signature)
+@@ -1724,7 +1724,7 @@ static HRESULT d3d12_root_signature_init_global_mappings(struct d3d12_root_signa
+         mapping->resourceMask = VK_SPIRV_RESOURCE_TYPE_UNIFORM_BUFFER_BIT_EXT |
+                 VK_SPIRV_RESOURCE_TYPE_READ_ONLY_STORAGE_BUFFER_BIT_EXT |
+                 VK_SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT;
+-        if (d3d12_device_supports_ray_tracing_tier_1_0(root_signature->device))
++        if (d3d12_device_supports_acceleration_structures(root_signature->device))
+             mapping->resourceMask |= VK_SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT;
+         mapping->source = VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_CONSTANT_OFFSET_EXT;
+         mapping->descriptorSet = VKD3D_SHADER_GLOBAL_HEAP_VIRTUAL_DESCRIPTOR_SET;
+diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
+index 8024485..6cb6958 100644
+--- a/libs/vkd3d/vkd3d_private.h
++++ b/libs/vkd3d/vkd3d_private.h
+@@ -6249,6 +6249,8 @@ static inline bool d3d12_device_use_ssbo_root_descriptors(struct d3d12_device *d
+ bool d3d12_device_supports_variable_shading_rate_tier_1(struct d3d12_device *device);
+ bool d3d12_device_supports_variable_shading_rate_tier_2(struct d3d12_device *device);
+ bool d3d12_device_supports_ray_tracing_tier_1_0(const struct d3d12_device *device);
++/* F7: acceleration structures and ray queries alone (no ray-tracing pipelines). */
++bool d3d12_device_supports_acceleration_structures(const struct d3d12_device *device);
+ UINT d3d12_determine_shading_rate_image_tile_size(struct d3d12_device *device);
+ bool d3d12_device_supports_required_subgroup_size_for_stage(
+         struct d3d12_device *device, VkShaderStageFlagBits stage);
+-- 
+2.43.0
+

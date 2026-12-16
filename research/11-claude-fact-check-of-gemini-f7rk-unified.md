@@ -19,6 +19,7 @@
 > - "-marm64x" builds of DXVK are unsupported, with no build recipe (corrected by the upstream DXVK research, chapter 15); for VKD3D-Proton too (corrected 3 December 2026: its recipe is in tag v3.1; no release archive of either holds ARM64X DLLs)
 > - The Banana/Swap2 app is GPL-3.0-or-later with an MIT core (corrected 3 December 2026: Banana Native's Android app is GPL-3.0-or-later as a whole; Banana Native design study, 06)
 > - Only GameNative needs our fork and our key (corrected 3 December 2026: Banana Native F7 is a second fork, signed with the owner's key)
+> - A hint session can only hold threads of its own process (in doubt since 14 December 2026: Android 16's service code accepts any thread of the same app; report 15, section 6; untested)
 
 Author: Claude (Anthropic), 30 November 2026. This report checks a Gemini-written document called "F7RK-Unified" (Fold 7 Unified Runtime Kit), which presents itself as an audit of reports 01–09. The document itself is not reproduced here. Its claims are restated in short form as D1–D28 in section 3.
 
@@ -79,7 +80,7 @@ As a high-FPS, unified Fold 7 build blueprint: 30/100 - its core is a package-na
 | D8c | Strip "Optimize" (PR #2363) as cloud telemetry | Partly right | v1.4.1-prerelease notes: "Added Optimize ... in #2363"; Android Authority (19 Nov 2026): tied to a $5/month membership after three games; what it uploads is unverified | Default it off in the fork; the bigger hygiene issue is the FEX code-page uploads (E5) |
 | D9a | targetSdk 28 to keep exec from app data | Confirmed as GameNative practice | proton-wine and ntsync builds are a "Single SDK 28 build with 16KB page size support" | Track Android's minimum installable targetSdk (risk register) |
 | D9b | Two flavors, standard and com.tencent.ig | Wrong | See D6 | Only the standard flavor |
-| D10a | PerformanceHintManager session over the Wine render thread and the runner thread | Wrong as designed | NDK docs: thread IDs "must be part of this process' thread group"; EINVAL / EPERM otherwise | A session can only live inside the process that owns the threads |
+| D10a | PerformanceHintManager session over the Wine render thread and the runner thread | Wrong as designed | NDK docs: thread IDs "must be part of this process' thread group"; EINVAL / EPERM otherwise | A session can only live inside the process that owns the threads. *In doubt since 14 Dec 2026 ([report 15](15-gameplay-mode-spec-check/README.md), section 6):* Android 16's own service code (`HintManagerService.checkTidValid`, `android-16.0.0_r1`) accepts any thread of the caller's UID and says "tids can belong to different application processes"; Wine and FEX run under the app's UID. Read in the code, not tried on a device |
 | D10b | Poll AThermal_getThermalHeadroom every 2 s | Confirmed approach, already present | GameNative ThermalHeadroom.kt reads getThermalHeadroom(10) (E7) | Reuse it |
 | D10c | 60→40→30→24 "when headroom exceeds 0.85" | Partly right | Divisors of 120 are right for GameNative; 40 and 24 are invalid for the Switch 2 runner (E8); "exceeds 0.85" is a threshold to tune, not a known value | Build per-back-end ladders |
 | D11a | Backport MR 12262 | Already done upstream | E1 | Drop |
@@ -154,7 +155,7 @@ As a high-FPS, unified Fold 7 build blueprint: 30/100 - its core is a package-na
 ### Report 08 items now out of date
 
 - Report 08's claim that no launcher uses ADPF or thermal headroom is wrong. GameNative reads getThermalHeadroom, runs an adaptive cap ladder, has a Samsung Performance SDK driver and sets task affinity without root (E7). Banana-lineage runners already report ADPF work and have a "Keep GPU clock up" option (E8).
-- Report 08's B4/B5 governor items should become patches to GameNative's AdaptiveFpsCap and power-control code, not new modules. A launcher-process ADPF session over game threads is impossible (D10a). Its Vortek advice is now "hide it", as there is no source to rebuild it from.
+- Report 08's B4/B5 governor items should become patches to GameNative's AdaptiveFpsCap and power-control code, not new modules. A launcher-process ADPF session over game threads is impossible (D10a). *In doubt since 14 Dec 2026:* Android 16's code allows threads of the same app's other processes (report 15, section 6); a session from a *different* app, such as a separate launcher, is still refused. Its Vortek advice is now "hide it", as there is no source to rebuild it from.
 - A new finding that none of reports 01–10 has: a GameNative fork found that on a Galaxy S24, SPerf.initialize failed because /system/lib64/libperfsdk.performance.samsung.so "is not accessible for the namespace", so the app silently fell back to a no-op driver. The fix was to declare the library with uses-native-library (niceandeevee/GameNative PR #25, 3 Nov 2026). Whether upstream GameNative declares it was not verified. It is the first thing to check on the Fold 7.
 
 ## 5. Architecture decision

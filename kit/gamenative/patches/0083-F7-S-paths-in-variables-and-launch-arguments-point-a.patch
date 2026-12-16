@@ -1,0 +1,191 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 00:40:00 +0000
+Subject: [PATCH] F7: S: paths in variables and launch arguments point at A:,
+ the game's drive
+
+GameNative mounts a game's own install folder as A: (it starts games as A:\... and sets
+WINEPATH=A:\). A set-up written for another PC often names S:. In Try a set-up (F7 tests)
+> Variables and launch arguments..., a pasted value or launch argument that names an S:
+path gets A: instead, unless the container has an S: drive of its own (Edit container >
+Drives); the message says which changed. A new line, Point S: paths at A:, rewrites what
+the container already holds. Rule tests: F7EnvRulesTest.
+---
+ app/src/main/java/app/gamenative/f7/F7Env.kt  | 45 ++++++++++++++++---
+ .../main/java/app/gamenative/f7/F7EnvRules.kt | 32 +++++++++++++
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  | 15 +++++++
+ 3 files changed, 87 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Env.kt b/app/src/main/java/app/gamenative/f7/F7Env.kt
+index 63512a608..962e00857 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Env.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Env.kt
+@@ -64,6 +64,7 @@ object F7Env {
+                 "Remove variables… (${env.count()} now)",
+                 "Launch arguments… (now: ${args.ifBlank { "none" }.let { if (it.length > 60) it.take(60) + "…" else it }})",
+                 "Show everything the next Play gets",
++                "Point S: paths at A:, the game's drive (now: ${sPaths(container)})",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Variables and launch arguments · ${now(container)}")
+@@ -72,6 +73,7 @@ object F7Env {
+                         0 -> showAdd(context, activity, appId)
+                         1 -> showRemove(context, activity, appId, env)
+                         2 -> showArguments(context, activity, appId, container)
++                        4 -> change(context, appId) { c -> toGameDrive(context, c) }
+                         else -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(container)).setPositiveButton("Close", null).show()
+                     }
+                 }
+@@ -80,6 +82,32 @@ object F7Env {
+         }
+     }
+ 
++    private fun mapped(c: Container) = F7EnvRules.mappedDrives(c.drives ?: "")
++
++    /** How many stored values and whether the arguments name an S: path; "none" when nothing does. */
++    private fun sPaths(c: Container): String {
++        if ('S' in mapped(c)) return "this container has its own S:"
++        val env = EnvVars(c.envVars)
++        val n = env.toList().count { F7EnvRules.namesDrive(env.get(it)) } + if (F7EnvRules.namesDrive(c.execArgs ?: "")) 1 else 0
++        return if (n == 0) "none" else "$n to change"
++    }
++
++    /** Rewrites S: paths in the stored variables and the launch arguments to A:. */
++    private fun toGameDrive(context: Context, c: Container): String {
++        val m = mapped(c)
++        if ('S' in m) return "Nothing changed: this container has an S: drive of its own (Edit container › Drives), so S: paths stay."
++        val data = ContainerUtils.toContainerData(c)
++        val env = EnvVars(data.envVars)
++        val names = env.toList().filter { F7EnvRules.namesDrive(env.get(it)) }
++        names.forEach { env.put(it, F7EnvRules.toGameDrive(env.get(it), m)) }
++        val args = data.execArgs ?: ""
++        val newArgs = F7EnvRules.toGameDrive(args, m)
++        if (names.isEmpty() && newArgs == args) return "No S: path in this container's variables or launch arguments."
++        ContainerUtils.applyToContainer(context, c, data.copy(envVars = env.toString(), execArgs = newArgs))
++        F7Trace.step(TAG, "S: to A: in ${names.joinToString(" ").ifEmpty { "no variable" }}${if (newArgs != args) " and the launch arguments" else ""}")
++        return "Now on A: (the game's own folder): ${(names + if (newArgs != args) listOf("launch arguments") else emptyList()).joinToString(", ")}. From the next Play."
++    }
++
+     private fun details(container: Container): String {
+         val env = EnvVars(container.envVars)
+         val names = env.toList()
+@@ -94,7 +122,8 @@ object F7Env {
+         val input = field(activity, "", "NAME=value, one per line\nNAME= (nothing after the sign) removes it", 5)
+         AlertDialog.Builder(activity)
+             .setTitle("Add or change variables")
+-            .setMessage("Type or paste. Several on one line are fine; bullets, code marks and a leading \"set\" or \"export\" are dropped; a Windows path keeps its backslashes.")
++            .setMessage("Type or paste. Several on one line are fine; bullets, code marks and a leading \"set\" or \"export\" are dropped; a Windows path keeps its backslashes. " +
++                "An S: path becomes A: (the game's own install folder) unless this container has an S: drive.")
+             .setView(input)
+             .setPositiveButton("Apply") { _, _ ->
+                 val parsed = F7EnvRules.parse(input.text.toString())
+@@ -107,7 +136,9 @@ object F7Env {
+                     val env = EnvVars(data.envVars)
+                     val gone = parsed.remove.filter { env.has(it) }
+                     gone.forEach { env.remove(it) }
+-                    parsed.set.forEach { (name, value) -> env.put(name, value) }
++                    val m = mapped(c)
++                    val moved = parsed.set.filter { F7EnvRules.toGameDrive(it.second, m) != it.second }.map { it.first }
++                    parsed.set.forEach { (name, value) -> env.put(name, F7EnvRules.toGameDrive(value, m)) }
+                     // A shader model typed here is the owner's pick: the once-only removal of GameNative's default leaves it.
+                     if (parsed.set.any { it.first == "VKD3D_SHADER_MODEL" }) c.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
+                     ContainerUtils.applyToContainer(context, c, data.copy(envVars = env.toString()))
+@@ -115,6 +146,7 @@ object F7Env {
+                         (if (parsed.rejected.isEmpty()) "" else "; left out ${parsed.rejected.size} unclear line(s)"))
+                     val notes = parsed.set.mapNotNull { (name, _) -> F7EnvRules.note(name)?.let { "$name: $it" } }
+                     "${parsed.set.size} variable(s) set" + (if (gone.isEmpty()) "" else ", ${gone.size} removed") + ", from the next Play." +
++                        (if (moved.isEmpty()) "" else " S: became A: (the game's own folder) in ${moved.joinToString(", ")}.") +
+                         (if (parsed.rejected.isEmpty()) "" else " Left out as unclear: ${parsed.rejected.joinToString(" | ").take(160)}.") +
+                         (if (notes.isEmpty()) "" else " " + notes.joinToString(". ") + ".")
+                 }
+@@ -153,16 +185,19 @@ object F7Env {
+             .setMessage(
+                 "Passed to the container's program (${container.executablePath.ifEmpty { "the store's own start" }}) at every Play; the same field as " +
+                     "Edit container › General › Exec Arguments. Keep the quotes around a path with spaces. A runner that takes the game as an argument " +
+-                    "(runner.exe run \"S:\\game\\game.exe\" …) needs the runner as the container's program and the rest here.",
++                    "(runner.exe run \"A:\\game.exe\" …) needs the runner as the container's program and the rest here. " +
++                    "A: is the game's own install folder; an S: path is changed to A: unless this container has an S: drive.",
+             )
+             .setView(input)
+             .setPositiveButton("Apply") { _, _ ->
+-                val value = F7EnvRules.arguments(input.text.toString())
++                val typed = F7EnvRules.arguments(input.text.toString())
+                 change(context, appId) { c ->
++                    val value = F7EnvRules.toGameDrive(typed, mapped(c))
+                     val data = ContainerUtils.toContainerData(c)
+                     ContainerUtils.applyToContainer(context, c, data.copy(execArgs = value))
+                     F7Trace.step(TAG, "launch arguments: ${value.ifEmpty { "(none)" }}")
+-                    if (value.isEmpty()) "Launch arguments cleared, from the next Play." else "Launch arguments set, from the next Play: $value"
++                    if (value.isEmpty()) "Launch arguments cleared, from the next Play."
++                    else "Launch arguments set, from the next Play: $value" + if (value != typed) " (S: became A:, the game's own folder)" else ""
+                 }
+             }
+             .setNeutralButton("Clear") { _, _ ->
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index b68e30e1b..b34cd9eb8 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -71,4 +71,36 @@ object F7EnvRules {
+     fun summary(count: Int, arguments: String): String =
+         (if (count == 0) "no variables" else if (count == 1) "1 variable" else "$count variables") +
+             ", " + (if (arguments.isBlank()) "no arguments" else "arguments set")
++
++    // ---- the game's drive ----
++
++    /** GameNative mounts the game's own install folder as A: (it starts games as A:\… and sets WINEPATH=A:\). */
++    const val GAME_DRIVE = 'A'
++
++    /** The letters a container's drive list ("D:/path E:/path", Container.getDrives) maps; C: and Z: are Wine's own. */
++    fun mappedDrives(drives: String): Set<Char> {
++        val out = mutableSetOf('C', 'Z', GAME_DRIVE)
++        var i = drives.indexOf(':')
++        while (i > 0) {
++            out += drives[i - 1].uppercaseChar()
++            i = drives.indexOf(':', i + 1)
++        }
++        return out
++    }
++
++    private fun drivePattern(from: Char) =
++        Regex("(^|[\\s\"'=;,(])[" + from.lowercaseChar() + from.uppercaseChar() + "]:(?=[\\\\/\\s\"';,)]|$)")
++
++    /**
++     * A path on drive [from] (S: by default, as a set-up written for another PC gives it) points at the game's drive A:
++     * instead, when the container has no [from] drive of its own. Paths start a value or follow a space, a quote, "=",
++     * ";", "," or "(". Anything else is left as it is.
++     */
++    fun toGameDrive(text: String, mapped: Set<Char>, from: Char = 'S'): String {
++        if (from.uppercaseChar() in mapped) return text
++        return drivePattern(from).replace(text) { it.groupValues[1] + GAME_DRIVE + ":" }
++    }
++
++    /** Whether [text] names a path on drive [from]. */
++    fun namesDrive(text: String, from: Char = 'S'): Boolean = drivePattern(from).containsMatchIn(text)
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 294cf259a..956a79b1d 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -70,4 +70,19 @@ class F7EnvRulesTest {
+         assertEquals("1 variable, arguments set", F7EnvRules.summary(1, "-x"))
+         assertEquals("7 variables, no arguments", F7EnvRules.summary(7, ""))
+     }
++
++    @Test
++    fun sDrivePathsPointAtTheGameDrive() {
++        val mapped = F7EnvRules.mappedDrives("D:/storage/emulated/0/DownloadE:/data/data/app.gamenative/storage")
++        assertEquals(setOf('A', 'C', 'Z', 'D', 'E'), mapped)
++        assertEquals("A:\\Tools\\data", F7EnvRules.toGameDrive("S:\\Tools\\data", mapped))
++        assertEquals("run \"A:\\game\\x.exe\" --budget 1800", F7EnvRules.toGameDrive("run \"S:\\game\\x.exe\" --budget 1800", mapped))
++        assertEquals("--out=A:/a;A:\\b", F7EnvRules.toGameDrive("--out=s:/a;S:\\b", mapped))
++        // Not a drive: a word that ends in s, a URL scheme, "S:" inside a word.
++        assertEquals("BUS:\\x HTTPS://x", F7EnvRules.toGameDrive("BUS:\\x HTTPS://x", mapped))
++        // A container that has an S: drive keeps its paths.
++        assertEquals("S:\\x", F7EnvRules.toGameDrive("S:\\x", F7EnvRules.mappedDrives("S:/mnt/usb")))
++        assertTrue(F7EnvRules.namesDrive("x \"S:\\y\""))
++        assertFalse(F7EnvRules.namesDrive("A:\\y"))
++    }
+ }
+-- 
+2.43.0
+

@@ -1,0 +1,145 @@
+From fe1457e9a03b56a9aee611cdeec8b9b8c7e9c435 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 17:11:09 +0000
+Subject: [PATCH] F7: snapshots of GTA V's saves, to start tests from a chosen
+ save
+
+The test menu gets Saves...: snapshot the game's save folder
+(Documents/Rockstar Games/GTA V.../Profiles under the container's Wine
+user, overlay layer first) and restore any snapshot later, keeping the
+current saves as a 'before-restore' snapshot first. GTA V still writes a
+save only at its save points and autosaves, so a snapshot holds the last
+save the game wrote, not a mid-mission state. Use with the game closed.
+---
+ .../main/java/app/gamenative/f7/F7Saves.kt    | 96 +++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  4 +-
+ 2 files changed, 99 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Saves.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Saves.kt b/app/src/main/java/app/gamenative/f7/F7Saves.kt
+new file mode 100644
+index 000000000..ca4f5568d
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Saves.kt
+@@ -0,0 +1,96 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import java.io.File
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import java.util.TimeZone
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build, GTA V: snapshots of the game's own save folder, so a test can start from a chosen save
++ * again and again (the prologue has no save point). It copies the folder GTA V writes its saves to,
++ * Documents/Rockstar Games/GTA V…/Profiles under the container's Wine user, found in the overlay's
++ * upper layer first and the raw prefix second. It cannot save in the middle of a mission: GTA V
++ * writes a save only at its own save points and autosaves; a snapshot keeps the last one it wrote.
++ * Use it with the game closed. Restore first snapshots the current saves ("before-restore").
++ */
++object F7Saves {
++    private val stamp get() = SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).apply { timeZone = TimeZone.getDefault() }.format(Date())
++
++    private fun saveDirs(context: Context, containerId: String, enhanced: Boolean): List<File> {
++        val roots = listOf(
++            File(context.filesDir, "imagefs_shared/home/xuser-$containerId/.wine/drive_c/users"),
++            File(context.filesDir, "imagefs/home/xuser/.wine/drive_c/users"),
++        )
++        val found = mutableListOf<File>()
++        for (root in roots) {
++            root.listFiles()?.forEach { user ->
++                File(user, "Documents/Rockstar Games").listFiles()?.filter { dir ->
++                    dir.isDirectory && dir.name.startsWith("GTA", true) &&
++                        dir.name.contains("Enhanced", true) == enhanced
++                }?.forEach { game -> found += File(game, "Profiles").takeIf { it.isDirectory } ?: game }
++            }
++            if (found.isNotEmpty()) break
++        }
++        return found
++    }
++
++    private fun store(context: Context, gameId: Int) = File(context.filesDir, "f7saves/$gameId")
++
++    private fun count(dir: File) = dir.walkTopDown().count { it.isFile }
++
++    fun show(context: Context, activity: Activity, appId: String, gameId: Int) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val (dirs, snaps) = withContext(Dispatchers.IO) {
++                val container = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
++                val d = if (container == null) emptyList() else saveDirs(context, container.id, gameId == F7Defaults.GTA_V_ENHANCED)
++                d to (store(context, gameId).listFiles()?.filter { it.isDirectory }?.sortedByDescending { it.name } ?: emptyList())
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            val items = mutableListOf("Snapshot the saves now")
++            items += snaps.map { "Restore: ${it.name} (${count(it)} files)" }
++            AlertDialog.Builder(activity)
++                .setTitle(if (dirs.isEmpty()) "Saves: none found yet (play to a save point first)" else "Saves · ${dirs.size} folder(s), game closed")
++                .setItems(items.toTypedArray()) { _, which ->
++                    CoroutineScope(Dispatchers.IO).launch {
++                        val message = runCatching {
++                            if (dirs.isEmpty()) return@runCatching "No GTA V save folder found: reach a save point or an autosave once, then snapshot."
++                            if (which == 0) snapshot(context, gameId, dirs, "")
++                            else restore(context, gameId, dirs, snaps[which - 1])
++                        }.getOrElse { "Saves: ${it.message ?: it.javaClass.simpleName}" }
++                        withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun snapshot(context: Context, gameId: Int, dirs: List<File>, suffix: String): String {
++        val target = File(store(context, gameId), stamp + suffix)
++        dirs.forEachIndexed { i, dir -> dir.copyRecursively(File(target, "$i"), overwrite = true) }
++        F7Trace.step("F7 saves", "snapshot ${target.name}: ${count(target)} files from ${dirs.joinToString { it.parentFile?.name + "/" + it.name }}")
++        return "Snapshot ${target.name}: ${count(target)} files. Restore it from Saves… whenever a test should start there."
++    }
++
++    private fun restore(context: Context, gameId: Int, dirs: List<File>, snap: File): String {
++        snapshot(context, gameId, dirs, " before-restore")
++        dirs.forEachIndexed { i, dir ->
++            val from = File(snap, "$i")
++            if (!from.isDirectory) return@forEachIndexed
++            dir.listFiles()?.forEach { it.deleteRecursively() }
++            from.copyRecursively(dir, overwrite = true)
++        }
++        F7Trace.step("F7 saves", "restored ${snap.name}")
++        return "Restored ${snap.name} (your saves from just now are kept as a 'before-restore' snapshot). In the game: Load Game, pick the newest."
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 8db5e3db0..8e4299086 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -73,6 +73,7 @@ object F7Tests {
+                 "Cooling method…",
+                 "More tests…",
+                 "Sound…",
++                "Saves… (snapshot and restore GTA V's saves)",
+                 "Back to baseline (C, V30, cap 30, bare phone, no tests)",
+             )
+             AlertDialog.Builder(activity)
+@@ -85,7 +86,8 @@ object F7Tests {
+                         3 -> showCooling(context, activity, appId)
+                         4 -> showTests(context, activity, appId)
+                         5 -> showSound(context, activity, appId)
+-                        6 -> baseline(context, appId, gameId)
++                        6 -> F7Saves.show(context, activity, appId, gameId)
++                        7 -> baseline(context, appId, gameId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+-- 
+2.43.0
+

@@ -1,0 +1,789 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 02:10:00 +0000
+Subject: [PATCH] F7: say which driver Gamescope loads, re-copy stale DirectX
+ DLLs, end leftover processes
+
+In Gamescope mode the payload's ICD (gn-vkshim) replaces the wrapper and loads the
+container's driver itself; when it cannot (a Qualcomm package on a payload before
+20261212.2, a missing file, a failed gate) it runs the payload's own Turnip and says
+so only with GNDRM_LOG_VKSHIM=1. F7Gamescope writes what the session asks for and
+predicts the known refusal, lists the wrapper settings the shim never reads,
+carries Max Device Memory to DXVK_CONFIG dxgi.maxDeviceMemory, reads the driver
+DXVK or VKD3D-Proton names, and writes one verdict line with a notice on a
+fallback. A one-start driver check turns the shim's own log on. Known DirectX 12
+stops (WaveSize 32 on a 64-wide GPU, no single-texel alignment) get a notice that
+says what to do. F7DxFresh copies the DirectX DLLs again when the container's
+copies differ from the picked package's by SHA-256, or a built-in archive comes
+from another app build, and ends orphaned linker64 processes before a session.
+New tests-menu item: Gamescope and the driver.
+---
+ .../main/java/app/gamenative/f7/F7DxFresh.kt  | 106 +++++++++
+ .../java/app/gamenative/f7/F7Gamescope.kt     | 182 +++++++++++++++
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 214 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Scope.kt    |   2 +-
+ .../main/java/app/gamenative/f7/F7Tests.kt    |   1 +
+ .../ui/screen/xserver/XServerScreen.kt        |   9 +-
+ .../BionicProgramLauncherComponent.java       |   2 +
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt | 119 ++++++++++
+ .../java/app/gamenative/f7/F7ScopeTest.kt     |   9 +-
+ 9 files changed, 638 insertions(+), 6 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7DxFresh.kt b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+new file mode 100644
+index 000000000..3d6a2c69e
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+@@ -0,0 +1,106 @@
++package app.gamenative.f7
++
++import android.content.Context
++import com.winlator.container.Container
++import com.winlator.container.ContainerFiles
++import com.winlator.contents.ContentsManager
++import java.io.File
++import java.security.MessageDigest
++
++/**
++ * F7 build: GameNative copies the DirectX DLLs (DXVK, VKD3D-Proton) into a container again only when the picked
++ * name changes ("vkd3d-3.2-0"). A new package under the same name, a rebuilt app with a new built-in archive, or
++ * an overlay container's own copy left from before keeps the old d3d12.dll and d3d12core.dll. This says when
++ * the container's copy is not the package's, so the launch copies them again, and also ends processes earlier
++ * sessions left behind (F7GamescopeRules.leftovers).
++ */
++object F7DxFresh {
++    const val EXTRA_STAMP = "f7DxStamp"
++
++    /**
++     * Whether the container's DLLs must be copied again for [dxwrapper] ("vkd3d-…", "dxvk-…"): an imported package
++     * whose files differ by SHA-256 from the container's copies, or a built-in archive from another app build.
++     */
++    @JvmStatic
++    fun stale(context: Context, container: Container, dxwrapper: String, contentsManager: ContentsManager): Boolean {
++        if (!context.packageName.endsWith(".f7")) return false
++        if (!dxwrapper.startsWith("vkd3d-") && !dxwrapper.startsWith("dxvk-")) return false
++        return runCatching {
++            val profile = contentsManager.getProfileByEntryName(dxwrapper)
++            if (profile != null) {
++                val states = profile.fileList.orEmpty().mapNotNull { f ->
++                    val rel = F7GamescopeRules.prefixPath(f.target) ?: return@mapNotNull null
++                    val source = ContentsManager.getSourceFile(context, profile, f.source)
++                    val target = ContainerFiles.resolve(container, rel)
++                    F7GamescopeRules.DllState(rel, sha(source), sha(target))
++                }
++                val stale = F7GamescopeRules.stale(states)
++                if (stale.isNotEmpty()) F7Trace.step("F7 dx fresh", "$dxwrapper: the container's ${stale.joinToString(", ")} differ from the package's; copying again")
++                stale.isNotEmpty()
++            } else {
++                val stamp = F7GamescopeRules.stamp(dxwrapper, appBuild(context))
++                val before = container.getExtra(EXTRA_STAMP, "")
++                val stale = before.isNotEmpty() && before != stamp
++                if (stale) F7Trace.step("F7 dx fresh", "$dxwrapper: built-in archive from another app build ($before); copying again")
++                stale
++            }
++        }.getOrDefault(false)
++    }
++
++    /** After the DLLs are in place: the stamp the next start compares. */
++    @JvmStatic
++    fun copied(context: Context, container: Container, dxwrapper: String) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching { container.putExtra(EXTRA_STAMP, F7GamescopeRules.stamp(dxwrapper, appBuild(context))) }
++    }
++
++    /**
++     * Before a new session: ends the guest and Gamescope processes earlier sessions left behind (run through
++     * linker64, their parent gone). SIGTERM first, so a wineserver can write its registry, then SIGKILL.
++     */
++    @JvmStatic
++    fun endLeftovers(context: Context) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            val mine = android.os.Process.myPid()
++            val left = F7GamescopeRules.leftovers(procs(), mine)
++            if (left.isEmpty()) return
++            left.forEach { runCatching { android.os.Process.sendSignal(it.pid, 15) } }
++            Thread.sleep(1500)
++            left.filter { File("/proc/${it.pid}").exists() }.forEach { runCatching { android.os.Process.killProcess(it.pid) } }
++            F7Trace.step("F7 leftovers", "ended processes earlier sessions left behind, ${F7GamescopeRules.leftoverLine(left)}")
++        }
++    }
++
++    private fun procs(): List<F7GamescopeRules.Proc> = File("/proc").listFiles().orEmpty().mapNotNull { dir ->
++        val pid = dir.name.toIntOrNull() ?: return@mapNotNull null
++        runCatching {
++            var name = ""
++            var ppid = -1
++            File(dir, "status").forEachLine { line ->
++                when {
++                    line.startsWith("Name:") -> name = line.substringAfter(':').trim()
++                    line.startsWith("PPid:") -> ppid = line.substringAfter(':').trim().toIntOrNull() ?: -1
++                }
++            }
++            val cmd = runCatching { File(dir, "cmdline").readText() }.getOrDefault("")
++            F7GamescopeRules.Proc(pid, ppid, name, cmd.substringBefore('\u0000'), cmd)
++        }.getOrNull()
++    }
++
++    private fun appBuild(context: Context): Long = runCatching {
++        context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
++    }.getOrDefault(0L)
++
++    private fun sha(file: File?): String? {
++        if (file == null || !file.isFile) return null
++        return runCatching {
++            val md = MessageDigest.getInstance("SHA-256")
++            file.inputStream().use { input ->
++                val buf = ByteArray(1 shl 16)
++                while (true) { val n = input.read(buf); if (n <= 0) break; md.update(buf, 0, n) }
++            }
++            md.digest().joinToString("") { "%02x".format(it) }
++        }.getOrNull()
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+new file mode 100644
+index 000000000..346d8b941
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+@@ -0,0 +1,182 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import app.gamenative.display.GamescopePayload
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: which Vulkan driver a Gamescope session really runs, said out loud.
++ *
++ * In Gamescope mode the payload's ICD (gn-vkshim) replaces the wrapper and loads the container's driver itself;
++ * when it cannot, it runs the payload's own Turnip and, by default, says nothing (F7GamescopeRules). This:
++ *  - before the start, writes what the session asks for and predicts the known refusal (a Qualcomm package on a
++ *    payload before 20261212.2), with a notice; lists the wrapper settings that will do nothing; and carries Max
++ *    Device Memory over to DXGI (dxgi.maxDeviceMemory) so the game at least sees the cap;
++ *  - for one start when asked (the tests menu), turns the shim's own log on (GNDRM_LOG_VKSHIM=1, which also logs
++ *    every frame, so never for play) and reads its decision lines;
++ *  - on every start reads the driver DXVK or VKD3D-Proton names, and the lines that end a DirectX 12 start for a
++ *    known reason, and writes one verdict line ("gn-vkshim: loaded custom driver '<path>' -> <driver>" or
++ *    "FALLBACK: …") to the launch trace, with a notice when the driver surely is not the one asked for.
++ * The shim binary is not changed here: that needs the payload of 20261212.2 or later (GameNative #2613).
++ */
++object F7Gamescope {
++    const val EXTRA_CHECK = "f7GsDriverCheck"
++    private const val PREFS = "f7_gamescope"
++
++    @Volatile private var app: Context? = null
++    @Volatile private var session = false
++    @Volatile private var active = false
++    @Volatile private var asked = ""
++    @Volatile private var seen: String? = null
++    @Volatile private var lastVerdict = ""
++    @Volatile private var noticed = false
++    private val decisions = mutableListOf<F7GamescopeRules.Decision>()
++    private val stops = mutableSetOf<String>()
++
++    /** Called by the launcher in Gamescope mode, after GameNative's own Gamescope settings. */
++    @JvmStatic
++    fun applyLaunch(context: Context, container: Container?, envVars: EnvVars) {
++        if (!context.packageName.endsWith(".f7")) return
++        app = context.applicationContext
++        synchronized(decisions) { decisions.clear() }
++        seen = null; lastVerdict = ""; noticed = false; active = true
++        val path = envVars.get("ADRENOTOOLS_DRIVER_PATH").ifEmpty { null }
++        val name = envVars.get("ADRENOTOOLS_DRIVER_NAME").ifEmpty { null }
++        val file = F7GamescopeRules.driverFile(path, name)
++        val exists = file != null && File(file).isFile
++        val ignoredKeys = F7GamescopeRules.wrapperOnly.map { it.first }.filter { key ->
++            val v = envVars.get(key)
++            v.isNotEmpty() && v != "0" && !(key == "WRAPPER_EMULATE_BCN" && v == "1")
++        }
++        val plan = F7GamescopeRules.plan(path, name, exists, GamescopePayload.VERSION, ignoredKeys)
++        asked = plan.asked
++        val vmem = envVars.get("WRAPPER_VMEM_MAX_SIZE").toIntOrNull() ?: 0
++        if (vmem > 0) envVars.put("DXVK_CONFIG", F7GamescopeRules.withMaxDeviceMemory(envVars.get("DXVK_CONFIG"), vmem))
++        val check = container?.getExtra(EXTRA_CHECK, "") == "next"
++        if (check && !envVars.has("GNDRM_LOG_VKSHIM")) envVars.put("GNDRM_LOG_VKSHIM", "1")
++        if (check) runCatching { container?.putExtra(EXTRA_CHECK, null); container?.saveData() }
++        F7Trace.step("F7 gamescope", "payload ${GamescopePayload.VERSION}; driver asked '${plan.asked}' (on the phone: $exists); " +
++            "prediction ${plan.prediction}; shim log ${if (check) "on for this start" else "off"}" +
++            (if (plan.ignored.isEmpty()) "" else "; not applied under Gamescope: " + plan.ignored.joinToString(", ")) +
++            (if (vmem > 0) "; Max Device Memory $vmem MB carried to DXVK_CONFIG dxgi.maxDeviceMemory (what the game sees only)" else ""))
++        when (plan.prediction) {
++            F7GamescopeRules.Prediction.PAYLOAD_TURNIP_KNOWN -> notice(
++                "Gamescope will run its own Turnip, not ${File(plan.asked).parentFile?.name ?: "the Qualcomm driver"}: this app's Gamescope " +
++                    "files (${GamescopePayload.VERSION}) refuse Qualcomm driver packages. For that driver: the game's tests › Gamescope and the driver › Use X11.")
++            F7GamescopeRules.Prediction.PAYLOAD_TURNIP_MISSING_FILE -> notice(
++                "The picked driver's file is not on the phone, so Gamescope will run its own Turnip. Pick the driver again in Edit container › Graphics.")
++            else -> {}
++        }
++    }
++
++    /**
++     * Before every game's start, Gamescope or not: clears what the last session read and ends the processes
++     * earlier sessions left behind (F7DxFresh.endLeftovers).
++     */
++    @JvmStatic
++    fun sessionStart(context: Context) {
++        if (!context.packageName.endsWith(".f7")) return
++        app = context.applicationContext
++        synchronized(decisions) { decisions.clear(); stops.clear() }
++        active = false; session = true
++        F7DxFresh.endLeftovers(context)
++    }
++
++    /** Every line of the session's output: the known DirectX 12 stops always, the driver lines in Gamescope mode. */
++    @JvmStatic
++    fun guestLine(line: String) {
++        if (!session) return
++        F7GamescopeRules.knownStop(line)?.let { why ->
++            val first = synchronized(decisions) { stops.add(why) }
++            if (first) {
++                F7Trace.step("F7 dx12 stop", "${line.trim().take(200)} | $why")
++                notice(why)
++            }
++        }
++        if (!active) return
++        val d = F7GamescopeRules.decision(line)
++        val s = if (d == null) F7GamescopeRules.seenDriver(line) else null
++        if (d == null && s == null) return
++        val decisionsNow = synchronized(decisions) {
++            if (d != null && decisions.size < 40) decisions += d
++            if (s != null && seen == null) seen = s
++            decisions.toList()
++        }
++        val v = F7GamescopeRules.verdict(asked, decisionsNow, seen)
++        if (v == lastVerdict) return
++        lastVerdict = v
++        F7Trace.step("F7 gamescope driver", v)
++        app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()?.putString("last", v)?.apply()
++        val sureMiss = seen?.let { F7GamescopeRules.surelyNotAsked(asked, it) } == true
++        if ((v.startsWith("FALLBACK") || sureMiss) && !noticed) {
++            noticed = true
++            notice("Gamescope did not load your driver: it runs ${seen ?: "its own Turnip"}. " +
++                "To use your driver: the game's tests › Gamescope and the driver › Use X11.")
++        }
++    }
++
++    /** At the end of a session: nothing more to read. */
++    @JvmStatic
++    fun sessionEnd() { active = false; session = false }
++
++    private fun notice(message: String) {
++        runCatching { CoroutineScope(Dispatchers.Main).launch { SnackbarManager.show(message) } }
++    }
++
++    fun show(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++            if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val last = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("last", null) ?: "no Gamescope start read yet"
++            val gs = container.getDisplayServer().equals(Container.DISPLAY_SERVER_GAMESCOPE, ignoreCase = true)
++            val check = container.getExtra(EXTRA_CHECK, "") == "next"
++            val items = arrayOf(
++                if (check) "Driver check: on for the next start (tap to cancel)" else "Driver check for the next start (the shim's own log; slower, so one start only)",
++                "Use X11 for this game (the picked driver always loads; Gamescope's upscaling and HDR go)",
++                "Use Gamescope for this game",
++                "The last start's driver line",
++            )
++            AlertDialog.Builder(activity)
++                .setTitle("Gamescope and the driver · now: ${if (gs) "Gamescope" else "X11"}")
++                .setItems(items) { _, which ->
++                    when (which) {
++                        0 -> change(context, appId) { c ->
++                            c.putExtra(EXTRA_CHECK, if (check) null else "next"); c.saveData()
++                            if (check) "Driver check cancelled." else "The next start logs which driver Gamescope loads. Read it after in this menu or the launch trace."
++                        }
++                        1 -> change(context, appId) { c -> display(context, c, Container.DISPLAY_SERVER_X11) }
++                        2 -> change(context, appId) { c -> display(context, c, Container.DISPLAY_SERVER_GAMESCOPE) }
++                        3 -> AlertDialog.Builder(activity).setTitle("The last Gamescope start").setMessage(last).setPositiveButton("Close", null).show()
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun display(context: Context, container: Container, server: String): String {
++        val data = ContainerUtils.toContainerData(container)
++        ContainerUtils.applyToContainer(context, container, data.copy(displayServer = server))
++        F7Trace.step("F7 gamescope", "display server -> $server")
++        return "Display Server ${if (server == Container.DISPLAY_SERVER_X11) "X11" else "Gamescope"} from the next start " +
++            "(also in Edit container › Graphics › Display Server)."
++    }
++
++    private fun change(context: Context, appId: String, block: (Container) -> String) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching { block(ContainerUtils.getOrCreateContainer(context, appId)) }
++                .getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+new file mode 100644
+index 000000000..9164c7127
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -0,0 +1,214 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: the rules behind F7Gamescope (which driver a Gamescope session really runs), F7DxFresh (stale
++ * DirectX DLLs in a container) and F7Leftovers (processes earlier sessions left behind). Pure, so they test
++ * without Android.
++ *
++ * What they rest on (read at the sources on 15 Dec 2026):
++ *  - In Gamescope mode the launcher points VK_ICD_FILENAMES at the payload's own ICD, gn-vkshim
++ *    (BionicProgramLauncherComponent.applyGamescopeEnv). The wrapper ICD is not loaded at all, so the
++ *    wrapper's settings (WRAPPER_VMEM_MAX_SIZE, BCn emulation, the extension blocklist, the Vulkan version)
++ *    do nothing there; the shim reads only WRAPPER_DEVICE_NAME/ID/VENDOR_ID and WRAPPER_MAX_IMAGE_COUNT.
++ *  - The shim opens the container's driver through libadrenotools from ADRENOTOOLS_DRIVER_PATH and
++ *    ADRENOTOOLS_DRIVER_NAME. When that fails, or the driver fails its gate, it loads the payload's own
++ *    libvulkan_freedreno.so (a Turnip build) and says so only with GNDRM_LOG_VKSHIM=1
++ *    (gamenative-drm icd_shim/src/lib.rs, init_once).
++ *  - Payloads before 20261212.2 refuse a driver with neither VK_KHR_wayland_surface nor
++ *    VK_EXT_headless_surface, which is every packaged Qualcomm driver (vulkan.adreno.so): each process of the
++ *    session then ran the payload's Turnip while the container named the Qualcomm driver (gamenative-drm #85,
++ *    measured on an Odin 3). This build's payload is 20261121.1.
++ */
++object F7GamescopeRules {
++    /** The first payload measured running a Qualcomm package (GameNative #2613: 20261212.2 on an Odin 3, after gamenative-drm #85). */
++    const val PAYLOAD_TAKES_QUALCOMM = "20261212.2"
++
++    /** The library name a packaged Qualcomm driver ships under. */
++    const val QUALCOMM_LIB = "vulkan.adreno.so"
++
++    /** The wrapper's settings that the shim never reads, with what the owner calls them. */
++    val wrapperOnly: List<Pair<String, String>> = listOf(
++        "WRAPPER_VMEM_MAX_SIZE" to "Max Device Memory",
++        "WRAPPER_EMULATE_BCN" to "BCn emulation",
++        "WRAPPER_EXTENSION_BLACKLIST" to "the extension blocklist",
++        "WRAPPER_VK_VERSION" to "the Vulkan version",
++        "WRAPPER_RESOURCE_TYPE" to "the resource type",
++    )
++
++    /** Compares two payload versions of the form yyyymmdd.n; a part that does not read as a number counts as 0. */
++    fun compareVersions(a: String, b: String): Int {
++        val x = a.split('.').map { it.toLongOrNull() ?: 0L }
++        val y = b.split('.').map { it.toLongOrNull() ?: 0L }
++        for (i in 0 until maxOf(x.size, y.size)) {
++            val c = (x.getOrElse(i) { 0L }).compareTo(y.getOrElse(i) { 0L })
++            if (c != 0) return c
++        }
++        return 0
++    }
++
++    /** The driver library the container asks for: path and name joined with exactly one slash; null for none. */
++    fun driverFile(path: String?, name: String?): String? {
++        val p = path?.trim().orEmpty()
++        if (p.isEmpty()) return null
++        val n = name?.trim().orEmpty()
++        return if (n.isEmpty()) p else p.trimEnd('/') + "/" + n
++    }
++
++    /** What the launch knows before the session starts, and what it predicts. */
++    data class Plan(val asked: String, val prediction: Prediction, val ignored: List<String>)
++
++    enum class Prediction { PACKAGE, PAYLOAD_TURNIP_KNOWN, PAYLOAD_TURNIP_MISSING_FILE, SYSTEM_OR_WRAPPER }
++
++    /**
++     * Before the start: which driver the session asks for and what the shim will most likely do with it.
++     * [exists] says whether the driver library is on the phone. [ignoredWrapper] lists the wrapper settings
++     * the container sets, by their keys, which the shim will not read.
++     */
++    fun plan(path: String?, name: String?, exists: Boolean, payload: String, ignoredWrapper: List<String>): Plan {
++        val file = driverFile(path, name)
++        val ignored = wrapperOnly.filter { it.first in ignoredWrapper }.map { it.second }
++        if (file == null) return Plan("the system driver (no adrenotools driver set)", Prediction.SYSTEM_OR_WRAPPER, ignored)
++        val prediction = when {
++            !exists -> Prediction.PAYLOAD_TURNIP_MISSING_FILE
++            file.endsWith("/$QUALCOMM_LIB") && compareVersions(payload, PAYLOAD_TAKES_QUALCOMM) < 0 -> Prediction.PAYLOAD_TURNIP_KNOWN
++            else -> Prediction.PACKAGE
++        }
++        return Plan(file, prediction, ignored)
++    }
++
++    /** One of the shim's decision lines, read from the session's output. */
++    data class Decision(val kind: Kind, val detail: String)
++
++    enum class Kind { LOADED, FALLBACK, REFUSED, SKIPPED, SYSTEM, NONE }
++
++    private val SHIM = Regex("""gn-vkshim:\s*(.*)$""")
++
++    /** Classifies a line of the session's output; null when it is not one of the shim's driver decisions. */
++    fun decision(line: String): Decision? {
++        val m = SHIM.find(line) ?: return null
++        val text = m.groupValues[1].trim()
++        return when {
++            text.startsWith("falling back to payload freedreno") -> Decision(Kind.FALLBACK, text)
++            text.contains("(fallback: package") || text.contains("did not load on this device") -> Decision(Kind.FALLBACK, text)
++            text.startsWith("using adrenotools driver") -> Decision(Kind.LOADED, text)
++            text.startsWith("adrenotools driver") && text.contains("not usable") -> Decision(Kind.REFUSED, text)
++            text.startsWith("adrenotools driver") -> Decision(Kind.LOADED, text)
++            text.contains("skipping adrenotools") || text.startsWith("adrenotools_open_libvulkan") || text.startsWith("dlopen libadrenotools.so failed") ->
++                Decision(Kind.SKIPPED, text)
++            text.contains("using system vulkan driver") || text.contains("using the system vulkan loader") -> Decision(Kind.SYSTEM, text)
++            text.startsWith("no driver selected") -> Decision(Kind.NONE, text)
++            else -> null
++        }
++    }
++
++    /**
++     * A line in which DXVK or VKD3D-Proton names the Vulkan driver it got: a Mesa (Turnip) version, or the
++     * Qualcomm driver. Returns the driver as written, or null.
++     */
++    private val MESA = Regex("""(?i)\b(turnip|freedreno)\b[^\n]*?\bMesa\b[^\n]*?(\d+\.\d+\.\d+[\w.\-]*)""")
++    private val MESA2 = Regex("""(?i)\bMesa\b[^\n]*?\b(turnip|freedreno)\b[^\n]*?(\d+\.\d+\.\d+[\w.\-]*)""")
++    private val QCOM = Regex("""(?i)\bQualcomm\b[^\n]*?(\d+\.\d+\.\d+)""")
++
++    fun seenDriver(line: String): String? {
++        if (line.contains("gn-vkshim:")) return null
++        MESA.find(line)?.let { return "Turnip (Mesa ${it.groupValues[2]})" }
++        MESA2.find(line)?.let { return "Turnip (Mesa ${it.groupValues[2]})" }
++        if (line.contains("driver", ignoreCase = true)) QCOM.find(line)?.let { return "Qualcomm ${it.groupValues[1]}" }
++        return null
++    }
++
++    /** Lines that end a DirectX 12 start for a known reason, with what the owner can do. */
++    fun knownStop(line: String): String? = when {
++        line.contains("Required WaveSize range [32, 32]") ->
++            "The game asked for 32-wide GPU waves; the Adreno runs only 64 (VKD3D-Proton refuses the shader, and the game " +
++                "then crashes). It is the game's own AMD FidelityFX code: turn the game's FSR / FidelityFX upscaling off. " +
++                "No driver or setting gives an Adreno 32-wide waves."
++        line.contains("Lacking support for single texel alignment") ->
++            "VKD3D-Proton 3.2 needs single-texel buffer alignment, which this driver path does not report. Use a Turnip " +
++                "driver (Edit container › Graphics › Graphics Driver Version), or turn Gamescope off for this game."
++        line.contains("Required subgroup size control features are not supported for SM 6.6 WaveSize") ->
++            "The game needs subgroup size control for a shader, which this driver does not offer: use a Turnip driver."
++        else -> null
++    }
++
++    /**
++     * DXVK_CONFIG with dxgi.maxDeviceMemory set to [mb], unless the owner already set it there. DXGI's reported
++     * memory only (what the game sees); the Vulkan heap itself stays the driver's.
++     */
++    fun withMaxDeviceMemory(config: String, mb: Int): String {
++        if (mb <= 0) return config
++        val parts = config.split(';').map { it.trim() }.filter { it.isNotEmpty() }
++        if (parts.any { it.substringBefore('=').trim() == "dxgi.maxDeviceMemory" }) return config
++        return (parts + "dxgi.maxDeviceMemory=$mb").joinToString(";")
++    }
++
++    /** The trace line that answers "which driver did Gamescope load", in the form the task asked for. */
++    fun verdict(asked: String, decisions: List<Decision>, seen: String?): String {
++        val fallback = decisions.firstOrNull { it.kind == Kind.FALLBACK || it.kind == Kind.REFUSED || it.kind == Kind.SKIPPED }
++        val loaded = decisions.firstOrNull { it.kind == Kind.LOADED }
++        val device = seen?.let { " -> $it" } ?: ""
++        return when {
++            fallback != null -> "FALLBACK: asked for '$asked', the shim said: ${fallback.detail}$device"
++            loaded != null -> "gn-vkshim: loaded custom driver '$asked'$device"
++            decisions.any { it.kind == Kind.SYSTEM } -> "system driver through the shim's WSI proxy (asked: '$asked')$device"
++            decisions.any { it.kind == Kind.NONE } -> "NO DRIVER: ${decisions.first { it.kind == Kind.NONE }.detail}"
++            seen != null -> "asked for '$asked'; DXVK or VKD3D-Proton saw $seen (the shim's own lines were off)"
++            else -> "asked for '$asked'; nothing in the output says which driver ran (turn on the Gamescope driver check)"
++        }
++    }
++
++    /** Whether a driver DXVK or VKD3D-Proton saw is surely not the one asked for. */
++    fun surelyNotAsked(asked: String, seen: String): Boolean =
++        asked.endsWith("/$QUALCOMM_LIB") && seen.startsWith("Turnip")
++
++    // ---- Stale DirectX DLLs ----
++
++    /** The DLLs whose copy in the container must match the picked DXVK or VKD3D-Proton package. */
++    val checkedDlls = setOf("d3d12.dll", "d3d12core.dll", "dxgi.dll", "d3d11.dll")
++
++    /**
++     * A package file's target, as ContentsManager writes it ("${system32}/d3d12.dll"), as a path under the prefix
++     * (".wine"), for the DLLs in [checkedDlls]; null for anything else.
++     */
++    fun prefixPath(target: String): String? {
++        val t = target.replace('\\', '/').trim()
++        val dir = when {
++            t.startsWith("\${system32}/") -> "drive_c/windows/system32/"
++            t.startsWith("\${syswow64}/") -> "drive_c/windows/syswow64/"
++            else -> return null
++        }
++        val name = t.substringAfterLast('/').lowercase()
++        return if (name in checkedDlls) dir + name else null
++    }
++
++    /** One DLL: the package's copy and the container's, by size and SHA-256 (null when missing). */
++    data class DllState(val path: String, val packageSha: String?, val containerSha: String?)
++
++    /** The DLLs whose container copy differs from the package's: a missing container copy counts. */
++    fun stale(states: List<DllState>): List<String> =
++        states.filter { it.packageSha != null && it.packageSha != it.containerSha }.map { it.path }
++
++    /** The stamp for a built-in DXVK or VKD3D-Proton archive: its name and the app build that carries it. */
++    fun stamp(dxwrapper: String, appBuild: Long): String = "$dxwrapper@$appBuild"
++
++    // ---- Processes left behind ----
++
++    /** A process this app can see in /proc. */
++    data class Proc(val pid: Int, val ppid: Int, val name: String, val argv0: String, val cmdline: String)
++
++    /**
++     * The processes earlier sessions left behind, looked for before a new session starts: run through
++     * /system/bin/linker64 (every guest program and Gamescope's) and orphaned (their parent gone, so init's
++     * child). Never this app's own process, and never a shader-cache replay, which runs between sessions.
++     */
++    fun leftovers(procs: List<Proc>, myPid: Int): List<Proc> = procs.filter {
++        it.pid != myPid && it.ppid == 1 &&
++            (it.argv0 == "/system/bin/linker64" || it.name == "linker64") &&
++            !it.cmdline.contains("fossilize", ignoreCase = true)
++    }
++
++    /** One trace line for what was ended: names with counts. */
++    fun leftoverLine(ended: List<Proc>): String =
++        if (ended.isEmpty()) "none" else "${ended.size}: " + ended.groupBy { it.name }.entries
++            .sortedByDescending { it.value.size }.joinToString(", ") { (n, l) -> if (l.size > 1) "$n x${l.size}" else n }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Scope.kt b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+index 3f9379c00..c89b7e79e 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Scope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+@@ -19,7 +19,7 @@ object F7Scope {
+     enum class Hub {
+         SETUP, CAP, DRIVER, COOLING, TESTS, SOUND, SAVES, PLAY, DIAGNOSE, GUIDE, BASELINE, COOL30, AIM,
+         LOAD_STEP, PAD_CHECK, MEMORY, FRAME_GEN, FG60, METER, FG_TUNE, LAUNCHER_MEM, LOW_MEM, DX12, GRAPHICS,
+-        ENV, PROGRAM,
++        ENV, PROGRAM, GAMESCOPE,
+     }
+ 
+     /**
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 119899d93..abfce34c1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -164,6 +164,7 @@ object F7Tests {
+                 F7Scope.Hub.DX12 to ("DirectX 12 level… (now: ${dx12})" to { F7Dx12.show(context, activity, appId) }),
+                 F7Scope.Hub.GRAPHICS to ("Graphics parts… (VKD3D 3.2, DXVK 3.2.1, VKD3D switches, wrapper archives)" to { F7Graphics.show(context, activity, appId) }),
+                 F7Scope.Hub.ENV to ("Variables and launch arguments… (now: $env)" to { F7Env.show(context, activity, appId) }),
++                F7Scope.Hub.GAMESCOPE to ("Gamescope and the driver… (does Gamescope load the picked driver; X11 or Gamescope for this game)" to { F7Gamescope.show(context, activity, appId) }),
+                 F7Scope.Hub.PROGRAM to ("This game's program… (now: ${program.ifEmpty { "not known" }}; launcher memory and the late pad wait for it)" to { F7Env.showProgram(context, activity, appId) }),
+             )
+             val shown = F7Scope.hub(gtaV).mapNotNull { entries[it] }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 867c34d43..5cb9c97f7 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4709,6 +4709,7 @@ private fun setupXEnvironment(
+         app.gamenative.f7.F7Trace.guest(line)
+         app.gamenative.f7.F7Installer.guestLine(line)
+         app.gamenative.f7.F7Diag.guestLine(line)
++        app.gamenative.f7.F7Gamescope.guestLine(line)
+         if (captureLogs) {
+             logFile?.appendText(line + "\n")
+         }
+@@ -4746,6 +4747,8 @@ private fun setupXEnvironment(
+     if (container != null) {
+         // F7: the pre-start line of every game (GTA V's own fix, below, writes its own).
+         runCatching { app.gamenative.f7.F7PreStart.run(context, appId, container) }
++        // F7: clears the last session's driver lines and ends the processes earlier sessions left behind.
++        runCatching { app.gamenative.f7.F7Gamescope.sessionStart(context) }
+         try {
+             GameFixesRegistry.applyFor(context, appId, container)
+         } catch (e: Exception) {
+@@ -5833,6 +5836,7 @@ private fun exit(
+     runCatching { app.gamenative.f7.F7Session.end(reason) }
+     runCatching { app.gamenative.f7.F7Installer.sessionEnd(reason) }
+     runCatching { app.gamenative.f7.F7Diag.sessionEnd(reason) }
++    runCatching { app.gamenative.f7.F7Gamescope.sessionEnd() }
+ 
+     if (!isExiting.compareAndSet(false, true)) {
+         Timber.i("Exit already in progress, ignoring duplicate request")
+@@ -6352,7 +6356,9 @@ private suspend fun setupWineSystemFiles(
+         )
+     }
+ 
+-    val needReextract = ALWAYS_REEXTRACT || xServerState.value.dxwrapper != container.getExtra("dxwrapper") || variantChanged || wineVersionChanged
++    // F7: also when the container's d3d12.dll, d3d12core.dll, dxgi.dll or d3d11.dll are not the picked package's (same name, other files).
++    val f7DxStale = runCatching { app.gamenative.f7.F7DxFresh.stale(context, container, xServerState.value.dxwrapper, contentsManager) }.getOrDefault(false)
++    val needReextract = ALWAYS_REEXTRACT || xServerState.value.dxwrapper != container.getExtra("dxwrapper") || variantChanged || wineVersionChanged || f7DxStale
+ 
+     Timber.i("needReextract is " + needReextract)
+     Timber.i("xServerState.value.dxwrapper is " + xServerState.value.dxwrapper)
+@@ -6370,6 +6376,7 @@ private suspend fun setupWineSystemFiles(
+             onExtractFileListener,
+         )
+         container.putExtra("dxwrapper", xServerState.value.dxwrapper)
++        runCatching { app.gamenative.f7.F7DxFresh.copied(context, container, xServerState.value.dxwrapper) }
+         containerDataChanged = true
+     }
+ 
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 3a9859baa..f06f81bfb 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -554,6 +554,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+ 
+         if (gamescopeMode) {
+             applyGamescopeEnv(context, envVars, rootDir);
++            // F7: which driver the session asks for, what the shim will do with it, and the wrapper settings it skips.
++            app.gamenative.f7.F7Gamescope.applyLaunch(context, container, envVars);
+         }
+ 
+         app.gamenative.f7.F7Installer.syncFexConfig(container);
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+new file mode 100644
+index 000000000..147abe983
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -0,0 +1,119 @@
++package app.gamenative.f7
++
++import app.gamenative.f7.F7GamescopeRules.Kind
++import app.gamenative.f7.F7GamescopeRules.Prediction
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7GamescopeRulesTest {
++    private val banners = "/data/user/0/app.gamenative.f7/files/contents/adrenotools/Banners-AIO (all SoC) v27.0.0-20261209-r2/"
++
++    @Test
++    fun payloadVersionsCompareByDateThenCut() {
++        assertTrue(F7GamescopeRules.compareVersions("20261121.1", "20261212.1") < 0)
++        assertTrue(F7GamescopeRules.compareVersions("20261213.3", "20261212.1") > 0)
++        assertEquals(0, F7GamescopeRules.compareVersions("20261212.1", "20261212.1"))
++        assertTrue(F7GamescopeRules.compareVersions("20261212", "20261212.1") < 0)
++    }
++
++    @Test
++    fun pathsWithSpacesAndBracketsJoinWithOneSlash() {
++        assertEquals(banners + "libvulkan_freedreno.so", F7GamescopeRules.driverFile(banners, "libvulkan_freedreno.so"))
++        assertEquals("/a/b/vulkan.adreno.so", F7GamescopeRules.driverFile("/a/b", "vulkan.adreno.so"))
++        assertNull(F7GamescopeRules.driverFile("", "x.so"))
++        assertNull(F7GamescopeRules.driverFile(null, null))
++    }
++
++    @Test
++    fun theOldPayloadRefusesAQualcommPackage() {
++        val qcom = F7GamescopeRules.plan("/x/qcom-849/", "vulkan.adreno.so", true, "20261121.1", listOf("WRAPPER_VMEM_MAX_SIZE"))
++        assertEquals(Prediction.PAYLOAD_TURNIP_KNOWN, qcom.prediction)
++        assertEquals(listOf("Max Device Memory"), qcom.ignored)
++        assertEquals(Prediction.PACKAGE, F7GamescopeRules.plan("/x/qcom-849/", "vulkan.adreno.so", true, "20261213.3", emptyList()).prediction)
++        assertEquals(Prediction.PACKAGE, F7GamescopeRules.plan("/x/qcom-849/", "vulkan.adreno.so", true, "20261212.2", emptyList()).prediction)
++        assertEquals(Prediction.PAYLOAD_TURNIP_KNOWN, F7GamescopeRules.plan("/x/qcom-849/", "vulkan.adreno.so", true, "20261212.1", emptyList()).prediction)
++        assertEquals(Prediction.PACKAGE, F7GamescopeRules.plan(banners, "libvulkan_freedreno.so", true, "20261121.1", emptyList()).prediction)
++        assertEquals(Prediction.PAYLOAD_TURNIP_MISSING_FILE, F7GamescopeRules.plan(banners, "libvulkan_freedreno.so", false, "20261121.1", emptyList()).prediction)
++        assertEquals(Prediction.SYSTEM_OR_WRAPPER, F7GamescopeRules.plan(null, null, false, "20261121.1", emptyList()).prediction)
++    }
++
++    @Test
++    fun theShimsDecisionLinesAreRead() {
++        assertEquals(Kind.FALLBACK, F7GamescopeRules.decision("gn-vkshim: falling back to payload freedreno loaded")?.kind)
++        assertEquals(Kind.REFUSED, F7GamescopeRules.decision("gn-vkshim: adrenotools driver vulkan.adreno.so lacks VK_KHR_wayland_surface and VK_EXT_headless_surface — not usable in GameScope mode")?.kind)
++        assertEquals(Kind.LOADED, F7GamescopeRules.decision("gn-vkshim: using adrenotools driver libvulkan_freedreno.so via WSI proxy (headless surface + dma-buf export) [shim x]")?.kind)
++        assertEquals(Kind.SKIPPED, F7GamescopeRules.decision("gn-vkshim: ADRENOTOOLS_DRIVER_PATH /x not accessible — skipping adrenotools")?.kind)
++        assertEquals(Kind.FALLBACK, F7GamescopeRules.decision("gn-vkshim: driver package /x/a.so did not load on this device; Qualcomm is running instead")?.kind)
++        assertEquals(Kind.SYSTEM, F7GamescopeRules.decision("gn-vkshim: guest process: using system vulkan driver via WSI proxy [shim y]")?.kind)
++        assertNull(F7GamescopeRules.decision("gn-vkshim: proxy present: sc=1 idx=0"))
++        assertNull(F7GamescopeRules.decision("info:  Game: vodka.exe"))
++    }
++
++    @Test
++    fun theDriverDxvkOrVkd3dSawIsRead() {
++        assertEquals("Turnip (Mesa 26.2.3)", F7GamescopeRules.seenDriver("info:  turnip Mesa driver 26.2.3"))
++        assertEquals("Turnip (Mesa 26.2.3)", F7GamescopeRules.seenDriver("info:    Driver : Mesa turnip 26.2.3"))
++        assertEquals("Qualcomm 0.800.39", F7GamescopeRules.seenDriver("info:    Driver : Qualcomm Technologies Inc. Adreno Vulkan Driver 0.800.39"))
++        assertNull(F7GamescopeRules.seenDriver("gn-vkshim: turnip Mesa 26.2.3"))
++        assertTrue(F7GamescopeRules.surelyNotAsked("/x/qcom-849/vulkan.adreno.so", "Turnip (Mesa 26.2.3)"))
++        assertFalse(F7GamescopeRules.surelyNotAsked(banners + "libvulkan_freedreno.so", "Turnip (Mesa 26.2.3)"))
++    }
++
++    @Test
++    fun theVerdictNamesAFallbackLoudly() {
++        val fb = F7GamescopeRules.decision("gn-vkshim: falling back to payload freedreno loaded")!!
++        assertTrue(F7GamescopeRules.verdict("/x/vulkan.adreno.so", listOf(fb), "Turnip (Mesa 26.2.3)").startsWith("FALLBACK:"))
++        val ok = F7GamescopeRules.decision("gn-vkshim: using adrenotools driver libvulkan_freedreno.so via WSI proxy")!!
++        assertEquals("gn-vkshim: loaded custom driver '/b/libvulkan_freedreno.so' -> Turnip (Mesa 27.0.0)",
++            F7GamescopeRules.verdict("/b/libvulkan_freedreno.so", listOf(ok), "Turnip (Mesa 27.0.0)"))
++    }
++
++    @Test
++    fun knownStopsSayWhatToDo() {
++        assertNotNull(F7GamescopeRules.knownStop("err:   Required WaveSize range [32, 32], but supported range is [64, 64]."))
++        assertNotNull(F7GamescopeRules.knownStop("err:   Lacking support for single texel alignment."))
++        assertNull(F7GamescopeRules.knownStop("info: all fine"))
++    }
++
++    @Test
++    fun maxDeviceMemoryGoesToDxgiUnlessSet() {
++        assertEquals("dxgi.maxDeviceMemory=4096", F7GamescopeRules.withMaxDeviceMemory("", 4096))
++        assertEquals("a=1;dxgi.maxDeviceMemory=4096", F7GamescopeRules.withMaxDeviceMemory("a=1", 4096))
++        assertEquals("dxgi.maxDeviceMemory=2048", F7GamescopeRules.withMaxDeviceMemory("dxgi.maxDeviceMemory=2048", 4096))
++        assertEquals("a=1", F7GamescopeRules.withMaxDeviceMemory("a=1", 0))
++    }
++
++    @Test
++    fun staleDllsAreFoundByHash() {
++        assertEquals("drive_c/windows/system32/d3d12core.dll", F7GamescopeRules.prefixPath("\${system32}/d3d12core.dll"))
++        assertEquals("drive_c/windows/syswow64/d3d12.dll", F7GamescopeRules.prefixPath("\${syswow64}/D3D12.dll"))
++        assertNull(F7GamescopeRules.prefixPath("\${system32}/dxcore.dll"))
++        assertNull(F7GamescopeRules.prefixPath("\${libdir}/d3d12.dll"))
++        val s = listOf(
++            F7GamescopeRules.DllState("a", "1", "1"),
++            F7GamescopeRules.DllState("b", "1", "2"),
++            F7GamescopeRules.DllState("c", "1", null),
++            F7GamescopeRules.DllState("d", null, "2"),
++        )
++        assertEquals(listOf("b", "c"), F7GamescopeRules.stale(s))
++    }
++
++    @Test
++    fun onlyOrphanedLinkerProcessesAreLeftovers() {
++        val p = listOf(
++            F7GamescopeRules.Proc(10, 1, "wineserver", "/system/bin/linker64", "/system/bin/linker64\u0000/x/wineserver"),
++            F7GamescopeRules.Proc(11, 1, "vodka.exe", "/system/bin/linker64", ""),
++            F7GamescopeRules.Proc(12, 500, "explorer.exe", "/system/bin/linker64", ""),
++            F7GamescopeRules.Proc(13, 1, "fossilize_replay", "/system/bin/linker64", "/system/bin/linker64\u0000/x/fossilize_replay"),
++            F7GamescopeRules.Proc(500, 1, "app.gamenative.f7", "app.gamenative.f7", ""),
++            F7GamescopeRules.Proc(14, 1, "linker64", "", ""),
++        )
++        val left = F7GamescopeRules.leftovers(p, 500)
++        assertEquals(listOf(10, 11, 14), left.map { it.pid })
++        assertEquals("3: wineserver, vodka.exe, linker64", F7GamescopeRules.leftoverLine(left))
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+index a670ddfb2..364482417 100644
+--- a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+@@ -39,10 +39,11 @@ class F7ScopeTest {
+             assertTrue("$item", item in gta)
+         }
+         assertEquals(F7Scope.Hub.values().toList(), other)
+-        // GTA V keeps its items in the same order, then Graphics parts (0080) and Variables (0082). Its DirectX 12
+-        // level is fixed by its defaults and its program's name is known, so it lacks those two pickers.
+-        assertEquals(24, gta.size)
+-        assertEquals(F7Scope.Hub.ENV, gta.last())
++        // GTA V keeps its items in the same order, then Graphics parts (0080), Variables (0082) and Gamescope and
++        // the driver (0084). Its DirectX 12 level is fixed by its defaults and its program's name is known, so it
++        // lacks those two pickers.
++        assertEquals(25, gta.size)
++        assertEquals(F7Scope.Hub.GAMESCOPE, gta.last())
+         assertEquals(F7Scope.Hub.values().toList() - F7Scope.Hub.DX12 - F7Scope.Hub.PROGRAM, gta)
+     }
+ 
+-- 
+2.43.0
+

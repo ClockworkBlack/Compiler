@@ -1,0 +1,547 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:59:00 +0000
+Subject: [PATCH] F7: say when a program is not a Windows program, and which
+ d3dcompiler_47.dll a game gets
+
+The same task spec: a container pointed at a console build's program (PE
+subsystem 14) ended after about 11 s with nothing on screen, and a game's
+own d3dcompiler_47.dll was said to need a WINEDLLOVERRIDES entry. Read at the
+sources: Wine stores the subsystem and refuses no start on it (it refuses a
+processor it does not run), and it builds d3dcompiler_47.dll prefer-native,
+so a real copy beside the game already loads without an override.
+
+At Play, once the container's variables are merged, F7Program reads the
+first 4 KB of the container's program (found with ModDllOverrides'
+resolveExecutable) and writes one 'F7 program' trace line.
+
+- No PE file (XEX, XBE, ELF, NSO or NRO, an archive), a subsystem other than
+  2 or 3, or a processor other than x86, x86-64 and Arm64: a notice that
+  says what the file is and to pick the Windows .exe that runs the game. The
+  launch is not stopped. The same sentence heads the dialog a picked program
+  gets in Run Installer / Setup.exe..., whose title then reads 'X is not a
+  Windows program'.
+- d3dcompiler_47.dll, in any letter case, beside the program and then in the
+  system folder of the program's width: a real copy of the right width gets
+  d3dcompiler_47=n,b added to the launch's WINEDLLOVERRIDES unless an entry
+  already names the DLL; a copy of the other width, or an entry that says
+  builtin or off, gets a notice and is left alone. Wine's own build is told
+  from a real one by its 'Wine builtin DLL' mark.
+
+Nothing of Microsoft's is fetched or bundled. F7PeRules holds the rules;
+F7PeRulesTest checks them on made-up headers.
+---
+ .../java/app/gamenative/f7/F7Installer.kt     |  11 +-
+ .../main/java/app/gamenative/f7/F7PeRules.kt  | 186 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Program.kt  | 119 +++++++++++
+ .../ui/screen/xserver/XServerScreen.kt        |   2 +
+ .../java/app/gamenative/f7/F7PeRulesTest.kt   | 141 +++++++++++++
+ 5 files changed, 457 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7PeRules.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Program.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index e4affe73f..58da2b45c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -1770,10 +1770,17 @@ object F7Installer {
+         if (pre.detection.installer) { setupOptions(context, activity, appId, exe, pre, forced = false); return }
+         val custom = ContainerUtils.extractGameSourceFromContainerId(pre.container.id) == GameSource.CUSTOM_GAME
+         val root = F7StorageRules.gameRoot(exe.absolutePath)
+-        F7Trace.step(TAG, "${exe.path}: ${pre.detection.describe()}: not armed as a setup; offered as a game played where it is (folder $root)")
++        // A program for another system (an Xbox or console build, no PE file) is named before anything is offered.
++        val notWindows = runCatching { F7Program.pickWarning(exe) }.getOrNull()
++        F7Trace.step(
++            TAG,
++            "${exe.path}: ${pre.detection.describe()}: not armed as a setup; offered as a game played where it is (folder $root)" +
++                (if (notWindows != null) "; WARN not a Windows program" else ""),
++        )
+         AlertDialog.Builder(activity)
+-            .setTitle("${exe.name} is not a setup program")
++            .setTitle(if (notWindows != null) "${exe.name} is not a Windows program" else "${exe.name} is not a setup program")
+             .setMessage(
++                (if (notWindows != null) "$notWindows\n\n" else "") +
+                 "${pre.detection.describe()}\n\n" +
+                     "Play it where it is: a normal game session. " + F7StorageRules.inPlaceNote(exe.absolutePath) + " " +
+                     "The pad works, the game's arguments (Edit container › General › Exec Arguments) are passed, and the container's own FEX preset, " +
+diff --git a/app/src/main/java/app/gamenative/f7/F7PeRules.kt b/app/src/main/java/app/gamenative/f7/F7PeRules.kt
+new file mode 100644
+index 000000000..01d2f9dbe
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7PeRules.kt
+@@ -0,0 +1,186 @@
++package app.gamenative.f7
++
++import java.util.Locale
++
++/**
++ * F7 build: what the first bytes of a program file say, and what follows for a launch. Two checks rest on
++ * it (F7Program): whether the file a container is pointed at is a Windows program at all, and which
++ * d3dcompiler_47.dll a game will get. Pure rules, no Android classes, so the unit tests can check them.
++ *
++ * Read at the sources on 14 Dec 2026 (GameNative/proton-wine a23e5548, the F7 Wine's base):
++ *  - Wine records a program's PE subsystem but never refuses one for it (server/mapping.c); what it refuses
++ *    is a processor it cannot run. So a console program fails either at once, with no process, or a moment
++ *    later at its first import: both end a session after a few seconds with nothing on screen.
++ *  - Wine's own d3dcompiler_47.dll is built with --prefer-native (dlls/d3dcompiler_47/Makefile.in), and the
++ *    default load order is native first: a real d3dcompiler_47.dll beside the game is used without any
++ *    override, whatever the case of its name (Wine matches file names without regard to case itself).
++ *    WINEDLLOVERRIDES=d3dcompiler_47=n,b says the same out loud; =b turns the game's copy off.
++ */
++object F7PeRules {
++    /** Enough for the DOS header, Wine's marker after it, and the PE headers of any real program. */
++    const val HEAD_BYTES = 4096
++
++    const val MACHINE_I386 = 0x014c
++    const val MACHINE_AMD64 = 0x8664
++    const val MACHINE_ARM64 = 0xaa64
++    const val SUBSYSTEM_GUI = 2
++    const val SUBSYSTEM_CONSOLE = 3
++    const val SUBSYSTEM_XBOX = 14
++
++    /**
++     * [wineBuiltin]: the file is one of Wine's own DLLs ("Wine builtin DLL" after the DOS header), or the
++     * placeholder Wine puts in system32 for one ("Wine placeholder DLL").
++     */
++    data class Pe(val machine: Int, val subsystem: Int, val pe32Plus: Boolean, val dll: Boolean, val wineBuiltin: Boolean)
++
++    private fun u16(b: ByteArray, at: Int): Int = (b[at].toInt() and 0xff) or ((b[at + 1].toInt() and 0xff) shl 8)
++
++    private fun u32(b: ByteArray, at: Int): Long =
++        (u16(b, at).toLong()) or (u16(b, at + 2).toLong() shl 16)
++
++    private fun ascii(b: ByteArray, at: Int, text: String, length: Int): Boolean =
++        at + text.length <= length && text.indices.all { b[at + it] == text[it].code.toByte() }
++
++    /** The PE headers in the first [length] bytes of a file, or null when it is no PE file. */
++    fun parse(head: ByteArray, length: Int = head.size): Pe? {
++        if (length < 0x40 || !ascii(head, 0, "MZ", length)) return null
++        val pe = u32(head, 0x3c)
++        // Signature 4, file header 20, then the optional header up to its Subsystem field at 68 (2 bytes).
++        if (pe < 0x40 || pe + 24 + 70 > length) return null
++        val at = pe.toInt()
++        if (!(ascii(head, at, "PE", length) && head[at + 2].toInt() == 0 && head[at + 3].toInt() == 0)) return null
++        val magic = u16(head, at + 24)
++        if (magic != 0x10b && magic != 0x20b) return null
++        return Pe(
++            machine = u16(head, at + 4),
++            subsystem = u16(head, at + 24 + 68),
++            pe32Plus = magic == 0x20b,
++            dll = (u16(head, at + 22) and 0x2000) != 0,
++            wineBuiltin = ascii(head, 0x40, "Wine builtin DLL", length) || ascii(head, 0x40, "Wine placeholder DLL", length),
++        )
++    }
++
++    /** What a file that is no PE file is, when its first bytes say so. */
++    fun otherFormat(head: ByteArray, length: Int = head.size): String? = when {
++        ascii(head, 0, "XEX2", length) || ascii(head, 0, "XEX1", length) -> "an Xbox 360 program (XEX)"
++        ascii(head, 0, "XBEH", length) -> "an original Xbox program (XBE)"
++        ascii(head, 0, "\u007fELF", length) -> "a Linux or console program (ELF)"
++        ascii(head, 0, "NSO0", length) || ascii(head, 0, "NRO0", length) -> "a Switch program"
++        ascii(head, 0, "PK", length) -> "an archive (zip)"
++        ascii(head, 0, "MZ", length) -> "an old DOS program, or a damaged file"
++        else -> null
++    }
++
++    fun subsystemName(n: Int): String = when (n) {
++        1 -> "Windows drivers (native)"
++        SUBSYSTEM_GUI -> "Windows (window)"
++        SUBSYSTEM_CONSOLE -> "Windows (console)"
++        5 -> "OS/2"
++        7 -> "POSIX"
++        9 -> "Windows CE"
++        10, 11, 12, 13 -> "EFI firmware"
++        SUBSYSTEM_XBOX -> "Xbox"
++        16 -> "the Windows boot loader"
++        else -> "an unknown system"
++    }
++
++    fun machineName(n: Int): String = when (n) {
++        MACHINE_I386 -> "32-bit x86"
++        MACHINE_AMD64 -> "x86-64"
++        MACHINE_ARM64 -> "Arm64"
++        0x01c0, 0x01c2, 0x01c4 -> "32-bit ARM"
++        0x01f0, 0x01f1 -> "PowerPC"
++        0x01f2 -> "PowerPC, big-endian (Xbox 360)"
++        0x0200 -> "Itanium"
++        else -> "an unknown processor"
++    }
++
++    enum class Verdict { OK, NOT_A_PROGRAM, NOT_WINDOWS, WRONG_PROCESSOR }
++
++    /** Wine here runs x86, x86-64 (ARM64EC programs carry that number too) and Arm64 programs, made for Windows' window or console subsystem. */
++    fun verdict(pe: Pe?): Verdict = when {
++        pe == null -> Verdict.NOT_A_PROGRAM
++        pe.subsystem != SUBSYSTEM_GUI && pe.subsystem != SUBSYSTEM_CONSOLE -> Verdict.NOT_WINDOWS
++        pe.machine != MACHINE_I386 && pe.machine != MACHINE_AMD64 && pe.machine != MACHINE_ARM64 -> Verdict.WRONG_PROCESSOR
++        else -> Verdict.OK
++    }
++
++    private const val PICK = "Pick the Windows .exe that runs the game (for a console game's port: its runner, not the console program beside it)."
++
++    /** One sentence for the owner when the file cannot be started, or null. */
++    fun words(name: String, pe: Pe?, other: String?): String? = when (verdict(pe)) {
++        Verdict.OK -> null
++        Verdict.NOT_A_PROGRAM -> "$name is not a Windows program" + (if (other != null) ": it is $other" else "") +
++            ". Wine cannot start it, and the session would close by itself after a few seconds. $PICK"
++        Verdict.NOT_WINDOWS -> "$name is made for ${subsystemName(pe!!.subsystem)} (PE subsystem ${pe.subsystem}, ${machineName(pe.machine)}), not for Windows. " +
++            "Wine cannot run it, and the session would close by itself after a few seconds. $PICK"
++        Verdict.WRONG_PROCESSOR -> "$name is built for ${machineName(pe!!.machine)} (machine ${hex(pe.machine)}). " +
++            "Wine here runs x86, x86-64 and Arm64 Windows programs only. $PICK"
++    }
++
++    fun hex(n: Int): String = String.format(Locale.US, "0x%04x", n)
++
++    /** "x86-64, Windows (window)": for the trace. */
++    fun describe(pe: Pe?): String =
++        if (pe == null) "no PE file" else "${machineName(pe.machine)}, ${subsystemName(pe.subsystem)} (subsystem ${pe.subsystem})"
++
++    // ---- d3dcompiler_47.dll ----
++
++    const val COMPILER = "d3dcompiler_47"
++    const val COMPILER_FILE = "d3dcompiler_47.dll"
++
++    /** A file of a folder by its Windows name: the case of the letters does not count (D3DCompiler_47.dll is the same file). */
++    fun findIgnoreCase(names: Collection<String>, wanted: String): String? = names.firstOrNull { it.equals(wanted, ignoreCase = true) }
++
++    enum class Compiler {
++        /** No copy beside the game or in the system folder: Wine's own compiler. */
++        WINE_OWN,
++        /** A real (Microsoft) copy the program can load: Wine uses it first. */
++        NATIVE,
++        /** A real copy for another processor width (a 32-bit DLL for a 64-bit game or the reverse): Wine cannot use it. */
++        WRONG_BITS,
++        /** A file of that name that is no DLL. */
++        UNREADABLE,
++    }
++
++    /** Whether a DLL of [dll]'s processor loads into a program of [program]'s: the same number (ARM64EC programs are 0x8664, and take x86-64 DLLs). */
++    fun fits(program: Pe, dll: Pe): Boolean = program.machine == dll.machine
++
++    /** [found] is whether a file of the name exists; [dll] its headers. A copy that is Wine's own counts as Wine's. */
++    fun compiler(program: Pe?, found: Boolean, dll: Pe?): Compiler = when {
++        !found -> Compiler.WINE_OWN
++        dll == null -> Compiler.UNREADABLE
++        dll.wineBuiltin -> Compiler.WINE_OWN
++        program != null && !fits(program, dll) -> Compiler.WRONG_BITS
++        else -> Compiler.NATIVE
++    }
++
++    /**
++     * How WINEDLLOVERRIDES names a DLL: its load order as typed ("n,b", "native", "b", "" for off), or null
++     * when no entry names it. Entries are separated by ';', the names of one entry by ','.
++     */
++    fun overrideOf(value: String, dll: String): String? {
++        val wanted = dll.lowercase(Locale.ROOT).removeSuffix(".dll")
++        for (entry in value.split(';')) {
++            val names = entry.substringBefore('=', "").split(',')
++                .map { it.trim().lowercase(Locale.ROOT).replace('\\', '/').substringAfterLast('/').removePrefix("*").removeSuffix(".dll") }
++            if (wanted in names) return entry.substringAfter('=', "").trim()
++        }
++        return null
++    }
++
++    /**
++     * An order that never loads a native copy: builtin alone, or off. Wine reads the first letter of each
++     * comma-separated word ('n' native, 'b' builtin), so "builtin" is builtin although it holds an n.
++     */
++    fun builtinOnly(order: String): Boolean =
++        order.lowercase(Locale.ROOT).split(',').none { it.trim().startsWith("n") }
++
++    /** [value] with "dll=n,b" added at its end. */
++    fun withNative(value: String, dll: String): String {
++        val v = value.trim()
++        return v + (if (v.isEmpty() || v.endsWith(";")) "" else ";") + "$dll=n,b"
++    }
++
++    fun megabytes(bytes: Long): String = String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Program.kt b/app/src/main/java/app/gamenative/f7/F7Program.kt
+new file mode 100644
+index 000000000..07ef0aaa6
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Program.kt
+@@ -0,0 +1,119 @@
++package app.gamenative.f7
++
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ModDllOverrides
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++
++/**
++ * F7 build: two looks at the program a container starts, before Wine does (F7PeRules has the rules and
++ * their sources). One: is it a Windows program at all? A console game's own program (PE subsystem 14, or
++ * no PE file) ends a session after a few seconds with nothing on screen; the owner is told which file it
++ * is and what to pick instead, at the pick and at Play. Two: which d3dcompiler_47.dll will the game get?
++ * A real copy beside the game is named in WINEDLLOVERRIDES as native first, a copy of the wrong width is
++ * called out, and the launch trace gets one "F7 program" line either way. Nothing here stops a launch.
++ */
++object F7Program {
++    private const val TAG = "F7 program"
++    private const val OVERRIDES = "WINEDLLOVERRIDES"
++
++    private fun head(file: File): Pair<ByteArray, Int> {
++        val buffer = ByteArray(F7PeRules.HEAD_BYTES)
++        var filled = 0
++        file.inputStream().use { input ->
++            while (filled < buffer.size) {
++                val n = input.read(buffer, filled, buffer.size - filled)
++                if (n < 0) break
++                filled += n
++            }
++        }
++        return buffer to filled
++    }
++
++    private fun headers(file: File): F7PeRules.Pe? = runCatching { head(file).let { (b, n) -> F7PeRules.parse(b, n) } }.getOrNull()
++
++    /** Words for a picked file that is not a Windows program, or null. Only .exe names are judged: a .bat or .msi is no PE file by design. */
++    @JvmStatic
++    fun pickWarning(file: File): String? = runCatching {
++        if (!file.name.endsWith(".exe", ignoreCase = true) || !file.isFile) return@runCatching null
++        val (bytes, n) = head(file)
++        F7PeRules.words(file.name, F7PeRules.parse(bytes, n), F7PeRules.otherFormat(bytes, n))
++    }.getOrNull()
++
++    /** The container's program as a file, through the same Windows-name lookup GameNative uses for its mod DLLs. */
++    private fun program(container: Container): File? {
++        val drives = Container.drivesIterator(container.drives).asSequence().associate { it[0] to File(it[1]) }
++        val driveC = File(container.rootDir, ".wine/drive_c")
++        return ModDllOverrides.resolveExecutable(container.executablePath, drives, driveC)
++    }
++
++    /**
++     * At Play, once the container's variables are in [envVars] and before the game fixes add theirs.
++     * Writes the trace line, shows a notice when the program cannot start or its compiler copy cannot load,
++     * and names a usable copy in WINEDLLOVERRIDES unless the owner's own entry already names the DLL.
++     */
++    @JvmStatic
++    fun check(context: Context, container: Container?, envVars: EnvVars) {
++        if (!context.packageName.endsWith(".f7") || container == null) return
++        runCatching {
++            val exe = program(container)
++            if (exe == null) {
++                // A store launcher, a .bat, or a path on a drive that is not mapped: nothing to read.
++                F7Trace.step(TAG, "${container.executablePath.ifEmpty { "(no program set)" }}: not a file this check can read; nothing checked")
++                return
++            }
++            val (bytes, n) = head(exe)
++            val pe = F7PeRules.parse(bytes, n)
++            val warning = F7PeRules.words(exe.name, pe, F7PeRules.otherFormat(bytes, n))
++            val notes = mutableListOf("${exe.path}: ${F7PeRules.describe(pe)}" + if (warning == null) ": a Windows program" else " | WARN: not a Windows program Wine can start")
++            val notices = mutableListOf<String>()
++            if (warning != null) notices += warning
++
++            // Wine looks beside the program first, then in the system folder of the program's width.
++            val system = File(container.rootDir, ".wine/drive_c/windows/" + if (pe != null && !pe.pe32Plus) "syswow64" else "system32")
++            val places = listOfNotNull(exe.parentFile?.let { "beside the game" to it }, "in ${system.name}" to system)
++            var state = F7PeRules.Compiler.WINE_OWN
++            var where = ""
++            var copy: File? = null
++            for ((label, dir) in places) {
++                val name = F7PeRules.findIgnoreCase(dir.list()?.toList() ?: emptyList(), F7PeRules.COMPILER_FILE) ?: continue
++                val file = File(dir, name)
++                val found = F7PeRules.compiler(pe, true, headers(file))
++                if (found == F7PeRules.Compiler.WINE_OWN) continue
++                state = found; where = label; copy = file
++                break
++            }
++            val order = F7PeRules.overrideOf(envVars.get(OVERRIDES), F7PeRules.COMPILER)
++            when (state) {
++                F7PeRules.Compiler.NATIVE -> {
++                    val size = F7PeRules.megabytes(copy!!.length())
++                    when {
++                        order == null -> {
++                            envVars.put(OVERRIDES, F7PeRules.withNative(envVars.get(OVERRIDES), F7PeRules.COMPILER))
++                            notes += "${copy.name} $where ($size, not Wine's): used first; ${F7PeRules.COMPILER}=n,b added to $OVERRIDES for this launch"
++                        }
++                        F7PeRules.builtinOnly(order) -> {
++                            notes += "${copy.name} $where ($size, not Wine's) | WARN: $OVERRIDES says ${F7PeRules.COMPILER}=$order, so Wine's own compiler is used instead"
++                            notices += "This game has its own ${copy.name}, but the container's WINEDLLOVERRIDES turns it off (${F7PeRules.COMPILER}=$order). " +
++                                "Take that entry out (Edit container › Environment) to use the game's copy."
++                        }
++                        else -> notes += "${copy.name} $where ($size, not Wine's): used first ($OVERRIDES already says ${F7PeRules.COMPILER}=$order)"
++                    }
++                }
++                F7PeRules.Compiler.WRONG_BITS -> {
++                    val dll = headers(copy!!)
++                    notes += "${copy.name} $where is ${dll?.let { F7PeRules.machineName(it.machine) }}, the program ${pe?.let { F7PeRules.machineName(it.machine) }} | WARN: Wine cannot load it and uses its own compiler"
++                    notices += "${copy.name} $where is the ${dll?.let { F7PeRules.machineName(it.machine) }} one, but the game is ${pe?.let { F7PeRules.machineName(it.machine) }}: " +
++                        "Wine cannot load it and uses its own shader compiler. Put the copy of the game's own width there."
++                }
++                F7PeRules.Compiler.UNREADABLE -> notes += "${copy!!.name} $where is not a DLL file | WARN: Wine uses its own compiler"
++                F7PeRules.Compiler.WINE_OWN -> notes += "no ${F7PeRules.COMPILER_FILE} of the game's own: Wine's compiler" +
++                    (if (order != null) " ($OVERRIDES says ${F7PeRules.COMPILER}=$order)" else "")
++            }
++            F7Trace.step(TAG, notes.joinToString("; "))
++            if (notices.isNotEmpty()) runCatching { SnackbarManager.show(notices.joinToString(" ")) }
++        }.onFailure { F7Trace.step(TAG, "not checked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 9a9e1224f..867c34d43 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4815,6 +4815,8 @@ private fun setupXEnvironment(
+         if (container.isLoadMods && !bootToContainer && !testGraphics) ModDllOverrides.apply(container, envVars)
+         StoreLaunch.applyEnvironment(envVars, storeLaunchEnvironment)
+         immersiveHooks?.windowsVr?.afterContainerEnvironmentMerged(envVars, container)
++        // F7: what the program is (a Windows program, or one for another system) and which d3dcompiler_47.dll it gets.
++        if (!bootToContainer && !testGraphics) runCatching { app.gamenative.f7.F7Program.check(context, container, envVars) }
+         envVars.remove("DXVK_FRAME_RATE")
+         envVars.remove("VKD3D_FRAME_RATE")
+         // Gamescope takes the present mode from the guest's own request, and the shim alone decides the
+diff --git a/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
+new file mode 100644
+index 000000000..1e16edb7c
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
+@@ -0,0 +1,141 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7PeRulesTest {
++    /** The first bytes of a PE file: DOS header, an optional marker after it, the PE headers at 0x80. */
++    private fun pe(
++        machine: Int, subsystem: Int, plus: Boolean = true, dll: Boolean = false, marker: String? = null, size: Int = 1024,
++    ): ByteArray {
++        val b = ByteArray(size)
++        b[0] = 'M'.code.toByte(); b[1] = 'Z'.code.toByte()
++        b[0x3c] = 0x80.toByte()
++        marker?.forEachIndexed { i, c -> b[0x40 + i] = c.code.toByte() }
++        val at = 0x80
++        b[at] = 'P'.code.toByte(); b[at + 1] = 'E'.code.toByte()
++        b[at + 4] = (machine and 0xff).toByte(); b[at + 5] = (machine shr 8).toByte()
++        val characteristics = 0x0002 or (if (dll) 0x2000 else 0)
++        b[at + 22] = (characteristics and 0xff).toByte(); b[at + 23] = (characteristics shr 8).toByte()
++        val magic = if (plus) 0x20b else 0x10b
++        b[at + 24] = (magic and 0xff).toByte(); b[at + 25] = (magic shr 8).toByte()
++        b[at + 24 + 68] = (subsystem and 0xff).toByte(); b[at + 24 + 69] = (subsystem shr 8).toByte()
++        return b
++    }
++
++    private fun bytes(text: String, size: Int = 256) = ByteArray(size).also { b -> text.forEachIndexed { i, c -> b[i] = c.code.toByte() } }
++
++    @Test
++    fun aWindowsProgramIsRead() {
++        val game = F7PeRules.parse(pe(0x8664, 2))!!
++        assertEquals(0x8664, game.machine)
++        assertEquals(2, game.subsystem)
++        assertTrue(game.pe32Plus)
++        assertFalse(game.dll)
++        assertFalse(game.wineBuiltin)
++        assertEquals(F7PeRules.Verdict.OK, F7PeRules.verdict(game))
++        assertEquals(F7PeRules.Verdict.OK, F7PeRules.verdict(F7PeRules.parse(pe(0x014c, 3, plus = false))))
++        assertEquals(F7PeRules.Verdict.OK, F7PeRules.verdict(F7PeRules.parse(pe(0xaa64, 2))))
++        assertNull(F7PeRules.words("Game.exe", game, null))
++        assertEquals("x86-64, Windows (window) (subsystem 2)", F7PeRules.describe(game))
++    }
++
++    @Test
++    fun aConsoleProgramIsNamedForWhatItIs() {
++        // The case of 14 Dec: an x86-64 PE file whose subsystem is 14 (Xbox).
++        val xbox = F7PeRules.parse(pe(0x8664, 14))
++        assertEquals(F7PeRules.Verdict.NOT_WINDOWS, F7PeRules.verdict(xbox))
++        val words = F7PeRules.words("default.exe", xbox, null)!!
++        assertTrue(words, words.contains("made for Xbox (PE subsystem 14, x86-64)"))
++        assertTrue(words, words.contains("Pick the Windows .exe"))
++        // An Xbox 360 program in a PE file: the subsystem is named first, the processor with it.
++        val x360 = F7PeRules.parse(pe(0x01f2, 14, plus = false))
++        assertEquals(F7PeRules.Verdict.NOT_WINDOWS, F7PeRules.verdict(x360))
++        assertTrue(F7PeRules.words("game.exe", x360, null)!!.contains("PowerPC, big-endian (Xbox 360)"))
++        // EFI, drivers and Windows CE programs are no games either.
++        for (n in listOf(0, 1, 9, 10, 16)) assertEquals("$n", F7PeRules.Verdict.NOT_WINDOWS, F7PeRules.verdict(F7PeRules.parse(pe(0x8664, n))))
++    }
++
++    @Test
++    fun aWindowsProgramForAnotherProcessorIsNamed() {
++        val arm32 = F7PeRules.parse(pe(0x01c4, 2, plus = false))
++        assertEquals(F7PeRules.Verdict.WRONG_PROCESSOR, F7PeRules.verdict(arm32))
++        assertTrue(F7PeRules.words("tool.exe", arm32, null)!!.contains("32-bit ARM (machine 0x01c4)"))
++    }
++
++    @Test
++    fun aFileThatIsNoPeFileIsNamedByItsFirstBytes() {
++        val xex = bytes("XEX2")
++        assertNull(F7PeRules.parse(xex))
++        assertEquals("an Xbox 360 program (XEX)", F7PeRules.otherFormat(xex))
++        assertEquals("an original Xbox program (XBE)", F7PeRules.otherFormat(bytes("XBEH")))
++        assertEquals("a Linux or console program (ELF)", F7PeRules.otherFormat(bytes("\u007fELF")))
++        assertNull(F7PeRules.otherFormat(bytes("hello")))
++        val words = F7PeRules.words("default.exe", null, "an Xbox 360 program (XEX)")!!
++        assertTrue(words, words.startsWith("default.exe is not a Windows program: it is an Xbox 360 program (XEX)."))
++        // Too short, a PE offset past the bytes read, a wrong signature: no PE file, never an exception.
++        assertNull(F7PeRules.parse(ByteArray(10)))
++        assertNull(F7PeRules.parse(pe(0x8664, 2), 0x90))
++        assertNull(F7PeRules.parse(pe(0x8664, 2).also { it[0x80] = 'X'.code.toByte() }))
++        assertNull(F7PeRules.parse(pe(0x8664, 2).also { it[0x3c] = 0xff.toByte(); it[0x3d] = 0xff.toByte(); it[0x3e] = 0xff.toByte(); it[0x3f] = 0x7f }))
++        assertEquals("an old DOS program, or a damaged file", F7PeRules.otherFormat(bytes("MZ")))
++    }
++
++    @Test
++    fun theCaseOfADllsNameDoesNotCount() {
++        val names = listOf("Game.exe", "D3DCompiler_47.dll", "steam_api64.dll")
++        assertEquals("D3DCompiler_47.dll", F7PeRules.findIgnoreCase(names, "d3dcompiler_47.dll"))
++        assertEquals("D3DCompiler_47.dll", F7PeRules.findIgnoreCase(names, F7PeRules.COMPILER_FILE))
++        assertNull(F7PeRules.findIgnoreCase(names, "d3dcompiler_46.dll"))
++        assertNull(F7PeRules.findIgnoreCase(emptyList(), "d3dcompiler_47.dll"))
++    }
++
++    @Test
++    fun whichCompilerAGameGets() {
++        val game64 = F7PeRules.parse(pe(0x8664, 2))
++        val game32 = F7PeRules.parse(pe(0x014c, 2, plus = false))
++        val dll64 = F7PeRules.parse(pe(0x8664, 3, dll = true))
++        val dll32 = F7PeRules.parse(pe(0x014c, 3, plus = false, dll = true))
++        val wines = F7PeRules.parse(pe(0x8664, 3, dll = true, marker = "Wine builtin DLL"))
++        val placeholder = F7PeRules.parse(pe(0x8664, 3, dll = true, marker = "Wine placeholder DLL"))
++        assertTrue(wines!!.wineBuiltin)
++        assertTrue(placeholder!!.wineBuiltin)
++        assertTrue(dll64!!.dll)
++        assertEquals(F7PeRules.Compiler.WINE_OWN, F7PeRules.compiler(game64, false, null))
++        assertEquals(F7PeRules.Compiler.NATIVE, F7PeRules.compiler(game64, true, dll64))
++        assertEquals(F7PeRules.Compiler.NATIVE, F7PeRules.compiler(game32, true, dll32))
++        assertEquals(F7PeRules.Compiler.WRONG_BITS, F7PeRules.compiler(game64, true, dll32))
++        assertEquals(F7PeRules.Compiler.WRONG_BITS, F7PeRules.compiler(game32, true, dll64))
++        assertEquals(F7PeRules.Compiler.WINE_OWN, F7PeRules.compiler(game64, true, wines))
++        assertEquals(F7PeRules.Compiler.WINE_OWN, F7PeRules.compiler(game64, true, placeholder))
++        assertEquals(F7PeRules.Compiler.UNREADABLE, F7PeRules.compiler(game64, true, null))
++        // A program that could not be read does not make a real copy wrong.
++        assertEquals(F7PeRules.Compiler.NATIVE, F7PeRules.compiler(null, true, dll64))
++    }
++
++    @Test
++    fun theOverrideIsReadAndAddedAsWineReadsIt() {
++        assertNull(F7PeRules.overrideOf("", "d3dcompiler_47"))
++        assertNull(F7PeRules.overrideOf("dxgi,d3d11=n;winhttp=n,b", "d3dcompiler_47"))
++        assertEquals("n,b", F7PeRules.overrideOf("dxgi=n;d3dcompiler_47=n,b", "d3dcompiler_47"))
++        assertEquals("b", F7PeRules.overrideOf("D3DCompiler_47.dll = b", "d3dcompiler_47"))
++        assertEquals("builtin", F7PeRules.overrideOf("d3dx9_43,d3dcompiler_47=builtin", "d3dcompiler_47.dll"))
++        assertEquals("", F7PeRules.overrideOf("d3dcompiler_47=", "d3dcompiler_47"))
++        // Another version of the compiler is another DLL.
++        assertNull(F7PeRules.overrideOf("d3dcompiler_43=n,b", "d3dcompiler_47"))
++        assertTrue(F7PeRules.builtinOnly("b"))
++        assertTrue(F7PeRules.builtinOnly("builtin"))
++        assertTrue(F7PeRules.builtinOnly(""))
++        assertFalse(F7PeRules.builtinOnly("n,b"))
++        assertFalse(F7PeRules.builtinOnly("b,n"))
++        assertFalse(F7PeRules.builtinOnly("native"))
++        assertEquals("d3dcompiler_47=n,b", F7PeRules.withNative("", "d3dcompiler_47"))
++        assertEquals("icu=n;d3dcompiler_47=n,b", F7PeRules.withNative("icu=n", "d3dcompiler_47"))
++        assertEquals("icu=n;d3dcompiler_47=n,b", F7PeRules.withNative("icu=n;", "d3dcompiler_47"))
++        assertNotNull(F7PeRules.overrideOf(F7PeRules.withNative("icu=n", F7PeRules.COMPILER), F7PeRules.COMPILER))
++    }
++}
+-- 
+2.43.0
+

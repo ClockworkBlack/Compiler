@@ -74,10 +74,12 @@ projects:
       - "On a Fold 7 power control and the adaptive cap start switched off; Samsung phones get no pinning or per-cluster tuning (FPS 04)."
       - "Signed builds of master are posted to the project's Discord, not to GitHub."
       - "Forks cited for their findings (niceandeevee PRs #25 and #54, JuliusPinsker's release) are other projects, not release channels for GameNative."
-    track: [2520, 2552]
+      - "Its stand-in for Rockstar's launcher signs in through an Android window and is repaired by helper archive bumps (RockstarHelperArchive.kt): #2603 and #2609 (10 and 11 Dec 2026) for Social Club 2.4.0.319. The phone's launcher was 1.0.110.3150 on 1 Dec and 1.0.111.3202 with Social Club 2.4.0.319 (Chromium 143) on 11 Dec, from its own logs."
+    track: [2520, 2552, 2603, 2609]
     keywords: [Adreno 830, A830, 8 Elite, Fold 7, Fold7, SM-F966, Samsung, Activation Required, Rockstar, GTA,
                Enhanced, vkd3d, D3D12, DirectX 12, thermal, headroom, adaptive, FPS limiter, frame cap, power control,
-               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO]
+               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO, Social Club, helper archive, sign-in,
+               launcher]
     why: >-
       The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
       notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation
@@ -99,6 +101,22 @@ projects:
       lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild
       (STATE open item 6, the lean build).
 
+  - id: valve-proton
+    name: Proton (Valve)
+    forge: github
+    repo: ValveSoftware/Proton
+    tier: b
+    learned:
+      - "Not what the phone runs: GameNative builds its own Proton (GameNative/proton-wine). Read here for reports of Rockstar's launcher under Wine on desktop Linux, all [report] and none from a phone."
+      - "Its proton script does prefix work GameNative must do itself: it links the ICU 68 libraries (icu/icu-6.8.2-*.tar.xz) into system32 and syswow64, without which Wine's icu.dll ends every .NET 5+ program at start (report 16, 14 Dec 2026). F7 Wine 7030 takes those archives from here at a pinned commit (icu_ref in .github/workflows/f7-proton-wine.yml)."
+    track: [10125]
+    keywords: [Rockstar Games Launcher, Rockstar, Social Club, SocialClubHelper, GTA V, Grand Theft Auto V, CEF,
+               Chromium, sign-in, sign in, blank, arm64ec, icu]
+    why: >-
+      Rockstar's launcher stopped at a sign-in page with no form on the phone (11 Dec 2026; kit/gamenative/README,
+      patches 0049 and 0050; kit/wine patch 0014). A fix or work-around reported here for the launcher's browser
+      is a candidate for WINE_F7_CEF_ARGS or a Wine patch.
+
   - id: fex
     name: FEX
     forge: github
@@ -107,8 +125,22 @@ projects:
     known: {release: FEX-2611, note: "GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 on master)."}
     learned:
       - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
-    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model]
+      - "Settings are read in layers and the environment (FEX_...) is on top of the per-program files (AppConfig/<program>.json): FEXCore/Source/Interface/Config/Config.cpp, LoadOrder; defaults and their warnings are in Config.json.in (read at 80efa77, 13 Dec 2026; kit/wine/INSTALLER-SPEED.md). A per-program file changes nothing while the same setting is in the environment."
+      - "On Windows the per-program file is named after the program's file name and opened through a DOS path with OBJ_CASE_INSENSITIVE, under the folder WINEHOMEDIR names (Source/Common/Config.cpp, Source/Windows/Common/WinAPI/IO.cpp, read at 80efa77, 13 Dec 2026), so under Wine a file in another letter case is found. GameNative's own FEX build is unread (kit/wine/INSTALLER-USB-AND-MEMORY.md)."
+      - "CLZERO is implemented and reported when the host's DC ZVA block is 64 bytes; the HostFeatures setting takes enableclzero and disableclzero (Source/Common/HostFeatures.cpp, Config.json.in at 5c82a4d; staged WLD68, 16 Dec 2026)."
+    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model, AppConfig, SMCChecks, Multiblock,
+               "x87", "code cache"]
     why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
+
+  - id: gamenative-fex
+    name: GameNative's FEX series (the 2611-gn builds)
+    forge: github
+    repo: GameNative/FEX
+    tier: b
+    learned:
+      - "Its gamenative branch holds no FEX source: a patch series (0001-0024 on 2 Dec 2026) applied by CI on the upstream release named in gamenative/UPSTREAM (FEX-2611.1), so every 2611-gn build keeps FEX-2611.1's CONTEXT_ARM64_FEX_YMMSTATE marking of AVX state in the contexts it hands Wine (staged XSD8, 15 Dec 2026)."
+    keywords: [FEX, arm64ec, AVX, context, code map, volatile, protected launcher]
+    why: "What the phone's FEX really is: read its series before reading a FEX behaviour off upstream FEX."
 
   - id: vkd3d-proton
     name: vkd3d-proton
@@ -118,6 +150,26 @@ projects:
     known: {release: v3.1, note: "3.1 holds the ARM64EC fix GTA V Enhanced needs; GameNative offers it but defaults to 2.14.1 (kit/wine/ENHANCED.md)."}
     keywords: [arm64ec, ARM64, aarch64, GTA, Rockstar, Adreno, Turnip, Qualcomm, tiled resources, sparse, mesh]
     why: "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
+
+  - id: dxil-spirv
+    name: dxil-spirv (VKD3D-Proton's DXIL to SPIR-V compiler)
+    forge: github
+    repo: HansKristian-Work/dxil-spirv
+    tier: b
+    learned:
+      - "VKD3D-Proton 3.2 F7 build 3 patches it (StubRayQuery: an inline ray query becomes a ray that never hits), applied inside VKD3D-Proton's submodule (report 22)."
+    keywords: [RayQuery, ray query, DXR, WaveSize, quirk, Adreno, Turnip, SPIR-V]
+    why: "A change to its ray-query or wave-size code can make build 3's dxil-spirv patch fail to apply or become unneeded."
+
+  - id: libadrenotools
+    name: libadrenotools (loads a driver package in its own linker namespace)
+    forge: github
+    repo: bylaws/libadrenotools
+    tier: c
+    learned:
+      - "It loads the picked driver by name into a namespace whose search path is the driver's folder, and falls back to the phone's own driver on failure (report 22)."
+    keywords: [adrenotools, namespace, hook, driver, Turnip, Qualcomm, Gamescope]
+    why: "Gamescope's driver shim and GameNative's Wrapper load picked drivers through it."
 
   - id: dxvk
     name: DXVK
@@ -146,8 +198,31 @@ projects:
     known: {release: wine-11.23}
     learned:
       - "Read through WineHQ's official GitHub mirror (tags and the master branch): gitlab.winehq.org refuses automated reading (settings.yaml refused_hosts). Merge requests live only on gitlab.winehq.org."
-    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust]
-    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
+      - "Fixed bugs are listed per release in ANNOUNCE.md at each tag, which names a bug's title without opening bugs.winehq.org. Two fixes newer than F7 Wine's base were taken into patch 0016: f4c5b04148 (11.16, bug 58698, a 2 GB free piece in a 32-bit program) and a811297907 (11.14, bug 60000, a byte-order mark in binary fopen)."
+    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust, wow64, "large address", memfd, "ccs=", "Inno Setup"]
+    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing. Since 13 Dec also: fixes for 32-bit installers under the new WoW64, which F7 Wine's base (11.0) predates (kit/wine/INSTALLER-HANG.md)."
+
+  # ---------------------------------------------------------------- Platform lead: temporary (ephemeral) root
+  # Not a dependency. A tracked [lead] only. The Fold 7's bootloader is locked for good (chain C10.2, B10.7),
+  # but 2026 kernel CVEs give in-memory root that lasts until reboot, without unlocking. Unconfirmed on this
+  # exact build. If it ever works it conditionally reopens C10.2/B10.7/D12.3/S12.15 (per boot) and the heat
+  # lever C5.11; it does NOT reopen B13.11 (kernel ntsync still needs a custom kernel, which needs an
+  # unlocked bootloader; temp root roots the running kernel, it does not let a different one boot).
+  - id: temp-root-samsung
+    name: Samsung temporary root (ecosystem aggregator)
+    forge: github
+    repo: fynks/awesome-temporary-root
+    tier: c
+    keywords: [SM-F966, F966U1, Fold 7, Fold7, 6.6.57, DirtyFrag, DFRoot, SamTimer, GhostLock,
+               CVE-2026-43284, CVE-2026-98260, CVE-2026-43499, KernelSU, payload, patched]
+    learned:
+      - "A [lead], not a result: community exploit tooling (unofficial GitHub/XDA). Never trust or commit a payload."
+      - "CVE-2026-43284 (DirtyFrag) is real: Android Security Bulletin Nov 2026, kernel EoP High, fixed at patch level 2026-11-05. The exploits are offset-specific per firmware build (symbols/offsets matched to the exact kernel)."
+      - "The feeds list SM-F966U1 only as an unverified profile on F966USQU9BZDN (kernel 6.6.98); the owner's build is F966U1UES... on 6.6.57, with no documented hardware run."
+    why: >-
+      Watch for two things only: (a) an offset-matched payload for the owner's exact build
+      (F966U1UES.../6.6.57), and (b) the security-patch level that closes CVE-2026-43284 / CVE-2026-98260.
+      The go/no-go gate is the phone's own SPL (STATE open item 1). Kernel ntsync stays out regardless (B13.11).
 
   # ---------------------------------------------------------------- GPU drivers for the Adreno 830
   - id: mesa
@@ -171,8 +246,30 @@ projects:
     tier: b
     learned:
       - "Community A8xx Turnip builds (Mesa, MIT). Experimental. Vortek may crash on Android 17 and has no source in GameNative (reports 08, 11)."
-    keywords: [A830, a830, Adreno 830, 8 Elite, mesh]
+      - "Its build_turnip.sh and the combined workflow's AIO leg (patch list, script list, NDK r29, Mesa pinned by MESA_COMMIT) let a tag be rebuilt exactly; kit/turnip and f7-turnip.yml rebuild v27.0.0-20261215-r2 that way with the F7 spiller patch (16 Dec 2026)."
+    keywords: [A830, a830, Adreno 830, 8 Elite, mesh, wave32, subgroup, ir3, spill, register]
     why: "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+
+  - id: gamenative-drm
+    name: gamenative-drm (GameNative's Gamescope payload, its daemon and its driver shim)
+    forge: github
+    repo: GameNative/gamenative-drm
+    tier: b
+    learned:
+      - "The shim (icd_shim) decides which driver a Gamescope session runs. #85 (12 Dec 2026) made it take drivers without Mesa's window system or dma-buf export; #88 (13 Dec) made it say when a package did not load (report 21)."
+      - "A payload and GameNative's libgamenative_drm.so are a pair: GameNative's pull request that raises GamescopePayload.VERSION also replaces the library."
+    keywords: [icd_shim, adrenotools, Adreno 830, Odin 3, qcom, Turnip, fallback, payload]
+    why: "The F7 app runs GameNative master's payload from patch 0086: a newer payload with a driver or memory fix is the next step for Gamescope sessions."
+
+  - id: nightlies
+    name: The412Banner Nightlies (VKD3D-Proton, DXVK and FEX packages)
+    forge: github
+    repo: The412Banner/Nightlies
+    tier: c
+    learned:
+      - "Holds a relax_wave_size patch for VKD3D-Proton (patches/vkd3d-proton-relax-wave-size.patch, against d01924b6): it clamps the required subgroup size into the device's range. The F7 patch for v3.2 sets no required size (report 21)."
+    keywords: [relax_wave_size, WaveSize, vkd3d, Adreno]
+    why: "A second implementation of the WaveSize relaxation to compare the F7 VKD3D-Proton build against."
 
   - id: adrenotools-drivers
     name: AdrenoToolsDrivers (Qualcomm driver packages)
@@ -222,3 +319,83 @@ projects:
       - "An x86-64 PC recompile; no project ships an Android build of it, and a Triforce or HOOKSHOT-ARM NDK port is on the do-not-build list (STATE)."
     keywords: [ARM64, aarch64, Android, Adreno, Snapdragon]
     why: "Watch only for an ARM64 or Android target: the PC build does not run on the phone."
+
+  # ---------------------------------------------------------------- Repacked installers (FreeArc archives)
+  - id: arc-unpacker
+    name: arc-unpacker (installs FitGirl-style repacks)
+    forge: github
+    repo: JoeyKhd/arc-unpacker
+    tier: b
+    learned:
+      - "Its src/fgcrc.rs gives the CRC-32 of FitGirl's modified unarc.dll: zlib's, with the reflected polynomial 0x0895171B; F7 Wine 7026 (patch 0023) reads such archives because of it (staged IHD61, 14 Dec 2026)."
+      - "Its src/format.rs reads a FreeArc archive's footer, directory and both checksum kinds; src/setup_script.rs reads ISDone's ISArcExtract call (FitGirl passes the unarc.dll path in the password slot)."
+    keywords: [unarc, FreeArc, ISDone, ISArcExtract, CRC, checksum, footer, resume, partial, password, Wine]
+    why: "A change to how it reads FitGirl's archives or ISDone's calls may mean the same change in F7 Wine's pick-up (kit/wine/patches/0023)."
+
+  - id: unfit
+    name: unfit (FitGirl repacks on Linux via Wine)
+    forge: github
+    repo: 0x031145/unfit
+    tier: c
+    learned:
+      - "Its README: stock unarc rejects FitGirl's .bin archives with 'descriptor failed CRC check', so only FitGirl's own unarc.dll unpacks them (staged IHD61, 14 Dec 2026)."
+    keywords: [unarc, FreeArc, CRC, Wine, ISDone]
+    why: "Another account of running FitGirl's unarc.dll under Wine: what fails there may fail on the phone."
+
+  - id: freearc-067
+    name: FreeArc 0.67 sources (mirror)
+    forge: github
+    repo: mirror/freearc
+    tier: c
+    learned:
+      - "The FreeArc 0.67 alpha sources. Unarc/ArcProcess.h: -o- skips an existing file before -o+ and before asking; ArcCommand.h: names matched alone; ArcStructure.h: the footer's descriptor CRC is the file's last 4 bytes, as in 0.60 (staged IHD62, 14 Dec 2026)."
+    keywords: [unarc, accept_file, outfile_open, footer, CRC]
+    why: "The base of the modified unarc.dll in FitGirl's repacks: read it before changing how F7 Wine wraps unarc.dll."
+
+  - id: vodka
+    name: Vodka (a public fork of LARP)
+    forge: github
+    repo: skuza-oss/vodka
+    tier: c
+    learned:
+      - "GPL-3.0; Rust 1.98.1, target x86_64-pc-windows-msvc. The owner's 14 Dec vodka.exe is its commit 8ae22b0 (v0.7.3); v0.7.0 is ad61e457, the base Vodka Legacy v0.8.5 merges (staged WLD67, 16 Dec 2026)."
+    keywords: [vodka, LARP, clzero, Series S, mesh shaders]
+    why: "The upstream of the runner the owner uses (Vodka Legacy): the F7 runner build fetches two of its commits (kit/xbox-series/runner)."
+
+  - id: vodka-legacy
+    name: Vodka Legacy (Vodka for GPUs without mesh shaders)
+    forge: github
+    repo: cgz12345/vodka-legacy
+    tier: b
+    known: {release: v0.8.8, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches. v0.8.8 (on Vodka 0.7.6) seen at 26ff3c3 on 16 Dec 2026."}
+    learned:
+      - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
+      - "Memory switches read in 0.8.5 on 16 Dec 2026 (staged WLD108, WLD109, WLD117): the alias pool's tiled layout is off under Wine (poolheap.rs); LARP_WINE_NO_SPARSE makes geometry buffers whole; LARP_MESH_EMU_MB, LARP_UPLOAD_HEAP_RETAIN, LARP_ARENA_KEEP. v0.8.7 adds LARP_STREAM_TOTAL_CAP (off by default)."
+      - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
+      - "crates/larp-gpu/src/cardmem.rs and pager.rs: it goes by Direct3D's video memory budget (or --card-budget where lower) as a target, thins far textures by a pressure level, and holds streamed memory twice, in the arena and on the card; on Turnip that budget is use plus 0.9 of free memory, so it never acts (staged WLD99, WLD100, 16 Dec 2026)."
+    keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
+    why: "The runner on the phone. A new tag means a decision: move the F7 runner build to it, or stay (kit/xbox-series/runner/README.md)."
+
+  - id: larp
+    name: LARP (runs a console build of a game on Windows)
+    forge: github
+    repo: larpcity/larp
+    tier: c
+    learned:
+      - "Its docs/troubleshooting-and-crashes.md: a GPU without SV_Barycentrics or shader model 6.6 mesh shaders stops it at start with exit code 78, and LARP_ALLOW_NO_RT does not bypass that gate (staged AOD5, 15 Dec 2026)."
+      - "Its docs/frame-generation.md: FSR frame generation is 2x, its own generator (MVFG) up to 6x (staged AOD4). Its docs/environment-variables.md is the list of its variables (staged AOD3)."
+      - "Its crates/larp-gpu/src/host.rs (7a30928): mesh_shaders_supported and require_ray_queries are separate start checks; its logs are crashes.log in <LARP_DATA_DIR>/<title id>/, stalls.log in LARP_DATA_DIR, play.log in Larp/logs (staged XSD5, XSD6, 15 Dec 2026)."
+      - "Its crates/larp-game/src/hooks.rs (AudioMixUnlock) and apps/larp/src/hooks.rs: title+0x4dcbc9d is aud_cmdbuf_write_q, a full audio command buffer after the mix kept the stream lock; guarded since commit 18229595, first in v1.1.3 (staged WLD13, WLD15, 15 Dec 2026)."
+      - "Its docs at d48a918f (15 Dec): console titles expect 16 GB of shared memory; LARP_UMA_SINGLE_COPY skips mirrored GPU shadow buffers on a shared-memory host, a switch the 14 Dec vodka fork lacks. On 16 Dec the repository answered not found to this project's GitHub access (staged WLD63)."
+    keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
+    why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."
+
+  - id: samsung-sm8750-kernel-s25plus
+    name: Samsung Galaxy S25+ kernel source (SM8750, a mirror)
+    forge: github
+    repo: GoRhanHee/android_kernel_samsung_sm8750_pa2q
+    tier: c
+    learned:
+      - "A mirror of Samsung's open-source kernel package for the S25+ (the Fold 7's own package is unread). KGSL can map a process's own pages for the GPU (IOCTL_KGSL_GPUOBJ_IMPORT, KGSL_USER_MEM_TYPE_ADDR); GPU memory is shmem-backed and reclaimed only from background processes; ZRAM_EXT (zram write-back) is what supports RAM Plus (staged WLD110, WLD114, WLD115, 16 Dec 2026)."
+    keywords: [KGSL, zram, RAM Plus, SM8750, kernel]
+    why: "The nearest readable kernel source to the Fold 7's: what the GPU driver and Samsung's memory code can do without root."

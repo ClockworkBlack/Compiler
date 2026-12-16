@@ -1,0 +1,159 @@
+name: F7 runner build (vodka-legacy)
+
+# Builds the runner the owner uses for Xbox Series titles, Vodka Legacy (cgz12345/vodka-legacy, GPL-3.0-or-later, a
+# fork of skuza-oss/vodka), from its own source recipe at the commit of its v0.8.5 tag, with the kit's patches on top
+# (kit/xbox-series/runner/patches). One program comes out, vodka-legacy.exe, to put in place of the one in the
+# owner's runner folder; every other file of that folder (the shader-replace folder, the D3D12, FSR and XeSS
+# libraries) stays the owner's own, and none of them is built, fetched or published here.
+#
+# The recipe is the fork's (its README at the tag, "Build from source", and its v0.8.4 and v0.8.6 release
+# workflows): fetch two commits of skuza-oss/vodka, run tools/prepare-vodka070-full.py, check the source tree it
+# prints, fetch AMD's FidelityFX headers with tools/fetch-ffx.ps1, cargo build --locked --release -p larp.
+#
+# GPL: the program's Corresponding Source is the two upstream repositories at the commits below, the kit's patches
+# and this file; the prerelease carries the patches, the ledger the prepare script wrote and a SOURCE.txt that
+# names the commits. A test build: nothing here has run on the phone.
+
+on:
+  push:
+    paths: ["kit/xbox-series/runner/**", ".github/workflows/f7-runner.yml"]
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
+        default: "f7.4"
+      publish_release:
+        description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # the prerelease, never a branch
+
+env:
+  LABEL: ${{ inputs.label || 'f7.4' }}
+  # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
+  LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
+  # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
+  VODKA_SCAFFOLD: 8c65543e1b02bdb7c3c84e28a6f285f5685c7121
+  VODKA_TARGET: ad61e45734ef790fe2de3f16e425eb566e48fc2d
+  # the tree the prepare script printed for these three commits on 16 Dec 2026 (Linux); a different one stops the build
+  EXPECTED_TREE: 42ed93a2b931f5e41ec46aef68fb39baa9b0512d
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Rebuild the fork's v0.8.5 source and apply the kit's patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q vl
+          cd vl
+          git fetch -q --no-tags https://github.com/cgz12345/vodka-legacy.git "$LEGACY_COMMIT"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$LEGACY_COMMIT"
+          git init -q vodka-base
+          git -C vodka-base fetch -q --no-tags https://github.com/skuza-oss/vodka.git \
+            "$VODKA_SCAFFOLD:refs/heads/replay-base" "$VODKA_TARGET:refs/heads/vodka070"
+          git -C vodka-base checkout -q --detach refs/heads/replay-base
+          python tools/prepare-vodka070-full.py --vodka vodka-base --out vodka-integration --ledger full070.json | tee prepare.log
+          grep -q "development tree: $EXPECTED_TREE" prepare.log
+          cd vodka-integration
+          git init -q
+          git add -A
+          git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com commit -q -m "vodka-legacy v0.8.5 source, as its prepare script makes it"
+          git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am "$GITHUB_WORKSPACE"/compiler/kit/xbox-series/runner/patches/*.patch
+          git log --oneline | head -5
+
+      - name: Test the patched loader on this machine
+        shell: pwsh
+        working-directory: vl/vodka-integration
+        run: |
+          rustc --version
+          cargo test --locked -p larp-loader --lib -- lazy_zero clzero_patch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Fetch AMD's FidelityFX headers (the fork's own script, checked by SHA-256)
+        shell: pwsh
+        working-directory: vl/vodka-integration
+        run: ./tools/fetch-ffx.ps1
+
+      - name: Build the runner
+        shell: pwsh
+        working-directory: vl/vodka-integration
+        run: |
+          $env:VODKA_BUILD_ID = "v0.8.5-vodka-$($env:LABEL)"
+          cargo build --locked --release -p larp
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path target/release/vodka.exe)) { throw 'Missing executable' }
+
+      # Patch 0002's count of what the kernel cannot join, run on this machine (after the build, as it needs the same
+      # FidelityFX files); a wrong count would mislead the next run's reading, so it gates the pack.
+      - name: Test the mapping counts
+        shell: pwsh
+        working-directory: vl/vodka-integration
+        timeout-minutes: 30
+        run: |
+          cargo test --locked -p larp-hle --lib -- view_counts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0003: the streaming pressure's table, the top level's three bands among it.
+          cargo test --locked -p larp-gpu --lib -- far_bands_are_thinned_first f7_the_top_level_takes_three_bands
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check and pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir out
+          cp vl/vodka-integration/target/release/vodka.exe out/vodka-legacy.exe
+          # the build names itself, and each patch's switch is in it (0001, 0003, then 0004's two)
+          grep -a -c "VODKA-BUILD-ID:v0.8.5-vodka-$LABEL;" out/vodka-legacy.exe
+          grep -a -c "LARP_LAZY_ZERO" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_MOST_DROP" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_ALIAS_TILED_WINE" out/vodka-legacy.exe
+          grep -a -c "LARP_STREAM_TOTAL_CAP" out/vodka-legacy.exe
+          cp compiler/kit/xbox-series/runner/patches/*.patch out/
+          cp vl/full070.json out/SOURCE-LEDGER.json
+          {
+            echo "vodka-legacy.exe: Vodka Legacy v0.8.5 with the F7 kit's patches (build id v0.8.5-vodka-$LABEL). GPL-3.0-or-later."
+            echo
+            echo "Corresponding Source:"
+            echo "  https://github.com/cgz12345/vodka-legacy at $LEGACY_COMMIT (tag v0.8.5), whose"
+            echo "  tools/prepare-vodka070-full.py merges https://github.com/skuza-oss/vodka at"
+            echo "  $VODKA_SCAFFOLD (scaffold) and $VODKA_TARGET (v0.7.0)"
+            echo "  into source tree $EXPECTED_TREE;"
+            echo "  then the .patch files beside this file, applied with git am;"
+            echo "  built by .github/workflows/f7-runner.yml of $GITHUB_REPOSITORY at $GITHUB_SHA"
+            echo "  (cargo build --locked --release -p larp, Rust as rust-toolchain.toml pins it)."
+          } > out/SOURCE.txt
+          (cd out && sha256sum vodka-legacy.exe | tee SHA256SUMS)
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f7-runner
+          path: out/
+          if-no-files-found: error
+
+      - name: Create the prerelease
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: f7-runner-vodka-legacy-0.8.5-${{ inputs.label }}-run${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          { cat out/SOURCE.txt; echo; echo "Test build; not run on the phone."; echo; echo "SHA-256:"; cat out/SHA256SUMS; } > notes.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "F7 runner: Vodka Legacy 0.8.5 ${{ inputs.label }} (test build)" \
+            --notes-file notes.txt out/vodka-legacy.exe out/SHA256SUMS out/SOURCE.txt out/SOURCE-LEDGER.json out/*.patch

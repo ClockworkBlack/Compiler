@@ -1,0 +1,355 @@
+From 720af0cdc8e66b8538c38c65192cf512be8d6694 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 16:30:00 +0000
+Subject: [PATCH] ntdll, server, msvcrt, kernelbase: Three faults a repacked
+ installer meets, and what shows them (F7 builds).
+
+A 32-bit Inno Setup installer that unpacks with ISDone.dll and unarc.dll stood at 0.0 % on
+the phone, using CPU and writing nothing (13 Dec 2026). The same stop is reproduced with
+kit/wine/tools/setupprobe on a desktop build of this tree, and gone with this patch.
+
+ntdll: keep the top megabyte of a large-address-aware 32-bit space apart (upstream
+f4c5b04148, Wine 11.16, bug 58698; bug 59472 is the same fault met by FreeArc). Without
+it 0x7fff0000-0xffff0000 is one free piece of exactly 2 GB. FreeArc's search for the
+largest block starts by reserving 0x7fffffff bytes; when that succeeds its unsigned
+midpoint overflows on every round and the loop asks for 0 bytes for ever. On Windows
+that first reservation is always refused. Proton treats every 32-bit program as
+large-address-aware unless WINE_LARGE_ADDRESS_AWARE says otherwise, so a setup program
+needs no flag of its own to be hit. Upstream's companion 1276773f69 changes
+map_free_area(), which Proton's allocator replaces: not needed here.
+
+server: Android's C library has memfd_create() from API level 30 and this tree is built
+for level 28, so configure did not find it and every anonymous mapping, the session's
+shared memory included, was a tmpmap file in the prefix, on flash. Call the system call
+directly when the function is missing, try it once (kernels before 6.3 do not know
+MFD_EXEC), fall back to the files when it cannot be mapped for execution, and say on
+stderr which of the two is in use. WINE_F7_MEMFD=0 keeps the files.
+
+msvcrt: fopen() with "b" and "ccs=" keeps the file binary (upstream a811297907, Wine
+11.14, bug 60000). A repack's post-processing step writes a work file with
+"wb, ccs=UTF-8"; a byte-order mark in front of it broke the step after unpacking.
+
+kernelbase: the event log gains process.memory (the image's large-address flag,
+WINE_LARGE_ADDRESS_AWARE, the top address, the largest free piece, whether a reservation
+of 0x7fffffff bytes succeeds, and the memory Windows reports) for every process, and in
+installer sessions section.anon for each CreateFileMapping of 16 MB or more with no file
+behind it, so the next log names what asks for such memory. "f7" becomes 16.
+---
+ dlls/kernelbase/f7diag.c     | 76 +++++++++++++++++++++++++++++++++++-
+ dlls/kernelbase/kernelbase.h |  1 +
+ dlls/kernelbase/sync.c       |  1 +
+ dlls/msvcrt/file.c           | 19 +++++----
+ dlls/ntdll/unix/virtual.c    | 12 +++++-
+ server/mapping.c             | 67 ++++++++++++++++++++++++++++++-
+ 6 files changed, 164 insertions(+), 12 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 93fdd42..a519840 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -418,7 +418,7 @@ static BOOL f7diag_tier0( const char *event )
+     {
+         "process.start", "process.spawn_fail", "process.exit", "process.stub", "msgbox.show",
+         "msgbox.closed", "exception.unhandled", "dll.load_fail", "overlay.error",
+-        "f7diag.limit_reached", "event.repeat",
++        "f7diag.limit_reached", "event.repeat", "process.memory",
+     };
+     unsigned int i;
+ 
+@@ -980,6 +980,60 @@ static const char *f7diag_engine( USHORT machine )
+     return "native";
+ }
+ 
++/* The address space and the memory a program starts with: whether it is treated as
++ * large-address-aware (the image's flag, or WINE_LARGE_ADDRESS_AWARE, which this Wine takes as
++ * on when it is not set), the highest address it may use, the memory Windows reports and, for
++ * a 32-bit program, its largest free piece. "free_2g":1 says that a reservation of 0x7fffffff
++ * bytes succeeds, which sends FreeArc's memory search (unarc.dll) round for ever; on Windows
++ * it never does. */
++static void f7diag_process_memory( const IMAGE_NT_HEADERS *nt )
++{
++    MEMORYSTATUSEX mem = { sizeof(mem) };
++    char laa_env[16], bias[16];
++    SIZE_T largest = 0, largest_at = 0;
++    unsigned int free_2g = 0;
++    SYSTEM_INFO si;
++
++    if (!f7diag_on) return;  /* process.start has just settled whether there is a log */
++    GetSystemInfo( &si );
++    GlobalMemoryStatusEx( &mem );
++    f7diag_fex( laa_env, sizeof(laa_env), L"WINE_LARGE_ADDRESS_AWARE" );
++    f7diag_fex( bias, sizeof(bias), L"WINE_RAM_REPORTING_BIAS" );
++#ifndef _WIN64
++    {
++        MEMORY_BASIC_INFORMATION info;
++        char *addr = si.lpMinimumApplicationAddress, *end = si.lpMaximumApplicationAddress;
++        int regions = 0;
++
++        while (addr < end && regions++ < 4096 && VirtualQuery( addr, &info, sizeof(info) ) == sizeof(info))
++        {
++            if (info.State == MEM_FREE && info.RegionSize > largest)
++            {
++                largest = info.RegionSize;
++                largest_at = (SIZE_T)info.BaseAddress;
++            }
++            if ((char *)info.BaseAddress + info.RegionSize <= addr) break;
++            addr = (char *)info.BaseAddress + info.RegionSize;
++        }
++        /* the search's own first step, tried for real: only address space, given back at once */
++        if (largest >= 0x7fff0000 && (addr = VirtualAlloc( NULL, 0x7fffffff, MEM_RESERVE, PAGE_NOACCESS )))
++        {
++            VirtualFree( addr, 0, MEM_RELEASE );
++            free_2g = 1;
++        }
++    }
++#endif
++    f7diag_event( "kernelbase", "process.memory",
++                  "\"bits\":%u,\"laa_flag\":%u,\"laa_env\":\"%s\",\"user_top\":\"0x%Ix\","
++                  "\"largest_free_mb\":%lu,\"largest_free_at\":\"0x%Ix\",\"free_2g\":%u,"
++                  "\"phys_mb\":%lu,\"avail_mb\":%lu,\"ram_bias_mb\":\"%s\"",
++                  (unsigned int)(sizeof(void *) * 8),
++                  nt && (nt->FileHeader.Characteristics & IMAGE_FILE_LARGE_ADDRESS_AWARE) ? 1 : 0,
++                  laa_env, (ULONG_PTR)si.lpMaximumApplicationAddress,
++                  (unsigned long)(largest >> 20), (ULONG_PTR)largest_at, free_2g,
++                  (unsigned long)(mem.ullTotalPhys >> 20), (unsigned long)(mem.ullAvailPhys >> 20), bias );
++}
++
+ /* Called once from DllMain: what started, from where and how, so a run can be read
+  * as a timeline. The image name is kept as the creator spelled it. */
+ void f7diag_process_start(void)
+@@ -1035,7 +1089,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":15,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":16,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"cwd_win\":\"%s\",\"cwd_unix\":\"%s\",\"cmdline\":\"%s\",\"argv\":[%s]",
+@@ -1044,6 +1098,7 @@ void f7diag_process_start(void)
+                   f7diag_engine( nt ? nt->FileHeader.Machine : 0 ), fex_x87, fex_vtso, fex_multiblock,
+                   fex_smc, cwd_win, cwd_unix, full_cmdline, argv );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
++    f7diag_process_memory( nt );
+     f7diag_watch_modules();
+ }
+ 
+@@ -1226,6 +1281,23 @@ done:
+     NtCurrentTeb()->LastErrorValue = error;
+ }
+ 
++/* Memory with no file behind it, made with CreateFileMapping: each one of 16 MB or more, the
++ * first 64 a process makes. wineserver keeps such a section in memory (memfd) or, without
++ * that, as a tmpmap file in the prefix; this names the program that asks for them. */
++void f7diag_section_anon( ULONGLONG size, DWORD protect, BOOL named, NTSTATUS status )
++{
++    static LONG count;
++    DWORD error = NtCurrentTeb()->LastErrorValue;
++    LONG n;
++
++    if (!f7diag_files || size < 16 * 1024 * 1024) return;
++    if ((n = InterlockedIncrement( &count )) > 64) return;
++    f7diag_event( "kernelbase", "section.anon",
++                  "\"size_mb\":%lu,\"protect\":\"0x%lx\",\"named\":%u,\"status\":\"0x%08lx\",\"n\":%ld",
++                  (unsigned long)(size >> 20), protect, named ? 1 : 0, (unsigned long)status, n );
++    NtCurrentTeb()->LastErrorValue = error;
++}
++
+ /* A library LoadLibraryEx could not load: the first time each name fails. */
+ void f7diag_dll_fail( const WCHAR *name, DWORD flags )
+ {
+diff --git a/dlls/kernelbase/kernelbase.h b/dlls/kernelbase/kernelbase.h
+index 6e8a6cd..1d0bd2d 100644
+--- a/dlls/kernelbase/kernelbase.h
++++ b/dlls/kernelbase/kernelbase.h
+@@ -67,5 +67,6 @@ extern void f7diag_spawn_fail( const WCHAR *app, const WCHAR *cmdline, const WCH
+ extern void f7diag_file_fail( const char *op, const WCHAR *name, DWORD access, DWORD creation );
+ extern void f7diag_file_ok( const char *op, const WCHAR *name, HANDLE handle );
+ extern void f7diag_dll_fail( const WCHAR *name, DWORD flags );
++extern void f7diag_section_anon( ULONGLONG size, DWORD protect, BOOL named, NTSTATUS status );
+ 
+ #endif /* __WINE_KERNELBASE_H */
+diff --git a/dlls/kernelbase/sync.c b/dlls/kernelbase/sync.c
+index ad9c769..f6ca730 100644
+--- a/dlls/kernelbase/sync.c
++++ b/dlls/kernelbase/sync.c
+@@ -1094,6 +1094,7 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateFileMappingW( HANDLE file, LPSECURITY_ATTR
+         SetLastError( ERROR_ALREADY_EXISTS );
+     else
+         SetLastError( RtlNtStatusToDosError(status) );
++    if (!file) f7diag_section_anon( size.QuadPart, protect, name != NULL, status );
+     return ret;
+ }
+ 
+diff --git a/dlls/msvcrt/file.c b/dlls/msvcrt/file.c
+index 926a373..91caf08 100644
+--- a/dlls/msvcrt/file.c
++++ b/dlls/msvcrt/file.c
+@@ -2501,7 +2501,7 @@ int CDECL _wsopen_dispatch( const wchar_t* path, int oflags, int shflags, int pm
+   sa.lpSecurityDescriptor = NULL;
+   sa.bInheritHandle       = !(oflags & _O_NOINHERIT);
+ 
+-  if ((oflags & (_O_WTEXT | _O_U16TEXT | _O_U8TEXT))
++  if (!(oflags & _O_BINARY) && (oflags & (_O_WTEXT | _O_U16TEXT | _O_U8TEXT))
+           && (creation==OPEN_ALWAYS || creation==OPEN_EXISTING)
+           && !(access&GENERIC_READ))
+   {
+@@ -2521,7 +2521,7 @@ int CDECL _wsopen_dispatch( const wchar_t* path, int oflags, int shflags, int pm
+     return *_errno();
+   }
+ 
+-  if (oflags & (_O_WTEXT | _O_U16TEXT | _O_U8TEXT))
++  if (!(oflags & _O_BINARY) && oflags & (_O_WTEXT | _O_U16TEXT | _O_U8TEXT))
+   {
+       LARGE_INTEGER size = {{0}};
+ 
+@@ -2577,13 +2577,16 @@ int CDECL _wsopen_dispatch( const wchar_t* path, int oflags, int shflags, int pm
+   if (*fd == -1)
+       return *_errno();
+ 
+-  if (oflags & _O_WTEXT)
+-      ioinfo_set_unicode(get_ioinfo_nolock(*fd), TRUE);
++  if (!(oflags & _O_BINARY))
++  {
++      if (oflags & _O_WTEXT)
++          ioinfo_set_unicode(get_ioinfo_nolock(*fd), TRUE);
+ 
+-  if (oflags & _O_U16TEXT)
+-      ioinfo_set_textmode(get_ioinfo_nolock(*fd), TEXTMODE_UTF16LE);
+-  else if (oflags & _O_U8TEXT)
+-      ioinfo_set_textmode(get_ioinfo_nolock(*fd), TEXTMODE_UTF8);
++      if (oflags & _O_U16TEXT)
++          ioinfo_set_textmode(get_ioinfo_nolock(*fd), TEXTMODE_UTF16LE);
++      else if (oflags & _O_U8TEXT)
++          ioinfo_set_textmode(get_ioinfo_nolock(*fd), TEXTMODE_UTF8);
++  }
+ 
+   TRACE(":fd (%d) handle (%p)\n", *fd, hand);
+   return 0;
+diff --git a/dlls/ntdll/unix/virtual.c b/dlls/ntdll/unix/virtual.c
+index d5b9341..cdf54e1 100644
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -5405,7 +5405,17 @@ void virtual_set_large_address_space(void)
+                 free_reserved_memory( 0, (char *)0x7ffe0000 );
+ #endif
+         }
+-        else user_space_wow_limit = (is_large_address_aware() ? limit_4g : limit_2g) - 1;
++        else if (is_large_address_aware())
++        {
++            user_space_wow_limit = limit_4g - 1;
++            /* Keep the top of the 32-bit space apart from the rest (upstream f4c5b04148, Wine 11.16,
++             * bug 58698): with nothing above the shared user data, 0x7fff0000-0xffff0000 is one free
++             * piece of exactly 2 GB, which no Windows gives a 32-bit program. FreeArc's search for the
++             * largest block (unarc.dll, behind most repacked installers) never ends once a reservation
++             * of 0x7fffffff bytes succeeds. Small top-down allocations land in the reserved piece. */
++            reserve_area( (void *)0xfff00000, (void *)0xffff0000 );
++        }
++        else user_space_wow_limit = limit_2g - 1;
+     }
+     else
+     {
+diff --git a/server/mapping.c b/server/mapping.c
+index 2b3ebd1..3af7d84 100644
+--- a/server/mapping.c
++++ b/server/mapping.c
+@@ -26,6 +26,7 @@
+ #include <stdarg.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <sys/mman.h>
+@@ -33,6 +34,9 @@
+ #ifdef HAVE_LINUX_MEMFD_H
+ # include <linux/memfd.h>
+ #endif
++#ifdef HAVE_SYS_SYSCALL_H
++# include <sys/syscall.h>
++#endif
+ 
+ #include "ntstatus.h"
+ #define WIN32_NO_STATUS
+@@ -384,6 +388,66 @@ static int check_current_dir_for_exec(void)
+     return (ret != MAP_FAILED);
+ }
+ 
++/* F7 builds: Android's C library has memfd_create() only from API level 30 and this tree is built
++ * for level 28, so configure does not find it and every anonymous mapping (and the session's shared
++ * memory) became a tmpmap file in the prefix, on flash storage. The system call has been in Linux
++ * since 3.17, so call it directly. */
++#if !defined(HAVE_MEMFD_CREATE) && defined(__linux__) && defined(__NR_memfd_create)
++# ifndef MFD_EXEC
++#  define MFD_EXEC 0x0010U
++# endif
++static int f7_memfd_create( const char *name, unsigned int flags )
++{
++    return syscall( __NR_memfd_create, name, flags );
++}
++# define memfd_create f7_memfd_create
++# define HAVE_MEMFD_CREATE 1
++#endif
++
++#if defined(HAVE_MEMFD_CREATE) && defined(MFD_EXEC)
++/* an anonymous file in memory, or -1 when this system has none that can be mapped for execution;
++ * WINE_F7_MEMFD=0 keeps the tmpmap files. The answer is found once and said once on stderr. */
++static int create_memfd(void)
++{
++    static int state = -1;  /* -1 not tried, 0 not usable, 1 with MFD_EXEC, 2 without the flag */
++    const char *env, *why = "";
++    void *ret;
++    int fd;
++
++    if (state > 0) return memfd_create( "wine-mapping", state == 1 ? MFD_EXEC : 0 );
++    if (!state) return -1;
++
++    state = 0;
++    if ((env = getenv( "WINE_F7_MEMFD" )) && !strcmp( env, "0" )) why = "WINE_F7_MEMFD=0";
++    else
++    {
++        if ((fd = memfd_create( "wine-mapping", MFD_EXEC )) != -1) state = 1;
++        /* kernels before 6.3 do not know the flag, and their memfds can always be executed */
++        else if (errno == EINVAL && (fd = memfd_create( "wine-mapping", 0 )) != -1) state = 2;
++        else why = strerror( errno );
++
++        if (state)
++        {
++            ret = MAP_FAILED;
++            if (grow_file( fd, 1 ))
++                ret = mmap( NULL, get_page_size(), PROT_READ | PROT_EXEC, MAP_PRIVATE, fd, 0 );
++            else clear_error();
++            if (ret != MAP_FAILED) munmap( ret, get_page_size() );
++            else
++            {
++                why = "it cannot be mapped for execution";
++                state = 0;
++            }
++            close( fd );
++        }
++    }
++    if (state) fprintf( stderr, "wineserver: F7: anonymous mappings are kept in memory (memfd%s)\n",
++                        state == 2 ? ", no MFD_EXEC" : "" );
++    else fprintf( stderr, "wineserver: F7: anonymous mappings are tmpmap files in the prefix (memfd: %s)\n", why );
++    return state ? memfd_create( "wine-mapping", state == 1 ? MFD_EXEC : 0 ) : -1;
++}
++#endif
++
+ /* create a temp file for anonymous mappings */
+ static int create_temp_file( file_pos_t size )
+ {
+@@ -392,9 +456,10 @@ static int create_temp_file( file_pos_t size )
+     int fd;
+ 
+ #if defined(HAVE_MEMFD_CREATE) && defined(MFD_EXEC)
+-    if ((fd = memfd_create( "wine-mapping", MFD_EXEC )) != -1)
++    if ((fd = create_memfd()) != -1)
+     {
+         if (grow_file( fd, size )) return fd;
++        clear_error();
+         close( fd );
+     }
+ #endif
+-- 
+2.43.0
+

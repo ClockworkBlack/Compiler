@@ -30,6 +30,14 @@ class ClassifyTest(unittest.TestCase):
         dll = classify.classify_path(_write(self.tmp, "a.dll", pe(0x8664, dll=True)))
         self.assertTrue(dll["dll"])
 
+    def test_pe_volatile_metadata(self):
+        """The table FEX uses to keep exact memory ordering only where the program needs it."""
+        with_table = classify.classify_path(_write(self.tmp, "new.exe", pe(0x8664, volatile=(12, 3))))
+        self.assertEqual(with_table["volatile_metadata"], {"instructions": 12, "ranges": 3})
+        self.assertEqual(with_table["arch"], "x64")
+        without = classify.classify_path(_write(self.tmp, "old.exe", pe(0x8664)))
+        self.assertIs(without["volatile_metadata"], False)
+
     def test_elf_android_linux_and_alignment(self):
         a = classify.classify_path(_write(self.tmp, "a", elf(interp="/system/bin/linker64", align=0x1000)))
         self.assertEqual((a["arch"], a["os"], a["page_16k_ready"]), ("aarch64", "android", False))

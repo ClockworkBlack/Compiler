@@ -1,0 +1,230 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:55:00 +0000
+Subject: [PATCH] F7: a launch-time guard for Wine's icu.dll without ICU 68
+
+Wine's icu.dll only forwards to icuuc68.dll and icuin68.dll. A Wine package
+without them (F7 Wine up to 7029) has an icu.dll that loads and fails at the
+first call, and a self-contained .NET 5-9 program then stops at start with
+exit code 3 (seen on 7029: module not found for forward
+'icuuc68.u_charsToUChars_68').
+
+Before Wine starts, F7Icu looks in the container's system32 and syswow64 and
+in the Wine package's base prefix. Libraries that are missing are linked from
+the package when it has them (Proton's lib/wine/icu folders, or the folders
+F7 Wine 7030 puts them in). When no package has them,
+DOTNET_SYSTEM_GLOBALIZATION_USENLS=1 is set for the launch, unless the owner
+typed that variable in the container. One 'F7 icu' line goes to the trace.
+F7IcuRules holds the decision; F7IcuRulesTest checks it.
+---
+ app/src/main/java/app/gamenative/f7/F7Icu.kt  | 56 ++++++++++++++++
+ .../main/java/app/gamenative/f7/F7IcuRules.kt | 64 +++++++++++++++++++
+ .../BionicProgramLauncherComponent.java       |  2 +
+ .../java/app/gamenative/f7/F7IcuRulesTest.kt  | 48 ++++++++++++++
+ 4 files changed, 170 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Icu.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7IcuRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7IcuRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Icu.kt b/app/src/main/java/app/gamenative/f7/F7Icu.kt
+new file mode 100644
+index 0000000..17c0dec
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Icu.kt
+@@ -0,0 +1,56 @@
++package app.gamenative.f7
++
++import android.content.Context
++import android.system.Os
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++
++/**
++ * F7 build: the launch-time guard for Wine's icu.dll (F7IcuRules says why). Runs after every other
++ * variable is merged and before Wine starts. Looks in the container's system32 and in the Wine
++ * package's base prefix under it; links missing ICU 68 libraries from the Wine package when it has
++ * them (links, not copies: icudt68.dll is 28 MB, twice); else sets DOTNET_SYSTEM_GLOBALIZATION_USENLS=1
++ * for this launch unless the owner typed the variable. Writes one "F7 icu" line to the launch trace.
++ */
++object F7Icu {
++    private const val TAG = "F7 icu"
++
++    @JvmStatic
++    fun apply(context: Context, container: Container?, envVars: EnvVars, winePath: String?, arm64ec: Boolean) {
++        if (!context.packageName.endsWith(".f7") || container == null || winePath.isNullOrEmpty()) return
++        runCatching {
++            val typed = EnvVars(container.envVars).let { if (it.has(F7IcuRules.NLS_VAR)) it.get(F7IcuRules.NLS_VAR) else null }
++            val code = F7InstallerRules.f7WineCode(container.wineVersion)
++            val wine = File(winePath)
++            val notes = mutableListOf<String>()
++            var nls = false
++            for ((bits, dirName, sources) in listOf(
++                Triple(64, "system32", F7IcuRules.sources64(arm64ec)),
++                Triple(32, "syswow64", F7IcuRules.sources32()),
++            )) {
++                val upper = File(container.rootDir, ".wine/drive_c/windows/$dirName")
++                val lower = File(wine, "base_prefix/.wine/drive_c/windows/$dirName")
++                fun has(name: String) = File(upper, name).exists() || File(lower, name).exists()
++                val missing = F7IcuRules.TARGETS.filter { !has(it) }
++                val source = sources.map { File(wine, it) }.firstOrNull { dir -> missing.isNotEmpty() && missing.all { File(dir, it).isFile } }
++                val action = F7IcuRules.decide(has("icu.dll"), missing, source != null, typed)
++                when (action) {
++                    F7IcuRules.Action.LINK -> {
++                        upper.mkdirs()
++                        for (name in missing) {
++                            val to = File(upper, name)
++                            val from = File(source, name)
++                            runCatching { Os.symlink(from.path, to.path) }.onFailure { from.copyTo(to, overwrite = true) }
++                        }
++                    }
++                    F7IcuRules.Action.USE_NLS -> nls = true
++                    else -> {}
++                }
++                notes += "$bits-bit: " + F7IcuRules.words(action, missing, source?.path, code)
++            }
++            if (nls) envVars.put(F7IcuRules.NLS_VAR, "1")
++            F7Trace.step(TAG, notes.joinToString("; "))
++        }.onFailure { F7Trace.step(TAG, "not checked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7IcuRules.kt b/app/src/main/java/app/gamenative/f7/F7IcuRules.kt
+new file mode 100644
+index 0000000..9331b68
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7IcuRules.kt
+@@ -0,0 +1,64 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: what to do before a launch about Wine's icu.dll. Wine's icu.dll only forwards: 564 of its
++ * exports go to icuuc68.dll and 461 to icuin68.dll (dlls/icu/icu.spec), and those two read their data
++ * from icudt68.dll. Proton ships the three (prebuilt ICU 68.2); a Wine package without them has an
++ * icu.dll that loads and then fails at the first call. A self-contained .NET 5 to 9 program loads
++ * icu.dll when it is there, and stops at once (exit code 3) when a forward fails; without icu.dll,
++ * or told DOTNET_SYSTEM_GLOBALIZATION_USENLS=1, it uses Windows' own NLS functions, which Wine has.
++ * Pure rules, no Android classes.
++ */
++object F7IcuRules {
++    val TARGETS = listOf("icuuc68.dll", "icuin68.dll", "icudt68.dll")
++    const val NLS_VAR = "DOTNET_SYSTEM_GLOBALIZATION_USENLS"
++
++    /** The first F7 Wine whose loader leaves icu.dll out by itself while a target is missing (patch 0026), and whose package has ICU 68. */
++    const val F7_WINE_ICU = 7030
++
++    enum class Action {
++        /** No icu.dll in the prefix: .NET uses NLS by itself. */
++        NOTHING_NO_FORWARDER,
++
++        /** icu.dll and its three libraries are there. */
++        NOTHING_COMPLETE,
++
++        /** Libraries are missing and the Wine package has them: put them beside icu.dll. */
++        LINK,
++
++        /** Libraries are missing and nothing has them: tell .NET to use NLS. */
++        USE_NLS,
++
++        /** The owner set the variable: it stays as typed, whatever is missing. */
++        LEAVE_AS_TYPED,
++    }
++
++    /**
++     * [missing]: the targets not beside icu.dll; [sourceHasAll]: the Wine package holds every missing one;
++     * [typedNls]: the variable's value in the container, null when the owner has not set it. Linked
++     * libraries make icu.dll whole, so nothing is set then.
++     */
++    fun decide(hasIcuDll: Boolean, missing: List<String>, sourceHasAll: Boolean, typedNls: String?): Action = when {
++        !hasIcuDll -> Action.NOTHING_NO_FORWARDER
++        missing.isEmpty() -> Action.NOTHING_COMPLETE
++        sourceHasAll -> Action.LINK
++        typedNls != null -> Action.LEAVE_AS_TYPED
++        else -> Action.USE_NLS
++    }
++
++    /** Where a Wine package may hold the 64-bit libraries, most specific first (Proton's layout, then ours). */
++    fun sources64(arm64ec: Boolean): List<String> =
++        listOf("lib/wine/icu/x86_64-windows") + (if (arm64ec) listOf("lib/wine/aarch64-windows") else emptyList()) + listOf("lib/wine/x86_64-windows")
++
++    fun sources32(): List<String> = listOf("lib/wine/icu/i386-windows", "lib/wine/i386-windows")
++
++    /** One line for the launch trace. */
++    fun words(action: Action, missing: List<String>, from: String?, wineCode: Int?): String = when (action) {
++        Action.NOTHING_NO_FORWARDER -> "no icu.dll in system32: .NET programs use Windows' NLS by themselves"
++        Action.NOTHING_COMPLETE -> "icu.dll and ICU 68 (icuuc68, icuin68, icudt68) are in system32"
++        Action.LINK -> "icu.dll was there without ${missing.joinToString()}: linked from $from"
++        Action.LEAVE_AS_TYPED -> "icu.dll is there without ${missing.joinToString()}; $NLS_VAR is set in the container and stays as typed"
++        Action.USE_NLS -> "icu.dll is there without ${missing.joinToString()} and this Wine package has no ICU 68: $NLS_VAR=1 set for this launch, so .NET uses NLS" +
++            (if (wineCode != null && wineCode >= F7_WINE_ICU) " (this Wine also leaves icu.dll out by itself)" else " (F7 Wine $F7_WINE_ICU or later carries ICU 68)")
++    }
++}
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index 347295f..c1069e2 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -558,6 +558,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+ 
+         app.gamenative.f7.F7Installer.syncFexConfig(container);
+         app.gamenative.f7.F7Installer.applyLaunchEnv(context, container, envVars, fexConfig, false);
++        // F7: Wine's icu.dll without ICU 68 stops .NET programs at start; link the libraries or tell .NET to use NLS.
++        app.gamenative.f7.F7Icu.apply(context, container, envVars, wineInfo != null ? wineInfo.path : imageFs.getWinePath(), wineInfo != null && wineInfo.isArm64EC());
+         app.gamenative.f7.F7Diag.applyLaunchEnv(context, container, envVars);
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
+         app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+diff --git a/app/src/test/java/app/gamenative/f7/F7IcuRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7IcuRulesTest.kt
+new file mode 100644
+index 0000000..bf1d112
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7IcuRulesTest.kt
+@@ -0,0 +1,48 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7IcuRulesTest {
++    private val all = F7IcuRules.TARGETS
++
++    @Test
++    fun noForwarderNothingToDo() {
++        assertEquals(F7IcuRules.Action.NOTHING_NO_FORWARDER, F7IcuRules.decide(false, all, false, null))
++        assertEquals(F7IcuRules.Action.NOTHING_NO_FORWARDER, F7IcuRules.decide(false, all, true, "0"))
++    }
++
++    @Test
++    fun completeNothingToDo() {
++        assertEquals(F7IcuRules.Action.NOTHING_COMPLETE, F7IcuRules.decide(true, emptyList(), false, null))
++    }
++
++    @Test
++    fun the7029CaseSetsNls() {
++        // 7029: icu.dll in system32, no icuuc68.dll anywhere in the package.
++        assertEquals(F7IcuRules.Action.USE_NLS, F7IcuRules.decide(true, all, false, null))
++        assertTrue(F7IcuRules.words(F7IcuRules.Action.USE_NLS, all, null, 7029).contains("DOTNET_SYSTEM_GLOBALIZATION_USENLS=1"))
++        assertTrue(F7IcuRules.words(F7IcuRules.Action.USE_NLS, all, null, 7029).contains("7030 or later"))
++    }
++
++    @Test
++    fun aPackageWithIcuIsLinkedWhateverWasTyped() {
++        assertEquals(F7IcuRules.Action.LINK, F7IcuRules.decide(true, all, true, null))
++        assertEquals(F7IcuRules.Action.LINK, F7IcuRules.decide(true, listOf("icudt68.dll"), true, "1"))
++    }
++
++    @Test
++    fun aTypedVariableIsNeverOverwritten() {
++        assertEquals(F7IcuRules.Action.LEAVE_AS_TYPED, F7IcuRules.decide(true, all, false, "0"))
++        assertEquals(F7IcuRules.Action.LEAVE_AS_TYPED, F7IcuRules.decide(true, all, false, "1"))
++    }
++
++    @Test
++    fun whereAPackageHoldsThem() {
++        assertEquals("lib/wine/icu/x86_64-windows", F7IcuRules.sources64(true).first())
++        assertTrue("lib/wine/aarch64-windows" in F7IcuRules.sources64(true))
++        assertTrue("lib/wine/aarch64-windows" !in F7IcuRules.sources64(false))
++        assertEquals(listOf("lib/wine/icu/i386-windows", "lib/wine/i386-windows"), F7IcuRules.sources32())
++    }
++}
+-- 
+2.43.0
+

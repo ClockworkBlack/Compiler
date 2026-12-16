@@ -1,0 +1,190 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 08:00:00 +0000
+Subject: [PATCH] ntdll, kernelbase: No AVX read through NULL in
+ context_x64_to_arm, and the callers of a fault in the event log (F7 builds)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+context_x64_to_arm copies the upper vector halves from the context's AVX block
+without checking that RtlLocateExtendedFeature found one. An x64 program that
+hands ntdll a CONTEXT with CONTEXT_XSTATE whose extended area holds no AVX block
+(the feature is off, or the area was sized without it) then reads address 0x20
+inside ntdll's ARM64EC code: the fault at ntdll.dll+0xdbc08 in 7030 is that
+ldp. Upstream Wine changed the function in 7e383fdb (6 Nov 2026) to check the
+area and leave the halves zero; this does the same with the smallest change and
+says so once on stderr ("F7 context: …").
+
+exception.unhandled gains "frames" (the frame-pointer chain from the context:
+x64 RBP, ARM64 and ARM64EC x29) and "stack" (the first values above the stack
+pointer that point into a loaded module), each as module+offset, read only
+inside the faulting thread's own stack.
+
+process.start says "f7":27.
+---
+ dlls/kernelbase/debug.c  | 70 ++++++++++++++++++++++++++++++++++++----
+ dlls/kernelbase/f7diag.c |  2 +-
+ dlls/ntdll/unwind.h      | 15 ++++++++-
+ 3 files changed, 79 insertions(+), 8 deletions(-)
+
+diff --git a/dlls/kernelbase/debug.c b/dlls/kernelbase/debug.c
+index b9dbd25..300f820 100644
+--- a/dlls/kernelbase/debug.c
++++ b/dlls/kernelbase/debug.c
+@@ -529,10 +529,66 @@ static void format_exception_msg( const EXCEPTION_POINTERS *ptr, char *buffer, i
+ /* F7 builds: reports an exception that reached the top level to the event log
+  * (f7diag.c). The module lookup only tries the loader lock, so a crash while another
+  * thread holds it cannot hang here. */
+-static void f7diag_exception_event( const EXCEPTION_RECORD *rec, DWORD fault_tid )
++/* F7 builds: "name+0xoffset" of a code address, or nothing when no module holds it.
++ * Called with the loader lock held. */
++static BOOL f7diag_where( ULONG_PTR addr, char *out, size_t size )
++{
++    LDR_DATA_TABLE_ENTRY *mod;
++    char name[96];
++
++    if (!addr || LdrFindEntryForAddress( (void *)addr, &mod )) return FALSE;
++    f7diag_json_w( name, sizeof(name), mod->BaseDllName.Buffer, mod->BaseDllName.Length / sizeof(WCHAR) );
++    snprintf( out, size, "%s+0x%Ix", name, addr - (ULONG_PTR)mod->DllBase );
++    return TRUE;
++}
++
++/* F7 builds: the callers of a fault, read only inside the faulting thread's own stack, so a
++ * broken chain ends the walk instead of faulting again. "frames" follows the frame-pointer
++ * chain from the context (x64 RBP, ARM64 and ARM64EC x29: both keep {previous frame,
++ * return address}); "stack" lists the first values above the stack pointer that point into
++ * a loaded module, the candidates a debugger shows when frames are not chained. */
++static void f7diag_callers( const CONTEXT *ctx, char *frames, size_t fsize, char *stack, size_t ssize )
++{
++    ULONG_PTR low = (ULONG_PTR)NtCurrentTeb()->Tib.StackLimit, high = (ULONG_PTR)NtCurrentTeb()->Tib.StackBase;
++    ULONG_PTR fp, sp, *p;
++    size_t fl = 0, sl = 0;
++    char one[128];
++    int n;
++
++    frames[0] = stack[0] = 0;
++    if (!ctx) return;
++#if defined(__x86_64__) || defined(__arm64ec__)
++    fp = ctx->Rbp; sp = ctx->Rsp;
++#elif defined(__aarch64__)
++    fp = ctx->Fp; sp = ctx->Sp;
++#elif defined(__i386__)
++    fp = ctx->Ebp; sp = ctx->Esp;
++#else
++    return;
++#endif
++    for (n = 0; n < 16 && fp >= low && fp + 2 * sizeof(ULONG_PTR) <= high && !(fp & (sizeof(ULONG_PTR) - 1)); n++)
++    {
++        ULONG_PTR next = ((ULONG_PTR *)fp)[0], ret = ((ULONG_PTR *)fp)[1];
++        if (f7diag_where( ret, one, sizeof(one) ) && fl + strlen( one ) + 2 < fsize)
++            fl += snprintf( frames + fl, fsize - fl, "%s%s", fl ? " " : "", one );
++        if (next <= fp) break;
++        fp = next;
++    }
++    if (sp < low || sp >= high) return;
++    for (p = (ULONG_PTR *)(sp & ~(ULONG_PTR)(sizeof(ULONG_PTR) - 1)), n = 0;
++         (ULONG_PTR)(p + 1) <= high && p < (ULONG_PTR *)sp + 1024 && n < 12; p++)
++    {
++        if (*p < 0x10000 || !f7diag_where( *p, one, sizeof(one) )) continue;
++        if (strstr( stack, one ) || sl + strlen( one ) + 2 >= ssize) continue;
++        sl += snprintf( stack + sl, ssize - sl, "%s%s", sl ? " " : "", one );
++        n++;
++    }
++}
++
++static void f7diag_exception_event( const EXCEPTION_RECORD *rec, const CONTEXT *ctx, DWORD fault_tid )
+ {
+     EXCEPTION_POINTERS ptrs = { (EXCEPTION_RECORD *)rec, NULL };
+-    char message[256], text[320], module[160] = "";
++    char message[256], text[320], module[160] = "", frames[1024] = "", stack[1024] = "";
+     LDR_DATA_TABLE_ENTRY *mod;
+     ULONG_PTR offset = 0, magic;
+     ULONG locked = 0;
+@@ -550,15 +606,17 @@ static void f7diag_exception_event( const EXCEPTION_RECORD *rec, DWORD fault_tid
+                            mod->BaseDllName.Length / sizeof(WCHAR) );
+             offset = (char *)rec->ExceptionAddress - (char *)mod->DllBase;
+         }
++        /* only on the faulting thread: its stack is the one in the context */
++        if (fault_tid == GetCurrentThreadId()) f7diag_callers( ctx, frames, sizeof(frames), stack, sizeof(stack) );
+         LdrUnlockLoaderLock( 0, magic );
+     }
+     else strcpy( module, "(loader lock busy)" );
+ 
+     f7diag_event( "kernelbase", "exception.unhandled",
+                   "\"code\":\"0x%08lx\",\"flags\":\"0x%lx\",\"address\":\"%p\",\"module\":\"%s\","
+-                  "\"offset\":\"0x%Ix\",\"fault_tid\":%lu,\"message\":\"%s\"",
++                  "\"offset\":\"0x%Ix\",\"fault_tid\":%lu,\"message\":\"%s\",\"frames\":\"%s\",\"stack\":\"%s\"",
+                   rec->ExceptionCode, rec->ExceptionFlags, rec->ExceptionAddress, module, offset,
+-                  fault_tid, text );
++                  fault_tid, text, frames, stack );
+ }
+ 
+ static EXCEPTION_RECORD f7diag_overflow_record;
+@@ -566,7 +624,7 @@ static DWORD f7diag_overflow_tid;
+ 
+ static DWORD WINAPI f7diag_overflow_proc( void *arg )
+ {
+-    f7diag_exception_event( &f7diag_overflow_record, f7diag_overflow_tid );
++    f7diag_exception_event( &f7diag_overflow_record, NULL, f7diag_overflow_tid );
+     return 0;
+ }
+ 
+@@ -582,7 +640,7 @@ static void f7diag_exception( const EXCEPTION_POINTERS *ptr )
+     if (InterlockedIncrement( &count ) > 5) return;
+     if (rec->ExceptionCode != EXCEPTION_STACK_OVERFLOW)
+     {
+-        f7diag_exception_event( rec, GetCurrentThreadId() );
++        f7diag_exception_event( rec, ptr->ContextRecord, GetCurrentThreadId() );
+         return;
+     }
+     /* Only the guaranteed stack is left, so the event is written from another thread. */
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 4939cc6..52a7ee7 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1299,7 +1299,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":26,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":27,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/ntdll/unwind.h b/dlls/ntdll/unwind.h
+index 71a4d23..1247ab9 100644
+--- a/dlls/ntdll/unwind.h
++++ b/dlls/ntdll/unwind.h
+@@ -25,6 +25,7 @@
+ #include "windef.h"
+ #include "winbase.h"
+ #include "winnt.h"
++#include "wine/debug.h"
+ 
+ #if defined(__aarch64__) || defined(__arm64ec__)
+ 
+@@ -173,7 +174,19 @@ static inline void context_x64_to_arm( ARM64_NT_CONTEXT *arm_ctx, const ARM64EC_
+     {
+         CONTEXT_EX *ec_xctx = (CONTEXT_EX *)(ec_ctx + 1);
+         YMMCONTEXT *ec_ymm = RtlLocateExtendedFeature( ec_xctx, XSTATE_AVX, NULL );
+-        memcpy( arm_ctx->V + 16, ec_ymm, sizeof(*ec_ymm) );
++        /* F7 builds: a context whose extended state holds no AVX block (the feature is off, or the
++         * program sized the area without it) leaves the upper halves zero, as upstream Wine does
++         * since 7e383fdb (6 Nov 2026), instead of reading through NULL. */
++        if (ec_ymm) memcpy( arm_ctx->V + 16, ec_ymm, sizeof(*ec_ymm) );
++        else
++        {
++            static int f7_told;
++            if (!f7_told++)
++                wine_dbg_printf( "F7 context: CONTEXT_XSTATE without an AVX block (XState offset %ld, length %lu, "
++                                 "flags 0x%lx); its upper vector halves are left zero\n",
++                                 (long)ec_xctx->XState.Offset, (unsigned long)ec_xctx->XState.Length,
++                                 (unsigned long)ec_ctx->ContextFlags );
++        }
+     }
+ }
+ 
+-- 
+2.43.0
+

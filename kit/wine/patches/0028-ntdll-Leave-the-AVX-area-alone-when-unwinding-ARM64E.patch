@@ -1,0 +1,75 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 10:00:00 +0000
+Subject: [PATCH] ntdll: Leave the AVX area alone when unwinding ARM64EC code
+ for an x64 caller (F7 builds)
+
+FEX marks every context it hands Wine with CONTEXT_ARM64_FEX_YMMSTATE when it
+reports AVX2 (FEX-2611.1, ARM64EC/Module.cpp), so the x64 exception contexts
+Wine builds carry CONTEXT_XSTATE. A stack walker that copies such a context
+by value and calls RtlVirtualUnwind keeps the flag without the area that
+follows CONTEXT. When the frame is ARM64EC code, RtlVirtualUnwind2 converted
+that copy to ARM and back, and both conversions followed whatever lay after
+it: 7030 faulted reading 0x20 in the first (ntdll.dll+0xdbc08), and the
+second writes 256 bytes through the same lookup. x64 Windows' unwinder never
+touches the AVX state; this one now leaves it out both ways and gives the
+caller its flags back as they were, saying so once on stderr.
+context_arm_to_x64 also never writes through a NULL AVX area.
+
+Upstream Wine reworked the same functions in 7e383fdb and dca8bca
+(6 Nov 2026); FEX dropped the flag in 15f30601b (11 Nov 2026).
+---
+ dlls/ntdll/unwind.c | 13 +++++++++++++
+ dlls/ntdll/unwind.h | 12 +++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/dlls/ntdll/unwind.c b/dlls/ntdll/unwind.c
+index bfffb1a..88f76eb 100644
+--- a/dlls/ntdll/unwind.c
++++ b/dlls/ntdll/unwind.c
+@@ -2160,6 +2160,19 @@ NTSTATUS WINAPI RtlVirtualUnwind2( ULONG type, ULONG_PTR base, ULONG_PTR pc,
+         ARM64_NT_CONTEXT arm_context;
+         NTSTATUS status;
+ 
++        /* F7 builds: unwinding needs no AVX state, and x64 Windows' unwinder never touches it.
++         * A caller that copied an exception's CONTEXT by value (a stack walker) keeps
++         * CONTEXT_XSTATE without the area after it, so both conversions would follow
++         * whatever lies there; FEX marks every context with AVX state when it reports AVX2.
++         * The AVX area is left out both ways; the caller's flags come back as they were. */
++        if ((context->ContextFlags & CONTEXT_AMD64_XSTATE) == CONTEXT_AMD64_XSTATE)
++        {
++            static int f7_told;
++            if (!f7_told++)
++                wine_dbg_printf( "F7 context: unwinding a CONTEXT_XSTATE context at pc %p; its AVX area is left alone, "
++                                 "as on x64 Windows\n", (void *)pc );
++            context->ContextFlags &= ~(CONTEXT_AMD64_XSTATE & ~CONTEXT_AMD64);
++        }
+         context_x64_to_arm( &arm_context, (ARM64EC_NT_CONTEXT *)context );
+         status = RtlVirtualUnwind2_arm64( type, base, pc, (ARM64_RUNTIME_FUNCTION *)function,
+                                           &arm_context, NULL, data, frame_ret, NULL,
+diff --git a/dlls/ntdll/unwind.h b/dlls/ntdll/unwind.h
+index 1247ab9..b8cecbf 100644
+--- a/dlls/ntdll/unwind.h
++++ b/dlls/ntdll/unwind.h
+@@ -243,7 +243,17 @@ static inline void context_arm_to_x64( ARM64EC_NT_CONTEXT *ec_ctx, const ARM64_N
+     {
+         CONTEXT_EX *ec_xctx = (CONTEXT_EX *)(ec_ctx + 1);
+         YMMCONTEXT *ec_ymm = RtlLocateExtendedFeature( ec_xctx, XSTATE_AVX, NULL );
+-        memcpy( ec_ymm, arm_ctx->V + 16, sizeof(*ec_ymm) );
++        /* F7 builds: never written through NULL (or ec_ctx's ContextFlags lose CONTEXT_XSTATE). */
++        if (ec_ymm) memcpy( ec_ymm, arm_ctx->V + 16, sizeof(*ec_ymm) );
++        else
++        {
++            static int f7_told;
++            if (!f7_told++)
++                wine_dbg_printf( "F7 context: no AVX area to fill in an x64 context (XState offset %ld, length %lu); "
++                                 "its upper vector halves are dropped\n",
++                                 (long)ec_xctx->XState.Offset, (unsigned long)ec_xctx->XState.Length );
++            ec_ctx->ContextFlags &= ~(CONTEXT_AMD64_XSTATE & ~CONTEXT_AMD64);
++        }
+     }
+ }
+ 
+-- 
+2.43.0
+

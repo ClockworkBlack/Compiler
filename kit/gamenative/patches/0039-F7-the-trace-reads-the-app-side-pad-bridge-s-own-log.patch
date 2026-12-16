@@ -1,0 +1,57 @@
+From 91f9ad8be971b9b35b391416349970c9392383b4 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 22:46:34 +0000
+Subject: [PATCH] F7: the trace reads the app-side pad bridge's own log (slots
+ mapped, 'missing shm' errors)
+
+---
+ .../main/java/app/gamenative/f7/F7Input.kt    | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Input.kt b/app/src/main/java/app/gamenative/f7/F7Input.kt
+index 8014fec..12ee611 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Input.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Input.kt
+@@ -154,7 +154,7 @@ object F7Input {
+             rsSwallowed, moved, if (rsSamples > 0) aimSamples * 100 / rsSamples else 0,
+             connected.entries.sortedBy { it.key }.joinToString(",") { "P${it.key + 1}=${it.value}" }.ifEmpty { "unset" },
+             runCatching { F7Aim.activeId() }.getOrDefault("?"),
+-        )
++        ) + "; " + bridge()
+         reset()
+         return line
+     }
+@@ -164,6 +164,22 @@ object F7Input {
+         rsSamples = 0; rsMoved = 0; rsSwallowed = 0; rsMaxRaw = 0f; rsSumRaw = 0.0; rsSumOut = 0.0; aimSamples = 0
+     }
+ 
++    /**
++     * The app-side half of the pad bridge (libevshim) logs to Android's log, not to the trace. On a build whose
++     * package is not app.gamenative it once looked in the wrong folder (GameNative PRs #1810, #1818, #2122):
++     * the signature is "notifyStateChanged missing shm". Read our own log for it.
++     */
++    @JvmStatic
++    fun bridge(): String = runCatching {
++        val p = ProcessBuilder("logcat", "-d", "-v", "brief", "-t", "2000", "-s", "evshim").redirectErrorStream(true).start()
++        val lines = p.inputStream.bufferedReader().readLines()
++        p.waitFor()
++        val mapped = lines.count { it.contains("mmap'd") }
++        val missing = lines.count { it.contains("missing shm") }
++        val errors = lines.filter { it.startsWith("E/") && !it.contains("missing shm") }.takeLast(2).joinToString(" | ") { it.substringAfter("): ").take(120) }
++        "pad bridge (app side): $mapped player slots mapped, $missing 'missing shm' errors" + if (errors.isNotEmpty()) "; errors: $errors" else ""
++    }.getOrElse { "pad bridge (app side): log unread (${it.javaClass.simpleName})" }
++
+     // ---- pads ----
+ 
+     private fun isPad(d: InputDevice?): Boolean {
+@@ -244,6 +260,7 @@ object F7Input {
+             append("Pad held back until GTA5*.exe has run: ${container?.getExtra(F7PadHold.EXTRA_SECONDS, "")?.ifEmpty { null } ?: if (container?.getExtra("f7Test.padLate", "") == "true") "90" else "2"} s\n")
+             append("Live pad panel: ${if (container?.getExtra("f7Test.padHud", "") == "true") "on" else "off (More tests)"}\n")
+             append("Wine's pad logs: ${if (container?.getExtra("f7Test.padDebug", "") == "true") "on" else "off (More tests)"}\n")
++            append("${bridge()}\n")
+             append("\nIn a game: hold Select + Start 2 s to plug the pad in again.\n")
+             append("The trace's F7 input lines show every stage; send it after a run.")
+         }
+-- 
+2.43.0
+

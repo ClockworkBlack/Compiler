@@ -1,0 +1,12 @@
+{
+ "folder": "research/19-gamescope-driver-spec-check",
+ "written_by": "python3 kit/f7.py chain index --write",
+ "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
+ "sections": [
+  {"file": "research/19-gamescope-driver-spec-check/README.md", "file_labels": ["[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[doc]": 5, "[report]": 1}, "level": 2, "line": 5, "lines_with_figures": 7, "links": [11, 12], "section": "1. Result first", "sources": 1, "status": "ready", "words": 340},
+  {"file": "research/19-gamescope-driver-spec-check/README.md", "file_labels": ["[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[8E]": 2, "[inferred]": 1}, "level": 2, "line": 23, "lines_with_figures": 8, "links": [12, 11], "section": "2. The claims, one by one", "sources": 1, "status": "ready", "words": 622},
+  {"file": "research/19-gamescope-driver-spec-check/README.md", "file_labels": ["[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {}, "level": 2, "line": 36, "lines_with_figures": 10, "links": [14, 15], "section": "3. What patch 0084 does", "sources": 1, "status": "needs a label", "words": 393},
+  {"file": "research/19-gamescope-driver-spec-check/README.md", "file_labels": ["[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1}, "level": 2, "line": 61, "lines_with_figures": 3, "links": [], "section": "4. What the 2 Dec probe may have run on", "sources": 0, "status": "ready", "words": 120},
+  {"file": "research/19-gamescope-driver-spec-check/README.md", "file_labels": ["[8E]", "[doc]", "[report]", "[inferred]"], "folder_label": "", "labels": {"[inferred]": 1, "[report]": 1}, "level": 2, "line": 70, "lines_with_figures": 10, "links": [15, 16], "section": "5. Sources", "sources": 0, "status": "nothing to fold in", "words": 102}
+ ]
+}

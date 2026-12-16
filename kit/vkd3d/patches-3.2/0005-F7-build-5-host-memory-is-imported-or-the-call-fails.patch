@@ -1,0 +1,159 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 19:58:00 +0000
+Subject: [PATCH] F7: build 5: host memory is imported or the call fails
+
+OpenExistingHeapFromAddress hands vkd3d-proton memory the application
+already holds. When VK_EXT_external_memory_host was missing, or the import
+failed, vkd3d-proton allocated other memory for the GPU and still returned
+success with the application's pointer as the heap's CPU address (563eb6ca):
+the application writes one memory and the GPU reads another.
+
+For a pointer the application passed in, fail with E_INVALIDARG instead:
+when the driver lacks the extension, when the pointer or size is not
+aligned to minImportedHostPointerAlignment, when
+vkGetMemoryHostPointerPropertiesEXT (never called before) offers no memory
+type the buffer accepts, or when the driver refuses the import. The memory
+type comes from the driver's answer. The fallback stays for write-watch
+heaps, whose pointer vkd3d-proton allocates itself, and under
+VKD3D_CONFIG use_host_import_fallback.
+
+The F7 line at device creation says whether the driver offers the import,
+and the first import that works is logged once at ERR.
+
+Not run on a device.
+---
+ libs/vkd3d/device.c | 14 ++++++++--
+ libs/vkd3d/memory.c | 62 +++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 72 insertions(+), 4 deletions(-)
+
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 2d2598ab..7435a4cc 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -7658,6 +7658,15 @@ static HRESULT STDMETHODCALLTYPE d3d12_device_OpenExistingHeapFromAddress1(
+     heap_desc.Flags = D3D12_HEAP_FLAG_ALLOW_ONLY_BUFFERS;
+     if (address && device->vk_info.EXT_external_memory_host)
+         heap_desc.Flags |= D3D12_HEAP_FLAG_SHARED | D3D12_HEAP_FLAG_SHARED_CROSS_ADAPTER;
++    else if (address && !VKD3D_CONFIG_FLAG_IS_SET(USE_HOST_IMPORT_FALLBACK))
++    {
++        /* F7 build 5: no quiet second allocation (see vkd3d_import_host_memory). */
++        ERR("F7: OpenExistingHeapFromAddress1(%p, %zu) refused: the driver has no VK_EXT_external_memory_host.\n",
++                address, size);
++        if (ppHeap)
++            *ppHeap = NULL;
++        return E_INVALIDARG;
++    }
+     else if (address)
+         FIXME("Attempting to import host memory, but VK_EXT_external_memory_host is not supported. Falling back.\n");
+     heap_desc.Properties.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_WRITE_BACK;
+@@ -10454,7 +10463,7 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+     /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
+-    ERR("F7: build 3.2-f7relax4, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB.\n",
++    ERR("F7: build 3.2-f7host5, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
+             device->d3d12_caps.options7.MeshShaderTier,
+             device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
+             device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
+@@ -10463,7 +10472,8 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+             ray_query ? 1u : 0u, device->d3d12_caps.options5.RaytracingTier,
+             stub ? "on" : (VKD3D_CONFIG_FLAG_IS_SET(HW_RAYQUERY) ? "off (hw_rayquery)" : "off (tier 1.1)"),
+             VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE) ? "off" : "on",
+-            heap0 >> 20);
++            heap0 >> 20,
++            device->vk_info.EXT_external_memory_host ? "offered by the driver" : "not offered by the driver");
+ }
+ 
+ static void vkd3d_compute_shader_interface_key(struct d3d12_device *device)
+diff --git a/libs/vkd3d/memory.c b/libs/vkd3d/memory.c
+index 4184f92a..d9a83ee3 100644
+--- a/libs/vkd3d/memory.c
++++ b/libs/vkd3d/memory.c
+@@ -1212,8 +1212,9 @@ HRESULT vkd3d_allocate_device_memory(struct d3d12_device *device,
+ 
+ static HRESULT vkd3d_import_host_memory(struct d3d12_device *device, void *host_address,
+         VkDeviceSize size, VkMemoryPropertyFlags type_flags, uint32_t type_mask,
+-        void *pNext, struct vkd3d_device_memory_allocation *allocation)
++        void *pNext, bool app_pointer, struct vkd3d_device_memory_allocation *allocation)
+ {
++    const struct vkd3d_vk_device_procs *vk_procs = &device->vk_procs;
+     VkImportMemoryHostPointerInfoEXT import_info;
+     HRESULT hr = S_OK;
+ 
+@@ -1222,6 +1223,63 @@ static HRESULT vkd3d_import_host_memory(struct d3d12_device *device, void *host_
+     import_info.handleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT;
+     import_info.pHostPointer = host_address;
+ 
++    /* F7 build 5: memory the application handed over (OpenExistingHeapFromAddress) is imported or
++     * the call fails. The fallback below gives the GPU other memory while the application keeps
++     * writing to its own, and still reports success: an application that opens its own memory as a
++     * heap to avoid a second copy then draws from memory nobody wrote. The fallback stays for
++     * write-watch heaps, whose pointer is ours, and for the titles the fallback flag names. */
++    if (app_pointer && !VKD3D_CONFIG_FLAG_IS_SET(USE_HOST_IMPORT_FALLBACK))
++    {
++        static bool said;
++        VkMemoryHostPointerPropertiesEXT host_props;
++        VkDeviceSize alignment;
++        VkResult vr;
++
++        if (!device->vk_info.EXT_external_memory_host)
++        {
++            ERR("F7: host memory %p (+%"PRIu64") cannot be imported: the driver has no VK_EXT_external_memory_host.\n",
++                    host_address, size);
++            return E_INVALIDARG;
++        }
++
++        alignment = max(device->device_info.external_memory_host_properties.minImportedHostPointerAlignment, 1);
++        if (((uintptr_t)host_address & (alignment - 1)) || (size & (alignment - 1)))
++        {
++            ERR("F7: host memory %p (+%"PRIu64") is not aligned to %"PRIu64" bytes.\n",
++                    host_address, size, alignment);
++            return E_INVALIDARG;
++        }
++
++        memset(&host_props, 0, sizeof(host_props));
++        host_props.sType = VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT;
++        if ((vr = VK_CALL(vkGetMemoryHostPointerPropertiesEXT(device->vk_device,
++                VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT, host_address, &host_props))) < 0 ||
++                !(type_mask & host_props.memoryTypeBits))
++        {
++            ERR("F7: host memory %p (+%"PRIu64") fits no memory type: vr %d, the driver offers %#x, the buffer takes %#x.\n",
++                    host_address, size, vr, host_props.memoryTypeBits, type_mask);
++            return E_INVALIDARG;
++        }
++
++        /* The driver names the types a host pointer may be; what the heap asked for (cached or not)
++         * is the driver's to decide for memory it did not allocate. */
++        if (FAILED(hr = vkd3d_try_allocate_device_memory(device, size,
++                VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT, type_mask & host_props.memoryTypeBits,
++                &import_info, true, allocation)))
++        {
++            ERR("F7: host memory %p (+%"PRIu64") was refused by the driver, hr %#x.\n", host_address, size, (int)hr);
++            return hr;
++        }
++
++        if (!said)
++        {
++            said = true;
++            ERR("F7: host memory import works: %p (+%"PRIu64"), memory types %#x.\n",
++                    host_address, size, type_mask & host_props.memoryTypeBits);
++        }
++        return hr;
++    }
++
+     if (VKD3D_CONFIG_FLAG_IS_SET(USE_HOST_IMPORT_FALLBACK) ||
+         FAILED(hr = vkd3d_try_allocate_device_memory(device, size,
+             type_flags, type_mask, &import_info, true, allocation)))
+@@ -1585,7 +1643,7 @@ static HRESULT vkd3d_memory_allocation_init(struct vkd3d_memory_allocation *allo
+     if (host_ptr)
+     {
+         hr = vkd3d_import_host_memory(device, host_ptr, memory_requirements.size,
+-                type_flags, type_mask, &flags_info, &allocation->device_allocation);
++                type_flags, type_mask, &flags_info, info->host_ptr != NULL, &allocation->device_allocation);
+     }
+     else if (info->flags & VKD3D_ALLOCATION_FLAG_NO_FALLBACK)
+     {
+-- 
+2.43.0
+

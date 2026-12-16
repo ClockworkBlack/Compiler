@@ -1,0 +1,283 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 19:29:00 +0000
+Subject: [PATCH] F7: the game's memory by kind, in RAM and in swap (1.4.16)
+
+The world load of 16 Dec (19:20 UTC) ended with the game's process at
+8,074 MB, 6,976 MB of it in swap, beside 8 GB of GPU memory, and the
+kernel's memory killer ended it. The mappings census counted mappings,
+not what they hold.
+
+Once each at 4,000, 2,000 and 1,000 MB available, the memory watch now
+reads /proc/<pid>/smaps of the game and writes "F7 mem kinds": RAM and
+swap per kind of mapping (names only, never paths), with zram's own
+count (pages, compressed size, RAM used), so the next run says what the
+CPU side's gigabytes are and how well they compress. The summary carries
+the last of these lines.
+
+versionCode 45, 1.4.16.
+---
+ app/build.gradle.kts                          |  4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  1 +
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 13 +++
+ .../java/app/gamenative/f7/F7MemoryRules.kt   | 99 +++++++++++++++++++
+ .../test/java/app/gamenative/f7/F7HeldTest.kt | 79 +++++++++++++++
+ 5 files changed, 194 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7HeldTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index e80da8f92..864422347 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 44
+-        versionName = "1.4.15"
++        versionCode = 45
++        versionName = "1.4.16"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index ba4cb51dc..c6d9af5a4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -849,6 +849,7 @@ object F7Diag {
+         }.getOrDefault(emptyList())
+         // 1.4.12: a session that came near the kernel's limit of mappings says so, with what the mappings were.
+         runCatching { F7MemoryRules.mapsNote(trace) }.getOrNull()?.let { notes += it }
++        runCatching { F7MemoryRules.heldNote(trace) }.getOrNull()?.let { notes += it }
+         val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
+         // The whole log, not its tail: a VKD3D-Proton error at the start is buried by the time a game crashes.
+         val consoleFiles = listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index e8b2d7332..8477347cd 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -544,6 +544,7 @@ object F7Memory {
+         var partsText = ""
+         var wasLow = false
+         var lastCount = 0
++        var heldTaken = 0
+         while (watchGen == mine) {
+             try { Thread.sleep(2_000) } catch (_: InterruptedException) { return }
+             if (watchGen != mine) return
+@@ -563,6 +564,18 @@ object F7Memory {
+                     }
+                 }
+             }
++            // 1.4.16: once each at 4,000, 2,000 and 1,000 MB available, what the game's memory is, by kind, in RAM and in swap.
++            val avail = lastAvailable
++            val mark = F7MemoryRules.heldDue(avail, heldTaken)
++            if (mark >= 0) {
++                heldTaken = mark + 1
++                runCatching {
++                    val g = game() ?: return@runCatching
++                    val held = File("/proc/${g.first}/smaps").useLines { F7MemoryRules.smapsByKind(it) }
++                    val z = if (shell() == Shell.READY) sh("cat /sys/block/zram0/mm_stat 2>/dev/null", 3_000) else null
++                    F7Trace.step("F7 mem kinds", F7MemoryRules.heldText(held, avail, F7MemoryRules.zramText(z)))
++                }.onFailure { F7Trace.step("F7 mem kinds", "unread: " + (it.message ?: it.javaClass.simpleName).take(120)) }
++            }
+             if (lastAvailable >= F7MemoryRules.LOW_MB) { wasLow = false; continue }
+             if (!wasLow) {
+                 // Memory has just become low: a fresh reading, so the first rates are over 2 s and not over the minutes before.
+diff --git a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+index b67739077..34b1f6f85 100644
+--- a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+@@ -415,6 +415,105 @@ object F7MemoryRules {
+         )
+     }
+ 
++    // ---- what the game's memory is, by kind (1.4.16) ----
++
++    /**
++     * The world load of 16 Dec 2026 (19:20 UTC) ended with the game's process at 8,074 MB, 6,976 MB of it in swap, beside
++     * 8 GB of GPU memory, and the kernel's memory killer ended it. The mappings census counts mappings; this one counts
++     * what they hold, in RAM (Rss) and in swap, per kind, from /proc/<pid>/smaps.
++     */
++    class Kind(val name: String) {
++        var count = 0
++        var sizeKb = 0L
++        var rssKb = 0L
++        var swapKb = 0L
++        val totalKb get() = rssKb + swapKb
++    }
++
++    class Held(val kinds: List<Kind>, val rssKb: Long, val swapKb: Long, val sizeKb: Long, val count: Int)
++
++    private val SMAPS_HEAD = Regex("^[0-9a-f]+-[0-9a-f]+\\s")
++
++    /** No name and writable: the game's own heaps (and Wine's), which hold most of a Windows game's memory. */
++    @JvmStatic
++    fun heldKind(path: String, perms: String): String {
++        val k = mapKind(path)
++        return if (k == "no name") (if (perms.startsWith("rw")) "no name rw" else "no name " + perms.take(3)) else k
++    }
++
++    @JvmStatic
++    fun smapsByKind(lines: Sequence<String>): Held {
++        val kinds = HashMap<String, Kind>()
++        var cur: Kind? = null
++        var rss = 0L; var swap = 0L; var size = 0L; var count = 0
++        for (line in lines) {
++            if (SMAPS_HEAD.containsMatchIn(line)) {
++                val f = line.trim().split(Regex("\\s+"), limit = 6)
++                if (f.size < 5) { cur = null; continue }
++                val name = heldKind(if (f.size > 5) f[5] else "", f[1])
++                cur = kinds.getOrPut(name) { Kind(name) }
++                cur.count++
++                count++
++                continue
++            }
++            val k = cur ?: continue
++            val v = when {
++                line.startsWith("Size:") -> 0
++                line.startsWith("Rss:") -> 1
++                line.startsWith("Swap:") -> 2
++                else -> -1
++            }
++            if (v < 0) continue
++            val kb = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: continue
++            when (v) {
++                0 -> { k.sizeKb += kb; size += kb }
++                1 -> { k.rssKb += kb; rss += kb }
++                else -> { k.swapKb += kb; swap += kb }
++            }
++        }
++        return Held(kinds.values.sortedByDescending { it.totalKb }, rss, swap, size, count)
++    }
++
++    /** zram's mm_stat: its first three numbers are the pages' own bytes, their compressed bytes and the RAM zram uses. */
++    @JvmStatic
++    fun zramText(mmStat: String?): String {
++        val f = mmStat?.trim()?.split(Regex("\\s+"))?.mapNotNull { it.toLongOrNull() } ?: emptyList()
++        if (f.size < 3 || f[0] <= 0) return "zram: unread"
++        return String.format(Locale.US, "zram: %,d MB of pages compressed to %,d MB (%.1f to 1), %,d MB of RAM in use",
++            f[0] shr 20, f[1] shr 20, f[0].toDouble() / maxOf(f[1], 1L), f[2] shr 20)
++    }
++
++    @JvmStatic
++    fun heldText(h: Held, availableMb: Long, zram: String, top: Int = 9): String {
++        if (h.count == 0) return "unread"
++        val head = h.kinds.take(top).filter { it.totalKb >= 1024 }.joinToString(", ") { k ->
++            String.format(Locale.US, "%s %,d MB (%,d in RAM, %,d in swap; %,d mappings)", k.name, k.totalKb / 1024, k.rssKb / 1024, k.swapKb / 1024, k.count)
++        }
++        val rest = h.kinds.drop(top).sumOf { it.totalKb } / 1024
++        return String.format(Locale.US,
++            "at %,d MB available: the game's process holds %,d MB in RAM and %,d MB in swap, of %,d MB mapped, in %,d mappings. By kind: %s%s. %s",
++            availableMb, h.rssKb / 1024, h.swapKb / 1024, h.sizeKb / 1024, h.count, head,
++            if (rest > 0) String.format(Locale.US, ", others %,d MB", rest) else "", zram)
++    }
++
++    /** For the summary: the last by-kind census of a trace, so the summary says what the game's memory was nearest its end. */
++    @JvmStatic
++    fun heldNote(trace: List<String>): String? {
++        val last = trace.lastOrNull { it.contains("] F7 mem kinds: at ") } ?: return null
++        return "what the game's memory was, by kind, " + last.substringAfter("F7 mem kinds: ").take(1400)
++    }
++
++    /** The marks at which the watch takes this census once each: as memory runs short, and just before the end. */
++    @JvmField val HELD_MARKS = longArrayOf(4_000L, 2_000L, 1_000L)
++
++    /** The highest mark not yet taken that available memory has fallen under, or -1. */
++    @JvmStatic
++    fun heldDue(availableMb: Long, taken: Int): Int {
++        var due = -1
++        for (i in HELD_MARKS.indices) if (i >= taken && availableMb < HELD_MARKS[i]) due = i
++        return due
++    }
++
+     /** From this many mappings the watch reads them every 2 s and not every 10 s: a burst can add 7,500 in 10 s. */
+     const val FAST_MAPS = 30_000
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7HeldTest.kt b/app/src/test/java/app/gamenative/f7/F7HeldTest.kt
+new file mode 100644
+index 000000000..425362739
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7HeldTest.kt
+@@ -0,0 +1,79 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7HeldTest {
++    private val smaps = """
++        7000000000-7040000000 rw-p 00000000 00:00 0
++        Size:            1048576 kB
++        Rss:              262144 kB
++        Pss:              262144 kB
++        Swap:             524288 kB
++        SwapPss:          524288 kB
++        7040000000-7041000000 rw-s 00000000 00:0e 77 /dev/kgsl-3d0
++        Size:              16384 kB
++        Rss:               16384 kB
++        Swap:                  0 kB
++        7041000000-7042000000 r-xp 00001000 fe:30 12 /data/whatever/some/folder/vkd3d-proton.so
++        Size:              16384 kB
++        Rss:                2048 kB
++        Swap:                  0 kB
++        7042000000-7043000000 rw-p 00000000 00:00 0
++        Size:              16384 kB
++        Rss:                1024 kB
++        Swap:               1024 kB
++    """.trimIndent()
++
++    @Test
++    fun sumsRamAndSwapByKindWithoutPaths() {
++        val h = F7MemoryRules.smapsByKind(smaps.lineSequence())
++        assertEquals(4, h.count)
++        assertEquals(262_144L + 16_384 + 2_048 + 1_024, h.rssKb)
++        assertEquals(525_312L, h.swapKb)
++        val first = h.kinds.first()
++        assertEquals("no name rw", first.name)
++        assertEquals(2, first.count)
++        assertEquals(263_168L, first.rssKb)
++        assertEquals(525_312L, first.swapKb)
++        assertTrue(h.kinds.any { it.name == "kgsl-3d0" })
++        val text = F7MemoryRules.heldText(h, 1_900, F7MemoryRules.zramText("8589934592 2147483648 2252341248 0 0 0 0 0"))
++        assertTrue(text, text.startsWith("at 1,900 MB available: the game's process holds 275 MB in RAM and 513 MB in swap"))
++        assertTrue(text, "no name rw 770 MB (257 in RAM, 513 in swap; 2 mappings)" in text)
++        assertTrue(text, "zram: 8,192 MB of pages compressed to 2,048 MB (4.0 to 1), 2,148 MB of RAM in use" in text)
++        assertTrue(text, "/data/" !in text && "folder" !in text)
++    }
++
++    @Test
++    fun swapPssIsNotCountedAsSwap() {
++        val h = F7MemoryRules.smapsByKind(smaps.lineSequence().take(6))
++        assertEquals(524_288L, h.swapKb)
++    }
++
++    @Test
++    fun zramUnreadSaysSo() {
++        assertEquals("zram: unread", F7MemoryRules.zramText(null))
++        assertEquals("zram: unread", F7MemoryRules.zramText("0 0 0"))
++        assertEquals("zram: unread", F7MemoryRules.zramText("cat: permission denied"))
++    }
++
++    @Test
++    fun eachMarkOnceAndAFallSkipsToTheLowest() {
++        assertEquals(-1, F7MemoryRules.heldDue(Long.MAX_VALUE, 0))
++        assertEquals(-1, F7MemoryRules.heldDue(4_000, 0))
++        assertEquals(0, F7MemoryRules.heldDue(3_999, 0))
++        assertEquals(-1, F7MemoryRules.heldDue(3_000, 1))
++        assertEquals(1, F7MemoryRules.heldDue(1_999, 1))
++        assertEquals(2, F7MemoryRules.heldDue(900, 0))
++        assertEquals(-1, F7MemoryRules.heldDue(500, 3))
++    }
++
++    @Test
++    fun theSummaryTakesTheLastCensus() {
++        assertNull(F7MemoryRules.heldNote(listOf("[1] F7 mem maps: 1 mappings")))
++        val note = F7MemoryRules.heldNote(listOf("[1] F7 mem kinds: at 3,900 MB available: a", "[2] F7 mem kinds: at 900 MB available: b"))
++        assertEquals("what the game's memory was, by kind, at 900 MB available: b", note)
++    }
++}
+-- 
+2.43.0
+

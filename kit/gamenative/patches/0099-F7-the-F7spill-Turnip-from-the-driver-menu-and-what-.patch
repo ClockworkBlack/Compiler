@@ -1,0 +1,275 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 16:45:00 +0000
+Subject: [PATCH] F7: the F7spill Turnip from the driver menu, and what to do
+ when the lists blame the driver (1.4.14)
+
+The naming run of 16 Dec traced GTA VI's 8.9 GB native burst to Turnip's
+register spiller (two next-use tables per basic block of a huge compute
+shader). The project rebuilt Banners-AIO v27.0.0-20261215-r2 with a patch
+that keeps those tables sparse and compiles the same code (kit/turnip,
+f7-turnip.yml run 2). The Driver menu (a game's menu > Driver...) gets an
+arm that downloads that zip from the project's prerelease, installs it
+only if its SHA-256 is the pinned one, and applies it as the Banners-AIO
+arm does; installAio becomes installPinned for either zip.
+
+The launch writes the container's driver into the trace ("F7 driver"),
+and ai-summary.md, when an allocation list shows the Vulkan driver
+holding most of 1 GB or more of big native blocks, says to pick the
+F7spill driver (or, on it already, that the cause is elsewhere).
+---
+ app/build.gradle.kts                          |  4 +--
+ app/src/main/java/app/gamenative/f7/F7Diag.kt | 10 ++++++-
+ .../main/java/app/gamenative/f7/F7Graphics.kt | 28 +++++++++++--------
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 25 +++++++++++++++++
+ .../java/app/gamenative/f7/F7HeapRules.kt     | 24 ++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Setups.kt   | 12 ++++++--
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 14 ++++++++++
+ .../java/app/gamenative/f7/F7HeapRulesTest.kt | 20 +++++++++++++
+ 8 files changed, 119 insertions(+), 18 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 49374af6f..18d0d8353 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 42
+-        versionName = "1.4.13"
++        versionCode = 43
++        versionName = "1.4.14"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 120e68245..ba4cb51dc 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -271,6 +271,11 @@ object F7Diag {
+             envVars.put("F7_EPOCH_UNIX_MS", t0Wall.toString())
+             // 1.4.13: with the container's F7_NAME_BLOCKS=1, Android's allocator records who asks for big native blocks.
+             F7Heap.applyEnv(envVars, d)
++            // 1.4.14: the container's graphics driver, so the summary can tell which Turnip a run used.
++            container?.let { c ->
++                val v = runCatching { com.winlator.core.KeyValueSet(c.graphicsDriverConfig).get("version") }.getOrDefault("")
++                F7Trace.step(F7HeapRules.DRIVER_STEP, "${c.graphicsDriver} ${v.ifEmpty { "(no version)" }}")
++            }
+             val own = envVars.get("WINE_F7_EVENTLOG")
+             if (own.isEmpty()) envVars.put("WINE_F7_EVENTLOG", File(d, EVENTS).path)
+             // 1.4.4: what console programs print. Started through winhandler.exe they get a console of their own, and
+@@ -853,8 +858,11 @@ object F7Diag {
+         runCatching {
+             val said = F7HeapRules.notes(trace)
+             val unread = d.listFiles { f -> f.isFile && Regex("heap\\.\\d+\\.txt").matches(f.name) }?.maxByOrNull { it.lastModified() }
+-            notes += if (unread != null) F7HeapRules.text(unread.useLines { F7HeapRules.parse(it) }).map { "who asks for the big native blocks (${unread.name}, read after the session): " + it.take(1400) }
++            val heapText = if (unread != null) F7HeapRules.text(unread.useLines { F7HeapRules.parse(it) }) else said
++            notes += if (unread != null) heapText.map { "who asks for the big native blocks (${unread.name}, read after the session): " + it.take(1400) }
+             else said
++            // 1.4.14: when the lists blame the Vulkan driver, say which driver to pick (kit/turnip's F7spill build).
++            F7HeapRules.driverAdvice(heapText, F7HeapRules.driverOf(trace))?.let { notes += "what to do about the big native blocks: $it" }
+         }
+         val consoleKey = runCatching {
+             F7DiagRules.keyLines(consoleFiles.asSequence().flatMap { f -> f.readLines().asSequence() })
+diff --git a/app/src/main/java/app/gamenative/f7/F7Graphics.kt b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+index 6a478e8e1..0425daa0b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Graphics.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+@@ -271,23 +271,27 @@ object F7Graphics {
+      * Driver Manager › Import ZIP does). Returns null when it is installed, else the words for the owner. A zip
+      * whose SHA-256 differs is not installed; nothing changes then.
+      */
+-    internal suspend fun installAio(context: Context): String? {
+-        if (com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers().any { F7GraphicsRules.isPinnedAio(it) }) return null
+-        val file = File(context.cacheDir, "f7-" + F7GraphicsRules.AIO_URL.substringAfterLast('/'))
++    internal suspend fun installAio(context: Context): String? = installPinned(context, F7GraphicsRules.AIO)
++
++    /** 1.4.14: the same for any pinned driver zip (Banners-AIO, or this project's F7spill build of it). */
++    internal suspend fun installPinned(context: Context, d: F7GraphicsRules.PinnedDriver): String? {
++        val label = d.label
++        if (com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers().any { d.isIt(it) }) return null
++        val file = File(context.cacheDir, "f7-" + d.url.substringAfterLast('/'))
+         try {
+-            SteamService.fetchFile(F7GraphicsRules.AIO_URL, file) { }
++            SteamService.fetchFile(d.url, file) { }
+             val sum = sha256(file)
+-            if (!sum.equals(F7GraphicsRules.AIO_SHA256, ignoreCase = true)) {
+-                F7Trace.step(TAG, "Banners-AIO: sha256 $sum is not ${F7GraphicsRules.AIO_SHA256}: not installed")
+-                return "Banners-AIO not installed: the downloaded file is not the one this app knows (its SHA-256 differs). Nothing changed."
++            if (!sum.equals(d.sha256, ignoreCase = true)) {
++                F7Trace.step(TAG, "$label: sha256 $sum is not ${d.sha256}: not installed")
++                return "$label not installed: the downloaded file is not the one this app knows (its SHA-256 differs). Nothing changed."
+             }
+             val installed = com.winlator.contents.AdrenotoolsManager(context).installDriver(Uri.fromFile(file))
+-            if (installed.isEmpty()) return "Banners-AIO not installed: GameNative refused the zip (no meta.json, or the name is already used). Nothing changed."
+-            F7Trace.step(TAG, "Banners-AIO: installed as \"$installed\" (sha256 ok, ${file.length()} bytes)")
+-            return if (F7GraphicsRules.isPinnedAio(installed)) null else "Banners-AIO installed as \"$installed\", not the name this app expects. Pick it in Edit container › Graphics › Graphics Driver Version."
++            if (installed.isEmpty()) return "$label not installed: GameNative refused the zip (no meta.json, or the name is already used). Nothing changed."
++            F7Trace.step(TAG, "$label: installed as \"$installed\" (sha256 ok, ${file.length()} bytes)")
++            return if (d.isIt(installed)) null else "$label installed as \"$installed\", not the name this app expects. Pick it in Edit container › Graphics › Graphics Driver Version."
+         } catch (e: Exception) {
+-            F7Trace.step(TAG, "Banners-AIO: ${e.message ?: e.javaClass.simpleName}")
+-            return "Banners-AIO not downloaded: ${e.message ?: e.javaClass.simpleName}. Nothing changed."
++            F7Trace.step(TAG, "$label: ${e.message ?: e.javaClass.simpleName}")
++            return "$label not downloaded: ${e.message ?: e.javaClass.simpleName}. Nothing changed."
+         } finally {
+             file.delete()
+         }
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index bc37706fe..e8a3afec2 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -77,6 +77,31 @@ object F7GraphicsRules {
+     /** Whether a driver name from the installed list is this exact Banners-AIO release. */
+     fun isPinnedAio(name: String): Boolean = name.equals(AIO_NAME, ignoreCase = true)
+ 
++    /** A driver zip the app may fetch and install itself, only if its SHA-256 is this one. */
++    data class PinnedDriver(val name: String, val url: String, val sha256: String, val bytes: Long, val label: String) {
++        fun isIt(installed: String): Boolean = installed.equals(name, ignoreCase = true)
++    }
++
++    @JvmField
++    val AIO = PinnedDriver(AIO_NAME, AIO_URL, AIO_SHA256, AIO_BYTES, "Banners-AIO")
++
++    /**
++     * Banners-AIO v27.0.0-20261215-r2 rebuilt by this project with one Mesa patch (kit/turnip, 16 Dec 2026): ir3's
++     * register spiller keeps next-use distances only for the values that have one. The stock spiller gave every
++     * basic block two tables with an entry per value: 8.9 GB for one compute shader of GTA VI under LARP on the
++     * Fold 7 (two blocks of 528 KiB per basic block, the naming run's lists). The compiled shaders are the same byte
++     * for byte. Built by f7-turnip.yml run 2 from Banners-Turnip `e61eb3b6` and Mesa `3ce7068f30`; the zip is not in
++     * this repository, only in the release below.
++     */
++    @JvmField
++    val SPILL = PinnedDriver(
++        "Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1",
++        "https://github.com/ClockworkBlack/Compiler/releases/download/f7-turnip-v27.0.0-20261215-r2-F7spill1-run2/Turnip-v27.0.0-20261215-r2-Banners-AIO-F7spill1.zip",
++        "7f1c7db67871887f1865f88d2ec43deb383b6823ba8fd488a5f84177f0ef6226",
++        2_671_936L,
++        "Banners-AIO F7spill1",
++    )
++
+     private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax4-9323-run21"
+ 
+     /**
+diff --git a/app/src/main/java/app/gamenative/f7/F7HeapRules.kt b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+index d59c130eb..aea405b55 100644
+--- a/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+@@ -186,6 +186,30 @@ object F7HeapRules {
+         return out
+     }
+ 
++    /**
++     * 1.4.14: what to do when the lists blame the Vulkan driver. The 16 Dec naming run's 8.9 GB were Turnip's
++     * register spiller (two next-use tables per basic block of a huge compute shader, kit/turnip); the F7spill build
++     * keeps them small. Null when the driver does not hold most of the megabytes, or the F7spill driver ran already.
++     */
++    @JvmStatic
++    fun driverAdvice(heapLines: List<String>, driver: String): String? {
++        val head = heapLines.firstOrNull { it.contains("live native blocks of") } ?: return null
++        val total = Regex("""([\d,]+) MB in all""").find(head)?.groupValues?.get(1)?.replace(",", "")?.toLongOrNull() ?: return null
++        val vk = Regex("""libvulkan_freedreno\.so ([\d,]+) MB""").find(head)?.groupValues?.get(1)?.replace(",", "")?.toLongOrNull() ?: return null
++        if (vk < 1024 || vk * 2 < total) return null
++        if (F7GraphicsRules.SPILL.isIt(driver.trim())) return "the Vulkan driver holds $vk of $total MB even on the F7spill driver: not the spiller's tables, or a second allocator; send the lists"
++        return "the Vulkan driver holds $vk of $total MB of big native blocks: most likely Turnip's shader compiler spilling registers on a huge shader (kit/turnip). " +
++            "Pick \"Banners-AIO r2 F7spill1\" in the game's menu › Driver…, which keeps those tables small and compiles the same code; then take F7_NAME_BLOCKS out"
++    }
++
++    /** The trace step the launch writes with the container's graphics driver (1.4.14). */
++    const val DRIVER_STEP = "F7 driver"
++
++    /** The driver a session's trace names (the last such line), or "" when it names none. */
++    @JvmStatic
++    fun driverOf(trace: List<String>): String =
++        trace.lastOrNull { it.contains("] $DRIVER_STEP: ") }?.substringAfter("] $DRIVER_STEP: ")?.trim()?.substringAfter(' ', "")?.trim() ?: ""
++
+     /** For the summary: the last list's lines of a trace. */
+     @JvmStatic
+     fun notes(trace: List<String>): List<String> {
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index c6abbf5fc..5a73cfb8e 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -154,6 +154,11 @@ object F7Setups {
+         installed.filter { !it.equals(V30, true) && !it.equals(V38, true) }.sorted().forEach {
+             arms += DriverArm("other:$it", "$it · imported" + (if (it.contains("AIO", true) || it.contains("Banner", true)) " (the A/B's B arm)" else ""), it, false)
+         }
++        // 1.4.14: this project's build of the same Banners-AIO with the spiller fix (kit/turnip): for a game whose
++        // shader compiles fill memory, as GTA VI's under LARP did (8.9 GB for one shader with the stock spiller).
++        if (installed.none { F7GraphicsRules.SPILL.isIt(it) }) {
++            arms += DriverArm("spill-download", "Banners-AIO r2 F7spill1 · the same driver with our shader-compiler memory fix (GTA VI's 10 GB burst) · downloads 2.7 MB on first use", F7GraphicsRules.SPILL.name, false)
++        }
+         if (installed.none { F7GraphicsRules.isPinnedAio(it) }) {
+             arms += DriverArm("aio-download", "Banners-AIO v27.0.0-20261215-r2 · downloads 2.7 MB on first use (Mesa 27.0.0-devel git-3ce7068f30, 15 Dec)", F7GraphicsRules.AIO_NAME, false)
+         }
+@@ -186,10 +191,11 @@ object F7Setups {
+                         SnackbarManager.show("Import the Banners-AIO zip first: Settings › Emulation › Driver Manager › Import ZIP from device")
+                         return@setPositiveButton
+                     }
+-                    if (arm.id == "aio-download") {
+-                        SnackbarManager.show("Banners-AIO: downloading 2.7 MB…")
++                    if (arm.id == "aio-download" || arm.id == "spill-download") {
++                        val pin = if (arm.id == "spill-download") F7GraphicsRules.SPILL else F7GraphicsRules.AIO
++                        SnackbarManager.show("${pin.label}: downloading 2.7 MB…")
+                         CoroutineScope(Dispatchers.IO).launch {
+-                            val failed = F7Graphics.installAio(context)
++                            val failed = F7Graphics.installPinned(context, pin)
+                             if (failed != null) withContext(Dispatchers.Main) { SnackbarManager.show(failed) }
+                             else applyDriver(context, appId, arm.copy(id = "other:${arm.version}"))
+                         }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+index dda19269f..8db6b52da 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -175,4 +175,18 @@ class F7GraphicsRulesTest {
+         assertTrue(Regex("[0-9a-f]{64}").matches(F7GraphicsRules.AIO_SHA256))
+         assertTrue(F7GraphicsRules.AIO_URL.startsWith("https://github.com/"))
+     }
++
++    @Test
++    fun theSpillBuildIsPinnedToTheProjectsOwnRelease() {
++        val d = F7GraphicsRules.SPILL
++        assertTrue(d.isIt("banners-aio (all soc) v27.0.0-20261215-r2-f7spill1"))
++        assertFalse(d.isIt(F7GraphicsRules.AIO_NAME))
++        assertFalse(F7GraphicsRules.isPinnedAio(d.name))
++        assertTrue(d.url.startsWith("https://github.com/ClockworkBlack/Compiler/releases/download/f7-turnip-v27.0.0-20261215-r2-F7spill1-"))
++        assertTrue(d.url.endsWith("/Turnip-v27.0.0-20261215-r2-Banners-AIO-F7spill1.zip"))
++        assertTrue(Regex("[0-9a-f]{64}").matches(d.sha256))
++        assertTrue(F7GraphicsRules.AIO.isIt(F7GraphicsRules.AIO_NAME))
++        // no "gen8" in the name: GameNative adds nolrz itself only to such names, as for the Banners-AIO it is built from
++        assertFalse(d.name.contains("gen8", ignoreCase = true))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+index 7c4cc7ab3..6aff6da89 100644
+--- a/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+@@ -149,4 +149,24 @@ class F7HeapRulesTest {
+         // armed, but no list came: the last lines say why
+         assertEquals(1, F7HeapRules.notes(trace.take(1)).size)
+     }
++
++    @Test
++    fun aListThatBlamesTheVulkanDriverPointsToTheSpillBuild() {
++        val naming = listOf(
++            "who asks for the big native blocks: 17,194 live native blocks of 128 KiB to 4,096 KiB, 8,879 MB in all (the list was cut short). " +
++                "Asked for by: libvulkan_freedreno.so 8,876 MB (17,193 blocks), libwine.so 2 MB (1 blocks)",
++        )
++        val trace = listOf("[   0.512] F7 driver: wrapper Banners-AIO (all SoC) v27.0.0-20261215-r2")
++        assertEquals("Banners-AIO (all SoC) v27.0.0-20261215-r2", F7HeapRules.driverOf(trace))
++        val advice = F7HeapRules.driverAdvice(naming, F7HeapRules.driverOf(trace))!!
++        assertTrue(advice.contains("8876 of 8879 MB") && advice.contains("F7spill1") && advice.contains("Driver…"))
++        // on the F7spill driver already: say so, do not send the owner round again
++        val again = F7HeapRules.driverAdvice(naming, "Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1")!!
++        assertTrue(again.contains("even on the F7spill driver"))
++        // the driver holds little, or not most: nothing
++        assertNull(F7HeapRules.driverAdvice(listOf("x: 900 live native blocks of 128 KiB to 4,096 KiB, 3,000 MB in all. Asked for by: libwine.so 2,600 MB (800 blocks), libvulkan_freedreno.so 400 MB (100 blocks)"), ""))
++        assertNull(F7HeapRules.driverAdvice(listOf("x: 900 live native blocks of 128 KiB to 4,096 KiB, 800 MB in all. Asked for by: libvulkan_freedreno.so 800 MB (900 blocks)"), ""))
++        assertNull(F7HeapRules.driverAdvice(emptyList(), ""))
++        assertEquals("", F7HeapRules.driverOf(listOf("[ 1.0] F7 mem: x")))
++    }
+ }
+-- 
+2.43.0
+

@@ -1,0 +1,427 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:00:00 +0000
+Subject: [PATCH] F7: the runner's own logs in the session folder, and the
+ callers of a fault in ai-summary.md
+
+At each session's end, before anything is cleaned up, the logs a runner of
+console builds (LARP) wrote are copied into runner/ of the session folder:
+play.log (LARP's logs folder beside bin and data, the program's folder,
+LARP_DATA_DIR/logs, %LOCALAPPDATA%/larp/logs), crashes.log and the
+temp/*.crash.log files of each title folder, stalls.log, and a crash dump of
+this session of up to 32 MB. A stale dump that F7Runner deletes at a start
+is kept in the new session's folder first. ai-summary.md section 4 gets a
+part for them: which were found and whether this session wrote them, the
+host device lines, the lines about refused work, the newest crash entries
+and the last 40 WARN and ERROR lines of play.log.
+
+F7 Wine 7031's exception.unhandled carries frames and stack (module+offset):
+each gets a line of its own under the exception instead of being cut into
+its 200-character cell. Wine's own "F7 context:" line (patch 0027) is a
+key line, ranked with the errors.
+
+Version 1.4.3, build 32.
+---
+ app/build.gradle.kts                          |   2 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  87 +++++++++++++++
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 104 +++++++++++++++++-
+ .../main/java/app/gamenative/f7/F7Runner.kt   |   3 +-
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt |  80 ++++++++++++++
+ 5 files changed, 270 insertions(+), 6 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index f1f23a8cc..f2e51ff72 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,7 +73,7 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 31
++        versionCode = 32
+         versionName = "1.4.3"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index d83c09a59..0962984e9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -78,6 +78,8 @@ object F7Diag {
+     @Volatile private var appContext: Context? = null
+     @Volatile private var ended = false
+     @Volatile private var errorSnapshot = false
++    /** Where this session's runner (LARP and its kind) keeps its data, its program and its per-user folder. */
++    @Volatile private var runnerAt: Triple<File?, File?, File?>? = null
+     private val hostLock = Any()
+     private var hostOut: BufferedWriter? = null
+     private val rings = HashMap<String, Ring>()
+@@ -142,6 +144,7 @@ object F7Diag {
+             closeSession()
+             ended = false
+             errorSnapshot = false
++            runnerAt = null
+             appContext = context.applicationContext
+             t0Wall = System.currentTimeMillis()
+             t0Mono = SystemClock.elapsedRealtime()
+@@ -310,6 +313,11 @@ object F7Diag {
+                 }
+             }
+             json.put("program", program)
++            runnerAt = Triple(
++                env["LARP_DATA_DIR"]?.trim()?.trim('"')?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) },
++                exe?.parentFile,
++                File(container.rootDir, ".wine/drive_c/users/xuser/AppData/Local/larp"),
++            )
+ 
+             // drives
+             val drives = JSONArray()
+@@ -578,6 +586,8 @@ object F7Diag {
+                         f.writeText(meta.put("storage", storage).toString(1))
+                     }
+                 }
++                // Before anything is cleaned up (F7Runner removes a stale dump at the next start): the runner's own logs.
++                runCatching { harvestRunner(d) }.onFailure { F7Trace.step(TAG, "runner logs not copied: ${it.javaClass.simpleName}: ${it.message}") }
+                 val lines = writeSummary(d)
+                 F7Trace.step(TAG, "session $session: $SUMMARY written ($lines lines) in ${d.path}; a game's menu › Export AI Diagnostics… packs and shares it")
+                 runCatching { F7Trace.traceFile()?.copyTo(File(d, "launch-trace.txt"), overwrite = true) }
+@@ -585,6 +595,82 @@ object F7Diag {
+         }, "F7DiagEnd").start()
+     }
+ 
++    // ---- the runner's own logs ----
++
++    private const val RUNNER = "runner"
++    private const val RUNNER_INDEX = "index.tsv"
++    private const val TEXT_MAX = 2L shl 20
++    private const val DUMP_MAX = 32L shl 20
++
++    /**
++     * Copies the logs a runner of console builds wrote (LARP: play.log, crashes.log, stalls.log, a crash's dump and
++     * its .crash.log) into runner/ of the session folder: the last 2 MB of a long log, a dump of this session of up
++     * to 32 MB. runner/index.tsv says what each copy is; [writeSummary] reads it.
++     */
++    private fun harvestRunner(d: File) {
++        val (data, exeDir, local) = runnerAt ?: return
++        val found = ArrayList<Pair<F7DiagRules.RunnerPlace, File>>()
++        F7DiagRules.runnerPlaces(data?.path, exeDir?.path, local?.path).forEach { p -> File(p.path).takeIf { it.isFile }?.let { found += p to it } }
++        data?.listFiles()?.filter { it.isDirectory }?.forEach { title ->
++            (listOf(File(title, "crashes.log")) + File(title, "temp").listFiles().orEmpty().sortedByDescending { it.lastModified() }.take(12)).forEach { f ->
++                val rel = f.relativeTo(data).path
++                F7DiagRules.runnerTitleKind(rel)?.takeIf { f.isFile }?.let { found += F7DiagRules.RunnerPlace(it, f.path, "LARP_DATA_DIR/$rel") to f }
++            }
++        }
++        val seen = HashSet<String>()
++        val rows = ArrayList<String>()
++        val out = File(d, RUNNER)
++        found.filter { (_, f) -> seen.add(runCatching { f.canonicalPath }.getOrDefault(f.path)) }.forEachIndexed { i, (p, f) ->
++            val fresh = F7DiagRules.fresh(f.lastModified(), t0Wall)
++            if (p.kind == "dump" && (!fresh || f.length() > DUMP_MAX)) {
++                rows += listOf(p.kind, "", p.label, f.length(), fresh).joinToString("\t"); return@forEachIndexed
++            }
++            out.mkdirs()
++            val copy = File(out, "${i + 1}-${p.kind}-${f.name}")
++            if (p.kind == "dump") f.copyTo(copy, overwrite = true)
++            else RandomAccessFile(f, "r").use { r ->
++                val from = maxOf(0L, r.length() - TEXT_MAX)
++                r.seek(from)
++                FileOutputStream(copy).use { o -> val buf = ByteArray(64 * 1024); while (true) { val n = r.read(buf); if (n <= 0) break; o.write(buf, 0, n) } }
++            }
++            rows += listOf(p.kind, copy.name, p.label, f.length(), fresh).joinToString("\t")
++        }
++        if (rows.isEmpty()) return
++        out.mkdirs()
++        File(out, RUNNER_INDEX).appendText(rows.joinToString("\n") + "\n")
++        F7Trace.step(TAG, "runner logs: ${rows.size} found, ${rows.count { it.split('\t')[4] == "true" }} written during this session; copied to ${out.path}")
++    }
++
++    /**
++     * Before F7Runner deletes a runner's stale dump at a start: a copy in this session's runner/ (up to 32 MB), with
++     * the .crash.log files beside it, listed in runner/index.tsv as older than this session.
++     */
++    fun keepEarlier(file: File, label: String) {
++        val d = folder() ?: return
++        runCatching {
++            val out = File(d, RUNNER).apply { mkdirs() }
++            val rows = ArrayList<String>()
++            (listOf(file) + file.parentFile?.listFiles { f -> f.name.endsWith(".crash.log", ignoreCase = true) }.orEmpty()).filter { it.isFile }.forEach { f ->
++                val kind = if (f == file) "dump" else "crash"
++                val copy = File(out, "earlier-$kind-${f.name}")
++                val kept = f.length() <= (if (kind == "dump") DUMP_MAX else TEXT_MAX) && runCatching { f.copyTo(copy, overwrite = true) }.isSuccess
++                rows += listOf(kind, if (kept) copy.name else "", "LARP_DATA_DIR/" + (if (f == file) label else f.name), f.length(), false).joinToString("\t")
++            }
++            File(out, RUNNER_INDEX).appendText(rows.joinToString("\n") + "\n")
++        }
++    }
++
++    /** The copies [harvestRunner] made, with the last 4,000 lines of each text log. */
++    private fun runnerLogs(d: File): List<F7DiagRules.RunnerLog> {
++        val index = File(d, "$RUNNER/$RUNNER_INDEX").takeIf { it.isFile } ?: return emptyList()
++        return index.readLines().mapNotNull { row ->
++            val c = row.split('\t').takeIf { it.size >= 5 } ?: return@mapNotNull null
++            val copy = c[1].takeIf { it.isNotEmpty() }?.let { File(d, "$RUNNER/$it") }
++            val lines = if (c[0] == "dump" || copy == null || !copy.isFile) emptyList() else runCatching { tailOf(copy, 1 shl 20).takeLast(4_000) }.getOrDefault(emptyList())
++            F7DiagRules.RunnerLog(c[0], c[2], c[3].toLongOrNull() ?: 0L, c[4] == "true", lines)
++        }
++    }
++
+     private fun events(file: File, max: Int = 40_000): List<Map<String, Any?>> {
+         if (!file.isFile) return emptyList()
+         val out = ArrayList<Map<String, Any?>>()
+@@ -634,6 +720,7 @@ object F7Diag {
+             shimTail = File(d, "overlay-shim.log").takeIf { it.isFile }?.let { runCatching { tailOf(it, 64 * 1024) }.getOrNull() }.orEmpty(),
+             notes = notes,
+             consoleKey = consoleKey,
++            runner = runCatching { runnerLogs(d) }.getOrDefault(emptyList()),
+         ))
+         File(d, SUMMARY).writeText(text)
+         return text.lines().size
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index da88c1a8a..a73ba765f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -172,8 +172,13 @@ object F7DiagRules {
+         val notes: List<String> = emptyList(),
+         /** [keyLines] of the whole wine-console.log. */
+         val consoleKey: List<String> = emptyList(),
++        /** The runner's own logs (LARP and its kind), copied into the session folder at its end. */
++        val runner: List<RunnerLog> = emptyList(),
+     )
+ 
++    /** One log a runner wrote, as copied: its kind (play, crashes, crash, stalls, dump), where it was, its size, whether this session wrote it. */
++    class RunnerLog(val kind: String, val from: String, val bytes: Long, val fresh: Boolean, val lines: List<String>)
++
+     const val MAX_LINES = 290
+ 
+     private fun Map<String, Any?>.s(key: String): String = this[key]?.toString().orEmpty()
+@@ -376,7 +381,7 @@ object F7DiagRules {
+         // 4. dialogs, failed starts, exceptions
+         out += ""
+         out += "## 4. Message boxes, failed starts, exceptions"
+-        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty()) out += "None recorded."
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty()) out += "None recorded."
+         if (input.consoleKey.isNotEmpty()) {
+             out += "VKD3D-Proton and the Gamescope shim (the whole wine-console.log, each line once with its count, errors first):"
+             out += input.consoleKey
+@@ -398,8 +403,12 @@ object F7DiagRules {
+                 l.first().s("why").let { if (it.isEmpty()) "" else "; $it" }
+         }
+         exceptions.take(8).forEach { e ->
+-            out += "- +${secs(e.n("dt_ms"))} `${cell(e.s("exe"), 30)}` ${e.s("ev")}: " + cell(e.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev") }.entries.joinToString(", ") { "${it.key}=${it.value}" }, 200)
++            out += "- +${secs(e.n("dt_ms"))} `${cell(e.s("exe"), 30)}` ${e.s("ev")}: " + cell(e.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev", "frames", "stack") }.entries.joinToString(", ") { "${it.key}=${it.value}" }, 200)
++            // F7 Wine 7031 on: the callers of the fault, as module+offset (frame chain first, then code addresses on the stack).
++            e.s("frames").takeIf { it.isNotBlank() }?.let { out += "  - frames: `${cell(it, 600)}`" }
++            e.s("stack").takeIf { it.isNotBlank() }?.let { out += "  - stack: `${cell(it, 600)}`" }
+         }
++        if (input.runner.isNotEmpty()) out += runnerSection(input.runner)
+ 
+         // 5. files
+         out += ""
+@@ -459,13 +468,100 @@ object F7DiagRules {
+         for (raw in lines) {
+             val t = raw.trim()
+             val keep = t.contains("err:vkd3d-proton:") || t.contains("warn:vkd3d-proton:") || t.contains("gn-vkshim:") ||
+-                (t.contains("vkd3d-proton:") && t.contains("F7:"))
++                (t.contains("vkd3d-proton:") && t.contains("F7:")) || t.contains("F7 context:")
+             if (!keep) continue
+             val key = t.replace(Regex("^[0-9a-fA-F]{4,8}:"), "").take(220)
+             counts[key] = (counts[key] ?: 0) + 1
+         }
+-        fun rank(k: String) = when { k.contains("err:") -> 0; k.contains("gn-vkshim:") -> 1; k.contains("warn:") -> 2; else -> 3 }
++        fun rank(k: String) = when { k.contains("err:") || k.contains("F7 context:") -> 0; k.contains("gn-vkshim:") -> 1; k.contains("warn:") -> 2; else -> 3 }
+         return counts.entries.sortedBy { rank(it.key) }.take(max).map { (k, n) -> "- ×$n `${k.replace('`', '\'')}`" } +
+             (if (counts.size > max) listOf("- (${counts.size - max} more kinds of line in wine-console.log)") else emptyList())
+     }
++
++    // ---- the runner's own logs ----
++
++    private val ANSI = Regex("\u001B\\[[0-9;]*[A-Za-z]")
++    private val LEVEL = Regex("\\b(WARN|ERROR)\\b")
++    private val REFUSED = Regex("refus", RegexOption.IGNORE_CASE)
++
++    /** A runner's log line as shown: colour codes out, one line, at most 220 characters, no backticks. */
++    fun plain(line: String): String = cell(line.replace(ANSI, "").trim(), 220).replace('`', '\'')
++
++    /** Each line once, with how often it came, in order of first appearance. */
++    private fun counted(lines: List<String>, max: Int): List<String> {
++        val counts = LinkedHashMap<String, Int>()
++        // the time and level a tracing line starts with differ from line to line: counted without them
++        lines.forEach { l -> val k = plain(l).replace(Regex("^\\S*\\d{2}:\\d{2}:\\d{2}\\S*\\s+"), ""); counts[k] = (counts[k] ?: 0) + 1 }
++        return counts.entries.take(max).map { (k, n) -> "- ×$n `$k`" } +
++            (if (counts.size > max) listOf("- (${counts.size - max} more)") else emptyList())
++    }
++
++    /**
++     * Section 4's part for a runner of console builds (LARP): which of its logs were found, the capability lines
++     * it wrote at start ("host device: …"), the lines that count refused pipelines, the newest crash entry and the
++     * last 40 warnings and errors of the newest play.log.
++     */
++    /** A place a runner's log may be: its kind, its Unix path, and how the summary names it (no device paths). */
++    class RunnerPlace(val kind: String, val path: String, val label: String)
++
++    /**
++     * The fixed places a runner of console builds writes its logs (LARP, read 15 Dec 2026: `stalls.log` in
++     * LARP_DATA_DIR, `logs/play.log` in LARP's own folder, which holds `bin` and `data`), and the other places the
++     * spec of 15 Dec names. The title folders inside the data folder are listed by the caller ([runnerTitleKind]).
++     */
++    fun runnerPlaces(data: String?, exeDir: String?, local: String?): List<RunnerPlace> {
++        fun parent(p: String) = p.trimEnd('/').substringBeforeLast('/', "")
++        val out = ArrayList<RunnerPlace>()
++        data?.trimEnd('/')?.takeIf { it.isNotEmpty() }?.let { d ->
++            out += RunnerPlace("stalls", "$d/stalls.log", "LARP_DATA_DIR/stalls.log")
++            out += RunnerPlace("play", "$d/logs/play.log", "LARP_DATA_DIR/logs/play.log")
++            parent(d).takeIf { it.isNotEmpty() }?.let { out += RunnerPlace("play", "$it/logs/play.log", "LARP_DATA_DIR/../logs/play.log") }
++        }
++        exeDir?.trimEnd('/')?.takeIf { it.isNotEmpty() }?.let { e ->
++            out += RunnerPlace("play", "$e/logs/play.log", "<program folder>/logs/play.log")
++            parent(e).takeIf { it.isNotEmpty() }?.let { out += RunnerPlace("play", "$it/logs/play.log", "<program folder>/../logs/play.log") }
++        }
++        local?.trimEnd('/')?.takeIf { it.isNotEmpty() }?.let { out += RunnerPlace("play", "$it/logs/play.log", "%LOCALAPPDATA%/larp/logs/play.log") }
++        return out.distinctBy { it.path }
++    }
++
++    /** What a file in a title folder of the data folder is ("<title>/crashes.log", "<title>/temp/<x>.crash.log", "<title>/temp/<x>.dmp"), or null. */
++    fun runnerTitleKind(rel: String): String? {
++        val parts = rel.replace('\\', '/').split('/')
++        return when {
++            parts.size == 2 && parts[1].equals("crashes.log", ignoreCase = true) -> "crashes"
++            parts.size == 3 && parts[1].equals("temp", ignoreCase = true) && parts[2].endsWith(".crash.log", ignoreCase = true) -> "crash"
++            parts.size == 3 && parts[1].equals("temp", ignoreCase = true) && parts[2].endsWith(".dmp", ignoreCase = true) -> "dump"
++            else -> null
++        }
++    }
++
++    /** Whether a log was written during the session that started at [startMs] (two seconds' slack for the file system's clock). */
++    fun fresh(modifiedMs: Long, startMs: Long): Boolean = modifiedMs > 0 && modifiedMs >= startMs - 2_000
++
++    fun runnerSection(logs: List<RunnerLog>): List<String> {
++        val out = ArrayList<String>()
++        out += "Runner logs (copied into runner/ in this folder at the session's end):"
++        logs.forEach { l ->
++            out += "- ${l.kind}: `${cell(l.from, 120)}`, ${String.format(Locale.US, "%,d", l.bytes)} bytes, " +
++                if (l.fresh) "written during this session" else "older than this session"
++        }
++        val plays = logs.filter { it.kind == "play" }
++        val play = plays.firstOrNull { it.fresh } ?: plays.firstOrNull()
++        if (play != null) {
++            val host = play.lines.filter { it.contains("host device") }
++            if (host.isNotEmpty()) { out += "`host device` lines (${play.from}):"; out += counted(host, 14) }
++            val refused = play.lines.filter { REFUSED.containsMatchIn(it) }
++            if (refused.isNotEmpty()) { out += "Lines about refused work (${refused.size}):"; out += counted(refused, 8) }
++            val warn = play.lines.filter { LEVEL.containsMatchIn(it.replace(ANSI, "")) }
++            out += "play.log, last ${minOf(40, warn.size)} of ${warn.size} WARN and ERROR lines:"
++            if (warn.isNotEmpty()) { out += "```"; warn.takeLast(40).forEach { out += plain(it) }; out += "```" }
++        }
++        listOf("crashes" to 15, "crash" to 10, "stalls" to 6).forEach { (kind, n) ->
++            val l = logs.filter { it.kind == kind && it.lines.isNotEmpty() }.let { all -> all.firstOrNull { it.fresh } ?: all.firstOrNull() } ?: return@forEach
++            out += "${base(l.from)}, last ${minOf(n, l.lines.size)} lines" + (if (l.fresh) ":" else " (older than this session):")
++            out += "```"; l.lines.takeLast(n).forEach { out += plain(it) }; out += "```"
++        }
++        return out
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index ae4a25e66..092ef605e 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -206,7 +206,8 @@ object F7Runner {
+         val rel = data.listFiles()?.filter { it.isDirectory }?.flatMap { d ->
+             File(d, "temp").list()?.map { "${d.name}/temp/$it" }.orEmpty()
+         }.orEmpty()
+-        val gone = F7RunnerRules.staleDumps(rel).filter { File(data, it).delete() }
++        // A session the app did not see end (killed, crashed) left its dump: kept in this session's folder first.
++        val gone = F7RunnerRules.staleDumps(rel).filter { F7Diag.keepEarlier(File(data, it), it); File(data, it).delete() }
+         if (gone.isNotEmpty()) F7Trace.step("F7 larp", "removed ${gone.size} stale crash dump(s) under LARP_DATA_DIR: ${gone.joinToString(", ")}")
+     }
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index c296f3b9e..3e3f43cf8 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -267,4 +267,84 @@ class F7DiagRulesTest {
+         assertTrue(out[3], out[3].contains("F7: build"))
+         assertEquals(2, F7DiagRules.keyLines(log, max = 1).size)
+     }
++
++    @Test
++    fun theCallersOfAFaultGetLinesOfTheirOwn() {
++        val frames = "vodka.exe+0x84ef8c vodka.exe+0x85c529 vodka.exe+0x85b679 vodka.exe+0x859f50 larp-image-b99f876b74d4a77f.dll+0x4083a14"
++        val guest = listOf(
++            ev("ev" to "exception.unhandled", "pid" to 40, "upid" to 9002, "exe" to "vodka.exe", "code" to "0xc0000005", "module" to "ntdll.dll", "offset" to "0xdbc08",
++                "frames" to frames, "stack" to "ntdll.dll+0x1234 vodka.exe+0x85c529", "dt_ms" to 38_100),
++        )
++        val text = F7DiagRules.summary(input(guest))
++        assertTrue(text, text.contains("  - frames: `$frames`"))
++        assertTrue(text.contains("  - stack: `ntdll.dll+0x1234 vodka.exe+0x85c529`"))
++        val line = text.lines().first { it.contains("exception.unhandled") }
++        assertFalse("frames are not cut into the 200-character cell", line.contains("frames="))
++        assertTrue(line.contains("offset=0xdbc08"))
++    }
++
++    @Test
++    fun wineOwnContextLineIsAKeyLineAndRanksFirst() {
++        val out = F7DiagRules.keyLines(sequenceOf(
++            "0108:warn:vkd3d-proton:y: something",
++            "F7 context: CONTEXT_XSTATE without an AVX block (XState offset 0, length 0, flags 0x10005f); its upper vector halves are left zero",
++        ))
++        assertTrue(out[0], out[0].contains("F7 context: CONTEXT_XSTATE"))
++    }
++
++    @Test
++    fun runnerPlacesFollowLarpsFolders() {
++        val p = F7DiagRules.runnerPlaces("/a/Larp/data", "/a/Larp/bin", "/c/users/xuser/AppData/Local/larp")
++        val paths = p.map { it.path }
++        assertTrue(paths.contains("/a/Larp/data/stalls.log"))
++        assertTrue("LARP's own logs folder beside bin and data", paths.contains("/a/Larp/logs/play.log"))
++        assertTrue(paths.contains("/a/Larp/bin/logs/play.log"))
++        assertTrue(paths.contains("/c/users/xuser/AppData/Local/larp/logs/play.log"))
++        assertEquals("one place once", paths.size, paths.toSet().size)
++        assertTrue(p.none { it.label.startsWith("/") })
++        assertTrue(F7DiagRules.runnerPlaces(null, null, null).isEmpty())
++        assertEquals("crashes", F7DiagRules.runnerTitleKind("7952987A/crashes.log"))
++        assertEquals("crash", F7DiagRules.runnerTitleKind("7952987A\\temp\\a.crash.log"))
++        assertEquals("dump", F7DiagRules.runnerTitleKind("7952987A/temp/larp-1-2.dmp"))
++        assertNull(F7DiagRules.runnerTitleKind("7952987A/saves/x.dat"))
++        assertNull(F7DiagRules.runnerTitleKind("crashes.log"))
++        assertTrue(F7DiagRules.fresh(10_000, 11_000))
++        assertFalse(F7DiagRules.fresh(1_000, 11_000))
++        assertFalse(F7DiagRules.fresh(0, 0))
++    }
++
++    @Test
++    fun runnerSectionShowsCapabilitiesRefusalsAndTheLastWarnings() {
++        val esc = "\u001B"
++        val play = listOf(
++            "2026-12-15T10:00:00.000Z  INFO larp_gpu::host: host device: wave lanes 64..64",
++            "2026-12-15T10:00:00.100Z  WARN larp_gpu::host: host device: no DXR, run anyway (LARP_ALLOW_NO_RT)",
++            "2026-12-15T10:00:01.000Z  INFO larp_gpu::pipeline: tables asked 120, 45 refused",
++        ) + (1..50).map { "2026-12-15T10:00:02.000Z $esc[33mERROR$esc[0m larp_gpu::draw: pipeline $it failed `E_INVALIDARG`" }
++        val logs = listOf(
++            F7DiagRules.RunnerLog("play", "LARP_DATA_DIR/../logs/play.log", 123_456, true, play),
++            F7DiagRules.RunnerLog("play", "<program folder>/logs/play.log", 10, false, listOf("old WARN line")),
++            F7DiagRules.RunnerLog("crashes", "LARP_DATA_DIR/7952987A/crashes.log", 900, true, listOf("#0 vodka.exe+0x84ef8c", "#1 vodka.exe+0x85c529")),
++            F7DiagRules.RunnerLog("dump", "LARP_DATA_DIR/7952987A/temp/larp-1-2.dmp", 40_000_000, true, emptyList()),
++        )
++        val out = F7DiagRules.runnerSection(logs)
++        val text = out.joinToString("\n")
++        assertTrue(text, text.contains("- play: `LARP_DATA_DIR/../logs/play.log`, 123,456 bytes, written during this session"))
++        assertTrue(text.contains("older than this session"))
++        assertTrue(text.contains("- ×1 `WARN larp_gpu::host: host device: no DXR"))
++        assertTrue(text.contains("tables asked 120, 45 refused"))
++        assertTrue(text.contains("last 40 of 51 WARN and ERROR lines"))
++        assertFalse("the fresh play.log is the one read", text.contains("old WARN line"))
++        assertFalse("colour codes are taken out", text.contains(esc))
++        assertFalse(text.contains("pipeline 10 failed"))
++        assertTrue(text.contains("pipeline 50 failed 'E_INVALIDARG'"))
++        assertTrue(text.contains("crashes.log, last 2 lines:"))
++        assertTrue(text.contains("#0 vodka.exe+0x84ef8c"))
++        val summary = F7DiagRules.summary(input(emptyList()).let {
++            F7DiagRules.Input(it.sessionId, it.app, it.what, it.endReason, it.durationMs, it.installer, it.env, it.fexConfig, it.drives, it.storage,
++                it.guest, it.host, it.consoleTail, it.traceFails, it.shimTail, runner = logs)
++        })
++        assertTrue(summary.contains("Runner logs (copied into runner/"))
++        assertFalse(summary.contains("## 4. Message boxes, failed starts, exceptions\nNone recorded."))
++    }
+ }
+-- 
+2.43.0
+

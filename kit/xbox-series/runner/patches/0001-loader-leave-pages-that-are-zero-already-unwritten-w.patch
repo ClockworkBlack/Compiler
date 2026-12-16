@@ -1,0 +1,685 @@
+From 2f45089b8b5b2d790f70ebef40ed90d1681b5084 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 06:15:00 +0000
+Subject: [PATCH] loader: leave pages that are zero already unwritten when the
+ title zeroes them (F7)
+
+The title zeroes memory it has just been given with a clzero loop, and most
+of it it never writes again. Fresh pages are zero; writing zeros to them
+makes every one a page of its own. On a Galaxy Z Fold 7 (15 GiB, Wine and
+FEX) the title's process reached 15 GiB within 30 s of its first frames,
+8 GiB of it in compressed swap. By the phone's own memory figures that
+swap can have cost little memory (an inference: the compressed store's
+own count was not readable), which is what pages of one repeated value
+cost there: the sign of memory written with zeros and nothing else. Four
+of five runs ended during or soon after that burst.
+
+The zeroing loops are now patched into thunks on every host, with CLZERO
+or without, and the thunk compares a whole page with zero at its first
+line: all zero, and the page is stepped over unwritten (a read of an
+untouched private page maps the shared zero page and takes no memory); the
+first quadword that is not, and the page is zeroed line by line as before.
+The contract is the eager thunk's: memory, RAX and the flags are what the
+title's loop leaves, every other register is kept.
+
+LARP_LAZY_ZERO=0 gives the old behaviour (no patch on a host with CLZERO,
+the eager thunk on one without). Two counters, pages left unwritten and
+pages found written, are logged every 30 s while they change.
+
+Tested natively on x86-64 Linux through a stand-alone harness (the crate
+builds for Windows only): 12 limit registers, 600 random ranges each,
+against a model of the loop (memory, RAX, flags, both registers kept), and
+a range of read-only zero pages that a single write would fault on. Type
+checked for x86_64-pc-windows-gnu. Not run under Wine, FEX or on the phone.
+---
+ crates/larp-loader/src/console_insn.rs | 553 ++++++++++++++++++++++++-
+ 1 file changed, 537 insertions(+), 16 deletions(-)
+
+diff --git a/crates/larp-loader/src/console_insn.rs b/crates/larp-loader/src/console_insn.rs
+index b77d385..8de26df 100644
+--- a/crates/larp-loader/src/console_insn.rs
++++ b/crates/larp-loader/src/console_insn.rs
+@@ -839,14 +839,20 @@ unsafe fn jump_over(at: u64, len: usize) -> bool {
+ 
+ #[cfg(windows)]
+ const SCN_MEM_EXECUTE: u32 = 0x2000_0000;
+-#[cfg(windows)]
+-const ZERO_THUNK_SIZE: usize = 128;
+-#[cfg(windows)]
++#[cfg(any(windows, test))]
++const ZERO_THUNK_SIZE: usize = 256;
++#[cfg(any(windows, test))]
+ const THUNK_STATS_PAGE_OFFSET: usize = 4096;
+-#[cfg(windows)]
++#[cfg(any(windows, test))]
+ const THUNK_ALIGNED_HITS_OFFSET: usize = 0;
+-#[cfg(windows)]
++#[cfg(any(windows, test))]
+ const THUNK_UNALIGNED_FALLBACKS_OFFSET: usize = 64;
++/// F7: pages the lazy thunk found zero and left alone.
++#[cfg(any(windows, test))]
++const THUNK_PAGES_LEFT_OFFSET: usize = 128;
++/// F7: pages the lazy thunk looked at, found written, and zeroed.
++#[cfg(any(windows, test))]
++const THUNK_PAGES_DIRTY_OFFSET: usize = 192;
+ 
+ #[cfg(windows)]
+ static THUNK_STATS_PAGES: std::sync::Mutex<Vec<usize>> = std::sync::Mutex::new(Vec::new());
+@@ -872,6 +878,65 @@ pub fn clzero_thunk_stats() -> (u64, u64) {
+     (aligned, unaligned)
+ }
+ 
++/// F7: whether the zeroing thunks leave zero pages unwritten
++/// (`LARP_LAZY_ZERO`, on unless `0` or `off`). On, the title's zeroing loops
++/// are patched on every host, with `CLZERO` or without.
++#[cfg(windows)]
++fn lazy_zero_enabled() -> bool {
++    std::env::var_os("LARP_LAZY_ZERO")
++        .and_then(|v| v.into_string().ok())
++        .is_none_or(|v| {
++            let v = v.trim();
++            v != "0" && !v.eq_ignore_ascii_case("off")
++        })
++}
++
++/// F7: `(pages left unwritten, pages found written and zeroed)` by the lazy
++/// zeroing thunks, or `(0, 0)`.
++#[cfg(windows)]
++pub fn lazy_zero_stats() -> (u64, u64) {
++    let pages = THUNK_STATS_PAGES.lock().unwrap_or_else(|e| e.into_inner());
++    let mut left = 0u64;
++    let mut dirty = 0u64;
++    for &page in pages.iter() {
++        unsafe {
++            left = left.saturating_add(
++                AtomicU64::from_ptr((page + THUNK_PAGES_LEFT_OFFSET) as *mut u64).load(Relaxed),
++            );
++            dirty = dirty.saturating_add(
++                AtomicU64::from_ptr((page + THUNK_PAGES_DIRTY_OFFSET) as *mut u64).load(Relaxed),
++            );
++        }
++    }
++    (left, dirty)
++}
++
++#[cfg(windows)]
++fn start_lazy_zero_reporter() {
++    static STARTED: std::sync::Once = std::sync::Once::new();
++    STARTED.call_once(|| {
++        let _ = std::thread::Builder::new()
++            .name("lazy-zero-stats".into())
++            .spawn(|| {
++                let mut last = (0u64, 0u64);
++                loop {
++                    std::thread::sleep(std::time::Duration::from_secs(30));
++                    let now = lazy_zero_stats();
++                    if now == last {
++                        continue;
++                    }
++                    last = now;
++                    tracing::info!(
++                        left_unwritten_mb = now.0 >> 8,
++                        pages_left_unwritten = now.0,
++                        pages_written_and_zeroed = now.1,
++                        "lazy zero: whole pages the title zeroed since start"
++                    );
++                }
++            });
++    });
++}
++
+ /// Whether the host processor natively implements AMD's `CLZERO` instruction
+ /// (CPUID leaf `0x8000_0008`, EBX bit 0).
+ #[cfg(windows)]
+@@ -979,7 +1044,7 @@ fn fill_nops(mut buf: &mut [u8]) {
+     }
+ }
+ 
+-#[cfg(windows)]
++#[cfg(any(windows, test))]
+ fn emit_lock_inc_rip(code: &mut Vec<u8>, thunk_offset: usize, counter_off: usize) {
+     let next_rip = thunk_offset + code.len() + 8;
+     let disp = i32::try_from(counter_off as i64 - next_rip as i64)
+@@ -990,7 +1055,7 @@ fn emit_lock_inc_rip(code: &mut Vec<u8>, thunk_offset: usize, counter_off: usize
+ 
+ /// Builds a leaf native x86-64 zeroing thunk for `Op::ZeroLoop { limit }`
+ /// (`larpcity/larp#4648`).
+-#[cfg(windows)]
++#[cfg(any(windows, test))]
+ fn build_zero_loop_thunk(
+     limit: u8,
+     thunk_offset: usize,
+@@ -1042,12 +1107,159 @@ fn build_zero_loop_thunk(
+     code
+ }
+ 
++/// F7: the zeroing thunk that leaves a page alone when it is zero already.
++///
++/// The title zeroes memory it has just been given, and most of that memory it
++/// never writes again. Fresh pages from Windows are zero; writing zeros to
++/// them makes every one a page of its own, where reading them does not: an
++/// untouched private page that is only read stays the system's shared zero
++/// page. On a host with little memory (a phone under Wine: 15 GiB for a title
++/// that then holds 15 GiB plus the card's) that is the difference between
++/// fitting and not.
++///
++/// Same contract as [`build_zero_loop_thunk`]: the lines from RAX's are zero
++/// when it returns, RAX and the flags are what the title's loop would have
++/// left (the first line is done whatever the limit, as the loop does it),
++/// every other register is kept. At a page's first line, with a whole page
++/// below the limit, the page's 512 quadwords are compared with zero: all zero,
++/// and the page is stepped over unwritten; the first one that is not, and the
++/// page's lines are written as before, with no further check. A page that is
++/// written to between the check and the step is a race the title's own loop
++/// has with that writer too.
++///
++/// `stats_page_offset` is where the counters' page lies from the thunks'
++/// block; the per-call counters are kept only with `call_stats`.
++#[cfg(any(windows, test))]
++fn build_lazy_zero_loop_thunk(
++    limit: u8,
++    thunk_offset: usize,
++    stats_page_offset: usize,
++    call_stats: bool,
++) -> Vec<u8> {
++    debug_assert!(limit != 0 && limit != 4 && limit < 16);
++    let cmp_rex = 0x48u8 | ((limit >> 3) << 2);
++    let cmp_modrm = 0xC0u8 | ((limit & 7) << 3);
++    // A register for the check, saved on the stack around it: RCX, or RDX
++    // when RCX is the limit.
++    let s: u8 = if limit == 1 { 2 } else { 1 };
++    let rel8 = |from_disp: usize, to: usize| -> u8 {
++        let rel = to as isize - (from_disp as isize + 1);
++        i8::try_from(rel).expect("lazy zero thunk: a short jump within reach") as u8
++    };
++
++    let mut code = Vec::with_capacity(ZERO_THUNK_SIZE);
++    // test al, 3Fh; jnz .unaligned
++    code.extend_from_slice(&[0xA8, 0x3F, 0x0F, 0x85, 0, 0, 0, 0]);
++    let to_unaligned = code.len() - 4;
++    if call_stats {
++        emit_lock_inc_rip(
++            &mut code,
++            thunk_offset,
++            stats_page_offset + THUNK_ALIGNED_HITS_OFFSET,
++        );
++    }
++
++    let top = code.len();
++    // test ax, 0FFFh; jnz .line (not a page's first line)
++    code.extend_from_slice(&[0x66, 0xA9, 0xFF, 0x0F, 0x75, 0x00]);
++    let to_line = code.len() - 1;
++    // push s
++    code.push(0x50 + s);
++    // mov s, limit
++    code.extend_from_slice(&[0x48 | (limit >> 3), 0x8B, 0xC0 | (s << 3) | (limit & 7)]);
++    // sub s, rax; jb .short (the limit is below RAX: the loop's one line)
++    code.extend_from_slice(&[0x48, 0x29, 0xC0 | s, 0x72, 0x00]);
++    let mut to_short = vec![code.len() - 1];
++    // cmp s, 1000h; jb .short (less than a page is left)
++    code.extend_from_slice(&[0x48, 0x81, 0xF8 | s, 0x00, 0x10, 0x00, 0x00, 0x72, 0x00]);
++    to_short.push(code.len() - 1);
++    // xor s32, s32
++    code.extend_from_slice(&[0x31, 0xC0 | (s << 3) | s]);
++    let scan = code.len();
++    let mut to_dirty = Vec::new();
++    for disp in [0u8, 8, 16, 24] {
++        // cmp qword [rax + s*8 + disp], 0; jne .dirty
++        code.extend_from_slice(&[0x48, 0x83, 0x7C, 0xC0 | (s << 3), disp, 0x00, 0x75, 0x00]);
++        to_dirty.push(code.len() - 1);
++    }
++    // add s32, 4; cmp s32, 512; jb .scan
++    code.extend_from_slice(&[0x83, 0xC0 | s, 0x04, 0x81, 0xF8 | s, 0x00, 0x02, 0x00, 0x00, 0x72, 0x00]);
++    let at = code.len() - 1;
++    code[at] = rel8(at, scan);
++    // pop s: the page is zero and stays as it is
++    code.push(0x58 + s);
++    emit_lock_inc_rip(
++        &mut code,
++        thunk_offset,
++        stats_page_offset + THUNK_PAGES_LEFT_OFFSET,
++    );
++    // add rax, 1000h; cmp rax, limit; jb .top; ret
++    code.extend_from_slice(&[0x48, 0x05, 0x00, 0x10, 0x00, 0x00]);
++    code.extend_from_slice(&[cmp_rex, 0x39, cmp_modrm, 0x72, 0x00]);
++    let at = code.len() - 1;
++    code[at] = rel8(at, top);
++    code.push(0xC3);
++
++    // .dirty: the page has been written
++    let dirty = code.len();
++    for at in to_dirty {
++        code[at] = rel8(at, dirty);
++    }
++    emit_lock_inc_rip(
++        &mut code,
++        thunk_offset,
++        stats_page_offset + THUNK_PAGES_DIRTY_OFFSET,
++    );
++    // .short: pop s
++    let short = code.len();
++    for at in to_short {
++        code[at] = rel8(at, short);
++    }
++    code.push(0x58 + s);
++    // .line: the line's eight quadwords, as in the eager thunk
++    let line = code.len();
++    code[to_line] = rel8(to_line, line);
++    code.extend_from_slice(&[0x48, 0xC7, 0x00, 0, 0, 0, 0]);
++    for off in [8u8, 16, 24, 32, 40, 48, 56] {
++        code.extend_from_slice(&[0x48, 0xC7, 0x40, off, 0, 0, 0, 0]);
++    }
++    // add rax, 40h; cmp rax, limit; jb .top (near); ret
++    code.extend_from_slice(&[0x48, 0x83, 0xC0, 0x40]);
++    code.extend_from_slice(&[cmp_rex, 0x39, cmp_modrm, 0x0F, 0x82, 0, 0, 0, 0]);
++    let rel = top as i32 - code.len() as i32;
++    let at = code.len() - 4;
++    code[at..].copy_from_slice(&rel.to_le_bytes());
++    code.push(0xC3);
++
++    // .unaligned: the processor's own instruction, line by line
++    let unaligned = code.len();
++    let rel = unaligned as i32 - (to_unaligned as i32 + 4);
++    code[to_unaligned..to_unaligned + 4].copy_from_slice(&rel.to_le_bytes());
++    if call_stats {
++        emit_lock_inc_rip(
++            &mut code,
++            thunk_offset,
++            stats_page_offset + THUNK_UNALIGNED_FALLBACKS_OFFSET,
++        );
++    }
++    let unaligned_loop_start = code.len();
++    code.extend_from_slice(&[0x0F, 0x01, 0xFC]);
++    code.extend_from_slice(&[0x48, 0x83, 0xC0, 0x40]);
++    code.extend_from_slice(&[cmp_rex, 0x39, cmp_modrm, 0x72, 0x00]);
++    let at = code.len() - 1;
++    code[at] = rel8(at, unaligned_loop_start);
++    code.push(0xC3);
++
++    assert!(code.len() <= ZERO_THUNK_SIZE);
++    code
++}
++
+ #[cfg(windows)]
+-fn emit_zero_thunks(block: *mut u8, with_stats: bool) -> anyhow::Result<usize> {
++fn emit_zero_thunks(block: *mut u8, with_stats: bool, lazy: bool) -> anyhow::Result<usize> {
+     let stats_off = with_stats.then_some(THUNK_STATS_PAGE_OFFSET);
+     unsafe {
+         std::ptr::write_bytes(block, 0xCC, 4096);
+-        if with_stats {
++        if with_stats || lazy {
+             std::ptr::write_bytes(block.add(THUNK_STATS_PAGE_OFFSET), 0, 4096);
+         }
+     }
+@@ -1056,7 +1268,11 @@ fn emit_zero_thunks(block: *mut u8, with_stats: bool) -> anyhow::Result<usize> {
+             continue;
+         }
+         let thunk_offset = usize::from(reg) * ZERO_THUNK_SIZE;
+-        let code = build_zero_loop_thunk(reg, thunk_offset, stats_off);
++        let code = if lazy {
++            build_lazy_zero_loop_thunk(reg, thunk_offset, THUNK_STATS_PAGE_OFFSET, with_stats)
++        } else {
++            build_zero_loop_thunk(reg, thunk_offset, stats_off)
++        };
+         unsafe {
+             std::ptr::copy_nonoverlapping(code.as_ptr(), block.add(thunk_offset), code.len());
+         }
+@@ -1131,7 +1347,8 @@ pub(crate) unsafe fn patch_clzero_loops(
+     base: usize,
+     info: &larp_pe::ImageInfo,
+ ) -> anyhow::Result<usize> {
+-    if host_has_clzero() {
++    let lazy = lazy_zero_enabled();
++    if host_has_clzero() && !lazy {
+         return Ok(0);
+     }
+     maybe_start_clzero_stats_reporter();
+@@ -1159,10 +1376,10 @@ pub(crate) unsafe fn patch_clzero_loops(
+         return Ok(0);
+     }
+     let with_stats = clzero_stats_enabled();
+-    let block_len = if with_stats { 8192 } else { 4096 };
++    let block_len = if with_stats || lazy { 8192 } else { 4096 };
+     let block = crate::tls::near_block(base, info.size_of_image as usize, block_len)?;
+-    let thunks = emit_zero_thunks(block, with_stats)?;
+-    if with_stats {
++    let thunks = emit_zero_thunks(block, with_stats, lazy)?;
++    if with_stats || lazy {
+         THUNK_STATS_PAGES
+             .lock()
+             .unwrap_or_else(|e| e.into_inner())
+@@ -1188,8 +1405,16 @@ pub(crate) unsafe fn patch_clzero_loops(
+     tracing::info!(
+         patched,
+         stats = with_stats,
++        lazy,
++        host_clzero = host_has_clzero(),
+         "clzero: patched zeroing loops into native thunks"
+     );
++    if lazy && patched > 0 {
++        tracing::info!(
++            "lazy zero (F7, LARP_LAZY_ZERO=0 for none): a page that is zero already is left unwritten when the title zeroes it; counts follow every 30 s while they change"
++        );
++        start_lazy_zero_reporter();
++    }
+     Ok(patched)
+ }
+ 
+@@ -1280,7 +1505,7 @@ mod clzero_patch_tests {
+             VirtualAlloc(std::ptr::null(), 4096, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE)
+         } as *mut u8;
+         assert!(!page.is_null());
+-        let base = emit_zero_thunks(page, false).unwrap();
++        let base = emit_zero_thunks(page, false, false).unwrap();
+         #[repr(C, align(64))]
+         struct AlignedBuf([u8; 64 * 7]);
+         let mut buf = AlignedBuf([0xA5; 64 * 7]);
+@@ -1322,7 +1547,7 @@ mod clzero_patch_tests {
+             VirtualAlloc(std::ptr::null(), 4096, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE)
+         } as *mut u8;
+         assert!(!page.is_null());
+-        let base = emit_zero_thunks(page, false).unwrap();
++        let base = emit_zero_thunks(page, false, false).unwrap();
+ 
+         #[repr(C, align(64))]
+         struct AlignedBuf([u8; 64 * 6]);
+@@ -1369,3 +1594,299 @@ mod clzero_patch_tests {
+         unsafe { VirtualFree(page as _, 0, MEM_RELEASE) };
+     }
+ }
++
++/// F7: the lazy zeroing thunk, run on the processor against the loop it
++/// stands in for. Runs wherever the tests run on x86-64.
++#[cfg(all(test, target_arch = "x86_64"))]
++mod lazy_zero_tests {
++    use super::*;
++
++    const PAGE_LEN: usize = 4096;
++
++    #[cfg(unix)]
++    mod os {
++        unsafe extern "C" {
++            fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
++            fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32;
++        }
++        pub fn map(len: usize) -> *mut u8 {
++            // PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS
++            let p = unsafe { mmap(std::ptr::null_mut(), len, 3, 0x22, -1, 0) };
++            assert!(!p.is_null() && p as isize != -1);
++            p
++        }
++        /// 1 read, 3 read and write, 5 read and execute.
++        pub fn protect(p: *mut u8, len: usize, prot: i32) {
++            assert_eq!(unsafe { mprotect(p, len, prot) }, 0);
++        }
++    }
++
++    #[cfg(windows)]
++    mod os {
++        use windows_sys::Win32::System::Memory::{
++            MEM_COMMIT, MEM_RESERVE, PAGE_EXECUTE_READ, PAGE_READONLY, PAGE_READWRITE,
++            VirtualAlloc, VirtualProtect,
++        };
++        pub fn map(len: usize) -> *mut u8 {
++            let p = unsafe {
++                VirtualAlloc(std::ptr::null(), len, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE)
++            } as *mut u8;
++            assert!(!p.is_null());
++            p
++        }
++        pub fn protect(p: *mut u8, len: usize, prot: i32) {
++            let prot = match prot {
++                1 => PAGE_READONLY,
++                3 => PAGE_READWRITE,
++                _ => PAGE_EXECUTE_READ,
++            };
++            let mut old = 0;
++            assert_ne!(unsafe { VirtualProtect(p as _, len, prot, &mut old) }, 0);
++        }
++    }
++
++    /// The thunks' block: a page of code, then the counters' page.
++    fn thunks() -> *mut u8 {
++        let block = os::map(2 * PAGE_LEN);
++        unsafe { std::ptr::write_bytes(block, 0xCC, PAGE_LEN) };
++        for reg in 1..16u8 {
++            if reg == 4 {
++                continue;
++            }
++            let at = usize::from(reg) * ZERO_THUNK_SIZE;
++            let code = build_lazy_zero_loop_thunk(reg, at, THUNK_STATS_PAGE_OFFSET, false);
++            unsafe { std::ptr::copy_nonoverlapping(code.as_ptr(), block.add(at), code.len()) };
++        }
++        os::protect(block, PAGE_LEN, 5);
++        block
++    }
++
++    fn counters(block: *mut u8) -> (u64, u64) {
++        let page = unsafe { block.add(THUNK_STATS_PAGE_OFFSET) };
++        unsafe {
++            (
++                (page.add(THUNK_PAGES_LEFT_OFFSET) as *const u64).read(),
++                (page.add(THUNK_PAGES_DIRTY_OFFSET) as *const u64).read(),
++            )
++        }
++    }
++
++    /// What a call left: RAX, the flags, the limit's register, the check's
++    /// register.
++    type Left = (u64, u64, u64, u64);
++    const SENTINEL: u64 = 0x5A5A_1234_5678_9ABC;
++
++    macro_rules! caller {
++        ($name:ident, $limit:tt, $scratch:tt) => {
++            unsafe fn $name(thunk: usize, start: u64, limit: u64) -> Left {
++                let mut rax = start;
++                let mut lim = limit;
++                let mut scratch = SENTINEL;
++                let flags: u64;
++                unsafe {
++                    std::arch::asm!(
++                        "call {thunk}",
++                        "pushfq",
++                        "pop {flags}",
++                        thunk = in(reg) thunk,
++                        flags = lateout(reg) flags,
++                        inout("rax") rax,
++                        inout($limit) lim,
++                        inout($scratch) scratch,
++                    );
++                }
++                (rax, flags, lim, scratch)
++            }
++        };
++    }
++    caller!(call_rcx, "rcx", "rdx");
++    caller!(call_rdx, "rdx", "rcx");
++    caller!(call_rsi, "rsi", "rcx");
++    caller!(call_rdi, "rdi", "rcx");
++    caller!(call_r8, "r8", "rcx");
++    caller!(call_r9, "r9", "rcx");
++    caller!(call_r10, "r10", "rcx");
++    caller!(call_r11, "r11", "rcx");
++    caller!(call_r12, "r12", "rcx");
++    caller!(call_r13, "r13", "rcx");
++    caller!(call_r14, "r14", "rcx");
++    caller!(call_r15, "r15", "rcx");
++
++    /// The limit registers the tests can load by name (RBX and RBP are the
++    /// compiler's own), with their numbers.
++    const CALLERS: [(u8, unsafe fn(usize, u64, u64) -> Left); 12] = [
++        (1, call_rcx),
++        (2, call_rdx),
++        (6, call_rsi),
++        (7, call_rdi),
++        (8, call_r8),
++        (9, call_r9),
++        (10, call_r10),
++        (11, call_r11),
++        (12, call_r12),
++        (13, call_r13),
++        (14, call_r14),
++        (15, call_r15),
++    ];
++
++    /// The title's loop: the line of RAX is zeroed, then RAX steps a line and
++    /// is compared with the limit, going on while it is below.
++    fn model(mem: &mut [u8], base: u64, start: u64, limit: u64) -> u64 {
++        let mut rax = start;
++        loop {
++            let line = ((rax & !63) - base) as usize;
++            mem[line..line + 64].fill(0);
++            rax = rax.wrapping_add(64);
++            if rax >= limit {
++                return rax;
++            }
++        }
++    }
++
++    struct Rng(u64);
++    impl Rng {
++        fn next(&mut self) -> u64 {
++            self.0 ^= self.0 << 13;
++            self.0 ^= self.0 >> 7;
++            self.0 ^= self.0 << 17;
++            self.0
++        }
++        fn below(&mut self, n: u64) -> u64 {
++            self.next() % n
++        }
++    }
++
++    #[test]
++    fn lazy_thunks_decode_cleanly_for_all_limit_regs() {
++        for call_stats in [false, true] {
++            for reg in 1..16u8 {
++                if reg == 4 {
++                    continue;
++                }
++                let at = usize::from(reg) * ZERO_THUNK_SIZE;
++                let bytes = build_lazy_zero_loop_thunk(reg, at, THUNK_STATS_PAGE_OFFSET, call_stats);
++                assert!(bytes.len() <= ZERO_THUNK_SIZE, "reg={reg} len={}", bytes.len());
++                let base_ip = 0x10_0000u64;
++                let mut dec = Decoder::with_ip(64, &bytes, base_ip + at as u64, DecoderOptions::NONE);
++                let mut incs = Vec::new();
++                let mut rets = 0;
++                let end = base_ip + (at + bytes.len()) as u64;
++                while dec.can_decode() {
++                    let ins = dec.decode();
++                    assert_ne!(dec.last_error(), DecoderError::InvalidInstruction, "reg={reg}");
++                    if ins.code() == Code::Inc_rm64 && ins.has_lock_prefix() {
++                        incs.push(ins.ip_rel_memory_address() - base_ip - THUNK_STATS_PAGE_OFFSET as u64);
++                    }
++                    if ins.code() == Code::Retnq {
++                        rets += 1;
++                    }
++                    if ins.is_jcc_short_or_near() {
++                        let to = ins.near_branch_target();
++                        assert!(to >= base_ip + at as u64 && to < end, "reg={reg} jump inside");
++                    }
++                }
++                assert_eq!(rets, 3, "reg={reg}");
++                let want: Vec<u64> = if call_stats {
++                    vec![
++                        THUNK_ALIGNED_HITS_OFFSET as u64,
++                        THUNK_PAGES_LEFT_OFFSET as u64,
++                        THUNK_PAGES_DIRTY_OFFSET as u64,
++                        THUNK_UNALIGNED_FALLBACKS_OFFSET as u64,
++                    ]
++                } else {
++                    vec![THUNK_PAGES_LEFT_OFFSET as u64, THUNK_PAGES_DIRTY_OFFSET as u64]
++                };
++                assert_eq!(incs, want, "reg={reg} counters");
++            }
++        }
++    }
++
++    #[test]
++    fn lazy_thunk_leaves_memory_registers_and_flags_as_the_loop_does() {
++        const PAGES: usize = 8;
++        let block = thunks();
++        let buf = os::map(PAGES * PAGE_LEN);
++        let base = buf as u64;
++        let mem = unsafe { std::slice::from_raw_parts_mut(buf, PAGES * PAGE_LEN) };
++        let mut rng = Rng(0x9E37_79B9_7F4A_7C15);
++        let lines = (PAGES * PAGE_LEN / 64) as u64;
++        for &(reg, call) in &CALLERS {
++            let thunk = block as usize + usize::from(reg) * ZERO_THUNK_SIZE;
++            for round in 0..600 {
++                // Each page: zero, all written, or zero but for one quadword.
++                for page in mem.chunks_mut(PAGE_LEN) {
++                    match rng.below(3) {
++                        0 => page.fill(0),
++                        1 => page.iter_mut().for_each(|b| *b = rng.next() as u8 | 1),
++                        _ => {
++                            page.fill(0);
++                            let q = rng.below(512) as usize * 8;
++                            page[q + rng.below(8) as usize] = 0x80;
++                        }
++                    }
++                }
++                let first = if round % 3 == 0 {
++                    rng.below(PAGES as u64) * 64
++                } else {
++                    rng.below(lines)
++                };
++                let start = base + first * 64;
++                let limit = match round % 5 {
++                    // No further than the buffer, on a line or not.
++                    0 => start + rng.below((lines - first) * 64 + 1),
++                    1 => start + rng.below(lines - first + 1) * 64,
++                    // At the start, or below it: the loop's one line.
++                    2 => start,
++                    3 => start.wrapping_sub(rng.below(1 << 20)),
++                    _ => base + (PAGES * PAGE_LEN) as u64,
++                };
++                let mut want = mem.to_vec();
++                let want_rax = model(&mut want, base, start, limit);
++                let (rax, flags, lim, scratch) = unsafe { call(thunk, start, limit) };
++                assert_eq!(rax, want_rax, "reg={reg} round={round} rax");
++                assert_eq!(lim, limit, "reg={reg} the limit's register is kept");
++                assert_eq!(scratch, SENTINEL, "reg={reg} the check's register is kept");
++                let mask = u64::from(CF | PF | AF | ZF | SF | OF);
++                assert_eq!(
++                    flags & mask,
++                    u64::from(cmp_flags(want_rax, limit)),
++                    "reg={reg} round={round} flags"
++                );
++                assert!(mem == want.as_slice(), "reg={reg} round={round} memory");
++            }
++        }
++    }
++
++    #[test]
++    fn lazy_thunk_writes_nothing_to_pages_that_are_zero() {
++        const PAGES: usize = 6;
++        let block = thunks();
++        let buf = os::map(PAGES * PAGE_LEN);
++        // Read-only: a write to any of it faults and fails the test.
++        os::protect(buf, PAGES * PAGE_LEN, 1);
++        let base = buf as u64;
++        let end = base + (PAGES * PAGE_LEN) as u64;
++        for &(reg, call) in &CALLERS {
++            let thunk = block as usize + usize::from(reg) * ZERO_THUNK_SIZE;
++            let before = counters(block);
++            let (rax, ..) = unsafe { call(thunk, base, end) };
++            assert_eq!(rax, end);
++            let after = counters(block);
++            assert_eq!(after.0 - before.0, PAGES as u64, "reg={reg} pages left");
++            assert_eq!(after.1, before.1, "reg={reg} none found written");
++        }
++        // A written page between zero ones is the only one zeroed.
++        os::protect(buf, PAGES * PAGE_LEN, 3);
++        unsafe { buf.add(2 * PAGE_LEN + 4088).write(1) };
++        os::protect(buf, 2 * PAGE_LEN, 1);
++        os::protect(unsafe { buf.add(3 * PAGE_LEN) }, 3 * PAGE_LEN, 1);
++        let before = counters(block);
++        let (_, call) = CALLERS[1];
++        let thunk = block as usize + 2 * ZERO_THUNK_SIZE;
++        let (rax, ..) = unsafe { call(thunk, base, end) };
++        assert_eq!(rax, end);
++        let after = counters(block);
++        assert_eq!((after.0 - before.0, after.1 - before.1), (PAGES as u64 - 1, 1));
++        assert_eq!(unsafe { buf.add(2 * PAGE_LEN + 4088).read() }, 0);
++    }
++}
