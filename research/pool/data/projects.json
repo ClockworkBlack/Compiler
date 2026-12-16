@@ -11370,12 +11370,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "f489d888a819",
-     "date": "2026-12-13",
+     "commit": "1c6e2a128568",
+     "date": "2026-12-15",
      "path": "app/src/main/java/app/gamenative/PrefManager.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Membership: plan and purchase steps in usage analytics (#2619)",
+     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
     },
     "master:app/src/main/java/app/gamenative/display/GameNativeDrm.kt": {
@@ -11513,12 +11513,12 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/fps/notes/verification/gap-gtav-enhanced.verify.md"
      ],
-     "commit": "4129f1902b7e",
-     "date": "2026-12-14",
+     "commit": "1c6e2a128568",
+     "date": "2026-12-15",
      "path": "app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Open the keyboard when a Steam game asks for it (#2611)",
+     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/BestConfigService.kt": {
@@ -11546,12 +11546,12 @@
       "research/fps/notes/verification/gtav-gamenative-state.verify.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "4129f1902b7e",
-     "date": "2026-12-14",
+     "commit": "1c6e2a128568",
+     "date": "2026-12-15",
      "path": "app/src/main/java/app/gamenative/utils/ContainerUtils.kt",
      "ref": "master",
      "status": "ok",
-     "title": "Open the keyboard when a Steam game asks for it (#2611)",
+     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
     },
     "master:app/src/main/java/app/gamenative/utils/LsfgQuickMenuHelper.kt": {
@@ -11780,12 +11780,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "4129f1902b7e",
-     "date": "2026-12-14",
+     "commit": "1c6e2a128568",
+     "date": "2026-12-15",
      "path": "app/src/main/res/values/strings.xml",
      "ref": "master",
      "status": "ok",
-     "title": "Open the keyboard when a Steam game asks for it (#2611)",
+     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
     },
     "master:manifest.json": {
@@ -12805,17 +12805,6 @@
      ]
     },
     {
-     "date": "2026-12-14",
-     "key": "#2621",
-     "kind": "pull",
-     "state": "open",
-     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) without real root",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2621",
-     "why": [
-      "\"Gamescope\""
-     ]
-    },
-    {
      "date": "2026-12-11",
      "key": "#2612",
      "kind": "pull",
@@ -12990,20 +12979,30 @@
      "why": [
       "\"adaptive\""
      ]
-    },
-    {
-     "date": "2026-11-15",
-     "key": "#2431",
-     "kind": "pull",
-     "state": "closed",
-     "title": "Run gamescope sessions on Wine's root desktop with Proton 11 or newer",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2431",
-     "why": [
-      "\"Gamescope\""
-     ]
     }
    ],
    "merged": [
+    {
+     "date": "2026-12-16",
+     "key": "#2625",
+     "title": "NeuralScale: upscaling is detected on download and Edit Container, no first launch needed",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2625"
+    },
+    {
+     "date": "2026-12-15",
+     "key": "#2623",
+     "title": "fix: GNAudio resume issue and more games to support",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2623"
+    },
+    {
+     "date": "2026-12-15",
+     "key": "#2621",
+     "title": "neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP Nova, RP6 and devices with the same kernel) without real root",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2621",
+     "why": [
+      "\"Gamescope\""
+     ]
+    },
     {
      "date": "2026-12-14",
      "key": "#2622",
@@ -13213,24 +13212,6 @@
      "key": "#2544",
      "title": "HTML5: Steam playtime and in-game status",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2544"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#2543",
-     "title": "HTML5: CrossCode's A New Home DLC loads on Steam",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2543"
-    },
-    {
-     "date": "2026-11-30",
-     "key": "#2539",
-     "title": "Optimize: a large fps gain stands against any stutter rise, and a session at the frame-time clamp has no measured stutter",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2539"
-    },
-    {
-     "date": "2026-11-30",
-     "key": "#2536",
-     "title": "Invite tab works under headless Steam: the game and Steam keep running while it is shown",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2536"
     }
    ],
    "name": "GameNative",
@@ -13326,7 +13307,7 @@
    ],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-14",
+    "pushed": "2026-12-16",
     "status": "ok"
    },
    "tags": [],
@@ -22344,54 +22325,6 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-16",
-     "key": "#138",
-     "kind": "pull",
-     "state": "open",
-     "title": "ntsync: budgeted wakes after unlock, SIGUSR1 deferral through a lock flag (test build)",
-     "url": "https://github.com/GameNative/proton-wine/pull/138",
-     "why": [
-      "\"ntsync\""
-     ]
-    },
-    {
-     "date": "2026-11-15",
-     "key": "#137",
-     "kind": "pull",
-     "state": "open",
-     "title": "dotAGE: bounded XInput state capture in normal debug runs",
-     "url": "https://github.com/GameNative/proton-wine/pull/137",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-15",
-     "key": "#136",
-     "kind": "pull",
-     "state": "open",
-     "title": "dotAGE: bound XInput return-state diagnostics",
-     "url": "https://github.com/GameNative/proton-wine/pull/136",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\"",
-      "\"FEX\""
-     ]
-    },
-    {
-     "date": "2026-11-15",
-     "key": "#134",
-     "kind": "pull",
-     "state": "open",
-     "title": "xinput: diagnose returned controller state for Alice",
-     "url": "https://github.com/GameNative/proton-wine/pull/134",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
     }
    ],
    "merged": [
@@ -22473,15 +22406,6 @@
      "url": "https://github.com/GameNative/proton-wine/pull/151",
      "why": [
       "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-15",
-     "key": "#133",
-     "title": "ntdll: report system call writes into emulated code to the emulator",
-     "url": "https://github.com/GameNative/proton-wine/pull/133",
-     "why": [
       "\"arm64ec\""
      ]
     }
@@ -22574,7 +22498,7 @@
    ],
    "repo": {
     "default_branch": "proton_11.0-3",
-    "pushed": "2026-12-13",
+    "pushed": "2026-12-15",
     "status": "ok"
    },
    "tags": [

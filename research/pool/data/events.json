@@ -2,6 +2,48 @@
  "events": [
   {
    "date": "2026-12-16",
+   "id": "merged:gamenative:#2621",
+   "section": "merged",
+   "title": "**GameNative** merged #2621 “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid Devices (Odin 3, RP …” (15 Dec 2026) [doc] · matches \"Gamescope\" https://github.com/utkarshdalal/GameNative/pull/2621"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "merged:gamenative:#2623",
+   "section": "merged",
+   "title": "**GameNative** merged #2623 “fix: GNAudio resume issue and more games to support” (15 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2623"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "merged:gamenative:#2625",
+   "section": "merged",
+   "title": "**GameNative** merged #2625 “NeuralScale: upscaling is detected on download and Edit Container, no first launch needed” (16 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2625"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/PrefManager.kt:1c6e2a128568",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/PrefManager.kt` (master) changed: “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid …” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/04-gta-v-in-gamenative.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt:1c6e2a128568",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt` (master) changed: “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid …” (15 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/utils/ContainerUtils.kt:1c6e2a128568",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/utils/ContainerUtils.kt` (master) changed: “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid …” (15 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-gamenative-state.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt"
+  },
+  {
+   "date": "2026-12-16",
+   "id": "file:gamenative:master:app/src/main/res/values/strings.xml:1c6e2a128568",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/res/values/strings.xml` (master) changed: “neuralscale: upscaling supports any container resolution and enable NPU option on AYN / Retroid …” (15 Dec 2026) [doc]. Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/adreno-830/notes/custom-drivers.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
+  },
+  {
+   "date": "2026-12-16",
    "id": "merged:banana-native:#940",
    "section": "merged",
    "title": "**Banana Native** merged #940 “Read controller motion from a DSU server on Android” (15 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/940"
