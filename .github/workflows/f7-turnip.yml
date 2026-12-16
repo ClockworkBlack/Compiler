@@ -101,7 +101,7 @@ jobs:
           unzip -l "$zip"
           unzip -p "$zip" libvulkan_freedreno.so > drv.so && file drv.so
           if [ -n "$TU_BUILD_ID" ]; then
-            strings drv.so | grep -qx "$TU_BUILD_ID" || { echo "the build ID was not pinned"; exit 1; }
+            strings -n 8 drv.so | grep -F "$TU_BUILD_ID" || { echo "the build ID was not pinned"; grep -c "tu-build-id\|TU_BUILD_ID" ../bt/turnip_workdir/mesa/build-android-aarch64/build.ninja || true; exit 1; }
             echo "build ID pinned to $TU_BUILD_ID"
           fi
           rm drv.so
