@@ -101,7 +101,10 @@ jobs:
           unzip -l "$zip"
           unzip -p "$zip" libvulkan_freedreno.so > drv.so && file drv.so
           if [ -n "$TU_BUILD_ID" ]; then
-            python3 -c "import sys;b=open('drv.so','rb').read();h=sys.argv[1];sys.exit(0 if (h.encode() in b or bytes.fromhex(h) in b) else 1)" "$TU_BUILD_ID" || { echo "the build ID was not pinned"; exit 1; }
+            # The ID reaches the code as -DTU_BUILD_ID_OVERRIDE (Mesa's -Dtu-build-id); clang may fold the hex into
+            # instructions, so the binary need not hold it as text or bytes: check the compile commands instead.
+            grep -q "TU_BUILD_ID_OVERRIDE=.*$TU_BUILD_ID" bt/turnip_workdir/mesa/build-android-aarch64/build.ninja \
+              || { echo "the build ID was not pinned"; exit 1; }
             echo "build ID pinned to $TU_BUILD_ID"
           fi
           rm drv.so
