@@ -246,7 +246,8 @@ projects:
     tier: b
     learned:
       - "Community A8xx Turnip builds (Mesa, MIT). Experimental. Vortek may crash on Android 17 and has no source in GameNative (reports 08, 11)."
-    keywords: [A830, a830, Adreno 830, 8 Elite, mesh, wave32, subgroup]
+      - "Its build_turnip.sh and the combined workflow's AIO leg (patch list, script list, NDK r29, Mesa pinned by MESA_COMMIT) let a tag be rebuilt exactly; kit/turnip and f7-turnip.yml rebuild v27.0.0-20261215-r2 that way with the F7 spiller patch (16 Dec 2026)."
+    keywords: [A830, a830, Adreno 830, 8 Elite, mesh, wave32, subgroup, ir3, spill, register]
     why: "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
 
   - id: gamenative-drm

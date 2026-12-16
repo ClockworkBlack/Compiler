@@ -58,7 +58,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Display › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B. Its APK is on `refs/builds/banana-f7`, rebuilt by every push under `banana/`. It has run once on the phone, with Automatic settings off: the 2 Dec 14:39 session, a warm start, so no verdict (the Ocarina row).
 
-**Kit** (`kit/`): 224 tests pass (23 check the chain). The release watch follows Banners', StevenMXZ's and DroidDeck's Turnips (`kit/watch/projects.json`), not Mesa's tags: read those with `git ls-remote` on a Mesa mirror (chain D12.70). `f7 heat log | check | wait` reads Banana Native logs, the warm-up's end line included, and checks for a cool start. `f7 bench` gives FPS report 07's late-frame floor verdict (strict, practical, fail or void, per minute); other gaps: open item 5. GTA V's kit launches set V30, and an `env` arm's launch swaps the container's typed variables for GameNative's defaults: start driver and `env` arms by hand (chain D8.47, L8.19).
+**Kit** (`kit/`): 228 tests pass. The release watch follows Banners', StevenMXZ's and DroidDeck's Turnips (`kit/watch/projects.json`), not Mesa's tags: read those with `git ls-remote` on a Mesa mirror (chain D12.70). `f7 heat log | check | wait` reads Banana Native logs, the warm-up's end line included, and checks for a cool start. `f7 bench` gives FPS report 07's late-frame floor verdict (strict, practical, fail or void, per minute); other gaps: open item 5. GTA V's kit launches set V30, and an `env` arm's launch swaps the container's typed variables for GameNative's defaults: start driver and `env` arms by hand (chain D8.47, L8.19).
 
 ## Decisions already made (do not reopen without new evidence)
 
@@ -68,7 +68,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
   - a `com.tencent.ig` package disguise;
   - a Triforce or HOOKSHOT-ARM NDK port, or a Vortek rebuild (there is no source);
   - an `onTrimMemory` profile, a mesh dispatch merge, or an Anka alias port (Banana Native already has the alias);
-  - a memory-map arena of our own, a DAC port, a header classifier as its own module, the SSBS backport, an Android build of Reborn's Dolphin fork, or a Turnip of our own (chain B4.18–B4.22, B12.5: each rejected, with what would reopen it).
+  - a memory-map arena of our own, a DAC port, a header classifier as its own module, the SSBS backport, an Android build of Reborn's Dolphin fork, or a Turnip of our own (chain B4.18–B4.22, B12.5: each rejected, with what would reopen it; B12.5 reopened 16 Dec).
 - **Start cool, every session.** A run that starts at thermal status 2 or more is void. An interval over 1 s after minute 1 fails a floor verdict (a freeze; a load looks the same: chain D7.14). Never test back to back. Measure unplugged, over wireless adb.
 - **GTA V:**
   - cap 30 from the first minute with GameNative's FPS limiter, which a new container starts at 60 (chain D17.26; only Enhanced's first five-minute cold reading runs uncapped, the limiter switched off by hand, `kit/wine/ENHANCED.md` step 5); 40 is only an experiment, judged by hand against one 30 floor (chain L7.28);
