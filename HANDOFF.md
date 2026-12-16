@@ -6,7 +6,7 @@ For the next session. Read `CLAUDE.md`, `research/STATE.md` and `chain/README.md
 
 GTA VI (`game_scarlett_master.exe` under the LARP runner `vodka-legacy.exe`) gets through its pipelines but is ended by Android's kernel (OOM) while the world loads. The 19:20 UTC run of 16 Dec [F7]: the runner counted 6,481 MB of GPU memory with the streaming pressure at its top level, the process committed 6,849 MB, and the phone was about 3 GB short [inferred]. No system setting closes the gap (WLL40); each GB taken off the GPU side returns a whole GB.
 
-Nothing below has run on the phone yet.
+Run of 22:03 UTC (WLD120): presets A and B and texture detail 2 ran; the tiled alias pool saved 767 MB, the card's total fell only 459 MB, and the kernel ended the game again at about 451 s. Next: E with `LARP_STREAM_TOTAL_CAP=1`, then C and D, from a cool start, and the probe.
 
 ## Built and published this stretch (all downloaded and checked)
 
@@ -36,7 +36,7 @@ Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (
 
 ## Notes for the next session
 
-- Next free staged IDs: **WLD120, WLL41, WLO31**. `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
+- Next free staged IDs: **WLD121, WLL41, WLO31**. `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
 - Scratch work trees (`gnf7`, `vl085-src`, `mesa-r2`, `vk5`) live in the session's scratchpad and are gone with it; every patch is in `kit/`, so rebuild them from the patches.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
 - Check `date -u` before any commit or patch date: three future dates were caught this stretch.
