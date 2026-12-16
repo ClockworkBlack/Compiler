@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 4; not cited: 7.
-- Sections: 63; in the chain: 18; not cited yet: 45.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 10 ready to fold in, 33 need a label first, 2 hold nothing to fold in.
+- Sections: 64; in the chain: 18; not cited yet: 46.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 10 ready to fold in, 34 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -161,6 +161,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Get it | **not cited yet** |
 | Run it in GameNative | **not cited yet** |
+| The game's own memory used by the GPU (version 3, 16 Dec) | **not cited yet** |
 | Reading the summary | D15.4, M15.4 |
 | How it is built | **not cited yet** |
 

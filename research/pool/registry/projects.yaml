@@ -370,6 +370,7 @@ projects:
     known: {release: v0.8.8, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches. v0.8.8 (on Vodka 0.7.6) seen at 26ff3c3 on 16 Dec 2026."}
     learned:
       - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
+      - "Memory switches read in 0.8.5 on 16 Dec 2026 (staged WLD108, WLD109, WLD117): the alias pool's tiled layout is off under Wine (poolheap.rs); LARP_WINE_NO_SPARSE makes geometry buffers whole; LARP_MESH_EMU_MB, LARP_UPLOAD_HEAP_RETAIN, LARP_ARENA_KEEP. v0.8.7 adds LARP_STREAM_TOTAL_CAP (off by default)."
       - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
       - "crates/larp-gpu/src/cardmem.rs and pager.rs: it goes by Direct3D's video memory budget (or --card-budget where lower) as a target, thins far textures by a pressure level, and holds streamed memory twice, in the arena and on the card; on Turnip that budget is use plus 0.9 of free memory, so it never acts (staged WLD99, WLD100, 16 Dec 2026)."
     keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
@@ -388,3 +389,13 @@ projects:
       - "Its docs at d48a918f (15 Dec): console titles expect 16 GB of shared memory; LARP_UMA_SINGLE_COPY skips mirrored GPU shadow buffers on a shared-memory host, a switch the 14 Dec vodka fork lacks. On 16 Dec the repository answered not found to this project's GitHub access (staged WLD63)."
     keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
     why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."
+
+  - id: samsung-sm8750-kernel-s25plus
+    name: Samsung Galaxy S25+ kernel source (SM8750, a mirror)
+    forge: github
+    repo: GoRhanHee/android_kernel_samsung_sm8750_pa2q
+    tier: c
+    learned:
+      - "A mirror of Samsung's open-source kernel package for the S25+ (the Fold 7's own package is unread). KGSL can map a process's own pages for the GPU (IOCTL_KGSL_GPUOBJ_IMPORT, KGSL_USER_MEM_TYPE_ADDR); GPU memory is shmem-backed and reclaimed only from background processes; ZRAM_EXT (zram write-back) is what supports RAM Plus (staged WLD110, WLD114, WLD115, 16 Dec 2026)."
+    keywords: [KGSL, zram, RAM Plus, SM8750, kernel]
+    why: "The nearest readable kernel source to the Fold 7's: what the GPU driver and Samsung's memory code can do without root."
