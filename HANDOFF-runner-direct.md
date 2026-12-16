@@ -12,7 +12,7 @@ GTA VI (`game_scarlett_master.exe`) under the runner is ended by the kernel's ou
 
 - **Proven on the phone [F7, WLD123, 16 Dec 23:21 UTC]:** with Turnip **Banners-AIO r2 F7host1** (kit/turnip patch 0002, `VK_EXT_external_memory_host` over KGSL's `IOCTL_KGSL_GPUOBJ_IMPORT`) and **VKD3D-Proton 3.2 F7 build 5** (`3.2-f7host5`, kit/vkd3d patch 0005: host memory is imported or the call fails, never quietly copied), the probe `kit/wine/tools/d3d12probe` (version 3) opened heaps with `ID3D12Device3::OpenExistingHeapFromAddress` on private memory (VirtualAlloc) and on a section view (CreateFileMapping), and with `ID3D12Device13::OpenExistingHeapFromAddress1` on 4 MB inside a 64 MB reservation; on each, a placed buffer was read and written by the GPU as the CPU's own pages.
 - **Not proven:** that the title's memory in particular can be opened. Its "physical pages" are views of a file mapping under Wine (memfd, `wine-mapping`), which matches the probe's section view case. Whether the title's addresses and sizes line up with 64 KiB, and how many heaps the kernel and Turnip can hold, are unknown.
-- **The game's own container runs F7spill1**, which lacks the import (`host memory import not offered by the driver`, WLD120 d). Direct memory needs **F7host1** in the game's container. A new driver build makes the game compile every pipeline again (about 53 minutes once). Tell the owner.
+- **The game's own container runs F7spill1**, which lacks the import (`host memory import not offered by the driver`, WLD120 d). Direct memory needs a driver with the import in the game's container. **Use F7mem1k, not F7host1:** built by session `01XRAVDTK6` (branch `claude/inspiring-fermat-ijre86`) with Turnip patches 0001–0003 and F7spill1's GNU build ID (`-Dtu-build-id=477940b5621f205cd36cd817f3dc54ee13242f69`), so its pipeline-cache UUID equals F7spill1's and the game's saved pipelines should load without the 53-minute rebuild (that session's reasoning; not yet seen on the phone). Prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem1k-run13`, `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem1k.zip`, 2,676,417 bytes, SHA-256 `7e7c483c05dc5061bc4fa6609c2e36fbfde3637ae2113b690bc934825d615a2f` (read from the release here). It also writes `turnip-memory.log` (patch 0003, a census of the driver's own GPU memory). App 1.4.18's Driver… does not list it: add a `PinnedDriver` for it in `F7GraphicsRules.kt` and an arm in `F7Setups.kt` (as patch 0102 did for F7host1), or the owner imports the zip by hand (Settings › Emulation › Driver Manager › Import ZIP from device). Never pin an old build ID on a build whose compiler changed.
 
 ## Facts from the code and the documentation (VKD3D-Proton 3.2, `16ff748b`; KGSL in the Galaxy S25+ kernel source)
 
@@ -52,11 +52,11 @@ GTA VI (`game_scarlett_master.exe`) under the runner is ended by the kernel's ou
 ## What the owner does with it (write it for them in plain words)
 
 1. Install the new `vodka-legacy.exe` as in the runner README ("On the phone"), keeping the old one as `vodka-legacy-stock.exe`.
-2. In GTA VI's container: the game's page › ⋮ › **Try a set-up (F7 tests)** › **Driver…** › **Banners-AIO r2 F7host1** (one rebuild of every pipeline, about 53 minutes).
+2. In GTA VI's container: the game's page › ⋮ › **Try a set-up (F7 tests)** › **Driver…** › the **F7mem1k** entry you add (no pipeline rebuild expected; F7host1 would cost about 53 minutes once).
 3. **Try a set-up (F7 tests)** › **Variables and launch arguments…** › **Add or change variables…**: `LARP_F7_DIRECT=1`. Keep memory savers A and B and `LARP_TEXTURE_DETAIL=2`.
 4. Start cool, unplugged, well charged; play into the world; **Export AI Diagnostics…**.
 
-The app (1.4.18) needs no change unless you want a one-tap preset for the switch (`F7EnvRules.kt`, `LARP_PRESETS`).
+The app (1.4.18) needs the F7mem1k driver entry (above); also consider a one-tap preset for the switch (`F7EnvRules.kt`, `LARP_PRESETS`).
 
 ## Risks to say out loud
 
