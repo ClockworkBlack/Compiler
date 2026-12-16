@@ -136,6 +136,26 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Memory savers one tap each, the F7host1 driver and VKD3D-Proton build 5, version 1.4.17: patch 0102 (16 Dec 2026)
+
+**What it is for.** The world load of GTA VI under the runner is about 3 GB short of memory on this phone (the 19:20 UTC run, below). This version puts every lever found on 16 Dec that needs no new build of the game's side into the menu, one change per tap, and brings the two lower layers of the single-copy project.
+
+**The game's menu › Environment… › Presets** has five new entries. Each opens the Add dialog with its line filled in; nothing is set until **Apply**, and **Remove variables…** takes it out again. None has run on the phone:
+
+| Preset | Sets | Expected saving [inferred] | What can go wrong |
+|---|---|---|---|
+| Memory saver A · keep less spare (safe) | `LARP_UPLOAD_HEAP_RETAIN=0`, `LARP_ARENA_KEEP=64` | up to about 0.5 GB | a little more stutter in bursts of loading |
+| Memory saver B · the alias pool shares its pages (needs runner f7.4) | `LARP_F7_ALIAS_TILED_WINE=1` | 600–800 MB (the pool held 1,094 MB for 255 MB of pages) | never tried on Wine or Turnip: wrong textures or a stop at the world load |
+| Memory saver C · geometry buffers filled as needed | `LARP_WINE_NO_SPARSE=0` (the container has `1`) | up to about 300 MB | never tried on Turnip: missing geometry or an early stop; set it back to `1` |
+| Memory saver D · smaller mesh-shader scratch | `LARP_MESH_EMU_MB=4` | about 128 MB | a very large draw cut off |
+| Memory saver E · a hard cap on the streaming pool (needs f7.4; last resort) | `LARP_STREAM_TOTAL_CAP=1`, with ` --stream-budget 2500` typed under **Launch arguments…** | about 1 GB | a load that never finishes; off upstream for that reason |
+
+**The game's menu › Try a set-up (F7 tests) › Driver…** offers **Banners-AIO r2 F7host1**: the F7spill1 driver plus the Vulkan extension that lets the GPU use memory the game already holds ([kit/turnip/README.md](../turnip/README.md), patch 0002). It downloads 2.7 MB, pinned to its SHA-256. **Use it in the probe's container, not the game's**: on a new driver build the game compiles every pipeline again (about 53 minutes once).
+
+**VKD3D-Proton.** The F7 build that every start puts over a container's VKD3D 3.2 is now build 5, `3.2-f7host5` ([kit/vkd3d/README.md](../vkd3d/README.md)). For a game nothing changes; its build line in the log now ends with whether the driver offers the import.
+
+**Version:** `versionName` 1.4.17, `versionCode` 46, the same signing key. Checked: 0001–0102 apply on `c1dc119` with the same tree as the build branch; `F7GraphicsRulesTest` and `F7HeapRulesTest` pass stand-alone with the new pinned driver and build, and the presets parse as variables only (the preset test itself needs the app's classes and runs in the workflow).
+
 ## What the game's memory is, by kind, version 1.4.16: patch 0101 (16 Dec 2026)
 
 **Why.** The run of 16 Dec, 19:20 UTC (1.4.14 with `--card-budget 4500` typed into the launch arguments, so 1.4.15's budget by hand) shows the budget doing what it was built for and still not enough [F7]. The runner logged the budget, loaded all 3,291 pipelines from its blobs in under a minute and, as the world loaded, stepped its streaming pressure from 0 to 4 in about a second. Its count of GPU memory still came to 6,481 MB: streamed textures 1,642, the alias pool 1,094, geometry 768, texture objects 721, copies of title memory 650, on the card in no pool 1,164. Streamed textures were only about 130–200 MB below the 18:57 run without a budget. Most of the rest cannot be thinned. Meanwhile the game's process held 6,849 MB of commit. At 121 s the phone had 681 MB available, 8,035 MB of GPU memory (which cannot be swapped) and the game's process at 8,074 MB, 6,976 MB of it in swap. The world drew at 3.9 fps once, then at 0.1–0.7 fps (1.5 to 10.5 s a frame): that is the "choppy". Android's kernel then ended the game. About 13.4 GB was wanted against about 9.7 GB free at the start, so the game is about 3 GB short [inferred from those figures].

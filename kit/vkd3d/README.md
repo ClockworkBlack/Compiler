@@ -123,4 +123,11 @@ A new release under another tag needs a new patch to the app's pins.
 - **What the log shows** (at ERR, so GameNative's log level shows it): the build line ends `…, heap0 <N> MiB, host memory import offered by the driver|not offered by the driver.`; the first import that works writes `F7: host memory import works: …` once; each refusal writes a line starting `F7: host memory` or `F7: OpenExistingHeapFromAddress1`.
 - **Nothing else changes.** No game opens such heaps today; the runner will, in a later build. The probe (version 3, `kit/wine/tools/d3d12probe`) tests it without a game.
 
-**Not run on the phone.** The build record follows once the workflow has published it.
+**Published (run 24, 16 Dec):** prerelease `f7-vkd3d-v3.2-f7host5-9324-run24`. Both packages were downloaded and checked (`sha256sum -c`; the x64 `d3d12core.dll` holds the build line `F7: build 3.2-f7host5`, the first-import line and the refusal messages). GameNative F7 patch 0102 (app 1.4.17) pins them and puts build 5 over any 3.2 at every start:
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7host5-x64-9324.wcp` (versionName `3.2-f7host5`) | 2,140,337 | `55071d79e01af169ee7db0915df162e3117a539a5475d18d19b13a524cb264a4` |
+| `vkd3d-proton-3.2-f7host5-arm64x-9324.wcp` (versionName `3.2-f7host5-arm64x`) | 4,326,352 | `18c2acb7312ca377fdf795336bef63133590381d8faa329c0f36d6902d888d0a` |
+
+**Not run on the phone.**
