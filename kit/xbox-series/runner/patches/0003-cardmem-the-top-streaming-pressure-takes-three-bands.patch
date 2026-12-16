@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 19:31:00 +0000
+Subject: [PATCH] cardmem: the top streaming pressure takes three bands off
+ (F7)
+
+On a Galaxy Z Fold 7 (16 Dec 2026, 19:20 UTC) the world load put the
+streaming pressure at its top level within a second, with --card-budget
+4500, and the card's use still came to 6.5 GB, 1.6 GB of it streamed
+textures, on 16 GB of memory the phone shares with the CPU; the kernel's
+memory killer ended the game.
+
+At the top level every streamed texture now comes down three bands, to
+the coarsest, which always stays (stream_band saturates). Levels 0 to 3
+are as upstream. LARP_F7_MOST_DROP=2 gives upstream's two back; the
+value is read once, clamped to 2..3, and logged.
+---
+ crates/larp-gpu/src/cardmem.rs | 44 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
+
+diff --git a/crates/larp-gpu/src/cardmem.rs b/crates/larp-gpu/src/cardmem.rs
+index 9c8b7ae..4ed4bb5 100644
+--- a/crates/larp-gpu/src/cardmem.rs
++++ b/crates/larp-gpu/src/cardmem.rs
+@@ -265,16 +265,43 @@ static BAND_CALLS: AtomicU64 = AtomicU64::new(0);
+ /// | 4     | 2               | 2      | 2             |
+ /// (LarpCity PR #5691.)
+ pub(crate) fn adaptive_drop(level: u32, band: u32) -> u32 {
++    adaptive_drop_with(level, band, most_pressure_drop())
++}
++
++/// [`adaptive_drop`] with the drop at the top level given: `most`.
++fn adaptive_drop_with(level: u32, band: u32, most: u32) -> u32 {
+     let far = band <= 1;
+     match level {
+         0 => 0,
+         1 => u32::from(far),
+         2 => u32::from(band <= 2),
+         3 => 1 + u32::from(far),
+-        _ => MOST_TEXTURE_DROP,
++        _ => most,
+     }
+ }
+ 
++/// F7: the bands the top pressure level takes off every streamed texture.
++/// Upstream takes [`MOST_TEXTURE_DROP`] (2). On a phone whose unified memory
++/// the world load overruns (Galaxy Z Fold 7, 16 Dec 2026: the pressure at
++/// its top within a second of the world loading, the card's use still
++/// 6.5 GB), the top level takes 3: every streamed texture comes down to the
++/// coarsest band, which always stays. `LARP_F7_MOST_DROP=2` gives upstream's
++/// back; read once.
++fn most_pressure_drop() -> u32 {
++    static MOST: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
++    *MOST.get_or_init(|| {
++        let most = std::env::var("LARP_F7_MOST_DROP")
++            .ok()
++            .and_then(|v| v.trim().parse::<u32>().ok())
++            .map_or(F7_MOST_PRESSURE_DROP, |v| v.clamp(MOST_TEXTURE_DROP, 3));
++        tracing::info!("card memory: the top streaming pressure takes {most} bands off every streamed texture (LARP_F7_MOST_DROP, 2 or 3)");
++        most
++    })
++}
++
++/// F7's default for [`most_pressure_drop`]: three of the four bands.
++const F7_MOST_PRESSURE_DROP: u32 = 3;
++
+ /// The streaming pressure: how far the streamed textures are thinned below
+ /// the title's choice, by distance ([`adaptive_drop`]), so the title's
+ /// streamed pool and the card hold what is near and needed now.
+@@ -796,7 +823,20 @@ mod tests {
+         }
+         assert_eq!((0..=3).map(|b| adaptive_drop(0, b)).collect::<Vec<_>>(), [0, 0, 0, 0]);
+         assert_eq!((0..=3).map(|b| adaptive_drop(1, b)).collect::<Vec<_>>(), [1, 1, 0, 0]);
+-        assert_eq!((0..=3).map(|b| adaptive_drop(MOST_PRESSURE, b)).collect::<Vec<_>>(), [2, 2, 2, 2]);
++        assert_eq!((0..=3).map(|b| adaptive_drop_with(MOST_PRESSURE, b, MOST_TEXTURE_DROP)).collect::<Vec<_>>(), [2, 2, 2, 2]);
++    }
++
++    #[test]
++    fn f7_the_top_level_takes_three_bands_and_stays_ordered() {
++        let most = F7_MOST_PRESSURE_DROP;
++        assert_eq!((0..=3).map(|b| adaptive_drop_with(MOST_PRESSURE, b, most)).collect::<Vec<_>>(), [3, 3, 3, 3]);
++        for level in 0..MOST_PRESSURE {
++            for band in 0..=3 {
++                assert!(adaptive_drop_with(level, band, most) <= adaptive_drop_with(level + 1, band, most));
++            }
++        }
++        // The band the title then reads (hooks.rs stream_band): the finest comes down to the coarsest, which stays.
++        assert_eq!((0..=3u32).map(|b| b.saturating_sub(adaptive_drop_with(MOST_PRESSURE, b, most))).collect::<Vec<_>>(), [0, 0, 0, 0]);
+     }
+ 
+     #[test]
+-- 
+2.43.0
+

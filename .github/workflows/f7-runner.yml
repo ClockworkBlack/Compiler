@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.2"
+        default: "f7.3"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.2' }}
+  LABEL: ${{ inputs.label || 'f7.3' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -106,6 +106,9 @@ jobs:
         run: |
           cargo test --locked -p larp-hle --lib -- view_counts
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0003: the streaming pressure's table, the top level's three bands among it.
+          cargo test --locked -p larp-gpu --lib -- far_bands_are_thinned_first f7_the_top_level_takes_three_bands
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -116,6 +119,7 @@ jobs:
           # the build names itself, and the new switch is in it
           grep -a -c "VODKA-BUILD-ID:v0.8.5-vodka-$LABEL;" out/vodka-legacy.exe
           grep -a -c "LARP_LAZY_ZERO" out/vodka-legacy.exe
+          grep -a -c "LARP_F7_MOST_DROP" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {
