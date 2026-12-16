@@ -30,14 +30,14 @@ App 1.4.17 adds, in the game's menu › Environment… › Presets, five memory 
 
 ## The plan for the owner (ranked; savings [inferred], none measured)
 
-1. **Install app 1.4.17 and runner f7.4.** In GTA VI's container: the game's menu › Environment… › Presets: apply **A** (`LARP_UPLOAD_HEAP_RETAIN=0`, `LARP_ARENA_KEEP=64`; up to about 0.5 GB, safe) and **B** (`LARP_F7_ALIAS_TILED_WINE=1`, the tiled alias pool; 600–800 MB, untested under Wine and Turnip). Set the game's Texture Quality to its lowest. Play, then Export AI Diagnostics….
+1. **Install app 1.4.17 and runner f7.4.** In GTA VI's container: the game's menu › Environment… › Presets: apply **A** (`LARP_UPLOAD_HEAP_RETAIN=0`, `LARP_ARENA_KEEP=64`; up to about 0.5 GB, safe) and **B** (`LARP_F7_ALIAS_TILED_WINE=1`, the tiled alias pool; 600–800 MB, untested under Wine and Turnip). Set the runner's Texture detail to 2 levels down (`LARP_TEXTURE_DETAIL=2` under Environment…, or `texture_detail = 2 levels down` under `[picture]` in the runner's `settings.ini`): the game's own Texture Quality may do nothing, as the runner's source finds no reader of it (WLD119). Play, then Export AI Diagnostics….
 2. If still short: **C** (`LARP_WINE_NO_SPARSE=0`; up to 300 MB) and **D** (`LARP_MESH_EMU_MB=4`; about 128 MB). **E** (`LARP_STREAM_TOTAL_CAP=1` with ` --stream-budget 2500` in Launch arguments…; about 1 GB) only as a last resort: upstream saw stalled loads.
 3. **The probe, in a container of its own:** Driver… › Banners-AIO r2 F7host1, VKD3D 3.2 (build 5), run `f7d3d12probe.exe`, read the line `GPU on the game's own memory`. Do not switch the game's own container to F7host1: a new driver build makes the game compile every pipeline again (about 53 minutes once).
 4. Later, one at a time: Game mode (close other apps), a lower `--card-budget` (about 3000), RAM Plus as an A/B (WLO30).
 
 ## Notes for the next session
 
-- Next free staged IDs: **WLD119, WLL41, WLO31**. `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
+- Next free staged IDs: **WLD120, WLL41, WLO31**. `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
 - Scratch work trees (`gnf7`, `vl085-src`, `mesa-r2`, `vk5`) live in the session's scratchpad and are gone with it; every patch is in `kit/`, so rebuild them from the patches.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
 - Check `date -u` before any commit or patch date: three future dates were caught this stretch.
