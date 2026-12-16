@@ -23,6 +23,9 @@ on:
       label:
         description: "a word for the driver name and the zip"
         default: "F7mem1"
+      tu_build_id:
+        description: "Pin the driver's build ID (hex, e.g. an earlier build's GNU build ID) so its pipeline cache UUID, and the pipelines saved with it, carry over. Only when the compiler is unchanged"
+        default: ""
       publish_release:
         description: "Also attach the zip to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -35,6 +38,7 @@ env:
   BANNERS_REF: ${{ inputs.banners_ref || 'v27.0.0-20261215-r2' }}
   MESA_COMMIT: ${{ inputs.mesa_commit || '3ce7068f30f24cf3989fcd353d4b8dd5ebc1a369' }}
   LABEL: ${{ inputs.label || 'F7mem1' }}
+  TU_BUILD_ID: ${{ inputs.tu_build_id || '' }}
 
 jobs:
   build:
@@ -69,6 +73,12 @@ jobs:
         working-directory: bt
         run: |
           chmod +x build_turnip.sh
+          if [ -n "$TU_BUILD_ID" ]; then
+            echo "$TU_BUILD_ID" | grep -Eq '^([0-9a-f]{2})+$' || { echo "tu_build_id is not hex"; exit 1; }
+            grep -q -- '-Dandroid-libbacktrace=disabled$' build_turnip.sh
+            sed -i "s/-Dandroid-libbacktrace=disabled\$/-Dandroid-libbacktrace=disabled\n\t\t-Dtu-build-id=$TU_BUILD_ID/" build_turnip.sh
+            grep -n -- "-Dtu-build-id=$TU_BUILD_ID" build_turnip.sh
+          fi
           export BUILD_VERSION="${{ github.run_number }}"
           export MESA_COMMIT
           export EXTRA_PATCH="patches/a8xx_gen8.patch"
@@ -89,7 +99,12 @@ jobs:
           unzip -p "$zip" meta.json | tee meta.json
           python3 -c "import json;m=json.load(open('meta.json'));assert m['libraryName']=='libvulkan_freedreno.so';print(m['name'])"
           unzip -l "$zip"
-          unzip -p "$zip" libvulkan_freedreno.so > drv.so && file drv.so && rm drv.so
+          unzip -p "$zip" libvulkan_freedreno.so > drv.so && file drv.so
+          if [ -n "$TU_BUILD_ID" ]; then
+            strings drv.so | grep -qx "$TU_BUILD_ID" || { echo "the build ID was not pinned"; exit 1; }
+            echo "build ID pinned to $TU_BUILD_ID"
+          fi
+          rm drv.so
           sha256sum "$zip" | tee SHA256SUMS
           mkdir -p source && cp compiler/kit/turnip/patches/*.patch compiler/kit/turnip/apply_f7.py banners.txt source/
           echo "$MESA_COMMIT" > source/mesa-commit.txt
