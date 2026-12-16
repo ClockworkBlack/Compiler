@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 07:50:00 +0000
+Subject: [PATCH] ntdll: Open a block, not a page, at a write to watched memory
+ (WINE_F7_WATCH_BLOCK_KB; F7 builds)
+
+Without the kernel's own write watch (userfaultfd's asynchronous write
+protection with PAGEMAP_SCAN, Linux 6.7) Wine maps every write-watched
+page read-only, and a write opens that one page. Memory written here and
+there becomes thousands of small mappings, read-only and read-write in
+turn. A process may hold 65,530 (vm.max_map_count, which an Android app
+cannot raise); at the limit the next mmap or mprotect fails as "out of
+memory" with memory to spare.
+
+On a Galaxy Z Fold 7 (kernel 6.6) on 16 Dec 2026 a console runner that
+write-watches all of its title's memory reached 65,523 mappings 73 s
+after its start; its next mapping failed and the title stopped. Whether
+the write watch made those mappings is not measured yet: this is the
+switch that tests it.
+
+WINE_F7_WATCH_BLOCK_KB=<KiB> (a power of two from 8 to 4096) opens the
+whole block around the page, as far as the page's neighbours in the view
+are in the very state it is in. GetWriteWatch then reports all of them
+as written: more than was, never less. Unset: one page, as before.
+
+Either way a process that asks for write-watched memory says once which
+write watch it has (the kernel's, or page protection and how much a
+write opens), and as the count of such writes passes 4,096 and each four
+times that, how many there were and how much they opened.
+
+kernelbase: "f7" is 29.
+---
+ dlls/kernelbase/f7diag.c  |  2 +-
+ dlls/ntdll/unix/virtual.c | 96 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 94 insertions(+), 4 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 75332a2..0bbbefa 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -1312,7 +1312,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":28,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"dll_overrides\":\"%s\",\"f7\":29,\"detach\":\"%s\",\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
+                   "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\",\"engine\":\"%s\",\"fex_x87\":\"%s\","
+                   "\"fex_vtso\":\"%s\",\"fex_multiblock\":\"%s\",\"fex_smc\":\"%s\","
+                   "\"fex_app_file\":\"%s\",\"subsystem\":%u,"
+diff --git a/dlls/ntdll/unix/virtual.c b/dlls/ntdll/unix/virtual.c
+index 45fe66c..c37e499 100644
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -1678,6 +1678,86 @@ static inline BOOL is_write_watch_range( const void *addr, size_t size )
+ }
+ 
+ 
++/* F7 builds: how much of a write-watched view a write opens.
++ *
++ * Without the kernel's own write watch (userfaultfd's asynchronous write protection with
++ * PAGEMAP_SCAN, Linux 6.7; an Android 15 phone's 6.6 kernel has neither) every watched page
++ * is mapped read-only and a write opens that one page. Memory that is written here and
++ * there then becomes thousands of small mappings, read-only and read-write in turn, and a
++ * process may hold 65,530 of them (vm.max_map_count, which an Android app cannot raise): at
++ * the limit the next mmap or mprotect fails as "out of memory" with memory to spare. A
++ * Galaxy Z Fold 7 on 16 Dec 2026: a console runner that write-watches all of its title's
++ * memory reached 65,523 mappings 73 s after its start, and the next mapping failed.
++ *
++ * WINE_F7_WATCH_BLOCK_KB=<KiB> (a power of two from 8 to 4096) opens the whole block around
++ * the page instead, as far as the page's neighbours in the view are in the very state it is
++ * in (committed, watched, the same protection). GetWriteWatch then reports all of them as
++ * written: more than was, never less, so a program that copies what was written copies more.
++ * Unset: one page, as before. */
++static size_t f7_watch_block;      /* bytes; 0: one page */
++static int f7_watch_block_bad;     /* the variable was set to something else */
++static LONG f7_watch_said;
++static unsigned int f7_watch_faults;        /* under virtual_mutex */
++static unsigned long long f7_watch_opened;  /* bytes, under virtual_mutex */
++
++static void f7_watch_block_init(void)
++{
++    const char *env = getenv( "WINE_F7_WATCH_BLOCK_KB" );
++    unsigned long kb;
++
++    if (!env || !env[0]) return;
++    kb = (env[0] >= '0' && env[0] <= '9') ? strtoul( env, NULL, 10 ) : 0;
++    if (kb < 8 || kb > 4096 || (kb & (kb - 1)) || kb * 1024 <= host_page_size) f7_watch_block_bad = 1;
++    else f7_watch_block = kb * 1024;
++}
++
++/* said once, by a process that asks for write-watched memory */
++static void f7_watch_say(void)
++{
++    if (InterlockedExchange( &f7_watch_said, 1 )) return;
++    if (use_kernel_writewatch)
++        MESSAGE( "F7 write watch: the kernel's own; no mapping is split for it\n" );
++    else if (f7_watch_block)
++        MESSAGE( "F7 write watch: by page protection; a write opens up to %u KiB around it (WINE_F7_WATCH_BLOCK_KB)\n",
++                 (unsigned int)(f7_watch_block / 1024) );
++    else
++        MESSAGE( "F7 write watch: by page protection; a write opens one page of %u KiB%s\n",
++                 (unsigned int)(host_page_size / 1024),
++                 f7_watch_block_bad ? " (WINE_F7_WATCH_BLOCK_KB is not a power of two from 8 to 4096: not used)"
++                                    : " (WINE_F7_WATCH_BLOCK_KB=<KiB> opens more)" );
++}
++
++/* the run of pages around a faulting watched page that a write opens: within the page's block
++ * and its view, as far as the neighbours' state is the page's own */
++static size_t f7_watch_span( char **first, BYTE vprot )
++{
++    struct file_view *view;
++    char *page = *first, *lo, *hi, *start = page, *end = page + host_page_size;
++
++    if (!f7_watch_block || !(view = find_view( page, 0 )) || !(view->protect & VPROT_WRITEWATCH))
++        return host_page_size;
++    lo = (char *)((UINT_PTR)page & ~((UINT_PTR)f7_watch_block - 1));
++    hi = lo + f7_watch_block;
++    if (lo < (char *)view->base) lo = view->base;
++    if (hi > (char *)view->base + view->size) hi = (char *)view->base + view->size;
++    while (start > lo && get_host_page_vprot( start - host_page_size ) == vprot) start -= host_page_size;
++    while (end < hi && get_host_page_vprot( end ) == vprot) end += host_page_size;
++    *first = start;
++    return end - start;
++}
++
++/* a line as the count of such writes passes 4,096 and each four times that: how many there
++ * were and how much they opened */
++static void f7_watch_count( size_t opened )
++{
++    f7_watch_opened += opened;
++    if (++f7_watch_faults >= 4096 && !(f7_watch_faults & (f7_watch_faults - 1)) && (f7_watch_faults & 0x55555555))
++        MESSAGE( "F7 write watch: %u writes to watched pages so far opened %u MB (%u KiB a write)\n",
++                 f7_watch_faults, (unsigned int)(f7_watch_opened >> 20),
++                 (unsigned int)(f7_watch_opened / f7_watch_faults / 1024) );
++}
++
++
+ /***********************************************************************
+  *           find_view_range
+  *
+@@ -3909,6 +3989,7 @@ void virtual_init(void)
+ #endif
+ 
+     kernel_writewatch_init();
++    f7_watch_block_init();
+ 
+     if (preload_info && *preload_info)
+         for (i = 0; (*preload_info)[i].size; i++)
+@@ -4926,8 +5007,13 @@ NTSTATUS virtual_handle_fault( EXCEPTION_RECORD *rec, void *stack )
+             }
+             else
+             {
+-                set_page_vprot_bits( page, host_page_size, 0, VPROT_WRITEWATCH );
+-                mprotect_range( page, host_page_size, 0, 0 );
++                /* F7 builds: the whole block around the page when WINE_F7_WATCH_BLOCK_KB says so */
++                char *first = page;
++                size_t len = f7_watch_span( &first, vprot );
++
++                set_page_vprot_bits( first, len, 0, VPROT_WRITEWATCH );
++                mprotect_range( first, len, 0, 0 );
++                if (is_write_watch_range( page, 1 )) f7_watch_count( len );
+             }
+         }
+         /* ignore fault if page is writable now */
+@@ -5493,7 +5579,11 @@ static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG typ
+         if (!(status = get_vprot_flags( protect, &vprot, FALSE )))
+         {
+             if (type & MEM_COMMIT) vprot |= VPROT_COMMITTED;
+-            if (type & MEM_WRITE_WATCH) vprot |= VPROT_WRITEWATCH;
++            if (type & MEM_WRITE_WATCH)
++            {
++                vprot |= VPROT_WRITEWATCH;
++                f7_watch_say();
++            }
+             if (type & MEM_RESERVE_PLACEHOLDER) vprot |= VPROT_PLACEHOLDER | VPROT_FREE_PLACEHOLDER;
+             if (protect & PAGE_NOCACHE) vprot |= SEC_NOCACHE;
+ 
+-- 
+2.43.0
+
