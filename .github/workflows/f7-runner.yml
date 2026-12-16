@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.1"
+        default: "f7.2"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.1' }}
+  LABEL: ${{ inputs.label || 'f7.2' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -96,6 +96,16 @@ jobs:
           cargo build --locked --release -p larp
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path target/release/vodka.exe)) { throw 'Missing executable' }
+
+      # Patch 0002's count of what the kernel cannot join, run on this machine (after the build, as it needs the same
+      # FidelityFX files); a wrong count would mislead the next run's reading, so it gates the pack.
+      - name: Test the mapping counts
+        shell: pwsh
+        working-directory: vl/vodka-integration
+        timeout-minutes: 30
+        run: |
+          cargo test --locked -p larp-hle --lib -- view_counts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
