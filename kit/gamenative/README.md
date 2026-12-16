@@ -136,6 +136,18 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The F7spill Turnip from the driver menu, version 1.4.14: patch 0099 (16 Dec 2026)
+
+**Why.** The naming run of 16 Dec, 16:02 UTC (1.4.13, F7 Wine 7041, `F7_NAME_BLOCKS=1`) answered who asks for the big native blocks [F7]: the Vulkan driver, 8,876 of 8,879 MB, and not for uploads. They are Turnip's shader compiler: when a huge compute shader runs short of registers, its spiller builds two tables for every basic block, each with an entry for every value. One shader of GTA VI had 8,592 blocks and 135,196 values: 8.9 GB, and Android ended the game. Every Turnip has this code, so the project rebuilt Banners-AIO r2 with a fix ([kit/turnip/README.md](../turnip/README.md); chain-inbox WLD92–WLD95, WLL30).
+
+**What it does.**
+
+- **A game's menu › Try a set-up (F7 tests) › Driver… › Banners-AIO r2 F7spill1** downloads the project's own zip (2.7 MB, from the prerelease `f7-turnip-v27.0.0-20261215-r2-F7spill1-run2`), installs it only if its SHA-256 is the pinned one (`7f1c7db6…6226`), and applies it to the game as the Banners-AIO arm does. Once installed it is listed as **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1 · imported**. The same zip can be imported by hand: Settings › Emulation › Driver Manager › Import ZIP.
+- **The launch trace names the container's driver** (`F7 driver: wrapper <name>`).
+- **`ai-summary.md` says what to do** when an allocation list shows the Vulkan driver holding most of 1 GB or more of big native blocks: pick the F7spill driver; or, when the run was on it already, that the cause is elsewhere and the lists should be sent.
+
+**Version:** `versionName` 1.4.14, `versionCode` 43, the same signing key. Checked: 0001–0099 apply on `c1dc119` with the same tree as the build branch; `F7HeapRulesTest` (8 tests, 1 new) and `F7GraphicsRulesTest` (12 tests, 1 new) pass outside Gradle. Not run on the phone.
+
 ## Who asks for the big native blocks, and a block a write for a LARP runner, version 1.4.13: patch 0098 (16 Dec 2026)
 
 **Why.** Four runs of 16 Dec, 13:37 to 13:57 UTC (1.4.12, runner f7.2; F7 Wine 7039 twice, 7040 twice) [F7]. 1.4.12's census showed what grows in the game's process, and it was not what the table below expected:
