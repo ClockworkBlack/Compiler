@@ -136,6 +136,18 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The pipeline guard keys on the driver's build ID, version 1.4.19: patch 0104 (16 Dec 2026)
+
+**Why.** The run of 16 Dec 23:47 UTC on Turnip F7mem1k found the driver's folder name changed from F7spill1 and removed the runner's `pipelines/` (3,707 files) [F7, chain-inbox MRD17], though F7mem1k was built with F7spill1's build ID so that its pipeline cache UUID, and so its pipelines, are F7spill1's. Patch 0086's guard keyed the cache on the folder's name (MRD20).
+
+**What it does.** The mark beside the runner's cache (`.f7-vk-fingerprint`) now names the driver by the ID Turnip makes its pipeline cache UUID from: a `"tuBuildId"` field in the driver's `meta.json` when a build declares one; else a known pin (F7mem1k's ELF ID `afe7f70d…` carries F7spill1's `477940b5…`, read from both downloads); else the `libvulkan_freedreno.so`'s own GNU build ID note. Only when no ID can be read (the system driver) is the name still used. A 1.4.18 mark naming the driver in use is taken once and rewritten, so updating the app keeps the cache. A real change of driver code still empties it once, as before; `F7_KEEP_PIPELINES=1` still keeps it always. The launch trace says which: `F7 cache: pipelines/ kept: the driver's build ID … is the one the cache was made with`.
+
+**For the owner now.** The cache F7spill1 made is gone (removed on 23:47). From 1.4.19 on, F7spill1 and F7mem1k share one cache, and F7host1 (its own build ID, `dfe40331…`) still has a cache of its own.
+
+**For a driver build that pins an ID** (Mesa's `-Dtu-build-id`): write the same ID into the zip's `meta.json` as `"tuBuildId"`, so the app needs no new pin.
+
+**Version:** `versionName` 1.4.19, `versionCode` 48, the same signing key. Checked: 0001–0104 apply on `c1dc119` with the same tree as the patch branch; `F7GamescopeRules.kt` and its tests, compiled alone with Kotlin 2.1.21, pass 26 tests (four new), and its reader gives on the three prerelease drivers F7spill1 `477940b5…`, F7mem1k `477940b5…` (the pin) and F7host1 `dfe40331…`. The caller in `F7Runner.kt` needs the app's classes and was not compiled outside Gradle.
+
 ## Driver… makes a glibc container bionic, version 1.4.18: patch 0103 (16 Dec 2026)
 
 **Why.** The probe's container, a custom game, was glibc: its Config's General tab showed Container Variant bionic, but after saving the Graphics tab still offered only Vortek, Turnip, VirGL, Adreno and SD 8 Elite, with an empty VKD3D Version list [F7, the owner's screenshots of 16 Dec]. The Wrapper, and so any F7 Turnip, needs a bionic container.
