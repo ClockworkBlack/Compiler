@@ -148,6 +148,8 @@ projects:
     repo: HansKristian-Work/vkd3d-proton
     tier: b
     known: {release: v3.1, note: "3.1 holds the ARM64EC fix GTA V Enhanced needs; GameNative offers it but defaults to 2.14.1 (kit/wine/ENHANCED.md)."}
+    learned:
+      - "Memory, read at v3.2 on 16 Dec 2026 (staged MRD9, MRD11): residency calls act only with VK_EXT_pageable_device_local_memory, which Turnip lacks; VKD3D_CONFIG=log_memory_budget logs every allocation; the option is spelt host_import_fallback. PR 3522 (open) is the same change as F7 build 5, and issue 3431 (Mortal Shell 2, Adreno 840, Turnip) is why upstream lets a failed host import succeed quietly."
     keywords: [arm64ec, ARM64, aarch64, GTA, Rockstar, Adreno, Turnip, Qualcomm, tiled resources, sparse, mesh]
     why: "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
 
@@ -359,6 +361,7 @@ projects:
     tier: c
     learned:
       - "GPL-3.0; Rust 1.98.1, target x86_64-pc-windows-msvc. The owner's 14 Dec vodka.exe is its commit 8ae22b0 (v0.7.3); v0.7.0 is ad61e457, the base Vodka Legacy v0.8.5 merges (staged WLD67, 16 Dec 2026)."
+      - "Newer is not lighter: issue 3157 (an RTX 5060 8 GB PC) shows 0.7.5 holding 1.2 to 1.35 GB more than 0.7.0; the F7 runner stays on Legacy v0.8.5 and backports single changes (staged MRD8, MRL7, 16 Dec 2026)."
     keywords: [vodka, LARP, clzero, Series S, mesh shaders]
     why: "The upstream of the runner the owner uses (Vodka Legacy): the F7 runner build fetches two of its commits (kit/xbox-series/runner)."
 
@@ -372,6 +375,7 @@ projects:
       - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
       - "Memory switches read in 0.8.5 on 16 Dec 2026 (staged WLD108, WLD109, WLD117): the alias pool's tiled layout is off under Wine (poolheap.rs); LARP_WINE_NO_SPARSE makes geometry buffers whole; LARP_MESH_EMU_MB, LARP_UPLOAD_HEAP_RETAIN, LARP_ARENA_KEEP. v0.8.7 adds LARP_STREAM_TOTAL_CAP (off by default)."
       - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
+      - "Memory switches in 0.8.5 the container had never set, read on 16 Dec 2026 (staged MRD6, MRD7): LARP_MEM_LOG, LARP_HOST_RAM_FLOOR_MB, LARP_HEAP_DIRECT, LARP_OBJECT_DIRECT, LARP_HEAP_GROW_ONE, LARP_UPLOAD_ARENA_AHEAD, LARP_MIPS_READ_POOL and the title's [untested] keys in settings.ini; issue 147 gives about 4.8 GB as the open world's floor on a GTX 1050 Ti 4 GB with everything low."
       - "crates/larp-gpu/src/cardmem.rs and pager.rs: it goes by Direct3D's video memory budget (or --card-budget where lower) as a target, thins far textures by a pressure level, and holds streamed memory twice, in the arena and on the card; on Turnip that budget is use plus 0.9 of free memory, so it never acts (staged WLD99, WLD100, 16 Dec 2026)."
     keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
     why: "The runner on the phone. A new tag means a decision: move the F7 runner build to it, or stay (kit/xbox-series/runner/README.md)."
@@ -397,5 +401,6 @@ projects:
     tier: c
     learned:
       - "A mirror of Samsung's open-source kernel package for the S25+ (the Fold 7's own package is unread). KGSL can map a process's own pages for the GPU (IOCTL_KGSL_GPUOBJ_IMPORT, KGSL_USER_MEM_TYPE_ADDR); GPU memory is shmem-backed and reclaimed only from background processes; ZRAM_EXT (zram write-back) is what supports RAM Plus (staged WLD110, WLD114, WLD115, 16 Dec 2026)."
+      - "Read again on 16 Dec 2026 (staged MRD12, MRD13): KGSL builds no page pools under the shmem configuration, reclaim takes at most 30 MB from a background process and any submission pins it back, and the per-process GPU count adds sparse ranges; RAM Plus write-back is asked for through process_madvise and needs CAP_SYS_NICE, so neither an app nor the shell can trigger it."
     keywords: [KGSL, zram, RAM Plus, SM8750, kernel]
     why: "The nearest readable kernel source to the Fold 7's: what the GPU driver and Samsung's memory code can do without root."

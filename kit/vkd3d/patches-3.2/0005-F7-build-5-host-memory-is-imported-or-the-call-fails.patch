@@ -16,7 +16,7 @@ vkGetMemoryHostPointerPropertiesEXT (never called before) offers no memory
 type the buffer accepts, or when the driver refuses the import. The memory
 type comes from the driver's answer. The fallback stays for write-watch
 heaps, whose pointer vkd3d-proton allocates itself, and under
-VKD3D_CONFIG use_host_import_fallback.
+VKD3D_CONFIG host_import_fallback.
 
 The F7 line at device creation says whether the driver offers the import,
 and the first import that works is logged once at ERR.
