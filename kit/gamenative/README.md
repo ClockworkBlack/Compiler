@@ -136,6 +136,24 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Memory that tells the truth to a LARP runner, and a record when Android ends the app, version 1.4.10: patch 0095 (16 Dec 2026)
+
+**Why.** The owner reported a crash "at 1094 pipeline out of 2000+" and sent a 1.4.9 export. The export was made 45 s into a running session and holds no crash; what it does show [F7]: the app's last three exits were Android's `LOW MEMORY`, and in this run available memory fell from 9,999 MB to 4,513 MB in 25 s while the runner made its pipelines and the world loaded. The runner sizes that work by Windows "commit headroom", and Wine counted the phone's 20,479 MB of compressed swap as page file, so the runner was told of about 24 GB with 4.5 GB available and its own low-memory guards never acted (code read; chain-inbox WLD42–WLD47, WLL12, WLL13). That Android's kill is what ends the run at 1,094 is the most likely reading, not a proven one: a killed session left nothing to export. This patch closes that gap as well.
+
+**What it does.**
+
+- **Honest memory for the runner.** For `vodka*.exe` and `larp*.exe` the app sets `WINE_F7_MAX_SWAP_MB=0` by itself (trace line `F7 mem: WINE_F7_MAX_SWAP_MB=0 for …`), unless the game's menu › Environment… already sets the variable. F7 Wine **7038** or newer reads it ([kit/wine/README.md](../wine/README.md), patch 0034); an older Wine ignores it. For any other game: the game's menu › Environment… › **Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…** › **Any game: count none of the phone's swap as page file**.
+- **A fast memory watch.** Twice a second through the whole session; nothing is written while memory is plentiful. Under 3,000 MB available a line `F7 mem low` every 5 s, under 1,500 MB every 2 s, each with how fast memory falls, the game's size and the kernel's memory pressure when readable. Under 1,500 MB background processes are ended again (Shizuku, at most every 20 s).
+- **A record when Android ends the app.** At the next Play, or when a game's menu › **Export AI Diagnostics…** lists the sessions with no game running, a session with no end gets one: Android's own reason (`LOW MEMORY`, a crash, …), how long it had run, its launch trace and its last memory lines. `ai-summary.md` shows them under "before the end:". So after a kill: open the app again, the game's menu › Export AI Diagnostics…, pick the top session.
+- **Memory brake (a test, off).** The game's menu › Memory… › **Memory brake**: under 600 MB available the game is paused for at most 1.5 s so the phone's swap can catch up, then goes on (sound stutters during a pause). Three pauses in a row that free nothing turn it off for that session. Try it only if honest memory alone is not enough.
+- **Preset "LARP: low memory (this phone's 16 GB)"** now also keeps no drawn and no world-load pipelines (`LARP_KEEP_DRAWN_PIPELINES=0`, `LARP_KEEP_WORLD_LOAD=0`) beside `LARP_PRELOAD_THREADS=low`: the second thing to try.
+- **Summary:** a flag when swap was counted as page file and the commit still free was 4 GB or more above the available memory; a note when the variable is set on a Wine that does not read it.
+- **Privacy:** the trace's earlier-exit times are UTC now (the phone's own time gave its zone away in a shared trace).
+
+**Not changed:** VKD3D-Proton build 4 stays. Its app names do not match `vodka-legacy.exe`, so mesh shaders are off for it as before; a build that turned them on would change the cached pipelines in the middle of this test.
+
+**Version:** `versionName` 1.4.10, `versionCode` 39, the same signing key. Checked: 0001–0095 apply on `c1dc119` with the same tree as the build branch; `F7MemoryRulesTest`, `F7RunnerRulesTest`, `F7EnvRulesTest` and `F7DiagRulesTest` pass outside Gradle. Not run on the phone.
+
 ## Banners-AIO v27.0.0-20261215-r2 from the driver menu, version 1.4.9: patch 0094 (16 Dec 2026)
 
 **Why.** The owner asked for the Banners-AIO of 15 Dec on the fork. The app cannot carry the driver (no GPU driver blobs in this repository), so a game's menu › Try a set-up (F7 tests) › **Driver…** gets an arm, **Banners-AIO v27.0.0-20261215-r2 · downloads 2.7 MB on first use**. Picking it and tapping Apply downloads the project's own release zip, installs it into GameNative's driver list (what Settings › Emulation › Driver Manager › Import ZIP does) and sets it for that game with `TU_DEBUG` `noconform,nolrz`, as every driver arm does. Nothing is fetched until you tap Apply.
