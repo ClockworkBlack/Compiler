@@ -1,5 +1,7 @@
 # Handoff: GTA VI memory wall, 16 Dec 2026 (20:42 UTC)
 
+**The runner's direct-memory work has its own brief: [HANDOFF-runner-direct.md](HANDOFF-runner-direct.md).**
+
 For the next session. Read `CLAUDE.md`, `research/STATE.md` and `chain/README.md` first, then this page, then `chain-inbox/2026-12-15-wrapper-loader-console/README.md` (lines WLD108–WLD118, WLL38–WLL40, WLO27–WLO30 hold this work's research). Delete this file once its items are done.
 
 ## Where it stands
