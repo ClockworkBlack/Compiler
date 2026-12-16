@@ -1,0 +1,34 @@
+# F7 Turnip: Banners-AIO with the F7 kit's Mesa patches
+
+**Result first.** GTA VI's crash at about pipeline 1,094 comes from Turnip's shader compiler. When one huge compute shader runs short of registers, ir3's register spiller builds two tables per basic block, each with an entry for every value in the shader. In the 16 Dec naming run that was 8,592 blocks × 135,196 values: 17,184 tables of 528 KiB, 8.9 GB, until Android ended the game for low memory. Every Turnip has this code (V30, V38, Banners-AIO, Mesa main of 16 Dec), and no setting avoids it. Patch 0001 keeps only the distances that exist. The compiled shader is the same, byte for byte; the memory is a small fraction. A test build: not yet run on the phone.
+
+## What is here
+
+| File | What it does |
+|---|---|
+| `patches/0001-ir3-spill-keep-next-use-distances-only-for-the-value.patch` | Mesa `src/freedreno/ir3/ir3_spill.c`: `next_use_start` and `next_use_end` become per-block lists of (value, distance) sorted by value, with only the finite distances; one dense scratch array per walk, reset only where written; predecessors updated by a sorted merge; `handle_live_in` looks up by binary search. Written against Mesa `3ce7068f30` (the commit Banners-AIO v27.0.0-20261215-r2 built), and applies to Mesa main of 16 Dec (`e768003f`), whose `ir3_spill.c` is the same |
+| `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
+| `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
+
+## How it was checked (16 Dec, at the desk)
+
+- **The cause, from the phone's own lists [F7]:** bionic's malloc debug in the game's process (app 1.4.13, `F7_NAME_BLOCKS=1`) named `libvulkan_freedreno.so` for 8,876 of 8,879 MB of the blocks from 128 KiB to 4 MiB: 17,193 blocks, two stacks of 8,593 and 8,592 blocks of 540,832 bytes. In the Banners-AIO r2 binary the stacks are `ralloc_array_size` called twice from `compute_next_distance` (`ir3_spill.c`), called from `ir3_ra` during the variant compile.
+- **The same code generation [doc, host]:** Mesa `3ce7068f30` built for the host with a small test program that builds random compute shaders in NIR and compiles them for the Adreno 830 (chip `0x44050001`); the binaries with and without the patch compared byte for byte: random shaders with and without `IR3_SHADER_DEBUG=spillall`, single, either and double wave sizes, constant and data-dependent loops (counts in the build record below).
+- **The memory [host]:** one shader of 1,102,975 instructions that spills (2,500 values live across 5 levels of branches and loops): peak 8,423 MB and 86 s without the patch, 1,521 MB and 61 s with it (most of what is left is NIR itself); one of 461,806 instructions: 2,566 MB and 23 s against 640 MB and 16 s. The phone's shader had more blocks and values than either, so its saving is larger.
+
+## Install it on the phone
+
+1. Download the zip from the prerelease (build record below) on the phone.
+2. GameNative: **Settings › Emulation › Driver Manager › Import ZIP**, pick the zip.
+3. The game's menu › **Edit container › Graphics › Graphics Driver Version**: pick **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1**. Everything else stays as for the Banners-AIO r2 arm.
+4. Take `F7_NAME_BLOCKS` out of the container's Environment (the recording slows the game).
+
+## What to expect, and what would surprise us
+
+- The 528 KiB blocks should be gone, and the native heap should stay far below the 10.5 GB of the earlier runs through the shader that killed them.
+- That shader can still take a long time to compile (the stock spiller's time was also blocks × values; the fixed one walks only live values): a long pause at the same pipeline count, not a crash, is expected once.
+- If the game still dies at the same place, look for the next allocator in `F7 heap` lines (a run with `F7_NAME_BLOCKS=1` again): `ir3_liveness`'s two bitsets per block (about 290 MB for that shader) and RA's own tables are the next candidates.
+
+## Build record
+
+Filled in when the workflow has run.
