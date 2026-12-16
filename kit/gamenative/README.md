@@ -136,6 +136,31 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Who asks for the big native blocks, and a block a write for a LARP runner, version 1.4.13: patch 0098 (16 Dec 2026)
+
+**Why.** Four runs of 16 Dec, 13:37 to 13:57 UTC (1.4.12, runner f7.2; F7 Wine 7039 twice, 7040 twice) [F7]. 1.4.12's census showed what grows in the game's process, and it was not what the table below expected:
+
+- **Wine's write watch is a steady share, and the switch removes it.** With `WINE_F7_WATCH_BLOCK_KB=2048` on F7 Wine 7040 the process held 50,866 mappings at its plateau, against 64,525 without. That run played 121.5 s at 30 fps, further than any before, and Android did not end it.
+- **What grows is Android's own allocator.** From about 30 s the process gains mappings named `[anon:scudo:secondary]`, each about 512 KiB with a small unnamed guard beside it, at 500 to 1,300 a second. They stop by themselves at about 21,000 blocks, 10.5 GB, and they are really written. Only native code asks that allocator for memory: the Vulkan driver, its wrapper, Wine's Unix side, the preloaded libraries. Reading the wrapper's and Turnip's source did not say which.
+- **Two of the four runs were ended by Android at about 50 s**, in the middle of that burst. The 13:53 run got through it and ended at 140 s with a mapping that failed as "not enough memory" at about 51,500 mappings; its logs do not say which limit that was (chain-inbox WLD83–WLD90).
+
+**What it does.**
+
+- **`F7_NAME_BLOCKS=1`: one test run that names who asks.** The game's menu › **Environment…** › **Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…** › **Any game: name who asks for the big native blocks (one test run)**, then save; or type the variable under **Add or change variables…**. Android's allocator then keeps the call stack of every native block of 128 KiB to 4 MiB (its own debug feature, turned on by an environment variable; no root, nothing downloaded). When the game holds 2,000, 8,000 and 18,000 such blocks the app asks the game's process for its list, and writes `F7 heap` lines into the launch trace: the megabytes by the library that asked, then the five heaviest call stacks, each frame as `library+0xplace`, with the function's name where the library has names. `ai-summary.md` repeats the last list. **The game runs slower in this run, so take the variable out afterwards** (**Remove variables…**).
+- **It never sends the signal blind.** The list is asked for with signal 47, which would end a process that has no handler for it. The app sends it only when the game's `/proc/<pid>/status` shows the handler; otherwise the trace says the recording did not load, and nothing is sent.
+- **`WINE_F7_WATCH_BLOCK_KB=2048` by itself for a LARP runner** (`vodka*.exe`, `larp*.exe`), as `WINE_F7_MAX_SWAP_MB=0` already is. A value typed in **Environment…** is kept, and an empty one gives Wine's one page a write back. Needs F7 Wine 7040 or newer.
+- **A denser census.** From 30,000 mappings, or while the allocator records, the game's mappings are read every 2 s and not every 10 s, and a census line is written every 1,000 from 45,000 (a burst added 7,500 mappings between two readings).
+- **`ai-summary.md` quotes F7 Wine 7041's `F7 map:` lines** on a mapping that failed, and says whether the count was at the kernel's limit or below it ([kit/wine/README.md](../wine/README.md), row 0037).
+
+**The two runs to make** (chain-inbox WLO21, WLO22), both on F7 Wine 7041:
+
+1. **The naming run.** Add the preset, start the game, let it load as far as it gets, then **Export AI Diagnostics…**. List 1, at 2,000 blocks, is enough; it does not matter if Android ends the run later.
+2. **An ordinary run.** Remove the variable, play past the world load until the run ends, export.
+
+**Privacy.** The trace lines name libraries by file name, never a folder. The lists themselves stay in the session's folder (`heap-1.txt` and so on) and hold addresses and the process's list of mappings with full paths: they are not for the repository.
+
+**Version:** `versionName` 1.4.13, `versionCode` 42, the same signing key. Checked: 0001–0098 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7HeapRulesTest` (7 tests, new) and `F7MemoryRulesTest` (23 tests, 2 new) pass outside Gradle. Not run on the phone, and whether Android's recording loads in a Wine process is untried: if it does not, the trace says so.
+
 ## What the game's mappings are, version 1.4.12: patch 0097 (16 Dec 2026)
 
 **Why.** The run of 16 Dec, 07:08 UTC (1.4.11, runner f7.1) was not ended by memory [F7]. 1.4.11's own lines show it: the kernel killed nothing, Android's killer wrote no kill line, the memory brake paused the game three times and the phone came through 19 GB of swap traffic. What ended it is the kernel's limit on mappings: the game's process held 40,964 at 51 s, 64,359 at 62 s and 65,523 at 73 s, of 65,530 allowed (`vm.max_map_count`, which an app cannot raise). At about 75 s the runner logged `physical pages: mapping failed … Not enough memory`, and the title stopped at its own breakpoint (chain-inbox WLD74–WLD76).
@@ -146,7 +171,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 - **What keeps neighbours apart.** The kernel joins two mappings that touch only when they have the same protection and, with a file behind them, show places in it that follow one another. The line counts the neighbours that fail each test: protection alone, a jump in the file, the same page shown again, protection with no file behind, and neighbours alike in all the list shows. It also names the file place that is mapped most often.
 - **A note in `ai-summary.md`** when a session came within a tenth of the limit.
 
-**How to read the line.** Each source has its own mark, and each has a different fix (chain-inbox WLO20):
+**How to read the line.** Each source has its own mark, and each has a different fix (chain-inbox WLO20). **What the phone showed (16 Dec):** none of the four rows led. The first row was a steady 14,000 mappings, which the switch removes; what grew was `[anon:scudo:secondary] rw-p` with an unnamed `---p` beside each, Android's allocator, a kind this table did not list (the 1.4.13 section above).
 
 | The line shows mostly | It is most likely | The fix would be in |
 |---|---|---|
@@ -159,7 +184,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Built (run 118, 16 Dec):** `GameNative-F7-999a664-app-modern-release.apk`, 169,709,531 bytes, SHA-256 `b5507222fb2b92c0cf02d7905368ae5a7aaff1b808b62d31df72bc0b3456ab10`, from `a43d339f` on `refs/builds/gamenative-f7`; `aapt2` reads package `app.gamenative.f7`, version 1.4.12 (code 41). The first try of the run failed before compiling (Maven Central answered "Could not find" for a library it holds); the same commit built on the second, and the workflow now retries on that answer. The side-by-side install check passed.
 
-**Version:** `versionName` 1.4.12, `versionCode` 41, the same signing key. Checked: 0001–0097 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (21 tests, 5 new). Not run on the phone.
+**Version:** `versionName` 1.4.12, `versionCode` 41, the same signing key. Checked: 0001–0097 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (21 tests, 5 new). Run on the phone four times on 16 Dec (13:37–13:57 UTC): the census read the game's mappings each time (chain-inbox WLD83–WLD85).
 
 ## Who ended the run, and what the game's memory is made of, version 1.4.11: patch 0096 (16 Dec 2026)
 

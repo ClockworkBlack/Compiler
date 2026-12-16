@@ -273,3 +273,9 @@ by_hand:
     label: doc
     about: "The Linux kernel's vm sysctls: max_map_count (default 65530), overcommit, swappiness"
     why: "A Fold 7 run of 16 Dec ended at 65,523 mappings (chain-inbox WLD74, WLD78): the limit and what counts against it."
+
+  - id: bionic-malloc-debug
+    url: https://android.googlesource.com/platform/bionic/+/refs/heads/android16-release/libc/malloc_debug/README.md
+    label: doc
+    about: "Android's malloc debug: LIBC_DEBUG_MALLOC_OPTIONS, backtrace, backtrace_full, the size range options, the heap dump on signal 47 and its format"
+    why: "Names who asks Android's allocator for the 512 KiB blocks that fill a Fold 7 run's memory and mappings (chain-inbox WLD85, WLD89); app 1.4.13 uses it."
