@@ -159,7 +159,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Privacy.** The trace lines name libraries by file name, never a folder. The lists themselves stay in the session's folder (`heap-1.txt` and so on) and hold addresses and the process's list of mappings with full paths: they are not for the repository.
 
-**Version:** `versionName` 1.4.13, `versionCode` 42, the same signing key. Checked: 0001–0098 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7HeapRulesTest` (7 tests, new) and `F7MemoryRulesTest` (23 tests, 2 new) pass outside Gradle. Not run on the phone, and whether Android's recording loads in a Wine process is untried: if it does not, the trace says so.
+**Version:** `versionName` 1.4.13, `versionCode` 42, the same signing key. Checked: 0001–0098 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7HeapRulesTest` (7 tests, new) and `F7MemoryRulesTest` (23 tests, 2 new) pass outside Gradle. **Built (run 119, 16 Dec):** `GameNative-F7-a829b94-app-modern-release.apk`, 169,730,011 bytes, SHA-256 `68bff8d4c6e1d49c2346e096fa06cf882d610247bda8f6c572610f09e3f09a44`, from `6b6ac771` on `refs/builds/gamenative-f7`; `aapt2` reads package `app.gamenative.f7`, version 1.4.13 (code 42). Not run on the phone, and whether Android's recording loads in a Wine process is untried: if it does not, the trace says so.
 
 ## What the game's mappings are, version 1.4.12: patch 0097 (16 Dec 2026)
 
