@@ -140,7 +140,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **What it is for.** The world load of GTA VI under the runner is about 3 GB short of memory on this phone (the 19:20 UTC run, below). This version puts every lever found on 16 Dec that needs no new build of the game's side into the menu, one change per tap, and brings the two lower layers of the single-copy project.
 
-**The game's menu › Environment… › Presets** has five new entries. Each opens the Add dialog with its line filled in; nothing is set until **Apply**, and **Remove variables…** takes it out again. None has run on the phone:
+**The game's page › its ⋮ menu › Try a set-up (F7 tests) › Variables and launch arguments… › Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…** has five new entries, titled `Vodka Legacy: memory saver A …` to `E`. (There is no menu item called Environment…; earlier lines of this page that say `Environment…` mean this path, or the stock Edit container › Environment.) Each opens the Add dialog with its line filled in; nothing is set until **Apply**, and **Remove variables…** takes it out again. None has run on the phone:
 
 | Preset | Sets | Expected saving [inferred] | What can go wrong |
 |---|---|---|---|
