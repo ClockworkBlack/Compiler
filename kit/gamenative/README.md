@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
-Ninety-two patches (0001–0092) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
+Ninety-six patches (0001–0096) against GameNative master `c1dc119` (30 Nov 2026), made with `git format-patch`. As changes to GameNative they are GPL-3.0, like GameNative.
 
 | Patch | What it changes | Why |
 |---|---|---|
@@ -135,6 +135,22 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Who ended the run, and what the game's memory is made of, version 1.4.11: patch 0096 (16 Dec 2026)
+
+**Why.** Five runs of 1.4.10 on 16 Dec ended three ways [F7]: Android's memory killer three times, the runner's exit code 3 once, and once the game's process was gone with no record (chain-inbox WLD65, WLD66). The trace could not say which of the killer's rules acted, whether the kernel itself killed a process, or what the game's 15 GB were made of. This patch records those; it changes nothing about how a game runs. The fix that is being tried is in the runner: [kit/xbox-series/runner/](../xbox-series/runner/README.md).
+
+**What it does** (the first two need Shizuku ready: the game's menu › Memory… › **How to set up Shizuku**).
+
+- **Android's memory killer in its own words.** At Play the trace gets `F7 mem killer` lines: the killer's settings (every system property with `lmk` in its name), its last kills, and from then on every kill as it happens (it ends background apps before it comes to the game, so its lines show it closing in). Each kill line carries the killer's reason, such as "low watermark is breached and swap is low" or "device is not responding". A session that recorded no end gets the killer's line for this app beside Android's record, in the next launch's trace and in `ai-summary.md`.
+- **The kernel's counters while memory is low.** Under 3,000 MB available, each `F7 mem low` line also says how many MB a second go out to swap and come back, how much is read back from files (the one figure Android's killer counts as thrashing: chain-inbox WLD70), how often a program had to wait for the kernel to free memory, and how many processes the kernel itself has killed since Play. The session's last line, `F7 mem end`, has the totals: a kernel kill there explains a game that vanished.
+- **What the game's memory is made of.** Every 10 s while memory is low: the game process's own RAM, its file pages, its shared memory and its own swap, and how many mappings it holds against the kernel's default limit of 65,530 (a mapping that fails ends a program with no memory message).
+- **The game's menu › Memory… › Who ended the last runs?** The killer's last lines and settings, for reading on the phone.
+- **A warning for `WINE_F7_MEMFD=0`** on `vodka*.exe` and `larp*.exe`, at Play and in the trace: remove it. Android ended a run without it too, and with it the runner's shared memory lives in files, whose pages count against the app in the killer's thrashing figure.
+
+**Privacy.** The killer's lines name the apps it ended, so a trace or an export now holds the names of other apps on the phone: take them out before sharing one in public. Times in those lines are UTC.
+
+**Version:** `versionName` 1.4.11, `versionCode` 40, the same signing key. Checked: 0001–0096 apply on `c1dc119` with the same tree as the build branch; the app compiles; `F7MemoryRulesTest` passes outside Gradle (16 tests, 7 new). Not run on the phone: the form of Samsung's killer lines and whether its settings are readable through Shizuku are unknown until the first trace.
 
 ## Memory that tells the truth to a LARP runner, and a record when Android ends the app, version 1.4.10: patch 0095 (16 Dec 2026)
 
