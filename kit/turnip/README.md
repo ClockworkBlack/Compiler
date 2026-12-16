@@ -1,6 +1,6 @@
 # F7 Turnip: Banners-AIO with the F7 kit's Mesa patches
 
-**Result first.** GTA VI's crash at about pipeline 1,094 comes from Turnip's shader compiler. When one huge compute shader runs short of registers, ir3's register spiller builds two tables per basic block, each with an entry for every value in the shader. In the 16 Dec naming run that was 8,592 blocks × 135,196 values: 17,184 tables of 528 KiB, 8.9 GB, until Android ended the game for low memory. Every Turnip has this code (V30, V38, Banners-AIO, Mesa main of 16 Dec), and no setting avoids it. Patch 0001 keeps only the distances that exist. The compiled shader is the same, byte for byte; the memory is a small fraction. A test build: not yet run on the phone.
+**Result first.** GTA VI's crash at about pipeline 1,094 comes from Turnip's shader compiler. When one huge compute shader runs short of registers, ir3's register spiller builds two tables per basic block, each with an entry for every value in the shader. In the 16 Dec naming run that was 8,592 blocks × 135,196 values: 17,184 tables of 528 KiB, 8.9 GB, until Android ended the game for low memory. Every Turnip has this code (V30, V38, Banners-AIO, Mesa main of 16 Dec), and no setting avoids it. Patch 0001 keeps only the distances that exist. The compiled shader is the same, byte for byte; the memory is a small fraction. **Run on the phone on 16 Dec (17:42 UTC): it works.** The game made all 2,705 pipelines with 306 MB of big native blocks where the earlier run held 8.9 GB; it then froze at the world load for another reason, the GPU memory budget, which app 1.4.15 addresses ([kit/gamenative/README.md](../gamenative/README.md)).
 
 ## What is here
 
@@ -30,6 +30,10 @@ With app 1.4.14: the game's menu › **Try a set-up (F7 tests) › Driver…** �
 - The 528 KiB blocks should be gone, and the native heap should stay far below the 10.5 GB of the earlier runs through the shader that killed them.
 - That shader can still take a long time to compile (the stock spiller's time was also blocks × values; the fixed one walks only live values): a long pause at the same pipeline count, not a crash, is expected once.
 - If the game still dies at the same place, look for the next allocator in `F7 heap` lines (a run with `F7_NAME_BLOCKS=1` again): `ir3_liveness`'s two bitsets per block (about 290 MB for that shader) and RA's own tables are the next candidates.
+
+## The first run on the phone (16 Dec, 17:42 UTC) [F7]
+
+App 1.4.14, F7 Wine 7041, runner f7.2, this driver (the trace's `F7 driver` line names it). The runner's count went from 250 to 2,705 pipelines in 53 minutes on its one worker, the game's process held 3.5–5.3 GB, and at 3,308 s the census showed 978 big native blocks, 306 MB (chain-inbox WLD97, WLL32). The first two expectations above held; the long pause was not looked for. The run ended at the world load, when GPU memory rose from 3.6 to 8.3 GB (WLD98, WLL33): not this driver's compiler. The compiled pipelines are kept in blobs named by the driver's cache key, so a start on this same driver should now load them; any other driver, a new build of this one included, makes them all again.
 
 ## Build record
 

@@ -367,10 +367,11 @@ projects:
     forge: github
     repo: cgz12345/vodka-legacy
     tier: b
-    known: {release: v0.8.7, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches."}
+    known: {release: v0.8.8, note: "The owner runs v0.8.5 (tag commit 2a724bba); the F7 runner build is that source plus kit/xbox-series/runner/patches. v0.8.8 (on Vodka 0.7.6) seen at 26ff3c3 on 16 Dec 2026."}
     learned:
       - "Its source is made, not stored: tools/prepare-vodka070-full.py merges skuza-oss/vodka 8c65543e and ad61e457 into tree 42ed93a2 at the v0.8.5 tag; its release workflows build with cargo build --locked --release -p larp on windows-2025 (staged WLD67, 16 Dec 2026)."
       - "crates/larp-loader/src/console_insn.rs: the title zeroes memory with clzero loops, patched into the runner's own thunks only on hosts without CLZERO; v0.8.5 never reads eight LARP_ variables the owner's container sets, and has no single-copy memory mode (staged WLD67, WLD69)."
+      - "crates/larp-gpu/src/cardmem.rs and pager.rs: it goes by Direct3D's video memory budget (or --card-budget where lower) as a target, thins far textures by a pressure level, and holds streamed memory twice, in the arena and on the card; on Turnip that budget is use plus 0.9 of free memory, so it never acts (staged WLD99, WLD100, 16 Dec 2026)."
     keywords: [vodka, legacy, nomesh, mesh emulation, clzero, LARP_MESH_EMU_MB, stream-budget, card-budget]
     why: "The runner on the phone. A new tag means a decision: move the F7 runner build to it, or stay (kit/xbox-series/runner/README.md)."
 
