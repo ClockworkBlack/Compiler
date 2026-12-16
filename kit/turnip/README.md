@@ -35,6 +35,8 @@ With app 1.4.14: the game's menu › **Try a set-up (F7 tests) › Driver…** �
 
 App 1.4.14, F7 Wine 7041, runner f7.2, this driver (the trace's `F7 driver` line names it). The runner's count went from 250 to 2,705 pipelines in 53 minutes on its one worker, the game's process held 3.5–5.3 GB, and at 3,308 s the census showed 978 big native blocks, 306 MB (chain-inbox WLD97, WLL32). The first two expectations above held; the long pause was not looked for. The run ended at the world load, when GPU memory rose from 3.6 to 8.3 GB (WLD98, WLL33): not this driver's compiler. The compiled pipelines are kept in blobs named by the driver's cache key, so a start on this same driver should now load them; any other driver, a new build of this one included, makes them all again.
 
+The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs and none made, the start down from 53 minutes to 52 seconds, and the world's first frames drew at about 112 s, before the same GPU memory wall (chain-inbox WLD103, WLL35).
+
 ## Build record
 
 - **Run 2 of `f7-turnip.yml` (16 Dec, from `3988ce45`)**, published as the prerelease [`f7-turnip-v27.0.0-20261215-r2-F7spill1-run2`](https://github.com/ClockworkBlack/Compiler/releases/tag/f7-turnip-v27.0.0-20261215-r2-F7spill1-run2): `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7spill1.zip`, 2,671,936 bytes, SHA-256 `7f1c7db67871887f1865f88d2ec43deb383b6823ba8fd488a5f84177f0ef6226`. Its `meta.json` names it **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7spill1**, Vulkan 1.4.370; `libvulkan_freedreno.so` is 8,792,240 bytes, 2,000 more than Banners' own r2 build, and calls `qsort` in two more places, the two the patch adds. Run 1 (the push) built the same and published nothing.
