@@ -146,6 +146,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Not changed:** the mesh and task shader question (V30 and Banners drivers differ there); the `F7 vkd3d driver` build line of VKD3D build 4 records it for the next run.
 
+**Built (run 115, 16 Dec):** `GameNative-F7-5a4e1e4-app-modern-release.apk`, 169,668,699 bytes, SHA-256 `af57775ecb780f0d193531f77ca32dc1aa905119e4d975fe4aea4f274cb5d0b3`, from `d4415961` on `refs/builds/gamenative-f7`. The build job passed; the side-by-side install check was still running when this was written.
+
 **Version:** `versionName` 1.4.9, `versionCode` 38, the same signing key. Checked: 0001–0094 apply on `c1dc119` with the same tree as the build branch; `F7GraphicsRulesTest` passes outside Gradle. Not run on the phone.
 
 ## VKD3D-Proton build 4, a play service, Game mode when memory is low, refusal reasons, LARP presets, version 1.4.8: patch 0093 (15 Dec 2026)
