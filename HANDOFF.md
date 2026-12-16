@@ -22,6 +22,8 @@ App 1.4.17 adds, under the game's page › its ⋮ menu › **Try a set-up (F7 t
 
 ## Still to do, in order
 
+0. **App 1.4.18 (patch 0103):** Driver… makes a glibc container bionic (the probe's container could not be switched in its Config). Check its build, send the APK, then the owner runs the probe.
+
 Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (`kit/gamenative/README.md`, 1.4.17's Version line); the owner has the ranked plan below with the prerelease links; `.github/workflows/f7-runner.yml` defaults to `f7.4` and stops a build that lacks `LARP_F7_ALIAS_TILED_WINE` or `LARP_STREAM_TOTAL_CAP` (the published f7.4 holds both). Both items left wait on the phone:
 
 1. **When the owner's runs come back:** read them and fold the results into the chain (WLO27–WLO30 say what we expect).

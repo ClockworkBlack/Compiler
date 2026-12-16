@@ -136,6 +136,14 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Driver… makes a glibc container bionic, version 1.4.18: patch 0103 (16 Dec 2026)
+
+**Why.** The probe's container, a custom game, was glibc: its Config's General tab showed Container Variant bionic, but after saving the Graphics tab still offered only Vortek, Turnip, VirGL, Adreno and SD 8 Elite, with an empty VKD3D Version list [F7, the owner's screenshots of 16 Dec]. The Wrapper, and so any F7 Turnip, needs a bionic container.
+
+**What it does.** The game's page › ⋮ › **Try a set-up (F7 tests)** › **Driver…** › any driver: if the container is not bionic, the app now writes what the Config's own switch to bionic writes: Container Variant bionic, the newest F7 Wine installed (7014 or newer; none installed: nothing is changed and the message says so), box64 0.3.7, the Wrapper's defaults with Max Device Memory 0, and DX Wrapper VKD3D with VKD3D 3.2 (GameNative's id `3.2-0`, which the F7 build 5 is put over at every start) at Feature Level 12_0. The message after Apply names the Wine and the VKD3D. A bionic container is changed as before (only the driver).
+
+**Version:** `versionName` 1.4.18, `versionCode` 47, the same signing key. Checked: 0001–0103 apply on `c1dc119` with the same tree as the patch branch. The change is in `F7Setups.kt`, which needs the app's classes and was not compiled outside Gradle. Not run on the phone.
+
 ## Memory savers one tap each, the F7host1 driver and VKD3D-Proton build 5, version 1.4.17: patch 0102 (16 Dec 2026)
 
 **What it is for.** The world load of GTA VI under the runner is about 3 GB short of memory on this phone (the 19:20 UTC run, below). This version puts every lever found on 16 Dec that needs no new build of the game's side into the menu, one change per tap, and brings the two lower layers of the single-copy project.
