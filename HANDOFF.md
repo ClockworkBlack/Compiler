@@ -27,7 +27,7 @@ App 1.4.17 adds, under the game's page › its ⋮ menu › **Try a set-up (F7 t
 Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (`kit/gamenative/README.md`, 1.4.17's Version line); the owner has the ranked plan below with the prerelease links; `.github/workflows/f7-runner.yml` defaults to `f7.4` and stops a build that lacks `LARP_F7_ALIAS_TILED_WINE` or `LARP_STREAM_TOTAL_CAP` (the published f7.4 holds both). Both items left wait on the phone:
 
 1. **When the owner's runs come back:** read them and fold the results into the chain (WLO27–WLO30 say what we expect).
-2. **Single copy, its third layer (task #41):** a "direct" Shadow kind in the runner (`shadow.rs` at `Plan::Mirrored`, Uploaded and Fed; `pieces.rs`) over heaps opened with `OpenExistingHeapFromAddress1` on the title's own pages: 64 KiB multiples, free the import before any decommit, no write watch on direct ranges, placed buffers with `D3D12_RESOURCE_FLAG_ALLOW_CROSS_ADAPTER`. **Build it only if probe 3 reports `works`** on F7host1 + VKD3D build 5 (WLO27, WLL39). About 1.6 GB is at stake (geometry 768, title copies 650, fed heap 174) [inferred].
+2. **Single copy, its third layer (task #41):** a "direct" Shadow kind in the runner (`shadow.rs` at `Plan::Mirrored`, Uploaded and Fed; `pieces.rs`) over heaps opened with `OpenExistingHeapFromAddress1` on the title's own pages: 64 KiB multiples, free the import before any decommit, no write watch on direct ranges, placed buffers with `D3D12_RESOURCE_FLAG_ALLOW_CROSS_ADAPTER`. **Probe 3 reported `works` on 16 Dec 23:21 UTC (WLD123): build it.** Read `shadow.rs` `Shadow` first: a copy carries write-watch page state, pending GPU writes and `before` snapshots, so a direct kind must make every copy-in and copy-back path a no-op (as `owned` does with a null `data`), with `data` the title's own address and `buffer` placed on the opened heap at a 64 KiB-aligned offset. About 1.6 GB is at stake (geometry 768, title copies 650, fed heap 174) [inferred].
 
 ## The plan for the owner (ranked; savings [inferred], none measured)
 
@@ -38,7 +38,7 @@ Done at 20:42 UTC: the install check of run 49893343262 passed and is recorded (
 
 ## Notes for the next session
 
-- Next free staged IDs: **WLD123, WLL42, WLO33** (WLD121–122, WLL41 and WLO31–32 are taken on branch `claude/inspiring-fermat-ijre86`, which also built the Turnip F7mem1, a GPU memory census, prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem1-run6`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
+- Next free staged IDs: **WLD124, WLL42, WLO33** (WLD121–122, WLL41 and WLO31–32 are taken on branch `claude/inspiring-fermat-ijre86`, which also built the Turnip F7mem1, a GPU memory census, prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem1-run6`). `research/STATE.md` and `chain/12-turnip-and-driver-loading.md` are at their byte budgets: stage new facts in `chain-inbox/2026-12-15-wrapper-loader-console/README.md`.
 - Scratch work trees (`gnf7`, `vl085-src`, `mesa-r2`, `vk5`) live in the session's scratchpad and are gone with it; every patch is in `kit/`, so rebuild them from the patches.
 - Actions artifacts cannot be downloaded here (the proxy blocks the blob host); release assets can, through `gh api <asset url> -H "Accept: application/octet-stream"`.
 - Check `date -u` before any commit or patch date: three future dates were caught this stretch.
