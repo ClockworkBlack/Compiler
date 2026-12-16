@@ -113,3 +113,14 @@ A new release under another tag needs a new patch to the app's pins.
 | `vkd3d-proton-3.2-f7relax4-arm64x-9323.wcp` (versionName `3.2-f7relax4-arm64x`) | 4,320,438 | `940409d77ac9e7a19b655d3823a7356e6185b0110567f4182ce3240db5a35e5a` |
 
 **Not run on the phone.**
+
+## Build 5: the game's own memory is used, or the call fails (16 Dec 2026)
+
+`patches-3.2/0005`, on top of 0001–0004. Version `3.2-f7host5`, versionCode 9324. The middle layer of the single-copy memory project ([kit/turnip/README.md](../turnip/README.md), patch 0002).
+
+- **Why.** Direct3D 12 lets a program hand over memory it already holds as a heap (`ID3D12Device3::OpenExistingHeapFromAddress`), so the GPU reads it where it is. VKD3D-Proton 3.2 does this with the Vulkan extension `VK_EXT_external_memory_host`. Where the driver lacked the extension, or refused the memory, 3.2 quietly gave the GPU other memory and still reported success, with the program's pointer as the heap's address (upstream `563eb6ca`) [doc]: the program writes one memory and the GPU reads another.
+- **What it does.** For a pointer the program passed in, the call now fails with `E_INVALIDARG` when the driver has no such extension, when the pointer or size is not a multiple of the driver's alignment, when the driver's own answer (`vkGetMemoryHostPointerPropertiesEXT`, which 3.2 never asked) offers no memory type the buffer accepts, or when the driver refuses. The memory type is taken from that answer. The quiet second allocation stays only for write-watch heaps, whose memory VKD3D-Proton allocates itself, and under `VKD3D_CONFIG=use_host_import_fallback`.
+- **What the log shows** (at ERR, so GameNative's log level shows it): the build line ends `…, heap0 <N> MiB, host memory import offered by the driver|not offered by the driver.`; the first import that works writes `F7: host memory import works: …` once; each refusal writes a line starting `F7: host memory` or `F7: OpenExistingHeapFromAddress1`.
+- **Nothing else changes.** No game opens such heaps today; the runner will, in a later build. The probe (version 3, `kit/wine/tools/d3d12probe`) tests it without a game.
+
+**Not run on the phone.** The build record follows once the workflow has published it.

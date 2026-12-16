@@ -7,6 +7,7 @@ name: F7 VKD3D-Proton build
 #   kit/vkd3d/patches-3.2  v3.2: relax_wave_size, on by default (15 Dec); stub_rayquery (build 3, 15 Dec),
 #                          with its dxil-spirv half in patches-3.2/dxil-spirv/, applied inside that submodule;
 #                          build 4 (15 Dec): mesh shaders without barycentrics for LARP, a reason before each E_INVALIDARG
+#                          build 5 (16 Dec): host memory (OpenExistingHeapFromAddress) is imported or the call fails
 # vkd3d-proton is LGPL-2.1-or-later; the exact patches and the upstream commit go with every package
 # (artifact "source", and the prerelease). A test build: nothing here has run on the phone.
 
@@ -23,10 +24,10 @@ on:
         default: "patches-3.2"
       label:
         description: "a word for the package names and versionName"
-        default: "f7relax4"
+        default: "f7host5"
       version_code:
         description: "versionCode in profile.json"
-        default: "9323"
+        default: "9324"
       publish_release:
         description: "Also attach both .wcp files to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -38,8 +39,8 @@ permissions:
 env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
-  LABEL: ${{ inputs.label || 'f7relax4' }}
-  CODE: ${{ inputs.version_code || '9323' }}
+  LABEL: ${{ inputs.label || 'f7host5' }}
+  CODE: ${{ inputs.version_code || '9324' }}
 
 jobs:
   build:

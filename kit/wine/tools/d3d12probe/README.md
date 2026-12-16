@@ -27,6 +27,19 @@ The report is `Download/F7/d3d12-probe.txt` (and `d3d12-probe.txt` next to the p
 
 `f7d3d12probe.exe /quiet` skips the window and the summary box, for running it from a script.
 
+## The game's own memory used by the GPU (version 3, 16 Dec)
+
+The last section of the report tests the single-copy memory project's lower layers ([kit/turnip/README.md](../../../turnip/README.md) patch 0002 and [kit/vkd3d/README.md](../../../vkd3d/README.md) build 5) without a game. It opens three pieces of the program's own memory as Direct3D 12 heaps (4 MB of private memory, 4 MB of a section view, and 4 MB committed inside a 64 MB reservation), writes a pattern with the CPU, has the GPU copy one half to the other, and checks that the CPU sees the copy.
+
+| Summary line | Meaning |
+|---|---|
+| `GPU on the game's own memory: works (private memory, section views, part of a reservation)` | The GPU read and wrote the program's own pages: both layers work on this container's driver |
+| `… NO (the GPU read other memory: no import)` | VKD3D-Proton before F7 build 5 on a driver without the extension: it opened the heap but gave the GPU other memory |
+| `… NO (the heap cannot be opened)` | F7 build 5 refused, as it should when the driver cannot import; its log line `F7: host memory …` says why |
+| `… works for whole private allocations only` or `… NOT for section views` | One kind of memory failed; the report's three lines say which |
+
+Set the container to the Turnip with patch 0002 (Graphics Driver Version) and VKD3D-Proton `3.2-f7host5` for the real test. The game's own container can keep its driver: a new driver build makes the game compile every pipeline again.
+
 ## Reading the summary
 
 | Line | Good | If not |
