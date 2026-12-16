@@ -7,6 +7,7 @@
 | File | What it does |
 |---|---|
 | `patches/0001-ir3-spill-keep-next-use-distances-only-for-the-value.patch` | Mesa `src/freedreno/ir3/ir3_spill.c`: `next_use_start` and `next_use_end` become per-block lists of (value, distance) sorted by value, with only the finite distances; one dense scratch array per walk, reset only where written; predecessors updated by a sorted merge; `handle_live_in` looks up by binary search. Written against Mesa `3ce7068f30` (the commit Banners-AIO v27.0.0-20261215-r2 built), and applies to Mesa main of 16 Dec (`e768003f`), whose `ir3_spill.c` is the same |
+| `patches/0002-tu-kgsl-VK_EXT_external_memory_host-over-the-applica.patch` | Mesa `src/freedreno/vulkan`: the Vulkan extension `VK_EXT_external_memory_host` on KGSL, so the GPU can use memory the game already holds instead of a second copy of it (the single-copy project, below). Written against Mesa `3ce7068f30`; **not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -36,6 +37,24 @@ With app 1.4.14: the game's menu › **Try a set-up (F7 tests) › Driver…** �
 App 1.4.14, F7 Wine 7041, runner f7.2, this driver (the trace's `F7 driver` line names it). The runner's count went from 250 to 2,705 pipelines in 53 minutes on its one worker, the game's process held 3.5–5.3 GB, and at 3,308 s the census showed 978 big native blocks, 306 MB (chain-inbox WLD97, WLL32). The first two expectations above held; the long pause was not looked for. The run ended at the world load, when GPU memory rose from 3.6 to 8.3 GB (WLD98, WLL33): not this driver's compiler. The compiled pipelines are kept in blobs named by the driver's cache key, so a start on this same driver should now load them; any other driver, a new build of this one included, makes them all again.
 
 The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs and none made, the start down from 53 minutes to 52 seconds, and the world's first frames drew at about 112 s, before the same GPU memory wall (chain-inbox WLD103, WLL35).
+
+## Patch 0002: the GPU on the game's own memory (16 Dec, not run on the phone)
+
+**Why.** In the 19:20 UTC run the runner kept about 1.6 GB of the game's geometry and buffer memory twice: once where the game put it, once in GPU memory, the same bytes (chain-inbox WLD104, WLL37). Direct3D 12 has a call for using the first as the second (`ID3D12Device3::OpenExistingHeapFromAddress`), and VKD3D-Proton 3.2 maps it to the Vulkan extension `VK_EXT_external_memory_host`. Turnip did not have that extension, so VKD3D-Proton quietly made a second allocation anyway [doc: vkd3d-proton `563eb6ca`].
+
+**What the patch does.** The phone's kernel driver can already map a process's own pages for the GPU where they are (`IOCTL_KGSL_GPUOBJ_IMPORT` with `KGSL_USER_MEM_TYPE_ADDR`; read in Samsung's Galaxy S25+ kernel source, [doc, other device, same chip]). The patch adds a `bo_init_user_ptr` kernel op (KGSL only) and offers the extension where the device has cached, coherent memory:
+
+- the import asks for write-back caching and I/O coherency, and is refused if the kernel does not grant coherency;
+- pages are taken for writing, so a range never written gets real pages, not the shared zero page; a write-protected range is refused, never taken read-only;
+- the range is marked `MADV_DONTFORK`, so a fork cannot leave the GPU on a page the game no longer writes to;
+- the memory's map is the game's own pointer and is never unmapped by the driver;
+- `vkGetMemoryHostPointerPropertiesEXT` offers the cached, coherent memory type only; the alignment is one page (4 KB here).
+
+**What it needs beside it.** Nothing uses the extension by itself. The chain is: this driver, a VKD3D-Proton that fails loudly instead of quietly copying (F7 build 5, not built yet), and a runner that opens the game's memory as heaps (not built yet). The probe (`kit/wine/tools/d3d12probe`, version 3) tests the first two without the game.
+
+**Checks at the desk.** Applies with no fuzz after patch 0001 on Mesa `3ce7068f30`; its hunks stay clear of the lines Banners' AIO scripts and patch change (`a8xx_gen8.patch`, `one_fixes.py`, `one_gpu_gates.py`, `malu.py`). Compiled only by the workflow.
+
+**A new driver build makes every pipeline again** (the blobs are named by the driver's cache key): about 53 minutes once, as on 16 Dec. Install it only for the single-copy test, not before.
 
 ## Build record
 
