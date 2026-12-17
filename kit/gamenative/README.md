@@ -136,6 +136,27 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## Game mode keeps the heavy apps down, version 1.4.25: patch 0110 (17 Dec 2026)
+
+**Why.** In the runs of 17 Dec other apps, Android and the kernel held about 2.6 GB beside the game, while the game swapped. One session's trace showed SmartThings at 457 MB, the Google app at 437, Smart suggestions at 234 and YouTube at 182, and SmartThings came back and was stopped again four times: a stop alone does not hold [F7].
+
+**What changes.** The game's page › its ⋮ menu › **Memory…** gains **Game mode: heavy apps kept down…**, a second list beside the owner's own apps, system apps included. Its default: SmartThings, the Google app, Smart suggestions, YouTube, YouTube Music, Android Auto and the Play Store. It needs Game mode on and Shizuku running.
+
+- **At Play** each listed app is stopped, kept from running in the background and moved to Android's most restricted standby group.
+- **Every 30 s** an app that has a process again is stopped again. **The second time in a session it is switched off** (`pm disable-user`) until the session ends. This last step has its own switch in Memory…, on by default; the first time it ever happens the app says so once, with the app's name and the way back.
+- **An app you have open on the screen is left alone,** and is not switched off any more in that session.
+- **Never touched:** the keyboard, the phone and SMS apps, the home screen, the WebView provider, accessibility services, notification listeners, the assistant in use, autofill, an always-on VPN, device admins and anything that runs as part of the system. If the phone's defaults cannot be read, Game mode stops no app at all in that session and the trace says which read failed.
+
+**Giving back.** What will be changed on an app is written to disk before it is changed, and leaves the record only when a later read shows it undone. Everything is given back at the session's end, at the app's start, when Shizuku comes up, when the app returns to the screen, at the next Play, and by Memory… › **Game mode: give back now**. While any app is switched off a notification names it, and `Download/F7/game-mode-switched-off.txt` lists it with the command that turns it back on.
+
+**The worst case, and its fix.** If the F7 app is ended while an app is switched off (Android's memory killer, a crash, a restart) and is not opened again with Shizuku running, that app stays off: the Google app, Android Auto or the Play Store. The fix is any of: start Shizuku and open GameNative F7; Settings › Apps › the app › **Enable**; or from a computer `adb shell pm enable --user 0 NAME`.
+
+**Look at after the first session in which an app was switched off:** the home screen. Whether One UI removes that app's widget or icon is not known, and no command puts a widget back. An app used off-screen (YouTube in a small window, music left playing, a voice request to the Google app) still counts as "came back": take it off the list, or turn the switch-off off, if you use it while playing.
+
+**Also:** the pipeline guard knows the build IDs of Turnip F7mem4 and F7mem5, so a change to either keeps `pipelines/`. A new permission, `RECEIVE_BOOT_COMPLETED`, lets the app post its notification again after a restart; its receiver is enabled only while an app is on record as switched off.
+
+**Version:** `versionName` 1.4.25, `versionCode` 54, the same signing key, on top of 0109. Checked: 0001–0110 apply on `c1dc119` with the same tree as the commit the patch was made from. 74 unit tests pass compiled alone; the type check against Android 16's jar is clean; a simulated phone passes 103 checks. An independent review of the first version found one fault that could leave an app switched off with no record, and 14 smaller ones; all but the parts listed above are fixed, and each fixed scenario fails again when its fix is taken out. Gradle has not built it and **nothing has run on the phone**: the command forms come from Android 16's code as LineageOS 23 has it [doc], not from Samsung's build. In the first session's `launch-trace.txt`, read the lines tagged "F7 game mode": "no app is stopped in this session, as the shell gave no reading of: …" means one read has another form on this phone.
+
 ## The fed heap in place stands alone, and geometry in place only where it can be, version 1.4.24: patch 0109 (17 Dec 2026)
 
 **Why.** Runner f7.5's final patches 0008 and 0009 ([kit/xbox-series/runner/README.md](../xbox-series/runner/README.md)) changed two of the switches 1.4.22 describes. This version corrects two preset texts and two notes; steps 1 and 2 of direct memory, back-pressure, the card heaps and the windows stay as they were.
