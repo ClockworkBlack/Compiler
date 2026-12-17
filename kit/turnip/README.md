@@ -166,7 +166,7 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 **What it logs** (to `turnip-memory.log`, lines starting `pipeline cache:`):
 
 - at the first compute pipeline: the disk cache on or off, its kind, its last two folders, and how many MB of its limit are used;
-- each compute shader compiled, with its time from entering `vkCreateComputePipelines` and the (Linux) thread that compiled it; after a compile of `TU_F7_CACHE_SYNC_MS` (default 500) or more, the thread waits for the disk cache's queue and says "written to disk (N KB)" or "NOT on disk";
+- each compute shader compiled, with its time from entering `vkCreateComputePipelines` and the thread that compiled it, by Linux ID and name (Wine writes a thread's Windows description, such as a Rust thread name, to its Linux name, up to 15 bytes); after a compile of `TU_F7_CACHE_SYNC_MS` (default 500) or more, the thread waits for the disk cache's queue and says "written to disk (N KB)" or "NOT on disk";
 - each load from the disk cache of 100 ms or more;
 - totals every 500 compute pipelines: from memory, from the disk cache, compiled.
 
@@ -174,9 +174,9 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 
 **What we expect.** "disk cache is on" with the limit near 512 MB, and the resolve shaders "compiled" this run and "written to disk"; then, on the next start, "loaded from the disk cache". If the next start compiles them again although they were written, the disk cache dropped or refused them (its limit, or the eviction that keeps it under the limit); if this run says "NOT on disk", the write is lost. If it says "OFF", the fast pipelines came from somewhere else, and the runner's blobs need VKD3D-Proton's per-pipeline cache (`VKD3D_SHADER_CACHE_PATH=0`).
 
-**Inside the create, or outside it?** The runner session reads in its code (f7.9, 17 Dec, 17:55 UTC) that its create-with-blob timer wraps the one `CreateComputePipelineState` call, and the longest was 36 ms, while the long stalls end at the millisecond of a Turnip upload [report]. So the 24 to 49 s compile may sit outside that call (vkd3d finishing a pipeline later, or a create the runner does not time). This line's time is measured from Turnip's own entry, so its end time minus its milliseconds gives the compile's start: laid beside the runner's create windows (runner f7.10, if built), it shows which call held the compile. Wine's thread IDs are not Linux thread IDs, so match by time.
+**Inside the create, or outside it?** The runner session reads in its code (f7.9, 17 Dec, 17:55 UTC) that its create-with-blob timer wraps the one `CreateComputePipelineState` call, and the longest was 36 ms, while the long stalls end at the millisecond of a Turnip upload [report]. So the 24 to 49 s compile may sit outside that call (vkd3d finishing a pipeline later, or a create the runner does not time). This line's time is measured from Turnip's own entry, so its end time minus its milliseconds gives the compile's start: laid beside the runner's create windows (runner f7.10, if built), it shows which call held the compile. Wine's thread IDs are not Linux thread IDs, so match by time, and by the thread's name where the runner names its threads.
 
-The first build, `F7mem9cache` (run 37), lacks the thread and the wording above; use `F7mem9b`.
+The first builds lack parts of this: `F7mem9cache` (run 37) the thread, `F7mem9b` (run 39) its name; use `F7mem9c`.
 
 **The pipelines stay.** Nothing here takes part in a cache key or changes compiled code, so it pins F7spill1's build ID like F7mem7names (`tu_build_id=477940b5621f205cd36cd817f3dc54ee13242f69`).
 
@@ -184,3 +184,5 @@ The first build, `F7mem9cache` (run 37), lacks the thread and the wording above;
 
 
 **Published (run 39, 17 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem9b-run39`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem9b.zip`, 2,682,576 bytes, SHA-256 `677238927a53334f65b9cd2dbe2d176b5e17e03db10250bd23096091f04bc197`. Downloaded and checked: `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"`, and the library holds 0009's lines with the thread. Install by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem9b**. **Not run on the phone.**
+
+**F7mem9b is replaced by F7mem9c** (the thread's name on the same lines); its record above stays for its hash.

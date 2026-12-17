@@ -1,14 +1,14 @@
-From 33e4c1c15267c5a2d2521685c50030ae836b0a85 Mon Sep 17 00:00:00 2001
+From bd0af0dbc19525c38895dc26872a683cce395fa6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Thu, 17 Dec 2026 18:00:26 +0000
+Date: Thu, 17 Dec 2026 18:07:49 +0000
 Subject: [PATCH] tu: say whether each compute pipeline's shader was loaded or
  compiled
 
 ---
- src/freedreno/vulkan/tu_pipeline.cc |   6 ++
- src/freedreno/vulkan/tu_shader.cc   | 153 ++++++++++++++++++++++++++++
+ src/freedreno/vulkan/tu_pipeline.cc |   6 +
+ src/freedreno/vulkan/tu_shader.cc   | 163 ++++++++++++++++++++++++++++
  src/freedreno/vulkan/tu_shader.h    |  11 ++
- 3 files changed, 170 insertions(+)
+ 3 files changed, 180 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
 index 3010de7479b..aede196f404 100644
@@ -35,14 +35,15 @@ index 3010de7479b..aede196f404 100644
        *creation_feedback->pPipelineCreationFeedback = pipeline_feedback;
        if (creation_feedback->pipelineStageCreationFeedbackCount > 0) {
 diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
-index 894720de6f0..9bd0306ceb0 100644
+index 894720de6f0..bfadd19f1fd 100644
 --- a/src/freedreno/vulkan/tu_shader.cc
 +++ b/src/freedreno/vulkan/tu_shader.cc
-@@ -6,10 +6,17 @@
+@@ -6,10 +6,18 @@
  #include "tu_shader.h"
  
  #include <initializer_list>
 +#include <sys/stat.h>
++#include <sys/prctl.h>
 +#include <sys/syscall.h>
 +#include <unistd.h>
  
@@ -56,7 +57,7 @@ index 894720de6f0..9bd0306ceb0 100644
  #include "util/macros.h"
  #include "util/mesa-blake3.h"
  #include "util/set.h"
-@@ -3763,6 +3770,152 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
+@@ -3763,6 +3771,161 @@ tu_f7_shader_census(const struct tu_shader *shader, const char *name)
                   v->branchstack, cs);
  }
  
@@ -156,6 +157,15 @@ index 894720de6f0..9bd0306ceb0 100644
 +   }
 +   const unsigned instrs = shader && shader->variant ?
 +      shader->variant->info.instrs_count : 0;
++   /* The thread's Linux name: Wine writes a thread's description (Rust's
++    * thread names, SetThreadDescription) to /proc/<pid>/task/<tid>/comm, up
++    * to 15 bytes, so this names the runner's thread. */
++   char tname[17] = "?";
++   if (source == 2 || ms >= 100) {
++      if (prctl(PR_GET_NAME, tname, 0, 0, 0) != 0)
++         snprintf(tname, sizeof(tname), "?");
++      tname[16] = '\0';
++   }
 +
 +   if (source == 2) {
 +      char disk[96] = "disk cache off";
@@ -186,13 +196,13 @@ index 894720de6f0..9bd0306ceb0 100644
 +      }
 +#endif
 +      tu_f7_mem_log("pipeline cache: CS key %s compiled in %lld ms from "
-+                    "entering vkCreateComputePipelines, on thread %ld (%u "
-+                    "instructions); %s", key, ms, (long) syscall(SYS_gettid),
-+                    instrs, disk);
++                    "entering vkCreateComputePipelines, on thread %ld \"%s\" "
++                    "(%u instructions); %s", key, ms,
++                    (long) syscall(SYS_gettid), tname, instrs, disk);
 +   } else if (source == 1 && ms >= 100) {
 +      tu_f7_mem_log("pipeline cache: CS key %s loaded from the disk cache in "
-+                    "%lld ms, on thread %ld (%u instructions)", key, ms,
-+                    (long) syscall(SYS_gettid), instrs);
++                    "%lld ms, on thread %ld \"%s\" (%u instructions)", key,
++                    ms, (long) syscall(SYS_gettid), tname, instrs);
 +   }
 +
 +   if (n % 500 == 0) {
