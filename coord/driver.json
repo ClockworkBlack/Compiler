@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:31Z",
+ "updated": "2026-12-18T00:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -188,35 +188,40 @@
   {
    "id": "speckle.vt-cap",
    "kind": "hypothesis",
-   "status": "open",
+   "status": "out",
    "owner": "runner",
    "title": "The type-105 signature's middle field 0xea60 is 60,000, a round number, not a flag word: most likely a cap the console applies, so it runs at most 60,000 threads (1,875 groups of 32) or 60,000 groups of the record's count each frame; the runner's guard (65,535 groups, 2.1 million threads) and the conversion (29 million threads) both run far more, skipping runs none",
    "evidence": [
     "MRD95",
-    "MRL62"
+    "MRD97",
+    "MRL62",
+    "MRL64"
    ],
    "expect": "With the record's count capped at the field, the dots near lights fade; wrong if they stay as with the guard",
-   "next": "speckle.run-vt-cap",
-   "updated": "2026-12-17T23:20Z"
+   "next": "Out 23:42 UTC: the cap took no dispatch; the two programs most likely go through the type-2 signature [2,0,0,0], not the type-105 one, so the 60,000 field is not theirs (MRL64)",
+   "updated": "2026-12-17T23:55Z"
   },
   {
    "id": "speckle.run-vt-cap",
    "kind": "run",
-   "status": "open",
+   "status": "done",
    "owner": "owner",
    "order": 3,
    "title": "After the alias-clear run: f7.14, LARP_F7_INDIRECT_CAP=threads on the two programs, INDIRECT_THREADS off; arm B (groups) only if A changes nothing",
    "evidence": [
+    "MRD97",
+    "MRD98",
     "MRO29",
     "WLD154"
    ],
    "expect": "The dots near lights fade and the two cost under 1 ms each; wrong if the dots stay (then speckle.vt-writer)",
-   "updated": "2026-12-17T23:26Z",
+   "updated": "2026-12-17T23:55Z",
    "switch": {
     "name": "LARP_F7_INDIRECT_CAP",
     "value": "threads:5ff1c28eb25904c0,715da27a0501263f",
     "build": "f7.14"
-   }
+   },
+   "next": "Done 23:42 UTC, cool: every program-info line reads 'from a clamped copy' (the guard); no conversion line; 0.36-1.65 ms each. Arm B (groups) would take nothing either. WHO_WRITES named the writers (MRD98)"
   },
   {
    "id": "memory.stream-deadlock",
@@ -230,6 +235,39 @@
    ],
    "next": "If it recurs in a play session, raise --stream-budget toward the automatic value as memory allows",
    "updated": "2026-12-17T23:31Z"
+  },
+  {
+   "id": "speckle.vt-generators",
+   "kind": "hypothesis",
+   "status": "lead",
+   "owner": "runner",
+   "title": "The two records' 28 million (0x1A80000 and up) are written on the card by the title's argument generators (Primary and IrradianceCache GenerateSchedulerDispatchArgs and GenerateAllocatorDispatchArgs, FirstFrameClear, ResetVirtualTable): a counter not reset, a size in bytes read as elements, or a mistranslated atomic in them gives the counts",
+   "evidence": [
+    "MRD98",
+    "MRL64"
+   ],
+   "expect": "Their program info shows an input that is a byte size or a growing counter; wrong if their inputs are small counts (then the generators' translation itself)",
+   "updated": "2026-12-17T23:55Z"
+  },
+  {
+   "id": "speckle.run-generators",
+   "kind": "run",
+   "status": "open",
+   "owner": "owner",
+   "order": 3,
+   "title": "f7.14 as the 23:42 run, LARP_F7_INDIRECT_CAP removed, LARP_F7_PROGRAM_INFO on the four generators and ResetVirtualTable; cool, unplugged; a minute in the world",
+   "switch": {
+    "name": "LARP_F7_PROGRAM_INFO",
+    "value": "dd300c5b7ad5fad2,00e6aef268b1ef81,75b2d419d73bf6e6,7f29f243f0128590,da2fdff4709c3189",
+    "build": "f7.14"
+   },
+   "evidence": [
+    "MRO30",
+    "MRD98"
+   ],
+   "expect": "Program-info lines name what each generator reads and its translation notes",
+   "updated": "2026-12-18T00:00Z",
+   "next": "F7_RUNLOG=1 rides on it (the fps session's P1; changes no picture)"
   }
  ]
 }
