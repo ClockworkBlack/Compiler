@@ -144,6 +144,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Checked.** 0111 sits on 0110 (1.4.25); 63 of 63 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest and F7GameModeRulesTest (new: `vkd3dBuild6IsKeyedAsBuild5`). Nothing has run on the phone. Do not use run 29 (`…-9325-run29`): it pinned the wrong form of the build stamp (kit/vkd3d/README.md, build 6).
 
+**Built** (1.4.25's 0110 and this 0111 together; 1.4.25 was never built alone) by workflow run 49993780454 (run 129, 17 Dec) from `bfdf7ba`: `GameNative-F7-1f1069b-app-modern-release.apk`, 169,870,587 bytes, SHA-256 `36a040a8e97241c21e8d0d02675b214f8abe60b3983c21ce76b548e70d9e7ae0`, signed with the F7 keystore (the workflow's signer check passed), handed over on `refs/builds/gamenative-f7` and to the owner. Its manifest holds versionName 1.4.26, `app.gamenative.f7` and the boot receiver of 0110. The first attempt failed before any code was compiled: Maven Central answered "too many requests" for the Shizuku library three times; the re-run passed every test step. Not run on the phone.
+
 ## Game mode keeps the heavy apps down, version 1.4.25: patch 0110 (17 Dec 2026)
 
 **Why.** In the runs of 17 Dec other apps, Android and the kernel held about 2.6 GB beside the game, while the game swapped. One session's trace showed SmartThings at 457 MB, the Google app at 437, Smart suggestions at 234 and YouTube at 182, and SmartThings came back and was stopped again four times: a stop alone does not hold [F7].
