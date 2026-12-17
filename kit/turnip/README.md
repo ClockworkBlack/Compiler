@@ -127,7 +127,7 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 
 `TU_F7_SHADER_CENSUS=0` turns it off, `2` logs every shader; `TU_F7_SHADER_CENSUS_MAX` caps the per-shader lines (4,000). Logging only: the compiler and its options are unchanged, so the build ID stays pinned and the saved pipelines load.
 
-**Matching the two programs.** VKD3D-Proton's hash and the runner's 16 digits are not known to be the same hash [inferred]: if a named line carries `715da27a0501263f` or `5ff1c28eb25904c0`, they are. If not, match by shape: runner f7.7's `LARP_F7_PROGRAM_INFO` line gives each program's numthreads and group counts (the runner session's work, so Turnip does not log dispatch sizes), and the compute lines here give the workgroup size.
+**Matching the two programs.** The names will not match: the runner's 16 digits are BLAKE3 over the title's own shader, before translation, and VKD3D-Proton's are FNV-1 over the runner's translation (the runner session, reading the runner's source, 17 Dec; chain-inbox SCD4). Match by shape: runner f7.7's `LARP_F7_PROGRAM_INFO` line gives each program's numthreads and group counts (the runner session's work, so Turnip does not log dispatch sizes), and the compute lines here give the workgroup size; each of the two is one dispatch a frame.
 
 **What to read.** For each of the two: 8 waves a core or more with no private stores or loads means registers are not the limit, so its cost is its work (group counts times the loop); few waves, or many stores and loads, means the compiler is the lever (register pressure, the spiller), which a driver change could move without touching the game.
 
