@@ -1,0 +1,841 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 07:29:08 +0000
+Subject: [PATCH 25/32] f7programs, draw, indirect: what a review of the four
+ program switches found (F7)
+
+Three major and three minor findings of a review of f7.7's switches,
+fixed; none of them bites with the variables unset, and with them unset
+nothing changes here: the clamp's source is byte for byte as before,
+and each hook is the one read of before (the two lines that say what a
+dispatch asks gain a second test behind it).
+
+LARP_F7_GUARD_DISPATCH=1 charged every indirect dispatch that runs as
+made to the list's clamp budget of 2^27 threads (a group counted as
+64), some 2.1 million groups: about 145 full-screen passes of 14,400
+groups, and the passes past it ran empty, the probe changing the
+picture it was meant to explain. Now with 1 nothing is charged: a
+dimension over 65,535 groups is cut to it and a dispatch over 2^20
+groups runs empty, as before, and nothing else. Programs named keep the
+rule of before (charged, empty past the budget). Why this way and not
+a budget of its own: a second budget is a second set of words per list
+with its own zeroing at each submission, mapped and on the card
+(HostList::budget, zero_card_budget, card_budget_out), and its own
+read-back; the clamp already takes flags in its constants and already
+compiles a bit in only where it is wanted (FINAL_GATHER). So the clamp
+gains one bit, 128, which no other test reads: with it a dispatch
+record costs nothing, and a group whose records cost nothing never runs
+one empty. The three lines that read it are added to the clamp's source
+only where the guard is 1 (or implied, below); where that source does
+not compile on the host's compiler, the clamp as ever is made, with a
+line, and the bit is ignored (charged as for named programs). The start
+line now also says the cost: a small dispatch and a global barrier each.
+
+LARP_F7_DROP_PROGRAMS and LARP_F7_DISPATCH_EVERY could leave unwritten
+an indirect record a dropped program writes, executed as made after
+it: the hazard crate::indirect is there for, which can end in a reset.
+Both start lines now say to pair them with LARP_F7_GUARD_DISPATCH on
+the programs that consume what they write. And where either names a
+program and LARP_F7_GUARD_DISPATCH names nothing, the guard is on as
+with its 1 (uncharged), said in a line of its own: "dispatch guard:
+LARP_F7_DROP_PROGRAMS or LARP_F7_DISPATCH_EVERY is set and
+LARP_F7_GUARD_DISPATCH names nothing, so every indirect dispatch that
+would run as the title made it is executed from a clamped copy of its
+records ... for a like-for-like figure make the baseline run with
+LARP_F7_GUARD_DISPATCH=1, or name the consumers in
+LARP_F7_GUARD_DISPATCH to guard those alone". For every such dispatch
+of the run, not only those of a list or frame with a drop: a consumer
+recorded on another thread before the first drop of the frame would
+slip past a narrower rule, and the named programs are dispatched every
+frame, so it would cover nearly as much. A program DROP_PROGRAMS names
+is not guarded, as its dispatch is dropped at the bind.
+
+LARP_F7_DISPATCH_EVERY took the count of presents for the frame's
+number, which stands still in a load, so a program in a frame it
+leaves out was dropped at every dispatch until the next present. Now a
+program is never dropped more than n - 1 times in a row: the next of
+its dispatches runs, whatever the frame (f7programs::pace, a count per
+program, one relaxed update per dispatch of a named program). With one
+dispatch a frame that is its phase alone; in a load it runs one in n;
+a program dispatched more than once a frame also runs one in n in the
+frames left out. A single dispatch in a frame left out is still
+dropped. The line says such a run: "this dispatch: run, in a frame
+whose number does not leave k over n, as the n-1 of its dispatches
+before it were dropped". Tests:
+f78_a_program_runs_while_the_present_count_stands_still,
+f78_with_one_dispatch_a_frame_the_pace_is_the_phase, and
+f78_the_uncharged_clamp_adds_one_test_and_its_bit_is_free (indirect).
+
+Minor: LARP_F7_PROGRAM_INFO decided under SEEN and then decoded the
+container, read title memory and logged a line of some KB under it; now
+the decision is under the lock and the rest without it, by the one
+thread whose look it is (SEEN is taken again to keep the line and the
+container's facts). What a dispatch asks, which takes the shadow's lock
+for an indirect one, is read only with LARP_F7_PROGRAM_INFO set. Its
+reads of title memory no longer go through host::read_into, which
+counts and logs a read in a buffer the card owns as a stale read: such
+a record or view is not read and the line says so ("lies in a buffer
+the card owns, so title memory is stale there: not read", "w=not read
+(in a buffer the card owns)"); the others are read with read_title.
+Also: invocations multiply saturating, and a variable of the four that
+is not Unicode is said, not taken silently as unset.
+---
+ crates/larp-gpu/src/draw.rs       |  20 +-
+ crates/larp-gpu/src/f7programs.rs | 365 ++++++++++++++++++++++++------
+ crates/larp-gpu/src/indirect.rs   |  70 +++++-
+ 3 files changed, 379 insertions(+), 76 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 80a4f74..d7dde04 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5411,8 +5411,9 @@ impl State {
+             once!("dispatch: dropped, with a graphics pipeline");
+             return;
+         }
+-        // F7 (f7.7 programs): what this dispatch asks, for the bind's line.
+-        if crate::f7programs::on() {
++        // F7 (f7.7 programs): what this dispatch asks, for the bind's line
++        // (`LARP_F7_PROGRAM_INFO`'s alone).
++        if crate::f7programs::on() && crate::f7programs::info_on() {
+             crate::f7programs::asked(crate::f7programs::Asked::Direct { counts: [x, y, z], threads });
+         }
+         if !self.bind(list, p, true) {
+@@ -9858,10 +9859,16 @@ impl State {
+             {
+                 // F7 (f7.7 guard): `LARP_F7_GUARD_DISPATCH`, a dispatch that would run as made is
+                 // executed from a clamped copy of its records, as the guard above; where the
+-                // clamp cannot be recorded, as made.
++                // clamp cannot be recorded, as made. With `1`, and the guard
++                // `LARP_F7_DROP_PROGRAMS` or `LARP_F7_DISPATCH_EVERY` imply, it charges nothing
++                // of the list's budget (f7.8), so that ordinary dispatches do not run empty.
+                 let count_arg = counter.as_ref().map(|(s, at)| (&s.buffer, s.offset(*at)));
+                 ran_compute = true;
+-                let bounded = crate::indirect::bound_guarded(list, (&args.buffer, offset), stride, max, count_arg);
++                let src = (&args.buffer, offset);
++                let bounded = match crate::f7programs::guard_uncharged() {
++                    true => crate::indirect::bound_guarded_uncharged(list, src, stride, max, count_arg),
++                    false => crate::indirect::bound_guarded(list, src, stride, max, count_arg),
++                };
+                 crate::f7programs::guarded(bounded.is_some());
+                 Some(bounded.map_or((None, offset, kind, stride), |(b, o)| (Some(b), o, kind, stride)))
+             } else {
+@@ -9904,8 +9911,9 @@ impl State {
+             };
+             self.last_sig = (sig_kind, sig_stride, Some(CachedSig(sig)));
+         }
+-        // F7 (f7.7 programs): what this dispatch asks, for the bind's line.
+-        if exec_kind == DISPATCH && crate::f7programs::on() {
++        // F7 (f7.7 programs): what this dispatch asks, for the bind's line
++        // (`LARP_F7_PROGRAM_INFO`'s alone: `writes_pending` takes a lock).
++        if exec_kind == DISPATCH && crate::f7programs::on() && crate::f7programs::info_on() {
+             crate::f7programs::asked(crate::f7programs::Asked::Indirect {
+                 record: arguments,
+                 records: max,
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index ad367f1..e9f9d76 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -46,8 +46,10 @@
+ //! - each view the program's used-resource list names, by root slot: its
+ //!   kind, buffer or texture, format, size, and for a buffer or constant
+ //!   view its first four words as title memory holds them
+-//!   (`crate::host::read_into`, which reads nothing it cannot), of the
+-//!   first [`WORDS_SAID`] such views.
++//!   (`crate::host::read_title`, which reads nothing it cannot; not in a
++//!   buffer the card owns, where title memory is stale, and with no count
++//!   among the stale reads: [`title_read`]), of the first [`WORDS_SAID`]
++//!   such views.
+ //!
+ //! The session watch's minute line gains, per named program, its
+ //! dispatches per 100 frames ([`figures`]): 100 is one a frame.
+@@ -66,7 +68,13 @@
+ //! between read what was there before, and the layer cannot tell the two
+ //! apart: a probe, not a setting. The frame's number is the count of
+ //! presents when the dispatch is translated, which for a list translated
+-//! behind the title can be the frame after.
++//! behind the title can be the frame after. That count stands still while
++//! nothing is presented (a load), so a program is never dropped more than
++//! n - 1 times in a row: the next of its dispatches runs, whatever the
++//! frame ([`pace`]). In a load it runs one dispatch in n, as in play; with
++//! one dispatch a frame that is its phase alone; a program dispatched
++//! more than once a frame also runs one in n in the frames left out. A
++//! single dispatch in a frame left out is still dropped.
+ //!
+ //! **`LARP_F7_DROP_PROGRAMS=<hash>[,<hash>...]`**: every dispatch of the
+ //! named compute programs is dropped, on the same path. The pipeline is
+@@ -77,7 +85,11 @@
+ //! only, where the host traces nothing).
+ //!
+ //! Both count, per named program, the dispatches run and dropped
+-//! ([`figures`]), and say a program's first drop once.
++//! ([`figures`]), and say a program's first drop once. A dropped program
++//! may write the record of a later indirect dispatch, which then holds
++//! what the memory held: unless `LARP_F7_GUARD_DISPATCH` is set, either
++//! variable guards every indirect dispatch that would run as made, as its
++//! `1` does (below); named there, the guard takes those programs alone.
+ //!
+ //! **`LARP_F7_GUARD_DISPATCH=1`**, or programs by hash: an indirect
+ //! dispatch that would be executed as the title made it is executed from
+@@ -91,12 +103,18 @@
+ //! console's structures, and with `LARP_F7_DROP_WALKS` those of the site
+ //! table): a record such a program would have written holds what the
+ //! memory held. The clamp leaves a record within its bounds as it is: a
+-//! dimension over 65,535 groups (Direct3D 12's own limit) is cut to it, a
+-//! dispatch of more than 2^20 groups runs empty, and so do those past the
+-//! list's budget of 2^27 threads, a group counted as 64 (with `1` every
+-//! indirect dispatch of a list is charged to it, with programs named only
+-//! theirs). Where the clamp cannot be recorded the dispatch runs as made,
+-//! and that is counted and said once.
++//! dimension over 65,535 groups (Direct3D 12's own limit) is cut to it and
++//! a dispatch of more than 2^20 groups runs empty. With programs named,
++//! their dispatches are also charged to the list's budget of 2^27 threads,
++//! a group counted as 64, and run empty past it, as the clamp's other
++//! records do. With `1` (and the guard `LARP_F7_DROP_PROGRAMS` or
++//! `LARP_F7_DISPATCH_EVERY` imply) nothing is charged: a list's ordinary
++//! dispatches, some 145 full-screen passes, would spend the budget, and
++//! those past it would run empty. For that the clamp is compiled with one
++//! more bit of its flags ([`guard_uncharged`], `crate::indirect`), only
++//! then. Each guarded dispatch costs a small dispatch of the layer's own
++//! and a global barrier. Where the clamp cannot be recorded the dispatch
++//! runs as made, and that is counted and said once.
+ //! Whether a record was in fact cut the layer cannot say (the clamp runs
+ //! on the card); `LARP_F7_PROGRAM_INFO` says what a record asks.
+ //!
+@@ -105,7 +123,7 @@
+ 
+ use std::cell::Cell;
+ use std::fmt::Write as _;
+-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+@@ -217,6 +235,20 @@ fn runs_in(frame: u64, n: u32, over: u32) -> bool {
+     frame % u64::from(n.max(1)) == u64::from(over)
+ }
+ 
++/// The pace of a program of `LARP_F7_DISPATCH_EVERY` with `n`: `row`, its
++/// dispatches dropped in a row so far; `phase`, whether the frame is one of
++/// its own ([`runs_in`]). Its dispatches dropped in a row after this one,
++/// and whether this one runs: in a frame of its own, yes; in a frame left
++/// out, no, unless n - 1 were dropped in a row before it. The count of
++/// presents, the frame's number, stands still while nothing is presented
++/// (a load), where every frame would otherwise be the one left out: so a
++/// program is never dropped more than n - 1 times in a row, and with one
++/// dispatch a frame it runs as its phase says.
++fn pace(row: u32, n: u32, phase: bool) -> (u32, bool) {
++    let runs = phase || row >= n.max(1) - 1;
++    (if runs { 0 } else { row + 1 }, runs)
++}
++
+ /// `LARP_F7_DROP_PROGRAMS` as it is written: programs by hash with commas
+ /// between, each once. `Ok(None)`: off. Anything else is an error.
+ fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+@@ -288,6 +320,9 @@ enum Verdict {
+     Run { n: u32, over: u32 },
+     /// `LARP_F7_DISPATCH_EVERY`: a frame it leaves out, dropped.
+     Left { n: u32, over: u32 },
++    /// `LARP_F7_DISPATCH_EVERY`: a frame it leaves out, run all the same,
++    /// as n - 1 of its dispatches in a row were dropped ([`pace`]).
++    Kept { n: u32, over: u32 },
+ }
+ 
+ impl Verdict {
+@@ -306,6 +341,11 @@ impl Verdict {
+             Self::Left { n, over } => format!(
+                 "; this dispatch: dropped, in a frame whose number does not leave {over} over {n} (LARP_F7_DISPATCH_EVERY)"
+             ),
++            Self::Kept { n, over } => format!(
++                "; this dispatch: run, in a frame whose number does not leave {over} over {n}, as the {} of its dispatches \
++                 before it were dropped (LARP_F7_DISPATCH_EVERY)",
++                n.max(1) - 1
++            ),
+         }
+     }
+ }
+@@ -328,11 +368,14 @@ struct Set {
+     /// dispatches run and dropped.
+     every: Vec<(u64, u32, u32)>,
+     every_counts: Vec<Counts>,
++    /// Per program, its dispatches dropped in a row ([`pace`]).
++    every_pace: Vec<AtomicU32>,
+     /// `LARP_F7_DROP_PROGRAMS`, and per program its dispatches dropped.
+     drop: Vec<u64>,
+     drop_counts: Vec<Counts>,
+-    /// `LARP_F7_GUARD_DISPATCH`, and the indirect dispatches it bounded
+-    /// and could not bound.
++    /// `LARP_F7_GUARD_DISPATCH`, or `1` where it is unset and
++    /// `LARP_F7_DROP_PROGRAMS` or `LARP_F7_DISPATCH_EVERY` names a program;
++    /// and the indirect dispatches it bounded and could not bound.
+     guard: Option<Guard>,
+     guarded: [AtomicU64; 2],
+ }
+@@ -372,11 +415,22 @@ fn set() -> Option<&'static Set> {
+     SET.get_or_init(init).as_ref()
+ }
+ 
++/// A variable of this module; one that is not Unicode is said and taken
++/// as unset.
++fn variable(name: &str) -> Option<String> {
++    let value = std::env::var_os(name)?;
++    let text = value.into_string().ok();
++    if text.is_none() {
++        tracing::warn!(variable = name, "program info: the variable is not Unicode and is off (f7.7 programs)");
++    }
++    text
++}
++
+ /// Reads the variables, and says each that is set once.
+ #[cold]
+ #[inline(never)]
+ fn init() -> Option<Set> {
+-    let info = match parse_info(std::env::var("LARP_F7_PROGRAM_INFO").ok().as_deref()) {
++    let info = match parse_info(variable("LARP_F7_PROGRAM_INFO").as_deref()) {
+         Ok(None) => None,
+         Ok(Some(info)) => {
+             tracing::info!(
+@@ -401,16 +455,20 @@ fn init() -> Option<Set> {
+             None
+         }
+     };
+-    let every = match parse_every(std::env::var("LARP_F7_DISPATCH_EVERY").ok().as_deref()) {
++    let every = match parse_every(variable("LARP_F7_DISPATCH_EVERY").as_deref()) {
+         Ok(None) => Vec::new(),
+         Ok(Some(every)) => {
+             tracing::info!(
+                 programs = %every_text(&every),
+                 "program dispatch: LARP_F7_DISPATCH_EVERY runs the named compute programs' dispatches only in the frames \
+                  whose number leaves what is said over their n, and drops them in the others where the pipeline is bound \
+-                 (untested). What they write then keeps what their last run wrote only where the title keeps the targets; \
+-                 a target that is the frame's own reads what was there before, and the layer cannot tell: a probe, not a \
+-                 setting"
++                 (untested). The frame's number is the count of presents, which stands still in a load, so no more than \
++                 n-1 of a program's dispatches in a row are dropped: the next runs, whatever the frame. What they write then keeps what \
++                 their last run wrote only where the title keeps the targets; a target that is the frame's own reads what \
++                 was there before, and the layer cannot tell: a probe, not a setting. Pair it with \
++                 LARP_F7_GUARD_DISPATCH on the programs that consume what they write: a record a dropped dispatch would \
++                 have written holds what the memory held, and executed as made it can hang the card; unless \
++                 LARP_F7_GUARD_DISPATCH is set, every indirect dispatch that would run as made is guarded, as with its 1"
+             );
+             every
+         }
+@@ -423,14 +481,17 @@ fn init() -> Option<Set> {
+             Vec::new()
+         }
+     };
+-    let drop = match parse_drop(std::env::var("LARP_F7_DROP_PROGRAMS").ok().as_deref()) {
++    let drop = match parse_drop(variable("LARP_F7_DROP_PROGRAMS").as_deref()) {
+         Ok(None) => Vec::new(),
+         Ok(Some(drop)) => {
+             tracing::info!(
+                 programs = %hashes(&drop),
+                 "program dispatch: LARP_F7_DROP_PROGRAMS drops every dispatch of the named compute programs where the \
+                  pipeline is bound (untested). The pipelines are made and the warm manifest is the same; what they would \
+-                 write is never written: a probe, not a setting"
++                 write is never written: a probe, not a setting. Pair it with LARP_F7_GUARD_DISPATCH on the programs that \
++                 consume what they write: a record a dropped program would have written holds what the memory held, and \
++                 executed as made it can hang the card; unless LARP_F7_GUARD_DISPATCH is set, every indirect dispatch \
++                 that would run as made is guarded, as with its 1"
+             );
+             drop
+         }
+@@ -443,9 +504,19 @@ fn init() -> Option<Set> {
+             Vec::new()
+         }
+     };
+-    let guard = match parse_guard(std::env::var("LARP_F7_GUARD_DISPATCH").ok().as_deref()) {
+-        Ok(None) => None,
+-        Ok(Some(guard)) => {
++    let asked = match parse_guard(variable("LARP_F7_GUARD_DISPATCH").as_deref()) {
++        Ok(asked) => asked,
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "dispatch guard: LARP_F7_GUARD_DISPATCH is not understood and is off (1, or programs' hashes of 16 hex \
++                 digits with commas between)"
++            );
++            None
++        }
++    };
++    let guard = match asked {
++        Some(guard) => {
+             let programs = match &guard {
+                 Guard::All => "every title compute program".to_owned(),
+                 Guard::Named(named) => hashes(named),
+@@ -453,38 +524,72 @@ fn init() -> Option<Set> {
+             tracing::info!(
+                 %programs,
+                 "dispatch guard: LARP_F7_GUARD_DISPATCH executes the indirect dispatches that would run as the title made \
+-                 them from a clamped copy of their records (untested): a dimension over 65,535 groups is cut to it, a \
+-                 dispatch over 2^20 groups runs empty, as do those past 2^27 threads in a list (a group counted as 64); a \
+-                 record within them is left as it is. Each costs one small dispatch of the layer's own"
++                 them from a clamped copy of their records (untested): a dimension over 65,535 groups is cut to it and a \
++                 dispatch over 2^20 groups runs empty; with programs named, so do theirs past 2^27 threads in a list (a \
++                 group counted as 64), with 1 nothing is charged to that budget. A record within them is left as it is. \
++                 Each costs one small dispatch of the layer's own and a global barrier"
+             );
+             Some(guard)
+         }
+-        Err(why) => {
+-            tracing::warn!(
+-                %why,
+-                "dispatch guard: LARP_F7_GUARD_DISPATCH is not understood and is off (1, or programs' hashes of 16 hex \
+-                 digits with commas between)"
++        None if !every.is_empty() || !drop.is_empty() => {
++            tracing::info!(
++                "dispatch guard: LARP_F7_DROP_PROGRAMS or LARP_F7_DISPATCH_EVERY is set and LARP_F7_GUARD_DISPATCH names \
++                 nothing, so every indirect dispatch that would run as the title made it is executed from a clamped copy \
++                 of its records, as with LARP_F7_GUARD_DISPATCH=1 (untested): a record a dropped program would have written \
++                 holds what the memory held. A dimension over 65,535 groups is cut to it and a dispatch over 2^20 groups \
++                 runs empty; nothing is charged to the list's budget. Each costs one small dispatch of the layer's own \
++                 and a global barrier, which a frame-rate figure includes: for a like-for-like figure make the \
++                 baseline run with LARP_F7_GUARD_DISPATCH=1, or name the consumers in LARP_F7_GUARD_DISPATCH to guard \
++                 those alone"
+             );
+-            None
++            Some(Guard::All)
+         }
++        None => None,
+     };
+     if info.is_none() && every.is_empty() && drop.is_empty() && guard.is_none() {
+         return None;
+     }
+     let every_counts = every.iter().map(|e| Counts::new(e.0, "LARP_F7_DISPATCH_EVERY")).collect();
++    let every_pace = every.iter().map(|_| AtomicU32::new(0)).collect();
+     let drop_counts = drop.iter().map(|&hash| Counts::new(hash, "LARP_F7_DROP_PROGRAMS")).collect();
+-    Some(Set { info, every, every_counts, drop, drop_counts, guard, guarded: [AtomicU64::new(0), AtomicU64::new(0)] })
++    Some(Set {
++        info,
++        every,
++        every_counts,
++        every_pace,
++        drop,
++        drop_counts,
++        guard,
++        guarded: [AtomicU64::new(0), AtomicU64::new(0)],
++    })
+ }
+ 
+-/// Whether `LARP_F7_GUARD_DISPATCH` bounds the indirect dispatches of the
++/// Whether `LARP_F7_PROGRAM_INFO` is set: what a dispatch asks
++/// ([`asked`]) is read only for its line.
++pub(crate) fn info_on() -> bool {
++    set().is_some_and(|s| s.info.is_some())
++}
++
++/// Whether the guard's clamps charge nothing of the list's budget: with
++/// `LARP_F7_GUARD_DISPATCH=1`, and the guard `LARP_F7_DROP_PROGRAMS` or
++/// `LARP_F7_DISPATCH_EVERY` imply (`crate::indirect`, which compiles its
++/// clamp with the bit that asks it only then).
++pub(crate) fn guard_uncharged() -> bool {
++    set().is_some_and(|s| s.guard == Some(Guard::All))
++}
++
++/// Whether `LARP_F7_GUARD_DISPATCH`, or the guard `LARP_F7_DROP_PROGRAMS`
++/// or `LARP_F7_DISPATCH_EVERY` imply, bounds the indirect dispatches of the
+ /// compute program `hash` (`crate::draw` `execute_indirect`, with a
+ /// variable of this module set, for a dispatch that would run as made).
++/// Not those of a program `LARP_F7_DROP_PROGRAMS` names.
+ pub(crate) fn guards(hash: &str) -> bool {
+-    let Some(guard) = set().and_then(|s| s.guard.as_ref()) else { return false };
+-    match guard {
+-        Guard::All => true,
+-        named => u64::from_str_radix(hash, 16).is_ok_and(|hash| named.takes(hash)),
+-    }
++    let Some(set) = set() else { return false };
++    let Some(guard) = set.guard.as_ref() else { return false };
++    let Ok(hash) = u64::from_str_radix(hash, 16) else { return *guard == Guard::All };
++    // A program `LARP_F7_DROP_PROGRAMS` names is dropped at the bind: its
++    // clamp would be work for nothing.
++    guard.takes(hash) && !set.drop.contains(&hash)
+ }
+ 
+ /// An indirect dispatch [`guards`] took: `bounded`, executed from the
+@@ -515,7 +620,7 @@ fn count(set: &Set, hash: u64, verdict: Verdict) {
+     let counts = match verdict {
+         Verdict::Free => return,
+         Verdict::Dropped => set.drop.iter().position(|&h| h == hash).map(|at| &set.drop_counts[at]),
+-        Verdict::Run { .. } | Verdict::Left { .. } => {
++        Verdict::Run { .. } | Verdict::Left { .. } | Verdict::Kept { .. } => {
+             set.every.iter().position(|e| e.0 == hash).map(|at| &set.every_counts[at])
+         }
+     };
+@@ -705,12 +810,19 @@ thread_local! {
+     static ASKED: Cell<Option<Asked>> = const { Cell::new(None) };
+ }
+ 
+-/// Before the bind of a dispatch (`crate::draw`, with a variable of this
+-/// module set): what it asks, for the line of [`bound`].
++/// Before the bind of a dispatch (`crate::draw`, with
++/// `LARP_F7_PROGRAM_INFO` set, [`info_on`]): what it asks, for the line of
++/// [`bound`].
+ pub(crate) fn asked(what: Asked) {
+     ASKED.set(Some(what));
+ }
+ 
++/// Why a record's counts are not in a line: title memory cannot be read
++/// there, or the record lies in a buffer the card owns, where title memory
++/// is stale ([`title_read`]).
++const NOT_READABLE: &str = "is not readable in title memory";
++const CARD_OWNS: &str = "lies in a buffer the card owns, so title memory is stale there: not read";
++
+ /// A dispatch as a line says it.
+ #[derive(Debug, Clone, PartialEq, Eq, Default)]
+ pub(crate) enum Said {
+@@ -724,8 +836,8 @@ pub(crate) enum Said {
+     },
+     Indirect {
+         /// The first record's three counts as title memory holds them;
+-        /// `None`: not readable.
+-        record: Option<[u32; 3]>,
++        /// else why they are not read ([`NOT_READABLE`], [`CARD_OWNS`]).
++        record: Result<[u32; 3], &'static str>,
+         at: u64,
+         records: u32,
+         stride: u32,
+@@ -749,7 +861,7 @@ fn groups_of(group: Option<[u32; 3]>, threads: [u32; 3]) -> [u32; 3] {
+ fn work(groups: [u32; 3], group: Option<[u32; 3]>) -> (u128, u128) {
+     let all = |n: [u32; 3]| n.iter().map(|&n| u128::from(n)).product::<u128>();
+     let groups = all(groups);
+-    (groups, groups * group.map_or(1, all))
++    (groups, groups.saturating_mul(group.map_or(1, all)))
+ }
+ 
+ /// What a line says of a named program's dispatch ([`line`]).
+@@ -800,12 +912,12 @@ pub(crate) fn line(f: &Facts) -> String {
+         Said::Indirect { record, at, records, stride, counted, how, copy } => {
+             let _ = write!(text, "; indirect dispatch, {how}: the record at {at:#x} ");
+             match record {
+-                Some(groups) => {
++                Ok(groups) => {
+                     text.push_str("reads ");
+                     counts(&mut text, *groups);
+                     text.push_str(" in title memory");
+                 }
+-                None => text.push_str("is not readable in title memory"),
++                Err(why) => text.push_str(why),
+             }
+             let _ = write!(
+                 text,
+@@ -1046,12 +1158,29 @@ fn container_facts(container: &[u8], stage: &str) -> (Vec<String>, String, Strin
+     (names, code, about)
+ }
+ 
++/// Title memory at `at` into `bytes`, where it lies in no buffer the card
++/// owns (`crate::regions`): there title memory is stale, and
++/// `crate::host::read_into` would count the read among the stale ones, a
++/// figure other work reads. `Err(())`: in such a buffer, not read; else
++/// whether it was readable.
++fn title_read(at: u64, bytes: &mut [u8]) -> Result<bool, ()> {
++    if at == 0 {
++        return Ok(false);
++    }
++    if crate::regions::touches_taken(at as usize, bytes.len()) {
++        return Err(());
++    }
++    Ok(crate::host::read_title(at as *const u8, bytes))
++}
++
+ /// The first four words at title address `at`, as a line says them; empty
+ /// where title memory cannot be read there.
+ fn words_at(at: u64) -> String {
+     let mut bytes = [0u8; 16];
+-    if at == 0 || !crate::host::read_into(at as *const u8, &mut bytes) {
+-        return String::new();
++    match title_read(at, &mut bytes) {
++        Ok(true) => {}
++        Ok(false) => return String::new(),
++        Err(()) => return " w=not read (in a buffer the card owns)".to_owned(),
+     }
+     let w: [u32; 4] =
+         std::array::from_fn(|i| u32::from_le_bytes([bytes[4 * i], bytes[4 * i + 1], bytes[4 * i + 2], bytes[4 * i + 3]]));
+@@ -1227,10 +1356,13 @@ fn said_of(asked: Option<Asked>, group: Option<[u32; 3]>) -> Said {
+         Some(Asked::Direct { counts, threads: false }) => Said::Direct { groups: counts, threads: None },
+         Some(Asked::Indirect { record, records, stride, counted, how, copy }) => {
+             let mut bytes = [0u8; 12];
+-            let read = record != 0 && crate::host::read_into(record as *const u8, &mut bytes);
+-            let counts = read.then(|| {
+-                std::array::from_fn(|i| u32::from_le_bytes([bytes[4 * i], bytes[4 * i + 1], bytes[4 * i + 2], bytes[4 * i + 3]]))
+-            });
++            let counts = match title_read(record, &mut bytes) {
++                Ok(true) => Ok(std::array::from_fn(|i| {
++                    u32::from_le_bytes([bytes[4 * i], bytes[4 * i + 1], bytes[4 * i + 2], bytes[4 * i + 3]])
++                })),
++                Ok(false) => Err(NOT_READABLE),
++                Err(()) => Err(CARD_OWNS),
++            };
+             Said::Indirect { record: counts, at: record, records, stride, counted, how, copy }
+         }
+     }
+@@ -1285,7 +1417,7 @@ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootAr
+     let verdict = if set.every.is_empty() && set.drop.is_empty() {
+         Verdict::Free
+     } else {
+-        verdict(hash, crate::queue::presented(), &set.drop, &set.every)
++        paced(set, hash, verdict(hash, crate::queue::presented(), &set.drop, &set.every))
+     };
+     count(set, hash, verdict);
+     if set.info.as_ref().is_some_and(|info| named(info, hash)) {
+@@ -1294,18 +1426,44 @@ pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootAr
+     verdict.dropped()
+ }
+ 
++/// A verdict of `LARP_F7_DISPATCH_EVERY`, by the program's [`pace`]: a
++/// frame left out keeps the dispatch where n - 1 of the program's
++/// dispatches in a row were dropped before it.
++fn paced(set: &Set, hash: u64, verdict: Verdict) -> Verdict {
++    let (Verdict::Run { n, over } | Verdict::Left { n, over }) = verdict else { return verdict };
++    let Some(row) = set.every.iter().position(|e| e.0 == hash).and_then(|at| set.every_pace.get(at)) else { return verdict };
++    let phase = matches!(verdict, Verdict::Run { .. });
++    let mut runs = phase;
++    let _ = row.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |was| {
++        let (next, run) = pace(was, n, phase);
++        runs = run;
++        Some(next)
++    });
++    match (phase, runs) {
++        (false, true) => Verdict::Kept { n, over },
++        _ => verdict,
++    }
++}
++
+ /// Counts a named program's dispatch and says its line where one is due.
++/// What is due is decided under `SEEN`; the container's facts, the reads
++/// and the line are made without it, by the one thread whose look it is.
+ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg, asked: Option<Asked>, verdict: Verdict) {
+-    let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+-    let seen = seen_of(&mut all, hash);
+-    seen.dispatches += 1;
+-    let now = Instant::now();
+-    if seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)) {
+-        return;
+-    }
+-    seen.looked = Some(now);
++    let (dispatches, made) = {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        let seen = seen_of(&mut all, hash);
++        seen.dispatches += 1;
++        let now = Instant::now();
++        if seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)) {
++            return;
++        }
++        seen.looked = Some(now);
++        (seen.dispatches, seen.container.clone())
++    };
++    let first = made.is_none();
+     let (names, code, container) =
+-        seen.container.get_or_insert_with(|| container_facts(stage.shader.container(), stage.shader.stage)).clone();
++        made.unwrap_or_else(|| container_facts(stage.shader.container(), stage.shader.stage));
++    let kept = first.then(|| (names.clone(), code.clone(), container.clone()));
+     let numthreads = stage.translated().threads;
+     let host = HOST.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|h| h.0 == hash).map(|h| (h.1, h.2));
+     let facts = Facts {
+@@ -1321,11 +1479,18 @@ fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg
+         bound: bound_text(stage, root),
+     };
+     let text = line(&facts);
+-    if text == seen.line {
+-        return;
++    {
++        let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        let seen = seen_of(&mut all, hash);
++        if let Some(kept) = kept {
++            seen.container.get_or_insert(kept);
++        }
++        if text == seen.line {
++            return;
++        }
++        seen.line = text.clone();
+     }
+-    tracing::info!("{text}; dispatches of it bound since the start: {}{}", seen.dispatches, verdict.said());
+-    seen.line = text;
++    tracing::info!("{text}; dispatches of it bound since the start: {dispatches}{}", verdict.said());
+ }
+ 
+ /// When the figures were last made, at which frame, and what they were.
+@@ -1543,6 +1708,68 @@ mod tests {
+         );
+     }
+ 
++    /// Each dispatch of one program at the frames `frames`, by [`pace`]
++    /// from the start: whether it runs.
++    fn paced_runs(frames: &[u64], n: u32, over: u32) -> Vec<bool> {
++        let mut row = 0;
++        frames
++            .iter()
++            .map(|&frame| {
++                let (next, runs) = pace(row, n, runs_in(frame, n, over));
++                row = next;
++                runs
++            })
++            .collect()
++    }
++
++    #[test]
++    fn f78_a_program_runs_while_the_present_count_stands_still() {
++        // A load: the count of presents stands at 7, a frame program 0 of
++        // n = 3 leaves out. Every third dispatch runs, never more than two
++        // dropped in a row.
++        assert!(!runs_in(7, 3, 0));
++        assert_eq!(paced_runs(&[7; 9], 3, 0), [false, false, true, false, false, true, false, false, true]);
++        assert_eq!(paced_runs(&[7; 4], 2, 0), [false, true, false, true]);
++        // In a frame of its own, every dispatch runs.
++        assert_eq!(paced_runs(&[9; 4], 3, 0), [true; 4]);
++        // n = 60: 59 dropped, then one runs.
++        let load = paced_runs(&[61; 120], 60, 0);
++        assert_eq!(load.iter().filter(|&&r| r).count(), 2);
++        assert!(load[59] && load[119]);
++        // Whatever the frames: never more than n - 1 dropped in a row.
++        let rare: Vec<u64> = (0..40).map(|k| 1 + 4 * k).collect();
++        assert!(rare.iter().all(|&f| !runs_in(f, 2, 0)));
++        assert_eq!(paced_runs(&rare, 2, 0), (0..40).map(|k| k % 2 == 1).collect::<Vec<_>>());
++        assert_eq!(pace(0, 3, false), (1, false));
++        assert_eq!(pace(2, 3, false), (0, true));
++        assert_eq!(pace(1, 3, true), (0, true));
++        assert_eq!(
++            Verdict::Kept { n: 3, over: 0 }.said(),
++            "; this dispatch: run, in a frame whose number does not leave 0 over 3, as the 2 of its dispatches before it \
++             were dropped (LARP_F7_DISPATCH_EVERY)"
++        );
++        assert!(!Verdict::Kept { n: 3, over: 0 }.dropped());
++    }
++
++    #[test]
++    fn f78_with_one_dispatch_a_frame_the_pace_is_the_phase() {
++        let frames: Vec<u64> = (0..120).collect();
++        for (n, over) in [(2, 0), (2, 1), (3, 2), (60, 0), (60, 59)] {
++            let phase: Vec<bool> = frames.iter().map(|&f| runs_in(f, n, over)).collect();
++            assert_eq!(paced_runs(&frames, n, over), phase, "{n} {over}");
++        }
++        // A frame left out now and then without a dispatch of it: still
++        // its phase.
++        let frames: Vec<u64> = (0..120).filter(|f| f % 15 != 0).collect();
++        let phase: Vec<bool> = frames.iter().map(|&f| runs_in(f, 3, 1)).collect();
++        assert_eq!(paced_runs(&frames, 3, 1), phase);
++        // Two a frame, n = 3: in the frames left out one in three runs.
++        assert_eq!(
++            paced_runs(&[0, 0, 1, 1, 2, 2, 3, 3], 3, 0),
++            [true, true, false, false, true, false, true, true]
++        );
++    }
++
+     #[test]
+     fn a_mark_names_its_compute_program() {
+         assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
+@@ -1727,7 +1954,7 @@ mod tests {
+         f.bound.clear();
+         f.host = host_text(None);
+         f.said = Said::Indirect {
+-            record: Some([70000, 1, 1]),
++            record: Ok([70000, 1, 1]),
+             at: 0x9_a2dc_fef0,
+             records: 1,
+             stride: 12,
+@@ -1746,7 +1973,7 @@ mod tests {
+              slot: nothing its used-resource list names"
+         );
+         f.said = Said::Indirect {
+-            record: None,
++            record: Err(NOT_READABLE),
+             at: 0x1000,
+             records: 4,
+             stride: 16,
+diff --git a/crates/larp-gpu/src/indirect.rs b/crates/larp-gpu/src/indirect.rs
+index b2ad728..64ee9fc 100644
+--- a/crates/larp-gpu/src/indirect.rs
++++ b/crates/larp-gpu/src/indirect.rs
+@@ -396,7 +396,45 @@ fn make() -> windows::core::Result<Clamp> {
+ }
+ 
+ fn make_for(device: &ID3D12Device) -> windows::core::Result<Clamp> {
+-    make_from(device, &clamp_source(SPLIT))
++    let source = clamp_source(SPLIT);
++    // F7 (f7.8 guard): with `LARP_F7_GUARD_DISPATCH=1`, or the guard
++    // `LARP_F7_DROP_PROGRAMS` or `LARP_F7_DISPATCH_EVERY` imply, the clamp
++    // also takes [`UNCHARGED`]; else its source is as ever. Where that
++    // does not compile, the clamp as ever, whose records the bit leaves
++    // charged.
++    if crate::f7programs::guard_uncharged() {
++        match make_from(device, &uncharged_source(&source)) {
++            Ok(clamp) => return Ok(clamp),
++            Err(e) => tracing::warn!(
++                error = %e,
++                "dispatch guard: the clamp with records that charge nothing did not compile: the guard's records are \
++                 charged to the list's budget, as those of programs named in LARP_F7_GUARD_DISPATCH"
++            ),
++        }
++    }
++    make_from(device, &source)
++}
++
++/// F7 (f7.8 guard): a bit of the clamp's `has_count` that only the source
++/// of [`uncharged_source`] reads (no other bit of it is 128): a dispatch
++/// record that charges nothing of the list's budget, so only its own
++/// bounds (65,535 groups a dimension, 2^20 a dispatch) cut it.
++const UNCHARGED: u32 = 128;
++
++/// The line of the clamp's source after which [`uncharged_source`] adds its
++/// test.
++const CHARGED: &str = "        cost = g.x * g.y * g.z * 64u;\n";
++
++/// What [`uncharged_source`] adds behind [`CHARGED`]: the test of
++/// [`UNCHARGED`].
++const UNCHARGED_TEST: &str =
++    "        if ((has_count & 128u) != 0u) {\n            cost = 0u;\n        }\n";
++
++/// The clamp's source with [`UNCHARGED`]: a dispatch record with the bit
++/// costs nothing (a group whose records cost nothing never runs one
++/// empty). `source` unchanged where the line is not in it.
++fn uncharged_source(source: &str) -> String {
++    source.replacen(CHARGED, &format!("{CHARGED}{UNCHARGED_TEST}"), 1)
+ }
+ 
+ /// The clamp compiled from `source`.
+@@ -761,6 +799,23 @@ pub(crate) fn bound_guarded(
+     clamp_into_at(list, c, (&dst, at), budget, src, count, spec, 0).then_some((dst, at))
+ }
+ 
++/// F7 (f7.8 guard): [`bound_guarded`] whose records charge nothing of the
++/// list's budget ([`UNCHARGED`]), where the clamp was compiled to read the
++/// bit (`crate::f7programs::guard_uncharged`); else they are charged.
++pub(crate) fn bound_guarded_uncharged(
++    list: &HostList,
++    src: (&ID3D12Resource, u64),
++    stride: u32,
++    records: u32,
++    count: Option<(&ID3D12Resource, u64)>,
++) -> Option<(ID3D12Resource, u64)> {
++    let spec = (2, stride, records);
++    let bytes = validate_layout(spec, src.1, count.map(|(_, off)| off))?;
++    let (c, budget) = (clamp()?, list.budget()?);
++    let (dst, at) = list.indirect_slot(bytes)?;
++    clamp_into_at(list, c, (&dst, at), budget, src, count, spec, UNCHARGED).then_some((dst, at))
++}
++
+ /// Whether an indirect dispatch of program `hash` is executed as the title
+ /// made it, and why: every program but those of [`OVER`].
+ pub(crate) fn bounded(hash: &str) -> Option<Bound> {
+@@ -1037,6 +1092,19 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f78_the_uncharged_clamp_adds_one_test_and_its_bit_is_free() {
++        let source = clamp_source(SPLIT);
++        assert_eq!(source.matches(CHARGED).count(), 1);
++        let uncharged = uncharged_source(&source);
++        assert_eq!(uncharged.len(), source.len() + UNCHARGED_TEST.len());
++        assert!(uncharged.contains(&format!("{CHARGED}{UNCHARGED_TEST}")));
++        assert!(UNCHARGED_TEST.contains(&format!("(has_count & {UNCHARGED}u) != 0u")));
++        // No other bit of `has_count` is 128.
++        assert!(!source.contains("128u) != 0") && !source.contains("& 128u"));
++        assert_eq!(UNCHARGED & (1 | IN_PARTS | 8 | 48 | 64), 0);
++    }
++
+     #[test]
+     fn split_records_fit_the_host_signature_and_scratch() {
+         assert_eq!(PART, 65_535);
+-- 
+2.43.0
+

@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:23:53 +0000
+Subject: [PATCH 30/32] f7programs: the two virtual-table updates guarded by
+ default, LARP_F7_GUARD_DISPATCH=0 off (F7)
+
+On the phone the indirect records of 715da27a0501263f
+(CS_Primary_UpdateVirtualTable) and 5ff1c28eb25904c0
+(CS_IrradianceCache_UpdateVirtualTable) asked for far more groups than any
+target holds: about 900 ms a frame each as made, 4 ms through the clamp,
+with the picture unchanged (17 Dec 07:27 and 07:35 UTC). With the variable
+unset and nothing dropped, the two are guarded as if named; 0 runs them as
+made, and 1 or programs replace the default.
+---
+ crates/larp-gpu/src/f7programs.rs | 34 ++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 29f673a..7e4d52c 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -289,6 +289,14 @@ fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+     Ok(Some(drop))
+ }
+ 
++/// F7 (f7.8): the compute programs guarded when `LARP_F7_GUARD_DISPATCH` is
++/// unset and nothing is dropped: `715da27a0501263f`
++/// (CS_Primary_UpdateVirtualTable) and `5ff1c28eb25904c0`
++/// (CS_IrradianceCache_UpdateVirtualTable), whose records ran away on the
++/// phone (17 Dec 07:27 and 07:35 UTC: about 900 ms a frame each as made,
++/// 4 ms guarded).
++const DEFAULT_GUARDED: &[u64] = &[0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0];
++
+ /// `LARP_F7_GUARD_DISPATCH` as it is written ([`parse_guard`]).
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ enum Guard {
+@@ -534,7 +542,21 @@ fn init() -> Option<Set> {
+             Vec::new()
+         }
+     };
+-    let asked = match parse_guard(variable("LARP_F7_GUARD_DISPATCH").as_deref()) {
++    let guard_said = variable("LARP_F7_GUARD_DISPATCH");
++    let asked = match parse_guard(guard_said.as_deref()) {
++        // F7 (f7.8): unset, and with nothing dropped, the two programs whose records ran away on
++        // the phone are guarded by default ([`DEFAULT_GUARDED`]); `0` turns it off.
++        Ok(None) if guard_said.is_none() && every.is_empty() && drop.is_empty() => {
++            tracing::info!(
++                programs = %hashes(DEFAULT_GUARDED),
++                "dispatch guard: by default (f7.8), the indirect dispatches of the two virtual-table updates \
++                 (CS_Primary_UpdateVirtualTable, CS_IrradianceCache_UpdateVirtualTable) are executed from a clamped copy of \
++                 their records: on the phone their records asked for far more groups than any target holds and each took \
++                 about 900 ms a frame, 4 ms guarded, with the picture unchanged. LARP_F7_GUARD_DISPATCH=0 runs them as made; \
++                 setting it to 1 or to programs replaces this"
++            );
++            Some(Guard::Named(DEFAULT_GUARDED.to_vec()))
++        }
+         Ok(asked) => asked,
+         Err(why) => {
+             tracing::warn!(
+@@ -545,7 +567,9 @@ fn init() -> Option<Set> {
+             None
+         }
+     };
++    let defaulted = guard_said.is_none() && asked.is_some();
+     let guard = match asked {
++        Some(guard) if defaulted => Some(guard),
+         Some(guard) => {
+             let programs = match &guard {
+                 Guard::All => "every title compute program".to_owned(),
+@@ -1978,6 +2002,14 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn f78_the_default_guard_names_the_two_virtual_table_updates() {
++        let guard = Guard::Named(DEFAULT_GUARDED.to_vec());
++        assert!(guard.takes(0x715d_a27a_0501_263f) && guard.takes(0x5ff1_c28e_b259_04c0));
++        assert_eq!(DEFAULT_GUARDED.len(), 2);
++        assert_eq!(hashes(DEFAULT_GUARDED), "715da27a0501263f,5ff1c28eb25904c0");
++    }
++
+     #[test]
+     fn guard_takes_every_program_or_those_named() {
+         for off in [None, Some(""), Some("0"), Some("off"), Some("no")] {
+-- 
+2.43.0
+
