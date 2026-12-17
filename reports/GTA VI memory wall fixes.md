@@ -114,7 +114,21 @@ Change `--card-budget 4500` to `--card-budget 3500` under **Launch arguments…*
 
 ### Setting 4: the title's own quality block, in `settings.ini`
 
-The game's menu › **Files… (edit, copy, paste, .ini editor)** › the runner's data folder › the title's folder (eight hex digits) › `settings.ini`. Under `[untested]` set to low: `directional_shadow_quality`, `local_shadow_quality`, `reflection_quality`, `volumetrics_quality`, `water_quality`, and lower `decoration_resolution_shift`, `hair_gpu_memory_budget` and `vehicle_hd_count`; under `[picture]` lower `draw_scale`, `crowd_density` and `traffic_density`. Set them before the start: some are read only then. **We expect** "texture objects", 800 to 910 MB at a 640×368 picture, to fall by about 300 MB, the one figure on record [report] [other: a GTX 1050 Ti 4 GB laptop on Windows, Legacy v0.8.6, 5.1 to 4.8 GB] ([vodka-legacy issue 147](https://github.com/cgz12345/vodka-legacy/issues/147)). **Proved wrong if** that pool does not move; the runner's own source says these keys' effect on a host is unknown.
+The file is `A:\vodka-data\7952987A\settings.ini`. The 00:58 run's runner read it as "12 of 120 options set", none of them under `[untested]` [F7]. To change it: the game's menu › **Files… (edit, copy, paste, .ini editor)** › **Place ▾** › **A:** › `vodka-data` › `7952987A` › tap `settings.ini`. Set the keys before the start, since some are read only then.
+
+The keys and values below are as Vodka Legacy v0.8.5 spells them (`larp-game/src/settings.rs`) [doc]. Some keys were renamed, and an old name still loads (`decoration_resolution_shift` is now `decoration_texture_shift`). This report's earlier `[picture]` keys `draw_scale`, `crowd_density` and `traffic_density` are upstream Vodka 0.7.0's; v0.8.5 has none of them. Under `[untested]` set:
+
+- the shadow, reflection, volumetric, water, particle, decal, tree, hair and surface qualities to `low`;
+- the matching switches to `off`;
+- `decoration_texture_shift = 2`;
+- `vehicle_hd_count = 1`;
+- `water_reflection_res_x = 256` and `water_reflection_res_y = 128`;
+- `object_detail_distance = 0.75` and `grass_lod = 0.5`;
+- `small_cull_threshold = 1`.
+
+The block the owner can paste is in the 17 Dec answer and in staged MRD32.
+
+**We expect** "texture objects", 800 to 910 MB at a 640×368 picture, to fall by about 300 MB. That is the one figure on record [report] [other: a GTX 1050 Ti 4 GB laptop on Windows, Legacy v0.8.6, 5.1 to 4.8 GB] ([vodka-legacy issue 147](https://github.com/cgz12345/vodka-legacy/issues/147)). The distance keys should also cut draws a frame (2,155 to 12,125 in the world) and the streamed pools [inferred]. **Proved wrong if** those pools and the draw count do not move. The runner's own source says these keys' effect on a host is unknown.
 
 ### Setting 5: the small upload switches, as one run
 
