@@ -136,6 +136,14 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## The swap pressure for the runner and how the kernel pages, version 1.4.21: patch 0106 (17 Dec 2026)
+
+**Why.** The 22:37 UTC run of 16 Dec was paging-bound: about 280 MB a second read back from swap in the world, a median 0.7 fps, then the kill [F7]. The memory report's P6 slows the runner's streaming when swap read-back rises; its runner half is runner build f7.5's `LARP_F7_BACKPRESSURE=1` (the runner session's), this is the app's half. And the report's Measure 1 needed adb for the kernel's paging settings.
+
+**What it does.** For a LARP runner (`vodka*.exe`, `larp*.exe`) the app sets `LARP_F7_PRESSURE_FILE` to `f7-pressure.txt` in `LARP_DATA_DIR` (here `A:\vodka-data\f7-pressure.txt`) and writes one line to it once a second, renamed into place: `v1 seq=… age_ms=0 level=0..3 swapin_mbs=… swapout_mbs=… refault_file_mbs=… avail_mb=…`. Level 1, 2 and 3 start at 30, 100 and 200 MB/s read back from swap, or under 1,500, 900 and 600 MB available, over the last 3 s; it rises at once and falls one step after 5 s calm. The trace gets `F7 mem pressure` at each change of level. A runner without the reader ignores the file. The container's own `LARP_F7_PRESSURE_FILE` wins; `0` turns it off. At the start the trace also gets `F7 mem paging`: lru_gen and its `min_ttl_ms`, `swappiness`, zram's `mm_stat` and `bd_stat`, and whether KSM exists, read by the app or through Shizuku (the shell can read these, not change them).
+
+**Version:** `versionName` 1.4.21, `versionCode` 50, the same signing key, on top of 0105 (1.4.20, the runner session's: the F7mem1k driver entry and the direct-memory presets; its section is on that session's branch). Checked: 0104–0106 apply on 0103 with the same tree as the patch branch; `F7MemoryRules.kt` with its tests, compiled alone with Kotlin 2.1.21, passes 27 tests (four new). `F7Memory.kt` and `F7Runner.kt` need the app's classes and are checked by the workflow's unit-test run.
+
 ## The pipeline guard keys on the driver's build ID, version 1.4.19: patch 0104 (16 Dec 2026)
 
 **Why.** The run of 16 Dec 23:47 UTC on Turnip F7mem1k found the driver's folder name changed from F7spill1 and removed the runner's `pipelines/` (3,707 files) [F7, chain-inbox MRD17], though F7mem1k was built with F7spill1's build ID so that its pipeline cache UUID, and so its pipelines, are F7spill1's. Patch 0086's guard keyed the cache on the folder's name (MRD20).
