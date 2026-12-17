@@ -90,7 +90,7 @@ The next run, at 18:57 UTC, showed it: 3,281 pipelines loaded from their blobs a
 
 **The pipelines stay.** The floor sets only the size of the buffer and the registers written when a shader is uploaded, which happens for cached shaders too; no compiled shader changes. So F7mem2 pins F7spill1's build ID, as F7mem1k does, and the saved blobs load.
 
-**Checks at the desk.** Applies after 0001–0003 on Banners-AIO r2's tree (Mesa `3ce7068f30`); `tu_shader.cc` and `tu_device.cc` compile for a Linux host. Not run on a device.
+**Checks at the desk.** Applies after 0001–0003 on Banners-AIO r2's tree (Mesa `3ce7068f30`); `tu_shader.cc` and `tu_device.cc` compile for a Linux host with no warning. Its helper sits beside 0003's code in `tu_device.cc`: a first version put it in `tu_shader.cc`, where the A8xx series changes the lines around it, and run 15 stopped there. Not run on a device.
 
 **What to expect.** `pvtmem` 240 MB in the world, not 396; no `pvtmem` growth lines after the floor lines. If a shader ever needs more than the floor, the stock growth goes on from there. `cs` flat after the load means the creep was slow retirement; still climbing with `freed` far below `made` means command streams are kept.
 

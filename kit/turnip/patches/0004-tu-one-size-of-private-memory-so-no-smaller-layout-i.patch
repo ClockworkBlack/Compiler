@@ -29,25 +29,45 @@ The census line also counts command-stream buffer objects made and
 freed, to show whether the 0.8 MB/s growth of that kind is a leak or a
 pool that is reused.
 ---
- src/freedreno/vulkan/tu_device.cc | 10 ++++++--
- src/freedreno/vulkan/tu_device.h  |  2 ++
- src/freedreno/vulkan/tu_shader.cc | 39 ++++++++++++++++++++++++++++++-
- 3 files changed, 48 insertions(+), 3 deletions(-)
+ src/freedreno/vulkan/tu_device.cc | 30 ++++++++++++++++++++++++++++--
+ src/freedreno/vulkan/tu_device.h  |  6 ++++++
+ src/freedreno/vulkan/tu_shader.cc | 19 ++++++++++++++++++-
+ 3 files changed, 52 insertions(+), 3 deletions(-)
 
 diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
-index 6baa5ea53f3..a181a83268d 100644
+index 6baa5ea53f3..b22a7fff0db 100644
 --- a/src/freedreno/vulkan/tu_device.cc
 +++ b/src/freedreno/vulkan/tu_device.cc
-@@ -4677,6 +4677,8 @@ tu_f7_mem_count(struct tu_device *dev, const char *name, uint64_t size,
+@@ -4677,6 +4677,28 @@ tu_f7_mem_count(struct tu_device *dev, const char *name, uint64_t size,
     enum tu_f7_mem_kind kind = tu_f7_mem_kind_of(name);
     p_atomic_add(&dev->f7_mem.bytes[kind], sign * (int64_t) align64(size, 4096));
     p_atomic_add(&dev->f7_mem.count[kind], sign);
 +   if (sign > 0)
 +      p_atomic_inc(&dev->f7_mem.made[kind]);
++}
++
++/* F7 (kit/turnip patch 0004): the size, in bytes a fiber, at which a device's
++ * first private-memory layout of each kind is made. TU_F7_PVTMEM is
++ * "WAVE:FIBER" (bytes a fiber, e.g. 4096:2048, the default), or 0 for the
++ * stock growth from the first shader's need.
++ */
++uint32_t
++tu_f7_pvtmem_floor(bool per_wave)
++{
++   uint32_t wave = 4096, fiber = 2048;
++   const char *env = getenv("TU_F7_PVTMEM");
++   if (env && *env) {
++      char *end = NULL;
++      unsigned long w = strtoul(env, &end, 10);
++      unsigned long f = (end && *end == ':') ? strtoul(end + 1, NULL, 10) : w;
++      wave = (uint32_t) MIN2(w, 65536ul);
++      fiber = (uint32_t) MIN2(f, 65536ul);
++   }
++   return per_wave ? wave : fiber;
  }
  
  void
-@@ -4784,13 +4786,17 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+@@ -4784,13 +4806,17 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
  
     tu_f7_mem_log("%.1f s: %lld MB in %d BOs (peak %lld MB), MB/BOs by kind: %s; "
                   "pipeline pieces live %lld MB in %d; pvtmem a fiber: "
@@ -68,7 +88,7 @@ index 6baa5ea53f3..a181a83268d 100644
  
  struct tu_debug_bos_entry {
 diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
-index 3457c46d7bd..d5c84d9568e 100644
+index 3457c46d7bd..f6f5a28f6c3 100644
 --- a/src/freedreno/vulkan/tu_device.h
 +++ b/src/freedreno/vulkan/tu_device.h
 @@ -329,6 +329,8 @@ enum tu_f7_mem_kind {
@@ -80,38 +100,22 @@ index 3457c46d7bd..d5c84d9568e 100644
     /* What pipeline_suballoc's pieces hold now, against its BOs' size. */
     int64_t pipeline_live;
     int32_t pipeline_pieces;
+@@ -763,6 +765,10 @@ tu_f7_mem_report(struct tu_device *dev, bool now);
+ void
+ tu_f7_mem_log(const char *fmt, ...) PRINTFLIKE(1, 2);
+ 
++/* F7 patch 0004: the floor of a private-memory layout, in bytes a fiber. */
++uint32_t
++tu_f7_pvtmem_floor(bool per_wave);
++
+ void
+ tu_dump_bo_init(struct tu_device *dev, struct tu_bo *bo);
+ void
 diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
-index 346443e5ff5..3c72d38f5fb 100644
+index 346443e5ff5..5fd69c02d79 100644
 --- a/src/freedreno/vulkan/tu_shader.cc
 +++ b/src/freedreno/vulkan/tu_shader.cc
-@@ -3133,6 +3133,26 @@ tu6_emit_variant(struct tu_cs *cs,
-    tu6_emit_xs_constants(cs, stage, xs, binary_iova);
- }
- 
-+/* F7 (kit/turnip patch 0004): the size, in bytes a fiber, at which a device's
-+ * first private-memory layout of each kind is made. TU_F7_PVTMEM is
-+ * "WAVE:FIBER" (bytes a fiber, e.g. 4096:2048, the default), or 0 for the
-+ * stock growth from the first shader's need.
-+ */
-+static uint32_t
-+tu_f7_pvtmem_floor(bool per_wave)
-+{
-+   uint32_t wave = 4096, fiber = 2048;
-+   const char *env = getenv("TU_F7_PVTMEM");
-+   if (env && *env) {
-+      char *end = NULL;
-+      unsigned long w = strtoul(env, &end, 10);
-+      unsigned long f = (end && *end == ':') ? strtoul(end + 1, NULL, 10) : w;
-+      wave = (uint32_t) MIN2(w, 65536ul);
-+      fiber = (uint32_t) MIN2(f, 65536ul);
-+   }
-+   return per_wave ? wave : fiber;
-+}
-+
- static VkResult
- tu_setup_pvtmem(struct tu_device *dev,
-                 struct tu_shader *shader,
-@@ -3168,8 +3188,25 @@ tu_setup_pvtmem(struct tu_device *dev,
+@@ -3168,8 +3168,25 @@ tu_setup_pvtmem(struct tu_device *dev,
        if (pvtmem_bo->bo)
           tu_bo_finish(dev, pvtmem_bo->bo);
  
