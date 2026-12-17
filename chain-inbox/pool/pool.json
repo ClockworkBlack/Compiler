@@ -8959,6 +8959,1310 @@
    ],
    "links": [],
    "chain_cites_url": false
+  },
+  {
+   "id": "PD664",
+   "event": "file:airidosas252-turnip-patches:main:README.md:0a55b584e0bf",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "airidosas252/turnip-patches `README.md` (main) changed: “patches: rebase onto mesa 982133830f1 and add a preamble fix” (8 Dec 2026) . Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/airidosas252/turnip-patches/blob/main/README.md",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/airidosas252/turnip-patches/blob/main/README.md"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD665",
+   "event": "file:airidosas252-turnip-patches:main:patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch:0a55b584e0bf",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "airidosas252/turnip-patches `patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch` (main) changed: “patches: rebase onto mesa 982133830f1 and add a preamble fix” (8 Dec 2026) . Quoted in research/adreno-830/notes/silicon-architecture.md. https://github.com/airidosas252/turnip-patches/blob/main/patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/airidosas252/turnip-patches/blob/main/patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD666",
+   "event": "file:banana-native:android:android/SHADERS.md:d852096f743a",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `android/SHADERS.md` (android) changed: “Prepare: no shaders step for a game with no NVN shaders” (16 Dec 2026) . Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD667",
+   "event": "file:banana-native:android:android:d852096f743a",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `android` (android) changed: “Prepare: no shaders step for a game with no NVN shaders” (16 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD668",
+   "event": "file:banana-native:android:dm/games/0400486024DEC000/README.md:76159735295e",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/games/0400486024DEC000/README.md` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) . Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-framegen-upscaling.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md"
+   ],
+   "links": [
+    18
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD669",
+   "event": "file:banana-native:android:dm/games/0400486024DEC000:76159735295e",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/games/0400486024DEC000` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD670",
+   "event": "file:banana-native:android:dm/games/README.md:def3fe10abde",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/games/README.md` (android) changed: “Merge pull request 'Bring up Jamboree TV Switch 2 Edition on Android' (#1001) from …” (17 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/README.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD671",
+   "event": "file:banana-native:android:dm/gfx/vk_android/vka_draw.c:e3286c270b6a",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/gfx/vk_android/vka_draw.c` (android) changed: “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD672",
+   "event": "file:banana-native:android:dm/gfx/vk_android/vka_exec.c:e3286c270b6a",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/gfx/vk_android/vka_exec.c` (android) changed: “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_exec.c"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD673",
+   "event": "file:banana-native:android:dm/gfx/vk_android/vka_tex.c:76159735295e",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/gfx/vk_android/vka_tex.c` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) . Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_tex.c"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD674",
+   "event": "file:banana-native:android:dm/host/hle_fs.c:0af42426c152",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `dm/host/hle_fs.c` (android) changed: “Initialize filesystem logging before exercising descriptor zero” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD675",
+   "event": "file:banana-native:android:docs/advanced_settings.tsv:ea246ce3363f",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/advanced_settings.tsv` (android) changed: “Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from …” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
+   ],
+   "links": [
+    17
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD676",
+   "event": "file:banana-native:android:docs/agents/symptoms.md:94e75f3b9d63",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/agents/symptoms.md` (android) changed: “Merge pull request 'Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images' …” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD677",
+   "event": "file:banana-native:android:docs/env_switches.tsv:ea246ce3363f",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/env_switches.tsv` (android) changed: “Merge pull request 'hid: let the touch screen drive an emulated mouse through Nmouse' (#983) from …” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD678",
+   "event": "file:banana-native:android:docs/reference/memory.md:dae78d76c1df",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/memory.md` (android) changed: “Keep deferred SDK placement fixups out of Apple packs” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD679",
+   "event": "file:banana-native:android:docs/reference/nvn-objects.md:46f1eb794ac6",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/nvn-objects.md` (android) changed: “Bring up Jamboree TV Switch 2 Edition on Android” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD680",
+   "event": "file:banana-native:android:docs/reference/packing.md:8b979332860c",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/packing.md` (android) changed: “Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD681",
+   "event": "file:banana-native:android:docs/reference/rendering.md:76159735295e",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/rendering.md` (android) changed: “Respect RGB9E5 compression limits on Turnip storage images instead of disabling UBWC per game” (17 Dec 2026) . Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/08-claims-ledger.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md"
+   ],
+   "links": [
+    18
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD682",
+   "event": "file:banana-native:android:docs/reference/services.md:a931a975f3e7",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/services.md` (android) changed: “Merge pull request 'Signal writable OutputStreams, honor forced lookups and preserve fd zero' …” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD683",
+   "event": "file:banana-native:android:docs/reference/shaders.md:58a501c26ae7",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "Banana Native `docs/reference/shaders.md` (android) changed: “Merge pull request 'Read launch Smash archives, external Frostbite manifests and CryEngine and …” (17 Dec 2026) . Quoted in chain-inbox/pool/README.md, chain-inbox/pool/pool.json, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD684",
+   "event": "file:vkd3d-proton:master:libs/vkd3d/device.c:70a23730551f",
+   "date": "2026-12-17",
+   "section": "file",
+   "data": "vkd3d-proton `libs/vkd3d/device.c` (master) changed: “vkd3d: Assign hash\\_fnv1\\_iterate\\_u32() return value for QA checks” (16 Dec 2026) . Quoted in research/adreno-830/notes/silicon-architecture.md, research/adreno-830/notes/translation-layers.md, research/adreno-830/notes/verification/custom-drivers.verify.md, research/adreno-830/notes/verification/silicon-architecture.verify.md, research/adreno-830/notes/verification/translation-layers.verify.md. https://github.com/HansKristian-Work/vkd3d-proton/blob/master/libs/vkd3d/device.c",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/HansKristian-Work/vkd3d-proton/blob/master/libs/vkd3d/device.c"
+   ],
+   "links": [
+    11,
+    15
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD685",
+   "event": "item:athei-mach9:#260:closed:2026-12-07",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "athei/mach9 #260 “GTA V Enhanced reports no DirectX 12 adapter at start (ERR\\_GFX\\_D3D\\_NOD3D12)”: open → closed (7 Dec 2026) . Cited in research/13-wine-proton/01-deep-research-report.md, research/fps/08-claims-ledger.md, research/fps/notes/gap-gtav-enhanced.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/gtav-measurements.md, research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gap-gtav-enhanced.verify.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/athei/mach9/issues/260",
+   "label": "[report]",
+   "urls": [
+    "https://github.com/athei/mach9/issues/260"
+   ],
+   "links": [
+    8
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD686",
+   "event": "match:banana-native:#981",
+   "date": "2026-12-17",
+   "section": "issue",
+   "data": "Banana Native #981 “vk\\_android: the host's pipeline cache for pipelines made without one, where a profile asks” (open, 17 Dec 2026)  · matches \"pipeline cache\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981",
+   "label": "[report]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/981"
+   ],
+   "links": [
+    18
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD687",
+   "event": "match:banners-turnip:#10",
+   "date": "2026-12-17",
+   "section": "issue",
+   "data": "Banners-Turnip #10 “a8xx-winnative 0005: IB alias above 4 GB undoes Mesa's 32-bit rollover workaround (CP opcode errors after preemption)” (open, 17 Dec 2026)  · matches adreno-830, d3d12-arm, \"Adreno 830\" https://github.com/The412Banner/Banners-Turnip/pull/10",
+   "label": "[report]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/pull/10"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD688",
+   "event": "match:dolphin:#15127",
+   "date": "2026-12-17",
+   "section": "issue",
+   "data": "Dolphin #15127 “Android: Automatically assign Gaming Control Center gamepads” (closed, 16 Dec 2026)  · matches \"Android\" https://github.com/dolphin-emu/dolphin/pull/15127",
+   "label": "[report]",
+   "urls": [
+    "https://github.com/dolphin-emu/dolphin/pull/15127"
+   ],
+   "links": [
+    19
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD689",
+   "event": "match:vkd3d-proton:#3583",
+   "date": "2026-12-17",
+   "section": "issue",
+   "data": "vkd3d-proton #3583 “GTA V Enhanced (3240220): Xid 13 MMU Fault / Xid 109 on NVIDIA (no\\_descriptor\\_heap) from OOB 0x00FFFFFF bindless fetch …” (open, 16 Dec 2026)  · matches gtav-enhanced, \"GTA\", \"Rockstar\" https://github.com/HansKristian-Work/vkd3d-proton/issues/3583",
+   "label": "[report]",
+   "urls": [
+    "https://github.com/HansKristian-Work/vkd3d-proton/issues/3583"
+   ],
+   "links": [
+    8
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD690",
+   "event": "match:vkd3d-proton:#3586",
+   "date": "2026-12-17",
+   "section": "issue",
+   "data": "vkd3d-proton #3586 “For Turnip avoid disabling image compression and unnecessary adding VK\\_IMAGE\\_CREATE\\_MUTABLE\\_FORMAT\\_BIT” (open, 17 Dec 2026)  · matches \"Turnip\" https://github.com/HansKristian-Work/vkd3d-proton/issues/3586",
+   "label": "[report]",
+   "urls": [
+    "https://github.com/HansKristian-Work/vkd3d-proton/issues/3586"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD691",
+   "event": "merged:banana-native:#1000",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #1000 “Add Android bring-up for Overcooked! 2 Switch 2 Edition” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1000",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1000"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD692",
+   "event": "merged:banana-native:#1001",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #1001 “Bring up Jamboree TV Switch 2 Edition on Android” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1001",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1001"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD693",
+   "event": "merged:banana-native:#1002",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #1002 “Vulkan: honor RGB9E5 compression limits on mixed-format Turnip storage images” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1002",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1002"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD694",
+   "event": "merged:banana-native:#1004",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #1004 “Bring #995 patch discovery reuse into Android” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1004",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/1004"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD695",
+   "event": "merged:banana-native:#959",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #959 “Wire domain-shader c0 storage buffer slots for Vulkan tessellation” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/959",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/959"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD696",
+   "event": "merged:banana-native:#973",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #973 “Grow submission command-buffer slots dynamically and retire idle slots” (16 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/973",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/973"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD697",
+   "event": "merged:banana-native:#976",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #976 “Prepare: no shaders step for a game with no NVN shaders” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/976",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/976"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD698",
+   "event": "merged:banana-native:#978",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #978 “vk\\_android: a guest\\_vk profile key; the surface lists MAILBOX where a profile asks” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/978",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/978"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD699",
+   "event": "merged:banana-native:#983",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #983 “hid: let the touch screen drive an emulated mouse through Nmouse” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/983",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/983"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD700",
+   "event": "merged:banana-native:#989",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #989 “Signal writable OutputStreams, honor forced lookups and preserve fd zero” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/989",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/989"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD701",
+   "event": "merged:banana-native:#990",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #990 “Rewrite split ARM64 exclusive windows across unconditional branches” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/990",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/990"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD702",
+   "event": "merged:banana-native:#991",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #991 “Match SDK memory allocators structurally and pack small alias regions from below” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/991",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/991"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD703",
+   "event": "merged:banana-native:#992",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #992 “Read launch Smash archives, external Frostbite manifests and CryEngine and Saber shader caches” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/992",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/992"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD704",
+   "event": "merged:banana-native:#994",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #994 “Give guest AudioOut producers time to refill short blocks” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/994",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/994"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD705",
+   "event": "merged:banana-native:#995",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #995 “Reuse the unwind index and lazy executable text snapshot during patch discovery” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/995",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/995"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD706",
+   "event": "merged:banana-native:#998",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #998 “Share Vulkan raw load lookups across noncontiguous structure fields” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/998",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/998"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD707",
+   "event": "merged:banana-native:#999",
+   "date": "2026-12-17",
+   "section": "merged",
+   "data": "Banana Native merged #999 “Skip NVN page scans when a texture pool has no newer writes” (17 Dec 2026)  https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/999",
+   "label": "[doc]",
+   "urls": [
+    "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/999"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD708",
+   "event": "page:android-build-numbers:90ecd2ba36913cc6",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Codenames, tags, and build numbers \\| Android Open Source Project changed (the earlier text was not kept, so no line comparison)  https://source.android.com/docs/setup/reference/build-numbers",
+   "label": "[doc]",
+   "urls": [
+    "https://source.android.com/docs/setup/reference/build-numbers"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD709",
+   "event": "page:android-memory-limiter:27d940920c103653",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Memory Limiter \\| Android OS core topics \\| Android Open Source Project changed (the earlier text was not kept, so no line comparison)  https://source.android.com/docs/core/perf/memory-limiter",
+   "label": "[doc]",
+   "urls": [
+    "https://source.android.com/docs/core/perf/memory-limiter"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD710",
+   "event": "page:android-thermal-mitigation:49bc843191c4fbd8",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Thermal mitigation \\| Android OS core topics \\| Android Open Source Project changed (the earlier text was not kept, so no line comparison)  https://source.android.com/docs/core/power/thermal-mitigation",
+   "label": "[doc]",
+   "urls": [
+    "https://source.android.com/docs/core/power/thermal-mitigation"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD711",
+   "event": "page:fex-wiki-gtav-enhanced:1f31d88655e3c7b8",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Grand Theft Auto V Enhanced - FEX-Emu Wiki changed (the earlier text was not kept, so no line comparison)  https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced",
+   "label": "[doc]",
+   "urls": [
+    "https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD712",
+   "event": "page:gn-fold7:3c28f09f735b4b1d",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Will GameNative run on the Samsung Galaxy Z Fold7? 1,262 games tested changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD713",
+   "event": "page:gn-gtav-enhanced:dadfbc20543a4fe4",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 167 devices changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD714",
+   "event": "page:gn-gtav-legacy-fold7:98a9f7f3fed47141",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD715",
+   "event": "page:gn-gtav-legacy:cdd21842fa837a67",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 184 devices changed (the earlier text was not kept, so no line comparison)  https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/",
+   "label": "[report]",
+   "urls": [
+    "https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD716",
+   "event": "page:mesa-freedreno-doc:a5b6c8c9cc88d3d4",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Freedreno — The Mesa 3D Graphics Library latest documentation changed (the earlier text was not kept, so no line comparison)  https://docs.mesa3d.org/drivers/freedreno.html",
+   "label": "[doc]",
+   "urls": [
+    "https://docs.mesa3d.org/drivers/freedreno.html"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD717",
+   "event": "page:pcgw-gtav-enhanced:4a79f0b845d43ac3",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Grand Theft Auto V Enhanced changed (the earlier text was not kept, so no line comparison)  https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced",
+   "label": "[report]",
+   "urls": [
+    "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD718",
+   "event": "page:pcgw-gtav:596c72b21aebc542",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Grand Theft Auto V changed (the earlier text was not kept, so no line comparison)  https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V",
+   "label": "[report]",
+   "urls": [
+    "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD719",
+   "event": "page:recompendium-recomps:97abaf1e6e5aadb7",
+   "date": "2026-12-17",
+   "section": "page",
+   "data": "Recomps — Recompendium changed (the earlier text was not kept, so no line comparison)  https://recompendium.com/en/recomps/",
+   "label": "[report]",
+   "urls": [
+    "https://recompendium.com/en/recomps/"
+   ],
+   "links": [
+    2
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD720",
+   "event": "release:aidencantcode-switchunative:v0.1.0",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v0.1.0 “SwitchUNative v0.1.0 (Upstream Peanuts 0.1.10)” (8 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.0",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.0"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD721",
+   "event": "release:aidencantcode-switchunative:v0.1.1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v0.1.1 “SwitchUNative v0.1.1 (Upstream Peanuts 0.1.10)” (8 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v0.1.1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD722",
+   "event": "release:aidencantcode-switchunative:v1.0.0-pre1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.0-pre1 (pre-release) “SwitchUNative 1.0.0 pre-release 1 (Welcome U to SwitchUNative preview)” (10 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD723",
+   "event": "release:aidencantcode-switchunative:v1.0.0-pre2",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.0-pre2 (pre-release) “SwitchUNative v1.0.0 pre-release 2 (Upstream Peanuts 0.1.10)” (10 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre2"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD724",
+   "event": "release:aidencantcode-switchunative:v1.0.0-pre3",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.0-pre3 (pre-release) “SwitchUNative v1.0.0 pre-release 3 (Upstream Peanuts 0.1.10)” (10 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre3",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre3"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD725",
+   "event": "release:aidencantcode-switchunative:v1.0.0-pre4",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.0-pre4 (pre-release) “SwitchUNative v1.0.0 pre-release 4 (Upstream Peanuts 0.1.10)” (11 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre4",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.0-pre4"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD726",
+   "event": "release:aidencantcode-switchunative:v1.0.1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.1 “SwitchUNative v1.0.1 (Upstream Peanuts 0.1.10)” (15 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD727",
+   "event": "release:aidencantcode-switchunative:v1.0.2",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.2 “SwitchUNative v1.0.2: Bug fix update – save states, better performance, Zelda …” (16 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.2"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD728",
+   "event": "release:aidencantcode-switchunative:v1.0.25",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "aidencantcode/SwitchUNative released v1.0.25 “SwitchUNative v1.0.25: My Little Puppy at 120 fps, liquid glass game menus” (16 Dec 2026)  https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.25",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/aidencantcode/SwitchUNative/releases/tag/v1.0.25"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD729",
+   "event": "release:athei-mach9:v0.7.0",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "athei/mach9 released v0.7.0 (7 Dec 2026)  https://github.com/athei/mach9/releases/tag/v0.7.0",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/athei/mach9/releases/tag/v0.7.0"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD730",
+   "event": "release:athei-mach9:v0.8.0",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "athei/mach9 released v0.8.0 (14 Dec 2026)  https://github.com/athei/mach9/releases/tag/v0.8.0",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/athei/mach9/releases/tag/v0.8.0"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD731",
+   "event": "release:athei-mach9:v0.8.1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "athei/mach9 released v0.8.1 (16 Dec 2026)  https://github.com/athei/mach9/releases/tag/v0.8.1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/athei/mach9/releases/tag/v0.8.1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD732",
+   "event": "release:azahar-emu-azahar:2127.1.1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "azahar-emu/azahar released 2127.1.1 “Azahar 2127.1.1” (14 Dec 2026)  https://github.com/azahar-emu/azahar/releases/tag/2127.1.1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/azahar-emu/azahar/releases/tag/2127.1.1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD733",
+   "event": "release:azahar-emu-azahar:2128.0-alpha1",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "azahar-emu/azahar released 2128.0-alpha1 (pre-release) “Azahar 2128.0 Alpha 1” (15 Dec 2026)  https://github.com/azahar-emu/azahar/releases/tag/2128.0-alpha1",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/azahar-emu/azahar/releases/tag/2128.0-alpha1"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD734",
+   "event": "release:banners-turnip:v27.0.0-20261215-r2",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261215-r2 “Turnip v27.0.0-20261215-r2” (15 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261215-r2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261215-r2"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD735",
+   "event": "release:banners-turnip:v27.0.0-20261216",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261216 “Turnip v27.0.0-20261216” (16 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD736",
+   "event": "release:banners-turnip:v27.0.0-20261216-r2",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261216-r2 “Turnip v27.0.0-20261216-r2” (16 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r2"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD737",
+   "event": "release:banners-turnip:v27.0.0-20261216-r3",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261216-r3 “Turnip v27.0.0-20261216-r3” (16 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r3",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261216-r3"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD738",
+   "event": "release:banners-turnip:v27.0.0-20261217",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261217 “Turnip v27.0.0-20261217” (17 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD739",
+   "event": "release:banners-turnip:v27.0.0-20261217-r2",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "Banners-Turnip released v27.0.0-20261217-r2 “Turnip v27.0.0-20261217-r2” (17 Dec 2026)  https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217-r2",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261217-r2"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD740",
+   "event": "release:bottlesdevs-bottles:67.12",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bottlesdevs/Bottles released 67.12 (13 Dec 2026)  https://github.com/bottlesdevs/Bottles/releases/tag/67.12",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bottlesdevs/Bottles/releases/tag/67.12"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD741",
+   "event": "release:brunodev85-winlator:v11.3.0",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "brunodev85/winlator released v11.3.0 “Winlator 11.3” (10 Dec 2026)  https://github.com/brunodev85/winlator/releases/tag/v11.3.0",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/brunodev85/winlator/releases/tag/v11.3.0"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD742",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.10",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.10 “0.4.10” (7 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.10",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.10"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD743",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.11",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.11 “0.4.11” (13 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.11",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.11"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD744",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.12",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.12 “0.4.12” (13 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.12",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.12"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD745",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.13",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.13 “0.4.13” (14 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.13",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.13"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD746",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.14",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.14 “0.4.14” (16 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.14",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.14"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD747",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.15",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.15 “0.4.15” (16 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.15",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.15"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD748",
+   "event": "release:bryanthaboi-gen1recomp:v0.4.16",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "bryanthaboi/gen1recomp released v0.4.16 “0.4.16” (16 Dec 2026)  https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.16",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/bryanthaboi/gen1recomp/releases/tag/v0.4.16"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD749",
+   "event": "release:droiddeck-drivers:DD-Turnip-v1.7.0",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "droiddeck-drivers released DD-Turnip-v1.7.0 “DD-Turnip v1.7.0” (16 Dec 2026)  https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.7.0",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/Droid-Deck/Drivers/releases/tag/DD-Turnip-v1.7.0"
+   ],
+   "links": [
+    12
+   ],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD750",
+   "event": "release:magicbeandev-longshot:nightly-1628-bf188f41",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1628-bf188f41 (pre-release) “Longshot nightly-1628-bf188f41” (16 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1628-bf188f41",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1628-bf188f41"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD751",
+   "event": "release:magicbeandev-longshot:nightly-1632-48d3a759",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1632-48d3a759 (pre-release) “Longshot nightly-1632-48d3a759” (16 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1632-48d3a759",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1632-48d3a759"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD752",
+   "event": "release:magicbeandev-longshot:nightly-1636-6461cf69",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1636-6461cf69 (pre-release) “Longshot nightly-1636-6461cf69” (16 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1636-6461cf69",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1636-6461cf69"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD753",
+   "event": "release:magicbeandev-longshot:nightly-1637-e94c4481",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1637-e94c4481 (pre-release) “Longshot nightly-1637-e94c4481” (16 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1637-e94c4481",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1637-e94c4481"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD754",
+   "event": "release:magicbeandev-longshot:nightly-1639-0c2331c7",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1639-0c2331c7 (pre-release) “Longshot nightly-1639-0c2331c7” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1639-0c2331c7",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1639-0c2331c7"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD755",
+   "event": "release:magicbeandev-longshot:nightly-1642-6ab0675f",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1642-6ab0675f (pre-release) “Longshot nightly-1642-6ab0675f” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1642-6ab0675f",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1642-6ab0675f"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD756",
+   "event": "release:magicbeandev-longshot:nightly-1644-14651b34",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1644-14651b34 (pre-release) “Longshot nightly-1644-14651b34” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1644-14651b34",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1644-14651b34"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD757",
+   "event": "release:magicbeandev-longshot:nightly-1647-bcf43b3d",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1647-bcf43b3d (pre-release) “Longshot nightly-1647-bcf43b3d” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1647-bcf43b3d",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1647-bcf43b3d"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD758",
+   "event": "release:magicbeandev-longshot:nightly-1648-b0630a1b",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1648-b0630a1b (pre-release) “Longshot nightly-1648-b0630a1b” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1648-b0630a1b",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1648-b0630a1b"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD759",
+   "event": "release:magicbeandev-longshot:nightly-1650-2fa0c8fb",
+   "date": "2026-12-17",
+   "section": "release",
+   "data": "MagicBeanDev/Longshot released nightly-1650-2fa0c8fb (pre-release) “Longshot nightly-1650-2fa0c8fb” (17 Dec 2026)  https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1650-2fa0c8fb",
+   "label": "[doc]",
+   "urls": [
+    "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1650-2fa0c8fb"
+   ],
+   "links": [],
+   "chain_cites_url": false
+  },
+  {
+   "id": "PD760",
+   "event": "release:recompia:v0.25.6",
+   "date": "2026-12-17",
+   "section": "look",
+   "data": "recompia released v0.25.6 “Recompia 0.25.6 (build C: Charybdis Hotfix a6)” (16 Dec 2026)  https://github.com/Dittobyte/Recompia/releases/tag/v0.25.6",
+   "label": "[doc]",
+   "urls": [
+    "https://github.com/Dittobyte/Recompia/releases/tag/v0.25.6"
+   ],
+   "links": [
+    2
+   ],
+   "chain_cites_url": false
   }
  ]
 }
