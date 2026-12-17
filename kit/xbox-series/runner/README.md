@@ -39,6 +39,62 @@ Neither changes anything unless its variable is in the game's menu › **Environ
 - **`LARP_F7_ALIAS_TILED_WINE=1`: the alias pool shares the title's pages.** The game puts several textures over the same pages of one pool. The runner has two ways to rebuild that: "placed" (each texture gets memory of its own) and "tiled" (the textures share the pages, as on the console). Under Wine upstream uses only the placed one, "until it is tried" (`poolheap.rs`). In the 19:20 UTC run the placed pool held **1,094 MB for 255 MB of the title's pages** [F7, the runner's own log line]. The switch allows the tiled layout under Wine; the driver must still report the second tiled-resources tier, which the F7 Turnip does in that log. Expected saving 600–800 MB [inferred; upstream measured 389 MB tiled against 1,072–1,645 MB placed on a Windows NVIDIA card]. **Untested on Wine and on Turnip:** wrong textures, a refusal or a crash at the first world load are all possible; taking the variable out is the way back. The log says `alias pool: the tiled layout is allowed under Wine` and the pool line then reads `tiled`.
 - **`LARP_STREAM_TOTAL_CAP=1`: a hard cap on the game's streaming pool**, taken from Vodka Legacy v0.8.7 (upstream 0.7.2). By default the runner lowers only the per-kind targets and leaves the game's pool at its console size (3,977 MB here). With the switch the pool itself is lowered to the target (`--stream-budget N` in the launch arguments; use 2500), and the game waits for memory to come back instead of taking more. Saves about 1 GB across both sides [inferred]. **Upstream leaves it off because a target that is too small stalls a load for good**; 2,000–2,500 MB stalled in their tests on some scenes. Try it only after the other levers.
 
+## Patch 0005: the GPU uses the game's own memory in place (f7.5)
+
+**What it changes.** The runner keeps a second copy, on the GPU, of the game's buffers and of 4 MB windows of its loose memory, and copies every change across. In the 22:03 UTC run of 16 Dec those copies held **653 MB** at minute 5 [F7, the runner's session watch; chain-inbox WLD120]. With the switch the GPU reads and writes the game's own pages instead: the runner opens a D3D12 heap over them (`ID3D12Device13::OpenExistingHeapFromAddress1`), VKD3D-Proton imports the pages into Vulkan (`VK_EXT_external_memory_host`) and the F7 Turnip hands them to the GPU through the kernel. The probe of that path read `works` on the phone on 16 Dec (chain-inbox WLD123); the runner's use of it has **not run anywhere**: it was type-checked for Windows and its rules are unit-tested on the Windows build machine.
+
+**Nothing changes unless a variable is set** in the game's menu › **Environment…** (or app 1.4.22's presets):
+
+| Variable | What it does |
+|---|---|
+| `LARP_F7_DIRECT=1` | The loose 4 MB windows of the game's memory are used in place. The smaller step: try it first |
+| `LARP_F7_DIRECT=2` | The windows, and the game's buffers of 64 KB or more that begin on a 64 KB line: all of the 653 MB's kind |
+| `LARP_F7_DIRECT_MAX_MB` | The most of the game's memory used in place, 1024 without it (0: no limit). Past it the runner keeps copies |
+| `LARP_F7_DIRECT_MIN_KB`, `LARP_F7_DIRECT_MAX_HEAPS` | Buffers shorter than this keep their copy (64); the most heaps open at once (4096) |
+
+- **It needs** the F7 Turnip with the host-memory import (**F7mem1k**; F7host1 has it too) and VKD3D-Proton `3.2-f7host5`. On another driver every request is refused, the runner keeps its copies and its log says so (the first refusals are logged with the host's result).
+- **What it saves, honestly.** At most what the copies hold. A page used in place is pinned for the GPU, so it can no longer go to compressed swap; a GPU copy was pinned too, and the game's page beside it could be compressed. So the real gain is the copy minus what compression of those pages was saving, somewhere between a third of the figure and all of it [inferred]. The cap exists because pinned memory is memory Android cannot take back.
+- **What keeps its copy:** memory that is not committed, read-only memory, a range of two kinds of pages, a buffer that begins off a 64 KB line, and private memory whose release the runner would not see. Each is counted by reason.
+- **Before the game's memory is remapped, decommitted, reset or freed**, the runner lets the heap over it go. This is the part most likely to be wrong on a first run: a missed case shows as a wrong picture or a crash, not as a leak the eye can see.
+- **How to read a run:** the first line is `direct: the GPU uses title memory in place (LARP_F7_DIRECT=1, untested)`. The session watch's minute line then holds `title memory used in place`, the same by kind (`in place: windows of title memory`, `in place: title buffers' copies`), `heaps open over title memory`, `direct refusals` by reason and `direct imports released` by cause. In Turnip's census the bytes move from `app` to `import` (10 MB in the 00:58 UTC run of 17 Dec without the switch: chain-inbox MRD29). The app's count of GPU memory in all may not fall, as pages used in place are still pinned for the GPU and most likely counted there [inferred; chain-inbox MRD12]: look for the gain on the `F7 mem` lines instead, as less RAM plus swap for the game's process and more available memory.
+- **The way back:** take the variable out. Changing these variables does not make the pipelines again (they are not part of the warm manifest's identity).
+
+## Patch 0006: smaller card heaps and windows, and the PC's memory in the log (f7.5)
+
+The memory report's P2. Two sizes, each by variable, and five more figures in the log whether a variable is set or not.
+
+- **`LARP_CARD_HEAP_MB=32`** (8 to 64): the runner's own buffer heaps on the card are this big instead of 64 MB (128 where the runner counts a card of 10 GB or more). Smaller heaps stand less empty; there are more of them. A buffer larger than a heap gets memory of its own, as one over 32 MB always did. The name and the scope are upstream's (Vodka 0.7.6).
+- **`LARP_F7_WINDOW_KB=1024`** (1024, 2048 or 4096): new windows of the game's loose memory are cut on this size instead of 4 MB, so a small piece the game touches costs a smaller copy. Up to four times as many windows: on a phone that has hit the kernel's mapping limit before, this is the riskier of the two. It matters little once `LARP_F7_DIRECT` is on.
+- **Always:** the card memory summary gains upstream's `ram_mb`, `committed_mb`, `pc_ram_free_mb` and `pc_commit_free_mb`, and the minute line gains the process's memory, the PC's free RAM, the commit left, the streamed arena's committed bytes and the texture pages given back.
+
+## Patch 0007: streaming slows while the phone swaps in (f7.5)
+
+The memory report's P6, the runner's half; the app's half is GameNative F7 1.4.21's pressure file. **`LARP_F7_BACKPRESSURE=1`** makes the runner read, once a second on a thread of its own, the one line the app writes (`LARP_F7_PRESSURE_FILE`, set by the app by itself for a LARP runner): `v1 seq=N age_ms=0 level=0..3 swapin_mbs=N …`.
+
+- **Level 1:** far textures turn coarser one step sooner. **Level 2:** two steps, the streaming pool stops growing for a new scene, and each newly streamed piece waits up to 10 ms (250 ms in any second at most). **Level 3:** three steps, and waits up to 20 ms (500 ms a second).
+- Nothing is refused and no budget is lowered: a refused hand-out is retried by the game tens of thousands of times a frame, and a pool held too small stalls a load.
+- A file that stops changing for 3 s counts as level 0, so a file left by an earlier run, or an app that died, never holds the game back. Without the file the switch does nothing and says so.
+- **It frees no memory.** It is meant to keep the game from asking for more while the phone is already paging: in the run of 16 Dec the swap-ins rose seconds before the frame rate fell to 0.4 fps [F7]. It may also do nothing.
+- `LARP_F7_BACKPRESSURE_PACE_MS` (0 to 50, 20 without it) is the longest wait; 0 takes the waits out and keeps the rest. Each change is one log line: `back-pressure: level N (swap-in X MB/s, available Y MB): …`.
+
+## Patch 0008: the fed graphics heap in place (f7.5)
+
+The runner feeds one of the game's graphics heaps into a copy of its own on the GPU, page by page as the game writes: **174 MB** at minute 5 of the 22:03 UTC run of 16 Dec [F7; chain-inbox WLD120]. With the switch the GPU uses the game's own range and the feeding stops. It stands alone: `LARP_F7_DIRECT` need not be set for it.
+
+- **`LARP_F7_DIRECT_HEAP=1`**: the heap in place. What shaders write through it is treated as today (it stays the GPU's business, nothing waits for it); the bytes are simply in the game's memory.
+- **`LARP_F7_DIRECT_HEAP=2`**: the same, and every shader write is told to the rest of the runner when its submission lands. More exact, and it can make the two GPU queues wait for each other, because the game's views cover almost the whole heap. On a phone that lost its GPU device when one submission waited 2 s (17 Dec, chain-inbox MRL19), try 2 only if 1 shows wrong pictures.
+- If the heap cannot be opened in place (it begins off a 64 KB line, the limit, the driver), today's feed stays and one log line says why. If the game remaps memory inside the heap afterwards, the runner cannot follow: it logs once `direct: the fed heap's pages were remapped under the import; pictures may be wrong (take LARP_F7_DIRECT_HEAP out)`.
+- **How to read a run:** `direct: the GPU uses the fed graphics heap in place (LARP_F7_DIRECT_HEAP=1, …)`, then in the minute line `the fed heap is title memory in place` (1), `in place: the fed heap` (its bytes) and `fed heap in place: bytes not fed`.
+
+## Patch 0009: streamed geometry in place where it can be (f7.5)
+
+Each buffer the game streams geometry into gets a "piece", a copy on the GPU: **600 to 770 MB** in the runs of 16 Dec [F7]. **`LARP_F7_DIRECT_PIECES=1`** (with `LARP_F7_DIRECT` set to 1 or 2) gives a buffer no piece when the GPU can use its own pages: the buffer must begin on a 64 KB line, be 64 KB or longer, and lie on committed pages the runner has not given back. **Every other buffer keeps its piece exactly as before**, so the switch can take copies away and adds none.
+
+- **How much it frees is not known**, and may be little: it depends on how many of the game's geometry buffers begin on a 64 KB line. The first minute's log decides: `streamed buffers given no piece, bytes` against `streamed pieces kept with the switch on, bytes`, and the reasons (`streamed pieces kept: not on 64 KiB`, `: short buffers`, …). If most are kept for being off the line, a later build has to place them inside larger in-place blocks.
+- A buffer in place whose pages the game later takes back is served by an ordinary copy from then on (`fell back` in the figures).
+- Nothing is copied back from the GPU into this streaming memory under the switch (a piece never was either), so memory the game has handed to another use cannot be overwritten.
+- **Try it last.** The game frees and reuses this memory constantly while it streams; missing or wrong geometry, or a crash, means taking the variable out.
+
 ## Build
 
 `.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`); the label defaults to `f7.4`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.
