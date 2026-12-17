@@ -29,13 +29,13 @@ on:
         default: "f7host6"
       version_code:
         description: "versionCode in profile.json"
-        default: "9325"
+        default: "9326"
       pin_build_x64:
-        description: "Pin the x64 build's vkd3d_build (15 hex digits, an earlier build's) so the pipeline blobs saved with it still load. Build 5's: 103f65795a85799; \"none\" for no pin"
-        default: "103f65795a85799"
+        description: "Pin the x64 build's vkd3d_build (an earlier build's, as its d3d12core.dll holds it: 15 hex digits of the commit, and a 0 after them when the tree was dirty, as the patched dxil-spirv submodule makes it) so the pipeline blobs saved with it still load. Build 5's: 103f65795a857990; \"none\" for no pin"
+        default: "103f65795a857990"
       pin_build_arm64x:
-        description: "The same for the ARM64X build. Build 5's: a2ef03906426874; \"none\" for no pin"
-        default: "a2ef03906426874"
+        description: "The same for the ARM64X build. Build 5's: a2ef039064268740; \"none\" for no pin"
+        default: "a2ef039064268740"
       publish_release:
         description: "Also attach both .wcp files to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -48,9 +48,9 @@ env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
   LABEL: ${{ inputs.label || 'f7host6' }}
-  CODE: ${{ inputs.version_code || '9325' }}
-  PIN_X64: ${{ inputs.pin_build_x64 || '103f65795a85799' }}
-  PIN_ARM64X: ${{ inputs.pin_build_arm64x || 'a2ef03906426874' }}
+  CODE: ${{ inputs.version_code || '9326' }}
+  PIN_X64: ${{ inputs.pin_build_x64 || '103f65795a857990' }}
+  PIN_ARM64X: ${{ inputs.pin_build_arm64x || 'a2ef039064268740' }}
 
 jobs:
   build:
@@ -86,7 +86,7 @@ jobs:
           # refused (D3D12_ERROR_DRIVER_VERSION_MISMATCH): pin it to an earlier build's to keep that build's blobs.
           [ "$PIN" = none ] && PIN=
           if [ -n "$PIN" ]; then
-            echo "$PIN" | grep -Eqx '[0-9a-f]{15}' || { echo "pin must be 15 hex digits"; exit 1; }
+            echo "$PIN" | grep -Eqx '[0-9a-f]{15,16}' || { echo "pin must be 15 or 16 hex digits"; exit 1; }
             python3 - "$PIN" <<'PY'
           import sys
           s = open("meson.build").read()
@@ -185,7 +185,7 @@ jobs:
           # refused (D3D12_ERROR_DRIVER_VERSION_MISMATCH): pin it to an earlier build's to keep that build's blobs.
           [ "$PIN" = none ] && PIN=
           if [ -n "$PIN" ]; then
-            echo "$PIN" | grep -Eqx '[0-9a-f]{15}' || { echo "pin must be 15 hex digits"; exit 1; }
+            echo "$PIN" | grep -Eqx '[0-9a-f]{15,16}' || { echo "pin must be 15 or 16 hex digits"; exit 1; }
             python3 - "$PIN" <<'PY'
           import sys
           s = open("meson.build").read()
