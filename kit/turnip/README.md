@@ -11,6 +11,7 @@
 | `patches/0003-tu-a-census-of-the-driver-s-GPU-memory-by-kind.patch` | Mesa `src/freedreno/vulkan`: counts every GPU buffer the driver allocates, by kind, and writes the totals to `turnip-memory.log` in the session folder every 30 s and when spill memory grows. Diagnosis only: nothing else changes. Written against Banners-AIO r2's tree with 0001 and 0002; compiled at the desk; **not run on a device** |
 | `patches/0007-tu-a-census-of-each-shader-s-registers-waves-and-pri.patch` | Mesa `src/freedreno/vulkan`: for each shader, its registers, waves a core, private-memory stores and loads, private memory and, for compute, the workgroup size, into `turnip-memory.log`; compute shaders also under their module's debug name (VKD3D-Proton's shader hash under `VKD3D_CONFIG=debug_utils`). Logging only; **not run on a device** (below) |
 | `patches/0008-tu-tie-each-shader-s-census-line-to-its-SPIR-V-module.patch` | Mesa `src/freedreno/vulkan`: patch 0007's name line for every stage and every way a pipeline gives its shader (a module, SPIR-V inline, or a module identifier), keyed by the first 8 bytes of the SPIR-V module's identifier, which VKD3D-Proton F7 build 7 prints beside its own shader hash. Logging only; **not run on a device** |
+| `patches/0009-tu-say-whether-each-compute-pipeline-s-shader-was-lo.patch` | Mesa `src/freedreno/vulkan`: for each compute pipeline, whether its shader came from memory, from Mesa's disk cache or from a compile (with the time); the disk cache's state at the first one; after a compile of 500 ms or more, waits for the disk write and checks the file is there. Logging, plus that wait; no cache key changes; **not run on a device** |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -157,3 +158,23 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 **Pipelines stay.** Logging only, and the build ID stays pinned to F7spill1's (`tu_build_id=477940b5621f205cd36cd817f3dc54ee13242f69`), so the saved pipelines load. From this build on, a pinned build also declares the ID in its `meta.json` (`"tuBuildId"`), which the F7 app's pipeline guard reads before the library's own ELF note (1.4.19 and later), so a new pinned driver needs no app change to keep `pipelines/`. F7mem6census declared none; app 1.4.26 maps its ELF note (`a5f78ea1…`) to F7spill1's (app patch 0110), and the first start on it under an older app kept `pipelines/` through `F7_KEEP_PIPELINES=1` (launch traces of 17 Dec). App 1.4.27 also compares a stored mark through the maps, so a mark that names `a5f78ea1…` keeps `pipelines/` on F7mem7names. Checked at the desk: both changed files compile on Mesa `3ce7068f30` with Banners' AIO patches and 0001–0007.
 
 **Published (run 35, 17 Dec):** prerelease `f7-turnip-v27.0.0-20261215-r2-F7mem7names-run35`, zip `Turnip-v27.0.0-20261215-r2-Banners-AIO-F7mem7names.zip`, 2,681,887 bytes, SHA-256 `65f8135c0422c52f5640bab03bf981276946f1d00e662c5cac01794b558d1b1a`. Downloaded and checked: `meta.json` declares `"tuBuildId": "477940b5621f205cd36cd817f3dc54ee13242f69"`; the library's own ELF note is `20b57b6a…`; it holds patch 0008's line format and the new cap's variable. Install by hand: GameNative **Settings › Emulation › Driver Manager › Import ZIP**, then the game's menu › **Edit container › Graphics › Graphics Driver Version** › **Banners-AIO (all SoC) v27.0.0-20261215-r2-F7mem7names**. **Not run on the phone.**
+
+## Patch 0009: was each compute shader loaded or compiled? (17 Dec, not run on the phone)
+
+**Why.** In the 17:27 run of 17 Dec (runner f7.9) every pipeline came from the runner's blobs, and 3,527 compute pipelines were made in 36 ms or less each, yet 47 makes of the title's `CS_RaytracingResolve_*_Wrapped` took 0.5 to 49 s, 210 s in all, and the same 39 Turnip keys were built in seven earlier runs [F7]. VKD3D-Proton puts no driver binary in a pipeline blob while its global pipeline cache is on, which it forces unless `VKD3D_SHADER_CACHE_PATH=0` (`device_workarounds.c`, `cache.c`) [doc]. So across runs a Turnip binary can only come from Mesa's disk cache, which an Android build keeps off unless `MESA_SHADER_CACHE_DISABLE=false` (GameNative's default container sets it, with `MESA_SHADER_CACHE_MAX_SIZE=512MB`) and which writes on one background thread at the lowest priority (`disk_cache.c`, `u_queue.c`) [doc]. The logs cannot say which of these lost the big shaders.
+
+**What it logs** (to `turnip-memory.log`, lines starting `pipeline cache:`):
+
+- at the first compute pipeline: the disk cache on or off, its kind, its last two folders, and how many MB of its limit are used;
+- each compute shader compiled, with its time; after a compile of `TU_F7_CACHE_SYNC_MS` (default 500) or more, the thread waits for the disk cache's queue and says "written to disk (N KB)" or "NOT on disk";
+- each load from the disk cache of 100 ms or more;
+- totals every 500 compute pipelines: from memory, from the disk cache, compiled.
+
+`TU_F7_SHADER_CENSUS=0` turns the lines off; `TU_F7_CACHE_SYNC_MS=0` turns the wait off.
+
+**What we expect.** "disk cache is on" with the limit near 512 MB, and the resolve shaders "compiled" this run and "written to disk"; then, on the next start, "loaded from the disk cache". If the next start compiles them again although they were written, the disk cache dropped or refused them (its limit, or the eviction that keeps it under the limit); if this run says "NOT on disk", the write is lost. If it says "OFF", the fast pipelines came from somewhere else, and the runner's blobs need VKD3D-Proton's per-pipeline cache (`VKD3D_SHADER_CACHE_PATH=0`).
+
+**The pipelines stay.** Nothing here takes part in a cache key or changes compiled code, so it pins F7spill1's build ID like F7mem7names (`tu_build_id=477940b5621f205cd36cd817f3dc54ee13242f69`).
+
+**Checks at the desk.** Applies after 0001–0008 on Banners-AIO r2's tree; `libvulkan_freedreno.so` builds for a Linux host with no warning. Not run on a device.
+
