@@ -1,0 +1,140 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 01:27:00 +0000
+Subject: [PATCH] tu: one size of private memory, so no smaller layout is left
+ behind
+
+tu_setup_pvtmem() keeps one buffer object per layout kind (per wave or
+per fiber) and grows it to the next power of two when a shader needs
+more. Every shader takes its own reference to the buffer it was set up
+with and bakes that buffer's address into its registers, so the old,
+smaller buffer is not freed when the device moves on: it lives as long
+as any shader that uses it. A title that compiles thousands of pipelines
+while it loads (one Direct3D 12 game on a Galaxy Z Fold 7, Adreno 830,
+16 GB) therefore keeps every size it ever grew through, about 400 MB of
+private memory in a run that ran out of memory.
+
+Freeing the old buffers early is not possible while their shaders live.
+Allocate the first buffer of each kind at a floor size instead, so the
+common sizes never grow and no smaller layout is made at all:
+
+- TU_F7_PVTMEM=<wave>:<fiber> sets the floor in bytes a fiber (default
+  4096:2048, each at most 65536; one number sets both);
+- the floor changes only the size of the allocation, never a shader's
+  binary, so pipelines from the cache keep their keys;
+- each floor allocation writes one "pvtmem: one size" line to the F7
+  memory log.
+
+The census line also counts command-stream buffer objects made and
+freed, to show whether the 0.8 MB/s growth of that kind is a leak or a
+pool that is reused.
+---
+ src/freedreno/vulkan/tu_device.cc | 10 ++++++--
+ src/freedreno/vulkan/tu_device.h  |  2 ++
+ src/freedreno/vulkan/tu_shader.cc | 39 ++++++++++++++++++++++++++++++-
+ 3 files changed, 48 insertions(+), 3 deletions(-)
+
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 6baa5ea53f3..a181a83268d 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -4677,6 +4677,8 @@ tu_f7_mem_count(struct tu_device *dev, const char *name, uint64_t size,
+    enum tu_f7_mem_kind kind = tu_f7_mem_kind_of(name);
+    p_atomic_add(&dev->f7_mem.bytes[kind], sign * (int64_t) align64(size, 4096));
+    p_atomic_add(&dev->f7_mem.count[kind], sign);
++   if (sign > 0)
++      p_atomic_inc(&dev->f7_mem.made[kind]);
+ }
+ 
+ void
+@@ -4784,13 +4786,17 @@ tu_f7_mem_report(struct tu_device *dev, bool now)
+ 
+    tu_f7_mem_log("%.1f s: %lld MB in %d BOs (peak %lld MB), MB/BOs by kind: %s; "
+                  "pipeline pieces live %lld MB in %d; pvtmem a fiber: "
+-                 "per-fiber layout %u B, per-wave %u B",
++                 "per-fiber layout %u B, per-wave %u B; cs BOs made %d, "
++                 "freed %d",
+                  (t - mem->start_ns) / 1e9, (long long) (total >> 20), bos,
+                  (long long) (peak >> 20), kinds,
+                  (long long) (p_atomic_read(&mem->pipeline_live) >> 20),
+                  p_atomic_read(&mem->pipeline_pieces),
+                  dev->fiber_pvtmem_bo.per_fiber_size,
+-                 dev->wave_pvtmem_bo.per_fiber_size);
++                 dev->wave_pvtmem_bo.per_fiber_size,
++                 p_atomic_read(&mem->made[TU_F7_MEM_CS]),
++                 p_atomic_read(&mem->made[TU_F7_MEM_CS]) -
++                    count[TU_F7_MEM_CS]);
+ }
+ 
+ struct tu_debug_bos_entry {
+diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
+index 3457c46d7bd..d5c84d9568e 100644
+--- a/src/freedreno/vulkan/tu_device.h
++++ b/src/freedreno/vulkan/tu_device.h
+@@ -329,6 +329,8 @@ enum tu_f7_mem_kind {
+ struct tu_f7_mem {
+    int64_t bytes[TU_F7_MEM_KINDS];
+    int32_t count[TU_F7_MEM_KINDS];
++   /* F7 patch 0004: BOs made of each kind since the device was made. */
++   int32_t made[TU_F7_MEM_KINDS];
+    /* What pipeline_suballoc's pieces hold now, against its BOs' size. */
+    int64_t pipeline_live;
+    int32_t pipeline_pieces;
+diff --git a/src/freedreno/vulkan/tu_shader.cc b/src/freedreno/vulkan/tu_shader.cc
+index 346443e5ff5..3c72d38f5fb 100644
+--- a/src/freedreno/vulkan/tu_shader.cc
++++ b/src/freedreno/vulkan/tu_shader.cc
+@@ -3133,6 +3133,26 @@ tu6_emit_variant(struct tu_cs *cs,
+    tu6_emit_xs_constants(cs, stage, xs, binary_iova);
+ }
+ 
++/* F7 (kit/turnip patch 0004): the size, in bytes a fiber, at which a device's
++ * first private-memory layout of each kind is made. TU_F7_PVTMEM is
++ * "WAVE:FIBER" (bytes a fiber, e.g. 4096:2048, the default), or 0 for the
++ * stock growth from the first shader's need.
++ */
++static uint32_t
++tu_f7_pvtmem_floor(bool per_wave)
++{
++   uint32_t wave = 4096, fiber = 2048;
++   const char *env = getenv("TU_F7_PVTMEM");
++   if (env && *env) {
++      char *end = NULL;
++      unsigned long w = strtoul(env, &end, 10);
++      unsigned long f = (end && *end == ':') ? strtoul(end + 1, NULL, 10) : w;
++      wave = (uint32_t) MIN2(w, 65536ul);
++      fiber = (uint32_t) MIN2(f, 65536ul);
++   }
++   return per_wave ? wave : fiber;
++}
++
+ static VkResult
+ tu_setup_pvtmem(struct tu_device *dev,
+                 struct tu_shader *shader,
+@@ -3168,8 +3188,25 @@ tu_setup_pvtmem(struct tu_device *dev,
+       if (pvtmem_bo->bo)
+          tu_bo_finish(dev, pvtmem_bo->bo);
+ 
++      /* F7 (kit/turnip patch 0004): every shader keeps a reference to the
++       * private-memory BO it was made with (its address is in the shader's
++       * registers), so an outgrown layout lives as long as any pipeline made
++       * with it, which for an emulator that keeps every pipeline is the whole
++       * session. Making the first layout at the largest size the game is known
++       * to need leaves none behind: on the Fold 7 (17 Dec, 00:58 UTC run) the
++       * layouts grew five times in 21 s and 156 of 396 MB stayed in old ones.
++       */
++      const uint32_t f7_alloc_bytes =
++         MAX2(pvtmem_bytes, tu_f7_pvtmem_floor(per_wave));
++      if (f7_alloc_bytes > pvtmem_bytes)
++         tu_f7_mem_log("pvtmem: one size (TU_F7_PVTMEM): the %s layout is made "
++                       "for %u B a fiber where a shader needs %u B, so no "
++                       "smaller layout is left behind",
++                       per_wave ? "per-wave" : "per-fiber", f7_alloc_bytes,
++                       pvtmem_bytes);
++
+       pvtmem_bo->per_fiber_size =
+-         util_next_power_of_two(align(pvtmem_bytes, 512));
++         util_next_power_of_two(align(f7_alloc_bytes, 512));
+       pvtmem_bo->per_sp_size =
+          align(pvtmem_bo->per_fiber_size *
+                   dev->physical_device->info->fibers_per_sp,
