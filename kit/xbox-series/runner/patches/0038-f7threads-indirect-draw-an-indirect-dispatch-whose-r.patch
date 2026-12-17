@@ -1,0 +1,648 @@
+From 7f22bab849430780c19f3cc19a84f7eee6e851dd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 22:31:55 +0000
+Subject: [PATCH] f7threads, indirect, draw: an indirect dispatch whose record
+ counts threads runs as groups, in parts, by variable (F7)
+
+---
+ crates/larp-gpu/src/draw.rs              |  80 +++++-
+ crates/larp-gpu/src/f7threads.rs         | 350 +++++++++++++++++++++++
+ crates/larp-gpu/src/indirect.rs          |  55 ++++
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/list.rs              |   4 +-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/signature.rs         |   2 +
+ 7 files changed, 491 insertions(+), 6 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7threads.rs
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 588d7e4..4824ab8 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -9692,6 +9692,7 @@ impl State {
+         arguments: u64,
+         available: u64,
+         count: Option<u64>,
++        f7_threads: bool,
+     ) -> bool {
+         if max == 0 {
+             return true;
+@@ -9869,6 +9870,10 @@ impl State {
+         let exempt = hash.and_then(crate::indirect::bounded);
+         let parts = based
+             .filter(|_| exempt.is_none() && has_host_signature(DISPATCH, crate::indirect::PART_BYTES as u32));
++        // F7 (f7.12 threads): `LARP_F7_INDIRECT_THREADS`, a dispatch whose record counts threads:
++        // its group base (if any), the console program's group size and the parts it runs in.
++        let f7_parts = Self::f7_thread_parts(p, kind == DISPATCH, f7_threads, max, count.is_some());
++        let parts = if f7_parts.is_some() { None } else { parts };
+         let (clamped, at, exec_kind, exec_stride) = {
+             args.refresh(list, arguments, len, Ask::sized(Who::Indirect, len));
+             if let Some((s, at)) = &counter {
+@@ -9920,6 +9925,16 @@ impl State {
+                         None => None,
+                     }
+                 }
++            } else if let Some((_, group, n)) = f7_parts {
++                // F7 (f7.12 threads): the record's thread counts as groups, in parts.
++                ran_compute = true;
++                let converted = crate::indirect::threads_into_parts(list, (&args.buffer, offset), group, n);
++                if converted.is_none() {
++                    crate::f7threads::not_converted("its conversion pass could not be recorded, so it is dropped");
++                    why("f7.12 threads: conversion pass not recorded");
++                    return false;
++                }
++                converted.map(|(b, o)| (Some(b), o, kind, stride))
+             } else if parts.is_some() {
+                 ran_compute = true;
+                 crate::indirect::bound_split(list, (&args.buffer, offset), hash.unwrap_or_default())
+@@ -9988,8 +10003,9 @@ impl State {
+             why("no host signature");
+             return false;
+         }
+-        let sig_kind = if parts.is_some() { DISPATCH } else { exec_kind };
+-        let sig_stride = if parts.is_some() { crate::indirect::PART_BYTES as u32 } else { exec_stride };
++        let in_parts = parts.is_some() || f7_parts.is_some();
++        let sig_kind = if in_parts { DISPATCH } else { exec_kind };
++        let sig_stride = if in_parts { crate::indirect::PART_BYTES as u32 } else { exec_stride };
+         if self.last_sig.2.is_none() || self.last_sig.0 != sig_kind || self.last_sig.1 != sig_stride {
+             let Some(sig) = host_signature_cloned(sig_kind, sig_stride) else {
+                 why("no host signature");
+@@ -10005,7 +10021,7 @@ impl State {
+                 records: max,
+                 stride,
+                 counted: count.is_some(),
+-                how: crate::f7programs::how(parts.is_some(), clamped.is_some()),
++                how: crate::f7programs::how(in_parts, clamped.is_some()),
+                 copy: (args.id(), args.writes_pending()),
+             });
+         }
+@@ -10043,7 +10059,7 @@ impl State {
+                 count: counter.as_ref().map(|(s, at)| (&s.buffer, s.offset(*at))),
+                 at: arguments,
+                 copy: args.id(),
+-                how: crate::f7programs::how(parts.is_some(), clamped.is_some()),
++                how: crate::f7programs::how(in_parts, clamped.is_some()),
+                 group: stage.translated().threads,
+             });
+         }
+@@ -10086,7 +10102,25 @@ impl State {
+         // SAFETY: an open list with everything set; the scratch buffer and
+         // host copies are kept alive by the list, and the signature is cached on `self.last_sig`.
+         let signature = &self.last_sig.2.as_ref().unwrap().0;
+-        if let Some((param, dword)) = parts {
++        if let Some((base, _, n)) = f7_parts {
++            // F7 (f7.12 threads): each part with its first group, as the direct path's parts.
++            unsafe {
++                match base {
++                    Some((param, dword)) => {
++                        for part in 0..n {
++                            list.list.SetComputeRoot32BitConstant(param, part * crate::indirect::PART, dword);
++                            let at = at + u64::from(part) * crate::indirect::PART_BYTES;
++                            list.list.ExecuteIndirect(signature, 1, bounded, at, None, 0);
++                        }
++                        list.list.SetComputeRoot32BitConstant(param, 0, dword);
++                    }
++                    None => list.list.ExecuteIndirect(signature, 1, bounded, at, None, 0),
++                }
++            }
++            if let Some((param, _)) = base {
++                self.sent.forget(true, param);
++            }
++        } else if let Some((param, dword)) = parts {
+             unsafe {
+                 for part in 0..crate::indirect::SPLIT {
+                     list.list.SetComputeRoot32BitConstant(param, part * crate::indirect::PART, dword);
+@@ -10184,6 +10218,42 @@ pub(crate) fn f7_take_refused() -> String {
+ }
+ 
+ impl State {
++    /// F7 (f7.12 threads): for an indirect dispatch `LARP_F7_INDIRECT_THREADS` takes
++    /// (`by_signature`: its signature's fields say it counts threads), the program's group base,
++    /// its console group size and the parts to run; `None` where the variable does not take it or
++    /// it cannot be converted (one record, no count buffer, a known group size; said once).
++    fn f7_thread_parts(
++        p: &HostPipeline,
++        dispatch: bool,
++        by_signature: bool,
++        max: u32,
++        counted: bool,
++    ) -> Option<(Option<(u32, u32)>, [u32; 3], u32)> {
++        if !dispatch {
++            return None;
++        }
++        let stage = p.stages.first()?;
++        let hash = stage.shader.hash.as_str();
++        if !crate::f7threads::applies(by_signature, hash) {
++            return None;
++        }
++        if max != 1 || counted {
++            crate::f7threads::not_converted("more than one record, or a count buffer");
++            return None;
++        }
++        if !has_host_signature(2, crate::indirect::PART_BYTES as u32) {
++            crate::f7threads::not_converted("no host dispatch signature of 12 bytes");
++            return None;
++        }
++        let Some(group) = stage.translated().threads.filter(|g| !g.contains(&0)) else {
++            crate::f7threads::not_converted("the program has no thread-group size");
++            return None;
++        };
++        let n = if p.group_base.is_some() { crate::f7threads::PARTS } else { 1 };
++        crate::f7threads::note_converted(hash, group, n, p.group_base.is_some());
++        Some((p.group_base, group, n))
++    }
++
+     /// F7. The title pipeline set for the next draw or dispatch, as `crate::pipeline` names one.
+     pub(crate) fn f7_pipeline(&self) -> usize {
+         self.pipeline
+diff --git a/crates/larp-gpu/src/f7threads.rs b/crates/larp-gpu/src/f7threads.rs
+new file mode 100644
+index 0000000..198887d
+--- /dev/null
++++ b/crates/larp-gpu/src/f7threads.rs
+@@ -0,0 +1,350 @@
++//! F7 (f7.12 threads): indirect dispatches whose records count threads,
++//! not thread groups, by variable. Nothing changes unless
++//! `LARP_F7_INDIRECT_THREADS` is set; every command signature of the
++//! console's single-pass dispatch (type 105) is said once at creation,
++//! with its fields, whether it is set or not.
++//!
++//! Why: on a Galaxy Z Fold 7 the records of `CS_IrradianceCache_
++//! UpdateVirtualTable` (`5ff1c28eb25904c0`) and `CS_Primary_
++//! UpdateVirtualTable` (`715da27a0501263f`), both of 32 threads a group,
++//! read back as 27.8 to 29.8 million in x, multiples of 256, with y and z
++//! 1. Run as groups that is 32 times the threads the counts name, and the
++//! dispatch guard cuts x to 65,535 groups: about 7 % of the counts each
++//! frame. The console's type-105 signatures keep their flags in the
++//! signature (`crate::list` `execute_indirect`), and the layer reads none
++//! of them; a direct `DispatchX` with the hardware's
++//! `COMPUTE_DISPATCH_INITIATOR.USE_THREAD_DIMENSIONS` (bit 5) counts
++//! threads, and the layer divides those by the group size
++//! (`crate::draw` `groups_of`). If the indirect records count threads too,
++//! the irradiance cache's page table is never wholly updated.
++//!
++//! **`LARP_F7_INDIRECT_THREADS=1`**: an indirect dispatch through a
++//! type-105 signature with bit 5 (`0x20`) in any of its fields counts
++//! threads. **Or programs by hash** (16 hex digits, commas between): their
++//! indirect dispatches count threads, whatever their signature says. Such
++//! a dispatch of one record and no count buffer is executed from a copy of
++//! its record that a pass of the layer's own writes on the card: each
++//! count divided by the console program's group size, rounded up
++//! ([`groups_of`]), and, for a program that takes the number of its first
++//! group (`crate::pipeline` `group_base`), in up to [`PARTS`] parts of at
++//! most 65,535 groups in x, each part's first group set as the direct
++//! path's parts set it. A program with no group base runs one part, x cut
++//! to 65,535 groups. A record with y or z over one group runs as one part,
++//! each dimension cut to 65,535 and empty past 2^20 groups. Records past
++//! the parts (over [`PARTS`] times 65,535 groups) are not run.
++//!
++//! The parts that reckon and format are apart from the parts that read the
++//! host, so that they can be tested (the crate builds only for Windows).
++
++use std::collections::HashSet;
++use std::sync::{Mutex, OnceLock};
++
++/// The console's single-pass dispatch signature type.
++pub(crate) const DISPATCH_SINGLE: u32 = 105;
++/// `COMPUTE_DISPATCH_INITIATOR.USE_THREAD_DIMENSIONS`.
++pub(crate) const USE_THREAD_DIMENSIONS: u32 = 1 << 5;
++/// Parts of a converted dispatch of a program with a group base: 16 times
++/// 65,535 groups, about 2^20, the clamp's own bound of one dispatch.
++pub(crate) const PARTS: u32 = 16;
++/// Distinct signatures said at most.
++const SIGNATURES_SAID: usize = 64;
++
++/// What `LARP_F7_INDIRECT_THREADS` asks.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) enum Mode {
++    /// Unset, `0` or not understood.
++    Off,
++    /// `1`: type-105 signatures with bit 5 in a field.
++    Signature,
++    /// Programs by hash.
++    Named(Vec<u64>),
++}
++
++/// `LARP_F7_INDIRECT_THREADS` as it is written.
++pub(crate) fn parse(value: Option<&str>) -> Result<Mode, String> {
++    let Some(text) = value.map(str::trim).filter(|t| !t.is_empty()) else {
++        return Ok(Mode::Off);
++    };
++    match text {
++        "0" => return Ok(Mode::Off),
++        "1" => return Ok(Mode::Signature),
++        _ => {}
++    }
++    let mut named = Vec::new();
++    for part in text.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        if part.len() != 16 {
++            return Err(format!("{part:?} is not a program's hash of 16 hex digits"));
++        }
++        let hash = u64::from_str_radix(part, 16).map_err(|_| format!("{part:?} is not hex"))?;
++        if !named.contains(&hash) {
++            named.push(hash);
++        }
++    }
++    if named.is_empty() {
++        return Err("no program named".into());
++    }
++    Ok(Mode::Named(named))
++}
++
++/// The variable, read once; said once at the first look.
++pub(crate) fn mode() -> &'static Mode {
++    static MODE: OnceLock<Mode> = OnceLock::new();
++    MODE.get_or_init(|| {
++        let value = std::env::var("LARP_F7_INDIRECT_THREADS").ok();
++        match parse(value.as_deref()) {
++            Ok(Mode::Off) => Mode::Off,
++            Ok(mode) => {
++                tracing::info!(
++                    ?mode,
++                    parts = PARTS,
++                    "indirect threads (LARP_F7_INDIRECT_THREADS, f7.12, untested): an indirect dispatch of one record \
++                     and no count buffer, {} counts threads: its record is copied on the card with each count divided \
++                     by the program's group size, rounded up, and run in up to {PARTS} parts of 65,535 groups in x for a \
++                     program with a group base, else in one, x cut to 65,535. Each program's first such dispatch is said",
++                    match &mode {
++                        Mode::Named(_) => "by a program named",
++                        _ => "through a type-105 signature with bit 5 (0x20) in a field",
++                    }
++                );
++                mode
++            }
++            Err(why) => {
++                tracing::warn!("indirect threads: LARP_F7_INDIRECT_THREADS is not understood and is off ({why}; 1, or \
++                                programs' hashes of 16 hex digits with commas between)");
++                Mode::Off
++            }
++        }
++    })
++}
++
++/// Whether a signature argument (its type, then three fields) is a
++/// type-105 dispatch with [`USE_THREAD_DIMENSIONS`] in a field.
++pub(crate) fn signature_counts_threads(argument: &[u32; 4]) -> bool {
++    argument[0] == DISPATCH_SINGLE && argument[1..].iter().any(|f| f & USE_THREAD_DIMENSIONS != 0)
++}
++
++/// Whether the variable takes an indirect dispatch of program `hash`
++/// through a signature that does (`by_signature`) or does not count
++/// threads.
++pub(crate) fn applies_to(mode: &Mode, by_signature: bool, hash: &str) -> bool {
++    match mode {
++        Mode::Off => false,
++        Mode::Signature => by_signature,
++        Mode::Named(named) => u64::from_str_radix(hash, 16).is_ok_and(|h| named.contains(&h)),
++    }
++}
++
++/// [`applies_to`] with the variable.
++pub(crate) fn applies(by_signature: bool, hash: &str) -> bool {
++    let mode = mode();
++    *mode != Mode::Off && applies_to(mode, by_signature, hash)
++}
++
++#[cfg_attr(not(test), allow(dead_code))]
++/// The thread groups that hold `threads` threads, a group `group`
++/// threads, in one dimension: rounded up (as the conversion pass does).
++pub(crate) fn groups_of(threads: u32, group: u32) -> u32 {
++    if group == 0 { threads } else { threads / group + u32::from(threads % group != 0) }
++}
++
++#[cfg_attr(not(test), allow(dead_code))]
++/// What the conversion pass writes for `threads` and a group of `group`,
++/// in `parts` parts: each part's groups in x, y and z (the pass's own
++/// arithmetic, for the tests).
++pub(crate) fn parts_of(threads: [u32; 3], group: [u32; 3], parts: u32) -> Vec<[u32; 3]> {
++    const PART: u32 = 65_535;
++    let g: [u32; 3] = std::array::from_fn(|d| groups_of(threads[d], group[d]));
++    (0..parts)
++        .map(|part| {
++            let before = part.saturating_mul(PART);
++            let mut x = if g[0] > before { (g[0] - before).min(PART) } else { 0 };
++            let (mut y, mut z) = (g[1], g[2]);
++            if y > 1 || z > 1 {
++                x = if part == 0 { g[0].min(PART) } else { 0 };
++                y = y.min(PART);
++                z = z.min(PART);
++                if y == 0 || z == 0 || u64::from(x) * u64::from(y) * u64::from(z) > 1 << 20 {
++                    x = 0;
++                }
++            }
++            if x == 0 { [0, 0, 0] } else { [x, y, z] }
++        })
++        .collect()
++}
++
++/// The conversion pass's HLSL (the clamp's root signature: six constants,
++/// two root SRVs, two root UAVs; `crate::indirect`). Constants: the group
++/// size in x and y, the parts, the record's offset in bytes, the group
++/// size in z, the groups of a part. Written for both compilers
++/// `D3DCompile` may be, as the clamp is (structured words, no
++/// byte-address buffers).
++pub(crate) const SOURCE: &str = r#"
++cbuffer Record : register(b0) {
++    uint group_x;
++    uint group_y;
++    uint parts;
++    uint args_offset;
++    uint group_z;
++    uint part_groups;
++};
++StructuredBuffer<uint> src_args : register(t0);
++StructuredBuffer<uint> count_buf : register(t1);
++RWStructuredBuffer<uint> dst_args : register(u0);
++RWStructuredBuffer<uint> budget : register(u1);
++uint groups_of(uint threads, uint group) {
++    if (group == 0u) {
++        return threads;
++    }
++    return threads / group + ((threads % group) != 0u ? 1u : 0u);
++}
++[numthreads(64, 1, 1)]
++void main(uint3 id : SV_DispatchThreadID) {
++    uint part = id.x;
++    if (part >= parts) {
++        return;
++    }
++    uint at = args_offset / 4u;
++    uint gx = groups_of(src_args[at], group_x);
++    uint gy = groups_of(src_args[at + 1u], group_y);
++    uint gz = groups_of(src_args[at + 2u], group_z);
++    uint before = part * part_groups;
++    uint x = gx > before ? min(gx - before, part_groups) : 0u;
++    if (gy > 1u || gz > 1u) {
++        x = part == 0u ? min(gx, part_groups) : 0u;
++        gy = min(gy, part_groups);
++        gz = min(gz, part_groups);
++        if (gy == 0u || gz == 0u || (x != 0u && x * gy > (1u << 20) / gz)) {
++            x = 0u;
++        }
++    }
++    uint o = part * 3u;
++    dst_args[o] = x;
++    dst_args[o + 1u] = x == 0u ? 0u : gy;
++    dst_args[o + 2u] = x == 0u ? 0u : gz;
++}
++"#;
++
++/// Says a command signature once at creation when one of its arguments is
++/// the console's type 105 (the first [`SIGNATURES_SAID`] distinct ones):
++/// its stride, every argument's type and fields, and whether
++/// `LARP_F7_INDIRECT_THREADS=1` would take it as counting threads.
++pub(crate) fn note_signature(stride: u32, arguments: &[[u32; 4]]) {
++    if !arguments.iter().any(|a| a[0] == DISPATCH_SINGLE) {
++        return;
++    }
++    static SAID: Mutex<Option<HashSet<(u32, Vec<[u32; 4]>)>>> = Mutex::new(None);
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    let said = said.get_or_insert_with(HashSet::new);
++    if said.len() >= SIGNATURES_SAID || !said.insert((stride, arguments.to_vec())) {
++        return;
++    }
++    tracing::info!(
++        "command signature (f7.12): stride {stride}, arguments [{}]; counts threads by its fields: {}",
++        signature_text(arguments),
++        arguments.iter().any(signature_counts_threads)
++    );
++}
++
++/// The arguments as `type: field field field` in hex, `; ` between.
++pub(crate) fn signature_text(arguments: &[[u32; 4]]) -> String {
++    arguments
++        .iter()
++        .map(|a| format!("{}: {:#x} {:#x} {:#x}", a[0], a[1], a[2], a[3]))
++        .collect::<Vec<_>>()
++        .join("; ")
++}
++
++/// Says a program's first converted dispatch (at most 64 programs).
++pub(crate) fn note_converted(hash: &str, group: [u32; 3], parts: u32, based: bool) {
++    static SAID: Mutex<Option<HashSet<String>>> = Mutex::new(None);
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    let said = said.get_or_insert_with(HashSet::new);
++    if said.len() >= 64 || !said.insert(hash.to_owned()) {
++        return;
++    }
++    tracing::info!(
++        program = hash,
++        group = ?group,
++        parts,
++        based,
++        "indirect threads (f7.12): this program's indirect dispatch runs with its record's counts divided by its group \
++         size, rounded up{}",
++        if based { ", in parts" } else { ", in one part (no group base: x cut to 65,535 groups)" }
++    );
++}
++
++/// Says once why an indirect dispatch the variable takes is not converted
++/// (it then runs as made, or, where its pass failed, is dropped).
++pub(crate) fn not_converted(why: &'static str) {
++    static SAID: Mutex<Option<HashSet<&'static str>>> = Mutex::new(None);
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if said.get_or_insert_with(HashSet::new).insert(why) {
++        tracing::warn!("indirect threads (f7.12): an indirect dispatch the variable takes is not converted: {why} (said once)");
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f712_the_variable_is_1_or_programs_by_hash() {
++        assert_eq!(parse(None), Ok(Mode::Off));
++        assert_eq!(parse(Some(" 0 ")), Ok(Mode::Off));
++        assert_eq!(parse(Some("1")), Ok(Mode::Signature));
++        assert_eq!(
++            parse(Some("5ff1c28eb25904c0, 715DA27A0501263F,,5ff1c28eb25904c0")),
++            Ok(Mode::Named(vec![0x5ff1_c28e_b259_04c0, 0x715d_a27a_0501_263f]))
++        );
++        assert!(parse(Some("5ff1c28e")).is_err());
++        assert!(parse(Some("zzzzzzzzzzzzzzzz")).is_err());
++    }
++
++    #[test]
++    fn f712_a_signature_counts_threads_by_bit_5_of_a_type_105_field() {
++        assert!(signature_counts_threads(&[105, 0, 0x20, 0]));
++        assert!(signature_counts_threads(&[105, 0x8020, 0, 0]));
++        assert!(!signature_counts_threads(&[105, 0x8000, 0, 0]));
++        assert!(!signature_counts_threads(&[2, 0x20, 0, 0]));
++        assert!(applies_to(&Mode::Signature, true, "0000000000000001"));
++        assert!(!applies_to(&Mode::Signature, false, "0000000000000001"));
++        let named = Mode::Named(vec![0x5ff1_c28e_b259_04c0]);
++        assert!(applies_to(&named, false, "5ff1c28eb25904c0"));
++        assert!(!applies_to(&named, true, "715da27a0501263f"));
++        assert!(!applies_to(&Mode::Off, true, "5ff1c28eb25904c0"));
++        assert_eq!(signature_text(&[[105, 0x20, 0, 1]]), "105: 0x20 0x0 0x1");
++    }
++
++    #[test]
++    fn f712_the_phones_records_become_parts_that_cover_them() {
++        // 27,787,264 threads of 32: 868,352 groups, 14 parts of 65,535 and the rest.
++        let parts = parts_of([27_787_264, 1, 1], [32, 1, 1], PARTS);
++        let total: u64 = parts.iter().map(|p| u64::from(p[0])).sum();
++        assert_eq!(total, 868_352);
++        assert!(parts.iter().all(|p| p[0] <= 65_535));
++        assert_eq!(parts[0], [65_535, 1, 1]);
++        assert_eq!(parts[13], [868_352 - 13 * 65_535, 1, 1]);
++        assert_eq!(parts[14], [0, 0, 0]);
++        // Rounded up; a group of 0 leaves counts as they are.
++        assert_eq!(groups_of(33, 32), 2);
++        assert_eq!(groups_of(32, 32), 1);
++        assert_eq!(groups_of(0, 32), 0);
++        assert_eq!(groups_of(7, 0), 7);
++        assert_eq!(groups_of(u32::MAX, 32), u32::MAX / 32 + 1);
++        // One part: x cut to 65,535.
++        assert_eq!(parts_of([27_787_264, 1, 1], [32, 1, 1], 1), vec![[65_535, 1, 1]]);
++        // More dimensions: one part, empty past 2^20 groups.
++        assert_eq!(parts_of([64, 64, 1], [8, 8, 1], 2), vec![[8, 8, 1], [0, 0, 0]]);
++        assert_eq!(parts_of([1 << 20, 1 << 10, 1], [1, 1, 1], 1), vec![[0, 0, 0]]);
++        // Past the parts' reach the rest is not run.
++        let far = parts_of([u32::MAX, 1, 1], [1, 1, 1], PARTS);
++        assert_eq!(far.iter().map(|p| u64::from(p[0])).sum::<u64>(), u64::from(PARTS) * 65_535);
++    }
++
++    #[test]
++    fn f712_the_pass_is_written_for_both_compilers() {
++        assert!(SOURCE.contains("StructuredBuffer<uint> src_args : register(t0);"));
++        assert!(!SOURCE.contains("ByteAddressBuffer"));
++        assert!(SOURCE.contains("[numthreads(64, 1, 1)]"));
++    }
++}
+diff --git a/crates/larp-gpu/src/indirect.rs b/crates/larp-gpu/src/indirect.rs
+index 64ee9fc..f68013a 100644
+--- a/crates/larp-gpu/src/indirect.rs
++++ b/crates/larp-gpu/src/indirect.rs
+@@ -561,6 +561,61 @@ pub(crate) fn bound_split(
+     clamp_into_at(list, c, (&dst, at), budget, src, None, spec, split_flags(hash)).then_some((dst, at))
+ }
+ 
++/// F7 (f7.12 threads): the conversion pass of `crate::f7threads`, made
++/// once (its own pipeline on the clamp's root signature).
++fn threads_pass() -> Option<&'static Clamp> {
++    static PASS: std::sync::OnceLock<Option<Clamp>> = std::sync::OnceLock::new();
++    PASS.get_or_init(|| {
++        let device = &host()?.device;
++        match make_from(device, crate::f7threads::SOURCE) {
++            Ok(c) => Some(c),
++            Err(e) => {
++                tracing::warn!(
++                    error = %e,
++                    "indirect threads (f7.12): the conversion pass did not compile: those dispatches run as made"
++                );
++                None
++            }
++        }
++    })
++    .as_ref()
++}
++
++/// F7 (f7.12 threads): records, in `list`, a pass that reads the one
++/// dispatch record at `src` as thread counts of a program with group size
++/// `group` and writes `parts` dispatch records of groups
++/// ([`PART_BYTES`] apart) into list scratch: part `i` the groups from
++/// `i` times [`PART`] in x (`crate::f7threads::parts_of`). Returns the
++/// scratch and its offset; `None`, with nothing recorded, where the pass
++/// or the addresses do not fit.
++pub(crate) fn threads_into_parts(
++    list: &HostList,
++    (src, src_offset): (&ID3D12Resource, u64),
++    group: [u32; 3],
++    parts: u32,
++) -> Option<(ID3D12Resource, u64)> {
++    if parts == 0 || !src_offset.is_multiple_of(4) {
++        return None;
++    }
++    let (c, budget) = (threads_pass()?, list.budget()?);
++    let (dst, at) = list.indirect_slot(u64::from(parts) * PART_BYTES)?;
++    // SAFETY: live D3D12 buffer resources.
++    let (src_base, dst_gpu) = unsafe { (src.GetGPUVirtualAddress(), dst.GetGPUVirtualAddress() + at) };
++    if !src_base.is_multiple_of(4) || !dst_gpu.is_multiple_of(4) || !budget.is_multiple_of(4) {
++        return None;
++    }
++    let (src_gpu, args_offset) = match src_offset.checked_add(PART_BYTES).filter(|&end| end <= u64::from(u32::MAX)) {
++        Some(_) => (src_base, src_offset as u32),
++        None => (src_base.checked_add(src_offset)?, 0),
++    };
++    list.legacy_buffer_use(&dst, crate::askwhy::Who::RootUav);
++    let constants = [group[0], group[1], parts, args_offset, group[2], PART];
++    record_passes(c, &list.list, budget, &[(src_gpu, src_gpu, dst_gpu, constants, parts)]);
++    list.note_gpu_work();
++    crate::barriers::clamp_after(list, &dst);
++    Some((dst, at))
++}
++
+ /// Bits of the clamp's `has_count`.
+ const IN_PARTS: u32 = 4;
+ /// Bit 6 in diagnostics builds. A zero mask compiles the probe out of HLSL.
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index ffa1d8d..cf994d3 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -106,6 +106,8 @@ mod f7programs;
+ mod f7who;
+ /// F7: emulated mesh draws with only their live triangles, in order, by variable.
+ mod f7mesh;
++/// F7: indirect dispatches whose records count threads, by variable.
++mod f7threads;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index 1839fe0..ad7678a 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -2634,10 +2634,12 @@ extern "system" fn execute_indirect(
+     {
+         const DISPATCH: u32 = 2;
+         const DISPATCH_SINGLE: u32 = 105;
++        // F7 (f7.12 threads): whether the signature's fields say its records count threads.
++        let f7_threads = crate::f7threads::signature_counts_threads(&args[0]);
+         let kind = if *kind == DISPATCH_SINGLE { DISPATCH } else { *kind };
+         with_state_mesh_emu(this, |list, s| {
+             list.trace_close(|| format!("indirect kind={kind} stride={stride} max={max} available={available} binding={:?}", s.indirect_binding()));
+-            ran = s.execute_indirect(list, (kind, stride, max), address, available, counter);
++            ran = s.execute_indirect(list, (kind, stride, max), address, available, counter, f7_threads);
+             if !ran {
+                 recording = Some((list.id(), s.indirect_binding()));
+                 list.trace_close(|| format!("indirect rejected kind={kind} stride={stride} max={max} available={available} binding={:?}", s.indirect_binding()));
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 6ae7adc..1148863 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -240,6 +240,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // compaction programs are compiled at run time and named nowhere (`crate::f7mesh`).
+     "LARP_F7_MESH_COMPACT",
+     "LARP_F7_MESH_CULL",
++    // F7: indirect dispatches whose records count threads run from a copy our own pass writes
++    // (`crate::f7threads`); the title's pipelines are made as ever.
++    "LARP_F7_INDIRECT_THREADS",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -803,6 +806,7 @@ mod tests {
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
+             "LARP_F7_GUARD_DISPATCH", "LARP_F7_WHO_WRITES", "LARP_F7_MESH_COMPACT", "LARP_F7_MESH_CULL",
++            "LARP_F7_INDIRECT_THREADS",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/signature.rs b/crates/larp-gpu/src/signature.rs
+index 4e62e08..0d13830 100644
+--- a/crates/larp-gpu/src/signature.rs
++++ b/crates/larp-gpu/src/signature.rs
+@@ -57,6 +57,8 @@ pub(crate) extern "system" fn create(
+         unsafe { std::slice::from_raw_parts(desc.arguments, desc.count as usize) }.to_vec()
+     };
+     tracing::debug!(stride = desc.stride, ?arguments, "command signature: created");
++    // F7 (f7.12 threads): a type-105 signature is said once, with its fields.
++    crate::f7threads::note_signature(desc.stride, &arguments);
+     let signature = Box::new(Signature {
+         object: Object::new(&FUNCTIONS),
+         stride: desc.stride,
+-- 
+2.43.0
+

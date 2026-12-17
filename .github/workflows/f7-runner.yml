@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.7"
+        default: "f7.13"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.7' }}
+  LABEL: ${{ inputs.label || 'f7.13' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -121,6 +121,28 @@ jobs:
           # dropped, the bound on indirect dispatches), and the stand-in's counts by role. No device is needed.
           cargo test --locked -p larp-gpu --lib -- f7programs:: f7_the_stand_in_s_outcomes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0025 and after (f7.8): the review's fixes, the card's record read back, who writes an address,
+          # dropped executions named, the six walks as misses, the default guard, the mesh compaction and culling,
+          # doubles as floats. No device is needed.
+          cargo test --locked -p larp-gpu --lib -- f78_ f77_drops_text_ f7who::
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p larp-shader --lib -- f78_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0033 and 0034 (f7.9): the stall lines' vkd3d_hash and program name, long makes written at once. No device is needed.
+          cargo test --locked -p larp-gpu --lib -- f79_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0035 (f7.10): the create stamps.
+          cargo test --locked -p larp-gpu --lib -- f710_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0036 (f7.11): the stall split and the page faults.
+          cargo test --locked -p larp-gpu --lib -- f711_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0038 (f7.12): indirect records that count threads.
+          cargo test --locked -p larp-gpu --lib -- f712_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patch 0039 (f7.13): the alias pool's discard clear.
+          cargo test --locked -p larp-gpu --lib -- f713_
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -159,6 +181,11 @@ jobs:
             grep -a -c "$name" out/vodka-legacy.exe
           done
           grep -a -c "program info: LARP_F7_PROGRAM_INFO names compute programs" out/vodka-legacy.exe
+          # f7.8: who writes, the six walks as misses, the mesh compaction and culling, doubles as floats, the default guard
+          for name in LARP_F7_WHO_WRITES LARP_F7_MISS_WALKS LARP_F7_MESH_COMPACT LARP_F7_MESH_CULL LARP_F7_F64_AS_F32; do
+            grep -a -c "$name" out/vodka-legacy.exe
+          done
+          grep -a -c "dispatch guard: by default (f7.8)" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {

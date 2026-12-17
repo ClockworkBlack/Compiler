@@ -1,0 +1,500 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 07:37:10 +0000
+Subject: [PATCH 29/32] intersect, sites, rt, draw: walks of the console's
+ structures translated as misses, by variable (F7)
+
+LARP_F7_MISS_WALKS (1, or programs by hash; off unless set): a program with a
+node test that the variable takes is translated with each node test finding
+nothing (a box node enters no child, any other node is a triangle miss) and
+reading no node memory. Its walks end with nothing committed, as over a
+structure with no geometry, and the program writes what it writes for a ray
+that hits nothing. Such a dispatch runs where walks_unbuilt dropped it.
+
+The shader cache keys only the programs it changes on it (rules_for, tag 11);
+with it unset no key or translation moves. It is not runtime-only, so the
+pipeline blobs' identity takes it. Untested on the phone.
+---
+ crates/larp-gpu/src/draw.rs              |  11 +-
+ crates/larp-gpu/src/host.rs              |   1 +
+ crates/larp-gpu/src/pipeline/host.rs     |   7 +
+ crates/larp-gpu/src/rt.rs                |  71 ++++++++
+ crates/larp-shader/src/emit/by_hash.rs   |   7 +
+ crates/larp-shader/src/emit/intersect.rs |  31 ++++
+ crates/larp-shader/src/emit/sites.rs     | 218 +++++++++++++++++++++++
+ crates/larp-shader/src/lib.rs            |   4 +-
+ 8 files changed, 346 insertions(+), 4 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 6919a0b..98db63a 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4495,8 +4495,11 @@ impl State {
+             }
+             // A program that reads title memory by address and traces no host structure walks
+             // the console's structures, which nothing builds: the dispatch is dropped
+-            // (`LARP_DROP_UNBUILT_RT=0` runs it).
+-            if plan.memory && !plan.structures && !crate::rt::walks_unbuilt(&stage.shader.hash) {
++            // (`LARP_DROP_UNBUILT_RT=0` runs it). F7 (`LARP_F7_MISS_WALKS`, off unless set): one
++            // whose node tests were translated as finding nothing runs, its walks missing.
++            if stage.walks_missed {
++                crate::rt::walks_missed(&stage.shader.hash);
++            } else if plan.memory && !plan.structures && !crate::rt::walks_unbuilt(&stage.shader.hash) {
+                 if crate::f7who::on() {
+                     crate::f7who::bind_dropped(
+                         "it walks the console's structures, which nothing builds (walks_unbuilt; LARP_DROP_UNBUILT_RT=0 runs it)",
+@@ -6765,7 +6768,9 @@ impl State {
+         if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
+             return None;
+         }
+-        if plan.memory && !plan.structures && !crate::rt::walks_unbuilt(&stage.shader.hash) {
++        if stage.walks_missed {
++            crate::rt::walks_missed(&stage.shader.hash);
++        } else if plan.memory && !plan.structures && !crate::rt::walks_unbuilt(&stage.shader.hash) {
+             return None;
+         }
+         STORES.set(false);
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 072902f..b432cbc 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -2563,6 +2563,7 @@ fn require_ray_queries(device: &ID3D12Device) -> windows::core::Result<()> {
+     }
+     larp_shader::emit::sites::set_host_no_rt(no_rt);
+     tracing::info!(?tier, no_rt, rt_miss = larp_shader::emit::sites::missed(), "host ray query policy");
++    crate::rt::miss_walks_said();
+     Ok(())
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index 9760d4f..e4cafeb 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -565,6 +565,11 @@ pub(crate) struct Stage {
+     /// (`crate::shader_replace::heap_structures`): each bind keeps what the
+     /// heap's structure slots show (`crate::rt::heap_structures`).
+     pub(crate) heap_structures: bool,
++    /// F7 (`LARP_F7_MISS_WALKS`): its translation (not a replacement) has every node test
++    /// lowered as finding nothing (`larp_shader::emit::sites::walks_missed`), so its walks of
++    /// the console's structures end at once with nothing committed: a dispatch of it runs
++    /// where [`crate::rt::walks_unbuilt`] drops the others (`crate::rt::walks_missed`).
++    pub(crate) walks_missed: bool,
+     /// The stage runs its program's quad mask variant (`Shader::quad_translated`).
+     pub(crate) quad: bool,
+     /// The stage fell back to the unreplaced translation after D3D12 refused
+@@ -1310,6 +1315,7 @@ impl HostPipeline {
+                     walks_listed: !t.root_srvs.iter().any(|&s| larp_shader::emit::sites::is_rtas_slot(s))
+                         && u64::from_str_radix(&shader.hash, 16).is_ok_and(larp_shader::emit::sites::listed),
+                     heap_structures: crate::shader_replace::heap_structures(&shader.hash),
++                    walks_missed: !translated.replaced && larp_shader::emit::sites::walks_missed(shader.container()),
+                     quad: stage_quad,
+                     fallback: fallback && !stage_quad && shader.translated().is_some_and(|t| t.replaced),
+                     plan: Plan::of(translated).into(),
+@@ -1807,6 +1813,7 @@ impl HostPipeline {
+                 walks_listed: !t.root_srvs.iter().any(|&s| larp_shader::emit::sites::is_rtas_slot(s))
+                     && u64::from_str_radix(&shader.hash, 16).is_ok_and(larp_shader::emit::sites::listed),
+                 heap_structures: !stage_fallback && crate::shader_replace::heap_structures(&shader.hash),
++                walks_missed: !translated.replaced && larp_shader::emit::sites::walks_missed(shader.container()),
+                 quad,
+                 fallback: stage_fallback,
+                 plan: translated.plan(),
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index 723166a..e5077a1 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -2291,6 +2291,77 @@ pub(crate) fn walks_unbuilt(hash: &str) -> bool {
+     run
+ }
+ 
++/// F7 (`LARP_F7_MISS_WALKS`). A program whose translation has its node tests lowered as
++/// finding nothing (`larp_shader::emit::sites::walks_missed`) is bound: it runs, where
++/// [`walks_unbuilt`] would drop it. Its walks read no node, enter no child and commit no
++/// triangle, so each ends after the nodes it already holds (its root, read from the unbuilt
++/// memory, or one instance's bottom-level root), and the program writes what the title writes
++/// for a ray that hits nothing. The first of each program is said once.
++pub(crate) fn walks_missed(hash: &str) {
++    static SAID: Mutex<Vec<String>> = Mutex::new(Vec::new());
++    let mut said = SAID.lock().unwrap_or_else(|e| e.into_inner());
++    if !said.iter().any(|h| h == hash) {
++        said.push(hash.to_owned());
++        tracing::warn!(
++            hash,
++            "host ray tracing: a program runs with its walks of the console's structures as misses \
++             (LARP_F7_MISS_WALKS; untested on the phone): its node tests find nothing"
++        );
++    }
++}
++
++/// F7. The start line of `LARP_F7_MISS_WALKS` ([`miss_walks_text`]), said once at the start
++/// (`crate::host`, with the host's ray query policy) when it is set; a warning when it is not
++/// understood.
++pub(crate) fn miss_walks_said() {
++    match miss_walks_text(larp_shader::emit::sites::miss_walks()) {
++        Some(Ok(text)) => tracing::info!("{text}"),
++        Some(Err(text)) => tracing::warn!("{text}"),
++        None => {}
++    }
++}
++
++/// F7. What the start says of `LARP_F7_MISS_WALKS` as `asked`: nothing when it is off; a
++/// warning's text when it is not understood (it is off then).
++fn miss_walks_text(asked: &Result<larp_shader::emit::sites::MissWalks, String>) -> Option<Result<String, String>> {
++    use larp_shader::emit::sites::MissWalks;
++    const WHAT: &str = "is translated with every node test finding nothing (a box node enters no child, \
++         any other node is a triangle miss) and reading no node memory, so its walks of the console's \
++         structures end at once with nothing committed and it writes what the title writes for a ray \
++         that hits nothing; its dispatches run where they were dropped (LARP_DROP_UNBUILT_RT). A program \
++         the variable changes is translated again once (the shader cache keys it on the variable); \
++         a replaced program and every other one are as they were";
++    match asked {
++        Ok(MissWalks::Off) => None,
++        Ok(MissWalks::All) => Some(Ok(format!(
++            "host ray tracing: LARP_F7_MISS_WALKS=1 (untested on the phone): each program with a node test {WHAT}"
++        ))),
++        Ok(MissWalks::Only(only)) => {
++            let names = only.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",");
++            Some(Ok(format!(
++                "host ray tracing: LARP_F7_MISS_WALKS names programs (untested on the phone): {names}; each of them \
++                 with a node test {WHAT}"
++            )))
++        }
++        Err(why) => Some(Err(format!(
++            "host ray tracing: LARP_F7_MISS_WALKS is not understood and is off ({why}; 1, or programs' hashes of 16 \
++             hex digits with commas between)"
++        ))),
++    }
++}
++
++#[test]
++fn f78_miss_walks_start_line_only_when_set() {
++    use larp_shader::emit::sites::{MissWalks, parse_miss_walks};
++    assert_eq!(miss_walks_text(&Ok(MissWalks::Off)), None);
++    assert_eq!(miss_walks_text(&parse_miss_walks(None)), None);
++    let all = miss_walks_text(&parse_miss_walks(Some("1"))).unwrap().unwrap();
++    assert!(all.contains("LARP_F7_MISS_WALKS=1 (untested on the phone)"), "{all}");
++    let named = miss_walks_text(&parse_miss_walks(Some("6d7fe7745ab9c6d8, 559D9F0184E15FE3"))).unwrap().unwrap();
++    assert!(named.contains("6d7fe7745ab9c6d8,559d9f0184e15fe3;"), "{named}");
++    assert!(miss_walks_text(&parse_miss_walks(Some("6d7fe774"))).unwrap().is_err());
++}
++
+ /// [`walks_unbuilt`]'s dispatches since the last report: program, count.
+ #[cfg(feature = "diagnostics")]
+ static UNBUILT: Mutex<Vec<(String, u64)>> = Mutex::new(Vec::new());
+diff --git a/crates/larp-shader/src/emit/by_hash.rs b/crates/larp-shader/src/emit/by_hash.rs
+index 81b6072..aea7a9a 100644
+--- a/crates/larp-shader/src/emit/by_hash.rs
++++ b/crates/larp-shader/src/emit/by_hash.rs
+@@ -633,6 +633,13 @@ pub fn rules_for(container: &[u8]) -> [u8; 32] {
+     }
+     // (tag 7)
+     any |= super::sites::feed(h, &mut f);
++    // F7 (`LARP_F7_MISS_WALKS`, tag 11): only for a program whose node tests it lowers as
++    // finding nothing, so that with it unset, or for every other program, the digest stays
++    // as it was.
++    if super::sites::walks_missed_in(h, &c) {
++        f.u64(11);
++        any = true;
++    }
+     if any { *f.0.finalize().as_bytes() } else { NO_RULES }
+ }
+ 
+diff --git a/crates/larp-shader/src/emit/intersect.rs b/crates/larp-shader/src/emit/intersect.rs
+index f99ef23..6109d28 100644
+--- a/crates/larp-shader/src/emit/intersect.rs
++++ b/crates/larp-shader/src/emit/intersect.rs
+@@ -103,6 +103,11 @@ impl<'a> Lower<'a> {
+             // dwords; no program of the title asks for it.
+             return Err("a ray-tracing structure that returns triangle ids");
+         }
++        // F7 (`LARP_F7_MISS_WALKS`, off unless set): the node finds nothing, and no node
++        // memory is read.
++        if crate::emit::sites::miss_walks_of(crate::emit::by_hash::current_hash()) {
++            return self.bvh_missed(inst, b, i, regs[0], dst);
++        }
+         let guard = self.guard(b, i)?;
+         let mut x = Vec::with_capacity(regs.len());
+         for &r in &regs {
+@@ -216,6 +221,32 @@ impl<'a> Lower<'a> {
+         Ok(())
+     }
+ 
++    /// F7 (`LARP_F7_MISS_WALKS`, `crate::emit::sites::miss_walks_of`). A node test that finds
++    /// nothing, whatever the node holds: for a box node (kind 4 or 5) the four results are
++    /// [`bvh::NONE`], no child entered; for any other kind [`bvh::MISS`], what a triangle the
++    /// ray misses returns (and what [`Lower::bvh`] gives kinds 6 and 7). Only the node
++    /// pointer's kind is read; the node's memory is not. The walk around it then has no child
++    /// to go to and no triangle to commit: each lane's walk ends after the nodes it holds
++    /// already (its root, or an instance's bottom-level root reached from a root the title's
++    /// code takes as an instance), with nothing committed, as over a structure with no
++    /// geometry.
++    fn bvh_missed(&mut self, inst: &Inst, b: usize, i: usize, pointer: u8, dst: u8) -> Result<(), Why> {
++        let guard = self.guard(b, i)?;
++        let v = inst.read(Reg::V(pointer)).ok_or("an unread operand")?;
++        let pointer = self.i32_of(v)?;
++        let c = self.cur;
++        let (k4, k6) = (self.s.m.i32(4), self.s.m.i32(6));
++        let pair = self.s.m.bin(c, Bin::And, pointer, k6);
++        let is_box = self.s.m.cmp(c, pred::EQ, pair, k4);
++        let none = self.s.m.i32(bvh::NONE);
++        for (k, miss) in bvh::MISS.iter().enumerate() {
++            let miss = self.s.m.i32(miss.to_bits());
++            let result = self.s.m.select(self.cur, is_box, none, miss);
++            self.write(inst, Reg::V(dst + k as u8), result, guard);
++        }
++        Ok(())
++    }
++
+     /// `count` dwords of the node from its byte `base` + `offset` (`base`
+     /// computed, `offset` fixed; none of the node's bytes past 127), read
+     /// four at a time. Bytes from 64 on end in another block
+diff --git a/crates/larp-shader/src/emit/sites.rs b/crates/larp-shader/src/emit/sites.rs
+index d7fa8d9..9442ca6 100644
+--- a/crates/larp-shader/src/emit/sites.rs
++++ b/crates/larp-shader/src/emit/sites.rs
+@@ -109,6 +109,105 @@ pub fn missed() -> bool {
+     missed_for(host_no_rt(), env.as_deref())
+ }
+ 
++// ---- F7: `LARP_F7_MISS_WALKS` ----
++
++/// F7. What `LARP_F7_MISS_WALKS` asks ([`parse_miss_walks`]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum MissWalks {
++    Off,
++    /// `1`: every program with a node test.
++    All,
++    /// Programs by hash (16 hex digits each), those of them with a node test.
++    Only(Vec<u64>),
++}
++
++/// F7. `LARP_F7_MISS_WALKS` as it is written: unset, empty or `0`/`off`/`false`/`no` is off;
++/// `1`/`on`/`true`/`yes` is every program; else programs by hash, 16 hex digits each, with
++/// commas between. Anything else is an error (off; `larp-gpu` says so at the start).
++pub fn parse_miss_walks(asked: Option<&str>) -> Result<MissWalks, String> {
++    let Some(said) = asked.map(str::trim).filter(|s| !s.is_empty()) else {
++        return Ok(MissWalks::Off);
++    };
++    match said.to_ascii_lowercase().as_str() {
++        "0" | "off" | "false" | "no" => return Ok(MissWalks::Off),
++        "1" | "on" | "true" | "yes" => return Ok(MissWalks::All),
++        _ => {}
++    }
++    let mut only: Vec<u64> = Vec::new();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        if part.len() != 16 || !part.bytes().all(|b| b.is_ascii_hexdigit()) {
++            return Err(format!("{part:?} is not 1, 0 or a program's 16 hex digits"));
++        }
++        let hash = u64::from_str_radix(part, 16).map_err(|e| format!("{part:?}: {e}"))?;
++        if !only.contains(&hash) {
++            only.push(hash);
++        }
++    }
++    if only.is_empty() {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(MissWalks::Only(only))
++}
++
++/// F7. `LARP_F7_MISS_WALKS` (opt-in, default off), read once. It changes translations: the
++/// shader cache keys each program it changes on it ([`crate::emit::rules_for`], tag 11), and
++/// no other program's key moves, so with it unset every key is as it was without it.
++pub fn miss_walks() -> &'static Result<MissWalks, String> {
++    static ASKED: std::sync::OnceLock<Result<MissWalks, String>> = std::sync::OnceLock::new();
++    ASKED.get_or_init(|| parse_miss_walks(std::env::var("LARP_F7_MISS_WALKS").ok().as_deref()))
++}
++
++/// F7. Whether `mode` takes the program `hash` ([`MissWalks`]).
++pub fn miss_walks_takes(mode: &Result<MissWalks, String>, hash: u64) -> bool {
++    match mode {
++        Ok(MissWalks::All) => true,
++        Ok(MissWalks::Only(only)) => only.contains(&hash),
++        Ok(MissWalks::Off) | Err(_) => false,
++    }
++}
++
++/// F7 (`LARP_F7_MISS_WALKS`). Whether the translation of program `hash` lowers each node test
++/// (`image_bvh_intersect_ray`, `image_bvh64_intersect_ray`) as one that finds nothing
++/// (`emit/intersect.rs`): a box node enters no child, any other node is a triangle miss. Its
++/// walks then end with nothing committed, as over a structure with no geometry, and the
++/// program writes what it writes for a ray that hits nothing.
++pub(crate) fn miss_walks_of(hash: u64) -> bool {
++    #[cfg(test)]
++    if let Some(on) = TEST_MISS_WALKS.get() {
++        return on;
++    }
++    miss_walks_takes(miss_walks(), hash)
++}
++
++#[cfg(test)]
++thread_local! {
++    /// Tests: [`miss_walks_of`] for every program on this thread, whatever the variable says.
++    static TEST_MISS_WALKS: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
++}
++
++/// Whether console code holds a node test.
++pub(crate) fn has_node_test(code: &[u8]) -> bool {
++    crate::gfx10::decode(code).is_ok_and(|insts| {
++        insts.iter().any(|i| i.name().is_some_and(|n| n.starts_with("image_bvh")))
++    })
++}
++
++/// F7 (`LARP_F7_MISS_WALKS`). Whether the translation of the program in `container` has its
++/// node tests lowered as finding nothing ([`miss_walks_of`]): the variable takes it, and its
++/// code holds a node test. False for any program when the variable is unset (one read of a
++/// `OnceLock`, no look at the container).
++pub fn walks_missed(container: &[u8]) -> bool {
++    if matches!(miss_walks(), Ok(MissWalks::Off) | Err(_)) {
++        return false;
++    }
++    crate::Container::parse(container).is_ok_and(|c| walks_missed_in(super::by_hash::hash(&c), &c))
++}
++
++/// [`walks_missed`] of the parsed container `c`, whose hash is `hash`.
++pub(super) fn walks_missed_in(hash: u64, c: &crate::Container) -> bool {
++    miss_walks_of(hash) && super::translated_program(c).is_ok_and(|p| has_node_test(&p.code))
++}
++
+ /// D3D12 ray flags.
+ const FORCE_OPAQUE: u32 = 0x1;
+ const FORCE_NON_OPAQUE: u32 = 0x2;
+@@ -3146,3 +3245,122 @@ pub(crate) fn note(hash: u64, what: &str) {
+     println!("RT-HOST {hash:016x}: {what}");
+ }
+ 
++
++#[cfg(test)]
++mod f78_miss_walks_tests {
++    use super::{MissWalks, TEST_MISS_WALKS, has_node_test, miss_walks_takes, parse_miss_walks};
++
++    #[test]
++    fn f78_miss_walks_is_off_unless_set() {
++        for asked in [None, Some(""), Some("  "), Some("0"), Some("off"), Some("FALSE"), Some("no")] {
++            assert_eq!(parse_miss_walks(asked), Ok(MissWalks::Off), "{asked:?}");
++            assert!(!miss_walks_takes(&parse_miss_walks(asked), 0x6d7f_e774_5ab9_c6d8));
++        }
++    }
++
++    #[test]
++    fn f78_miss_walks_takes_all_or_the_named() {
++        for asked in ["1", "on", " TRUE ", "yes"] {
++            assert_eq!(parse_miss_walks(Some(asked)), Ok(MissWalks::All), "{asked}");
++        }
++        assert!(miss_walks_takes(&Ok(MissWalks::All), 1));
++        let named = parse_miss_walks(Some("6d7fe7745ab9c6d8, 559D9F0184E15FE3,,6d7fe7745ab9c6d8"));
++        assert_eq!(named, Ok(MissWalks::Only(vec![0x6d7f_e774_5ab9_c6d8, 0x559d_9f01_84e1_5fe3])));
++        assert!(miss_walks_takes(&named, 0x559d_9f01_84e1_5fe3));
++        assert!(!miss_walks_takes(&named, 0xa1b2_0bc4_7e3c_9597));
++    }
++
++    #[test]
++    fn f78_miss_walks_refuses_what_it_does_not_understand() {
++        for asked in ["6d7fe774", "6d7fe7745ab9c6dg", "2", ",", "6d7fe7745ab9c6d8;559d9f0184e15fe3"] {
++            let mode = parse_miss_walks(Some(asked));
++            assert!(mode.is_err(), "{asked}: {mode:?}");
++            assert!(!miss_walks_takes(&mode, 0x6d7f_e774_5ab9_c6d8));
++        }
++    }
++
++    /// `image_bvh64_intersect_ray` (MIMG 0xe7, no NSA) and `s_endpgm`, as bytes.
++    fn code(words: &[u32]) -> Vec<u8> {
++        words.iter().flat_map(|w| w.to_le_bytes()).collect()
++    }
++
++    #[test]
++    fn f78_a_node_test_is_found_in_console_code() {
++        const S_ENDPGM: u32 = 0xBF81_0000;
++        let mimg = |op: u32| [0x3C << 26 | (op & 0x7F) << 18 | op >> 7, 0];
++        let bvh64 = mimg(0xe7);
++        let decoded = crate::gfx10::decode(&code(&[bvh64[0], bvh64[1], S_ENDPGM])).unwrap();
++        assert_eq!(decoded[0].name(), Some("image_bvh64_intersect_ray"));
++        assert!(has_node_test(&code(&[bvh64[0], bvh64[1], S_ENDPGM])));
++        let bvh = mimg(0xe6);
++        assert!(has_node_test(&code(&[bvh[0], bvh[1], S_ENDPGM])));
++        assert!(!has_node_test(&code(&[S_ENDPGM])));
++        // Code that does not decode holds no node test the translation lowers.
++        assert!(!has_node_test(&[1, 2, 3]));
++    }
++
++    /// A compute program of one 64-bit node test on title memory by address (descriptor
++    /// base 0, box sorting, barycentrics), its node pointer a box node's, whose first result
++    /// dword it stores through a table's buffer view: translated with `miss` as
++    /// `LARP_F7_MISS_WALKS` would have it for the program.
++    fn node_test_program(miss: bool) -> Result<crate::emit::HostShader, crate::ShaderError> {
++        use crate::native::{ComputeIo, HwStage, NativeProgram, ResourceType, RootParam, RootType, StageIo, UsedResource};
++        const S_ENDPGM: u32 = 0xBF81_0000;
++        let s_mov = |sdst: u32, src0: u32| 0xBE80_0000 | sdst << 16 | 0x03 << 8 | src0;
++        let v_mov = |dst: u32, src: u32| 0x7E00_0200 | dst << 17 | src;
++        let mut words = vec![s_mov(5, 0x80)];
++        // s_load_dwordx4 s[16:19], s[4:5]: the buffer view the result goes to.
++        words.extend([0x3D << 26 | 0x02 << 18 | 16 << 6 | (4 >> 1), 125 << 25]);
++        // The node descriptor s[8:11]: base 0, box sorting (literal), type 8 with barycentrics.
++        words.extend([s_mov(8, 128), s_mov(9, 0xFF), crate::bvh::BOX_SORT, s_mov(10, 128)]);
++        words.extend([s_mov(11, 0xFF), crate::bvh::DESCRIPTOR_TYPE << 28 | crate::bvh::RETURN_BARYCENTRICS]);
++        // v0, v1: node pointer 5 (a 32-bit box node at 0); v2: extent 1.0; v3-v11: 1.0.
++        words.extend([v_mov(0, 128 + 5), v_mov(1, 128)]);
++        words.extend((2..12).map(|v| v_mov(v, 242)));
++        // image_bvh64_intersect_ray v[12:15], v[0:11], s[8:11] (128-bit descriptor).
++        words.extend([0x3C << 26 | (0xe7 & 0x7F) << 18 | 0xe7 >> 7 | 0xF << 8 | 1 << 15, 12 << 8 | (8 >> 2) << 16]);
++        // buffer_store_dword v12, off, s[16:19], 0
++        words.extend([0x38 << 26 | 0x1C << 18, 0x80 << 24 | (16 >> 2) << 16 | 12 << 8]);
++        words.push(S_ENDPGM);
++        let native = NativeProgram {
++            stage: HwStage::Cs,
++            wave64: false,
++            vgprs: 16,
++            layout: vec![
++                RootParam { root: RootType::Constants, table_offset_dwords: 0, sgprs: 4, base_register: 0, user_data: 0, slot: 0 },
++                RootParam { root: RootType::Table, table_offset_dwords: 0, sgprs: 1, base_register: 0, user_data: 4, slot: 1 },
++            ],
++            used: vec![UsedResource {
++                kind: ResourceType::Uav,
++                root: RootType::Table,
++                table_offset_dwords: 0,
++                lower_bound: 0,
++                stride: 0,
++                dwords: 4,
++                user_data: 4,
++                slot: 1,
++            }],
++            io: StageIo::Cs(ComputeIo { rsrc2: 5 << 1, threads: [32, 1, 1] }),
++            code: words.iter().flat_map(|w| w.to_le_bytes()).collect(),
++        };
++        let p = crate::ir::build(&native.code, native.wave64, native.vgprs)?;
++        let st = crate::structure::structure(&p)?;
++        let res = crate::resource::track(&p, &native.layout, native.stage, Some(&st))?;
++        let io = crate::io::raise(&p, &native)?;
++        let c = crate::Container { digest: [0; 16], version: (0, 0), size: 0, parts: Vec::new(), raw: &[] };
++        TEST_MISS_WALKS.set(Some(miss));
++        let out = crate::emit::emit(&c, &native, &p, &st, &io, &res);
++        TEST_MISS_WALKS.set(None);
++        out
++    }
++
++    #[test]
++    fn f78_missed_node_tests_read_no_title_memory() {
++        let memory = u8::from(crate::emit::SLOT_MEMORY);
++        let walked = node_test_program(false).expect("the node test translates as it is");
++        assert!(walked.root_srvs.contains(&memory), "{:?}", walked.root_srvs);
++        let missed = node_test_program(true).expect("the node test translates as finding nothing");
++        assert!(!missed.root_srvs.contains(&memory), "{:?}", missed.root_srvs);
++        assert!(missed.dxil.len() < walked.dxil.len());
++    }
++}
+diff --git a/crates/larp-shader/src/lib.rs b/crates/larp-shader/src/lib.rs
+index ca6357a..c5d7455 100644
+--- a/crates/larp-shader/src/lib.rs
++++ b/crates/larp-shader/src/lib.rs
+@@ -98,7 +98,9 @@ pub fn sources() -> &'static [&'static str] {
+ /// (`LARP_DEPTH_OF_FIELD`, `LARP_VIGNETTE`, `LARP_DARK_EDGES` and their `F10`
+ /// rows) are not among them: the translator reads none of them, `larp-gpu`'s
+ /// `shader_cache` takes them from the settings and keys only the programs they change
+-/// ([`emit::with_postfx_strips`]).
++/// ([`emit::with_postfx_strips`]). Nor is `LARP_F7_MISS_WALKS`
++/// ([`emit::sites::miss_walks`]): only the programs it changes are keyed on it
++/// ([`emit::rules_for`]), so with it unset every key is as it was.
+ pub const SWITCHES: &[&str] = &[
+     "LARP_COHERENT_VIEWS",
+     "LARP_EMULATE_BARYCENTRICS",
+-- 
+2.43.0
+
