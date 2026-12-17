@@ -1,0 +1,171 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:48:36 +0000
+Subject: [PATCH 24/24] ambient, draw, sessionwatch: the stand-in's runs and
+ skips counted by role (F7)
+
+In every build, no variable: one relaxed add behind each dispatch of a
+title program the stand-in for the indirect light follows (five
+roles), where the stand-in is on for it. Nothing else changes.
+
+The phone's logs say "ambient: required render views not validated;
+skipping fallback" once for each of the five roles at the world's
+first load, and "a stand-in for the indirect light" some seconds
+later. Neither line can say what happens afterwards: the first is said
+once per pipeline for the run, the second five times in all, whatever
+the role. And the first is said for every reason the stand-in records
+nothing, among them that its passes are not made yet: they are
+compiled on a thread of their own (aside=1), which took 3.9 s in the
+log at hand, and all five skips of that log fall inside those seconds.
+
+So the outcomes are counted, per role, and told apart:
+"ambient stand-ins recorded behind <Role>",
+"ambient stand-ins skipped while their passes were not made, behind
+<Role>" and
+"ambient stand-ins skipped with their passes made (views not
+validated), behind <Role>",
+on the session watch's second minute line, since the start with the
+change since the last line; a figure that is 0 is left out. A role
+whose third figure rises every minute is skipped for its views; one
+with none of the three is a program the title does not dispatch.
+
+The warning gains a field, passes_made=true|false: false is a skip for
+the passes, not for the views.
+---
+ crates/larp-gpu/src/ambient.rs      | 74 +++++++++++++++++++++++++++++
+ crates/larp-gpu/src/draw.rs         | 10 +++-
+ crates/larp-gpu/src/sessionwatch.rs |  5 ++
+ 3 files changed, 88 insertions(+), 1 deletion(-)
+
+diff --git a/crates/larp-gpu/src/ambient.rs b/crates/larp-gpu/src/ambient.rs
+index db1aac7..08ce1cb 100644
+--- a/crates/larp-gpu/src/ambient.rs
++++ b/crates/larp-gpu/src/ambient.rs
+@@ -164,6 +164,80 @@ pub(crate) fn role(container: &[u8]) -> Option<Role> {
+     }
+ }
+ 
++// F7 (f7.7 ambient): what became of the stand-in behind each dispatch of a
++// program with a role, counted in every build for the session watch's
++// second minute line. The log says a skip once per pipeline ("ambient:
++// required render views not validated; skipping fallback") and a stand-in
++// five times in all, so it cannot say whether a role is skipped every
++// frame. A skip while the passes are not made (they are compiled on a
++// thread of their own, [`pass`]) is told from one with them made: only the
++// second is of the views.
++
++/// F7. The roles in the order of [`Role`], as the figures name them.
++const F7_ROLES: [&str; 5] = ["Resolve", "Radiance", "Air", "Alpha", "Miss"];
++/// F7. What a count is of: the stand-in recorded, skipped while its passes
++/// were not made, skipped with them made.
++const F7_KINDS: [&str; 3] = [
++    "stand-ins recorded behind",
++    "stand-ins skipped while their passes were not made, behind",
++    "stand-ins skipped with their passes made (views not validated), behind",
++];
++
++/// F7. Per role ([`Role`] as a number) and kind ([`F7_KINDS`]).
++static F7_COUNTS: [[AtomicU64; 3]; 5] = [const { [const { AtomicU64::new(0) }; 3] }; 5];
++
++/// F7. Which of [`F7_KINDS`] a dispatch's outcome is: `recorded`, or not
++/// with the passes `made` or not.
++fn f7_kind(recorded: bool, made: bool) -> usize {
++    match (recorded, made) {
++        (true, _) => 0,
++        (false, false) => 1,
++        (false, true) => 2,
++    }
++}
++
++/// F7. Whether the stand-in's passes are made (`false` while their thread
++/// compiles them, and for good if they could not be made).
++pub(crate) fn f7_passes_made() -> bool {
++    PASS.get().is_some_and(Option::is_some)
++}
++
++/// F7. Behind a dispatch of the title's program of `role`, with the
++/// stand-in on for it: it was `recorded`, or skipped. One relaxed add.
++pub(crate) fn f7_count(role: Role, recorded: bool) {
++    F7_COUNTS[role as usize][f7_kind(recorded, recorded || f7_passes_made())].fetch_add(1, AtomicOrdering::Relaxed);
++}
++
++/// F7. For the session watch's second minute line, by name: the counts
++/// since the start (the line says the change since its last and leaves a
++/// zero out).
++pub(crate) fn f7_figures() -> Vec<(&'static str, u64)> {
++    static NAMES: OnceLock<Vec<&'static str>> = OnceLock::new();
++    let names = NAMES.get_or_init(|| {
++        F7_ROLES
++            .iter()
++            .flat_map(|role| F7_KINDS.iter().map(move |kind| -> &'static str { Box::leak(format!("ambient {kind} {role}").into_boxed_str()) }))
++            .collect()
++    });
++    let counts = F7_COUNTS.iter().flatten().map(|count| count.load(AtomicOrdering::Relaxed));
++    names.iter().copied().zip(counts).filter(|&(_, count)| count != 0).collect()
++}
++
++#[cfg(test)]
++#[test]
++fn f7_the_stand_in_s_outcomes_are_counted_by_role_and_kind() {
++    // The roles' names are in the enum's order.
++    for (at, role) in [Role::Resolve, Role::Radiance, Role::Air, Role::Alpha, Role::Miss].into_iter().enumerate() {
++        assert_eq!(role as usize, at);
++        assert_eq!(format!("{role:?}"), F7_ROLES[at]);
++    }
++    assert_eq!(f7_kind(true, true), 0);
++    assert_eq!(f7_kind(true, false), 0);
++    assert_eq!(f7_kind(false, false), 1);
++    assert_eq!(f7_kind(false, true), 2);
++    assert!(F7_KINDS[2].contains("views not validated"));
++}
++
+ /// `CS_RayMiss_` and the eight hex digits of a variant's hash.
+ fn is_miss(container: &[u8]) -> bool {
+     const NAME: &[u8] = b"CS_RayMiss_";
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index fa120fb..80a4f74 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -5478,6 +5478,7 @@ impl State {
+         }
+         let recorded = self.ambient(list, p, role);
+         crate::ambient::note_diffuse(role, recorded);
++        crate::ambient::f7_count(role, recorded); // F7 (f7.7 ambient): counted by role, for the session watch
+         if recorded {
+             list.note_gpu_work();
+             list.bump_indirect_epoch();
+@@ -5487,7 +5488,14 @@ impl State {
+         } else {
+             static WARNED: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<String>>> = std::sync::OnceLock::new();
+             if WARNED.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner()).insert(p.name.to_string()) {
+-                tracing::warn!(?role, pipeline = %p.name, "ambient: required render views not validated; skipping fallback");
++                // F7 (f7.7 ambient): `passes_made=false` is a skip for the passes, which their thread still
++                // compiles, and not for the views.
++                tracing::warn!(
++                    ?role,
++                    pipeline = %p.name,
++                    passes_made = crate::ambient::f7_passes_made(),
++                    "ambient: required render views not validated; skipping fallback"
++                );
+             }
+         }
+     }
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index e7d1d37..f569507 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -579,6 +579,11 @@ fn figures() -> Vec<Figure> {
+         let figure = if bytes { Figure::bytes(name, value) } else { Figure::count(name, value) };
+         out.push(Figure { detail: true, ..figure });
+     }
++    // F7 (f7.7 ambient): the stand-in for the indirect light, by role: recorded, skipped while its passes
++    // were not made, skipped with them made. On the second line too.
++    for (name, count) in crate::ambient::f7_figures() {
++        out.push(Figure { detail: true, ..Figure::count(name, count) });
++    }
+     out
+ }
+ 
+-- 
+2.43.0
+

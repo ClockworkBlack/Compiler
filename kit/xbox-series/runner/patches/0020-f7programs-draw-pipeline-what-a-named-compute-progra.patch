@@ -1,0 +1,1496 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:29:21 +0000
+Subject: [PATCH 20/24] f7programs, draw, pipeline: what a named compute
+ program is and is bound to, by variable (F7)
+
+LARP_F7_PROGRAM_INFO, off unless set. With it unset nothing changes: one
+read of a OnceLock where a title compute pipeline is bound for a
+dispatch, where one is made, and at a dispatch before its bind.
+
+LARP_CARD_TIMES on the phone names two compute programs that take some
+350 ms of the card's time each in one dispatch a frame. No table in the
+tree names their hashes and their containers are not at hand, but the
+runner holds each container, its translation and what is bound at the
+dispatch. This says them: facts, never code.
+
+LARP_F7_PROGRAM_INFO=<hash>[,<hash>...], 16 hex digits each, any case;
+"top" in the list also names the compute programs LARP_CARD_TIMES ranks
+heaviest as its reports come (the first 4 of a report from 5 ms a
+frame, 8 in all; LARP_F7_GPU_TIMES sums the title's compute as one
+figure and ranks no program). Anything else is warned of once and the
+variable is off. Announced once:
+"program info: LARP_F7_PROGRAM_INFO names compute programs (untested):
+...".
+
+For a named program, at its first dispatch and then at most once every
+10 s while its line would differ, one line:
+"program info (LARP_F7_PROGRAM_INFO): compute <hash>; name ...;
+numthreads XxYxZ; direct dispatch of XxYxZ groups = G groups, I
+invocations | indirect dispatch, <how>: the record at 0x... reads
+XxYxZ groups = ... in title memory (the first of N of S bytes, no count
+buffer | bounded by a count buffer); read by the card from host copy
+<n>, shader writes to that copy <none waiting | wait to be copied back:
+the card's record may differ>; translation: stores=... query_sites=...
+rt_miss=... walks_listed=... memory_by_address=... structures=...
+heap_structures=... table_lists=... heap_picks=... indexed_views=...
+replaced=... fallback=... mesh=... group_base=... two_host_waves=...
+user_data_dwords=...; console code: <bytes>, <n> instructions (<n> node
+tests of the console's structures, <n> atomic operations), <n> blocks,
+<n> loops nested <n> deep at most (one that does not count to a literal
+is cut at <n> iterations an entry), wave32|64, <n> VGPRs, ...;
+container: <bytes>, parts ...; host container fnv1=<16 hex>, <n> bytes
+| host container: not at hand; bound by root slot: r<slot>+<dword> SRV
+| UAV buffer | texture ... | CBV of <n> bytes at 0x... w=[...]; ...;
+dispatches of it bound since the start: N".
+
+<how> is "executed as the title made it, not clamped", "in parts, each
+clamped" (crate::indirect's split) or "from a clamped copy of its
+records" (LARP_GUARD_RT_DISPATCH). The record's counts are read from
+title memory, which is where the layer's copy comes from; a record the
+card wrote is the card's until it is copied back, which the line says.
+
+The name is the container's own: its ILDN part's, and the first run of
+letters, digits and underscores in its bytes that begins with CS_, as
+crate::ambient finds its programs. The first four words (w=[...]) are
+said of the first 12 buffer and constant views of the used-resource
+list, read from title memory by crate::host::read_into, which reads
+nothing it cannot; a word a shader wrote on the card may be newer.
+
+"host container fnv1" is the 64-bit FNV-1 of the translated container
+handed to CreateComputePipelineState, which is how VKD3D-Proton names a
+shader in its own logs (vkd3d_shader_hash; the function and its
+constants read in its source, the bytes it is taken of as reported), so
+that a census on the driver's side can be matched to these hashes. It
+is taken where the host pipeline is made; nothing is loaded for it.
+
+The session watch's lines gain, per named program,
+"dispatches per 100 frames of compute <hash> (LARP_F7_PROGRAM_INFO)":
+100 is one a frame.
+
+The variable is in the warm manifest's RUNTIME_ONLY list: it describes
+no pipeline and changes no shader's translation or key.
+---
+ crates/larp-gpu/src/cardzones.rs         |    2 +
+ crates/larp-gpu/src/draw.rs              |   31 +
+ crates/larp-gpu/src/f7programs.rs        | 1248 ++++++++++++++++++++++
+ crates/larp-gpu/src/lib.rs               |    2 +
+ crates/larp-gpu/src/pipeline.rs          |    6 +
+ crates/larp-gpu/src/pipeline/host.rs     |    7 +
+ crates/larp-gpu/src/pipeline/manifest.rs |    4 +-
+ crates/larp-gpu/src/sessionwatch.rs      |    5 +
+ 8 files changed, 1304 insertions(+), 1 deletion(-)
+ create mode 100644 crates/larp-gpu/src/f7programs.rs
+
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 274b279..9946039 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -998,6 +998,8 @@ pub(crate) fn report() {
+     }
+     crate::benchmark::phases(frames, &all);
+     all.sort_by(|a, b| b.0.total_cmp(&a.0));
++    // F7 (f7.7 programs): `LARP_F7_PROGRAM_INFO`'s `top` takes its programs from this ranking.
++    crate::f7programs::heaviest(all.iter().map(|(ms, _, _, name)| (name.as_str(), *ms)));
+     let heaviest: Vec<String> =
+         all.iter().take(40).map(|(ms, n, longest, name)| format!("{name} {ms:.3} ({n:.1}, {longest:.3})")).collect();
+     let mut last_stage: Vec<(String, f64)> = last_stage.into_iter().collect();
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 738df05..beeb48d 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4451,6 +4451,22 @@ impl State {
+             if stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
+                 return false;
+             }
++            // F7 (f7.7 programs): a compute program a variable of `crate::f7programs` names
++            // (`LARP_F7_PROGRAM_INFO`: counted, and its line said where one is due). With
++            // none set, one read. (What the dispatch asks is told right before its bind, in
++            // `dispatch` and `execute_indirect`: the counts are known only there.)
++            if compute_title && crate::f7programs::on() {
++                let roots = &self.compute;
++                let root = |slot: u8| match roots.get(usize::from(slot)) {
++                    Some(Root::Table(table)) => crate::f7programs::RootArg::Table(*table),
++                    Some(Root::Constants(words)) => crate::f7programs::RootArg::Constants(words.len() as u32),
++                    Some(Root::View(at, size)) => crate::f7programs::RootArg::View(*at, *size),
++                    Some(Root::None) | None => crate::f7programs::RootArg::None,
++                };
++                if crate::f7programs::bound(p, stage, &root) {
++                    return false;
++                }
++            }
+             // Structures it picks from the view heap: kept for the list, or the dispatch is
+             // dropped before the host side is ready.
+             if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
+@@ -5392,6 +5408,10 @@ impl State {
+             once!("dispatch: dropped, with a graphics pipeline");
+             return;
+         }
++        // F7 (f7.7 programs): what this dispatch asks, for the bind's line.
++        if crate::f7programs::on() {
++            crate::f7programs::asked(crate::f7programs::Asked::Direct { counts: [x, y, z], threads });
++        }
+         if !self.bind(list, p, true) {
+             DROPPED.fetch_add(1, Ordering::Relaxed);
+             crate::benchmark::dropped_draw();
+@@ -9865,6 +9885,17 @@ impl State {
+             };
+             self.last_sig = (sig_kind, sig_stride, Some(CachedSig(sig)));
+         }
++        // F7 (f7.7 programs): what this dispatch asks, for the bind's line.
++        if exec_kind == DISPATCH && crate::f7programs::on() {
++            crate::f7programs::asked(crate::f7programs::Asked::Indirect {
++                record: arguments,
++                records: max,
++                stride,
++                counted: count.is_some(),
++                how: crate::f7programs::how(parts.is_some(), clamped.is_some()),
++                copy: (args.id(), args.writes_pending()),
++            });
++        }
+         let ran = match exec_kind {
+             DRAW | INDEXED => self.prepare_with(list, p, exec_kind == INDEXED),
+             MESH => self.prepare_with(list, p, false),
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+new file mode 100644
+index 0000000..a550bee
+--- /dev/null
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -0,0 +1,1248 @@
++//! F7 (f7.7 programs): what a title compute program is, said from the
++//! phone, by variable. Nothing unless a variable of this module is set:
++//! each hook in `crate::draw` and `crate::pipeline::host` is then one read
++//! of a `OnceLock`.
++//!
++//! Why: on a Galaxy Z Fold 7 `LARP_CARD_TIMES` names two compute programs
++//! that take some 350 ms of the card's time each, in one dispatch a frame,
++//! and nothing in this tree knows them: no table names their hashes, and
++//! the title's containers are not at hand. The runner holds each container
++//! as the title gave it, its translation and everything bound at a
++//! dispatch, so it can say what such a program is. It says facts, never
++//! code.
++//!
++//! **`LARP_F7_PROGRAM_INFO=<hash>[,<hash>...]`**, 16 hex digits each, any
++//! case; `top` in the list names the compute programs `LARP_CARD_TIMES`
++//! ranks heaviest as its reports come ([`heaviest`]: the first [`TOP_TAKEN`]
++//! of a report that take [`TOP_MS`] ms a frame or more, [`TOP_KEPT`] in
++//! all; `LARP_F7_GPU_TIMES` sums the title's compute as one figure and
++//! ranks no program). For a named program, at its first dispatch and then
++//! at most once every [`EVERY_S`] s while something of it changed, one line
++//! ([`line`]):
++//! - the name its container carries, if one: the `ILDN` part's, and the
++//!   first run of letters, digits and underscores in the container that
++//!   begins with the stage's prefix (`CS_`), which is how `crate::ambient`
++//!   finds its programs;
++//! - the console's thread-group size (`numthreads`), the thread groups of
++//!   the dispatch in x, y and z, their product, and that times the group
++//!   size: the invocations;
++//! - direct, or by a record: then the record's three counts as title
++//!   memory holds them (the card may have written its own copy since:
++//!   said with whether shader writes to that copy are not yet copied
++//!   back), whether the execution is clamped, in parts or runs as made
++//!   (`crate::indirect`), and the host copy the record is read from;
++//! - what the translation is: whether it stores (buffers, by address,
++//!   images), has query sites in the table (`larp_shader::emit::sites`),
++//!   whether queries are misses on this host (`LARP_RT_MISS`), reads title
++//!   memory by address, traces host structures, reads its tables through
++//!   lists, picks views from the heap by an index it computes, is a
++//!   replacement, takes a group base, runs as two host waves;
++//! - the console code's size: instructions, blocks, loops and how deep
++//!   they nest ([`loops_of`]), node tests of the console's structures, the
++//!   iterations a loop that does not count to a literal is cut at;
++//! - the container's size and parts, and the hash VKD3D-Proton names the
++//!   translated container by ([`fnv1`], [`host_container`]), so that a
++//!   census taken on the driver's side can be matched to these names;
++//! - each view the program's used-resource list names, by root slot: its
++//!   kind, buffer or texture, format, size, and for a buffer or constant
++//!   view its first four words as title memory holds them
++//!   (`crate::host::read_into`, which reads nothing it cannot), of the
++//!   first [`WORDS_SAID`] such views.
++//!
++//! The session watch's minute line gains, per named program, its
++//! dispatches per 100 frames ([`figures`]): 100 is one a frame.
++//!
++//! The parts that reckon and format are apart from the parts that read the
++//! host, so that they can be tested (the crate builds only for Windows).
++
++use std::cell::Cell;
++use std::fmt::Write as _;
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::{Mutex, OnceLock};
++use std::time::{Duration, Instant};
++
++use crate::descriptor::View;
++use crate::object::This;
++use crate::pipeline::host::{HostPipeline, Stage};
++
++/// Seconds between two looks at a named program, and so between two of
++/// its lines at least.
++const EVERY_S: u64 = 10;
++/// The compute programs of one `LARP_CARD_TIMES` report that `top` takes,
++/// the ms a frame from which it takes one, and those it keeps in all.
++const TOP_TAKEN: usize = 4;
++const TOP_MS: f64 = 5.0;
++const TOP_KEPT: usize = 8;
++/// The views of a line that say their first words, and the entries a line
++/// lists at most.
++const WORDS_SAID: usize = 12;
++const ENTRIES_SAID: usize = 48;
++
++/// What `LARP_F7_PROGRAM_INFO` asks ([`parse_info`]).
++#[derive(Debug, Clone, PartialEq, Eq, Default)]
++pub(crate) struct Info {
++    /// The programs named by hash, each once.
++    named: Vec<u64>,
++    /// `top`: and those `LARP_CARD_TIMES` ranks heaviest.
++    top: bool,
++}
++
++/// A program's hash as the logs name it: 16 hex digits, any case.
++fn parse_hash(part: &str) -> Result<u64, String> {
++    if part.len() != 16 || !part.bytes().all(|b| b.is_ascii_hexdigit()) {
++        return Err(format!("{part:?} is not a program's 16 hex digits"));
++    }
++    u64::from_str_radix(part, 16).map_err(|e| format!("{part:?}: {e}"))
++}
++
++/// The value of a variable of this module, or `None` where it is off:
++/// unset, empty, `0`, `off`, `false` or `no`.
++fn asked_value(asked: Option<&str>) -> Option<&str> {
++    let said = asked.map(str::trim).filter(|s| !s.is_empty())?;
++    (!["0", "off", "false", "no"].iter().any(|off| said.eq_ignore_ascii_case(off))).then_some(said)
++}
++
++/// `LARP_F7_PROGRAM_INFO` as it is written: programs by hash with commas
++/// between, and `top`. `Ok(None)`: off. Anything else is an error (the
++/// caller warns once, and the variable is off).
++fn parse_info(asked: Option<&str>) -> Result<Option<Info>, String> {
++    let Some(said) = asked_value(asked) else { return Ok(None) };
++    let mut info = Info::default();
++    for part in said.split(',').map(str::trim).filter(|p| !p.is_empty()) {
++        if part.eq_ignore_ascii_case("top") {
++            info.top = true;
++            continue;
++        }
++        let hash = parse_hash(part).map_err(|why| format!("{why}, nor top"))?;
++        if !info.named.contains(&hash) {
++            info.named.push(hash);
++        }
++    }
++    if info.named.is_empty() && !info.top {
++        return Err(format!("{said:?} names no program"));
++    }
++    Ok(Some(info))
++}
++
++/// Programs by hash as a line lists them.
++fn hashes(of: &[u64]) -> String {
++    of.iter().map(|h| format!("{h:016x}")).collect::<Vec<_>>().join(",")
++}
++
++/// What the variables of this module ask, read once.
++struct Set {
++    info: Option<Info>,
++}
++
++static SET: OnceLock<Option<Set>> = OnceLock::new();
++
++/// Whether a variable of this module is set: with none, each hook is this
++/// one read.
++#[inline(always)]
++pub(crate) fn on() -> bool {
++    match SET.get() {
++        Some(set) => set.is_some(),
++        None => set().is_some(),
++    }
++}
++
++fn set() -> Option<&'static Set> {
++    SET.get_or_init(init).as_ref()
++}
++
++/// Reads the variables, and says each that is set once.
++#[cold]
++#[inline(never)]
++fn init() -> Option<Set> {
++    let info = match parse_info(std::env::var("LARP_F7_PROGRAM_INFO").ok().as_deref()) {
++        Ok(None) => None,
++        Ok(Some(info)) => {
++            tracing::info!(
++                programs = %hashes(&info.named),
++                top = info.top,
++                "program info: LARP_F7_PROGRAM_INFO names compute programs (untested): at the first dispatch of each, and \
++                 then at most once every {EVERY_S} s while something of it changed, one line says what it is and what is \
++                 bound to it (facts, no code); the session watch counts its dispatches per 100 frames. top: the compute \
++                 programs LARP_CARD_TIMES ranks heaviest, at most {TOP_KEPT}"
++            );
++            if info.top && !crate::cardzones::times() {
++                tracing::warn!("program info: LARP_F7_PROGRAM_INFO has top, which names nothing without LARP_CARD_TIMES=1");
++            }
++            Some(info)
++        }
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "program info: LARP_F7_PROGRAM_INFO is not understood and is off (programs' hashes of 16 hex digits with \
++                 commas between, and top)"
++            );
++            None
++        }
++    };
++    info.is_some().then_some(Set { info })
++}
++
++/// The programs `top` took so far ([`heaviest`]); 0: none there.
++static TOP: [AtomicU64; TOP_KEPT] = [const { AtomicU64::new(0) }; TOP_KEPT];
++
++/// The hash of the compute program a mark of `crate::cardzones` is named
++/// for (`compute <hash>`, or `<name> [compute <hash>]`, with the compute
++/// queue's tag behind either); `None` for draws and the layer's own work.
++fn hash_in_mark(name: &str) -> Option<u64> {
++    const BEFORE: &str = "compute ";
++    if name.starts_with("draws") {
++        return None;
++    }
++    let mut rest = name;
++    while let Some(at) = rest.find(BEFORE) {
++        rest = &rest[at + BEFORE.len()..];
++        if let Some(digits) = rest.get(..16)
++            && rest[16..].chars().next().is_none_or(|c| !c.is_ascii_alphanumeric())
++            && let Ok(hash) = parse_hash(digits)
++        {
++            return Some(hash);
++        }
++    }
++    None
++}
++
++/// Of a report's kinds of work, heaviest first, each with its ms a frame:
++/// the compute programs `top` takes ([`TOP_TAKEN`], [`TOP_MS`]).
++fn top_of<'a>(ranked: impl Iterator<Item = (&'a str, f64)>) -> Vec<u64> {
++    let mut taken = Vec::new();
++    for (name, ms) in ranked {
++        if taken.len() == TOP_TAKEN || ms < TOP_MS {
++            break;
++        }
++        if let Some(hash) = hash_in_mark(name)
++            && !taken.contains(&hash)
++        {
++            taken.push(hash);
++        }
++    }
++    taken
++}
++
++/// `crate::cardzones`' report, its kinds of work heaviest first with their
++/// ms a frame: with `top` asked, its heaviest compute programs are named
++/// from here on. Nothing with the variable unset.
++pub(crate) fn heaviest<'a>(ranked: impl Iterator<Item = (&'a str, f64)>) {
++    if !on() || !set().and_then(|s| s.info.as_ref()).is_some_and(|i| i.top) {
++        return;
++    }
++    for hash in top_of(ranked) {
++        for slot in &TOP {
++            match slot.compare_exchange(0, hash, Ordering::Relaxed, Ordering::Relaxed) {
++                Ok(_) => {
++                    tracing::info!(
++                        program = format_args!("{hash:016x}"),
++                        "program info: LARP_F7_PROGRAM_INFO's top takes a compute program LARP_CARD_TIMES ranks among its \
++                         heaviest"
++                    );
++                    break;
++                }
++                Err(there) if there == hash => break,
++                Err(_) => {}
++            }
++        }
++    }
++}
++
++/// Whether `LARP_F7_PROGRAM_INFO` names the program.
++fn named(info: &Info, hash: u64) -> bool {
++    info.named.contains(&hash) || (info.top && hash != 0 && TOP.iter().any(|t| t.load(Ordering::Relaxed) == hash))
++}
++
++/// 64-bit FNV-1 of `bytes`: from the offset basis `cbf29ce484222325`, for
++/// each byte multiply by the prime `100000001b3`, then xor the byte (FNV-1,
++/// not FNV-1a, which xors first). The hash VKD3D-Proton names a shader by
++/// in its logs, as 16 hex digits: `vkd3d_shader_hash`
++/// (`libs/vkd3d-shader/vkd3d_shader_main.c`) folds `hash_fnv1_iterate_u8`
++/// (`include/private/hashmap.h`: `(h * 0x100000001b3ull) ^ value`, from
++/// `hash_fnv1_init`) over a `vkd3d_shader_code`'s bytes; both read in its
++/// master branch on 17 December 2026. That the bytes it is taken of are
++/// the whole container a pipeline's `D3D12_SHADER_BYTECODE` names is as
++/// reported, not read there: to be confirmed against a line of its log.
++fn fnv1(bytes: &[u8]) -> u64 {
++    bytes.iter().fold(0xcbf2_9ce4_8422_2325, |h, &b| h.wrapping_mul(0x0100_0000_01b3) ^ u64::from(b))
++}
++
++/// The translated containers the host was handed, by program: the
++/// program's hash, [`fnv1`] of the container, its bytes.
++static HOST: Mutex<Vec<(u64, u64, usize)>> = Mutex::new(Vec::new());
++
++/// Where a title compute pipeline's host pipeline is made
++/// (`crate::pipeline::host`, with a variable of this module set): the
++/// translated container handed to `CreateComputePipelineState` for the
++/// program `hash`, if its bytes are there. Kept for the program's line
++/// when `LARP_F7_PROGRAM_INFO` names it or asks for `top` (which names its
++/// programs later); nothing is loaded for it.
++pub(crate) fn host_container(hash: &str, bytes: Option<&[u8]>) {
++    let Some(info) = set().and_then(|s| s.info.as_ref()) else { return };
++    let (Ok(hash), Some(bytes)) = (u64::from_str_radix(hash, 16), bytes) else { return };
++    if !info.top && !info.named.contains(&hash) {
++        return;
++    }
++    let made = (hash, fnv1(bytes), bytes.len());
++    let mut host = HOST.lock().unwrap_or_else(|e| e.into_inner());
++    match host.iter_mut().find(|h| h.0 == hash) {
++        Some(h) => *h = made,
++        None => host.push(made),
++    }
++}
++
++/// What a line says of the host's container: [`fnv1`] and its bytes, or
++/// that they were not at hand.
++fn host_text(made: Option<(u64, usize)>) -> String {
++    match made {
++        Some((hash, bytes)) => format!("host container fnv1={hash:016x}, {bytes} bytes"),
++        None => "host container: not at hand".to_owned(),
++    }
++}
++
++/// A root argument as the title set it, for [`bound`] (`crate::draw`'s own
++/// kind is private to it).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum RootArg {
++    None,
++    /// A descriptor table's first descriptor.
++    Table(u64),
++    /// Root constants: their dwords.
++    Constants(u32),
++    /// A root view's address and the size its setter stored (0: none).
++    View(u64, u64),
++}
++
++/// What the dispatch being bound asks ([`asked`]).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Asked {
++    /// `Dispatch`: its three counts, in threads (`DispatchX` with thread
++    /// dimensions) or in thread groups.
++    Direct { counts: [u32; 3], threads: bool },
++    /// `ExecuteIndirect`: the title address of its first record, the
++    /// records and their stride, whether a count buffer bounds them, how
++    /// it is executed, and the host copy the record is read from (its
++    /// number, whether shader writes to it wait to be copied back).
++    Indirect { record: u64, records: u32, stride: u32, counted: bool, how: &'static str, copy: (u64, bool) },
++}
++
++/// How an indirect dispatch is executed, as a line says it: in parts
++/// (`crate::indirect::bound_split`, a program that takes its first group's
++/// number and whose record may ask more than the host runs in one
++/// dimension), from a clamped copy of its records
++/// (`crate::indirect::bound_guarded`), or as the title made it.
++pub(crate) fn how(parts: bool, clamped: bool) -> &'static str {
++    match (parts, clamped) {
++        (true, _) => "in parts, each clamped",
++        (false, true) => "from a clamped copy of its records",
++        (false, false) => "executed as the title made it, not clamped",
++    }
++}
++
++thread_local! {
++    /// What the dispatch this thread binds next asks.
++    static ASKED: Cell<Option<Asked>> = const { Cell::new(None) };
++}
++
++/// Before the bind of a dispatch (`crate::draw`, with a variable of this
++/// module set): what it asks, for the line of [`bound`].
++pub(crate) fn asked(what: Asked) {
++    ASKED.set(Some(what));
++}
++
++/// A dispatch as a line says it.
++#[derive(Debug, Clone, PartialEq, Eq, Default)]
++pub(crate) enum Said {
++    /// The bind was told of no dispatch.
++    #[default]
++    Unknown,
++    Direct {
++        groups: [u32; 3],
++        /// The counts as asked, where they were threads.
++        threads: Option<[u32; 3]>,
++    },
++    Indirect {
++        /// The first record's three counts as title memory holds them;
++        /// `None`: not readable.
++        record: Option<[u32; 3]>,
++        at: u64,
++        records: u32,
++        stride: u32,
++        counted: bool,
++        how: &'static str,
++        copy: (u64, bool),
++    },
++}
++
++/// The thread groups that hold `threads` threads of a program with the
++/// thread-group size `group` (`crate::draw`'s `groups_of`).
++fn groups_of(group: Option<[u32; 3]>, threads: [u32; 3]) -> [u32; 3] {
++    match group.filter(|g| !g.contains(&0)) {
++        Some(group) => std::array::from_fn(|d| threads[d].div_ceil(group[d])),
++        None => threads,
++    }
++}
++
++/// The groups of a dispatch and its invocations: the groups times the
++/// thread-group size (1 where the program has none).
++fn work(groups: [u32; 3], group: Option<[u32; 3]>) -> (u128, u128) {
++    let all = |n: [u32; 3]| n.iter().map(|&n| u128::from(n)).product::<u128>();
++    let groups = all(groups);
++    (groups, groups * group.map_or(1, all))
++}
++
++/// What a line says of a named program's dispatch ([`line`]).
++#[derive(Debug, Clone, PartialEq, Eq, Default)]
++pub(crate) struct Facts {
++    pub(crate) stage: String,
++    pub(crate) hash: String,
++    /// The names the container carries, each with where it was found.
++    pub(crate) names: Vec<String>,
++    pub(crate) numthreads: Option<[u32; 3]>,
++    pub(crate) said: Said,
++    /// The translation's flags, by name.
++    pub(crate) flags: Vec<(&'static str, String)>,
++    /// The console code's size, in words; the container's; the host's
++    /// container ([`host_text`]).
++    pub(crate) code: String,
++    pub(crate) container: String,
++    pub(crate) host: String,
++    /// What is bound, by root slot.
++    pub(crate) bound: Vec<String>,
++}
++
++/// The line of a named program: one line, facts only.
++pub(crate) fn line(f: &Facts) -> String {
++    let mut text = format!("program info (LARP_F7_PROGRAM_INFO): {} {}", f.stage, f.hash);
++    let _ = match f.names.is_empty() {
++        true => write!(text, "; no name in its container"),
++        false => write!(text, "; name {}", f.names.join(", ")),
++    };
++    let _ = match f.numthreads {
++        Some([x, y, z]) => write!(text, "; numthreads {x}x{y}x{z}"),
++        None => write!(text, "; no thread-group size read"),
++    };
++    let counts = |text: &mut String, groups: [u32; 3]| {
++        let (all, invocations) = work(groups, f.numthreads);
++        let [x, y, z] = groups;
++        let _ = write!(text, "{x}x{y}x{z} groups = {all} groups, {invocations} invocations");
++    };
++    match &f.said {
++        Said::Unknown => text.push_str("; its dispatch's counts are not known"),
++        Said::Direct { groups, threads } => {
++            text.push_str("; direct dispatch of ");
++            counts(&mut text, *groups);
++            if let Some([x, y, z]) = threads {
++                let _ = write!(text, " (asked as {x}x{y}x{z} threads)");
++            }
++        }
++        Said::Indirect { record, at, records, stride, counted, how, copy } => {
++            let _ = write!(text, "; indirect dispatch, {how}: the record at {at:#x} ");
++            match record {
++                Some(groups) => {
++                    text.push_str("reads ");
++                    counts(&mut text, *groups);
++                    text.push_str(" in title memory");
++                }
++                None => text.push_str("is not readable in title memory"),
++            }
++            let _ = write!(
++                text,
++                " (the first of {records} of {stride} bytes, {}); read by the card from host copy {}, shader writes to \
++                 that copy {}",
++                if *counted { "bounded by a count buffer" } else { "no count buffer" },
++                copy.0,
++                if copy.1 { "wait to be copied back: the card's record may differ" } else { "none waiting" },
++            );
++        }
++    }
++    text.push_str("; translation:");
++    for (name, value) in &f.flags {
++        let _ = write!(text, " {name}={value}");
++    }
++    let _ = write!(text, "; console code: {}; container: {}; {}; bound by root slot: ", f.code, f.container, f.host);
++    match f.bound.is_empty() {
++        true => text.push_str("nothing its used-resource list names"),
++        false => text.push_str(&f.bound.join("; ")),
++    }
++    text
++}
++
++/// The name an `ILDN` part carries (flags and the name's length, 16 bits
++/// each, then the name): its file name alone, of letters, digits, `_`,
++/// `.` and `-`.
++fn ildn_name(part: &[u8]) -> Option<String> {
++    let len = usize::from(u16::from_le_bytes([*part.get(2)?, *part.get(3)?]));
++    let name = part.get(4..4 + len)?;
++    let name = name.split(|&b| b == 0).next()?;
++    let file = name.rsplit(|&b| b == b'/' || b == b'\\').next()?;
++    let text: String =
++        file.iter().map(|&b| b as char).filter(|c| c.is_ascii_alphanumeric() || "_.-".contains(*c)).take(96).collect();
++    (!text.is_empty()).then_some(text)
++}
++
++/// The first run of letters, digits and underscores in `container` that
++/// begins with `prefix` at the start of such a run and is at least 8
++/// long (at most 96 of it): a program's name as the title's containers
++/// carry it (`crate::ambient` `role` finds its programs by such names).
++fn name_in(container: &[u8], prefix: &[u8]) -> Option<String> {
++    let word = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
++    let mut at = 0;
++    while at + prefix.len() <= container.len() {
++        let found = container[at..].windows(prefix.len()).position(|w| w == prefix)? + at;
++        let run = container[found..].iter().take_while(|&&b| word(b)).count();
++        if (found == 0 || !word(container[found - 1])) && run >= 8 {
++            return Some(container[found..found + run.min(96)].iter().map(|&b| b as char).collect());
++        }
++        at = found + 1;
++    }
++    None
++}
++
++/// The prefix of a stage's names in the title's containers.
++fn name_prefix(stage: &str) -> &'static [u8] {
++    match stage {
++        "pixel" => b"PS_",
++        "vertex" => b"VS_",
++        "mesh" => b"MS_",
++        _ => b"CS_",
++    }
++}
++
++/// The loops of a program whose block `b` goes on to the blocks
++/// `successors[b]` (block 0 its entry), and how deep they nest at most: a
++/// loop is a block that an edge comes back to (from a block not before it
++/// in reverse postorder, as the translator finds the headers whose
++/// iterations it counts), and it lies in another loop when that loop's
++/// blocks (those that reach its back edges without passing its header)
++/// hold its header.
++fn loops_of(successors: &[Vec<usize>]) -> (usize, usize) {
++    let n = successors.len();
++    if n == 0 {
++        return (0, 0);
++    }
++    // Postorder from the entry, without recursion.
++    let mut order = Vec::with_capacity(n);
++    let mut seen = vec![false; n];
++    let mut stack = vec![(0usize, 0usize)];
++    seen[0] = true;
++    while let Some((b, k)) = stack.pop() {
++        match successors[b].get(k) {
++            Some(&next) => {
++                stack.push((b, k + 1));
++                if next < n && !seen[next] {
++                    seen[next] = true;
++                    stack.push((next, 0));
++                }
++            }
++            None => order.push(b),
++        }
++    }
++    let mut rpo = vec![usize::MAX; n];
++    for (place, &b) in order.iter().rev().enumerate() {
++        rpo[b] = place;
++    }
++    let mut preds = vec![Vec::new(); n];
++    for (b, next) in successors.iter().enumerate().filter(|(b, _)| seen[*b]) {
++        for &to in next.iter().filter(|&&to| to < n) {
++            preds[to].push(b);
++        }
++    }
++    // Each header with the blocks of its loop.
++    let mut loops: Vec<(usize, Vec<bool>)> = Vec::new();
++    for h in (0..n).filter(|&h| seen[h]) {
++        let latches: Vec<usize> = preds[h].iter().copied().filter(|&q| rpo[h] <= rpo[q]).collect();
++        if latches.is_empty() {
++            continue;
++        }
++        let mut inside = vec![false; n];
++        inside[h] = true;
++        let mut work = Vec::new();
++        for q in latches {
++            if !inside[q] {
++                inside[q] = true;
++                work.push(q);
++            }
++        }
++        while let Some(b) = work.pop() {
++            for &q in &preds[b] {
++                if !inside[q] {
++                    inside[q] = true;
++                    work.push(q);
++                }
++            }
++        }
++        loops.push((h, inside));
++    }
++    let deepest = loops
++        .iter()
++        .map(|(h, _)| 1 + loops.iter().filter(|(other, inside)| other != h && inside[*h]).count())
++        .max()
++        .unwrap_or(0);
++    (loops.len(), deepest)
++}
++
++/// The iterations a compute loop that does not count to a literal is cut
++/// at in this build (`larp_shader`'s `iteration_limit`): 4,096 for a
++/// program with a thread-group size and 256 without, unless a diagnostics
++/// build names a limit.
++fn loop_cut(limit: u32, threads: bool) -> u32 {
++    match limit {
++        larp_shader::emit::DEFAULT_LOOP_LIMIT if threads => 1 << 12,
++        larp_shader::emit::DEFAULT_LOOP_LIMIT => 1 << 8,
++        named => named,
++    }
++}
++
++/// What the container says of itself: its names, its size and parts, and
++/// its console code's size. Made once per named program.
++fn container_facts(container: &[u8], stage: &str) -> (Vec<String>, String, String) {
++    use larp_shader::{Container, FourCC, HwStage};
++    if container.is_empty() {
++        return (Vec::new(), "not kept".to_owned(), "not kept".to_owned());
++    }
++    let mut names = Vec::new();
++    let parsed = Container::parse(container);
++    if let Ok(c) = &parsed
++        && let Some(name) = c.part(FourCC::ILDN).and_then(|p| ildn_name(p.data))
++    {
++        names.push(format!("{name} (its ILDN part)"));
++    }
++    if let Some(name) = name_in(container, name_prefix(stage)) {
++        names.push(format!("{name} (found in its bytes)"));
++    }
++    let c = match parsed {
++        Ok(c) => c,
++        Err(e) => return (names, "not read".to_owned(), format!("{} bytes, not read: {e}", container.len())),
++    };
++    let parts: Vec<String> = c.parts.iter().map(|p| format!("{} {}", p.fourcc, p.data.len())).collect();
++    let about = format!("{} bytes, parts {}", container.len(), parts.join(" "));
++    let programs = match c.part(FourCC::DXIL).map(|p| larp_shader::native_programs(p.data)) {
++        Some(Ok(programs)) => programs,
++        Some(Err(e)) => return (names, format!("not read: {e}"), about),
++        None => return (names, "no DXIL part".to_owned(), about),
++    };
++    let wanted = match stage {
++        "compute" => HwStage::Cs,
++        "pixel" => HwStage::Ps,
++        "vertex" => HwStage::Vs,
++        _ => HwStage::Ms,
++    };
++    let Some(program) = programs.iter().find(|p| p.stage == wanted).or(programs.first()) else {
++        return (names, "no console program (the PC's layout)".to_owned(), about);
++    };
++    let mut code = format!("{} bytes", program.code.len());
++    let patched = program.patched_code();
++    match larp_shader::gfx10::decode(&patched) {
++        Ok(instructions) => {
++            let count = |what: &dyn Fn(&str) -> bool| instructions.iter().filter(|i| i.name().is_some_and(what)).count();
++            let _ = write!(
++                code,
++                ", {} instructions ({} node tests of the console's structures, {} atomic operations)",
++                instructions.len(),
++                count(&|n| n.contains("bvh") && n.contains("intersect")),
++                count(&|n| n.contains("atomic")),
++            );
++        }
++        Err(e) => {
++            let _ = write!(code, ", not decoded: {e}");
++        }
++    }
++    let (lds, threads) = match &program.io {
++        larp_shader::native::StageIo::Cs(cs) => (Some(cs.lds_bytes()), true),
++        _ => (None, false),
++    };
++    match larp_shader::ir::build(&patched, program.wave64, program.vgprs) {
++        Ok(built) => {
++            let successors: Vec<Vec<usize>> = built.blocks.iter().map(|b| b.exit.successors().to_vec()).collect();
++            let (loops, deepest) = loops_of(&successors);
++            let _ = write!(
++                code,
++                ", {} blocks, {loops} loops nested {deepest} deep at most (one that does not count to a literal is cut at \
++                 {} iterations an entry)",
++                built.blocks.len(),
++                loop_cut(larp_shader::emit::loop_limit(), threads),
++            );
++        }
++        Err(e) => {
++            let _ = write!(code, ", its blocks not built: {e}");
++        }
++    }
++    let _ = write!(code, ", wave{}, {} VGPRs", if program.wave64 { 64 } else { 32 }, program.vgprs);
++    if let Some(lds) = lds {
++        let _ = write!(code, ", {lds} bytes of group memory");
++    }
++    let kinds = |what: larp_shader::ResourceType| program.used.iter().filter(|u| u.kind == what).count();
++    let _ = write!(
++        code,
++        ", used-resource list: {} SRV {} UAV {} CBV {} samplers, {} root parameters",
++        kinds(larp_shader::ResourceType::Srv),
++        kinds(larp_shader::ResourceType::Uav),
++        kinds(larp_shader::ResourceType::Cbv),
++        kinds(larp_shader::ResourceType::Sampler),
++        program.layout.len(),
++    );
++    (names, code, about)
++}
++
++/// The first four words at title address `at`, as a line says them; empty
++/// where title memory cannot be read there.
++fn words_at(at: u64) -> String {
++    let mut bytes = [0u8; 16];
++    if at == 0 || !crate::host::read_into(at as *const u8, &mut bytes) {
++        return String::new();
++    }
++    let w: [u32; 4] =
++        std::array::from_fn(|i| u32::from_le_bytes([bytes[4 * i], bytes[4 * i + 1], bytes[4 * i + 2], bytes[4 * i + 3]]));
++    format!(" w=[{:#x},{:#x},{:#x},{:#x}]", w[0], w[1], w[2], w[3])
++}
++
++/// A texture's shape from its resource description as words (dimension,
++/// alignment, width, height, depth or slices and levels, format).
++fn placed_shape(resource: &[u32; 14]) -> String {
++    let dimension = match resource[0] {
++        2 => "1D",
++        3 => "2D",
++        4 => "3D",
++        _ => "?",
++    };
++    format!(
++        "{dimension} {}x{}x{} levels {} format {}",
++        u64::from(resource[4]) | u64::from(resource[5]) << 32,
++        resource[6],
++        resource[7] & 0xffff,
++        resource[7] >> 16,
++        resource[8]
++    )
++}
++
++/// What the view at a table's entry is, and for a buffer or constant view
++/// the title address of its first byte if it holds 16 bytes.
++fn view_text(view: &View) -> (String, Option<u64>) {
++    let buffer = |what: &str, r: usize, desc: &Option<[u32; 10]>| -> Option<(String, Option<u64>)> {
++        let (base, size) = crate::resource::buffer_bytes(r as This)?;
++        let mut text = format!("{what} buffer {r:#x} of {size} bytes");
++        let range = crate::descriptor::host::buffer_range(view);
++        if let Some((at, len)) = range {
++            let _ = write!(text, ", view of {len} bytes from +{:#x}", at.saturating_sub(base as u64));
++        }
++        if let Some(desc) = desc {
++            let _ = write!(text, " format {}", desc[0]);
++        }
++        let first = range.unwrap_or((base as u64, size));
++        Some((text, (first.1 >= 16).then_some(first.0)))
++    };
++    let texture = |what: &str, r: usize, desc: &Option<[u32; 10]>| {
++        let mut text = format!("{what} texture {r:#x} {}", crate::resource::shape(r as This));
++        if let Some(desc) = desc {
++            let _ = write!(text, ", view format {}", desc[0]);
++        }
++        (text, None)
++    };
++    // A view of nothing, or of what is no resource of the layer's: said, and not read.
++    let of = |what: &str, r: usize, desc: &Option<[u32; 10]>| match crate::resource::is_resource(r as This) {
++        true => buffer(what, r, desc).unwrap_or_else(|| texture(what, r, desc)),
++        false if r == 0 => (format!("{what} of no resource"), None),
++        false => (format!("{what} of {r:#x}, which is no resource of the layer's"), None),
++    };
++    match view {
++        View::Constant(at, size) => (format!("CBV of {size} bytes at {at:#x}"), (*size >= 16).then_some(*at)),
++        View::Shader(r, desc) => of("SRV", *r, desc),
++        View::Unordered(r, _, desc) => of("UAV", *r, desc),
++        View::Placed(unordered, resource, desc) => {
++            let what = if *unordered { "UAV" } else { "SRV" };
++            let at = u64::from(desc[10]) | u64::from(desc[11]) << 32;
++            if resource[0] == 1 {
++                let size = u64::from(resource[4]) | u64::from(resource[5]) << 32;
++                let mut text = format!("{what} placed buffer at {at:#x} of {size} bytes");
++                let range = crate::descriptor::host::buffer_range(view);
++                if let Some((from, len)) = range {
++                    let _ = write!(text, ", view of {len} bytes from +{:#x}", from.saturating_sub(at));
++                }
++                let _ = write!(text, " format {}", desc[0]);
++                let first = range.unwrap_or((at, size));
++                (text, (first.1 >= 16).then_some(first.0))
++            } else {
++                (format!("{what} placed texture at {at:#x} {}, view format {}", placed_shape(resource), desc[0]), None)
++            }
++        }
++        View::Sampler(_) | View::ConsoleSampler(_) => ("a sampler".to_owned(), None),
++    }
++}
++
++/// What is bound to the stage, by root slot: each entry of its
++/// used-resource list but the samplers.
++fn bound_text(stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> Vec<String> {
++    use larp_shader::{ResourceType, RootType};
++    let t = stage.translated();
++    let mut used: Vec<&larp_shader::UsedResource> = t.used.iter().filter(|u| u.kind != ResourceType::Sampler).collect();
++    used.sort_by_key(|u| (u.slot, u.table_offset_dwords));
++    used.dedup_by_key(|u| (u.slot, u.table_offset_dwords, u.root));
++    let mut out = Vec::new();
++    let mut words = 0;
++    let mut constants: Vec<u8> = Vec::new();
++    for u in &t.host.user_data {
++        if u.root == RootType::Constants && !constants.contains(&u.slot) {
++            constants.push(u.slot);
++            if let RootArg::Constants(dwords) = root(u.slot) {
++                out.push(format!("r{} constants of {dwords} dwords", u.slot));
++            }
++        }
++    }
++    let all = used.len();
++    for u in used.into_iter().take(ENTRIES_SAID) {
++        let kind = match u.kind {
++            ResourceType::Srv => "SRV",
++            ResourceType::Uav => "UAV",
++            ResourceType::Cbv => "CBV",
++            _ => "view",
++        };
++        let (text, first) = match (u.root, root(u.slot)) {
++            (RootType::Table, RootArg::Table(table)) => {
++                let handle = table + u64::from(u.table_offset_dwords) * 4;
++                match crate::descriptor::view(handle) {
++                    Some(view) => {
++                        let (text, first) = view_text(&view);
++                        (format!("r{}+{} {text}", u.slot, u.table_offset_dwords), first)
++                    }
++                    None => (format!("r{}+{} {kind}: no view described there", u.slot, u.table_offset_dwords), None),
++                }
++            }
++            (RootType::Table, _) => (format!("r{}+{} {kind}: the title set no table", u.slot, u.table_offset_dwords), None),
++            (_, RootArg::View(at, size)) => {
++                (format!("r{} root {kind} at {at:#x}, size stored {size}", u.slot), (size == 0 || size >= 16).then_some(at))
++            }
++            (root_type, _) => (format!("r{} {kind} by {root_type:?}: not set as a view", u.slot), None),
++        };
++        match first.filter(|_| words < WORDS_SAID) {
++            Some(at) => {
++                words += 1;
++                out.push(format!("{text}{}", words_at(at)));
++            }
++            None => out.push(text),
++        }
++    }
++    if all > ENTRIES_SAID {
++        out.push(format!("and {} entries more", all - ENTRIES_SAID));
++    }
++    out
++}
++
++/// The translation's flags of a stage of pipeline `p`.
++fn flags_of(p: &HostPipeline, stage: &Stage, hash: u64) -> Vec<(&'static str, String)> {
++    let t = stage.translated();
++    let plan = &stage.plan;
++    let yes = |on: bool| if on { "yes" } else { "no" }.to_owned();
++    let stores: Vec<&str> = [(t.stores, "buffers"), (t.stores_by_address, "by-address"), (t.stores_images, "images")]
++        .into_iter()
++        .filter_map(|(on, what)| on.then_some(what))
++        .collect();
++    let [made, left] = t.host.lds_meetings;
++    vec![
++        ("stores", if stores.is_empty() { "nothing".to_owned() } else { stores.join("+") }),
++        ("query_sites", yes(larp_shader::emit::sites::listed(hash))),
++        ("rt_miss", yes(larp_shader::emit::sites::missed())),
++        ("walks_listed", yes(stage.walks_listed)),
++        ("memory_by_address", yes(plan.memory)),
++        ("structures", yes(plan.structures)),
++        ("heap_structures", yes(stage.heap_structures)),
++        ("table_lists", yes(plan.lists)),
++        ("heap_picks", yes(t.host.root_srvs.contains(&larp_shader::emit::SLOT_STRIDES))),
++        ("indexed_views", t.host.root_indexed_views.len().to_string()),
++        ("replaced", yes(t.replaced)),
++        ("fallback", yes(stage.fallback)),
++        ("mesh", yes(t.host.mesh_emu.is_some())),
++        ("group_base", yes(p.group_base.is_some())),
++        ("two_host_waves", if made + left > 0 { format!("yes({made}+{left})") } else { "no".to_owned() }),
++        ("user_data_dwords", t.host.user_data_dwords().to_string()),
++    ]
++}
++
++/// What the dispatch asks, as a line says it.
++fn said_of(asked: Option<Asked>, group: Option<[u32; 3]>) -> Said {
++    match asked {
++        None => Said::Unknown,
++        Some(Asked::Direct { counts, threads: true }) => Said::Direct { groups: groups_of(group, counts), threads: Some(counts) },
++        Some(Asked::Direct { counts, threads: false }) => Said::Direct { groups: counts, threads: None },
++        Some(Asked::Indirect { record, records, stride, counted, how, copy }) => {
++            let mut bytes = [0u8; 12];
++            let read = record != 0 && crate::host::read_into(record as *const u8, &mut bytes);
++            let counts = read.then(|| {
++                std::array::from_fn(|i| u32::from_le_bytes([bytes[4 * i], bytes[4 * i + 1], bytes[4 * i + 2], bytes[4 * i + 3]]))
++            });
++            Said::Indirect { record: counts, at: record, records, stride, counted, how, copy }
++        }
++    }
++}
++
++/// A named program as seen so far.
++struct Seen {
++    hash: u64,
++    /// Its dispatches bound since the start, and those counted when the
++    /// figures were last made.
++    dispatches: u64,
++    figured: u64,
++    /// When it was last looked at, and the line it last said.
++    looked: Option<Instant>,
++    line: String,
++    /// What its container says of itself ([`container_facts`]), made once.
++    container: Option<(Vec<String>, String, String)>,
++    /// Its name in the session watch's line.
++    figure: &'static str,
++}
++
++static SEEN: Mutex<Vec<Seen>> = Mutex::new(Vec::new());
++
++/// The named program `hash` among those seen, added if it is new.
++fn seen_of(seen: &mut Vec<Seen>, hash: u64) -> &mut Seen {
++    let at = match seen.iter().position(|s| s.hash == hash) {
++        Some(at) => at,
++        None => {
++            let figure: &'static str =
++                Box::leak(format!("dispatches per 100 frames of compute {hash:016x} (LARP_F7_PROGRAM_INFO)").into_boxed_str());
++            seen.push(Seen { hash, dispatches: 0, figured: 0, looked: None, line: String::new(), container: None, figure });
++            seen.len() - 1
++        }
++    };
++    &mut seen[at]
++}
++
++/// A stage of the title's compute pipeline `p` is bound for a dispatch
++/// (`crate::draw` `bind_inner`, with a variable of this module set);
++/// `root`: what the title set at a root slot. A program
++/// `LARP_F7_PROGRAM_INFO` names is counted, and at its first dispatch and
++/// then at most once every [`EVERY_S`] s while its line would differ, the
++/// line is said. True: the dispatch is dropped (never, here).
++pub(crate) fn bound(p: &HostPipeline, stage: &Stage, root: &dyn Fn(u8) -> RootArg) -> bool {
++    let asked = ASKED.take();
++    let Some(set) = set() else { return false };
++    let Ok(hash) = u64::from_str_radix(&stage.shader.hash, 16) else { return false };
++    if set.info.as_ref().is_some_and(|info| named(info, hash)) {
++        note(p, stage, hash, root, asked);
++    }
++    false
++}
++
++/// Counts a named program's dispatch and says its line where one is due.
++fn note(p: &HostPipeline, stage: &Stage, hash: u64, root: &dyn Fn(u8) -> RootArg, asked: Option<Asked>) {
++    let mut all = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++    let seen = seen_of(&mut all, hash);
++    seen.dispatches += 1;
++    let now = Instant::now();
++    if seen.looked.is_some_and(|at| now.duration_since(at) < Duration::from_secs(EVERY_S)) {
++        return;
++    }
++    seen.looked = Some(now);
++    let (names, code, container) =
++        seen.container.get_or_insert_with(|| container_facts(stage.shader.container(), stage.shader.stage)).clone();
++    let numthreads = stage.translated().threads;
++    let host = HOST.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|h| h.0 == hash).map(|h| (h.1, h.2));
++    let facts = Facts {
++        stage: stage.shader.stage.to_owned(),
++        hash: stage.shader.hash.clone(),
++        names,
++        numthreads,
++        said: said_of(asked, numthreads),
++        flags: flags_of(p, stage, hash),
++        code,
++        container,
++        host: host_text(host),
++        bound: bound_text(stage, root),
++    };
++    let text = line(&facts);
++    if text == seen.line {
++        return;
++    }
++    tracing::info!("{text}; dispatches of it bound since the start: {}", seen.dispatches);
++    seen.line = text;
++}
++
++/// When the figures were last made, at which frame, and what they were.
++type Made = (Option<Instant>, u64, Vec<(&'static str, u64)>);
++static FIGURES: Mutex<Made> = Mutex::new((None, 0, Vec::new()));
++
++/// Dispatches per 100 frames: `dispatches` over `frames` (at least one).
++fn per_hundred(dispatches: u64, frames: u64) -> u64 {
++    dispatches.saturating_mul(100) / frames.max(1)
++}
++
++/// For the session watch's minute line, by name: each named program's
++/// dispatches per 100 frames over the frames presented since the figures
++/// were last made (anew at most every half minute, as
++/// `crate::f7gputime::figures`). None while no variable is set.
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    if !on() {
++        return Vec::new();
++    }
++    let mut made = FIGURES.lock().unwrap_or_else(|e| e.into_inner());
++    if made.0.is_none_or(|at| at.elapsed().as_secs() >= 30) {
++        let frame = crate::queue::presented();
++        let frames = frame.saturating_sub(made.1);
++        let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
++        let figures = seen
++            .iter_mut()
++            .map(|s| {
++                let since = s.dispatches - std::mem::replace(&mut s.figured, s.dispatches);
++                (s.figure, per_hundred(since, frames))
++            })
++            .collect();
++        *made = (Some(Instant::now()), frame, figures);
++    }
++    made.2.clone()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn info_is_off_unless_asked() {
++        for off in [None, Some(""), Some("  "), Some("0"), Some("off"), Some(" OFF "), Some("false"), Some("no")] {
++            assert_eq!(parse_info(off), Ok(None), "{off:?}");
++        }
++    }
++
++    #[test]
++    fn info_takes_programs_by_hash_and_top() {
++        let named = |named: &[u64], top: bool| Ok(Some(Info { named: named.to_vec(), top }));
++        assert_eq!(parse_info(Some("715da27a0501263f")), named(&[0x715d_a27a_0501_263f], false));
++        // Any case, spaces, an empty place, a program named twice, and top among them.
++        assert_eq!(
++            parse_info(Some(" 715DA27A0501263F, 5ff1c28eb25904c0,,715da27a0501263f , Top ")),
++            named(&[0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0], true)
++        );
++        assert_eq!(parse_info(Some("top")), named(&[], true));
++        // Sixteen digits that are all decimal are a hash.
++        assert_eq!(parse_info(Some("0000000000000001")), named(&[1], false));
++    }
++
++    #[test]
++    fn info_refuses_what_it_does_not_understand() {
++        for bad in ["1", "on", "all", "715da27a0501263", "715da27a0501263ff", "715da27a0501263g", "+15da27a0501263f",
++            "715da27a0501263f;5ff1c28eb25904c0", "715da27a0501263f:2", ",", "0x715da27a0501263f", "top,1"]
++        {
++            assert!(parse_info(Some(bad)).is_err(), "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn a_mark_names_its_compute_program() {
++        assert_eq!(hash_in_mark("compute 715da27a0501263f"), Some(0x715d_a27a_0501_263f));
++        assert_eq!(hash_in_mark("compute 715da27a0501263f (compute queue)"), Some(0x715d_a27a_0501_263f));
++        assert_eq!(hash_in_mark("CS_Some_Name [compute 5ff1c28eb25904c0]"), Some(0x5ff1_c28e_b259_04c0));
++        assert_eq!(hash_in_mark("CS_Some_Name [compute 5ff1c28eb25904c0] (compute queue)"), Some(0x5ff1_c28e_b259_04c0));
++        for none in [
++            "draws: vertex 0123456789abcdef + pixel 0123456789abcdef",
++            "draws: mesh 0123456789abcdef + compute 0123456789abcdef",
++            "list start, before a draw or dispatch",
++            "between lists (compute queue)",
++            "mesh compute: something",
++            "layer: uploads",
++            "compute 715da27a0501263",
++            "compute 715da27a0501263f0",
++            "dispatches",
++        ] {
++            assert_eq!(hash_in_mark(none), None, "{none:?}");
++        }
++    }
++
++    #[test]
++    fn top_takes_the_heaviest_compute_programs_of_a_report() {
++        let ranked = [
++            ("compute 715da27a0501263f", 350.0),
++            ("between lists", 345.0),
++            ("compute 5ff1c28eb25904c0", 340.0),
++            ("mesh compute: x", 41.0),
++            ("draws: vertex 0123456789abcdef + pixel 0123456789abcdef", 26.0),
++            ("compute 715da27a0501263f (compute queue)", 20.0),
++            ("compute 512416d975ace48b", 8.0),
++            ("compute 00000000000000aa", 6.0),
++            ("compute 00000000000000bb", 5.5),
++            ("compute 00000000000000cc", 4.0),
++        ];
++        // Four at most, each once, none under the least ms a frame.
++        assert_eq!(top_of(ranked.iter().copied()), [0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0, 0x5124_16d9_75ac_e48b, 0xaa]);
++        assert_eq!(top_of(ranked[..3].iter().copied()), [0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0]);
++        assert_eq!(top_of([("compute 00000000000000cc", 4.9)].into_iter()), [0u64; 0]);
++    }
++
++    #[test]
++    fn fnv1_is_the_hash_vkd3d_proton_names_a_shader_by() {
++        assert_eq!(fnv1(b""), 0xcbf2_9ce4_8422_2325);
++        assert_eq!(fnv1(b"a"), 0xaf63_bd4c_8601_b7be);
++        // (FNV-1a of "a" is af63dc4c8601ec8c: the other order.)
++        assert_ne!(fnv1(b"a"), 0xaf63_dc4c_8601_ec8c);
++        assert_eq!(fnv1(b"foobar"), 0x340d_8765_a4dd_a9c2);
++        assert_eq!(host_text(Some((fnv1(b"a"), 1))), "host container fnv1=af63bd4c8601b7be, 1 bytes");
++        assert_eq!(host_text(Some((0x1f, 20480))), "host container fnv1=000000000000001f, 20480 bytes");
++        assert_eq!(host_text(None), "host container: not at hand");
++    }
++
++    #[test]
++    fn a_name_is_found_in_a_container_s_bytes() {
++        let mut bytes = b"\x00\x01DXBCxx\x00ACS_NotAtAStart\x00\xffCS_x\x00CS_RayMiss_1a2b3c4d_Variant.pdb\x00CS_Later_Name".to_vec();
++        assert_eq!(name_in(&bytes, b"CS_").as_deref(), Some("CS_RayMiss_1a2b3c4d_Variant"));
++        assert_eq!(name_in(&bytes, b"PS_"), None);
++        assert_eq!(name_in(b"CS_Short", b"CS_").as_deref(), Some("CS_Short"));
++        assert_eq!(name_in(b"CS_Shor", b"CS_"), None);
++        assert_eq!(name_in(b"", b"CS_"), None);
++        // No more than 96 of a run.
++        bytes = [b"CS_".as_slice(), &[b'a'; 200]].concat();
++        assert_eq!(name_in(&bytes, b"CS_").map(|n| n.len()), Some(96));
++    }
++
++    #[test]
++    fn an_ildn_part_gives_its_file_name() {
++        let part = |name: &[u8]| [&[0u8, 0][..], &(name.len() as u16).to_le_bytes(), name, &[0, 0, 0]].concat();
++        assert_eq!(ildn_name(&part(b"0123abcd.pdb")).as_deref(), Some("0123abcd.pdb"));
++        // A path's file name alone, and nothing that is no letter, digit, `_`, `.` or `-`.
++        assert_eq!(ildn_name(&part(b"C:\\Users\\someone\\CS_Name.pdb")).as_deref(), Some("CS_Name.pdb"));
++        assert_eq!(ildn_name(&part(b"/home/someone/CS Name (1).pdb")).as_deref(), Some("CSName1.pdb"));
++        assert_eq!(ildn_name(&part(b"")), None);
++        assert_eq!(ildn_name(&[0, 0, 200, 0, b'a']), None);
++        assert_eq!(ildn_name(&[0, 0]), None);
++    }
++
++    #[test]
++    fn loops_are_counted_with_their_depth() {
++        // Straight code, and a branch that joins.
++        assert_eq!(loops_of(&[]), (0, 0));
++        assert_eq!(loops_of(&[vec![1], vec![]]), (0, 0));
++        assert_eq!(loops_of(&[vec![1, 2], vec![3], vec![3], vec![]]), (0, 0));
++        // One loop: 1 -> 2 -> 1.
++        assert_eq!(loops_of(&[vec![1], vec![2, 3], vec![1], vec![]]), (1, 1));
++        // A block that loops on itself.
++        assert_eq!(loops_of(&[vec![1], vec![1, 2], vec![]]), (1, 1));
++        // Two loops one after the other.
++        assert_eq!(loops_of(&[vec![1], vec![1, 2], vec![2, 3], vec![]]), (2, 1));
++        // A loop in a loop: 1 { 2 { 3 } 4 }.
++        assert_eq!(loops_of(&[vec![1], vec![2, 5], vec![3], vec![2, 4], vec![1], vec![]]), (2, 2));
++        // Three deep.
++        assert_eq!(loops_of(&[vec![1], vec![2, 7], vec![3], vec![4], vec![3, 5], vec![2, 6], vec![1], vec![]]), (3, 3));
++        // A block nothing reaches is no loop, and an edge to no block is passed over.
++        assert_eq!(loops_of(&[vec![1], vec![9], vec![2]]), (0, 0));
++    }
++
++    #[test]
++    fn a_compute_loop_is_cut_as_the_translator_cuts_it() {
++        let stock = larp_shader::emit::DEFAULT_LOOP_LIMIT;
++        assert_eq!(loop_cut(stock, true), 4096);
++        assert_eq!(loop_cut(stock, false), 256);
++        assert_eq!(loop_cut(64, true), 64);
++    }
++
++    #[test]
++    fn groups_and_invocations_follow_the_group_size() {
++        assert_eq!(groups_of(Some([8, 8, 1]), [640, 368, 1]), [80, 46, 1]);
++        assert_eq!(groups_of(Some([8, 8, 1]), [641, 361, 1]), [81, 46, 1]);
++        // No group size, or one with a zero: the counts as they are.
++        assert_eq!(groups_of(None, [640, 368, 1]), [640, 368, 1]);
++        assert_eq!(groups_of(Some([8, 0, 1]), [640, 368, 1]), [640, 368, 1]);
++        assert_eq!(work([80, 46, 1], Some([8, 8, 1])), (3680, 235_520));
++        assert_eq!(work([80, 46, 1], None), (3680, 3680));
++        assert_eq!(work([0, 46, 1], Some([8, 8, 1])), (0, 0));
++        // What no valid record asks still has a product.
++        let all = u128::from(u32::MAX);
++        assert_eq!(work([u32::MAX; 3], Some([64, 1, 1])), (all * all * all, all * all * all * 64));
++    }
++
++    #[test]
++    fn an_indirect_dispatch_says_how_it_is_executed() {
++        assert_eq!(how(false, false), "executed as the title made it, not clamped");
++        assert_eq!(how(false, true), "from a clamped copy of its records");
++        // The split writes its parts to a buffer of the layer's own.
++        assert_eq!(how(true, true), "in parts, each clamped");
++        assert_eq!(how(true, false), "in parts, each clamped");
++    }
++
++    #[test]
++    fn dispatches_per_hundred_frames() {
++        assert_eq!(per_hundred(60, 60), 100);
++        assert_eq!(per_hundred(30, 60), 50);
++        assert_eq!(per_hundred(1, 60), 1);
++        assert_eq!(per_hundred(120, 60), 200);
++        assert_eq!(per_hundred(5, 0), 500);
++        assert_eq!(per_hundred(0, 0), 0);
++    }
++
++    fn facts() -> Facts {
++        Facts {
++            stage: "compute".to_owned(),
++            hash: "715da27a0501263f".to_owned(),
++            names: vec!["CS_Some_Program_0a1b2c3d (found in its bytes)".to_owned()],
++            numthreads: Some([8, 8, 1]),
++            said: Said::Direct { groups: [80, 46, 1], threads: None },
++            flags: vec![("stores", "images".to_owned()), ("query_sites", "no".to_owned()), ("rt_miss", "yes".to_owned())],
++            code: "5120 bytes, 1203 instructions".to_owned(),
++            container: "9000 bytes, parts DXIL 8000 RTS0 96".to_owned(),
++            host: host_text(Some((0xaf63_bd4c_8601_b7be, 20480))),
++            bound: vec![
++                "r0+8 SRV texture 0x1000 2D 640x368x1 levels 1 format 26 flags 0x0 samples 1".to_owned(),
++                "r1+0 UAV buffer 0x2000 of 4096 bytes w=[0x10,0x0,0x0,0x1]".to_owned(),
++            ],
++        }
++    }
++
++    #[test]
++    fn the_line_of_a_direct_dispatch() {
++        assert_eq!(
++            line(&facts()),
++            "program info (LARP_F7_PROGRAM_INFO): compute 715da27a0501263f; name CS_Some_Program_0a1b2c3d (found in its \
++             bytes); numthreads 8x8x1; direct dispatch of 80x46x1 groups = 3680 groups, 235520 invocations; translation: \
++             stores=images query_sites=no rt_miss=yes; console code: 5120 bytes, 1203 instructions; container: 9000 bytes, \
++             parts DXIL 8000 RTS0 96; host container fnv1=af63bd4c8601b7be, 20480 bytes; bound by root slot: r0+8 SRV \
++             texture 0x1000 2D 640x368x1 levels 1 format 26 flags 0x0 samples 1; r1+0 UAV buffer 0x2000 of 4096 bytes \
++             w=[0x10,0x0,0x0,0x1]"
++        );
++        let mut f = facts();
++        f.said = Said::Direct { groups: [80, 46, 1], threads: Some([640, 368, 1]) };
++        assert!(
++            line(&f).contains("; direct dispatch of 80x46x1 groups = 3680 groups, 235520 invocations (asked as 640x368x1 threads); ")
++        );
++    }
++
++    #[test]
++    fn the_line_of_an_indirect_dispatch() {
++        let mut f = facts();
++        f.names.clear();
++        f.numthreads = Some([64, 1, 1]);
++        f.bound.clear();
++        f.host = host_text(None);
++        f.said = Said::Indirect {
++            record: Some([70000, 1, 1]),
++            at: 0x9_a2dc_fef0,
++            records: 1,
++            stride: 12,
++            counted: false,
++            how: "executed as the title made it, not clamped",
++            copy: (41, true),
++        };
++        assert_eq!(
++            line(&f),
++            "program info (LARP_F7_PROGRAM_INFO): compute 715da27a0501263f; no name in its container; numthreads 64x1x1; \
++             indirect dispatch, executed as the title made it, not clamped: the record at 0x9a2dcfef0 reads 70000x1x1 \
++             groups = 70000 groups, 4480000 invocations in title memory (the first of 1 of 12 bytes, no count buffer); \
++             read by the card from host copy 41, shader writes to that copy wait to be copied back: the card's record \
++             may differ; translation: stores=images query_sites=no rt_miss=yes; console code: 5120 bytes, 1203 \
++             instructions; container: 9000 bytes, parts DXIL 8000 RTS0 96; host container: not at hand; bound by root \
++             slot: nothing its used-resource list names"
++        );
++        f.said = Said::Indirect {
++            record: None,
++            at: 0x1000,
++            records: 4,
++            stride: 16,
++            counted: true,
++            how: "clamped",
++            copy: (7, false),
++        };
++        f.numthreads = None;
++        assert!(line(&f).contains(
++            "; no thread-group size read; indirect dispatch, clamped: the record at 0x1000 is not readable in title memory \
++             (the first of 4 of 16 bytes, bounded by a count buffer); read by the card from host copy 7, shader writes \
++             to that copy none waiting; translation:"
++        ));
++        f.said = Said::Unknown;
++        assert!(line(&f).contains("; its dispatch's counts are not known; translation:"));
++    }
++}
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 71aa698..32652d7 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -100,6 +100,8 @@ mod finals;
+ pub mod cardzones;
+ /// F7: where a frame's GPU time goes, between timestamps, by variable.
+ mod f7gputime;
++/// F7: what a named compute program is and is bound to, by variable.
++mod f7programs;
+ mod fillclose;
+ mod formatviews;
+ mod halves;
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 1014324..e493b5c 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -87,6 +87,12 @@ impl Shader {
+         }
+         *self.ambient_role.get_or_init(|| crate::ambient::role(&self.container))
+     }
++
++    /// F7 (f7.7 programs): the container as the title passed it, for the
++    /// facts `crate::f7programs` says of a named program.
++    pub(crate) fn container(&self) -> &[u8] {
++        &self.container
++    }
+ }
+ 
+ impl std::fmt::Debug for Shader {
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index ea3c856..9760d4f 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -2018,6 +2018,13 @@ impl HostPipeline {
+             )
+         };
+         if compute.is_some() {
++            // F7 (f7.7 programs): the hash VKD3D-Proton names this container by, kept for a
++            // program `LARP_F7_PROGRAM_INFO` names (nothing unless a variable of it is set).
++            if crate::f7programs::on()
++                && let Some(&(s, _, _)) = stages.first()
++            {
++                crate::f7programs::host_container(&s.hash, dxils.first().and_then(|bytes| bytes.as_deref()));
++            }
+             let desc = D3D12_COMPUTE_PIPELINE_STATE_DESC {
+                 // SAFETY: a borrowed pointer the description never releases.
+                 pRootSignature: unsafe { std::mem::transmute_copy(&root) },
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 47c5a43..325fa66 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -223,6 +223,8 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_LATEWARP_PATH",
+     // F7: which dispatches are dropped at their bind; no pipeline is described by it.
+     "LARP_F7_DROP_WALKS",
++    // F7: what is said of a named compute program at its dispatches; no pipeline is described by it.
++    "LARP_F7_PROGRAM_INFO",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -784,7 +786,7 @@ mod tests {
+             "LARP_F7_DIRECT", "LARP_F7_DIRECT_HEAP", "LARP_F7_DIRECT_HEAP_REMAP", "LARP_F7_DIRECT_PIECES",
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+-            "LARP_F7_DROP_WALKS",
++            "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 2e71a6d..e7d1d37 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -514,6 +514,11 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::rt::walks_dropped_counts() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.7 programs): what `crate::f7programs` counts of the compute programs its
++    // variables name (none while none is set).
++    for (name, count) in crate::f7programs::figures() {
++        out.push(Figure::count(name, count));
++    }
+     // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
+     // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
+     // process's commit above), and the two figures of streamed memory that
+-- 
+2.43.0
+

@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.6"
+        default: "f7.7"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.6' }}
+  LABEL: ${{ inputs.label || 'f7.7' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -117,6 +117,10 @@ jobs:
           # timer's sums, the split of a queue call and the walk switch's decision. No device is needed.
           cargo test --locked -p larp-gpu --lib -- f76_ f7_6_ f7_drop_walks_ f7gputime:: f7submit:: sessionwatch::
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0020 to 0024 (f7.7): the named compute programs' switches (what a program is, every n-th frame,
+          # dropped, the bound on indirect dispatches), and the stand-in's counts by role. No device is needed.
+          cargo test --locked -p larp-gpu --lib -- f7programs:: f7_the_stand_in_s_outcomes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -149,6 +153,12 @@ jobs:
           done
           grep -a -c "what each megabyte is" out/vodka-legacy.exe
           grep -a -c "GPU times: host lists take timestamps" out/vodka-legacy.exe
+          # f7.7: 0020 (what a named compute program is), 0021 (every n-th frame, or never), 0022 (the bound on
+          # indirect dispatches), 0023 (the timer's and the split's fixes), 0024 (the stand-in's counts by role)
+          for name in LARP_F7_PROGRAM_INFO LARP_F7_DISPATCH_EVERY LARP_F7_DROP_PROGRAMS LARP_F7_GUARD_DISPATCH; do
+            grep -a -c "$name" out/vodka-legacy.exe
+          done
+          grep -a -c "program info: LARP_F7_PROGRAM_INFO names compute programs" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {

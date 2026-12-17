@@ -1,0 +1,314 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:37:46 +0000
+Subject: [PATCH 22/24] f7programs, draw: indirect dispatches that run as made
+ bounded by the clamp, by variable (F7)
+
+LARP_F7_GUARD_DISPATCH, off unless set. With it unset nothing changes:
+one read of a OnceLock at an indirect dispatch that runs as made.
+
+What is read in the code: crate::indirect says of itself that a pass
+the layer drops "leaves whatever the memory held" in the records it
+would have written, and that such a record can run until the host
+resets the driver. Yet only two kinds of indirect dispatch are bounded:
+those of 11 programs with a group base (OVER, in parts) and, with
+LARP_GUARD_RT_DISPATCH=1, those of 21 listed programs. Every other
+record is executed as the title made it, on the ground that its writer
+bounds it. On a host that traces nothing the layer drops dispatches
+every frame: six programs that walk the console's structures in the
+phone's logs, more with LARP_F7_DROP_WALKS. What a dropped program
+would have written, a record among it or the count a later program
+makes its record from, is then nothing valid.
+
+What is not shown: that either of the two programs that take 350 ms a
+dispatch on the phone is dispatched by a record at all. The line of
+LARP_F7_PROGRAM_INFO says it: "indirect dispatch, executed as the title
+made it, not clamped: the record at ... reads XxYxZ groups". If those
+groups are far more than the program's targets can hold, this variable
+is the next run; if the line says "direct dispatch", it is not their
+fix and nothing here is to be set.
+
+LARP_F7_GUARD_DISPATCH=1: every title compute program's indirect
+dispatch that would run as made is executed from a clamped copy of its
+records (crate::indirect::bound_guarded, the path of
+LARP_GUARD_RT_DISPATCH). LARP_F7_GUARD_DISPATCH=<hash>[,<hash>...], 16
+hex digits each: those of the named programs only. The clamp leaves a
+record within its bounds as it is: a dimension over 65,535 groups
+(Direct3D 12's own limit) is cut to it, a dispatch of more than 2^20
+groups runs empty, and so do those past the list's budget of 2^27
+threads, a group counted as 64. At the phone's 1280x720 a pass of one
+8x8 group a pixel block is 14,400 groups, so nothing valid is near the
+first two; the budget holds some 145 such passes a list, which with "1"
+every indirect dispatch of the list is charged to: name the programs
+once they are known. Each bounded dispatch costs one small dispatch of
+the layer's own and a barrier. Where the clamp cannot be recorded the
+dispatch runs as made (LARP_GUARD_RT_DISPATCH drops it there).
+
+Announced once: "dispatch guard: LARP_F7_GUARD_DISPATCH executes the
+indirect dispatches that would run as the title made them from a
+clamped copy of their records (untested): ... programs=...". Said once
+each: "dispatch guard: an indirect dispatch is executed from a clamped
+copy of its records (LARP_F7_GUARD_DISPATCH; said once)" and "dispatch
+guard: the clamp of an indirect dispatch could not be recorded (...):
+executed as the title made it (LARP_F7_GUARD_DISPATCH; said once)". A
+value that is not understood: "dispatch guard: LARP_F7_GUARD_DISPATCH
+is not understood and is off (...)".
+
+The session watch's lines gain
+"indirect dispatches bounded (LARP_F7_GUARD_DISPATCH)" and
+"indirect dispatches the guard could not bound (LARP_F7_GUARD_DISPATCH)".
+Whether a record was in fact cut the layer cannot say: the clamp runs
+on the card. The line of LARP_F7_PROGRAM_INFO then reads "indirect
+dispatch, from a clamped copy of its records".
+
+In the warm manifest's RUNTIME_ONLY list: it describes no pipeline.
+---
+ crates/larp-gpu/src/draw.rs              |  12 ++
+ crates/larp-gpu/src/f7programs.rs        | 139 ++++++++++++++++++++++-
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ 3 files changed, 152 insertions(+), 3 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 0063776..d2842c1 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -9847,6 +9847,18 @@ impl State {
+                         LOGGED.call_once(|| tracing::info!("RT lighting dispatch guard recorded (LARP_GUARD_RT_DISPATCH=1)"));
+                         (Some(b), o, kind, stride)
+                     })
++            } else if kind == DISPATCH
++                && crate::f7programs::on()
++                && p.stages.first().is_some_and(|s| crate::f7programs::guards(s.shader.hash.as_str()))
++            {
++                // F7 (f7.7 guard): `LARP_F7_GUARD_DISPATCH`, a dispatch that would run as made is
++                // executed from a clamped copy of its records, as the guard above; where the
++                // clamp cannot be recorded, as made.
++                let count_arg = counter.as_ref().map(|(s, at)| (&s.buffer, s.offset(*at)));
++                ran_compute = true;
++                let bounded = crate::indirect::bound_guarded(list, (&args.buffer, offset), stride, max, count_arg);
++                crate::f7programs::guarded(bounded.is_some());
++                Some(bounded.map_or((None, offset, kind, stride), |(b, o)| (Some(b), o, kind, stride)))
+             } else {
+                 Some((None, offset, kind, stride))
+             };
+diff --git a/crates/larp-gpu/src/f7programs.rs b/crates/larp-gpu/src/f7programs.rs
+index 2b097ea..ad367f1 100644
+--- a/crates/larp-gpu/src/f7programs.rs
++++ b/crates/larp-gpu/src/f7programs.rs
+@@ -79,6 +79,27 @@
+ //! Both count, per named program, the dispatches run and dropped
+ //! ([`figures`]), and say a program's first drop once.
+ //!
++//! **`LARP_F7_GUARD_DISPATCH=1`**, or programs by hash: an indirect
++//! dispatch that would be executed as the title made it is executed from
++//! a clamped copy of its records instead (`crate::indirect::bound_guarded`,
++//! the path `LARP_GUARD_RT_DISPATCH=1` gives 21 listed programs), for
++//! every title compute program, or for those named. Why: `crate::indirect`
++//! clamps or splits the dispatches of 11 programs and executes every
++//! other record as made, on the ground that its writer bounds it. A
++//! writer the layer drops bounds nothing, and on a host that traces
++//! nothing the layer drops programs every frame (those that walk the
++//! console's structures, and with `LARP_F7_DROP_WALKS` those of the site
++//! table): a record such a program would have written holds what the
++//! memory held. The clamp leaves a record within its bounds as it is: a
++//! dimension over 65,535 groups (Direct3D 12's own limit) is cut to it, a
++//! dispatch of more than 2^20 groups runs empty, and so do those past the
++//! list's budget of 2^27 threads, a group counted as 64 (with `1` every
++//! indirect dispatch of a list is charged to it, with programs named only
++//! theirs). Where the clamp cannot be recorded the dispatch runs as made,
++//! and that is counted and said once.
++//! Whether a record was in fact cut the layer cannot say (the clamp runs
++//! on the card); `LARP_F7_PROGRAM_INFO` says what a record asks.
++//!
+ //! The parts that reckon and format are apart from the parts that read the
+ //! host, so that they can be tested (the crate builds only for Windows).
+ 
+@@ -213,6 +234,34 @@ fn parse_drop(asked: Option<&str>) -> Result<Option<Vec<u64>>, String> {
+     Ok(Some(drop))
+ }
+ 
++/// `LARP_F7_GUARD_DISPATCH` as it is written ([`parse_guard`]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum Guard {
++    /// `1`: every title compute program.
++    All,
++    /// The programs named by hash, each once.
++    Named(Vec<u64>),
++}
++
++impl Guard {
++    fn takes(&self, hash: u64) -> bool {
++        match self {
++            Self::All => true,
++            Self::Named(named) => named.contains(&hash),
++        }
++    }
++}
++
++/// `LARP_F7_GUARD_DISPATCH` as it is written: `1`, or programs by hash
++/// with commas between. `Ok(None)`: off. Anything else is an error.
++fn parse_guard(asked: Option<&str>) -> Result<Option<Guard>, String> {
++    let Some(said) = asked_value(asked) else { return Ok(None) };
++    if said == "1" {
++        return Ok(Some(Guard::All));
++    }
++    Ok(parse_drop(Some(said)).map_err(|why| format!("{why}, nor 1"))?.map(Guard::Named))
++}
++
+ /// What becomes of a dispatch of a program, by the two variables that
+ /// drop: `drop` those of `LARP_F7_DROP_PROGRAMS`, `every` those of
+ /// `LARP_F7_DISPATCH_EVERY` ([`parse_every`]), `frame` the frame's number.
+@@ -282,6 +331,10 @@ struct Set {
+     /// `LARP_F7_DROP_PROGRAMS`, and per program its dispatches dropped.
+     drop: Vec<u64>,
+     drop_counts: Vec<Counts>,
++    /// `LARP_F7_GUARD_DISPATCH`, and the indirect dispatches it bounded
++    /// and could not bound.
++    guard: Option<Guard>,
++    guarded: [AtomicU64; 2],
+ }
+ 
+ /// A program's dispatches run and dropped by a variable, whether its
+@@ -390,12 +443,70 @@ fn init() -> Option<Set> {
+             Vec::new()
+         }
+     };
+-    if info.is_none() && every.is_empty() && drop.is_empty() {
++    let guard = match parse_guard(std::env::var("LARP_F7_GUARD_DISPATCH").ok().as_deref()) {
++        Ok(None) => None,
++        Ok(Some(guard)) => {
++            let programs = match &guard {
++                Guard::All => "every title compute program".to_owned(),
++                Guard::Named(named) => hashes(named),
++            };
++            tracing::info!(
++                %programs,
++                "dispatch guard: LARP_F7_GUARD_DISPATCH executes the indirect dispatches that would run as the title made \
++                 them from a clamped copy of their records (untested): a dimension over 65,535 groups is cut to it, a \
++                 dispatch over 2^20 groups runs empty, as do those past 2^27 threads in a list (a group counted as 64); a \
++                 record within them is left as it is. Each costs one small dispatch of the layer's own"
++            );
++            Some(guard)
++        }
++        Err(why) => {
++            tracing::warn!(
++                %why,
++                "dispatch guard: LARP_F7_GUARD_DISPATCH is not understood and is off (1, or programs' hashes of 16 hex \
++                 digits with commas between)"
++            );
++            None
++        }
++    };
++    if info.is_none() && every.is_empty() && drop.is_empty() && guard.is_none() {
+         return None;
+     }
+     let every_counts = every.iter().map(|e| Counts::new(e.0, "LARP_F7_DISPATCH_EVERY")).collect();
+     let drop_counts = drop.iter().map(|&hash| Counts::new(hash, "LARP_F7_DROP_PROGRAMS")).collect();
+-    Some(Set { info, every, every_counts, drop, drop_counts })
++    Some(Set { info, every, every_counts, drop, drop_counts, guard, guarded: [AtomicU64::new(0), AtomicU64::new(0)] })
++}
++
++/// Whether `LARP_F7_GUARD_DISPATCH` bounds the indirect dispatches of the
++/// compute program `hash` (`crate::draw` `execute_indirect`, with a
++/// variable of this module set, for a dispatch that would run as made).
++pub(crate) fn guards(hash: &str) -> bool {
++    let Some(guard) = set().and_then(|s| s.guard.as_ref()) else { return false };
++    match guard {
++        Guard::All => true,
++        named => u64::from_str_radix(hash, 16).is_ok_and(|hash| named.takes(hash)),
++    }
++}
++
++/// An indirect dispatch [`guards`] took: `bounded`, executed from the
++/// clamped copy; else the clamp could not be recorded and it runs as made
++/// (said once).
++pub(crate) fn guarded(bounded: bool) {
++    let Some(set) = set() else { return };
++    let before = set.guarded[usize::from(!bounded)].fetch_add(1, Ordering::Relaxed);
++    if before != 0 {
++        return;
++    }
++    if bounded {
++        tracing::info!(
++            "dispatch guard: an indirect dispatch is executed from a clamped copy of its records (LARP_F7_GUARD_DISPATCH; \
++             said once)"
++        );
++    } else {
++        tracing::warn!(
++            "dispatch guard: the clamp of an indirect dispatch could not be recorded (no clamp pipeline, no room in the \
++             list's scratch, or records not 4-byte aligned): executed as the title made it (LARP_F7_GUARD_DISPATCH; said once)"
++        );
++    }
+ }
+ 
+ /// Counts a dispatch of the program `hash` by its verdict, and says the
+@@ -1231,7 +1342,9 @@ fn per_hundred(dispatches: u64, frames: u64) -> u64 {
+ /// were last made (anew at most every half minute, as
+ /// `crate::f7gputime::figures`); and each program's dispatches run and
+ /// dropped by `LARP_F7_DISPATCH_EVERY` and dropped by
+-/// `LARP_F7_DROP_PROGRAMS`, since the start. None while no variable is set.
++/// `LARP_F7_DROP_PROGRAMS`, and the indirect dispatches
++/// `LARP_F7_GUARD_DISPATCH` bounded and could not, since the start. None
++/// while no variable is set.
+ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     let Some(set) = on().then(set).flatten() else { return Vec::new() };
+     let mut out = rates();
+@@ -1242,6 +1355,10 @@ pub(crate) fn figures() -> Vec<(&'static str, u64)> {
+     for counts in &set.drop_counts {
+         out.push((counts.names[1], counts.dropped.load(Ordering::Relaxed)));
+     }
++    if set.guard.is_some() {
++        out.push(("indirect dispatches bounded (LARP_F7_GUARD_DISPATCH)", set.guarded[0].load(Ordering::Relaxed)));
++        out.push(("indirect dispatches the guard could not bound (LARP_F7_GUARD_DISPATCH)", set.guarded[1].load(Ordering::Relaxed)));
++    }
+     out
+ }
+ 
+@@ -1378,6 +1495,22 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn guard_takes_every_program_or_those_named() {
++        for off in [None, Some(""), Some("0"), Some("off"), Some("no")] {
++            assert_eq!(parse_guard(off), Ok(None), "{off:?}");
++        }
++        assert_eq!(parse_guard(Some(" 1 ")), Ok(Some(Guard::All)));
++        assert_eq!(
++            parse_guard(Some("715DA27A0501263F,5ff1c28eb25904c0,715da27a0501263f")),
++            Ok(Some(Guard::Named(vec![0x715d_a27a_0501_263f, 0x5ff1_c28e_b259_04c0])))
++        );
++        for bad in ["2", "on", "all", "true", "715da27a0501263f:2", "715da27a0501263", "1,715da27a0501263f", ","] {
++            assert!(parse_guard(Some(bad)).is_err(), "{bad:?}");
++        }
++        assert!(Guard::All.takes(1) && Guard::Named(vec![1, 2]).takes(2) && !Guard::Named(vec![1, 2]).takes(3));
++    }
++
+     #[test]
+     fn a_dispatch_s_verdict() {
+         const A: u64 = 0x715d_a27a_0501_263f;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 23a748f..16a4680 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -229,6 +229,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     // all but each n-th frame's); their pipelines are made as ever.
+     "LARP_F7_DROP_PROGRAMS",
+     "LARP_F7_DISPATCH_EVERY",
++    // F7: which indirect dispatches run from a clamped copy of their records; no pipeline is
++    // described by it.
++    "LARP_F7_GUARD_DISPATCH",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
+@@ -791,6 +794,7 @@ mod tests {
+             "LARP_F7_DIRECT_MIN_KB", "LARP_F7_DIRECT_MAX_MB", "LARP_F7_DIRECT_MAX_HEAPS",
+             "LARP_NO_TEARING", "LARP_PERF_OVERLAY", "LARP_PANEL_SCALE", "LARP_OVERLAY_THEME", "LARP_DLSS_PRESET",
+             "LARP_F7_DROP_WALKS", "LARP_F7_PROGRAM_INFO", "LARP_F7_DROP_PROGRAMS", "LARP_F7_DISPATCH_EVERY",
++            "LARP_F7_GUARD_DISPATCH",
+             "LARP_XESS_FG", "Larp_Input_Script", "LARP_PROMPTS", "LARP_MNK_BINDINGS", "LARP_DS_TRIGGERS",
+             "LARP_DS_TRIGGER_STRENGTH", "LARP_DS_TRIGGER_RUMBLE", "LARP_DS_HAPTICS", "LARP_DS_LIGHTBAR",
+             "LARP_DS_TOUCHPAD", "LARP_DS_SDL", "LARP_OWNED", "LARP_DSTORAGE_CACHE_GB", "LARP_SUBRENDER_WORKERS",
+-- 
+2.43.0
+

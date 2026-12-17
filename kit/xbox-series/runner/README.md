@@ -154,9 +154,27 @@ Two independent readings, of what runs with nothing set and of each switch when 
 
 **`LARP_F7_DROP_WALKS=1`** drops the dispatches of the six programs the log names with "runs with its walks"; `=<hash>,<hash>` drops only those named. On this phone they walk nothing: every ray is translated as a miss (`rt_miss=true` in the log), so **this is not expected to help.** It only shows what those programs cost, one a run. Nothing is cleared, so shadows, reflections and indirect light may show old memory: not for playing.
 
+## Patches 0020 to 0022: the two heavy compute programs, named and probed (f7.7)
+
+**Why.** `LARP_CARD_TIMES=1` on the phone named what fills the long submit: two compute programs, `715da27a0501263f` (323 to 377 ms) and `5ff1c28eb25904c0` (328 to 368 ms), one dispatch a frame each, about 700 of some 880 ms (the driver session's runs of 17 Dec [F7]; chain-inbox MRD50, MRD51). With both left out by `LARP_SKIP_PIPELINES` the world ran 2.0 to 2.8 fps against 1.0 to 1.3, with no new fault on screen. The runner's code does not say what the two are: neither is in any of its tables.
+
+- **0020, `LARP_F7_PROGRAM_INFO=<hash>,<hash>`** (add `,top` with `LARP_CARD_TIMES=1` to take the heaviest by themselves). At a named program's first dispatch, and then at most once every 10 s while something changed, one line of facts: its name where its file holds one, its thread-group size, whether the dispatch is direct or from a record in memory and how many groups that record reads, its instruction, block and loop counts (a loop that does not count to a literal is cut at 4,096 rounds: two nested ones run 16 million rounds a thread), the flags of its translation, every buffer and texture bound to it, and `host container fnv1=…`, which should be the name VKD3D-Proton and Turnip give the same shader. Facts only, no code.
+- **0021, `LARP_F7_DISPATCH_EVERY=<hash>:<n>`** (n 2 to 60) runs a named program in one frame of n; **`LARP_F7_DROP_PROGRAMS=<hash>,…`** never. Both are probes for the frame-rate figure, **not for playing**: what the program would have written is old where the game keeps the target and arbitrary where it does not, and the runner cannot tell which. `LARP_F7_DROP_PROGRAMS` is the same test as `LARP_SKIP_PIPELINES` without the slow start that follows a change of that one.
+- **0022, `LARP_F7_GUARD_DISPATCH=1`** or `=<hash>,…` sends indirect dispatches that would run exactly as the game's record says through the runner's existing clamp (a dimension over 65,535 groups is cut, a dispatch over about a million groups runs empty). **Set it only if** 0020's line for a heavy program reads `indirect dispatch, executed as the title made it, not clamped` with a group count far above what its textures hold; with a `direct dispatch` it does nothing.
+
+## Patch 0023: what a reading of 0016 to 0019 found (f7.7)
+
+- `LARP_F7_GPU_TIMES=1` can change the frame it measures: its timestamps stop VKD3D-Proton from carrying a render pass from one list into the next, which on this GPU is a store and a load of the targets at each boundary. Its start line now says so, and the 5 s line counts it as an upper bound. **Prefer `LARP_CARD_TIMES=1` for the question "which program".**
+- `LARP_F7_SUBMIT_LISTS` now keeps the queue's order at five places that sent helper lists without it; its start line says to try a large N first (32, then 16), as a cut between two lists that share a render pass costs a store and a load.
+- `LARP_F7_DROP_WALKS` drops dispatches only (it also dropped draws). Lists that land after their frame was summed are counted apart, and every figure of the 5 s line uses one divisor.
+
+## Patch 0024: the stand-in lighting passes, counted by role (f7.7)
+
+Always on, three figures on the minute line: how often the runner's stand-in for indirect light ran, was skipped while its passes were still being made, and was skipped with its passes made, each behind a role (Resolve, Air, Radiance, Miss, Specular). A run on the phone with `LARP_AMBIENT=0` and `LARP_AMBIENT_SPECULAR=0` still showed the coloured speckle (17 Dec 06:46 UTC [F7]), so the stand-in is not its cause; the counters stay for the record.
+
 ## Build
 
-`.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it runs the patches' own tests (the loader's, the mapping counts, the pressure table, for f7.5 the rules of memory in place, the smaller heaps and windows and the back-pressure, and for f7.6 the counters, the four switches, the span, the GPU timer, the split and the walk probe; none needs a GPU) and checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`, the f7.5 names from `LARP_F7_DIRECT` to `LARP_F7_DIRECT_HEAP_REMAP`, and the f7.6 names from `LARP_F7_PC_HEAP_MB` to `LARP_F7_DROP_WALKS`); the label defaults to `f7.6`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.
+`.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it runs the patches' own tests (the loader's, the mapping counts, the pressure table, for f7.5 the rules of memory in place, the smaller heaps and windows and the back-pressure, and for f7.6 the counters, the four switches, the span, the GPU timer, the split and the walk probe, and for f7.7 the named programs' switches and the stand-in's counts; none needs a GPU) and checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`, the f7.5 names from `LARP_F7_DIRECT` to `LARP_F7_DIRECT_HEAP_REMAP`, the f7.6 names from `LARP_F7_PC_HEAP_MB` to `LARP_F7_DROP_WALKS`, and f7.7's four from `LARP_F7_PROGRAM_INFO` to `LARP_F7_GUARD_DISPATCH`); the label defaults to `f7.7`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.
 
 ## On the phone
 
@@ -165,7 +183,7 @@ Two independent readings, of what runs with nothing set and of each switch when 
 3. Select `vodka-legacy.exe` › **Rename** › `vodka-legacy-stock.exe` (the way back).
 4. **Import…** › **Files… (pick several)** › the downloaded `vodka-legacy.exe`.
 5. The game's menu › **Environment…**: remove `WINE_F7_MEMFD` if it is still there (two runs with `0` ended sooner, not later).
-6. Play, then **Export AI Diagnostics…**. The first log line names the build: `VODKA-BUILD-ID:v0.8.5-vodka-f7.6` (f7.5 to f7.1 for the builds before).
+6. Play, then **Export AI Diagnostics…**. The first log line names the build: `VODKA-BUILD-ID:v0.8.5-vodka-f7.7` (f7.6 to f7.1 for the builds before).
 
 ### The first runs on f7.5
 
@@ -182,7 +200,7 @@ What to look for is in each patch's section above ("How to read a run"). The sav
 
 The first start on a new runner is slower once (its list of warm pipelines is rebuilt): do not judge that start. One change per run, each from a cool start and unplugged (a hot start now loses the GPU device, not only the reading), each ending with **Export AI Diagnostics…**. Variables go in the game's menu › **Environment…**. Driver: Turnip **F7mem5**.
 
-1. **The timer first, alone: `LARP_F7_GPU_TIMES=1`.** Into the world, a minute there. It names what holds the GPU's 750 ms a frame; everything below about frame rate waits for it.
+1. **Answered without it (17 Dec):** `LARP_CARD_TIMES=1`, which every build has, named the two compute programs that hold about 700 ms a frame; go on with "The runs on f7.7" below. `LARP_F7_GPU_TIMES=1` is now only for the per-list and per-call view, and can change the frame it measures (patch 0023).
 2. **The two older suspects, one a run:** `LARP_GUARD_RT_DISPATCH=1` (bounds 21 lighting programs that may run from stale numbers), then `LARP_AMBIENT=0` (the runner's own stand-in lighting passes off). Unlike the `LARP_F7_` names, these two are part of the warm list's identity: the start after setting or removing one is slower once, while the list of pipelines is rebuilt.
 3. **Memory, largest first, one a run:**
    - launch argument `--stream-budget 2200`, then `2000` (the game's own streamed pool; stop if a load has not ended after 60 s more than usual);
@@ -196,6 +214,16 @@ The first start on a new runner is slower once (its list of warm pipelines is re
 5. **If a run shows wrong pictures, missing geometry or a crash it did not have before:** take that run's variable out first.
 
 The counters need nothing set: every run's second minute line says where the megabytes are.
+
+### The runs on f7.7
+
+Same rules: one change per run, cool start, unplugged, **Export AI Diagnostics…** at the end. The `LARP_F7_` names below do not slow the next start. Driver: Turnip **F7mem5** or **F7mem6census**.
+
+1. **What the two heavy programs are:** `LARP_CARD_TIMES=1` and `LARP_F7_PROGRAM_INFO=715da27a0501263f,5ff1c28eb25904c0`, with no skip. Into the world, a minute there. The two `program info` lines decide the next step.
+2. **If a line reads `indirect dispatch, executed as the title made it, not clamped`** with a huge group count: `LARP_F7_GUARD_DISPATCH=715da27a0501263f,5ff1c28eb25904c0`. A fix if the frame rate rises and the picture is unchanged.
+3. **If it reads `direct dispatch`** (or step 2 changed nothing): `LARP_F7_DISPATCH_EVERY=715da27a0501263f:2,5ff1c28eb25904c0:2`, then `:4`. For the frame-rate figure and a look at what the picture loses, not for playing. The loop counts in the line then go to the driver session: a loop cut at 4,096 rounds is a matter for the translation or the driver.
+4. **Why the six dropped ray programs matter, if they do:** add their six hashes (`6d7fe7745ab9c6d8,a1b20bc47e3c9597,17829ac71aab4e8d,e8c962358d862e3f,afeea48bbb9913ad,559d9f0184e15fe3`) to `LARP_F7_PROGRAM_INFO` in one run. A buffer address one of them writes that a heavy program reads is the link.
+5. **Memory:** step 3 of the f7.6 list, unchanged.
 
 ## Builds
 

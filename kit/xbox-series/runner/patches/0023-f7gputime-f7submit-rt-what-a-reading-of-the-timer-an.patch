@@ -1,0 +1,560 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 06:42:56 +0000
+Subject: [PATCH 23/24] f7gputime, f7submit, rt: what a reading of the timer
+ and the split found (F7)
+
+Four things a reading of f7.6's last four commits against vkd3d-proton
+3.2 found. None of them bites with the variables unset, and with them
+unset nothing changes here either.
+
+LARP_F7_GPU_TIMES=1 can change the frame it measures. On a tile-based
+card vkd3d-proton carries a render pass that is open at a list's close
+into the next list of the same ExecuteCommandLists call, if that list
+records nothing before its first draw. A timestamp counts as
+something: the one at a list's start ends that, and the read-back at a
+list's close ends the pass before it copies. So with the variable set
+each such boundary stores the targets and loads them again, in the
+frame's long submit. Not avoided here: it needs both ends changed (no
+timestamp before a list's first draw, and the read-back of a call's
+lists in a list of the layer's own behind them), and a timestamp
+inside a carried pass reads the pass's end on such a card anyway. It
+is said instead: the start line now ends "It can change the frame it
+measures: ... Compare the frame line's fps and ms on the GPU with the
+variable unset over the same scene before the figures are trusted, and
+start cool ... Not with LARP_CARD_TIMES ...", and the 5 s line counts
+what the layer can see of it: "title lists that began with draws N a
+frame and that ended in draws N: where two such meet in one call the
+timestamps may have cut a render pass carried across them (a store and
+a load of the targets), so compare fps with the variable unset". The
+layer cannot see whether the runtime would have carried a pass: a
+barrier, a clear or a copy at the list's start ends it too.
+
+The 5 s line had three divisors. Now one, said in the line: "ms a
+frame over N frames whose lists have landed (each figure its sum over
+them divided by N)"; the spans divide by the same N, "unattributed"
+says what it is ("the graphics queue's span less its stretches"), the
+span says its queue ("on the graphics queue from a frame's first
+timestamp to its last"), and the compute queue's part says that the
+buckets hold its stretches too. The minute figure "GPU ms from a
+frame's first timestamp to its last" divides by the same N.
+
+A list that landed after its frame was summed up was counted with the
+oldest frame open, and its timestamps stretched that frame's span and
+so "unattributed". It is left out of every figure now and counted:
+"lists left out: ... N that landed after their frame was summed up (X
+ms of stretches in all)".
+
+LARP_F7_SUBMIT_LISTS: the helper lists sent ahead of a submission
+(Host::flush_prelude_sends) were split with no lock at five of six
+places, so the relay's fetch could fall between two parts of one
+batch. A split of them now holds the graphics queue's order across its
+calls, as a split of a submission's lists does, unless the caller
+holds it (card_before with the relay; the lock is taken for a split
+only). The start line now ends "A cut between two lists that share a
+render pass costs a store and a load of its targets on a tile-based
+card ...: each submit gets shorter and the frame's GPU time can rise,
+so try a large N first".
+
+LARP_F7_DROP_WALKS dropped draws too, where a draw's vertex or pixel
+program is of the site table and binds no host structure, and counted
+them as dispatches. It is asked for a title compute pipeline's
+dispatch only now; the emulated mesh draws' stages are not asked. Both
+start lines say "(dispatches only: a draw with such a program is
+drawn ...)".
+
+Left as it is: the "runs with its walks" warning is still said of a
+program whose dispatches are then dropped (it is how its hash is
+found), and a named program of the site table that binds a host
+structure is not dropped and not warned of at the start (the second
+start line says it runs).
+---
+ crates/larp-gpu/src/draw.rs      |   7 +-
+ crates/larp-gpu/src/f7gputime.rs | 158 +++++++++++++++++++++++++------
+ crates/larp-gpu/src/f7submit.rs  |  13 ++-
+ crates/larp-gpu/src/host.rs      |  26 +++--
+ crates/larp-gpu/src/rt.rs        |  10 +-
+ 5 files changed, 166 insertions(+), 48 deletions(-)
+
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index d2842c1..fa120fb 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -4448,7 +4448,8 @@ impl State {
+             }
+             // F7 (`LARP_F7_DROP_WALKS`, off unless set): where the host traces nothing, the
+             // dispatch of such a program is dropped, as the one over unbuilt structures below.
+-            if stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
++            // A dispatch only: a draw with such a program as a stage is drawn.
++            if compute_title && stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
+                 return false;
+             }
+             // F7 (f7.7 programs): a compute program a variable of `crate::f7programs` names
+@@ -6705,10 +6706,6 @@ impl State {
+         if stage.walks_listed {
+             crate::rt::walks_bound(&stage.shader.hash);
+         }
+-        // F7 (`LARP_F7_DROP_WALKS`): as in `bind_inner`.
+-        if stage.walks_listed && crate::rt::walks_dropped(&stage.shader.hash) {
+-            return None;
+-        }
+         if stage.heap_structures && !crate::rt::heap_structures(list, &stage.shader.hash) {
+             return None;
+         }
+diff --git a/crates/larp-gpu/src/f7gputime.rs b/crates/larp-gpu/src/f7gputime.rs
+index 316e617..63c1510 100644
+--- a/crates/larp-gpu/src/f7gputime.rs
++++ b/crates/larp-gpu/src/f7gputime.rs
+@@ -68,6 +68,36 @@
+ //! (the submissions are counted), frame generation's lists and the
+ //! relay's fetches, which are no flight's.
+ //!
++//! **What the timestamps cost** (found by a reading of vkd3d-proton 3.2,
++//! not measured). On a tile-based card vkd3d-proton carries a render
++//! pass that is open at a list's close into the next list of the same
++//! `ExecuteCommandLists` call, if that list records nothing before its
++//! first draw. A timestamp counts as something, so the one at a list's
++//! start ends that, and the read-back at a list's close ends the pass
++//! before it copies. With the variable set no pass is carried: each such
++//! boundary stores the targets and loads them again, in the frame's
++//! long submit. The layer cannot see whether the runtime would have
++//! carried a pass (a barrier, a clear or a copy at the list's start, or
++//! a list of the layer's own between the two, ends it without any
++//! timestamp); it counts what it can see, the title lists whose first
++//! work is draws and those whose last is ([`Frame::edges`]): where two
++//! such follow each other in one call a pass may have been cut. Leaving
++//! the timestamps out there would need both ends changed (no timestamp
++//! before a list's first draw, and the read-back of all of a call's
++//! lists in a list of the layer's own behind them), and a timestamp
++//! inside a carried pass reads the pass's end on such a card anyway: not
++//! built. So the line says it, and the frame rate is to be compared with
++//! the variable unset.
++//!
++//! **One divisor.** Every "ms a frame" of the line is its sum over the
++//! frames summed up divided by their number, the spans too. The buckets
++//! hold both host queues' stretches; "unattributed" is the graphics
++//! queue's span less the graphics queue's stretches.
++//!
++//! **Late lists.** A list that lands after its frame was summed up is
++//! left out and counted, with its ticks: counted with a later frame its
++//! timestamps stretched that frame's span.
++//!
+ //! The parts that reckon are apart from the parts that read the host so
+ //! that they can be tested (the crate builds only for Windows).
+ 
+@@ -138,7 +168,12 @@ fn on_init(on: &OnceLock<bool>) -> bool {
+                     "GPU times: host lists take timestamps of the card's clock where their work becomes another kind, at \
+                      most {LIST_MARKS} a list and {FRAME_MARKS} a frame, and nothing waits for them; every 5 s, before the \
+                      frame line, a line says where a frame's GPU time went between timestamps (LARP_F7_GPU_TIMES=1, \
+-                     untested)"
++                     untested). It can change the frame it measures: a timestamp at a list's start and the read-back at \
++                     its close keep vkd3d-proton from carrying a render pass from one host list into the next, which on a \
++                     tile-based card is a store and a load of the targets at each such boundary. Compare the frame \
++                     line's fps and ms on the GPU with the variable unset over the same scene before the figures are \
++                     trusted, and start cool: the extra work is in the frame's long submit. Not with LARP_CARD_TIMES: \
++                     the frame's {FRAME_MARKS} marks then cut that one's short"
+                 );
+                 true
+             }
+@@ -594,6 +629,11 @@ struct Frame {
+     calls: Vec<Call>,
+     calls_over: u32,
+     no_call: u32,
++    /// Title lists whose first work is draws (their second mark, behind
++    /// the list's start), and those whose last mark is draws: where a
++    /// render pass carried from one list into the next would begin and
++    /// end ([`Totals::said`] says why it is counted).
++    edges: [u32; 2],
+ }
+ 
+ /// Frames summed up: what a line says.
+@@ -618,6 +658,9 @@ pub(crate) struct Totals {
+     heavy_calls: Vec<Call>,
+     calls_over: u64,
+     no_call: u64,
++    /// Title lists that began with draws and that ended in draws
++    /// ([`Frame::edges`]).
++    edges: [u64; 2],
+     /// The frame line's count of frames presented, and its wait for the
+     /// card over them in ms.
+     presented: f64,
+@@ -652,6 +695,9 @@ impl Totals {
+         }
+         self.calls_over += u64::from(f.calls_over);
+         self.no_call += u64::from(f.no_call);
++        for i in 0..2 {
++            self.edges[i] += u64::from(f.edges[i]);
++        }
+     }
+ 
+     fn add(&mut self, other: &Totals) {
+@@ -679,6 +725,9 @@ impl Totals {
+         }
+         self.calls_over += other.calls_over;
+         self.no_call += other.no_call;
++        for i in 0..2 {
++            self.edges[i] += other.edges[i];
++        }
+         self.presented += other.presented;
+         self.wait_ms += other.wait_ms;
+     }
+@@ -696,7 +745,9 @@ impl Totals {
+     }
+ 
+     /// A frame's span on the graphics queue less the sum of its stretches
+-    /// there, in ticks over all frames: the time between lists.
++    /// there, in ticks over all frames: the time between lists. (The
++    /// buckets hold the compute queue's stretches too, so with lists on
++    /// both queues they sum to more than the graphics queue's stretches.)
+     fn unattributed(&self) -> u64 {
+         self.span[0].saturating_sub(self.sum[0])
+     }
+@@ -718,8 +769,9 @@ impl Totals {
+             );
+         }
+         let mut text = format!(
+-            "GPU time between timestamps (LARP_F7_GPU_TIMES), ms a frame over {} frames whose lists have landed: {} {:.1}, \
+-             {} {:.1}, {} {:.1}, {} {:.1}",
++            "GPU time between timestamps (LARP_F7_GPU_TIMES), ms a frame over {} frames whose lists have landed (each \
++             figure its sum over them divided by {}): {} {:.1}, {} {:.1}, {} {:.1}, {} {:.1}",
++            self.frames,
+             self.frames,
+             TITLE[0],
+             self.a_frame(self.title[0], hz),
+@@ -738,25 +790,32 @@ impl Totals {
+             let rest: u64 = passes[PASSES_SAID..].iter().map(|&(_, ticks)| ticks).sum();
+             text.push_str(&format!(", {} lighter passes {:.1}", passes.len() - PASSES_SAID, self.a_frame(rest, hz)));
+         }
+-        let spanned = self.spanned[0].max(1) as f64;
+         text.push_str(&format!(
+-            ", unattributed {:.1}; from a frame's first timestamp to its last {:.1} ms (its stretches {:.1}) against {:.1} \
+-             ms on the GPU by the frame line's measure over {:.0} frames presented",
++            ", unattributed {:.1} (the graphics queue's span less its stretches); on the graphics queue from a frame's \
++             first timestamp to its last {:.1} ms (its stretches {:.1}) against {:.1} ms on the GPU by the frame line's \
++             measure over {:.0} frames presented",
+             self.a_frame(self.unattributed(), hz),
+-            ms(self.span[0], hz) / spanned,
+-            ms(self.sum[0], hz) / spanned,
++            self.a_frame(self.span[0], hz),
++            self.a_frame(self.sum[0], hz),
+             self.wait(),
+             self.presented,
+         ));
+         if self.spanned[1] != 0 {
+-            let spanned = self.spanned[1] as f64;
+             text.push_str(&format!(
+-                "; on the compute queue from first to last {:.1} ms (its stretches {:.1}) in {} of the frames",
+-                ms(self.span[1], hz) / spanned,
+-                ms(self.sum[1], hz) / spanned,
++                "; on the compute queue from first to last {:.1} ms (its stretches {:.1}, which the buckets hold too) with \
++                 lists in {} of the frames",
++                self.a_frame(self.span[1], hz),
++                self.a_frame(self.sum[1], hz),
+                 self.spanned[1],
+             ));
+         }
++        text.push_str(&format!(
++            "; title lists that began with draws {:.1} a frame and that ended in draws {:.1}: where two such meet in one \
++             call the timestamps may have cut a render pass carried across them (a store and a load of the targets), so \
++             compare fps with the variable unset",
++            self.edges[0] as f64 / self.frames as f64,
++            self.edges[1] as f64 / self.frames as f64,
++        ));
+         let heavy: Vec<String> = self.heavy.iter().map(|h| h.said(hz)).collect();
+         text.push_str(&format!(
+             "; the heaviest lists of {} of the title's and {} of the layer's own: {}",
+@@ -809,10 +868,7 @@ impl Totals {
+             out.push((name, whole(ticks)));
+         }
+         out.push(("GPU ms a frame between timestamps: unattributed", whole(self.unattributed())));
+-        out.push((
+-            "GPU ms from a frame's first timestamp to its last",
+-            (ms(self.span[0], hz) / self.spanned[0].max(1) as f64).round() as u64,
+-        ));
++        out.push(("GPU ms from a frame's first timestamp to its last", whole(self.span[0])));
+         if let Some(call) = self.heavy_calls.first() {
+             out.push((
+                 "GPU ms of the heaviest ExecuteCommandLists call, first timestamp to last",
+@@ -846,6 +902,9 @@ pub(crate) struct State {
+     /// Lists left out since the last line: the queue gave no frequency,
+     /// no stretch was kept, the timestamps were not one more than the marks.
+     left: [u64; 3],
++    /// Lists that landed after their frame was summed up, since the last
++    /// line, and the ticks of their stretches: left out of every figure.
++    late: [u64; 2],
+     /// The names of passes kept ([`kept_name`]), and of their figures.
+     names: Vec<&'static str>,
+     figure_names: Vec<(&'static str, &'static str)>,
+@@ -891,7 +950,13 @@ impl State {
+             return;
+         };
+         let queue = queue.min(1);
+-        let frame = frame.max(self.summed);
++        // Its frame is summed up: left out and counted. (Counted with the
++        // oldest frame open, its timestamps stretched that frame's span.)
++        if frame < self.summed {
++            self.late[0] += 1;
++            self.late[1] += read.stretches.iter().flatten().sum::<u64>();
++            return;
++        }
+         let State { frames, names: kept, .. } = self;
+         let f = frames.entry(frame).or_default();
+         // The layer's own if every mark is a pass of its own.
+@@ -916,6 +981,11 @@ impl State {
+         f.first[queue] = if f.first[queue] == 0 { first } else { f.first[queue].min(first) };
+         f.last[queue] = f.last[queue].max(last);
+         f.lists[usize::from(own)] += 1;
++        if !own {
++            let draws = |name: &str| bucket(name).0 == Kind::Draws;
++            f.edges[0] += u32::from(names.len() > 1 && names[0] == crate::cardzones::START && draws(names[1]));
++            f.edges[1] += u32::from(draws(names[names.len() - 1]));
++        }
+         if f.heavy.len() < HEAVIEST || f.heavy.last().is_some_and(|lightest| total > lightest.ticks) {
+             let name = if own { bucket(names[top.0]).1 } else { names[top.0] };
+             let index = (!own).then_some(f.lists[0]);
+@@ -1025,17 +1095,19 @@ pub(crate) fn second(frames: f64, wait_ms: f64, line: bool) {
+         }
+         let period = state.take((frame_now() + 1).saturating_sub(AIR));
+         let (dropped, left) = (std::mem::take(&mut state.dropped), std::mem::take(&mut state.left));
+-        Some((period.said(state.hz), dropped, left))
++        let late = std::mem::take(&mut state.late);
++        Some((period.said(state.hz), dropped, left, (late[0], ms(late[1], state.hz))))
+     });
+-    let Some((text, dropped, left)) = said else {
++    let Some((text, dropped, left, late)) = said else {
+         return;
+     };
+     let not = NOT_TAKEN.each_ref().map(|count| count.swap(0, Ordering::Relaxed));
+     tracing::info!(
+         "{text}; marks not taken: {} as their list was full ({LIST_MARKS} a list), {} as their frame was ({FRAME_MARKS} \
+          a frame; {} frames truncated); samples dropped: {} that read zero, {} that went back, {} over {LONGEST_S} s; lists left out: {} with no stretch \
+-         kept, {} with no clock frequency, {} with timestamps amiss; no timestamps: {} submissions waited for at once \
+-         (their lists are not read), {} lists on the copy queue",
++         kept, {} with no clock frequency, {} with timestamps amiss, {} that landed after their frame was summed up \
++         ({:.1} ms of stretches in all); no timestamps: {} submissions waited for at once (their lists are not read), {} \
++         lists on the copy queue",
+         not[0],
+         not[1],
+         not[2],
+@@ -1045,6 +1117,8 @@ pub(crate) fn second(frames: f64, wait_ms: f64, line: bool) {
+         left[NO_STRETCH],
+         left[NO_CLOCK],
+         left[ODD],
++        late.0,
++        late.1,
+         not[3],
+         not[4],
+     );
+@@ -1189,8 +1263,15 @@ mod tests {
+         assert!(text.contains("over 2 frames"), "{text}");
+         assert!(text.contains("title draws 350.0, title compute 395.0, title copies 4.0, title list starts 3.0"), "{text}");
+         assert!(text.contains("layer: upscaler (XeSS) 5.0"), "{text}");
+-        assert!(text.contains("unattributed 69.5"), "{text}");
+-        assert!(text.contains("to its last 828.5 ms"), "{text}");
++        assert!(text.contains("(each figure its sum over them divided by 2)"), "{text}");
++        assert!(text.contains("unattributed 69.5 (the graphics queue's span less its stretches)"), "{text}");
++        assert!(text.contains("on the graphics queue from a frame's first timestamp to its last 828.5 ms (its stretches 759.0)"), "{text}");
++        // One divisor: the span less the stretches is the unattributed.
++        assert_eq!(t.a_frame(t.span[0], 1000) - t.a_frame(t.sum[0], 1000), t.a_frame(t.unattributed(), 1000));
++        // Frame 1's title list ends in a pass of the layer's own and frame 2's second in a dispatch; frame 1's and
++        // frame 2's first begin with draws, and frame 2's first ends in them.
++        assert_eq!(t.edges, [2, 1]);
++        assert!(text.contains("title lists that began with draws 1.0 a frame and that ended in draws 0.5: where two"), "{text}");
+         assert!(text.contains("against 800.0 ms on the GPU"), "{text}");
+         assert!(text.contains("title list 1 of frame 1 710.0 ms (4000 draws, 7 dispatches, 3 copies; 600.0 ms of it in"), "{text}");
+         // The period begins anew; the minute holds it.
+@@ -1209,12 +1290,35 @@ mod tests {
+         let mut s = two_frames();
+         // Frame 2 may still have lists in the air.
+         assert_eq!(s.take(2).frames, 1);
+-        // A list of frame 1 that lands late goes to the oldest frame open.
++        // A list of frame 1 that lands late is left out and counted: frame 2's span is its own.
+         s.land(0, 1, &["layer: texture uploads"], &[2950, 2960], [0; 3], None, HZ);
++        assert_eq!(s.late, [1, 10]);
+         let t = s.take(3);
+         assert_eq!(t.frames, 1);
+-        assert_eq!(t.span, [960, 0]);
+-        assert_eq!(t.lists, [2, 1]);
++        assert_eq!(t.span, [903, 0]);
++        assert_eq!(t.lists, [2, 0]);
++        assert!(t.passes.is_empty());
++        // One of a frame still open is not late.
++        s.land(0, 3, &["layer: texture uploads"], &[3000, 3004], [0; 3], None, HZ);
++        assert_eq!(s.late, [1, 10]);
++    }
++
++    #[test]
++    fn with_lists_on_one_queue_in_some_frames_every_figure_has_the_one_divisor() {
++        let mut s = State::default();
++        // Frame 1: the graphics queue alone. Frame 2: both queues.
++        s.land(0, 1, &[crate::cardzones::START, "draws 64x64, 1 target"], &[1000, 1010, 1100], [9, 0, 0], None, HZ);
++        s.land(0, 2, &[crate::cardzones::START, "draws 64x64, 1 target"], &[2000, 2010, 2300], [9, 0, 0], None, HZ);
++        s.land(1, 2, &[crate::cardzones::START, "cs 01"], &[2050, 2052, 2112], [0, 1, 0], None, HZ);
++        let t = s.take(3);
++        assert_eq!((t.frames, t.spanned), (2, [2, 1]));
++        let text = t.said(1000);
++        // The compute queue's 60 ms span is of one frame of two: 30.0 a frame, as its bucket's 30.0.
++        assert!(text.contains("title compute 30.0"), "{text}");
++        assert!(text.contains("on the compute queue from first to last 31.0 ms (its stretches 31.0, which the buckets hold too) with lists in 1 of the frames"), "{text}");
++        assert!(text.contains("on the graphics queue from a frame's first timestamp to its last 200.0 ms (its stretches 200.0)"), "{text}");
++        assert!(text.contains("unattributed 0.0"), "{text}");
++        assert_eq!(t.edges, [2, 2]);
+     }
+ 
+     #[test]
+diff --git a/crates/larp-gpu/src/f7submit.rs b/crates/larp-gpu/src/f7submit.rs
+index fd3019f..ac16331 100644
+--- a/crates/larp-gpu/src/f7submit.rs
++++ b/crates/larp-gpu/src/f7submit.rs
+@@ -26,8 +26,12 @@
+ //! (`QUEUE_ORDER` in `crate::host`): the caller passes that lock and it
+ //! is held across the calls of a split, so a fetch stays before or behind
+ //! all of a call's lists as before. (The compute queue's sends hold it
+-//! already; the helper lists sent ahead go one to a call with
+-//! `LARP_COALESCE_SENDS=0` too and take no lock.) What takes neither lock
++//! already; the helper lists sent ahead take it for a split too, unless
++//! their caller holds it, `Host::flush_prelude_sends`.) A cut can cost
++//! the card work: vkd3d-proton carries a render pass that is open at a
++//! list's close into the next list only inside one call, so a cut between
++//! two lists that share a pass stores the targets and loads them again on
++//! a tile-based card. A large N first. What takes neither lock
+ //! and so can now fall inside what was one call, where before it fell
+ //! between two: frame generation's list (`Host::run_own`), a mip level
+ //! read back (`Host::read_now`), a signal of another fence, the swap
+@@ -93,7 +97,10 @@ fn switches_init(switches: &OnceLock<(usize, bool)>) -> (usize, bool) {
+                 tracing::info!(
+                     "submit lists: an ExecuteCommandLists call of more than {most} host lists goes to its queue as \
+                      consecutive calls of at most {most}, in the same order, the fence signalled behind the last only \
+-                     and the graphics queue's order held across them (LARP_F7_SUBMIT_LISTS={most}, untested)"
++                     and the graphics queue's order held across them (LARP_F7_SUBMIT_LISTS={most}, untested). A cut \
++                     between two lists that share a render pass costs a store and a load of its targets on a tile-based \
++                     card (vkd3d-proton carries a pass from list to list inside one call only): each submit gets \
++                     shorter and the frame's GPU time can rise, so try a large N first"
+                 );
+                 most
+             }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index c1e0360..b2fed32 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -8580,7 +8580,7 @@ impl Host {
+             if let Some(batch) = prelude
+                 && batch.heap_scatter.is_some()
+             {
+-                self.flush_prelude_sends(batch);
++                self.flush_prelude_sends(batch, false);
+             }
+             if let Some(scatter) = HEAP_SCATTER.get().and_then(Option::as_ref) {
+                 scatter.before_heap_copy(self);
+@@ -9624,7 +9624,12 @@ impl Host {
+     /// Flushes any coalesced pre-submission helper lists onto `GRAPHICS` in a
+     /// single `ExecuteCommandLists` batch (used when `card_before` needs to
+     /// submit under `QUEUE_ORDER` behind earlier sends).
+-    fn flush_prelude_sends(&self, prelude: &mut PreludeSends) {
++    ///
++    /// F7 (f7.6 submit lists): `order_held`, the caller holds `QUEUE_ORDER`
++    /// (`card_before` with the relay); else a split of these lists holds it
++    /// across its calls, as a split of a submission's lists does, so that
++    /// the relay's fetch stays before or behind all of them.
++    fn flush_prelude_sends(&self, prelude: &mut PreludeSends, order_held: bool) {
+         if prelude.is_empty() {
+             return;
+         }
+@@ -9633,10 +9638,11 @@ impl Host {
+         }
+         crate::cardzones::layers_flush_prepended(self, crate::queues::GRAPHICS);
+         crate::submitzones::host(|| {
+-            // F7 (f7.6 submit lists): in calls of at most N lists with `LARP_F7_SUBMIT_LISTS=N`; no lock for these (a
+-            // caller may hold the queue's order, and they go one to a call where sends are not coalesced).
++            // F7 (f7.6 submit lists): in calls of at most N lists with `LARP_F7_SUBMIT_LISTS=N`, the queue's order
++            // held across the calls of a split unless the caller holds it (the lock is taken only for a split).
++            let order = (!order_held).then_some(&QUEUE_ORDER);
+             // SAFETY: closed lists and our graphics queue.
+-            unsafe { crate::f7submit::execute(&self.queues[crate::queues::GRAPHICS], &prelude.lists, None) };
++            unsafe { crate::f7submit::execute(&self.queues[crate::queues::GRAPHICS], &prelude.lists, order) };
+         });
+         prelude.lists.clear();
+         self.card_sent(crate::queues::GRAPHICS);
+@@ -9747,7 +9753,7 @@ impl Host {
+         if (!dirty.is_empty() || !copies.is_empty())
+             && let Some(prelude) = coalesce
+         {
+-            self.flush_prelude_sends(prelude);
++            self.flush_prelude_sends(prelude, order.is_some());
+         }
+         let mut used: Vec<(bool, Prelude)> = Vec::new();
+         // When both `dirty` and `copies` are non-empty and touch completely
+@@ -11637,7 +11643,7 @@ impl Host {
+             // asking again (the landing wrote title memory).
+             if late && recheck_plan() && late_blocked(runs) == Some(WHY_READ) {
+                 if let Some(prelude) = &mut prelude_sends {
+-                    self.flush_prelude_sends(prelude);
++                    self.flush_prelude_sends(prelude, false);
+                 }
+                 sendprep::blocked();
+                 let settling = std::time::Instant::now();
+@@ -11656,7 +11662,7 @@ impl Host {
+             // title memory, which other copies of it must see.
+             if behind && stale_under_flights(runs) {
+                 if let Some(prelude) = &mut prelude_sends {
+-                    self.flush_prelude_sends(prelude);
++                    self.flush_prelude_sends(prelude, false);
+                 }
+                 sendprep::blocked();
+                 let settling = std::time::Instant::now();
+@@ -11693,7 +11699,7 @@ impl Host {
+                 let met = |line: &Line| waits.iter().any(|&(a, b)| touches(&line.written, a, b));
+                 if met(&line()) {
+                     if let Some(prelude) = &mut prelude_sends {
+-                        self.flush_prelude_sends(prelude);
++                        self.flush_prelude_sends(prelude, false);
+                     }
+                     sendprep::blocked();
+                     let waiting = std::time::Instant::now();
+@@ -11807,7 +11813,7 @@ impl Host {
+         let flown = late;
+         if flown && self.card_results_low() {
+             if let Some(prelude) = &mut prelude_sends {
+-                self.flush_prelude_sends(prelude);
++                self.flush_prelude_sends(prelude, false);
+             }
+             sendprep::blocked();
+             let settling = std::time::Instant::now();
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index c52b85a..723166a 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -2358,7 +2358,8 @@ fn drop_walks() -> &'static DropWalks {
+             Ok(DropWalks::All) => {
+                 tracing::info!(
+                     "host ray tracing: LARP_F7_DROP_WALKS=1 (untested): where the host traces nothing, every dispatch of \
+-                     a program with query sites that binds no host structure is dropped; what it writes stays as it was"
++                     a program with query sites that binds no host structure is dropped; what it writes stays as it was \
++                     (dispatches only: a draw with such a program is drawn)"
+                 );
+                 DropWalks::All
+             }
+@@ -2369,7 +2370,8 @@ fn drop_walks() -> &'static DropWalks {
+                 tracing::info!(
+                     programs = %names(&listed),
+                     "host ray tracing: LARP_F7_DROP_WALKS names programs (untested): where the host traces nothing, the \
+-                     dispatches of these programs with query sites are dropped; what they write stays as it was"
++                     dispatches of these programs with query sites are dropped; what they write stays as it was \
++                     (dispatches only: a draw with such a program is drawn, and one that binds a host structure runs)"
+                 );
+                 if !other.is_empty() {
+                     tracing::warn!(
+@@ -2395,7 +2397,9 @@ fn drop_walks() -> &'static DropWalks {
+ /// F7. Dispatches [`walks_dropped`] dropped since the start, and the programs they were of.
+ static WALKS_DROPPED: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
+ 
+-/// F7 (`LARP_F7_DROP_WALKS`). A program [`walks_bound`] was told of is bound for a dispatch:
++/// F7 (`LARP_F7_DROP_WALKS`). A program [`walks_bound`] was told of is bound for a dispatch
++/// (`crate::draw` `bind_inner` asks for a title compute pipeline only: a draw whose vertex
++/// or pixel program is of the site table is drawn, and is no dispatch to count):
+ /// one of the site table that binds no host structure. On a host that traces nothing its
+ /// queries were translated as misses (`larp_shader::emit::sites::missed`), so it walks
+ /// nothing, yet it still runs everything else of the program for every ray. True: the
+-- 
+2.43.0
+
