@@ -131,3 +131,23 @@ A new release under another tag needs a new patch to the app's pins.
 | `vkd3d-proton-3.2-f7host5-arm64x-9324.wcp` (versionName `3.2-f7host5-arm64x`) | 4,326,352 | `18c2acb7312ca377fdf795336bef63133590381d8faa329c0f36d6902d888d0a` |
 
 **Not run on the phone.**
+
+## Build 6: fewer kept command buffers, and the same build number as build 5 (17 Dec 2026)
+
+`patches-3.2/0006`, on top of 0001–0005. Version `3.2-f7host6`, versionCode 9326.
+
+- **Why.** The Turnip census showed the command-stream memory (`cs`) climbing about 85 MB a minute in a run of 17 Dec (the runner session's f7.5 run, 03:30 UTC). VKD3D-Proton keeps up to 256 reset command buffers in each command allocator and resets their pools without releasing memory, on purpose (`d3d12_command_allocator_reset_command_pool`) [doc]. Mesa keeps a freed command buffer on its pool's free list, with its command-stream memory, until the pool is trimmed or destroyed (`vk_command_pool.c`) [doc]. A title that keeps many allocators therefore holds many command buffers' memory [inferred]. Turnip F7mem5 counts them (`command buffers made, live`).
+- **What it does.** `VKD3D_F7_CMD_RECYCLE=<n>` (the game's menu › **Edit container › Environment › +**) keeps at most `n` reset command buffers per allocator, frees the rest and trims the pool, so the driver gets their memory back. Unset, nothing changes. Every new high of 16, 32, 64 … allocators alive writes `F7: N command allocators alive (a new high).` A set limit writes one `F7: command allocators keep at most …` line, then `F7: N reset command buffers freed past the limit so far.` each time the total passes a power of two from 1,024. All at ERR, which GameNative's log level shows. The build line reads `F7: build 3.2-f7host6`.
+- **Cost of a low limit.** A command buffer freed this way is made again on the next frame that needs it: more CPU work per frame. Start at 32, not 0.
+- **The saved pipelines stay.** VKD3D-Proton stamps every pipeline blob with `vkd3d_build` and refuses a blob from any other build (`D3D12_ERROR_DRIVER_VERSION_MISMATCH`, `cache.c`) [doc]. `vkd3d_build` is `git describe --always --abbrev=15 --dirty=0`: 15 hex digits of the patched commit, plus a `0` when the tree is dirty, which the patched dxil-spirv submodule always makes it. The kit's CI applies its patches with `git am`, so every rebuild gets a new value; a plain rebuild would make the runner compile every pipeline again. The workflow's `pin_build_x64` and `pin_build_arm64x` inputs (now the defaults) set it to build 5's: `103f65795a857990` for x64 (seven `movabs` of it in build 5's `d3d12core.dll`; run 24's log, `103f6579`) and `a2ef039064268740` for ARM64X (run 24's log, and ten matching instruction sequences in its `d3d12core.dll`). `none` turns a pin off. Nothing in 0006 changes a shader or a pipeline, so a pinned build 6 reads build 5's blobs as its own.
+- **What the app does with it.** App 1.4.17 and later (patch 0102) put build 5 over any 3.2 at every start, so build 6 runs only once an app ships it. The app's pipeline guard (0104) keys its cache mark on `d3d12core.dll`'s SHA-256 as well, so the first start on build 6 deletes `pipelines/` unless `F7_KEEP_PIPELINES=1` is set, or the app maps build 6's DLL to build 5's.
+
+**Published (run 31, 17 Dec):** prerelease `f7-vkd3d-v3.2-f7host6-9326-run31`. Both packages were downloaded and checked (`sha256sum -c`). The x64 `d3d12core.dll` holds `F7: build 3.2-f7host6` and `VKD3D_F7_CMD_RECYCLE`, and the pinned number the same way build 5's does (seven `movabs $0x103f65795a857990`); the ARM64X one has build 5's ten instruction sequences for `a2ef039064268740`. `d3d12core.dll`'s SHA-256: x64 `7aa1b0c61a3225e878610f37c54eff4971b4b295e50ff28ef95ead94fa8c9b0a`, ARM64X `2d27dc206bd7b8f47a8a023c992fe89ad39f5e2b8b9ca98a021f6ce0bbdf6229`. **Run 29's prerelease (`…-9325-run29`) is withdrawn:** it pinned the 15-digit form, so it would refuse build 5's blobs. Do not install it.
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7host6-x64-9326.wcp` (versionName `3.2-f7host6`) | 2,141,046 | `1d9e928b3213b86f798084cf6e8680e4eb6b415bad14a4eea7b11aedce32ca53` |
+| `vkd3d-proton-3.2-f7host6-arm64x-9326.wcp` (versionName `3.2-f7host6-arm64x`) | 4,322,808 | `41ac3e02d1472d9a967c56be50380388671484130a035bd377956ecba4a8ea34` |
+
+**Not run on the phone.**
+

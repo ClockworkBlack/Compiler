@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Thu, 17 Dec 2026 05:33:00 +0000
+Date: Thu, 17 Dec 2026 06:35:37 +0000
 Subject: [PATCH] F7: Game mode keeps the heavy apps down, switching off one
  that comes back twice (1.4.25)
 
@@ -13,67 +13,116 @@ down..., system apps included; its default is those four, YouTube Music,
 Android Auto and the Play Store. At Play each one is stopped (am
 force-stop), kept from the background (appops RUN_ANY_IN_BACKGROUND
 ignore) and moved to the restricted standby bucket. The 30 s watch stops
-one that has a process again; the second time in a session it is switched
-off (pm disable-user) until the session ends. That last step has its own
-switch in Memory..., on by default, and the first time it ever happens the
-owner is told once, with the app's name and the adb command. One the owner
-has open on the screen is left alone, and is not switched off any more in
-that session. pm suspend was read in Android 16's code and left out: a
-suspended app's services and receivers still run.
+one that has a process again, every time, however often. One the owner
+has open on the screen is left alone. A stopped app does nothing by itself
+until it is opened (force-stop also cancels its jobs and alarms, and since
+Android 15 greys its widgets out until then); the dialog says so.
+
+Switching off is a step of its own, and off as installed. pm disable-user
+is the one step that holds against the system starting an app again, and
+the one with a cost no command takes back: Android's widget service deletes
+the home-screen widgets of an app that is switched off, and pm enable
+brings the app back, not its widgets (AppWidgetServiceImpl, read in Android
+16's code as LineageOS 23 has it; One UI is unread). So no app is switched
+off unless the owner turns the row "Game mode: also switch off a heavy app
+that keeps coming back (can remove its widgets)" on in Memory..., and
+turning it on first shows a text that says this in plain words and names
+the way back. With it on, an app that has come back twice in one session
+is switched off until the session ends and switched on again at the end,
+and the first time that ever happens the owner is told once, with the
+app's name and the adb command. Never switched off even then: the Play
+Store and Galaxy Store; an app that holds any role on the phone at that
+moment (the assistant, the browser and the like, so the Google app while
+it is the assistant); the assistant and the notification listeners; an app
+the owner had on the screen in that session; any app while this app may
+not show notifications, or while its roles cannot be read. pm suspend was
+read in Android 16's code and left out: a suspended app's services and
+receivers still run.
 
 The record. What will be changed on an app is written to the app's
 settings, on disk, before it is changed: the background mode and bucket it
-had, a switch-off and when it was sent, and the roles it held (default
-browser, assistant and the like), read right before the switch-off. A part
-leaves the record only when a read made after its undo shows it undone:
-the app in the phone's list of enabled apps, its mode no longer ignore, its
-bucket no longer restricted, the role its again. What is not seen undone
-stays for the next give back, and the menu says so. A switch-off the phone
-answered with an error, or did not answer, stays on record as done; one
-that had no answer may still land, so the give back waits out 20 s from
-when it was sent before it switches anything on. An app that is no longer
-installed leaves the record. The first tier follows the same order: its
-list is on disk before an app is held back, and an app leaves it when read
-back as allowed.
+had, a switch-off and when it was sent. A part leaves the record only when
+a read made after its undo shows it undone: the app in the phone's list of
+enabled apps, its mode no longer ignore, its bucket no longer restricted.
+What is not seen undone stays for the next give back, and the menu says
+so. A switch-off the phone answered with an error, or did not answer,
+stays on record as done; one that had no answer may still land, so the
+give back waits out 20 s from when it was sent before it switches anything
+on. An app leaves the record as no longer installed only by a list of the
+installed apps that is whole and plausible (pm said it worked; Android and
+this app are in it), and one on record as switched off only after pm
+enable has been sent, has answered "Unknown package", and a second such
+list lacks the app too. This app's own place on the battery whitelist and
+its bucket leave the record on a read as well. The first tier follows the
+same order: its list is on disk before an app is held back, and an app
+leaves it when read back as allowed.
 
 Giving back: the end of the session, the app's start, Shizuku's link coming
 up or its permission being given at any later time (a listener, no time
-limit), the app's return to the screen, the next Play, and Give back now.
-While an app is on record as switched off a notification names it and the
-ways out, a copy of the list is in Download/F7 (read back if the app's data
-was cleared), and a receiver, enabled only for that time, brings the
-notification back after a restart of the phone. An app that will not switch
-on stays on record with "adb shell pm enable --user 0 NAME". An app the
-owner had switched off is never touched.
+limit; a call that comes while a give back runs makes it go round once
+more), the app's return to the screen, the next Play, and Give back now.
+Whether a session is live is said by the launch and its exit
+(F7GameModeRules.Sessions), not by how far Game mode's own start has got:
+a start whose session has ended already stops and holds nothing, one whose
+session ends while it works gives back there and then, and whatever is on
+record is given back by each of these paths unless a live session is
+holding it. No switch-off is sent once the session has ended.
 
-Every guard fails closed. If the phone's defaults and bound services give
-no whole reading, no app is stopped in that session, the first tier's
-included; if the installed apps with their user IDs, the device admins, the
-autofill service, the VPN or the WebView give none, no heavy app is
+While an app is on record as switched off a notification names it and the
+ways out, a copy of the list is in Download/F7, and a receiver, enabled
+only for that time, brings the notification back after a restart of the
+phone. The copy is for the owner: the app switches on only what is on its
+own record, and when it finds the file without a record (its data was
+cleared) it says which of the named apps are switched off now and how to
+switch them on. An app that will not switch on stays on record with "adb
+shell pm enable --user 0 NAME". An app the owner had switched off is never
+touched.
+
+Every guard fails closed, and a read counts only when it is recognised:
+the script's end mark, the command's own exit code after each part (echo
+"=rc $?"), and an answer of the form that command gives; an empty answer
+or a failure text of any wording is no reading. If the phone's defaults
+and bound services give none, no app is stopped in that session, the first
+tier's included; if the installed apps with their user IDs, the
+switched-off apps, the device admins (each heading with the line under it,
+so another layout is not taken for "no admins"), the autofill service, the
+credential providers, the VPN or the WebView give none, no heavy app is
 touched; if the app on the screen cannot be read, the watch does nothing
-that round; if an app's roles cannot be read, it is not switched off. The
-trace says which. Each script's answer counts only with its last mark.
+that round. The roles count as read only when the answer names a holder of
+the home role. The messages, phone and home apps are read from their roles
+as well as from the older settings. The trace says what was unread.
 
 Never on the list, whatever is saved: Android, its screen, settings and
 shell, Play services, the WebView, everything telephone, emergency alerts,
-the home screen, the keyboards, this app, Shizuku; every package that runs
-under one of the system's own user IDs (read with pm list packages -U);
-device admins; and the phone's own default keyboard, home, phone and
-messages apps, accessibility services, autofill service and always-on VPN
-(F7GameModeRules.never). The dialog offers only apps that pass all of it,
-which takes Shizuku. The list wins over the keep list, the assistant and
-notification listeners.
+the home screen, the keyboards, the clocks (a stop cancels their alarms),
+Find My Mobile, this app, Shizuku; every package that runs under one of
+the system's own user IDs (read with pm list packages -U) or shares its
+user ID with one of these; device admins; and the phone's own default
+keyboard, home, phone and messages apps, accessibility services, autofill
+service, credential providers and always-on VPN (F7GameModeRules.never).
+The dialog offers only apps that pass all of it, which takes Shizuku. The
+list wins over the keep list, the assistant and notification listeners.
 
 Every command names this user of the phone (--user), and only this user's
-processes (ps -A -o USER,RSS,NAME) count as "came back".
+processes (ps -A -o USER,RSS,NAME) count as "came back". Names and stored
+values are plain ASCII, a package name starting with a letter.
 
 Any other installed package holding 150 MB or more is named in the trace
 as a candidate, at Play and when the list moves; none is stopped.
 
-The pipeline guard's pin table gains the build IDs of Banners-AIO F7mem4
-and F7mem5, so both keep the same cache.
+What is done with a record is decided in F7GameModeRules, in functions
+without Android in them (switchOffPlan, afterSwitchOff, giveBackResult,
+gone, roleStep, Sessions), and the JVM tests follow whole sequences
+through them: a switch-off that never answers, a session that ends before
+Game mode's start has begun, a list of installed apps cut short.
 
-The rules have JVM tests. Not run on the phone.
+The pipeline guard's pin table gains the build IDs of Banners-AIO F7mem4
+and F7mem5 and of F7mem6census (a driver that only adds a census of
+compute shaders to the log), so all three keep the same cache. F7mem6census's
+ID is as its build reported it, not read from the driver here.
+
+Not run on the phone. Before the switch-off step is relied on: switch one
+app off and on by hand and look at the home screen.
 
 versionCode 54, 1.4.25.
 ---
@@ -81,14 +130,14 @@ versionCode 54, 1.4.25.
  app/src/main/AndroidManifest.xml              |  15 +
  .../main/java/app/gamenative/MainActivity.kt  |   2 +
  app/src/main/java/app/gamenative/PluviaApp.kt |   2 +
- .../main/java/app/gamenative/f7/F7GameMode.kt | 827 ++++++++++++++++--
+ .../main/java/app/gamenative/f7/F7GameMode.kt | 941 ++++++++++++++++--
  .../java/app/gamenative/f7/F7GameModeBoot.kt  |  19 +
- .../java/app/gamenative/f7/F7GameModeRules.kt | 668 ++++++++++++++
- .../app/gamenative/f7/F7GamescopeRules.kt     |   6 +-
- .../main/java/app/gamenative/f7/F7Memory.kt   | 118 ++-
- .../app/gamenative/f7/F7GameModeRulesTest.kt  | 492 +++++++++++
- .../app/gamenative/f7/F7GamescopeRulesTest.kt |   4 +
- 11 files changed, 2051 insertions(+), 106 deletions(-)
+ .../java/app/gamenative/f7/F7GameModeRules.kt | 939 +++++++++++++++++
+ .../app/gamenative/f7/F7GamescopeRules.kt     |   8 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 135 ++-
+ .../app/gamenative/f7/F7GameModeRulesTest.kt  | 809 +++++++++++++++
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt |   6 +
+ 11 files changed, 2769 insertions(+), 111 deletions(-)
  create mode 100644 app/src/main/java/app/gamenative/f7/F7GameModeBoot.kt
  create mode 100644 app/src/main/java/app/gamenative/f7/F7GameModeRules.kt
  create mode 100644 app/src/test/java/app/gamenative/f7/F7GameModeRulesTest.kt
@@ -168,7 +217,7 @@ index bac1c88..49c5402 100644
          // Unless the owner asked for the stand-in (container variable F7_ROCKSTAR_STANDIN, remembered in a marker file).
          app.gamenative.service.rockstar.RockstarLaunchSupport.genuineLauncherOnly =
 diff --git a/app/src/main/java/app/gamenative/f7/F7GameMode.kt b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
-index 52e8171..5b80d90 100644
+index 52e8171..37bb662 100644
 --- a/app/src/main/java/app/gamenative/f7/F7GameMode.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
 @@ -1,8 +1,16 @@
@@ -197,7 +246,7 @@ index 52e8171..5b80d90 100644
   *  - those apps may not run in the background for the session (Android's Restricted mode, appops
   *    RUN_ANY_IN_BACKGROUND ignore), so an alarm, a push message or another app cannot wake them;
   *  - `am kill-all` ends every cached background process, the system's included (none of them is running work);
-@@ -20,12 +28,39 @@ import java.util.Locale
+@@ -20,12 +28,50 @@ import java.util.Locale
   * While playing, every 30 s: any stopped app that has a process again is stopped again.
   * At the session's end every app it held back gets its background running back, and so do the whitelist and the
   * standby bucket; the child-process limit stays off (the owner's chosen state for Wine). If the app ended before it
@@ -210,58 +259,71 @@ index 52e8171..5b80d90 100644
 + * 1.4.25, heavy apps kept down: a second list (Memory… › Game mode: heavy apps kept down…), system apps included,
 + * for the apps that held the most memory beside the game. At Play each one is stopped (`am force-stop`), kept from
 + * the background (appops RUN_ANY_IN_BACKGROUND ignore) and moved to the restricted standby bucket. One that has a
-+ * process again is stopped again the first time; the second time in a session it is switched off with
-+ * `pm disable-user`, the only step that holds against the system starting it, until the session ends (Memory… has a
-+ * switch for this step, on by default). At the end each is switched on again (`pm enable`) and gets its background
-+ * running, its bucket and the roles it held (default browser, assistant and the like) back.
++ * process again at a 30 s check is stopped again, every time, however often. At the end each gets its background
++ * running and its bucket back.
 + *
-+ * Three rules, all in [F7GameModeRules] where they can be tested:
++ * One more step exists and is off unless the owner turns it on in Memory…, after reading what it can cost: a heavy
++ * app that has come back twice in a session is switched off with `pm disable-user`, the only step that holds against
++ * the system starting it, until the session ends, and switched on again (`pm enable`) at the end. Its cost: Android
++ * deletes the home-screen widgets of an app that is switched off, and switching it on does not bring them back (read
++ * in Android 16's code as LineageOS 23 has it; One UI is unread). Even with the switch on, an app store, an app that
++ * holds a role on the phone, the assistant, a notification listener and an app the owner had on the screen in that
++ * session are never switched off, and nothing is while this app may not show notifications.
++ *
++ * Four rules; what follows from them is decided in [F7GameModeRules], where it can be tested:
 + *  - What will be changed is written to this app's settings before it is changed ([KEY_HEAVY_HELD]), so an app that
 + *    was switched off is on record even if this app is ended the next moment.
 + *  - A part of that record is taken off only when a read made after its undo shows it undone: the app in the phone's
-+ *    list of enabled apps, its background mode no longer ignore, its bucket no longer restricted, the role its again.
-+ *    What is not confirmed stays for the next give back. A switch-off the phone never answered counts as done.
-+ *  - Every guard fails closed. If the phone's defaults and bound services cannot be read, no app is stopped at all in
-+ *    that session; if the installed apps with their user IDs, the device admins, the autofill service, the VPN or the
-+ *    WebView cannot be read, no heavy app is touched; if the app on the screen cannot be read, the watch does nothing
-+ *    that round; if the roles an app holds cannot be read, it is not switched off. The trace says which.
++ *    list of enabled apps, its background mode no longer ignore, its bucket no longer restricted. What is not
++ *    confirmed stays for the next give back. A switch-off the phone never answered counts as done. An app leaves as
++ *    "no longer installed" only by a whole list of the installed apps, and one on record as switched off only after
++ *    `pm enable` has said it knows no such package and a second list agrees.
++ *  - Every guard fails closed, and a read counts only when it is recognised as the answer it should be. If the
++ *    phone's defaults and bound services cannot be read, no app is stopped at all in that session; if the installed
++ *    apps with their user IDs, the device admins, the autofill service, the VPN or the WebView cannot be read, no
++ *    heavy app is touched; if the app on the screen cannot be read, the watch does nothing that round; if the roles
++ *    an app holds cannot be read, it is not switched off. The trace says which.
++ *  - What may be done depends on whether a session is live ([F7GameModeRules.Sessions]), which the launch and its
++ *    exit say, not on how far this object's own start has got: a start whose session is over already holds nothing,
++ *    and whatever is on record is given back by every path that gives back, unless a live session is holding it.
 + * Every command names this user of the phone (`--user`), and only this user's processes count as "came back".
 + *
 + * Outside the heavy list system apps are never stopped: only `am kill-all` reaches their idle processes. Nothing is
-+ * uninstalled, and nothing is switched off except a heavy app that came back twice, for the rest of that session; one
-+ * the owner had on the screen in that session is never switched off. A switched-off app is gone from the home screen
-+ * and the app list until it is switched on again, and can lose its home-screen widget (the icons and widgets cannot be
-+ * recorded by the shell; not checked on the phone). While any app is on record as switched off a notification says so
-+ * with the ways out, a copy of the list is in Download/F7, and after a restart of the phone the notification is
-+ * posted again. A stopped app sends no notifications until it is opened or the session ends and something starts it.
++ * uninstalled. A switched-off app is gone from the home screen and the app list until it is switched on again. While
++ * any app is on record as switched off a notification says so with the ways out, a copy of the list is in
++ * Download/F7 (for the owner: this app switches on only what is on its own record), and after a restart of the phone
++ * the notification is posted again. A stopped app does nothing by itself (no notifications, jobs or alarms, and its
++ * widgets can be greyed out) until it is opened or the session ends and something starts it.
   */
  object F7GameMode {
 +    private const val TAG = "F7 game mode"
      private const val PREFS = "f7_game_mode"
      private const val KEY_ON = "on"
      private const val KEY_AUTO = "auto_low_memory"
-@@ -33,7 +68,20 @@ object F7GameMode {
+@@ -33,8 +79,21 @@ object F7GameMode {
      private const val KEY_HELD = "held"
      private const val KEY_WHITELISTED = "whitelisted"
      private const val KEY_BUCKET = "bucket"
 +    private const val KEY_HEAVY = "heavy"
 +    /** One line per heavy app this app has changed and not yet given back (F7GameModeRules.encode). */
 +    private const val KEY_HEAVY_HELD = "heavy_held"
-+    /** Whether a heavy app that comes back twice is switched off; on unless the owner turns it off. */
++    /** Whether a heavy app that comes back twice is switched off; off unless the owner turned it on, having read what it costs. */
 +    private const val KEY_SWITCH_OFF = "heavy_switch_off"
 +    /** The one-time notice of the first switch-off ever: absent, "wait:NAME" until it was shown in Memory…, then "shown". */
 +    private const val KEY_NOTICE = "heavy_first_off"
      private const val WATCH_MS = 30_000L
+-    private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
 +    /** Quiet: an app is switched off for the running session, as planned. */
 +    private const val CHANNEL = "f7_game_mode"
 +    /** With a sound: an app is still switched off though no session runs, and the first switch-off ever. */
 +    private const val CHANNEL_LEFT = "f7_game_mode_left"
 +    private const val NOTE_OFF = 0xF7A0
 +    private const val NOTE_FIRST = 0xF7A1
-     private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
++    private val PACKAGE = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)*$")
  
      /** Never stopped, whatever the lists say. */
-@@ -42,12 +90,34 @@ object F7GameMode {
+     private val ALWAYS = setOf(
+@@ -42,12 +101,42 @@ object F7GameMode {
          "app.gamenative", "app.gamenative.f7",
      )
  
@@ -277,7 +339,8 @@ index 52e8171..5b80d90 100644
 +    // The heavy apps of this session. Changed only under [LOCK], which also puts a start, a tick's part and a give
 +    // back one after the other: an end's give back and the next Play's start never mix.
 +    private val LOCK = Any()
-+    @Volatile private var starts = 0
++    /** Which session is live: begun by the launch, ended by its exit. */
++    private val sessions = F7GameModeRules.Sessions()
 +    @Volatile private var heavy: Set<String> = emptySet()
 +    private val returns = HashMap<String, Int>()
 +    private val off = HashSet<String>()
@@ -289,14 +352,21 @@ index 52e8171..5b80d90 100644
 +    @Volatile private var guard: Set<String> = emptySet()
 +    @Volatile private var essential: Set<String> = emptySet()
 +    @Volatile private var keepNow: Set<String> = emptySet()
++    /** The assistant and the notification listeners: stopped with the heavy list, never switched off. */
++    @Volatile private var bound: Set<String> = emptySet()
 +    @Volatile private var lastCandidates: Map<String, Long> = emptyMap()
 +    private val hooked = AtomicBoolean(false)
 +    private val recovering = AtomicBoolean(false)
++    private val again = AtomicBoolean(false)
++    private var foundSaid: Set<String> = emptySet()
++
++    /** Whether a live session is holding apps down now. Only that keeps a give back waiting. */
++    private fun holding() = active && sessions.live()
 +
      private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
      private fun set(context: Context, key: String) =
          (prefs(context).getStringSet(key, emptySet()) ?: emptySet()).filter { PACKAGE.matches(it) }.toSet()
-@@ -55,6 +125,60 @@ object F7GameMode {
+@@ -55,6 +144,64 @@ object F7GameMode {
      @JvmStatic fun isOn(context: Context) = prefs(context).getBoolean(KEY_ON, false)
      @JvmStatic fun keepList(context: Context) = set(context, KEY_KEEP)
  
@@ -312,13 +382,17 @@ index 52e8171..5b80d90 100644
 +        F7Trace.step(TAG, "heavy apps to keep down: ${clean.sorted().joinToString(", ").ifEmpty { "none" }}")
 +    }
 +
-+    /** Whether a heavy app that comes back twice in a session is switched off for the rest of it. */
-+    @JvmStatic fun mayOff(context: Context) = prefs(context).getBoolean(KEY_SWITCH_OFF, true)
++    /**
++     * Whether a heavy app that comes back twice in a session is switched off for the rest of it. Off unless the owner
++     * turned it on in Memory…, where the text says first that a switched-off app can lose its home-screen widgets.
++     */
++    @JvmStatic fun mayOff(context: Context) = prefs(context).getBoolean(KEY_SWITCH_OFF, false)
 +
 +    @JvmStatic
 +    fun setMayOff(context: Context, on: Boolean) {
 +        prefs(context).edit().putBoolean(KEY_SWITCH_OFF, on).apply()
-+        F7Trace.step(TAG, "switching off a heavy app that comes back twice: ${if (on) "on" else "off (it is stopped again each time)"}")
++        F7Trace.step(TAG, "switching off a heavy app that comes back twice: " +
++            if (on) "turned on by the owner, who was shown that a switched-off app can lose its home-screen widgets" else "off (it is stopped again each time)")
 +    }
 +
 +    private fun changes(context: Context): List<F7GameModeRules.Change> =
@@ -351,13 +425,13 @@ index 52e8171..5b80d90 100644
 +        val offNow = records.filter { it.off }.map { it.pkg }.sorted()
 +        val other = records.count { !it.off } + set(context, KEY_HELD).size
 +        return (if (offNow.isEmpty()) "" else " · ${offNow.size} STILL SWITCHED OFF: ${offNow.joinToString(", ")}") +
-+            (if (other == 0 || active) "" else " · $other more not yet given back")
++            (if (other == 0 || holding()) "" else " · $other more not yet given back")
 +    }
 +
      /**
       * Under this much available RAM at Play the session starts short (the 7036 run of 15 Dec began with 3,967 MB
       * available and swap full, and fell to 1,577 MB within a minute). Game mode then runs for this session by itself
-@@ -67,7 +191,7 @@ object F7GameMode {
+@@ -67,7 +214,7 @@ object F7GameMode {
      @JvmStatic
      fun setAuto(context: Context, on: Boolean) {
          prefs(context).edit().putBoolean(KEY_AUTO, on).apply()
@@ -366,7 +440,7 @@ index 52e8171..5b80d90 100644
      }
  
      /** What to do at Play: run Game mode because it is on, run it because memory is low, or not. */
-@@ -84,47 +208,87 @@ object F7GameMode {
+@@ -84,49 +231,100 @@ object F7GameMode {
      @JvmStatic
      fun setOn(context: Context, on: Boolean) {
          prefs(context).edit().putBoolean(KEY_ON, on).apply()
@@ -408,21 +482,24 @@ index 52e8171..5b80d90 100644
 +    private class Look(
 +        val essentials: Set<String>, val guard: Set<String>, val uids: Map<String, Int>, val plan: F7GameModeRules.HeavyPlan,
 +        val kept: Set<String>, val apps: List<String>, val both: List<String>, val keep: Set<String>,
-+        val unread: List<String>, val unreadHeavy: List<String>,
++        val unread: List<String>, val unreadHeavy: List<String>, val bound: Set<String>,
 +    )
 +
 +    private fun look(context: Context): Look {
 +        val phone = F7GameModeRules.phoneRead(F7Memory.shellRun(F7GameModeRules.phoneScript(USER), 20_000))
-+        val listed = F7GameModeRules.sections(F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000))
-+        val uids = F7GameModeRules.uids(listed?.get("") ?: "")
-+        val disabled = F7GameModeRules.packages(listed?.get("disabled") ?: "")
-+        val admins = F7GameModeRules.admins(F7Memory.shellRun(F7GameModeRules.ADMINS_COMMAND, 10_000))
-+        val unreadHeavy = phone.unread + phone.unreadMore +
-+            listOfNotNull("the installed apps".takeIf { uids.isEmpty() }, "the device admins".takeIf { admins == null })
 +        val me = context.packageName
++        val listed = F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000)
++        // Whole and plausible, or not a reading at all.
++        val installed = F7GameModeRules.installed(listed, me)
++        val uids = installed.orEmpty()
++        val disabled = F7GameModeRules.switchedOff(listed)
++        val admins = F7GameModeRules.admins(F7Memory.shellRun(F7GameModeRules.ADMINS_COMMAND, 10_000))
++        val unreadHeavy = phone.unread + phone.unreadMore + listOfNotNull(
++            "the installed apps".takeIf { installed == null }, "the switched-off apps".takeIf { disabled == null }, "the device admins".takeIf { admins == null },
++        )
 +        val guard = phone.defaults + phone.accessibility + phone.others + admins.orEmpty() + me
 +        val essentials = ALWAYS + guard + phone.listeners + phone.assistant
-+        val plan = F7GameModeRules.heavyPlan(heavyList(context), uids, disabled, leftOff(context).toSet(), guard, unreadHeavy)
++        val plan = F7GameModeRules.heavyPlan(heavyList(context), uids, disabled.orEmpty(), leftOff(context).toSet(), guard, unreadHeavy)
 +        val down = plan.handle.toSet()
 +        val keep = keepList(context)
 +        val kept = essentials + keep - down
@@ -431,7 +508,7 @@ index 52e8171..5b80d90 100644
 +        val apps = F7GameModeRules.packages(third ?: "")
 +            .filter { it !in kept && it !in down && !it.startsWith("app.gamenative") }
 +            .sorted()
-+        return Look(essentials - down, guard, uids, plan, kept, apps, keep.filter { it in down }.sorted(), keep - down, phone.unread, unreadHeavy)
++        return Look(essentials - down, guard, uids, plan, kept, apps, keep.filter { it in down }.sorted(), keep - down, phone.unread, unreadHeavy, phone.listeners + phone.assistant)
      }
  
 -    /** The owner's installed apps that Game mode would stop now. */
@@ -460,26 +537,38 @@ index 52e8171..5b80d90 100644
 +        frontUnread = false
      }
  
+-    /** At every game start (F7Memory's start thread). */
 +    private fun ps(): Map<String, Long>? = F7Memory.shellRun(F7GameModeRules.PS_COMMAND)?.let { F7GameModeRules.psByPackage(it, USER) }
 +
 +    /** The packages on the screen now, or null when that could not be read. */
 +    private fun front(): Set<String>? = F7GameModeRules.resumedPackages(F7Memory.shellRun(F7GameModeRules.FRONT_COMMAND, 4_000), USER)
 +
-     /** At every game start (F7Memory's start thread). */
++    /** A launch begins (F7Memory.sessionStart, on the launch's own thread): the number [start] is to be called with. */
++    @JvmStatic fun begin(): Int = sessions.begin()
++
++    /** Game mode's own start, a moment later on F7Memory's start thread, for the launch that was given [session]. */
      @JvmStatic
-     fun start(context: Context) {
-+        synchronized(LOCK) { startLocked(context) }
+-    fun start(context: Context) {
++    fun start(context: Context, session: Int) {
++        synchronized(LOCK) { startLocked(context, session) }
 +    }
 +
-+    private fun startLocked(context: Context) {
++    private fun startLocked(context: Context, mine: Int) {
          app = context.applicationContext
 -        giveBack(context, "left from an earlier session")
-+        starts++
 +        giveBackLocked(context, "left from an earlier session")
          active = false
          stoppedAgain = 0
++        // The launch can be over before this start has begun (it failed, or was backed out of, in its first seconds).
++        // Then nothing is stopped or held: no session is there to end and give it back.
++        if (!sessions.mayHold(mine)) {
++            F7Trace.step(TAG, "not applied: the session ended before Game mode's start began; nothing is stopped or held")
++            return
++        }
          val before = F7Memory.mem().availableMb
-@@ -138,7 +302,7 @@ object F7GameMode {
+         val low = before in 1 until LOW_MB
+         if (low) F7Trace.step("F7 mem guard", "WARNING: $before MB available at Play, under ${LOW_MB} MB: the game may be short of memory")
+@@ -138,7 +336,7 @@ object F7GameMode {
              return
          }
          if (F7Memory.shell() != F7Memory.Shell.READY) {
@@ -488,7 +577,7 @@ index 52e8171..5b80d90 100644
                  "Shizuku is ${F7Memory.shell().name.lowercase(Locale.US)} (Memory… › How to set up Shizuku)")
              runCatching {
                  SnackbarManager.show(
-@@ -148,64 +312,343 @@ object F7GameMode {
+@@ -148,107 +346,672 @@ object F7GameMode {
              }
              return
          }
@@ -507,7 +596,9 @@ index 52e8171..5b80d90 100644
 +        if (look.unread.isNotEmpty()) {
 +            F7Trace.step(TAG, "no app is stopped in this session, as the shell gave no reading of: ${look.unread.joinToString(", ")}. " +
 +                "Without it the keyboard, the home screen or an accessibility service could be among the stopped. Cached processes are still ended and this app protected")
-+        }
+         }
+-        prefs(context).edit().putStringSet(KEY_HELD, HashSet(held)).apply()
+-        apps.forEach { F7Memory.shellRun("am force-stop $it") }
 +        val apps = look.apps
 +        // Read, write down, change: background running first, so an app cannot restart between its stop and its
 +        // restriction. This tier gives back "allow", so it holds back only an app that reads allow or Android's default
@@ -515,9 +606,7 @@ index 52e8171..5b80d90 100644
 +        val toHold = apps.filter {
 +            val mode = F7GameModeRules.backgroundMode(F7Memory.shellRun("cmd appops get --user $USER $it RUN_ANY_IN_BACKGROUND 2>&1") ?: "")
 +            mode == "allow" || mode == "default"
-         }
--        prefs(context).edit().putStringSet(KEY_HELD, HashSet(held)).apply()
--        apps.forEach { F7Memory.shellRun("am force-stop $it") }
++        }
 +        val held = if (prefs(context).edit().putStringSet(KEY_HELD, HashSet(set(context, KEY_HELD) + toHold)).commit()) toHold else {
 +            F7Trace.step(TAG, "no app is held back from the background: the record of them could not be written")
 +            emptyList()
@@ -545,6 +634,14 @@ index 52e8171..5b80d90 100644
 +        }
 +        active = true
 +        lastWatch = System.currentTimeMillis()
++        // Or the launch ended while this start was at work, and its end found nothing on record yet: given back here.
++        if (!sessions.mayHold(mine)) {
++            active = false
++            stopped = emptySet()
++            F7Trace.step(TAG, "the session ended while Game mode was starting: what it stopped and held is given back now")
++            giveBackLocked(context, "the session ended while Game mode was starting")
++            return
++        }
          runCatching {
              SnackbarManager.show(
                  (if (mode == AtPlay.AUTO) "Memory was low ($before MB): Game mode ran by itself. " else "Game mode: ") +
@@ -565,6 +662,7 @@ index 52e8171..5b80d90 100644
 +        guard = look.guard
 +        essential = look.essentials
 +        keepNow = look.keep
++        bound = look.bound
 +        forget()
 +        lastCandidates = emptyMap()
 +        val plan = look.plan
@@ -596,8 +694,8 @@ index 52e8171..5b80d90 100644
 +        heavy = plan.handle.toSet()
 +        runCatching { Thread.sleep(1_500) }
 +        val after = F7Memory.mem().availableMb
-+        val then = if (mayOff(context)) "One that comes back is stopped again, and the second time switched off (pm disable-user) until the session ends"
-+        else "One that comes back is stopped again each time (switching off is turned off in Memory…)"
++        val then = if (mayOff(context)) "One that comes back is stopped again, and the second time switched off (pm disable-user) until the session ends, as the owner turned on in Memory…"
++        else "One that comes back is stopped again, each time (nothing is switched off: that step is off unless the owner turns it on in Memory…)"
 +        F7Trace.step(TAG, String.format(
 +            Locale.US,
 +            "heavy apps kept down: %d stopped (am force-stop; held back = appops RUN_ANY_IN_BACKGROUND ignore; bucket = am set-standby-bucket restricted, which reads 45): %s; " +
@@ -661,12 +759,13 @@ index 52e8171..5b80d90 100644
 +    }
 +
 +    /**
-+     * A heavy app with a process again: stopped again the first time, switched off the second. One that is open on the
-+     * screen was opened by the owner: it is left alone while it is, that return is not counted, and it is not switched
-+     * off any more in this session. When the screen cannot be read nothing is done to any of them this round. Under [LOCK].
++     * A heavy app with a process again: stopped again, each time; switched off the second time only if the owner has
++     * turned that on. One that is open on the screen was opened by the owner: it is left alone while it is, that
++     * return is not counted, and it is not switched off any more in this session. When the screen cannot be read
++     * nothing is done to any of them this round. Under [LOCK].
 +     */
 +    private fun heavyTick(context: Context, ram: Map<String, Long>) {
-+        if (!active) return
++        if (!holding()) return
 +        val back = heavy.filter { it in ram }
          if (back.isEmpty()) return
 -        back.forEach { F7Memory.shellRun("am force-stop $it") }
@@ -687,6 +786,8 @@ index 52e8171..5b80d90 100644
 +        val mayOff = mayOff(context)
 +        val notes = ArrayList<String>()
 +        for (p in back) {
++            // The session can end while this round is at work (its end cuts a waiting shell call short): nothing more is done then.
++            if (!holding()) break
 +            val mb = ram[p] ?: 0L
 +            if (p in front && p !in off) {
 +                if (frontSeen.add(p)) notes += "$p is open on the screen ($mb MB): left alone while it is, and not switched off in this session"
@@ -698,10 +799,9 @@ index 52e8171..5b80d90 100644
 +                F7GameModeRules.OnReturn.STOP_AGAIN -> {
 +                    F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
 +                    notes += "$p came back ($mb MB, time $n this session): stopped again (am force-stop)" + when {
-+                        n < F7GameModeRules.RETURNS_BEFORE_OFF -> ""
-+                        p in refused -> "; not switched off, as the phone did not do it before"
++                        n < F7GameModeRules.RETURNS_BEFORE_OFF || !mayOff -> ""
++                        p in refused -> "; not switched off in this session (why is said above)"
 +                        p in frontSeen -> "; not switched off, as you had it on the screen in this session"
-+                        !mayOff -> "; not switched off, as that is turned off in Memory…"
 +                        else -> ""
 +                    }
 +                }
@@ -735,49 +835,54 @@ index 52e8171..5b80d90 100644
 +        F7GameModeRules.rolesHeld(F7Memory.shellRun(F7GameModeRules.ROLES_COMMAND, 10_000), USER, p)
 +            ?: F7GameModeRules.rolesHeldByAsking(F7Memory.shellRun(F7GameModeRules.rolesScript(USER), 15_000), p)
 +
++    /** Whether this app may show a notification: without one an app would be off with nothing on the screen to say so. */
++    private fun maySay(context: Context): Boolean = runCatching {
++        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).areNotificationsEnabled()
++    }.getOrDefault(false)
++
 +    /**
-+     * `pm disable-user` for the rest of the session. The record says so first, with the roles the app holds, and from
-+     * then on only a give back that sees the app enabled takes that off the record: not an error in the answer, and
-+     * least of all no answer, after which the switch-off may still land. A record with no switch-off behind it costs
-+     * one needless `pm enable` at the end; the other way round an app would stay off with nothing to say so.
++     * `pm disable-user` for the rest of the session, only ever reached with the owner's switch on. Whether, and what
++     * goes on record before and after the command, is [F7GameModeRules.switchOffPlan]'s and
++     * [F7GameModeRules.afterSwitchOff]'s to say: the record says "switched off" first, and from then on only a give
++     * back that sees the app enabled takes that off, not an error in the answer, and least of all no answer.
 +     */
 +    private fun switchOff(context: Context, p: String): String {
++        if (!holding()) return "nothing done, as the session has ended"
++        fun stopAgain(why: String, forSession: Boolean): String {
++            if (forSession) refused += p
++            F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
++            return "not switched off, as $why; stopped again"
++        }
++        // An app store, the assistant and a notification listener are left on without a look at the roles.
++        F7GameModeRules.offBar(p, emptyList(), bound)?.let { return stopAgain(it, forSession = true) }
 +        val roles = rolesOf(p)
-+        if (roles == null) {
-+            F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
-+            return "not switched off this round, as the roles it holds (default browser, assistant and the like) could not be read; stopped again"
-+        }
 +        val records = changes(context)
-+        val mine = records.firstOrNull { it.pkg == p } ?: F7GameModeRules.Change(p)
-+        val marked = mine.copy(off = true, sentAt = System.currentTimeMillis(), roles = (mine.roles + roles).distinct())
-+        if (!writeChanges(context, records.filter { it.pkg != p } + marked)) {
-+            refused += p
-+            F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
-+            return "not switched off, as its record could not be written; stopped again"
-+        }
++        val plan = F7GameModeRules.switchOffPlan(p, records.firstOrNull { it.pkg == p }, roles, bound, holding(), maySay(context), System.currentTimeMillis())
++        val marked = plan.record ?: return if (holding()) stopAgain(plan.why, plan.forSession) else "nothing done, as the session has ended"
++        if (!writeChanges(context, records.filter { it.pkg != p } + marked)) return stopAgain("its record could not be written", forSession = true)
 +        // The notification, the copy in Download/F7 and the receiver for a restart, before the command: they must be
 +        // there if this app is ended in the next moment.
 +        mirror(context)
 +        val command = F7GameModeRules.disableCommand(p, USER)
-+        val out = F7Memory.shellRun("$command 2>&1")
-+        val holds = if (roles.isEmpty()) "" else "; it holds ${roles.joinToString(", ") { it.substringAfterLast('.') }}, asked back at the end"
-+        if (out.isNullOrBlank()) {
-+            // No answer within the time limit, or the wait was cut short: the command may still land.
-+            refused += p
-+            F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
-+            return "the phone gave no answer to the switch-off ($command), which may still land: it stays on record as switched off, " +
-+                "and the give back switches it on whatever happened; stopped again"
++        // The session can have ended while the roles were read and the record written: then nothing is sent. The
++        // record stays, without a time to wait out, and the end's give back clears it once it has seen the app enabled.
++        if (!holding()) {
++            writeChanges(context, changes(context).map { if (it.pkg == p) it.copy(sentAt = 0L) else it })
++            return "not switched off, as the session has ended"
 +        }
-+        // Answered: nothing can land later, so the give back need not wait for it.
-+        writeChanges(context, changes(context).map { if (it.pkg == p) it.copy(sentAt = 0L) else it })
-+        if (F7GameModeRules.enabledState(out, p) == "disabled-user") {
++        val out = F7Memory.shellRun("$command 2>&1")
++        val after = F7GameModeRules.afterSwitchOff(marked, out)
++        if (after.record != marked) writeChanges(context, changes(context).map { if (it.pkg == p) after.record else it })
++        if (after.isOff) {
 +            off += p
 +            firstNotice(context, p)
-+            return "switched off until the session ends ($command)$holds"
++            return "switched off until the session ends ($command)"
 +        }
 +        refused += p
 +        F7Memory.shellRun(F7GameModeRules.stopCommand(p, USER))
-+        return "the phone did not switch it off (${out.trim().take(140)}); stopped again. It stays on record until the give back has seen it enabled"
++        return if (!after.answered) "the phone gave no answer to the switch-off ($command), which may still land: it stays on record as switched off, " +
++            "and the give back switches it on whatever happened; stopped again"
++        else "the phone did not switch it off (${out.orEmpty().trim().take(140)}); stopped again. It stays on record until the give back has seen it enabled"
 +    }
 +
 +    /** The first switch-off ever: said once, in a snackbar, a notification and the next time Memory… opens. */
@@ -824,21 +929,23 @@ index 52e8171..5b80d90 100644
 +
 +    /**
 +     * After the record of switched-off apps has changed, and at the app's start: while it names an app, a notification
-+     * with the ways out, a copy in Download/F7 (it outlives this app's data) and the receiver that brings the
-+     * notification back after a restart of the phone; none of the three once the record is empty.
++     * with the ways out, a copy in Download/F7 for the owner and the receiver that brings the notification back after
++     * a restart of the phone. Once the record names none, the receiver is off again; the file and the notification go
++     * only when this call follows a give back of an app that was on record as off ([had]): a file found from before
++     * this app's data was cleared is not this record's to delete ([foundFile]).
 +     */
-+    private fun mirror(context: Context) {
++    private fun mirror(context: Context, had: Boolean = false) {
 +        val left = leftOff(context)
++        val inSession = holding()
 +        runCatching {
-+            F7Trace.folder()?.let { File(it, F7GameModeRules.MIRROR_FILE) }?.let { if (left.isEmpty()) it.delete() else it.writeText(F7GameModeRules.mirrorText(left, USER)) }
++            F7Trace.folder()?.let { File(it, F7GameModeRules.MIRROR_FILE) }?.let { if (left.isNotEmpty()) it.writeText(F7GameModeRules.mirrorText(left, USER)) else if (had) it.delete() }
 +        }
 +        runCatching {
-+            if (left.isEmpty()) (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTE_OFF)
-+            else post(
++            if (left.isNotEmpty()) post(
 +                context, NOTE_OFF,
-+                "Game mode: ${left.size} app${if (left.size == 1) "" else "s"} " + if (active) "switched off for this session" else "still switched off",
-+                F7GameModeRules.offNoteText(left, USER, active), loud = !active,
-+            )
++                "Game mode: ${left.size} app${if (left.size == 1) "" else "s"} " + if (inSession) "switched off for this session" else "still switched off",
++                F7GameModeRules.offNoteText(left, USER, inSession), loud = !inSession,
++            ) else if (had) (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTE_OFF)
 +        }
 +        runCatching {
 +            context.packageManager.setComponentEnabledSetting(
@@ -849,36 +956,54 @@ index 52e8171..5b80d90 100644
 +        }
 +    }
 +
-+    /** If this app's data was cleared while an app was off, the copy in Download/F7 is the record again. Under [LOCK]. */
-+    private fun importMirror(context: Context) {
-+        if (changes(context).isNotEmpty()) return
-+        val names = runCatching { F7Trace.folder()?.let { File(it, F7GameModeRules.MIRROR_FILE) }?.takeIf { it.isFile }?.readText() }.getOrNull()
-+            ?.let { F7GameModeRules.mirrorRead(it) }.orEmpty().filter { !F7GameModeRules.never(it, setOf(context.packageName)) }
-+        if (names.isEmpty()) return
-+        if (writeChanges(context, names.map { F7GameModeRules.Change(it, off = true) })) {
-+            F7Trace.step(TAG, "the record was empty, and Download/F7/${F7GameModeRules.MIRROR_FILE} names apps switched off and not switched on again: taken as the record: ${names.joinToString(", ")}")
++    /**
++     * This app's record names no switched-off app, and the copy in Download/F7 still names some: the app's data was
++     * cleared while one was off. Nothing is switched on from a file, which names apps and not what this app did, and
++     * could name one the owner switched off by hand. The owner is told which of the named apps are switched off now,
++     * with the way to switch them on; when none is, the file has nothing left to say and is removed. Under [LOCK].
++     */
++    private fun foundFile(context: Context, say: Boolean) {
++        if (leftOff(context).isNotEmpty()) return
++        val file = runCatching { F7Trace.folder()?.let { File(it, F7GameModeRules.MIRROR_FILE) }?.takeIf { it.isFile } }.getOrNull() ?: return
++        val names = runCatching { F7GameModeRules.mirrorRead(file.readText()) }.getOrDefault(emptyList())
++        val offNow = if (F7Memory.shell() != F7Memory.Shell.READY) null
++        else F7GameModeRules.switchedOff(F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000))
++        val still = if (offNow == null) names else names.filter { it in offNow }
++        if (still.isEmpty()) {
++            runCatching { file.delete() }
++            F7Trace.step(TAG, "Download/F7/${F7GameModeRules.MIRROR_FILE} was left from before this app's data was cleared; none of the apps it names is switched off now: file removed")
++            return
 +        }
++        val text = F7GameModeRules.mirrorFoundText(still, USER) + if (offNow == null) " (Whether they are still off could not be read: Shizuku is not ready.)" else ""
++        if (foundSaid != still.toSet()) {
++            foundSaid = still.toSet()
++            F7Trace.step(TAG, "nothing is switched on from a file: $text")
++        }
++        runCatching { post(context, NOTE_OFF, "Game mode: apps may still be switched off", text, loud = true) }
++        if (say) runCatching { SnackbarManager.show(text) }
      }
  
      /** The session is over (F7Session.end). */
-@@ -214,41 +657,255 @@ object F7GameMode {
-         val context = app ?: return
+     @JvmStatic
+     fun end(why: String) {
+-        val context = app ?: return
++        sessions.end()
          active = false
          stopped = emptySet()
 -        Thread({ runCatching { giveBack(context, why) } }, "F7GameModeEnd").apply { isDaemon = true }.start()
-+        val mine = starts
++        val context = app ?: return
 +        Thread({
 +            runCatching {
 +                synchronized(LOCK) {
-+                    // A Play that began in the meantime has given back what was left and holds its own: not this end's to undo.
-+                    if (starts == mine) {
++                    // A Play that began in the meantime gives back what was left at its own start, and then holds its own.
++                    if (!sessions.live()) {
 +                        giveBackLocked(context, why)
 +                        active = false
 +                    }
 +                }
 +            }
 +            val left = leftOff(context)
-+            if (left.isNotEmpty() && starts == mine) runCatching {
++            if (left.isNotEmpty() && !sessions.live()) runCatching {
 +                SnackbarManager.show("Game mode could not switch ${left.size} app(s) on again: ${left.joinToString(", ")}. Memory… › Game mode: give back now has the way out.")
 +            }
 +        }, "F7GameModeEnd").apply { isDaemon = true }.start()
@@ -891,7 +1016,8 @@ index 52e8171..5b80d90 100644
 +     * moment while the app runs (Shizuku's link coming up, its permission being given). Until then the notification
 +     * says what is off.
 +     */
-+    @JvmStatic
+     @JvmStatic
+-    fun giveBack(context: Context, why: String): String {
 +    fun atAppStart(context: Context) {
 +        val c = context.applicationContext ?: context
 +        if (!c.packageName.endsWith(".f7")) return
@@ -900,39 +1026,54 @@ index 52e8171..5b80d90 100644
 +        if (hooked.compareAndSet(false, true)) F7Memory.onShell { recover(c, "Shizuku became reachable", say = false) }
 +    }
 +
-+    /** Each time the app comes to the screen (MainActivity): one more try, if anything is on record and no game runs. */
-     @JvmStatic
--    fun giveBack(context: Context, why: String): String {
++    /** Each time the app comes to the screen (MainActivity): one more try, if anything is on record and no session holds it. */
++    @JvmStatic
 +    fun atResume(context: Context) {
 +        val c = context.applicationContext ?: context
-+        if (!c.packageName.endsWith(".f7") || active) return
++        if (!c.packageName.endsWith(".f7") || holding()) return
 +        if (pending(c)) recover(c, "at the app's return to the screen", say = false)
 +    }
 +
-+    /** Gives back what is on record, on its own thread; one at a time. Not while a session holds the apps down. */
++    /**
++     * Gives back what is on record, on its own thread; one at a time, and a call that comes while one runs makes it
++     * go round once more (it may have looked at Shizuku a moment before this call's news of it). Only a live session
++     * that is holding the apps down keeps it waiting: that session's end gives back.
++     */
 +    private fun recover(c: Context, why: String, say: Boolean) {
-+        if (!recovering.compareAndSet(false, true)) return
++        if (!recovering.compareAndSet(false, true)) {
++            again.set(true)
++            return
++        }
 +        Thread({
 +            try {
-+                runCatching {
-+                    synchronized(LOCK) {
-+                        if (active) return@synchronized
-+                        importMirror(c)
-+                        if (!pending(c)) return@synchronized
-+                        if (F7Memory.shell() == F7Memory.Shell.READY) giveBackLocked(c, why) else mirror(c)
-+                    }
-+                    val left = leftOff(c)
-+                    if (left.isNotEmpty() && !active && (say || F7Memory.shell() == F7Memory.Shell.READY)) {
-+                        SnackbarManager.show(
-+                            "${left.size} app(s) are still switched off by Game mode: ${left.joinToString(", ")}. Start Shizuku: this app then switches them on by itself " +
-+                                "(or the game's menu › Memory… › Game mode: give back now).",
-+                        )
-+                    }
-+                }
++                var first = true
++                do {
++                    again.set(false)
++                    runCatching { recoverOnce(c, why, say && first) }
++                    first = false
++                } while (again.get())
 +            } finally {
 +                recovering.set(false)
++                // Asked for between the last look and this flag's fall: not lost either.
++                if (again.getAndSet(false)) recover(c, why, say = false)
 +            }
 +        }, "F7GameModeRecover").apply { isDaemon = true }.start()
++    }
++
++    private fun recoverOnce(c: Context, why: String, say: Boolean) {
++        synchronized(LOCK) {
++            if (holding()) return
++            foundFile(c, say)
++            if (!pending(c)) return
++            if (F7Memory.shell() == F7Memory.Shell.READY) giveBackLocked(c, why) else mirror(c)
++        }
++        val left = leftOff(c)
++        if (left.isNotEmpty() && !holding() && (say || F7Memory.shell() == F7Memory.Shell.READY)) {
++            SnackbarManager.show(
++                "${left.size} app(s) are still switched off by Game mode: ${left.joinToString(", ")}. Start Shizuku: this app then switches them on by itself " +
++                    "(or the game's menu › Memory… › Game mode: give back now).",
++            )
++        }
 +    }
 +
 +    /** Gives back background running, the whitelist, the bucket and the heavy apps; returns what it did, in words. */
@@ -958,19 +1099,20 @@ index 52e8171..5b80d90 100644
 +                (if (offNow.isEmpty()) "" else "\n\n" + F7GameModeRules.stillOffText(offNow, USER))
          }
 -        held.forEach { F7Memory.shellRun("cmd appops set $it RUN_ANY_IN_BACKGROUND allow") }
-+        // The installed apps, read whole: an app that is gone has nothing to be given back.
-+        val uids = F7GameModeRules.sections(F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000))?.get("")?.let { F7GameModeRules.uids(it) }.orEmpty()
++        // The installed apps, whole and plausible or not a reading: an app that is gone has nothing to be given back.
+         val me = context.packageName
+-        if (whitelisted) F7Memory.shellRun("cmd deviceidle whitelist -$me")
++        val installed = F7GameModeRules.installed(F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000), me)
 +        // The heavy apps first: one that is switched off matters more than one that is only held back.
-+        val heavyText = heavyGiveBack(context, records, uids, why)
++        val heavyText = heavyGiveBack(context, records, installed, why)
 +        // By hand in the middle of a session, too: the watch then leaves the heavy apps alone.
 +        forget()
 +        if (held.isEmpty() && !whitelisted && bucket.isEmpty()) return heavyText.trim()
-+        val gone = if (uids.isEmpty()) emptySet() else held.filter { it !in uids }.toSet()
++        val gone = installed?.let { all -> held.filter { it !in all }.toSet() }.orEmpty()
 +        // Allowed again and read back: an app whose read does not show it stays on record for the next give back.
 +        val notBack = (held - gone).filter { !F7GameModeRules.allowed(F7Memory.shellRun(F7GameModeRules.allowCommand(it, USER))) }.toSet()
-         val me = context.packageName
--        if (whitelisted) F7Memory.shellRun("cmd deviceidle whitelist -$me")
-+        val listedLeft = whitelisted && F7Memory.shellRun("cmd deviceidle whitelist -$me 2>&1") == null
++        // This app's own place on the whitelist and its bucket leave the record on a read too, not on any answer.
++        val listedLeft = whitelisted && !F7GameModeRules.unlisted(F7Memory.shellRun(F7GameModeRules.unlistCommand(me)), me)
          // A bucket read as a number or a name is set back; anything unreadable is left to Android.
 -        bucket.substringAfterLast(' ').takeIf { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } }?.let {
 -            F7Memory.shellRun("am set-standby-bucket $me ${bucketName(it)}")
@@ -989,8 +1131,8 @@ index 52e8171..5b80d90 100644
 -        "40" -> "rare"
 -        "45" -> "restricted"
 -        else -> v.lowercase(Locale.US)
-+        val name = bucket.substringAfterLast(' ').takeIf { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } }?.let { F7GameModeRules.bucketName(it) }
-+        val bucketLeft = name != null && F7Memory.shellRun("am set-standby-bucket --user $USER $me $name 2>&1") == null
++        val name = bucket.substringAfterLast(' ').takeIf { Regex("^[A-Za-z0-9_]+$").matches(it) }?.let { F7GameModeRules.bucketName(it) }
++        val bucketLeft = name != null && !F7GameModeRules.bucketRead(F7Memory.shellRun(F7GameModeRules.bucketBackCommand(me, name, USER)))
 +        p.edit().apply {
 +            if (notBack.isEmpty()) remove(KEY_HELD) else putStringSet(KEY_HELD, HashSet(notBack))
 +            if (listedLeft) putBoolean(KEY_WHITELISTED, true) else remove(KEY_WHITELISTED)
@@ -1011,15 +1153,17 @@ index 52e8171..5b80d90 100644
 +    }
 +
 +    /**
-+     * The heavy apps, from their record: switched on again first, then background running and the bucket, then the
-+     * roles the phone took away. Each part leaves the record only when a read made after its undo shows it undone;
-+     * the rest stays for the next give back, and the trace and the returned text say what, with the command that
-+     * switches an app on from a computer.
++     * The heavy apps, from their record: switched on again first, then background running and the bucket, then any
++     * role on record. Which part leaves the record is [F7GameModeRules.giveBackResult]'s to say, from reads made
++     * after each undo; the rest stays for the next give back, and the trace and the returned text say what, with the
++     * command that switches an app on from a computer. [installed] is the whole list of installed apps, or null.
 +     */
-+    private fun heavyGiveBack(context: Context, all: List<F7GameModeRules.Change>, uids: Map<String, Int>, why: String): String {
++    private fun heavyGiveBack(context: Context, all: List<F7GameModeRules.Change>, installed: Map<String, Int>?, why: String): String {
 +        if (all.isEmpty()) return ""
-+        val gone = F7GameModeRules.uninstalled(all, uids)
-+        val records = all - gone.toSet()
++        val hadOff = all.any { it.off }
++        // An app that is gone has nothing to be given back to. One on record as switched off is not let go on that alone (below).
++        val goneFirst = F7GameModeRules.gone(all.filter { !it.off }, installed)
++        val records = all.filter { it.pkg !in goneFirst }
 +        // A switch-off the phone never answered may still land: not before that time is over is anything switched on.
 +        val wait = F7GameModeRules.settleWaitMs(records, System.currentTimeMillis())
 +        if (wait > 0) {
@@ -1034,7 +1178,13 @@ index 52e8171..5b80d90 100644
 +        val before = F7Memory.mem().availableMb
 +        val plan = F7GameModeRules.giveBackPlan(records, USER)
 +        val answers = HashMap<String, String>()
-+        plan.filter { it.what == F7GameModeRules.What.ENABLE }.forEach { answers[it.pkg] = F7Memory.shellRun(it.command + " 2>&1").orEmpty().trim().take(140) }
++        plan.filter { it.what == F7GameModeRules.What.ENABLE }.forEach { answers[it.pkg] = F7Memory.shellRun(it.command + " 2>&1").orEmpty().trim() }
++        // Switched off on record, not in the list of installed apps, and `pm enable` says it knows no such package:
++        // only a second whole list that lacks the app too lets that record go.
++        val missing = records.filter { it.off && installed != null && it.pkg !in installed }
++        val installedAgain = if (missing.none { F7GameModeRules.unknownPackage(answers[it.pkg], it.pkg) }) null
++        else F7GameModeRules.installed(F7Memory.shellRun(F7GameModeRules.packagesScript(USER), 15_000), context.packageName)
++        val goneOff = F7GameModeRules.gone(missing, installed, answers, installedAgain)
 +        // The proof of a switch-on is the phone's own list of enabled apps, read whole after the last one. A role is
 +        // asked back only for an app in that list, so it is read for a role left over from an earlier give back too.
 +        val enabled: Set<String>? = if (records.none { it.off || it.roles.isNotEmpty() }) emptySet() else
@@ -1042,37 +1192,46 @@ index 52e8171..5b80d90 100644
 +        fun on(pkg: String) = enabled != null && pkg in enabled
 +        val opsBack = HashSet<String>()
 +        val bucketBack = HashSet<String>()
-+        plan.filter { it.what == F7GameModeRules.What.HELD }.forEach { step ->
++        plan.filter { it.what == F7GameModeRules.What.HELD && it.pkg !in goneOff }.forEach { step ->
 +            val record = records.first { it.pkg == step.pkg }
 +            val (ops, bucket) = F7GameModeRules.undone(F7Memory.shellRun(step.command, 12_000))
 +            if (ops && record.ops.isNotEmpty()) opsBack += step.pkg
 +            if (bucket && record.bucket.isNotEmpty()) bucketBack += step.pkg
 +        }
-+        val rolesBack = HashMap<String, HashSet<String>>()
++        // A role on record (only a record of an earlier build has one: an app that holds a role is no longer switched
++        // off) is asked back when nobody holds it now; another holder is left as it is, and named.
++        val rolesSettled = HashMap<String, HashSet<String>>()
 +        val regained = ArrayList<String>()
++        val others = ArrayList<String>()
 +        for (step in plan.filter { it.what == F7GameModeRules.What.ROLE }) {
 +            if (!on(step.pkg)) continue
-+            // Only when the phone answers and names someone else, or nobody, is the role asked back.
-+            val holders = F7Memory.shellRun(F7GameModeRules.roleGet(step.role, USER))?.let { F7GameModeRules.roleHolders(it) } ?: continue
-+            if (step.pkg !in holders) {
-+                F7Memory.shellRun(step.command + " 2>&1", 15_000)
-+                if (step.pkg !in F7GameModeRules.roleHolders(F7Memory.shellRun(F7GameModeRules.roleGet(step.role, USER)) ?: "")) continue
-+                regained += "${step.pkg} ${step.role.substringAfterLast('.')}"
++            val holders = F7GameModeRules.roleHolders(F7Memory.shellRun(F7GameModeRules.roleRead(step.role, USER)))
++            val short = step.role.substringAfterLast('.').lowercase(Locale.US)
++            when (F7GameModeRules.roleStep(step.pkg, holders)) {
++                F7GameModeRules.RoleStep.UNREAD -> continue
++                F7GameModeRules.RoleStep.CONFIRMED -> Unit
++                F7GameModeRules.RoleStep.LEFT_TO_ANOTHER -> others += "${step.pkg} was the $short app when it was switched off; ${holders.orEmpty().sorted().joinToString(", ")} is now, and that is left as it is"
++                F7GameModeRules.RoleStep.ASK_BACK -> {
++                    F7Memory.shellRun(step.command + " 2>&1", 15_000)
++                    val now = F7GameModeRules.roleHolders(F7Memory.shellRun(F7GameModeRules.roleRead(step.role, USER)))
++                    if (F7GameModeRules.roleStep(step.pkg, now) != F7GameModeRules.RoleStep.CONFIRMED) continue
++                    regained += "${step.pkg} $short"
++                }
 +            }
-+            rolesBack.getOrPut(step.pkg) { HashSet() } += step.role
++            rolesSettled.getOrPut(step.pkg) { HashSet() } += step.role
 +        }
-+        val left = records.mapNotNull {
-+            F7GameModeRules.afterGiveBack(it, F7GameModeRules.Confirmed(on(it.pkg), it.pkg in opsBack, it.pkg in bucketBack, rolesBack[it.pkg].orEmpty()))
-+        }
++        val left = F7GameModeRules.giveBackResult(records, F7GameModeRules.Reads(enabled, opsBack, bucketBack, rolesSettled, goneOff))
 +        val written = writeChanges(context, left)
-+        mirror(context)
++        mirror(context, hadOff)
 +        val after = F7Memory.mem().availableMb
-+        val onAgain = records.filter { it.off && on(it.pkg) }.map { it.pkg }
++        val there = records.filter { it.pkg !in goneOff }
++        val onAgain = there.filter { it.off && on(it.pkg) }.map { it.pkg }
 +        val stillOff = left.filter { it.off }.map { it.pkg }
 +        val heldLeft = left.filter { it.ops.isNotEmpty() || it.bucket.isNotEmpty() }.map { it.pkg }
++        val gone = (goneFirst + goneOff).sorted()
 +        val problems = listOfNotNull(
 +            stillOff.takeIf { it.isNotEmpty() }?.let { l ->
-+                "NOT SEEN SWITCHED ON AGAIN: " + l.joinToString("; ") { "$it (${answers[it].orEmpty().ifEmpty { "no answer" }})" } +
++                "NOT SEEN SWITCHED ON AGAIN: " + l.joinToString("; ") { "$it (${answers[it].orEmpty().take(140).ifEmpty { "no answer" }})" } +
 +                    (if (enabled == null) " (the phone's list of enabled apps could not be read)" else "") + ". " + F7GameModeRules.stillOffText(l, USER)
 +            },
 +            heldLeft.takeIf { it.isNotEmpty() }?.let {
@@ -1080,15 +1239,17 @@ index 52e8171..5b80d90 100644
 +                    "(by hand: Settings › Apps › the app › Battery, anything but Restricted)."
 +            },
 +            F7GameModeRules.rolesLostText(left).takeIf { it.isNotEmpty() },
++            others.takeIf { it.isNotEmpty() }?.let { it.joinToString("; ") + " (Settings › Apps › Choose default apps)." },
 +        )
 +        F7Trace.step(TAG, "heavy apps given back ($why): " +
 +            (if (onAgain.isEmpty()) "none switched on" else "switched on again and seen in the phone's list of enabled apps (pm enable): ${onAgain.joinToString(", ")}") +
-+            ", background running read back for ${opsBack.size} of ${records.count { it.ops.isNotEmpty() }}, standby bucket for ${bucketBack.size} of ${records.count { it.bucket.isNotEmpty() }}" +
-+            (if (regained.isEmpty()) "" else "; made the default again: ${regained.joinToString(", ")}") +
-+            (if (gone.isEmpty()) "" else "; no longer installed, taken off the record: ${gone.joinToString(", ") { it.pkg }}") +
++            ", background running read back for ${opsBack.size} of ${there.count { it.ops.isNotEmpty() }}, standby bucket for ${bucketBack.size} of ${there.count { it.bucket.isNotEmpty() }}" +
++            (if (regained.isEmpty()) "" else "; made the default again, as nobody held it: ${regained.joinToString(", ")}") +
++            (if (gone.isEmpty()) "" else "; no longer installed, taken off the record: ${gone.joinToString(", ")}" +
++                if (goneOff.isEmpty()) "" else " (of these on record as switched off, and let go only as pm enable knows no such package and two whole lists of the installed apps lack it: ${goneOff.sorted().joinToString(", ")})") +
 +            "; available RAM $before -> $after MB." + (if (problems.isEmpty()) "" else " " + problems.joinToString(" ")) +
 +            (if (written) "" else " The record could not be rewritten: the next give back repeats these steps, which is harmless."))
-+        return " Heavy apps: ${records.size - left.size} of ${records.size} given back" + (if (onAgain.isEmpty()) "" else ", ${onAgain.size} switched on again") + "." +
++        return " Heavy apps: ${there.size - left.size} of ${there.size} given back" + (if (onAgain.isEmpty()) "" else ", ${onAgain.size} switched on again") + "." +
 +            (if (problems.isEmpty()) "" else "\n\n" + problems.joinToString("\n\n"))
 +    }
 +
@@ -1104,11 +1265,13 @@ index 52e8171..5b80d90 100644
 +            "\n\nHeavy apps kept down (${look.plan.handle.size}; MB in RAM now):\n" +
 +            look.plan.handle.joinToString("\n") { "  $it  ${ram[it] ?: 0L}" }.ifEmpty { "  none" } +
 +            (if (look.plan.skipped.isEmpty()) "" else "\n\nOn the heavy list and left alone:\n" + look.plan.skipped.entries.joinToString("\n") { "  ${it.key}: ${it.value}" }) +
-+            "\n\nEach is stopped at Play, kept from the background and put in the restricted standby bucket. One that comes back is stopped again" +
-+            (if (mayOff(context)) "; the second time in a session it is switched off (pm disable-user) and is gone from the home screen and the app list until the session ends, " +
-+                "when it is switched on again (pm enable) and gets its background running, its bucket and its place as a default app back. "
-+            else " each time; switching off is turned off (Memory… › Game mode: switch off a heavy app that comes back twice). ") +
-+            "One you open yourself is left alone while it is on the screen, and is not switched off in that session. Nothing is uninstalled." +
++            "\n\nEach is stopped at Play, kept from the background and put in the restricted standby bucket, and stopped again each time it comes back " +
++            "(checked every 30 s). A stopped app does nothing by itself until it is opened: no alerts or automations, and its widgets can be greyed out until then. " +
++            (if (mayOff(context)) "You have turned switching off on: one that comes back twice in a session is switched off (pm disable-user) and is gone from the home screen " +
++                "and the app list until the session ends, when it is switched on again (pm enable). Android removes a switched-off app's home-screen widgets, and they do not come back by themselves. " +
++                "Never switched off: the Play Store and Galaxy Store, an app that holds a role on the phone, the assistant, notification listeners, and an app you had on the screen in that session. "
++            else "Nothing is switched off: that step is off unless you turn it on (Memory… › ${F7GameModeRules.OFF_ROW}). ") +
++            "One you open yourself is left alone while it is on the screen. Nothing is uninstalled." +
 +            "\n\nOther apps holding ${F7GameModeRules.CANDIDATE_MB} MB or more now (not stopped; add them in Game mode: heavy apps kept down…):\n  " +
 +            (if (look.uids.isEmpty()) "unread" else
 +                F7GameModeRules.candidatesText(F7GameModeRules.candidates(ram, look.uids, look.plan.handle.toSet() + look.apps + look.essentials, look.guard), look.keep)) +
@@ -1136,7 +1299,7 @@ index 52e8171..5b80d90 100644
 +        }
 +        val ram = ps().orEmpty()
 +        val names = (heavyList(context) + F7GameModeRules.DEFAULT_HEAVY).filter { it in look.uids }.toSet() + ram.filter { it.value >= 50 && it.key in look.uids }.keys
-+        val rows = names.filter { !F7GameModeRules.never(it, look.guard, look.uids[it]) }
++        val rows = names.filter { !F7GameModeRules.never(it, look.guard, look.uids[it]) && F7GameModeRules.sharedWithNever(it, look.uids, look.guard) == null }
 +            .map { it to (ram[it] ?: 0L) }
 +            .sortedWith(compareByDescending<Pair<String, Long>> { it.second }.thenBy { it.first })
 +        return Choices(rows, if (rows.isEmpty()) "No app to list." else "")
@@ -1169,10 +1332,10 @@ index 0000000..1c8caaf
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7GameModeRules.kt b/app/src/main/java/app/gamenative/f7/F7GameModeRules.kt
 new file mode 100644
-index 0000000..45f2187
+index 0000000..baa516a
 --- /dev/null
 +++ b/app/src/main/java/app/gamenative/f7/F7GameModeRules.kt
-@@ -0,0 +1,668 @@
+@@ -0,0 +1,939 @@
 +package app.gamenative.f7
 +
 +/**
@@ -1190,15 +1353,21 @@ index 0000000..45f2187
 + *  - appops RUN_ANY_IN_BACKGROUND ignore and the restricted standby bucket keep its own jobs and alarms from waking it
 + *    (apps on the battery whitelist are exempt from both), but not another app or the system binding to it;
 + *  - `pm suspend` was read and left out: a suspended app's services and receivers still run, it only cannot be opened;
-+ *  - `pm disable-user` is the one step that holds against everything, so it comes last and only for an app that has
-+ *    come back [RETURNS_BEFORE_OFF] times in one session. The shell may switch a whole package between enabled and
-+ *    disabled-user, and `pm enable` switches it on again.
-+ * Android starts the assistant's and a notification listener's service again by itself after a stop, so those two
-+ * kinds are the likeliest to be switched off.
++ *  - `pm disable-user` is the one step that holds against everything, and the one with a cost no command takes back:
++ *    Android's widget service deletes the home-screen widgets of an app that is switched off, and `pm enable` brings
++ *    the app back, not its widgets (AppWidgetServiceImpl, read in LineageOS 23's tree; Samsung's build is unread). So
++ *    this step is off unless the owner turns it on in Memory…, and even then it is only for an app that has come back
++ *    [RETURNS_BEFORE_OFF] times in one session and that [offBar] lets through. Without it an app that comes back is
++ *    stopped again, every time.
++ * `am force-stop` also cancels the app's own jobs and alarms, and since Android 15 its widgets are greyed out until
++ * the app is started again: a stopped app does nothing by itself until then.
 + *
-+ * Two rules run through all of it. Every guard fails closed: what cannot be read (the phone's defaults, a package's
-+ * user ID, the app on the screen, the roles an app holds) means the app is left alone, never "nothing to protect".
-+ * And nothing leaves the record until a read made after its undo shows it undone.
++ * Three rules run through all of it. Every guard fails closed: a read counts only when it is recognised (the
++ * script's end mark, the command's own "it worked", and an answer of the form that command gives); anything else,
++ * an empty answer and a failure text included, means the app is left alone, never "nothing to protect". Nothing
++ * leaves the record until a read made after its undo shows it undone. And what is done with a record is decided
++ * here, in functions without Android in them ([switchOffPlan], [afterSwitchOff], [giveBackResult], [gone],
++ * [Sessions]), so that the tests can follow a whole sequence.
 + */
 +object F7GameModeRules {
 +    /** The apps that held the most memory beside the game in the phone's own logs. The owner edits the list in Memory…. */
@@ -1224,14 +1393,23 @@ index 0000000..45f2187
 +    /** A switch-off that was sent and never answered may still land this long after: its undo waits that out. */
 +    const val SETTLE_MS = 20_000L
 +    const val END_MARK = "#end"
++    /** Follows every command a guard reads: the command's own word on whether it worked. */
++    private const val RC = "echo \"=rc \$?\""
++    private const val RC_OK = "=rc 0"
 +
-+    private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
++    /** A package's name in plain ASCII: it starts with a letter, and no part between two dots is empty. */
++    private val PACKAGE = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)*$")
++    /** A package with a dot in its name, alone or as the first half of "package/class". */
++    private val NAMED = Regex("^([A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)+)(?:/[A-Za-z0-9_.\$]+)?$")
++
++    @JvmStatic fun isPackage(name: String): Boolean = PACKAGE.matches(name)
 +
 +    /**
 +     * Never stopped, held back or switched off, whatever a list says: Android itself, its screen, settings, shell and
 +     * installers, Google Play services, the WebView every app draws web pages with, everything telephone, emergency
-+     * alerts, the stock home screen (it also draws Recents), the keyboards, this app and Shizuku. On top come every
-+     * package that runs under one of the system's own user IDs and this phone's defaults, both read at Play ([never]).
++     * alerts, the stock home screen (it also draws Recents), the keyboards, the clocks (a stop cancels their alarms),
++     * Find My Mobile, this app and Shizuku. On top come every package that runs under one of the system's own user
++     * IDs, every package that shares its user ID with one of these, and this phone's defaults, all read at Play.
 +     */
 +    private val NEVER = setOf(
 +        "android", "system", "system_server",
@@ -1247,6 +1425,8 @@ index 0000000..45f2187
 +        "com.google.android.dialer", "com.google.android.apps.messaging",
 +        "com.sec.imsservice", "com.sec.phone", "com.sec.epdg", "com.samsung.android.app.telephonyui",
 +        "com.samsung.android.lool", // Device care
++        "com.sec.android.app.clockpackage", "com.google.android.deskclock", // a stopped clock loses its alarms
++        "com.samsung.android.fmm", // Find My Mobile
 +    )
 +    private val NEVER_PREFIX = listOf(
 +        "app.gamenative", "moe.shizuku.", "rikka.shizuku.",
@@ -1265,6 +1445,16 @@ index 0000000..45f2187
 +    fun never(pkg: String, phone: Set<String> = emptySet(), uid: Int? = null): Boolean =
 +        !PACKAGE.matches(pkg) || pkg in NEVER || pkg in phone || NEVER_PREFIX.any { pkg.startsWith(it) } ||
 +            (uid != null && (uid < 0 || uid % 100_000 < FIRST_APP_UID))
++
++    /**
++     * The package on the never-list that [pkg] shares its user ID with, if any: two packages under one user ID run in
++     * the same processes, so a stop of one is a stop of the other.
++     */
++    @JvmStatic
++    fun sharedWithNever(pkg: String, uids: Map<String, Int>, phone: Set<String> = emptySet()): String? {
++        val id = uids[pkg] ?: return null
++        return uids.entries.firstOrNull { it.key != pkg && it.value == id && never(it.key, phone) }?.key
++    }
 +
 +    // ---- reading the shell: one script, parts told apart by marks, complete only with its last mark ----
 +
@@ -1286,27 +1476,59 @@ index 0000000..45f2187
 +        return if (ended) parts.mapValues { it.value.toString() } else null
 +    }
 +
++    /** One part of a script a guard reads: its mark, the command, and the command's own word on whether it worked. */
++    private fun part(name: String, command: String) = "echo '#$name'; $command 2>&1; $RC"
++
++    /**
++     * The lines of one such part, without the empty ones, only when the command itself said it worked ("=rc 0" as
++     * the last line). Null for a part that is missing, that failed, or that was cut short.
++     */
++    private fun body(part: String?): List<String>? {
++        val lines = part?.lineSequence()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toList() ?: return null
++        return if (lines.lastOrNull() == RC_OK) lines.dropLast(1) else null
++    }
++
++    private fun named(value: String): String? = NAMED.find(value.trim())?.groupValues?.get(1)
++
++    /**
++     * The packages one part names, its values joined by ":" (settings) or ";" (roles). A reading is: the command
++     * worked, and its answer is empty, "null" (a setting that is not set), or values that are every one a package or
++     * a "package/class". Anything else is no reading (null), whatever the text says: a failure Android words in a way
++     * this code has never seen must not pass for "none set".
++     */
++    private fun names(part: String?): Set<String>? {
++        val values = (body(part) ?: return null).flatMap { it.split(':', ';') }.map { it.trim() }.filter { it.isNotEmpty() }
++        if (values == listOf("null")) return emptySet()
++        val out = values.map { named(it) }
++        return if (out.any { it == null }) null else out.filterNotNull().toSet()
++    }
++
 +    /** The phone's defaults and bound services in one call, for user [user]. */
 +    @JvmStatic
-+    fun phoneScript(user: Int): String = listOf(
-+        "echo '#keyboard'", "settings get --user $user secure default_input_method 2>&1",
-+        "echo '#sms'", "settings get --user $user secure sms_default_application 2>&1",
-+        "echo '#dialer'", "telecom get-default-dialer 2>&1",
-+        "echo '#home'", "cmd package resolve-activity --brief --user $user -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1",
-+        "echo '#accessibility'", "settings get --user $user secure enabled_accessibility_services 2>&1",
-+        "echo '#listeners'", "settings get --user $user secure enabled_notification_listeners 2>&1",
-+        "echo '#assistant'", "settings get --user $user secure voice_interaction_service 2>&1",
-+        "echo '#autofill'", "settings get --user $user secure autofill_service 2>&1",
-+        "echo '#vpn'", "settings get --user $user secure always_on_vpn_app 2>&1",
-+        "echo '#webview'", "settings get global webview_provider 2>&1",
-+        "echo '$END_MARK'",
-+    ).joinToString("; ")
++    fun phoneScript(user: Int): String = (listOf(
++        part("keyboard", "settings get --user $user secure default_input_method"),
++        part("sms", "settings get --user $user secure sms_default_application"),
++        part("dialer", "telecom get-default-dialer"),
++        part("home", "cmd package resolve-activity --brief --user $user -a android.intent.action.MAIN -c android.intent.category.HOME"),
++        // Since Android 10 the messages, phone and home apps are roles; the settings above can be unset.
++        part("role-sms", roleGet("android.app.role.SMS", user)),
++        part("role-dialer", roleGet("android.app.role.DIALER", user)),
++        part("role-home", roleGet(HOME_ROLE, user)),
++        part("accessibility", "settings get --user $user secure enabled_accessibility_services"),
++        part("listeners", "settings get --user $user secure enabled_notification_listeners"),
++        part("assistant", "settings get --user $user secure voice_interaction_service"),
++        part("autofill", "settings get --user $user secure autofill_service"),
++        part("vpn", "settings get --user $user secure always_on_vpn_app"),
++        part("webview", "settings get global webview_provider"),
++        part("credential", "settings get --user $user secure credential_service"),
++        part("credential-primary", "settings get --user $user secure credential_service_primary"),
++    ) + "echo '$END_MARK'").joinToString("; ")
 +
 +    /**
 +     * What [phoneScript] found. [defaults]: the keyboard, the messages, phone and home apps. [others]: the autofill
-+     * service, an always-on VPN and the chosen WebView. [unread] names every part of the defaults and the bound
-+     * services that gave no reading: no app at all is stopped while it is not empty. [unreadMore] does the same for
-+     * [others], which only the heavy tier needs.
++     * service, the credential providers, an always-on VPN and the chosen WebView. [unread] names every part of the
++     * defaults and the bound services that gave no reading: no app at all is stopped while it is not empty.
++     * [unreadMore] does the same for [others], which only the heavy tier needs.
 +     */
 +    class PhoneRead(
 +        val defaults: Set<String>, val accessibility: Set<String>, val listeners: Set<String>, val assistant: Set<String>,
@@ -1316,41 +1538,51 @@ index 0000000..45f2187
 +    @JvmStatic
 +    fun phoneRead(out: String?): PhoneRead {
 +        val s = sections(out)
++            ?: return PhoneRead(emptySet(), emptySet(), emptySet(), emptySet(), emptySet(), listOf("the phone's defaults (no complete answer)"), emptyList())
 +        val unread = ArrayList<String>()
-+        // An unset setting reads "null", which is no package.
-+        fun pkgOf(t: String?) = t?.trim()?.substringBefore('/')?.takeIf { PACKAGE.matches(it) && it != "null" && '.' in it }
-+        fun failed(t: String?) = t == null || t.contains("Exception") || t.contains("Error") || t.contains("denied", ignoreCase = true)
-+        // A setting that must name an app: no name is no reading.
-+        fun one(key: String, what: String, pick: (String) -> String? = { pkgOf(it.lineSequence().firstOrNull { l -> l.isNotBlank() }) }): Set<String> {
-+            val t = s?.get(key)
-+            val p = if (failed(t)) null else pick(t!!)
-+            if (p == null) unread += what
-+            return setOfNotNull(p)
-+        }
-+        // A setting that may be empty: only a failed read is no reading.
-+        fun many(key: String, what: String): Set<String> {
-+            val t = s?.get(key)
-+            if (failed(t)) { unread += what; return emptySet() }
-+            return t!!.trim().split(':', '\n').mapNotNull { pkgOf(it) }.toSet()
-+        }
-+        val keyboard = one("keyboard", "the keyboard")
-+        val sms = many("sms", "the messages app")
-+        val dialer = one("dialer", "the phone app") { t -> pkgOf(t.lineSequence().lastOrNull { it.isNotBlank() }) }
-+        val home = one("home", "the home screen") { t -> pkgOf(t.lineSequence().lastOrNull { it.contains('/') }) }
++        // A list that may be empty: read when its command worked and every value is a package.
++        fun many(key: String, what: String): Set<String> = names(s[key]) ?: emptySet<String>().also { unread += what }
++        // An app the phone always has: named by its setting or command, or by its role; no name from either is no reading.
++        fun one(what: String, first: String?, role: Set<String>?): Set<String> =
++            (setOfNotNull(first) + role.orEmpty()).also { if (it.isEmpty()) unread += what }
++        val keyboard = names(s["keyboard"])?.takeIf { it.size == 1 } ?: emptySet<String>().also { unread += "the keyboard" }
++        // The messages app: its role, read even when it names nobody, or else the older setting when that names one.
++        val smsRole = names(s["role-sms"])
++        val sms = smsRole.orEmpty() + names(s["sms"]).orEmpty()
++        if (smsRole == null && sms.isEmpty()) unread += "the messages app"
++        val dialer = one("the phone app", body(s["dialer"])?.singleOrNull()?.let { named(it) }, names(s["role-dialer"]))
++        // `resolve-activity --brief` prints a line of numbers, then "package/class"; with no default home it names Android's own chooser.
++        val home = one("the home screen", body(s["home"])?.lastOrNull()?.takeIf { '/' in it }?.let { named(it) }, names(s["role-home"]))
 +        val accessibility = many("accessibility", "the accessibility services")
 +        val listeners = many("listeners", "the notification listeners")
 +        val assistant = many("assistant", "the assistant")
 +        val core = unread.toList()
 +        unread.clear()
-+        val others = many("autofill", "the autofill service") + many("vpn", "the always-on VPN") + many("webview", "the WebView")
-+        if (s == null) return PhoneRead(emptySet(), emptySet(), emptySet(), emptySet(), emptySet(), listOf("the phone's defaults (no complete answer)"), emptyList())
++        val others = many("autofill", "the autofill service") + many("vpn", "the always-on VPN") + many("webview", "the WebView") +
++            many("credential", "the credential providers") + many("credential-primary", "the first credential provider")
 +        return PhoneRead(keyboard + sms + dialer + home, accessibility, listeners, assistant, others, core, unread.toList())
 +    }
 +
 +    /** Every package with its user ID, then the switched-off ones, in one call. */
 +    @JvmStatic
 +    fun packagesScript(user: Int): String =
-+        "pm list packages -U --user $user 2>&1; echo '#disabled'; pm list packages -d --user $user 2>&1; echo '$END_MARK'"
++        "pm list packages -U --user $user 2>&1; $RC; echo '#disabled'; pm list packages -d --user $user 2>&1; $RC; echo '$END_MARK'"
++
++    /**
++     * [packagesScript]'s first part: every installed package with its user ID. Null unless the list is whole and
++     * plausible: the script ran to its end mark, `pm` itself said it worked, and the list holds Android ("android")
++     * and this app ([me]), which are always installed. The end mark alone shows only that the script went on after
++     * `pm`, not that `pm` printed every line.
++     */
++    @JvmStatic
++    fun installed(out: String?, me: String): Map<String, Int>? {
++        val lines = body(sections(out)?.get("")) ?: return null
++        return uids(lines.joinToString("\n")).takeIf { "android" in it && me in it }
++    }
++
++    /** [packagesScript]'s second part: the packages that are switched off; null when `pm` did not say it worked. */
++    @JvmStatic
++    fun switchedOff(out: String?): Set<String>? = body(sections(out)?.get("disabled"))?.let { packages(it.joinToString("\n")) }
 +
 +    /** `pm list packages …`: the names after "package:". */
 +    @JvmStatic
@@ -1365,21 +1597,39 @@ index 0000000..45f2187
 +        val map = HashMap<String, Int>()
 +        for (line in out.lineSequence()) {
 +            val m = Regex("^package:([A-Za-z0-9_.]+)\\s+uid:(\\d+)").find(line.trim()) ?: continue
-+            m.groupValues[2].toIntOrNull()?.let { map[m.groupValues[1]] = it }
++            if (PACKAGE.matches(m.groupValues[1])) m.groupValues[2].toIntOrNull()?.let { map[m.groupValues[1]] = it }
 +        }
 +        return map
 +    }
 +
-+    /** The device admins and owners, of every user: `dumpsys device_policy`, cut down to the lines that name them. */
++    /**
++     * The device admins and owners, of every user: `dumpsys device_policy`, cut down to each "Enabled Device Admins"
++     * heading with the line under it, and every line that names an admin ("  package/class:") with the line under it.
++     */
 +    const val ADMINS_COMMAND =
-+        "dumpsys device_policy 2>/dev/null | grep -E 'Enabled Device Admins|^ +[A-Za-z0-9_.]+/[^ :]+:\$'; echo '$END_MARK'"
++        "dumpsys device_policy 2>/dev/null | grep -E -A1 'Enabled Device Admins|^ +[A-Za-z0-9_.]+/[^ :]+:\$'; echo '$END_MARK'"
 +
-+    /** The admins' packages; null when the answer is not that dump (no heading, or cut short). */
++    private val ADMIN_LINE = Regex("^\\s+([A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)+)/[A-Za-z0-9_.\$]+:\\s*$")
++
++    /**
++     * The admins' packages. Android writes a user's admins right under that user's heading, one "package/class:" a
++     * line each, then an empty line (or the admins it is removing). So the answer is a reading only if every heading
++     * has a line under it and that line is one of those three; a heading followed by anything else means the admins
++     * are written in a form this code does not know, and that is no reading (null), not "no admins". Null also
++     * without a heading or an end mark.
++     */
 +    @JvmStatic
 +    fun admins(out: String?): Set<String>? {
-+        val t = sections(out)?.get("") ?: return null
-+        if ("Enabled Device Admins" !in t) return null
-+        return t.lineSequence().mapNotNull { Regex("^\\s+([A-Za-z0-9_.]+)/[^\\s:]+:\\s*$").find(it)?.groupValues?.get(1) }.toSet()
++        val lines = sections(out)?.get("")?.removeSuffix("\n")?.lines() ?: return null
++        var headings = 0
++        for ((i, line) in lines.withIndex()) {
++            if ("Enabled Device Admins" !in line) continue
++            headings++
++            val next = lines.getOrNull(i + 1) ?: return null
++            if (next.isNotBlank() && "Removing Device Admins" !in next && !ADMIN_LINE.matches(next)) return null
++        }
++        if (headings == 0) return null
++        return lines.mapNotNull { ADMIN_LINE.find(it)?.groupValues?.get(1) }.toSet()
 +    }
 +
 +    // ---- which of the list are handled ----
@@ -1402,6 +1652,7 @@ index 0000000..45f2187
 +                unread.isNotEmpty() || uids.isEmpty() -> skipped[p] = "left alone, as this could not be read: " + unread.joinToString(", ").ifEmpty { "the installed apps" }
 +                p !in uids -> skipped[p] = "not installed"
 +                never(p, phone, uids[p]) -> skipped[p] = "never touched: it runs as part of the system (user ID ${uids[p]})"
++                sharedWithNever(p, uids, phone) != null -> skipped[p] = "never touched: it shares its user ID with ${sharedWithNever(p, uids, phone)}, which the phone needs"
 +                p in leftOff -> skipped[p] = "still switched off from an earlier session: Give back now first"
 +                p in disabled -> skipped[p] = "already switched off on the phone: left as it is"
 +                else -> handle += p
@@ -1415,13 +1666,14 @@ index 0000000..45f2187
 +    enum class OnReturn { STOP_AGAIN, SWITCH_OFF, ALREADY_OFF }
 +
 +    /**
-+     * [returns] counts this return too. The first is answered with another stop; from the second on the app is switched
-+     * off for the rest of the session, unless the owner turned switching off off ([mayOff]), the phone refused it once
-+     * ([refused]), or the owner had the app on the screen in this session ([seenInFront]): an app the owner uses is
-+     * stopped again when it is left, never switched off.
++     * [returns] counts this return too. Every return is answered with another stop, however many there are. Only
++     * when the owner has turned switching off on in Memory… ([mayOff], off unless they did) is an app switched off
++     * for the rest of the session from its second return on, and not even then if the phone refused it once or this
++     * app may not be switched off ([refused]), or the owner had the app on the screen in this session
++     * ([seenInFront]): an app the owner uses is stopped again when it is left, never switched off.
 +     */
 +    @JvmStatic
-+    fun onReturn(returns: Int, off: Boolean, refused: Boolean = false, seenInFront: Boolean = false, mayOff: Boolean = true): OnReturn = when {
++    fun onReturn(returns: Int, off: Boolean, refused: Boolean = false, seenInFront: Boolean = false, mayOff: Boolean = false): OnReturn = when {
 +        off -> OnReturn.ALREADY_OFF
 +        refused || seenInFront || !mayOff -> OnReturn.STOP_AGAIN
 +        returns >= RETURNS_BEFORE_OFF -> OnReturn.SWITCH_OFF
@@ -1603,52 +1855,147 @@ index 0000000..45f2187
 +        return root
 +    }
 +
++    /** The role every phone has a holder for: a reading of the roles that names no home app has not read the roles. */
++    const val HOME_ROLE = "android.app.role.HOME"
++
 +    /**
 +     * The roles [pkg] holds for user [user], from `dumpsys role`: under the object whose "user_id" is that user, every
 +     * object with a "name" (android.app.role.BROWSER) and the package among its "holders". Null when the answer is not
-+     * that dump or does not hold the user.
++     * that dump, does not hold the user, or names no holder of [HOME_ROLE] for that user: the home screen always has
++     * one, so a dump without it is laid out in a way this code does not read, and "holds none" would be a guess.
 +     */
 +    @JvmStatic
 +    fun rolesHeld(out: String?, user: Int, pkg: String): List<String>? {
 +        val t = sections(out)?.get("") ?: return null
 +        if ("ROLE STATE" !in t) return null
-+        var found = false
++        var home = false
 +        val held = LinkedHashSet<String>()
 +        fun walk(n: Node) {
 +            if (n.fields["user_id"]?.firstOrNull() == user.toString()) {
-+                found = true
 +                for (r in n.fields["roles"].orEmpty()) {
 +                    if (r !is Node) continue
 +                    val name = r.fields["name"]?.firstOrNull() as? String ?: continue
-+                    if (word(name) && r.fields["holders"].orEmpty().any { it == pkg }) held += name
++                    val holders = r.fields["holders"].orEmpty().filterIsInstance<String>()
++                    if (name == HOME_ROLE && holders.any { named(it) != null }) home = true
++                    if (word(name) && pkg in holders) held += name
 +                }
 +                return
 +            }
 +            n.fields.values.forEach { l -> l.forEach { if (it is Node) walk(it) } }
 +        }
 +        walk(tree(t))
-+        return if (found) held.toList() else null
++        return if (home) held.toList() else null
 +    }
 +
 +    /** The second way to the same answer: each of [USER_ROLES] asked for its holders, parts told apart by marks. */
 +    @JvmStatic
 +    fun rolesScript(user: Int): String =
-+        USER_ROLES.joinToString("; ") { "echo '#$it'; " + roleGet(it, user) } + "; echo '$END_MARK'"
++        USER_ROLES.joinToString("; ") { part(it, roleGet(it, user)) } + "; echo '$END_MARK'"
 +
++    /** Null unless every one of the questions was answered in the form `cmd role` gives, and the home role names a holder. */
 +    @JvmStatic
 +    fun rolesHeldByAsking(out: String?, pkg: String): List<String>? {
 +        val s = sections(out) ?: return null
-+        if (USER_ROLES.any { it !in s }) return null
-+        return USER_ROLES.filter { pkg in roleHolders(s[it] ?: "") }
++        val holders = USER_ROLES.associateWith { names(s[it]) ?: return null }
++        if (holders[HOME_ROLE].isNullOrEmpty()) return null
++        return USER_ROLES.filter { pkg in holders[it].orEmpty() }
 +    }
 +
-+    @JvmStatic fun roleGet(role: String, user: Int) = "cmd role get-role-holders --user $user $role 2>/dev/null"
++    @JvmStatic fun roleGet(role: String, user: Int) = "cmd role get-role-holders --user $user $role"
 +    @JvmStatic fun roleAdd(role: String, pkg: String, user: Int) = "cmd role add-role-holder --user $user $role $pkg"
++    /** One role's holders, read so that an answer can be told from none. */
++    @JvmStatic fun roleRead(role: String, user: Int) = "${roleGet(role, user)} 2>&1; $RC; echo '$END_MARK'"
 +
-+    /** `cmd role get-role-holders ROLE`: names joined by ";". */
++    /** [roleRead]'s answer: the holders, names joined by ";", none at all included; null when it is no such answer. */
 +    @JvmStatic
-+    fun roleHolders(out: String): Set<String> =
-+        out.trim().split(';').map { it.trim() }.filter { PACKAGE.matches(it) && '.' in it }.toSet()
++    fun roleHolders(out: String?): Set<String>? = names(sections(out)?.get(""))
++
++    enum class RoleStep { UNREAD, CONFIRMED, ASK_BACK, LEFT_TO_ANOTHER }
++
++    /**
++     * What a give back does about a role [pkg] held when it was switched off, by who holds it now ([holders], null
++     * when unread). It is asked back only when nobody holds it: another holder is either the owner's later choice or
++     * the phone's own, and neither is this app's to replace; the text then names it and the role leaves the record.
++     */
++    @JvmStatic
++    fun roleStep(pkg: String, holders: Set<String>?): RoleStep = when {
++        holders == null -> RoleStep.UNREAD
++        pkg in holders -> RoleStep.CONFIRMED
++        holders.isEmpty() -> RoleStep.ASK_BACK
++        else -> RoleStep.LEFT_TO_ANOTHER
++    }
++
++    // ---- switching off: who never, and what goes on record ----
++
++    /** The phone's app stores: with one off no app is installed or updated, and no app's licence or integrity check is answered. */
++    private val NEVER_OFF = setOf("com.android.vending", "com.sec.android.app.samsungapps")
++
++    /**
++     * Why [pkg] is not switched off even with the owner's switch on, or null when it may be. Never: the Play Store and
++     * Galaxy Store; an app that holds any role on the phone now ([roles]: the assistant, the browser, Android Auto's
++     * car connection and the like), as the phone takes a role from an app that is switched off; an app whose roles
++     * could not be read ([roles] null); the assistant and the notification listeners ([bound]), whose service Android
++     * binds. Such an app is stopped again each time it comes back.
++     */
++    @JvmStatic
++    fun offBar(pkg: String, roles: List<String>?, bound: Set<String> = emptySet()): String? = when {
++        pkg in NEVER_OFF -> "it is an app store, which the other apps need for their updates and licence checks"
++        pkg in bound -> "it is the assistant or a notification listener, which Android binds"
++        roles == null -> "the roles it holds (default browser, assistant and the like) could not be read"
++        roles.isNotEmpty() -> "it holds a role on this phone (${roles.joinToString(", ") { it.substringAfterLast('.').lowercase(java.util.Locale.US) }}), which a switched-off app loses"
++        else -> null
++    }
++
++    /** [record]: what to write down before the command is sent; null when the app is not switched off, and [why]. [forSession]: do not try again in this session. */
++    class OffPlan(val record: Change?, val why: String = "", val forSession: Boolean = false)
++
++    /**
++     * Whether [pkg] is switched off now, and the record that must be on disk before the command goes out. Not when
++     * the session has ended in the meantime ([live]), not when this app may not show a notification ([maySay]: an app
++     * would be off with nothing on the screen to say so), and not for an app [offBar] names.
++     */
++    @JvmStatic
++    fun switchOffPlan(pkg: String, current: Change?, roles: List<String>?, bound: Set<String>, live: Boolean, maySay: Boolean, nowMs: Long): OffPlan {
++        if (!live) return OffPlan(null, "the session has ended")
++        if (!maySay) return OffPlan(null, "this app may not show notifications, so it could not say that an app is switched off (Settings › Apps › this app › Notifications)")
++        if (pkg in NEVER_OFF || pkg in bound) return OffPlan(null, offBar(pkg, roles, bound).orEmpty(), forSession = true)
++        offBar(pkg, roles, bound)?.let { return OffPlan(null, it, forSession = roles != null) }
++        return OffPlan((current ?: Change(pkg)).copy(off = true, sentAt = nowMs.coerceAtLeast(1)))
++    }
++
++    /** After the command: [record] replaces the one written before it; [isOff]: the phone said it is switched off; [answered]: it said anything at all. */
++    class OffOutcome(val record: Change, val isOff: Boolean, val answered: Boolean)
++
++    /**
++     * What the answer to `pm disable-user` ([out]) leaves on record. In no case is the switch-off taken off the
++     * record here: not on an error, and least of all on no answer, after which the command may still land. Only a
++     * give back that sees the app in the phone's list of enabled apps does that ([giveBackResult]). A record with no
++     * switch-off behind it costs one needless `pm enable`; the other way round an app stays off with nothing to say so.
++     */
++    @JvmStatic
++    fun afterSwitchOff(marked: Change, out: String?): OffOutcome = when {
++        // No answer within the time limit, or the wait was cut short: the time it was sent stays, for the give back to wait out.
++        out.isNullOrBlank() -> OffOutcome(marked.copy(off = true), isOff = false, answered = false)
++        // Answered: nothing can land later, so the give back need not wait.
++        else -> OffOutcome(marked.copy(off = true, sentAt = 0L), isOff = enabledState(out, marked.pkg) == "disabled-user", answered = true)
++    }
++
++    /**
++     * Which session is live. A session begins where the launch does, on the launch's own thread, and ends where the
++     * launch's exit does; Game mode's own start runs later, on another thread, and may find its session over already.
++     * So what Game mode may do is asked here, of the session, never of what its own start has got to: a start whose
++     * session has ended holds nothing, and a give back is kept waiting only by a session that is live.
++     */
++    class Sessions {
++        private var number = 0
++        private var live = false
++        /** A launch begins: its number, for [mayHold]. */
++        @Synchronized fun begin(): Int { live = true; return ++number }
++        @Synchronized fun end() { live = false }
++        /** Whether the start that was given [session] may stop and hold apps: only while that session is the live one. */
++        @Synchronized fun mayHold(session: Int): Boolean = live && session == number
++        @Synchronized fun live(): Boolean = live
++    }
 +
 +    // ---- candidates ----
 +
@@ -1658,7 +2005,7 @@ index 0000000..45f2187
 +     */
 +    @JvmStatic
 +    fun candidates(ram: Map<String, Long>, uids: Map<String, Int>, handled: Set<String>, phone: Set<String>, minMb: Long = CANDIDATE_MB): List<Pair<String, Long>> =
-+        ram.entries.filter { it.value >= minMb && it.key in uids && it.key !in handled && !never(it.key, phone, uids[it.key]) }
++        ram.entries.filter { it.value >= minMb && it.key in uids && it.key !in handled && !never(it.key, phone, uids[it.key]) && sharedWithNever(it.key, uids, phone) == null }
 +            .sortedWith(compareByDescending<Map.Entry<String, Long>> { it.value }.thenBy { it.key })
 +            .map { it.key to it.value }
 +
@@ -1683,7 +2030,8 @@ index 0000000..45f2187
 +        val empty get() = ops.isEmpty() && bucket.isEmpty() && !off && roles.isEmpty()
 +    }
 +
-+    private fun word(v: String) = v.isNotEmpty() && v.all { it.isLetterOrDigit() || it == '_' || it == '.' }
++    private val WORD = Regex("^[A-Za-z0-9_.]+$")
++    private fun word(v: String) = WORD.matches(v)
 +
 +    /** One line per app in the app's own settings file: "name;ops=allow;bucket=30;off;sent=1797394120000;roles=a,b". */
 +    @JvmStatic
@@ -1778,10 +2126,40 @@ index 0000000..45f2187
 +        return left.takeIf { !it.empty }
 +    }
 +
-+    /** The records whose app is no longer installed, by a complete list of the installed ones: there is nothing left to give back to. */
++    /** Whether `pm enable`'s [answer] says Android knows no package of that name. */
 +    @JvmStatic
-+    fun uninstalled(records: Collection<Change>, uids: Map<String, Int>?): List<Change> =
-+        if (uids.isNullOrEmpty()) emptyList() else records.filter { it.pkg !in uids }
++    fun unknownPackage(answer: String?, pkg: String): Boolean =
++        answer != null && Regex("Unknown package: " + Regex.escape(pkg) + "(\\s|$)").containsMatchIn(answer)
++
++    /**
++     * The records whose app is no longer installed: there is nothing left to give back to. This is the one way a part
++     * leaves the record without a read that shows its undo, so it is narrow. [installed] is [installed]'s whole and
++     * plausible list, or null, and then nobody is gone. A record with nothing switched off leaves when its app is not
++     * in that list. A record with a switch-off never leaves on that alone: `pm enable` has to have been sent, its
++     * answer ([enableAnswers]) has to say "Unknown package", and a second whole list read after it ([installedAgain])
++     * has to lack the app too. A list that `pm` cut short can lack a name; an app that is switched off is still on it.
++     */
++    @JvmStatic
++    fun gone(records: Collection<Change>, installed: Map<String, Int>?, enableAnswers: Map<String, String?> = emptyMap(), installedAgain: Map<String, Int>? = null): Set<String> {
++        if (installed == null) return emptySet()
++        return records.filter { c ->
++            c.pkg !in installed && (!c.off || (unknownPackage(enableAnswers[c.pkg], c.pkg) && installedAgain != null && c.pkg !in installedAgain))
++        }.map { it.pkg }.toSet()
++    }
++
++    /**
++     * What a give back's reads showed, each made after the undo it proves: [enabled] the phone's list of enabled apps
++     * (null: unread), [opsBack] and [bucketBack] the apps whose background mode and bucket read as given back,
++     * [roles] the roles that are settled per app, [gone] the apps that are no longer installed ([gone]).
++     */
++    class Reads(val enabled: Set<String>?, val opsBack: Set<String> = emptySet(), val bucketBack: Set<String> = emptySet(), val roles: Map<String, Set<String>> = emptyMap(), val gone: Set<String> = emptySet())
++
++    /** The record after a give back: of every app, the parts no read has shown undone ([afterGiveBack]). */
++    @JvmStatic
++    fun giveBackResult(records: Collection<Change>, r: Reads): List<Change> = records.mapNotNull { c ->
++        if (c.pkg in r.gone) null
++        else afterGiveBack(c, Confirmed(on = r.enabled != null && c.pkg in r.enabled, ops = c.pkg in r.opsBack, bucket = c.pkg in r.bucketBack, roles = r.roles[c.pkg].orEmpty()))
++    }
 +
 +    /** The first tier's undo for one app: background running allowed again, then read back as the proof. */
 +    @JvmStatic
@@ -1792,7 +2170,7 @@ index 0000000..45f2187
 +    @JvmStatic
 +    fun allowed(out: String?): Boolean = sections(out)?.get("")?.let { backgroundMode(it) }.let { it != null && it != "ignore" }
 +
-+    /** The copy of the switched-off record in Download/F7, for the owner and for this app after its data was cleared. */
++    /** The copy of the switched-off record in Download/F7, for the owner. This app never acts on it: it only reads it to say what it names. */
 +    const val MIRROR_FILE = "game-mode-switched-off.txt"
 +
 +    @JvmStatic
@@ -1805,18 +2183,52 @@ index 0000000..45f2187
 +    /** The packages a [mirrorText] names. */
 +    @JvmStatic
 +    fun mirrorRead(text: String): List<String> = text.lineSequence()
-+        .mapNotNull { Regex("^adb shell pm enable --user \\d+ ([A-Za-z0-9_.]+)\\s*$").find(it.trim())?.groupValues?.get(1) }
-+        .filter { '.' in it }.distinct().toList()
++        .mapNotNull { Regex("^adb shell pm enable --user \\d+ (\\S+)$").find(it.trim())?.groupValues?.get(1) }
++        .filter { named(it) == it }.distinct().toList()
++
++    /**
++     * When this app holds no record and the file in Download/F7 still names apps (its data was cleared while one was
++     * off): what the owner is told. The app switches nothing on from a file, which names apps, not what this app did.
++     */
++    @JvmStatic
++    fun mirrorFoundText(pkgs: Collection<String>, user: Int): String =
++        "Download/F7/$MIRROR_FILE, written by this app before its data was cleared, names apps it had switched off: " +
++            "${pkgs.sorted().joinToString(", ")}. This app has no record of them any more and switches on only what is on its own record. " +
++            "If one of them is missing from your apps: Settings › Apps › that app › Enable, or from a computer: " +
++            pkgs.sorted().joinToString("; ") { adbEnable(it, user) } + ". Then delete that file."
++
++    /** The row in Memory… that turns the switch-off step on and off. */
++    const val OFF_ROW = "Game mode: also switch off a heavy app that keeps coming back (can remove its widgets)"
++    const val OFF_TITLE = "Switch off a heavy app that keeps coming back?"
++
++    /** What the owner reads, and agrees to, before the switch-off step is turned on. */
++    @JvmStatic
++    fun optInText(user: Int): String =
++        "This is off unless you turn it on here. Without it a heavy app that comes back is stopped again each time, " +
++            "which costs it nothing.\n\n" +
++            "With it, a heavy app that has started again twice in one session is switched off until the session ends " +
++            "(gone from the home screen and the app list), then switched on again.\n\n" +
++            "What you can lose: when an app is switched off, Android removes that app's widgets from the home screen, " +
++            "and switching the app on does not bring them back. You would have to place them and set them up again by hand; " +
++            "its icon may also lose its place. (Read in Android 16's own code as LineageOS 23 has it; Samsung's One UI is " +
++            "not checked. To see what this phone does, try it first with one app whose widget you can spare.)\n\n" +
++            "Never switched off, even with this on: the Play Store and Galaxy Store; any app that holds a role on the phone " +
++            "(your assistant, browser and the like, so the Google app while it is the assistant); the assistant and " +
++            "notification listeners; an app you had on the screen in that session. Those are stopped again each time instead.\n\n" +
++            "The way back: the app is switched on by itself when the session ends. If one ever stays off: open this app with " +
++            "Shizuku running, or Memory… › Game mode: give back now; on the phone Settings › Apps › the app › Enable; from a computer " +
++            "${adbEnable("NAME", user)}. A notification and Download/F7/$MIRROR_FILE name the apps while any is off, " +
++            "so this app's notifications must be allowed. The widgets you put back by hand. Turn this off again in the same row."
 +
 +    /** Shown once, the first time Game mode ever switches an app off. */
 +    @JvmStatic
 +    fun firstOffText(pkg: String, user: Int): String =
-+        "Game mode has switched an app off for the first time: $pkg came back twice while you played, so it is switched off " +
-+            "(gone from the home screen and the app list) until the session ends, and then switched on again. " +
-+            "If it ever stays off: open this app with Shizuku running, or the game's menu › Memory… › Game mode: give back now; " +
++        "Game mode has switched an app off for the first time, as you turned on in Memory…: $pkg came back twice while you played, " +
++            "so it is switched off (gone from the home screen and the app list) until the session ends, and then switched on again. " +
++            "If it had a widget on the home screen, Android has most likely removed it: put it back by hand. " +
++            "If the app ever stays off: open this app with Shizuku running, or the game's menu › Memory… › Game mode: give back now; " +
 +            "on the phone: Settings › Apps › $pkg › Enable; from a computer: ${adbEnable(pkg, user)}. " +
-+            "An app switched off for a session can lose its home-screen widget. " +
-+            "To stop Game mode switching apps off: Memory… › Game mode: switch off a heavy app that comes back twice."
++            "To stop Game mode switching apps off: Memory… › $OFF_ROW."
 +
 +    /** For the trace, the menu and the notification: the apps still switched off and the way out, with and without a computer. */
 +    @JvmStatic
@@ -1840,19 +2252,42 @@ index 0000000..45f2187
 +        records.filter { !it.off && it.roles.isNotEmpty() }.sortedBy { it.pkg }.joinToString("; ") { c ->
 +            "${c.pkg} (${c.roles.joinToString(", ") { it.substringAfterLast('.').lowercase(java.util.Locale.US) }})"
 +        }.let { if (it.isEmpty()) "" else "No longer the default app, and not put back: $it. Choose it again in Settings › Apps › Choose default apps, or try Memory… › Game mode: give back now." }
++
++    // ---- this app's own protection, given back ----
++
++    /** Takes this app off the battery whitelist again, then reads the list as the proof. */
++    @JvmStatic
++    fun unlistCommand(me: String) = "cmd deviceidle whitelist -$me 2>&1; echo '#list'; cmd deviceidle whitelist 2>&1; $RC; echo '$END_MARK'"
++
++    /** Whether [unlistCommand]'s read is the list (the command that prints it said it worked) without this app. */
++    @JvmStatic
++    fun unlisted(out: String?, me: String): Boolean {
++        val lines = body(sections(out)?.get("list")) ?: return false
++        return lines.none { ",$me," in it }
++    }
++
++    /** Sets this app's standby bucket back, then reads it as the proof. */
++    @JvmStatic
++    fun bucketBackCommand(me: String, name: String, user: Int) =
++        "am set-standby-bucket --user $user $me $name 2>&1; echo '#bucket'; am get-standby-bucket --user $user $me 2>&1; $RC; echo '$END_MARK'"
++
++    /** Whether [bucketBackCommand]'s read is a bucket at all: Android may have moved it since, so any number will do. */
++    @JvmStatic
++    fun bucketRead(out: String?): Boolean = body(sections(out)?.get("bucket"))?.singleOrNull()?.toIntOrNull() != null
 +}
 diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
-index b673449..9b0f21f 100644
+index b673449..a4442cb 100644
 --- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
-@@ -354,13 +354,15 @@ object F7GamescopeRules {
+@@ -354,13 +354,17 @@ object F7GamescopeRules {
       * Builds whose pipeline cache UUID comes from an ID pinned with Mesa's -Dtu-build-id, not from their own
       * ELF note, keyed by that note: F7mem1k (run 13, 16 Dec) carries F7spill1's (run 2), as its compiler is
       * F7spill1's; F7mem2 (run 16, 17 Dec, 1.4.23) the same; F7mem3 (F7mem2 plus a log of slow GPU submits, 1.4.24;
 -     * no download entry, it is imported by hand) the same. A newer pinned build says so in its meta.json's
 -     * "tuBuildId" instead.
-+     * no download entry, it is imported by hand) the same; Banners-AIO F7mem4 and F7mem5 (1.4.25) the same. A newer
-+     * pinned build says so in its meta.json's "tuBuildId" instead.
++     * no download entry, it is imported by hand) the same; Banners-AIO F7mem4 and F7mem5 (1.4.25) the same;
++     * F7mem6census (1.4.25; it only adds a census of compute shaders to the log) the same. A newer pinned build says
++     * so in its meta.json's "tuBuildId" instead.
       */
      val PINNED_BUILD_IDS = mapOf(
          "afe7f70d98cd7f6d88c2ef5ff2fc92b110bfdd78" to "477940b5621f205cd36cd817f3dc54ee13242f69",
@@ -1860,24 +2295,26 @@ index b673449..9b0f21f 100644
          "d06260a231cd0fbf8619f12575468a7ca5d8a9fd" to "477940b5621f205cd36cd817f3dc54ee13242f69",
 +        "5bc20ca2195912c25ae7c1813f14479c429ba682" to "477940b5621f205cd36cd817f3dc54ee13242f69",
 +        "81a0054b3b696613c70f1a02f38e1bc538e2485f" to "477940b5621f205cd36cd817f3dc54ee13242f69",
++        "a5f78ea12faf7a9425ee09248bc01ff2f70f1d7a" to "477940b5621f205cd36cd817f3dc54ee13242f69",
      )
  
      /** The "tuBuildId" a driver's meta.json declares (hex, 8 to 64 digits); null when it names none. */
 diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
-index 42b3e8d..da2a42b 100644
+index 42b3e8d..11419c4 100644
 --- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
 +++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
-@@ -29,7 +29,8 @@ import rikka.shizuku.Shizuku
+@@ -29,7 +29,9 @@ import rikka.shizuku.Shizuku
   * Shizuku, which the owner starts with Wireless debugging and grants to this app once. With it, before a Play:
   * `am kill-all` ends every cached background process, and `am force-stop` ends the apps the owner ticked, which
   * then stay stopped until the owner opens them. While playing, `am kill-all` runs again when available RAM falls
 - * under [PRESSURE_MB]. Nothing is disabled or uninstalled; a restart of the phone undoes all of it.
 + * under [PRESSURE_MB]. Nothing here is disabled or uninstalled; a restart of the phone undoes all of it. (Game mode's
-+ * heavy apps are the one exception since 1.4.25: [F7GameMode] says what is switched off, when, and how it comes back.)
++ * heavy apps are the one exception since 1.4.25, and only once the owner has turned that step on: [F7GameMode] says
++ * what is switched off, when, and how it comes back.)
   *
   * 1.4.10: a fast watch beside the 30 s line (twice a second, lines only while memory is low: [fastWatch]), an end
   * for a session Android ended ([F7Diag.begin]), and a brake that is off unless turned on.
-@@ -215,6 +216,20 @@ object F7Memory {
+@@ -215,6 +217,20 @@ object F7Memory {
      @JvmStatic
      fun shellRun(command: String, timeoutMs: Long = 8_000): String? = sh(command, timeoutMs)
  
@@ -1898,7 +2335,26 @@ index 42b3e8d..da2a42b 100644
      /** Runs one command with the shell's rights; null when Shizuku is not ready or the call failed. */
      private fun sh(command: String, timeoutMs: Long = 8_000): String? = runCatching {
          val newProcess = Shizuku::class.java.getDeclaredMethod(
-@@ -966,10 +981,12 @@ object F7Memory {
+@@ -488,6 +504,9 @@ object F7Memory {
+         cameBack = 0
+         trimState = 0
+         trims = 0
++        // The session begins here, on the launch's thread: Game mode's own start runs later, on the thread below, and
++        // holds nothing if the session has ended by then.
++        val game = F7GameMode.begin()
+         Thread({
+             runCatching {
+                 F7Trace.step("F7 mem", "last exits: " + exitReasons(context).take(3).joinToString(" | ").ifEmpty { "none recorded" })
+@@ -501,7 +520,7 @@ object F7Memory {
+                 }
+             }
+             runCatching { killerStart(context) }
+-            runCatching { F7GameMode.start(context) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
++            runCatching { F7GameMode.start(context, game) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
+         }, "F7Memory").apply { isDaemon = true }.start()
+         pressureFile = null
+         pressureWin = null
+@@ -966,10 +985,12 @@ object F7Memory {
                  "Android's child-process limit (it can end Wine's processes)…",
                  "Keep the chosen apps from running in the background: ${if (held(context).isEmpty()) "off" else "ON (${held(context).size})"}",
                  "What holds the memory now?",
@@ -1906,22 +2362,21 @@ index 42b3e8d..da2a42b 100644
 +                "Game mode at every Play (stop every app but the essentials, keep them and the heavy apps down, protect the game): ${if (F7GameMode.isOn(context)) "ON" else "off"}",
                  "Game mode: apps to keep running… (${F7GameMode.keepList(context).size} chosen)",
 +                "Game mode: heavy apps kept down… (${F7GameMode.heavyList(context).size} chosen; system apps too)",
-+                "Game mode: switch off a heavy app that comes back twice, until the session ends: ${if (F7GameMode.mayOff(context)) "ON" else "off"}",
++                "${F7GameModeRules.OFF_ROW}: ${if (F7GameMode.mayOff(context)) "ON" else "off"}",
                  "Game mode: what it would stop now",
 -                "Game mode: give back now (background running, battery whitelist)",
 +                "Game mode: give back now (background running, battery whitelist, heavy apps switched on again)" + F7GameMode.leftText(context),
                  "Game mode by itself when under ${String.format(Locale.US, "%,d", F7GameMode.LOW_MB)} MB is free at Play: ${if (F7GameMode.isAuto(context)) "ON" else "off"}",
                  "Memory brake (a test): pause the game for a moment when under ${F7MemoryRules.BRAKE_MB} MB is free: ${if (brakeOn(context)) "ON" else "off"}",
                  "Who ended the last runs? (Android's memory killer's own lines)",
-@@ -1020,25 +1037,37 @@ object F7Memory {
+@@ -1020,25 +1041,46 @@ object F7Memory {
                              F7GameMode.setOn(context, on)
                              SnackbarManager.show(
                                  if (on) "Game mode on: at every Play the app stops every app but the essentials and your keep list, keeps them stopped " +
 -                                    "while you play and gives their background running back at the end. Needs Shizuku running. " +
 -                                    "Stopped apps send no notifications until you open them."
 +                                    "while you play and gives their background running back at the end. The heavy apps on its second list are stopped " +
-+                                    "and held back too; one that comes back twice is switched off until the session ends, then switched on again " +
-+                                    "(Memory… has a switch for that step). " +
++                                    "and held back too, and stopped again each time they come back. Nothing is switched off unless you turn that on in Memory…. " +
 +                                    "Needs Shizuku running. Stopped apps send no notifications until you open them."
                                  else "Game mode off.",
                              )
@@ -1936,13 +2391,23 @@ index 42b3e8d..da2a42b 100644
 -                                    "\n\nSystem apps are never stopped; only their idle cached processes end."
 -                            }
 +                        11 -> chooseHeavy(context, activity)
-+                        12 -> {
-+                            val on = !F7GameMode.mayOff(context)
-+                            F7GameMode.setMayOff(context, on)
-+                            SnackbarManager.show(
-+                                if (on) "A heavy app that comes back twice in a session is switched off until the session ends, then switched on again."
-+                                else "Heavy apps are no longer switched off: one that comes back is stopped again each time.",
-+                            )
++                        12 -> if (F7GameMode.mayOff(context)) {
++                            F7GameMode.setMayOff(context, false)
++                            SnackbarManager.show("Heavy apps are no longer switched off: one that comes back is stopped again each time.")
++                        } else if (!activity.isFinishing && !activity.isDestroyed) {
++                            // Off unless the owner turns it on here, after the text that says what it can cost and how to get back.
++                            AlertDialog.Builder(activity)
++                                .setTitle(F7GameModeRules.OFF_TITLE)
++                                .setMessage(F7GameModeRules.optInText(android.os.Process.myUid() / 100_000))
++                                .setPositiveButton("Turn on") { _, _ ->
++                                    F7GameMode.setMayOff(context, true)
++                                    SnackbarManager.show(
++                                        "On: a heavy app that comes back twice in a session is switched off until the session ends, then switched on again. " +
++                                            "Its home-screen widgets can be removed for good.",
++                                    )
++                                }
++                                .setNegativeButton("Leave off", null)
++                                .show()
 +                        }
 +                        13 -> background(show = false) {
 +                            val report = if (shell() != Shell.READY) "Needs Shizuku ready (How to set up Shizuku)." else F7GameMode.report(context)
@@ -1963,7 +2428,7 @@ index 42b3e8d..da2a42b 100644
                              val on = !F7GameMode.isAuto(context)
                              F7GameMode.setAuto(context, on)
                              SnackbarManager.show(
-@@ -1046,7 +1075,7 @@ object F7Memory {
+@@ -1046,7 +1088,7 @@ object F7Memory {
                                  else "Game mode runs only when you turn it on. A low-memory warning still shows at Play.",
                              )
                          }
@@ -1972,7 +2437,7 @@ index 42b3e8d..da2a42b 100644
                              val on = !brakeOn(context)
                              prefs(context).edit().putBoolean(KEY_BRAKE, on).apply()
                              F7Trace.step("F7 mem brake", if (on) "turned on (from the next Play)" else "turned off")
-@@ -1057,7 +1086,7 @@ object F7Memory {
+@@ -1057,7 +1099,7 @@ object F7Memory {
                                  else "Memory brake off.",
                              )
                          }
@@ -1981,7 +2446,7 @@ index 42b3e8d..da2a42b 100644
                              val report = killerReport(context)
                              withContext(Dispatchers.Main) { text(activity, "Who ended the last runs?", report) }
                              ""
-@@ -1066,6 +1095,8 @@ object F7Memory {
+@@ -1066,6 +1108,8 @@ object F7Memory {
                  }
                  .setNegativeButton("Close", null)
                  .show()
@@ -1990,14 +2455,15 @@ index 42b3e8d..da2a42b 100644
          }
      }
  
-@@ -1172,6 +1203,59 @@ object F7Memory {
+@@ -1172,6 +1216,61 @@ object F7Memory {
          }
      }
  
 +    /**
-+     * Game mode's heavy list: the apps, system apps too, that are stopped at Play, held back, and switched off for the
-+     * session if they come back twice (F7GameMode). Offered: the list, its defaults, and whatever holds 50 MB or more
-+     * now, heaviest first; never the apps the phone needs (F7GameModeRules.never), which takes Shizuku to tell.
++     * Game mode's heavy list: the apps, system apps too, that are stopped at Play, held back, and stopped again each
++     * time they come back (F7GameMode; switched off only if the owner turned that on). Offered: the list, its defaults,
++     * and whatever holds 50 MB or more now, heaviest first; never the apps the phone needs (F7GameModeRules.never),
++     * which takes Shizuku to tell.
 +     */
 +    private fun chooseHeavy(context: Context, activity: Activity) {
 +        CoroutineScope(Dispatchers.Main).launch {
@@ -2023,8 +2489,9 @@ index 42b3e8d..da2a42b 100644
 +            val builder = AlertDialog.Builder(activity)
 +            val pad = (20 * activity.resources.displayMetrics.density).toInt()
 +            val title = android.widget.TextView(builder.context).apply {
-+                text = "Heavy apps kept down in Game mode\n\nStopped at Play and held back. One that comes back twice is switched off until the " +
-+                    "session ends, then switched on again (Memory… has a switch for that step). An app switched off for a session can lose its home-screen widget."
++                text = "Heavy apps kept down in Game mode\n\nStopped at Play, held back, and stopped again each time they come back. " +
++                    "A stopped app does nothing by itself until you open it: no alerts or automations (SmartThings), no updates (Play Store), " +
++                    "and its widgets can be greyed out until then. Nothing is switched off unless you turn that on in Memory…."
 +                textSize = 15f
 +                setPadding(pad, pad, pad, pad / 2)
 +            }
@@ -2038,8 +2505,8 @@ index 42b3e8d..da2a42b 100644
 +                    val list = chosen.filter { it in packages }.toSet()
 +                    F7GameMode.setHeavy(context, list)
 +                    SnackbarManager.show(
-+                        "${list.size} heavy apps will be kept down in Game mode: stopped at Play and held back. " +
-+                            "If one ever stays switched off: Memory… › Game mode: give back now.",
++                        "${list.size} heavy apps will be kept down in Game mode: stopped at Play, held back, and stopped again each time they come back. " +
++                            "Memory… › Game mode: give back now undoes it at any time.",
 +                    )
 +                }
 +                .setNegativeButton("Cancel", null)
@@ -2052,10 +2519,10 @@ index 42b3e8d..da2a42b 100644
       * they may not run in the background until it is undone here or there. Off gives every app it held back its
 diff --git a/app/src/test/java/app/gamenative/f7/F7GameModeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GameModeRulesTest.kt
 new file mode 100644
-index 0000000..7d32f45
+index 0000000..8eda1c5
 --- /dev/null
 +++ b/app/src/test/java/app/gamenative/f7/F7GameModeRulesTest.kt
-@@ -0,0 +1,492 @@
+@@ -0,0 +1,809 @@
 +package app.gamenative.f7
 +
 +import org.junit.Assert.assertEquals
@@ -2067,6 +2534,9 @@ index 0000000..7d32f45
 +class F7GameModeRulesTest {
 +    private val phone = setOf("app.gamenative.f7", "com.samsung.android.honeyboard", "com.sec.android.app.launcher", "com.example.reader")
 +    private val end = F7GameModeRules.END_MARK
++    /** What follows a command that worked, and one that did not, in a script a guard reads. */
++    private val ok = "=rc 0"
++    private val failed = "=rc 255"
 +
 +    @Test
 +    fun whatThePhoneNeedsIsNeverTouched() {
@@ -2119,19 +2589,37 @@ index 0000000..7d32f45
 +        assertNull(F7GameModeRules.sections(null))
 +    }
 +
-+    private fun phoneAnswer(
-+        keyboard: String = "com.samsung.android.honeyboard/.service.HoneyBoardService", dialer: String = "com.samsung.android.dialer",
-+        home: String = "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.sec.android.app.launcher/.activities.LauncherActivity",
-+        accessibility: String = "null", tail: String = "$end\n",
-+    ) = "#keyboard\n$keyboard\n#sms\ncom.samsung.android.messaging\n#dialer\n$dialer\n#home\n$home\n#accessibility\n$accessibility\n" +
-+        "#listeners\ncom.samsung.android.app.watchmanager/.Listener:com.example.notes/.L\n#assistant\ncom.google.android.googlequicksearchbox/.Voice\n" +
-+        "#autofill\ncom.example.passwords/.Fill\n#vpn\nnull\n#webview\ncom.google.android.webview\n$tail"
++    /** [F7GameModeRules.phoneScript]'s answer on a phone with nothing unusual; [parts] replaces whole parts, mark to text. */
++    private fun phoneAnswer(parts: Map<String, String> = emptyMap(), tail: String = "$end\n"): String {
++        val usual = linkedMapOf(
++            "keyboard" to "com.samsung.android.honeyboard/.service.HoneyBoardService\n$ok",
++            "sms" to "null\n$ok",
++            "dialer" to "com.samsung.android.dialer\n$ok",
++            "home" to "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.sec.android.app.launcher/.activities.LauncherActivity\n$ok",
++            "role-sms" to "com.samsung.android.messaging\n$ok",
++            "role-dialer" to "com.samsung.android.dialer\n$ok",
++            "role-home" to "com.sec.android.app.launcher\n$ok",
++            "accessibility" to "null\n$ok",
++            "listeners" to "com.samsung.android.app.watchmanager/.Listener:com.example.notes/.L\n$ok",
++            "assistant" to "com.google.android.googlequicksearchbox/.Voice\n$ok",
++            "autofill" to "com.example.passwords/.Fill\n$ok",
++            "vpn" to "null\n$ok",
++            "webview" to "com.google.android.webview\n$ok",
++            "credential" to "null\n$ok",
++            "credential-primary" to "\n$ok",
++        )
++        usual.putAll(parts)
++        return usual.entries.joinToString("") { "#${it.key}\n${it.value}\n" } + tail
++    }
 +
 +    @Test
 +    fun thePhonesDefaultsAreReadWholeOrNotAtAll() {
 +        val script = F7GameModeRules.phoneScript(0)
-+        assertTrue(script, script.contains("settings get --user 0 secure enabled_accessibility_services") && script.endsWith("echo '$end'"))
-+        val r = F7GameModeRules.phoneRead(phoneAnswer(accessibility = "com.example.reader/.Service:com.example.switch/.S"))
++        // every command is followed by its own word on whether it worked, and the script by its end mark
++        assertTrue(script, script.contains("echo '#accessibility'; settings get --user 0 secure enabled_accessibility_services 2>&1; echo \"=rc \$?\"; "))
++        assertTrue(script, script.contains("echo '#role-sms'; cmd role get-role-holders --user 0 android.app.role.SMS 2>&1; echo \"=rc \$?\"; "))
++        assertTrue(script, script.endsWith("echo '$end'"))
++        val r = F7GameModeRules.phoneRead(phoneAnswer(mapOf("accessibility" to "com.example.reader/.Service:com.example.switch/com.example.switch.S\$Inner\n$ok")))
 +        assertEquals(
 +            setOf("com.samsung.android.honeyboard", "com.samsung.android.messaging", "com.samsung.android.dialer", "com.sec.android.app.launcher"),
 +            r.defaults,
@@ -2141,8 +2629,9 @@ index 0000000..7d32f45
 +        assertEquals(setOf("com.google.android.googlequicksearchbox"), r.assistant)
 +        assertEquals(setOf("com.example.passwords", "com.google.android.webview"), r.others)
 +        assertTrue(r.unread.isEmpty() && r.unreadMore.isEmpty())
-+        // "null" is a setting that is not set, not a package and not a failed read
-+        assertTrue(F7GameModeRules.phoneRead(phoneAnswer()).let { it.accessibility.isEmpty() && it.unread.isEmpty() })
++        // "null" is a setting that is not set and an empty answer one that is set to nothing: a reading of "none", when the command worked
++        assertTrue(F7GameModeRules.phoneRead(phoneAnswer()).let { it.accessibility.isEmpty() && it.unread.isEmpty() && it.unreadMore.isEmpty() })
++        assertTrue(F7GameModeRules.phoneRead(phoneAnswer(mapOf("accessibility" to ok))).let { it.accessibility.isEmpty() && it.unread.isEmpty() })
 +
 +        // no answer, or one cut short before its last mark: nothing is known, and it says so
 +        for (bad in listOf(null, "", phoneAnswer(tail = ""))) {
@@ -2150,21 +2639,61 @@ index 0000000..7d32f45
 +            assertEquals(1, none.unread.size)
 +            assertTrue(none.defaults.isEmpty() && none.accessibility.isEmpty())
 +        }
-+        // a setting that must name an app and names none
-+        assertEquals(listOf("the keyboard"), F7GameModeRules.phoneRead(phoneAnswer(keyboard = "")).unread)
-+        assertEquals(listOf("the phone app"), F7GameModeRules.phoneRead(phoneAnswer(dialer = "")).unread)
-+        assertEquals(listOf("the home screen"), F7GameModeRules.phoneRead(phoneAnswer(home = "No activity found")).unread)
-+        // a read that failed is not "no accessibility service"
++        // an app the phone always has, named by neither its command nor its role
++        assertEquals(listOf("the keyboard"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("keyboard" to ok))).unread)
++        assertEquals(listOf("the keyboard"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("keyboard" to "WARNING: linker: something\ncom.x.kb/.Ime\n$ok"))).unread)
++        assertEquals(listOf("the phone app"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("dialer" to ok, "role-dialer" to ok))).unread)
++        assertEquals(listOf("the home screen"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("home" to "No activity found\n$ok", "role-home" to failed))).unread)
++        // with no default home chosen, the command names Android's own chooser: not a home app
 +        assertEquals(
-+            listOf("the accessibility services"),
-+            F7GameModeRules.phoneRead(phoneAnswer(accessibility = "Exception occurred while executing 'get':\njava.lang.SecurityException: Permission denial")).unread,
++            listOf("the home screen"),
++            F7GameModeRules.phoneRead(phoneAnswer(mapOf("home" to "priority=0\nandroid/com.android.internal.app.ResolverActivity\n$ok", "role-home" to ok))).unread,
 +        )
++        // one of the two ways failed and the other names the app: read
++        val byRole = F7GameModeRules.phoneRead(phoneAnswer(mapOf("dialer" to "cmd: Can't find service: telecom\n=rc 20", "home" to "No activity found\n$ok")))
++        assertTrue(byRole.unread.isEmpty())
++        assertTrue("com.samsung.android.dialer" in byRole.defaults && "com.sec.android.app.launcher" in byRole.defaults)
++        // the messages app: its role, even when nobody holds it, or else the older setting when it names one
++        assertTrue(F7GameModeRules.phoneRead(phoneAnswer(mapOf("role-sms" to ok))).unread.isEmpty())
++        assertEquals(listOf("the messages app"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("role-sms" to failed))).unread)
++        val bySetting = F7GameModeRules.phoneRead(phoneAnswer(mapOf("role-sms" to failed, "sms" to "com.google.android.apps.messaging\n$ok")))
++        assertTrue(bySetting.unread.isEmpty() && "com.google.android.apps.messaging" in bySetting.defaults)
++    }
++
++    @Test
++    fun aReadThatFailedIsNeverNoAppToProtect() {
++        // What a failed `settings get` can print, with and without the words a failure usually carries: each is
++        // "unread", whatever the command says about itself, and so is an answer the command itself calls failed.
++        val texts = listOf(
++            "", "cmd: Failure calling service settings: Broken pipe (32)", "cmd: Can't find service: settings", "Killed",
++            "/system/bin/sh: settings: inaccessible or not found", "Segmentation fault", "Aborted", "Bad argument: --user",
++            "usage: settings [--user <USER_ID> | current] get [--lineage] global|system|secure <KEY>",
++            "Exception occurred while executing 'get':\njava.lang.SecurityException: Permission denial",
++        )
++        for (text in texts) for (rc in listOf(ok, failed, "")) {
++            if (text.isEmpty() && rc == ok) continue // that one is a setting set to nothing
++            val part = listOf(text, rc).filter { it.isNotEmpty() }.joinToString("\n")
++            val r = F7GameModeRules.phoneRead(phoneAnswer(mapOf("accessibility" to part)))
++            assertEquals("'$text' / '$rc'", listOf("the accessibility services"), r.unread)
++            assertTrue(r.accessibility.isEmpty())
++        }
++        assertEquals(listOf("the notification listeners"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("listeners" to "Killed\n$ok"))).unread)
++        assertEquals(listOf("the assistant"), F7GameModeRules.phoneRead(phoneAnswer(mapOf("assistant" to "null\n=rc 1"))).unread)
++        // the same for what only the heavy tier needs
++        val more = F7GameModeRules.phoneRead(phoneAnswer(mapOf("autofill" to "", "vpn" to "Killed\n$ok", "webview" to "null\n$failed", "credential" to "cmd: Can't find service: settings\n=rc 20")))
++        assertTrue(more.unread.isEmpty())
++        assertEquals(listOf("the autofill service", "the always-on VPN", "the WebView", "the credential providers"), more.unreadMore)
++        // and a name that only looks like a failure is a name: a class called ErrorReporter or AccessDenied is read
++        val named = F7GameModeRules.phoneRead(phoneAnswer(mapOf("accessibility" to "com.a.b/.ErrorReporterService\n$ok", "listeners" to "com.c.d/.AccessDeniedListener:com.e.f/.ExceptionListener\n$ok")))
++        assertTrue(named.unread.isEmpty())
++        assertEquals(setOf("com.a.b"), named.accessibility)
++        assertEquals(setOf("com.c.d", "com.e.f"), named.listeners)
 +    }
 +
 +    @Test
 +    fun installedAppsComeWithTheirUserIds() {
 +        val script = F7GameModeRules.packagesScript(0)
-+        assertEquals("pm list packages -U --user 0 2>&1; echo '#disabled'; pm list packages -d --user 0 2>&1; echo '$end'", script)
++        assertEquals("pm list packages -U --user 0 2>&1; echo \"=rc \$?\"; echo '#disabled'; pm list packages -d --user 0 2>&1; echo \"=rc \$?\"; echo '$end'", script)
 +        val s = F7GameModeRules.sections("package:com.a.b uid:10123\npackage:com.sys uid:1000\npackage:com.no.uid\n#disabled\npackage:com.off uid:10200\n$end\n")!!
 +        assertEquals(mapOf("com.a.b" to 10123, "com.sys" to 1000), F7GameModeRules.uids(s.getValue("")))
 +        assertEquals(setOf("com.off"), F7GameModeRules.packages(s.getValue("disabled")))
@@ -2173,16 +2702,47 @@ index 0000000..7d32f45
 +    }
 +
 +    @Test
++    fun theListOfInstalledAppsCountsOnlyWholeAndPlausible() {
++        val me = "app.gamenative.f7"
++        val whole = "package:android uid:1000\npackage:$me uid:10400\npackage:com.a.b uid:10123\n$ok\n#disabled\npackage:com.off\n$ok\n$end\n"
++        assertEquals(mapOf("android" to 1000, me to 10400, "com.a.b" to 10123), F7GameModeRules.installed(whole, me))
++        assertEquals(setOf("com.off"), F7GameModeRules.switchedOff(whole))
++        // none switched off: a reading of "none"
++        assertEquals(emptySet<String>(), F7GameModeRules.switchedOff("package:android uid:1000\n$ok\n#disabled\n$ok\n$end\n"))
++        // `pm` ended after its first lines and the script went on to its marks: not a list
++        assertNull(F7GameModeRules.installed("package:com.google.android.gms uid:10302\n#disabled\n$end\n", me))
++        assertNull(F7GameModeRules.installed("package:com.google.android.gms uid:10302\n=rc 137\n#disabled\n$ok\n$end\n", me))
++        // `pm` says it worked, and the list lacks what every phone has: not a list either
++        assertNull(F7GameModeRules.installed("package:com.google.android.gms uid:10302\npackage:$me uid:10400\n$ok\n#disabled\n$ok\n$end\n", me))
++        assertNull(F7GameModeRules.installed("package:android uid:1000\npackage:com.a.b uid:10123\n$ok\n#disabled\n$ok\n$end\n", me))
++        // cut short before the end mark, or no answer
++        assertNull(F7GameModeRules.installed(whole.removeSuffix("$end\n"), me))
++        assertNull(F7GameModeRules.installed(null, me))
++        assertNull(F7GameModeRules.switchedOff("package:android uid:1000\n$ok\n#disabled\npackage:com.off\n$end\n"))
++        assertNull(F7GameModeRules.switchedOff(null))
++    }
++
++    @Test
 +    fun deviceAdminsAreReadOrSaidToBeUnread() {
-+        val dump = "  Enabled Device Admins (User 0, provisioningState: 3):\n    com.example.mdm/.AdminReceiver:\n    com.example.find/com.example.find.Admin:\n" +
-+            "  Enabled Device Admins (User 150, provisioningState: 0):\n$end\n"
++        // as `grep -A1` leaves the dump: each heading with the line under it, each admin with the line under it
++        val dump = "  Enabled Device Admins (User 0, provisioningState: 3):\n    com.example.mdm/.AdminReceiver:\n      uid=10250\n--\n" +
++            "    com.example.find/com.example.find.Admin\$Inner:\n      uid=10251\n--\n" +
++            "  Enabled Device Admins (User 150, provisioningState: 0):\n\n$end\n"
 +        assertEquals(setOf("com.example.mdm", "com.example.find"), F7GameModeRules.admins(dump))
-+        assertEquals(emptySet<String>(), F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n$end\n"))
++        // no admins: the heading, then an empty line, or the admins being removed
++        assertEquals(emptySet<String>(), F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n\n$end\n"))
++        assertEquals(emptySet<String>(), F7GameModeRules.admins("Enabled Device Admins (User 0, provisioningState: 3):\n  Removing Device Admins (User 0): [ComponentInfo{com.x/com.x.A}]\n$end\n"))
++        // the heading, and under it a line in a form this code does not know: the admins are unread, not "none"
++        assertNull(F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n    ComponentInfo{com.x.mdm/com.x.mdm.Admin}:\n$end\n"))
++        assertNull(F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n    admin: com.x.mdm\n$end\n"))
++        // the heading with nothing under it at all: grep was to print the next line, so this is not that dump
++        assertNull(F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n$end\n"))
++        assertNull(F7GameModeRules.admins("Enabled Device Admins\n$end\n"))
 +        // another dump, an answer cut short, none
 +        assertNull(F7GameModeRules.admins("$end\n"))
 +        assertNull(F7GameModeRules.admins("  Enabled Device Admins (User 0, provisioningState: 3):\n    com.example.mdm/.AdminReceiver:\n"))
 +        assertNull(F7GameModeRules.admins(null))
-+        assertTrue(F7GameModeRules.ADMINS_COMMAND.endsWith("echo '$end'"))
++        assertTrue(F7GameModeRules.ADMINS_COMMAND.contains("grep -E -A1 ") && F7GameModeRules.ADMINS_COMMAND.endsWith("echo '$end'"))
 +    }
 +
 +    @Test
@@ -2214,21 +2774,135 @@ index 0000000..7d32f45
 +        val unread = F7GameModeRules.heavyPlan(listOf("com.google.android.youtube", "com.google.android.gms"), uids, emptySet(), emptySet(), phone, listOf("the accessibility services"))
 +        assertTrue(unread.handle.isEmpty())
 +        assertTrue(unread.skipped.getValue("com.google.android.youtube").contains("the accessibility services"))
++        // a package under the same user ID as one the phone needs runs in the same processes: never touched either
++        val shared = uids + mapOf("com.example.twin" to 10304, "com.example.alone" to 10310)
++        assertEquals("com.google.android.gms", F7GameModeRules.sharedWithNever("com.example.twin", shared, phone))
++        assertNull(F7GameModeRules.sharedWithNever("com.example.alone", shared, phone))
++        val twins = F7GameModeRules.heavyPlan(listOf("com.example.twin", "com.example.alone"), shared, emptySet(), emptySet(), phone)
++        assertEquals(listOf("com.example.alone"), twins.handle)
++        assertTrue(twins.skipped.getValue("com.example.twin").contains("shares its user ID with com.google.android.gms"))
 +    }
 +
 +    @Test
-+    fun anAppThatComesBackTwiceIsSwitchedOff() {
-+        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(1, off = false))
-+        assertEquals(F7GameModeRules.OnReturn.SWITCH_OFF, F7GameModeRules.onReturn(2, off = false))
-+        assertEquals(F7GameModeRules.OnReturn.SWITCH_OFF, F7GameModeRules.onReturn(4, off = false))
-+        assertEquals(F7GameModeRules.OnReturn.ALREADY_OFF, F7GameModeRules.onReturn(3, off = true))
-+        // the phone refused once: stopped again each time, not asked again
-+        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(3, off = false, refused = true))
-+        // the owner had it on the screen in this session: never switched off, however often it comes back
-+        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(2, off = false, seenInFront = true))
-+        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(9, off = false, seenInFront = true))
-+        // the owner turned switching off off
++    fun anAppThatComesBackIsStoppedAgainAndSwitchedOffOnlyIfTheOwnerTurnedThatOn() {
++        // as installed: however often an app comes back, it is stopped again and nothing else
++        for (n in 1..50) assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(n, off = false))
 +        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(5, off = false, mayOff = false))
++        // with the owner's switch on: the second return
++        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(1, off = false, mayOff = true))
++        assertEquals(F7GameModeRules.OnReturn.SWITCH_OFF, F7GameModeRules.onReturn(2, off = false, mayOff = true))
++        assertEquals(F7GameModeRules.OnReturn.SWITCH_OFF, F7GameModeRules.onReturn(4, off = false, mayOff = true))
++        assertEquals(F7GameModeRules.OnReturn.ALREADY_OFF, F7GameModeRules.onReturn(3, off = true, mayOff = true))
++        // the phone refused once, or the app is one never to switch off: stopped again each time, not asked again
++        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(3, off = false, refused = true, mayOff = true))
++        // the owner had it on the screen in this session: never switched off, however often it comes back
++        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(2, off = false, seenInFront = true, mayOff = true))
++        assertEquals(F7GameModeRules.OnReturn.STOP_AGAIN, F7GameModeRules.onReturn(9, off = false, seenInFront = true, mayOff = true))
++    }
++
++    @Test
++    fun someAppsAreNeverSwitchedOffEvenWithTheSwitchOn() {
++        val none = emptyList<String>()
++        // the app stores, whatever else is true of them
++        assertTrue(F7GameModeRules.offBar("com.android.vending", none)!!.contains("app store"))
++        assertTrue(F7GameModeRules.offBar("com.sec.android.app.samsungapps", none)!!.contains("app store"))
++        // an app that holds a role now: the Google app while it is the assistant, a browser while it is the default, Android Auto
++        val google = "com.google.android.googlequicksearchbox"
++        assertTrue(F7GameModeRules.offBar(google, listOf("android.app.role.ASSISTANT"))!!.contains("holds a role on this phone (assistant)"))
++        assertTrue(F7GameModeRules.offBar("com.android.chrome", listOf("android.app.role.BROWSER"))!!.contains("browser"))
++        assertTrue(F7GameModeRules.offBar("com.google.android.projection.gearhead", listOf("android.app.role.SYSTEM_AUTOMOTIVE_PROJECTION")) != null)
++        // roles that could not be read are not "holds none"
++        assertTrue(F7GameModeRules.offBar("com.samsung.android.oneconnect", null)!!.contains("could not be read"))
++        // the assistant by its setting and a notification listener, role or not
++        assertTrue(F7GameModeRules.offBar(google, none, bound = setOf(google))!!.contains("assistant or a notification listener"))
++        // the rest of the default list, once it holds no role: may be switched off when the owner has turned that on
++        for (p in listOf("com.samsung.android.oneconnect", "com.samsung.android.smartsuggestions", "com.google.android.youtube", "com.google.android.apps.youtube.music", google)) {
++            assertNull(p, F7GameModeRules.offBar(p, none))
++        }
++
++        // the plan: nothing goes on record for an app that is not switched off, and it says whether to ask again
++        val t = 1_797_394_120_000L
++        fun plan(pkg: String, roles: List<String>?, bound: Set<String> = emptySet(), live: Boolean = true, maySay: Boolean = true) =
++            F7GameModeRules.switchOffPlan(pkg, F7GameModeRules.Change(pkg, ops = "allow", bucket = "30"), roles, bound, live, maySay, t)
++        assertNull(plan("com.android.vending", none).record)
++        assertTrue(plan("com.android.vending", none).forSession)
++        assertNull(plan(google, listOf("android.app.role.ASSISTANT")).record)
++        assertTrue(plan(google, listOf("android.app.role.ASSISTANT")).forSession)
++        assertNull(plan(google, none, bound = setOf(google)).record)
++        // unread roles: not now, and the next round may read them
++        assertNull(plan("com.samsung.android.oneconnect", null).record)
++        assertFalse(plan("com.samsung.android.oneconnect", null).forSession)
++        // the session is over, or this app could not say so in a notification: not switched off
++        assertTrue(plan("com.samsung.android.oneconnect", none, live = false).let { it.record == null && it.why.contains("session has ended") })
++        assertTrue(plan("com.samsung.android.oneconnect", none, maySay = false).let { it.record == null && it.why.contains("notifications") })
++        // otherwise: what was on record stays, with the switch-off and its time added, before any command is sent
++        assertEquals(F7GameModeRules.Change("com.samsung.android.oneconnect", ops = "allow", bucket = "30", off = true, sentAt = t), plan("com.samsung.android.oneconnect", none).record)
++        assertEquals(F7GameModeRules.Change("com.x.y", off = true, sentAt = t), F7GameModeRules.switchOffPlan("com.x.y", null, none, emptySet(), true, true, t).record)
++    }
++
++    @Test
++    fun aSwitchOffStaysOnRecordUntilAGiveBackHasSeenTheAppEnabled() {
++        // The first review's blocker, step by step. The record is written, the command sent, and the phone gives no
++        // answer in time; the old code then took the switch-off back off the record, and the command landed after.
++        val p = "com.samsung.android.oneconnect"
++        val t = 1_797_394_120_000L
++        val marked = F7GameModeRules.switchOffPlan(p, F7GameModeRules.Change(p, ops = "allow", bucket = "30"), emptyList(), emptySet(), true, true, t).record!!
++        assertTrue(marked.off)
++        for (noAnswer in listOf(null, "", "  \n")) {
++            val after = F7GameModeRules.afterSwitchOff(marked, noAnswer)
++            // still on record as switched off, with the time it was sent, and not counted as off in this session
++            assertEquals(marked, after.record)
++            assertTrue(after.record.off)
++            assertFalse(after.answered)
++            assertFalse(after.isOff)
++        }
++        val left = F7GameModeRules.afterSwitchOff(marked, null).record
++        // the give back waits out the time the command may still land in, then switches on whatever happened
++        assertEquals(F7GameModeRules.SETTLE_MS - 3_000L, F7GameModeRules.settleWaitMs(listOf(left), t + 3_000L))
++        assertEquals("pm enable --user 0 $p", F7GameModeRules.giveBackPlan(listOf(left), 0).first().command)
++        // the app is not in the phone's list of enabled apps afterwards, or that list was not read: it stays on record as off
++        val held = setOf(p)
++        assertEquals(listOf(left.copy(ops = "", bucket = "")), F7GameModeRules.giveBackResult(listOf(left), F7GameModeRules.Reads(enabled = setOf("com.other.app"), opsBack = held, bucketBack = held)))
++        assertEquals(listOf(left.copy(ops = "", bucket = "")), F7GameModeRules.giveBackResult(listOf(left), F7GameModeRules.Reads(enabled = null, opsBack = held, bucketBack = held)))
++        assertEquals(listOf(left), F7GameModeRules.giveBackResult(listOf(left), F7GameModeRules.Reads(enabled = null)))
++        // seen enabled: only now is the switch-off off the record
++        assertEquals(listOf(F7GameModeRules.Change(p, ops = "allow", bucket = "30")), F7GameModeRules.giveBackResult(listOf(left), F7GameModeRules.Reads(enabled = setOf(p))))
++        assertTrue(F7GameModeRules.giveBackResult(listOf(left), F7GameModeRules.Reads(enabled = setOf(p), opsBack = held, bucketBack = held)).isEmpty())
++
++        // an answer that is an error: the switch-off stays on record all the same, without a time to wait out
++        val refused = F7GameModeRules.afterSwitchOff(marked, "Error: java.lang.SecurityException: Cannot disable a protected package: $p\n")
++        assertEquals(marked.copy(sentAt = 0L), refused.record)
++        assertTrue(refused.answered)
++        assertFalse(refused.isOff)
++        assertEquals(0L, F7GameModeRules.settleWaitMs(listOf(refused.record), t))
++        // the answer that says it is done
++        val done = F7GameModeRules.afterSwitchOff(marked, "Package $p new state: disabled-user\n")
++        assertEquals(marked.copy(sentAt = 0L), done.record)
++        assertTrue(done.isOff && done.answered)
++    }
++
++    @Test
++    fun aSessionThatEndsBeforeGameModeBeganHoldsNothingAndKeepsNoGiveBackWaiting() {
++        // The launch begins, fails in its first seconds and ends; only then does Game mode's own start run.
++        val s = F7GameModeRules.Sessions()
++        assertFalse(s.live())
++        val first = s.begin()
++        assertTrue(s.live() && s.mayHold(first))
++        s.end()
++        // that start may stop and hold nothing, and no give back is kept waiting by a session that is over
++        assertFalse(s.mayHold(first))
++        assertFalse(s.live())
++        // the next Play: its own start holds, a late start of the first launch does not
++        val second = s.begin()
++        assertTrue(s.mayHold(second))
++        assertFalse(s.mayHold(first))
++        assertTrue(s.live())
++        // an end while a start is at work: the start sees it when it looks again
++        s.end()
++        assertFalse(s.mayHold(second))
++        // a start nobody began
++        assertFalse(F7GameModeRules.Sessions().mayHold(0))
++        assertFalse(F7GameModeRules.Sessions().mayHold(1))
 +    }
 +
 +    @Test
@@ -2260,9 +2934,26 @@ index 0000000..7d32f45
 +        assertNull(F7GameModeRules.bucketToRestrict("Error: Unknown package"))
 +        assertEquals("working_set", F7GameModeRules.bucketName("20"))
 +
-+        assertEquals(setOf("com.google.android.googlequicksearchbox"), F7GameModeRules.roleHolders("com.google.android.googlequicksearchbox\n"))
-+        assertEquals(setOf("com.a.b", "com.c.d"), F7GameModeRules.roleHolders("com.a.b;com.c.d"))
-+        assertTrue(F7GameModeRules.roleHolders("\n").isEmpty())
++        assertEquals("cmd role get-role-holders --user 0 android.app.role.BROWSER 2>&1; echo \"=rc \$?\"; echo '$end'", F7GameModeRules.roleRead("android.app.role.BROWSER", 0))
++        assertEquals(setOf("com.google.android.googlequicksearchbox"), F7GameModeRules.roleHolders("com.google.android.googlequicksearchbox\n$ok\n$end\n"))
++        assertEquals(setOf("com.a.b", "com.c.d"), F7GameModeRules.roleHolders("com.a.b;com.c.d\n$ok\n$end\n"))
++        // nobody holds it: a reading, when the command worked
++        assertEquals(emptySet<String>(), F7GameModeRules.roleHolders("\n$ok\n$end\n"))
++        // an error, a command that did not work, an answer cut short, none: not "nobody holds it"
++        assertNull(F7GameModeRules.roleHolders("Error: no role\n$ok\n$end\n"))
++        assertNull(F7GameModeRules.roleHolders("\n=rc 255\n$end\n"))
++        assertNull(F7GameModeRules.roleHolders("com.a.b\n$ok\n"))
++        assertNull(F7GameModeRules.roleHolders(""))
++        assertNull(F7GameModeRules.roleHolders(null))
++    }
++
++    @Test
++    fun aRoleIsAskedBackOnlyWhenNobodyHoldsIt() {
++        assertEquals(F7GameModeRules.RoleStep.UNREAD, F7GameModeRules.roleStep("com.a.b", null))
++        assertEquals(F7GameModeRules.RoleStep.CONFIRMED, F7GameModeRules.roleStep("com.a.b", setOf("com.a.b")))
++        assertEquals(F7GameModeRules.RoleStep.ASK_BACK, F7GameModeRules.roleStep("com.a.b", emptySet()))
++        // the owner, or the phone, has chosen another app since: not this app's to replace
++        assertEquals(F7GameModeRules.RoleStep.LEFT_TO_ANOTHER, F7GameModeRules.roleStep("com.a.b", setOf("com.other.browser")))
 +    }
 +
 +    @Test
@@ -2336,9 +3027,11 @@ index 0000000..7d32f45
 +            "com.example.big" to 400L, "com.example.kept" to 300L, "com.example.small" to 149L, "com.google.android.gms" to 900L,
 +            "com.samsung.android.oneconnect" to 457L, "surfaceflinger" to 200L, "com.example.reader" to 500L, "com.samsung.sys" to 700L,
 +        )
-+        val uids = (ram.keys - "surfaceflinger").associateWith { if (it == "com.samsung.sys") 1000 else 10_100 }
++        val uids = (ram.keys - "surfaceflinger").withIndex().associate { (i, p) -> p to if (p == "com.samsung.sys") 1000 else 10_100 + i }
 +        val list = F7GameModeRules.candidates(ram, uids, handled = setOf("com.samsung.android.oneconnect"), phone = phone)
 +        assertEquals(listOf("com.example.big" to 400L, "com.example.kept" to 300L), list)
++        // one that shares its user ID with an app the phone needs is no candidate
++        assertEquals(listOf("com.example.kept" to 300L), F7GameModeRules.candidates(ram, uids + ("com.example.big" to uids.getValue("com.google.android.gms")), setOf("com.samsung.android.oneconnect"), phone))
 +        assertEquals("com.example.big 400, com.example.kept 300 (on your keep list)", F7GameModeRules.candidatesText(list, setOf("com.example.kept")))
 +        assertEquals("none", F7GameModeRules.candidatesText(emptyList(), emptySet()))
 +        // a line is written again for a new name or a move of 50 MB, not for less
@@ -2351,18 +3044,26 @@ index 0000000..7d32f45
 +    @Test
 +    fun theRolesAnAppHoldsAreReadBeforeItIsSwitchedOff() {
 +        // the form `dumpsys role` writes: one user as an object, several as a list; one holder as a field, several as a list
-+        val one = "ROLE STATE (dumpsys role):\n{\n  user_states={\n    user_id=0\n    version=1\n    packages_hash=abc\n    roles=[\n" +
-+            "      {\n        name=android.app.role.ASSISTANT\n        fallback_enabled=true\n        holders=com.google.android.googlequicksearchbox\n      }\n" +
++        val home = "      {\n        name=android.app.role.HOME\n        fallback_enabled=true\n        holders=com.sec.android.app.launcher\n      }\n"
++        fun dump(roles: String) = "ROLE STATE (dumpsys role):\n{\n  user_states={\n    user_id=0\n    version=1\n    packages_hash=abc\n    roles=[\n$roles    ]\n  }\n}\n$end\n"
++        val others = "      {\n        name=android.app.role.ASSISTANT\n        fallback_enabled=true\n        holders=com.google.android.googlequicksearchbox\n      }\n" +
 +            "      {\n        holders=[\n          com.example.one\n          com.android.chrome\n        ]\n        name=android.app.role.BROWSER\n        fallback_enabled=true\n      }\n" +
-+            "      {\n        name=android.app.role.NOTES\n        fallback_enabled=true\n      }\n" +
-+            "    ]\n  }\n}\n$end\n"
++            "      {\n        name=android.app.role.NOTES\n        fallback_enabled=true\n      }\n"
++        val one = dump(others + home)
 +        assertEquals(listOf("android.app.role.ASSISTANT"), F7GameModeRules.rolesHeld(one, 0, "com.google.android.googlequicksearchbox"))
 +        assertEquals(listOf("android.app.role.BROWSER"), F7GameModeRules.rolesHeld(one, 0, "com.android.chrome"))
++        assertEquals(listOf("android.app.role.HOME"), F7GameModeRules.rolesHeld(one, 0, "com.sec.android.app.launcher"))
 +        assertEquals(emptyList<String>(), F7GameModeRules.rolesHeld(one, 0, "com.android.vending"))
 +        // that user is not in the dump: no reading
 +        assertNull(F7GameModeRules.rolesHeld(one, 10, "com.android.chrome"))
++        // A dump that names no holder of the home role has not been read: the home screen always has one. So a layout
++        // this code does not know (another name for the list, holders written as an object) is "unread", not "holds none".
++        assertNull(F7GameModeRules.rolesHeld(dump(others), 0, "com.android.vending"))
++        assertNull(F7GameModeRules.rolesHeld(one.replace("    roles=[\n", "    role=[\n"), 0, "com.google.android.googlequicksearchbox"))
++        assertNull(F7GameModeRules.rolesHeld(one.replace("holders=com.sec.android.app.launcher", "holders={\n          holder=com.sec.android.app.launcher\n        }"), 0, "com.android.vending"))
 +        val two = "ROLE STATE (dumpsys role):\n{\n  user_states=[\n    {\n      user_id=0\n      roles={\n        name=android.app.role.HOME\n        holders=com.sec.android.app.launcher\n      }\n    }\n" +
-+            "    {\n      roles=[\n        {\n          name=android.app.role.BROWSER\n          holders=com.android.chrome\n        }\n        {\n          name=android.app.role.SMS\n          holders=com.android.chrome\n        }\n      ]\n      user_id=10\n    }\n  ]\n}\n$end\n"
++            "    {\n      roles=[\n        {\n          name=android.app.role.BROWSER\n          holders=com.android.chrome\n        }\n        {\n          name=android.app.role.SMS\n          holders=com.android.chrome\n        }\n" +
++            "        {\n          name=android.app.role.HOME\n          holders=com.sec.android.app.launcher\n        }\n      ]\n      user_id=10\n    }\n  ]\n}\n$end\n"
 +        assertEquals(emptyList<String>(), F7GameModeRules.rolesHeld(two, 0, "com.android.chrome"))
 +        assertEquals(listOf("android.app.role.BROWSER", "android.app.role.SMS"), F7GameModeRules.rolesHeld(two, 10, "com.android.chrome"))
 +        // not that dump, cut short, none
@@ -2370,13 +3071,21 @@ index 0000000..7d32f45
 +        assertNull(F7GameModeRules.rolesHeld(one.removeSuffix("$end\n"), 0, "com.android.chrome"))
 +        assertNull(F7GameModeRules.rolesHeld(null, 0, "com.android.chrome"))
 +
-+        // the second way: each role an owner chooses an app for, asked for its holders
++        // the second way: each role an owner chooses an app for, asked for its holders, each answer with its own "it worked"
 +        val script = F7GameModeRules.rolesScript(0)
-+        assertTrue(script, script.contains("echo '#android.app.role.BROWSER'; cmd role get-role-holders --user 0 android.app.role.BROWSER 2>/dev/null") && script.endsWith("echo '$end'"))
-+        val asked = F7GameModeRules.USER_ROLES.joinToString("") { "#$it\n" + (if (it.endsWith(".BROWSER") || it.endsWith(".WALLET")) "com.android.chrome\n" else "com.other.app\n") } + "$end\n"
-+        assertEquals(listOf("android.app.role.BROWSER", "android.app.role.WALLET"), F7GameModeRules.rolesHeldByAsking(asked, "com.android.chrome"))
-+        assertNull(F7GameModeRules.rolesHeldByAsking(asked.removeSuffix("$end\n"), "com.android.chrome"))
-+        assertNull(F7GameModeRules.rolesHeldByAsking("#android.app.role.BROWSER\ncom.android.chrome\n$end\n", "com.android.chrome"))
++        assertTrue(script, script.contains("echo '#android.app.role.BROWSER'; cmd role get-role-holders --user 0 android.app.role.BROWSER 2>&1; echo \"=rc \$?\"") && script.endsWith("echo '$end'"))
++        fun asked(answer: (String) -> String) = F7GameModeRules.USER_ROLES.joinToString("") { "#$it\n" + answer(it) + "\n" } + "$end\n"
++        val good = asked { if (it.endsWith(".BROWSER") || it.endsWith(".WALLET")) "com.android.chrome\n$ok" else if (it.endsWith(".NOTES")) ok else "com.other.app\n$ok" }
++        assertEquals(listOf("android.app.role.BROWSER", "android.app.role.WALLET"), F7GameModeRules.rolesHeldByAsking(good, "com.android.chrome"))
++        assertEquals(emptyList<String>(), F7GameModeRules.rolesHeldByAsking(good, "com.android.vending"))
++        assertNull(F7GameModeRules.rolesHeldByAsking(good.removeSuffix("$end\n"), "com.android.chrome"))
++        assertNull(F7GameModeRules.rolesHeldByAsking("#android.app.role.BROWSER\ncom.android.chrome\n$ok\n$end\n", "com.android.chrome"))
++        // ten questions that all failed quietly, or all came back empty, are not "holds none"
++        assertNull(F7GameModeRules.rolesHeldByAsking(asked { "" }, "com.x.y"))
++        assertNull(F7GameModeRules.rolesHeldByAsking(asked { ok }, "com.x.y"))
++        assertNull(F7GameModeRules.rolesHeldByAsking(asked { "=rc 255" }, "com.x.y"))
++        // one question failed: no reading
++        assertNull(F7GameModeRules.rolesHeldByAsking(asked { if (it.endsWith(".WALLET")) "Error: something\n=rc 255" else "com.other.app\n$ok" }, "com.x.y"))
 +    }
 +
 +    @Test
@@ -2401,6 +3110,15 @@ index 0000000..7d32f45
 +        assertEquals("", F7GameModeRules.decode("com.x.y;ops=allow reboot")!!.ops)
 +        assertEquals(listOf("android.app.role.SMS"), F7GameModeRules.decode("com.x.y;off;roles=android.app.role.SMS,rm -rf,")!!.roles)
 +        assertEquals(0L, F7GameModeRules.decode("com.x.y;off;sent=soon")!!.sentAt)
++        // names and values are plain ASCII: a letter from another alphabet is not a letter here
++        assertEquals("", F7GameModeRules.decode("com.x.y;ops=\uFF41\uFF4C\uFF4C\uFF4F\uFF57")!!.ops)
++        assertTrue(F7GameModeRules.decode("com.x.y;roles=\uFF41.\uFF42")!!.roles.isEmpty())
++        assertNull(F7GameModeRules.decode("com.\u0445.y;off"))
++        for (bad in listOf(".", "..", "com..x", ".com.x", "com.x.", "-n", "1com.x", "com.x.y\n", " com.x.y", "")) {
++            assertFalse(bad, F7GameModeRules.isPackage(bad))
++            assertTrue(bad, F7GameModeRules.never(bad))
++        }
++        for (good in listOf("android", "com.x.y", "com.sec.android.app.SecSetupWizard", "com.a_b.c1")) assertTrue(good, F7GameModeRules.isPackage(good))
 +    }
 +
 +    @Test
@@ -2516,12 +3234,58 @@ index 0000000..7d32f45
 +    }
 +
 +    @Test
-+    fun anAppThatIsGoneLeavesTheRecord() {
-+        val records = listOf(F7GameModeRules.Change("com.gone.app", off = true), F7GameModeRules.Change("com.android.vending", off = true))
-+        assertEquals(listOf(records[0]), F7GameModeRules.uninstalled(records, mapOf("com.android.vending" to 10_303)))
++    fun anAppThatIsGoneLeavesTheRecordAndOneOnRecordAsSwitchedOffNotOnAListAlone() {
++        val held = F7GameModeRules.Change("com.gone.app", ops = "allow", bucket = "30")
++        val off = F7GameModeRules.Change("com.samsung.android.oneconnect", ops = "allow", off = true)
++        val there = F7GameModeRules.Change("com.android.vending", ops = "allow")
++        val records = listOf(held, off, there)
++        val list = mapOf("android" to 1000, "com.android.vending" to 10_303)
++        // nothing switched off on record: gone when a whole list lacks the app
++        assertEquals(setOf("com.gone.app"), F7GameModeRules.gone(records, list))
 +        // the installed apps unread: nobody is taken for gone
-+        assertTrue(F7GameModeRules.uninstalled(records, emptyMap()).isEmpty())
-+        assertTrue(F7GameModeRules.uninstalled(records, null).isEmpty())
++        assertTrue(F7GameModeRules.gone(records, null).isEmpty())
++        // on record as switched off: its absence from the list is never enough, whatever else is known...
++        val unknown = "Error: java.lang.IllegalArgumentException: Unknown package: com.samsung.android.oneconnect"
++        assertFalse(off.pkg in F7GameModeRules.gone(records, list))
++        // ...not `pm enable`'s "Unknown package" by itself, not a second list by itself, not a second list that was not read
++        assertFalse(off.pkg in F7GameModeRules.gone(records, list, mapOf(off.pkg to unknown)))
++        assertFalse(off.pkg in F7GameModeRules.gone(records, list, emptyMap(), list))
++        assertFalse(off.pkg in F7GameModeRules.gone(records, list, mapOf(off.pkg to unknown), null))
++        // ...not when `pm enable` said anything else: no answer, another error, another app's name, or that it is enabled
++        for (answer in listOf(null, "", "Error: java.lang.SecurityException: Shell cannot change component state", "Error: Unknown package: com.samsung.android.oneconnect2",
++            "Unknown package: com.samsung.android", "Package com.samsung.android.oneconnect new state: enabled")) {
++            assertFalse("$answer", off.pkg in F7GameModeRules.gone(records, list, mapOf(off.pkg to answer), list))
++        }
++        // ...and not when the second list holds it after all
++        assertFalse(off.pkg in F7GameModeRules.gone(records, list, mapOf(off.pkg to unknown), list + (off.pkg to 10_301)))
++        // only all three together: missing from a whole list, `pm enable` knows no such package, missing from a second whole list
++        assertEquals(setOf("com.gone.app", off.pkg), F7GameModeRules.gone(records, list, mapOf(off.pkg to unknown), list))
++        assertTrue(F7GameModeRules.unknownPackage(unknown, off.pkg))
++        assertFalse(F7GameModeRules.unknownPackage(unknown, "com.samsung.android"))
++
++        // what a give back keeps: the app that is gone leaves whole; the one that was only missing from a list stays as it is
++        val reads = F7GameModeRules.Reads(enabled = setOf("com.android.vending"), opsBack = setOf("com.android.vending"), gone = setOf("com.gone.app"))
++        assertEquals(listOf(off), F7GameModeRules.giveBackResult(records, reads))
++    }
++
++    @Test
++    fun thisAppsOwnProtectionLeavesTheRecordOnARead() {
++        val me = "app.gamenative.f7"
++        assertTrue(F7GameModeRules.unlistCommand(me).startsWith("cmd deviceidle whitelist -$me 2>&1; echo '#list'; cmd deviceidle whitelist 2>&1; "))
++        assertTrue(F7GameModeRules.unlisted("Removed: $me\n#list\nsystem-excidle,com.android.providers.downloads,10085\nuser,com.example.kept,10234\n$ok\n$end\n", me))
++        // still on the list; the time limit ("" comes back); no answer; the list command failed
++        assertFalse(F7GameModeRules.unlisted("#list\nsystem,com.x,10085\nuser,$me,10400\n$ok\n$end\n", me))
++        assertFalse(F7GameModeRules.unlisted("", me))
++        assertFalse(F7GameModeRules.unlisted(null, me))
++        assertFalse(F7GameModeRules.unlisted("Removed: $me\n#list\ncmd: Can't find service: deviceidle\n=rc 20\n$end\n", me))
++        assertFalse(F7GameModeRules.unlisted("Removed: $me\n#list\nsystem,com.x,10085\n$ok\n", me))
++        val back = F7GameModeRules.bucketBackCommand(me, "working_set", 0)
++        assertTrue(back, back.startsWith("am set-standby-bucket --user 0 $me working_set 2>&1; echo '#bucket'; am get-standby-bucket --user 0 $me 2>&1; "))
++        assertTrue(F7GameModeRules.bucketRead("#bucket\n10\n$ok\n$end\n"))
++        assertFalse(F7GameModeRules.bucketRead("#bucket\nError: Unknown package\n$ok\n$end\n"))
++        assertFalse(F7GameModeRules.bucketRead("#bucket\n10\n=rc 255\n$end\n"))
++        assertFalse(F7GameModeRules.bucketRead(""))
++        assertFalse(F7GameModeRules.bucketRead(null))
 +    }
 +
 +    @Test
@@ -2542,17 +3306,37 @@ index 0000000..7d32f45
 +        val mirror = F7GameModeRules.mirrorText(listOf("com.b.c", "com.a.b"), 0)
 +        assertTrue(mirror, mirror.contains("adb shell pm enable --user 0 com.a.b\nadb shell pm enable --user 0 com.b.c\n"))
 +        assertEquals(listOf("com.a.b", "com.b.c"), F7GameModeRules.mirrorRead(mirror))
-+        assertTrue(F7GameModeRules.mirrorRead("adb shell pm enable --user 0 nodots\nadb shell rm -rf /sdcard\nsomething else\n").isEmpty())
-+        // the one-time notice names the app, the command and the switch
-+        val first = F7GameModeRules.firstOffText("com.android.vending", 0)
-+        assertTrue(first, first.contains("com.android.vending") && first.contains("adb shell pm enable --user 0 com.android.vending") && first.contains("home-screen widget") && first.contains("switch off a heavy app"))
++        assertTrue(F7GameModeRules.mirrorRead("adb shell pm enable --user 0 nodots\nadb shell rm -rf /sdcard\nsomething else\nadb shell pm enable --user 0 com.x.y; reboot\nadb shell pm enable --user 0 ..\n").isEmpty())
++        // A file names apps, not what this app did: it is only ever read to tell the owner, and the text says so.
++        val found = F7GameModeRules.mirrorFoundText(listOf("com.b.c", "com.a.b"), 0)
++        assertTrue(found, found.contains("com.a.b, com.b.c") && found.contains("switches on only what is on its own record") && found.contains("adb shell pm enable --user 0 com.a.b"))
++        // the one-time notice names the app, the command, the widget and the switch
++        val first = F7GameModeRules.firstOffText("com.samsung.android.oneconnect", 0)
++        assertTrue(first, first.contains("com.samsung.android.oneconnect") && first.contains("adb shell pm enable --user 0 com.samsung.android.oneconnect") &&
++            first.contains("widget") && first.contains("put it back by hand") && first.contains(F7GameModeRules.OFF_ROW))
++    }
++
++    @Test
++    fun theOwnerReadsWhatSwitchingOffCostsBeforeTurningItOn() {
++        val text = F7GameModeRules.optInText(0)
++        // what can be lost for good, where that was read, and that this phone's own Android was not checked
++        assertTrue(text, text.contains("removes that app's widgets from the home screen") && text.contains("does not bring them back"))
++        assertTrue(text, text.contains("Android 16") && text.contains("LineageOS 23") && text.contains("One UI") && text.contains("not checked"))
++        // that it is off unless turned on, and what happens without it
++        assertTrue(text, text.contains("off unless you turn it on") && text.contains("stopped again each time"))
++        // who is never switched off
++        assertTrue(text, text.contains("Play Store") && text.contains("holds a role") && text.contains("had on the screen"))
++        // the way back: by itself, by the menu, by hand on the phone, from a computer, and off again
++        assertTrue(text, text.contains("when the session ends") && text.contains("give back now") && text.contains("Settings › Apps › the app › Enable") &&
++            text.contains("adb shell pm enable --user 0 NAME") && text.contains("Turn this off again"))
++        assertTrue(F7GameModeRules.OFF_ROW.contains("can remove its widgets"))
 +    }
 +}
 diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-index 59b9b45..c91f085 100644
+index 59b9b45..462192c 100644
 --- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
 +++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
-@@ -196,6 +196,10 @@ class F7GamescopeRulesTest {
+@@ -196,6 +196,12 @@ class F7GamescopeRulesTest {
          assertEquals(spill, F7GamescopeRules.cacheBuildId("28ee792b413acc13c7f91d0de5028dc31253f59a", null))
          // F7mem3 (F7mem2 plus a log of slow GPU submits, imported by hand, 1.4.24): the same pin again
          assertEquals(spill, F7GamescopeRules.cacheBuildId("D06260A231CD0FBF8619F12575468A7CA5D8A9FD", null))
@@ -2560,6 +3344,8 @@ index 59b9b45..c91f085 100644
 +        assertEquals(spill, F7GamescopeRules.cacheBuildId("5bc20ca2195912c25ae7c1813f14479c429ba682", null))
 +        // Banners-AIO F7mem5 (1.4.25): the same pin again
 +        assertEquals(spill, F7GamescopeRules.cacheBuildId("81a0054b3b696613c70f1a02f38e1bc538e2485f", null))
++        // F7mem6census (1.4.25; a census of compute shaders in the log, nothing else): the same pin again
++        assertEquals(spill, F7GamescopeRules.cacheBuildId("a5f78ea12faf7a9425ee09248bc01ff2f70f1d7a", null))
          assertEquals("dfe40331ecc65008054c0191e8983465d53904cb", F7GamescopeRules.cacheBuildId("dfe40331ecc65008054c0191e8983465d53904cb", null))
          assertEquals("0123abcd", F7GamescopeRules.cacheBuildId("dfe40331", "{ \"tuBuildId\" : \"0123ABCD\" }"))
          assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))

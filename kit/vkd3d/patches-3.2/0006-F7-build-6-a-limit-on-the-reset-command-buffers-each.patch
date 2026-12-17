@@ -1,0 +1,161 @@
+From c517a2275a2d2a84acffcff797005283ca34c429 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 04:15:54 +0000
+Subject: [PATCH] F7: build 6: a limit on the reset command buffers each
+ allocator keeps, and a count of allocators
+
+VKD3D_F7_CMD_RECYCLE=<n> keeps at most n reset command buffers in each
+command allocator's pool (upstream keeps 256) and trims the pool after
+freeing the rest, so the driver gets their command-stream memory back:
+Mesa keeps a freed command buffer, with its memory, on the pool's free
+list until the pool is trimmed or destroyed. Unset, nothing changes.
+Each new high of 16, 32, 64 ... allocators alive is logged at ERR.
+---
+ libs/vkd3d/command.c      | 64 ++++++++++++++++++++++++++++++++++++++-
+ libs/vkd3d/device.c       |  2 +-
+ libs/vkd3d/vulkan_procs.h |  1 +
+ 3 files changed, 65 insertions(+), 2 deletions(-)
+
+diff --git a/libs/vkd3d/command.c b/libs/vkd3d/command.c
+index c97af6a..68663ff 100644
+--- a/libs/vkd3d/command.c
++++ b/libs/vkd3d/command.c
+@@ -2503,12 +2503,47 @@ static void d3d12_command_allocator_free_vk_command_buffer(
+         pool->pending.command_buffers[pool->pending.command_buffer_count++] = vk_command_buffer;
+ }
+ 
++/* F7 build 6: VKD3D_F7_CMD_RECYCLE=<n> keeps at most n reset command buffers in each command allocator's
++ * pool (upstream keeps 256) and trims the pool after freeing the rest, so the driver gets their memory back:
++ * Mesa's runtime keeps a freed command buffer, with its command-stream memory, on the pool's free list until
++ * the pool is trimmed or destroyed. Unset, nothing changes. Also counts the allocators alive, at ERR. */
++static LONG vkd3d_f7_allocators_alive, vkd3d_f7_allocators_high;
++static uint32_t vkd3d_f7_cmd_freed;
++
++static int vkd3d_f7_cmd_recycle_limit(void)
++{
++    static int limit = -2;
++    char env[16];
++    long v;
++
++    if (limit == -2)
++    {
++        v = -1;
++        if (vkd3d_get_env_var("VKD3D_F7_CMD_RECYCLE", env, sizeof(env)) && env[0])
++        {
++            v = strtol(env, NULL, 0);
++            if (v < 0)
++                v = -1;
++            else if (v > 65536)
++                v = 65536;
++        }
++        if (v >= 0)
++            ERR("F7: command allocators keep at most %ld reset command buffers each (VKD3D_F7_CMD_RECYCLE) and trim their pools.\n", v);
++        limit = (int)v;
++    }
++
++    return limit;
++}
++
+ static HRESULT d3d12_command_allocator_reset_command_pool(
+         struct d3d12_device *device,
+         struct d3d12_command_allocator_command_pool *pool)
+ {
+     const struct vkd3d_vk_device_procs *vk_procs = &device->vk_procs;
+-    const size_t recycled_command_list_limit = 256;
++    const int f7_limit = vkd3d_f7_cmd_recycle_limit();
++    const size_t recycled_command_list_limit = f7_limit >= 0 ? (size_t)f7_limit : 256;
++    bool f7_freed = false;
++    uint32_t f7_total, f7_added;
+     VkResult vr;
+ 
+     if (!pool->vk_command_pool)
+@@ -2532,6 +2567,15 @@ static HRESULT d3d12_command_allocator_reset_command_pool(
+         VK_CALL(vkFreeCommandBuffers(device->vk_device, pool->vk_command_pool,
+                 pool->recycled.command_buffer_count - recycled_command_list_limit,
+                 pool->recycled.command_buffers + recycled_command_list_limit));
++        if (f7_limit >= 0)
++        {
++            f7_added = (uint32_t)(pool->recycled.command_buffer_count - recycled_command_list_limit);
++            f7_total = vkd3d_atomic_uint32_add(&vkd3d_f7_cmd_freed, f7_added, vkd3d_memory_order_relaxed);
++            f7_freed = true;
++            /* Once each time the total passes a power of two, from 1,024. */
++            if (f7_total >= 1024 && ((f7_total - f7_added) ^ f7_total) > f7_total - f7_added)
++                ERR("F7: %u reset command buffers freed past the limit so far.\n", f7_total);
++        }
+         pool->recycled.command_buffer_count = recycled_command_list_limit;
+     }
+ 
+@@ -2542,6 +2586,10 @@ static HRESULT d3d12_command_allocator_reset_command_pool(
+         return hresult_from_vk_result(vr);
+     }
+ 
++    /* F7 build 6: the buffers freed above sit on Mesa's free list with their memory until a trim. */
++    if (f7_freed)
++        VK_CALL(vkTrimCommandPool(device->vk_device, pool->vk_command_pool, 0));
++
+     return S_OK;
+ }
+ 
+@@ -2776,6 +2824,7 @@ static ULONG d3d12_command_allocator_dec_ref(struct d3d12_command_allocator *all
+ 
+         d3d_destruction_notifier_free(&allocator->destruction_notifier);
+         vkd3d_private_store_destroy(&allocator->private_store);
++        InterlockedDecrement(&vkd3d_f7_allocators_alive);
+ 
+         if (allocator->current_command_list)
+             d3d12_command_list_allocator_destroyed(allocator->current_command_list);
+@@ -2809,6 +2858,9 @@ static ULONG d3d12_command_allocator_dec_ref(struct d3d12_command_allocator *all
+                             allocator->primary_pool.recycled.command_buffers));
+ 
+                     VK_CALL(vkResetCommandPool(device->vk_device, allocator->primary_pool.vk_command_pool, 0));
++                    /* F7 build 6: a cached pool keeps no freed command buffers' memory. */
++                    if (vkd3d_f7_cmd_recycle_limit() >= 0)
++                        VK_CALL(vkTrimCommandPool(device->vk_device, allocator->primary_pool.vk_command_pool, 0));
+ 
+                     device->cached_command_allocators[device->cached_command_allocator_count].vk_command_pool =
+                             allocator->primary_pool.vk_command_pool;
+@@ -3231,6 +3283,16 @@ HRESULT d3d12_command_allocator_create(struct d3d12_device *device,
+ 
+     TRACE("Created command allocator %p.\n", object);
+ 
++    /* F7 build 6: each new high of 16, 32, 64 ... allocators alive, once. */
++    {
++        LONG alive = InterlockedIncrement(&vkd3d_f7_allocators_alive);
++        if (alive >= 16 && !(alive & (alive - 1)) && alive > vkd3d_f7_allocators_high)
++        {
++            vkd3d_f7_allocators_high = alive;
++            ERR("F7: %d command allocators alive (a new high).\n", (int)alive);
++        }
++    }
++
+     *allocator = object;
+ 
+     return S_OK;
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 7435a4c..2996905 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10463,7 +10463,7 @@ static void d3d12_device_f7_ray_query_policy(struct d3d12_device *device)
+         device->workarounds.quirks.global_quirks |= VKD3D_SHADER_QUIRK_STUB_RAY_QUERY;
+ 
+     /* F7 build 4: at ERR, as GameNative runs VKD3D-Proton at VKD3D_DEBUG=err and an INFO line never shows. */
+-    ERR("F7: build 3.2-f7host5, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
++    ERR("F7: build 3.2-f7host6, mesh shader tier %#x (mesh %u, task %u), barycentrics %s, ray_query=%u, ray tracing tier %#x, stub_rayquery %s, relax_wave_size %s, heap0 %"PRIu64" MiB, host memory import %s.\n",
+             device->d3d12_caps.options7.MeshShaderTier,
+             device->device_info.mesh_shader_features.meshShader ? 1u : 0u,
+             device->device_info.mesh_shader_features.taskShader ? 1u : 0u,
+diff --git a/libs/vkd3d/vulkan_procs.h b/libs/vkd3d/vulkan_procs.h
+index af2a893..0ec8916 100644
+--- a/libs/vkd3d/vulkan_procs.h
++++ b/libs/vkd3d/vulkan_procs.h
+@@ -187,6 +187,7 @@ VK_DEVICE_PFN(vkQueueSubmit2)
+ VK_DEVICE_PFN(vkQueueWaitIdle)
+ VK_DEVICE_PFN(vkResetCommandBuffer)
+ VK_DEVICE_PFN(vkResetCommandPool)
++VK_DEVICE_PFN(vkTrimCommandPool)
+ VK_DEVICE_PFN(vkResetDescriptorPool)
+ VK_DEVICE_PFN(vkResetEvent)
+ VK_DEVICE_PFN(vkResetFences)
+-- 
+2.43.0
+

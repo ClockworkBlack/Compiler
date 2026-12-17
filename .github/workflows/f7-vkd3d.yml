@@ -8,6 +8,8 @@ name: F7 VKD3D-Proton build
 #                          with its dxil-spirv half in patches-3.2/dxil-spirv/, applied inside that submodule;
 #                          build 4 (15 Dec): mesh shaders without barycentrics for LARP, a reason before each E_INVALIDARG
 #                          build 5 (16 Dec): host memory (OpenExistingHeapFromAddress) is imported or the call fails
+#                          build 6 (17 Dec): VKD3D_F7_CMD_RECYCLE, a limit on the reset command buffers each allocator keeps;
+#                          inputs pin_build_* keep an earlier build's vkd3d_build, so its saved pipeline blobs load
 # vkd3d-proton is LGPL-2.1-or-later; the exact patches and the upstream commit go with every package
 # (artifact "source", and the prerelease). A test build: nothing here has run on the phone.
 
@@ -24,10 +26,16 @@ on:
         default: "patches-3.2"
       label:
         description: "a word for the package names and versionName"
-        default: "f7host5"
+        default: "f7host6"
       version_code:
         description: "versionCode in profile.json"
-        default: "9324"
+        default: "9326"
+      pin_build_x64:
+        description: "Pin the x64 build's vkd3d_build (an earlier build's, as its d3d12core.dll holds it: 15 hex digits of the commit, and a 0 after them when the tree was dirty, as the patched dxil-spirv submodule makes it) so the pipeline blobs saved with it still load. Build 5's: 103f65795a857990; \"none\" for no pin"
+        default: "103f65795a857990"
+      pin_build_arm64x:
+        description: "The same for the ARM64X build. Build 5's: a2ef039064268740; \"none\" for no pin"
+        default: "a2ef039064268740"
       publish_release:
         description: "Also attach both .wcp files to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -39,8 +47,10 @@ permissions:
 env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
-  LABEL: ${{ inputs.label || 'f7host5' }}
-  CODE: ${{ inputs.version_code || '9324' }}
+  LABEL: ${{ inputs.label || 'f7host6' }}
+  CODE: ${{ inputs.version_code || '9326' }}
+  PIN_X64: ${{ inputs.pin_build_x64 || '103f65795a857990' }}
+  PIN_ARM64X: ${{ inputs.pin_build_arm64x || 'a2ef039064268740' }}
 
 jobs:
   build:
@@ -71,6 +81,21 @@ jobs:
           fi
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/$PATCHES/*.patch
           git log --oneline -3
+          PIN="$PIN_X64"
+          # vkd3d_build (the patched commit's hash) stamps every pipeline blob, and a blob from another build is
+          # refused (D3D12_ERROR_DRIVER_VERSION_MISMATCH): pin it to an earlier build's to keep that build's blobs.
+          [ "$PIN" = none ] && PIN=
+          if [ -n "$PIN" ]; then
+            echo "$PIN" | grep -Eqx '[0-9a-f]{15,16}' || { echo "pin must be 15 or 16 hex digits"; exit 1; }
+            python3 - "$PIN" <<'PY'
+          import sys
+          s = open("meson.build").read()
+          old = "command : ['git', 'describe', '--always', '--exclude=*', '--abbrev=15', '--dirty=0'],"
+          assert s.count(old) == 1, "vkd3d_build's vcs_tag line moved"
+          open("meson.build", "w").write(s.replace(old, "command : ['echo', '%s']," % sys.argv[1]))
+          PY
+            echo "vkd3d_build pinned to $PIN"
+          fi
 
       - name: Build x64
         working-directory: vkd3d
@@ -79,6 +104,8 @@ jobs:
             -Dc_args=-DPATHCCH_NONE=0 --prefix "$PWD/../out" build.64
           ninja -C build.64 install
           find ../out -name '*.dll' -exec ls -l {} +
+          cat build.64/vkd3d_build.h
+          if [ -n "$PIN_X64" ] && [ "$PIN_X64" != none ]; then grep -q "0x$PIN_X64;" build.64/vkd3d_build.h; fi
 
       - name: Pack the .wcp
         run: |
@@ -153,6 +180,21 @@ jobs:
           fi
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/vkd3d/$PATCHES/*.patch
           git log -1 --format='%H %cd %s' | tee ../upstream.txt
+          PIN="$PIN_ARM64X"
+          # vkd3d_build (the patched commit's hash) stamps every pipeline blob, and a blob from another build is
+          # refused (D3D12_ERROR_DRIVER_VERSION_MISMATCH): pin it to an earlier build's to keep that build's blobs.
+          [ "$PIN" = none ] && PIN=
+          if [ -n "$PIN" ]; then
+            echo "$PIN" | grep -Eqx '[0-9a-f]{15,16}' || { echo "pin must be 15 or 16 hex digits"; exit 1; }
+            python3 - "$PIN" <<'PY'
+          import sys
+          s = open("meson.build").read()
+          old = "command : ['git', 'describe', '--always', '--exclude=*', '--abbrev=15', '--dirty=0'],"
+          assert s.count(old) == 1, "vkd3d_build's vcs_tag line moved"
+          open("meson.build", "w").write(s.replace(old, "command : ['echo', '%s']," % sys.argv[1]))
+          PY
+            echo "vkd3d_build pinned to $PIN"
+          fi
 
       - name: Build ARM64X and x86
         working-directory: vkd3d
@@ -166,6 +208,8 @@ jobs:
           }
           build arm64x build-arm64x.txt
           build x86 build-win32.txt
+          cat build.arm64x/vkd3d_build.h
+          if [ -n "$PIN_ARM64X" ] && [ "$PIN_ARM64X" != none ]; then grep -q "0x$PIN_ARM64X;" build.arm64x/vkd3d_build.h; fi
           find ../out -name '*.dll' -exec ls -l {} +
 
       - name: Check the machine types
