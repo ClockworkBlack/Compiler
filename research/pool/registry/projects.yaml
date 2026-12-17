@@ -394,6 +394,36 @@ projects:
     keywords: [mesh, barycentrics, Vulkan, Proton, Wine, vkd3d, frame generation, FSR, Turnip, Adreno]
     why: "A fallback for GPUs without mesh shaders would change what the owner can try in GameNative F7 (staged AOL1)."
 
+  - id: victory-rx580
+    name: victory-rx580 ("Old Wolf", a VIctory fork for GPUs without mesh shaders and for shared-memory GPUs)
+    forge: github
+    repo: bymsec/victory-rx580
+    tier: c
+    learned:
+      - "docs/IGPU.md and crates/victory-gpu/src/inplace.rs at 533901a: single copy for GPUs that share system RAM (VICTORY_XMEM_COMMIT, VICTORY_INPLACE, VICTORY_INPLACE_VIEWS, VICTORY_INPLACE_SECTIONS_MB 512), with OpenExistingHeapFromAddress, OpenExistingHeapFromAddress1 and OpenExistingHeapFromFileMapping; process RAM 12.9 to about 10.8 GB on a 16 GB Vega 6 laptop (staged MRD21, MRD22, 17 Dec 2026). gh api is refused for it from these sessions; git clone works."
+    keywords: [VIctory, inplace, OpenExistingHeapFromAddress, iGPU, shared memory, single copy, mesh emulation]
+    why: "The working reference for the runner's single copy (report P3) on a shared-memory GPU."
+
+  - id: victory-linux
+    name: victory-linux (VIctory under Wine on Linux)
+    forge: github
+    repo: bordersky/victory-linux
+    tier: c
+    learned:
+      - "Its README (17 Dec 2026): about 13,000 VirtualQuery calls a frame on Wine's virtual_mutex (no MemoryRegionInformationEx), and seconds a frame from wineserver's list of mapped views (Wine bug 60868, CachyOS/wine-cachyos PR 50) (staged MRD23)."
+    keywords: [VIctory, Wine, Proton, wineserver, VirtualQuery, 60868, vkd3d-proton]
+    why: "Wine-side costs of this runtime family that F7 Wine may share."
+
+  - id: 3r1-native-metal
+    name: 3r1 Native Metal (a native ARM64 engine for Apple Silicon)
+    forge: github
+    repo: fabriziodee/3r1-Native-Metal
+    tier: c
+    learned:
+      - "Its README (V48.0, 6 Dec 2026): from BareMetalVI (GPL-3.0); one free-roam sample at 3.49 fps with 16.38 GB app and 13.80 GB Metal on an M1 Max 32 GB (staged MRD24)."
+    keywords: [ARM64, native, Metal, Apple Silicon, unified memory, BareMetalVI]
+    why: "The only native ARM64 route found; it shows what a native engine costs in memory on unified memory."
+
   - id: samsung-sm8750-kernel-s25plus
     name: Samsung Galaxy S25+ kernel source (SM8750, a mirror)
     forge: github
