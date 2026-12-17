@@ -73,7 +73,7 @@ jobs:
           git add -A
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com commit -q -m "vodka-legacy v0.8.5 source, as its prepare script makes it"
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am "$GITHUB_WORKSPACE"/compiler/kit/xbox-series/runner/patches/*.patch
-          git log --oneline | head -5
+          git log --oneline -5
 
       - name: Test the patched loader on this machine
         shell: pwsh
