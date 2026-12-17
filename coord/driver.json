@@ -1,6 +1,6 @@
 {
  "session": "driver",
- "updated": "2026-12-17T23:55Z",
+ "updated": "2026-12-18T00:00Z",
  "items": [
   {
    "id": "speckle.symptom",
@@ -266,7 +266,8 @@
     "MRD98"
    ],
    "expect": "Program-info lines name what each generator reads and its translation notes",
-   "updated": "2026-12-17T23:55Z"
+   "updated": "2026-12-18T00:00Z",
+   "next": "F7_RUNLOG=1 rides on it (the fps session's P1; changes no picture)"
   }
  ]
 }
