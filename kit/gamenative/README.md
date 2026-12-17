@@ -136,6 +136,14 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
 
+## VKD3D-Proton build 6, keeping build 5's pipelines, version 1.4.26: patch 0111 (17 Dec 2026)
+
+**Why.** The `cs` creep in GTA VI's world is command buffers made and never freed (793 to 5,464 alive in the 05:21 run, `cs` 22 to 599 MB; chain-inbox MRL35). VKD3D-Proton build 6 (kit/vkd3d, run 31) adds `VKD3D_F7_CMD_RECYCLE=<n>`, a limit on the reset command buffers each command allocator keeps (256 unless set), and a log line that counts the allocators alive. Without this patch the app keeps reinstalling build 5 at every launch.
+
+**What changes.** The app's VKD3D-Proton for the F7 runner set-ups is now `3.2-f7host6` (`f7-vkd3d-v3.2-f7host6-9326-run31`: x64 SHA-256 `1d9e928b…ca53`, ARM64X `41ac3e02…ea34`), labelled **F7 build 6**. Build 6 pins build 5's `vkd3d_build` (x64 `103f65795a857990`, ARM64X `a2ef039064268740`), so the pipeline blobs build 5 made still load; and the pipeline guard (1.4.19) now keys `pipelines/` on build 5's `d3d12core.dll` hash when it finds build 6's (`7aa1b0c6…` stands for `b2584051…`, `2d27dc20…` for `a4d1feb4…`), so changing builds does not empty the cache. Build 6 behaves as build 5 until `VKD3D_F7_CMD_RECYCLE` is set: add it under the game's menu › Edit container › Environment › **+** (Name `VKD3D_F7_CMD_RECYCLE`, Value `32`), and take it out again the same way.
+
+**Checked.** 0111 sits on 0110 (1.4.25); 63 of 63 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest and F7GameModeRulesTest (new: `vkd3dBuild6IsKeyedAsBuild5`). Nothing has run on the phone. Do not use run 29 (`…-9325-run29`): it pinned the wrong form of the build stamp (kit/vkd3d/README.md, build 6).
+
 ## The F7mem2 driver in the driver menu, version 1.4.23: patch 0108 (17 Dec 2026)
 
 **Why.** Turnip F7mem2 (kit/turnip patch 0004, f7-turnip.yml run 16) is F7mem1k with the driver's spill memory made once at its largest, about 150 MB less in GTA VI's world (kit/turnip/README.md, patch 0004). It must keep the pipelines the game made on F7spill1 and F7mem1k.
