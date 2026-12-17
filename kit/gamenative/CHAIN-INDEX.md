@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 102; in the chain: 93; not cited yet: 9.
+- Sections: 103; in the chain: 94; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -68,6 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| Game mode keeps the heavy apps down, version 1.4.25: patch 0110 (17 Dec 2026) | (by its parent section) |
 | The fed heap in place stands alone, and geometry in place only where it can be, version 1.4.24: patch 0109 (17 Dec 2026) | (by its parent section) |
 | The F7mem2 driver in the driver menu, version 1.4.23: patch 0108 (17 Dec 2026) | (by its parent section) |
 | Direct memory in two steps, back-pressure, and smaller card heaps and windows, version 1.4.22: patch 0107 (17 Dec 2026) | (by its parent section) |
