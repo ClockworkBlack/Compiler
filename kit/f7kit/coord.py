@@ -14,10 +14,10 @@ from typing import Dict, List, Optional, Tuple
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COORD = os.path.join(ROOT, "coord")
 
-TOPICS = ("speckle", "gpu", "memory", "other")
+TOPICS = ("speckle", "gpu", "memory", "pace", "other")
 KINDS = ("hypothesis", "fix", "learn", "run", "build", "rule")
 STATUSES = ("open", "lead", "ready", "testing", "confirmed", "out", "done", "failed")
-OWNERS = ("driver", "runner", "owner", "any")
+OWNERS = ("driver", "runner", "fps", "owner", "any")
 # A status order for display: live work first, settled last.
 STATUS_ORDER = {s: i for i, s in enumerate(("testing", "ready", "open", "lead", "confirmed", "done", "failed", "out"))}
 ID_RE = re.compile(r"^[a-z0-9]+(\.[a-z0-9-]+)+$")

@@ -9,6 +9,11 @@
    "does": "the Vodka Legacy runner (kit/xbox-series/runner) and its builds; the chain inbox's WL lines",
    "branch": "claude/modest-hypatia-le15pw",
    "session": "session_01SzSEKx2mjBwLSBcqpb3kbM"
+  },
+  "fps": {
+   "does": "steady frame pacing for GTA VI: which monitors, logs and switches the stack needs (research 26); the pace topic of the board",
+   "branch": "claude/hopeful-mendel-q76m7r",
+   "session": "session_01SzSEKvzZFH9UP76bdUpesX"
   }
  }
 }

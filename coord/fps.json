@@ -1,0 +1,31 @@
+{
+ "session": "fps",
+ "updated": "2026-12-17T23:50Z",
+ "items": [
+  {
+   "id": "pace.monitor-survey",
+   "kind": "learn",
+   "status": "testing",
+   "owner": "fps",
+   "title": "Which monitors, logs and switches the stack still lacks for steady frame pacing: an inventory of what exists (about 140 switches), web checks of what Android, Perfetto, Mesa, VKD3D-Proton and FEX offer without root, and a ranked list; written to research/26 section 4",
+   "evidence": [
+    "MRD88",
+    "MRD90"
+   ],
+   "updated": "2026-12-17T23:50Z"
+  },
+  {
+   "id": "pace.frame-times",
+   "kind": "learn",
+   "status": "open",
+   "owner": "fps",
+   "title": "Every frame's time in the GTA VI runs: no run of 17 Dec used the app's run log (F7_RUNLOG=1) or the frame meter, which give fps, 1 % low, 99th-percentile frame time and one bar per frame in a Gamescope session; check they work for the runner",
+   "evidence": [
+    "MRD88",
+    "MRD90"
+   ],
+   "expect": "Both work under the runner's Gamescope session with no build; wrong if the meter shows only the app's own counter (then a present timestamp in the runner)",
+   "updated": "2026-12-17T23:50Z"
+  }
+ ]
+}
