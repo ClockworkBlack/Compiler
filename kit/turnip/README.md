@@ -9,6 +9,7 @@
 | `patches/0001-ir3-spill-keep-next-use-distances-only-for-the-value.patch` | Mesa `src/freedreno/ir3/ir3_spill.c`: `next_use_start` and `next_use_end` become per-block lists of (value, distance) sorted by value, with only the finite distances; one dense scratch array per walk, reset only where written; predecessors updated by a sorted merge; `handle_live_in` looks up by binary search. Written against Mesa `3ce7068f30` (the commit Banners-AIO v27.0.0-20261215-r2 built), and applies to Mesa main of 16 Dec (`e768003f`), whose `ir3_spill.c` is the same |
 | `patches/0002-tu-kgsl-VK_EXT_external_memory_host-over-the-applica.patch` | Mesa `src/freedreno/vulkan`: the Vulkan extension `VK_EXT_external_memory_host` on KGSL, so the GPU can use memory the game already holds instead of a second copy of it (the single-copy project, below). Written against Mesa `3ce7068f30`; **not run on a device** |
 | `patches/0003-tu-a-census-of-the-driver-s-GPU-memory-by-kind.patch` | Mesa `src/freedreno/vulkan`: counts every GPU buffer the driver allocates, by kind, and writes the totals to `turnip-memory.log` in the session folder every 30 s and when spill memory grows. Diagnosis only: nothing else changes. Written against Banners-AIO r2's tree with 0001 and 0002; compiled at the desk; **not run on a device** |
+| `patches/0007-tu-a-census-of-each-shader-s-registers-waves-and-pri.patch` | Mesa `src/freedreno/vulkan`: for each shader, its registers, waves a core, private-memory stores and loads, private memory and, for compute, the workgroup size, into `turnip-memory.log`; compute shaders also under their module's debug name (VKD3D-Proton's shader hash under `VKD3D_CONFIG=debug_utils`). Logging only; **not run on a device** (below) |
 | `apply_f7.py` | Run by Banners' `build_turnip.sh` as the last `EXTRA_SCRIPT`; `git apply`s every patch here, with no fuzz |
 | `../../.github/workflows/f7-turnip.yml` | Rebuilds Banners-AIO from its tag (`e61eb3b6`), the same Mesa commit, patch and script list as its own workflow's AIO leg, NDK r29, plus `apply_f7.py`; publishes the zip to a prerelease (input `publish_release`) and to `refs/builds/f7-turnip`. The zip is never committed |
 
@@ -114,6 +115,23 @@ What to read: a `slow-exec` or finished line over 2,000 ms on the GPU means a si
 **What to read.** `live` climbing with `cs` means more command buffers: the fix is on the side that makes them (VKD3D-Proton's allocators, the game's), or a driver patch that frees a recycled buffer's streams on a releasing reset. `live` flat while `cs` climbs means each buffer holds more: a driver patch that trims the kept BO harder. `K releasing` near 0 means freed command buffers are rarely recycled through Mesa, so a releasing-reset patch would do little.
 
 **Checks at the desk.** Applies after 0001–0005 on Banners-AIO r2's tree, and on that tree with the matrix-unit patch's line added in `tu_reset_cmd_buffer` (the counter sits at the top of that function, clear of it); `libvulkan_freedreno.so` builds for a Linux host. Not run on a device.
+
+## Patch 0007: what the driver made of each shader (17 Dec, not run on the phone)
+
+**Why.** In the 05:42 UTC card-times run of 17 Dec [F7], two compute dispatches took about 700 ms of each 800–950 ms frame: the runner's programs `715da27a0501263f` (323–377 ms) and `5ff1c28eb25904c0` (328–368 ms); every draw pipeline cost 2 ms or less (chain-inbox MRD50, MRL36). A compute shader that keeps few waves on a core, or that spills to private memory, runs slowly whatever the frame draws. ir3 records both for every shader, also in the pipeline cache, and no log showed them ([research 25](../../research/25-gpu-time-on-turnip/README.md), lever 6).
+
+**What the patch does.** Lines in `turnip-memory.log` (patch 0003's file):
+- `shader uploaded <stage> key <16 hex>: …` at upload, cached pipelines included, for every shader that spills, uses private memory, keeps 4 waves a core or fewer, or has 4,096 instructions or more. Each line gives instructions (and preamble, loops), full and half registers (vec4), waves a core, private-memory stores and loads (components), private memory a fiber, sync waits, constlen and branch stack, and for compute the workgroup size and shared memory. The key is the first 8 bytes of Turnip's own shader cache key;
+- `shader of compute pipeline cs named <name> key …`: the same facts, once for each compute shader whose module has a debug name. Under `VKD3D_CONFIG=debug_utils` VKD3D-Proton 3.2 names each module it builds with its 16-digit FNV-1 hash of the shader's DXBC or DXIL (`state.c`, `d3d12_pipeline_state_create_shader_module`); on a load by module identifier there is no module, so no name;
+- `shader census: N shaders so far, …` at the first shader and every 500: how many spilled (and their stores and loads in all), how many use private memory, how many keep 4 waves or fewer.
+
+`TU_F7_SHADER_CENSUS=0` turns it off, `2` logs every shader; `TU_F7_SHADER_CENSUS_MAX` caps the per-shader lines (4,000). Logging only: the compiler and its options are unchanged, so the build ID stays pinned and the saved pipelines load.
+
+**Matching the two programs.** VKD3D-Proton's hash and the runner's 16 digits are not known to be the same hash [inferred]: if a named line carries `715da27a0501263f` or `5ff1c28eb25904c0`, they are. If not, match by shape: runner f7.7's `LARP_F7_PROGRAM_INFO` line gives each program's numthreads and group counts (the runner session's work, so Turnip does not log dispatch sizes), and the compute lines here give the workgroup size.
+
+**What to read.** For each of the two: 8 waves a core or more with no private stores or loads means registers are not the limit, so its cost is its work (group counts times the loop); few waves, or many stores and loads, means the compiler is the lever (register pressure, the spiller), which a driver change could move without touching the game.
+
+**Checks at the desk.** Applies after 0001–0006 on Banners-AIO r2's tree (its hunks are in `tu_shader.cc`, `tu_shader.h` and `tu_pipeline.cc`, clear of the matrix-unit patch's lines); `libvulkan_freedreno.so` builds and links for a Linux host, and the compiler checks the format strings. Not run on a device.
 
 ## Build record
 
