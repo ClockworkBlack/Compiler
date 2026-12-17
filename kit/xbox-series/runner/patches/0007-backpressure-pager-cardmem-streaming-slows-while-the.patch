@@ -1,0 +1,1156 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 01:05:00 +0000
+Subject: [PATCH] backpressure, pager, cardmem: streaming slows while the phone
+ swaps in, by variable (F7)
+
+Off unless LARP_F7_BACKPRESSURE=1 and LARP_F7_PRESSURE_FILE names a file.
+With either unset nothing changes: no thread is started and no file is
+looked at.
+
+Why: on the Fold 7 the title's data does not fit in memory while its
+world loads. On 16 Dec the frame rate fell to 0.4 fps in the seconds the
+swap-ins began, each world frame pulled a median 423 MB back from
+compressed swap, and the kernel ended the game after about 340 s. Nothing
+in the layer sees that coming: the card's figures do not move with it and
+the phone's available memory never fell under 600 MB. The rate of
+swap-ins rose first, and only the app that starts the layer can read it.
+
+The app replaces the file about once a second (a temporary file renamed
+over it) with one line:
+
+  v1 seq=<n> age_ms=0 level=<0..3> swapin_mbs=<n> swapout_mbs=<n> refault_file_mbs=<n> avail_mb=<n>
+
+A thread of its own (larp-f7-backpressure) reads it once a second and
+publishes the level in an atomic; no frame and no streaming thread ever
+touches the file. Fields it does not know are passed over. A line that
+does not begin "v1 " or has no seq or no level of 0 to 3 is ignored and
+counted. A missing, empty or unreadable file is no news, never an error.
+A seq that has not changed for 3 s is level 0, and the first line seen
+only sets the seq to compare with, so a file left behind by an earlier
+run can never hold the title back.
+
+What a level holds back, each step with something the layer already does
+for a card that is full:
+
+  level 1: the streaming pressure is at least 2;
+  level 2: at least 3, the streaming pool's elastic budget does not rise
+           for a new scene, and a hand-out of streamed memory that
+           succeeded waits 1 ms a 64 KiB, 10 ms at most, 250 ms in all
+           for the hand-outs of one second;
+  level 3: at least 4, the budget as at 2, and a hand-out waits 1 ms a
+           32 KiB, 20 ms at most, 500 ms in all in a second.
+
+Nothing is refused and no budget goes under the title's own or under
+what the pool holds: a refused hand-out is retried by the title tens of
+thousands of times a frame, and a pool held too small stalls a load for
+good. The waits come after the title's lock and the allocator's are let
+go, where the refusals' backoff already sleeps, and none is made while
+the title holds its streaming pause. LARP_F7_BACKPRESSURE_PACE_MS (0 to
+50, default 20) sets the longest wait; 0 keeps the first two steps and
+takes the waits out, to tell them apart in a run.
+
+Each change of level is logged once:
+
+  back-pressure: level N (swap-in X MB/s, available Y MB): <what it holds back>
+
+and the first use says:
+
+  back-pressure: streaming slows when the phone swaps in (LARP_F7_BACKPRESSURE=1, untested)
+
+The session watch's line gains, while this is on, the level, the seconds
+spent at each level, the hand-outs that waited and for how long, those
+let through in the streaming pause, the frames the floor was raised and
+the budget held, and the looks that found no line.
+
+The three variables join the launch manifest's runtime-only list, so
+setting them does not make a warm start describe its pipelines again.
+
+Untested on the phone. The parser, the rule for a seq that stands still,
+what each level holds back, the bounds of the waits and the lines are
+covered by tests named f7_backpressure_*, which also step the streaming
+pressure and the elastic budget's own code with the floors and the
+target this gives them.
+---
+ crates/larp-gpu/src/backpressure.rs      | 861 +++++++++++++++++++++++
+ crates/larp-gpu/src/cardmem.rs           |  35 +-
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pager.rs             |  46 ++
+ crates/larp-gpu/src/pipeline/manifest.rs |   5 +
+ crates/larp-gpu/src/sessionwatch.rs      |   6 +-
+ 6 files changed, 952 insertions(+), 3 deletions(-)
+ create mode 100644 crates/larp-gpu/src/backpressure.rs
+
+diff --git a/crates/larp-gpu/src/backpressure.rs b/crates/larp-gpu/src/backpressure.rs
+new file mode 100644
+index 0000000..221d072
+--- /dev/null
++++ b/crates/larp-gpu/src/backpressure.rs
+@@ -0,0 +1,861 @@
++//! F7: back-pressure from the phone. The app that starts the layer says how
++//! hard the phone is paging, and the layer slows the streaming in of new
++//! data while it is.
++//!
++//! **Why.** On a Galaxy Z Fold 7 (16 GB shared by the CPU and the GPU) the
++//! title's data does not fit in memory while its world loads, and the
++//! kernel keeps part of it in compressed swap. On 16 Dec 2026 the menus
++//! held 30 fps while 230 to 290 MB/s went out to swap; the frame rate fell
++//! to 0.4 fps in the seconds the swap-ins began, each world frame pulled a
++//! median 423 MB back, and after 340 s the kernel ended the game. Nothing
++//! in the layer saw it coming: the card's figures do not move with it, and
++//! the phone's available memory never fell under 600 MB (601 at its
++//! lowest), so a mark on it never acted. The rate of swap-ins is what rose
++//! first, and only the app can read it.
++//!
++//! **The file.** `LARP_F7_BACKPRESSURE=1` turns this on, and
++//! `LARP_F7_PRESSURE_FILE` names a file (its Windows path) the app replaces
++//! about once a second, a temporary file renamed over it, with one line:
++//!
++//! `v1 seq=<n> age_ms=0 level=<0..3> swapin_mbs=<n> swapout_mbs=<n> refault_file_mbs=<n> avail_mb=<n>`
++//!
++//! Fields this does not know are passed over. A line that does not begin
++//! `v1 ` or has no `seq` or no `level` of 0 to 3 is ignored and counted
++//! ([`parse_line`]). The app works the level out over three seconds: 0
++//! with swap-in under 30 MB/s and 1,500 MB or more available, 1 from 30
++//! MB/s or under 1,500 MB, 2 from 100 MB/s or under 900 MB, 3 from 200 MB/s
++//! or under 600 MB. A `seq` that has not changed for [`STALE_MS`] means the
++//! app stopped writing, and the level is then 0 ([`Tracker`]): a file left
++//! behind can never hold the title back. The first line seen only sets the
++//! `seq` to compare with, for the same reason.
++//!
++//! **The reader** is a thread of its own ([`run`]) that looks at the file
++//! once a second and publishes the level in an atomic. No frame and no
++//! streaming thread ever touches the file. A look that fails, or finds the
++//! file empty or missing, is no news, never an error.
++//!
++//! **What a level holds back** ([`action`]), each step using something the
++//! layer already does for a card that is full:
++//!
++//! | level | streaming pressure at least | pool's budget may rise | a hand-out waits        |
++//! |-------|-----------------------------|------------------------|-------------------------|
++//! | 0     | as the card asks            | yes                    | no                      |
++//! | 1     | 2                           | yes                    | no                      |
++//! | 2     | 3                           | no                     | 1 ms a 64 KiB, by half  |
++//! | 3     | 4                           | no                     | 1 ms a 32 KiB, in full  |
++//!
++//! "In full": [`PACE_MOST_MS`] at most for one hand-out and 500 ms for all
++//! that begin in one second; "by half": half of each.
++//!
++//! - The streaming pressure (`crate::cardmem` [`Pressure`]) thins far
++//!   streamed textures first; the level is a floor under what the card's
++//!   own use asks for, stepped and lowered by the same rules.
++//! - The pool's elastic budget (`crate::pager`) is stepped as it is while
++//!   the card is past its target: it does not rise for a new scene and
++//!   goes back toward the title's own, never under what the pool holds.
++//! - A hand-out of streamed memory that succeeded waits a little before
++//!   the title goes on to fill it ([`pace`]), after the title's lock and
++//!   the allocator's are let go.
++//!
++//! **Why nothing here refuses.** A hand-out refused is retried by the
++//! title tens of thousands of times a frame, and a pool held too small
++//! stalls a load for good (`crate::pager`, "The loan"; upstream's notes on
++//! its total cap). So no budget goes under the title's own or under what
++//! the pool holds, and no hand-out is refused that the title's own budget
++//! would give: every
++//! wait is bounded ([`PACE_MOST_MS`] at most, 50 ms at the very most), the
++//! waits begun in one second are bounded (so a streaming thread is slowed
++//! to half its pace at worst, never stopped), and in the title's streaming
++//! pause, where it holds the game until the streaming around a point is in
++//! and its own check for a deadlock is armed, no hand-out waits at all.
++//!
++//! [`Pressure`]: crate::cardmem::Pressure
++//!
++//! Untested on a phone as this is written. `LARP_F7_BACKPRESSURE_PACE_MS`
++//! (0 to 50, default 20) sets [`PACE_MOST_MS`]; 0 leaves the first two
++//! steps and takes the waits out, to tell the two apart in a run.
++
++use std::path::{Path, PathBuf};
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::time::{Duration, Instant};
++
++/// A `seq` unchanged for this long means the app stopped: the level is 0.
++pub(crate) const STALE_MS: u64 = 3_000;
++/// The highest level the app gives.
++pub(crate) const MOST_LEVEL: u32 = 3;
++/// How often the file is looked at.
++const LOOK_EVERY: Duration = Duration::from_millis(1_000);
++/// The most of the file that is read: its one line is under 120 bytes.
++const MOST_READ: usize = 1024;
++/// The most a hand-out waits at level 3 unless the launch says otherwise
++/// (`LARP_F7_BACKPRESSURE_PACE_MS`), and the most the launch may say.
++const PACE_MOST_MS: u64 = 20;
++const PACE_MOST_ASKED_MS: u64 = 50;
++
++/// One line of the app's file, as far as the layer reads it.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) struct Line {
++    /// Counts the app's writes: a new value is news.
++    pub(crate) seq: u64,
++    /// 0 to [`MOST_LEVEL`].
++    pub(crate) level: u32,
++    /// For the log only: MB/s read back from swap, and MB available.
++    pub(crate) swapin_mbs: Option<u64>,
++    pub(crate) avail_mb: Option<u64>,
++}
++
++/// The line `text` holds (its first line): `v1 `, then `key=value` fields
++/// in any order, of which `seq` and `level` must be there and whole
++/// numbers, the level 0 to [`MOST_LEVEL`]. Fields of other names, and
++/// words that are no field, are passed over. `None`: not a line of this
++/// form.
++pub(crate) fn parse_line(text: &str) -> Option<Line> {
++    let line = text.lines().next()?;
++    let fields = line.strip_prefix("v1 ")?;
++    let (mut seq, mut level, mut swapin_mbs, mut avail_mb) = (None, None, None, None);
++    for field in fields.split_ascii_whitespace() {
++        let Some((key, value)) = field.split_once('=') else { continue };
++        match key {
++            // A wrong value of a field that must be there spoils the line;
++            // of one for the log only, just that field.
++            "seq" => seq = Some(value.parse::<u64>().ok()?),
++            "level" => level = Some(value.parse::<u32>().ok().filter(|&l| l <= MOST_LEVEL)?),
++            "swapin_mbs" => swapin_mbs = value.parse::<u64>().ok(),
++            "avail_mb" => avail_mb = value.parse::<u64>().ok(),
++            _ => {}
++        }
++    }
++    Some(Line { seq: seq?, level: level?, swapin_mbs, avail_mb })
++}
++
++/// What one look at the file gave.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Look {
++    /// No file, a failed read or an empty file: no news.
++    Nothing,
++    /// Bytes that are no line of the form: ignored, and counted.
++    Bad,
++    Line(Line),
++}
++
++/// The [`Look`] of the file's first `bytes` (at most [`MOST_READ`]; a line
++/// that fills them all with no end is cut back to its last whole word).
++pub(crate) fn look_of(bytes: &[u8]) -> Look {
++    if bytes.iter().all(u8::is_ascii_whitespace) {
++        return Look::Nothing;
++    }
++    let whole = if bytes.len() >= MOST_READ && !bytes.contains(&b'\n') {
++        let cut = bytes.iter().rposition(u8::is_ascii_whitespace).unwrap_or(0);
++        &bytes[..cut]
++    } else {
++        bytes
++    };
++    match std::str::from_utf8(whole).ok().and_then(parse_line) {
++        Some(line) => Look::Line(line),
++        None => Look::Bad,
++    }
++}
++
++/// Looks at the file: its first [`MOST_READ`] bytes, read in one go. Any
++/// failure (the file not there, the moment between the app's two renames,
++/// a sharing refusal) is [`Look::Nothing`].
++fn look(path: &Path) -> Look {
++    use std::io::Read;
++    let Ok(file) = std::fs::File::open(path) else { return Look::Nothing };
++    let mut bytes = Vec::with_capacity(MOST_READ);
++    match file.take(MOST_READ as u64).read_to_end(&mut bytes) {
++        Ok(_) => look_of(&bytes),
++        Err(_) => Look::Nothing,
++    }
++}
++
++/// A change of the level in force, for the log.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Change {
++    /// The app's line gave another level.
++    To(Line),
++    /// The app's `seq` stood still for [`STALE_MS`]: back to 0.
++    Stale,
++}
++
++/// The level in force, from what the looks gave (module comment, "The
++/// file"): the last line's whose `seq` was news, 0 before the app was seen
++/// writing and once its `seq` has stood still for [`STALE_MS`].
++#[derive(Debug, Default)]
++pub(crate) struct Tracker {
++    /// The last `seq` seen, and when it was first seen (ms).
++    seq: Option<u64>,
++    seen_ms: u64,
++    level: u32,
++}
++
++impl Tracker {
++    /// The level in force.
++    pub(crate) fn level(&self) -> u32 {
++        self.level
++    }
++
++    /// Takes a look's line (or none) at `now_ms`; the change of the level
++    /// in force if there is one.
++    pub(crate) fn feed(&mut self, now_ms: u64, line: Option<Line>) -> Option<Change> {
++        match line {
++            Some(line) if self.seq != Some(line.seq) => {
++                // The first line ever only says where the count stands: a
++                // file left by an earlier run holds its last level for good.
++                let first = self.seq.is_none();
++                (self.seq, self.seen_ms) = (Some(line.seq), now_ms);
++                if first || line.level == self.level {
++                    return None;
++                }
++                self.level = line.level;
++                Some(Change::To(line))
++            }
++            _ => {
++                if self.level != 0 && now_ms.saturating_sub(self.seen_ms) >= STALE_MS {
++                    self.level = 0;
++                    return Some(Change::Stale);
++                }
++                None
++            }
++        }
++    }
++}
++
++/// What a level holds back (module comment, the table).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) struct Action {
++    /// The least streaming pressure (`crate::cardmem`), 0 to 4.
++    pub(crate) pressure_floor: u32,
++    /// Whether the pool's elastic budget is kept from rising.
++    pub(crate) holds_growth: bool,
++    /// A hand-out waits 1 ms for this many KiB of it; 0: no wait.
++    pub(crate) pace_kib_a_ms: u64,
++    /// The most one hand-out waits, in ms.
++    pub(crate) pace_most_ms: u64,
++    /// The most all hand-outs wait that begin in one second, in ms.
++    pub(crate) pace_ms_a_second: u64,
++}
++
++/// What `level` holds back, with `most_ms` the most a hand-out waits at
++/// level 3 (0: none waits at any level). A level past [`MOST_LEVEL`] is
++/// taken for it.
++pub(crate) fn action(level: u32, most_ms: u64) -> Action {
++    let none =
++        Action { pressure_floor: 0, holds_growth: false, pace_kib_a_ms: 0, pace_most_ms: 0, pace_ms_a_second: 0 };
++    let paced = |floor, kib, most, a_second| Action {
++        pressure_floor: floor,
++        holds_growth: true,
++        pace_kib_a_ms: if most == 0 { 0 } else { kib },
++        pace_most_ms: most,
++        pace_ms_a_second: if most == 0 { 0 } else { a_second },
++    };
++    match level {
++        0 => none,
++        1 => Action { pressure_floor: 2, ..none },
++        2 => paced(3, 64, most_ms / 2, 250),
++        _ => paced(4, 32, most_ms, 500),
++    }
++}
++
++/// How long a hand-out of `bytes` waits under `action`, in ms, when the
++/// hand-outs of this second have waited `waited_ms` already: by its size,
++/// at most [`Action::pace_most_ms`], and no more than is left of
++/// [`Action::pace_ms_a_second`].
++pub(crate) fn pace_wait_ms(action: Action, bytes: u64, waited_ms: u64) -> u64 {
++    if action.pace_kib_a_ms == 0 {
++        return 0;
++    }
++    ((bytes >> 10) / action.pace_kib_a_ms)
++        .min(action.pace_most_ms)
++        .min(action.pace_ms_a_second.saturating_sub(waited_ms))
++}
++
++/// What a level holds back, in words, for the line of a change.
++pub(crate) fn held_back(level: u32, most_ms: u64) -> String {
++    let a = action(level, most_ms);
++    if a.pressure_floor == 0 {
++        return "nothing held back".to_owned();
++    }
++    let mut said = format!("streamed textures at streaming pressure {} or more", a.pressure_floor);
++    if a.holds_growth {
++        said.push_str(", the streaming pool's budget not raised");
++    }
++    if a.pace_kib_a_ms != 0 && a.pace_most_ms != 0 {
++        said.push_str(&format!(
++            ", each hand-out of streamed memory waits 1 ms a {} KiB, {} ms at most and {} ms in a second in all",
++            a.pace_kib_a_ms, a.pace_most_ms, a.pace_ms_a_second
++        ));
++    }
++    said
++}
++
++/// The line of a change of level.
++pub(crate) fn said(change: Change, most_ms: u64) -> String {
++    let figure = |v: Option<u64>| v.map_or_else(|| "?".to_owned(), |v| v.to_string());
++    match change {
++        Change::To(line) => format!(
++            "back-pressure: level {} (swap-in {} MB/s, available {} MB): {}",
++            line.level,
++            figure(line.swapin_mbs),
++            figure(line.avail_mb),
++            held_back(line.level, most_ms)
++        ),
++        Change::Stale => format!(
++            "back-pressure: level 0 (the app's file has not changed for {} s): {}",
++            STALE_MS / 1000,
++            held_back(0, most_ms)
++        ),
++    }
++}
++
++/// Whether the launch turned this on: `LARP_F7_BACKPRESSURE` is `1` and
++/// `LARP_F7_PRESSURE_FILE` names a file. Anything else leaves the layer as
++/// it was: no thread, no look at any file.
++pub(crate) fn asked_from<'a>(switch: Option<&str>, file: Option<&'a str>) -> Option<&'a str> {
++    if switch.map(str::trim) != Some("1") {
++        return None;
++    }
++    file.map(str::trim).filter(|f| !f.is_empty())
++}
++
++/// `LARP_F7_BACKPRESSURE_PACE_MS`: the most a hand-out waits at level 3,
++/// 0 to [`PACE_MOST_ASKED_MS`]; [`PACE_MOST_MS`] when unset or no number.
++pub(crate) fn pace_most_from(value: Option<&str>) -> u64 {
++    value.and_then(|v| v.trim().parse::<u64>().ok()).map_or(PACE_MOST_MS, |ms| ms.min(PACE_MOST_ASKED_MS))
++}
++
++/// What the reader publishes and the layer's threads read and count.
++struct Shared {
++    /// The level in force ([`Tracker::level`]).
++    level: AtomicU64,
++    /// [`pace_most_from`], read once.
++    most_ms: u64,
++    /// Milliseconds spent at each level since the start.
++    at_level_ms: [AtomicU64; MOST_LEVEL as usize + 1],
++    /// Changes of level, and looks that found no line of the form.
++    changes: AtomicU64,
++    bad: AtomicU64,
++    /// Hand-outs that waited, the milliseconds they waited, and those let
++    /// through without a wait in the title's streaming pause.
++    paced: AtomicU64,
++    paced_ms: AtomicU64,
++    pause_passed: AtomicU64,
++    /// Frames whose streaming pressure the level raised the floor of, and
++    /// frames the pool's budget was kept from rising.
++    floor_frames: AtomicU64,
++    growth_frames: AtomicU64,
++    /// The second the waits are counted in: its start (ms since `epoch`)
++    /// and the milliseconds waited by the hand-outs begun in it.
++    second: [AtomicU64; 2],
++    epoch: Instant,
++}
++
++static SHARED: OnceLock<Option<Shared>> = OnceLock::new();
++
++/// The shared state if the launch turned this on ([`asked_from`]); the
++/// first call reads the variables, says so and starts the reader.
++fn shared() -> Option<&'static Shared> {
++    SHARED
++        .get_or_init(|| {
++            let switch = std::env::var("LARP_F7_BACKPRESSURE").ok();
++            let file = std::env::var("LARP_F7_PRESSURE_FILE").ok();
++            let Some(path) = asked_from(switch.as_deref(), file.as_deref()) else {
++                if switch.as_deref().map(str::trim) == Some("1") {
++                    tracing::warn!(
++                        "back-pressure: LARP_F7_BACKPRESSURE=1 but LARP_F7_PRESSURE_FILE names no file (the app sets \
++                         it): off"
++                    );
++                }
++                return None;
++            };
++            let most_ms = pace_most_from(std::env::var("LARP_F7_BACKPRESSURE_PACE_MS").ok().as_deref());
++            let path = PathBuf::from(path);
++            let reader = std::thread::Builder::new().name("larp-f7-backpressure".into()).spawn({
++                let path = path.clone();
++                move || run(&path)
++            });
++            if let Err(error) = reader {
++                tracing::warn!("back-pressure: the thread that reads the app's file could not start ({error}): off");
++                return None;
++            }
++            tracing::info!("back-pressure: streaming slows when the phone swaps in (LARP_F7_BACKPRESSURE=1, untested)");
++            tracing::info!(
++                "back-pressure: the level is read from {} once a second (LARP_F7_PRESSURE_FILE); a hand-out of \
++                 streamed memory waits {most_ms} ms at most (LARP_F7_BACKPRESSURE_PACE_MS, 0 to \
++                 {PACE_MOST_ASKED_MS}; 0: none waits)",
++                path.display()
++            );
++            Some(Shared {
++                level: AtomicU64::new(0),
++                most_ms,
++                at_level_ms: [const { AtomicU64::new(0) }; MOST_LEVEL as usize + 1],
++                changes: AtomicU64::new(0),
++                bad: AtomicU64::new(0),
++                paced: AtomicU64::new(0),
++                paced_ms: AtomicU64::new(0),
++                pause_passed: AtomicU64::new(0),
++                floor_frames: AtomicU64::new(0),
++                growth_frames: AtomicU64::new(0),
++                second: [const { AtomicU64::new(0) }; 2],
++                epoch: Instant::now(),
++            })
++        })
++        .as_ref()
++}
++
++/// The reader (module comment): looks at the file every [`LOOK_EVERY`],
++/// for the life of the process. It waits for the state its starter is
++/// still making, and ends at once if that came to nothing.
++fn run(path: &Path) {
++    let Some(shared) = shared() else { return };
++    let mut tracker = Tracker::default();
++    let mut then = 0;
++    loop {
++        std::thread::sleep(LOOK_EVERY);
++        let now = shared.epoch.elapsed().as_millis() as u64;
++        step(shared, &mut tracker, now, std::mem::replace(&mut then, now), look(path));
++    }
++}
++
++/// One look's bookkeeping: the time since the look before goes to the level
++/// that was in force, a look with no line of the form is counted, and a
++/// change of level is published and said.
++fn step(shared: &Shared, tracker: &mut Tracker, now_ms: u64, then_ms: u64, look: Look) {
++    shared.at_level_ms[tracker.level().min(MOST_LEVEL) as usize].fetch_add(now_ms.saturating_sub(then_ms), Relaxed);
++    let line = match look {
++        Look::Line(line) => Some(line),
++        Look::Bad => {
++            shared.bad.fetch_add(1, Relaxed);
++            None
++        }
++        Look::Nothing => None,
++    };
++    if let Some(change) = tracker.feed(now_ms, line) {
++        shared.level.store(u64::from(tracker.level()), Relaxed);
++        shared.changes.fetch_add(1, Relaxed);
++        tracing::info!("{}", said(change, shared.most_ms));
++    }
++}
++
++/// What the level in force holds back; `None` while this is off.
++fn now() -> Option<(&'static Shared, Action)> {
++    let shared = shared()?;
++    Some((shared, action(shared.level.load(Relaxed) as u32, shared.most_ms)))
++}
++
++/// Reads the variables, says what is on and starts the reader, where the
++/// launch asked for it: called as the arena of streamed memory opens
++/// (`crate::pager::open`), before any hand-out.
++pub(crate) fn start() {
++    let _ = shared();
++}
++
++/// The streaming pressure's floor for this frame given the card's own
++/// (`own`): the higher of the two, counted when the level raised it.
++/// Called once a frame (`crate::cardmem::pressure_tick`).
++pub(crate) fn pressure_floor(own: u32) -> u32 {
++    let Some((shared, action)) = now() else { return own };
++    if action.pressure_floor > own {
++        shared.floor_frames.fetch_add(1, Relaxed);
++    }
++    own.max(action.pressure_floor)
++}
++
++/// Whether the pool's elastic budget is kept from rising this frame,
++/// counted. Called once a frame (`crate::cardmem::pressure_tick`).
++pub(crate) fn holds_growth() -> bool {
++    let Some((shared, action)) = now() else { return false };
++    if action.holds_growth {
++        shared.growth_frames.fetch_add(1, Relaxed);
++    }
++    action.holds_growth
++}
++
++/// Whether a hand-out would wait now ([`pace`]): asked under the title's
++/// lock, so that the hand-out's size and the title's pause are read only
++/// when they are needed.
++pub(crate) fn paces() -> bool {
++    now().is_some_and(|(_, action)| action.pace_kib_a_ms != 0)
++}
++
++/// A hand-out of `bytes` of streamed memory succeeded: the calling thread
++/// waits as the level asks ([`pace_wait_ms`]). Call with no lock held.
++/// `in_pause`: the title holds its streaming pause, and nothing waits
++/// (module comment, "Why nothing here refuses").
++pub(crate) fn pace(bytes: u64, in_pause: bool) {
++    let Some((shared, action)) = now() else { return };
++    if action.pace_kib_a_ms == 0 {
++        return;
++    }
++    if in_pause {
++        shared.pause_passed.fetch_add(1, Relaxed);
++        return;
++    }
++    let now = shared.epoch.elapsed().as_millis() as u64;
++    let began = shared.second[0].load(Relaxed);
++    if now.saturating_sub(began) >= 1_000 && shared.second[0].compare_exchange(began, now, Relaxed, Relaxed).is_ok() {
++        shared.second[1].store(0, Relaxed);
++    }
++    let mut wait = 0;
++    let taken = shared.second[1].fetch_update(Relaxed, Relaxed, |waited| {
++        wait = pace_wait_ms(action, bytes, waited);
++        (wait != 0).then_some(waited + wait)
++    });
++    if taken.is_err() || wait == 0 {
++        return;
++    }
++    shared.paced.fetch_add(1, Relaxed);
++    shared.paced_ms.fetch_add(wait, Relaxed);
++    std::thread::sleep(Duration::from_millis(wait));
++}
++
++/// For the session watch's line, by name: the level now, the seconds spent
++/// at each level above 0, and what was held back since the start. Empty
++/// while this is off.
++pub(crate) fn counts() -> Vec<(&'static str, u64)> {
++    let Some(s) = shared() else { return Vec::new() };
++    let secs = |level: usize| s.at_level_ms[level].load(Relaxed) / 1000;
++    vec![
++        ("back-pressure level", s.level.load(Relaxed)),
++        ("back-pressure seconds at level 1", secs(1)),
++        ("back-pressure seconds at level 2", secs(2)),
++        ("back-pressure seconds at level 3", secs(3)),
++        ("back-pressure changes of level", s.changes.load(Relaxed)),
++        ("hand-outs of streamed memory that waited", s.paced.load(Relaxed)),
++        ("ms those hand-outs waited", s.paced_ms.load(Relaxed)),
++        ("hand-outs let through in the streaming pause", s.pause_passed.load(Relaxed)),
++        ("frames the phone's level raised the streaming pressure's floor", s.floor_frames.load(Relaxed)),
++        ("frames the streaming pool's budget was kept from rising", s.growth_frames.load(Relaxed)),
++        ("looks at the pressure file that found no line", s.bad.load(Relaxed)),
++    ]
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const LINE: &str = "v1 seq=41 age_ms=0 level=2 swapin_mbs=137 swapout_mbs=250 refault_file_mbs=12 avail_mb=842";
++
++    fn line(seq: u64, level: u32) -> Option<Line> {
++        Some(Line { seq, level, swapin_mbs: Some(10 * u64::from(level)), avail_mb: Some(700) })
++    }
++
++    #[test]
++    fn f7_backpressure_parses_the_apps_line() {
++        let l = parse_line(LINE).unwrap();
++        assert_eq!(l, Line { seq: 41, level: 2, swapin_mbs: Some(137), avail_mb: Some(842) });
++        // The line's end, however the app writes it, and only the first line.
++        assert_eq!(parse_line(&format!("{LINE}\n")), Some(l));
++        assert_eq!(parse_line(&format!("{LINE}\r\n")), Some(l));
++        assert_eq!(parse_line(&format!("{LINE}\nv1 seq=99 level=3\n")), Some(l));
++        // Any order, and only the two fields that must be there.
++        assert_eq!(
++            parse_line("v1 level=0 seq=7"),
++            Some(Line { seq: 7, level: 0, swapin_mbs: None, avail_mb: None })
++        );
++        let l = parse_line("v1   avail_mb=1600\tseq=8  level=1 ").unwrap();
++        assert_eq!((l.seq, l.level, l.swapin_mbs, l.avail_mb), (8, 1, None, Some(1600)));
++    }
++
++    #[test]
++    fn f7_backpressure_passes_over_fields_it_does_not_know() {
++        let l = parse_line("v1 seq=5 new_thing=abc level=3 zram_mb=4000 flag psi=0.42 a=b=c swapin_mbs=210").unwrap();
++        assert_eq!((l.seq, l.level, l.swapin_mbs, l.avail_mb), (5, 3, Some(210), None));
++        // A wrong value in a field for the log only loses that field, not the line.
++        let l = parse_line("v1 seq=5 level=1 swapin_mbs=fast avail_mb=-3").unwrap();
++        assert_eq!((l.seq, l.level, l.swapin_mbs, l.avail_mb), (5, 1, None, None));
++        // Of a field given twice the later stands.
++        assert_eq!(parse_line("v1 seq=5 level=1 level=2").map(|l| l.level), Some(2));
++    }
++
++    #[test]
++    fn f7_backpressure_ignores_lines_of_another_form() {
++        for bad in [
++            "",
++            "v1",
++            "v1 ",
++            "v2 seq=1 level=1",
++            " v1 seq=1 level=1",
++            "V1 seq=1 level=1",
++            "v1\tseq=1 level=1",
++            "seq=1 level=1",
++            "v1 seq=1",
++            "v1 level=1",
++            "v1 seq=one level=1",
++            "v1 seq=-1 level=1",
++            "v1 seq=1 level=high",
++            "v1 seq=1 level=4",
++            "v1 seq=1 level=-1",
++            "v1 seq=1 level=1.5",
++            "v1 seq= level=1",
++            "v1 SEQ=1 LEVEL=1",
++            "\nv1 seq=1 level=1",
++        ] {
++            assert_eq!(parse_line(bad), None, "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn f7_backpressure_an_empty_or_torn_file_is_no_news_and_rubbish_is_counted_as_bad() {
++        assert_eq!(look_of(b""), Look::Nothing);
++        assert_eq!(look_of(b"\r\n  \n"), Look::Nothing);
++        assert_eq!(look_of(LINE.as_bytes()), Look::Line(parse_line(LINE).unwrap()));
++        assert_eq!(look_of(b"v1 seq=3 lev"), Look::Bad);
++        assert_eq!(look_of(b"hello"), Look::Bad);
++        assert_eq!(look_of(&[b'v', b'1', b' ', 0xff, 0xfe]), Look::Bad);
++        // A line longer than is read: its last word may be cut, and is dropped.
++        // (Read whole, "swapin_mbs=34" would be believed.)
++        let mut long = b"v1 seq=9 level=1 avail_mb=1200 ".to_vec();
++        while long.len() < MOST_READ - 13 {
++            long.extend_from_slice(b"p=1 ");
++        }
++        assert_eq!(long.len(), MOST_READ - 13);
++        long.extend_from_slice(b"swapin_mbs=3456789");
++        long.truncate(MOST_READ);
++        assert!(long.ends_with(b" swapin_mbs=34"));
++        assert_eq!(look_of(&long), Look::Line(Line { seq: 9, level: 1, swapin_mbs: None, avail_mb: Some(1200) }));
++        // With its end inside what is read, a long line is read whole.
++        long.truncate(MOST_READ - 1);
++        long.push(b'\n');
++        assert_eq!(look_of(&long), Look::Line(Line { seq: 9, level: 1, swapin_mbs: Some(3), avail_mb: Some(1200) }));
++    }
++
++    #[test]
++    fn f7_backpressure_the_first_line_only_sets_the_count() {
++        let mut t = Tracker::default();
++        // A file left by an earlier run: level 3, never written again.
++        assert_eq!(t.feed(1_000, line(500, 3)), None);
++        assert_eq!(t.level(), 0);
++        for now in (2_000..60_000).step_by(1_000) {
++            assert_eq!(t.feed(now, line(500, 3)), None);
++            assert_eq!(t.level(), 0);
++        }
++        // The app writes: its next line counts.
++        assert_eq!(t.feed(60_000, line(501, 3)), Some(Change::To(line(501, 3).unwrap())));
++        assert_eq!(t.level(), 3);
++    }
++
++    #[test]
++    fn f7_backpressure_a_seq_that_stands_still_for_three_seconds_is_level_0() {
++        let mut t = Tracker::default();
++        t.feed(0, line(1, 0));
++        assert_eq!(t.feed(1_000, line(2, 2)), Some(Change::To(line(2, 2).unwrap())));
++        // The same seq again, a failed look, a bad line: none is news, none restarts the clock.
++        assert_eq!(t.feed(2_000, line(2, 2)), None);
++        assert_eq!(t.feed(3_000, None), None);
++        assert_eq!(t.feed(3_999, line(2, 3)), None);
++        assert_eq!(t.level(), 2);
++        // Three seconds after the seq was first seen.
++        assert_eq!(t.feed(4_000, None), Some(Change::Stale));
++        assert_eq!(t.level(), 0);
++        // Said once, and it stays 0 while nothing new comes.
++        assert_eq!(t.feed(5_000, line(2, 2)), None);
++        assert_eq!(t.feed(50_000, None), None);
++        assert_eq!(t.level(), 0);
++        // The app writes again.
++        assert_eq!(t.feed(51_000, line(3, 1)), Some(Change::To(line(3, 1).unwrap())));
++        assert_eq!(t.level(), 1);
++    }
++
++    #[test]
++    fn f7_backpressure_a_change_is_said_once_and_any_new_seq_is_news() {
++        let mut t = Tracker::default();
++        t.feed(0, line(10, 1));
++        assert_eq!(t.feed(1_000, line(11, 1)), Some(Change::To(line(11, 1).unwrap())));
++        // The level stays: each new seq keeps it alive and says nothing.
++        for (i, now) in (2_000..30_000).step_by(1_000).enumerate() {
++            assert_eq!(t.feed(now, line(12 + i as u64, 1)), None);
++            assert_eq!(t.level(), 1);
++        }
++        // A seq that goes back (the app started again) is news as any other.
++        assert_eq!(t.feed(30_000, line(1, 3)), Some(Change::To(line(1, 3).unwrap())));
++        assert_eq!(t.feed(31_000, line(2, 0)), Some(Change::To(line(2, 0).unwrap())));
++        // At 0 a seq that stands still changes nothing and says nothing.
++        assert_eq!(t.feed(99_000, None), None);
++    }
++
++    #[test]
++    fn f7_backpressure_each_level_holds_back_more_than_the_one_before() {
++        let most = PACE_MOST_MS;
++        let a: Vec<Action> = (0..=MOST_LEVEL).map(|l| action(l, most)).collect();
++        assert_eq!((a[0].pressure_floor, a[0].holds_growth, a[0].pace_kib_a_ms), (0, false, 0));
++        assert_eq!((a[0].pace_most_ms, a[0].pace_ms_a_second), (0, 0));
++        // The floors: 1 to at least 2, 2 to 3, 3 to 4 (the streaming pressure's top).
++        assert_eq!(a.iter().map(|a| a.pressure_floor).collect::<Vec<_>>(), [0, 2, 3, 4]);
++        assert_eq!(a.iter().map(|a| a.holds_growth).collect::<Vec<_>>(), [false, false, true, true]);
++        // Level 1 makes nothing wait; 2 and 3 do, 3 for longer.
++        assert_eq!((a[1].pace_kib_a_ms, a[1].pace_most_ms, a[1].pace_ms_a_second), (0, 0, 0));
++        assert_eq!((a[2].pace_kib_a_ms, a[2].pace_most_ms, a[2].pace_ms_a_second), (64, 10, 250));
++        assert_eq!((a[3].pace_kib_a_ms, a[3].pace_most_ms, a[3].pace_ms_a_second), (32, 20, 500));
++        // A level the app does not give is the top one, never less.
++        assert_eq!(action(7, most), a[3]);
++        // No wait is ever long, whatever the launch asks, and no second is all waiting.
++        for most in 0..=PACE_MOST_ASKED_MS {
++            for level in 0..=MOST_LEVEL + 1 {
++                let a = action(level, most);
++                assert!(a.pace_most_ms <= PACE_MOST_ASKED_MS && a.pace_ms_a_second <= 500);
++                assert!(a.pressure_floor <= 4);
++            }
++        }
++    }
++
++    #[test]
++    fn f7_backpressure_pace_0_keeps_the_floors_and_takes_the_waits_out() {
++        for level in 0..=MOST_LEVEL {
++            let (with, without) = (action(level, PACE_MOST_MS), action(level, 0));
++            assert_eq!((with.pressure_floor, with.holds_growth), (without.pressure_floor, without.holds_growth));
++            assert_eq!(pace_wait_ms(without, 64 << 20, 0), 0);
++        }
++        // A most of 1 ms leaves level 2 (half of it) with no wait.
++        assert_eq!(pace_wait_ms(action(2, 1), 64 << 20, 0), 0);
++        assert_eq!(pace_wait_ms(action(3, 1), 64 << 20, 0), 1);
++    }
++
++    #[test]
++    fn f7_backpressure_a_wait_follows_the_size_and_is_bounded_twice() {
++        let (l2, l3) = (action(2, PACE_MOST_MS), action(3, PACE_MOST_MS));
++        // Levels 0 and 1: never.
++        assert_eq!(pace_wait_ms(action(0, PACE_MOST_MS), 1 << 30, 0), 0);
++        assert_eq!(pace_wait_ms(action(1, PACE_MOST_MS), 1 << 30, 0), 0);
++        // Small hand-outs (a small page's slots, a 4 KiB chunk) pass at once.
++        assert_eq!(pace_wait_ms(l3, 4 << 10, 0), 0);
++        assert_eq!(pace_wait_ms(l3, 31 << 10, 0), 0);
++        assert_eq!(pace_wait_ms(l2, 63 << 10, 0), 0);
++        // By size: 1 ms a 32 KiB at level 3, a 64 KiB at level 2.
++        assert_eq!(pace_wait_ms(l3, 64 << 10, 0), 2);
++        assert_eq!(pace_wait_ms(l2, 64 << 10, 0), 1);
++        assert_eq!(pace_wait_ms(l3, 320 << 10, 0), 10);
++        // At most the level's most, however large.
++        assert_eq!(pace_wait_ms(l3, 16 << 20, 0), 20);
++        assert_eq!(pace_wait_ms(l2, 16 << 20, 0), 10);
++        assert_eq!(pace_wait_ms(l3, u64::MAX, 0), 20);
++        // And no more than is left of the second's waiting.
++        assert_eq!(pace_wait_ms(l3, 16 << 20, 490), 10);
++        assert_eq!(pace_wait_ms(l3, 16 << 20, 500), 0);
++        assert_eq!(pace_wait_ms(l3, 16 << 20, 9_999), 0);
++        assert_eq!(pace_wait_ms(l2, 16 << 20, 245), 5);
++        // A second of hand-outs one after another: the waits stop at the second's share.
++        for (a, share) in [(l2, 250), (l3, 500)] {
++            let mut waited = 0;
++            for _ in 0..1_000 {
++                waited += pace_wait_ms(a, 1 << 20, waited);
++            }
++            assert_eq!(waited, share);
++        }
++    }
++
++    #[test]
++    fn f7_backpressure_says_each_change_in_one_line() {
++        let l = parse_line(LINE).unwrap();
++        assert_eq!(
++            said(Change::To(l), PACE_MOST_MS),
++            "back-pressure: level 2 (swap-in 137 MB/s, available 842 MB): streamed textures at streaming pressure 3 \
++             or more, the streaming pool's budget not raised, each hand-out of streamed memory waits 1 ms a 64 KiB, \
++             10 ms at most and 250 ms in a second in all"
++        );
++        assert_eq!(
++            said(Change::To(Line { level: 1, ..l }), PACE_MOST_MS),
++            "back-pressure: level 1 (swap-in 137 MB/s, available 842 MB): streamed textures at streaming pressure 2 \
++             or more"
++        );
++        assert_eq!(
++            said(Change::To(Line { level: 3, swapin_mbs: None, avail_mb: None, ..l }), 0),
++            "back-pressure: level 3 (swap-in ? MB/s, available ? MB): streamed textures at streaming pressure 4 or \
++             more, the streaming pool's budget not raised"
++        );
++        assert_eq!(
++            said(Change::To(Line { level: 0, ..l }), PACE_MOST_MS),
++            "back-pressure: level 0 (swap-in 137 MB/s, available 842 MB): nothing held back"
++        );
++        assert_eq!(
++            said(Change::Stale, PACE_MOST_MS),
++            "back-pressure: level 0 (the app's file has not changed for 3 s): nothing held back"
++        );
++    }
++
++    #[test]
++    fn f7_backpressure_is_off_unless_the_switch_is_1_and_the_file_is_named() {
++        let file = Some(r"A:\vodka-data\f7-pressure.txt");
++        assert_eq!(asked_from(Some("1"), file), file);
++        assert_eq!(asked_from(Some(" 1\r\n"), Some("  A:\\p.txt ")), Some("A:\\p.txt"));
++        for switch in [None, Some(""), Some("0"), Some("2"), Some("on"), Some("true"), Some("11")] {
++            assert_eq!(asked_from(switch, file), None, "{switch:?}");
++        }
++        for file in [None, Some(""), Some("   ")] {
++            assert_eq!(asked_from(Some("1"), file), None, "{file:?}");
++        }
++    }
++
++    #[test]
++    fn f7_backpressure_pace_ms_is_0_to_50_and_20_unless_said() {
++        assert_eq!(pace_most_from(None), 20);
++        assert_eq!(pace_most_from(Some("")), 20);
++        assert_eq!(pace_most_from(Some("slow")), 20);
++        assert_eq!(pace_most_from(Some("-5")), 20);
++        assert_eq!(pace_most_from(Some("0")), 0);
++        assert_eq!(pace_most_from(Some(" 8 ")), 8);
++        assert_eq!(pace_most_from(Some("50")), 50);
++        assert_eq!(pace_most_from(Some("51")), 50);
++        assert_eq!(pace_most_from(Some("100000")), 50);
++    }
++
++    /// A state of its own for a test (the process's is made from the environment).
++    fn shared_for_test(most_ms: u64) -> Shared {
++        Shared {
++            level: AtomicU64::new(0),
++            most_ms,
++            at_level_ms: [const { AtomicU64::new(0) }; MOST_LEVEL as usize + 1],
++            changes: AtomicU64::new(0),
++            bad: AtomicU64::new(0),
++            paced: AtomicU64::new(0),
++            paced_ms: AtomicU64::new(0),
++            pause_passed: AtomicU64::new(0),
++            floor_frames: AtomicU64::new(0),
++            growth_frames: AtomicU64::new(0),
++            second: [const { AtomicU64::new(0) }; 2],
++            epoch: Instant::now(),
++        }
++    }
++
++    #[test]
++    fn f7_backpressure_the_reader_follows_a_file_replaced_by_rename_and_survives_its_absence() {
++        let dir = std::env::temp_dir().join(format!("larp-f7-backpressure-test-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let (path, temporary) = (dir.join("f7-pressure.txt"), dir.join("f7-pressure.txt.tmp"));
++        let write = |text: &str| {
++            std::fs::write(&temporary, text).unwrap();
++            std::fs::rename(&temporary, &path).unwrap();
++        };
++        let shared = shared_for_test(PACE_MOST_MS);
++        let mut tracker = Tracker::default();
++        let level = |s: &Shared| s.level.load(Relaxed);
++        // No file yet: no news, no error, nothing counted as bad.
++        assert_eq!(look(&path), Look::Nothing);
++        step(&shared, &mut tracker, 1_000, 0, look(&path));
++        assert_eq!((level(&shared), shared.bad.load(Relaxed)), (0, 0));
++        // The app's first line sets the count, its second is believed.
++        write("v1 seq=1 age_ms=0 level=3 swapin_mbs=240 swapout_mbs=300 refault_file_mbs=90 avail_mb=590\n");
++        step(&shared, &mut tracker, 2_000, 1_000, look(&path));
++        assert_eq!(level(&shared), 0);
++        write("v1 seq=2 age_ms=0 level=3 swapin_mbs=250 swapout_mbs=300 refault_file_mbs=90 avail_mb=580\n");
++        step(&shared, &mut tracker, 3_000, 2_000, look(&path));
++        assert_eq!((level(&shared), shared.changes.load(Relaxed)), (3, 1));
++        // An empty file is no news; rubbish is counted; the level holds through both.
++        write("");
++        step(&shared, &mut tracker, 4_000, 3_000, look(&path));
++        write("not a line\n");
++        step(&shared, &mut tracker, 5_000, 4_000, look(&path));
++        assert_eq!((level(&shared), shared.bad.load(Relaxed)), (3, 1));
++        // The file goes and nothing comes: three seconds after seq 2 was seen the level is 0.
++        std::fs::remove_file(&path).unwrap();
++        step(&shared, &mut tracker, 5_999, 5_000, look(&path));
++        assert_eq!(level(&shared), 3);
++        step(&shared, &mut tracker, 6_000, 5_999, look(&path));
++        assert_eq!((level(&shared), shared.changes.load(Relaxed)), (0, 2));
++        // The seconds went to the level that was in force: 3 from 3,000 to 6,000.
++        let at: Vec<u64> = shared.at_level_ms.iter().map(|a| a.load(Relaxed)).collect();
++        assert_eq!(at, [3_000, 0, 0, 3_000]);
++        let _ = std::fs::remove_dir_all(&dir);
++    }
++}
+diff --git a/crates/larp-gpu/src/cardmem.rs b/crates/larp-gpu/src/cardmem.rs
+index 1a246fb..c7b08c1 100644
+--- a/crates/larp-gpu/src/cardmem.rs
++++ b/crates/larp-gpu/src/cardmem.rs
+@@ -458,7 +458,10 @@ pub(crate) fn pressure_tick(frame: u64) {
+     *seen = refused_total;
+     let margin_pct = stream_margin_pct();
+     let card = figures();
+-    let card_limit = card.map_or(0, |f| card_pressure_limit(f, margin_pct));
++    let own_limit = card.map_or(0, |f| card_pressure_limit(f, margin_pct));
++    // F7: the phone's own shortage is a floor under the card's (`crate::backpressure`, which
++    // says each change of it in a line of its own).
++    let card_limit = crate::backpressure::pressure_floor(own_limit);
+     let pool_milli = if budget == 0 { 0 } else { (u128::from(used) * 1000 / u128::from(budget)) as u64 };
+     if frame % SUMMARY_FRAMES == 0 {
+         summary(p.level, used, budget, refused);
+@@ -488,7 +491,11 @@ pub(crate) fn pressure_tick(frame: u64) {
+         } else {
+             texture_heap_room()
+         };
+-        crate::pager::elastic_tick(f.used, room, stream_target(f, margin_pct));
++        // F7: while the phone is short of memory the pool's budget is stepped as with the card
++        // past its target (a target of 0): no rise for a new scene, and back toward the title's
++        // own, never under the pool's use (`crate::backpressure`).
++        let target = if crate::backpressure::holds_growth() { 0 } else { stream_target(f, margin_pct) };
++        crate::pager::elastic_tick(f.used, room, target);
+     }
+ }
+ 
+@@ -955,6 +962,30 @@ mod tests {
+         assert_eq!(run(&mut p, CALM, LOWER_FRAMES * 3), [2, 1, 0]);
+     }
+ 
++    #[test]
++    fn f7_backpressure_the_phones_floor_raises_holds_and_lets_go_as_the_cards_own_does() {
++        // What `pressure_tick` gives `step` at each of the phone's levels: the higher of the two floors.
++        let floor = |own: u32, phone: u32| own.max(crate::backpressure::action(phone, 20).pressure_floor);
++        let with = |own, phone| Sample { card_limit: floor(own, phone), ..CALM };
++        let mut p = Pressure::default();
++        // A card with room and the phone at level 1: up to 2, a level every RAISE_FRAMES, and held.
++        assert_eq!(run(&mut p, with(0, 1), RAISE_FRAMES * 4), [1, 2]);
++        assert!(run(&mut p, with(0, 1), LOWER_FRAMES * 3).is_empty());
++        // Level 2: to 3. Level 3: to the most, and held for as long as it lasts.
++        assert_eq!(run(&mut p, with(0, 2), RAISE_FRAMES * 4), [3]);
++        assert_eq!(run(&mut p, with(0, 3), RAISE_FRAMES * 4), [4]);
++        assert!(run(&mut p, with(0, 3), LOWER_FRAMES * 3).is_empty());
++        // The phone calm again: down by the pressure's own slow rule, a level a calm.
++        assert_eq!(run(&mut p, with(0, 0), LOWER_FRAMES * 4), [3, 2, 1, 0]);
++        // The phone never asks a card for less than the card asks, and at level 0 changes nothing.
++        for own in 0..=MOST_PRESSURE {
++            assert_eq!(floor(own, 0), own);
++            for phone in 1..=3 {
++                assert!(floor(own, phone) >= own && floor(own, phone) <= MOST_PRESSURE);
++            }
++        }
++    }
++
+     #[test]
+     fn early_pressure_margin_can_restore_the_previous_policy() {
+         assert_eq!(stream_margin_pct_from(None), 5);
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 063ba91..40d0645 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -44,6 +44,8 @@ pub mod heapfeed;
+ #[cfg(feature = "diagnostics")]
+ mod passes;
+ pub mod pager;
++/// F7: the phone's paging level, read from the app's file, slows the streaming in.
++mod backpressure;
+ pub mod pieces;
+ /// Streamed mip levels on the card, under handles (in the title's memory's place).
+ pub mod mips;
+diff --git a/crates/larp-gpu/src/pager.rs b/crates/larp-gpu/src/pager.rs
+index 799001d..0641264 100644
+--- a/crates/larp-gpu/src/pager.rs
++++ b/crates/larp-gpu/src/pager.rs
+@@ -461,6 +461,8 @@ pub fn open(base: usize, len: usize) {
+     *state() = Some(State::new(base, pages));
+     lower_categories();
+     elastic_arm(pages as u64 * PAGE as u64);
++    // F7: before any hand-out, so that its lines stand at the streaming's start.
++    crate::backpressure::start();
+     tracing::debug!(
+         base = format_args!("{base:#x}"),
+         len = format_args!("{:#x}", pages as usize * PAGE),
+@@ -1607,11 +1609,20 @@ pub unsafe fn alloc_map(map: *mut u8) -> bool {
+     };
+     // SAFETY: the caller's map, with the title's lock held.
+     let result = unsafe { alloc_map_locked_inner(&t, st, map) };
++    // F7: what a wait after this hand-out goes by (`crate::backpressure`), read while the
++    // title's lock is held and only where one may wait: the map's bytes and the title's pause.
++    let paced = (result.is_ok() && crate::backpressure::paces())
++        // SAFETY: the caller's map, as above.
++        .then(|| (unsafe { map_bytes(map) }, t.streaming_pause()));
+     drop(g);
+     drop(t);
+     match result {
+         Ok(()) => {
+             reset_refusal_spin();
++            // With both locks let go, as the refusals' backoff below.
++            if let Some((bytes, in_pause)) = paced {
++                crate::backpressure::pace(bytes, in_pause);
++            }
+             true
+         }
+         Err(kind) => {
+@@ -1621,6 +1632,17 @@ pub unsafe fn alloc_map(map: *mut u8) -> bool {
+     }
+ }
+ 
++/// The bytes a resource map asks for: its chunks' sizes together.
++///
++/// # Safety
++/// As [`alloc_map`].
++unsafe fn map_bytes(map: *mut u8) -> u64 {
++    // SAFETY: the map's header and chunks, by the contract.
++    let count = unsafe { usize::from(map.read()) + usize::from(map.add(1).read()) };
++    // SAFETY: as above.
++    (0..count).fold(0u64, |sum, i| sum.saturating_add(unsafe { chunk(map, i).add(2).read_unaligned() }))
++}
++
+ /// Allocates a resource map while the title's lock and allocator state are held.
+ ///
+ /// # Safety
+@@ -2168,6 +2190,30 @@ mod tests {
+         assert_eq!(elastic_next(base, base, most, 100 * MB, 0, ELASTIC_CALM, 6000 * MB, 0, target), base);
+     }
+ 
++    #[test]
++    fn f7_backpressure_a_held_budget_does_not_rise_and_never_goes_under_the_pools_use() {
++        // `crate::cardmem::pressure_tick` steps the budget with a target of 0 while the phone's level holds it.
++        const MB: u64 = 1 << 20;
++        let (base, most) = (2400 * MB, 3968 * MB);
++        let raised = 3008 * MB;
++        // Refused at the budget, with all the room a card can have: no rise, and no fall while it refuses.
++        for (card, room) in [(0, 0), (2700 * MB, 0), (2700 * MB, 2700 * MB), (100 * MB, 4000 * MB)] {
++            assert_eq!(elastic_next(base, base, most, base, 500, 0, card, room, 0), base);
++            assert_eq!(elastic_next(raised, base, most, raised, 500, 0, card, room, 0), raised);
++        }
++        // A budget raised before: a step down a frame without waiting for the calm.
++        assert_eq!(elastic_next(raised, base, most, 1500 * MB, 0, 1, 2700 * MB, 0, 0), raised - ELASTIC_STEP);
++        // Never under the pool's use (rounded up to a step), never under the title's own.
++        assert_eq!(elastic_next(raised, base, most, 2990 * MB, 0, 1, 2700 * MB, 0, 0), raised);
++        assert_eq!(elastic_next(base, base, most, 100 * MB, 0, 1, 2700 * MB, 0, 0), base);
++        let mut budget = most;
++        for _ in 0..1_000 {
++            budget = elastic_next(budget, base, most, 2500 * MB, 0, 1, 2700 * MB, 0, 0);
++            assert!(budget >= 2500 * MB && budget >= base);
++        }
++        assert_eq!(budget, 2500 * MB / ELASTIC_STEP * ELASTIC_STEP + ELASTIC_STEP);
++    }
++
+     #[test]
+     fn category_scaling_preserves_the_native_pool_for_required_loads() {
+         const MIB: u64 = 1 << 20;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 9d1f859..f87d1a0 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -67,6 +67,10 @@ const RUNTIME_ONLY: &[&str] = &[
+     // F7: sizes of the layer's own memory; no pipeline is described by them.
+     "LARP_CARD_HEAP_MB",
+     "LARP_F7_WINDOW_KB",
++    // F7: the phone's paging level and where the app writes it.
++    "LARP_F7_BACKPRESSURE",
++    "LARP_F7_PRESSURE_FILE",
++    "LARP_F7_BACKPRESSURE_PACE_MS",
+     "LARP_ASYNC_RESIDENT",
+     "LARP_MIPS_READ_POOL",
+     "LARP_TEXTURE_ALLOC_INFO_CACHE",
+@@ -768,6 +772,7 @@ mod tests {
+             "LARP_DRIVER_CACHE_TRIM", "LARP_KEEP_MIN_FREE_MB", "LARP_INFLATE_CACHE_MB", "LARP_INFLATE_STATS", "LARP_ARENA_KEEP",
+             "LARP_RR_FRESH_FRAMES", "LARP_PSO_BIND_TRACE_US", "LARP_PSO_PREBIND",
+             "LARP_CARD_HEAP_MB", "LARP_F7_WINDOW_KB",
++            "LARP_F7_BACKPRESSURE", "LARP_F7_PRESSURE_FILE", "LARP_F7_BACKPRESSURE_PACE_MS",
+         ] {
+             let entries = with(key).unwrap_or_else(|| panic!("{key} invalidated the manifest"));
+             assert_eq!(entries.get(&name(1)), Some(&name(2)));
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 974eb5d..74430d9 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -383,7 +383,7 @@ fn figures() -> Vec<Figure> {
+     use crate::hostmem::Place;
+     let a = crate::hostmem::now();
+     let card = a.total(Place::Card);
+-    let mut out = Vec::with_capacity(32);
++    let mut out = Vec::with_capacity(48);
+     if let Some([own, shared]) =
+         crate::host::host_if_initialized().and_then(|h| h.video_memory_groups())
+     {
+@@ -470,6 +470,10 @@ fn figures() -> Vec<Figure> {
+     }
+     out.push(Figure::bytes("the streamed arena committed", crate::pager::committed_bytes()));
+     out.push(Figure::bytes("loaded textures' pages given back since the start", crate::mips::given_up_bytes()));
++    // F7: the phone's level, the time at each and what was held back (none while it is off).
++    for (name, count) in crate::backpressure::counts() {
++        out.push(Figure::count(name, count));
++    }
+     out
+ }
+ 
+-- 
+2.43.0
+

@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 2; not cited: 3.
-- Sections: 98; in the chain: 89; not cited yet: 9.
+- Sections: 100; in the chain: 91; not cited yet: 9.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/gamenative`): 0 ready to fold in, 9 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
@@ -68,7 +68,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Before installing | D16.40 |
 | GTA V Legacy: "Activation Required" | D1.21, D8.37, D8.38, D8.39, M8.4 |
 | Upstreaming | (by its parent section) |
+| Direct memory in two steps, back-pressure, and smaller card heaps and windows, version 1.4.22: patch 0107 (17 Dec 2026) | (by its parent section) |
 | The swap pressure for the runner and how the kernel pages, version 1.4.21: patch 0106 (17 Dec 2026) | (by its parent section) |
+| Direct memory one tap each, and the F7mem1k driver, version 1.4.20: patch 0105 (17 Dec 2026) | (by its parent section) |
 | The pipeline guard keys on the driver's build ID, version 1.4.19: patch 0104 (16 Dec 2026) | (by its parent section) |
 | Driver… makes a glibc container bionic, version 1.4.18: patch 0103 (16 Dec 2026) | (by its parent section) |
 | Memory savers one tap each, the F7host1 driver and VKD3D-Proton build 5, version 1.4.17: patch 0102 (16 Dec 2026) | (by its parent section) |
