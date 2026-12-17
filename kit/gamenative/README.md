@@ -147,6 +147,8 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 
 **Checked.** 0112 sits on 0111 (1.4.26, the driver session's series: 0109, 0110 after its second review, 0111); 72 of 72 tests pass in F7GraphicsRulesTest, F7GamescopeRulesTest and F7GameModeRulesTest (new: `build7AndF7mem6censusMarksKeepThePipelines`); F7EnvRules compiles. Build 7's two packages were downloaded and checked against the release's SHA256SUMS; both `d3d12core.dll` files hold `F7: build 3.2-f7host7` and the shader-name line, and the x64 one carries build 5's number as builds 5 and 6 do (seven `movabs $0x103f65795a857990`); the run log shows both pins. Nothing has run on the phone.
 
+**Built (gamenative-f7 run 132, 17 Dec):** `GameNative-F7-a45e794-app-modern-release.apk`, 169,871,951 bytes, SHA-256 `b2038b43a7b8ba010dd9be162de08e1ee52f9f7545dd342c4886db76763189b3`, signed with the F7 keystore (the workflow's check), on `refs/builds/gamenative-f7` in two parts. Its code holds build 7's release, both DLL keys and `VKD3D_F7_SHADER_NAMES`. Installs over 1.4.26. **Not run on the phone.**
+
 ## VKD3D-Proton build 6, keeping build 5's pipelines, version 1.4.26: patch 0111 (17 Dec 2026)
 
 **Why.** The `cs` creep in GTA VI's world is command buffers made and never freed (793 to 5,464 alive in the 05:21 run, `cs` 22 to 599 MB; chain-inbox MRL35). VKD3D-Proton build 6 (kit/vkd3d, run 31) adds `VKD3D_F7_CMD_RECYCLE=<n>`, a limit on the reset command buffers each command allocator keeps (256 unless set), and a log line that counts the allocators alive. Without this patch the app keeps reinstalling build 5 at every launch.
