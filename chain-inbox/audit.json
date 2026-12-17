@@ -7518,6 +7518,127 @@
    "notes": []
   },
   {
+   "id": "PMD1",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD2",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD3",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD4",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD5",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD6",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C14.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "PMD7",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD8",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMD9",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML1",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML2",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML3",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PML4",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO1",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO2",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO3",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "PMO4",
+   "where": "chain-inbox/2026-12-18-pace-monitors/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -12970,7 +13091,7 @@
    "nothing to fold in": 1
   },
   "research/26-gta-vi-steady-fps": {
-   "ready": 5,
+   "ready": 6,
    "needs a label": 7,
    "nothing to fold in": 1
   },
@@ -13122,6 +13243,11 @@
   "chain-inbox/2026-12-17-shader-census": {
    "ready": 3,
    "needs a label": 0,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-18-pace-monitors": {
+   "ready": 2,
+   "needs a label": 1,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
