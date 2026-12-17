@@ -5760,176 +5760,183 @@
    "notes": []
   },
   {
-   "id": "MRL1",
-   "where": "chain-inbox/2026-12-16-memory-research/README.md:51",
+   "id": "MRD31",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:46",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL2",
+   "id": "MRL1",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:52",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL3",
+   "id": "MRL2",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:53",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL4",
+   "id": "MRL3",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:54",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL5",
+   "id": "MRL4",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:55",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL6",
+   "id": "MRL5",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:56",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL7",
+   "id": "MRL6",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:57",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL8",
+   "id": "MRL7",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:58",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL9",
+   "id": "MRL8",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:59",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL10",
+   "id": "MRL9",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:60",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL11",
+   "id": "MRL10",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:61",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRL12",
+   "id": "MRL11",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:62",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO1",
-   "where": "chain-inbox/2026-12-16-memory-research/README.md:68",
+   "id": "MRL12",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:63",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO2",
+   "id": "MRO1",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:69",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO3",
+   "id": "MRO2",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:70",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO4",
+   "id": "MRO3",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:71",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO5",
+   "id": "MRO4",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:72",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO6",
+   "id": "MRO5",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:73",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO7",
+   "id": "MRO6",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:74",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO8",
+   "id": "MRO7",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:75",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO9",
+   "id": "MRO8",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:76",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO10",
+   "id": "MRO9",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:77",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO11",
+   "id": "MRO10",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:78",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO12",
+   "id": "MRO11",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:79",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "MRO13",
+   "id": "MRO12",
    "where": "chain-inbox/2026-12-16-memory-research/README.md:80",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "MRO13",
+   "where": "chain-inbox/2026-12-16-memory-research/README.md:81",
    "ok": true,
    "problems": [],
    "notes": []
