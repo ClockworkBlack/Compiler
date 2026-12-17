@@ -160,3 +160,12 @@ A new release under another tag needs a new patch to the app's pins.
 - **What it does.** One line per shader module, at ERR: `F7 shader: CS hash 62593a89177a9c8b module 1a2b3c4d5e6f7081 (from SPIR-V, #12).` The hash is VKD3D-Proton's FNV-1 of the DXBC/DXIL container (the runner's `host container fnv1=`; the file names `VKD3D_SHADER_DUMP_PATH` writes). The module is the first 8 bytes of the SPIR-V module's identifier, on Mesa the BLAKE3 of the SPIR-V, the same bytes Turnip F7 patch 0008 prints. `by identifier` marks a pipeline loaded from VKD3D-Proton's pipeline library by identifier. Logged once per hash and module pair, for every stage. `VKD3D_F7_SHADER_NAMES=0` turns it off. The build line reads `F7: build 3.2-f7host7`.
 - **The join.** Runner program → `host container fnv1` → this line's hash → module → Turnip's `shader of pipeline <stage> module <same 16 hex> … key <16 hex>` line → that shader's registers, waves and spills.
 - **Cost.** A few thousand lines a session in the Wine console log; no shader, pipeline or blob changes.
+
+**Published (run 36, 17 Dec):** prerelease `f7-vkd3d-v3.2-f7host7-9327-run36`. Both packages were downloaded and checked (`sha256sum -c`); both `d3d12core.dll` files hold `F7: build 3.2-f7host7`, the `F7 shader:` line and `VKD3D_F7_SHADER_NAMES`; the x64 one carries build 5's number as builds 5 and 6 do (seven `movabs $0x103f65795a857990`), and the run log shows both pins (`103f65795a857990`, `a2ef039064268740`). `d3d12core.dll`'s SHA-256 begins x64 `6a93793376a35fc5`, ARM64X `3896b68bf356c2a2`; app 1.4.27 (patch 0112) keys them as build 5's.
+
+| Package | Bytes | SHA-256 |
+|---|---|---|
+| `vkd3d-proton-3.2-f7host7-x64-9327.wcp` (versionName `3.2-f7host7`) | 2,141,652 | `eec3f89405d6cd82f4cb12d92fabbbe72ea241b7a6930875c5d8d159decb12a1` |
+| `vkd3d-proton-3.2-f7host7-arm64x-9327.wcp` (versionName `3.2-f7host7-arm64x`) | 4,324,494 | `21022c76b1a2725575f65dfdf523ea2f1e3700049b424557f619006e492eaaac` |
+
+**Not run on the phone.**
