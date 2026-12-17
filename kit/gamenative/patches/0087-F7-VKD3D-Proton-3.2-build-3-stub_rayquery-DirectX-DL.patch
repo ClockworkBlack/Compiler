@@ -1,0 +1,733 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 07:30:00 +0000
+Subject: [PATCH] F7: VKD3D-Proton 3.2 build 3 (stub_rayquery), DirectX DLLs
+ kept native, Gamescope driver preflight, version 1.4.3
+
+- Pins VKD3D-Proton 3.2 F7 build 3 (3.2-f7relax3, 9322): an inline ray query runs as a ray
+  that never hits on a device below ray tracing tier 1.1. The sync line says stub_rayquery.
+- F7 dxgi: a Wine builtin or placeholder dxgi.dll, d3d11.dll, d3d12.dll or d3d12core.dll
+  where the wrapper's should be makes the launch copy the wrapper's again; one line says each
+  is native (size, SHA-256). WINEDLLOVERRIDES gets name=n,b for the wrapper's DLLs the owner
+  did not name.
+- F7 cache: a Windows path resolves through the container's drive list when the prefix's
+  drive link is missing, and an unresolved LARP_CACHE_DIR is said, not skipped silently.
+- Gamescope: a preflight line (libadrenotools.so on LD_LIBRARY_PATH, the hook libraries, the
+  driver file and its soname); the shim's own gn-vkshim lines in the trace; after a memory map
+  shows the picked driver was not loaded, the shim's log is armed for the next start.
+- ai-summary.md section 4 reads the whole wine-console.log for VKD3D-Proton errors, warnings
+  and F7 lines and the shim's lines, each once with a count.
+- Launch arguments lose line breaks. The build 3 line and the rayquery error are parsed.
+- versionName 1.4.3, versionCode 31.
+---
+ app/build.gradle.kts                          |  4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  7 ++
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 29 +++++-
+ .../main/java/app/gamenative/f7/F7DxFresh.kt  | 15 ++++
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  5 ++
+ .../java/app/gamenative/f7/F7Gamescope.kt     | 44 +++++++++
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 89 +++++++++++++++++++
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 19 ++--
+ .../main/java/app/gamenative/f7/F7PeRules.kt  | 36 ++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   | 70 +++++++++++++--
+ .../ui/screen/xserver/XServerScreen.kt        |  4 +
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 19 ++++
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  |  8 ++
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt | 49 ++++++++++
+ .../java/app/gamenative/f7/F7PeRulesTest.kt   | 22 +++++
+ 15 files changed, 400 insertions(+), 20 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index bc47b8e1c..f1f23a8cc 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 30
+-        versionName = "1.4.2"
++        versionCode = 31
++        versionName = "1.4.3"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 973bc3c76..d83c09a59 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -610,6 +610,12 @@ object F7Diag {
+         hostEvents.filter { it["ev"] == "host.previous_exit" }.take(2).forEach { e -> e["text"]?.toString()?.takeIf { it.contains("LOW MEMORY") || it.contains("crash") }?.let { notes += "an earlier run of the app ended: $it" } }
+         val trace = runCatching { (File(d, "launch-trace.txt").takeIf { it.isFile } ?: F7Trace.traceFile())?.readLines().orEmpty() }.getOrDefault(emptyList())
+         val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
++        // The whole log, not its tail: a VKD3D-Proton error at the start is buried by the time a game crashes.
++        val consoleKey = runCatching {
++            listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }.let { files ->
++                F7DiagRules.keyLines(files.asSequence().flatMap { f -> f.readLines().asSequence() })
++            }
++        }.getOrDefault(emptyList())
+         val text = F7DiagRules.summary(F7DiagRules.Input(
+             sessionId = d.name,
+             app = runCatching { JSONObject(File(d, SNAPSHOT).readText()).optString("app") }.getOrDefault(""),
+@@ -627,6 +633,7 @@ object F7Diag {
+             traceFails = trace.filter { it.contains("FAIL ") || it.contains("WARNING") },
+             shimTail = File(d, "overlay-shim.log").takeIf { it.isFile }?.let { runCatching { tailOf(it, 64 * 1024) }.getOrNull() }.orEmpty(),
+             notes = notes,
++            consoleKey = consoleKey,
+         ))
+         File(d, SUMMARY).writeText(text)
+         return text.lines().size
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index e913f5ec5..da88c1a8a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -170,6 +170,8 @@ object F7DiagRules {
+         val traceFails: List<String>,
+         val shimTail: List<String>,
+         val notes: List<String> = emptyList(),
++        /** [keyLines] of the whole wine-console.log. */
++        val consoleKey: List<String> = emptyList(),
+     )
+ 
+     const val MAX_LINES = 290
+@@ -374,7 +376,11 @@ object F7DiagRules {
+         // 4. dialogs, failed starts, exceptions
+         out += ""
+         out += "## 4. Message boxes, failed starts, exceptions"
+-        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty()) out += "None recorded."
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty()) out += "None recorded."
++        if (input.consoleKey.isNotEmpty()) {
++            out += "VKD3D-Proton and the Gamescope shim (the whole wine-console.log, each line once with its count, errors first):"
++            out += input.consoleKey
++        }
+         if (leadUp.isNotEmpty()) {
+             out += "Before the first error box (starts, failed starts and exits with a code other than 0, oldest first):"
+             leadUp.takeLast(30).forEach { out += "- $it" }
+@@ -441,4 +447,25 @@ object F7DiagRules {
+         out += "```"
+         return out.take(MAX_LINES).joinToString("\n") + "\n"
+     }
++
++
++    /**
++     * The lines of a whole wine-console.log that say what VKD3D-Proton and the Gamescope shim did (errors, warnings,
++     * the F7 lines), each once with how often it came, errors first, in order of first appearance. The thread
++     * number Wine puts before a line is left out, so the same message from two threads is one entry.
++     */
++    fun keyLines(lines: Sequence<String>, max: Int = 24): List<String> {
++        val counts = LinkedHashMap<String, Int>()
++        for (raw in lines) {
++            val t = raw.trim()
++            val keep = t.contains("err:vkd3d-proton:") || t.contains("warn:vkd3d-proton:") || t.contains("gn-vkshim:") ||
++                (t.contains("vkd3d-proton:") && t.contains("F7:"))
++            if (!keep) continue
++            val key = t.replace(Regex("^[0-9a-fA-F]{4,8}:"), "").take(220)
++            counts[key] = (counts[key] ?: 0) + 1
++        }
++        fun rank(k: String) = when { k.contains("err:") -> 0; k.contains("gn-vkshim:") -> 1; k.contains("warn:") -> 2; else -> 3 }
++        return counts.entries.sortedBy { rank(it.key) }.take(max).map { (k, n) -> "- ×$n `${k.replace('`', '\'')}`" } +
++            (if (counts.size > max) listOf("- (${counts.size - max} more kinds of line in wine-console.log)") else emptyList())
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7DxFresh.kt b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+index a023c81c7..8ee5ad189 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DxFresh.kt
+@@ -25,6 +25,21 @@ object F7DxFresh {
+     fun stale(context: Context, container: Container, dxwrapper: String, contentsManager: ContentsManager): Boolean {
+         if (!context.packageName.endsWith(".f7")) return false
+         if (!dxwrapper.startsWith("vkd3d-") && !dxwrapper.startsWith("dxvk-")) return false
++        // One of Wine's own DLLs where the wrapper's should be (Wine's prefix update can put its builtin dxgi.dll
++        // there): copy the wrapper's again, whatever else is true.
++        runCatching {
++            val own = F7PeRules.wrapperDlls(dxwrapper).map { "$it.dll" }.mapNotNull { n ->
++                val f = ContainerFiles.resolve(container, "drive_c/windows/system32/$n")
++                if (!f.isFile) return@mapNotNull null
++                val head = f.inputStream().use { input -> ByteArray(0x80).also { b -> var r = 0; while (r < b.size) { val k = input.read(b, r, b.size - r); if (k <= 0) break; r += k } } }
++                F7PeRules.wineOwn(head)?.let { "$n is $it (${f.length()} B)" }
++            }
++            if (own.isNotEmpty()) {
++                F7Trace.step("F7 dxgi", "${own.joinToString("; ")}: copying $dxwrapper's DLLs again")
++                F7Runner.dxRecopied = own.joinToString("; ")
++                return true
++            }
++        }
+         // F7Runner.syncVkd3d puts the F7 3.2 build over the packaged one and checks it by SHA-256 itself.
+         if (dxwrapper.startsWith("vkd3d-") && F7Runner.relaxWanted(container)) return false
+         return runCatching {
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index b34cd9eb8..823f94f48 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -103,4 +103,9 @@ object F7EnvRules {
+ 
+     /** Whether [text] names a path on drive [from]. */
+     fun namesDrive(text: String, from: Char = 'S'): Boolean = drivePattern(from).containsMatchIn(text)
++
++
++    /** Launch arguments on one line: a pasted line break or carriage return would end the guest's command there. */
++    fun oneLine(args: String): String =
++        if (args.none { it == '\r' || it == '\n' }) args else args.replace(Regex("[\\r\\n]+"), " ").replace(Regex(" {2,}"), " ").trim()
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+index 9ad9c8dd0..d5940f6a4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Gamescope.kt
+@@ -46,6 +46,9 @@ object F7Gamescope {
+     @Volatile private var askedName: String? = null
+     @Volatile private var mapsRun = 0
+     @Volatile private var lastMaps = ""
++    @Volatile private var container: Container? = null
++    @Volatile private var checkThisStart = false
++    @Volatile private var shimLines = 0
+     private val decisions = mutableListOf<F7GamescopeRules.Decision>()
+     private val stops = mutableSetOf<String>()
+ 
+@@ -73,6 +76,25 @@ object F7Gamescope {
+         val check = container?.getExtra(EXTRA_CHECK, "") == "next"
+         if (check && !envVars.has("GNDRM_LOG_VKSHIM")) envVars.put("GNDRM_LOG_VKSHIM", "1")
+         if (check) runCatching { container?.putExtra(EXTRA_CHECK, null); container?.saveData() }
++        this.container = container; checkThisStart = check; shimLines = 0
++        runCatching {
++            val ld = envVars.get("LD_LIBRARY_PATH").split(':').filter { it.isNotBlank() }
++            val adreno = ld.map { File(it, "libadrenotools.so") }.firstOrNull { it.isFile }?.path
++            val hooks = envVars.get("ADRENOTOOLS_HOOKS_PATH").ifEmpty { null }
++            val found = hooks?.let { h -> F7GamescopeRules.hookLibs.filter { File(h, it).isFile } }.orEmpty()
++            val son = file?.takeIf { exists }?.let { f ->
++                F7GamescopeRules.soname { off, len ->
++                    java.io.RandomAccessFile(f, "r").use { r ->
++                        if (off < 0 || off >= r.length()) ByteArray(0) else {
++                            r.seek(off); ByteArray(minOf(len.toLong(), r.length() - off).toInt()).also { r.readFully(it) }
++                        }
++                    }
++                }
++            }
++            val (line, problems) = F7GamescopeRules.preflight(F7GamescopeRules.Preflight(adreno, hooks, found, file, exists, son))
++            F7Trace.step("F7 gamescope preflight", line)
++            if (problems.isNotEmpty() && file != null) notice("Gamescope may not load your driver: ${problems.first()}.")
++        }.onFailure { F7Trace.step("F7 gamescope preflight", "not read: ${it.message ?: it.javaClass.simpleName}") }
+         F7Trace.step("F7 gamescope", "payload ${GamescopePayload.VERSION}; driver asked '${plan.asked}' (on the phone: $exists); " +
+             "prediction ${plan.prediction}; shim log ${if (check) "on for this start" else "off"}" +
+             (if (plan.ignored.isEmpty()) "" else "; not applied under Gamescope: " + plan.ignored.joinToString(", ")) +
+@@ -118,6 +140,11 @@ object F7Gamescope {
+                 app?.getSharedPreferences(PREFS, Context.MODE_PRIVATE)?.edit()?.putString("last_vkd3d", v)?.apply()
+             }
+         }
++        F7GamescopeRules.shimLine(line)?.let { v ->
++            // The shim's own reasons (always written) and, with its log on, every step: the first 24 different ones.
++            val first = synchronized(decisions) { shimLines < 24 && stops.add("shim:$v") }
++            if (first) { shimLines++; F7Trace.step("F7 vkshim", v) }
++        }
+         if (!active) return
+         val d = F7GamescopeRules.decision(line)
+         val s = if (d == null) F7GamescopeRules.seenDriver(line) else null
+@@ -179,6 +206,7 @@ object F7Gamescope {
+         lastMaps = line
+         F7Trace.step("F7 gamescope driver", line)
+         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("last_maps", line).apply()
++        if (miss == true && mapped.isNotEmpty()) armCheck()
+         if (miss == true && mapped.isNotEmpty() && !noticed) {
+             noticed = true
+             notice("Gamescope did not load your driver (read from the game's own memory map). " +
+@@ -186,6 +214,22 @@ object F7Gamescope {
+         }
+     }
+ 
++    /**
++     * After a memory map shows the picked driver was not loaded: the shim's own log goes on for the next start,
++     * once, so that start's trace names the reason (F7 vkshim lines). Not again after a start that had it on.
++     */
++    private fun armCheck() {
++        val c = container ?: return
++        if (checkThisStart) {
++            F7Trace.step("F7 gamescope driver", "the shim's log was on for this start: its reasons are the F7 vkshim lines above and in ai-summary.md section 4")
++            checkThisStart = false
++            return
++        }
++        if (c.getExtra(EXTRA_CHECK, "") == "next") return
++        runCatching { c.putExtra(EXTRA_CHECK, "next"); c.saveData() }
++        F7Trace.step("F7 gamescope driver", "the shim's own log (GNDRM_LOG_VKSHIM=1) is armed for the next start, to name why the driver did not load")
++    }
++
+     private fun notice(message: String) {
+         runCatching { CoroutineScope(Dispatchers.Main).launch { SnackbarManager.show(message) } }
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index 3dfc47134..25237479e 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -131,6 +131,9 @@ object F7GamescopeRules {
+         return null
+     }
+ 
++    /** VKD3D-Proton F7 build 3's line: "F7: build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 N MiB." */
++    private val F7_BUILD = Regex("""F7: build (\S+), ray_query=(\d), ray tracing tier (\S+), stub_rayquery (on|off[^,]*), relax_wave_size (on|off), heap0 (\d+) MiB""")
++
+     private val F7_DRIVER = Regex("""F7: driver ("[^"]*" \([^\n]*?\)), subgroup sizes \[(\d+), (\d+)\]""")
+ 
+     /**
+@@ -138,6 +141,10 @@ object F7GamescopeRules {
+      * sizes. Returns it with what the sizes mean, or null for any other line.
+      */
+     fun vkd3dDriverLine(line: String): String? {
++        F7_BUILD.find(line)?.let { b ->
++            return "build ${b.groupValues[1]}, ray_query=${b.groupValues[2]}, ray tracing tier ${b.groupValues[3]}, " +
++                "stub_rayquery=${b.groupValues[4]}, relax_wave_size=${b.groupValues[5]}, heap0=${b.groupValues[6]}MiB"
++        }
+         val m = F7_DRIVER.find(line) ?: return null
+         val min = m.groupValues[2].toIntOrNull() ?: return null
+         val max = m.groupValues[3].toIntOrNull() ?: return null
+@@ -153,6 +160,10 @@ object F7GamescopeRules {
+                 "then crashes). The F7 VKD3D-Proton 3.2 build lets it run (tests › Graphics parts: relax_wave_size is off, or " +
+                 "VKD3D is not 3.2). A Banners-AIO Turnip offers 32-wide waves itself; under Gamescope check that it loaded " +
+                 "(tests › Gamescope and the driver)."
++        line.contains("Requested rayquery but not exposed by device") ->
++            "A shader uses inline ray queries (DirectX Raytracing 1.1), which no driver on this phone can run, so VKD3D-Proton " +
++                "refused the pipeline (the game then crashes). The F7 VKD3D-Proton 3.2 build 3 runs them as a ray that never hits: " +
++                "check that tests › Graphics parts has relax_wave_size on and VKD3D is 3.2."
+         line.contains("Lacking support for single texel alignment") ->
+             "VKD3D-Proton 3.2 needs single-texel buffer alignment, which this driver path does not report. Use a Turnip " +
+                 "driver (Edit container › Graphics › Graphics Driver Version), or turn Gamescope off for this game."
+@@ -302,4 +313,82 @@ object F7GamescopeRules {
+ 
+     /** True when the stored fingerprint is missing or differs: the pipelines made under it are refreshed once. */
+     fun pipelinesStale(stored: String?, now: String): Boolean = stored?.trim() != now
++
++
++    // ---- 1.4.3: what the shim needs to load the picked driver, read before the session ----
++
++    /** The soname Gamescope's own Turnip carries; a picked driver with the same one can be confused with it. */
++    const val PAYLOAD_SONAME = "libvulkan_freedreno.so"
++
++    /** The hook libraries libadrenotools loads from ADRENOTOOLS_HOOKS_PATH. */
++    val hookLibs = listOf("libhook_impl.so", "libmain_hook.so")
++
++    /**
++     * DT_SONAME of a 64-bit little-endian ELF library, read through [read] (offset, length) so a large driver
++     * need not be loaded whole; null when the file is not such a library or names no soname.
++     */
++    fun soname(read: (Long, Int) -> ByteArray): String? = runCatching {
++        fun u16(b: ByteArray, o: Int) = (b[o].toInt() and 0xff) or ((b[o + 1].toInt() and 0xff) shl 8)
++        fun u64(b: ByteArray, o: Int): Long { var v = 0L; for (i in 7 downTo 0) v = (v shl 8) or (b[o + i].toLong() and 0xff); return v }
++        val h = read(0, 64)
++        if (h.size < 64 || h[0] != 0x7f.toByte() || h[1] != 'E'.code.toByte() || h[2] != 'L'.code.toByte() || h[3] != 'F'.code.toByte()) return null
++        if (h[4].toInt() != 2 || h[5].toInt() != 1) return null
++        val phoff = u64(h, 0x20); val phent = u16(h, 0x36); val phnum = u16(h, 0x38)
++        if (phent < 56 || phnum <= 0 || phnum > 128) return null
++        val ph = read(phoff, phent * phnum)
++        if (ph.size < phent * phnum) return null
++        data class Seg(val type: Int, val off: Long, val vaddr: Long, val filesz: Long)
++        val segs = (0 until phnum).map { i ->
++            val o = i * phent
++            Seg((ph[o].toInt() and 0xff) or ((ph[o + 1].toInt() and 0xff) shl 8) or ((ph[o + 2].toInt() and 0xff) shl 16) or ((ph[o + 3].toInt() and 0xff) shl 24),
++                u64(ph, o + 8), u64(ph, o + 16), u64(ph, o + 32))
++        }
++        val dyn = segs.firstOrNull { it.type == 2 } ?: return null
++        val d = read(dyn.off, minOf(dyn.filesz, 64L * 1024).toInt())
++        var strtab = -1L; var son = -1L
++        var i = 0
++        while (i + 16 <= d.size) {
++            val tag = u64(d, i); val v = u64(d, i + 8)
++            if (tag == 0L) break
++            if (tag == 5L) strtab = v
++            if (tag == 14L) son = v
++            i += 16
++        }
++        if (strtab < 0 || son < 0) return null
++        val load = segs.firstOrNull { it.type == 1 && strtab >= it.vaddr && strtab < it.vaddr + it.filesz } ?: return null
++        val s = read(load.off + (strtab - load.vaddr) + son, 256)
++        val end = s.indexOf(0).takeIf { it >= 0 } ?: s.size
++        String(s, 0, end, Charsets.US_ASCII).ifEmpty { null }
++    }.getOrNull()
++
++    /** What the launch found before the session. */
++    data class Preflight(
++        val adrenotools: String?,
++        val hooksPath: String?,
++        val hooksFound: List<String>,
++        val driver: String?,
++        val driverExists: Boolean,
++        val driverSoname: String?,
++    )
++
++    /** The trace line and the problems it found, each a sentence for the owner. */
++    fun preflight(p: Preflight): Pair<String, List<String>> {
++        val problems = ArrayList<String>()
++        if (p.adrenotools == null) problems += "libadrenotools.so is on no folder of LD_LIBRARY_PATH, so the shim cannot load a picked driver and runs Gamescope's own Turnip"
++        if (p.hooksPath.isNullOrEmpty()) problems += "ADRENOTOOLS_HOOKS_PATH is not set"
++        else hookLibs.filter { it !in p.hooksFound }.takeIf { it.isNotEmpty() }?.let { problems += "${it.joinToString(", ")} not in ADRENOTOOLS_HOOKS_PATH" }
++        if (p.driver != null && !p.driverExists) problems += "the picked driver's file is not on the phone"
++        if (p.driver?.contains(':') == true) problems += "the driver's folder has a ':' in its name, which ends a linker search path"
++        if (p.driverSoname == PAYLOAD_SONAME) problems += "the picked driver's soname is $PAYLOAD_SONAME, the same as Gamescope's own Turnip: in a memory map the two differ only by folder"
++        val line = "libadrenotools.so ${p.adrenotools ?: "NOT FOUND"}; hooks ${if (p.hooksPath.isNullOrEmpty()) "no path" else hookLibs.joinToString(", ") { it + if (it in p.hooksFound) " ok" else " MISSING" }}; " +
++            "driver ${p.driver?.let { "'$it' (${if (p.driverExists) "on the phone" else "MISSING"}, soname ${p.driverSoname ?: "unread"})" } ?: "none picked (the payload's Turnip)"}" +
++            (if (p.driver != null && (p.driver.contains(' ') || p.driver.contains('(') || p.driver.contains(')'))) "; its path has spaces or brackets, which adrenotools passes through as they are" else "")
++        return (if (problems.isEmpty()) "$line: nothing in the way" else "$line. In the way: ${problems.joinToString("; ")}") to problems
++    }
++
++    /** A line of the shim's own output, as the shim writes it to stderr ("gn-vkshim: …"); null when it is not one. */
++    fun shimLine(line: String): String? {
++        val i = line.indexOf("gn-vkshim:")
++        return if (i < 0) null else line.substring(i).trim().take(240)
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+index e850c256a..deae7aa06 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -61,23 +61,24 @@ object F7GraphicsRules {
+         ),
+     )
+ 
+-    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax2-9321-run15"
++    private const val F7_VKD3D = "https://github.com/ClockworkBlack/Compiler/releases/download/f7-vkd3d-v3.2-f7relax3-9322-run18"
+ 
+     /**
+-     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 15 on 15 Dec 2026:
+-     * build 2 also gives every game upstream's wave32 quirk and names the driver and its subgroup sizes in the log).
++     * VKD3D-Proton 3.2 with relax_wave_size (kit/vkd3d/patches-3.2, built by f7-vkd3d.yml run 18 on 15 Dec 2026:
++     * build 2 also gives every game upstream's wave32 quirk and names the driver and its subgroup sizes in the log;
++     * build 3 runs inline ray queries as a ray that never hits on a device below ray tracing tier 1.1, stub_rayquery).
+      * F7Runner.syncVkd3d puts the one that matches the container's 3.2 over it on every start; the menu can also pick it.
+      */
+     val relaxParts = listOf(
+         Part(
+-            "vkd3d32relax", VKD3D, "3.2-f7relax2", "VKD3D-Proton 3.2 F7 build 2 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64 instead of being refused)",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax2-x64-9321.wcp",
+-            "a4ffa0ee250aa1b3daa4ebe7946e0e6e5874b7e3135d56a54baa2cffbd4ad48a", false,
++            "vkd3d32relax", VKD3D, "3.2-f7relax3", "VKD3D-Proton 3.2 F7 build 3 · x86-64, relax_wave_size (a [WaveSize(32)] shader runs at 64) and stub_rayquery (an inline ray query never hits instead of failing)",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax3-x64-9322.wcp",
++            "f7b2493edb9b2035616b16ae92861473d87dc2839d83465bc7635063fb40e212", false,
+         ),
+         Part(
+-            "vkd3d32relaxec", VKD3D, "3.2-f7relax2-arm64x", "VKD3D-Proton 3.2 F7 build 2 · ARM64X, relax_wave_size. Untested here",
+-            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax2-arm64x-9321.wcp",
+-            "d3825b17cb192d35f22179ed01c677352e97645f33bcb17e54c348055a898f68", true,
++            "vkd3d32relaxec", VKD3D, "3.2-f7relax3-arm64x", "VKD3D-Proton 3.2 F7 build 3 · ARM64X, relax_wave_size and stub_rayquery. Untested here",
++            null, "$F7_VKD3D/vkd3d-proton-3.2-f7relax3-arm64x-9322.wcp",
++            "68f351ca8b96ededa99972df47118ccd99b1ae8aff32eb565d82eb82d0d53e5f", true,
+         ),
+     )
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7PeRules.kt b/app/src/main/java/app/gamenative/f7/F7PeRules.kt
+index 01d2f9dbe..a5565d086 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PeRules.kt
+@@ -183,4 +183,40 @@ object F7PeRules {
+     }
+ 
+     fun megabytes(bytes: Long): String = String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
++
++
++    /**
++     * Whether a DLL is one of Wine's own: winebuild writes "Wine builtin DLL" at offset 0x40 of a builtin and
++     * fakedll "Wine placeholder DLL" in a placeholder. Null for any other file (DXVK's, VKD3D-Proton's, a game's).
++     */
++    fun wineOwn(head: ByteArray): String? {
++        fun at(text: String) = head.size >= 0x40 + text.length && text.indices.all { head[0x40 + it] == text[it].code.toByte() }
++        return when {
++            at("Wine builtin DLL") -> "Wine's builtin"
++            at("Wine placeholder DLL") -> "Wine's placeholder"
++            else -> null
++        }
++    }
++
++
++    /** The DirectX DLLs a wrapper brings, which must load as its native copies: DXVK's, and VKD3D-Proton's with DXVK's DXGI. */
++    fun wrapperDlls(dxWrapper: String): List<String> {
++        val w = dxWrapper.lowercase(Locale.ROOT)
++        return when {
++            w.startsWith("vkd3d") -> listOf("dxgi", "d3d12", "d3d12core")
++            w.startsWith("dxvk") -> listOf("dxgi", "d3d11")
++            else -> emptyList()
++        }
++    }
++
++    /**
++     * WINEDLLOVERRIDES with "name=n,b" added for each of [dlls] that no entry names yet; the owner's own entries
++     * stay as typed and win. Returns the new value and the names added.
++     */
++    fun withNativeFirst(value: String, dlls: List<String>): Pair<String, List<String>> {
++        val added = dlls.filter { overrideOf(value, it) == null }
++        if (added.isEmpty()) return value to added
++        val parts = value.split(';').map { it.trim() }.filter { it.isNotEmpty() } + added.map { "$it=n,b" }
++        return parts.joinToString(";") to added
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 50d3c7b16..ae4a25e66 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -32,8 +32,16 @@ object F7Runner {
+     @Volatile private var dosdevices: File? = null
+     @Volatile private var system32: File? = null
+ 
++    /**
++     * The Unix path of a Windows path ("A:\\vodka-cache"): through the prefix's drive link, or, when that link is
++     * not there yet or is broken, through the container's own drive list (Edit container › Drives).
++     */
+     private fun unixOf(container: Container, win: String): File? = F7RunnerRules.splitWin(win)?.let { (drive, rest) ->
+-        File(container.rootDir, ".wine/dosdevices/$drive:" + if (rest.isEmpty()) "" else "/$rest")
++        val link = File(container.rootDir, ".wine/dosdevices/$drive:")
++        val root = if (link.exists()) link else runCatching {
++            container.drivesIterator().firstOrNull { it[0].equals(drive.toString(), ignoreCase = true) && it[1].isNotEmpty() }?.let { File(it[1]) }
++        }.getOrNull() ?: if (drive == 'c') File(container.rootDir, ".wine/drive_c") else return@let null
++        if (rest.isEmpty()) root else File(root, rest)
+     }
+ 
+     private fun head(file: File, bytes: Int = 64 * 1024): ByteArray = runCatching {
+@@ -50,6 +58,14 @@ object F7Runner {
+             dosdevices = File(container.rootDir, ".wine/dosdevices")
+             system32 = File(container.rootDir, ".wine/drive_c/windows/system32")
+             val env = envVars.toStringArray().mapNotNull { e -> e.indexOf('=').takeIf { it > 0 }?.let { e.substring(0, it) to e.substring(it + 1) } }.toMap()
++            // DXVK's and VKD3D-Proton's DLLs load as the native copies in system32, unless the owner's own entry says otherwise.
++            F7PeRules.wrapperDlls(container.getDXWrapper().orEmpty()).takeIf { it.isNotEmpty() }?.let { dlls ->
++                val (value, added) = F7PeRules.withNativeFirst(envVars.get("WINEDLLOVERRIDES"), dlls)
++                if (added.isNotEmpty()) {
++                    envVars.put("WINEDLLOVERRIDES", value)
++                    F7Trace.step("F7 dxgi", "WINEDLLOVERRIDES: added ${added.joinToString(";") { "$it=n,b" }}")
++                }
++            }
+             cleanDumps(container, env)
+             runCatching { pipelineCache(container, env) }
+                 .onFailure { F7Trace.step("F7 cache", "not checked: ${it.message ?: it.javaClass.simpleName}") }
+@@ -155,8 +171,12 @@ object F7Runner {
+      * dstorage/ stay. F7_KEEP_PIPELINES=1 in the container's variables keeps the folder.
+      */
+     private fun pipelineCache(container: Container, env: Map<String, String>) {
+-        val dir = env["LARP_CACHE_DIR"]?.takeIf { it.isNotBlank() }?.let { unixOf(container, it) } ?: return
+-        if (!dir.isDirectory) return
++        val asked = env["LARP_CACHE_DIR"]?.takeIf { it.isNotBlank() } ?: return
++        val dir = unixOf(container, asked)
++        if (dir == null || !dir.isDirectory) {
++            F7Trace.step("F7 cache", "LARP_CACHE_DIR=$asked ${if (dir == null) "names no drive of this container" else "is not a folder yet (${dir.path})"}: nothing to refresh")
++            return
++        }
+         val gs = container.getDisplayServer().equals(Container.DISPLAY_SERVER_GAMESCOPE, ignoreCase = true)
+         val driver = F7GamescopeRules.driverFile(env["ADRENOTOOLS_DRIVER_PATH"], env["ADRENOTOOLS_DRIVER_NAME"])
+             ?.trimEnd('/')?.split('/')?.takeLast(2)?.joinToString("/")
+@@ -190,6 +210,38 @@ object F7Runner {
+         if (gone.isNotEmpty()) F7Trace.step("F7 larp", "removed ${gone.size} stale crash dump(s) under LARP_DATA_DIR: ${gone.joinToString(", ")}")
+     }
+ 
++    // ---- the DirectX DLLs in system32: the wrapper's own, never Wine's ----
++
++    /** Set by F7DxFresh when it found one of Wine's own DLLs in the wrapper's place and had them copied again. */
++    @Volatile var dxRecopied: String? = null
++
++    /**
++     * After GameNative's DirectX DLLs and the F7 VKD3D-Proton are in place: one trace line that says each is the
++     * wrapper's native copy (size, SHA-256) or still one of Wine's own (a 917,504-byte dxgi.dll was Wine's builtin
++     * on the phone), in which case the game would get Wine's DXGI, not DXVK's.
++     */
++    @JvmStatic
++    fun checkDx(context: Context, container: Container) {
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching {
++            val names = F7PeRules.wrapperDlls(container.getDXWrapper().orEmpty()).map { "$it.dll" }
++            if (names.isEmpty()) return
++            val parts = names.map { n ->
++                val f = ContainerFiles.resolve(container, "drive_c/windows/system32/$n")
++                val own = if (f.isFile) F7PeRules.wineOwn(head(f, 0x80)) else null
++                Triple(n, f, own)
++            }
++            val bad = parts.filter { !it.second.isFile || it.third != null }
++            val how = dxRecopied?.let { "copied again this start ($it)" } ?: "already in place"
++            dxRecopied = null
++            val line = if (bad.isEmpty()) "synced native ${names.joinToString(", ")} ($how): " +
++                parts.joinToString("; ") { (n, f, _) -> "$n ${f.length()} B sha256=${sha(f)?.take(12)}" }
++            else "NOT native: " + bad.joinToString("; ") { (n, f, own) -> "$n ${if (!f.isFile) "missing" else "$own (${f.length()} B)"}" } +
++                "; the game gets Wine's own DirectX for these. Pick the DX wrapper again in Edit container › Graphics, or reinstall the container's DXVK"
++            F7Trace.step("F7 dxgi", line)
++        }.onFailure { F7Trace.step("F7 dxgi", "not checked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
+     // ---- ai-summary.md ----
+ 
+     /** For a library that did not load: whether it exists, and its imports that cannot be found; null when unknown. */
+@@ -253,9 +305,11 @@ object F7Runner {
+                 copied++
+             }
+             val core = File(sys32, "d3d12core.dll")
+-            val marker = hasMarker(core)
++            val marker = hasMarker(core, "no_relax_wave_size")
++            val stub = hasMarker(core, "hw_rayquery")
+             F7Trace.step(TAG, "synced d3d12core.dll (${core.length()} B, sha256=${sha(core)?.take(12) ?: "unread"}, " +
+-                "relax_wave_size=${if (marker) "default_on" else "MISSING: not the F7 build"}) from ${part.verName} over VKD3D $version " +
++                "relax_wave_size=${if (marker) "default_on" else "MISSING: not the F7 build"}, " +
++                "stub_rayquery=${if (stub) "default_on" else "MISSING: build 2 or older"}) from ${part.verName} over VKD3D $version " +
+                 "(${if (arm) "ARM64X" else "x64"}; ${if (copied > 0) "$copied file(s) copied" else "already current"})")
+         }.onFailure { F7Trace.step(TAG, "relax_wave_size build not put in place: ${it.message ?: it.javaClass.simpleName}") }
+     }
+@@ -264,9 +318,9 @@ object F7Runner {
+         (ContentsManager(context).apply { syncContents() }.getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList())
+             .filter { it.verName == verName }.maxByOrNull { it.verCode }
+ 
+-    /** The patched build names its switch: "no_relax_wave_size" is in its option table. */
+-    private fun hasMarker(file: File): Boolean = runCatching {
+-        val needle = "no_relax_wave_size".toByteArray()
++    /** The patched build names its switches in its option table: "no_relax_wave_size" (builds 1-3), "hw_rayquery" (build 3). */
++    private fun hasMarker(file: File, word: String): Boolean = runCatching {
++        val needle = word.toByteArray()
+         val b = file.readBytes()
+         (0..b.size - needle.size).any { i -> b[i] == needle[0] && needle.indices.all { b[i + it] == needle[it] } }
+     }.getOrDefault(false)
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 7040b843a..2d08c4ad5 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4796,6 +4796,8 @@ private fun setupXEnvironment(
+                 }
+             }
+         }
++        // F7: a line break typed or pasted into Launch arguments would end the guest's command there.
++        finalExecArgs = app.gamenative.f7.F7EnvRules.oneLine(finalExecArgs)
+ 
+         gameExecutable = "wine explorer /desktop=shell," + xServer.screenInfo + " " +
+             getWineStartCommand(context, appId, container, bootToContainer, testGraphics, appLaunchInfo, envVars, guestProgramLauncherComponent, gameSource, offline) +
+@@ -6381,6 +6383,8 @@ private suspend fun setupWineSystemFiles(
+     }
+     // F7: on VKD3D-Proton 3.2, the F7 build (relax_wave_size) over the packaged one, on every start, by SHA-256.
+     runCatching { app.gamenative.f7.F7Runner.syncVkd3d(context, container) }
++    // F7: whether dxgi.dll and the rest are the wrapper's native copies, not Wine's own.
++    runCatching { app.gamenative.f7.F7Runner.checkDx(context, container) }
+ 
+     if (xServerState.value.dxwrapper == "cnc-ddraw") envVars.put("CNC_DDRAW_CONFIG_FILE", "C:\\ProgramData\\cnc-ddraw\\ddraw.ini")
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index 0208c2d1e..c296f3b9e 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -248,4 +248,23 @@ class F7DiagRulesTest {
+         assertFalse(F7DiagRules.summary(input(listOf(setup), emptyList(), careful)).contains("had no FEX file of its own"))
+         assertFalse(F7DiagRules.summary(input(listOf(setup + ("fex_app_file" to "found")), emptyList(), standard)).contains("had no FEX file of its own"))
+     }
++
++
++    @Test
++    fun keyLinesCountEachMessageOnceErrorsFirst() {
++        val log = sequenceOf(
++            "0024:info:vkd3d-proton:x: F7: build 3.2-f7relax3, ray_query=0",
++            "0108:warn:vkd3d-proton:y: something",
++            "0108:err:vkd3d-proton:d3d12_device_validate_shader_meta: Requested rayquery but not exposed by device.",
++            "0110:err:vkd3d-proton:d3d12_device_validate_shader_meta: Requested rayquery but not exposed by device.",
++            "gn-vkshim: guest driver='Turnip' path='/x'",
++            "fixme:ntdll: unrelated",
++        )
++        val out = F7DiagRules.keyLines(log)
++        assertEquals(4, out.size)
++        assertTrue(out[0], out[0].startsWith("- ×2 `err:vkd3d-proton:d3d12_device_validate_shader_meta: Requested rayquery"))
++        assertTrue(out[1], out[1].contains("gn-vkshim:"))
++        assertTrue(out[3], out[3].contains("F7: build"))
++        assertEquals(2, F7DiagRules.keyLines(log, max = 1).size)
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 3579e656c..2d131c99b 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -100,4 +100,12 @@ class F7EnvRulesTest {
+         assertEquals("dxgi.maxDeviceMemory = 2048; dxgi.maxSharedMemory = 1024", back.get("DXVK_CONFIG"))
+         assertEquals("d3d12=n;d3d12core=n", back.get("WINEDLLOVERRIDES"))
+     }
++
++
++    @Test
++    fun launchArgumentsStayOnOneLine() {
++        assertEquals("-nobattleye -windowed", F7EnvRules.oneLine("-nobattleye\r\n-windowed"))
++        assertEquals("-a -b", F7EnvRules.oneLine("-a \n -b\n"))
++        assertEquals("  -keep  spaces ", F7EnvRules.oneLine("  -keep  spaces "))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 7b2b96220..6eb0de628 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -192,4 +192,53 @@ class F7GamescopeRulesTest {
+         assertNull(F7GamescopeRules.vkd3dDriverLine("info:vkd3d-proton: something else"))
+         assertEquals("Turnip (Mesa 26.2.3)", F7GamescopeRules.seenDriver(payload))
+     }
++
++
++    private fun elf(soname: String): ByteArray {
++        val b = ByteArray(512)
++        fun u16(o: Int, v: Int) { b[o] = v.toByte(); b[o + 1] = (v shr 8).toByte() }
++        fun u32(o: Int, v: Int) { for (i in 0..3) b[o + i] = (v shr (8 * i)).toByte() }
++        fun u64(o: Int, v: Long) { for (i in 0..7) b[o + i] = (v shr (8 * i)).toByte() }
++        b[0] = 0x7f; b[1] = 'E'.code.toByte(); b[2] = 'L'.code.toByte(); b[3] = 'F'.code.toByte(); b[4] = 2; b[5] = 1
++        u64(0x20, 64); u16(0x36, 56); u16(0x38, 2)
++        u32(64, 1); u64(64 + 8, 0); u64(64 + 16, 0); u64(64 + 32, 512)
++        u32(120, 2); u64(120 + 8, 200); u64(120 + 16, 200); u64(120 + 32, 48)
++        u64(200, 5); u64(208, 300); u64(216, 14); u64(224, 1)
++        soname.toByteArray().copyInto(b, 301)
++        return b
++    }
++
++    @Test
++    fun sonameIsReadFromTheDynamicSection() {
++        val bytes = elf("libvulkan_freedreno.so")
++        val read = { off: Long, len: Int -> bytes.copyOfRange(off.toInt().coerceAtMost(bytes.size), (off + len).toInt().coerceAtMost(bytes.size)) }
++        assertEquals("libvulkan_freedreno.so", F7GamescopeRules.soname(read))
++        val notElf = ByteArray(128)
++        assertNull(F7GamescopeRules.soname { off, len -> notElf.copyOfRange(off.toInt().coerceAtMost(128), (off + len).toInt().coerceAtMost(128)) })
++    }
++
++    @Test
++    fun preflightNamesWhatStandsInTheWay() {
++        val ok = F7GamescopeRules.preflight(F7GamescopeRules.Preflight("/imagefs/usr/lib/libadrenotools.so", "/imagefs/usr/lib",
++            F7GamescopeRules.hookLibs, banners + "libvulkan_freedreno.so", true, "vulkan.ad08XX.so"))
++        assertTrue(ok.second.isEmpty())
++        assertTrue(ok.first, ok.first.endsWith("nothing in the way") && ok.first.contains("spaces or brackets"))
++        val bad = F7GamescopeRules.preflight(F7GamescopeRules.Preflight(null, "/imagefs/usr/lib", listOf("libhook_impl.so"),
++            banners + "libvulkan_freedreno.so", true, F7GamescopeRules.PAYLOAD_SONAME))
++        assertEquals(3, bad.second.size)
++        assertTrue(bad.first, bad.first.contains("libadrenotools.so NOT FOUND") && bad.first.contains("libmain_hook.so MISSING"))
++        val none = F7GamescopeRules.preflight(F7GamescopeRules.Preflight("/l/libadrenotools.so", "/l", F7GamescopeRules.hookLibs, null, false, null))
++        assertTrue(none.first, none.first.contains("none picked"))
++    }
++
++    @Test
++    fun build3LineAndTheRayQueryStop() {
++        val l = "0024:info:vkd3d-proton:d3d12_device_f7_ray_query_policy: F7: build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery on, relax_wave_size on, heap0 11327 MiB."
++        assertEquals("build 3.2-f7relax3, ray_query=0, ray tracing tier 0, stub_rayquery=on, relax_wave_size=on, heap0=11327MiB", F7GamescopeRules.vkd3dDriverLine(l))
++        val hw = l.replace("stub_rayquery on", "stub_rayquery off (hw_rayquery)").replace("ray_query=0", "ray_query=1")
++        assertTrue(F7GamescopeRules.vkd3dDriverLine(hw)!!.contains("stub_rayquery=off (hw_rayquery)"))
++        assertNotNull(F7GamescopeRules.knownStop("0108:err:vkd3d-proton:d3d12_device_validate_shader_meta: Requested rayquery but not exposed by device."))
++        assertEquals("gn-vkshim: adrenotools failed", F7GamescopeRules.shimLine("[gamescope] gn-vkshim: adrenotools failed"))
++        assertNull(F7GamescopeRules.shimLine("err:vkd3d-proton: other"))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
+index 1e16edb7c..0a494d25f 100644
+--- a/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7PeRulesTest.kt
+@@ -138,4 +138,26 @@ class F7PeRulesTest {
+         assertEquals("icu=n;d3dcompiler_47=n,b", F7PeRules.withNative("icu=n;", "d3dcompiler_47"))
+         assertNotNull(F7PeRules.overrideOf(F7PeRules.withNative("icu=n", F7PeRules.COMPILER), F7PeRules.COMPILER))
+     }
++
++
++    @Test
++    fun wineOwnDllsAreToldApart() {
++        val builtin = ByteArray(0x80).also { "Wine builtin DLL".toByteArray().copyInto(it, 0x40) }
++        val placeholder = ByteArray(0x80).also { "Wine placeholder DLL".toByteArray().copyInto(it, 0x40) }
++        assertEquals("Wine's builtin", F7PeRules.wineOwn(builtin))
++        assertEquals("Wine's placeholder", F7PeRules.wineOwn(placeholder))
++        assertEquals(null, F7PeRules.wineOwn(ByteArray(0x80)))
++        assertEquals(null, F7PeRules.wineOwn(ByteArray(0x20)))
++    }
++
++    @Test
++    fun wrapperDllsLoadNativeFirstUnlessTheOwnerSaidOtherwise() {
++        assertEquals(listOf("dxgi", "d3d12", "d3d12core"), F7PeRules.wrapperDlls("vkd3d-3.2-0"))
++        assertEquals(listOf("dxgi", "d3d11"), F7PeRules.wrapperDlls("dxvk-2.4.1-gplasync"))
++        assertEquals(emptyList<String>(), F7PeRules.wrapperDlls("wined3d"))
++        val (v, added) = F7PeRules.withNativeFirst("d3d12=b;winhttp=n,b", F7PeRules.wrapperDlls("vkd3d"))
++        assertEquals("d3d12=b;winhttp=n,b;dxgi=n,b;d3d12core=n,b", v)
++        assertEquals(listOf("dxgi", "d3d12core"), added)
++        assertEquals("dxgi=n,b;d3d11=n,b", F7PeRules.withNativeFirst("", F7PeRules.wrapperDlls("dxvk")).first)
++    }
+ }
+-- 
+2.43.0
+

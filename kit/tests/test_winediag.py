@@ -175,6 +175,53 @@ class AnalyzeTest(unittest.TestCase):
         self.assertTrue(any("fix was used" in f["title"] for f in rep["findings"]))
 
 
+class IcuTest(unittest.TestCase):
+    """F7 Wine patch 0026: dll.forward_fail and dll.icu_hidden, and the same fault read from an older Wine's log."""
+
+    def test_forward_fail_event_names_the_fix(self):
+        ev = event("dll.forward_fail", pid=500, exe="Game.exe", src="ntdll",
+                   importer="C:\\\\windows\\\\system32\\\\icu.dll", forward="icuuc68.u_charsToUChars_68",
+                   module="icuuc68", why="module not found", n=1)
+        ev2 = event("dll.forward_fail", pid=500, exe="Game.exe", src="ntdll",
+                    importer="C:\\\\windows\\\\system32\\\\icu.dll", forward="icuuc68.u_init_68",
+                    module="icuuc68", why="module not found", n=2)
+        with Folder({"f7-wine.jsonl": ev + "\n" + ev2 + "\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        errors = [f for f in rep["findings"] if f["level"] == "error"]
+        self.assertEqual(len(errors), 1, errors)   # one finding per importer and target, not one per export
+        self.assertIn("icu.dll forwards to icuuc68.dll, which is not there in Game.exe", errors[0]["title"])
+        self.assertIn("exit code 3", errors[0]["detail"])
+        self.assertIn("7030", errors[0]["next"])
+        self.assertIn("DOTNET_SYSTEM_GLOBALIZATION_USENLS", errors[0]["next"])
+
+    def test_the_7029_log_line_is_read_without_events(self):
+        line = ("0124:err:module:find_forwarded_export module not found for forward 'icuuc68.u_charsToUChars_68' "
+                "used by L\"C:\\\\windows\\\\system32\\\\icu.dll\"\n")
+        with Folder({"wine_debug.log": line * 3}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        errors = [f for f in rep["findings"] if f["level"] == "error"]
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("icu.dll forwards to icuuc68.dll", errors[0]["title"])
+
+    def test_icu_hidden_is_not_an_error(self):
+        ev = event("dll.icu_hidden", pid=500, exe="Game.exe", src="ntdll", name="icu.dll", missing="icuuc68.dll",
+                   effect="STATUS_DLL_NOT_FOUND")
+        with Folder({"f7-wine.jsonl": ev + "\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        self.assertFalse([f for f in rep["findings"] if f["level"] in ("error", "warn")], rep["findings"])
+        self.assertIn("Wine left icu.dll out for 1 process(es): icuuc68.dll is missing",
+                      " | ".join(f["title"] for f in rep["findings"]))
+
+    def test_another_forward_is_reported_plainly(self):
+        ev = event("dll.forward_fail", pid=500, exe="Game.exe", src="ntdll", importer="C:\\\\game\\\\a.dll",
+                   forward="b.Func", module="b", why="function not found", n=1)
+        with Folder({"f7-wine.jsonl": ev + "\n"}) as d:
+            rep = winediag.analyze(winediag.read_inputs([d]))
+        errors = [f for f in rep["findings"] if f["level"] == "error"]
+        self.assertEqual(len(errors), 1)
+        self.assertIn("A forwarded export found no target in Game.exe: b.Func", errors[0]["title"])
+
+
 class CollectAdb:
     """Answers the calls collect() makes, like a phone with GameNative and the F7 build."""
 

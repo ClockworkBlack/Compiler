@@ -1,0 +1,590 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 12:00:00 +0000
+Subject: [PATCH] kernelbase: Read FitGirl's archives, and pick a setup up with
+ more files left than unarc.dll takes by name (F7 builds).
+
+FitGirl's repacks unpack with a modified unarc.dll whose CRC-32 uses the reflected polynomial
+0x0895171b instead of zlib's, for descriptors, control blocks and file data alike. The pick-up
+checked only the stock CRC, so on such an archive it found "the archive's end failed its CRC"
+and the setup wrote every file again. The footer's descriptor now says which CRC an archive
+uses (failing that, the footer's own CRC does), and files on the drive are checked with it.
+
+The footer is searched for in the archive's last 64 KB, not 4 KB: the last descriptor that
+ends the file with a right CRC wins, else the best of the others. When none is found, the
+reason says what the search saw.
+
+unarc.dll takes at most 1000 arguments. The files left are now named by their names alone
+first (how FreeArc 0.60 and 0.67 match them) and by their paths only while there is room.
+When the names alone do not fit, the files that failed their check are removed and the
+setup's own call runs with -o-, which skips every file already there: all of the archive is
+unpacked again, but only what is missing is written.
+---
+ dlls/kernelbase/f7resume.c | 350 +++++++++++++++++++++++++++----------
+ 1 file changed, 259 insertions(+), 91 deletions(-)
+
+diff --git a/dlls/kernelbase/f7resume.c b/dlls/kernelbase/f7resume.c
+index 8722a1b..3e9459f 100644
+--- a/dlls/kernelbase/f7resume.c
++++ b/dlls/kernelbase/f7resume.c
+@@ -38,16 +38,20 @@
+  *
+  * 2. The archive's own list. A FreeArc archive ends with a directory that holds every
+  *    file's name, size and CRC-32 (read here as unarc.dll reads it; the directory is stored
+- *    or LZMA-compressed). For an 'x' call with -o+ and no file names, when the journal has
+- *    no match, the files already in the destination are checked against that list: same
+- *    size, then the CRC-32 of their contents (a file checked before, unchanged since, by its
+- *    size, file id and change time, is not read again). This picks up a run that stopped,
+- *    or a run of a build without this file:
++ *    or LZMA-compressed; the CRC-32 is stock FreeArc's or, in FitGirl's repacks, that of
++ *    their modified unarc.dll, told apart by the footer's descriptor). For an 'x' call with
++ *    no file names that writes over files, when the journal has no match, the files already
++ *    in the destination are checked against that list: same size, then the CRC-32 of their
++ *    contents (a file checked before, unchanged since, by its size, file id and change time,
++ *    is not read again). This picks up a run that stopped, or a run of a build without this
++ *    file:
+  *    - every file matches: the call is not made, and the archive is recorded;
+  *    - some match: unarc.dll is called with the names of the rest, so it unpacks only the
+- *      solid blocks that hold them; then the rest is checked by CRC-32 and the matching
+- *      files by size. If anything is missing or wrong, the whole archive is unpacked as
+- *      before.
++ *      solid blocks that hold them; when more are left than it takes by name, the files
++ *      that failed their check are removed and the call runs with -o-, which unpacks all of
++ *      the archive but writes only what is missing. Then the rest is checked by CRC-32 and
++ *      the matching files by size. If anything is missing or wrong, the whole archive is
++ *      unpacked as before.
+  *
+  * Anything else (no journal, a block torn by a power cut, an archive this file cannot read,
+  * a file changed or gone, a name that cannot be found) makes the call run as before. The
+@@ -290,58 +294,81 @@ static BOOL f7r_wanted( WCHAR *journal, DWORD count )
+ }
+ 
+ /***********************************************************************
+- * CRC-32, as FreeArc computes it (the zlib polynomial)
++ * CRC-32, as FreeArc computes it: stock FreeArc uses the zlib polynomial; the modified
++ * unarc.dll in FitGirl's repacks uses the reflected polynomial 0x0895171b instead, for file
++ * data, control blocks and descriptors alike (same start value and final inversion), so a
++ * stock reader finds every descriptor "failed CRC check" in those archives. Which of the two
++ * an archive uses is read from its footer's descriptor.
+  */
+ 
+-static UINT32 f7c_table[8][256];
++#define F7C_STOCK   0
++#define F7C_FITGIRL 1
++#define F7C_NONE    (-1)
++
++static const UINT32 f7c_poly[2] = { 0xedb88320, 0x0895171b };
++static const char * const f7c_name[2] = { "FreeArc's", "FitGirl's" };
++static UINT32 f7c_table[2][8][256];
+ static BOOL f7c_ready;
+ 
+ static void f7c_init(void)
+ {
+-    unsigned i, j;
++    unsigned i, j, k;
+ 
+     RtlEnterCriticalSection( &f7r_section );
+     if (!f7c_ready)
+     {
+-        for (i = 0; i < 256; i++)
++        for (k = 0; k < 2; k++)
+         {
+-            UINT32 c = i;
+-            for (j = 0; j < 8; j++) c = (c & 1) ? (c >> 1) ^ 0xedb88320 : c >> 1;
+-            f7c_table[0][i] = c;
++            for (i = 0; i < 256; i++)
++            {
++                UINT32 c = i;
++                for (j = 0; j < 8; j++) c = (c & 1) ? (c >> 1) ^ f7c_poly[k] : c >> 1;
++                f7c_table[k][0][i] = c;
++            }
++            for (i = 0; i < 256; i++)
++                for (j = 1; j < 8; j++)
++                    f7c_table[k][j][i] = (f7c_table[k][j - 1][i] >> 8) ^ f7c_table[k][0][f7c_table[k][j - 1][i] & 0xff];
+         }
+-        for (i = 0; i < 256; i++)
+-            for (j = 1; j < 8; j++)
+-                f7c_table[j][i] = (f7c_table[j - 1][i] >> 8) ^ f7c_table[0][f7c_table[j - 1][i] & 0xff];
+         f7c_ready = TRUE;
+     }
+     RtlLeaveCriticalSection( &f7r_section );
+ }
+ 
+ /* crc starts at 0xffffffff; the result is crc ^ 0xffffffff */
+-static UINT32 f7c_update( UINT32 crc, const BYTE *p, SIZE_T n )
++static UINT32 f7c_update( int kind, UINT32 crc, const BYTE *p, SIZE_T n )
+ {
++    const UINT32 (*t)[256] = f7c_table[kind == F7C_FITGIRL];
++
+     while (n && ((ULONG_PTR)p & 3))
+     {
+-        crc = f7c_table[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
++        crc = t[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
+         n--;
+     }
+     while (n >= 8)
+     {
+         UINT32 a = *(const UINT32 *)p ^ crc, b = *(const UINT32 *)(p + 4);
+-        crc = f7c_table[7][a & 0xff] ^ f7c_table[6][(a >> 8) & 0xff] ^
+-              f7c_table[5][(a >> 16) & 0xff] ^ f7c_table[4][a >> 24] ^
+-              f7c_table[3][b & 0xff] ^ f7c_table[2][(b >> 8) & 0xff] ^
+-              f7c_table[1][(b >> 16) & 0xff] ^ f7c_table[0][b >> 24];
++        crc = t[7][a & 0xff] ^ t[6][(a >> 8) & 0xff] ^
++              t[5][(a >> 16) & 0xff] ^ t[4][a >> 24] ^
++              t[3][b & 0xff] ^ t[2][(b >> 8) & 0xff] ^
++              t[1][(b >> 16) & 0xff] ^ t[0][b >> 24];
+         p += 8;
+         n -= 8;
+     }
+-    while (n--) crc = f7c_table[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
++    while (n--) crc = t[0][(crc ^ *p++) & 0xff] ^ (crc >> 8);
+     return crc;
+ }
+ 
+-static UINT32 f7c_crc( const BYTE *p, SIZE_T n )
++static UINT32 f7c_crc( int kind, const BYTE *p, SIZE_T n )
+ {
+-    return f7c_update( 0xffffffff, p, n ) ^ 0xffffffff;
++    return f7c_update( kind, 0xffffffff, p, n ) ^ 0xffffffff;
++}
++
++/* which CRC-32 `crc` is of the n bytes at p: F7C_STOCK, F7C_FITGIRL or F7C_NONE */
++static int f7c_kind_of( const BYTE *p, SIZE_T n, UINT32 crc )
++{
++    if (f7c_crc( F7C_STOCK, p, n ) == crc) return F7C_STOCK;
++    if (f7c_crc( F7C_FITGIRL, p, n ) == crc) return F7C_FITGIRL;
++    return F7C_NONE;
+ }
+ 
+ /***********************************************************************
+@@ -590,6 +617,8 @@ struct f7a_list
+     int        blocks;          /* solid blocks of the archive */
+     ULONGLONG  total;           /* bytes of all files */
+     ULONGLONG  arcsize;
++    int        sum;             /* the CRC-32 its checksums are: F7C_STOCK or F7C_FITGIRL */
++    int        after;           /* bytes after the footer's descriptor (FreeArc writes none) */
+ };
+ 
+ struct f7a_in
+@@ -742,7 +771,7 @@ static void f7a_method_note( const char *m )
+ 
+ /* a control block read, unpacked and checked; NULL and why when it cannot be */
+ static BYTE *f7a_block( HANDLE file, ULONGLONG pos, const char *method, ULONGLONG orig, ULONGLONG comp,
+-                        UINT32 crc, const char **why )
++                        UINT32 crc, int *sum, const char **why )
+ {
+     BYTE *in = NULL, *out = NULL;
+     unsigned lc, lp, pb;
+@@ -775,9 +804,14 @@ static BYTE *f7a_block( HANDLE file, ULONGLONG pos, const char *method, ULONGLON
+         *why = "the archive's list could not be unpacked";
+         goto fail;
+     }
+-    if (f7c_crc( out, orig ) != crc)
++    if (*sum == F7C_NONE && (*sum = f7c_kind_of( out, orig, crc )) == F7C_NONE)
++    {
++        *why = "the archive's checksums are neither FreeArc's nor FitGirl's (another modified unarc.dll)";
++        goto fail;
++    }
++    if (f7c_crc( *sum, out, orig ) != crc)
+     {
+-        *why = "the archive's list failed its CRC";
++        *why = *sum == F7C_FITGIRL ? "the archive's list failed its CRC (FitGirl's)" : "the archive's list failed its CRC";
+         goto fail;
+     }
+     memset( out + orig, 0, 8 );
+@@ -811,7 +845,7 @@ static BOOL f7a_dir( HANDLE file, ULONGLONG pos, const char *method, ULONGLONG o
+     BYTE *data;
+     BOOL ok = FALSE;
+ 
+-    if (!(data = f7a_block( file, pos, method, orig, comp, crc, why ))) return FALSE;
++    if (!(data = f7a_block( file, pos, method, orig, comp, crc, &list->sum, why ))) return FALSE;
+     in.p = data;
+     in.end = data + orig;
+     in.bad = FALSE;
+@@ -918,17 +952,90 @@ done:
+     return ok;
+ }
+ 
++/* how much of the archive's end is searched for its footer: FreeArc's own reader looks at the
++ * last 4 KB; 64 KB also finds a footer that a repack's tool left a little data after */
++#define F7A_TAIL (64 * 1024)
++
++/* the reason when no footer is found, with what the search saw, so the next build knows more */
++static char f7a_end_why[200];
++
++/* finds the footer's descriptor in the n bytes at the archive's end (which starts at base): the
++ * last one that ends the file and whose own CRC is right, FreeArc's or FitGirl's, wins; failing
++ * that, the best of the others (one that ends the file first, then one with a right CRC). Each
++ * descriptor is "ArC\1", its type, the block's method, sizes and CRC, then its own CRC. */
++static BOOL f7a_footer( const BYTE *tail, int n, ULONGLONG base, ULONGLONG *descr_pos, const char **method,
++                        ULONGLONG *orig, ULONGLONG *comp, UINT32 *crc, int *sum, int *after, const char **why )
++{
++    int off, marks = 0, footers = 0, best_score = -1, last = -1;
++    const char *last_what = "";
++
++    for (off = n - 4; off >= 0; off--)
++    {
++        struct f7a_in in;
++        ULONGLONG type, o, c;
++        const char *m, *q;
++        UINT32 bc, dc;
++        int kind, score, covered;
++
++        if (tail[off] != 'A' || tail[off + 1] != 'r' || tail[off + 2] != 'C' || tail[off + 3] != 1) continue;
++        if (!marks++) last = n - off;
++        in.p = tail + off + 4;
++        in.end = tail + n;
++        in.bad = FALSE;
++        type = f7a_int( &in );
++        m = f7a_str( &in );
++        o = f7a_int( &in );
++        c = f7a_int( &in );
++        bc = f7a_u32( &in );
++        covered = in.p - (tail + off);
++        dc = f7a_u32( &in );
++        if (in.bad)
++        {
++            if (marks == 1) last_what = "cut short";
++            continue;
++        }
++        kind = f7c_kind_of( tail + off, covered, dc );
++        if (marks == 1)
++            last_what = type != 4 ? "not a footer" : kind == F7C_NONE ? "its CRC is neither FreeArc's nor FitGirl's" : "a footer";
++        if (type != 4 || !*m || !o || !c || c > base + off) continue;
++        for (q = m; *q; q++) if (*q < 0x20 || *q > 0x7e) break;
++        if (*q) continue;
++        footers++;
++        score = 2 * (in.p == tail + n) + (kind != F7C_NONE);
++        if (score <= best_score) continue;
++        best_score = score;
++        *descr_pos = base + off;
++        *method = m;
++        *orig = o;
++        *comp = c;
++        *crc = bc;
++        *sum = kind;
++        *after = (int)(tail + n - in.p);
++        if (score == 3) break;
++    }
++    if (best_score >= 0) return TRUE;
++    if (!marks)
++        *why = "this is not a FreeArc archive (no FreeArc mark in its last 64 KB)";
++    else
++    {
++        snprintf( f7a_end_why, sizeof(f7a_end_why), "the archive's end is not FreeArc's (%d FreeArc mark%s in its last 64 KB, "
++                  "no footer among them; the last, %d bytes from the end: %s)", marks, marks == 1 ? "" : "s", last, last_what );
++        *why = f7a_end_why;
++    }
++    return FALSE;
++}
++
+ /* reads an archive's list of files; FALSE and why when it cannot */
+ static BOOL f7a_read( const WCHAR *archive, struct f7a_list *list, const char **why )
+ {
+-    BYTE tail[4096], *footer = NULL;
++    BYTE *tail = NULL, *footer = NULL;
+     struct f7a_in in;
+     HANDLE file;
+     LARGE_INTEGER size;
+     ULONGLONG descr_pos, footer_pos, orig, comp, blocks, i;
+     const char *method;
+     UINT32 crc;
+-    int n, off;
++    int n, sum, after;
+     BOOL ok = FALSE;
+ 
+     memset( list, 0, sizeof(*list) );
+@@ -946,45 +1053,24 @@ static BOOL f7a_read( const WCHAR *archive, struct f7a_list *list, const char **
+         goto done;
+     }
+     list->arcsize = size.QuadPart;
+-    n = size.QuadPart < (LONGLONG)sizeof(tail) ? (int)size.QuadPart : (int)sizeof(tail);
+-    if (!f7a_read_at( file, size.QuadPart - n, tail, n ))
+-    {
+-        *why = "the archive's end could not be read";
+-        goto done;
+-    }
+-    for (off = n - 4; off >= 0; off--)
+-        if (tail[off] == 'A' && tail[off + 1] == 'r' && tail[off + 2] == 'C' && tail[off + 3] == 1) break;
+-    if (off < 0 || n - off < 13)
+-    {
+-        *why = "this is not a FreeArc archive";
+-        goto done;
+-    }
+-    descr_pos = size.QuadPart - n + off;
+-    in.p = tail + off;
+-    in.end = tail + n - 4;
+-    in.bad = FALSE;
+-    if (f7c_crc( tail + off, n - off - 4 ) != (tail[n - 4] | (tail[n - 3] << 8) | (tail[n - 2] << 16) | ((UINT32)tail[n - 1] << 24)))
++    n = size.QuadPart < F7A_TAIL ? (int)size.QuadPart : F7A_TAIL;
++    if (!(tail = f7r_alloc( n )))
+     {
+-        *why = "the archive's end failed its CRC";
++        *why = "out of memory for the archive's end";
+         goto done;
+     }
+-    f7a_skip( &in, 4 );
+-    if (f7a_int( &in ) != 4)        /* FOOTER_BLOCK */
++    if (!f7a_read_at( file, size.QuadPart - n, tail, n ))
+     {
+-        *why = "the archive's end is not FreeArc's";
++        *why = "the archive's end could not be read";
+         goto done;
+     }
+-    method = f7a_str( &in );
+-    orig = f7a_int( &in );
+-    comp = f7a_int( &in );
+-    crc = f7a_u32( &in );
+-    if (in.bad || !comp || comp > descr_pos)
+-    {
+-        *why = "the archive's end could not be understood";
++    if (!f7a_footer( tail, n, size.QuadPart - n, &descr_pos, &method, &orig, &comp, &crc, &sum, &after, why ))
+         goto done;
+-    }
++    list->sum = sum;
++    list->after = after;
+     footer_pos = descr_pos - comp;
+-    if (!(footer = f7a_block( file, footer_pos, method, orig, comp, crc, why ))) goto done;
++    /* a descriptor whose own CRC is neither kind: the footer's CRC says which, if either */
++    if (!(footer = f7a_block( file, footer_pos, method, orig, comp, crc, &list->sum, why ))) goto done;
+ 
+     in.p = footer;
+     in.end = footer + orig;
+@@ -1023,6 +1109,7 @@ static BOOL f7a_read( const WCHAR *archive, struct f7a_list *list, const char **
+ done:
+     if (!ok) f7a_free( list );
+     f7r_free( footer );
++    f7r_free( tail );
+     CloseHandle( file );
+     return ok;
+ }
+@@ -1616,8 +1703,8 @@ static int f7r_call_real( f7r_extract real, f7r_callback cb, char **v )
+  * Picking up by the archive's own list
+  */
+ 
+-/* the CRC-32 of a file's contents, sending the setup a sign of life as it goes */
+-static BOOL f7r_file_crc( HANDLE file, BYTE *buf, f7r_callback cb, UINT32 *crc )
++/* the CRC-32 of a file's contents (of the archive's kind), sending the setup a sign of life as it goes */
++static BOOL f7r_file_crc( HANDLE file, int sum, BYTE *buf, f7r_callback cb, UINT32 *crc )
+ {
+     UINT32 c = 0xffffffff;
+     DWORD got;
+@@ -1626,7 +1713,7 @@ static BOOL f7r_file_crc( HANDLE file, BYTE *buf, f7r_callback cb, UINT32 *crc )
+     {
+         if (!ReadFile( file, buf, F7R_CHUNK, &got, NULL )) return FALSE;
+         if (!got) break;
+-        c = f7c_update( c, buf, got );
++        c = f7c_update( sum, c, buf, got );
+         cb( (char *)"timer", 0, 0, (char *)"" );
+     }
+     *crc = c ^ 0xffffffff;
+@@ -1652,7 +1739,7 @@ static BOOL f7r_known_path( const WCHAR *path, char *dst, int size )
+ }
+ 
+ /* checks one listed file in the destination; adds a C line for a file it read */
+-static BOOL f7r_check_file( const struct f7r_args *a, struct f7a_file *f, const struct f7r_cache *cache,
++static BOOL f7r_check_file( const struct f7r_args *a, struct f7a_file *f, int sum, const struct f7r_cache *cache,
+                             BYTE *buf, f7r_callback cb, struct f7r_buf *seen, BOOL *read )
+ {
+     struct f7r_stamp st;
+@@ -1683,7 +1770,7 @@ static BOOL f7r_check_file( const struct f7r_args *a, struct f7a_file *f, const
+         goto done;
+     }
+     *read = TRUE;
+-    if (!f7r_file_crc( file, buf, cb, &crc ) || crc != f->crc) goto done;
++    if (!f7r_file_crc( file, sum, buf, cb, &crc ) || crc != f->crc) goto done;
+     ok = TRUE;
+     f7r_puts( seen, "C\t" );
+     f7r_putu( seen, st.size );
+@@ -1778,40 +1865,108 @@ static BOOL f7r_has_arg( char **v, int n, const char *s )
+     return FALSE;
+ }
+ 
+-/* unarc.dll's arguments for the files not yet there: each by its name alone (how FreeArc 0.60
+- * matches) and by its path (how a later unarc may); NULL when they do not fit */
++/* unarc.dll's arguments for the files not yet there: first each by its name alone (how FreeArc
++ * 0.60 and 0.67 match), then, while there is room, by its path (how another unarc may); NULL
++ * when the names alone do not fit (one place is kept for an -o+ in front) */
+ static char **f7r_rest_args( char **v, int argc, const struct f7a_list *list, int *added )
+ {
+     char **r;
+-    int i, n = argc;
++    int i, pass, n = argc;
+ 
+     if (!(r = f7r_alloc( (F7R_ARGS + 1) * sizeof(*r) ))) return NULL;
+     memset( r, 0, (F7R_ARGS + 1) * sizeof(*r) );
+     memcpy( r, v, argc * sizeof(*r) );
+-    for (i = 0; i < list->count; i++)
++    for (pass = 0; pass < 2; pass++)
+     {
+-        const struct f7a_file *f = &list->files[i];
+-        const char *forms[2];
+-        int k;
+-
+-        if (f->ok) continue;
+-        forms[0] = f->base;
+-        forms[1] = f->base != f->path ? f->path : NULL;
+-        for (k = 0; k < 2; k++)
++        for (i = 0; i < list->count; i++)
+         {
+-            if (!forms[k] || !forms[k][0] || f7r_has_arg( r + argc, n - argc, forms[k] )) continue;
+-            if (n >= F7R_ARGS - 1)
++            const struct f7a_file *f = &list->files[i];
++            const char *name = pass ? (f->base != f->path ? f->path : NULL) : f->base;
++
++            if (f->ok || !name || !name[0] || f7r_has_arg( r + argc, n - argc, name )) continue;
++            if (n >= F7R_ARGS - 2)
+             {
++                if (pass) goto done;
+                 f7r_free( r );
+                 return NULL;
+             }
+-            r[n++] = (char *)forms[k];
++            r[n++] = (char *)name;
+         }
+     }
++done:
+     *added = n - argc;
+     return r;
+ }
+ 
++/* whether a path from the archive stays inside the folder it is unpacked to: no "." or ".." part */
++static BOOL f7r_inside( const char *path )
++{
++    const char *p = path;
++
++    while (*p)
++    {
++        const char *e = p;
++        while (*e && *e != '\\' && *e != '/') e++;
++        if ((e - p == 1 && p[0] == '.') || (e - p == 2 && p[0] == '.' && p[1] == '.')) return FALSE;
++        p = *e ? e + 1 : e;
++    }
++    return TRUE;
++}
++
++/* when more files are left than unarc.dll takes by name: removes the files of the list that
++ * failed their check (they would be written over in full anyway), and returns the setup's own
++ * call with -o- in front, which skips every file that is already there (FreeArc 0.60 and 0.67,
++ * ArcProcess.h outfile_open: -o- is looked at before -o+ and before any question); NULL and why
++ * when that cannot be done safely */
++static char **f7r_keep_args( char **v, int argc, const struct f7r_args *a, const struct f7a_list *list,
++                             int *gone, const char **why )
++{
++    char **r;
++    int i;
++
++    *gone = 0;
++    if (argc + 1 >= F7R_ARGS)
++    {
++        *why = "too many files left to name, and no room for -o-";
++        return NULL;
++    }
++    for (i = 0; i < list->count; i++)
++    {
++        const struct f7a_file *f = &list->files[i];
++        WCHAR path[MAX_PATH];
++        DWORD attr;
++
++        if (f->ok || f->dir) continue;
++        if (!f7r_inside( f->path ) || !f7r_path( a, f->path, path, TRUE ))
++        {
++            *why = "too many files left to name, and a file's path in the archive leaves the folder";
++            return NULL;
++        }
++        if ((attr = GetFileAttributesW( path )) == INVALID_FILE_ATTRIBUTES) continue;
++        if (attr & FILE_ATTRIBUTE_DIRECTORY)
++        {
++            *why = "too many files left to name, and a folder stands where a damaged file should be";
++            return NULL;
++        }
++        if (attr & FILE_ATTRIBUTE_READONLY) SetFileAttributesW( path, attr & ~FILE_ATTRIBUTE_READONLY );
++        if (!DeleteFileW( path ))
++        {
++            *why = "too many files left to name, and a damaged file could not be removed";
++            return NULL;
++        }
++        (*gone)++;
++    }
++    if (!(r = f7r_alloc( (F7R_ARGS + 1) * sizeof(*r) )))
++    {
++        *why = "too many files left to name, and out of memory";
++        return NULL;
++    }
++    memset( r, 0, (F7R_ARGS + 1) * sizeof(*r) );
++    r[0] = (char *)"-o-";
++    memcpy( r + 1, v, argc * sizeof(*r) );
++    return r;
++}
++
+ static int f7r_name_cmp( const void *a, const void *b )
+ {
+     return strcmp( *(const char * const *)a, *(const char * const *)b );
+@@ -1886,20 +2041,21 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+     }
+     if (!present)
+     {
+-        f7r_event( "resume.run", a, "\"why\":\"nothing of it is there yet\",\"files\":%d", list->count );
++        f7r_event( "resume.run", a, "\"why\":\"nothing of it is there yet\",\"files\":%d,\"sum\":\"%s\",\"after\":%d",
++                   list->count, f7c_name[list->sum == F7C_FITGIRL], list->after );
+         goto full;
+     }
+ 
+     if (!(buf = f7r_alloc( F7R_CHUNK ))) goto full;
+     if ((data = f7r_read_journal( journal ))) f7r_scan( data, "", &cache );
+-    f7r_event( "resume.check", a, "\"files\":%d,\"present\":%d,\"mb\":%d,\"known\":%d",
+-               list->count, present, total_mb, cache.count );
++    f7r_event( "resume.check", a, "\"files\":%d,\"present\":%d,\"mb\":%d,\"known\":%d,\"sum\":\"%s\",\"after\":%d",
++               list->count, present, total_mb, cache.count, f7c_name[list->sum == F7C_FITGIRL], list->after );
+     for (i = 0; i < list->count; i++)
+     {
+         struct f7a_file *f = &list->files[i];
+         BOOL was_read;
+ 
+-        f->ok = f7r_check_file( a, f, &cache, buf, cb, &seen, &was_read );
++        f->ok = f7r_check_file( a, f, list->sum, &cache, buf, cb, &seen, &was_read );
+         if (was_read)
+         {
+             read_bytes += f->size;
+@@ -1950,8 +2106,19 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+ 
+     if (!(r = f7r_rest_args( v, argc, list, &added )))
+     {
+-        f7r_event( "resume.run", a, "\"why\":\"too many files left to name\",\"rest\":%d", rest );
+-        goto full;
++        const char *why = NULL;
++        int gone;
++
++        if (!(r = f7r_keep_args( v, argc, a, list, &gone, &why )))
++        {
++            f7r_event( "resume.run", a, "\"why\":\"%s\",\"rest\":%d", why, rest );
++            goto full;
++        }
++        hit = f7r_cost( list, &redo, &ideal );
++        f7r_event( "resume.rest", a, "\"ok\":%d,\"rest\":%d,\"names\":0,\"blocks\":%d,\"hit\":%d,\"redo_mb\":%d,"
++                   "\"ideal_mb\":%d,\"total_mb\":%d,\"o\":\"-\",\"keep\":true,\"removed\":%d", ok_files, rest, list->blocks,
++                   list->blocks, total_mb, (int)(ideal >> 20), total_mb, gone );
++        goto run;
+     }
+     if (a->ask)
+     {
+@@ -1970,6 +2137,7 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+     f7r_event( "resume.rest", a, "\"ok\":%d,\"rest\":%d,\"names\":%d,\"blocks\":%d,\"hit\":%d,\"redo_mb\":%d,"
+                "\"ideal_mb\":%d,\"total_mb\":%d%s", ok_files, rest, added, list->blocks, hit, (int)(redo >> 20),
+                (int)(ideal >> 20), total_mb, a->ask ? ",\"o\":\"+\"" : "" );
++run:
+     call->write_add = (int)(ok_bytes >> 20);
+     call->write_cap = total_mb;
+     ret = f7r_call_real( real, f7r_callback_hook, r );
+@@ -2000,7 +2168,7 @@ static int f7r_by_list( f7r_extract real, f7r_callback cb, char **v, int argc, c
+             else
+             {
+                 struct f7r_buf ignore = { 0 };
+-                if (!f7r_check_file( a, f, &none, buf2, cb, &ignore, &was_read )) bad = i + 1;
++                if (!f7r_check_file( a, f, list->sum, &none, buf2, cb, &ignore, &was_read )) bad = i + 1;
+                 f7r_free( ignore.data );
+             }
+         }
+-- 
+2.43.0
+

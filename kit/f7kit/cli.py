@@ -63,7 +63,7 @@ def cmd_classify(args) -> int:
         results.append(c)
         if not args.json:
             print(f"{p}: {c.get('kind')} {c.get('os') or ''} {c.get('arch') or ''}".rstrip())
-            for k in ("machine", "subsystem", "hybrid", "interp", "page_16k_ready", "abis", "game_id", "title",
+            for k in ("machine", "subsystem", "hybrid", "volatile_metadata", "interp", "page_16k_ready", "abis", "game_id", "title",
                       "game_code", "format", "platforms", "note", "error"):
                 if c.get(k) not in (None, [], ""):
                     print(f"  {k}: {c[k]}")

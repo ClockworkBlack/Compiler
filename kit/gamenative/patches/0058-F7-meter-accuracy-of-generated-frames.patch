@@ -1,0 +1,162 @@
+From f65071fa38461dd661b2d8901bb349b4aeb42306 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 12:00:00 +0000
+Subject: [PATCH] F7: the meter reports how right the generated frames are,
+ where they are wrong and why
+
+libf7fg holds a real game frame out about once a second, makes it again from the frames
+before and after it and compares the two by 32 px cell. The meter shows the result in each
+window's line and in the report: the average error against a plain mix, the share of the
+picture clearly wrong, the causes (whole areas lost, edges, wrong match, appeared or
+hidden) and where the worst spot was. Frames are never held back for it.
+---
+ .../main/java/app/gamenative/f7/F7Meter.kt    | 80 ++++++++++++++++++-
+ 1 file changed, 76 insertions(+), 4 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+index 96047e5..98da9e9 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Meter.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -62,7 +62,7 @@ object F7Meter {
+     private const val REPORT = "frame-report.txt"
+     private const val PERIOD_MS = 30_000L
+     private const val SETTLE_MS = 2_000L
+-    private const val HEAD = 42
++    private const val HEAD = 62
+ 
+     private val main = Handler(Looper.getMainLooper())
+     @Volatile private var run = 0
+@@ -118,6 +118,8 @@ object F7Meter {
+         val refreshMs = v[37]
+         val heardMs = v[40]
+         val seenMs = v[41]
++        // The accuracy check (a real game frame made again from its neighbours and compared): sums since the session's start.
++        val acc: FloatArray = v.copyOfRange(42, 62)
+         val recent: FloatArray = v.copyOfRange(HEAD, (HEAD + v[24].toInt()).coerceAtMost(v.size))
+         val with get() = on && !held
+         val mode get() = if (!on) "off" else if (held) "held" else "on"
+@@ -129,7 +131,7 @@ object F7Meter {
+     private data class Row(
+         val at: Long, val with: Boolean, val mode: String, val drawn: Float, val shown: Float, val even: Float, val hitches: Int,
+         val seconds: Float, val longest: Float, val line: String, val pre: Boolean = false,
+-        val why: Why? = null, val freeMb: Long = -1, val swapMb: Long = -1, val status: Int = -1,
++        val why: Why? = null, val freeMb: Long = -1, val swapMb: Long = -1, val status: Int = -1, val acc: Acc? = null,
+     )
+ 
+     /**
+@@ -152,6 +154,40 @@ object F7Meter {
+         )
+     }
+ 
++    /**
++     * How right the generated frames were in one window. About once a second libf7fg holds a real game frame
++     * out, makes it again from the frames before and after it, and compares the two by 32 px cell. That spans
++     * twice the motion of a frame shown, so it reads harsher than what is on screen; it is the only measure
++     * against a true picture. Shares are of the picture; errors are of full brightness.
++     */
++    private class Acc(
++        val checks: Int, val error: Float, val mix: Float, val worst: Float, val wrong: Float,
++        val fast: Float, val edge: Float, val match: Float, val new: Float, val reach: Float, val where: IntArray,
++    ) {
++        fun text(): String = String.format(
++            Locale.US,
++            "accuracy (%d checks against real frames): off by %.2f %% on average (a plain mix %.2f %%), worst areas %.1f %%, %.1f %% of the picture " +
++                "clearly wrong: whole areas lost %.1f, edges or wobble %.1f, wrong match %.1f, appeared or hidden %.1f%s; " +
++                "%.1f %% of the picture moved at the search's reach; ",
++            checks, error * 100f, mix * 100f, worst * 100f, wrong * 100f, fast * 100f, edge * 100f, match * 100f, new * 100f,
++            place()?.let { ", worst most often $it" } ?: "", reach * 100f,
++        )
++        fun place(): String? = where.indices.maxByOrNull { where[it] }?.takeIf { where[it] > 0 }?.let { REGION[it] }
++    }
++
++    private val REGION = arrayOf("top left", "top centre", "top right", "middle left", "centre", "middle right", "bottom left", "bottom centre", "bottom right")
++
++    private fun acc(r: Reading, p: Reading?): Acc? {
++        fun d(i: Int) = (r.acc[i] - (p?.acc?.get(i) ?: 0f)).coerceAtLeast(0f)
++        val n = d(0)
++        if (n < 1f) return null
++        val samples = d(9)
++        return Acc(
++            n.toInt(), d(1) / n, d(2) / n, d(3) / n, d(4) / n, d(5) / n, d(6) / n, d(7) / n, d(8) / n,
++            if (samples >= 1f) d(10) / samples else 0f, IntArray(9) { d(11 + it).toInt() },
++        )
++    }
++
+     private fun why(r: Reading, p: Reading?): Why? {
+         if (r.refreshMs < 2f) return null
+         val refreshes = (r.seconds * 1000f / r.refreshMs + 0.5f).toInt()
+@@ -261,6 +297,7 @@ object F7Meter {
+                         val made = if (lastGenerated >= 0) r.generated - lastGenerated else 0
+                         val failed = if (lastFailed >= 0) r.failed - lastFailed else 0
+                         val cause = if (r.with) why(r, before) else null
++                        val right = if (r.with) acc(r, before) else null
+                         val line = String.format(
+                             Locale.US,
+                             "FG %-4s: drawn %.1f fps, shown %.1f fps, even %.0f %%, %d hitches, longest %.0f ms; " +
+@@ -271,12 +308,12 @@ object F7Meter {
+                         ) + (if (r.with) String.format(
+                             Locale.US, "in-between frames %d, game frames thrown away %d, failures %d, GPU %.1f ms each, badly matching blocks %.0f %%; ",
+                             made, overtaken, failed, r.gpuMs, r.bad * 100f,
+-                        ) else "") + (cause?.text() ?: "") + "heat $heat, screen $refresh, ${memory()}"
++                        ) else "") + (cause?.text() ?: "") + (right?.text() ?: "") + "heat $heat, screen $refresh, ${memory()}"
+                         // A window that began before the game's own process was seen measured the launcher, not the game.
+                         val seen = F7PadHold.gameSeenAtMs
+                         val pre = seen == 0L || (seen > 0L && seen > android.os.SystemClock.elapsedRealtime() - (PERIOD_MS - SETTLE_MS))
+                         row = Row(at, r.with, r.mode, r.drawn, r.shown, r.even, r.hitches, r.seconds, r.upMax,
+-                            (if (pre) "(before the game) " else "") + line, pre, cause, ram?.first ?: -1L, ram?.second ?: -1L, status)
++                            (if (pre) "(before the game) " else "") + line, pre, cause, ram?.first ?: -1L, ram?.second ?: -1L, status, right)
+                     }
+                     if (r != null) { lastOvertaken = r.overtaken; lastGenerated = r.generated; lastFailed = r.failed; before = r }
+                 } else if (m != null && m.totalFrameCount >= 30) {
+@@ -385,6 +422,38 @@ object F7Meter {
+         } else if (w.n > 0) {
+             out += String.format(Locale.US, "With frame generation the game drew %.1f fps and the screen got %.1f.", w.drawn, w.shown)
+         }
++        // How right the generated frames were, and where and why they were not.
++        val accs = played.mapNotNull { if (it.with) it.acc else null }
++        if (accs.isNotEmpty()) {
++            val checks = accs.sumOf { it.checks }.coerceAtLeast(1)
++            fun mean(f: (Acc) -> Float) = accs.sumOf { (f(it) * it.checks).toDouble() }.toFloat() / checks
++            val wrong = mean { it.wrong }
++            val error = mean { it.error }
++            val mix = mean { it.mix }
++            out += String.format(
++                Locale.US, "Accuracy, from %d checks against real game frames (each over twice the motion of a frame shown, so harsher than the screen): " +
++                    "generated frames were off by %.2f %% of full brightness on average, where a plain mix of two frames would be off by %.2f %%; " +
++                    "%.1f %% of the picture was clearly wrong.", checks, error * 100f, mix * 100f, wrong * 100f)
++            if (wrong < 0.02f) out += "That is accurate: under 2 % of the picture wrong even at twice the motion."
++            else {
++                val where = IntArray(9) { i -> accs.sumOf { it.where[i] } }
++                val place = where.indices.maxByOrNull { where[it] }?.takeIf { where[it] > 0 }?.let { REGION[it] }
++                listOf(
++                    mean { it.fast } to "whole areas the motion search could not follow: the picture moved too fast for it (fast turns, fast driving; on drawn test " +
++                        "pictures it follows about 200 px a game frame at 1280x720, further sideways than up and down), or the area was too busy. " +
++                        "Seen as a doubled picture. The fix is ours (a longer or finer search); a higher frame rate in the game also shrinks it.",
++                    mean { it.edge } to "the edges of things that move differently from what is behind them (the car, the character, posts), or motion vectors that " +
++                        "disagree from block to block. This is where wobbly and doubled lines come from. The fix is ours (finer vectors at edges).",
++                    mean { it.match } to "the search matched the wrong place (repeating patterns such as fences and windows). The fix is ours.",
++                    mean { it.new } to "things appeared, were hidden or changed light between two frames. No method that works from two frames can draw those right.",
++                ).filter { it.first > 0f }.sortedByDescending { it.first }.forEachIndexed { i, (share, text) ->
++                    if (i == 0 || share * 5f >= wrong) out += String.format(Locale.US, "%s of the wrong picture (%.1f %% of all): %s", if (i == 0) "Most" else "Also", share * 100f, text)
++                }
++                if (place != null) out += "The worst spot was most often $place of the picture."
++            }
++            val reach = mean { it.reach }
++            if (reach > 0.10f) out += String.format(Locale.US, "In the frames shown, %.0f %% of the picture moved at the search's reach: there it falls back to a mix.", reach * 100f)
++        }
+         if (w.n > 0 && o.n > 0) {
+             if (o.drawn - w.drawn > 1.5f) out += String.format(Locale.US, "Frame generation costs the game %.1f fps (%.1f without, %.1f with).", o.drawn - w.drawn, o.drawn, w.drawn)
+             else out += "Frame generation does not slow the game's own drawing."
+@@ -438,6 +507,9 @@ object F7Meter {
+             append("  overtaken   game frames thrown away with the frames in hand (they had fallen too far behind)\n")
+             append("  why     refreshes that got no new frame, by cause. game frame late: it came after the frames in hand ran out;\n")
+             append("          game too slow: under 17 fps, no in-between frames are made; ready but shown late: Android or the GPU was late\n")
++            append("  accuracy  about once a second a real game frame is held out, made again from the frames before and after it, and compared.\n")
++            append("          off by: the average difference, in % of full brightness (0 is perfect). clearly wrong: 32 px squares off by 4 % or more.\n")
++            append("          It spans twice the motion of a frame shown, so the screen is better than this reads. Frames are never held back for it.\n")
+             append("  in hand how far ahead of the screen the queue is when a game frame comes; it grows by itself after late frames (more delay, fewer repeats)\n")
+             append("  refreshes a game frame  2.00 is one in-between frame for each game frame, 3.00 two\n")
+             append("  Windows with fewer than 30 frames (loading, a paused game) are left out. Middle values of the windows are used.\n")
+-- 
+2.43.0
+

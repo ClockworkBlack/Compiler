@@ -1,0 +1,239 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 18:00:00 +0000
+Subject: [PATCH] kernelbase: Write the code bytes at an unhandled exception
+ and at its callers (F7 builds)
+
+An exception that reaches the top level already goes to the event log with its callers as
+module+offset. A runner's crash report names a breakpoint's address and nothing of the code
+there, and Wine's minidump leaves out the memory a runner asks for, so a trap in a recompiled
+game could not be told from one a loader put there, nor the branch that led to it read.
+
+exception.unhandled is now followed by "exception.code" events: 80 bytes before and 80 from
+the fault, 80 before and 16 from each caller (the frame-pointer chain and the stack values
+that point into code), and the same for each module+offset in WINE_F7_CODE_AT. Memory is
+read with NtReadVirtualMemory, so an unmapped range ends the event instead of faulting.
+WINE_F7_CODE_BYTES=0 turns it off. kernelbase keeps these events past a process's limit.
+---
+ dlls/kernelbase/debug.c  | 144 ++++++++++++++++++++++++++++++++++++++-
+ dlls/kernelbase/f7diag.c |   2 +-
+ 2 files changed, 142 insertions(+), 4 deletions(-)
+
+diff --git a/dlls/kernelbase/debug.c b/dlls/kernelbase/debug.c
+index 300f820..27f103f 100644
+--- a/dlls/kernelbase/debug.c
++++ b/dlls/kernelbase/debug.c
+@@ -542,12 +542,37 @@ static BOOL f7diag_where( ULONG_PTR addr, char *out, size_t size )
+     return TRUE;
+ }
+ 
++/* F7 builds: a place whose code bytes an exception event also writes ("exception.code"):
++ * the fault itself, the callers found by f7diag_callers, and the places named in
++ * WINE_F7_CODE_AT. */
++#define F7DIAG_MAX_SITES 20
++struct f7diag_code_site
++{
++    ULONG_PTR addr;
++    const char *role;
++    char where[112];
++};
++
++static BOOL f7diag_add_site( struct f7diag_code_site *sites, int *count, ULONG_PTR addr, const char *role, const char *where )
++{
++    int i;
++
++    if (*count >= F7DIAG_MAX_SITES) return FALSE;
++    for (i = 0; i < *count; i++) if (sites[i].addr == addr) return FALSE;
++    sites[*count].addr = addr;
++    sites[*count].role = role;
++    snprintf( sites[*count].where, sizeof(sites[*count].where), "%s", where );
++    (*count)++;
++    return TRUE;
++}
++
+ /* F7 builds: the callers of a fault, read only inside the faulting thread's own stack, so a
+  * broken chain ends the walk instead of faulting again. "frames" follows the frame-pointer
+  * chain from the context (x64 RBP, ARM64 and ARM64EC x29: both keep {previous frame,
+  * return address}); "stack" lists the first values above the stack pointer that point into
+  * a loaded module, the candidates a debugger shows when frames are not chained. */
+-static void f7diag_callers( const CONTEXT *ctx, char *frames, size_t fsize, char *stack, size_t ssize )
++static void f7diag_callers( const CONTEXT *ctx, char *frames, size_t fsize, char *stack, size_t ssize,
++                            struct f7diag_code_site *sites, int *nsites )
+ {
+     ULONG_PTR low = (ULONG_PTR)NtCurrentTeb()->Tib.StackLimit, high = (ULONG_PTR)NtCurrentTeb()->Tib.StackBase;
+     ULONG_PTR fp, sp, *p;
+@@ -570,7 +595,10 @@ static void f7diag_callers( const CONTEXT *ctx, char *frames, size_t fsize, char
+     {
+         ULONG_PTR next = ((ULONG_PTR *)fp)[0], ret = ((ULONG_PTR *)fp)[1];
+         if (f7diag_where( ret, one, sizeof(one) ) && fl + strlen( one ) + 2 < fsize)
++        {
+             fl += snprintf( frames + fl, fsize - fl, "%s%s", fl ? " " : "", one );
++            f7diag_add_site( sites, nsites, ret, "frame", one );
++        }
+         if (next <= fp) break;
+         fp = next;
+     }
+@@ -581,10 +609,94 @@ static void f7diag_callers( const CONTEXT *ctx, char *frames, size_t fsize, char
+         if (*p < 0x10000 || !f7diag_where( *p, one, sizeof(one) )) continue;
+         if (strstr( stack, one ) || sl + strlen( one ) + 2 >= ssize) continue;
+         sl += snprintf( stack + sl, ssize - sl, "%s%s", sl ? " " : "", one );
++        f7diag_add_site( sites, nsites, *p, "stack", one );
+         n++;
+     }
+ }
+ 
++/* F7 builds: the bytes of code around a site, as hex, for a disassembler: "before" bytes
++ * up to the address, "after" from it on. Read with NtReadVirtualMemory, which answers with
++ * an error instead of faulting; a range that runs into unmapped memory is cut back to the
++ * address' own page. A caller (role "frame" or "stack") is written only when its page can
++ * run code, which drops the data pointers a stack scan finds. */
++static void f7diag_code_event( const struct f7diag_code_site *site, ULONG before, ULONG after )
++{
++    static const char hex[] = "0123456789abcdef";
++    ULONG_PTR addr = site->addr, start, end, page = addr & ~(ULONG_PTR)0xfff;
++    unsigned char buf[256];
++    char text[2 * sizeof(buf) + 1];
++    MEMORY_BASIC_INFORMATION mbi;
++    SIZE_T got = 0, i;
++    NTSTATUS status;
++
++    if (before + after > sizeof(buf)) return;
++    if (strcmp( site->role, "fault" ) && strcmp( site->role, "at" ))
++    {
++        if (NtQueryVirtualMemory( GetCurrentProcess(), (void *)addr, MemoryBasicInformation, &mbi, sizeof(mbi), NULL )) return;
++        if (mbi.State != MEM_COMMIT ||
++            !(mbi.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY))) return;
++    }
++    start = addr > before ? addr - before : 0;
++    end = addr + after;
++    status = NtReadVirtualMemory( GetCurrentProcess(), (void *)start, buf, end - start, &got );
++    if (status || got != end - start)
++    {
++        /* cut back to the address' own page */
++        if (start < page) start = page;
++        if (end > page + 0x1000) end = page + 0x1000;
++        got = 0;
++        if (end <= start || NtReadVirtualMemory( GetCurrentProcess(), (void *)start, buf, end - start, &got ) || !got) return;
++        end = start + got;
++    }
++    for (i = 0; i < got; i++)
++    {
++        text[2 * i] = hex[buf[i] >> 4];
++        text[2 * i + 1] = hex[buf[i] & 15];
++    }
++    text[2 * got] = 0;
++    f7diag_event( "kernelbase", "exception.code",
++                  "\"role\":\"%s\",\"where\":\"%s\",\"address\":\"%p\",\"from\":\"%p\",\"before\":%Iu,\"bytes\":\"%s\"",
++                  site->role, site->where, (void *)addr, (void *)start, (SIZE_T)(addr - start), text );
++}
++
++/* F7 builds: WINE_F7_CODE_AT="module+0xoffset,module+0xoffset,...": more places to write
++ * the code bytes of when an exception reaches the top level, such as the callers a runner's
++ * own crash report names. The module is a name the loader knows (the main program or a DLL). */
++static void f7diag_named_sites( struct f7diag_code_site *sites, int *nsites )
++{
++    char list[640], *p = list, *end, name[96];
++    HMODULE module;
++    ULONG_PTR offset;
++
++    if (!GetEnvironmentVariableA( "WINE_F7_CODE_AT", list, sizeof(list) ) || !list[0]) return;
++    list[sizeof(list) - 1] = 0;
++    while (*p && *nsites < F7DIAG_MAX_SITES)
++    {
++        char *plus, *next;
++        size_t len;
++
++        while (*p == ',' || *p == ';' || *p == ' ') p++;
++        if (!*p) break;
++        next = p;
++        while (*next && *next != ',' && *next != ';' && *next != ' ') next++;
++        len = next - p;
++        plus = memchr( p, '+', len );
++        if (plus && plus > p && (size_t)(plus - p) < sizeof(name))
++        {
++            memcpy( name, p, plus - p );
++            name[plus - p] = 0;
++            offset = strtoul( plus + 1, &end, 16 );
++            if (end > plus + 1 && (module = GetModuleHandleA( name )))
++            {
++                char where[112];
++                snprintf( where, sizeof(where), "%s+0x%Ix", name, offset );
++                f7diag_add_site( sites, nsites, (ULONG_PTR)module + offset, "at", where );
++            }
++        }
++        p = next;
++    }
++}
++
+ static void f7diag_exception_event( const EXCEPTION_RECORD *rec, const CONTEXT *ctx, DWORD fault_tid )
+ {
+     EXCEPTION_POINTERS ptrs = { (EXCEPTION_RECORD *)rec, NULL };
+@@ -592,6 +704,9 @@ static void f7diag_exception_event( const EXCEPTION_RECORD *rec, const CONTEXT *
+     LDR_DATA_TABLE_ENTRY *mod;
+     ULONG_PTR offset = 0, magic;
+     ULONG locked = 0;
++    struct f7diag_code_site sites[F7DIAG_MAX_SITES];
++    int nsites = 0, i;
++    WCHAR off[4];
+ 
+     message[0] = 0;
+     format_exception_msg( &ptrs, message, sizeof(message) - 1 );
+@@ -606,17 +721,40 @@ static void f7diag_exception_event( const EXCEPTION_RECORD *rec, const CONTEXT *
+                            mod->BaseDllName.Length / sizeof(WCHAR) );
+             offset = (char *)rec->ExceptionAddress - (char *)mod->DllBase;
+         }
++        {
++            char where[112];
++            if (!f7diag_where( (ULONG_PTR)rec->ExceptionAddress, where, sizeof(where) )) where[0] = 0;
++            f7diag_add_site( sites, &nsites, (ULONG_PTR)rec->ExceptionAddress, "fault", where );
++        }
+         /* only on the faulting thread: its stack is the one in the context */
+-        if (fault_tid == GetCurrentThreadId()) f7diag_callers( ctx, frames, sizeof(frames), stack, sizeof(stack) );
++        if (fault_tid == GetCurrentThreadId())
++            f7diag_callers( ctx, frames, sizeof(frames), stack, sizeof(stack), sites, &nsites );
+         LdrUnlockLoaderLock( 0, magic );
+     }
+-    else strcpy( module, "(loader lock busy)" );
++    else
++    {
++        strcpy( module, "(loader lock busy)" );
++        f7diag_add_site( sites, &nsites, (ULONG_PTR)rec->ExceptionAddress, "fault", "" );
++    }
+ 
+     f7diag_event( "kernelbase", "exception.unhandled",
+                   "\"code\":\"0x%08lx\",\"flags\":\"0x%lx\",\"address\":\"%p\",\"module\":\"%s\","
+                   "\"offset\":\"0x%Ix\",\"fault_tid\":%lu,\"message\":\"%s\",\"frames\":\"%s\",\"stack\":\"%s\"",
+                   rec->ExceptionCode, rec->ExceptionFlags, rec->ExceptionAddress, module, offset,
+                   fault_tid, text, frames, stack );
++
++    /* the code at the fault and at its callers, then at the places WINE_F7_CODE_AT names;
++     * WINE_F7_CODE_BYTES=0 turns this off */
++    if (GetEnvironmentVariableW( L"WINE_F7_CODE_BYTES", off, ARRAY_SIZE(off) ) && off[0] == '0' && !off[1]) return;
++    if (nsites) f7diag_code_event( &sites[0], 80, 80 );
++    for (i = 1; i < nsites; i++) f7diag_code_event( &sites[i], 80, 16 );
++    {
++        struct f7diag_code_site named[F7DIAG_MAX_SITES];
++        int nnamed = 0;
++
++        f7diag_named_sites( named, &nnamed );
++        for (i = 0; i < nnamed; i++) f7diag_code_event( &named[i], 80, 80 );
++    }
+ }
+ 
+ static EXCEPTION_RECORD f7diag_overflow_record;
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index c5516ae..3f46c72 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -419,7 +419,7 @@ static BOOL f7diag_tier0( const char *event )
+     {
+         "process.start", "process.spawn_fail", "process.exit", "process.stub", "msgbox.show",
+         "msgbox.closed", "exception.unhandled", "dll.load_fail", "overlay.error",
+-        "f7diag.limit_reached", "event.repeat", "process.memory", "sync.cs_timeout",
++        "f7diag.limit_reached", "event.repeat", "process.memory", "sync.cs_timeout", "exception.code",
+     };
+     unsigned int i;
+ 
+-- 
+2.43.0
+

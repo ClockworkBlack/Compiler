@@ -13,8 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
 
-def pe(machine: int, dll: bool = False, subsystem: int = 2, chpe: int = 0) -> bytes:
-    """A minimal PE32+ image with one section holding a load config directory."""
+def pe(machine: int, dll: bool = False, subsystem: int = 2, chpe: int = 0, volatile=None) -> bytes:
+    """A minimal PE32+ image with one section holding a load config directory. volatile is None for no
+    volatile metadata, or (instructions, ranges) for a table of that size."""
     e_lfanew = 0x80
     opt_size = 240  # PE32+ optional header with 16 data directories
     sect_off = e_lfanew + 24 + opt_size
@@ -33,6 +34,11 @@ def pe(machine: int, dll: bool = False, subsystem: int = 2, chpe: int = 0) -> by
     struct.pack_into("<8sIIIIIIHHI", out, sect_off, b".rdata\0\0", 0x200, lc_rva, 0x200, raw_ptr, 0, 0, 0, 0, 0x40000040)
     struct.pack_into("<I", out, raw_ptr, 0x140)  # load config Size
     struct.pack_into("<Q", out, raw_ptr + 200, chpe)
+    if volatile is not None:
+        image_base = 0x140000000
+        struct.pack_into("<Q", out, o + 24, image_base)
+        struct.pack_into("<Q", out, raw_ptr + 256, image_base + lc_rva + 0x150)  # a virtual address
+        struct.pack_into("<IIIIII", out, raw_ptr + 0x150, 24, 1, 0x1180, volatile[0] * 4, 0x11C0, volatile[1] * 8)
     return bytes(out)
 
 

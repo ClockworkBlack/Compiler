@@ -18,6 +18,10 @@ class PrepTest(unittest.TestCase):
         self.assertTrue(prep.PRIVATE["time zone"].search("at 09:00 EST"))
         self.assertTrue(prep.PRIVATE["e-mail address"].search("someone@example.com"))
         self.assertFalse(prep.PRIVATE["time zone"].search("15 steps from 1,200 MHz"))
+        serial = prep.PRIVATE["device serial"]
+        self.assertTrue(serial.search("adb -s R5CX12ABC3D shell") and serial.search("ro.serialno=abc123"))
+        for word in ("reservation", "reproducing", "resolutions", "Resurrected", "RESOLUTIONS"):
+            self.assertFalse(serial.search(word), word)
         self.assertTrue(prep.STAGED_ID.match("PD12") and not prep.STAGED_ID.match("D5.3"))
 
 

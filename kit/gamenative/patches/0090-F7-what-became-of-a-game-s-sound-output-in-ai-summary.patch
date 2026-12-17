@@ -1,0 +1,236 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 17:00:00 +0000
+Subject: [PATCH] F7: what became of a game's sound output, in ai-summary.md
+ (1.4.5)
+
+F7 Wine 7034 writes its audio calls to the event log ("audio." events of mmdevapi: the
+driver picked, each stream opened, started, stopped and released, every spatial-audio
+call with its result). The summary's section 4 lists them, oldest first, every failed
+call kept, and the verdict says the one thing that explains a game without an output:
+no stream was ever opened or started, a set-up call failed, or the device's buffer
+stayed full. Nothing changes for a session on an older F7 Wine.
+---
+ app/build.gradle.kts                          |  4 +-
+ .../java/app/gamenative/f7/F7DiagRules.kt     | 84 ++++++++++++++++++-
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt | 68 +++++++++++++++
+ 3 files changed, 152 insertions(+), 4 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index e876530b5..8435babf9 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 33
+-        versionName = "1.4.4"
++        versionCode = 34
++        versionName = "1.4.5"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 0baf24d0d..7272e30a1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -257,7 +257,8 @@ object F7DiagRules {
+         val boxes = g.filter { it.s("ev") == "msgbox.show" }
+         val spawnFails = g.filter { it.s("ev") == "process.spawn_fail" }
+         val dllFails = g.filter { it.s("ev") == "dll.load_fail" }
+-        val exceptions = g.filter { it.s("ev").startsWith("exception.") }
++        val exceptions = g.filter { it.s("ev").startsWith("exception.") && it.s("ev") != "exception.code" }
++        val codeEvents = g.filter { it.s("ev") == "exception.code" }
+         val misses = g.filter { it.s("ev") == "file.miss" || it.s("ev") == "file.err" }
+         val repeats = g.filter { it.s("ev") == "event.repeat" }
+         val opens = g.filter { it.s("ev") == "file.open_ok" }
+@@ -342,6 +343,9 @@ object F7DiagRules {
+         val vanished = gone.filter { h -> h.s("wine") == "true" && exits.values.none { it.s("upid") == h.s("upid") } && g.any { it.s("upid") == h.s("upid") } }
+         if (vanished.isNotEmpty()) flags += "${vanished.size} Wine process(es) ended without an exit record (killed or crashed): ${vanished.take(4).joinToString(", ") { cell(it.s("name"), 30) }}"
+         if (exceptions.isNotEmpty()) flags += "${exceptions.size} exception record(s) (section 4)"
++        val audio = audioSection(g)
++        if (codeEvents.isNotEmpty()) flags += "code bytes at the fault and its callers were recorded (section 4)"
++        audioFlag(g)?.let { flags += it }
+         if (starts.isEmpty()) flags += "no process.start record: Wine never started a program, or its event log is off or not this session's (older F7 Wine writes no session stamps)"
+         input.notes.forEach { flags += it }
+         if (flags.isEmpty()) out += "- **Nothing flagged:** no message box, no failed start, no missing file outside C:\\windows."
+@@ -389,7 +393,7 @@ object F7DiagRules {
+         // 4. dialogs, failed starts, exceptions
+         out += ""
+         out += "## 4. Message boxes, failed starts, exceptions"
+-        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty() && input.guestStdout == null) out += "None recorded."
++        if (boxes.isEmpty() && spawnFails.isEmpty() && dllFails.isEmpty() && exceptions.isEmpty() && codeEvents.isEmpty() && input.consoleKey.isEmpty() && input.runner.isEmpty() && input.guestStdout == null && audio.isEmpty()) out += "None recorded."
+         if (input.consoleKey.isNotEmpty()) {
+             out += "VKD3D-Proton, the Gamescope shim and the F7 vkcap layer (the whole wine-console.log, each line once with its count, errors first):"
+             out += input.consoleKey
+@@ -416,6 +420,8 @@ object F7DiagRules {
+             e.s("frames").takeIf { it.isNotBlank() }?.let { out += "  - frames: `${cell(it, 600)}`" }
+             e.s("stack").takeIf { it.isNotBlank() }?.let { out += "  - stack: `${cell(it, 600)}`" }
+         }
++        out += codeSection(codeEvents)
++        out += audio
+         if (input.runner.isNotEmpty()) out += runnerSection(input.runner)
+         input.guestStdout?.let { g ->
+             val crashFile = input.runner.any { it.kind == "crashes" && it.fresh && crashBlock(it.lines).isNotEmpty() }
+@@ -660,6 +666,80 @@ object F7DiagRules {
+         return block
+     }
+ 
++    // ---- code at a fault (F7 Wine 7035 on) ----
++
++    /**
++     * Section 4's part for F7 Wine's `exception.code` events: the game's code around the fault and each caller, as hex, in
++     * full (a disassembler needs every byte). `before` says how many bytes lie before the address, so the address is at
++     * that offset in the hex. At most 24 events; the file session-events.jsonl holds the rest.
++     */
++    fun codeSection(codeEvents: List<Map<String, Any?>>, max: Int = 24): List<String> {
++        if (codeEvents.isEmpty()) return emptyList()
++        val out = ArrayList<String>()
++        out += "Code bytes (F7 Wine's `exception.code` events; hex from `from`, the address is `before` bytes in; for a disassembler, not for the repository):"
++        codeEvents.take(max).forEach { e ->
++            out += "- ${e.s("role")} ${cell(e.s("where").ifEmpty { "(no module)" }, 70)} address ${e.s("address")}, from ${e.s("from")}, before=${e.s("before")}: `${e.s("bytes")}`"
++        }
++        if (codeEvents.size > max) out += "- (${codeEvents.size - max} more in session-events.jsonl)"
++        return out
++    }
++
++    // ---- sound (F7 Wine 7034 on) ----
++
++    private fun audioEvents(guest: List<Map<String, Any?>>) = guest.filter { it.s("ev").startsWith("audio.") }
++    private fun failed(e: Map<String, Any?>) = e.s("hr").startsWith("0x8")
++    private val AUDIO_HR = mapOf(
++        "0x88890006" to "the device's buffer is full", "0x88890008" to "format not supported", "0x88890001" to "not initialized",
++        "0x88890004" to "the device is gone", "0x80004001" to "not implemented in Wine", "0x80070057" to "bad argument",
++        "0x88890103" to "no more objects (Wine has no dynamic ones)", "0x88890101" to "calls out of order",
++        "0x8889010b" to "static object not available", "0x8889010c" to "object already active", "0x8889010a" to "stream not stopped",
++        "0x88890107" to "spatial stream not available", "0x80004003" to "null pointer",
++    )
++
++    /**
++     * The verdict's line on sound, or null when Wine wrote no audio events (an F7 Wine before 7034, or a program
++     * that never asked for sound). It says the one thing that explains a game without an output: no stream was
++     * ever started, a set-up call failed, or the device stopped taking sound.
++     */
++    fun audioFlag(guest: List<Map<String, Any?>>): String? {
++        val a = audioEvents(guest)
++        if (a.isEmpty()) return null
++        val fails = a.filter(::failed)
++        val started = a.any { it.s("ev") in setOf("audio.client.start", "audio.spatial.start") && it.s("hr") == "0x00000000" }
++        val opened = a.any { it.s("ev") == "audio.client.initialize" && it.s("hr") == "0x00000000" }
++        val eased = a.filter { it.s("ev") == "audio.spatial.begin" }.maxOfOrNull { it.n("eased") ?: 0L } ?: 0L
++        val parts = ArrayList<String>()
++        if (!started) parts += if (opened) "**a sound stream was opened but never started**" else "**no sound stream was ever opened**"
++        if (fails.isNotEmpty()) parts += "${fails.size} failed audio call(s), the first `${fails.first().s("ev").removePrefix("audio.")}` ${fails.first().s("hr")}" +
++            (AUDIO_HR[fails.first().s("hr")]?.let { " ($it)" } ?: "")
++        if (eased > 0) parts += "the device's buffer was full at $eased update(s); F7 Wine gave the game an empty update each time instead of an error"
++        return if (parts.isEmpty()) null else "sound (F7 Wine's audio events, section 4): " + parts.joinToString("; ")
++    }
++
++    /**
++     * Section 4's part for F7 Wine's audio events (7034 on): what the game asked the sound device for and what it
++     * got, oldest first. Every failed call is kept (16 at most), the others up to [max] lines; F7 Wine itself writes
++     * the calls made every period only when their result changes.
++     */
++    fun audioSection(guest: List<Map<String, Any?>>, max: Int = 28): List<String> {
++        val a = audioEvents(guest)
++        if (a.isEmpty()) return emptyList()
++        val keepFails = a.filter(::failed).take(16).toSet()
++        val shown = LinkedHashSet<Map<String, Any?>>()
++        for (e in a) if (e in keepFails || shown.count { it !in keepFails } < max) shown += e
++        val out = ArrayList<String>()
++        out += "Sound, from F7 Wine's audio events (${a.size} in session-events.jsonl; `hr` 0x00000000 is success, 0x8… a failure):"
++        shown.forEach { e ->
++            val hr = e.s("hr")
++            out += "- +${secs(e.n("dt_ms"))} `${cell(e.s("exe"), 30)}` ${e.s("ev").removePrefix("audio.")}: " +
++                cell(e.filterKeys { it !in setOf("t", "sid", "dt_ms", "pid", "tid", "ppid", "upid", "exe", "src", "ev", "client", "stream") }
++                    .entries.joinToString(", ") { "${it.key}=${it.value}" }, 260).replace('`', '\'') +
++                (if (failed(e)) " — **failed**" + (AUDIO_HR[hr]?.let { ": $it" } ?: "") else "")
++        }
++        if (a.size > shown.size) out += "- (${a.size - shown.size} more audio events in session-events.jsonl)"
++        return out
++    }
++
+     /**
+      * Section 4's part for guest-stdout.log: what the session's console programs printed (a runner writes its log and
+      * its crash reports only there). The sound set-up lines, the "host device" lines, refused work, warnings and
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index e9b2e8f51..a0d5fa45c 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -468,4 +468,72 @@ class F7DiagRulesTest {
+         assertEquals(1, key.size)
+         assertTrue(key[0], key[0].contains("heap0 11327 MiB reported as 2048 MiB"))
+     }
++
++    // F7 Wine 7034: mmdevapi's audio events
++    private fun audio(ev: String, hr: String, dt: Long, vararg more: Pair<String, Any?>) =
++        ev("ev" to "audio.$ev", "src" to "mmdevapi", "exe" to "vodka.exe", "dt_ms" to dt, "hr" to hr, "stream" to "0000000012345678", *more)
++
++    @Test
++    fun audioSectionTellsAStreamThatNeverStartedFromOneThatLostItsDevice() {
++        assertNull(F7DiagRules.audioFlag(emptyList()))
++        assertTrue(F7DiagRules.audioSection(listOf(ev("ev" to "process.start"))).isEmpty())
++
++        // opened, never started, one set-up call not implemented
++        val neverStarted = listOf(
++            ev("ev" to "audio.driver", "src" to "mmdevapi", "exe" to "vodka.exe", "dt_ms" to 900L, "picked" to "winepulse.drv", "list" to "pulse"),
++            audio("device.activate", "0x00000000", 1000, "interface" to "ISpatialAudioClient"),
++            audio("client.initialize", "0x00000000", 1100, "rate" to 48000L),
++            audio("spatial.stream", "0x00000000", 1200, "static_mask" to "0x1ff", "period_frames" to 480L),
++            audio("spatial.not_implemented", "0x80004001", 1300, "call" to "ISpatialAudioClient::GetNativeStaticObjectTypeMask"),
++        )
++        val flag = F7DiagRules.audioFlag(neverStarted)!!
++        assertTrue(flag, flag.contains("opened but never started"))
++        assertTrue(flag, flag.contains("1 failed audio call(s), the first `spatial.not_implemented` 0x80004001 (not implemented in Wine)"))
++        val text = F7DiagRules.audioSection(neverStarted).joinToString("\n")
++        assertTrue(text, text.contains("5 in session-events.jsonl"))
++        assertTrue(text, text.contains("+1.2 s `vodka.exe` spatial.stream: hr=0x00000000, static_mask=0x1ff, period_frames=480"))
++        assertTrue(text, text.contains("GetNativeStaticObjectTypeMask — **failed**: not implemented in Wine"))
++        assertFalse(text, text.contains("12345678"))
++
++        // started, then the device's buffer stayed full: eased updates, no failure
++        val full = listOf(
++            audio("client.initialize", "0x00000000", 1100),
++            audio("spatial.start", "0x00000000", 1300),
++            audio("spatial.begin", "0x00000000", 1310, "n" to 1L, "device_hr" to "0x00000000", "frames" to 480L, "eased" to 0L),
++            audio("spatial.begin", "0x00000000", 1350, "n" to 5L, "device_hr" to "0x88890006", "frames" to 0L, "eased" to 1L),
++            audio("spatial.begin", "0x00000000", 42000, "n" to 4096L, "device_hr" to "0x88890006", "frames" to 0L, "eased" to 4091L),
++        )
++        val fullFlag = F7DiagRules.audioFlag(full)!!
++        assertTrue(fullFlag, fullFlag.contains("the device's buffer was full at 4091 update(s)"))
++        assertFalse(fullFlag, fullFlag.contains("never"))
++
++        // a healthy stream: nothing to flag, the lines still listed
++        val fine = full.take(3)
++        assertNull(F7DiagRules.audioFlag(fine))
++        assertEquals(4, F7DiagRules.audioSection(fine).size)
++
++        // every failure is kept even when the list is long
++        val many = (1..40).map { audio("device.activate", "0x00000000", it.toLong()) } + audio("spatial.start", "0x88890004", 9000)
++        val long = F7DiagRules.audioSection(many, max = 10)
++        assertEquals(1 + 10 + 1 + 1, long.size)
++        assertTrue(long.joinToString("\n"), long.any { it.contains("spatial.start") && it.contains("the device is gone") })
++        assertTrue(long.last(), long.last().contains("30 more audio events"))
++    }
++
++    // F7 Wine 7035: the code bytes at a fault
++    @Test
++    fun codeEventsAreListedInFullAndDoNotCountAsExceptions() {
++        assertTrue(F7DiagRules.codeSection(emptyList()).isEmpty())
++        val fault = ev("ev" to "exception.code", "role" to "fault", "where" to "larp-image-b99f876b74d4a77f.dll+0x4dcbc9d",
++            "address" to "0x5ff4f1bc9d", "from" to "0x5ff4f1bc4d", "before" to 80L, "bytes" to "cc".repeat(160))
++        val caller = ev("ev" to "exception.code", "role" to "frame", "where" to "", "address" to "0x1", "from" to "0x0", "before" to 1L, "bytes" to "90")
++        val lines = F7DiagRules.codeSection(listOf(fault, caller))
++        assertEquals(3, lines.size)
++        assertTrue(lines[1], lines[1].startsWith("- fault larp-image-b99f876b74d4a77f.dll+0x4dcbc9d address 0x5ff4f1bc9d, from 0x5ff4f1bc4d, before=80: `"))
++        assertTrue("every byte is kept", lines[1].contains("cc".repeat(160)))
++        assertTrue(lines[2], lines[2].contains("(no module)"))
++        val many = F7DiagRules.codeSection(List(30) { fault }, max = 24)
++        assertEquals(1 + 24 + 1, many.size)
++        assertTrue(many.last(), many.last().contains("6 more"))
++    }
+ }
+-- 
+2.43.0
+

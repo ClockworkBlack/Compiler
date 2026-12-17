@@ -1,0 +1,337 @@
+From 99243a633ba3c49e255a574ed4dc333d907d8631 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 17:25:32 +0000
+Subject: [PATCH] F7: a performance log every 30 s, and the remaining heat and
+ 30 fps levers as switches
+
+Every F7 session writes an 'F7 perf' line to the launch trace every 30 s
+(fps, p95 and worst frame time, slow frames, CPU and GPU load, CPU and GPU
+temperature, thermal status and headroom, battery level and temperature,
+power drawn, plugged or not, refresh rate) and an 'F7 perf 5min' summary
+(median and lowest fps, 30 s windows under 29, mean power), so A/Bs are
+judged on numbers.
+
+GTA V's test menu gains:
+- More tests: screen held at 60 Hz; screen at 40 % brightness; the game
+  kept off the two prime cores (cpu 0-5, the chain's run K); VKD3D-Proton
+  3.2; and the 960x540 test now upscales to 1280x720 with Gamescope's FSR.
+- Cooling: plugged in with Pause USB PD (bypass charging), which no longer
+  warns as a plugged-in start.
+- Play profile (Banners-AIO if installed, LRZ on, quiet logs, cap 30, bare
+  phone) and Diagnose profile (the same with the logs on).
+- In-game settings to try: GTA V's own settings, one per session.
+---
+ .../main/java/app/gamenative/f7/F7Session.kt  | 126 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 101 +++++++++++++-
+ .../java/app/gamenative/gamefixes/F7_GtaV.kt  |   2 +-
+ .../ui/screen/xserver/XServerScreen.kt        |   1 +
+ 4 files changed, 224 insertions(+), 6 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Session.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+new file mode 100644
+index 000000000..79b401e38
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -0,0 +1,126 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.content.Context
++import android.content.ContextWrapper
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.BatteryManager
++import android.os.Handler
++import android.os.Looper
++import app.gamenative.powercontrol.PowerManager
++import app.gamenative.powercontrol.metrics.ThermalHeadroom
++import com.winlator.container.Container
++import java.util.Locale
++import kotlin.math.abs
++import timber.log.Timber
++
++/**
++ * F7 build: what runs beside every game session.
++ *
++ * - The performance log: every 30 s one `F7 perf` line in the launch trace (fps, frame times, CPU and
++ *   GPU load, temperatures, thermal status and headroom, battery level and temperature, power drawn,
++ *   refresh rate), and every 5 minutes an `F7 perf 5min` summary (median and lowest fps, how many
++ *   30 s windows fell under 29, mean power), so an A/B is judged from numbers, not screenshots.
++ * - Screen tests from F7Tests: the panel held at 60 Hz (f7Test.hz60) and the screen dimmed to 40 %
++ *   (f7Test.dim), set on the game's window for the session only.
++ */
++object F7Session {
++    private const val PERIOD_MS = 30_000L
++    @Volatile private var session = 0
++
++    @JvmStatic
++    fun start(context: Context, container: Container) {
++        val mine = ++session
++        if (!context.packageName.endsWith(".f7")) return
++        runCatching { screen(context, container) }.onFailure { Timber.w(it, "F7 screen tests not applied") }
++        Thread({ perfLoop(context, mine) }, "F7PerfLog").apply { isDaemon = true }.start()
++    }
++
++    private fun test(container: Container, id: String) = container.getExtra("f7Test.$id", "") == "true"
++
++    private fun screen(context: Context, container: Container) {
++        val hz60 = test(container, "hz60")
++        val dim = test(container, "dim")
++        if (!hz60 && !dim) return
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        Handler(Looper.getMainLooper()).post {
++            runCatching {
++                val window = activity.window
++                val attrs = window.attributes
++                val notes = mutableListOf<String>()
++                if (hz60) {
++                    val display = activity.display
++                    val current = display?.mode
++                    val mode = display?.supportedModes?.filter {
++                        current != null && it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight &&
++                            abs(it.refreshRate - 60f) < 1f
++                    }?.firstOrNull()
++                    if (mode != null) { attrs.preferredDisplayModeId = mode.modeId; notes += "60 Hz (mode ${mode.modeId})" }
++                    else { attrs.preferredRefreshRate = 60f; notes += "60 Hz (rate vote)" }
++                }
++                if (dim) { attrs.screenBrightness = 0.4f; notes += "brightness 40 %" }
++                window.attributes = attrs
++                F7Trace.step("F7 screen", notes.joinToString(", "))
++            }.onFailure { F7Trace.step("F7 screen", "not applied: ${it.message}") }
++        }
++    }
++
++    private data class Window(val fps: Float, val watts: Double?)
++
++    private fun perfLoop(context: Context, mine: Int) {
++        val windows = mutableListOf<Window>()
++        var fiveMin = 0
++        try {
++            Thread.sleep(PERIOD_MS)
++            while (session == mine) {
++                val m = PowerManager.latestMetrics
++                val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
++                val bm = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
++                val microAmps = abs(bm?.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: 0L)
++                val milliVolts = battery?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) ?: 0
++                val watts = if (microAmps > 0 && milliVolts > 0) microAmps.toDouble() * milliVolts / 1e9 else null
++                val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
++                val batC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
++                val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
++                if (m != null) {
++                    windows += Window(m.fps, watts)
++                    F7Trace.step(
++                        "F7 perf",
++                        String.format(
++                            Locale.US,
++                            "fps %.1f p95 %.1fms max %.1fms slow %d/%d cpu %s gpu %s cpuT %s gpuT %s status %s headroom %s bat %d%% %.1fC %s %s refresh %s",
++                            m.fps, m.frameTimeP95Ms, m.frameTimeMaxMs, m.slowFrameCount, m.totalFrameCount,
++                            m.cpuUsagePercent?.let { "%.0f%%".format(Locale.US, it) } ?: "?",
++                            m.gpuUsagePercent?.let { "%.0f%%".format(Locale.US, it) } ?: "?",
++                            m.cpuTempC ?: "?", m.gpuTempC ?: "?", ThermalHeadroom.latestStatus ?: "?",
++                            m.thermalHeadroom?.let { "%.2f".format(Locale.US, it) } ?: "?",
++                            level, batC, watts?.let { "%.1fW".format(Locale.US, it) } ?: "?W",
++                            if (plugged) "plugged" else "unplugged", m.refreshRateHz?.let { "%.0fHz".format(Locale.US, it) } ?: "?",
++                        ),
++                    )
++                } else {
++                    F7Trace.step("F7 perf", "no frame metrics yet; bat $level% ${batC}C ${watts?.let { "%.1fW".format(Locale.US, it) } ?: "?W"}")
++                }
++                if (windows.size == 10) {
++                    fiveMin++
++                    val fps = windows.map { it.fps }.sorted()
++                    val w = windows.mapNotNull { it.watts }
++                    F7Trace.step(
++                        "F7 perf 5min",
++                        String.format(
++                            Locale.US, "#%d median fps %.1f lowest %.1f windows under 29: %d of 10, mean power %s",
++                            fiveMin, fps[fps.size / 2], fps.first(), fps.count { it < 29f },
++                            if (w.isEmpty()) "?" else "%.1fW".format(Locale.US, w.average()),
++                        ),
++                    )
++                    windows.clear()
++                }
++                Thread.sleep(PERIOD_MS)
++            }
++        } catch (_: InterruptedException) {
++        } catch (t: Throwable) {
++            Timber.w(t, "F7 perf log stopped")
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 8e4299086..6c25f83a0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -38,6 +38,10 @@ object F7Tests {
+                 "Turn the cooler on when you press Play, never before (no pre-chilling)."),
+         Cooling("fan", "Desk fan · moving air, no cooler",
+             "Case off, phone open on a stand in front of the fan, unplugged."),
++        Cooling("bypass", "Plugged in with Pause USB PD (bypass charging) · runs off the cable, battery idle",
++            "Needs a PPS charger of 25 W or more, battery 20 % or more, and Samsung classing GameNative F7 as a game " +
++                "(Gaming Hub › Library › add it; Game Booster › Pause USB PD charging when gaming). If Samsung says it is not a game, " +
++                "this method cannot be used: unplug and pick Bare phone."),
+         Cooling("charging", "Charging · only to measure what the cable costs (run G)",
+             "Not for normal play: charging heats the side of the phone that holds the chip. Use it once, labelled."),
+     )
+@@ -47,8 +51,16 @@ object F7Tests {
+     private val tests = listOf(
+         Test("quietLogs", "Quiet logs for play: Wine, DXVK and VKD3D logging off",
+             "The last run wrote 186,000 log lines in 8 minutes; that is CPU work and heat. Turn it back off before a run you want me to read."),
+-        Test("res540", "Render size 960x540 instead of 1280x720 (less GPU work)",
+-            "Also set the game's own resolution to match: Settings › Graphics › Resolution."),
++        Test("res540", "Render 960x540, Gamescope's FSR upscales to 1280x720 (about 44 % fewer pixels)",
++            "The game draws 960x540 and Gamescope upscales it with FSR. Set the game's own resolution to 960x540 too."),
++        Test("hz60", "Screen held at 60 Hz (the panel otherwise runs 120 Hz)",
++            "A 30 fps game gains nothing from 120 Hz; 60 Hz is less display work. Pacing: 2 refreshes per frame instead of 4."),
++        Test("dim", "Screen at 40 % brightness while playing",
++            "The 8-inch panel is a large share of the phone's draw; dimming cuts display heat."),
++        Test("noPrime", "Keep the game off the two prime cores (cpu 0–5 only; run K)",
++            "The 4.47 GHz prime cores run hottest; the six 3.53 GHz cores may carry a 30 fps cap. Back off if fps drops under 29."),
++        Test("vkd3d32", "VKD3D-Proton 3.2 instead of 3.1 (stable since 4 Dec)",
++            "Needs 3.2 installed: Settings › Contents, or import The412Banner/Nightlies' vkd3d-proton-3.2 package."),
+         Test("vkd3d214", "VKD3D 2.14.1 instead of 3.1 (the older DirectX 12 layer)",
+             "ENHANCED.md's comparison arm; 3.1 is what reached story mode."),
+         Test("fexPerf", "FEX preset Performance (TSO off): risky",
+@@ -74,6 +86,9 @@ object F7Tests {
+                 "More tests…",
+                 "Sound…",
+                 "Saves… (snapshot and restore GTA V's saves)",
++                "Play profile (AIO, LRZ on, quiet logs, cap 30, bare phone)",
++                "Diagnose profile (the same with every log on)",
++                "In-game settings to try…",
+                 "Back to baseline (C, V30, cap 30, bare phone, no tests)",
+             )
+             AlertDialog.Builder(activity)
+@@ -87,7 +102,10 @@ object F7Tests {
+                         4 -> showTests(context, activity, appId)
+                         5 -> showSound(context, activity, appId)
+                         6 -> F7Saves.show(context, activity, appId, gameId)
+-                        7 -> baseline(context, appId, gameId)
++                        7 -> profile(context, appId, play = true)
++                        8 -> profile(context, appId, play = false)
++                        9 -> inGame(activity)
++                        10 -> baseline(context, appId, gameId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -235,8 +253,30 @@ object F7Tests {
+                 updated = data.copy(envVars = env.toString())
+                 note += if (on) " Wine debug logs off app-wide: launch traces keep working, guest-output gets short." else " Wine debug logs on again."
+             }
+-            "res540" -> updated = data.copy(screenSize = if (on) "960x540" else "1280x720").also {
+-                note += " Set the game's resolution to match."
++            "res540" -> {
++                updated = data.copy(screenSize = if (on) "960x540" else "1280x720")
++                if (on) {
++                    container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_OUTPUT_RESOLUTION, "1280x720")
++                    container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_FILTER, "fsr")
++                } else {
++                    container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_OUTPUT_RESOLUTION, app.gamenative.display.GamescopeSettings.OUTPUT_RESOLUTION_OFF)
++                    container.putExtra(app.gamenative.display.GamescopeSettings.EXTRA_FILTER, null)
++                }
++                note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
++            }
++            "hz60", "dim" -> note += " Applies from the next Play."
++            "noPrime" -> updated = data.copy(
++                cpuList = if (on) "0,1,2,3,4,5" else Container.getFallbackCPUList(),
++                cpuListWoW64 = if (on) "3,4,5" else Container.getFallbackCPUListWoW64(),
++            )
++            "vkd3d32" -> {
++                val dx = KeyValueSet(data.dxwrapperConfig)
++                val profiles = ContentsManager(context).apply { syncContents() }
++                    .getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList()
++                val want = profiles.filter { it.verName?.startsWith(if (on) "3.2" else "3.1") == true }.maxByOrNull { it.verCode }
++                if (want == null) return "VKD3D ${if (on) "3.2" else "3.1"} is not installed: Settings › Contents, or import it. Nothing changed."
++                dx.put("vkd3dVersion", "${want.verName}-${want.verCode}")
++                updated = data.copy(dxwrapperConfig = dx.toString())
+             }
+             "vkd3d214" -> {
+                 val dx = KeyValueSet(data.dxwrapperConfig)
+@@ -269,6 +309,57 @@ object F7Tests {
+         return note
+     }
+ 
++    /**
++     * Play: the best arm seen so far (9 Dec, GX56/GX57): the Banners-AIO with LRZ on, quiet logs, cap 30,
++     * bare phone, every other test off. Diagnose: the same with the logs back on. LRZ on is a lead from one
++     * reading, not a result; the LRZ A/B decides whether Play keeps it.
++     */
++    private fun profile(context: Context, appId: String, play: Boolean) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching {
++                val container = ContainerUtils.getOrCreateContainer(context, appId)
++                val aio = runCatching { com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
++                    .filter { it.contains("AIO", true) || it.contains("Banner", true) }.maxOrNull()
++                tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" && it.id != "quietLogs" && it.id != "lrzOn" }
++                    .forEach { setTest(context, container, it, false) }
++                container.putExtra(EXTRA_COOLING, "bare")
++                container.putExtra("fpsLimiterEnabled", true)
++                container.putExtra("fpsLimiterTarget", 30)
++                val data = ContainerUtils.toContainerData(container)
++                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", aio ?: "Turnip Gen8 V30") }
++                container.putExtra("f7Driver", if (aio != null) "other:$aio" else "V30")
++                ContainerUtils.applyToContainer(context, container, data.copy(
++                    graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(),
++                    envVars = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }.toString(),
++                ))
++                setTest(context, container, tests.first { it.id == "quietLogs" }, play)
++                setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
++                F7Trace.step("F7 profile", if (play) "play" else "diagnose")
++                (if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
++                    "logs ${if (play) "quiet" else "on"}, cap 30, bare phone."
++            }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
++    /** GTA V's own settings the app cannot set; one change per cool session, judged from the F7 perf lines. */
++    private fun inGame(activity: Activity) {
++        AlertDialog.Builder(activity)
++            .setTitle("GTA V settings to try, one per session")
++            .setMessage(
++                "Settings › Graphics in the game. Leave everything else as it is; change one, play the same stretch 10 minutes, compare the F7 perf lines.\n\n" +
++                    "1. Upscaling: FSR, Balanced (Steam Deck players hold 30 this way). Not together with the app's 960x540 test.\n" +
++                    "2. Texture Quality: Normal (memory: RAM already reads 11.6–12.8 GB).\n" +
++                    "3. Shadow Quality: Normal, Soft Shadows: Sharp.\n" +
++                    "4. Grass Quality: Normal.\n" +
++                    "5. Reflection Quality: Normal, Reflection MSAA off, MSAA off.\n" +
++                    "6. Population Density and Variety, Distance Scaling: lower by a third.\n" +
++                    "Keep VSync off and any ray tracing off. Frame generation: off (it adds latency and work).",
++            )
++            .setPositiveButton("OK", null)
++            .show()
++    }
++
+     private fun baseline(context: Context, appId: String, gameId: Int) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+diff --git a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+index 454c73725..2418ecafd 100644
+--- a/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
++++ b/app/src/main/java/app/gamenative/gamefixes/F7_GtaV.kt
+@@ -123,7 +123,7 @@ private fun f7GtaVFix(id: String): KeyedGameFix = object : KeyedGameFix {
+             val plugged = (battery?.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+             val batteryC = (battery?.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, -10) ?: -10) / 10.0
+             notes += "battery=$level% ${batteryC}C plugged=$plugged; tests: ${app.gamenative.f7.F7Tests.summary(container)}"
+-            if (plugged && container.getExtra(app.gamenative.f7.F7Tests.EXTRA_COOLING, "") != "charging") warnings += "unplug the phone for a heat reading"
++            if (plugged && container.getExtra(app.gamenative.f7.F7Tests.EXTRA_COOLING, "") !in setOf("charging", "bypass")) warnings += "unplug the phone for a heat reading"
+             if (level in 0..19) warnings += "battery at $level %: Android limits the CPU when low, so this run reads low"
+         }.onFailure { Timber.tag("GameFixes").w(it, "F7 GTA V: pre-start check failed") }
+ 
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 247202aba..74ed04ff5 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -2492,6 +2492,7 @@ fun XServerScreen(
+                             handler.setDInputMapperType(container.dinputMapperType)
+                             app.gamenative.f7.F7PadHold.start(context, container, handler)
+                             app.gamenative.f7.F7SoundCheck.start(context, container)
++                            app.gamenative.f7.F7Session.start(context, container)
+                             handler.setVibrationIntensity(container.getExtra("vibrationIntensity", "100").toIntOrNull() ?: 100)
+                             if (container.isDisableMouseInput()) {
+                                 PluviaApp.touchpadView?.setTouchscreenMouseDisabled(true)
+-- 
+2.43.0
+

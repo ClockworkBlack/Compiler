@@ -1,0 +1,588 @@
+From 67f111f029ac7b94d3fea21dfa669d5553ff20d9 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 20:20:00 +0000
+Subject: [PATCH] F7: the frame meter: fps and smoothness with and without F7
+ frame generation, as a panel, trace lines and a report to share
+
+Tests menu > Frame meter...: a panel over the game (what the game draws, what the screen gets, how
+even, one bar per shown frame), or a with and without test that holds frame generation for 30 s out
+of every 60. Every 30 s an 'F7 meter' line goes into the launch trace and Download/F7/frame-report.txt
+is rewritten: a summary with and without, a rule-of-thumb verdict and one line per window. The report
+holds no names and can be shared from the menu (Last report > Share).
+
+The figures come from libf7fg (kit/f7fg in the Compiler repository), which now measures the game's
+layer whether generation is on, held or off. Outside a Gamescope session the panel falls back to the
+app's own frame counter.
+---
+ app/src/main/java/app/gamenative/f7/F7Fg.kt   |  15 +
+ .../main/java/app/gamenative/f7/F7Meter.kt    | 470 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |   3 +
+ .../main/java/app/gamenative/f7/F7Tests.kt    |   6 +-
+ 4 files changed, 493 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Meter.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Fg.kt b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+index c24c87f..891c58c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Fg.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Fg.kt
+@@ -73,7 +73,22 @@ object F7Fg {
+     @JvmStatic
+     fun stats(): String? = if (available) runCatching { nativeStats() }.getOrNull() else null
+ 
++    /** The frame meter (F7Meter): measure the game's frames even while generation is off. */
++    @JvmStatic
++    fun watch(on: Boolean) { if (available) runCatching { nativeWatch(on) } }
++
++    /** Holds generation (every frame passes straight through) until released: the meter's with and without test. */
++    @JvmStatic
++    fun pause(paused: Boolean) { if (available) runCatching { nativePause(paused) } }
++
++    /** The meter's figures of the last [windowMs]; the order is fixed in kit/f7fg/src/f7fg_android.c. */
++    @JvmStatic
++    fun meter(windowMs: Int): FloatArray? = if (available) runCatching { nativeMeter(windowMs) }.getOrNull() else null
++
+     @JvmStatic private external fun nativeInstall(): Int
+     @JvmStatic private external fun nativeConfigure(enabled: Boolean, minGapMs: Int, maxGapMs: Int, debug: Int)
+     @JvmStatic private external fun nativeStats(): String
++    @JvmStatic private external fun nativeWatch(on: Boolean)
++    @JvmStatic private external fun nativePause(paused: Boolean)
++    @JvmStatic private external fun nativeMeter(windowMs: Int): FloatArray?
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Meter.kt b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+new file mode 100644
+index 0000000..8516ef3
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Meter.kt
+@@ -0,0 +1,470 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.content.ContextWrapper
++import android.content.Intent
++import android.graphics.Canvas
++import android.graphics.Color
++import android.graphics.Paint
++import android.graphics.Typeface
++import android.graphics.drawable.GradientDrawable
++import android.os.Handler
++import android.os.Looper
++import android.util.TypedValue
++import android.view.Gravity
++import android.view.View
++import android.view.ViewGroup
++import android.widget.FrameLayout
++import android.widget.LinearLayout
++import android.widget.ScrollView
++import android.widget.TextView
++import app.gamenative.powercontrol.PowerManager
++import app.gamenative.powercontrol.metrics.ThermalHeadroom
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import java.io.File
++import java.text.SimpleDateFormat
++import java.util.Date
++import java.util.Locale
++import java.util.TimeZone
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++import timber.log.Timber
++
++/**
++ * F7 build: the frame meter. It shows how fast and how evenly frames reach the screen, with and without
++ * F7 frame generation, in three places:
++ *
++ *  - a small panel over the game (top left): what the game draws, what the screen gets, how even it is,
++ *    and a strip with one bar per shown frame (a tall bar is a frame that stayed up too long);
++ *  - one `F7 meter` line in the launch trace every 30 s;
++ *  - `frame-report.txt` beside the trace (Download/F7): a summary with and without, a rule-of-thumb
++ *    verdict and one line per 30 s. It holds no names: it can be shared as it is.
++ *
++ * The figures come from libf7fg, which sees every game frame on its way to the screen in a Gamescope
++ * session: "drawn" is counted when the game's frame arrives, "shown" from the times Android reports for
++ * each frame it put up. It measures the same way whether frame generation is on, held or off.
++ *
++ * The with and without test holds frame generation for 30 s out of every 60, so both are measured in one
++ * session, at the same heat and in the same place. The first 2 s after each switch are not judged.
++ */
++object F7Meter {
++    const val EXTRA = "f7Meter" // "", "panel" or "ab"
++    private const val REPORT = "frame-report.txt"
++    private const val PERIOD_MS = 30_000L
++    private const val SETTLE_MS = 2_000L
++    private const val HEAD = 25
++
++    private val main = Handler(Looper.getMainLooper())
++    @Volatile private var run = 0
++    @Volatile private var panelRun = 0
++    private var panel: View? = null
++    @Volatile private var abLine = ""
++    @Volatile private var abOn = false
++    @Volatile private var switchAt = 0L
++
++    /** One reading of libf7fg's meter (the order is fixed in f7fg_android.c). */
++    private class Reading(v: FloatArray) {
++        val on = v[0] > 0.5f
++        val held = v[1] > 0.5f
++        val seconds = v[3]
++        val drawnN = v[4].toInt()
++        val drawn = v[5]
++        val gap50 = v[6]
++        val gap95 = v[7]
++        val gap99 = v[8]
++        val gapMax = v[9]
++        val shownN = v[10].toInt()
++        val shown = v[11]
++        val up50 = v[12]
++        val up95 = v[13]
++        val upMax = v[14]
++        val even = v[15]
++        val hitches = v[16].toInt()
++        val gpuMs = v[17]
++        val bad = v[18]
++        val generated = v[20].toLong()
++        val overtaken = v[21].toLong()
++        val failed = v[22].toLong()
++        val recent: FloatArray = v.copyOfRange(HEAD, (HEAD + v[24].toInt()).coerceAtMost(v.size))
++        val with get() = on && !held
++        val mode get() = if (!on) "off" else if (held) "held" else "on"
++    }
++
++    private fun read(windowMs: Long): Reading? =
++        F7Fg.meter(windowMs.toInt())?.takeIf { it.size >= HEAD }?.let { runCatching { Reading(it) }.getOrNull() }
++
++    private data class Row(
++        val at: Long, val with: Boolean, val mode: String, val drawn: Float, val shown: Float, val even: Float, val hitches: Int,
++        val seconds: Float, val longest: Float, val line: String,
++    )
++
++    /** Called from F7Session.start after F7Fg.sessionStart; [fgOn] says whether frame generation runs in this session. */
++    @JvmStatic
++    fun start(context: Context, container: Container, fgOn: Boolean) {
++        val mine = ++run
++        val mode = container.getExtra(EXTRA, "")
++        val gamescope = Container.DISPLAY_SERVER_GAMESCOPE.equals(container.displayServer, ignoreCase = true)
++        val wanted = gamescope && (fgOn || mode.isNotEmpty())
++        if (wanted) F7Fg.ensureLoaded()
++        val native = wanted && F7Fg.available
++        F7Fg.pause(false)
++        F7Fg.watch(native)
++        abLine = ""
++        abOn = false
++        switchAt = 0L
++        if (!native && mode.isEmpty()) { hidePanel(); return }
++        val ab = mode == "ab" && native && fgOn
++        abOn = ab
++        F7Trace.step(
++            "F7 meter",
++            when {
++                !native -> "panel only, from the app's own frame counter: " +
++                    (if (!gamescope) "this session is not on the Gamescope display (set-up C)" else "frame generation's library is ${F7Fg.status}")
++                ab -> "with and without test: frame generation held for 30 s out of every 60; report in $REPORT"
++                mode == "ab" -> "the with and without test needs F7 frame generation chosen (Frame generation…): only measuring; report in $REPORT"
++                else -> "measuring every game frame, frame generation ${if (fgOn) "on" else "off"}; report in $REPORT"
++            },
++        )
++        if (mode.isNotEmpty()) showPanel(context, native) else hidePanel()
++        Thread({ loop(mine, native, ab, describe(container, mode, fgOn, ab)) }, "F7Meter").apply { isDaemon = true }.start()
++    }
++
++    private fun describe(container: Container, mode: String, fgOn: Boolean, ab: Boolean): String {
++        val capOn = container.getExtra("fpsLimiterEnabled", "true") != "false"
++        val cap = if (capOn) container.getExtra("fpsLimiterTarget", "60") else "off"
++        return (if (ab) "with and without test (30 s each)" else "frame generation ${if (fgOn) "on" else "off"}") +
++            ", frame cap $cap" + (if (mode.isEmpty()) "" else ", panel shown")
++    }
++
++    private fun utc(ms: Long, pattern: String = "yyyy-MM-dd HH:mm 'UTC'"): String =
++        SimpleDateFormat(pattern, Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
++
++    private fun loop(mine: Int, native: Boolean, ab: Boolean, what: String) {
++        val rows = mutableListOf<Row>()
++        val started = System.currentTimeMillis()
++        var held = false
++        var lastOvertaken = -1L
++        var lastGenerated = -1L
++        var lastFailed = -1L
++        try {
++            switchAt = android.os.SystemClock.elapsedRealtime()
++            while (run == mine) {
++                Thread.sleep(PERIOD_MS)
++                if (run != mine) break
++                val at = (System.currentTimeMillis() - started) / 1000
++                val m = PowerManager.latestMetrics
++                val heat = (m?.thermalHeadroom?.let { "%.2f".format(Locale.US, it) } ?: "?") + " status " + (ThermalHeadroom.latestStatus ?: "?")
++                val refresh = m?.refreshRateHz?.let { "%.0f Hz".format(Locale.US, it) } ?: "? Hz"
++                var row: Row? = null
++                if (native) {
++                    val r = read(PERIOD_MS - SETTLE_MS)
++                    if (r != null && r.drawnN >= 30 && r.shownN >= 30) {
++                        val overtaken = if (lastOvertaken >= 0) r.overtaken - lastOvertaken else 0
++                        val made = if (lastGenerated >= 0) r.generated - lastGenerated else 0
++                        val failed = if (lastFailed >= 0) r.failed - lastFailed else 0
++                        val line = String.format(
++                            Locale.US,
++                            "FG %-4s: drawn %.1f fps, shown %.1f fps, even %.0f %%, %d hitches, longest %.0f ms; " +
++                                "game frames usually %.1f ms apart, 95 %% under %.1f, 99 %% under %.1f, longest %.1f; " +
++                                "shown frames usually up %.1f ms, 95 %% under %.1f; ",
++                            r.mode, r.drawn, r.shown, r.even * 100f, r.hitches, r.upMax,
++                            r.gap50, r.gap95, r.gap99, r.gapMax, r.up50, r.up95,
++                        ) + (if (r.with) String.format(
++                            Locale.US, "in-between frames %d, game frames overtaken %d, failures %d, GPU %.1f ms each, badly matching blocks %.0f %%; ",
++                            made, overtaken, failed, r.gpuMs, r.bad * 100f,
++                        ) else "") + "heat $heat, screen $refresh"
++                        row = Row(at, r.with, r.mode, r.drawn, r.shown, r.even, r.hitches, r.seconds, r.upMax, line)
++                    }
++                    if (r != null) { lastOvertaken = r.overtaken; lastGenerated = r.generated; lastFailed = r.failed }
++                } else if (m != null && m.totalFrameCount >= 30) {
++                    val line = String.format(
++                        Locale.US, "FG off : drawn %.1f fps (the app's own counter), 95 %% of frames under %.1f ms, longest %.1f, slow %d of %d; heat %s, screen %s",
++                        m.fps, m.frameTimeP95Ms, m.frameTimeMaxMs, m.slowFrameCount, m.totalFrameCount, heat, refresh,
++                    )
++                    row = Row(at, false, "off", m.fps, m.fps, -1f, 0, PERIOD_MS / 1000f, m.frameTimeMaxMs, line)
++                }
++                if (row != null) {
++                    if (rows.size >= 480) rows.removeAt(0)
++                    rows += row
++                    F7Trace.step("F7 meter", row.line)
++                    runCatching { write(rows, started, what) }.onFailure { Timber.w(it, "F7 frame report not written") }
++                    if (ab) abLine = abSummary(rows)
++                }
++                if (ab) {
++                    held = !held
++                    F7Fg.pause(held)
++                    switchAt = android.os.SystemClock.elapsedRealtime()
++                }
++            }
++        } catch (_: InterruptedException) {
++        } catch (t: Throwable) {
++            Timber.w(t, "F7 meter stopped")
++        } finally {
++            if (ab && run == mine) F7Fg.pause(false)
++        }
++    }
++
++    private class Side(rows: List<Row>) {
++        val n = rows.size
++        private fun mid(values: List<Float>) = values.sorted().let { if (it.isEmpty()) 0f else it[it.size / 2] }
++        val drawn = mid(rows.map { it.drawn })
++        val shown = mid(rows.map { it.shown })
++        val even = mid(rows.filter { it.even >= 0f }.map { it.even })
++        val hasEven = rows.any { it.even >= 0f }
++        val perMinute = rows.sumOf { it.seconds.toDouble() }.let { s -> if (s > 0) rows.sumOf { it.hitches } * 60.0 / s else 0.0 }
++        val longest = rows.maxOfOrNull { it.longest } ?: 0f
++    }
++
++    private fun abSummary(rows: List<Row>): String {
++        val w = Side(rows.filter { it.with })
++        val o = Side(rows.filter { !it.with })
++        fun one(s: Side) = if (s.n == 0) "–" else String.format(Locale.US, "%.0f shown, even %.0f %%", s.shown, s.even * 100f)
++        return "with: ${one(w)} | without: ${one(o)}"
++    }
++
++    /** A rule of thumb, so the first screen of the report already says something; the lines below it are the evidence. */
++    private fun verdict(w: Side, o: Side): List<String> {
++        val out = mutableListOf<String>()
++        if (w.n > 0) {
++            val times = if (w.drawn > 1f) w.shown / w.drawn else 0f
++            if (w.drawn < 28f) out += String.format(Locale.US, "The game drew %.0f fps under frame generation: it needs a steady 30 to look right.", w.drawn)
++            if (times < 1.8f) out += String.format(Locale.US, "The screen got only %.2f times what the game drew (2.00 is the aim): in-between frames are being skipped or game frames overtaken.", times)
++            else out += String.format(Locale.US, "The screen got %.2f times what the game drew: the doubling works.", times)
++            if (w.even < 0.85f) out += String.format(Locale.US, "Only %.0f %% of shown frames stayed up the usual time: the pacing is uneven (seen as judder).", w.even * 100f)
++        }
++        if (w.n > 0 && o.n > 0) {
++            if (o.drawn - w.drawn > 1.5f) out += String.format(Locale.US, "Frame generation costs the game %.1f fps (%.1f without, %.1f with).", o.drawn - w.drawn, o.drawn, w.drawn)
++            else out += "Frame generation does not slow the game's own drawing."
++            if (o.hasEven && w.even < o.even - 0.08f) out += String.format(Locale.US, "Frames are less even with it (%.0f %% against %.0f %%).", w.even * 100f, o.even * 100f)
++            if (w.perMinute > o.perMinute * 1.5 + 2.0) out += String.format(Locale.US, "More hitches with it (%.0f a minute against %.0f).", w.perMinute, o.perMinute)
++        }
++        if (w.n == 0 && o.n > 0) out += "Only measured without frame generation so far."
++        if (out.isEmpty()) out += "Not enough play measured yet."
++        return out
++    }
++
++    private fun write(rows: List<Row>, started: Long, what: String) {
++        val dir = F7Trace.folder() ?: return
++        val w = Side(rows.filter { it.with })
++        val o = Side(rows.filter { !it.with })
++        fun side(title: String, s: Side) = buildString {
++            append("$title (${s.n} windows of 30 s)\n")
++            if (s.n == 0) { append("  not measured\n"); return@buildString }
++            append(String.format(Locale.US, "  game draws %.1f fps, screen gets %.1f fps", s.drawn, s.shown))
++            if (s.drawn > 1f) append(String.format(Locale.US, " (x%.2f)", s.shown / s.drawn))
++            append("\n")
++            if (s.hasEven) append(String.format(Locale.US, "  even %.0f %%, %.1f hitches a minute, longest frame %.0f ms\n", s.even * 100f, s.perMinute, s.longest))
++            else append(String.format(Locale.US, "  longest frame %.0f ms\n", s.longest))
++        }
++        val text = buildString {
++            append("F7 frame report\n")
++            append("Started ${utc(started)}; $what\n\n")
++            append(side("WITH frame generation", w))
++            append(side("WITHOUT", o))
++            append("\nIn short (a rule of thumb; the lines below are the evidence):\n")
++            verdict(w, o).forEach { append("  - $it\n") }
++            append("\nHow to read it:\n")
++            append("  drawn   frames the game made each second\n")
++            append("  shown   frames that reached the screen each second (with frame generation: about twice drawn)\n")
++            append("  even    share of shown frames that stayed up the usual time, within 3 ms; 100 % is perfectly even\n")
++            append("  hitch   a shown frame that stayed up at least a quarter longer than usual\n")
++            append("  bad blocks  share of the picture where the two game frames did not match (more means more smearing)\n")
++            append("  overtaken   game frames dropped because the next one arrived first\n")
++            append("  Windows with fewer than 30 frames (loading, a paused game) are left out. Middle values of the windows are used.\n")
++            append("\nEvery 30 s (minutes:seconds since the start):\n")
++            rows.forEach { append(String.format(Locale.US, "%02d:%02d %s\n", it.at / 60, it.at % 60, it.line)) }
++        }
++        val tmp = File(dir, "$REPORT.tmp")
++        tmp.writeText(text)
++        val file = File(dir, REPORT)
++        if (!tmp.renameTo(file)) { file.writeText(text); tmp.delete() }
++    }
++
++    /** One bar per shown frame, newest on the right: green stayed up the usual time, amber longer, red twice as long or more. */
++    private class Strip(context: Context) : View(context) {
++        var times = FloatArray(0)
++        var usual = 16.7f
++        private val paint = Paint()
++        override fun onDraw(canvas: Canvas) {
++            val n = times.size
++            if (n == 0) return
++            val slot = width.toFloat() / 64f
++            val top = maxOf(usual * 4f, 70f)
++            for (i in 0 until n) {
++                val ms = times[i]
++                val h = (ms / top).coerceIn(0.04f, 1f) * height
++                paint.color = when {
++                    ms >= usual * 2f - 3f -> Color.rgb(0xFF, 0x50, 0x50)
++                    ms > usual + 3f -> Color.rgb(0xFF, 0xC0, 0x40)
++                    else -> Color.rgb(0x60, 0xE0, 0x80)
++                }
++                val x = (64 - n + i) * slot
++                canvas.drawRect(x, height - h, x + slot * 0.8f, height.toFloat(), paint)
++            }
++        }
++    }
++
++    private fun hidePanel() {
++        panelRun++
++        main.post { panel?.let { (it.parent as? ViewGroup)?.removeView(it) }; panel = null }
++    }
++
++    private fun showPanel(context: Context, native: Boolean) {
++        val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull() ?: return
++        val mine = ++panelRun
++        main.post {
++            panel?.let { (it.parent as? ViewGroup)?.removeView(it) }
++            val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
++            val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt() }
++            val text = TextView(activity).apply {
++                setTextColor(Color.WHITE)
++                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
++                typeface = Typeface.MONOSPACE
++            }
++            val strip = Strip(activity)
++            val box = LinearLayout(activity).apply {
++                orientation = LinearLayout.VERTICAL
++                setPadding(dp(6), dp(4), dp(6), dp(4))
++                background = GradientDrawable().apply { setColor(Color.argb(0xB0, 0x10, 0x20, 0x30)); cornerRadius = dp(8).toFloat() }
++                isClickable = false; isFocusable = false; isFocusableInTouchMode = false
++                addView(text, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
++                if (native) addView(strip, LinearLayout.LayoutParams(dp(200), dp(26)).apply { topMargin = dp(3) })
++            }
++            root.addView(box, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START or Gravity.TOP).apply {
++                leftMargin = dp(8); topMargin = dp(8)
++            })
++            panel = box
++            var quiet = 0 // ticks in a row without game frames: the panel hides after the game has gone
++            var seen = false
++            val tick = object : Runnable {
++                override fun run() {
++                    if (panelRun != mine || box.parent == null) return
++                    runCatching {
++                        var frames = true
++                        if (native) {
++                            val r = read(3_000)
++                            if (r == null || r.shownN < 3) {
++                                frames = false
++                                text.text = "F7 meter: waiting for game frames"
++                                strip.times = FloatArray(0)
++                            } else {
++                                val left = ((PERIOD_MS - (android.os.SystemClock.elapsedRealtime() - switchAt)) / 1000).coerceIn(0, 30)
++                                text.text = String.format(
++                                    Locale.US, "FG %s  drawn %.0f  shown %.0f\neven %.0f %%  hitches %d  longest %.0f ms (last 3 s)",
++                                    if (r.with) "ON" else if (r.on) "HELD" else "OFF", r.drawn, r.shown, r.even * 100f, r.hitches, r.upMax,
++                                ) + (if (abOn) "\ntest: ${if (r.held) "without" else "with"}, $left s left" else "") +
++                                    (if (abLine.isNotEmpty()) "\n$abLine" else "")
++                                strip.times = r.recent
++                                strip.usual = if (r.up50 > 1f) r.up50 else 16.7f
++                            }
++                            strip.invalidate()
++                        } else {
++                            val m = PowerManager.latestMetrics
++                            frames = m != null && System.currentTimeMillis() - m.timestampMs < 5_000 && m.totalFrameCount > 0
++                            text.text = if (m == null) "F7 meter: no frame figures yet"
++                            else String.format(Locale.US, "drawn %.0f fps (the app's counter)\n95 %% under %.0f ms, longest %.0f ms", m.fps, m.frameTimeP95Ms, m.frameTimeMaxMs)
++                        }
++                        if (frames) { seen = true; quiet = 0 } else quiet++
++                        box.visibility = if (quiet > (if (seen) 10 else 240)) View.GONE else View.VISIBLE
++                    }
++                    main.postDelayed(this, 500)
++                }
++            }
++            main.post(tick)
++        }
++    }
++
++    /** The last report's text, or a line that says why there is none. */
++    private fun lastReport(): String {
++        val file = F7Trace.folder()?.let { File(it, REPORT) }
++        return if (file != null && file.isFile) runCatching { file.readText() }.getOrElse { "The report could not be read: ${it.message}" }
++        else "No report yet. Choose the panel or the with and without test, press Play and play for a minute or more."
++    }
++
++    /** The tests menu's Frame meter entry. */
++    @JvmStatic
++    fun show(context: Context, activity: Activity, appId: String) {
++        val ids = listOf("", "panel", "ab")
++        val titles = arrayOf(
++            "Off · with F7 frame generation on, the trace and the report are still written",
++            "Panel over the game (top left) · measures whatever the session runs",
++            "With and without test · frame generation 30 s on, 30 s off, in turns, with the panel",
++        )
++        CoroutineScope(Dispatchers.Main).launch {
++            val (current, fg) = withContext(Dispatchers.IO) {
++                runCatching {
++                    val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    c.getExtra(EXTRA, "") to (F7FrameGen.current(c) == F7Fg.ARM)
++                }.getOrDefault("" to false)
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            AlertDialog.Builder(activity)
++                .setTitle("Frame meter: fps and smoothness, from the next Play")
++                .setSingleChoiceItems(titles, ids.indexOf(current).coerceAtLeast(0)) { dialog, which ->
++                    CoroutineScope(Dispatchers.IO).launch {
++                        runCatching {
++                            val c = ContainerUtils.getOrCreateContainer(context, appId)
++                            c.putExtra(EXTRA, ids[which].takeIf { it.isNotEmpty() }); c.saveData()
++                            F7Trace.step("F7 meter set", ids[which].ifEmpty { "off" })
++                        }
++                        withContext(Dispatchers.Main) {
++                            SnackbarManager.show(
++                                when (ids[which]) {
++                                    "panel" -> "Frame meter panel from the next Play. The report goes to Download/F7/$REPORT every 30 s."
++                                    "ab" -> (if (fg) "" else "First choose Frame generation… › F7 frame generation 2x, or the test only measures. ") +
++                                        "With and without test from the next Play: stay in one place or drive one road for 4 minutes or more, then open Frame meter… › Last report."
++                                    else -> "Frame meter panel off."
++                                },
++                            )
++                        }
++                    }
++                    dialog.dismiss()
++                }
++                .setNeutralButton("Last report") { _, _ -> showReport(activity) }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun showReport(activity: Activity) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val report = withContext(Dispatchers.IO) { lastReport() }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), activity.resources.displayMetrics).toInt() }
++            val view = ScrollView(activity).apply {
++                addView(TextView(activity).apply {
++                    text = report
++                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
++                    typeface = Typeface.MONOSPACE
++                    setTextIsSelectable(true)
++                    setPadding(dp(16), dp(8), dp(16), dp(8))
++                })
++            }
++            AlertDialog.Builder(activity)
++                .setTitle("Frame report (Download/F7/$REPORT)")
++                .setView(view)
++                .setPositiveButton("Share") { _, _ ->
++                    runCatching {
++                        activity.startActivity(
++                            Intent.createChooser(
++                                Intent(Intent.ACTION_SEND).apply {
++                                    type = "text/plain"
++                                    putExtra(Intent.EXTRA_SUBJECT, "F7 frame report")
++                                    putExtra(Intent.EXTRA_TEXT, report)
++                                },
++                                "Share the frame report",
++                            ),
++                        )
++                    }.onFailure { SnackbarManager.show("Could not open the share sheet: ${it.message}. The file is Download/F7/$REPORT.") }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 820520f..f795404 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -22,6 +22,8 @@ import timber.log.Timber
+  *   GPU load, temperatures, thermal status and headroom, battery level and temperature, power drawn,
+  *   refresh rate), and every 5 minutes an `F7 perf 5min` summary (median and lowest fps, how many
+  *   30 s windows fell under 29, mean power), so an A/B is judged from numbers, not screenshots.
++ * - The frame meter (F7Meter): fps and smoothness with and without F7 frame generation, as a panel,
++ *   `F7 meter` trace lines and frame-report.txt.
+  * - Screen tests from F7Tests: the panel held at 60 Hz (f7Test.hz60) and the screen dimmed to 40 %
+  *   (f7Test.dim), set on the game's window for the session only.
+  */
+@@ -41,6 +43,7 @@ object F7Session {
+         runCatching { F7Aim.load(container) }.onFailure { Timber.w(it, "F7 aim not applied") }
+         val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
+         if (ownFg != "off") F7Trace.step("F7 fg", ownFg)
++        runCatching { F7Meter.start(context, container, ownFg.startsWith("on")) }.onFailure { Timber.w(it, "F7 meter not started") }
+         val heatStep = test(container, "heatStep")
+         val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
+         val watt = test(container, "wattLog")
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index f73559c..846c4a1 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -122,6 +122,7 @@ object F7Tests {
+                 "Memory… (free RAM, stop other apps, why a session ended)",
+                 "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)",
+                 "FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)",
++                "Frame meter… (fps and smoothness, with and without frame generation; a report to share)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("GTA V tests · now: $now")
+@@ -148,6 +149,7 @@ object F7Tests {
+                         15 -> F7Memory.show(context, activity)
+                         16 -> F7FrameGen.show(context, activity, appId, gameId)
+                         17 -> profile(context, appId, play = true, cool = true, frameGen = true)
++                        18 -> F7Meter.show(context, activity, appId)
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -173,7 +175,8 @@ object F7Tests {
+         val warn = container.getExtra(F7Session.EXTRA_LOAD_STEP, "").ifEmpty { "off" }
+         val guide = container.getExtra(F7Guide.EXTRA, "").ifEmpty { "none" }
+         val fg = F7FrameGen.current(container).let { if (it != "off" && container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_ARMED, "false") == "true") "$it x" + container.getExtra(app.gamenative.utils.LsfgVkManager.EXTRA_MULTIPLIER, "2") else it }
+-        return "set-up $setup, $driver, cap $cap, frame gen $fg, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
++        val meter = when (container.getExtra(F7Meter.EXTRA, "")) { "panel" -> ", frame meter panel"; "ab" -> ", frame meter with and without test"; else -> "" }
++        return "set-up $setup, $driver, cap $cap, frame gen $fg$meter, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -557,6 +560,7 @@ object F7Tests {
+                     .forEach { setTest(context, container, it, false) }
+                 container.putExtra("f7Driver", "V30")
+                 container.putExtra(F7Session.EXTRA_LOAD_STEP, null)
++                container.putExtra(F7Meter.EXTRA, null)
+                 F7FrameGen.off(container)
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+-- 
+2.43.0
+

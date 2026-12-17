@@ -1,0 +1,194 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 07:30:00 +0000
+Subject: [PATCH] mmdevapi: Say where each static spatial channel sits, and
+ which the device has (F7 builds)
+
+ISpatialAudioClient::GetStaticObjectPosition and
+GetNativeStaticObjectTypeMask were stubs that returned E_NOTIMPL. A game
+that sets up spatial output (GTA VI under the vodka-legacy runner, on a
+Galaxy Z Fold 7) asks for the position of its front-left and front-right
+channels and was told the call is not implemented.
+
+GetStaticObjectPosition now answers in Microsoft's documented axes
+(metres from the point between the listener's ears; x to the right, y up,
+z behind) and returns E_INVALIDARG for AudioObjectType_None, _Dynamic or
+anything that is not one static channel, as Microsoft documents. Microsoft
+does not publish the positions it uses; these are the ITU-R BS.775 /
+BS.2051 speaker angles at 1 m (front pair at 30 degrees, sides at 90,
+backs at 135, height pairs 45 degrees up, bottom pairs 30 degrees down;
+the low-frequency channel with the centre).
+
+GetNativeStaticObjectTypeMask returns the static channels of the device's
+own mix format (its channel mask, or front left and right for a stereo
+format without one), read once when the client is made.
+
+Both write a spatial.static_position or spatial.native_mask event to the
+F7 event log (the first 32 position calls).
+---
+ dlls/mmdevapi/spatialaudio.c | 118 ++++++++++++++++++++++++++++++++---
+ 1 file changed, 111 insertions(+), 7 deletions(-)
+
+diff --git a/dlls/mmdevapi/spatialaudio.c b/dlls/mmdevapi/spatialaudio.c
+index 68b0931..c5c3c42 100644
+--- a/dlls/mmdevapi/spatialaudio.c
++++ b/dlls/mmdevapi/spatialaudio.c
+@@ -130,6 +130,8 @@ struct SpatialAudioImpl {
+     LONG ref;
+     WAVEFORMATEXTENSIBLE object_fmtex;
+     REFERENCE_TIME f7_period; /* F7 builds: the device's period, 0 if it gave none */
++    AudioObjectType f7_native_mask; /* F7 builds: the static channels of the device's mix format */
++    LONG f7_position_calls;
+ };
+ 
+ /* F7 builds: a format as the text of one event-log value. */
+@@ -721,23 +723,81 @@ static ULONG WINAPI SAC_Release(ISpatialAudioClient *iface)
+     return ref;
+ }
+ 
++/* F7 builds: where each static channel sits, in Microsoft's spatial audio
++ * axes (metres from the point between the listener's ears; x to the right,
++ * y up, z behind). Microsoft does not publish its own numbers; these are the
++ * ITU-R BS.775 / BS.2051 speaker angles at 1 m: front pair at 30 degrees,
++ * sides at 90, backs at 135, height pairs at 45 degrees up (45 and 135
++ * round), bottom pairs at 30 degrees down. The low-frequency channel has no
++ * direction and is put with the centre. */
++static const struct
++{
++    AudioObjectType type;
++    float x, y, z;
++} f7_static_positions[] =
++{
++    { AudioObjectType_FrontLeft,        -0.5f,        0.0f,        -0.8660254f },
++    { AudioObjectType_FrontRight,        0.5f,        0.0f,        -0.8660254f },
++    { AudioObjectType_FrontCenter,       0.0f,        0.0f,        -1.0f },
++    { AudioObjectType_LowFrequency,      0.0f,        0.0f,        -1.0f },
++    { AudioObjectType_SideLeft,         -1.0f,        0.0f,         0.0f },
++    { AudioObjectType_SideRight,         1.0f,        0.0f,         0.0f },
++    { AudioObjectType_BackLeft,         -0.7071068f,  0.0f,         0.7071068f },
++    { AudioObjectType_BackRight,         0.7071068f,  0.0f,         0.7071068f },
++    { AudioObjectType_TopFrontLeft,     -0.5f,        0.7071068f,  -0.5f },
++    { AudioObjectType_TopFrontRight,     0.5f,        0.7071068f,  -0.5f },
++    { AudioObjectType_TopBackLeft,      -0.5f,        0.7071068f,   0.5f },
++    { AudioObjectType_TopBackRight,      0.5f,        0.7071068f,   0.5f },
++    { AudioObjectType_BottomFrontLeft,  -0.6123724f, -0.5f,        -0.6123724f },
++    { AudioObjectType_BottomFrontRight,  0.6123724f, -0.5f,        -0.6123724f },
++    { AudioObjectType_BottomBackLeft,   -0.6123724f, -0.5f,         0.6123724f },
++    { AudioObjectType_BottomBackRight,   0.6123724f, -0.5f,         0.6123724f },
++    { AudioObjectType_BackCenter,        0.0f,        0.0f,         1.0f },
++};
++
+ static HRESULT WINAPI SAC_GetStaticObjectPosition(ISpatialAudioClient *iface,
+         AudioObjectType type, float *x, float *y, float *z)
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+-    FIXME("(%p)->(0x%x, %p, %p, %p)\n", This, type, x, y, z);
+-    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioClient::GetStaticObjectPosition\",\"type\":\"0x%x\",\"hr\":\"0x%08lx\"",
+-            type, E_NOTIMPL);
+-    return E_NOTIMPL;
++    unsigned int i;
++
++    TRACE("(%p)->(0x%x, %p, %p, %p)\n", This, type, x, y, z);
++
++    if(!x || !y || !z)
++        return E_POINTER;
++
++    for(i = 0; i < ARRAY_SIZE(f7_static_positions); i++){
++        if(f7_static_positions[i].type != type)
++            continue;
++        *x = f7_static_positions[i].x;
++        *y = f7_static_positions[i].y;
++        *z = f7_static_positions[i].z;
++        if(This->f7_position_calls++ < 32)
++            f7_audio_event("spatial.static_position", "\"type\":\"0x%x\",\"x\":%.3f,\"y\":%.3f,\"z\":%.3f,\"hr\":\"0x00000000\"",
++                    type, *x, *y, *z);
++        return S_OK;
++    }
++
++    /* AudioObjectType_None, _Dynamic, a mix of bits or an unknown bit */
++    if(This->f7_position_calls++ < 32)
++        f7_audio_event("spatial.static_position", "\"type\":\"0x%x\",\"hr\":\"0x%08lx\"", type, E_INVALIDARG);
++    return E_INVALIDARG;
+ }
+ 
+ static HRESULT WINAPI SAC_GetNativeStaticObjectTypeMask(ISpatialAudioClient *iface,
+         AudioObjectType *mask)
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+-    FIXME("(%p)->(%p)\n", This, mask);
+-    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioClient::GetNativeStaticObjectTypeMask\",\"hr\":\"0x%08lx\"", E_NOTIMPL);
+-    return E_NOTIMPL;
++
++    TRACE("(%p)->(%p)\n", This, mask);
++
++    if(!mask)
++        return E_POINTER;
++
++    /* F7 builds: the channels of the device's own mix format */
++    *mask = This->f7_native_mask;
++    f7_audio_event("spatial.native_mask", "\"mask\":\"0x%x\",\"hr\":\"0x00000000\"", *mask);
++    return S_OK;
+ }
+ 
+ static HRESULT WINAPI SAC_GetMaxDynamicObjectCount(ISpatialAudioClient *iface,
+@@ -1133,6 +1193,40 @@ static IAudioFormatEnumeratorVtbl IAudioFormatEnumerator_vtbl = {
+     SAOFE_GetFormat,
+ };
+ 
++/* F7 builds: the static channels a mix format's speakers stand for. */
++static AudioObjectType f7_mix_static_mask(const WAVEFORMATEX *fmt)
++{
++    static const struct { DWORD speaker; AudioObjectType type; } map[] =
++    {
++        { SPEAKER_FRONT_LEFT,      AudioObjectType_FrontLeft },
++        { SPEAKER_FRONT_RIGHT,     AudioObjectType_FrontRight },
++        { SPEAKER_FRONT_CENTER,    AudioObjectType_FrontCenter },
++        { SPEAKER_LOW_FREQUENCY,   AudioObjectType_LowFrequency },
++        { SPEAKER_SIDE_LEFT,       AudioObjectType_SideLeft },
++        { SPEAKER_SIDE_RIGHT,      AudioObjectType_SideRight },
++        { SPEAKER_BACK_LEFT,       AudioObjectType_BackLeft },
++        { SPEAKER_BACK_RIGHT,      AudioObjectType_BackRight },
++        { SPEAKER_TOP_FRONT_LEFT,  AudioObjectType_TopFrontLeft },
++        { SPEAKER_TOP_FRONT_RIGHT, AudioObjectType_TopFrontRight },
++        { SPEAKER_TOP_BACK_LEFT,   AudioObjectType_TopBackLeft },
++        { SPEAKER_TOP_BACK_RIGHT,  AudioObjectType_TopBackRight },
++        { SPEAKER_BACK_CENTER,     AudioObjectType_BackCenter },
++    };
++    AudioObjectType mask = 0;
++    DWORD speakers = 0;
++    unsigned int i;
++
++    if(fmt->wFormatTag == WAVE_FORMAT_EXTENSIBLE && fmt->cbSize >= sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX))
++        speakers = ((const WAVEFORMATEXTENSIBLE *)fmt)->dwChannelMask;
++    if(!speakers)
++        speakers = fmt->nChannels == 1 ? SPEAKER_FRONT_CENTER : SPEAKER_FRONT_LEFT | SPEAKER_FRONT_RIGHT;
++
++    for(i = 0; i < ARRAY_SIZE(map); i++)
++        if(speakers & map[i].speaker)
++            mask |= map[i].type;
++    return mask ? mask : AudioObjectType_FrontLeft | AudioObjectType_FrontRight;
++}
++
+ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+ {
+     SpatialAudioImpl *obj;
+@@ -1167,6 +1261,16 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+     if(FAILED(IAudioClient_GetDevicePeriod(aclient, &obj->f7_period, NULL)))
+         obj->f7_period = 0;
+ 
++    {
++        WAVEFORMATEX *mix;
++
++        if(SUCCEEDED(IAudioClient_GetMixFormat(aclient, &mix))){
++            obj->f7_native_mask = f7_mix_static_mask(mix);
++            CoTaskMemFree(mix);
++        }else
++            obj->f7_native_mask = AudioObjectType_FrontLeft | AudioObjectType_FrontRight;
++    }
++
+     hr = IAudioClient_IsFormatSupported(aclient, AUDCLNT_SHAREMODE_SHARED, &obj->object_fmtex.Format, &closest);
+ 
+     IAudioClient_Release(aclient);
+-- 
+2.43.0
+

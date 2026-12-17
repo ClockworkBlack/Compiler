@@ -1,0 +1,62 @@
+From 1ad513da410ec86c3d5f8436dd423ce1bc82ff97 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 21:36:22 +0000
+Subject: [PATCH] F7: Rockstar's logs go beside the launch trace as
+ rockstar-*.txt
+
+The copies in Download/F7/rockstar-logs (*.log, in a subfolder) could not be found on the
+phone (11 Dec 2026). They are now written flat, next to launch-trace.txt, each name
+starting with rockstar- and ending in .txt.
+---
+ .../main/java/app/gamenative/f7/F7RockstarLogs.kt | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt b/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
+index 42143f4..63eaebb 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RockstarLogs.kt
+@@ -6,7 +6,7 @@ import timber.log.Timber
+ 
+ /**
+  * Copies the Rockstar Games Launcher's and Social Club's own logs out of the container at the end of a session,
+- * to Download/F7/rockstar-logs, so a launch that stops inside the launcher can be read without adb.
++ * to Download/F7 as rockstar-*.txt, beside the launch trace, so a launch that stops inside the launcher can be read without adb.
+  *
+  * The launcher's browser runs with `--log-severity=disable`, so nothing of it reaches the guest output; Rockstar's
+  * own files (launcher.log, socialclub_launcher.log, socialclub.log, the service's service_log.txt) are the only record
+@@ -34,9 +34,11 @@ object F7RockstarLogs {
+             val roots = ROOTS.map { File(prefix, it) }.filter { it.isDirectory }
+             if (roots.isEmpty()) return
+             val base = F7Trace.folder() ?: return
+-            val out = File(base, OUT)
+-            out.deleteRecursively()
+-            out.mkdirs()
++            // Flat, beside the launch trace, and every name ends in .txt: a subfolder of *.log files did not show in the
++            // phone's file picker (11 Dec 2026).
++            File(base, OUT).deleteRecursively()
++            base.listFiles().orEmpty().filter { it.isFile && it.name.startsWith("rockstar-") }.forEach { it.delete() }
++            val out = base
+             val copied = mutableListOf<String>()
+             for (root in roots) {
+                 // The browser's own data (cookies, local storage: leveldb's numbered *.log files) lives under
+@@ -47,14 +49,15 @@ object F7RockstarLogs {
+                     .filter { !Regex("\\d+\\.log", RegexOption.IGNORE_CASE).matches(it.name) }
+                     .forEach { f ->
+                         val rel = f.relativeTo(prefix).path
+-                        val name = rel.removePrefix("drive_c/").replace('/', '_').replace(' ', '-')
++                        val short = rel.removePrefix("drive_c/").removePrefix("users/xuser/").replace("Rockstar Games/", "")
++                        val name = "rockstar-" + short.replace('/', '_').replace(' ', '-').let { if (it.endsWith(".txt", true)) it else "$it.txt" }
+                         copyTail(f, File(out, name))
+                         copied += "$name (${f.length() / 1024} KiB)"
+                     }
+             }
+             F7Trace.step(
+                 "rockstar logs",
+-                if (copied.isEmpty()) "none found" else "copied to Download/F7/$OUT (may hold the account name: read before sharing): " + copied.joinToString(", "),
++                if (copied.isEmpty()) "none found" else "copied beside this trace as rockstar-*.txt (may hold the account name: read before sharing): " + copied.joinToString(", "),
+             )
+         }.onFailure { Timber.tag("F7RockstarLogs").w(it, "copy failed") }
+     }
+-- 
+2.43.0
+

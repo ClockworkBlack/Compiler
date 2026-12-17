@@ -1,0 +1,58 @@
+From a5db18f9f591f5dbcd5c845149082ba273bdfe2d Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 18:11:02 +0000
+Subject: [PATCH] F7: the trace lists the Wine processes when they change and
+ says when no GTA5 process is there 150 s after Play
+
+On 10 Dec two Plays stayed in Rockstar's launcher with no GTA5 process for 2 and 7 minutes and the trace could not say what the launcher was waiting on. The pad hold already asks the guest for its process names every second; they now go into the trace, at most one line in 5 s.
+---
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 7ffdeb437..d00a02d0c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -105,9 +105,19 @@ object F7PadHold {
+         }.onFailure { Timber.w(it, "F7 pad hold not started") }
+     }
+ 
++    /** The guest's process names for the trace, with a count where one name repeats ("Launcher.exe x6"). */
++    private fun summary(names: List<String>?): String =
++        if (names == null) "no reply from the guest"
++        else names.groupingBy { it }.eachCount().toSortedMap(String.CASE_INSENSITIVE_ORDER).entries
++            .joinToString(", ") { if (it.value > 1) "${it.key} x${it.value}" else it.key }
++
+     private fun watch(mine: Int, winHandler: WinHandler, seconds: Int) {
+         val began = System.currentTimeMillis()
+         var seenAt = 0L
++        var lastKey = ""
++        var lastLogged = 0L
++        var logged = 0
++        var noGameNoted = false
+         var reason = "gave up waiting after 30 min"
+         try {
+             while (generation.get() == mine) {
+@@ -115,6 +125,19 @@ object F7PadHold {
+                 if (now - began > GIVE_UP_MS) break
+                 val names = processNames(winHandler)
+                 val running = names?.any { it.startsWith("GTA5", ignoreCase = true) } == true
++                // Which Wine processes exist, every time the set changes (at most one line in 5 s, 60 a session): a launcher
++                // that stalls shows what it is waiting on (the 10 Dec runs: no GTA5 process after 7 minutes, nothing else known).
++                val key = summary(names)
++                if (key != lastKey && now - lastLogged >= 5_000L && logged < 60) {
++                    lastKey = key
++                    lastLogged = now
++                    logged++
++                    F7Trace.step("F7 wine", "${(now - began) / 1000} s: $key")
++                }
++                if (!running && !noGameNoted && now - began > 150_000L) {
++                    noGameNoted = true
++                    F7Trace.step("F7 launcher", "no GTA5 process 150 s after Play; the guest has: $key")
++                }
+                 if (running) {
+                     if (seenAt == 0L) {
+                         seenAt = now
+-- 
+2.43.0
+

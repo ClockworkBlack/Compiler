@@ -1,0 +1,506 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 00:53:00 +0000
+Subject: [PATCH] heaps, shadow: smaller card heaps and windows by variable,
+ the PC's memory in the lines (F7)
+
+On a Galaxy Z Fold 7 the card and the PC are one 16 GB memory, and what
+is free inside the layer's own units is memory nothing else can have. In
+the runs of 16 Dec 2026 the heaps of placed buffers on the card held 221
+to 320 MB free. There the pieces are mostly streamed geometry's 4 MiB
+chunks, 16 to a 64 MiB heap, and a heap goes back only when every piece
+of it is free.
+
+LARP_CARD_HEAP_MB (8 to 64) names the size of those heaps. It is
+upstream's variable (0.7.6, which takes 32, 64 or 128) and, as there, it
+covers the card's heaps only; upload, read-back and shared heaps keep
+their size. A piece is now at most the heap's size, so a buffer larger
+than a small heap is refused a place and its taker commits it, as it
+always did for one over 32 MiB. The least, 8 MiB, still holds two
+geometry chunks, which have no committed fallback.
+
+LARP_F7_WINDOW_KB (1024, 2048 or 4096) names the grid the windows of
+title memory outside buffers are cut on. Upstream's note in shadow.rs
+has 803 windows of 4 MiB holding 3.3 GB where 1.6 GB was ever asked
+for. The searches for the windows over a taken buffer still go back by
+4 MiB, the largest grid, so they find what they found before.
+
+Both are read once and said once when set, and both are runtime-only in
+the warm manifest, so setting one does not make a start describe every
+pipeline again. Unset, nothing changes.
+
+The lines gain the PC's side. The card memory summary has upstream's four
+fields from 0.7.4 (ram_mb, committed_mb, pc_ram_free_mb,
+pc_commit_free_mb). The session watch's minute line has the same three
+it lacked, and the streamed arena's committed bytes and the loaded
+textures' pages given back, which were debug lines only. At 1 fps the
+summary comes once in fifteen minutes; the minute line is the one a
+short run has.
+---
+ crates/larp-gpu/src/cardmem.rs           |  36 +++++
+ crates/larp-gpu/src/f7mem.rs             | 180 +++++++++++++++++++++++
+ crates/larp-gpu/src/heaps.rs             |  54 ++++++-
+ crates/larp-gpu/src/lib.rs               |   2 +
+ crates/larp-gpu/src/pager.rs             |   5 +
+ crates/larp-gpu/src/pipeline/manifest.rs |   4 +
+ crates/larp-gpu/src/sessionwatch.rs      |  19 ++-
+ crates/larp-gpu/src/shadow.rs            |  11 +-
+ 8 files changed, 307 insertions(+), 4 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7mem.rs
+
+diff --git a/crates/larp-gpu/src/cardmem.rs b/crates/larp-gpu/src/cardmem.rs
+index 4ed4bb5..1a246fb 100644
+--- a/crates/larp-gpu/src/cardmem.rs
++++ b/crates/larp-gpu/src/cardmem.rs
+@@ -505,6 +505,37 @@ fn texture_heap_room() -> u64 {
+ /// Frames between two [`summary`] lines (about half a minute at 30).
+ const SUMMARY_FRAMES: u64 = 900;
+ 
++/// The PC's side of the memory, in MiB, as upstream says it in its summary
++/// from 0.7.4 on: the process's working set (`ram_mb`) and commit
++/// (`committed_mb`), then the system's free physical memory
++/// (`pc_ram_free_mb`) and what the process may still commit
++/// (`pc_commit_free_mb`). On a host whose card and PC share one memory the
++/// card's figures alone do not say how near the end is. A counter the
++/// system does not answer is `None`, never a zero that would read as no
++/// headroom. Two calls, no walk: asked only where a line is written.
++/// (Upstream 0.7.4 `cardmem.rs`, adapted there from readmet3xt-lab/Beer-by-Foxhound
++/// 8605958, GPL-3.0-or-later.)
++pub(crate) fn host_memory_mb() -> [Option<u64>; 4] {
++    use windows_sys::Win32::System::ProcessStatus::{K32GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS};
++    use windows_sys::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
++    use windows_sys::Win32::System::Threading::GetCurrentProcess;
++
++    let mut process = PROCESS_MEMORY_COUNTERS { cb: size_of::<PROCESS_MEMORY_COUNTERS>() as u32, ..Default::default() };
++    // SAFETY: plain data the call fills in.
++    let mut system: MEMORYSTATUSEX = unsafe { std::mem::zeroed() };
++    system.dwLength = size_of::<MEMORYSTATUSEX>() as u32;
++    // SAFETY: our own process and a writable structure of the size it names.
++    let process_ok = unsafe { K32GetProcessMemoryInfo(GetCurrentProcess(), &mut process, process.cb) } != 0;
++    // SAFETY: a sized structure.
++    let system_ok = unsafe { GlobalMemoryStatusEx(&mut system) } != 0;
++    [
++        process_ok.then_some(process.WorkingSetSize as u64 >> 20),
++        process_ok.then_some(process.PagefileUsage as u64 >> 20),
++        system_ok.then_some(system.ullAvailPhys >> 20),
++        system_ok.then_some(system.ullAvailPageFile >> 20),
++    ]
++}
++
+ /// The card's memory in one line, in every build: the use against the
+ /// budget and target, the streamed textures' heaps and what they hold, the
+ /// compaction (`crate::mips` `compact`), the pool and the pressure. The
+@@ -528,8 +559,13 @@ fn summary(level: u32, pool: u64, pool_budget: u64, refused: u64) {
+     let free = mb(a.free[crate::hostmem::Place::Card as usize]);
+     let (slab_live, slab_kept) = crate::ownedslab::card_counts();
+     let [packed_copies, packed_heaps, packed_refused] = crate::copyheaps::counts();
++    let [ram_mb, committed_mb, pc_ram_free_mb, pc_commit_free_mb] = host_memory_mb();
+     tracing::info!(
+         pools = %pools,
++        ram_mb,
++        committed_mb,
++        pc_ram_free_mb,
++        pc_commit_free_mb,
+         free_in_layer_heaps_mb = free,
+         slab_live_mb = mb(slab_live),
+         slab_kept_mb = mb(slab_kept),
+diff --git a/crates/larp-gpu/src/f7mem.rs b/crates/larp-gpu/src/f7mem.rs
+new file mode 100644
+index 0000000..2e532cb
+--- /dev/null
++++ b/crates/larp-gpu/src/f7mem.rs
+@@ -0,0 +1,180 @@
++//! F7: two sizes the launch may lower on a host whose card and PC share one
++//! memory (a phone), and how their variables are read.
++//!
++//! Both are sizes of memory the layer takes in whole units however little
++//! of a unit is used, so what is free inside the units is memory the host
++//! cannot give to anything else. Neither changes anything unless its
++//! variable is set.
++//!
++//! - **`LARP_CARD_HEAP_MB`** (8 to 64): the size of the heaps the buffers
++//!   on the card are cut from (`crate::heaps`, [`crate::heaps::Kind::Card`]
++//!   only). A heap goes back only when every piece of it is free, and on a
++//!   Galaxy Z Fold 7 the pieces are mostly the 4 MiB chunks of streamed
++//!   geometry: 16 to a heap of 64 MiB, any one of which keeps the other 15
++//!   chunks' room (221 to 320 MB free inside the heaps in the runs of 16
++//!   Dec 2026). Upstream has the variable from 0.7.6 with 32, 64 and 128;
++//!   here it goes down to 8 and a piece larger than a heap is refused a
++//!   place, which its taker answers with a committed buffer as it always
++//!   did for one over 32 MiB.
++//! - **`LARP_F7_WINDOW_KB`** (1024, 2048 or 4096): the grid the windows of
++//!   title memory outside buffers are cut on (`crate::shadow` `loose`).
++//!
++//! The parsing is apart from the reading so that it can be tested, here and
++//! in a stand-alone copy (the crate builds only for Windows).
++
++use std::sync::OnceLock;
++
++/// The least and the most `LARP_CARD_HEAP_MB` gives, in MiB. The least
++/// holds two of the largest chunks taken with no buffer in them (streamed
++/// geometry's, 4 MiB, `crate::pieces`): a chunk that found no heap large
++/// enough would be refused, not committed (`crate::sparse` `span`).
++pub(crate) const CARD_HEAP_LEAST_MB: u64 = 8;
++pub(crate) const CARD_HEAP_MOST_MB: u64 = 64;
++
++/// The heap size `LARP_CARD_HEAP_MB` asks for, in bytes: a whole number of
++/// MiB, brought into [`CARD_HEAP_LEAST_MB`] to [`CARD_HEAP_MOST_MB`]. `None`
++/// (the heaps keep their size) when it is unset, empty, `0` or no number.
++pub(crate) fn card_heap_bytes_from(value: Option<&str>) -> Option<u64> {
++    let mb = value?.trim().parse::<u64>().ok().filter(|&mb| mb != 0)?;
++    Some(mb.clamp(CARD_HEAP_LEAST_MB, CARD_HEAP_MOST_MB) << 20)
++}
++
++/// Whether a value of `LARP_CARD_HEAP_MB` that gave no size was meant to
++/// give one (and is warned of): anything but unset, empty and `0`.
++pub(crate) fn card_heap_value_is_wrong(value: Option<&str>) -> bool {
++    value.map(str::trim).is_some_and(|v| !v.is_empty() && v != "0") && card_heap_bytes_from(value).is_none()
++}
++
++/// The windows' grid without the variable, and the largest it gives.
++pub(crate) const WINDOW_DEFAULT: u64 = 4 << 20;
++
++/// The grid `LARP_F7_WINDOW_KB` asks for, in bytes: `1024`, `2048` or
++/// `4096` KiB. `None` for anything else (the grid stays
++/// [`WINDOW_DEFAULT`]): a window's start is found with a mask, so only
++/// powers of two will do, and under 1 MiB upstream measured three times
++/// the copying (`crate::shadow` `WINDOW`).
++pub(crate) fn window_bytes_from(value: Option<&str>) -> Option<u64> {
++    match value?.trim() {
++        "1024" => Some(1 << 20),
++        "2048" => Some(2 << 20),
++        "4096" => Some(4 << 20),
++        _ => None,
++    }
++}
++
++/// `LARP_CARD_HEAP_MB`, read once and said once when set: the size of a
++/// heap of placed buffers on the card, or `None` for the layer's own
++/// choice. `automatic` is that choice, for the line.
++pub(crate) fn card_heap_bytes(automatic: impl FnOnce() -> u64) -> Option<u64> {
++    static ASKED: OnceLock<Option<u64>> = OnceLock::new();
++    *ASKED.get_or_init(|| {
++        let raw = std::env::var("LARP_CARD_HEAP_MB").ok();
++        let asked = card_heap_bytes_from(raw.as_deref());
++        if let Some(bytes) = asked {
++            tracing::info!(
++                "card memory: heaps of placed buffers on the card are {} MiB each (LARP_CARD_HEAP_MB, \
++                 {CARD_HEAP_LEAST_MB} to {CARD_HEAP_MOST_MB}; {} MiB without it); a buffer larger than a heap is \
++                 committed, as one over 32 MiB always was",
++                bytes >> 20,
++                automatic() >> 20,
++            );
++        } else if card_heap_value_is_wrong(raw.as_deref()) {
++            tracing::warn!(
++                "LARP_CARD_HEAP_MB expects a whole number of MiB from {CARD_HEAP_LEAST_MB} to {CARD_HEAP_MOST_MB}; \
++                 the heaps keep their size"
++            );
++        }
++        asked
++    })
++}
++
++/// The grid of the windows of title memory outside buffers, in bytes:
++/// `LARP_F7_WINDOW_KB`, read once and said once when set, else
++/// [`WINDOW_DEFAULT`].
++pub(crate) fn window() -> u64 {
++    static GRID: OnceLock<u64> = OnceLock::new();
++    *GRID.get_or_init(|| {
++        let Ok(raw) = std::env::var("LARP_F7_WINDOW_KB") else { return WINDOW_DEFAULT };
++        match window_bytes_from(Some(&raw)) {
++            Some(bytes) => {
++                tracing::info!(
++                    "title memory copies: windows outside buffers are cut on {} KiB (LARP_F7_WINDOW_KB: 1024, 2048 \
++                     or 4096; 4096 without it)",
++                    bytes >> 10
++                );
++                bytes
++            }
++            None => {
++                tracing::warn!("LARP_F7_WINDOW_KB expects 1024, 2048 or 4096; the windows stay on 4096 KiB");
++                WINDOW_DEFAULT
++            }
++        }
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f7_p2_card_heap_is_unset_unless_a_number_is_given() {
++        let none = [None, Some(""), Some("  "), Some("0"), Some(" 0 "), Some("off"), Some("16MB"), Some("-16")];
++        for v in none.into_iter().chain([Some("1.5"), Some("0x10")]) {
++            assert_eq!(card_heap_bytes_from(v), None, "{v:?}");
++        }
++    }
++
++    #[test]
++    fn f7_p2_card_heap_is_brought_into_8_to_64_mib() {
++        assert_eq!(card_heap_bytes_from(Some("16")), Some(16 << 20));
++        assert_eq!(card_heap_bytes_from(Some(" 32\r\n")), Some(32 << 20));
++        assert_eq!(card_heap_bytes_from(Some("24")), Some(24 << 20));
++        assert_eq!(card_heap_bytes_from(Some("8")), Some(8 << 20));
++        assert_eq!(card_heap_bytes_from(Some("64")), Some(64 << 20));
++        // Out of range: the nearest end, never the automatic size by surprise.
++        assert_eq!(card_heap_bytes_from(Some("1")), Some(8 << 20));
++        assert_eq!(card_heap_bytes_from(Some("7")), Some(8 << 20));
++        assert_eq!(card_heap_bytes_from(Some("128")), Some(64 << 20));
++        assert_eq!(card_heap_bytes_from(Some("18446744073709551615")), Some(64 << 20));
++        // Every size it gives is whole 64 KiB pieces and holds two 4 MiB chunks.
++        for mb in 1..=200u64 {
++            let bytes = card_heap_bytes_from(Some(&mb.to_string())).unwrap();
++            assert!(bytes % (64 << 10) == 0 && bytes >= 2 * (4 << 20) && bytes <= 64 << 20, "{mb}");
++        }
++    }
++
++    #[test]
++    fn f7_p2_card_heap_warns_only_of_values_meant_as_a_size() {
++        for quiet in [None, Some(""), Some(" "), Some("0"), Some("16"), Some("128")] {
++            assert!(!card_heap_value_is_wrong(quiet), "{quiet:?}");
++        }
++        for wrong in [Some("off"), Some("16MB"), Some("-1"), Some("1.5")] {
++            assert!(card_heap_value_is_wrong(wrong), "{wrong:?}");
++        }
++    }
++
++    #[test]
++    fn f7_p2_window_takes_three_sizes_and_nothing_else() {
++        assert_eq!(window_bytes_from(Some("1024")), Some(1 << 20));
++        assert_eq!(window_bytes_from(Some(" 2048 ")), Some(2 << 20));
++        assert_eq!(window_bytes_from(Some("4096\r\n")), Some(WINDOW_DEFAULT));
++        let others = [None, Some(""), Some("0"), Some("1"), Some("512"), Some("1000"), Some("3072"), Some("8192")];
++        for other in others.into_iter().chain([Some("1M"), Some("4096 KiB")]) {
++            assert_eq!(window_bytes_from(other), None, "{other:?}");
++        }
++    }
++
++    #[test]
++    fn f7_p2_every_window_size_is_a_power_of_two_no_larger_than_the_default() {
++        for v in ["1024", "2048", "4096"] {
++            let grid = window_bytes_from(Some(v)).unwrap();
++            assert!(grid.is_power_of_two() && grid >= 1 << 20 && grid <= WINDOW_DEFAULT);
++            // The mask that finds a window's start, and the round-up that finds its end.
++            let (address, end) = (0x1234_5678u64, 0x1234_5678u64 + 0x30_0000);
++            let start = address & !(grid - 1);
++            let len = end.next_multiple_of(grid) - start;
++            assert!(start <= address && start + len >= end && start % grid == 0 && len % grid == 0);
++            assert!(address - start < grid && start + len - end < grid);
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/heaps.rs b/crates/larp-gpu/src/heaps.rs
+index 10f07b1..340e02e 100644
+--- a/crates/larp-gpu/src/heaps.rs
++++ b/crates/larp-gpu/src/heaps.rs
+@@ -130,13 +130,36 @@ fn heap_size() -> u64 {
+ 
+ /// The size of a new heap of `kind`: [`FIXED_TILE_HEAP`] for tiles that
+ /// never move, else [`heap_size`] (smaller on a card under [`SMALL_CARD`]).
++/// F7: `LARP_CARD_HEAP_MB` names the size of the card's ([`Kind::Card`]),
++/// as upstream's 0.7.6 does (`crate::f7mem`); the heaps in the PC's memory
++/// keep theirs, with the room uploads make ahead ([`needs_room`]).
+ fn heap_size_of(kind: Kind) -> u64 {
++    let card = if kind == Kind::Card { crate::f7mem::card_heap_bytes(heap_size) } else { None };
++    selected_heap_size(kind, heap_size, card)
++}
++
++/// [`heap_size_of`] with the automatic size and the card's asked size given.
++fn selected_heap_size(kind: Kind, automatic: impl FnOnce() -> u64, card: Option<u64>) -> u64 {
+     match kind {
+         Kind::CardTilesFixed => FIXED_TILE_HEAP,
+-        _ => heap_size(),
++        Kind::Card => card.unwrap_or_else(automatic),
++        Kind::Upload | Kind::ReadBack | Kind::Shared => automatic(),
+     }
+ }
+ 
++/// The largest piece cut from a heap of `kind`: [`MOST`], or the heap's
++/// size where `LARP_CARD_HEAP_MB` made the card's heaps smaller than that.
++/// A larger buffer is committed by its taker, as one over [`MOST`] always
++/// was; [`take`] is never asked for more than a new heap holds.
++fn most_piece(kind: Kind) -> u64 {
++    most_piece_in(heap_size_of(kind))
++}
++
++/// [`most_piece`] for a heap of `heap` bytes.
++fn most_piece_in(heap: u64) -> u64 {
++    MOST.min(heap)
++}
++
+ impl Kind {
+     /// Where its heaps lie, for `crate::hostmem`.
+     fn place(self) -> crate::hostmem::Place {
+@@ -607,6 +630,30 @@ mod tests {
+         assert!(SMALL_CARD_HEAP >= 2 * MOST);
+         assert_eq!(SMALL_CARD_HEAP % STEP, 0);
+     }
++
++    #[test]
++    fn f7_p2_an_asked_size_is_the_cards_heaps_alone_and_no_piece_outgrows_its_heap() {
++        let asked = crate::f7mem::card_heap_bytes_from(Some("16"));
++        assert_eq!(selected_heap_size(Kind::Card, || HEAP, asked), 16 << 20);
++        assert_eq!(selected_heap_size(Kind::Card, || SMALL_CARD_HEAP, None), SMALL_CARD_HEAP);
++        for kind in [Kind::Upload, Kind::ReadBack, Kind::Shared] {
++            assert_eq!(selected_heap_size(kind, || SMALL_CARD_HEAP, asked), SMALL_CARD_HEAP);
++        }
++        assert_eq!(selected_heap_size(Kind::CardTilesFixed, || HEAP, asked), FIXED_TILE_HEAP);
++        // Without the variable the largest piece is what it was.
++        assert_eq!(most_piece_in(HEAP), MOST);
++        assert_eq!(most_piece_in(SMALL_CARD_HEAP), MOST);
++        // With it a piece is at most the heap: `grow` takes `len` from a new heap of that size.
++        for mb in crate::f7mem::CARD_HEAP_LEAST_MB..=crate::f7mem::CARD_HEAP_MOST_MB {
++            let heap = crate::f7mem::card_heap_bytes_from(Some(&mb.to_string())).unwrap();
++            assert!(heap.is_multiple_of(STEP));
++            assert!(most_piece_in(heap) <= heap && most_piece_in(heap) <= MOST);
++            // Streamed geometry's chunks (4 MiB, taken with no buffer in them) always fit.
++            assert!(most_piece_in(heap) >= 4 << 20);
++        }
++        // The fixed tiles' heaps hold every piece `fixed_kind` sends them.
++        assert_eq!(most_piece_in(FIXED_TILE_HEAP), FIXED_TILE_HEAP);
++    }
+ }
+ 
+ /// The piece a placed buffer lies in, given back when the host destroys the
+@@ -685,7 +732,7 @@ pub(crate) fn buffer(
+     flags: D3D12_RESOURCE_FLAGS,
+ ) -> Option<ID3D12Resource> {
+     let len = size.max(1).next_multiple_of(STEP);
+-    if len > MOST {
++    if len > most_piece(kind) {
+         return None;
+     }
+     let (heap, number, at) = take(device, kind, len)?;
+@@ -792,6 +839,9 @@ pub(crate) fn tiles(device: &ID3D12Device, kind: Kind, pool: crate::hostmem::Poo
+         return None;
+     }
+     let kind = fixed_kind(kind, pool, len);
++    if len > most_piece(kind) {
++        return None;
++    }
+     let (heap, number, at) = take(device, kind, len)?;
+     crate::hostmem::piece(pool, kind.place(), len);
+     Some(Tiles { heap, number, at, len, kind, pool })
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 1c3313d..063ba91 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -30,6 +30,8 @@ pub mod nvprofile;
+ mod pix;
+ mod made;
+ mod heaps;
++/// F7: the card heaps' and the loose windows' sizes, by variable.
++mod f7mem;
+ mod refill;
+ mod sparse;
+ pub mod cardmem;
+diff --git a/crates/larp-gpu/src/pager.rs b/crates/larp-gpu/src/pager.rs
+index 72b1cfb..799001d 100644
+--- a/crates/larp-gpu/src/pager.rs
++++ b/crates/larp-gpu/src/pager.rs
+@@ -1873,6 +1873,11 @@ static BREACHES: AtomicU64 = AtomicU64::new(0);
+ /// Bytes of the arena committed now.
+ static COMMITTED: AtomicU64 = AtomicU64::new(0);
+ 
++/// [`COMMITTED`], for the minute's line (`crate::sessionwatch`).
++pub(crate) fn committed_bytes() -> u64 {
++    COMMITTED.load(Relaxed)
++}
++
+ fn add(i: usize, n: u64) {
+     FRAME[i].fetch_add(n, Relaxed);
+ }
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index eaafc94..9d1f859 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -64,6 +64,9 @@ const RUNTIME_ONLY: &[&str] = &[
+     "LARP_HEAP_GROW_ONE",
+     "LARP_UPLOAD_HEAP_RETAIN",
+     "LARP_HOST_RAM_FLOOR_MB",
++    // F7: sizes of the layer's own memory; no pipeline is described by them.
++    "LARP_CARD_HEAP_MB",
++    "LARP_F7_WINDOW_KB",
+     "LARP_ASYNC_RESIDENT",
+     "LARP_MIPS_READ_POOL",
+     "LARP_TEXTURE_ALLOC_INFO_CACHE",
+@@ -764,6 +767,7 @@ mod tests {
+             "LARP_THIN_THREADS", "LARP_THIN_EARLY_PRIORITY", "LARP_THIN_LARGEST_FIRST", "LARP_THIN_TRACE_MS",
+             "LARP_DRIVER_CACHE_TRIM", "LARP_KEEP_MIN_FREE_MB", "LARP_INFLATE_CACHE_MB", "LARP_INFLATE_STATS", "LARP_ARENA_KEEP",
+             "LARP_RR_FRESH_FRAMES", "LARP_PSO_BIND_TRACE_US", "LARP_PSO_PREBIND",
++            "LARP_CARD_HEAP_MB", "LARP_F7_WINDOW_KB",
+         ] {
+             let entries = with(key).unwrap_or_else(|| panic!("{key} invalidated the manifest"));
+             assert_eq!(entries.get(&name(1)), Some(&name(2)));
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index a77d68d..974eb5d 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -383,7 +383,7 @@ fn figures() -> Vec<Figure> {
+     use crate::hostmem::Place;
+     let a = crate::hostmem::now();
+     let card = a.total(Place::Card);
+-    let mut out = Vec::with_capacity(24);
++    let mut out = Vec::with_capacity(32);
+     if let Some([own, shared]) =
+         crate::host::host_if_initialized().and_then(|h| h.video_memory_groups())
+     {
+@@ -453,6 +453,23 @@ fn figures() -> Vec<Figure> {
+         out.push(Figure::bytes("the system's commit", used));
+         out.push(Figure::bytes("system commit headroom", limit.saturating_sub(used)));
+     }
++    // F7: the PC's side as upstream's summary has it from 0.7.4 (`ram_mb`,
++    // `pc_ram_free_mb`, `pc_commit_free_mb`; its `committed_mb` is the
++    // process's commit above), and the two figures of streamed memory that
++    // were debug lines only. The summary comes every 900 frames, which at
++    // 1 fps is once in fifteen minutes; this line comes every minute.
++    let [ram, _, pc_ram_free, pc_commit_free] = crate::cardmem::host_memory_mb();
++    for (name, mb) in [
++        ("the process's memory in the PC's RAM", ram),
++        ("the PC's RAM free", pc_ram_free),
++        ("commit the process may still take", pc_commit_free),
++    ] {
++        if let Some(mb) = mb {
++            out.push(Figure::bytes(name, mb << 20));
++        }
++    }
++    out.push(Figure::bytes("the streamed arena committed", crate::pager::committed_bytes()));
++    out.push(Figure::bytes("loaded textures' pages given back since the start", crate::mips::given_up_bytes()));
+     out
+ }
+ 
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 11d8954..bd898bd 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -6004,8 +6004,17 @@ fn missed<M: std::ops::Deref<Target = Buffers>>(map: M, address: u64, end: u64,
+ /// MB copied per frame against 120 MB, 7,087 write-watch askings against
+ /// 2,600, and 5,263 windows (4.5 GB) let go in two minutes against 393 in
+ /// a whole run.
++/// F7: `LARP_F7_WINDOW_KB` cuts new windows on 1 or 2 MiB instead
++/// ([`window`]); this stays the largest grid, which the searches for the
++/// windows over a range go back by.
+ const WINDOW: u64 = 4 << 20;
+ 
++/// The grid new windows are cut on: [`WINDOW`] unless `LARP_F7_WINDOW_KB`
++/// names a smaller one (`crate::f7mem`, read once).
++fn window() -> u64 {
++    crate::f7mem::window()
++}
++
+ /// The window (start, bytes) of title memory for an ask of `[address,
+ /// end)` on a grid of `grid` bytes.
+ fn window_of(address: u64, end: u64, grid: u64) -> (u64, u64) {
+@@ -6062,7 +6071,7 @@ static LOOSE: Mutex<BTreeMap<(u64, u64), Arc<Shadow>>> = Mutex::new(BTreeMap::ne
+ #[track_caller]
+ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     let mut map = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
+-    let (start, len) = window_of(address, end, WINDOW);
++    let (start, len) = window_of(address, end, window());
+     // A window that would begin in the first 64 KiB, for an ask above it
+     // ([`NULL_PAGE`]): none either. One run refused every ask below
+     // 0x10000 and still had the window at 0 (1.3 refreshes a frame, 5.6 MB,
+-- 
+2.43.0
+

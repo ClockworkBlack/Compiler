@@ -1,0 +1,388 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 22:00:00 +0000
+Subject: [PATCH] F7: Game mode: stop every app but the essentials at Play,
+ keep them stopped, protect the game (1.4.6)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Memory… › Game mode at every Play. Through Shizuku: every app the owner
+installed, except the essentials (this app, Shizuku, keyboard, home
+screen, phone, messages, accessibility and notification-listener apps)
+and an owner's keep list, loses background running (appops
+RUN_ANY_IN_BACKGROUND ignore) and is force-stopped; am kill-all ends
+cached processes; this app goes on the battery whitelist and into the
+active standby bucket, and the child-process limit is turned off. Every
+30 s any stopped app that came back is stopped again. At the session's
+end background running, the whitelist and the bucket are given back.
+---
+ app/build.gradle.kts                          |   4 +-
+ .../main/java/app/gamenative/f7/F7GameMode.kt | 207 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Memory.kt   |  73 ++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |   1 +
+ 4 files changed, 283 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7GameMode.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 8435babf9..83f4c1646 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 34
+-        versionName = "1.4.5"
++        versionCode = 35
++        versionName = "1.4.6"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7GameMode.kt b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
+new file mode 100644
+index 000000000..9b4a97974
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7GameMode.kt
+@@ -0,0 +1,207 @@
++package app.gamenative.f7
++
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import java.util.Locale
++
++/**
++ * F7 build: Game mode, through Shizuku (the shell's rights the owner lends with Wireless debugging).
++ *
++ * At every Play, when it is on:
++ *  - every app the owner installed is force-stopped, except the essentials (this app, Shizuku, the keyboard, the
++ *    home screen, the phone and messages apps, accessibility services, notification listeners such as a watch's
++ *    companion) and the owner's own keep list;
++ *  - those apps may not run in the background for the session (Android's Restricted mode, appops
++ *    RUN_ANY_IN_BACKGROUND ignore), so an alarm, a push message or another app cannot wake them;
++ *  - `am kill-all` ends every cached background process, the system's included (none of them is running work);
++ *  - this app is protected: on the battery whitelist, in the active standby bucket, and Android's child-process
++ *    limit (which can end Wine's processes) is turned off, as Developer options › Disable child process
++ *    restrictions does.
++ * While playing, every 30 s: any stopped app that has a process again is stopped again.
++ * At the session's end every app it held back gets its background running back, and so do the whitelist and the
++ * standby bucket; the child-process limit stays off (the owner's chosen state for Wine). If the app ended before it
++ * could give them back, the next session start or the menu's Give back now does it.
++ *
++ * System apps are never stopped: only `am kill-all` reaches their idle processes. Nothing is disabled or uninstalled.
++ * A stopped app sends no notifications until it is opened or the session ends and something starts it.
++ */
++object F7GameMode {
++    private const val PREFS = "f7_game_mode"
++    private const val KEY_ON = "on"
++    private const val KEY_KEEP = "keep"
++    private const val KEY_HELD = "held"
++    private const val KEY_WHITELISTED = "whitelisted"
++    private const val KEY_BUCKET = "bucket"
++    private const val WATCH_MS = 30_000L
++    private val PACKAGE = Regex("^[A-Za-z0-9_.]+$")
++
++    /** Never stopped, whatever the lists say. */
++    private val ALWAYS = setOf(
++        "moe.shizuku.privileged.api", "rikka.shizuku.privileged.api",
++        "app.gamenative", "app.gamenative.f7",
++    )
++
++    @Volatile private var active = false
++    @Volatile private var lastWatch = 0L
++    @Volatile private var stoppedAgain = 0
++    @Volatile private var app: Context? = null
++    @Volatile private var stopped: Set<String> = emptySet()
++
++    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++    private fun set(context: Context, key: String) =
++        (prefs(context).getStringSet(key, emptySet()) ?: emptySet()).filter { PACKAGE.matches(it) }.toSet()
++
++    @JvmStatic fun isOn(context: Context) = prefs(context).getBoolean(KEY_ON, false)
++    @JvmStatic fun keepList(context: Context) = set(context, KEY_KEEP)
++
++    @JvmStatic
++    fun setOn(context: Context, on: Boolean) {
++        prefs(context).edit().putBoolean(KEY_ON, on).apply()
++        F7Trace.step("F7 game mode", if (on) "on from the next Play" else "off")
++    }
++
++    @JvmStatic
++    fun setKeep(context: Context, keep: Set<String>) {
++        prefs(context).edit().putStringSet(KEY_KEEP, HashSet(keep.filter { PACKAGE.matches(it) })).apply()
++        F7Trace.step("F7 game mode", "keep list: ${keep.size} apps")
++    }
++
++    /** The phone's essentials, read with the shell's eyes: the packages of the defaults and the bound services. */
++    @JvmStatic
++    fun essentials(context: Context): Set<String> {
++        val out = HashSet<String>(ALWAYS)
++        out += context.packageName
++        fun pkgOf(s: String?) = s?.trim()?.substringBefore('/')?.takeIf { PACKAGE.matches(it) }
++        F7Memory.shellRun("settings get secure default_input_method")?.let { pkgOf(it) }?.let { out += it }
++        F7Memory.shellRun("settings get secure sms_default_application")?.let { pkgOf(it) }?.let { out += it }
++        F7Memory.shellRun("telecom get-default-dialer")?.lines()?.lastOrNull { it.isNotBlank() }?.let { pkgOf(it) }?.let { out += it }
++        F7Memory.shellRun("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME")
++            ?.lines()?.lastOrNull { it.contains('/') }?.let { pkgOf(it) }?.let { out += it }
++        for (key in listOf("enabled_accessibility_services", "enabled_notification_listeners", "voice_interaction_service")) {
++            F7Memory.shellRun("settings get secure $key")?.trim()?.split(':')?.forEach { part -> pkgOf(part)?.let { out += it } }
++        }
++        return out
++    }
++
++    /** The owner's installed apps that Game mode would stop now. */
++    @JvmStatic
++    fun targets(context: Context): List<String> {
++        val keep = essentials(context) + keepList(context)
++        return (F7Memory.shellRun("pm list packages -3") ?: "").lines()
++            .map { it.removePrefix("package:").trim() }
++            .filter { PACKAGE.matches(it) && it !in keep && !it.startsWith("app.gamenative") }
++            .sorted()
++    }
++
++    /** At every game start (F7Memory's start thread). */
++    @JvmStatic
++    fun start(context: Context) {
++        app = context.applicationContext
++        giveBack(context, "left from an earlier session")
++        active = false
++        stoppedAgain = 0
++        if (!isOn(context)) return
++        if (F7Memory.shell() != F7Memory.Shell.READY) {
++            F7Trace.step("F7 game mode", "not applied: Shizuku is ${F7Memory.shell().name.lowercase(Locale.US)} (Memory… › How to set up Shizuku)")
++            runCatching { SnackbarManager.show("Game mode not applied: Shizuku is not ready.") }
++            return
++        }
++        val before = F7Memory.mem().availableMb
++        val apps = targets(context)
++        // Background running first, so an app cannot restart between its stop and its restriction.
++        val held = ArrayList<String>()
++        for (p in apps) {
++            val mode = F7Memory.shellRun("cmd appops get $p RUN_ANY_IN_BACKGROUND")?.trim().orEmpty()
++            if (!mode.contains("ignore")) {
++                F7Memory.shellRun("cmd appops set $p RUN_ANY_IN_BACKGROUND ignore")
++                held += p
++            }
++        }
++        prefs(context).edit().putStringSet(KEY_HELD, HashSet(held)).apply()
++        apps.forEach { F7Memory.shellRun("am force-stop $it") }
++        stopped = apps.toSet()
++        F7Memory.shellRun("am kill-all")
++        protect(context)
++        runCatching { Thread.sleep(1_500) }
++        active = true
++        lastWatch = System.currentTimeMillis()
++        val after = F7Memory.mem().availableMb
++        val text = String.format(
++            Locale.US, "%d apps stopped and held back from the background (%d were already restricted), cached processes ended; available RAM %d -> %d MB (%+d)",
++            apps.size, apps.size - held.size, before, after, after - before,
++        )
++        F7Trace.step("F7 game mode", "on: $text; kept: ${(essentials(context) + keepList(context)).sorted().take(12).joinToString(", ")}")
++        runCatching { SnackbarManager.show("Game mode: ${apps.size} apps stopped, ${after - before} MB freed.") }
++    }
++
++    /** This app first: battery whitelist, active bucket, no child-process limit. What it changed is undone at the end. */
++    private fun protect(context: Context) {
++        val me = context.packageName
++        val listed = F7Memory.shellRun("cmd deviceidle whitelist")?.lines()?.any { it.contains(",$me,") } == true
++        if (!listed) F7Memory.shellRun("cmd deviceidle whitelist +$me")
++        val bucket = F7Memory.shellRun("am get-standby-bucket $me")?.trim().orEmpty()
++        F7Memory.shellRun("am set-standby-bucket $me active")
++        F7Memory.shellRun("settings put global settings_enable_monitor_phantom_procs false")
++        prefs(context).edit().putBoolean(KEY_WHITELISTED, !listed).putString(KEY_BUCKET, bucket).apply()
++        F7Trace.step("F7 game mode", "this app: battery whitelist ${if (listed) "already" else "added"}, standby bucket $bucket -> active, child-process limit off")
++    }
++
++    /** Every 30 s from F7Memory.tick: stop again whatever came back. */
++    @JvmStatic
++    fun tick(context: Context) {
++        if (!active) return
++        val now = System.currentTimeMillis()
++        if (now - lastWatch < WATCH_MS) return
++        lastWatch = now
++        val running = (F7Memory.shellRun("ps -A -o NAME") ?: return).lines().map { it.trim().substringBefore(':') }.toSet()
++        val back = stopped.filter { it in running }
++        if (back.isEmpty()) return
++        back.forEach { F7Memory.shellRun("am force-stop $it") }
++        stoppedAgain += back.size
++        F7Trace.step("F7 game mode", "${back.size} apps had started again and were stopped: ${back.take(8).joinToString(", ")} (${stoppedAgain} this session)")
++    }
++
++    /** The session is over (F7Session.end). */
++    @JvmStatic
++    fun end(why: String) {
++        val context = app ?: return
++        active = false
++        stopped = emptySet()
++        Thread({ runCatching { giveBack(context, why) } }, "F7GameModeEnd").apply { isDaemon = true }.start()
++    }
++
++    /** Gives back background running, the whitelist and the bucket; returns what it did, in words. */
++    @JvmStatic
++    fun giveBack(context: Context, why: String): String {
++        val held = set(context, KEY_HELD)
++        val p = prefs(context)
++        val whitelisted = p.getBoolean(KEY_WHITELISTED, false)
++        val bucket = p.getString(KEY_BUCKET, "").orEmpty()
++        if (held.isEmpty() && !whitelisted && bucket.isEmpty()) return "Nothing to give back."
++        if (F7Memory.shell() != F7Memory.Shell.READY) {
++            F7Trace.step("F7 game mode", "${held.size} apps still held back ($why): Shizuku is not ready, given back at the next start")
++            return "Not given back: Shizuku is not ready. Start it, then Memory… › Game mode › Give back now."
++        }
++        held.forEach { F7Memory.shellRun("cmd appops set $it RUN_ANY_IN_BACKGROUND allow") }
++        val me = context.packageName
++        if (whitelisted) F7Memory.shellRun("cmd deviceidle whitelist -$me")
++        // A bucket read as a number or a name is set back; anything unreadable is left to Android.
++        bucket.substringAfterLast(' ').takeIf { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } }?.let {
++            F7Memory.shellRun("am set-standby-bucket $me ${bucketName(it)}")
++        }
++        p.edit().remove(KEY_HELD).remove(KEY_WHITELISTED).remove(KEY_BUCKET).apply()
++        F7Trace.step("F7 game mode", "given back ($why): background running for ${held.size} apps" +
++            (if (whitelisted) ", battery whitelist" else "") + (if (bucket.isNotEmpty()) ", standby bucket $bucket" else ""))
++        return "Given back: ${held.size} apps may run in the background again. Stopped apps start again when you open them."
++    }
++
++    /** `am get-standby-bucket` prints a number (10 active, 20 working_set, 30 frequent, 40 rare, 45 restricted). */
++    private fun bucketName(v: String) = when (v) {
++        "5", "10" -> "active"
++        "20" -> "working_set"
++        "30" -> "frequent"
++        "40" -> "rare"
++        "45" -> "restricted"
++        else -> v.lowercase(Locale.US)
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index c89909cf7..633d8e33c 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -195,6 +195,10 @@ object F7Memory {
+         }
+     }.getOrDefault(Shell.NOT_RUNNING)
+ 
++    /** [sh] for F7GameMode. */
++    @JvmStatic
++    fun shellRun(command: String, timeoutMs: Long = 8_000): String? = sh(command, timeoutMs)
++
+     /** Runs one command with the shell's rights; null when Shizuku is not ready or the call failed. */
+     private fun sh(command: String, timeoutMs: Long = 8_000): String? = runCatching {
+         val newProcess = Shizuku::class.java.getDeclaredMethod(
+@@ -469,6 +473,7 @@ object F7Memory {
+                     runCatching { SnackbarManager.show(result) }
+                 }
+             }
++            runCatching { F7GameMode.start(context) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
+         }, "F7Memory").apply { isDaemon = true }.start()
+     }
+ 
+@@ -499,6 +504,7 @@ object F7Memory {
+                 lastWatch = now
+                 watch(context)
+             }
++            F7GameMode.tick(context)
+         }
+     }
+ 
+@@ -578,6 +584,10 @@ object F7Memory {
+                 "Android's child-process limit (it can end Wine's processes)…",
+                 "Keep the chosen apps from running in the background: ${if (held(context).isEmpty()) "off" else "ON (${held(context).size})"}",
+                 "What holds the memory now?",
++                "Game mode at every Play (stop every app but the essentials, keep them stopped, protect the game): ${if (F7GameMode.isOn(context)) "ON" else "off"}",
++                "Game mode: apps to keep running… (${F7GameMode.keepList(context).size} chosen)",
++                "Game mode: what it would stop now",
++                "Game mode: give back now (background running, battery whitelist)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
+@@ -620,6 +630,29 @@ object F7Memory {
+                             withContext(Dispatchers.Main) { text(activity, "What holds the memory now", report) }
+                             ""
+                         }
++                        9 -> {
++                            val on = !F7GameMode.isOn(context)
++                            F7GameMode.setOn(context, on)
++                            SnackbarManager.show(
++                                if (on) "Game mode on: at every Play the app stops every app but the essentials and your keep list, keeps them stopped " +
++                                    "while you play and gives their background running back at the end. Needs Shizuku running. " +
++                                    "Stopped apps send no notifications until you open them."
++                                else "Game mode off.",
++                            )
++                        }
++                        10 -> chooseKeep(context, activity)
++                        11 -> background(show = false) {
++                            val report = if (shell() != Shell.READY) "Needs Shizuku ready (How to set up Shizuku)." else {
++                                val stop = F7GameMode.targets(context)
++                                val kept = (F7GameMode.essentials(context) + F7GameMode.keepList(context)).sorted()
++                                "Would stop ${stop.size} apps:\n" + stop.joinToString("\n") { "  $it" }.ifEmpty { "  none" } +
++                                    "\n\nNever stopped (essentials and your keep list):\n" + kept.joinToString("\n") { "  $it" } +
++                                    "\n\nSystem apps are never stopped; only their idle cached processes end."
++                            }
++                            withContext(Dispatchers.Main) { text(activity, "Game mode", report) }
++                            ""
++                        }
++                        12 -> background { F7GameMode.giveBack(context, "by hand") }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+@@ -690,6 +723,46 @@ object F7Memory {
+         }
+     }
+ 
++    /** Game mode's keep list: the owner's apps that stay running while playing (music, voice chat, a pad's app). */
++    private fun chooseKeep(context: Context, activity: Activity) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val packages = withContext(Dispatchers.IO) {
++                if (shell() != Shell.READY) emptyList()
++                else {
++                    val essentials = F7GameMode.essentials(context)
++                    (sh("pm list packages -3") ?: "").lines()
++                        .map { it.removePrefix("package:").trim() }
++                        .filter { PACKAGE.matches(it) && it !in essentials && !it.startsWith("app.gamenative") }
++                        .sorted()
++                }
++            }
++            if (activity.isFinishing || activity.isDestroyed) return@launch
++            if (packages.isEmpty()) {
++                SnackbarManager.show("The list of your apps needs Shizuku ready (How to set up Shizuku).")
++                return@launch
++            }
++            val chosen = F7GameMode.keepList(context).toMutableSet()
++            val labels = packages.map { name ->
++                runCatching {
++                    val info = context.packageManager.getApplicationInfo(name, 0)
++                    "${context.packageManager.getApplicationLabel(info)} ($name)"
++                }.getOrDefault(name)
++            }.toTypedArray()
++            val checked = packages.map { it in chosen }.toBooleanArray()
++            AlertDialog.Builder(activity)
++                .setTitle("Keep these running in Game mode (the keyboard, home screen, phone, messages and accessibility apps always are)")
++                .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
++                    if (isChecked) chosen += packages[which] else chosen -= packages[which]
++                }
++                .setPositiveButton("Save") { _, _ ->
++                    F7GameMode.setKeep(context, chosen)
++                    SnackbarManager.show("${chosen.size} apps will keep running in Game mode.")
++                }
++                .setNegativeButton("Cancel", null)
++                .show()
++        }
++    }
++
+     /**
+      * Android's own Restricted battery mode (Settings › Apps › the app › Battery › Restricted) for the chosen apps:
+      * they may not run in the background until it is undone here or there. Off gives every app it held back its
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 6e1e1ce38..1a996b446 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -68,6 +68,7 @@ object F7Session {
+         perfThread?.interrupt()
+         perfThread = null
+         runCatching { F7Run.stop() }
++        runCatching { F7GameMode.end(why) }
+     }
+ 
+     @Volatile private var perfThread: Thread? = null
+-- 
+2.43.0
+

@@ -1,0 +1,237 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 23:58:39 +0000
+Subject: [PATCH] F7: the pipeline guard keys the cache on the driver's build
+ ID, not its name (1.4.19)
+
+The runner's pipelines/ was removed whenever the driver's folder name changed, so
+Turnip F7mem1k, built with F7spill1's build ID so its pipeline cache UUID is the
+same, still emptied the cache (16 Dec 23:47 UTC, 3,707 files). The mark now
+names the driver by the ID Turnip makes that UUID from: a "tuBuildId" in the
+driver's meta.json, else a known pin (F7mem1k carries F7spill1's), else the
+library's GNU build ID note. A 1.4.18 mark for the driver in use is taken once
+and rewritten, so updating keeps the cache.
+---
+ app/build.gradle.kts                          |  4 +-
+ .../app/gamenative/f7/F7GamescopeRules.kt     | 83 ++++++++++++++++++-
+ .../main/java/app/gamenative/f7/F7Runner.kt   | 27 ++++--
+ .../app/gamenative/f7/F7GamescopeRulesTest.kt | 52 ++++++++++++
+ 4 files changed, 157 insertions(+), 9 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index d23b04d..24facfc 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 47
+-        versionName = "1.4.18"
++        versionCode = 48
++        versionName = "1.4.19"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+index 87e6e34..0f00974 100644
+--- a/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7GamescopeRules.kt
+@@ -331,8 +331,87 @@ object F7GamescopeRules {
+     fun fingerprint(displayServer: String, payload: String?, driver: String?, d3d12coreSha: String?): String =
+         listOf(displayServer.lowercase() + (payload?.let { "@$it" } ?: ""), driver ?: "system", d3d12coreSha ?: "none").joinToString("|")
+ 
+-    /** True when the stored fingerprint is missing or differs: the pipelines made under it are refreshed once. */
+-    fun pipelinesStale(stored: String?, now: String): Boolean = stored?.trim() != now
++    /**
++     * True when the stored fingerprint is missing or differs: the pipelines made under it are refreshed once.
++     * [legacy] is the same launch's fingerprint in 1.4.18's form (the driver's folder and file name, not its build
++     * ID): a mark written by 1.4.18 for the driver in use now is taken as current, so the first start on 1.4.19
++     * keeps the cache and rewrites the mark.
++     */
++    fun pipelinesStale(stored: String?, now: String, legacy: String? = null): Boolean {
++        val s = stored?.trim() ?: return true
++        return s != now && (legacy == null || s != legacy)
++    }
++
++    /**
++     * The driver's part of the pipeline fingerprint. Turnip's pipeline cache UUID comes from the library's GNU
++     * build ID (Mesa's tu_device_get_cache_uuid), so two builds with one build ID make pipelines the other can
++     * use, whatever their folder is called: the ID is the key when it can be read, the name only when it cannot.
++     */
++    fun driverKey(name: String?, buildId: String?): String? =
++        buildId?.lowercase()?.takeIf { it.isNotEmpty() }?.let { "id:$it" } ?: name
++
++    /**
++     * Builds whose pipeline cache UUID comes from an ID pinned with Mesa's -Dtu-build-id, not from their own
++     * ELF note, keyed by that note: F7mem1k (run 13, 16 Dec) carries F7spill1's (run 2), as its compiler is
++     * F7spill1's. A newer pinned build says so in its meta.json's "tuBuildId" instead.
++     */
++    val PINNED_BUILD_IDS = mapOf(
++        "afe7f70d98cd7f6d88c2ef5ff2fc92b110bfdd78" to "477940b5621f205cd36cd817f3dc54ee13242f69",
++    )
++
++    /** The "tuBuildId" a driver's meta.json declares (hex, 8 to 64 digits); null when it names none. */
++    fun declaredBuildId(metaJson: String?): String? =
++        metaJson?.let { Regex("\"tuBuildId\"\\s*:\\s*\"([0-9a-fA-F]{8,64})\"").find(it)?.groupValues?.get(1)?.lowercase() }
++
++    /** The ID Turnip makes its pipeline cache UUID from: the declared one, a known pin, else the ELF note's. */
++    fun cacheBuildId(elfId: String?, metaJson: String?): String? =
++        declaredBuildId(metaJson) ?: elfId?.lowercase()?.let { PINNED_BUILD_IDS[it] ?: it }
++
++    /**
++     * The NT_GNU_BUILD_ID note of a 64-bit little-endian ELF file, as lower-case hex, read through [read]
++     * (offset, length) from its PT_NOTE segments; null when the file is not such a file or carries no build ID.
++     */
++    fun gnuBuildId(read: (Long, Int) -> ByteArray): String? = runCatching {
++        fun u16(b: ByteArray, o: Int) = (b[o].toInt() and 0xff) or ((b[o + 1].toInt() and 0xff) shl 8)
++        fun u32(b: ByteArray, o: Int) = u16(b, o) or (u16(b, o + 2) shl 16)
++        fun u64(b: ByteArray, o: Int): Long { var v = 0L; for (i in 7 downTo 0) v = (v shl 8) or (b[o + i].toLong() and 0xff); return v }
++        val h = read(0, 64)
++        if (h.size < 64 || h[0] != 0x7f.toByte() || h[1] != 'E'.code.toByte() || h[2] != 'L'.code.toByte() || h[3] != 'F'.code.toByte()) return null
++        if (h[4].toInt() != 2 || h[5].toInt() != 1) return null
++        val phoff = u64(h, 0x20); val phent = u16(h, 0x36); val phnum = u16(h, 0x38)
++        if (phent < 56 || phnum <= 0 || phnum > 128) return null
++        val ph = read(phoff, phent * phnum)
++        if (ph.size < phent * phnum) return null
++        for (i in 0 until phnum) {
++            val o = i * phent
++            if (u32(ph, o) != 4) continue
++            val n = read(u64(ph, o + 8), minOf(u64(ph, o + 32), 4096L).toInt())
++            var at = 0
++            while (at + 12 <= n.size) {
++                val namesz = u32(n, at); val descsz = u32(n, at + 4); val type = u32(n, at + 8)
++                if (namesz < 0 || descsz < 0) break
++                val name = at + 12
++                val desc = name + ((namesz + 3) and 3.inv())
++                if (desc + descsz > n.size) break
++                if (type == 3 && namesz == 4 && String(n, name, 3, Charsets.US_ASCII) == "GNU" && descsz in 1..64)
++                    return n.copyOfRange(desc, desc + descsz).joinToString("") { "%02x".format(it.toInt() and 0xff) }
++                at = desc + ((descsz + 3) and 3.inv())
++            }
++        }
++        null
++    }.getOrNull()
++
++    /** [gnuBuildId] for a file on disk; null when it is missing, unreadable or has none. */
++    fun buildIdOf(file: java.io.File): String? = runCatching {
++        if (!file.isFile) return null
++        java.io.RandomAccessFile(file, "r").use { r ->
++            gnuBuildId { off, len ->
++                if (off < 0 || off >= r.length()) ByteArray(0) else {
++                    r.seek(off); ByteArray(minOf(len.toLong(), r.length() - off).toInt()).also { r.readFully(it) }
++                }
++            }
++        }
++    }.getOrNull()
+ 
+ 
+     // ---- 1.4.3: what the shim needs to load the picked driver, read before the session ----
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 5b9d8e8..0cdd1a6 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -217,15 +217,32 @@ object F7Runner {
+             return
+         }
+         val gs = container.getDisplayServer().equals(Container.DISPLAY_SERVER_GAMESCOPE, ignoreCase = true)
+-        val driver = F7GamescopeRules.driverFile(env["ADRENOTOOLS_DRIVER_PATH"], env["ADRENOTOOLS_DRIVER_NAME"])
+-            ?.trimEnd('/')?.split('/')?.takeLast(2)?.joinToString("/")
++        val driverPath = F7GamescopeRules.driverFile(env["ADRENOTOOLS_DRIVER_PATH"], env["ADRENOTOOLS_DRIVER_NAME"])
++        val driverName = driverPath?.trimEnd('/')?.split('/')?.takeLast(2)?.joinToString("/")
+             ?: listOf(container.getGraphicsDriver(), container.getGraphicsDriverConfig()).joinToString(":").hashCode().toString(16)
++        // 1.4.19: the ID Turnip makes its pipeline cache UUID from (meta.json, a known pin, else the ELF note), not the folder name
++        val buildId = driverPath?.let { path ->
++            val lib = File(path.trimEnd('/'))
++            val meta = lib.parentFile?.let { File(it, "meta.json") }?.let { m -> runCatching { m.readText() }.getOrNull() }
++            F7GamescopeRules.cacheBuildId(F7GamescopeRules.buildIdOf(lib), meta)
++        }
++        val driver = F7GamescopeRules.driverKey(driverName, buildId)
+         val core = sha(File(container.rootDir, ".wine/drive_c/windows/system32/d3d12core.dll"))?.take(16)
+-        val now = F7GamescopeRules.fingerprint(if (gs) "gamescope" else "x11",
+-            if (gs) app.gamenative.display.GamescopePayload.VERSION else null, driver, core)
++        val display = if (gs) "gamescope" else "x11"
++        val payload = if (gs) app.gamenative.display.GamescopePayload.VERSION else null
++        val now = F7GamescopeRules.fingerprint(display, payload, driver, core)
++        val legacy = F7GamescopeRules.fingerprint(display, payload, driverName, core)
+         val mark = File(dir, ".f7-vk-fingerprint")
+         val stored = runCatching { mark.readText().trim() }.getOrNull()
+-        if (!F7GamescopeRules.pipelinesStale(stored, now)) return
++        if (!F7GamescopeRules.pipelinesStale(stored, now, legacy)) {
++            if (stored != now) {
++                runCatching { mark.writeText(now + "\n") }
++                F7Trace.step("F7 cache", "the cache's mark now names the driver by its build ID ($driverName -> $driver): pipelines/ kept")
++            } else if (buildId != null) {
++                F7Trace.step("F7 cache", "pipelines/ kept: the driver's build ID ${buildId.take(12)} is the one the cache was made with ($driverName)")
++            }
++            return
++        }
+         val pipelines = File(dir, "pipelines")
+         val keep = env["F7_KEEP_PIPELINES"] == "1"
+         val what = when {
+diff --git a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+index 2d2333a..1a6fdc9 100644
+--- a/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7GamescopeRulesTest.kt
+@@ -175,6 +175,58 @@ class F7GamescopeRulesTest {
+         assertTrue(F7GamescopeRules.pipelinesStale(a, F7GamescopeRules.fingerprint("Gamescope", "20261213.3", "Banners/libvulkan_freedreno.so", "abd")))
+     }
+ 
++    @Test
++    fun aDriverWithTheSameBuildIdKeepsItsPipelines() {
++        val spill = F7GamescopeRules.fingerprint("x11", null, F7GamescopeRules.driverKey("Banners F7spill1/libvulkan_freedreno.so", "477940B5"), "b258")
++        val mem1k = F7GamescopeRules.fingerprint("x11", null, F7GamescopeRules.driverKey("Banners F7mem1k/libvulkan_freedreno.so", "477940b5"), "b258")
++        assertEquals("x11|id:477940b5|b258", mem1k)
++        assertFalse(F7GamescopeRules.pipelinesStale(spill, mem1k))
++        val host1 = F7GamescopeRules.fingerprint("x11", null, F7GamescopeRules.driverKey("Banners F7host1/libvulkan_freedreno.so", "9a0c"), "b258")
++        assertTrue(F7GamescopeRules.pipelinesStale(mem1k, host1))
++        // no build ID: the name, as in 1.4.18
++        assertEquals("x11|Banners/libvulkan_freedreno.so|b258", F7GamescopeRules.fingerprint("x11", null, F7GamescopeRules.driverKey("Banners/libvulkan_freedreno.so", null), "b258"))
++    }
++
++    @Test
++    fun aPinnedBuildIdIsTheCachesKey() {
++        val spill = "477940b5621f205cd36cd817f3dc54ee13242f69"
++        assertEquals(spill, F7GamescopeRules.cacheBuildId(spill, null))
++        assertEquals(spill, F7GamescopeRules.cacheBuildId("AFE7F70D98CD7F6D88C2EF5FF2FC92B110BFDD78", "{\"name\": \"x\"}"))
++        assertEquals("dfe40331ecc65008054c0191e8983465d53904cb", F7GamescopeRules.cacheBuildId("dfe40331ecc65008054c0191e8983465d53904cb", null))
++        assertEquals("0123abcd", F7GamescopeRules.cacheBuildId("dfe40331", "{ \"tuBuildId\" : \"0123ABCD\" }"))
++        assertNull(F7GamescopeRules.cacheBuildId(null, "{\"tuBuildId\": \"xyz\"}"))
++    }
++
++    @Test
++    fun a1418MarkForTheSameDriverIsTakenOnceAndNoOther() {
++        val legacy = "x11|Banners F7mem1k/libvulkan_freedreno.so|b258"
++        val now = "x11|id:477940b5|b258"
++        assertFalse(F7GamescopeRules.pipelinesStale(legacy, now, legacy))
++        assertTrue(F7GamescopeRules.pipelinesStale("x11|Banners F7spill1/libvulkan_freedreno.so|b258", now, legacy))
++        assertTrue(F7GamescopeRules.pipelinesStale(null, now, legacy))
++    }
++
++    @Test
++    fun theGnuBuildIdIsReadFromTheNoteSegment() {
++        val b = ByteArray(256)
++        fun put16(o: Int, v: Int) { b[o] = v.toByte(); b[o + 1] = (v shr 8).toByte() }
++        fun put32(o: Int, v: Int) { put16(o, v and 0xffff); put16(o + 2, v ushr 16) }
++        b[0] = 0x7f; b[1] = 'E'.code.toByte(); b[2] = 'L'.code.toByte(); b[3] = 'F'.code.toByte(); b[4] = 2; b[5] = 1
++        b[0x20] = 64; put16(0x36, 56); put16(0x38, 2)
++        put32(64, 1) // PT_LOAD, skipped
++        put32(120, 4); b[120 + 8] = 176.toByte(); b[120 + 32] = 48 // PT_NOTE at 176, 48 bytes
++        put32(176, 4); put32(180, 4); put32(184, 1) // an ABI note first
++        "GNU".toByteArray().copyInto(b, 188)
++        put32(196, 4); put32(200, 8); put32(204, 3)
++        "GNU".toByteArray().copyInto(b, 208)
++        byteArrayOf(0x47, 0x79, 0x40, 0xb5.toByte(), 0x62, 0x1f, 0x20, 0x5c).copyInto(b, 212)
++        val read = { off: Long, len: Int -> if (off >= b.size) ByteArray(0) else b.copyOfRange(off.toInt(), minOf(b.size, off.toInt() + len)) }
++        assertEquals("477940b5621f205c", F7GamescopeRules.gnuBuildId(read))
++        assertNull(F7GamescopeRules.gnuBuildId { _, len -> ByteArray(minOf(len, 16)) })
++        b[204] = 1 // no build ID note left
++        assertNull(F7GamescopeRules.gnuBuildId(read))
++    }
++
+     @Test
+     fun theWaveSizeStopNamesTheWayOut() {
+         val why = F7GamescopeRules.knownStop("err:vkd3d-proton:d3d12_device_validate_shader_meta: Required WaveSize range [32, 32], but supported range is [64, 64].")!!
+-- 
+2.43.0
+

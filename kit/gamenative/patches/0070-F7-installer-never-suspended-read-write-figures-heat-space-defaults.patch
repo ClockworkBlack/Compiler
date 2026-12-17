@@ -1,0 +1,1395 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 19:49:55 +0000
+Subject: [PATCH] F7: an installer session is never suspended; real read and
+ write figures, heat, the space the setup asks for, all processors and memory
+ by default
+
+A session on the Fold 7 (13 Dec 2026, the owner's account) unpacked for
+minutes with every Wine program told of all 15 GB and an unpacker at 558%
+of a processor. When the Diag button's share sheet opened, the next
+30-second line showed the Wine server and every program "stopped", and
+the app's swap rose from 488 MB to 2.1 GB.
+
+The stop is GameNative's own. MainActivity.onPause calls
+XEnvironment.onPause, which sends SIGSTOP to every Wine program unless
+the container's Suspend Behavior is "Never suspend"; with the default,
+"Suspend until Resume button", they stay stopped until Resume is pressed.
+A share sheet, the notification shade and a dark screen all pause the
+activity.
+
+- An installer session now runs as "Never suspend" whatever the container
+  says (F7Installer.suspendPolicy, read where XServerScreen reads the
+  container's policy). The container's setting is not changed.
+- The strip gets Pause: the one stop an installer session knows, for a
+  phone that has to cool. A tap on the dark screen carries on.
+- Every 30 s the monitor counts Wine programs in the kernel's stopped
+  state. If any are and the owner did not pause, it writes "WARNING:
+  guest processes are in Linux stopped (T) state" and resumes them.
+- The keep-awake service's wake lock ended after six hours; the monitor
+  now renews it every half hour, as an install of 200 GB runs longer.
+- Android 15 and later give a data-sync service six hours counted from
+  the last time the app was on screen, then call Service.onTimeout and
+  may end the app if the service is still in the foreground a little
+  later (ActiveServices.onFgsTimeout, android16-release). Only data-sync
+  and media-processing services are limited (getTimeLimitedFgsType), so
+  the keep-awake service is now of the special-use type, which needs only
+  the FOREGROUND_SERVICE_SPECIAL_USE permission: a setup can unpack for a
+  day with the app in the background. An onTimeout handler stays for a
+  system that limits it all the same: the service leaves the foreground,
+  the wake lock (moved from the service to the session) stays, and the
+  monitor starts the service again once the app is on screen.
+- For the background: the sheet opens Android's Allow dialog once when
+  the app is not exempt from battery optimisation and says where the
+  setting is; the session's first trace line records it; and every
+  30-second line says whether the app is on screen and which cpuset and
+  processors the busiest program runs in, so a slower background can be
+  seen rather than guessed.
+
+What the 30-second line and the strip measure:
+
+- /proc/<pid>/io of every Wine program: per busy program what it took in
+  and passed on through files and pipes (rchar, wchar), and for all of
+  them what was read from and written to storage. The strip shows the
+  busiest program ("rpf.exe 5.6 cores, out 3.1 MB/s"); until now the only
+  speed was the drop in free space, which shows nothing while an unpacker
+  works in memory.
+- The share of the setup's folder read so far and a rough time for the
+  rest.
+- Android's thermal status and headroom; one warning at status 3.
+- The busiest programs by their full names, not the kernel's 15 letters.
+
+Space:
+
+- Inno Setup's "Not Enough Disk Space" box (two figures in KB, and
+  "continue anyway") becomes a trace warning and a notice with both
+  figures in GB and what is missing.
+- When the setup is on a drive, the pre-flight looks in Download (three
+  folders deep, three seconds at most) for a file with the setup's name
+  and size and names that folder and its size on the sheet. It deletes
+  nothing.
+
+Defaults, by what has run on the phone: Windows programs are told of all
+the memory and all the processors. The two long unpacks on record ran
+that way; 10 GB and 4 processors, the defaults of the build before, have
+never run. 12, 10 and 6 GB and 6 and 4 processors stay on the sheet, and
+the processor choice is saved under a new key so the old default does
+not stick.
+
+Emulator settings: the default stays Standard (FEX's own defaults) and
+Fastest stays a choice by hand; FEX's own text for TSOEnabled is "Highly
+likely to break any multithreaded application if disabled", and the
+unpackers run 14 threads. New: the container variable F7_INSTALLER_FEX
+("SMCChecks=0,TSOEnabled=0") puts the owner's own options on the listed
+unpackers' files, with a warning in the trace; only the six options for
+memory ordering, block joining and code checks are taken. With Fastest, a
+busy program that is not on the list of unpackers is named once with the
+variable that adds it.
+
+Rule tests: 55 pass on a desktop JVM (F7InstallerRulesTest,
+F7DiagRulesTest).
+---
+ app/src/main/AndroidManifest.xml              |  12 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |   1 +
+ .../java/app/gamenative/f7/F7DiagRules.kt     |   1 +
+ .../app/gamenative/f7/F7InstallService.kt     |  75 ++++-
+ .../java/app/gamenative/f7/F7Installer.kt     | 267 +++++++++++++++--
+ .../app/gamenative/f7/F7InstallerOverlay.kt   |  20 +-
+ .../app/gamenative/f7/F7InstallerRules.kt     | 270 +++++++++++++++++-
+ .../ui/screen/xserver/XServerScreen.kt        |   4 +-
+ .../app/gamenative/f7/F7InstallerRulesTest.kt | 172 +++++++++--
+ 9 files changed, 743 insertions(+), 79 deletions(-)
+
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index b616373..fcec492 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -17,6 +17,8 @@
+     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++    <!-- F7 build: the installer's keep-awake service is of the special-use kind, which has no six-hour limit. -->
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+     <!-- F7: downloads keep the CPU awake while they transfer (DownloadKeepAwake) -->
+     <uses-permission android:name="android.permission.WAKE_LOCK" />
+     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+@@ -258,12 +260,18 @@
+             android:exported="false"
+             android:foregroundServiceType="dataSync" />
+ 
+-        <!-- F7 build: keeps an installer session's CPU awake while a setup unpacks (F7InstallService.kt). -->
++        <!-- F7 build: keeps an installer session's CPU awake while a setup unpacks (F7InstallService.kt).
++             Special use, not data sync: Android 15 and later end a data-sync service six hours after the app
++             was last on screen, and a large setup unpacks for longer with the app in the background. -->
+         <service
+             android:name=".f7.F7InstallService"
+             android:enabled="true"
+             android:exported="false"
+-            android:foregroundServiceType="dataSync" />
++            android:foregroundServiceType="specialUse">
++            <property
++                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
++                android:value="Keeps a Windows setup program the user started running until it has finished unpacking" />
++        </service>
+ 
+         <!-- F7 build: gt's copies of disc images and folders, kept running in the background (F7CopyService.kt). -->
+         <service
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index f5e579f..eaf1156 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -513,6 +513,7 @@ object F7Diag {
+                     val e = F7DiagRules.parseLine(line) ?: continue
+                     val box = "${e["exe"]}: \"${e["caption"] ?: ""}\": ${e["text"] ?: ""}".take(300)
+                     F7Trace.step(TAG, "message box in $box")
++                    runCatching { F7Installer.messageBox(e["caption"]?.toString().orEmpty(), e["text"]?.toString().orEmpty()) }
+                     if (!errorSnapshot && F7DiagRules.isErrorBox(e["style"]?.toString().orEmpty(), e["caption"]?.toString().orEmpty(), e["text"]?.toString().orEmpty())) {
+                         errorSnapshot = true
+                         snapshotBeforeError(f)
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 8387e53..54f27ea 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -344,6 +344,7 @@ object F7DiagRules {
+         out += ""
+         out += "## 3. Processes (${starts.size} started, ${exits.size} exit records)"
+         out += "x87, tso, multiblock and smc are what the environment says: \"unset\" means Config.json or the program's own FEX file decides (the \"FEX file\" column, F7 Wine 7021)."
++        out += "In an installer session \"found\" is a file this app wrote: the careful set for the setup's own names, and for a listed unpacker what the launch trace's \"per-program files\" line quotes; \"none\" is Config.json's set, quoted in the trace's \"Config.json:\" line."
+         out += "| +s | pid | parent | unix | program | engine | x87 / tso / multiblock / smc | FEX file | exit | ran | peak MB | read / written MB |"
+         out += "|---|---|---|---|---|---|---|---|---|---|---|---|"
+         val shownStarts = if (starts.size <= 40) starts else starts.take(25) + starts.takeLast(15)
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallService.kt b/app/src/main/java/app/gamenative/f7/F7InstallService.kt
+index 82e0cf4..34ced5f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallService.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallService.kt
+@@ -18,13 +18,22 @@ import app.gamenative.R
+ import timber.log.Timber
+ 
+ /**
+- * F7 build: what keeps an installer session alive. A foreground service (data sync) with the CPU held awake, so a
++ * F7 build: what keeps an installer session alive. A foreground service (special use) with the CPU held awake, so a
+  * setup that unpacks for an hour is not frozen or stopped when the screen goes off or the app leaves the front.
+  * It does no work itself: the setup runs in the game session as always; the notification shows what
+- * F7Installer's monitor measured (bytes written, speed, free space). The wake lock ends by itself after 6 hours.
++ * F7Installer's monitor measured (bytes written, speed, free space). The wake lock belongs to the session, not to
++ * the service: it ends by itself 6 hours after the monitor last renewed it (every half hour), so an install of a
++ * day stays awake and a crashed app does not.
++ *
++ * Android 15 and later give a data-sync or media-processing service six hours counted from the last time the app
++ * was on screen (ActiveServices.onFgsTimeout), then call [onTimeout], and may end the app if the service is still
++ * in the foreground a little later. A setup of 200 GB unpacks for longer with the app in the background, so from
++ * Android 14 on this service is of the special-use type, which has no such limit (getTimeLimitedFgsType) and needs
++ * only the FOREGROUND_SERVICE_SPECIAL_USE permission. [onTimeout] stays for a system that limits it all the same:
++ * the service then leaves the foreground and stops, the wake lock stays, and the monitor starts the service again
++ * once the app is back on screen.
+  */
+ class F7InstallService : Service() {
+-    private var wake: PowerManager.WakeLock? = null
+ 
+     override fun onBind(intent: Intent?): IBinder? = null
+ 
+@@ -38,9 +47,10 @@ class F7InstallService : Service() {
+     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+         val first = notification(text)
+         runCatching {
+-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+-                startForeground(ONGOING, first, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
++            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
++                startForeground(ONGOING, first, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+             } else {
++                // before Android 14 the type is the manifest's; nothing there is limited by type
+                 startForeground(ONGOING, first)
+             }
+         }.onFailure {
+@@ -54,20 +64,25 @@ class F7InstallService : Service() {
+             stopSelf()
+             return START_NOT_STICKY
+         }
+-        if (wake == null) {
+-            wake = (getSystemService(POWER_SERVICE) as PowerManager)
+-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "F7:installer").apply { setReferenceCounted(false); acquire(6 * 3600_000L) }
+-        }
++        hold(this)
+         return START_NOT_STICKY
+     }
+ 
+-    private fun release() {
+-        wake?.let { if (it.isHeld) it.release() }
+-        wake = null
++    /** Android's six-hour limit for a data-sync service was reached with the app off the screen all that time. */
++    override fun onTimeout(startId: Int, fgsType: Int) {
++        timedOut = true
++        F7Trace.step("F7 installer", "WARNING: Android's six-hour limit for background work was reached (the app was not on screen in that time). " +
++            "The keep-awake service has left the foreground; the CPU is still held awake. From here Android may slow or stop the setup " +
++            "while the app is in the background: open the app and leave it on screen (the strip's Dim darkens it)")
++        runCatching {
++            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(ONGOING,
++                notification("Android's six-hour limit for background work was reached. Open the app and leave it on screen (Dim) so the setup runs on."))
++        }
++        runCatching { stopForeground(STOP_FOREGROUND_DETACH) }
++        stopSelf()
+     }
+ 
+     override fun onDestroy() {
+-        release()
+         if (instance === this) instance = null
+         super.onDestroy()
+     }
+@@ -93,11 +108,28 @@ class F7InstallService : Service() {
+         private const val ONGOING = 0xF7E0
+         private const val ACTION_STOP = "app.gamenative.f7.INSTALLER_STOP"
+         @Volatile private var instance: F7InstallService? = null
++        @Volatile private var wake: PowerManager.WakeLock? = null
++        @Volatile private var timedOut = false
++
++        private fun hold(context: Context) {
++            runCatching {
++                val lock = wake ?: (context.applicationContext.getSystemService(Context.POWER_SERVICE) as PowerManager)
++                    .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "F7:installer").apply { setReferenceCounted(false) }.also { wake = it }
++                lock.acquire(6 * 3600_000L)
++            }
++        }
++
++        private fun release() {
++            runCatching { wake?.let { if (it.isHeld) it.release() } }
++            wake = null
++        }
+         @Volatile private var text = "The setup is running. The CPU is kept awake until it ends."
+ 
+         @JvmStatic
+         fun start(context: Context) {
+             text = "The setup is running. The CPU is kept awake until it ends."
++            timedOut = false
++            hold(context)
+             runCatching { ContextCompat.startForegroundService(context, Intent(context, F7InstallService::class.java)) }
+                 .onFailure {
+                     Timber.w(it, "F7 installer service not started")
+@@ -105,6 +137,21 @@ class F7InstallService : Service() {
+                 }
+         }
+ 
++        /**
++         * Starts the wake lock's six hours again; called every half hour by the monitor while the setup runs. After
++         * Android's six-hour limit ended the service, it is started again once the app is on screen ([inFront]).
++         */
++        @JvmStatic
++        fun keepAwake(context: Context, inFront: Boolean) {
++            hold(context)
++            if (timedOut && inFront && instance == null) {
++                F7Trace.step("F7 installer", "the app is on screen again: the keep-awake service is started again")
++                val line = text
++                start(context)
++                text = line
++            }
++        }
++
+         /** The notification's line; called every 5 s by the monitor. */
+         @JvmStatic
+         fun update(line: String) {
+@@ -115,6 +162,8 @@ class F7InstallService : Service() {
+ 
+         @JvmStatic
+         fun stop(context: Context) {
++            timedOut = false
++            release()
+             if (instance == null) {
+                 runCatching { context.stopService(Intent(context, F7InstallService::class.java)) }
+                 return
+diff --git a/app/src/main/java/app/gamenative/f7/F7Installer.kt b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+index 2bcfeb5..734138f 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Installer.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Installer.kt
+@@ -88,13 +88,13 @@ object F7Installer {
+     const val EXTRA_ARGS = "f7InstArgs"
+     /** "mtrack" for page tracking; anything else is the check before every run ("full"). */
+     const val EXTRA_SMC = "f7InstSmc"
+-    /** "4", "6" or "all": how many processors Windows programs see and run on; empty for the default (4 of 8). */
+-    const val EXTRA_CORES = "f7InstCores2"
++    /** "4", "6" or "all": how many processors Windows programs see and run on; empty for the default (all). */
++    const val EXTRA_CORES = "f7InstCores3"
+ 
+     /** How the unpackers a setup starts are emulated: empty standard, "careful" or "fast" (F7InstallerRules.helperConfig). */
+     const val EXTRA_HELPERS = "f7InstHelpers"
+ 
+-    /** The memory Windows programs are told of, in MB: empty 10240, "0" all of it. */
++    /** The memory Windows programs are told of, in MB: empty all of it, else "12288", "10240" or "6144". */
+     const val EXTRA_RAM = "f7InstRam"
+ 
+     /** A container variable: more unpacker names for this setup, comma separated ("mytool.exe,other.exe"). */
+@@ -129,6 +129,15 @@ object F7Installer {
+     /** For the strip over the session (F7InstallerOverlay): whether it shows, and its line. */
+     val shown = mutableStateOf(false)
+     val status = mutableStateOf("")
++    /** The owner paused the install with the strip's Pause: Wine's programs are stopped until Carry on. */
++    val paused = mutableStateOf(false)
++    @Volatile private var pausedByOwner = false
++    @Volatile private var busyLine = ""
++    @Volatile private var readTotal = 0L
++    @Volatile private var stoppedSeen = 0
++    @Volatile private var programsSeen = 0
++    @Volatile private var topSeen: F7InstallerRules.Busy? = null
++    private val ioSeen = HashMap<Int, F7InstallerRules.Io>()
+ 
+     private class Plan(
+         val appId: String,
+@@ -171,6 +180,35 @@ object F7Installer {
+     @JvmStatic
+     fun armed(container: Container?): Boolean = container != null && container.getExtra(EXTRA_EXE, "").isNotEmpty()
+ 
++    /**
++     * The Suspend Behavior a session of [container] runs with. GameNative stops every Wine program (SIGSTOP) when
++     * its screen is covered or left, and with its default, "Suspend until Resume button", keeps them stopped until
++     * Resume is pressed. A setup must run on behind a share sheet, the notification shade and a dark screen, so an
++     * installer session runs as "Never suspend" whatever the container says; the container's setting is not changed.
++     */
++    @JvmStatic
++    fun suspendPolicy(context: Context, container: Container): String =
++        if (session || wantsX11(context, container)) Container.SUSPEND_POLICY_NEVER else container.suspendPolicy
++
++    /**
++     * The strip's Pause and Carry on: stops Wine's programs so a hot phone can cool, and starts them again. This is
++     * the only stop an installer session knows; the monitor resumes programs it finds stopped by anything else.
++     */
++    @JvmStatic
++    fun setPaused(on: Boolean) {
++        if (!session || pausedByOwner == on) return
++        pausedByOwner = on
++        paused.value = on
++        Thread({
++            runCatching {
++                val env = app.gamenative.PluviaApp.xEnvironment
++                if (on) env?.pauseGameProcesses() else env?.resumeGameProcesses()
++                F7Trace.step(TAG, if (on) "paused by the owner (the strip's Pause): Wine's programs are stopped until Carry on"
++                    else "carried on by the owner: Wine's programs run again")
++            }.onFailure { F7Trace.fail(TAG, if (on) "pause" else "carry on", it) }
++        }, "F7InstallerPause").start()
++    }
++
+     /** The session about to start runs on the X11 display: a setup is armed. */
+     @JvmStatic
+     fun wantsX11(context: Context, container: Container?): Boolean {
+@@ -329,6 +367,76 @@ object F7Installer {
+     }
+ 
+     /** Whether this process is in the group that opens a USB drive under /mnt/media_rw (Wine's programs inherit it). */
++    /** Whether the app is exempt from battery optimisation (Samsung: Battery › Unrestricted); null when the phone does not say. */
++    private fun batteryExempt(context: Context): Boolean? = runCatching {
++        (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isIgnoringBatteryOptimizations(context.packageName)
++    }.getOrNull()
++
++    @Volatile private var askedBattery = false
++
++    /** Android's own Allow dialog for battery optimisation, once per run of the app, when the app is not exempt. */
++    private fun askBattery(activity: Activity) {
++        if (askedBattery || batteryExempt(activity) != false) return
++        askedBattery = true
++        runCatching {
++            activity.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${activity.packageName}")))
++        }.onFailure { Timber.w(it, "F7 installer: battery dialog not opened") }
++    }
++
++    /** Android's thermal status (0 none … 3 severe … 6 shutdown; -1 unknown) and its headroom forecast (NaN when it gives none). */
++    private fun thermal(context: Context): Pair<Int, Float> = runCatching {
++        val pm = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
++        val status = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) pm.currentThermalStatus else -1
++        val headroom = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) pm.getThermalHeadroom(0) else Float.NaN
++        status to headroom
++    }.getOrDefault(-1 to Float.NaN)
++
++    /**
++     * A second copy of the setup [exe] on the phone's own storage: a file of the same name and size in Download or
++     * up to three folders below it, with its folder's size. Looked for only when [exe] is on a drive; it stops after
++     * 4,000 folders or three seconds, reads no file and deletes nothing.
++     */
++    private fun oldCopy(exe: File): Pair<File, Long>? {
++        if (!F7InstallerRules.onRemovable(exe.path)) return null
++        try {
++            val size = exe.length()
++            val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
++            val until = SystemClock.elapsedRealtime() + 3_000
++            var folders = 0
++            var hit: File? = null
++            val queue = java.util.ArrayDeque<Pair<File, Int>>()
++            queue.add(Pair(root, 0))
++            while (hit == null && !queue.isEmpty() && folders < 4_000 && SystemClock.elapsedRealtime() < until) {
++                val next = queue.removeFirst()
++                val dir = next.first
++                val depth = next.second
++                folders++
++                val list = dir.listFiles() ?: continue
++                hit = list.firstOrNull { it.isFile && it.name.equals(exe.name, ignoreCase = true) && it.length() == size }
++                if (depth < 3) for (sub in list) if (sub.isDirectory && !sub.name.startsWith(".")) queue.add(Pair(sub, depth + 1))
++            }
++            val folder = hit?.parentFile ?: return null
++            return Pair(folder, F7InstallerRules.folderBytes(folder))
++        } catch (t: Throwable) {
++            return null
++        }
++    }
++
++    /**
++     * Called for every message box of the session (F7Diag): the setup's own "Not Enough Disk Space" box becomes a
++     * trace line with both figures in GB and a notice, as "continue anyway" is one tap away and ends hours later
++     * with a full drive.
++     */
++    @JvmStatic
++    fun messageBox(caption: String, text: String) {
++        if (!session) return
++        val figures = F7InstallerRules.spaceBox(caption, text) ?: return
++        val words = F7InstallerRules.spaceBoxWords(figures.first, figures.second)
++        F7Trace.step(TAG, "WARNING: $words (the setup's figures: ${figures.first} KB needed, ${figures.second} KB there)")
++        startNotice = String.format(Locale.US, "%.1f GB short", (figures.first - figures.second) / 1048576.0)
++        toast("Installer: $words.")
++    }
++
+     private fun hasDriveGroup(): Boolean =
+         F7InstallerRules.hasGroup(runCatching { File("/proc/self/status").readText() }.getOrDefault(""))
+ 
+@@ -377,6 +485,11 @@ object F7Installer {
+         active = false
+         plan = null
+         shown.value = false
++        paused.value = false
++        pausedByOwner = false
++        busyLine = ""
++        readTotal = 0L
++        synchronized(ioSeen) { ioSeen.clear() }
+         if (!applies(context) || !armed(container)) return
+         runCatching {
+             session = true
+@@ -396,7 +509,14 @@ object F7Installer {
+             }
+             F7InstallService.start(context.applicationContext)
+             F7Trace.step(TAG, "installer session: X11 display, touch pointer with a visible cursor, no on-screen pad, " +
+-                "player 1 connected flag = false, F7 tap off, CPU kept awake by a foreground service")
++                "player 1 connected flag = false, F7 tap off, CPU kept awake by a foreground service; Suspend Behavior for this session: " +
++                "Never suspend (the container's own is \"${container.suspendPolicy}\"): Wine's programs are not stopped when the app's screen is covered, " +
++                "left or dark; only the strip's Pause stops them. The keep-awake service is of the special-use kind, which Android does " +
++                "not end after six hours. Battery optimisation: " + when (batteryExempt(context)) {
++                    true -> "this app is exempt (Unrestricted)"
++                    false -> "NOT exempt: in the background the phone may slow or pause the setup (Settings › Apps › GameNative F7 › Battery › Unrestricted)"
++                    else -> "unknown"
++                })
+         }.onFailure {
+             Timber.w(it, "F7 installer session not started")
+             F7Trace.fail(TAG, "session start", it)
+@@ -681,7 +801,9 @@ object F7Installer {
+             }
+             if (!first) return
+             val extra = if (envVars.has(HELPERS_VAR)) envVars.get(HELPERS_VAR) else null
+-            val files = if (viaConfig) writeProgramConfigs(context, p?.exe?.name, smc, mode, extra)
++            val typed = if (envVars.has(F7InstallerRules.FEX_VAR)) envVars.get(F7InstallerRules.FEX_VAR) else null
++            sessionHelpers = extra
++            val files = if (viaConfig) writeProgramConfigs(context, p?.exe?.name, smc, mode, extra, typed)
+                 else { clearHelperConfigs(context); "no arm64ec Wine: FEX is not what runs this container; every program runs with the careful set" }
+             F7Trace.step(TAG, "emulator settings of every program this session starts, " +
+                 (if (viaConfig) "in the container's Config.json and no longer in the environment (FEX ranks the environment above every per-program file): "
+@@ -691,6 +813,8 @@ object F7Installer {
+         }.onFailure { F7Trace.fail(TAG, "launch environment not applied", it) }
+     }
+ 
++    @Volatile private var sessionHelpers: String? = null
++
+     private fun appConfigDir(context: Context): File = File(ImageFs.find(context).rootDir, "home/xuser/.fex-emu/AppConfig")
+ 
+     /** Removes the per-program FEX files the last installer session wrote; files GameNative or the owner put there stay. */
+@@ -708,13 +832,16 @@ object F7Installer {
+     /**
+      * Writes FEX's per-program files into the home folder's AppConfig, where FEX looks a program up by its file
+      * name, and remembers which it wrote: the careful set for the setup's own names ([exeName], its .tmp copy, its
+-     * uninstaller), and with Fastest a file without memory ordering for each listed unpacker. With Careful there
+-     * are none: Config.json holds the careful set for all. A name that already has a file there (GameNative's own
+-     * list, or one the owner made), in any letter case, is left alone. Returns the line for the trace.
++     * uninstaller), and with Fastest a file without memory ordering for each listed unpacker. The owner's own
++     * options ([typed], the container variable F7_INSTALLER_FEX) go on top of the unpackers' files, with Standard
++     * too. With Careful there are none: Config.json holds the careful set for all. A name that already has a file
++     * there (GameNative's own list, or one the owner made), in any letter case, is left alone. Returns the line for
++     * the trace.
+      */
+-    private fun writeProgramConfigs(context: Context, exeName: String?, smc: String, mode: String, extra: String?): String {
++    private fun writeProgramConfigs(context: Context, exeName: String?, smc: String, mode: String, extra: String?, typed: String?): String {
+         clearHelperConfigs(context)
+-        if (mode == F7InstallerRules.HELPERS_CAREFUL) return "${F7InstallerRules.helperWords(mode)}; none are needed"
++        if (mode == F7InstallerRules.HELPERS_CAREFUL) return "${F7InstallerRules.helperWords(mode)}; none are needed" +
++            (if (typed.isNullOrBlank()) "" else "; ${F7InstallerRules.FEX_VAR}=$typed is not used with Careful")
+         val dir = appConfigDir(context).apply { mkdirs() }
+         val foreign = dir.list()?.map { it.lowercase(Locale.US) }?.toSet() ?: emptySet()
+         val written = ArrayList<String>()
+@@ -726,7 +853,9 @@ object F7Installer {
+         }
+         val setupJson = F7InstallerRules.configJson(F7InstallerRules.setupConfig(smc))
+         val setup = write(F7InstallerRules.setupProgramNames(exeName.orEmpty()), setupJson)
+-        val fastJson = if (mode == F7InstallerRules.HELPERS_FAST) F7InstallerRules.helperConfigJson(mode) else null
++        val overrides = F7InstallerRules.fexOverrides(typed)
++        val rejects = F7InstallerRules.fexOverrideRejects(typed)
++        val fastJson = F7InstallerRules.unpackerConfig(mode, overrides)?.let(F7InstallerRules::configJson)
+         val fast = if (fastJson != null) write(F7InstallerRules.helperFileNames(extra), fastJson) else emptyList()
+         if (written.isNotEmpty()) File(dir, HELPER_MARKER).writeText(written.joinToString("\n", postfix = "\n"))
+         return "${F7InstallerRules.helperWords(mode)}. The setup's own names (${setup.joinToString(", ").ifEmpty { "none written" }}) get " +
+@@ -734,6 +863,10 @@ object F7Installer {
+             (if (fastJson != null) "; ${fast.size} unpacker names (${fast.take(6).joinToString(", ")}${if (fast.size > 6) ", …" else ""}) get " +
+                 fastJson.replace(Regex("\\s+"), " ") +
+                 (if (extra.isNullOrBlank()) "; more names: the container variable $HELPERS_VAR" else "; $HELPERS_VAR=$extra") else "") +
++            (if (typed.isNullOrBlank()) "" else "; ${F7InstallerRules.FEX_VAR}=$typed" +
++                (if (rejects.isEmpty()) "" else " (not taken: ${rejects.joinToString(", ")}: only TSOEnabled, VectorTSOEnabled, MemcpySetTSOEnabled, " +
++                    "HalfBarrierTSOEnabled, Multiblock and SMCChecks are)") +
++                (F7InstallerRules.fexOverrideRisk(overrides)?.let { ". WARNING: $it" } ?: "")) +
+             (if (kept.isEmpty()) "" else "; left as they were: ${kept.joinToString(", ")}") +
+             ". Whether FEX found a program's file: \"fex_app_file\" in its process.start line (F7 Wine 7021)"
+     }
+@@ -847,8 +980,14 @@ object F7Installer {
+         var serverMs = 0L
+         var rss = 0L
+         val programs = ArrayList<F7InstallerRules.Busy>()
++        val pidOf = java.util.IdentityHashMap<F7InstallerRules.Busy, Int>()
+         val seen = HashSet<Int>()
+         val names = ArrayList<String>()
++        var stopped = 0
++        var wine = 0
++        var readNow = 0L
++        var writtenNow = 0L
++        var ioRead = false
+         File("/proc").list()?.forEach { name ->
+             val pid = name.toIntOrNull() ?: return@forEach
+             if (pid == Process.myPid()) return@forEach
+@@ -862,14 +1001,33 @@ object F7Installer {
+             val ms = stat.cpuTicks * 1000 / tick
+             val delta = synchronized(cpuSeen) { val was = cpuSeen.put(pid, ms); if (was == null) 0L else (ms - was).coerceAtLeast(0) }
+             rss += stat.rssPages * page
++            wine++
++            if (stat.state == 'T' || stat.state == 't') stopped++
++            // a program first seen now started after the last look: all it has read and written counts
++            val io = runCatching { File("/proc/$pid/io").readText() }.getOrNull()?.let(F7InstallerRules::procIo)
++            val was = if (io == null) null else synchronized(ioSeen) { ioSeen.put(pid, io) ?: F7InstallerRules.Io(0, 0, 0, 0) }
++            if (io != null && was != null) {
++                ioRead = true
++                readNow += (io.readBytes - was.readBytes).coerceAtLeast(0)
++                writtenNow += (io.writeBytes - was.writeBytes).coerceAtLeast(0)
++            }
+             if (isServer) { server = stat; serverPid = pid; serverMs = delta }
+             else {
+-                programs += F7InstallerRules.Busy(stat, delta, stat.rssPages * page)
+-                names += F7InstallerRules.programName(cmd, stat.name)
++                val full = F7InstallerRules.programName(cmd, stat.name)
++                val busy = F7InstallerRules.Busy(stat, delta, stat.rssPages * page, full,
++                    if (io != null && was != null) (io.rchar - was.rchar).coerceAtLeast(0) else -1,
++                    if (io != null && was != null) (io.wchar - was.wchar).coerceAtLeast(0) else -1)
++                programs += busy
++                pidOf[busy] = pid
++                names += full
+             }
+         }
+         hostPrograms = names
++        stoppedSeen = stopped
++        programsSeen = wine
++        readTotal += readNow
+         synchronized(cpuSeen) { cpuSeen.keys.retainAll(seen) }
++        synchronized(ioSeen) { ioSeen.keys.retainAll(seen) }
+         var fds = 0
+         var mem = 0
+         var tmp = 0
+@@ -880,7 +1038,14 @@ object F7Installer {
+         }
+         // the three that used the most processor time; with none busy, the three that hold the most memory
+         val top = programs.sortedWith(compareByDescending<F7InstallerRules.Busy> { it.cpuMs }.thenByDescending { it.rssBytes }).take(3)
+-        return F7InstallerRules.hostClause(server, serverMs, fds, mem, tmp, top, rss, windowMs)
++        topSeen = top.firstOrNull()
++        val place = top.firstOrNull()?.takeIf { it.cpuMs > 0 }?.let { pidOf[it] }?.let { pid ->
++            F7InstallerRules.placeWords(
++                runCatching { File("/proc/$pid/cpuset").readText() }.getOrNull(),
++                runCatching { File("/proc/$pid/status").readLines().firstOrNull { it.startsWith("Cpus_allowed_list:") }?.substringAfter(':') }.getOrNull())
++        }.orEmpty()
++        return F7InstallerRules.hostClause(server, serverMs, fds, mem, tmp, top, rss, windowMs,
++            if (ioRead) readNow else -1, if (ioRead) writtenNow else -1, stopped, wine, place)
+     }
+ 
+     /** The Wine programs the last [hostClause] saw in /proc, by file name: what the 30-second line lists when the guest's helper does not answer. */
+@@ -908,6 +1073,9 @@ object F7Installer {
+         var lastHostAt = SystemClock.elapsedRealtime()
+         var driveGone = false
+         var batteryWarned = false
++        var heatWarned = false
++        val unlistedSaid = HashSet<String>()
++        val setupBytes = plan?.exe?.parentFile?.let { F7InstallerRules.folderBytes(it) } ?: 0L
+         synchronized(cpuSeen) { cpuSeen.clear() }
+         runCatching { hostClause(0) }
+         try {
+@@ -921,10 +1089,14 @@ object F7Installer {
+                 val rate = F7InstallerRules.rateMbPerSecond(0, (lastFree - free).coerceAtLeast(0), now - lastAt)
+                 lastFree = free
+                 lastAt = now
+-                val line = String.format(Locale.US, "Installing · %s written · %.0f MB/s · %s free",
+-                    gb((free0 - free).coerceAtLeast(0)), rate, gb(free)) + (if (startNotice.isEmpty()) "" else " · ⚠ $startNotice")
++                val line = (if (pausedByOwner) "Paused" else "Installing") +
++                    String.format(Locale.US, if (rate < 10) " · %s written · %.1f MB/s · %s free" else " · %s written · %.0f MB/s · %s free",
++                        gb((free0 - free).coerceAtLeast(0)), rate, gb(free)) +
++                    (if (busyLine.isEmpty() || pausedByOwner) "" else " · $busyLine") + (if (startNotice.isEmpty()) "" else " · ⚠ $startNotice")
+                 status.value = line
+                 F7InstallService.update(line)
++                // the wake lock ends by itself after six hours; an install of 200 GB runs longer
++                if (tick % 360 == 0) F7InstallService.keepAwake(context, app.gamenative.PluviaApp.isActivityInForeground)
+                 if (tick % 6 != 0 || (slowWalk && tick % 24 != 0)) continue
+                 val t0 = SystemClock.elapsedRealtime()
+                 val (target, staging) = targetBytes(p.target)
+@@ -932,16 +1104,23 @@ object F7Installer {
+                 if (SystemClock.elapsedRealtime() - t0 > 2_000) slowWalk = true
+                 scratchPeak = maxOf(scratchPeak, scratch)
+                 val asked = handlerRef.get()?.let { runCatching { F7PadHold.processNames(it, 4_000) }.getOrNull() }
+-                val host = runCatching { hostClause(now - lastHostAt) }.getOrElse { "host processes not read (${it.message})" }
++                val window = now - lastHostAt
++                val host = runCatching { hostClause(window) }.getOrElse { "host processes not read (${it.message})" }
+                 lastHostAt = now
+                 // the guest's helper is one of Wine's programs and waits its turn behind the unpackers; /proc never waits
+                 val names = asked ?: hostPrograms.takeIf { it.isNotEmpty() }
+                 val (pct, charging) = battery(context)
++                val (heat, headroom) = thermal(context)
++                busyLine = F7InstallerRules.busyWords(topSeen, window)
++                val progress = F7InstallerRules.progressWords(readTotal, setupBytes, now - startedAt)
+                 F7Trace.step(TAG, String.format(Locale.US,
+                     "E: %s (%+d MB in the last %d s; %s of it in temp folders the setup unpacks into first), scratch %s (peak %s), " +
+-                        "free %s, memory available %s, battery %s, programs: %s; %s",
++                        "free %s, memory available %s, battery %s, %s%s, programs: %s; %s",
+                     gb(target), (target - lastTarget) shr 20, if (slowWalk) 120 else 30, gb(staging), gb(scratch), gb(scratchPeak), gb(free),
+                     gb(availableMemory(context)), if (pct < 0) "unknown" else "$pct %" + (if (charging) " (charging)" else ""),
++                    F7InstallerRules.thermalWords(heat, headroom) +
++                        (if (app.gamenative.PluviaApp.isActivityInForeground) ", app on screen" else ", app in the background or screen off"),
++                    if (progress == null) "" else ", $progress",
+                     when {
+                         asked != null -> F7InstallerRules.programList(asked)
+                         names != null -> F7InstallerRules.programList(names) + " (from the phone's process list: the guest's helper did not answer in 4 s)"
+@@ -949,6 +1128,22 @@ object F7Installer {
+                     }, host))
+                 lastTarget = target
+                 runCatching { F7Memory.tick(context) }
++                // nothing in an installer session stops Wine's programs but the strip's Pause: anything else is undone
++                F7InstallerRules.stoppedWarning(stoppedSeen, programsSeen, pausedByOwner)?.let {
++                    F7Trace.step(TAG, "WARNING: $it")
++                    runCatching { app.gamenative.PluviaApp.xEnvironment?.resumeGameProcesses() }
++                    Handler(Looper.getMainLooper()).post { runCatching { app.gamenative.PluviaApp.isOverlayPaused = false } }
++                    toast("Installer: Wine's programs had been stopped and are running again.")
++                }
++                if (!heatWarned) F7InstallerRules.heatWarning(heat)?.let {
++                    heatWarned = true
++                    F7Trace.step(TAG, "WARNING: $it")
++                    toast("Installer: $it")
++                }
++                topSeen?.let { top ->
++                    F7InstallerRules.unlistedBusy(top.name, top.cpuMs, window, p.exe.name, p.helpers, sessionHelpers)
++                        ?.takeIf { unlistedSaid.add(top.name.lowercase(Locale.US)) }?.let { F7Trace.step(TAG, "NOTE: $it") }
++                }
+                 val onPort = F7InstallerRules.onRemovable(p.exe.path) || F7InstallerRules.onRemovable(p.target.path)
+                 if (!batteryWarned) F7InstallerRules.batteryWarning(pct, charging, onPort)?.takeIf { pct <= 20 }?.let {
+                     batteryWarned = true
+@@ -1026,6 +1221,9 @@ object F7Installer {
+         plan = null
+         val context = appContext
+         val activity = activityRef.get()
++        if (pausedByOwner) runCatching { app.gamenative.PluviaApp.xEnvironment?.resumeGameProcesses() }
++        pausedByOwner = false
++        paused.value = false
+         runCatching { handlerRef.get()?.setF7PadHeld(false) }
+         runCatching { context?.let { F7InstallService.stop(it) } }
+         Handler(Looper.getMainLooper()).post {
+@@ -1328,11 +1526,13 @@ object F7Installer {
+                 val targetFs = fsTypeOf(target)
+                 val (pct, charging) = battery(context)
+                 val speed = if (F7InstallerRules.onRemovable(exe.path)) readSpeed(exe.parentFile!!) else null
++                val copy = oldCopy(exe)
+                 F7Trace.step(TAG, "pre-flight: ${exe.path}: ${detection.describe()}; folder ${gb(archives)} on ${F7InstallerRules.storageWords(exe.path, srcFs)}" +
+                     (if (speed == null) "" else String.format(Locale.US, ", a first read at %.0f MB/s", speed)) +
+                     "; E: ${target.path} on ${F7InstallerRules.storageWords(target.path, targetFs)} with ${gb(free)} free; " +
+-                    "memory available ${gb(mem)}; battery ${if (pct < 0) "unknown" else "$pct %"}${if (charging) ", charging" else ""}; All files access ${allFilesAccess()}")
+-                Preflight(container, detection, archives, target, free, mem, newestF7Wine(context), srcFs, targetFs, pct, charging, speed)
++                    "memory available ${gb(mem)}; battery ${if (pct < 0) "unknown" else "$pct %"}${if (charging) ", charging" else ""}; All files access ${allFilesAccess()}" +
++                    (if (copy == null) "" else "; a second copy of the setup is on the phone: ${copy.first.path} (${gb(copy.second)})"))
++                Preflight(container, detection, archives, target, free, mem, newestF7Wine(context), srcFs, targetFs, pct, charging, speed, copy)
+             }
+             withContext(Dispatchers.Main) {
+                 if (activity.isFinishing || activity.isDestroyed) return@withContext
+@@ -1360,6 +1560,7 @@ object F7Installer {
+         val batteryPct: Int,
+         val charging: Boolean,
+         val readMbS: Double?,
++        val oldCopy: Pair<File, Long>?,
+     )
+ 
+     private fun options(context: Context, activity: Activity, appId: String, exe: File, pre: Preflight) {
+@@ -1367,11 +1568,14 @@ object F7Installer {
+         val pad = (16 * activity.resources.displayMetrics.density).toInt()
+         val box = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad / 2, pad, 0) }
+         val onPort = F7InstallerRules.onRemovable(exe.path) || F7InstallerRules.onRemovable(pre.target.path)
++        val spaceShort = F7InstallerRules.spaceWarning(pre.free, pre.archives)
+         val warnings = listOfNotNull(
+-            F7InstallerRules.spaceWarning(pre.free, pre.archives),
++            spaceShort,
++            pre.oldCopy?.let { F7InstallerRules.oldCopyWarning(it.first.path, it.second, spaceShort != null && !F7InstallerRules.onRemovable(pre.target.path)) },
+             F7InstallerRules.fsWarning(pre.targetFs.orEmpty())?.let { "E: $it." },
+             F7InstallerRules.batteryWarning(pre.batteryPct, pre.charging, onPort)?.let { "$it." },
+             if (onPort) "A drive on the USB port must stay plugged in until the setup has closed: do not move the cable, and unfold or fold the phone gently." else null,
++            F7InstallerRules.backgroundWarning(batteryExempt(activity)),
+             F7InstallerRules.memoryNotice(pre.mem),
+             F7InstallerRules.wineNotice(c.wineVersion, pre.newestWine),
+             if (pre.detection.installer) null else "This file has no installer marker and no setup-like name; it runs with the installer settings all the same.",
+@@ -1382,7 +1586,8 @@ object F7Installer {
+                 (if (pre.readMbS == null) "" else String.format(Locale.US, " (a first read: %.0f MB/s)", pre.readMbS)) + ".\n" +
+                 "E: is ${if (pre.target.path.startsWith(context.filesDir.path)) "the app's own storage" else pre.target.path + ", on " + F7InstallerRules.storageWords(pre.target.path, pre.targetFs)}, " +
+                 "${gb(pre.free)} free. Temporary files go into the app's storage, not into C:.\n" +
+-                "If the setup has a box to limit its memory (\"Limit installer to 2 GB of RAM usage\"), leave it unticked." +
++                "If the setup has a box to limit its memory (\"Limit installer to 2 GB of RAM usage\"), leave it unticked.\n" +
++                "The setup runs on with the app in the background or the screen off; it is stopped only by Pause on the strip." +
+                 (if (warnings.isEmpty()) "" else "\n\n" + warnings.joinToString("\n\n") { "⚠ $it" })
+         })
+         val inno = CheckBox(activity).apply {
+@@ -1407,18 +1612,20 @@ object F7Installer {
+         box.addView(verbose)
+         val total = Runtime.getRuntime().availableProcessors()
+         box.addView(TextView(activity).apply {
+-            text = "\nProcessors the setup and its unpackers see, of $total (an unpacker starts one thread for each, and every thread holds its own buffers):"
++            text = "\nProcessors the setup and its unpackers see, of $total. All is what the one long unpack on this phone ran with; " +
++                "4 or 6 for a phone that gets hot or short of memory (an unpacker starts one thread for each, and every thread holds its own buffers):"
+         })
+         val cores = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
+-        val ids = listOf(4 to "4", 6 to "6", 0 to "All").map { (n, label) ->
++        val ids = listOf(0 to "All", 6 to "6", 4 to "4").map { (n, label) ->
+             RadioButton(activity).apply { text = label; id = android.view.View.generateViewId() }.also { cores.addView(it) } to n
+         }
+         val savedCores = F7InstallerRules.coresOf(c.getExtra(EXTRA_CORES, ""), null, total)
+-        cores.check((ids.firstOrNull { it.second == savedCores } ?: ids.last()).first.id)
++        cores.check((ids.firstOrNull { it.second == savedCores } ?: ids.first()).first.id)
+         box.addView(cores)
+         box.addView(TextView(activity).apply {
+-            text = "\nMemory Windows programs are told of (an unpacker takes a share of it; F7 Wine 7020 or later). Keep it above 8 GB: told of " +
+-                "8 GB or less, a repacked setup may switch itself to a low-memory mode, and the install that did so on 13 Dec failed at once:"
++            text = "\nMemory Windows programs are told of (an unpacker takes a share of it; F7 Wine 7020 or later). All is what the long " +
++                "unpack on this phone ran with. Never 8 GB or less: a repacked setup may then switch itself to a low-memory mode, and the " +
++                "install that did so on 13 Dec failed at once:"
+         })
+         val ram = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
+         val ramIds = F7InstallerRules.RAM_CHOICES.map { mb ->
+@@ -1432,8 +1639,9 @@ object F7Installer {
+         box.addView(ram)
+         box.addView(TextView(activity).apply {
+             text = "\nEmulator settings for the programs the setup starts (xtool, srep, rpf…, whatever their names). Standard: FEX's own defaults; " +
+-                "the setup itself stays careful. Careful: every program as the setup, slowest. Fastest: the known unpackers without memory " +
+-                "ordering, which can write bad data without an error, so check the files afterwards:"
++                "the setup itself stays careful. Careful: every program as the setup, slowest. Fastest: the known unpackers (rpf, xtool, srep, " +
++                "cls-… and the like) without memory ordering (FEX's TSOEnabled 0). It is untested here and can write bad data without an " +
++                "error, so tick the setup's own file check if it has one, and compare the strip's out MB/s with a Standard run:"
+         })
+         val helpers = RadioGroup(activity).apply { orientation = RadioGroup.HORIZONTAL }
+         val helperIds = listOf(
+@@ -1451,6 +1659,7 @@ object F7Installer {
+             setText(c.getExtra(EXTRA_ARGS, ""))
+         }
+         box.addView(args)
++        askBattery(activity)
+         AlertDialog.Builder(activity)
+             .setTitle("Run ${exe.name} at the next Play")
+             .setView(ScrollView(activity).apply { addView(box) })
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+index 5203b07..b77e3a4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerOverlay.kt
+@@ -23,16 +23,27 @@ import androidx.compose.ui.unit.sp
+ 
+ /**
+  * F7 build: the strip over an installer session (bottom centre): what has been written and how fast, a Keyboard
+- * button (serial numbers, folder names), Skip (ends a redistributable installer that hangs at the end of a setup)
+- * and Dim (a black screen at the lowest brightness for a long unpack; tap it to come back). Shown only while
+- * F7Installer says a session is one.
++ * button (serial numbers, folder names), Skip (ends a redistributable installer that hangs at the end of a setup),
++ * Dim (a black screen at the lowest brightness for a long unpack; tap it to come back) and Pause (stops Wine's
++ * programs so a hot phone can cool; a tap on the dark screen carries on). Shown only while F7Installer says a
++ * session is one. [onPause] runs just before the programs are stopped (the X server's key repeat must end first).
+  */
+ @Composable
+-fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit) {
++fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit, onPause: () -> Unit = {}) {
+     if (!F7Installer.shown.value) return
+     val context = androidx.compose.ui.platform.LocalContext.current
+     var dimmed by remember { mutableStateOf(false) }
+     var small by remember { mutableStateOf(false) }
++    if (F7Installer.paused.value) {
++        Box(
++            modifier = Modifier.fillMaxSize().background(Color(0xE6000000)).clickable { F7Installer.setPaused(false) },
++            contentAlignment = Alignment.Center,
++        ) {
++            Text("Install paused: Wine's programs are stopped so the phone can cool\n${F7Installer.status.value}\n\nTap to carry on",
++                color = Color(0xFFB0C0D0), fontSize = 14.sp)
++        }
++        return
++    }
+     if (dimmed) {
+         Box(
+             modifier = Modifier.fillMaxSize().background(Color.Black).clickable { dimmed = false; F7Installer.dim(false) },
+@@ -57,6 +68,7 @@ fun BoxScope.F7InstallerOverlay(visible: Boolean, onKeyboard: () -> Unit) {
+             Text("Keyboard", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { onKeyboard() })
+             Text("Skip redist", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { F7Installer.skipRedist() })
+             Text("Dim", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { dimmed = true; F7Installer.dim(true) })
++            Text("Pause", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { onPause(); F7Installer.setPaused(true) })
+             Text("Diag", color = Color(0xFF9CD0FF), fontSize = 13.sp, modifier = Modifier.clickable { F7Diag.exportNow(context) })
+         }
+     }
+diff --git a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+index 78c295b..5704b72 100644
+--- a/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7InstallerRules.kt
+@@ -329,17 +329,17 @@ object F7InstallerRules {
+     const val RAM_VAR = "WINE_F7_MAX_PHYS_RAM_MB"
+ 
+     /**
+-     * 10 GB: above the 8 GB at or under which a repacked setup may switch itself to a low-memory mode of its own
+-     * (on 13 Dec 2026, told of 6 GB, the owner's setup failed within four seconds where it had unpacked for minutes
+-     * when told of all 15 GB), and under what the phone has, so an unpacker that takes half of memory takes 5 GB.
++     * 0, all of the phone's memory: the one setting a long unpack has run with on the Fold 7 (twice on 13 Dec 2026:
++     * the unpackers held 1.3 GB, 3 GB stayed available and swap did not move). Told of 6 GB the same setup failed
++     * within four seconds; 10 GB, the default for one build, has never been run.
+      */
+-    const val RAM_DEFAULT_MB = 10240
++    const val RAM_DEFAULT_MB = 0
+ 
+     /** At or under this a setup may pick its own low-memory mode. */
+     const val RAM_LOW_MODE_MB = 8192
+ 
+     @JvmField
+-    val RAM_CHOICES: List<Int> = listOf(10240, 12288, 0, 6144)
++    val RAM_CHOICES: List<Int> = listOf(0, 12288, 10240, 6144)
+ 
+     /** The limit from what the sheet saved: one of [RAM_CHOICES], 10240 when nothing or anything else is saved. */
+     @JvmStatic
+@@ -367,19 +367,23 @@ object F7InstallerRules {
+     /** A container variable: the processors an installer session's programs see; 0 for all. It outranks the sheet. */
+     const val CPUS_VAR = "WINE_F7_INSTALLER_MAX_CPUS"
+ 
+-    /** Four of eight: an unpacker started with -t100p then runs four threads, each with its own buffers. */
+-    const val CORES_DEFAULT = 4
++    /**
++     * 0, all of them: the setting the one long unpack on the Fold 7 ran with (an unpacker at 558% of a processor,
++     * 13 Dec 2026). 4 and 6 stay on the sheet for a phone that gets hot or short of memory: the 30-second line now
++     * carries the phone's thermal status, which is what shows the need.
++     */
++    const val CORES_DEFAULT = 0
+ 
+     /**
+      * The processor count of an installer session, 0 for all: the container's own [env] value of [CPUS_VAR] when it
+-     * is a number, else what the sheet [saved] ("all", "4", "6"), else [CORES_DEFAULT] on a phone with eight or more.
++     * is a number, else what the sheet [saved] ("all", "4", "6"), else [CORES_DEFAULT].
+      */
+     @JvmStatic
+     fun coresOf(saved: String?, env: String?, total: Int): Int {
+         env?.trim()?.toIntOrNull()?.takeIf { it >= 0 }?.let { return if (it >= total) 0 else it }
+         if (saved.equals("all", ignoreCase = true)) return 0
+         saved?.toIntOrNull()?.takeIf { it in 1 until total }?.let { return it }
+-        return if (total >= 8) CORES_DEFAULT else 0
++        return if (CORES_DEFAULT in 1 until total) CORES_DEFAULT else 0
+     }
+ 
+     /**
+@@ -525,7 +529,32 @@ object F7InstallerRules {
+     data class ProcStat(val name: String, val state: Char, val cpuTicks: Long, val threads: Int, val rssPages: Long = 0)
+ 
+     /** One Wine program for the trace line: what /proc says of it, its processor time over the window and its resident memory. */
+-    data class Busy(val stat: ProcStat, val cpuMs: Long, val rssBytes: Long)
++    data class Busy(
++        val stat: ProcStat, val cpuMs: Long, val rssBytes: Long,
++        /** The program's file name in full; the kernel's own name stops at 15 letters. */
++        val name: String = stat.name,
++        /** Bytes it read and wrote over the window through any file or pipe (rchar, wchar); -1 when /proc gave none. */
++        val inBytes: Long = -1, val outBytes: Long = -1,
++    )
++
++    /** /proc/<pid>/io: every read and write call's bytes ([rchar], [wchar]: files and pipes) and what reached storage. */
++    data class Io(val rchar: Long, val wchar: Long, val readBytes: Long, val writeBytes: Long)
++
++    @JvmStatic
++    fun procIo(text: String): Io? {
++        val v = HashMap<String, Long>()
++        text.lineSequence().forEach { l -> l.substringAfter(':', "").trim().toLongOrNull()?.let { v[l.substringBefore(':').trim()] = it } }
++        val r = v["rchar"] ?: return null
++        val w = v["wchar"] ?: return null
++        return Io(r, w, v["read_bytes"] ?: 0L, v["write_bytes"] ?: 0L)
++    }
++
++    /** "3.4" under ten, "34" from ten on: MB a second from [bytes] over [windowMs]. */
++    @JvmStatic
++    fun mbs(bytes: Long, windowMs: Long): String {
++        val v = if (windowMs <= 0) 0.0 else bytes.coerceAtLeast(0) / 1048576.0 / (windowMs / 1000.0)
++        return String.format(Locale.US, if (v < 10) "%.1f" else "%.0f", v)
++    }
+ 
+     /** Parses /proc/<pid>/stat; the name sits in brackets and may hold spaces and brackets itself. */
+     @JvmStatic
+@@ -563,6 +592,7 @@ object F7InstallerRules {
+     fun hostClause(
+         server: ProcStat?, serverCpuMs: Long, fds: Int, memFds: Int, tmpmapFds: Int,
+         top: List<Busy>, wineRssBytes: Long, windowMs: Long,
++        storageRead: Long = -1, storageWritten: Long = -1, stopped: Int = 0, programs: Int = 0, place: String = "",
+     ): String {
+         if (server == null) return "wineserver: no such process"
+         val pct = { ms: Long -> if (windowMs > 0) ms * 100 / windowMs else 0 }
+@@ -570,8 +600,11 @@ object F7InstallerRules {
+         return "wineserver ${stateWord(server.state)}, ${pct(serverCpuMs)}% of a processor, $fds files open " +
+             "(shared memory: $memFds in memory, $tmpmapFds tmpmap files)" +
+             (if (top.isEmpty()) "" else "; busiest programs: " + top.take(3).joinToString("; ") {
+-                "${it.stat.name} ${stateWord(it.stat.state)}, ${pct(it.cpuMs)}% of a processor, ${it.stat.threads} threads, ${mb(it.rssBytes)} MB"
+-            } + "; all Wine programs hold ${mb(wineRssBytes)} MB")
++                "${it.name} ${stateWord(it.stat.state)}, ${pct(it.cpuMs)}% of a processor, ${it.stat.threads} threads, ${mb(it.rssBytes)} MB" +
++                    (if (it.inBytes < 0 || windowMs <= 0) "" else ", in ${mbs(it.inBytes, windowMs)} MB/s, out ${mbs(it.outBytes, windowMs)} MB/s")
++            } + "; all Wine programs hold ${mb(wineRssBytes)} MB") +
++            (if (storageRead < 0 || windowMs <= 0) "" else "; storage: ${mbs(storageRead, windowMs)} MB/s read, ${mbs(storageWritten, windowMs)} MB/s written") +
++            place + (if (stopped > 0) "; $stopped of $programs Wine programs are stopped" else "")
+     }
+ 
+     /**
+@@ -666,8 +699,9 @@ object F7InstallerRules {
+         if (availableBytes >= LOW_MEMORY_BYTES) null
+         else String.format(
+             Locale.US,
+-            "%.1f GB of memory is available. Restart the phone before a long install and keep the processor limit at 4: every " +
+-                "unpacking thread holds its own buffers. Leave the setup's own low-memory box unticked: the install that ran in that mode on 13 Dec failed.",
++            "%.1f GB of memory is available. Restart the phone before a long install; if it still runs short (the 30-second line's " +
++                "\"memory available\" under 1 GB), pick 4 processors: every unpacking thread holds its own buffers. " +
++                "Leave the setup's own low-memory box unticked: the install that ran in that mode on 13 Dec failed.",
+             availableBytes / GB,
+         )
+ 
+@@ -682,6 +716,214 @@ object F7InstallerRules {
+         return "$cores:" + (0 until cores).joinToString(",")
+     }
+ 
++    // ---- what the busiest program is doing, for the strip ----
++
++    /** "rpf.exe 5.6 cores, out 3.1 MB/s" for the strip over the session; empty when nothing is busy. */
++    @JvmStatic
++    fun busyWords(top: Busy?, windowMs: Long): String {
++        if (top == null || windowMs <= 0 || top.cpuMs * 20 < windowMs) return ""
++        return String.format(Locale.US, "%s %.1f cores", top.name, top.cpuMs.toDouble() / windowMs) +
++            (if (top.outBytes < 0) "" else ", out ${mbs(top.outBytes, windowMs)} MB/s")
++    }
++
++    /**
++     * How much of the setup's own files (its folder, [setupBytes]) Wine's programs have read from storage so far
++     * ([readBytes], added up from /proc/<pid>/io), and a rough time left at the average rate. Rough twice over: an
++     * unpack does not read evenly, and a setup that rebuilds archives after unpacking works on with nothing left to
++     * read. Null before 256 MB are read, and when the phone does not charge the reads to the programs (it then
++     * shows 0 for ever).
++     */
++    @JvmStatic
++    fun progressWords(readBytes: Long, setupBytes: Long, elapsedMs: Long): String? {
++        if (setupBytes <= 0 || readBytes < (256L shl 20) || elapsedMs < 60_000) return null
++        val done = (readBytes.toDouble() / setupBytes).coerceAtMost(1.0)
++        val left = if (done >= 0.999) 0.0 else elapsedMs / 3_600_000.0 * (1 - done) / done
++        return String.format(Locale.US, "%.1f of %.1f GB of the setup's files read (%.0f %%)", readBytes / GB, setupBytes / GB, done * 100) +
++            (if (done >= 0.999) "" else String.format(Locale.US, if (left >= 10) "; at this rate about %.0f h more to read the rest" else "; at this rate about %.1f h more to read the rest", left))
++    }
++
++    // ---- heat ----
++
++    /** Android's thermal status in words (PowerManager.THERMAL_STATUS_*). */
++    @JvmStatic
++    fun thermalWord(status: Int): String = when (status) {
++        0 -> "none"; 1 -> "light"; 2 -> "moderate"; 3 -> "severe"; 4 -> "critical"; 5 -> "emergency"; 6 -> "shutdown"
++        else -> "unknown"
++    }
++
++    /** "thermal status 2 (moderate), headroom 0.93" for the 30-second line; [headroom] may be NaN. */
++    @JvmStatic
++    fun thermalWords(status: Int, headroom: Float): String =
++        (if (status < 0) "thermal status unknown" else "thermal status $status (${thermalWord(status)})") +
++            (if (headroom.isNaN() || headroom <= 0f) "" else String.format(Locale.US, ", headroom %.2f", headroom))
++
++    /** From status 3 (severe) the system slows the phone hard: say so once, with what helps. */
++    @JvmStatic
++    fun heatWarning(status: Int): String? = if (status < 3) null else
++        "the phone is hot (thermal status $status, ${thermalWord(status)}): the system slows every program from here. " +
++            "Pause on the strip stops the setup until the phone has cooled; with 4 processors it makes less heat"
++
++    // ---- the app in the background ----
++
++    /**
++     * Null when the app is exempt from battery optimisation ([exempt] true) or the phone did not say; else what to
++     * set so a setup keeps its speed with the app in the background or the screen off.
++     */
++    @JvmStatic
++    fun backgroundWarning(exempt: Boolean?): String? = if (exempt != false) null else
++        "Battery use for this app is not Unrestricted: with the app in the background or the screen off, the phone may slow or " +
++            "pause the setup. Settings › Apps › GameNative F7 › Battery › Unrestricted (or Allow in the dialog this sheet opened)"
++
++    /**
++     * Where the kernel runs the busiest program: its cpuset ("/top-app", "/foreground", "/background") and the
++     * processors it may use ("0-7"). A Wine program stays in the group the app was in when it started it, so this
++     * shows whether a setup in the background has been moved to fewer or slower cores. Empty when unread.
++     */
++    @JvmStatic
++    fun placeWords(cpuset: String?, cpus: String?): String {
++        val set = cpuset?.trim().orEmpty()
++        val list = cpus?.trim().orEmpty()
++        if (set.isEmpty() && list.isEmpty()) return ""
++        return "; the busiest is in cpuset ${set.ifEmpty { "?" }} and may run on processors ${list.ifEmpty { "?" }}"
++    }
++
++    // ---- stopped programs ----
++
++    /**
++     * Null, or what to write when [stopped] of Wine's programs are in the kernel's stopped state and the owner did
++     * not pause the install: GameNative stops every Wine program when its screen is covered (Suspend Behavior), and
++     * a setup stopped that way looks hung and lets Android move its memory to swap.
++     */
++    @JvmStatic
++    fun stoppedWarning(stopped: Int, total: Int, pausedByOwner: Boolean): String? =
++        if (stopped <= 0 || pausedByOwner) null
++        else "guest processes are in Linux stopped (T) state: $stopped of $total Wine programs, and nobody paused the install. They are being resumed (SIGCONT)"
++
++    // ---- space: the setup's own message, and an old copy of the setup ----
++
++    /**
++     * Inno Setup's "Not Enough Disk Space" box ("Setup requires at least %1 KB of free space to install, but the
++     * selected drive only has %2 KB available. Do you want to continue anyway?"): the two figures in KB, needed
++     * first, or null for any other message. The figures carry the language's thousands marks.
++     */
++    @JvmStatic
++    fun spaceBox(caption: String, text: String): Pair<Long, Long>? {
++        val kb = Regex("([0-9][0-9.,'\\u00a0\\u202f ]*[0-9]|[0-9])\\s*KB", RegexOption.IGNORE_CASE).findAll(text)
++            .mapNotNull { m -> m.groupValues[1].filter { it.isDigit() }.toLongOrNull() }.toList()
++        if (kb.size != 2 || kb[0] <= kb[1]) return null
++        return kb[0] to kb[1]
++    }
++
++    /** What to tell the owner at [spaceBox]: the two figures in GB, what is missing, and why "continue" ends badly. */
++    @JvmStatic
++    fun spaceBoxWords(needKb: Long, haveKb: Long): String = String.format(
++        Locale.US,
++        "the setup needs %.1f GB on the drive it installs to and finds %.1f GB: %.1f GB short, before the room it unpacks in. " +
++            "Answer No, free the space (or point E: at a drive with more) and start again: carried on, it fills the drive and fails near its end",
++        needKb / 1048576.0, haveKb / 1048576.0, (needKb - haveKb) / 1048576.0,
++    )
++
++    /**
++     * Null, or the line about a second copy of the setup's folder ([copyPath], [copyBytes]) left on the phone's own
++     * storage after it was moved to a drive: with [short] it is the space the install lacks.
++     */
++    @JvmStatic
++    fun oldCopyWarning(copyPath: String, copyBytes: Long, short: Boolean): String? {
++        if (copyBytes < (1L shl 30)) return null
++        val shown = copyPath.removePrefix("/storage/emulated/0/").removePrefix("/sdcard/")
++        return String.format(Locale.US, "A second copy of this setup is still on the phone: %s (%.1f GB). ", shown, copyBytes / GB) +
++            (if (short) "Deleting it in My Files frees the space this install is short of; this app deletes nothing there."
++            else "Once the copy on the drive has installed, it can be deleted in My Files.")
++    }
++
++    // ---- the owner's own emulator options for the unpackers ----
++
++    /** A container variable: FEX options for the listed unpackers' files, "Name=value" separated by commas. */
++    const val FEX_VAR = "F7_INSTALLER_FEX"
++
++    private val FEX_KEYS = listOf("TSOEnabled", "VectorTSOEnabled", "MemcpySetTSOEnabled", "HalfBarrierTSOEnabled", "Multiblock", "SMCChecks")
++
++    /**
++     * The options of [FEX_VAR] that are taken: the six that decide memory ordering, block joining and code checks,
++     * each 0 or 1 (SMCChecks also 2, or the words none, mtrack, full), by FEX's own spelling whatever case was
++     * typed. Everything else is left out and named by [fexOverrideRejects]: x87 precision (reduced precision garbles
++     * a Delphi setup's strings) and FEX's code cache, which GameNative switches itself and which needs a compile
++     * step after a first run, so a one-off install gains nothing from it.
++     */
++    @JvmStatic
++    fun fexOverrides(value: String?): LinkedHashMap<String, String> {
++        val out = LinkedHashMap<String, String>()
++        for (pair in value.orEmpty().split(',', ';', ' ').map { it.trim() }.filter { it.isNotEmpty() }) {
++            val key = FEX_KEYS.firstOrNull { it.equals(pair.substringBefore('=').trim(), ignoreCase = true) } ?: continue
++            val raw = pair.substringAfter('=', "").trim().lowercase(Locale.US)
++            val v = if (key == "SMCChecks") when (raw) { "none", "0" -> "0"; "mtrack", "1" -> "1"; "full", "2" -> "2"; else -> null }
++                else when (raw) { "0", "false" -> "0"; "1", "true" -> "1"; else -> null }
++            if (v != null) out[key] = v
++        }
++        return out
++    }
++
++    /** The parts of [FEX_VAR] that [fexOverrides] did not take, as typed. */
++    @JvmStatic
++    fun fexOverrideRejects(value: String?): List<String> {
++        val taken = fexOverrides(value).keys.map { it.lowercase(Locale.US) }
++        return value.orEmpty().split(',', ';', ' ').map { it.trim() }.filter { it.isNotEmpty() }
++            .filter { it.substringBefore('=').trim().lowercase(Locale.US) !in taken }
++    }
++
++    /** Null, or what the trace says about [overrides] that give up a safeguard. */
++    @JvmStatic
++    fun fexOverrideRisk(overrides: Map<String, String>): String? {
++        val risks = listOfNotNull(
++            if (overrides["TSOEnabled"] == "0") "TSOEnabled=0 (FEX: \"Highly likely to break any multithreaded application if disabled\")" else null,
++            if (overrides["SMCChecks"] == "0") "SMCChecks=0 (a program that rewrites its own code then runs the old code; page tracking costs nothing while no code is rewritten)" else null,
++        )
++        return if (risks.isEmpty()) null else risks.joinToString("; ") + ": an unpacker that goes wrong this way writes bad data without an error, so check the installed files"
++    }
++
++    /**
++     * What a listed unpacker's own FEX file holds: [helperConfig] for Fastest, FEX's defaults for Standard, each
++     * with the owner's [overrides] on top; null when no file is needed (Careful, or Standard without overrides).
++     */
++    @JvmStatic
++    fun unpackerConfig(mode: String, overrides: Map<String, String>): LinkedHashMap<String, String>? {
++        val m = helperMode(mode)
++        if (m == HELPERS_CAREFUL || (m == HELPERS_STANDARD && overrides.isEmpty())) return null
++        val base = helperConfig(m) ?: return null
++        overrides.forEach { (k, v) -> base[k] = v }
++        return base
++    }
++
++    /**
++     * Which settings a program of an installer session runs with, in a few words: the setup's own names the careful
++     * set, a listed unpacker its file's when one was written, everything else the session's.
++     */
++    @JvmStatic
++    fun fexSetOf(program: String, exeName: String?, mode: String, extra: String?, overrides: Map<String, String>): String {
++        val name = program.lowercase(Locale.US)
++        val m = helperMode(mode)
++        return when {
++            m == HELPERS_CAREFUL -> "careful (Config.json, as every program)"
++            setupProgramNames(exeName.orEmpty()).any { it.lowercase(Locale.US) == name } -> "careful (the setup's own file)"
++            name in helperPrograms(extra) && unpackerConfig(m, overrides) != null ->
++                (if (m == HELPERS_FAST) "fastest" else "standard") + (if (overrides.isEmpty()) "" else " with " + overrides.entries.joinToString(" ") { "${it.key}=${it.value}" }) + " (its own file)"
++            else -> "standard (Config.json)"
++        }
++    }
++
++    /**
++     * Null, or the note for a program that is busy while Fastest is picked and is not on the list of unpackers, so
++     * it runs with the standard settings: the name to add to the container variable F7_INSTALLER_HELPERS.
++     */
++    @JvmStatic
++    fun unlistedBusy(program: String, cpuMs: Long, windowMs: Long, exeName: String?, mode: String, extra: String?): String? {
++        val name = program.lowercase(Locale.US)
++        if (helperMode(mode) != HELPERS_FAST || windowMs <= 0 || cpuMs < windowMs * 3 / 2 || !name.endsWith(".exe")) return null
++        if (name in helperPrograms(extra) || setupProgramNames(exeName.orEmpty()).any { it.lowercase(Locale.US) == name } || SETUP_NAME.matches(name)) return null
++        return "$program is busy and is not on the list of unpackers, so it runs with the standard settings. To give it the Fastest ones next time: " +
++            "Edit container › Environment › + with Name F7_INSTALLER_HELPERS and Value $name"
++    }
++
+     // ---- logs ----
+ 
+     /** Wine's channels for an installer session: every error, and file and library-load warnings. */
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 71af7d1..4401ea6 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -649,7 +649,8 @@ fun XServerScreen(
+         }
+     }
+ 
+-    val suspendPolicy = remember(container.id) { container.suspendPolicy }
++    // F7: an installer session runs as "Never suspend": a setup must not be stopped behind a share sheet or a dark screen
++    val suspendPolicy = remember(container.id) { app.gamenative.f7.F7Installer.suspendPolicy(context, container) }
+     val neverSuspend = suspendPolicy.equals(Container.SUSPEND_POLICY_NEVER, ignoreCase = true)
+     val manualResumeMode = suspendPolicy.equals(Container.SUSPEND_POLICY_MANUAL, ignoreCase = true)
+ 
+@@ -3361,6 +3362,7 @@ fun XServerScreen(
+         F7InstallerOverlay(
+             visible = !ui.showQuickMenu && !ui.isEditMode && !ui.showElementEditor,
+             onKeyboard = { onQuickMenuItemSelected(QuickMenuAction.KEYBOARD) },
++            onPause = { runCatching { ui.xServerView?.getxServer()?.inputDeviceManager?.onGuestSuspended() } },
+         )
+ 
+         QuickMenu(
+diff --git a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+index 3a93458..0d79efc 100644
+--- a/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7InstallerRulesTest.kt
+@@ -132,17 +132,19 @@ class F7InstallerRulesTest {
+     }
+ 
+     @Test
+-    fun `the memory limit is 10 GB unless the sheet or the container says otherwise, and never 8 GB or less by default`() {
+-        assertEquals(10240, F7InstallerRules.ramCapMb(""))
+-        assertEquals(10240, F7InstallerRules.ramCapMb(null))
+-        assertEquals(10240, F7InstallerRules.ramCapMb("5000"))
++    fun `programs are told of all the memory unless the sheet or the container says otherwise`() {
++        // the one setting a long unpack has run with on the phone
++        assertEquals(0, F7InstallerRules.RAM_DEFAULT_MB)
++        assertEquals(0, F7InstallerRules.ramCapMb(""))
++        assertEquals(0, F7InstallerRules.ramCapMb(null))
++        assertEquals(0, F7InstallerRules.ramCapMb("5000"))
+         // what an older build's sheet saved and no longer offers falls back to the default
+-        assertEquals(10240, F7InstallerRules.ramCapMb("4096"))
+-        assertEquals(10240, F7InstallerRules.ramCapMb("8192"))
++        assertEquals(0, F7InstallerRules.ramCapMb("4096"))
++        assertEquals(0, F7InstallerRules.ramCapMb("8192"))
+         assertEquals(6144, F7InstallerRules.ramCapMb("6144"))
++        assertEquals(10240, F7InstallerRules.ramCapMb("10240"))
+         assertEquals(12288, F7InstallerRules.ramCapMb("12288"))
+         assertEquals(0, F7InstallerRules.ramCapMb("0"))
+-        assertTrue(F7InstallerRules.RAM_DEFAULT_MB > F7InstallerRules.RAM_LOW_MODE_MB)
+         assertEquals(F7InstallerRules.RAM_DEFAULT_MB, F7InstallerRules.RAM_CHOICES.first())
+         assertEquals("10240", F7InstallerRules.ramCapValue(null, 10240))
+         // All is sent as an explicit 0: F7 Wine 7020 takes 6 GB when the variable is missing
+@@ -159,21 +161,159 @@ class F7InstallerRulesTest {
+     }
+ 
+     @Test
+-    fun `four processors by default on an eight-core phone, and the container's variable outranks the sheet`() {
+-        assertEquals(4, F7InstallerRules.coresOf(null, null, 8))
+-        assertEquals(4, F7InstallerRules.coresOf("", "", 8))
++    fun `every processor by default, and the container's variable outranks the sheet`() {
++        assertEquals(0, F7InstallerRules.coresOf(null, null, 8))
++        assertEquals(0, F7InstallerRules.coresOf("", "", 8))
+         assertEquals(0, F7InstallerRules.coresOf("all", null, 8))
+         assertEquals(6, F7InstallerRules.coresOf("6", null, 8))
+-        assertEquals(4, F7InstallerRules.coresOf("9", null, 8))
++        assertEquals(4, F7InstallerRules.coresOf("4", null, 8))
++        assertEquals(0, F7InstallerRules.coresOf("9", null, 8))
+         assertEquals(2, F7InstallerRules.coresOf("6", "2", 8))
+         assertEquals(0, F7InstallerRules.coresOf("4", "0", 8))
+         assertEquals(0, F7InstallerRules.coresOf("4", "8", 8))
+         assertEquals(4, F7InstallerRules.coresOf("all", "4", 8))
+-        assertEquals(4, F7InstallerRules.coresOf(null, "four", 8))
+-        // a phone with fewer cores is not limited unless asked
+-        assertEquals(0, F7InstallerRules.coresOf(null, null, 4))
+-        assertEquals("4:0,1,2,3", F7InstallerRules.cpuTopology(F7InstallerRules.coresOf(null, null, 8), 8))
+-        assertNull(F7InstallerRules.cpuTopology(F7InstallerRules.coresOf("all", null, 8), 8))
++        assertEquals(0, F7InstallerRules.coresOf(null, "four", 8))
++        assertNull(F7InstallerRules.cpuTopology(F7InstallerRules.coresOf(null, null, 8), 8))
++        assertEquals("4:0,1,2,3", F7InstallerRules.cpuTopology(F7InstallerRules.coresOf("4", null, 8), 8))
++    }
++
++    @Test
++    fun `a stopped program is reported and resumed unless the owner paused the install`() {
++        assertNull(F7InstallerRules.stoppedWarning(0, 9, false))
++        assertNull(F7InstallerRules.stoppedWarning(9, 9, true))
++        val w = F7InstallerRules.stoppedWarning(4, 9, false)!!
++        assertTrue(w.startsWith("guest processes are in Linux stopped (T) state"))
++        assertTrue(w.contains("4 of 9"))
++        val stat = F7InstallerRules.ProcStat("rpf.exe", 'T', 0, 14, 0)
++        val server = F7InstallerRules.ProcStat("wineserver", 'T', 0, 1, 0)
++        val line = F7InstallerRules.hostClause(server, 0, 5, 1, 0, listOf(F7InstallerRules.Busy(stat, 0, 0)), 0, 30_000, -1, -1, 4, 9)
++        assertTrue(line.contains("wineserver stopped"))
++        assertTrue(line.endsWith("4 of 9 Wine programs are stopped"))
++    }
++
++    @Test
++    fun `reads and writes come from proc io, per program through files and pipes and in total at storage`() {
++        val io = F7InstallerRules.procIo("rchar: 1048576\nwchar: 2097152\nsyscr: 10\nsyscw: 9\nread_bytes: 4096\nwrite_bytes: 8192\ncancelled_write_bytes: 0\n")!!
++        assertEquals(1048576L, io.rchar)
++        assertEquals(2097152L, io.wchar)
++        assertEquals(4096L, io.readBytes)
++        assertEquals(8192L, io.writeBytes)
++        assertNull(F7InstallerRules.procIo(""))
++        assertEquals("3.5", F7InstallerRules.mbs(105L shl 20, 30_000))
++        assertEquals("35", F7InstallerRules.mbs(1050L shl 20, 30_000))
++        assertEquals("0.0", F7InstallerRules.mbs(5, 0))
++        val stat = F7InstallerRules.ProcStat("cls-magic2_x64.", 'R', 0, 14, 0)
++        val busy = F7InstallerRules.Busy(stat, 167_400, 1299L shl 20, "cls-magic2_x64.exe", 30L shl 20, 93L shl 20)
++        val server = F7InstallerRules.ProcStat("wineserver", 'S', 0, 1, 0)
++        val line = F7InstallerRules.hostClause(server, 300, 5, 23, 0, listOf(busy), 1400L shl 20, 30_000, 60L shl 20, 15L shl 20)
++        // the full name, not the kernel's fifteen letters
++        assertTrue(line.contains("cls-magic2_x64.exe running, 558% of a processor, 14 threads, 1299 MB, in 1.0 MB/s, out 3.1 MB/s"))
++        assertTrue(line.contains("storage: 2.0 MB/s read, 0.5 MB/s written"))
++        assertFalse(line.contains("stopped"))
++        assertEquals("cls-magic2_x64.exe 5.6 cores, out 3.1 MB/s", F7InstallerRules.busyWords(busy, 30_000))
++        assertEquals("", F7InstallerRules.busyWords(F7InstallerRules.Busy(stat, 900, 0), 30_000))
++        assertEquals("", F7InstallerRules.busyWords(null, 30_000))
++    }
++
++    @Test
++    fun `progress is the share of the setup's files read, with a rough time for the rest`() {
++        val gb = 1L shl 30
++        assertNull(F7InstallerRules.progressWords(100L shl 20, 147 * gb, 600_000))
++        assertNull(F7InstallerRules.progressWords(10 * gb, 0, 600_000))
++        val p = F7InstallerRules.progressWords(49 * gb, 147 * gb, 3 * 3_600_000L)!!
++        assertTrue(p.startsWith("49.0 of 147.0 GB of the setup's files read (33 %)"))
++        assertTrue(p.contains("about 6.0 h more"))
++        assertFalse(F7InstallerRules.progressWords(147 * gb, 147 * gb, 3_600_000)!!.contains("more"))
++    }
++
++    @Test
++    fun `the background needs the battery setting, and the busiest program's cpuset is shown`() {
++        assertNull(F7InstallerRules.backgroundWarning(true))
++        assertNull(F7InstallerRules.backgroundWarning(null))
++        assertTrue(F7InstallerRules.backgroundWarning(false)!!.contains("Battery › Unrestricted"))
++        assertEquals("", F7InstallerRules.placeWords(null, null))
++        assertEquals("; the busiest is in cpuset /top-app and may run on processors 0-7", F7InstallerRules.placeWords("/top-app\n", " 0-7"))
++        val server = F7InstallerRules.ProcStat("wineserver", 'S', 0, 1, 0)
++        val busy = F7InstallerRules.Busy(F7InstallerRules.ProcStat("rpf.exe", 'R', 0, 14, 0), 60_000, 0)
++        val line = F7InstallerRules.hostClause(server, 0, 5, 1, 0, listOf(busy), 0, 30_000, -1, -1, 0, 9,
++            F7InstallerRules.placeWords("/background", "0-1"))
++        assertTrue(line.endsWith("; the busiest is in cpuset /background and may run on processors 0-1"))
++    }
++
++    @Test
++    fun `the thermal status is named, and severe heat is a warning`() {
++        assertEquals("thermal status 2 (moderate), headroom 0.93", F7InstallerRules.thermalWords(2, 0.93f))
++        assertEquals("thermal status 0 (none)", F7InstallerRules.thermalWords(0, Float.NaN))
++        assertEquals("thermal status unknown", F7InstallerRules.thermalWords(-1, Float.NaN))
++        assertNull(F7InstallerRules.heatWarning(2))
++        assertTrue(F7InstallerRules.heatWarning(3)!!.contains("severe"))
++    }
++
++    @Test
++    fun `Inno Setup's disk space box gives both figures`() {
++        val text = "Setup requires at least 218,915,922 KB of free space to install, but the selected drive only has 218,347,816 KB available.\n\nDo you want to continue anyway?"
++        val box = F7InstallerRules.spaceBox("Not Enough Disk Space", text)!!
++        assertEquals(218_915_922L, box.first)
++        assertEquals(218_347_816L, box.second)
++        val words = F7InstallerRules.spaceBoxWords(box.first, box.second)
++        assertTrue(words.contains("needs 208.8 GB"))
++        assertTrue(words.contains("finds 208.2 GB"))
++        assertTrue(words.contains("0.5 GB short"))
++        // another language's thousands marks
++        assertEquals(218_915_922L, F7InstallerRules.spaceBox("", "mindestens 218.915.922 KB, nur 218.347.816 KB")!!.first)
++        assertNull(F7InstallerRules.spaceBox("Setup", "Unarc.dll returned an error code: -11"))
++        assertNull(F7InstallerRules.spaceBox("Setup", "needs 5 KB, has 9 KB"))
++    }
++
++    @Test
++    fun `an old copy of the setup on the phone is named, and never called deletable by the app`() {
++        val gb = 1L shl 30
++        assertNull(F7InstallerRules.oldCopyWarning("/storage/emulated/0/Download/x", 100L shl 20, true))
++        val short = F7InstallerRules.oldCopyWarning("/storage/emulated/0/Download/Game Setup", 147 * gb, true)!!
++        assertTrue(short.contains("Download/Game Setup (147.0 GB)"))
++        assertTrue(short.contains("frees the space this install is short of"))
++        assertTrue(short.contains("this app deletes nothing"))
++        assertTrue(F7InstallerRules.oldCopyWarning("/storage/emulated/0/Download/Game Setup", 147 * gb, false)!!.contains("Once the copy on the drive has installed"))
++    }
++
++    @Test
++    fun `the owner's own FEX options reach only the listed unpackers, and only six options are taken`() {
++        val o = F7InstallerRules.fexOverrides("smcchecks=none, TSOEnabled=0; X87ReducedPrecision=1 EnableCodeCachingWIP=1 Multiblock=maybe")
++        assertEquals(mapOf("SMCChecks" to "0", "TSOEnabled" to "0"), o)
++        assertEquals(listOf("X87ReducedPrecision=1", "EnableCodeCachingWIP=1", "Multiblock=maybe"),
++            F7InstallerRules.fexOverrideRejects("smcchecks=none, TSOEnabled=0; X87ReducedPrecision=1 EnableCodeCachingWIP=1 Multiblock=maybe"))
++        assertTrue(F7InstallerRules.fexOverrides(null).isEmpty())
++        assertTrue(F7InstallerRules.fexOverrideRisk(o)!!.contains("Highly likely to break"))
++        assertTrue(F7InstallerRules.fexOverrideRisk(o)!!.contains("SMCChecks=0"))
++        assertNull(F7InstallerRules.fexOverrideRisk(mapOf("Multiblock" to "0")))
++        // Standard writes no unpacker file unless the owner typed options; Careful never does
++        assertNull(F7InstallerRules.unpackerConfig(F7InstallerRules.HELPERS_STANDARD, emptyMap()))
++        assertNull(F7InstallerRules.unpackerConfig(F7InstallerRules.HELPERS_CAREFUL, o))
++        val std = F7InstallerRules.unpackerConfig(F7InstallerRules.HELPERS_STANDARD, mapOf("SMCChecks" to "0"))!!
++        assertEquals("1", std["TSOEnabled"])
++        assertEquals("0", std["SMCChecks"])
++        val fast = F7InstallerRules.unpackerConfig(F7InstallerRules.HELPERS_FAST, emptyMap())!!
++        assertEquals("0", fast["TSOEnabled"])
++        assertEquals("1", fast["SMCChecks"])
++        assertEquals("0", fast["X87ReducedPrecision"])
++        assertEquals("careful (the setup's own file)", F7InstallerRules.fexSetOf("SETUP.TMP", "setup.exe", F7InstallerRules.HELPERS_FAST, null, emptyMap()))
++        assertEquals("fastest (its own file)", F7InstallerRules.fexSetOf("rpf.exe", "setup.exe", F7InstallerRules.HELPERS_FAST, null, emptyMap()))
++        assertEquals("standard (Config.json)", F7InstallerRules.fexSetOf("rpf.exe", "setup.exe", F7InstallerRules.HELPERS_STANDARD, null, emptyMap()))
++        assertEquals("standard with SMCChecks=0 (its own file)",
++            F7InstallerRules.fexSetOf("rpf.exe", "setup.exe", F7InstallerRules.HELPERS_STANDARD, null, mapOf("SMCChecks" to "0")))
++        assertEquals("standard (Config.json)", F7InstallerRules.fexSetOf("other.exe", "setup.exe", F7InstallerRules.HELPERS_FAST, null, emptyMap()))
++        assertEquals("careful (Config.json, as every program)", F7InstallerRules.fexSetOf("rpf.exe", "setup.exe", F7InstallerRules.HELPERS_CAREFUL, null, emptyMap()))
++    }
++
++    @Test
++    fun `with Fastest a busy program that is not on the list is named once for the container variable`() {
++        val fast = F7InstallerRules.HELPERS_FAST
++        assertNull(F7InstallerRules.unlistedBusy("rpf.exe", 160_000, 30_000, "setup.exe", fast, null))
++        assertNull(F7InstallerRules.unlistedBusy("setup.tmp", 160_000, 30_000, "setup.exe", fast, null))
++        assertNull(F7InstallerRules.unlistedBusy("repack.exe", 20_000, 30_000, "setup.exe", fast, null))
++        assertNull(F7InstallerRules.unlistedBusy("repack.exe", 160_000, 30_000, "setup.exe", F7InstallerRules.HELPERS_STANDARD, null))
++        assertNull(F7InstallerRules.unlistedBusy("Repack.exe", 160_000, 30_000, "setup.exe", fast, "repack.exe"))
++        assertTrue(F7InstallerRules.unlistedBusy("Repack.exe", 160_000, 30_000, "setup.exe", fast, null)!!.contains("Value repack.exe"))
+     }
+ 
+     @Test
+-- 
+2.43.0
+

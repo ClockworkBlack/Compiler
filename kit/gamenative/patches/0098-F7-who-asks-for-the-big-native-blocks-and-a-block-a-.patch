@@ -1,0 +1,799 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 14:19:00 +0000
+Subject: [PATCH] F7: who asks for the big native blocks, and a block a write
+ for a LARP runner (1.4.13)
+
+Four runs of 16 Dec 2026 (app 1.4.12, runner f7.2; F7 Wine 7039 twice, 7040
+twice). The census of 1.4.12 showed what grows in the game's process: from
+about 33 s, mappings named [anon:scudo:secondary], each about 512 KiB with an
+unnamed guard beside it: blocks from Android's own allocator, which only native
+code calls. They came to about 21,000 blocks and 10.5 GB, really written, and
+then stopped. Reading the wrapper's and Turnip's source did not say who asks
+for them. Wine's write watch was a steady 13,600 mappings beside them, and
+WINE_F7_WATCH_BLOCK_KB=2048 took it away: that run was the first to play on
+past the world load.
+
+- F7_NAME_BLOCKS=1 (the game's menu > Environment...; also a preset): a test
+  run in which Android's allocator records the call stack of every native
+  block of 128 KiB to 4 MiB (bionic's malloc debug, by
+  LIBC_DEBUG_MALLOC_OPTIONS in the launch environment; no root). When the
+  game's process holds 2,000, 8,000 and 18,000 such blocks the app sends it
+  signal 47, only when its /proc status shows a handler for it, reads the
+  list it writes into the session's folder, and writes "F7 heap" lines: the
+  megabytes by the library that asked, and the heaviest call stacks as
+  library+place. ai-summary.md repeats the last list, and reads a list the
+  session did not live to read. The lists stay in the session's folder as
+  heap-1.txt and so on.
+- WINE_F7_WATCH_BLOCK_KB=2048 by itself for a LARP runner (vodka*.exe,
+  larp*.exe), unless the container sets the variable, even to nothing.
+- The game's mappings are read every 2 s, not every 10 s, from 30,000 of
+  them or while the allocator records, and a census line is written every
+  1,000 from 45,000.
+- ai-summary.md quotes F7 Wine 7041's "F7 map:" lines on a mapping that
+  failed and says whether the count was at the kernel's limit.
+
+versionName 1.4.13, versionCode 42.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  12 ++
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  10 +
+ app/src/main/java/app/gamenative/f7/F7Heap.kt | 114 ++++++++++
+ .../java/app/gamenative/f7/F7HeapRules.kt     | 197 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Memory.kt   |   8 +-
+ .../java/app/gamenative/f7/F7MemoryRules.kt   |  43 +++-
+ .../main/java/app/gamenative/f7/F7Runner.kt   |  10 +
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  |   8 +-
+ .../java/app/gamenative/f7/F7HeapRulesTest.kt | 152 ++++++++++++++
+ .../app/gamenative/f7/F7MemoryRulesTest.kt    |  31 +++
+ 11 files changed, 581 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Heap.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 94e51ac1b..49374af6f 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 41
+-        versionName = "1.4.12"
++        versionCode = 42
++        versionName = "1.4.13"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 4cef53f5f..120e68245 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -269,6 +269,8 @@ object F7Diag {
+             envVars.put("F7_SESSION_DIR", d.path)
+             envVars.put("F7_EPOCH_MONO_MS", t0Mono.toString())
+             envVars.put("F7_EPOCH_UNIX_MS", t0Wall.toString())
++            // 1.4.13: with the container's F7_NAME_BLOCKS=1, Android's allocator records who asks for big native blocks.
++            F7Heap.applyEnv(envVars, d)
+             val own = envVars.get("WINE_F7_EVENTLOG")
+             if (own.isEmpty()) envVars.put("WINE_F7_EVENTLOG", File(d, EVENTS).path)
+             // 1.4.4: what console programs print. Started through winhandler.exe they get a console of their own, and
+@@ -623,6 +625,7 @@ object F7Diag {
+         ended = true
+         val session = id
+         val duration = SystemClock.elapsedRealtime() - t0Mono
++        runCatching { F7Heap.end() }
+         host("session.end", "reason" to reason, "duration_ms" to duration)
+         val w = watcher
+         gen++
+@@ -844,6 +847,15 @@ object F7Diag {
+         val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
+         // The whole log, not its tail: a VKD3D-Proton error at the start is buried by the time a game crashes.
+         val consoleFiles = listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }
++        // 1.4.13: F7 Wine 7041 says why a mapping failed; and the allocator's list of who holds the big native blocks
++        // (a list the session did not live to read is read here).
++        runCatching { notes += F7MemoryRules.mapFailNotes(consoleFiles.asSequence().flatMap { f -> f.readLines().asSequence() }) }
++        runCatching {
++            val said = F7HeapRules.notes(trace)
++            val unread = d.listFiles { f -> f.isFile && Regex("heap\\.\\d+\\.txt").matches(f.name) }?.maxByOrNull { it.lastModified() }
++            notes += if (unread != null) F7HeapRules.text(unread.useLines { F7HeapRules.parse(it) }).map { "who asks for the big native blocks (${unread.name}, read after the session): " + it.take(1400) }
++            else said
++        }
+         val consoleKey = runCatching {
+             F7DiagRules.keyLines(consoleFiles.asSequence().flatMap { f -> f.readLines().asSequence() })
+         }.getOrDefault(emptyList())
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index 48e95eeef..c48db0e05 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -65,6 +65,9 @@ object F7EnvRules {
+         "TU_DEBUG" -> "GameNative adds nolrz for a \"gen8\" driver whatever this says, unless Turnip LRZ (F7) is On"
+         "DXVK_FRAME_RATE" -> "GameNative takes this one out before launch: use Frame cap…"
+         "WINEDLLOVERRIDES" -> "one entry here applies to every program of the container"
++        F7MemoryRules.WATCH_VAR -> "set to 2048 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept, and an empty one gives Wine's one page a write. Read by F7 Wine 7040 or newer"
++        F7HeapRules.VAR -> "1: a test run in which Android's allocator records who asks for big native blocks (F7 heap lines in the trace); the game runs slower. Take it out afterwards"
++        F7HeapRules.MALLOC_VAR -> "Android's allocator's own debug switch: ${F7HeapRules.VAR}=1 sets it for a run; typed here, the app leaves it alone and asks for no list"
+         F7MemoryRules.SWAP_VAR -> "set to 0 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept. Read by F7 Wine 7038 or newer"
+         else -> null
+     }
+@@ -99,6 +102,13 @@ object F7EnvRules {
+                 "memory really available. A LARP runner (vodka*.exe, larp*.exe) gets this by itself; needs F7 Wine 7038 or newer.",
+             "WINE_F7_MAX_SWAP_MB=0",
+         ),
++        Preset(
++            "Any game: name who asks for the big native blocks (one test run)",
++            "Android's allocator keeps the call stack of every native block of 128 KiB to 4 MiB, and the app asks it for the list when the game " +
++                "holds 2,000, 8,000 and 18,000 of them: the launch trace and ai-summary.md then say which library asked (F7 heap). The game runs " +
++                "slower, so remove it after the run (Remove variables…).",
++            "F7_NAME_BLOCKS=1",
++        ),
+         Preset(
+             "LARP: an earlier stall report",
+             "Reports waits, locks and thread stacks after 5 s without a new frame (default 20 s), into its own output (ai-summary.md, section 4).",
+diff --git a/app/src/main/java/app/gamenative/f7/F7Heap.kt b/app/src/main/java/app/gamenative/f7/F7Heap.kt
+new file mode 100644
+index 000000000..0c732eea8
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Heap.kt
+@@ -0,0 +1,114 @@
++package app.gamenative.f7
++
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++
++/**
++ * F7 build (1.4.13): asks Android's allocator, in a test run, who holds the game's big native blocks ([F7HeapRules]).
++ *
++ *  - [applyEnv], at launch: with the container's F7_NAME_BLOCKS=1, gives every process of the launch the allocator's
++ *    own recording switch, with the session's folder for its list.
++ *  - [tick], from the memory watch every 2 s: when the game's process holds 2,000, 8,000 and 18,000 native blocks,
++ *    sends it signal 47 (only when its /proc status shows a handler for it: without one the signal would end the
++ *    game), waits for the list, and writes who asked into the trace as "F7 heap" lines.
++ *  - [end]: the same for a list still unread when the session ends.
++ *
++ * The lists stay in the session's folder as heap-1.txt and so on: they hold addresses and the process's mappings.
++ */
++object F7Heap {
++    private const val TAG = "F7 heap"
++    private const val WAIT_MS = 40_000L
++
++    @Volatile private var prefix: File? = null
++    @Volatile private var armed = false
++    private var asked = 0
++    private var askedAt = 0L
++    private var pending: File? = null
++    private var pendingSize = -1L
++
++    /** Whether this session records: the memory watch then reads the game's mappings every 2 s. */
++    @JvmStatic fun active(): Boolean = armed
++
++    @JvmStatic
++    @Synchronized
++    fun applyEnv(envVars: EnvVars, dir: File) {
++        armed = false
++        prefix = null
++        asked = 0
++        pending = null
++        if (envVars.get(F7HeapRules.VAR).trim() != "1") return
++        if (envVars.has(F7HeapRules.MALLOC_VAR)) {
++            F7Trace.step(TAG, "${F7HeapRules.VAR}=1, but the container sets ${F7HeapRules.MALLOC_VAR} itself: left as it is, and no list is asked for")
++            return
++        }
++        val p = File(dir, "heap")
++        val options = F7HeapRules.options(p.path)
++        if (options == null) {
++            F7Trace.step(TAG, "${F7HeapRules.VAR}=1, but the session's folder has a space in its path, which the allocator's options cannot hold: not recorded")
++            return
++        }
++        envVars.put(F7HeapRules.MALLOC_VAR, options)
++        prefix = p
++        armed = true
++        F7Trace.step(TAG, "${F7HeapRules.VAR}=1: Android's allocator keeps the call stack of every native block of " +
++            "${F7HeapRules.MIN_BYTES / 1024} KiB to ${F7HeapRules.MAX_BYTES / 1024} KiB (${F7HeapRules.MALLOC_VAR}=$options), and its list is asked for at " +
++            F7HeapRules.STEPS.joinToString(", ") { String.format(java.util.Locale.US, "%,d", it) } + " such blocks. A test run: the game runs slower. " +
++            "Take the variable out again afterwards (the game's menu › Environment… › Remove variables…)")
++    }
++
++    @JvmStatic
++    @Synchronized
++    fun tick(pid: Int, census: F7MemoryRules.Census?) {
++        if (!armed) return
++        runCatching {
++            harvest(false)
++            if (pending != null || census == null) return
++            val blocks = F7HeapRules.blocks(census)
++            if (!F7HeapRules.dumpDue(blocks, asked)) return
++            val status = File("/proc/$pid/status").readText()
++            if (!F7HeapRules.dumpHandler(status)) {
++                armed = false
++                F7Trace.step(TAG, "the game's process has no handler for signal ${F7HeapRules.DUMP_SIGNAL}: Android's allocator did not take the recording switch " +
++                    "(or the process is not Android's own libc), so no list is asked for, as the signal would end the game")
++                return
++            }
++            val p = prefix ?: return
++            android.os.Process.sendSignal(pid, F7HeapRules.DUMP_SIGNAL)
++            asked++
++            askedAt = android.os.SystemClock.elapsedRealtime()
++            pending = File(p.path + ".$pid.txt")
++            pendingSize = -1L
++            F7Trace.step(TAG, String.format(java.util.Locale.US, "list %d asked of the game's process at %,d native blocks (signal %d); it writes it at its next allocation",
++                asked, blocks, F7HeapRules.DUMP_SIGNAL))
++        }.onFailure { F7Trace.step(TAG, "not asked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
++    /** A list that has stopped growing (or any, at the end): read, said, and kept under its number. */
++    private fun harvest(atEnd: Boolean) {
++        val f = pending ?: return
++        val waited = android.os.SystemClock.elapsedRealtime() - askedAt
++        if (!f.isFile) {
++            if (atEnd || waited > WAIT_MS) {
++                pending = null
++                F7Trace.step(TAG, "list $asked was not written" + if (atEnd) " before the session ended" else " within ${WAIT_MS / 1000} s")
++            }
++            return
++        }
++        val size = f.length()
++        if (!atEnd && size != pendingSize && waited <= WAIT_MS) { pendingSize = size; return }
++        val dump = f.useLines { F7HeapRules.parse(it) }
++        if (!dump.complete && !atEnd && waited <= WAIT_MS) return
++        pending = null
++        F7HeapRules.text(dump).forEach { F7Trace.step(TAG, "list $asked: $it") }
++        val kept = File(f.parentFile, "heap-$asked.txt")
++        if (!f.renameTo(kept)) F7Trace.step(TAG, "list $asked stays as ${f.name}")
++    }
++
++    @JvmStatic
++    @Synchronized
++    fun end() {
++        if (!armed) return
++        runCatching { harvest(true) }
++        armed = false
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7HeapRules.kt b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+new file mode 100644
+index 000000000..d59c130eb
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7HeapRules.kt
+@@ -0,0 +1,197 @@
++package app.gamenative.f7
++
++import java.util.Locale
++
++/**
++ * F7 build (1.4.13): who asks Android's allocator for the big native blocks. The rules; [F7Heap] does the work.
++ *
++ * Four runs of 16 Dec 2026 (GTA VI under vodka-legacy.exe): from 33 s the game's process gained about 750 mappings
++ * a second named `[anon:scudo:secondary]`, each about 512 KiB: blocks from Android's own allocator (malloc), which
++ * only native code calls: the Vulkan driver and its wrapper, Wine's Unix side, the preloaded libraries. They came to
++ * about 21,000 blocks and 10.5 GB, really written, and reading source did not say who asks for them.
++ *
++ * Android's allocator can say it itself (bionic's malloc debug, read at android16-release): with
++ * LIBC_DEBUG_MALLOC_OPTIONS in a process's environment it keeps the call stack of every live block in a size range,
++ * and writes the list to a file when the process gets signal 47. No root, and nothing is built for it. The game runs
++ * slower meanwhile, so it is a test run's switch: the container's F7_NAME_BLOCKS=1.
++ *
++ * The stacks are walked with the allocator's thorough walker (backtrace_full): it reads memory with checks, where the
++ * plain one follows frame records blindly, and a Wine process has frames no unwinder knows; and its list names each
++ * frame's library, place and function.
++ */
++object F7HeapRules {
++    const val VAR = "F7_NAME_BLOCKS"
++    const val MALLOC_VAR = "LIBC_DEBUG_MALLOC_OPTIONS"
++    /** SIGRTMAX - 17 on Android: malloc debug writes its list at the next allocation after it. */
++    const val DUMP_SIGNAL = 47
++    const val MIN_BYTES = 131_072L
++    const val MAX_BYTES = 4_194_304L
++    const val FRAMES = 24
++    /** The list is asked for when the game holds this many native blocks: early (a run may end at 8,000), midway, and near the end of a world load. */
++    val STEPS = listOf(2_000, 8_000, 18_000)
++
++    @JvmStatic
++    fun wanted(env: Map<String, String>): Boolean = env[VAR]?.trim() == "1"
++
++    /** The allocator's options for a list under [prefix] (it adds ".<pid>.txt"); null when the path would break them apart. */
++    @JvmStatic
++    fun options(prefix: String): String? = if (prefix.isEmpty() || prefix.any { it.isWhitespace() }) null else
++        "backtrace=$FRAMES backtrace_full backtrace_min_size=$MIN_BYTES backtrace_max_size=$MAX_BYTES backtrace_dump_prefix=$prefix"
++
++    /**
++     * Whether a process catches signal 47, from its /proc/<pid>/status (SigCgt). Without a handler the signal would
++     * end the process, so it is only ever sent when this says yes.
++     */
++    @JvmStatic
++    fun dumpHandler(status: String): Boolean {
++        val mask = Regex("(?m)^SigCgt:\\s*([0-9a-fA-F]+)").find(status)?.groupValues?.get(1)?.toULongOrNull(16) ?: return false
++        return (mask shr (DUMP_SIGNAL - 1)) and 1uL == 1uL
++    }
++
++    /** The allocator's big blocks among a process's mappings. */
++    @JvmStatic
++    fun blocks(c: F7MemoryRules.Census): Int =
++        c.groups.filter { it.name.startsWith("[anon:scudo:secondary") && it.perms.startsWith("rw") }.sumOf { it.count }
++
++    @JvmStatic
++    fun dumpDue(blocks: Int, asked: Int): Boolean = asked < STEPS.size && blocks >= STEPS[asked]
++
++    // ---- the list (bionic's "Android Native Heap Dump") ----
++
++    /** [named]: the allocator's own names for the frames (backtrace_full's bt_info line), one a frame, "" where it had none. */
++    class Record(val size: Long, val count: Long, val frames: List<Long>, var named: List<String> = emptyList())
++
++    /** A mapping of the list's MAPS part: where it is, and where its file's first mapping starts (-1: no file, or not seen). */
++    class Region(val start: Long, val end: Long, val offset: Long, val name: String, val base: Long)
++
++    class Dump(val records: List<Record>, val regions: List<Region>, val complete: Boolean)
++
++    private val RECORD = Regex("^z\\s+\\d+\\s+sz\\s+(\\d+)\\s+num\\s+(\\d+)\\s+bt\\s+(.*)$")
++    private val INFO = Regex("\\{\"([^\"]*)\" ([0-9a-fA-F]+) \"([^\"]*)\" ([0-9a-fA-F]+)\\}")
++
++    /** A frame of a bt_info line: "library+0xplace (function+0xoffset)", never a path; "" for a frame with no library. */
++    private fun infoName(m: MatchResult): String {
++        val (map, pc, function, offset) = m.destructured
++        if (map.isEmpty()) return ""
++        return F7MemoryRules.mapKind(map) + "+0x" + pc.lowercase() + if (function.isEmpty()) "" else " (" + function.take(80) + "+0x" + offset.lowercase() + ")"
++    }
++
++    @JvmStatic
++    fun parse(lines: Sequence<String>): Dump {
++        val records = ArrayList<Record>()
++        val regions = ArrayList<Region>()
++        val bases = HashMap<String, Long>()
++        var inMaps = false
++        var complete = false
++        for (raw in lines) {
++            val line = raw.trimEnd()
++            if (inMaps) {
++                if (line == "END") { complete = true; break }
++                val f = line.trim().split(Regex("\\s+"), limit = 6)
++                if (f.size < 5) continue
++                val start = f[0].substringBefore('-').toLongOrNull(16) ?: continue
++                val end = f[0].substringAfter('-').toLongOrNull(16) ?: continue
++                val offset = f[2].toLongOrNull(16) ?: 0L
++                val path = if (f.size > 5) f[5].trim() else ""
++                val file = f[4] != "0" && path.startsWith("/")
++                if (file && offset == 0L) bases[path] = start
++                regions += Region(start, end, offset, F7MemoryRules.mapKind(path), if (file) bases[path] ?: -1L else -1L)
++            } else if (line.trimStart().startsWith("bt_info")) {
++                records.lastOrNull()?.named = INFO.findAll(line).map { infoName(it) }.toList()
++            } else if (line.startsWith("z ")) {
++                val m = RECORD.find(line) ?: continue
++                val frames = m.groupValues[3].trim().split(Regex("\\s+")).mapNotNull { it.toLongOrNull(16) }
++                records += Record(m.groupValues[1].toLongOrNull() ?: continue, m.groupValues[2].toLongOrNull() ?: 1L, frames)
++            } else if (line == "MAPS") inMaps = true
++        }
++        return Dump(records, regions.sortedBy { it.start }, complete)
++    }
++
++    /**
++     * An address as "library+0xplace": the place counts from the start of the library's first mapping, which is how a
++     * disassembly of the library numbers it. Never a path. A library whose start was not seen gets "library@0xfile-place".
++     */
++    @JvmStatic
++    fun where(address: Long, regions: List<Region>): String {
++        var lo = 0
++        var hi = regions.size - 1
++        while (lo <= hi) {
++            val mid = (lo + hi) ushr 1
++            val r = regions[mid]
++            when {
++                address < r.start -> hi = mid - 1
++                address >= r.end -> lo = mid + 1
++                r.base >= 0 && address >= r.base -> return r.name + "+0x" + (address - r.base).toString(16)
++                r.name.startsWith("[") || r.name == "no name" -> return r.name
++                else -> return r.name + "@0x" + (address - r.start + r.offset).toString(16)
++            }
++        }
++        return "?"
++    }
++
++    private fun library(frame: String): String = frame.substringBefore(" (").substringBefore("+0x").substringBefore("@0x")
++
++    /** One call stack that asked for blocks: how many, how much, their sizes, and its frames, the asker first. */
++    class Site(val frames: List<String>) {
++        var blocks = 0L
++        var bytes = 0L
++        var smallest = Long.MAX_VALUE
++        var largest = 0L
++        /** The first frame that is not the allocator's own library. */
++        val asker: String get() = library(frames.firstOrNull() ?: "?")
++    }
++
++    @JvmStatic
++    fun sites(dump: Dump): List<Site> {
++        val out = HashMap<List<Long>, Site>()
++        for (r in dump.records) {
++            if (r.size < MIN_BYTES || r.size > MAX_BYTES || r.frames.isEmpty()) continue
++            val site = out.getOrPut(r.frames) {
++                val named = r.frames.mapIndexed { i, a -> r.named.getOrNull(i)?.takeIf { it.isNotEmpty() && r.named.size == r.frames.size } ?: where(a, dump.regions) }
++                // the allocator's own frames, where the list has them, say nothing about who asked
++                Site(named.dropWhile { library(it) == "libc.so" || library(it) == "libc_malloc_debug.so" }.ifEmpty { named })
++            }
++            site.blocks += r.count
++            site.bytes += r.size * r.count
++            site.smallest = minOf(site.smallest, r.size)
++            site.largest = maxOf(site.largest, r.size)
++        }
++        return out.values.sortedByDescending { it.bytes }
++    }
++
++    private fun kib(bytes: Long) = String.format(Locale.US, "%,d KiB", bytes / 1024)
++
++    /** The trace lines for a list: who asked by library, then the heaviest call stacks. */
++    @JvmStatic
++    fun text(dump: Dump, top: Int = 5, depth: Int = 12): List<String> {
++        val sites = sites(dump)
++        if (sites.isEmpty()) return listOf(
++            "the allocator's list holds no live block of ${kib(MIN_BYTES)} to ${kib(MAX_BYTES)} with a call stack (${dump.records.size} records, " +
++                "${dump.regions.size} mappings${if (dump.complete) "" else ", cut short"}): the blocks are not made by malloc, or are of another size",
++        )
++        val blocks = sites.sumOf { it.blocks }
++        val bytes = sites.sumOf { it.bytes }
++        val byAsker = sites.groupBy { it.asker }.map { (name, s) -> Triple(name, s.sumOf { it.bytes }, s.sumOf { it.blocks }) }.sortedByDescending { it.second }
++        val out = ArrayList<String>()
++        out += String.format(Locale.US, "%,d live native blocks of %s to %s, %,d MB in all%s. Asked for by: %s", blocks, kib(MIN_BYTES), kib(MAX_BYTES),
++            bytes shr 20, if (dump.complete) "" else " (the list was cut short)",
++            byAsker.take(6).joinToString(", ") { String.format(Locale.US, "%s %,d MB (%,d blocks)", it.first, it.second shr 20, it.third) } +
++                if (byAsker.size > 6) ", ${byAsker.size - 6} more" else "")
++        sites.take(top).forEachIndexed { i, s ->
++            out += String.format(Locale.US, "#%d: %,d blocks of %s, %,d MB, asked for at (the asker first, its callers after): %s%s", i + 1, s.blocks,
++                if (s.smallest == s.largest) kib(s.smallest) else kib(s.smallest) + " to " + kib(s.largest), s.bytes shr 20,
++                s.frames.take(depth).joinToString(" < "), if (s.frames.size > depth) " < …" else "")
++        }
++        if (sites.size > top) out += String.format(Locale.US, "%,d more call stacks hold %,d MB", sites.size - top, sites.drop(top).sumOf { it.bytes } shr 20)
++        return out
++    }
++
++    /** For the summary: the last list's lines of a trace. */
++    @JvmStatic
++    fun notes(trace: List<String>): List<String> {
++        val lines = trace.filter { it.contains("] F7 heap: ") }.map { it.substringAfter("] F7 heap: ").trim() }
++        val from = lines.indexOfLast { it.contains("live native blocks of") || it.contains("holds no live block") }
++        if (from < 0) return lines.takeLast(2).map { "who asks for the big native blocks: " + it.take(700) }
++        return lines.drop(from).take(8).map { "who asks for the big native blocks: " + it.take(1400) }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index c0d4abc71..e8b2d7332 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -543,15 +543,19 @@ object F7Memory {
+         var censusAt = 0
+         var partsText = ""
+         var wasLow = false
++        var lastCount = 0
+         while (watchGen == mine) {
+             try { Thread.sleep(2_000) } catch (_: InterruptedException) { return }
+             if (watchGen != mine) return
+             // 1.4.12: every 10 s, low memory or not, what the game's mappings are: a census line when the count has grown.
+-            if (tick++ % 5 == 0) runCatching {
++            // 1.4.13: every 2 s once they are many (a burst added 7,500 in 10 s) or while the allocator records.
++            if (tick++ % 5 == 0 || lastCount >= F7MemoryRules.FAST_MAPS || F7Heap.active()) runCatching {
+                 val g = game()
+-                if (g == null) partsText = "" else {
++                if (g == null) { partsText = ""; lastCount = 0 } else {
+                     val census = runCatching { File("/proc/${g.first}/maps").useLines { F7MemoryRules.mapsCensus(it) } }.getOrNull()
+                     val count = census?.total ?: 0
++                    lastCount = count
++                    F7Heap.tick(g.first, census)
+                     partsText = F7MemoryRules.partsText(runCatching { F7MemoryRules.parts(File("/proc/${g.first}/status").readText()) }.getOrNull(), count)
+                     if (census != null && F7MemoryRules.censusDue(count, censusAt)) {
+                         censusAt = count
+diff --git a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+index c46be60c5..b67739077 100644
+--- a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+@@ -147,6 +147,42 @@ object F7MemoryRules {
+     fun swapDefault(program: String, env: Map<String, String>): String? =
+         if (env.containsKey(SWAP_VAR) || !isLarpName(program)) null else "0"
+ 
++    // ---- a LARP runner's write watch (1.4.13) ----
++
++    const val WATCH_VAR = "WINE_F7_WATCH_BLOCK_KB"
++
++    /**
++     * The value to give [WATCH_VAR] at this launch, or null to leave the environment alone. A LARP runner asks Wine to
++     * watch writes to all of its title's memory; without the kernel's own watch (Linux 6.7; the phone has 6.6) Wine
++     * opens one 4 KiB page a write, and each opened page splits a mapping. Two runs of 16 Dec 2026, each through its
++     * world load: 16,802 unnamed mappings without the switch, 2,789 with 2048, and that run was the first to play on
++     * past the load. F7 Wine 7040 or newer reads it. The container's own value, even an empty one, wins.
++     */
++    @JvmStatic
++    fun watchDefault(program: String, env: Map<String, String>): String? =
++        if (env.containsKey(WATCH_VAR) || !isLarpName(program)) null else "2048"
++
++    /**
++     * F7 Wine 7041's lines on a mapping that failed (wine-console.log), for the summary: the first two and the last,
++     * each with what its count of mappings says about which limit it was.
++     */
++    @JvmStatic
++    fun mapFailNotes(console: Sequence<String>): List<String> {
++        val lines = console.filter { it.contains("F7 map: ") }.map { it.substringAfter("F7 map: ").trim() }.toList()
++        if (lines.isEmpty()) return emptyList()
++        return (lines.take(2) + lines.takeLast(1)).distinct().map { l ->
++            val held = Regex("holds (\\d+)(?: of (\\d+))? mappings").find(l)
++            val count = held?.groupValues?.get(1)?.toIntOrNull()
++            val limit = held?.groupValues?.get(2)?.toIntOrNull() ?: MAX_MAPS
++            val why = when {
++                count == null || count < 0 -> ""
++                count >= limit - 200 -> String.format(Locale.US, ". The process was at the kernel's limit of %,d mappings: that limit, not a lack of memory", limit)
++                else -> String.format(Locale.US, ". Below the limit of %,d mappings: the kernel's own memory or the address space ran out, not the count", limit)
++            }
++            "Wine on a mapping that failed (${lines.size} such line(s)): ${l.take(400)}$why"
++        }
++    }
++
+     // ---- who ended it, and what the game's memory is made of (1.4.11) ----
+ 
+     const val MEMFD_VAR = "WINE_F7_MEMFD"
+@@ -379,12 +415,15 @@ object F7MemoryRules {
+         )
+     }
+ 
+-    /** Whether a census is worth a trace line: the first from 5,000, then every 10,000 more, and every 1,000 from 55,000. */
++    /** From this many mappings the watch reads them every 2 s and not every 10 s: a burst can add 7,500 in 10 s. */
++    const val FAST_MAPS = 30_000
++
++    /** Whether a census is worth a trace line: the first from 5,000, then every 10,000 more, and every 1,000 from 45,000. */
+     @JvmStatic
+     fun censusDue(count: Int, lastWritten: Int): Boolean = when {
+         count < 5_000 -> false
+         lastWritten == 0 -> true
+-        count >= 55_000 -> count - lastWritten >= 1_000
++        count >= 45_000 -> count - lastWritten >= 1_000
+         else -> count - lastWritten >= 10_000
+     }
+ 
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 72ea4c94b..027c54235 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -78,6 +78,16 @@ object F7Runner {
+                 F7Trace.step("F7 mem", "${F7MemoryRules.SWAP_VAR}=$value for $name: none of the phone's swap is counted as page file, so the commit still free " +
+                     "that the runner reads is the memory really available (F7 Wine 7038 or newer; an older Wine ignores it; the game's menu › Environment… overrides it)")
+             }
++            // 1.4.13: a LARP runner write-watches all of its title's memory, and Wine opened one page a write, each a
++            // mapping of its own: a block a write instead (F7 Wine 7040, patch 0036).
++            F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { name ->
++                F7MemoryRules.watchDefault(name, env)?.let { name to it }
++            }?.let { (name, value) ->
++                envVars.put(F7MemoryRules.WATCH_VAR, value)
++                F7Trace.step("F7 mem", "${F7MemoryRules.WATCH_VAR}=$value for $name: a write to watched memory opens up to $value KiB around it and not one page, " +
++                    "which kept about 13,600 mappings out of the game's process on 16 Dec (F7 Wine 7040 or newer; an older Wine ignores it; " +
++                    "the game's menu › Environment… overrides it)")
++            }
+             F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { F7MemoryRules.memfdWarning(it, env) }?.let { warning ->
+                 F7Trace.step("F7 mem", warning)
+                 runCatching { app.gamenative.ui.util.SnackbarManager.show(warning) }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 17c3d789e..3f64b7337 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -112,11 +112,11 @@ class F7EnvRulesTest {
+ 
+     @Test
+     fun everyLarpPresetReadsAsVariablesOnly() {
+-        assertEquals(5, F7EnvRules.LARP_PRESETS.size)
++        assertEquals(6, F7EnvRules.LARP_PRESETS.size)
+         for (p in F7EnvRules.LARP_PRESETS) {
+             val parsed = F7EnvRules.parse(p.text)
+             assertTrue(p.title, parsed.rejected.isEmpty() && parsed.remove.isEmpty() && parsed.set.isNotEmpty())
+-            assertTrue(p.title, parsed.set.all { it.first.startsWith("LARP_") || it.first == F7MemoryRules.SWAP_VAR })
++            assertTrue(p.title, parsed.set.all { it.first.startsWith("LARP_") || it.first == F7MemoryRules.SWAP_VAR || it.first == F7HeapRules.VAR })
+         }
+         assertEquals(
+             listOf("LARP_PRELOAD_THREADS" to "low", "LARP_KEEP_DRAWN_PIPELINES" to "0", "LARP_KEEP_WORLD_LOAD" to "0"),
+@@ -124,5 +124,9 @@ class F7EnvRulesTest {
+         )
+         assertEquals(listOf("WINE_F7_MAX_SWAP_MB" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[2].text).set)
+         assertNotNull(F7EnvRules.note("WINE_F7_MAX_SWAP_MB"))
++        assertEquals(listOf("F7_NAME_BLOCKS" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[3].text).set)
++        assertNotNull(F7EnvRules.note("WINE_F7_WATCH_BLOCK_KB"))
++        assertNotNull(F7EnvRules.note("F7_NAME_BLOCKS"))
++        assertNotNull(F7EnvRules.note("LIBC_DEBUG_MALLOC_OPTIONS"))
+     }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+new file mode 100644
+index 000000000..7c4cc7ab3
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7HeapRulesTest.kt
+@@ -0,0 +1,152 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7HeapRulesTest {
++    @Test
++    fun theSwitchIsOneVariableAndItsOptionsHoldNoSpaceInThePath() {
++        assertTrue(F7HeapRules.wanted(mapOf("F7_NAME_BLOCKS" to " 1 ")))
++        assertFalse(F7HeapRules.wanted(mapOf("F7_NAME_BLOCKS" to "0")))
++        assertFalse(F7HeapRules.wanted(emptyMap()))
++        assertEquals(
++            "backtrace=24 backtrace_full backtrace_min_size=131072 backtrace_max_size=4194304 backtrace_dump_prefix=/sdcard/F7/sessions/s1/heap",
++            F7HeapRules.options("/sdcard/F7/sessions/s1/heap"),
++        )
++        assertNull(F7HeapRules.options("/sdcard/My Files/heap"))
++        assertNull(F7HeapRules.options(""))
++    }
++
++    @Test
++    fun signal47IsSentOnlyToAProcessThatCatchesIt() {
++        // bit 46 (signal 47) set, beside others
++        assertTrue(F7HeapRules.dumpHandler("Name:\twine\nSigBlk:\t0000000000000000\nSigCgt:\t0000400180014a07\n"))
++        // signals 45 and 48 caught, 47 not
++        assertFalse(F7HeapRules.dumpHandler("SigCgt:\t0000900180014a07\n"))
++        assertFalse(F7HeapRules.dumpHandler("SigCgt:\t0000000000000000\n"))
++        assertFalse(F7HeapRules.dumpHandler("Name:\twine\n"))
++        assertTrue(F7HeapRules.dumpHandler("SigCgt:\tffffffffffffffff\n"))
++    }
++
++    @Test
++    fun theListIsAskedForAtThreeCountsOfBlocks() {
++        val census = F7MemoryRules.mapsCensus(sequenceOf(
++            "7000000000-7000080000 rw-p 00000000 00:00 0                              [anon:scudo:secondary]",
++            "7000081000-7000101000 rw-p 00000000 00:00 0                              [anon:scudo:secondary]",
++            "7000102000-7000103000 ---p 00000000 00:00 0 ",
++            "7000200000-7000240000 rw-p 00000000 00:00 0                              [anon:scudo:primary]",
++        ))
++        assertEquals(2, F7HeapRules.blocks(census))
++        assertFalse(F7HeapRules.dumpDue(1_999, 0))
++        assertTrue(F7HeapRules.dumpDue(2_000, 0))
++        assertFalse(F7HeapRules.dumpDue(7_999, 1))
++        assertTrue(F7HeapRules.dumpDue(8_200, 1))
++        assertTrue(F7HeapRules.dumpDue(21_000, 2))
++        assertFalse(F7HeapRules.dumpDue(21_000, 3))
++    }
++
++    private val list = """
++        Android Native Heap Dump v1.2
++
++        Build fingerprint: 'a/b/c:16/X/1:user/release-keys'
++
++        Total memory: 2621440
++        Allocation records: 4
++        Backtrace size: 24
++
++        z 0  sz   524288  num    3  bt 7100012340 7100056780 7200001000 7300000400
++        z 0  sz   520192  num    1  bt 7100012340 7100056780 7200001000 7300000400
++        z 0  sz   524288  num    1  bt 7400000010 7200002000
++        z 0  sz       64  num    9  bt 7200003000
++        z 0  sz   262144  num    1  bt 7000000100 7100020000 6000000000
++        MAPS
++        6ff0000000-6ff0100000 rw-p 00000000 00:00 0                              [anon:scudo:secondary]
++        7000000000-7000040000 r-xp 00000000 fd:01 100                            /apex/com.android.runtime/lib64/bionic/libc.so
++        7100000000-7100010000 r--p 00000000 fd:02 200                            /data/app/~~x==/app.gamenative.f7-y==/lib/arm64/libvulkan_freedreno.so
++        7100010000-7100080000 r-xp 0000f000 fd:02 200                            /data/app/~~x==/app.gamenative.f7-y==/lib/arm64/libvulkan_freedreno.so
++        7200000000-7200010000 r-xp 00000000 fd:02 201                            /data/data/app.gamenative.f7/files/imagefs/usr/lib/libvulkan_wrapper.so
++        7300000000-7300001000 r-xp 00001000 fd:02 202                            /data/data/app.gamenative.f7/files/imagefs/opt/wine/lib/wine/aarch64-unix/winevulkan.so
++        7400000000-7400001000 r-xp 00000000 00:00 0
++        END
++    """.trimIndent()
++
++    @Test
++    fun aListIsReadWithItsMappingsAndEachAddressNamedByLibraryAndPlace() {
++        val dump = F7HeapRules.parse(list.lineSequence())
++        assertTrue(dump.complete)
++        assertEquals(5, dump.records.size)
++        assertEquals(7, dump.regions.size)
++        // the place counts from the library's first mapping, not from the mapping the address is in
++        assertEquals("libvulkan_freedreno.so+0x12340", F7HeapRules.where(0x7100012340, dump.regions))
++        assertEquals("libvulkan_wrapper.so+0x1000", F7HeapRules.where(0x7200001000, dump.regions))
++        // a library whose first mapping was not seen: the place in its file, marked
++        assertEquals("winevulkan.so@0x1400", F7HeapRules.where(0x7300000400, dump.regions))
++        assertEquals("no name", F7HeapRules.where(0x7400000010, dump.regions))
++        assertEquals("[anon:scudo:secondary]", F7HeapRules.where(0x6ff0000010, dump.regions))
++        assertEquals("?", F7HeapRules.where(0x10, dump.regions))
++        assertFalse(F7HeapRules.parse(list.lineSequence().takeWhile { it != "END" }).complete)
++    }
++
++    @Test
++    fun whoAskedIsSummedByLibraryAndByCallStackWithoutTheAllocatorsOwnFrames() {
++        val dump = F7HeapRules.parse(list.lineSequence())
++        val sites = F7HeapRules.sites(dump)
++        assertEquals(3, sites.size) // the 64-byte record is outside the range
++        assertEquals(4L, sites[0].blocks)
++        assertEquals(3L * 524_288 + 520_192, sites[0].bytes)
++        assertEquals("libvulkan_freedreno.so", sites[0].asker)
++        // libc's own frame at the top of a stack is dropped: the asker is the next one
++        assertEquals("libvulkan_freedreno.so", sites.first { it.blocks == 1L && it.largest == 262_144L }.asker)
++        val text = F7HeapRules.text(dump)
++        assertTrue(text[0], text[0].startsWith("6 live native blocks of 128 KiB to 4,096 KiB, 2 MB in all. Asked for by: libvulkan_freedreno.so 2 MB (5 blocks), no name 0 MB (1 blocks)"))
++        assertTrue(text[1], text[1].startsWith("#1: 4 blocks of 508 KiB to 512 KiB, 1 MB, asked for at (the asker first, its callers after): " +
++            "libvulkan_freedreno.so+0x12340 < libvulkan_freedreno.so+0x56780 < libvulkan_wrapper.so+0x1000 < winevulkan.so@0x1400"))
++        assertFalse(text.joinToString("\n"), text.any { it.contains("/data/") || it.contains("fingerprint") })
++        val none = F7HeapRules.text(F7HeapRules.parse(sequenceOf("z 0  sz 64  num 1  bt 10", "z 0  sz 524288  num 5  bt", "MAPS", "END")))
++        assertTrue(none[0], none[0].contains("holds no live block of 128 KiB to 4,096 KiB"))
++    }
++
++    @Test
++    fun theAllocatorsOwnNamesForTheFramesAreUsedWhereItGivesThem() {
++        val dump = F7HeapRules.parse(sequenceOf(
++            "z 0  sz   524288  num    7  bt 7000000100 7100012340 7300000400 7400000010",
++            "  bt_info {\"/apex/com.android.runtime/lib64/bionic/libc.so\" 100 \"malloc\" 20} " +
++                "{\"/data/app/~~x==/app.gamenative.f7-y==/lib/arm64/libvulkan_freedreno.so\" 12340 \"\" 0} " +
++                "{\"/data/data/app.gamenative.f7/files/imagefs/opt/wine/lib/wine/aarch64-unix/winevulkan.so\" 2400 \"wine_vkAllocateMemory\" 1C} {\"\" 7400000010 \"\" 0}",
++            "z 0  sz   262144  num    1  bt 7100012340 7300000400",
++            "  bt_info {\"/x/libvulkan_freedreno.so\" 12340 \"\" 0}",
++            "MAPS",
++            "7100000000-7100080000 r-xp 00000000 fd:02 200                            /data/app/~~x==/app.gamenative.f7-y==/lib/arm64/libvulkan_freedreno.so",
++            "7400000000-7400001000 r-xp 00000000 00:00 0 ",
++            "END",
++        ))
++        val sites = F7HeapRules.sites(dump)
++        assertEquals(listOf("libvulkan_freedreno.so+0x12340", "winevulkan.so+0x2400 (wine_vkAllocateMemory+0x1c)", "no name"), sites[0].frames)
++        assertEquals("libvulkan_freedreno.so", sites[0].asker)
++        // a names line that does not cover every frame is not trusted: the mappings name them
++        assertEquals(listOf("libvulkan_freedreno.so+0x12340", "?"), sites[1].frames)
++        assertFalse(F7HeapRules.text(dump).joinToString("\n").contains("/data/"))
++    }
++
++    @Test
++    fun theSummaryTakesTheLastListOfATrace() {
++        val trace = listOf(
++            "[  30.000] F7 heap: F7_NAME_BLOCKS=1: Android's allocator keeps…",
++            "[  40.000] F7 heap: list 1 asked of the game's process at 2,100 native blocks (signal 47)…",
++            "[  44.000] F7 heap: list 1: 2,100 live native blocks of 128 KiB to 4,096 KiB, 1,050 MB in all. Asked for by: libx.so 1,050 MB (2,100 blocks)",
++            "[  44.000] F7 heap: list 1: #1: 2,100 blocks of 512 KiB, 1,050 MB, asked for at …: libx.so+0x10",
++            "[  60.000] F7 heap: list 2: 8,100 live native blocks of 128 KiB to 4,096 KiB, 4,050 MB in all. Asked for by: libx.so 4,050 MB (8,100 blocks)",
++            "[  60.000] F7 heap: list 2: #1: 8,100 blocks of 512 KiB, 4,050 MB, asked for at …: libx.so+0x10",
++            "[  61.000] F7 mem: something else",
++        )
++        val notes = F7HeapRules.notes(trace)
++        assertEquals(2, notes.size)
++        assertTrue(notes[0], notes[0].startsWith("who asks for the big native blocks: list 2: 8,100 live native blocks"))
++        assertTrue(F7HeapRules.notes(listOf("[ 1.0] F7 mem: x")).isEmpty())
++        // armed, but no list came: the last lines say why
++        assertEquals(1, F7HeapRules.notes(trace.take(1)).size)
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+index 266a6de40..f457ec33c 100644
+--- a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+@@ -310,6 +310,37 @@ class F7MemoryRulesTest {
+         assertFalse(F7MemoryRules.censusDue(55_500, 54_900))
+         assertTrue(F7MemoryRules.censusDue(56_000, 54_900))
+         assertFalse(F7MemoryRules.censusDue(40_000, 45_000)) // fallen: nothing new
++        // 1.4.13: every 1,000 from 45,000, as the watch now reads every 2 s there
++        assertFalse(F7MemoryRules.censusDue(45_900, 45_000))
++        assertTrue(F7MemoryRules.censusDue(46_000, 45_000))
++        assertTrue(F7MemoryRules.FAST_MAPS < 45_000)
++    }
++
++    // ---- 1.4.13: the write watch's block, and Wine's line on a mapping that failed ----
++
++    @Test
++    fun aLarpRunnerGetsABlockAWriteUnlessTheContainerSaysOtherwise() {
++        assertEquals("2048", F7MemoryRules.watchDefault("vodka-legacy.exe", emptyMap()))
++        assertEquals("2048", F7MemoryRules.watchDefault("larp.exe", mapOf("WINE_F7_MAX_SWAP_MB" to "0")))
++        assertNull(F7MemoryRules.watchDefault("vodka-legacy.exe", mapOf("WINE_F7_WATCH_BLOCK_KB" to "64")))
++        assertNull(F7MemoryRules.watchDefault("vodka-legacy.exe", mapOf("WINE_F7_WATCH_BLOCK_KB" to "")))
++        assertNull(F7MemoryRules.watchDefault("GTA5.exe", emptyMap()))
++    }
++
++    @Test
++    fun winesLineOnAFailedMappingSaysWhichLimitItWas() {
++        val atLimit = "F7 map: mmap (a file or section) of 0x135080000-0x135090000 (64 KiB) failed: Out of memory (errno 12); " +
++            "this process holds 65530 mappings (the limit is not readable here); failure 1"
++        val below = "0124:F7 map: mprotect of 0x7000-0x8000 (4 KiB) failed: Out of memory (errno 12); this process holds 51500 of 65530 mappings; failure 2"
++        val notes = F7MemoryRules.mapFailNotes(sequenceOf("fixme:other", atLimit, below, below))
++        assertEquals(2, notes.size)
++        assertTrue(notes[0], notes[0].startsWith("Wine on a mapping that failed (3 such line(s)): mmap (a file or section) of 0x135080000") &&
++            notes[0].contains("at the kernel's limit of 65,530 mappings"))
++        assertTrue(notes[1], notes[1].contains("mprotect of 0x7000") && notes[1].contains("Below the limit of 65,530 mappings"))
++        assertTrue(F7MemoryRules.mapFailNotes(sequenceOf("nothing here")).isEmpty())
++        // a count that could not be read says nothing about the limit
++        val unread = F7MemoryRules.mapFailNotes(sequenceOf("F7 map: munmap of 0x1000-0x2000 (4 KiB) failed: Out of memory (errno 12); this process holds -1 mappings (the limit is not readable here); failure 1"))
++        assertTrue(unread[0], !unread[0].contains("limit of 65,530"))
+     }
+ 
+     @Test
+-- 
+2.43.0
+

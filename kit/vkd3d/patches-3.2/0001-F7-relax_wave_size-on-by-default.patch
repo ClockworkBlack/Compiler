@@ -1,0 +1,96 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 03:20:00 +0000
+Subject: [PATCH] F7: relax_wave_size, on by default
+
+A compute shader whose SM 6.6 [WaveSize] range lies outside the device's
+subgroup sizes is refused (E_INVALIDARG). On an Adreno (subgroups of 64, or
+64 and 128) a [WaveSize(32)] shader, such as the FidelityFX code of an Xbox
+build, can then never run, and the application crashes after the failed
+CreateComputePipelineState.
+
+With relax_wave_size (on unless VKD3D_CONFIG has no_relax_wave_size) the
+validator warns, at most eight times, and lets the shader through; the stage
+then sets no required subgroup size, so the driver runs the shader at its own
+size and vkCreateComputePipelines never sees a size below its minimum. A
+shader that relies on exactly 32 lanes may compute wrong results: this trades
+a certain crash for a possible picture error.
+
+One reserved config bit is used for the new flag.
+---
+ include/private/config_flag_decl.h |  1 +
+ include/private/config_flags.h     |  2 +-
+ libs/vkd3d/device.c                | 18 +++++++++++++++++-
+ libs/vkd3d/state.c                 |  5 ++++-
+ 4 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/include/private/config_flag_decl.h b/include/private/config_flag_decl.h
+index 50c67611..1356c83e 100644
+--- a/include/private/config_flag_decl.h
++++ b/include/private/config_flag_decl.h
+@@ -76,3 +76,4 @@ VKD3D_DECL_CONFIG("adreno_7xx_extra_compat", ADRENO_7XX_EXTRA_COMPAT)
+ VKD3D_DECL_CONFIG("descriptor_heap_robustness", DESCRIPTOR_HEAP_ROBUSTNESS)
+ VKD3D_DECL_CONFIG("no_default_heap_robustness", NO_DEFAULT_HEAP_ROBUSTNESS)
+ VKD3D_DECL_CONFIG("clear_table_offsets_on_rebind", CLEAR_TABLE_OFFSETS_ON_REBIND)
++VKD3D_DECL_CONFIG("no_relax_wave_size", NO_RELAX_WAVE_SIZE)
+diff --git a/include/private/config_flags.h b/include/private/config_flags.h
+index a5768a30..361c54dd 100644
+--- a/include/private/config_flags.h
++++ b/include/private/config_flags.h
+@@ -31,7 +31,7 @@ struct vkd3d_config_flags_bitfield
+ 	 * we may end up with stray uninitialized bits which can subtly break bitwise operations later.
+ 	 * Adding more configs will cause the static assert below to fail,
+ 	 * which indicates the need to subtract a reserved bit. */
+-	uint32_t reserved0 : 20;
++	uint32_t reserved0 : 19;
+ };
+ 
+ STATIC_ASSERT(sizeof(struct vkd3d_config_flags_bitfield) == 12);
+diff --git a/libs/vkd3d/device.c b/libs/vkd3d/device.c
+index 53da50df..3d5eedb1 100644
+--- a/libs/vkd3d/device.c
++++ b/libs/vkd3d/device.c
+@@ -10994,7 +10994,23 @@ bool d3d12_device_validate_shader_meta(struct d3d12_device *device, const struct
+             bool allowed_edge_case = (meta->flags & VKD3D_SHADER_META_FLAG_ALLOW_WAVE32) &&
+                 meta->cs_wave_size_min == 32 && device->d3d12_caps.options1.WaveLaneCountMin > 32;
+ 
+-            if (!allowed_edge_case)
++            if (!allowed_edge_case && !VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE))
++            {
++                /* F7: relax_wave_size, on unless VKD3D_CONFIG has no_relax_wave_size. A GPU whose
++                 * subgroups are all wider (Adreno: 64 only) runs the shader at its own size instead of
++                 * refusing the pipeline. A shader that relies on exactly 32 lanes may then compute wrong
++                 * results; refusing it crashes the application instead. */
++                static uint32_t relaxed_count;
++                if (vkd3d_atomic_uint32_increment(&relaxed_count, vkd3d_memory_order_relaxed) <= 8)
++                {
++                    WARN("relax_wave_size: shader %016"PRIx64" requires WaveSize range [%u, %u], supported range is [%u, %u]; "
++                            "running it at the device's subgroup size.\n", meta->hash,
++                            meta->cs_wave_size_min, meta->cs_wave_size_max,
++                            device->d3d12_caps.options1.WaveLaneCountMin,
++                            device->d3d12_caps.options1.WaveLaneCountMax);
++                }
++            }
++            else if (!allowed_edge_case)
+             {
+                 ERR("Required WaveSize range [%u, %u], but supported range is [%u, %u].\n",
+                         meta->cs_wave_size_min, meta->cs_wave_size_max,
+diff --git a/libs/vkd3d/state.c b/libs/vkd3d/state.c
+index 8a552e22..66c7097a 100644
+--- a/libs/vkd3d/state.c
++++ b/libs/vkd3d/state.c
+@@ -3229,7 +3229,10 @@ static HRESULT vkd3d_setup_shader_stage(struct d3d12_pipeline_state *state, stru
+             else if (spirv_code->meta.cs_wave_size_max &&
+                     spirv_code->meta.cs_wave_size_max < device->d3d12_caps.options1.WaveLaneCountMin)
+             {
+-                assert(spirv_code->meta.flags & VKD3D_SHADER_META_FLAG_ALLOW_WAVE32);
++                /* F7: relax_wave_size lets a wave size below the device's minimum through as well; either
++                 * way no required size is set, so the driver never sees requiredSubgroupSize below its minimum. */
++                assert((spirv_code->meta.flags & VKD3D_SHADER_META_FLAG_ALLOW_WAVE32) ||
++                        !VKD3D_CONFIG_FLAG_IS_SET(NO_RELAX_WAVE_SIZE));
+                 /* Just allow it to go through. Don't override anything. */
+             }
+             else if (spirv_code->meta.cs_wave_size_min && (
+-- 
+2.43.0
+

@@ -1,0 +1,272 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 01:11:08 +0000
+Subject: [PATCH] F7: direct memory in two steps, back-pressure and smaller
+ card heaps and windows one tap each (1.4.22)
+
+The direct-memory presets follow the runner's final switches: LARP_F7_DIRECT=1
+uses the loose windows of title memory in place (try first), =2 the windows and
+the title buffers (about 650 MB on paper); the fed heap and the geometry need
+either. The texts name the cap on memory used in place (LARP_F7_DIRECT_MAX_MB,
+1024 by default) and the log line that shows what moved.
+
+New presets: LARP_F7_BACKPRESSURE=1 (the runner slows its streaming while the
+phone swaps in, from the file 1.4.21 writes), LARP_CARD_HEAP_MB=32 and
+LARP_F7_WINDOW_KB=1024 (the report's P2). Notes for the pace and the cap.
+Applying a preset that sets a variable another one set replaces its value and
+says so. None has run on the phone.
+
+versionCode 51, 1.4.22.
+---
+ app/build.gradle.kts                          |  4 +-
+ app/src/main/java/app/gamenative/f7/F7Env.kt  |  4 +
+ .../main/java/app/gamenative/f7/F7EnvRules.kt | 85 +++++++++++++++----
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  | 61 +++++++++++--
+ 4 files changed, 129 insertions(+), 25 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 860492b..e4e41e9 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 50
+-        versionName = "1.4.21"
++        versionCode = 51
++        versionName = "1.4.22"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Env.kt b/app/src/main/java/app/gamenative/f7/F7Env.kt
+index 912246b..0327e10 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Env.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Env.kt
+@@ -153,14 +153,18 @@ object F7Env {
+                     gone.forEach { env.remove(it) }
+                     val m = mapped(c)
+                     val moved = parsed.set.filter { F7EnvRules.toGameDrive(it.second, m) != it.second }.map { it.first }
++                    // 1.4.22: a preset that sets a variable another one set (direct memory steps 1 and 2) replaces its value: say so
++                    val changed = F7EnvRules.replaced({ if (env.has(it)) env.get(it) else null }, parsed.set.map { it.first to F7EnvRules.toGameDrive(it.second, m) })
+                     parsed.set.forEach { (name, value) -> env.put(name, F7EnvRules.toGameDrive(value, m)) }
+                     // A shader model typed here is the owner's pick: the once-only removal of GameNative's default leaves it.
+                     if (parsed.set.any { it.first == "VKD3D_SHADER_MODEL" }) c.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
+                     ContainerUtils.applyToContainer(context, c, data.copy(envVars = env.toString()))
+                     F7Trace.step(TAG, "set ${parsed.set.joinToString(" ") { "${it.first}=${it.second}" }}" + (if (gone.isEmpty()) "" else "; removed ${gone.joinToString(" ")}") +
++                        (if (changed.isEmpty()) "" else "; replaced: ${changed.joinToString("; ")}") +
+                         (if (parsed.rejected.isEmpty()) "" else "; left out ${parsed.rejected.size} unclear line(s)"))
+                     val notes = parsed.set.mapNotNull { (name, _) -> F7EnvRules.note(name)?.let { "$name: $it" } }
+                     "${parsed.set.size} variable(s) set" + (if (gone.isEmpty()) "" else ", ${gone.size} removed") + ", from the next Play." +
++                        (if (changed.isEmpty()) "" else " Replaced: ${changed.joinToString("; ")}.") +
+                         (if (moved.isEmpty()) "" else " S: became A: (the game's own folder) in ${moved.joinToString(", ")}.") +
+                         (if (parsed.rejected.isEmpty()) "" else " Left out as unclear: ${parsed.rejected.joinToString(" | ").take(160)}.") +
+                         (if (notes.isEmpty()) "" else " " + notes.joinToString(". ") + ".")
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index 876fb31..93bef3b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -72,9 +72,15 @@ object F7EnvRules {
+         "LARP_WINE_NO_SPARSE" -> "read by the runner: 1 makes each streamed-geometry buffer whole (256 MB each), 0 lets it map them as the game fills them (untested on Turnip)"
+         "LARP_F7_ALIAS_TILED_WINE" -> "read by the F7 runner f7.4 or newer: 1 lets the alias pool share the game's pages (untested on Wine)"
+         "LARP_STREAM_TOTAL_CAP" -> "read by the F7 runner f7.4 or newer (and Vodka Legacy 0.8.7): 1 caps the game's streaming pool at --stream-budget N; a small N can stall a load"
+-        "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's own memory in place of the runner's copies; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
+-        "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT=1: 1 uses the fed graphics heap in place (untested)"
+-        "LARP_F7_DIRECT_PIECES" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT=1: 1 puts streamed geometry pieces on the game's own pages (untested)"
++        "LARP_F7_DIRECT" -> "read by the F7 runner f7.5 or newer: 1 lets the GPU use the game's loose memory in place of the runner's copies, 2 the game's buffers as well; with a driver that lacks the host-memory import (F7mem1k has it) the runner keeps its copies and says so in its log (untested)"
++        "LARP_F7_DIRECT_HEAP" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT set (1 or 2): 1 uses the fed graphics heap in place (untested)"
++        "LARP_F7_DIRECT_PIECES" -> "read by the F7 runner f7.5 or newer, with LARP_F7_DIRECT set (1 or 2): 1 puts streamed geometry pieces on the game's own pages (untested)"
++        "LARP_F7_DIRECT_MAX_MB" -> "read by the F7 runner f7.5 or newer: the most megabytes of the game's memory it uses in place, which stay in RAM (1024 without it, 0: no cap); raise it only once a run's log shows the cap reached"
++        "LARP_F7_BACKPRESSURE" -> "read by the F7 runner f7.5 or newer: 1 slows its streaming while the phone swaps in, from the file this app writes by itself (${F7MemoryRules.PRESSURE_VAR}); without the file it stays off and says so (untested)"
++        "LARP_F7_BACKPRESSURE_PACE_MS" -> "read by the F7 runner f7.5 or newer with LARP_F7_BACKPRESSURE=1: the most milliseconds a newly streamed piece waits, 0 to 50 (20 without it); 0 takes the waits out and keeps the rest (far textures coarser sooner, the streaming pool not grown)"
++        "LARP_CARD_HEAP_MB" -> "read by the F7 runner f7.5 or newer: the size of its own buffer heaps on the card in MB, 8 to 64 (64, or 128 on a large card, without it); smaller heaps stand less empty, and there are more of them (untested)"
++        "LARP_F7_WINDOW_KB" -> "read by the F7 runner f7.5 or newer: its copies of the game's loose memory are cut on 1024, 2048 or 4096 KB (4096 without it); another value is not taken, and its log says so (untested)"
++        F7MemoryRules.PRESSURE_VAR -> "set by itself for a LARP runner (vodka*.exe, larp*.exe) to the file this app writes once a second (f7-pressure.txt in LARP_DATA_DIR); a value typed here wins, and 0 turns it off"
+         F7MemoryRules.SWAP_VAR -> "set to 0 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept. Read by F7 Wine 7038 or newer"
+         else -> null
+     }
+@@ -164,35 +170,82 @@ object F7EnvRules {
+                 "only after A to D. Needs the f7.4 runner.",
+             "LARP_STREAM_TOTAL_CAP=1",
+         ),
+-        // 1.4.20: the F7 runner f7.5's direct memory (the GPU on the title's own pages, imported through VKD3D-Proton 3.2
+-        // build 5 and Turnip's VK_EXT_external_memory_host), one switch each. The savings are the 22:03 UTC run's
+-        // minute-5 figures for what each copy holds (chain-inbox WLD120), not measured with the switch. None has run.
++        // 1.4.20, corrected in 1.4.22 to the runner's final switches: LARP_F7_DIRECT=1 is the loose windows of title memory
++        // alone, =2 the windows and title buffers; the heap and the pieces need either. The runner pins what it uses in
++        // place, at most LARP_F7_DIRECT_MAX_MB (1024 by default). The savings are the 22:03 UTC run's minute-5 figures
++        // for what each copy holds (chain-inbox WLD120), not measured with a switch. None has run.
+         Preset(
+-            "Vodka Legacy f7.5: direct memory · the GPU uses the game's own memory",
+-            "The runner gives the GPU a second copy of the game's buffers and of 4 MB windows of its memory. With this the GPU reads and " +
+-                "writes the game's own pages instead: about 650 MB less on paper, not measured. Needs the f7.5 runner, the F7mem1k " +
+-                "driver (Try a set-up (F7 tests) › Driver…) and VKD3D-Proton 3.2 build 5. An older runner ignores it; on a driver without the " +
+-                "host-memory import the runner keeps its copies and says so in its log. Not yet run on the phone: wrong pictures or a " +
+-                "crash are possible; removing it is the way back.",
++            "Vodka Legacy f7.5: direct memory, step 1 · the game's loose memory in place (try first)",
++            "The runner copies loose 4 MB windows of the game's memory for the GPU. With 1 the GPU uses those pages in place instead: " +
++                "the smaller step, its saving alone not known. Needs the f7.5 runner, the F7mem1k driver (Try a set-up (F7 tests) › " +
++                "Driver…) and VKD3D-Proton 3.2 build 5. Pages used in place stay in RAM, at most LARP_F7_DIRECT_MAX_MB (1024 by " +
++                "default); what cannot be used in place keeps its copy, and the runner's log line \"title memory used in place\" and its " +
++                "refusal counts show what moved. Not yet run on the phone: wrong pictures or a crash are possible; removing it is the way back.",
+             "LARP_F7_DIRECT=1",
+         ),
++        Preset(
++            "Vodka Legacy f7.5: direct memory, step 2 · loose memory and the game's buffers in place",
++            "Step 1, and the game's own buffers too: everything the runner copies of the game's memory today, about 650 MB less on " +
++                "paper, not measured. It sets the same variable as step 1, to 2: applying it replaces step 1. Needs what step 1 needs. " +
++                "Pages used in place stay in RAM, at most LARP_F7_DIRECT_MAX_MB (1024 by default); raise that by hand only once a " +
++                "run's log shows the cap reached. The log line \"title memory used in place\" and the refusal counts show what moved. " +
++                "Not yet run on the phone: wrong pictures or a crash are possible; removing it is the way back.",
++            "LARP_F7_DIRECT=2",
++        ),
+         Preset(
+             "Vodka Legacy f7.5: direct memory · the fed graphics heap in place",
+             "The runner feeds one graphics heap from the game's memory into a copy of its own. With this the GPU uses the game's own " +
+-                "range and the feeding stops: about 174 MB less on paper, not measured. Needs LARP_F7_DIRECT=1 too (the entry above); " +
++                "range and the feeding stops: about 174 MB less on paper, not measured. Needs LARP_F7_DIRECT set too (step 1 or 2); " +
+                 "with an older runner or driver nothing changes. Not yet run on the phone; removing it is the way back.",
+             "LARP_F7_DIRECT_HEAP=1",
+         ),
+         Preset(
+             "Vodka Legacy f7.5: direct memory · streamed geometry in place (last)",
+             "Each geometry piece is a copy of streamed data. With this a piece sits on the game's own pages: 600 to 770 MB less on paper, " +
+-                "not measured. The game frees and reuses those pages as it streams, so try it after the other two. Needs LARP_F7_DIRECT=1 " +
+-                "too; with an older runner or driver nothing changes. Not yet run on the phone: missing geometry or a crash " +
+-                "means removing it, which is the way back.",
++                "not measured. The game frees and reuses those pages as it streams, so try it after the others. Needs LARP_F7_DIRECT " +
++                "set too (step 1 or 2). With every direct switch on, more than LARP_F7_DIRECT_MAX_MB (1024 by default) may be asked " +
++                "for; past it the runner keeps copies. Not yet run on the phone: missing geometry or a crash means removing it, which " +
++                "is the way back.",
+             "LARP_F7_DIRECT_PIECES=1",
+         ),
++        // 1.4.22: the runner's half of the memory report's P6 (the app's half, the pressure file, is 1.4.21's) and P2's
++        // two sizes. Facts from the runner's own commits (their variable table); none has run.
++        Preset(
++            "Vodka Legacy f7.5: slower streaming while the phone swaps (back-pressure)",
++            "From 1.4.21 the app writes how hard the phone is swapping to a file once a second, by itself; with this the runner reads " +
++                "it. While the phone swaps in, far textures turn coarser sooner, the streaming pool stops growing and each newly " +
++                "streamed piece waits a few milliseconds. It is not a memory saver: it is meant to keep the game alive and smoother " +
++                "while memory is short, with slower loading; it may also do nothing. The runner's log says each change of level " +
++                "(back-pressure: level N). Needs the f7.5 runner. Not yet run on the phone; removing it is the way back.",
++            "LARP_F7_BACKPRESSURE=1",
++        ),
++        Preset(
++            "Vodka Legacy f7.5: card heaps of 32 MB (less empty space)",
++            "The runner places its own buffers on the card in heaps of 64 MB (128 on a large card), which stand partly empty. With 32 " +
++                "each heap is half as big, so less of it stands empty: 0.1 to 0.3 GB less on paper, not measured. Allowed 8 to 64; " +
++                "a buffer larger than a heap gets memory of its own, as one over 32 MB always did, and smaller heaps mean more of " +
++                "them. Needs the f7.5 runner. Not yet run on the phone; removing it is the way back.",
++            "LARP_CARD_HEAP_MB=32",
++        ),
++        Preset(
++            "Vodka Legacy f7.5: copies of loose memory cut on 1 MB (the riskier one)",
++            "The runner copies the game's loose memory in 4 MB windows, so a small piece the game touches costs a whole window. With " +
++                "1024 the windows are cut on 1 MB: smaller copies. It makes up to four times as many windows and mappings, and this " +
++                "game has hit the phone's mapping limit before: missing or broken geometry, or a stop with a mapping error, means " +
++                "removing it. Allowed 1024, 2048 (the milder step, typed by hand) and 4096. It matters less with LARP_F7_DIRECT on, " +
++                "which uses those windows in place. Needs the f7.5 runner. Not yet run on the phone; removing it is the way back.",
++            "LARP_F7_WINDOW_KB=1024",
++        ),
+     )
+ 
++    /**
++     * Values an Apply changes, one "NAME was A, now B" each: two presets set one variable to different values (direct
++     * memory steps 1 and 2 both set LARP_F7_DIRECT), and the one applied last replaces the other. [before] gives a
++     * name's value now, or null when it is not set.
++     */
++    fun replaced(before: (String) -> String?, set: List<Pair<String, String>>): List<String> =
++        set.mapNotNull { (name, value) -> before(name)?.takeIf { it != value }?.let { "$name was $it, now $value" } }
++
+     fun summary(count: Int, arguments: String): String =
+         (if (count == 0) "no variables" else if (count == 1) "1 variable" else "$count variables") +
+             ", " + (if (arguments.isBlank()) "no arguments" else "arguments set")
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index 528a63c..d6495eb 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -110,9 +110,35 @@ class F7EnvRulesTest {
+         assertEquals("  -keep  spaces ", F7EnvRules.oneLine("  -keep  spaces "))
+     }
+ 
++    @Test
++    fun twoPresetsForOneVariableReplaceEachOther() {
++        // direct memory steps 1 and 2 set one variable: applying one after the other leaves one value, the last, and says so
++        val step1 = F7EnvRules.LARP_PRESETS.first { it.text == "LARP_F7_DIRECT=1" }
++        val step2 = F7EnvRules.LARP_PRESETS.first { it.text == "LARP_F7_DIRECT=2" }
++        val env = com.winlator.core.envvars.EnvVars("WINEDEBUG=-all")
++        fun apply(p: F7EnvRules.Preset): List<String> {
++            val set = F7EnvRules.parse(p.text).set
++            val changed = F7EnvRules.replaced({ if (env.has(it)) env.get(it) else null }, set)
++            set.forEach { (n, v) -> env.put(n, v) }
++            return changed
++        }
++        assertEquals(emptyList<String>(), apply(step1))
++        assertEquals("1", env.get("LARP_F7_DIRECT"))
++        assertEquals(listOf("LARP_F7_DIRECT was 1, now 2"), apply(step2))
++        assertEquals("2", env.get("LARP_F7_DIRECT"))
++        assertEquals(listOf("LARP_F7_DIRECT was 2, now 1"), apply(step1))
++        assertEquals(emptyList<String>(), apply(step1)) // the same value again: nothing replaced
++        val back = com.winlator.core.envvars.EnvVars(env.toString())
++        assertEquals(listOf("WINEDEBUG", "LARP_F7_DIRECT"), back.toList())
++        assertEquals("1", back.get("LARP_F7_DIRECT"))
++        // every other variable is set by one preset only, or by presets that agree
++        val byName = F7EnvRules.LARP_PRESETS.flatMap { F7EnvRules.parse(it.text).set }.groupBy({ it.first }, { it.second })
++        assertEquals(listOf("LARP_F7_DIRECT"), byName.filter { it.value.toSet().size > 1 }.keys.toList())
++    }
++
+     @Test
+     fun everyLarpPresetReadsAsVariablesOnly() {
+-        assertEquals(14, F7EnvRules.LARP_PRESETS.size)
++        assertEquals(18, F7EnvRules.LARP_PRESETS.size)
+         for (p in F7EnvRules.LARP_PRESETS) {
+             val parsed = F7EnvRules.parse(p.text)
+             assertTrue(p.title, parsed.rejected.isEmpty() && parsed.remove.isEmpty() && parsed.set.isNotEmpty())
+@@ -131,17 +157,38 @@ class F7EnvRulesTest {
+         assertEquals(listOf("LARP_WINE_NO_SPARSE" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[8].text).set)
+         assertEquals(listOf("LARP_MESH_EMU_MB" to "4"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[9].text).set)
+         assertEquals(listOf("LARP_STREAM_TOTAL_CAP" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[10].text).set)
+-        // 1.4.20: the runner's direct memory, one switch each, each saying it is untested and how to go back
++        // 1.4.20, corrected in 1.4.22: direct memory step 1 (windows), step 2 (and buffers), the heap, the pieces
+         assertEquals(listOf("LARP_F7_DIRECT" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[11].text).set)
+-        assertEquals(listOf("LARP_F7_DIRECT_HEAP" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[12].text).set)
+-        assertEquals(listOf("LARP_F7_DIRECT_PIECES" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[13].text).set)
+-        for (p in F7EnvRules.LARP_PRESETS.subList(11, 14)) {
++        assertEquals(listOf("LARP_F7_DIRECT" to "2"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[12].text).set)
++        assertEquals(listOf("LARP_F7_DIRECT_HEAP" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[13].text).set)
++        assertEquals(listOf("LARP_F7_DIRECT_PIECES" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[14].text).set)
++        // 1.4.22: back-pressure, smaller card heaps, smaller windows
++        assertEquals(listOf("LARP_F7_BACKPRESSURE" to "1"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[15].text).set)
++        assertEquals(listOf("LARP_CARD_HEAP_MB" to "32"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[16].text).set)
++        assertEquals(listOf("LARP_F7_WINDOW_KB" to "1024"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[17].text).set)
++        for (p in F7EnvRules.LARP_PRESETS.subList(11, 18)) {
+             assertTrue(p.title, p.title.contains("f7.5") && p.note.contains("Not yet run on the phone") && p.note.contains("way back"))
+-            assertTrue(p.title, p.note.contains("on paper, not measured") && !p.note.contains('\u2014'))
++            assertFalse(p.title, p.note.contains('\u2014') || p.title.contains('\u2014'))
+             assertNotNull(F7EnvRules.note(F7EnvRules.parse(p.text).set.single().first))
+         }
++        assertEquals(7, F7EnvRules.LARP_PRESETS.subList(11, 18).map { it.title }.toSet().size)
+         assertTrue(F7EnvRules.LARP_PRESETS[11].note.contains("F7mem1k") && F7EnvRules.LARP_PRESETS[11].note.contains("build 5"))
+-        assertTrue(F7EnvRules.LARP_PRESETS.subList(12, 14).all { it.note.contains("LARP_F7_DIRECT=1") })
++        for (i in listOf(11, 12)) {
++            val n = F7EnvRules.LARP_PRESETS[i].note
++            assertTrue(n, n.contains("LARP_F7_DIRECT_MAX_MB (1024 by default)") && n.contains("title memory used in place") && n.contains("refusal counts"))
++        }
++        assertTrue(F7EnvRules.LARP_PRESETS[12].note.contains("about 650 MB less on paper, not measured") && F7EnvRules.LARP_PRESETS[12].note.contains("replaces step 1"))
++        assertTrue(F7EnvRules.LARP_PRESETS[13].note.contains("174 MB less on paper, not measured"))
++        assertTrue(F7EnvRules.LARP_PRESETS[14].note.contains("600 to 770 MB less on paper, not measured"))
++        assertTrue(F7EnvRules.LARP_PRESETS.subList(13, 15).all { it.note.contains("Needs LARP_F7_DIRECT") && it.note.contains("step 1 or 2") })
++        assertTrue(F7EnvRules.LARP_PRESETS[15].note.contains("not a memory saver") && F7EnvRules.LARP_PRESETS[15].note.contains("1.4.21"))
++        assertTrue(F7EnvRules.LARP_PRESETS[16].note.contains("0.1 to 0.3 GB less on paper, not measured") && F7EnvRules.LARP_PRESETS[16].note.contains("8 to 64"))
++        assertTrue(F7EnvRules.LARP_PRESETS[17].note.contains("riskier") || F7EnvRules.LARP_PRESETS[17].title.contains("riskier"))
++        assertTrue(F7EnvRules.LARP_PRESETS[17].note.contains("1024, 2048") && F7EnvRules.LARP_PRESETS[17].note.contains("LARP_F7_DIRECT on"))
++        // the variables without a preset of their own still say what they do
++        for (name in listOf("LARP_F7_DIRECT_MAX_MB", "LARP_F7_BACKPRESSURE_PACE_MS", F7MemoryRules.PRESSURE_VAR)) assertNotNull(name, F7EnvRules.note(name))
++        assertTrue(F7EnvRules.note("LARP_F7_BACKPRESSURE_PACE_MS")!!.contains("0 to 50 (20 without it)"))
++        assertTrue(F7EnvRules.note("LARP_F7_DIRECT_HEAP")!!.contains("1 or 2"))
+         assertNotNull(F7EnvRules.note("LARP_WINE_NO_SPARSE"))
+         assertNotNull(F7EnvRules.note("WINE_F7_WATCH_BLOCK_KB"))
+         assertNotNull(F7EnvRules.note("F7_NAME_BLOCKS"))
+-- 
+2.43.0
+

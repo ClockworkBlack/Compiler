@@ -1,0 +1,880 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 07:00:00 +0000
+Subject: [PATCH] F7: memory that tells the truth to a LARP runner, and a
+ record when Android ends the app (1.4.10)
+
+A run of 16 Dec lost about 5.5 GB of available memory in 25 s while a LARP
+runner made its pipelines, and the app's last three exits were Android's
+low-memory kills. The runner sizes that work by Windows commit headroom,
+and Wine counted the phone's 20 GB of compressed swap as page file, so the
+runner saw about 24 GB of headroom with 4.5 GB available.
+
+- WINE_F7_MAX_SWAP_MB=0 is set by itself for vodka*.exe and larp*.exe
+  (F7 Wine 7038 reads it; the game's Environment... overrides it), and
+  there is a preset for any other game.
+- A fast memory watch: twice a second, lines only while under 3,000 MB,
+  with the rate of fall, the game's size and memory pressure; background
+  processes are ended again under 1,500 MB when Shizuku is ready.
+- A session Android ended gets its end at the next Play, or when Export
+  AI Diagnostics... lists the sessions: Android's reason, how long it ran,
+  its trace and its last memory lines.
+- Memory... > Memory brake (a test, off by default): pause the game for at
+  most 1.5 s under 600 MB so swap can catch up.
+- The "LARP: low memory" preset also keeps no drawn or world-load
+  pipelines; the summary flags swap counted as page file.
+- Exit times in the trace are UTC.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |  53 +++++-
+ .../java/app/gamenative/f7/F7DiagRules.kt     |  28 ++++
+ app/src/main/java/app/gamenative/f7/F7Env.kt  |   4 +-
+ .../main/java/app/gamenative/f7/F7EnvRules.kt |  18 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 155 +++++++++++++++++-
+ .../java/app/gamenative/f7/F7MemoryRules.kt   | 149 +++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   |   9 +
+ .../java/app/gamenative/f7/F7RunnerRules.kt   |   5 +
+ .../main/java/app/gamenative/f7/F7Session.kt  |   1 +
+ .../java/app/gamenative/f7/F7DiagRulesTest.kt |  18 ++
+ .../java/app/gamenative/f7/F7EnvRulesTest.kt  |  12 +-
+ .../app/gamenative/f7/F7MemoryRulesTest.kt    | 123 ++++++++++++++
+ .../app/gamenative/f7/F7RunnerRulesTest.kt    |  11 ++
+ 14 files changed, 569 insertions(+), 21 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index ca6298d70..640380d45 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 38
+-        versionName = "1.4.9"
++        versionCode = 39
++        versionName = "1.4.10"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index b14e4a6a3..a5729dc76 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -152,14 +152,57 @@ object F7Diag {
+             val appId = launch.substringAfter("appId=", launch).substringBefore(' ')
+             id = F7DiagRules.sessionId(t0Wall, appId, Random.nextInt())
+             val root = sessionsRoot(context) ?: run { id = ""; return }
++            val killed = runCatching { closeOutKilled(context, root, tell = true) }.getOrNull()
+             root.listFiles { f -> f.isDirectory }?.sortedByDescending { it.name }?.drop(KEEP - 1)?.forEach { it.deleteRecursively() }
+             dir = File(root, id).apply { mkdirs() }
+             F7Trace.step(TAG, "session $id: its evidence goes to ${dir?.path}")
+             host("session.begin", "launch" to launch, "app" to context.packageName, "start_utc" to utc(t0Wall))
+             runCatching { F7Memory.exitReasons(context).forEach { host("host.previous_exit", "text" to it) } }
++            if (killed != null) {
++                F7Trace.step("F7 mem", killed)
++                host("host.previous_session", "text" to killed)
++            }
+         }.onFailure { Timber.w(it, "F7 diag: session not started"); id = "" }
+     }
+ 
++    /**
++     * 1.4.10: a session that never reached [sessionEnd], because Android ended the app (or it crashed), gets its end
++     * here: Android's own record of why, how long it had run, and its trace, which is the live file or, once a new
++     * launch has begun, the previous launch's (launch-trace.prev.txt), and was never copied into its folder. It runs
++     * at the next Play ([tell]: the line goes into the new launch's trace) and when Export AI Diagnostics… lists the
++     * sessions with no game running. Returns that line, or null when the last session ended in the ordinary way.
++     */
++    private fun closeOutKilled(context: Context, root: File, tell: Boolean): String? {
++        val last = root.listFiles { f -> f.isDirectory }?.maxByOrNull { it.name } ?: return null
++        val metaFile = File(last, META)
++        val meta = runCatching { JSONObject(metaFile.readText()) }.getOrNull() ?: return null // ended before the game was started
++        if (meta.optString("end_reason").isNotEmpty()) {
++            // Closed out earlier from the export list: the next launch's trace still gets its line, once.
++            if (!tell || !meta.optBoolean("killed") || meta.optBoolean("killed_told")) return null
++            runCatching { metaFile.writeText(meta.put("killed_told", true).toString(1)) }
++            return meta.optString("killed_line").ifEmpty { null }
++        }
++        // Its trace is the live file until the next launch starts, and the previous launch's after that.
++        val traces = F7Trace.folder()?.let { listOf(File(it, "launch-trace.txt"), File(it, "launch-trace.prev.txt")) }.orEmpty()
++        var lines = emptyList<String>()
++        for (f in traces) {
++            val l = f.takeIf { it.isFile }?.let { runCatching { it.readLines() }.getOrNull() } ?: continue
++            if (l.none { it.contains("session ${last.name}:") }) continue
++            lines = l
++            runCatching { f.copyTo(File(last, "launch-trace.txt"), overwrite = true) }
++            break
++        }
++        val end = F7MemoryRules.killedEnd(F7MemoryRules.sessionStartMs(last.name), System.currentTimeMillis(), F7Memory.exits(context))
++        val words = F7MemoryRules.lastWords(lines)
++        val line = F7MemoryRules.killedLine(last.name, end, words)
++        meta.put("end_reason", end.reason).put("duration_ms", end.durationMs).put("killed", true).put("killed_line", line)
++        if (tell) meta.put("killed_told", true)
++        if (words.isNotEmpty()) meta.put("last_words", JSONArray(words))
++        runCatching { metaFile.writeText(meta.toString(1)) }
++        runCatching { File(last, SUMMARY).delete() } // written again, with the end, when it is exported
++        return line
++    }
++
+     private fun closeSession() {
+         gen++
+         watcher?.interrupt()
+@@ -785,7 +828,13 @@ object F7Diag {
+         hostEvents.filter { it["ev"] == "host.trim_memory" }.let { if (it.isNotEmpty()) notes += "Android asked this app to trim memory ${it.size} time(s) (highest level ${it.maxOf { e -> (e["level"] as? Long) ?: 0L }})" }
+         hostEvents.lastOrNull { it["ev"] == "host.heat_power" }?.let { if (((it["thermal_status"] as? Long) ?: 0L) >= 2) notes += "thermal status ${it["thermal_status"]} during the session" }
+         hostEvents.filter { it["ev"] == "host.previous_exit" }.take(2).forEach { e -> e["text"]?.toString()?.takeIf { it.contains("LOW MEMORY") || it.contains("crash") }?.let { notes += "an earlier run of the app ended: $it" } }
+-        val trace = runCatching { (File(d, "launch-trace.txt").takeIf { it.isFile } ?: F7Trace.traceFile())?.readLines().orEmpty() }.getOrDefault(emptyList())
++        // 1.4.10: a session Android ended has its last memory lines in session.json (closeOutKilled)
++        strings("last_words").forEach { notes += "before the end: $it" }
++        hostEvents.lastOrNull { it["ev"] == "host.previous_session" }?.get("text")?.toString()?.let { notes += it.take(700) }
++        // Another session's trace is never this one's: only the running session falls back to the live file.
++        val trace = runCatching {
++            (File(d, "launch-trace.txt").takeIf { it.isFile } ?: F7Trace.traceFile()?.takeIf { d.name == id })?.readLines().orEmpty()
++        }.getOrDefault(emptyList())
+         val console = Ring(File(d, "wine-console.log"), RING_BYTES).tail(60)
+         // The whole log, not its tail: a VKD3D-Proton error at the start is buried by the time a game crashes.
+         val consoleFiles = listOf(File(d, "wine-console.log.1"), File(d, "wine-console.log")).filter { it.isFile }
+@@ -830,6 +879,8 @@ object F7Diag {
+     @JvmStatic
+     fun showExport(context: Context) {
+         val activity = activityOf(context) ?: return
++        // 1.4.10: with no game running, a session Android ended gets its end before it is listed.
++        if (id.isEmpty()) runCatching { sessionsRoot(context)?.let { closeOutKilled(context, it, tell = false) } }
+         val sessions = sessionsRoot(context)?.listFiles { f -> f.isDirectory }?.sortedByDescending { it.name }.orEmpty()
+         if (sessions.isEmpty()) { SnackbarManager.show("No session has been recorded yet: press Play once."); return }
+         AlertDialog.Builder(activity)
+diff --git a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+index 36ee64080..a52922c04 100644
+--- a/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7DiagRules.kt
+@@ -307,6 +307,32 @@ object F7DiagRules {
+         return out.takeLast(max)
+     }
+ 
++    /**
++     * What a program was told about commit (F7 Wine 7038's process.memory fields) when it matters: a program that
++     * sizes its work by "commit headroom" was told of far more than the phone had, because every byte of the phone's
++     * compressed swap counted as page file; or the variable that stops that is set on a Wine too old to read it.
++     * Null when there is nothing to say.
++     */
++    fun commitFlag(memory: List<Map<String, Any?>>, env: Map<String, String>): String? {
++        val asked = env.containsKey(F7MemoryRules.SWAP_VAR)
++        val told = memory.lastOrNull { it["commit_free_mb"] != null }
++        if (told == null) {
++            return if (asked && memory.isNotEmpty()) "${F7MemoryRules.SWAP_VAR} is set, but this Wine does not read it (F7 Wine 7038 or newer does): " +
++                "programs were still told of all the phone's swap as page file" else null
++        }
++        val free = told.n("commit_free_mb") ?: return null
++        val avail = told.n("host_avail_mb") ?: return null
++        val cap = told.s("swap_cap_mb")
++        val exe = told.s("exe")
++        return when {
++            cap == "all" && free - avail >= 4096 -> "**`$exe` was told of $free MB of commit still free while $avail MB of memory was available**: " +
++                "the phone's swap (${told.s("host_swap_mb")} MB, compressed RAM) counted as page file. A program that sizes its work by commit headroom " +
++                "then takes more than Android gives before it ends the app. ${F7MemoryRules.SWAP_VAR}=0 in the game's menu › Environment… counts none of it"
++            cap != "all" -> "`$exe` was told of $free MB of commit still free with $avail MB available (${F7MemoryRules.SWAP_VAR}=$cap: at most that much swap counts as page file)"
++            else -> null
++        }
++    }
++
+     /** ai-summary.md: six sections, at most [MAX_LINES] lines, the verdict first. */
+     @JvmStatic
+     fun summary(input: Input): String {
+@@ -374,6 +400,8 @@ object F7DiagRules {
+                 "(the install of 13 Dec 2026, told of 6 GB, failed within seconds: Unarc.dll, error -11). In the installer's sheet pick Memory 10 GB, " +
+                 "and take a WINE_F7_MAX_PHYS_RAM_MB of 8192 or less out of the container's Environment."
+         }
++        // 1.4.10, F7 Wine 7038: the commit still free a program was told of, against the memory the phone had.
++        commitFlag(memory, input.env)?.let { flags += it }
+         val errorBox = boxes.firstOrNull { isErrorBox(it.s("style"), it.s("caption"), it.s("text")) }
+         val leadUp = beforeError(g)
+         if (errorBox != null) {
+diff --git a/app/src/main/java/app/gamenative/f7/F7Env.kt b/app/src/main/java/app/gamenative/f7/F7Env.kt
+index 92f68d7c9..912246b12 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Env.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Env.kt
+@@ -65,7 +65,7 @@ object F7Env {
+                 "Launch arguments… (now: ${args.ifBlank { "none" }.let { if (it.length > 60) it.take(60) + "…" else it }})",
+                 "Show everything the next Play gets",
+                 "Point S: paths at A:, the game's drive (now: ${sPaths(container)})",
+-                "Presets for LARP runners (vodka.exe, larp.exe)…",
++                "Presets: LARP runners (vodka*.exe, larp*.exe), and swap for any game…",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Variables and launch arguments · ${now(container)}")
+@@ -124,7 +124,7 @@ object F7Env {
+     private fun showPresets(context: Context, activity: Activity, appId: String) {
+         val presets = F7EnvRules.LARP_PRESETS
+         AlertDialog.Builder(activity)
+-            .setTitle("Presets for LARP runners")
++            .setTitle("Presets")
+             .setItems(presets.map { "${it.title}\n${it.text.replace("\n", "  ")}" }.toTypedArray()) { _, which ->
+                 val p = presets[which]
+                 showAdd(context, activity, appId, p.text, "${p.title}: ${p.note}\n\n")
+diff --git a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+index 7c62ba7c8..48e95eeef 100644
+--- a/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7EnvRules.kt
+@@ -65,6 +65,7 @@ object F7EnvRules {
+         "TU_DEBUG" -> "GameNative adds nolrz for a \"gen8\" driver whatever this says, unless Turnip LRZ (F7) is On"
+         "DXVK_FRAME_RATE" -> "GameNative takes this one out before launch: use Frame cap…"
+         "WINEDLLOVERRIDES" -> "one entry here applies to every program of the container"
++        F7MemoryRules.SWAP_VAR -> "set to 0 by itself for a LARP runner (vodka*.exe, larp*.exe); a value typed here is kept. Read by F7 Wine 7038 or newer"
+         else -> null
+     }
+ 
+@@ -72,7 +73,7 @@ object F7EnvRules {
+     class Preset(val title: String, val note: String, val text: String)
+ 
+     /**
+-     * Presets for LARP's console-build runners (vodka.exe is a fork of it). Every name and value is from LARP's own
++     * Presets for LARP's console-build runners (vodka.exe is a fork of it), and one for any game. Every name and value is from LARP's own
+      * docs/environment-variables.md (read 15 Dec 2026, commit d48a918f); whether the fork reads each one is not known.
+      * Nothing is set until the owner applies it, and each can be removed again (Remove variables…).
+      */
+@@ -85,9 +86,18 @@ object F7EnvRules {
+         ),
+         Preset(
+             "LARP: low memory (this phone's 16 GB)",
+-            "Two background compile workers instead of the memory-capped default (each adds about 0.5 GB while it compiles), and " +
+-                "the pipelines that earlier runs drew are not all kept in memory at start (more first-use hitches, less RAM).",
+-            "LARP_PRELOAD_THREADS=low\nLARP_KEEP_DRAWN_PIPELINES=0",
++            "Two background compile workers instead of the memory-capped default (each adds about 0.5 GB while it compiles); " +
++                "the pipelines that earlier runs drew are not all kept in memory at start; and the pipelines the game makes while " +
++                "its world loads are not kept either (LARP keeps up to 1,024 of them by commit headroom). More first-use hitches, " +
++                "a long first frame in the world, less RAM. For a session Android ended with LOW MEMORY.",
++            "LARP_PRELOAD_THREADS=low\nLARP_KEEP_DRAWN_PIPELINES=0\nLARP_KEEP_WORLD_LOAD=0",
++        ),
++        Preset(
++            "Any game: count none of the phone's swap as page file",
++            "Windows programs are told of the phone's compressed swap (about 20 GB with RAM Plus) as page file, so one that sizes its work by " +
++                "\"commit headroom\" believes it has far more than Android gives before it ends the app. With 0 the commit still free is the " +
++                "memory really available. A LARP runner (vodka*.exe, larp*.exe) gets this by itself; needs F7 Wine 7038 or newer.",
++            "WINE_F7_MAX_SWAP_MB=0",
+         ),
+         Preset(
+             "LARP: an earlier stall report",
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 045b932cf..9f8dbe4ee 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -30,6 +30,9 @@ import rikka.shizuku.Shizuku
+  * `am kill-all` ends every cached background process, and `am force-stop` ends the apps the owner ticked, which
+  * then stay stopped until the owner opens them. While playing, `am kill-all` runs again when available RAM falls
+  * under [PRESSURE_MB]. Nothing is disabled or uninstalled; a restart of the phone undoes all of it.
++ *
++ * 1.4.10: a fast watch beside the 30 s line (twice a second, lines only while memory is low: [fastWatch]), an end
++ * for a session Android ended ([F7Diag.begin]), and a brake that is off unless turned on.
+  */
+ object F7Memory {
+     private const val PREFS = "f7_memory"
+@@ -154,13 +157,17 @@ object F7Memory {
+         )
+     }
+ 
+-    /** Why Android ended this app's processes the last few times. */
++    /**
++     * Why Android ended this app's processes the last few times, newest first. Times are UTC since 1.4.10: the
++     * phone's own time would put its time zone into every trace that is shared.
++     */
+     @JvmStatic
+-    fun exitReasons(context: Context): List<String> {
+-        if (Build.VERSION.SDK_INT < 30) return listOf("needs Android 11")
++    fun exits(context: Context): List<F7MemoryRules.Exit> {
++        if (Build.VERSION.SDK_INT < 30) return emptyList()
+         return runCatching {
+             val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+-            am.getHistoricalProcessExitReasons(context.packageName, 0, 4).map { info ->
++            val utc = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm 'UTC'", Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
++            am.getHistoricalProcessExitReasons(context.packageName, 0, 6).map { info ->
+                 val why = when (info.reason) {
+                     1 -> "the app exited"
+                     2 -> "killed by a signal"
+@@ -175,13 +182,22 @@ object F7Memory {
+                     14 -> "frozen"
+                     else -> "reason ${info.reason}"
+                 }
+-                String.format(
+-                    Locale.US, "%tF %<tR %s: %s%s, %d MB in RAM",
+-                    info.timestamp, info.processName, why,
+-                    info.description?.let { " ($it)" } ?: "", info.rss / 1024,
++                F7MemoryRules.Exit(
++                    info.timestamp, info.reason,
++                    String.format(
++                        Locale.US, "%s %s: %s%s, %d MB in RAM",
++                        utc.format(java.util.Date(info.timestamp)), info.processName, why,
++                        info.description?.let { " ($it)" } ?: "", info.rss / 1024,
++                    ),
+                 )
+             }
+-        }.getOrElse { listOf("unread: ${it.javaClass.simpleName}") }
++        }.getOrDefault(emptyList())
++    }
++
++    @JvmStatic
++    fun exitReasons(context: Context): List<String> {
++        if (Build.VERSION.SDK_INT < 30) return listOf("needs Android 11")
++        return exits(context).take(4).map { it.text }
+     }
+ 
+     // ---- made, through Shizuku ----
+@@ -475,8 +491,117 @@ object F7Memory {
+             }
+             runCatching { F7GameMode.start(context) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
+         }, "F7Memory").apply { isDaemon = true }.start()
++        val mine = ++watchGen
++        Thread({ fastWatch(context.applicationContext, mine) }, "F7MemWatch").apply { isDaemon = true }.start()
++    }
++
++    // ---- the fast watch (1.4.10) ----
++
++    private const val KEY_BRAKE = "brake"
++    @Volatile private var watchGen = 0
++    @Volatile private var psiReadable = true
++
++    @JvmStatic fun brakeOn(context: Context) = prefs(context).getBoolean(KEY_BRAKE, false)
++
++    /** The heaviest process of this app's user that is not the app itself: the game. Pid, name, MB in RAM. */
++    private fun game(): Triple<Int, String, Long>? {
++        val own = android.os.Process.myPid()
++        var best: Triple<Int, String, Long>? = null
++        runCatching {
++            File("/proc").listFiles()?.forEach { dir ->
++                val pid = dir.name.toIntOrNull() ?: return@forEach
++                if (pid == own) return@forEach
++                runCatching {
++                    var name = "?"
++                    var r = 0L
++                    File(dir, "status").forEachLine { line ->
++                        when {
++                            line.startsWith("Name:") -> name = line.substringAfter(':').trim()
++                            line.startsWith("VmRSS:") -> r = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0L
++                        }
++                    }
++                    if (r / 1024 > (best?.third ?: 0L)) { best = Triple(pid, name, r / 1024) }
++                }
++            }
++        }
++        return best
++    }
++
++    private fun psi(): String? {
++        if (!psiReadable) return null
++        val text = runCatching { File("/proc/pressure/memory").readText() }.getOrNull()
++        if (text == null) { psiReadable = false; return null }
++        return F7MemoryRules.psi(text)
++    }
++
++    /**
++     * Twice a second for the whole session: nothing is written while memory is plentiful. Under 3,000 MB available
++     * a line every 5 s, under 1,500 MB every 2 s, each with how fast memory falls, so that a session Android ends
++     * leaves its last seconds in the trace (every line is on disk when written). Under 1,500 MB background processes
++     * are ended again when Shizuku is ready. The brake, when turned on in Memory…, pauses the game for at most
++     * 1.5 s under 600 MB so that Android's swap can catch up; three pauses that free nothing end it.
++     */
++    private fun fastWatch(context: Context, mine: Int) {
++        val samples = ArrayDeque<Pair<Long, Long>>()
++        var lastLine = 0L
++        var min = Long.MAX_VALUE
++        var lastBrake = 0L
++        var brakes = 0
++        var misses = 0
++        val brake = brakeOn(context)
++        if (brake) F7Trace.step("F7 mem brake", "armed: under ${F7MemoryRules.BRAKE_MB} MB available the game is paused for at most ${F7MemoryRules.BRAKE_MAX_MS} ms (a test; Memory… turns it off)")
++        while (watchGen == mine) {
++            try { Thread.sleep(F7MemoryRules.SAMPLE_MS) } catch (_: InterruptedException) { return }
++            if (watchGen != mine) return
++            runCatching {
++                val m = mem()
++                val now = android.os.SystemClock.elapsedRealtime()
++                if (m.availableMb <= 0) return@runCatching
++                samples.addLast(now to m.availableMb)
++                while (samples.size > 7) samples.removeFirst() // three seconds
++                if (m.availableMb < min) min = m.availableMb
++                val every = F7MemoryRules.lowEveryMs(m.availableMb)
++                if (every != null && now - lastLine >= every) {
++                    lastLine = now
++                    val g = game()
++                    F7Trace.step("F7 mem low", F7MemoryRules.lowLine(
++                        m.availableMb, m.totalMb, m.swapTotalMb - m.swapFreeMb, m.swapTotalMb,
++                        F7MemoryRules.rateMbPerS(samples.toList()), g?.third ?: 0L, g?.second ?: "?", psi(), min,
++                    ))
++                    val wall = System.currentTimeMillis()
++                    if (m.availableMb < F7MemoryRules.VERY_LOW_MB && wall - lastPressureKill > 20_000 && shell() == Shell.READY) {
++                        lastPressureKill = wall
++                        sh("am kill-all")
++                        F7Trace.step("F7 mem free", "low memory (${m.availableMb} MB available): background processes ended again; now ${mem().availableMb} MB")
++                    }
++                }
++                if (F7MemoryRules.brakes(brake, m.availableMb, now - lastBrake, misses)) {
++                    val g = game() ?: return@runCatching
++                    val began = android.os.SystemClock.elapsedRealtime()
++                    var after = m.availableMb
++                    try {
++                        android.os.Process.sendSignal(g.first, 19) // SIGSTOP
++                        while (android.os.SystemClock.elapsedRealtime() - began < F7MemoryRules.BRAKE_MAX_MS) {
++                            Thread.sleep(100)
++                            after = mem().availableMb
++                            if (after >= F7MemoryRules.BRAKE_RELEASE_MB) break
++                        }
++                    } finally {
++                        android.os.Process.sendSignal(g.first, 18) // SIGCONT, whatever happened
++                    }
++                    lastBrake = android.os.SystemClock.elapsedRealtime()
++                    brakes++
++                    misses = if (F7MemoryRules.brakeHelped(m.availableMb, after)) 0 else misses + 1
++                    F7Trace.step("F7 mem brake", F7MemoryRules.brakeLine(g.first, g.third, lastBrake - began, m.availableMb, after, brakes, misses))
++                }
++            }
++        }
+     }
+ 
++    /** The session is over: the fast watch stops. */
++    @JvmStatic
++    fun sessionEnd() { watchGen++ }
++
+     /** Every 30 s from the perf loop: the line, and a second sweep when RAM runs low. */
+     @JvmStatic
+     fun tick(context: Context) {
+@@ -589,6 +714,7 @@ object F7Memory {
+                 "Game mode: what it would stop now",
+                 "Game mode: give back now (background running, battery whitelist)",
+                 "Game mode by itself when under ${String.format(Locale.US, "%,d", F7GameMode.LOW_MB)} MB is free at Play: ${if (F7GameMode.isAuto(context)) "ON" else "off"}",
++                "Memory brake (a test): pause the game for a moment when under ${F7MemoryRules.BRAKE_MB} MB is free: ${if (brakeOn(context)) "ON" else "off"}",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
+@@ -662,6 +788,17 @@ object F7Memory {
+                                 else "Game mode runs only when you turn it on. A low-memory warning still shows at Play.",
+                             )
+                         }
++                        14 -> {
++                            val on = !brakeOn(context)
++                            prefs(context).edit().putBoolean(KEY_BRAKE, on).apply()
++                            F7Trace.step("F7 mem brake", if (on) "turned on (from the next Play)" else "turned off")
++                            SnackbarManager.show(
++                                if (on) "Memory brake on, from the next Play: when under ${F7MemoryRules.BRAKE_MB} MB is free the game is paused for at most " +
++                                    "1.5 s so the phone's swap can catch up, then goes on. A test: sound stutters during a pause. " +
++                                    "Three pauses in a row that free nothing turn it off for that session."
++                                else "Memory brake off.",
++                            )
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+new file mode 100644
+index 000000000..7b3d986dd
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+@@ -0,0 +1,149 @@
++package app.gamenative.f7
++
++import java.util.Locale
++
++/**
++ * The rules of the memory watch (1.4.10): when a low-memory line is due, when the brake acts, what a session that
++ * Android ended is told at the next launch, and which programs get honest swap figures. No Android classes: tested
++ * outside the phone.
++ *
++ * Why: in the run of 16 Dec 2026 the game took 5.5 GB in its first 25 s and the trace's 30 s line caught one reading
++ * (4,513 MB available) before the pack was made; the three launches before it had each ended with Android's
++ * "LOW MEMORY" and left no line of how fast memory fell.
++ */
++object F7MemoryRules {
++    /** Under this much available RAM the watch writes a line every [LOW_EVERY_MS]. */
++    const val LOW_MB = 3_000L
++    /** Under this much, every [VERY_LOW_EVERY_MS], and background processes are ended again (Shizuku). */
++    const val VERY_LOW_MB = 1_500L
++    const val LOW_EVERY_MS = 5_000L
++    const val VERY_LOW_EVERY_MS = 2_000L
++    const val SAMPLE_MS = 500L
++
++    /** The brake (a test, off unless turned on): under this much available RAM the game is paused for a moment. */
++    const val BRAKE_MB = 600L
++    /** The pause ends when this much is available again, or after [BRAKE_MAX_MS]. */
++    const val BRAKE_RELEASE_MB = 900L
++    const val BRAKE_MAX_MS = 1_500L
++    /** At least this long between two pauses, so the game always runs most of the time. */
++    const val BRAKE_GAP_MS = 2_500L
++    /** A pause that frees less than this did not help; three in a row end the brake for the session. */
++    const val BRAKE_GAIN_MB = 100L
++    const val BRAKE_MISSES = 3
++
++    /** How long until the next low-memory line; null when memory is not low. */
++    @JvmStatic
++    fun lowEveryMs(availableMb: Long): Long? = when {
++        availableMb <= 0 -> null // unread
++        availableMb < VERY_LOW_MB -> VERY_LOW_EVERY_MS
++        availableMb < LOW_MB -> LOW_EVERY_MS
++        else -> null
++    }
++
++    /** MB a second over the samples given (oldest first, [atMs] to MB): negative while memory falls. */
++    @JvmStatic
++    fun rateMbPerS(samples: List<Pair<Long, Long>>): Long {
++        if (samples.size < 2) return 0
++        val (t0, a0) = samples.first()
++        val (t1, a1) = samples.last()
++        return if (t1 <= t0) 0 else (a1 - a0) * 1000 / (t1 - t0)
++    }
++
++    /** Seconds until nothing is available at this rate; null when memory is not falling. */
++    @JvmStatic
++    fun secondsLeft(availableMb: Long, rateMbPerS: Long): Long? = if (rateMbPerS >= 0) null else availableMb / -rateMbPerS
++
++    @JvmStatic
++    fun lowLine(availableMb: Long, totalMb: Long, swapUsedMb: Long, swapTotalMb: Long, rateMbPerS: Long, gameMb: Long, gameName: String, psi: String?, minMb: Long): String {
++        val left = secondsLeft(availableMb, rateMbPerS)
++        return String.format(
++            Locale.US, "available %d of %d MB (%s%d MB/s%s; lowest so far %d), swap used %d of %d MB; the game (%s) holds %d MB%s",
++            availableMb, totalMb, if (rateMbPerS > 0) "+" else "", rateMbPerS,
++            if (left != null && left < 120) ", none left in about $left s at this rate" else "",
++            minMb, swapUsedMb, swapTotalMb, gameName, gameMb,
++            psi?.let { "; pressure: $it" } ?: "",
++        )
++    }
++
++    /** `/proc/pressure/memory` in a few words: "some 12.3% full 4.5% (10 s)"; null when it does not read as that file. */
++    @JvmStatic
++    fun psi(text: String): String? {
++        fun avg10(kind: String) = Regex("(?m)^$kind\\s.*?avg10=([0-9.]+)").find(text)?.groupValues?.get(1)
++        val some = avg10("some") ?: return null
++        return "some $some%" + (avg10("full")?.let { " full $it%" } ?: "") + " (10 s)"
++    }
++
++    /** Whether the brake pauses the game now. */
++    @JvmStatic
++    fun brakes(on: Boolean, availableMb: Long, sinceLastMs: Long, missesInARow: Int): Boolean =
++        on && availableMb in 1 until BRAKE_MB && sinceLastMs >= BRAKE_GAP_MS && missesInARow < BRAKE_MISSES
++
++    @JvmStatic
++    fun brakeHelped(beforeMb: Long, afterMb: Long): Boolean = afterMb - beforeMb >= BRAKE_GAIN_MB
++
++    @JvmStatic
++    fun brakeLine(pid: Int, gameMb: Long, pausedMs: Long, beforeMb: Long, afterMb: Long, count: Int, misses: Int): String =
++        "the game (pid $pid, $gameMb MB) paused ${pausedMs} ms: available $beforeMb -> $afterMb MB (pause $count)" +
++            if (misses >= BRAKE_MISSES) "; $misses pauses in a row freed under $BRAKE_GAIN_MB MB each: the brake is off for this session" else ""
++
++    // ---- a session Android ended ----
++
++    /** The start of a session from its folder's name (yyyyMMdd'T'HHmmss'Z'-…), in ms since 1970 UTC; null if it is no such name. */
++    @JvmStatic
++    fun sessionStartMs(name: String): Long? {
++        val m = Regex("^(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})Z-").find(name) ?: return null
++        val (y, mo, d, h, mi, s) = m.destructured
++        return runCatching {
++            val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"), Locale.US)
++            cal.clear()
++            cal.set(y.toInt(), mo.toInt() - 1, d.toInt(), h.toInt(), mi.toInt(), s.toInt())
++            cal.timeInMillis
++        }.getOrNull()
++    }
++
++    class Exit(val atMs: Long, val reason: Int, val text: String)
++    class KilledEnd(val reason: String, val durationMs: Long, val lowMemory: Boolean)
++
++    /**
++     * The end of a session that never recorded one, from Android's records of why this app's process ended (newest
++     * first). The record that belongs to it is the oldest one after its start and before the next launch.
++     */
++    @JvmStatic
++    fun killedEnd(sessionStartMs: Long?, nextLaunchMs: Long, exits: List<Exit>): KilledEnd {
++        val mine = if (sessionStartMs == null) null else exits.filter { it.atMs in sessionStartMs..nextLaunchMs }.minByOrNull { it.atMs }
++        if (mine == null) return KilledEnd("no end record, and Android has none for it (the app was ended or the phone restarted)", 0, false)
++        return KilledEnd("Android ended the app: ${mine.text}", mine.atMs - (sessionStartMs ?: mine.atMs), mine.reason == 3)
++    }
++
++    /** The trace's last words on memory before an end: its last memory lines, its last perf line, oldest first. */
++    @JvmStatic
++    fun lastWords(trace: List<String>, max: Int = 4): List<String> {
++        val mem = trace.filter { it.contains("] F7 mem low:") || it.contains("] F7 mem brake:") || (it.contains("] F7 mem:") && it.contains("available ")) }.takeLast(max)
++        val perf = trace.lastOrNull { it.contains("] F7 perf:") }
++        return (mem + listOfNotNull(perf)).map { it.trim() }
++    }
++
++    @JvmStatic
++    fun killedLine(session: String, end: KilledEnd, lastWords: List<String>): String =
++        "the last session ($session) recorded no end: ${end.reason}" +
++            (if (end.durationMs > 0) ", ${end.durationMs / 1000} s after its start" else "") +
++            (if (lastWords.isEmpty()) "" else "; its last lines: " + lastWords.joinToString(" | ") { it.take(260) }) +
++            (if (end.lowMemory) ". Android ended it for lack of memory: Memory… in the game's menu has what can be freed, and its Export AI Diagnostics… now lists that session with this end" else "")
++
++    // ---- honest swap figures for programs that size themselves by commit ----
++
++    const val SWAP_VAR = "WINE_F7_MAX_SWAP_MB"
++
++    /** LARP and its forks' runners by their program's name: vodka.exe, vodka-legacy.exe, larp.exe, larp_x.exe. */
++    @JvmStatic
++    fun isLarpName(program: String): Boolean = Regex("^(vodka|larp)([-_.][\\w.-]*)?\\.exe$", RegexOption.IGNORE_CASE).matches(program)
++
++    /**
++     * The value to give [SWAP_VAR] at this launch, or null to leave the environment alone: a LARP runner sizes its
++     * pipeline work by Windows commit headroom, and the phone's compressed swap is not headroom (F7 Wine 7038, patch
++     * 0034). The container's own value, even an empty one, wins.
++     */
++    @JvmStatic
++    fun swapDefault(program: String, env: Map<String, String>): String? =
++        if (env.containsKey(SWAP_VAR) || !isLarpName(program)) null else "0"
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index 7283ef064..d104619b4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -69,6 +69,15 @@ object F7Runner {
+             cleanDumps(container, env)
+             runCatching { pipelineCache(container, env) }
+                 .onFailure { F7Trace.step("F7 cache", "not checked: ${it.message ?: it.javaClass.simpleName}") }
++            // 1.4.10: a LARP runner sizes its pipeline work by Windows commit headroom; the phone's compressed swap is
++            // not headroom, and counted as page file it hid the low memory from the runner until Android ended the app.
++            F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { name ->
++                F7MemoryRules.swapDefault(name, env)?.let { name to it }
++            }?.let { (name, value) ->
++                envVars.put(F7MemoryRules.SWAP_VAR, value)
++                F7Trace.step("F7 mem", "${F7MemoryRules.SWAP_VAR}=$value for $name: none of the phone's swap is counted as page file, so the commit still free " +
++                    "that the runner reads is the memory really available (F7 Wine 7038 or newer; an older Wine ignores it; the game's menu › Environment… overrides it)")
++            }
+             val win = F7RunnerRules.programPath(guestExecutable.orEmpty()) ?: return
+             val exe = unixOf(container, win) ?: return
+             val exeDir = exe.parentFile ?: return
+diff --git a/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+index 35f05d791..3e5a1ed33 100644
+--- a/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7RunnerRules.kt
+@@ -110,6 +110,11 @@ object F7RunnerRules {
+         return Regex("([A-Za-z]:\\\\\\S+\\.exe)", RegexOption.IGNORE_CASE).findAll(guestExecutable).lastOrNull()?.groupValues?.get(1)
+     }
+ 
++    /** The file names of every X:\… .exe path in a launch line, quoted or bare, in order: a runner's own, then the program it runs. */
++    fun programNames(guestExecutable: String): List<String> =
++        Regex("([A-Za-z]:\\\\[^\"*?<>|]+?\\.exe)(?=[\"\\s]|$)", RegexOption.IGNORE_CASE).findAll(guestExecutable)
++            .map { it.groupValues[1].substringAfterLast('\\') }.toList()
++
+     /** Whether a launch is a runner's that loads FidelityFX DLLs: LARP's variable, its program, or a FidelityFX loader beside it. */
+     fun isRunner(env: Map<String, String>, programName: String, besideProgram: List<String>): Boolean =
+         env["LARP_FSR_PATH"].orEmpty().isNotBlank() || programName.equals("vodka.exe", ignoreCase = true) ||
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index 130cf7853..0e5318949 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -76,6 +76,7 @@ object F7Session {
+         perfThread?.interrupt()
+         perfThread = null
+         runCatching { F7Run.stop() }
++        runCatching { F7Memory.sessionEnd() }
+         runCatching { F7GameMode.end(why) }
+         appContext?.let { c -> runCatching { F7PlayService.stop(c) } }
+     }
+diff --git a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+index 963981f29..ed8545889 100644
+--- a/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7DiagRulesTest.kt
+@@ -583,4 +583,22 @@ class F7DiagRulesTest {
+         assertTrue(short.toString(), short.contains("Its first 10 lines:"))
+         assertFalse(F7DiagRules.guestStdoutSection(F7DiagRules.GuestStdout(100, false, List(50) { "l$it" }), false).any { it.startsWith("Its first") })
+     }
++
++    @Test
++    fun theCommitFlagSaysWhenSwapCountedAsPageFile() {
++        val told = ev("ev" to "process.memory", "exe" to "vodka-legacy.exe", "host_phys_mb" to 15102L, "host_avail_mb" to 4513L,
++            "commit_free_mb" to 24183L, "swap_cap_mb" to "all", "host_swap_mb" to 20479L)
++        val flag = F7DiagRules.commitFlag(listOf(told), emptyMap())
++        assertNotNull(flag)
++        assertTrue(flag!!, flag.contains("24183 MB of commit still free while 4513 MB") && flag.contains("WINE_F7_MAX_SWAP_MB=0"))
++        // with the limit the line only states what was told
++        val honest = F7DiagRules.commitFlag(listOf(told + ("commit_free_mb" to 4513L) + ("swap_cap_mb" to "0")), mapOf("WINE_F7_MAX_SWAP_MB" to "0"))
++        assertTrue(honest!!, honest.contains("4513 MB of commit still free with 4513 MB available") && !honest.contains("**"))
++        // an older Wine has no such fields: said only when the variable was set for it
++        val old = ev("ev" to "process.memory", "exe" to "vodka-legacy.exe", "host_phys_mb" to 15102L, "host_avail_mb" to 4513L)
++        assertNull(F7DiagRules.commitFlag(listOf(old), emptyMap()))
++        assertTrue(F7DiagRules.commitFlag(listOf(old), mapOf("WINE_F7_MAX_SWAP_MB" to "0"))!!.contains("does not read it"))
++        // a little swap counted is nothing to flag
++        assertNull(F7DiagRules.commitFlag(listOf(told + ("commit_free_mb" to 6000L)), emptyMap()))
++    }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+index fa80abd87..17c3d789e 100644
+--- a/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7EnvRulesTest.kt
+@@ -2,6 +2,7 @@ package app.gamenative.f7
+ 
+ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
+ import org.junit.Assert.assertNull
+ import org.junit.Assert.assertTrue
+ import org.junit.Test
+@@ -111,12 +112,17 @@ class F7EnvRulesTest {
+ 
+     @Test
+     fun everyLarpPresetReadsAsVariablesOnly() {
+-        assertEquals(4, F7EnvRules.LARP_PRESETS.size)
++        assertEquals(5, F7EnvRules.LARP_PRESETS.size)
+         for (p in F7EnvRules.LARP_PRESETS) {
+             val parsed = F7EnvRules.parse(p.text)
+             assertTrue(p.title, parsed.rejected.isEmpty() && parsed.remove.isEmpty() && parsed.set.isNotEmpty())
+-            assertTrue(p.title, parsed.set.all { it.first.startsWith("LARP_") })
++            assertTrue(p.title, parsed.set.all { it.first.startsWith("LARP_") || it.first == F7MemoryRules.SWAP_VAR })
+         }
+-        assertEquals(listOf("LARP_PRELOAD_THREADS" to "low", "LARP_KEEP_DRAWN_PIPELINES" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[1].text).set)
++        assertEquals(
++            listOf("LARP_PRELOAD_THREADS" to "low", "LARP_KEEP_DRAWN_PIPELINES" to "0", "LARP_KEEP_WORLD_LOAD" to "0"),
++            F7EnvRules.parse(F7EnvRules.LARP_PRESETS[1].text).set,
++        )
++        assertEquals(listOf("WINE_F7_MAX_SWAP_MB" to "0"), F7EnvRules.parse(F7EnvRules.LARP_PRESETS[2].text).set)
++        assertNotNull(F7EnvRules.note("WINE_F7_MAX_SWAP_MB"))
+     }
+ }
+diff --git a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+new file mode 100644
+index 000000000..1638417e2
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+@@ -0,0 +1,123 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7MemoryRulesTest {
++    @Test
++    fun linesComeOnlyWhileMemoryIsLowAndFasterWhenVeryLow() {
++        assertNull(F7MemoryRules.lowEveryMs(9_999))
++        assertNull(F7MemoryRules.lowEveryMs(3_000))
++        assertEquals(5_000L, F7MemoryRules.lowEveryMs(2_999))
++        assertEquals(2_000L, F7MemoryRules.lowEveryMs(1_499))
++        assertNull(F7MemoryRules.lowEveryMs(0)) // unread
++    }
++
++    @Test
++    fun theRateIsOverTheWholeWindow() {
++        // the run of 16 Dec: 9,999 MB at Play, 4,513 MB 25 s later
++        assertEquals(-219L, F7MemoryRules.rateMbPerS(listOf(0L to 9_999L, 25_000L to 4_513L)))
++        assertEquals(0L, F7MemoryRules.rateMbPerS(listOf(0L to 5_000L)))
++        assertEquals(0L, F7MemoryRules.rateMbPerS(listOf(5L to 5_000L, 5L to 4_000L)))
++        assertEquals(20L, F7MemoryRules.secondsLeft(4_400, -220))
++        assertNull(F7MemoryRules.secondsLeft(4_400, 0))
++        assertNull(F7MemoryRules.secondsLeft(4_400, 50))
++    }
++
++    @Test
++    fun theLowLineSaysHowLongIsLeft() {
++        val line = F7MemoryRules.lowLine(1_400, 15_102, 2_100, 20_479, -200, 7_300, "main", "some 12.30% full 4.50% (10 s)", 1_400)
++        assertEquals(
++            "available 1400 of 15102 MB (-200 MB/s, none left in about 7 s at this rate; lowest so far 1400), swap used 2100 of 20479 MB; " +
++                "the game (main) holds 7300 MB; pressure: some 12.30% full 4.50% (10 s)",
++            line,
++        )
++        val calm = F7MemoryRules.lowLine(2_500, 15_102, 800, 20_479, 12, 6_000, "main", null, 2_300)
++        assertTrue(calm, calm.contains("(+12 MB/s; lowest so far 2300)") && !calm.contains("pressure"))
++    }
++
++    @Test
++    fun pressureIsReadFromTheKernelsFile() {
++        val text = "some avg10=12.30 avg60=4.00 avg300=1.00 total=123456\nfull avg10=4.50 avg60=1.00 avg300=0.20 total=6543\n"
++        assertEquals("some 12.30% full 4.50% (10 s)", F7MemoryRules.psi(text))
++        assertNull(F7MemoryRules.psi("Permission denied"))
++    }
++
++    @Test
++    fun theBrakeActsOnlyWhenOnLowAndNotTooOften() {
++        assertFalse(F7MemoryRules.brakes(false, 300, 60_000, 0))
++        assertTrue(F7MemoryRules.brakes(true, 300, 60_000, 0))
++        assertFalse(F7MemoryRules.brakes(true, 600, 60_000, 0))
++        assertFalse(F7MemoryRules.brakes(true, 0, 60_000, 0)) // unread
++        assertFalse(F7MemoryRules.brakes(true, 300, 2_000, 0)) // the game must run most of the time
++        assertFalse(F7MemoryRules.brakes(true, 300, 60_000, 3)) // three pauses freed nothing
++        assertTrue(F7MemoryRules.brakeHelped(500, 600))
++        assertFalse(F7MemoryRules.brakeHelped(500, 560))
++        assertTrue(F7MemoryRules.brakeLine(321, 7_000, 1_500, 500, 520, 3, 3).endsWith("the brake is off for this session"))
++        assertEquals("the game (pid 321, 7000 MB) paused 800 ms: available 500 -> 910 MB (pause 1)", F7MemoryRules.brakeLine(321, 7_000, 800, 500, 910, 1, 0))
++    }
++
++    @Test
++    fun aSessionsStartIsReadFromItsName() {
++        assertEquals(1_797_394_120_000L, F7MemoryRules.sessionStartMs("20261216T040840Z-CUSTOM_GAME_68739875-gl1u"))
++        assertNull(F7MemoryRules.sessionStartMs("something-else"))
++    }
++
++    @Test
++    fun theEndOfAKilledSessionIsAndroidsRecordAfterItsStart() {
++        val start = 1_797_394_120_000L
++        val exits = listOf(
++            F7MemoryRules.Exit(start + 251_000, 3, "2026-12-16 04:12 UTC app.gamenative.f7: LOW MEMORY, 163 MB in RAM"),
++            F7MemoryRules.Exit(start - 300_000, 3, "an earlier one"),
++        )
++        val end = F7MemoryRules.killedEnd(start, start + 400_000, exits)
++        assertTrue(end.lowMemory)
++        assertEquals(251_000L, end.durationMs)
++        assertTrue(end.reason.startsWith("Android ended the app: 2026-12-16 04:12 UTC"))
++        // no record after the start: said, and not another session's record
++        val none = F7MemoryRules.killedEnd(start, start + 400_000, exits.drop(1))
++        assertFalse(none.lowMemory)
++        assertTrue(none.reason.startsWith("no end record"))
++        // a record from after the next launch is not this session's
++        assertFalse(F7MemoryRules.killedEnd(start, start + 100_000, exits).lowMemory)
++        val crash = F7MemoryRules.killedEnd(start, start + 400_000, listOf(F7MemoryRules.Exit(start + 9_000, 5, "native crash")))
++        assertFalse(crash.lowMemory)
++        assertEquals("Android ended the app: native crash", crash.reason)
++    }
++
++    @Test
++    fun theLastWordsAreTheLastMemoryLinesAndThePerfLine() {
++        val trace = listOf(
++            "[   0.430] F7 mem: last exits: none recorded",
++            "[   0.465] F7 mem: at start: available 8737 of 15102 MB, swap used 1248 of 20479 MB",
++            "[  30.672] F7 mem: available 4513 of 15102 MB, swap used 809 of 20479 MB",
++            "[  30.674] F7 perf: fps 0.0 cpu 36%",
++            "[  41.100] F7 mem low: available 2400 of 15102 MB (-210 MB/s)",
++            "[  46.100] F7 mem low: available 1300 of 15102 MB (-220 MB/s)",
++            "[  47.000] F7 mem brake: the game (pid 9, 7000 MB) paused 800 ms",
++        )
++        val words = F7MemoryRules.lastWords(trace, 3)
++        assertEquals(4, words.size)
++        assertTrue(words[0].contains("available 2400"))
++        assertTrue(words[2].contains("F7 mem brake"))
++        assertTrue(words[3].contains("F7 perf"))
++        val end = F7MemoryRules.KilledEnd("Android ended the app: LOW MEMORY", 51_000, true)
++        val line = F7MemoryRules.killedLine("20261216T040840Z-X-gl1u", end, words)
++        assertTrue(line, line.startsWith("the last session (20261216T040840Z-X-gl1u) recorded no end: Android ended the app: LOW MEMORY, 51 s after its start; its last lines: "))
++        assertTrue(line, line.contains("for lack of memory"))
++        assertFalse(F7MemoryRules.killedLine("s", F7MemoryRules.KilledEnd("no end record", 0, false), emptyList()).contains("its last lines"))
++    }
++
++    @Test
++    fun larpRunnersGetHonestSwapFiguresUnlessTheContainerSaysOtherwise() {
++        for (name in listOf("vodka.exe", "vodka-legacy.exe", "VODKA-LEGACY.EXE", "larp.exe", "larp_x64.exe", "vodka.amd.exe")) assertTrue(name, F7MemoryRules.isLarpName(name))
++        for (name in listOf("game_scarlett_master.exe", "GTA5.exe", "vodkabar.exe", "larper.exe", "vodka.dll", "winhandler.exe")) assertFalse(name, F7MemoryRules.isLarpName(name))
++        assertEquals("0", F7MemoryRules.swapDefault("vodka-legacy.exe", emptyMap()))
++        assertNull(F7MemoryRules.swapDefault("vodka-legacy.exe", mapOf("WINE_F7_MAX_SWAP_MB" to "4096")))
++        assertNull(F7MemoryRules.swapDefault("vodka-legacy.exe", mapOf("WINE_F7_MAX_SWAP_MB" to "")))
++        assertNull(F7MemoryRules.swapDefault("GTA5.exe", emptyMap()))
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+index f36f58f2f..38fcb3abb 100644
+--- a/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7RunnerRulesTest.kt
+@@ -100,4 +100,15 @@ class F7RunnerRulesTest {
+         assertTrue(F7RunnerRules.preflightLine(0, 2).contains("2 runtime DLL note(s)"))
+         assertTrue("msvcp140_2.dll" in F7RunnerRules.optionalRuntimes && "msvcp140_2.dll" !in F7RunnerRules.runtimes)
+     }
++
++    @Test
++    fun everyProgramOfALaunchLineIsNamed() {
++        assertEquals(
++            listOf("vodka-legacy.exe", "game_scarlett_master.exe"),
++            F7RunnerRules.programNames("winhandler.exe \"A:\\vodka-legacy-vodka-patch\\vodka-legacy.exe\" run \"A:\\game\\game_scarlett_master.exe\" --execute --console series-s"),
++        )
++        assertEquals(listOf("GTA5.exe"), F7RunnerRules.programNames("A:\\Grand Theft Auto V\\GTA5.exe -windowed"))
++        assertEquals(listOf("x.exe"), F7RunnerRules.programNames("winhandler.exe \"C:\\Program Files\\My Game\\x.exe\""))
++        assertTrue(F7RunnerRules.programNames("winhandler.exe").isEmpty())
++    }
+ }
+-- 
+2.43.0
+

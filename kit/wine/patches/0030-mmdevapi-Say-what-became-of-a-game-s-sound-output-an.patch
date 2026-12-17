@@ -1,0 +1,817 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 16:00:00 +0000
+Subject: [PATCH] mmdevapi: Say what became of a game's sound output, and no
+ device error from BeginUpdatingAudioObjects (F7 builds)
+
+A game that loses its sound output under Wine leaves no trace: mmdevapi reports its
+failures only on debug channels that are off. One title (an Xbox port run by a recompiler)
+then fills its own audio command buffer until it breaks, about 15 s in, with nothing in any
+log to say which audio call went wrong. A minidump of that break showed no running Wine
+audio stream at all (no audio_client_timer thread).
+
+The event log (kernelbase's F7DiagWriteEvent) now gets "audio." events from mmdevapi:
+the driver picked, each IMMDevice::Activate with its interface, each IAudioClient
+Initialize, Start, Stop and release, the first refusals of a render buffer, and every
+ISpatialAudioClient and render-stream call with its parameters and result. The calls a
+title makes every period (BeginUpdatingAudioObjects, EndUpdatingAudioObjects) are written
+the first times and then when their result changes. kernelbase keeps "audio." events past a
+process's event limit.
+
+One change of behaviour: when the device's buffer still holds the earlier periods,
+BeginUpdatingAudioObjects handed the title the device's AUDCLNT_E_BUFFER_TOO_LARGE. It now
+gives an update of no frames, so the title submits nothing that period and asks again.
+WINE_F7_AUDIO_STRICT=1 gives Wine's own answer back.
+---
+ dlls/kernelbase/f7diag.c         |   5 +-
+ dlls/mmdevapi/client.c           |  31 +++++-
+ dlls/mmdevapi/devenum.c          |  17 +++
+ dlls/mmdevapi/main.c             |  66 +++++++++++
+ dlls/mmdevapi/mmdevapi_private.h |   5 +
+ dlls/mmdevapi/spatialaudio.c     | 183 ++++++++++++++++++++++++++++---
+ 6 files changed, 289 insertions(+), 18 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 52a7ee7..c5516ae 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -424,8 +424,9 @@ static BOOL f7diag_tier0( const char *event )
+     unsigned int i;
+ 
+     for (i = 0; i < ARRAY_SIZE(names); i++) if (!strcmp( event, names[i] )) return TRUE;
+-    /* what the pick-up of a setup did must not be lost to a process that has said much already */
+-    return !strncmp( event, "resume.", 7 );
++    /* what the pick-up of a setup did must not be lost to a process that has said much already;
++     * nor what became of a game's sound output (mmdevapi's "audio." events limit themselves) */
++    return !strncmp( event, "resume.", 7 ) || !strncmp( event, "audio.", 6 );
+ }
+ 
+ static void f7diag_write( const char *source, const char *event, const char *format, va_list args )
+diff --git a/dlls/mmdevapi/client.c b/dlls/mmdevapi/client.c
+index 92a33fe..7f90fa9 100644
+--- a/dlls/mmdevapi/client.c
++++ b/dlls/mmdevapi/client.c
+@@ -781,6 +781,9 @@ static ULONG WINAPI client_Release(IAudioClient3 *iface)
+     TRACE("(%p) Refcount now %lu\n", This, ref);
+ 
+     if (!ref) {
++        if (This->stream)
++            f7_audio_event("client.release", "\"client\":\"%p\",\"flow\":%d,\"timer\":%d", This, (int)This->dataflow,
++                           This->timer_thread != NULL);
+         IAudioClient3_Stop(iface);
+         IMMDevice_Release(This->parent);
+         IUnknown_Release(This->marshal);
+@@ -808,12 +811,22 @@ static HRESULT WINAPI client_Initialize(IAudioClient3 *iface, AUDCLNT_SHAREMODE
+                                  const WAVEFORMATEX *fmt, const GUID *sessionguid)
+ {
+     struct audio_client *This = impl_from_IAudioClient3(iface);
++    HRESULT hr;
+ 
+     TRACE("(%p)->(%x, %lx, %s, %s, %p, %s)\n", This, mode, flags, wine_dbgstr_longlong(duration),
+                                                wine_dbgstr_longlong(period), fmt,
+                                                debugstr_guid(sessionguid));
+ 
+-    return stream_init(This, TRUE, mode, flags, duration, period, fmt, sessionguid);
++    hr = stream_init(This, TRUE, mode, flags, duration, period, fmt, sessionguid);
++    /* F7 builds: every stream a program opens, with its result (see f7_audio_event) */
++    if (fmt)
++        f7_audio_event("client.initialize", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"flow\":%d,\"mode\":%d,\"flags\":\"0x%lx\","
++                       "\"duration\":%lu,\"period\":%lu,\"tag\":\"0x%x\",\"channels\":%u,\"rate\":%lu,\"bits\":%u",
++                       This, hr, (int)This->dataflow, (int)mode, flags, (ULONG)duration, (ULONG)period,
++                       fmt->wFormatTag, fmt->nChannels, fmt->nSamplesPerSec, fmt->wBitsPerSample);
++    else
++        f7_audio_event("client.initialize", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"note\":\"no format\"", This, hr);
++    return hr;
+ }
+ 
+ static HRESULT WINAPI client_GetBufferSize(IAudioClient3 *iface, UINT32 *out)
+@@ -982,11 +995,14 @@ static HRESULT WINAPI client_Start(IAudioClient3 *iface)
+ 
+     if (!This->stream) {
+         sessions_unlock();
++        f7_audio_event("client.start", "\"client\":\"%p\",\"hr\":\"0x%08lx\"", This, AUDCLNT_E_NOT_INITIALIZED);
+         return AUDCLNT_E_NOT_INITIALIZED;
+     }
+ 
+     params.stream = This->stream;
+     wine_unix_call(start, &params);
++    f7_audio_event("client.start", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"timer\":%d", This, params.result,
++                   This->timer_thread != NULL);
+ 
+     if (SUCCEEDED(params.result) && !This->timer_thread) {
+         if ((This->timer_thread = CreateThread(NULL, 0, timer_loop_func, This, 0, NULL)))
+@@ -1015,6 +1031,9 @@ static HRESULT WINAPI client_Stop(IAudioClient3 *iface)
+     params.stream = This->stream;
+ 
+     wine_unix_call(stop, &params);
++    /* F7 builds: S_FALSE (1) is a stop of a stream that was not running, as at its release */
++    if (params.result != S_FALSE)
++        f7_audio_event("client.stop", "\"client\":\"%p\",\"hr\":\"0x%08lx\"", This, params.result);
+ 
+     return params.result;
+ }
+@@ -1533,6 +1552,16 @@ static HRESULT WINAPI render_GetBuffer(IAudioRenderClient *iface, UINT32 frames,
+ 
+     wine_unix_call(get_render_buffer, &params);
+ 
++    /* F7 builds: the first 16 refusals of a render buffer in the process, then every 4096th */
++    if (FAILED(params.result)) {
++        static LONG fails;
++        LONG n = InterlockedIncrement(&fails);
++
++        if (n <= 16 || !(n % 4096))
++            f7_audio_event("render.get_buffer", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"frames\":%u,\"fails\":%ld",
++                           This, params.result, frames, n);
++    }
++
+     return params.result;
+ }
+ 
+diff --git a/dlls/mmdevapi/devenum.c b/dlls/mmdevapi/devenum.c
+index 7fd518d..dbecf6c 100644
+--- a/dlls/mmdevapi/devenum.c
++++ b/dlls/mmdevapi/devenum.c
+@@ -1031,6 +1031,23 @@ static HRESULT WINAPI MMDevice_Activate(IMMDevice *iface, REFIID riid, DWORD cls
+     if (FAILED(hr))
+         *ppv = NULL;
+ 
++    /* F7 builds: which interface a program asked the device for, the first 64 times and
++     * whenever it fails (see f7_audio_event) */
++    {
++        static LONG calls;
++        LONG n = InterlockedIncrement(&calls);
++
++        if (n <= 64 || FAILED(hr))
++            f7_audio_event("device.activate", "\"interface\":\"%s\",\"hr\":\"0x%08lx\",\"flow\":%d,\"n\":%ld",
++                    IsEqualIID(riid, &IID_ISpatialAudioClient) ? "ISpatialAudioClient" :
++                    IsEqualIID(riid, &IID_IAudioClient) ? "IAudioClient" :
++                    IsEqualIID(riid, &IID_IAudioClient2) ? "IAudioClient2" :
++                    IsEqualIID(riid, &IID_IAudioClient3) ? "IAudioClient3" :
++                    IsEqualIID(riid, &IID_IAudioEndpointVolume) || IsEqualIID(riid, &IID_IAudioEndpointVolumeEx) ? "IAudioEndpointVolume" :
++                    IsEqualIID(riid, &IID_IAudioSessionManager) || IsEqualIID(riid, &IID_IAudioSessionManager2) ? "IAudioSessionManager" :
++                    debugstr_guid(riid), hr, (int)This->flow, n);
++    }
++
+     TRACE("Returning %08lx\n", hr);
+     return hr;
+ }
+diff --git a/dlls/mmdevapi/main.c b/dlls/mmdevapi/main.c
+index 66a6327..8a567aa 100644
+--- a/dlls/mmdevapi/main.c
++++ b/dlls/mmdevapi/main.c
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include <stdarg.h>
++#include <stdio.h>
+ #include <wchar.h>
+ 
+ #include "ntstatus.h"
+@@ -25,6 +26,7 @@
+ #define WIN32_NO_STATUS
+ #include "windef.h"
+ #include "winbase.h"
++#include "winnls.h"
+ #include "wingdi.h"
+ 
+ #include "ole2.h"
+@@ -70,6 +72,59 @@ static const char *get_priority_string(int prio)
+     return "Invalid";
+ }
+ 
++/* F7 builds: Wine's audio code says what went wrong only on debug channels that are off, so
++ * a game that loses its sound output leaves no trace. These lines go to the F7 event log
++ * (kernelbase's F7DiagWriteEvent, the session's session-events.jsonl) as "audio." events of
++ * source "mmdevapi": each set-up call with its result, and the calls made every period only
++ * when their result changes. Nothing is written when the event log is off. */
++void f7_audio_event(const char *event, const char *format, ...)
++{
++    static void (WINAPI *write_event)(const char *, const char *, const char *);
++    static LONG state;  /* 0 unknown, 1 on, 2 off */
++    DWORD last_error = GetLastError();
++    char detail[512], name[64];
++    va_list args;
++
++    if(state == 2) return;
++    if(!state){
++        HMODULE kernelbase = GetModuleHandleW(L"kernelbase.dll");
++
++        if(kernelbase) write_event = (void *)GetProcAddress(kernelbase, "F7DiagWriteEvent");
++        state = write_event ? 1 : 2;
++        if(!write_event){
++            SetLastError(last_error);
++            return;
++        }
++    }
++
++    detail[0] = 0;
++    if(format){
++        va_start(args, format);
++        vsnprintf(detail, sizeof(detail), format, args);
++        va_end(args);
++        detail[sizeof(detail) - 1] = 0;
++    }
++    snprintf(name, sizeof(name), "audio.%s", event);
++    name[sizeof(name) - 1] = 0;
++    write_event("mmdevapi", name, detail);
++    SetLastError(last_error);
++}
++
++/* WINE_F7_AUDIO_STRICT=1 keeps Wine's own answers where an F7 build eases one (see
++ * SAORS_BeginUpdatingAudioObjects). */
++BOOL f7_audio_strict(void)
++{
++    static LONG state;  /* 0 unknown, 1 strict, 2 eased */
++
++    if(!state){
++        WCHAR value[8];
++        DWORD len = GetEnvironmentVariableW(L"WINE_F7_AUDIO_STRICT", value, ARRAY_SIZE(value));
++
++        state = (len && len < ARRAY_SIZE(value) && value[0] == '1' && !value[1]) ? 1 : 2;
++    }
++    return state == 1;
++}
++
+ static BOOL load_driver(const WCHAR *name, DriverFuncs *driver)
+ {
+     NTSTATUS status;
+@@ -196,6 +251,17 @@ static BOOL WINAPI init_driver(INIT_ONCE *once, void *param, void **context)
+             "Maybe check dependencies with WINEDEBUG=warn+module.\n",
+             wine_dbgstr_w(driver_list));
+ 
++    {
++        char list[64], picked[64], midi[64];
++
++        WideCharToMultiByte(CP_ACP, 0, driver_list, -1, list, sizeof(list), NULL, NULL);
++        WideCharToMultiByte(CP_ACP, 0, drvs.module ? drvs.module_name : L"", -1, picked, sizeof(picked), NULL, NULL);
++        WideCharToMultiByte(CP_ACP, 0, midi_driver.module ? midi_driver.module_name : L"", -1, midi, sizeof(midi), NULL, NULL);
++        list[sizeof(list) - 1] = picked[sizeof(picked) - 1] = midi[sizeof(midi) - 1] = 0;
++        f7_audio_event("driver", "\"list\":\"%s\",\"picked\":\"%s\",\"priority\":%d,\"midi\":\"%s\"",
++                list, picked, drvs.module ? (int)drvs.priority : -1, midi);
++    }
++
+     return drvs.module != 0;
+ }
+ 
+diff --git a/dlls/mmdevapi/mmdevapi_private.h b/dlls/mmdevapi/mmdevapi_private.h
+index 672d901..81b344c 100644
+--- a/dlls/mmdevapi/mmdevapi_private.h
++++ b/dlls/mmdevapi/mmdevapi_private.h
+@@ -125,6 +125,11 @@ extern HRESULT AudioEndpointVolume_Create(MMDevice *parent, IAudioEndpointVolume
+ extern HRESULT AudioSessionManager_Create(IMMDevice *device, IAudioSessionManager2 **ppv);
+ extern HRESULT SpatialAudioClient_Create(IMMDevice *device, ISpatialAudioClient **out);
+ 
++/* F7 builds: one line in the event log (kernelbase's F7DiagWriteEvent) for an audio call;
++ * format gives JSON members. f7_audio_strict() is TRUE when WINE_F7_AUDIO_STRICT is 1. */
++extern void f7_audio_event(const char *event, const char *format, ...);
++extern BOOL f7_audio_strict(void);
++
+ extern BOOL get_device_name_from_guid( const GUID *guid, char **name, EDataFlow *flow );
+ extern HRESULT load_devices_from_reg(void);
+ extern HRESULT load_driver_devices(EDataFlow flow);
+diff --git a/dlls/mmdevapi/spatialaudio.c b/dlls/mmdevapi/spatialaudio.c
+index 56accf1..05c8cf0 100644
+--- a/dlls/mmdevapi/spatialaudio.c
++++ b/dlls/mmdevapi/spatialaudio.c
+@@ -19,6 +19,7 @@
+ #define COBJMACROS
+ 
+ #include <stdarg.h>
++#include <stdio.h>
+ 
+ #include "windef.h"
+ #include "winbase.h"
+@@ -115,6 +116,11 @@ struct SpatialAudioStreamImpl {
+     UINT32 static_object_map[17];
+ 
+     struct list objects;
++
++    /* F7 builds: what the event log has been told about this stream */
++    UINT32 f7_begin_calls, f7_begin_fails, f7_begin_eased, f7_begin_lines, f7_end_fails, f7_objects;
++    HRESULT f7_begin_hr, f7_begin_device_hr, f7_end_hr;
++    BOOL f7_started;
+ };
+ 
+ struct SpatialAudioImpl {
+@@ -125,6 +131,19 @@ struct SpatialAudioImpl {
+     WAVEFORMATEXTENSIBLE object_fmtex;
+ };
+ 
++/* F7 builds: a format as the text of one event-log value. */
++static const char *f7_fmt(const WAVEFORMATEX *fmt, char *buf, size_t size)
++{
++    if(!fmt)
++        snprintf(buf, size, "none");
++    else
++        snprintf(buf, size, "tag 0x%x, %u ch, %lu Hz, %u bits, align %u, cb %u",
++                fmt->wFormatTag, fmt->nChannels, fmt->nSamplesPerSec, fmt->wBitsPerSample,
++                fmt->nBlockAlign, fmt->cbSize);
++    buf[size - 1] = 0;
++    return buf;
++}
++
+ static inline SpatialAudioObjectImpl *impl_from_ISpatialAudioObject(ISpatialAudioObject *iface)
+ {
+     return CONTAINING_RECORD(iface, SpatialAudioObjectImpl, ISpatialAudioObject_iface);
+@@ -310,6 +329,10 @@ static ULONG WINAPI SAORS_Release(ISpatialAudioObjectRenderStream *iface)
+     ULONG ref = InterlockedDecrement(&This->ref);
+     TRACE("(%p) new ref %lu\n", This, ref);
+     if(!ref){
++        f7_audio_event("spatial.release", "\"stream\":\"%p\",\"started\":%d,\"begin_calls\":%u,\"begin_fails\":%u,"
++                "\"begin_eased\":%u,\"last_begin_hr\":\"0x%08lx\",\"end_fails\":%u,\"objects\":%u",
++                This, This->f7_started, This->f7_begin_calls, This->f7_begin_fails, This->f7_begin_eased,
++                This->f7_begin_hr, This->f7_end_fails, This->f7_objects);
+         IAudioClient_Stop(This->client);
+         if(This->update_frames != ~0 && This->update_frames > 0)
+             IAudioRenderClient_ReleaseBuffer(This->render, This->update_frames, 0);
+@@ -330,8 +353,12 @@ static HRESULT WINAPI SAORS_GetAvailableDynamicObjectCount(
+         ISpatialAudioObjectRenderStream *iface, UINT32 *count)
+ {
+     SpatialAudioStreamImpl *This = impl_from_ISpatialAudioObjectRenderStream(iface);
++    static LONG f7_once;
+     FIXME("(%p)->(%p)\n", This, count);
+ 
++    if(!InterlockedExchange(&f7_once, 1))
++        f7_audio_event("spatial.dynamic_count", "\"stream\":\"%p\",\"count\":0,\"note\":\"Wine has no dynamic objects\"", This);
++
+     *count = 0;
+     return S_OK;
+ }
+@@ -341,6 +368,8 @@ static HRESULT WINAPI SAORS_GetService(ISpatialAudioObjectRenderStream *iface,
+ {
+     SpatialAudioStreamImpl *This = impl_from_ISpatialAudioObjectRenderStream(iface);
+     FIXME("(%p)->(%s, %p)\n", This, debugstr_guid(riid), service);
++    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioObjectRenderStream::GetService\",\"iid\":\"%s\",\"hr\":\"0x%08lx\"",
++            debugstr_guid(riid), E_NOTIMPL);
+     return E_NOTIMPL;
+ }
+ 
+@@ -352,10 +381,12 @@ static HRESULT WINAPI SAORS_Start(ISpatialAudioObjectRenderStream *iface)
+     TRACE("(%p)->()\n", This);
+ 
+     hr = IAudioClient_Start(This->client);
++    f7_audio_event("spatial.start", "\"stream\":\"%p\",\"hr\":\"0x%08lx\",\"begin_calls\":%u", This, hr, This->f7_begin_calls);
+     if(FAILED(hr)){
+         WARN("IAudioClient::Start failed: %08lx\n", hr);
+         return hr;
+     }
++    This->f7_started = TRUE;
+ 
+     return S_OK;
+ }
+@@ -368,10 +399,13 @@ static HRESULT WINAPI SAORS_Stop(ISpatialAudioObjectRenderStream *iface)
+     TRACE("(%p)->()\n", This);
+ 
+     hr = IAudioClient_Stop(This->client);
++    f7_audio_event("spatial.stop", "\"stream\":\"%p\",\"hr\":\"0x%08lx\",\"begin_calls\":%u,\"begin_fails\":%u",
++            This, hr, This->f7_begin_calls, This->f7_begin_fails);
+     if(FAILED(hr)){
+         WARN("IAudioClient::Stop failed: %08lx\n", hr);
+         return hr;
+     }
++    This->f7_started = FALSE;
+ 
+     return S_OK;
+ }
+@@ -384,24 +418,48 @@ static HRESULT WINAPI SAORS_Reset(ISpatialAudioObjectRenderStream *iface)
+     TRACE("(%p)->()\n", This);
+ 
+     hr = IAudioClient_Reset(This->client);
++    f7_audio_event("spatial.reset", "\"stream\":\"%p\",\"hr\":\"0x%08lx\"", This, hr);
+     if (hr == AUDCLNT_E_NOT_STOPPED)
+         return SPTLAUDCLNT_E_STREAM_NOT_STOPPED;
+     return hr;
+ }
+ 
++/* F7 builds: a title calls this every period, so the event log gets the first three calls,
++ * then a call whose result differs from the one before (64 such lines at most), then every
++ * 4096th. hr is what the title got, device_hr what the device's buffer answered. Called
++ * with the stream's lock held. */
++static void f7_begin_event(SpatialAudioStreamImpl *This, HRESULT hr, HRESULT device_hr, UINT32 frames)
++{
++    UINT32 n = ++This->f7_begin_calls;
++    BOOL changed = n > 1 && (hr != This->f7_begin_hr || device_hr != This->f7_begin_device_hr);
++
++    if(FAILED(hr)) This->f7_begin_fails++;
++    else if(FAILED(device_hr)) This->f7_begin_eased++;
++
++    if(n <= 3 || !(n % 4096) || (changed && This->f7_begin_lines < 64)){
++        if(changed) This->f7_begin_lines++;
++        f7_audio_event("spatial.begin", "\"stream\":\"%p\",\"n\":%u,\"hr\":\"0x%08lx\",\"device_hr\":\"0x%08lx\","
++                "\"frames\":%u,\"fails\":%u,\"eased\":%u,\"started\":%d",
++                This, n, hr, device_hr, frames, This->f7_begin_fails, This->f7_begin_eased, This->f7_started);
++    }
++    This->f7_begin_hr = hr;
++    This->f7_begin_device_hr = device_hr;
++}
++
+ static HRESULT WINAPI SAORS_BeginUpdatingAudioObjects(ISpatialAudioObjectRenderStream *iface,
+         UINT32 *dyn_count, UINT32 *frames)
+ {
+     static BOOL fixme_once = FALSE;
+     SpatialAudioStreamImpl *This = impl_from_ISpatialAudioObjectRenderStream(iface);
+     SpatialAudioObjectImpl *object;
+-    HRESULT hr;
++    HRESULT hr = S_OK;
+ 
+     TRACE("(%p)->(%p, %p)\n", This, dyn_count, frames);
+ 
+     EnterCriticalSection(&This->lock);
+ 
+     if(This->update_frames != ~0){
++        f7_begin_event(This, SPTLAUDCLNT_E_OUT_OF_ORDER, S_OK, 0);
+         LeaveCriticalSection(&This->lock);
+         return SPTLAUDCLNT_E_OUT_OF_ORDER;
+     }
+@@ -410,15 +468,26 @@ static HRESULT WINAPI SAORS_BeginUpdatingAudioObjects(ISpatialAudioObjectRenderS
+ 
+     if(This->update_frames > 0){
+         hr = IAudioRenderClient_GetBuffer(This->render, This->update_frames, (BYTE **)&This->buf);
+-        if(FAILED(hr)){
++        if(hr == AUDCLNT_E_BUFFER_TOO_LARGE && !f7_audio_strict()){
++            /* F7 builds: the device still holds the earlier periods, because the title asked
++             * before the device took them or because the device has stopped taking sound.
++             * Wine hands the title the device's error, which this call does not have on
++             * Windows; a title that reads it as a lost output drops its sound for good, and
++             * one such title then fills its own audio command buffer until it breaks. Give
++             * the title an update of no frames instead: it submits nothing this time and asks
++             * again next period. WINE_F7_AUDIO_STRICT=1 gives Wine's answer back. */
++            WARN("GetBuffer: device buffer full, giving a zero frame update\n");
++            This->update_frames = 0;
++        }else if(FAILED(hr)){
+             WARN("GetBuffer failed: %08lx\n", hr);
+             This->update_frames = ~0;
++            f7_begin_event(This, hr, hr, 0);
+             LeaveCriticalSection(&This->lock);
+             return hr;
+-        }
+-
+-        LIST_FOR_EACH_ENTRY(object, &This->objects, SpatialAudioObjectImpl, entry){
+-            memset(object->buf, 0, This->update_frames * This->sa_client->object_fmtex.Format.nBlockAlign);
++        }else{
++            LIST_FOR_EACH_ENTRY(object, &This->objects, SpatialAudioObjectImpl, entry){
++                memset(object->buf, 0, This->update_frames * This->sa_client->object_fmtex.Format.nBlockAlign);
++            }
+         }
+     }else if (!fixme_once){
+         fixme_once = TRUE;
+@@ -428,6 +497,8 @@ static HRESULT WINAPI SAORS_BeginUpdatingAudioObjects(ISpatialAudioObjectRenderS
+     *dyn_count = 0;
+     *frames = This->update_frames;
+ 
++    f7_begin_event(This, S_OK, hr, This->update_frames);
++
+     LeaveCriticalSection(&This->lock);
+ 
+     return S_OK;
+@@ -461,6 +532,11 @@ static HRESULT WINAPI SAORS_EndUpdatingAudioObjects(ISpatialAudioObjectRenderStr
+     EnterCriticalSection(&This->lock);
+ 
+     if(This->update_frames == ~0){
++        if(This->f7_end_fails < 8 || !(This->f7_end_fails % 4096))
++            f7_audio_event("spatial.end", "\"stream\":\"%p\",\"hr\":\"0x%08lx\",\"note\":\"no update was begun\",\"fails\":%u",
++                    This, SPTLAUDCLNT_E_OUT_OF_ORDER, This->f7_end_fails + 1);
++        This->f7_end_fails++;
++        This->f7_end_hr = SPTLAUDCLNT_E_OUT_OF_ORDER;
+         LeaveCriticalSection(&This->lock);
+         return SPTLAUDCLNT_E_OUT_OF_ORDER;
+     }
+@@ -474,9 +550,16 @@ static HRESULT WINAPI SAORS_EndUpdatingAudioObjects(ISpatialAudioObjectRenderStr
+         }
+ 
+         hr = IAudioRenderClient_ReleaseBuffer(This->render, This->update_frames, 0);
+-        if(FAILED(hr))
++        if(FAILED(hr)){
+             WARN("ReleaseBuffer failed: %08lx\n", hr);
+-    }
++            if(This->f7_end_fails < 8 || !(This->f7_end_fails % 4096))
++                f7_audio_event("spatial.end", "\"stream\":\"%p\",\"hr\":\"0x00000000\",\"release_buffer_hr\":\"0x%08lx\",\"fails\":%u",
++                        This, hr, This->f7_end_fails + 1);
++            This->f7_end_fails++;
++        }
++        This->f7_end_hr = hr;
++    }else
++        This->f7_end_hr = S_OK;
+ 
+     This->update_frames = ~0;
+ 
+@@ -485,6 +568,17 @@ static HRESULT WINAPI SAORS_EndUpdatingAudioObjects(ISpatialAudioObjectRenderStr
+     return S_OK;
+ }
+ 
++/* F7 builds: the first 48 object activations of a stream, each with its result. */
++static HRESULT f7_object_event(SpatialAudioStreamImpl *This, AudioObjectType type, HRESULT hr)
++{
++    UINT32 n = InterlockedIncrement((LONG *)&This->f7_objects);
++
++    if(n <= 48)
++        f7_audio_event("spatial.object", "\"stream\":\"%p\",\"n\":%u,\"type\":\"0x%x\",\"hr\":\"0x%08lx\",\"static_mask\":\"0x%x\"",
++                This, n, type, hr, This->params.StaticObjectTypeMask);
++    return hr;
++}
++
+ static HRESULT WINAPI SAORS_ActivateSpatialAudioObject(ISpatialAudioObjectRenderStream *iface,
+         AudioObjectType type, ISpatialAudioObject **object)
+ {
+@@ -494,14 +588,14 @@ static HRESULT WINAPI SAORS_ActivateSpatialAudioObject(ISpatialAudioObjectRender
+     TRACE("(%p)->(0x%x, %p)\n", This, type, object);
+ 
+     if(type == AudioObjectType_Dynamic)
+-        return SPTLAUDCLNT_E_NO_MORE_OBJECTS;
++        return f7_object_event(This, type, SPTLAUDCLNT_E_NO_MORE_OBJECTS);
+ 
+     if(type & ~This->params.StaticObjectTypeMask)
+-        return SPTLAUDCLNT_E_STATIC_OBJECT_NOT_AVAILABLE;
++        return f7_object_event(This, type, SPTLAUDCLNT_E_STATIC_OBJECT_NOT_AVAILABLE);
+ 
+     LIST_FOR_EACH_ENTRY(obj, &This->objects, SpatialAudioObjectImpl, entry){
+         if(obj->static_idx == AudioObjectType_to_index(type))
+-            return SPTLAUDCLNT_E_OBJECT_ALREADY_ACTIVE;
++            return f7_object_event(This, type, SPTLAUDCLNT_E_OBJECT_ALREADY_ACTIVE);
+     }
+ 
+     obj = calloc(1, sizeof(*obj));
+@@ -528,7 +622,7 @@ static HRESULT WINAPI SAORS_ActivateSpatialAudioObject(ISpatialAudioObjectRender
+ 
+     *object = &obj->ISpatialAudioObject_iface;
+ 
+-    return S_OK;
++    return f7_object_event(This, type, S_OK);
+ }
+ 
+ static ISpatialAudioObjectRenderStreamVtbl ISpatialAudioObjectRenderStream_vtbl = {
+@@ -593,6 +687,8 @@ static HRESULT WINAPI SAC_GetStaticObjectPosition(ISpatialAudioClient *iface,
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+     FIXME("(%p)->(0x%x, %p, %p, %p)\n", This, type, x, y, z);
++    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioClient::GetStaticObjectPosition\",\"type\":\"0x%x\",\"hr\":\"0x%08lx\"",
++            type, E_NOTIMPL);
+     return E_NOTIMPL;
+ }
+ 
+@@ -601,6 +697,7 @@ static HRESULT WINAPI SAC_GetNativeStaticObjectTypeMask(ISpatialAudioClient *ifa
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+     FIXME("(%p)->(%p)\n", This, mask);
++    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioClient::GetNativeStaticObjectTypeMask\",\"hr\":\"0x%08lx\"", E_NOTIMPL);
+     return E_NOTIMPL;
+ }
+ 
+@@ -609,6 +706,7 @@ static HRESULT WINAPI SAC_GetMaxDynamicObjectCount(ISpatialAudioClient *iface,
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+     FIXME("(%p)->(%p)\n", This, value);
++    f7_audio_event("spatial.max_dynamic", "\"client\":\"%p\",\"count\":0,\"hr\":\"0x00000000\"", This);
+ 
+     *value = 0;
+ 
+@@ -621,6 +719,7 @@ static HRESULT WINAPI SAC_GetSupportedAudioObjectFormatEnumerator(
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+ 
+     TRACE("(%p)->(%p)\n", This, enumerator);
++    f7_audio_event("spatial.format_enumerator", "\"client\":\"%p\",\"hr\":\"0x00000000\"", This);
+ 
+     *enumerator = &This->IAudioFormatEnumerator_iface;
+     SAC_AddRef(iface);
+@@ -639,6 +738,8 @@ static HRESULT WINAPI SAC_GetMaxFrameCount(ISpatialAudioClient *iface,
+     TRACE("(%p)->(%p, %p)\n", This, format, count);
+ 
+     *count = MulDiv(period, format->nSamplesPerSec, 10000000);
++    f7_audio_event("spatial.max_frames", "\"client\":\"%p\",\"rate\":%lu,\"frames\":%u,\"hr\":\"0x00000000\"",
++            This, format->nSamplesPerSec, *count);
+ 
+     return S_OK;
+ }
+@@ -648,17 +749,27 @@ static HRESULT WINAPI SAC_IsAudioObjectFormatSupported(ISpatialAudioClient *ifac
+ {
+     SpatialAudioImpl *sac = impl_from_ISpatialAudioClient(iface);
+ 
++    char asked[96], own[96];
++
+     TRACE("sac %p, format %s.\n", sac, debugstr_fmtex(format));
+ 
+     if (!format)
++    {
++        f7_audio_event("spatial.format_supported", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"asked\":\"none\"", sac, E_POINTER);
+         return E_POINTER;
++    }
+ 
+     if (!formats_equal(&sac->object_fmtex.Format, format))
+     {
+         FIXME("Reporting format %s as unsupported.\n", debugstr_fmtex(format));
++        f7_audio_event("spatial.format_supported", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"asked\":\"%s\",\"own\":\"%s\"",
++                sac, E_INVALIDARG, f7_fmt(format, asked, sizeof(asked)),
++                f7_fmt(&sac->object_fmtex.Format, own, sizeof(own)));
+         return E_INVALIDARG;
+     }
+ 
++    f7_audio_event("spatial.format_supported", "\"client\":\"%p\",\"hr\":\"0x00000000\",\"asked\":\"%s\"",
++            sac, f7_fmt(format, asked, sizeof(asked)));
+     return S_OK;
+ }
+ 
+@@ -667,6 +778,8 @@ static HRESULT WINAPI SAC_IsSpatialAudioStreamAvailable(ISpatialAudioClient *ifa
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+     FIXME("(%p)->(%s, %p)\n", This, debugstr_guid(stream_uuid), info);
++    f7_audio_event("spatial.not_implemented", "\"call\":\"ISpatialAudioClient::IsSpatialAudioStreamAvailable\",\"iid\":\"%s\",\"hr\":\"0x%08lx\"",
++            debugstr_guid(stream_uuid), E_NOTIMPL);
+     return E_NOTIMPL;
+ }
+ 
+@@ -706,12 +819,13 @@ static void static_mask_to_channels(AudioObjectType static_mask, WORD *count, DW
+     CONVERT_MASK(AudioObjectType_BackCenter, SPEAKER_BACK_CENTER);
+ }
+ 
+-static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
++static HRESULT activate_stream(SpatialAudioStreamImpl *stream, const char **step)
+ {
+     WAVEFORMATEXTENSIBLE *object_fmtex = (WAVEFORMATEXTENSIBLE *)stream->params.ObjectFormat;
+     HRESULT hr;
+     REFERENCE_TIME period;
+ 
++    *step = "object format is not float";
+     if(!(object_fmtex->Format.wFormatTag == WAVE_FORMAT_IEEE_FLOAT ||
+                 (object_fmtex->Format.wFormatTag == WAVE_FORMAT_EXTENSIBLE &&
+                  IsEqualGUID(&object_fmtex->SubFormat, &KSDATAFORMAT_SUBTYPE_IEEE_FLOAT)))){
+@@ -719,6 +833,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+         return E_INVALIDARG;
+     }
+ 
++    *step = "IMMDevice::Activate(IAudioClient)";
+     hr = IMMDevice_Activate(stream->sa_client->mmdev, &IID_IAudioClient,
+             CLSCTX_INPROC_SERVER, NULL, (void**)&stream->client);
+     if(FAILED(hr)){
+@@ -726,6 +841,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+         return hr;
+     }
+ 
++    *step = "IAudioClient::GetDevicePeriod";
+     hr = IAudioClient_GetDevicePeriod(stream->client, &period, NULL);
+     if(FAILED(hr)){
+         WARN("GetDevicePeriod failed: %08lx\n", hr);
+@@ -745,6 +861,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+     stream->stream_fmtex.Samples.wValidBitsPerSample = stream->stream_fmtex.Format.wBitsPerSample;
+     stream->stream_fmtex.SubFormat = KSDATAFORMAT_SUBTYPE_IEEE_FLOAT;
+ 
++    *step = "IAudioClient::Initialize";
+     hr = IAudioClient_Initialize(stream->client, AUDCLNT_SHAREMODE_SHARED,
+             AUDCLNT_STREAMFLAGS_EVENTCALLBACK | AUDCLNT_STREAMFLAGS_NOPERSIST | AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM,
+             period, 0, &stream->stream_fmtex.Format, NULL);
+@@ -754,6 +871,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+         return hr;
+     }
+ 
++    *step = "IAudioClient::SetEventHandle";
+     hr = IAudioClient_SetEventHandle(stream->client, stream->params.EventHandle);
+     if(FAILED(hr)){
+         WARN("SetEventHandle failed: %08lx\n", hr);
+@@ -761,6 +879,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+         return hr;
+     }
+ 
++    *step = "IAudioClient::GetService(IAudioRenderClient)";
+     hr = IAudioClient_GetService(stream->client, &IID_IAudioRenderClient, (void**)&stream->render);
+     if(FAILED(hr)){
+         WARN("GetService(AudioRenderClient) failed: %08lx\n", hr);
+@@ -769,6 +888,7 @@ static HRESULT activate_stream(SpatialAudioStreamImpl *stream)
+     }
+ 
+     stream->period_frames = MulDiv(period, stream->stream_fmtex.Format.nSamplesPerSec, 10000000);
++    *step = "";
+ 
+     return S_OK;
+ }
+@@ -778,6 +898,8 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+ {
+     SpatialAudioImpl *This = impl_from_ISpatialAudioClient(iface);
+     SpatialAudioObjectRenderStreamActivationParams *params;
++    const char *step = "";
++    char asked[96], own[96];
+     HRESULT hr;
+ 
+     TRACE("(%p)->(%s, %p)\n", This, debugstr_guid(riid), stream);
+@@ -789,6 +911,9 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+                 (prop->vt != VT_BLOB ||
+                  prop->blob.cbSize != sizeof(SpatialAudioObjectRenderStreamActivationParams))){
+             WARN("Got invalid params\n");
++            f7_audio_event("spatial.stream", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"activation params\",\"vt\":%u,\"size\":%lu,\"want_size\":%u",
++                    This, E_INVALIDARG, prop->vt, prop->vt == VT_BLOB ? prop->blob.cbSize : 0,
++                    (unsigned int)sizeof(SpatialAudioObjectRenderStreamActivationParams));
+             *stream = NULL;
+             return E_INVALIDARG;
+         }
+@@ -796,17 +921,23 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+         params = (SpatialAudioObjectRenderStreamActivationParams*) prop->blob.pBlobData;
+ 
+         if(params->StaticObjectTypeMask & AudioObjectType_Dynamic){
++            f7_audio_event("spatial.stream", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"the static mask holds AudioObjectType_Dynamic\",\"static_mask\":\"0x%x\"",
++                    This, E_INVALIDARG, params->StaticObjectTypeMask);
+             *stream = NULL;
+             return E_INVALIDARG;
+         }
+ 
+         if(params->EventHandle == INVALID_HANDLE_VALUE ||
+                 params->EventHandle == 0){
++            f7_audio_event("spatial.stream", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"no event handle\"", This, E_INVALIDARG);
+             *stream = NULL;
+             return E_INVALIDARG;
+         }
+ 
+         if(!(params->ObjectFormat && formats_equal(params->ObjectFormat, &This->object_fmtex.Format))) {
++            f7_audio_event("spatial.stream", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"object format\",\"asked\":\"%s\",\"own\":\"%s\"",
++                    This, AUDCLNT_E_UNSUPPORTED_FORMAT, f7_fmt(params->ObjectFormat, asked, sizeof(asked)),
++                    f7_fmt(&This->object_fmtex.Format, own, sizeof(own)));
+             *stream = NULL;
+             return AUDCLNT_E_UNSUPPORTED_FORMAT;
+         }
+@@ -844,7 +975,14 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+             TRACE("NotifyObject: %p\n", obj->params.NotifyObject);
+         }
+ 
+-        hr = activate_stream(obj);
++        hr = activate_stream(obj, &step);
++        f7_audio_event("spatial.stream", "\"client\":\"%p\",\"stream\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"%s\",\"static_mask\":\"0x%x\","
++                "\"min_dynamic\":%u,\"max_dynamic\":%u,\"category\":%d,\"notify\":%d,\"asked\":\"%s\",\"channels\":%u,"
++                "\"channel_mask\":\"0x%lx\",\"period_frames\":%u",
++                This, obj, hr, step, obj->params.StaticObjectTypeMask, obj->params.MinDynamicObjectCount,
++                obj->params.MaxDynamicObjectCount, (int)obj->params.Category, obj->params.NotifyObject != NULL,
++                f7_fmt(obj->params.ObjectFormat, asked, sizeof(asked)), obj->stream_fmtex.Format.nChannels,
++                obj->stream_fmtex.dwChannelMask, SUCCEEDED(hr) ? obj->period_frames : 0);
+         if(FAILED(hr)){
+             if(obj->params.NotifyObject)
+                 ISpatialAudioObjectRenderStreamNotify_Release(obj->params.NotifyObject);
+@@ -860,6 +998,8 @@ static HRESULT WINAPI SAC_ActivateSpatialAudioStream(ISpatialAudioClient *iface,
+         *stream = &obj->ISpatialAudioObjectRenderStream_iface;
+     }else{
+         FIXME("Unsupported audio stream IID: %s\n", debugstr_guid(riid));
++        f7_audio_event("spatial.stream", "\"client\":\"%p\",\"hr\":\"0x%08lx\",\"step\":\"stream interface\",\"iid\":\"%s\"",
++                This, E_NOTIMPL, debugstr_guid(riid));
+         *stream = NULL;
+         return E_NOTIMPL;
+     }
+@@ -916,12 +1056,18 @@ static HRESULT WINAPI SAOFE_GetFormat(IAudioFormatEnumerator *iface,
+ {
+     SpatialAudioImpl *This = impl_from_IAudioFormatEnumerator(iface);
+ 
++    char own[96];
++
+     TRACE("(%p)->(%u, %p)\n", This, index, format);
+ 
+-    if(index > 0)
++    if(index > 0){
++        f7_audio_event("spatial.format", "\"client\":\"%p\",\"index\":%u,\"hr\":\"0x%08lx\"", This, index, E_INVALIDARG);
+         return E_INVALIDARG;
++    }
+ 
+     *format = &This->object_fmtex.Format;
++    f7_audio_event("spatial.format", "\"client\":\"%p\",\"index\":0,\"hr\":\"0x00000000\",\"own\":\"%s\"",
++            This, f7_fmt(*format, own, sizeof(own)));
+ 
+     return S_OK;
+ }
+@@ -939,6 +1085,7 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+     SpatialAudioImpl *obj;
+     IAudioClient *aclient;
+     WAVEFORMATEX *closest;
++    char own[96];
+     HRESULT hr;
+ 
+     obj = calloc(1, sizeof(*obj));
+@@ -959,6 +1106,7 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+             CLSCTX_INPROC_SERVER, NULL, (void**)&aclient);
+     if(FAILED(hr)){
+         WARN("Activate failed: %08lx\n", hr);
++        f7_audio_event("spatial.client", "\"hr\":\"0x%08lx\",\"step\":\"IMMDevice::Activate(IAudioClient)\"", hr);
+         free(obj);
+         return hr;
+     }
+@@ -968,6 +1116,8 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+     IAudioClient_Release(aclient);
+ 
+     if(hr == S_FALSE){
++        f7_audio_event("spatial.client", "\"hr\":\"0x00000001\",\"step\":\"the device has no 48 kHz mono float, closest format follows\",\"closest\":\"%s\"",
++                f7_fmt(closest, own, sizeof(own)));
+         if(sizeof(WAVEFORMATEX) + closest->cbSize > sizeof(obj->object_fmtex)){
+             ERR("Returned format too large: %s\n", debugstr_fmtex(closest));
+             CoTaskMemFree(closest);
+@@ -990,6 +1140,7 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+         CoTaskMemFree(closest);
+     } else if(hr != S_OK){
+         WARN("Checking supported formats failed: %08lx\n", hr);
++        f7_audio_event("spatial.client", "\"hr\":\"0x%08lx\",\"step\":\"IAudioClient::IsFormatSupported\"", hr);
+         free(obj);
+         return hr;
+     }
+@@ -998,6 +1149,8 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+     IMMDevice_AddRef(mmdev);
+ 
+     *out = &obj->ISpatialAudioClient_iface;
++    f7_audio_event("spatial.client", "\"client\":\"%p\",\"hr\":\"0x00000000\",\"own\":\"%s\"",
++            obj, f7_fmt(&obj->object_fmtex.Format, own, sizeof(own)));
+ 
+     return S_OK;
+ }
+-- 
+2.43.0
+

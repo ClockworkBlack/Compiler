@@ -1,0 +1,271 @@
+From e47df02888d6eb5fae6271f385714735c93eb172 Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 05:42:09 +0000
+Subject: [PATCH] F7: StubRayQuery quirk, inline ray queries lowered to a query
+ that never hits
+
+When the quirk is set, an acceleration structure SRV declares nothing,
+its handle is the constant 0, and every inline ray query op becomes a
+constant: Proceed false, committed status and candidate type 0, ray T
+FLT_MAX, other getters 0. No RayQueryKHR capability is emitted, so a
+shader that uses DXR 1.1 inline ray queries runs on a device without
+ray tracing and sees every ray miss.
+---
+ dxil_converter.cpp                | 28 +++++++++++-
+ dxil_converter.hpp                |  3 +-
+ dxil_spirv_c.h                    |  3 ++
+ opcodes/converter_impl.hpp        |  1 +
+ opcodes/dxil/dxil_ray_tracing.cpp | 74 +++++++++++++++++++++++++++++++
+ opcodes/dxil/dxil_ray_tracing.hpp |  2 +
+ opcodes/dxil/dxil_resources.cpp   |  8 ++++
+ opcodes/opcodes_dxil_builtins.cpp |  3 ++
+ 8 files changed, 120 insertions(+), 2 deletions(-)
+
+diff --git a/dxil_converter.cpp b/dxil_converter.cpp
+index 4d84763..c6d9ed1 100644
+--- a/dxil_converter.cpp
++++ b/dxil_converter.cpp
+@@ -1318,6 +1318,17 @@ bool Converter::Impl::emit_srvs(const llvm::MDNode *srvs, const llvm::MDNode *re
+ 
+ 		auto resource_kind = normalize_resource_kind(static_cast<DXIL::ResourceKind>(get_constant_metadata(srv, 6)));
+ 
++		if (options.quirks.stub_ray_query && resource_kind == DXIL::ResourceKind::RTAccelerationStructure)
++		{
++			// Every use goes through a stubbed ray query; declare nothing that needs ray tracing.
++			srv_index_to_reference.resize(std::max(srv_index_to_reference.size(), size_t(index + 1)));
++			srv_index_to_offset.resize(std::max(srv_index_to_offset.size(), size_t(index + 1)));
++			auto &ref = srv_index_to_reference[index];
++			ref = {};
++			ref.resource_kind = resource_kind;
++			continue;
++		}
++
+ 		llvm::MDNode *tags = nullptr;
+ 		if (srv->getNumOperands() >= 9 && srv->getOperand(8))
+ 			tags = llvm::dyn_cast<llvm::MDNode>(srv->getOperand(8));
+@@ -3566,6 +3577,14 @@ bool Converter::Impl::emit_global_heaps()
+ 
+ 	for (auto *annotation : annotations)
+ 	{
++		if (options.quirks.stub_ray_query && annotation->resource_kind == DXIL::ResourceKind::RTAccelerationStructure)
++		{
++			// As in emit_srvs: the handle becomes a constant, no heap of acceleration structures.
++			annotation->reference = {};
++			annotation->reference.resource_kind = annotation->resource_kind;
++			continue;
++		}
++
+ 		BindlessInfo info = {};
+ 
+ 		auto actual_component_type = DXIL::ComponentType::U32;
+@@ -3802,6 +3821,9 @@ bool Converter::Impl::emit_global_heaps()
+ 
+ bool Converter::Impl::emit_ray_query_globals()
+ {
++	if (options.quirks.stub_ray_query)
++		return true;
++
+ 	if (shader_analysis.ray_query.uses_non_direct_indexing)
+ 	{
+ 		auto &b = builder();
+@@ -7455,7 +7477,7 @@ bool Converter::Impl::emit_execution_modes_ray_query()
+ {
+ 	auto &builder = spirv_module.get_builder();
+ 
+-	if (shader_analysis.ray_query.statically_used)
++	if (shader_analysis.ray_query.statically_used && !options.quirks.stub_ray_query)
+ 	{
+ 		builder.addExtension("SPV_KHR_ray_query");
+ 		builder.addCapability(spv::CapabilityRayQueryKHR);
+@@ -10087,6 +10109,10 @@ void Converter::Impl::set_option(const OptionBase &cap)
+ 			options.quirks.legacy_memory_model_coherent_images = true;
+ 			break;
+ 
++		case ShaderQuirk::StubRayQuery:
++			options.quirks.stub_ray_query = true;
++			break;
++
+ 		default:
+ 			break;
+ 		}
+diff --git a/dxil_converter.hpp b/dxil_converter.hpp
+index 65fd6fb..68f3a45 100644
+--- a/dxil_converter.hpp
++++ b/dxil_converter.hpp
+@@ -804,7 +804,8 @@ enum class ShaderQuirk : uint32_t
+     NonSemanticSignalConcurrentWorkgroup,
+ 	ForceNonUniform,
+ 	ForceDenormPreserveFP16Conversions,
+-	LegacyMemoryModelCoherentImages
++	LegacyMemoryModelCoherentImages,
++	StubRayQuery
+ };
+ 
+ struct OptionShaderQuirk : OptionBase
+diff --git a/dxil_spirv_c.h b/dxil_spirv_c.h
+index c880ca5..d0be0f4 100644
+--- a/dxil_spirv_c.h
++++ b/dxil_spirv_c.h
+@@ -258,6 +258,9 @@ typedef enum dxil_spv_shader_quirk
+ 	 * Only engages soft-float path if fp16 denorms are not set in options. */
+ 	DXIL_SPV_SHADER_QUIRK_FORCE_DENORM_PRESERVE_FP16_CONVERSIONS = 17,
+ 	DXIL_SPV_SHADER_QUIRK_FORCE_LEGACY_MEMORY_MODEL_COHERENT_IMAGES = 18,
++	/* F7: lower inline ray queries to their no-hit results. No SPV_KHR_ray_query, no ray query or
++	 * acceleration structure types: for a device without ray queries, or a program that builds none. */
++	DXIL_SPV_SHADER_QUIRK_STUB_RAY_QUERY = 19,
+ 	DXIL_SPV_SHADER_QUIRK_INT_MAX = 0x7fffffff
+ } dxil_spv_shader_quirk;
+ 
+diff --git a/opcodes/converter_impl.hpp b/opcodes/converter_impl.hpp
+index 33d172a..e363c1a 100644
+--- a/opcodes/converter_impl.hpp
++++ b/opcodes/converter_impl.hpp
+@@ -861,6 +861,7 @@ struct Converter::Impl
+ 			bool force_nonuniform = false;
+ 			bool force_denorm_preserve_fp16_conversions = false;
+ 			bool legacy_memory_model_coherent_images = false;
++			bool stub_ray_query = false;
+ 		} quirks;
+ 
+ 		struct
+diff --git a/opcodes/dxil/dxil_ray_tracing.cpp b/opcodes/dxil/dxil_ray_tracing.cpp
+index bdb2a05..fdddcdf 100644
+--- a/opcodes/dxil/dxil_ray_tracing.cpp
++++ b/opcodes/dxil/dxil_ray_tracing.cpp
+@@ -28,6 +28,7 @@
+ #include "opcodes/converter_impl.hpp"
+ #include "spirv_module.hpp"
+ #include "logging.hpp"
++#include <cfloat>
+ 
+ namespace dxil_spv
+ {
+@@ -671,6 +672,79 @@ bool emit_ray_query_candidate_procedural_primitive_non_opaque_instruction(Conver
+ 	return true;
+ }
+ 
++// F7 (DXIL_SPV_SHADER_QUIRK_STUB_RAY_QUERY): every inline ray query operation, given its no-hit answer.
++// RayQuery_GeometryIndex (213) is the ray tracing stage's GeometryIndex(), not a ray query operation.
++bool ray_query_op_is_stubbed(DXIL::Op op)
++{
++	switch (op)
++	{
++	case DXIL::Op::AllocateRayQuery:
++	case DXIL::Op::AllocateRayQuery2:
++	case DXIL::Op::RayQuery_TraceRayInline:
++	case DXIL::Op::RayQuery_Proceed:
++	case DXIL::Op::RayQuery_Abort:
++	case DXIL::Op::RayQuery_CommitNonOpaqueTriangleHit:
++	case DXIL::Op::RayQuery_CommitProceduralPrimitiveHit:
++	case DXIL::Op::RayQuery_CommittedStatus:
++	case DXIL::Op::RayQuery_CandidateType:
++	case DXIL::Op::RayQuery_CandidateObjectToWorld3x4:
++	case DXIL::Op::RayQuery_CandidateWorldToObject3x4:
++	case DXIL::Op::RayQuery_CommittedObjectToWorld3x4:
++	case DXIL::Op::RayQuery_CommittedWorldToObject3x4:
++	case DXIL::Op::RayQuery_CandidateProceduralPrimitiveNonOpaque:
++	case DXIL::Op::RayQuery_CandidateTriangleFrontFace:
++	case DXIL::Op::RayQuery_CommittedTriangleFrontFace:
++	case DXIL::Op::RayQuery_CandidateTriangleBarycentrics:
++	case DXIL::Op::RayQuery_CommittedTriangleBarycentrics:
++	case DXIL::Op::RayQuery_RayFlags:
++	case DXIL::Op::RayQuery_WorldRayOrigin:
++	case DXIL::Op::RayQuery_WorldRayDirection:
++	case DXIL::Op::RayQuery_RayTMin:
++	case DXIL::Op::RayQuery_CandidateTriangleRayT:
++	case DXIL::Op::RayQuery_CommittedRayT:
++	case DXIL::Op::RayQuery_CandidateInstanceIndex:
++	case DXIL::Op::RayQuery_CandidateInstanceID:
++	case DXIL::Op::RayQuery_CandidateGeometryIndex:
++	case DXIL::Op::RayQuery_CandidatePrimitiveIndex:
++	case DXIL::Op::RayQuery_CandidateObjectRayOrigin:
++	case DXIL::Op::RayQuery_CandidateObjectRayDirection:
++	case DXIL::Op::RayQuery_CommittedInstanceIndex:
++	case DXIL::Op::RayQuery_CommittedInstanceID:
++	case DXIL::Op::RayQuery_CommittedGeometryIndex:
++	case DXIL::Op::RayQuery_CommittedPrimitiveIndex:
++	case DXIL::Op::RayQuery_CommittedObjectRayOrigin:
++	case DXIL::Op::RayQuery_CommittedObjectRayDirection:
++	case DXIL::Op::RayQuery_CandidateInstanceContributionToHitGroupIndex:
++	case DXIL::Op::RayQuery_CommittedInstanceContributionToHitGroupIndex:
++		return true;
++	default:
++		return false;
++	}
++}
++
++// The ray finds nothing: Proceed() is false, CommittedStatus() is COMMITTED_NOTHING, a hit distance is FLT_MAX
++// (a division by it stays finite), every other value is zero of its own type. Actions do nothing. A handle is
++// the constant 0, so phis, selects and allocas of handles stay plain integers.
++bool emit_ray_query_stub(Converter::Impl &impl, const llvm::CallInst *instruction, DXIL::Op op)
++{
++	auto &builder = impl.builder();
++	auto *type = instruction->getType();
++
++	if (type->getTypeID() == llvm::Type::TypeID::VoidTyID)
++		return true;
++
++	spv::Id id;
++	if (op == DXIL::Op::RayQuery_CandidateTriangleRayT || op == DXIL::Op::RayQuery_CommittedRayT)
++		id = builder.makeFloatConstant(FLT_MAX);
++	else if (type->getTypeID() == llvm::Type::TypeID::IntegerTyID && type->getIntegerBitWidth() == 1)
++		id = builder.makeBoolConstant(false);
++	else
++		id = builder.makeNullConstant(impl.get_type_id(type));
++
++	impl.rewrite_value(instruction, id);
++	return true;
++}
++
+ static bool build_hit_object(Converter::Impl &impl, const llvm::CallInst *instruction, spv::Id &var_id)
+ {
+ 	auto itr = impl.hit_object.payload_to_consuming_phi.find(instruction);
+diff --git a/opcodes/dxil/dxil_ray_tracing.hpp b/opcodes/dxil/dxil_ray_tracing.hpp
+index 5e21376..cc0f52f 100644
+--- a/opcodes/dxil/dxil_ray_tracing.hpp
++++ b/opcodes/dxil/dxil_ray_tracing.hpp
+@@ -56,6 +56,8 @@ bool emit_allocate_ray_query(Converter::Impl &impl, const llvm::CallInst *instru
+ bool build_ray_query_object(Converter::Impl &impl, const llvm::Value *operand, 
+                             spv::Id &object_id, uint32_t *ray_query_flags = nullptr);
+ bool emit_ray_query_trace_ray_inline_instruction(Converter::Impl &impl, const llvm::CallInst *instruction);
++bool ray_query_op_is_stubbed(DXIL::Op op);
++bool emit_ray_query_stub(Converter::Impl &impl, const llvm::CallInst *instruction, DXIL::Op op);
+ bool emit_ray_query_proceed_instruction(Converter::Impl &impl, const llvm::CallInst *instruction);
+ bool emit_ray_query_abort_instruction(Converter::Impl &impl, const llvm::CallInst *instruction);
+ 
+diff --git a/opcodes/dxil/dxil_resources.cpp b/opcodes/dxil/dxil_resources.cpp
+index 4e5ef56..d4e4a54 100644
+--- a/opcodes/dxil/dxil_resources.cpp
++++ b/opcodes/dxil/dxil_resources.cpp
+@@ -1552,6 +1552,14 @@ static bool emit_create_handle(Converter::Impl &impl, const llvm::CallInst *inst
+ 	{
+ 		auto &reference = get_resource_reference(impl, resource_type, instruction, resource_range);
+ 
++		if (impl.options.quirks.stub_ray_query &&
++		    reference.resource_kind == DXIL::ResourceKind::RTAccelerationStructure)
++		{
++			// Only a stubbed TraceRayInline reads it.
++			impl.rewrite_value(instruction, builder.makeUintConstant(0));
++			break;
++		}
++
+ 		if (resource_is_physical_rtas(impl, reference))
+ 		{
+ 			spv::Id ptr_id = build_load_physical_rtas(impl, reference, instruction_offset, non_uniform);
+diff --git a/opcodes/opcodes_dxil_builtins.cpp b/opcodes/opcodes_dxil_builtins.cpp
+index 94f5d3f..a70bdaf 100644
+--- a/opcodes/opcodes_dxil_builtins.cpp
++++ b/opcodes/opcodes_dxil_builtins.cpp
+@@ -472,6 +472,9 @@ bool emit_dxil_instruction(Converter::Impl &impl, const llvm::CallInst *instruct
+ 		return false;
+ 	}
+ 
++	if (impl.options.quirks.stub_ray_query && ray_query_op_is_stubbed(DXIL::Op(opcode)))
++		return emit_ray_query_stub(impl, instruction, DXIL::Op(opcode));
++
+ 	if (global_dispatcher.builder_lut[opcode] == nullptr)
+ 	{
+ 		LOGE("Unimplemented DXIL opcode %u\n", opcode);
+-- 
+2.43.0
+

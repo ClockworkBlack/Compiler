@@ -1,0 +1,807 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:57:00 +0000
+Subject: [PATCH] F7: VKD3D-Proton 3.2 and DXVK 3.2.1 in one tap, VKD3D
+ switches, the wrapper archives as a choice, the 6_0 default
+
+A task spec of 14 Dec 2026 asked to bring in VKD3D-Proton 3.2, GameNative's
+wrapper of 12 Dec and DXVK 3.2.1, and to stop VKD3D_SHADER_MODEL=6_0 from
+hiding shader model 6.6. Read at the sources: GameNative's list has VKD3D 3.2
+since 11 Dec (PR #2607) and the app reads that list from GameNative's master,
+so no pick was needed; DXVK 3.2.1 is in no GameNative list; the wrapper of
+12 Dec (PR #2615) is wrapper-gamenative alone, for Mali, PowerVR and Xclipse,
+and all five were rebuilt on 4 Dec (PR #2562); Container.DEFAULT_ENV_VARS
+writes VKD3D_SHADER_MODEL=6_0 into every new container, and VKD3D-Proton then
+reports exactly 6.0.
+
+- The game's menu > Try a set-up (F7 tests) > Graphics parts...: one tap
+  fetches and selects VKD3D-Proton 3.2 (GameNative's own entry) or DXVK 3.2.1
+  (WinlatorWCPHub's package), as x86-64 code or as ARM64EC. A hub package is
+  installed only when its SHA-256 is the one read on 14 Dec; an ARM64EC
+  package is refused in a container whose Wine is not arm64ec. Back to
+  VKD3D 3.1 and DXVK 2.4.1-gplasync undoes it. No package is in the APK.
+- VKD3D-Proton switches (VKD3D_CONFIG)...: no_descriptor_heap, nodxr,
+  single_queue, skip_application_workarounds, skip_driver_workarounds; other
+  words in the variable are kept.
+- Wrapper archives, for every game...: as tested (the 27 Nov archives this
+  build names, the default) or GameNative's newest (4 Dec; wrapper-gamenative
+  of 12 Dec). GraphicsDriverDownloader fetches the chosen archive; when a
+  newer one cannot be fetched, that launch uses the build's own and says so.
+- At Play, a container whose DX Wrapper is VKD3D, whose VKD3D_SHADER_MODEL is
+  still exactly 6_0 and which asks for feature level 12_1 or 12_2 or uses
+  VKD3D-Proton 3.1 or newer loses the variable, once, with a notice. Not
+  GTA V's containers (F7Defaults handles those). A shader model picked in
+  DirectX 12 level... marks the container, so a picked 6_0 stays.
+- One 'F7 graphics' line in the launch trace: the wrapper, both versions,
+  the archive set, the shader model, the feature level, VKD3D_CONFIG.
+- The More tests list's 'VKD3D-Proton 3.2' arm no longer picks an ARM64EC
+  package by accident, and its hint names the new menu.
+
+F7GraphicsRules holds the rules; F7GraphicsRulesTest checks them. GTA V's
+menu gains Graphics parts as its last item (F7ScopeTest).
+---
+ app/src/main/java/app/gamenative/f7/F7Dx12.kt |   3 +
+ .../main/java/app/gamenative/f7/F7Graphics.kt | 298 ++++++++++++++++++
+ .../java/app/gamenative/f7/F7GraphicsRules.kt | 177 +++++++++++
+ .../main/java/app/gamenative/f7/F7Scope.kt    |   2 +-
+ .../main/java/app/gamenative/f7/F7Tests.kt    |   7 +-
+ .../downloader/GraphicsDriverDownloader.kt    |  22 ++
+ .../BionicProgramLauncherComponent.java       |   2 +
+ .../app/gamenative/f7/F7GraphicsRulesTest.kt  | 115 +++++++
+ .../java/app/gamenative/f7/F7ScopeTest.kt     |   9 +-
+ 9 files changed, 628 insertions(+), 7 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Graphics.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Dx12.kt b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+index ced310980..9f8e386f0 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Dx12.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+@@ -103,6 +103,8 @@ object F7Dx12 {
+         val env = EnvVars(data.envVars)
+         val before = env.get(SM)
+         if (value.isEmpty()) env.remove(SM) else env.put(SM, value)
++        // A picked value is the owner's: the launch-time removal of GameNative's default 6_0 (F7Graphics) leaves it alone.
++        container.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
+         ContainerUtils.applyToContainer(context, container, data.copy(envVars = env.toString()))
+         F7Trace.step("F7 dx12", "shader model ${before.ifEmpty { "unset" }}->${value.ifEmpty { "unset" }}")
+         return "Shader model ${value.ifEmpty { "not set" }} from the next Play. The feature level stays " + KeyValueSet(data.dxwrapperConfig).get(FL, "12_1") + "."
+@@ -125,6 +127,7 @@ object F7Dx12 {
+         val data = ContainerUtils.toContainerData(container)
+         val env = EnvVars(data.envVars).apply {
+             put(SM, "6_6")
++            container.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
+             put("TU_DEBUG", F7Scope.withFlag(get("TU_DEBUG"), "noconform", true))
+         }
+         val dx = KeyValueSet(data.dxwrapperConfig).apply { put(FL, "12_1") }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Graphics.kt b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+new file mode 100644
+index 000000000..4e5073fbc
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Graphics.kt
+@@ -0,0 +1,298 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import android.net.Uri
++import app.gamenative.service.SteamService
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import app.gamenative.utils.ManifestContentTypes
++import app.gamenative.utils.ManifestInstaller
++import app.gamenative.utils.ManifestRepository
++import com.winlator.container.Container
++import com.winlator.contents.ContentProfile
++import com.winlator.contents.ContentsManager
++import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
++import java.io.File
++import java.security.MessageDigest
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: the game's menu › Try a set-up (F7 tests) › Graphics parts…. One tap fetches and selects
++ * VKD3D-Proton 3.2 or DXVK 3.2.1 for this game (F7GraphicsRules lists them and where they come from; a
++ * download whose SHA-256 differs from the one read on 14 Dec 2026 is not installed), sets VKD3D-Proton's
++ * compatibility switches, and chooses which wrapper archives every game's launch unpacks. Nothing is
++ * changed until an item is tapped; "Back to …" undoes each. At launch it takes GameNative's default
++ * VKD3D_SHADER_MODEL=6_0 out of a DirectX 12 container, once (F7GraphicsRules.dropDefaultShaderModel).
++ */
++object F7Graphics {
++    private const val TAG = "F7 graphics"
++    private const val PREFS = "f7_graphics"
++    private const val KEY_WRAPPERS = "wrapperSet"
++    private const val SM = "VKD3D_SHADER_MODEL"
++    private const val CONFIG = "VKD3D_CONFIG"
++
++    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++
++    private fun isF7(context: Context) = context.packageName.endsWith(".f7")
++
++    @JvmStatic
++    fun wrapperSet(context: Context): String =
++        if (isF7(context)) F7GraphicsRules.wrapperSet(prefs(context).getString(KEY_WRAPPERS, null)) else F7GraphicsRules.WRAPPER_TESTED
++
++    /** The archive GraphicsDriverDownloader fetches for a component: the build's own, or upstream's newer one. */
++    @JvmStatic
++    fun archiveName(context: Context, componentId: String, builtIn: String): String =
++        runCatching { F7GraphicsRules.archiveName(componentId, builtIn, wrapperSet(context)) }.getOrDefault(builtIn)
++
++    /** GraphicsDriverDownloader's word on a newer wrapper archive: fetched, or why not (the launch then used the build's own). */
++    @JvmStatic
++    fun wrapperFetched(archiveName: String, error: String?) {
++        runCatching {
++            if (error == null) {
++                F7Trace.step(TAG, "wrapper archive $archiveName fetched")
++            } else {
++                F7Trace.step(TAG, "wrapper archive $archiveName not fetched ($error): this launch uses the 27 Nov archive")
++                SnackbarManager.show("The newer wrapper archive could not be fetched ($error). This launch uses the 27 Nov one.")
++            }
++        }
++    }
++
++    private fun installed(context: Context, type: String): List<Pair<String, Int>> {
++        val contentType = if (type == F7GraphicsRules.VKD3D) ContentProfile.ContentType.CONTENT_TYPE_VKD3D else ContentProfile.ContentType.CONTENT_TYPE_DXVK
++        return (ContentsManager(context).apply { syncContents() }.getProfiles(contentType) ?: emptyList())
++            .mapNotNull { p -> p.verName?.let { it to p.verCode } }
++    }
++
++    /** "VKD3D 3.1-gn1-0, DXVK 2.4.1-gplasync, wrappers as tested (27 Nov)": for the menu and the launch trace. */
++    @JvmStatic
++    fun now(context: Context, container: Container): String = runCatching {
++        val dx = KeyValueSet(container.getDXWrapperConfig())
++        "VKD3D ${dx.get("vkd3dVersion").ifEmpty { "?" }}, DXVK ${dx.get("version").ifEmpty { "?" }}, wrappers ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))}"
++    }.getOrDefault("unread")
++
++    /**
++     * Launch: GameNative's default shader model 6_0 goes out of a DirectX 12 container once, and the trace
++     * gets one line with what this launch runs on. [envVars] is the launch's own, every variable merged.
++     */
++    @JvmStatic
++    fun applyLaunch(context: Context, container: Container?, envVars: EnvVars) {
++        if (!isF7(context) || container == null) return
++        runCatching {
++            val dx = KeyValueSet(container.getDXWrapperConfig())
++            val wrapper = container.getDXWrapper() ?: ""
++            val model = envVars.get(SM)
++            val level = envVars.get("VKD3D_FEATURE_LEVEL").ifEmpty { dx.get("vkd3dFeatureLevel", "12_1") }
++            val settled = container.getExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "") == "true"
++            var note = ""
++            if (F7GraphicsRules.dropDefaultShaderModel(wrapper, model, level, dx.get("vkd3dVersion"), settled, F7Tests.gtaV(container))) {
++                envVars.remove(SM)
++                val saved = EnvVars(container.envVars)
++                if (saved.get(SM) == F7GraphicsRules.DEFAULT_SHADER_MODEL) {
++                    saved.remove(SM)
++                    container.envVars = saved.toString()
++                }
++                container.putExtra(F7GraphicsRules.EXTRA_SM_SETTLED, "true")
++                container.saveData()
++                note = "; took GameNative's default $SM=6_0 out of the container (once): the driver's own maximum now shows"
++                runCatching { SnackbarManager.show(F7GraphicsRules.SM_DROPPED_NOTICE) }
++            }
++            F7Trace.step(
++                TAG,
++                "dx=$wrapper ${now(context, container)}; shader model ${envVars.get(SM).ifEmpty { "not set" }}, feature level $level, " +
++                    "$CONFIG ${envVars.get(CONFIG).ifEmpty { "not set" }}$note",
++            )
++        }.onFailure { F7Trace.step(TAG, "not checked: ${it.message ?: it.javaClass.simpleName}") }
++    }
++
++    fun show(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++            if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val items = F7GraphicsRules.parts.map { it.title } + listOf(
++                "Back to VKD3D 3.1 and DXVK 2.4.1-gplasync (GameNative's defaults)",
++                "VKD3D-Proton switches (VKD3D_CONFIG)…",
++                "Wrapper archives, for every game… (now: ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))})",
++                "What the next Play gets",
++            )
++            val n = F7GraphicsRules.parts.size
++            AlertDialog.Builder(activity)
++                .setTitle("Graphics parts · now: ${now(context, container)}")
++                .setItems(items.toTypedArray()) { _, which ->
++                    when {
++                        which < n -> usePart(context, appId, F7GraphicsRules.parts[which])
++                        which == n -> change(context, appId) { c -> backToDefaults(context, c) }
++                        which == n + 1 -> showSwitches(context, activity, appId, container)
++                        which == n + 2 -> showWrappers(context, activity)
++                        else -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(context, container)).setPositiveButton("Close", null).show()
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun details(context: Context, container: Container): String {
++        val dx = KeyValueSet(container.getDXWrapperConfig())
++        val env = EnvVars(container.envVars)
++        val driver = KeyValueSet(container.graphicsDriverConfig)
++        return "DX Wrapper: ${container.getDXWrapper()} (a DirectX 12 game needs VKD3D: Edit container › Graphics › DX Wrapper)\n" +
++            "VKD3D Version: ${dx.get("vkd3dVersion").ifEmpty { "?" }} (d3d12.dll and d3d12core.dll)\n" +
++            "DXVK Version: ${dx.get("version").ifEmpty { "?" }} (Direct3D 8 to 11, and dxgi.dll for DirectX 12 too)\n" +
++            "Shader model (VKD3D_SHADER_MODEL): ${env.get(SM).ifEmpty { "not set: the driver's maximum" }}\n" +
++            "Feature level: ${dx.get("vkd3dFeatureLevel", "12_1")}\n" +
++            "VKD3D_CONFIG: ${env.get(CONFIG).ifEmpty { "not set" }}\n" +
++            "Driver: ${driver.get("version").ifEmpty { "?" }} through ${container.graphicsDriver}\n" +
++            "Wrapper archives: ${F7GraphicsRules.wrapperSetWords(wrapperSet(context))}\n\n" +
++            "The launch trace says the same in its \"$TAG\" line, and f7-wine.jsonl in its process.env line (Export AI Diagnostics)."
++    }
++
++    private fun change(context: Context, appId: String, block: suspend (Container) -> String) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching { block(ContainerUtils.getOrCreateContainer(context, appId)) }
++                .getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
++    private fun usePart(context: Context, appId: String, part: F7GraphicsRules.Part) {
++        SnackbarManager.show("${part.verName}: looking…")
++        change(context, appId) { container ->
++            F7GraphicsRules.partWarning(part, container.wineVersion ?: "")?.let { return@change it }
++            var value = F7GraphicsRules.installedValue(part, installed(context, part.type))
++            if (value == null) {
++                install(context, part)?.let { return@change it }
++                value = F7GraphicsRules.installedValue(part, installed(context, part.type))
++                    ?: return@change "${part.verName} was unpacked but is not in the list of installed parts. Nothing changed."
++            }
++            val data = ContainerUtils.toContainerData(container)
++            val dx = KeyValueSet(data.dxwrapperConfig)
++            val key = F7GraphicsRules.configKey(part.type)
++            val before = dx.get(key)
++            dx.put(key, value)
++            if (part.type == F7GraphicsRules.DXVK) { dx.put("async", "0"); dx.put("asyncCache", "0") }
++            ContainerUtils.applyToContainer(context, container, data.copy(dxwrapperConfig = dx.toString()))
++            F7Trace.step(TAG, "$key $before->$value (${part.id})")
++            val kind = if (part.type == F7GraphicsRules.VKD3D) "VKD3D Version" else "DXVK Version"
++            "$kind $value from the next Play (was ${before.ifEmpty { "?" }})." +
++                (if (part.type == F7GraphicsRules.VKD3D && !data.dxwrapper.contains("vkd3d", true)) " DX Wrapper is ${data.dxwrapper}: a DirectX 12 game needs VKD3D (Edit container › Graphics)." else "") +
++                (if (part.arm64ec && F7Tests.gtaV(container)) F7GraphicsRules.GTA_ARM64EC_NOTE else "")
++        }
++    }
++
++    /** Fetches and installs a part; null when it is installed, else the words for the owner. */
++    private suspend fun install(context: Context, part: F7GraphicsRules.Part): String? {
++        val contentType = if (part.type == F7GraphicsRules.VKD3D) ContentProfile.ContentType.CONTENT_TYPE_VKD3D else ContentProfile.ContentType.CONTENT_TYPE_DXVK
++        if (part.url == null) {
++            val key = if (part.type == F7GraphicsRules.VKD3D) ManifestContentTypes.VKD3D else ManifestContentTypes.DXVK
++            val entry = ManifestRepository.loadManifest(context).items[key]?.firstOrNull { it.id == part.manifestId }
++                ?: return "GameNative's list has no ${part.manifestId} yet (it is read once a day, and needs the internet). Nothing changed."
++            val result = ManifestInstaller.installManifestEntry(context, entry, isDriver = false, contentType = contentType)
++            F7Trace.step(TAG, "${part.id}: ${entry.url}: ${result.message}")
++            return if (result.success) null else "${part.verName} not installed: ${result.message}. Nothing changed."
++        }
++        val file = File(context.cacheDir, "f7-" + part.url.substringAfterLast('/'))
++        try {
++            SteamService.fetchFile(part.url, file) { }
++            val sum = sha256(file)
++            if (!sum.equals(part.sha256, ignoreCase = true)) {
++                F7Trace.step(TAG, "${part.id}: ${part.url}: sha256 $sum is not ${part.sha256}: not installed")
++                return "${part.verName} not installed: the file on the hub is not the one that was read on 14 Dec (its SHA-256 differs). Nothing changed."
++            }
++            val manager = ContentsManager(context)
++            val (profile, reason, error) = ManifestInstaller.extractContent(manager, Uri.fromFile(file))
++            if (profile == null) return "${part.verName} not installed: ${reason ?: error?.message ?: "the package could not be read"}. Nothing changed."
++            if (!ManifestInstaller.finishInstall(manager, profile)) {
++                // Already there under the same name and code counts as installed.
++                if (F7GraphicsRules.installedValue(part, installed(context, part.type)) == null) return "${part.verName} not installed: GameNative refused the package. Nothing changed."
++            }
++            F7Trace.step(TAG, "${part.id}: installed from ${part.url} (sha256 ok, ${file.length()} bytes)")
++            return null
++        } catch (e: Exception) {
++            F7Trace.step(TAG, "${part.id}: ${part.url}: ${e.message ?: e.javaClass.simpleName}")
++            return "${part.verName} not downloaded: ${e.message ?: e.javaClass.simpleName}. Nothing changed."
++        } finally {
++            file.delete()
++        }
++    }
++
++    private fun sha256(file: File): String {
++        val digest = MessageDigest.getInstance("SHA-256")
++        file.inputStream().use { input ->
++            val buffer = ByteArray(1 shl 16)
++            while (true) {
++                val n = input.read(buffer)
++                if (n < 0) break
++                digest.update(buffer, 0, n)
++            }
++        }
++        return digest.digest().joinToString("") { "%02x".format(it) }
++    }
++
++    private fun backToDefaults(context: Context, container: Container): String {
++        val data = ContainerUtils.toContainerData(container)
++        val dx = KeyValueSet(data.dxwrapperConfig)
++        val before = "VKD3D ${dx.get("vkd3dVersion")}, DXVK ${dx.get("version")}"
++        val vkd3d31 = installed(context, F7GraphicsRules.VKD3D).filter { it.first.startsWith("3.1") && !it.first.contains("arm64ec") }.maxByOrNull { it.second }
++        if (vkd3d31 != null) dx.put("vkd3dVersion", F7GraphicsRules.configValue(vkd3d31.first, vkd3d31.second))
++        dx.put("version", "2.4.1-gplasync")
++        dx.put("async", "1")
++        dx.put("asyncCache", "1")
++        ContainerUtils.applyToContainer(context, container, data.copy(dxwrapperConfig = dx.toString()))
++        F7Trace.step(TAG, "back to defaults: $before -> VKD3D ${dx.get("vkd3dVersion")}, DXVK ${dx.get("version")}")
++        return "DXVK 2.4.1-gplasync" + (if (vkd3d31 != null) " and VKD3D ${dx.get("vkd3dVersion")}" else "; VKD3D 3.1 is not installed, so VKD3D stays ${dx.get("vkd3dVersion")}") + " from the next Play."
++    }
++
++    private fun showSwitches(context: Context, activity: Activity, appId: String, container: Container) {
++        val current = EnvVars(container.envVars).get(CONFIG)
++        val list = F7GraphicsRules.switches
++        val checked = BooleanArray(list.size) { F7GraphicsRules.hasFlag(current, list[it].flag) }
++        AlertDialog.Builder(activity)
++            .setTitle("VKD3D-Proton switches · now: ${current.ifEmpty { "none" }}")
++            .setMultiChoiceItems(list.map { it.title }.toTypedArray(), checked) { _, which, on -> checked[which] = on }
++            .setPositiveButton("Apply") { _, _ ->
++                val on = list.filterIndexed { i, _ -> checked[i] }.map { it.flag }.toSet()
++                change(context, appId) { c ->
++                    val data = ContainerUtils.toContainerData(c)
++                    val env = EnvVars(data.envVars)
++                    val before = env.get(CONFIG)
++                    val after = F7GraphicsRules.withSwitches(before, on)
++                    if (after.isEmpty()) env.remove(CONFIG) else env.put(CONFIG, after)
++                    ContainerUtils.applyToContainer(context, c, data.copy(envVars = env.toString()))
++                    F7Trace.step(TAG, "$CONFIG ${before.ifEmpty { "unset" }}->${after.ifEmpty { "unset" }}")
++                    "VKD3D_CONFIG ${after.ifEmpty { "not set" }} from the next Play."
++                }
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    private fun showWrappers(context: Context, activity: Activity) {
++        val values = listOf(F7GraphicsRules.WRAPPER_TESTED, F7GraphicsRules.WRAPPER_UPSTREAM)
++        val titles = arrayOf(
++            "As tested · the archives of 27 Nov this build was made with; every run so far used them",
++            "GameNative's newest · Wrapper, Wrapper-v2, legacy and leegao of 4 Dec (PR #2562: custom drivers load again on Samsung and Xiaomi), " +
++                "Wrapper-gamenative of 12 Dec (PR #2615: for Mali, PowerVR and Xclipse). Fetched at the next Play; needs the internet once",
++        )
++        var picked = values.indexOf(wrapperSet(context))
++        AlertDialog.Builder(activity)
++            .setTitle("Wrapper archives, for every game")
++            .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
++            .setPositiveButton("Apply") { _, _ ->
++                val value = values.getOrElse(picked) { F7GraphicsRules.WRAPPER_TESTED }
++                prefs(context).edit().putString(KEY_WRAPPERS, value).apply()
++                F7Trace.step(TAG, "wrapper archives: $value")
++                SnackbarManager.show(
++                    "Wrapper archives: ${F7GraphicsRules.wrapperSetWords(value)}, for every game from the next Play. " +
++                        "If a game then shows no picture or stops at start, set this back: nothing else was changed.",
++                )
++            }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+new file mode 100644
+index 000000000..2955f8e17
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7GraphicsRules.kt
+@@ -0,0 +1,177 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: the rules behind the game's menu › Try a set-up › Graphics parts…: which DirectX packages the
++ * menu can fetch, which wrapper archives a launch unpacks, the VKD3D-Proton switches it offers, and when
++ * GameNative's default VKD3D_SHADER_MODEL=6_0 is taken out of a container. Pure rules, no Android classes,
++ * so the unit tests can check them.
++ *
++ * Read at the sources on 14 Dec 2026:
++ *  - VKD3D-Proton 3.2 is tag v3.2 (16ff748b, 4 Dec 2026). VKD3D_SHADER_MODEL sets the reported shader model
++ *    to exactly its value, up or down (libs/vkd3d/device.c, d3d12_device_caps_shader_model_override), so 6_0
++ *    hides 6.1 to 6.6 from a game. 3.2 uses VK_EXT_descriptor_heap where the driver has it unless
++ *    VKD3D_CONFIG holds no_descriptor_heap; 3.1 used it only with descriptor_heap.
++ *  - GameNative's manifest (read at run time from its master branch) lists "VKD3D 3.2" as id 3.2-0 since
++ *    PR #2607 (2be517f, 11 Dec). It lists no DXVK newer than 3.1.1.
++ *  - Its packages hold d3d12.dll and d3d12core.dll only: the dxgi.dll a DirectX 12 game loads is DXVK's.
++ *  - PR #2562 (27468b6, 4 Dec) rebuilt all five wrapper archives ("custom drivers load again on Samsung and
++ *    Xiaomi"); PR #2615 (b4854de, 12 Dec) rebuilt wrapper-gamenative alone, for Mali, PowerVR and Xclipse.
++ */
++object F7GraphicsRules {
++    const val VKD3D = "vkd3d"
++    const val DXVK = "dxvk"
++
++    /**
++     * A package the menu can fetch and select. [verName] is the name inside the package's profile.json and
++     * so the name of the installed content; [sha256] is the file read on 14 Dec 2026, and a download that
++     * differs is not installed. A null [url] means GameNative's own manifest entry [manifestId].
++     */
++    data class Part(
++        val id: String,
++        val type: String,
++        val verName: String,
++        val title: String,
++        val manifestId: String?,
++        val url: String?,
++        val sha256: String?,
++        val arm64ec: Boolean,
++    )
++
++    private const val HUB = "https://github.com/Arihany/WinlatorWCPHub/releases/download"
++
++    val parts = listOf(
++        Part(
++            "vkd3d32", VKD3D, "3.2", "VKD3D-Proton 3.2 · x86-64 code (GameNative's package), run by FEX as 3.1 is",
++            "3.2-0", null, null, false,
++        ),
++        Part(
++            "vkd3d32ec", VKD3D, "3.2-arm64ec", "VKD3D-Proton 3.2 · ARM64EC code (WinlatorWCPHub's build): no FEX in the DirectX 12 layer. Untested here",
++            null, "$HUB/VKD3D-PROTON-ARM64EC/vkd3d-proton-arm64ec-3.2.wcp",
++            "786e7a4328f49dd7f1f5d9794a2142d9cb24d3e2c3294c9e4cb506368cc63eeb", true,
++        ),
++        Part(
++            "dxvk321", DXVK, "3.2.1", "DXVK 3.2.1 · x86-64 code (WinlatorWCPHub's build): Direct3D 8 to 11, and the dxgi.dll a DirectX 12 game loads",
++            null, "$HUB/DXVK/dxvk-3.2.1.wcp",
++            "1dc6c01cb2a2e7d14ea71571a9f87ed323861999f1c4d580bfb110567b3df0e0", false,
++        ),
++        Part(
++            "dxvk321ec", DXVK, "3.2.1-arm64ec", "DXVK 3.2.1 · ARM64EC code (WinlatorWCPHub's build). Untested here",
++            null, "$HUB/DXVK-ARM64EC/dxvk-arm64ec-3.2.1.wcp",
++            "bdcf677c1def3ddee7012caf488a1f57841bb7b954adf412ea7588580dd297c5", true,
++        ),
++    )
++
++    fun part(id: String): Part? = parts.firstOrNull { it.id == id }
++
++    /** The dxwrapperConfig key a part's version goes into. */
++    fun configKey(type: String): String = if (type == VKD3D) "vkd3dVersion" else "version"
++
++    /** The value GameNative stores for an installed content: name, a dash, the version code. */
++    fun configValue(verName: String, verCode: Int): String = "$verName-$verCode"
++
++    /**
++     * The installed content that is this part: the exact name, never a prefix ("3.2" must not pick
++     * "3.2-arm64ec"). [installed] is name to version code; the highest code wins.
++     */
++    fun installedValue(part: Part, installed: List<Pair<String, Int>>): String? =
++        installed.filter { it.first == part.verName }.maxByOrNull { it.second }?.let { configValue(it.first, it.second) }
++
++    /** A warning for a part that does not fit the container, or null. */
++    fun partWarning(part: Part, wineVersion: String): String? = when {
++        part.arm64ec && !wineVersion.contains("arm64ec", ignoreCase = true) ->
++            "This container's Wine (${wineVersion.ifEmpty { "?" }}) is not an ARM64EC build: ARM64EC code cannot load in it. Nothing changed."
++        else -> null
++    }
++
++    /** What to say after a part with ARM64EC code is set for GTA V Enhanced (chain D15.28, D15.39). */
++    const val GTA_ARM64EC_NOTE =
++        " GTA V Enhanced writes x86 code into Direct3D 12's functions; only ARM64EC builds made for that survive it, and this one is untested: " +
++            "if the game stops before its first picture, go back to the x86-64 package."
++
++    // ---- wrapper archives ----
++
++    const val WRAPPER_TESTED = "tested"
++    const val WRAPPER_UPSTREAM = "upstream"
++
++    /** The five wrapper archives as GameNative ships them since 12 Dec 2026 (graphics_driver_download.json at b4854de). */
++    val upstreamWrappers = mapOf(
++        "wrapper" to "wrapper-20261204.tzst",
++        "wrapper-v2" to "wrapper-v2-20261204.tzst",
++        "wrapper-gamenative" to "wrapper-gamenative-20261212.tzst",
++        "wrapper-legacy" to "wrapper-legacy-20261204.tzst",
++        "wrapper-leegao" to "wrapper-leegao-20261204.tzst",
++    )
++
++    fun wrapperSet(saved: String?): String = if (saved == WRAPPER_UPSTREAM) WRAPPER_UPSTREAM else WRAPPER_TESTED
++
++    /** The archive a launch fetches and unpacks for [componentId]: the build's own name unless upstream's set is chosen. */
++    fun archiveName(componentId: String, builtIn: String, set: String?): String =
++        if (wrapperSet(set) == WRAPPER_UPSTREAM) upstreamWrappers[componentId.lowercase()] ?: builtIn else builtIn
++
++    fun wrapperSetWords(set: String?): String =
++        if (wrapperSet(set) == WRAPPER_UPSTREAM) "GameNative's newest (4 Dec; wrapper-gamenative 12 Dec)" else "as tested (27 Nov)"
++
++    // ---- VKD3D-Proton switches (VKD3D_CONFIG) ----
++
++    data class Switch(val flag: String, val title: String, val since32: Boolean = false)
++
++    /** Names as in vkd3d-proton v3.2's include/private/config_flag_decl.h; a flag a version does not know is ignored by it. */
++    val switches = listOf(
++        Switch("no_descriptor_heap", "no_descriptor_heap · 3.2 only: bind the older way even when the driver has descriptor heaps (no Adreno driver lists them yet, so today this changes nothing)", since32 = true),
++        Switch("nodxr", "nodxr · never offer ray tracing"),
++        Switch("single_queue", "single_queue · no separate compute and copy queues: slower, for a game that hangs or flickers"),
++        Switch("skip_application_workarounds", "skip_application_workarounds · leave out VKD3D-Proton's per-game fixes (a test, not a fix)"),
++        Switch("skip_driver_workarounds", "skip_driver_workarounds · leave out its per-driver fixes (a test, not a fix)"),
++    )
++
++    fun flags(value: String): List<String> = value.split(',', ';', ' ').map { it.trim() }.filter { it.isNotEmpty() }
++
++    fun hasFlag(value: String, flag: String): Boolean = flag in flags(value)
++
++    /** VKD3D_CONFIG with the menu's switches set as [on] says; every other word the owner typed stays, in place. */
++    fun withSwitches(value: String, on: Set<String>): String {
++        val known = switches.map { it.flag }.toSet()
++        val kept = flags(value).filter { it !in known || it in on }
++        return (kept + on.filter { it in known && it !in kept }).distinct().joinToString(",")
++    }
++
++    // ---- GameNative's default VKD3D_SHADER_MODEL=6_0 ----
++
++    /** A container's extra: "true" once the default was dealt with, or once the owner picked a shader model. */
++    const val EXTRA_SM_SETTLED = "f7ShaderModelSettled"
++    const val DEFAULT_SHADER_MODEL = "6_0"
++
++    /** The numbers of a version name such as "3.1-gn1-0", "3.2-arm64ec-0" or "2.14.1": 3.1, 3.2, 2.14. */
++    fun majorMinor(version: String): Pair<Int, Int>? {
++        val m = Regex("^(\\d+)\\.(\\d+)").find(version.trim()) ?: return null
++        return m.groupValues[1].toInt() to m.groupValues[2].toInt()
++    }
++
++    fun atLeast(version: String, major: Int, minor: Int): Boolean {
++        val v = majorMinor(version) ?: return false
++        return v.first > major || (v.first == major && v.second >= minor)
++    }
++
++    /**
++     * Whether a launch takes VKD3D_SHADER_MODEL=6_0 out of the container, once. 6_0 is what GameNative writes
++     * into every new container, not a choice: under VKD3D-Proton it tells a DirectX 12 game that shader models
++     * 6.1 to 6.6 do not exist, and a game that needs 6.6 stops at start. It goes when the container asks for
++     * feature level 12_1 or 12_2, or runs VKD3D-Proton 3.1 or newer; the driver's own maximum then shows
++     * (6.6 on Turnip V30: the probe of 2 Dec). Not for GTA V (its defaults deal with it), not when the owner
++     * has picked a shader model, and not twice.
++     */
++    fun dropDefaultShaderModel(
++        dxWrapper: String,
++        shaderModel: String,
++        featureLevel: String,
++        vkd3dVersion: String,
++        settled: Boolean,
++        gtaV: Boolean,
++    ): Boolean = !settled && !gtaV && dxWrapper.contains(VKD3D, ignoreCase = true) && shaderModel == DEFAULT_SHADER_MODEL &&
++        (featureLevel == "12_1" || featureLevel == "12_2" || atLeast(vkd3dVersion, 3, 1))
++
++    const val SM_DROPPED_NOTICE =
++        "DirectX 12: this game's container still said \"shader model 6.0\", the app's default for a new container. " +
++            "It now shows what the driver can do (6.6 on Turnip V30). To go back: the game's menu › Try a set-up (F7 tests) › " +
++            "DirectX 12 level… › Shader model… › 6_0."
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Scope.kt b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+index 2d470b097..31569e779 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Scope.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+@@ -16,7 +16,7 @@ object F7Scope {
+ 
+     enum class Hub {
+         SETUP, CAP, DRIVER, COOLING, TESTS, SOUND, SAVES, PLAY, DIAGNOSE, GUIDE, BASELINE, COOL30, AIM,
+-        LOAD_STEP, PAD_CHECK, MEMORY, FRAME_GEN, FG60, METER, FG_TUNE, LAUNCHER_MEM, LOW_MEM, DX12,
++        LOAD_STEP, PAD_CHECK, MEMORY, FRAME_GEN, FG60, METER, FG_TUNE, LAUNCHER_MEM, LOW_MEM, DX12, GRAPHICS,
+     }
+ 
+     /** Saves, the in-game settings guide, launcher memory and low-memory graphics read GTA V's own files. */
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 91f01787f..eecb8f989 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -61,7 +61,7 @@ object F7Tests {
+         Test("noPrime", "Keep the game off the two prime cores (cpu 0–5 only; run K)",
+             "The 4.47 GHz prime cores run hottest; the six 3.53 GHz cores may carry a 30 fps cap. Back off if fps drops under 29."),
+         Test("vkd3d32", "VKD3D-Proton 3.2 instead of 3.1 (stable since 4 Dec)",
+-            "Needs 3.2 installed: Settings › Contents, or import The412Banner/Nightlies' vkd3d-proton-3.2 package."),
++            "Needs 3.2 installed: Graphics parts… in this menu fetches GameNative's own (in its list since 11 Dec) and selects it in one tap."),
+         Test("vkd3d214", "VKD3D 2.14.1 instead of 3.1 (the older DirectX 12 layer)",
+             "ENHANCED.md's comparison arm; 3.1 is what reached story mode."),
+         Test("fexPerf", "FEX preset Performance (TSO off): risky",
+@@ -157,6 +157,7 @@ object F7Tests {
+                 F7Scope.Hub.LAUNCHER_MEM to ("Launcher memory… (now: ${state.second})" to { F7Memory.showLauncher(context, activity, appId) }),
+                 F7Scope.Hub.LOW_MEM to ("Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…" to { showLowMem(context, activity, appId) }),
+                 F7Scope.Hub.DX12 to ("DirectX 12 level… (now: ${dx12})" to { F7Dx12.show(context, activity, appId) }),
++                F7Scope.Hub.GRAPHICS to ("Graphics parts… (VKD3D 3.2, DXVK 3.2.1, VKD3D switches, wrapper archives)" to { F7Graphics.show(context, activity, appId) }),
+             )
+             val shown = F7Scope.hub(gtaV).mapNotNull { entries[it] }
+             AlertDialog.Builder(activity)
+@@ -539,8 +540,8 @@ object F7Tests {
+                 val dx = KeyValueSet(data.dxwrapperConfig)
+                 val profiles = ContentsManager(context).apply { syncContents() }
+                     .getProfiles(ContentProfile.ContentType.CONTENT_TYPE_VKD3D) ?: emptyList()
+-                val want = profiles.filter { it.verName?.startsWith(if (on) "3.2" else "3.1") == true }.maxByOrNull { it.verCode }
+-                if (want == null) return "VKD3D ${if (on) "3.2" else "3.1"} is not installed: Settings › Contents, or import it. Nothing changed."
++                val want = profiles.filter { it.verName?.startsWith(if (on) "3.2" else "3.1") == true && it.verName?.contains("arm64ec") != true }.maxByOrNull { it.verCode }
++                if (want == null) return "VKD3D ${if (on) "3.2" else "3.1"} is not installed: Graphics parts… in this menu fetches it. Nothing changed."
+                 dx.put("vkd3dVersion", "${want.verName}-${want.verCode}")
+                 updated = data.copy(dxwrapperConfig = dx.toString())
+             }
+diff --git a/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt b/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
+index 79d7785f1..d46556c7e 100644
+--- a/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
++++ b/app/src/main/java/app/gamenative/utils/downloader/GraphicsDriverDownloader.kt
+@@ -63,6 +63,28 @@ object GraphicsDriverDownloader {
+         // Check if already downloaded and cached
+ 
+         // Use the actual filename from manifest (handles .tar.xz case)
++        // F7: the wrapper archives may be upstream's newer ones (the game's menu › Try a set-up › Graphics parts…).
++        // When a newer one cannot be fetched, the launch uses the archive this build names, as before.
++        val archiveName = app.gamenative.f7.F7Graphics.archiveName(context, component.id, component.name)
++        if (archiveName != component.name) {
++            val newer = File(context.filesDir, "$GRAPHICS_DRIVER_CACHE_DIR/$archiveName")
++            if (newer.exists() && newer.length() > 0) return@withContext newer
++            newer.parentFile?.mkdirs()
++            try {
++                SteamService.Companion.fetchFileWithFallback(
++                    fileName = "graphics_driver/$archiveName",
++                    dest = newer,
++                    context = context,
++                    onProgress = onProgress
++                )
++                app.gamenative.f7.F7Graphics.wrapperFetched(archiveName, null)
++                return@withContext newer
++            } catch (e: Exception) {
++                Timber.e(e, "F7: could not fetch $archiveName, using ${component.name}")
++                newer.delete()
++                app.gamenative.f7.F7Graphics.wrapperFetched(archiveName, e.message ?: e.javaClass.simpleName)
++            }
++        }
+         val destFile = File(context.filesDir, "$GRAPHICS_DRIVER_CACHE_DIR/${component.name}")
+         if (destFile.exists() && destFile.length() > 0) {
+             Timber.d("Using cached graphics driver: $componentId at ${destFile.absolutePath}")
+diff --git a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+index c1069e2d5..3a9859baa 100644
+--- a/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
++++ b/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java
+@@ -560,6 +560,8 @@ public class BionicProgramLauncherComponent extends GuestProgramLauncherComponen
+         app.gamenative.f7.F7Installer.applyLaunchEnv(context, container, envVars, fexConfig, false);
+         // F7: Wine's icu.dll without ICU 68 stops .NET programs at start; link the libraries or tell .NET to use NLS.
+         app.gamenative.f7.F7Icu.apply(context, container, envVars, wineInfo != null ? wineInfo.path : imageFs.getWinePath(), wineInfo != null && wineInfo.isArm64EC());
++        // F7: GameNative's default VKD3D_SHADER_MODEL=6_0 leaves a DirectX 12 container once; one trace line of the graphics parts.
++        app.gamenative.f7.F7Graphics.applyLaunch(context, container, envVars);
+         app.gamenative.f7.F7Diag.applyLaunchEnv(context, container, envVars);
+         Log.d("BionicProgramLauncherComponent", "env vars are " + EnvVarRedaction.redact(envVars));
+         app.gamenative.f7.F7Trace.step("environment", String.valueOf(EnvVarRedaction.redact(envVars)));
+diff --git a/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+new file mode 100644
+index 000000000..800935765
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7GraphicsRulesTest.kt
+@@ -0,0 +1,115 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7GraphicsRulesTest {
++    @Test
++    fun thePartsAreTheFourPackagesReadOn14Dec() {
++        assertEquals(listOf("vkd3d32", "vkd3d32ec", "dxvk321", "dxvk321ec"), F7GraphicsRules.parts.map { it.id })
++        // GameNative's own entry has no address here: it is read from its manifest, by id.
++        val own = F7GraphicsRules.part("vkd3d32")!!
++        assertEquals("3.2-0", own.manifestId)
++        assertNull(own.url)
++        // Every other package has an https address on GitHub and a full SHA-256.
++        for (part in F7GraphicsRules.parts.filter { it.url != null }) {
++            assertTrue(part.id, part.url!!.startsWith("https://github.com/Arihany/WinlatorWCPHub/releases/download/"))
++            assertTrue(part.id, part.url!!.endsWith(".wcp"))
++            assertTrue(part.id, Regex("^[0-9a-f]{64}$").matches(part.sha256!!))
++            assertNull(part.id, part.manifestId)
++        }
++        assertEquals(4, F7GraphicsRules.parts.map { it.verName }.distinct().size)
++        assertEquals(listOf(false, true, false, true), F7GraphicsRules.parts.map { it.arm64ec })
++    }
++
++    @Test
++    fun anInstalledPartIsFoundByItsExactName() {
++        val x64 = F7GraphicsRules.part("vkd3d32")!!
++        val ec = F7GraphicsRules.part("vkd3d32ec")!!
++        val installed = listOf("3.1-gn1" to 0, "3.2-arm64ec" to 0, "3.2" to 0, "3.2" to 2)
++        assertEquals("3.2-2", F7GraphicsRules.installedValue(x64, installed))
++        assertEquals("3.2-arm64ec-0", F7GraphicsRules.installedValue(ec, installed))
++        // "3.2" alone must not be taken for the ARM64EC build, nor the other way round.
++        assertNull(F7GraphicsRules.installedValue(x64, listOf("3.2-arm64ec" to 0)))
++        assertNull(F7GraphicsRules.installedValue(ec, listOf("3.2" to 0)))
++        assertEquals("vkd3dVersion", F7GraphicsRules.configKey(F7GraphicsRules.VKD3D))
++        assertEquals("version", F7GraphicsRules.configKey(F7GraphicsRules.DXVK))
++    }
++
++    @Test
++    fun arm64ecCodeNeedsAnArm64ecWine() {
++        val ec = F7GraphicsRules.part("dxvk321ec")!!
++        assertNull(F7GraphicsRules.partWarning(ec, "proton-11.0-2-arm64ec-7030"))
++        assertNotNull(F7GraphicsRules.partWarning(ec, "proton-9.0-x86_64"))
++        assertNull(F7GraphicsRules.partWarning(F7GraphicsRules.part("dxvk321")!!, "proton-9.0-x86_64"))
++    }
++
++    @Test
++    fun theWrapperArchivesStayAsTestedUnlessUpstreamsAreChosen() {
++        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", null))
++        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "tested"))
++        assertEquals("wrapper-20261127.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "anything else"))
++        assertEquals("wrapper-20261204.tzst", F7GraphicsRules.archiveName("wrapper", "wrapper-20261127.tzst", "upstream"))
++        assertEquals("wrapper-v2-20261204.tzst", F7GraphicsRules.archiveName("Wrapper-v2", "wrapper-v2-20261127.tzst", "upstream"))
++        assertEquals("wrapper-gamenative-20261212.tzst", F7GraphicsRules.archiveName("wrapper-gamenative", "wrapper-gamenative-20261127.tzst", "upstream"))
++        assertEquals("wrapper-legacy-20261204.tzst", F7GraphicsRules.archiveName("wrapper-legacy", "x", "upstream"))
++        assertEquals("wrapper-leegao-20261204.tzst", F7GraphicsRules.archiveName("wrapper-leegao", "x", "upstream"))
++        // Anything that is not one of the five wrappers keeps the build's own archive.
++        assertEquals("extra_libs-20261120.tzst", F7GraphicsRules.archiveName("extra_libs", "extra_libs-20261120.tzst", "upstream"))
++        assertEquals("adrenotools-v805.tzst", F7GraphicsRules.archiveName("adrenotools-v805", "adrenotools-v805.tzst", "upstream"))
++    }
++
++    @Test
++    fun theSwitchesKeepWhatTheOwnerTyped() {
++        assertEquals("no_descriptor_heap", F7GraphicsRules.withSwitches("", setOf("no_descriptor_heap")))
++        assertEquals("", F7GraphicsRules.withSwitches("nodxr", emptySet()))
++        // A word the menu does not own stays, in its place.
++        assertEquals("force_static_cbv,nodxr", F7GraphicsRules.withSwitches("force_static_cbv,single_queue", setOf("nodxr")))
++        assertEquals("dxr,nodxr,single_queue", F7GraphicsRules.withSwitches("dxr, nodxr", setOf("nodxr", "single_queue")))
++        // A word that is not a switch of the menu is never added.
++        assertEquals("", F7GraphicsRules.withSwitches("", setOf("made_up")))
++        assertTrue(F7GraphicsRules.hasFlag("a,nodxr;b", "nodxr"))
++        assertFalse(F7GraphicsRules.hasFlag("nodxr12", "nodxr"))
++        assertEquals(listOf("no_descriptor_heap"), F7GraphicsRules.switches.filter { it.since32 }.map { it.flag })
++    }
++
++    @Test
++    fun versionsAreReadFromTheirFirstTwoNumbers() {
++        assertEquals(3 to 1, F7GraphicsRules.majorMinor("3.1-gn1-0"))
++        assertEquals(3 to 2, F7GraphicsRules.majorMinor("3.2-arm64ec-0"))
++        assertEquals(2 to 14, F7GraphicsRules.majorMinor("2.14.1"))
++        assertNull(F7GraphicsRules.majorMinor(""))
++        assertNull(F7GraphicsRules.majorMinor("async-1.10.3"))
++        assertTrue(F7GraphicsRules.atLeast("3.1-gn1-0", 3, 1))
++        assertTrue(F7GraphicsRules.atLeast("3.2-0", 3, 1))
++        assertTrue(F7GraphicsRules.atLeast("4.0", 3, 1))
++        assertFalse(F7GraphicsRules.atLeast("3.0.1-0", 3, 1))
++        assertFalse(F7GraphicsRules.atLeast("2.14.1", 3, 1))
++        assertFalse(F7GraphicsRules.atLeast("", 3, 1))
++    }
++
++    @Test
++    fun theDefaultShaderModelGoesOnceFromADirectX12Container() {
++        fun drop(
++            dx: String = "vkd3d", model: String = "6_0", level: String = "12_1", version: String = "3.1-gn1-0",
++            settled: Boolean = false, gtaV: Boolean = false,
++        ) = F7GraphicsRules.dropDefaultShaderModel(dx, model, level, version, settled, gtaV)
++        assertTrue(drop())
++        assertTrue(drop(level = "12_2", version = "2.14.1"))
++        // An older VKD3D at a lower feature level keeps the default; a new VKD3D loses it at any level.
++        assertFalse(drop(level = "12_0", version = "2.14.1"))
++        assertTrue(drop(level = "12_0", version = "3.2-0"))
++        assertTrue(drop(level = "11_0", version = "3.2-arm64ec-0"))
++        // Only the default itself, only under VKD3D, never for GTA V, never twice, never after a pick.
++        assertFalse(drop(model = "6_5"))
++        assertFalse(drop(model = ""))
++        assertFalse(drop(model = "6_6"))
++        assertFalse(drop(dx = "dxvk"))
++        assertFalse(drop(gtaV = true))
++        assertFalse(drop(settled = true))
++    }
++}
+diff --git a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+index 243c87468..a9a00b33d 100644
+--- a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+@@ -24,7 +24,7 @@ class F7ScopeTest {
+             F7Scope.Hub.SETUP, F7Scope.Hub.CAP, F7Scope.Hub.DRIVER, F7Scope.Hub.COOLING, F7Scope.Hub.TESTS, F7Scope.Hub.SOUND,
+             F7Scope.Hub.PLAY, F7Scope.Hub.DIAGNOSE, F7Scope.Hub.BASELINE, F7Scope.Hub.COOL30, F7Scope.Hub.AIM, F7Scope.Hub.LOAD_STEP,
+             F7Scope.Hub.PAD_CHECK, F7Scope.Hub.MEMORY, F7Scope.Hub.FRAME_GEN, F7Scope.Hub.FG60, F7Scope.Hub.METER, F7Scope.Hub.FG_TUNE,
+-            F7Scope.Hub.DX12,
++            F7Scope.Hub.DX12, F7Scope.Hub.GRAPHICS,
+         )) assertTrue("$item", item in other)
+         assertEquals(F7Scope.Hub.SETUP, other.first())
+     }
+@@ -37,9 +37,12 @@ class F7ScopeTest {
+             assertFalse("$item", item in other)
+             assertTrue("$item", item in gta)
+         }
+-        // GTA V keeps the 22 items it had, in the same order; its DirectX 12 level is fixed by its defaults.
+-        assertEquals(22, gta.size)
++        // GTA V keeps the 22 items it had, in the same order, then Graphics parts (patch 0080); its DirectX 12
++        // level is fixed by its defaults.
++        assertEquals(23, gta.size)
++        assertEquals(F7Scope.Hub.GRAPHICS, gta.last())
+         assertFalse(F7Scope.Hub.DX12 in gta)
++        assertTrue(F7Scope.Hub.GRAPHICS in gta)
+         assertEquals(F7Scope.Hub.values().toList() - F7Scope.Hub.DX12, gta)
+     }
+ 
+-- 
+2.43.0
+

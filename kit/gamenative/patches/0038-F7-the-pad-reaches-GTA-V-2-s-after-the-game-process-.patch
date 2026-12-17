@@ -1,0 +1,147 @@
+From a492151f39b86f47e58df5c76ab569587f86754c Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 22:43:08 +0000
+Subject: [PATCH] F7: the pad reaches GTA V 2 s after the game process starts;
+ a pad without a player slot is assigned, not dropped
+
+---
+ .../main/java/app/gamenative/f7/F7Input.kt    |  2 +-
+ .../main/java/app/gamenative/f7/F7PadHold.kt  | 13 ++++++---
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  4 ++-
+ .../com/winlator/winhandler/WinHandler.java   | 27 +++++++++++++++++--
+ 4 files changed, 38 insertions(+), 8 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Input.kt b/app/src/main/java/app/gamenative/f7/F7Input.kt
+index 6b46fac..8014fec 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Input.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Input.kt
+@@ -241,7 +241,7 @@ object F7Input {
+             append("Controllers Android sees now:\n")
+             append(if (pads.isEmpty()) "  none: switch the pad on and try again\n" else pads.joinToString("\n") { "  $it" } + "\n")
+             append("\nAim curve for the next Play: ${container?.let { F7Aim.preset(it).id } ?: "?"}\n")
+-            append("Pad held back until GTA5*.exe has run: ${container?.getExtra(F7PadHold.EXTRA_SECONDS, "")?.ifEmpty { "90" } ?: "90"} s\n")
++            append("Pad held back until GTA5*.exe has run: ${container?.getExtra(F7PadHold.EXTRA_SECONDS, "")?.ifEmpty { null } ?: if (container?.getExtra("f7Test.padLate", "") == "true") "90" else "2"} s\n")
+             append("Live pad panel: ${if (container?.getExtra("f7Test.padHud", "") == "true") "on" else "off (More tests)"}\n")
+             append("Wine's pad logs: ${if (container?.getExtra("f7Test.padDebug", "") == "true") "on" else "off (More tests)"}\n")
+             append("\nIn a game: hold Select + Start 2 s to plug the pad in again.\n")
+diff --git a/app/src/main/java/app/gamenative/f7/F7PadHold.kt b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+index 0cba65b..7ffdeb4 100644
+--- a/app/src/main/java/app/gamenative/f7/F7PadHold.kt
++++ b/app/src/main/java/app/gamenative/f7/F7PadHold.kt
+@@ -28,10 +28,12 @@ import timber.log.Timber
+ object F7PadHold {
+     const val EXTRA = "f7PadHold"
+     const val EXTRA_SECONDS = "f7PadHoldSeconds"
+-    private const val DEFAULT_SECONDS = 90
++    /** 2 s: the pad is there before the game sets up its input, the case every game handles. 90 s (f7Test.padLate) was the old timing. */
++    private const val DEFAULT_SECONDS = 2
++    private const val LATE_SECONDS = 90
+     /** A second connect, by then most likely in story mode: a pad that arrives during loading was ignored (GX53). */
+-    private const val REPLUG_AFTER_SECONDS = 150
+-    private const val POLL_MS = 3_000L
++    private const val REPLUG_AFTER_SECONDS = 90
++    private const val POLL_MS = 1_000L
+     private const val REPLY_MS = 2_000L
+     private const val GIVE_UP_MS = 30 * 60_000L
+     private val generation = AtomicInteger()
+@@ -92,7 +94,8 @@ object F7PadHold {
+             if (ContainerUtils.extractGameSourceFromContainerId(container.id) != GameSource.STEAM) return
+             val gameId = ContainerUtils.extractGameIdFromContainerId(container.id)
+             if (gameId != F7Defaults.GTA_V_ENHANCED && gameId != F7Defaults.GTA_V_LEGACY) return
+-            val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: DEFAULT_SECONDS).coerceIn(0, 600)
++            val late = container.getExtra("f7Test.padLate", "") == "true"
++            val seconds = (container.getExtra(EXTRA_SECONDS, "").toIntOrNull() ?: if (late) LATE_SECONDS else DEFAULT_SECONDS).coerceIn(0, 600)
+ 
+             handlerRef = WeakReference(winHandler)
+             inputLogged = false
+@@ -139,6 +142,8 @@ object F7PadHold {
+                 SnackbarManager.show("Controller connected to the game")
+             }.onFailure { Timber.w(it, "F7 pad hold not released") }
+         }
++        // Early connect: no automatic re-plug, as an unplug during loading could lose a pad the game already has.
++        if (seconds < 30) return
+         // Re-plug once later, as if the pad were switched off and on: that is what worked in story mode (GX44).
+         try {
+             Thread.sleep(REPLUG_AFTER_SECONDS * 1000L)
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 14c2002..0735f97 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -73,6 +73,8 @@ object F7Tests {
+             "One refresh per frame, so the panel paces the game and the display does half the work. A late frame then shows as 15 fps: watch the slow count in the F7 perf lines."),
+         Test("wattLog", "Find my watt limit: watts and heat trend on screen every 5 minutes (untested idea)",
+             "Under some wattage the heat reading levels off, over it it keeps rising. Play 5 minutes per arm and compare watts and rising / level."),
++        Test("padLate", "Pad reaches the game 90 s after it starts (the old timing) instead of 2 s",
++            "Only if Rockstar's launcher quits with the new timing. A pad that arrived during loading was ignored twice (9 Dec)."),
+         Test("padHud", "Live pad panel over the game (bottom left)",
+             "Shows the right stick raw, after GameNative's tuning and as sent, the buttons the game gets, recent key presses, and whether the pad is held back or connected."),
+         Test("padDebug", "Wine's pad logs (xinput, hid, winebus, dinput warnings) in guest-output",
+@@ -374,7 +376,7 @@ object F7Tests {
+                 }
+                 note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
+             }
+-            "hz60", "dim", "hz30", "wattLog", "heatStep", "padHud", "padDebug" -> note += " Applies from the next Play."
++            "hz60", "dim", "hz30", "wattLog", "heatStep", "padHud", "padDebug", "padLate" -> note += " Applies from the next Play."
+             "noPrime" -> updated = data.copy(
+                 cpuList = if (on) "0,1,2,3,4,5" else Container.getFallbackCPUList(),
+                 cpuListWoW64 = if (on) "3,4,5" else Container.getFallbackCPUListWoW64(),
+diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+index 9b31dba..d812e7d 100644
+--- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
++++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
+@@ -440,11 +440,34 @@ public class WinHandler {
+         if (held) {
+             for (int slot = 0; slot <= extraControllers.length; slot++) setGamepadSlotConnected(slot, false);
+         } else {
++            // A pad that connected while held back may have no player slot yet: give it one before binding.
++            try { controllerManager.autoAssignConnectedDevices(); } catch (RuntimeException e) { Log.w(TAG, "F7 auto-assign failed", e); }
+             refreshControllerMappings(false);
+             sendGamepadState();
+         }
+     }
+ 
++    private long f7LastRescue;
++
++    /**
++     * F7: an event from a pad with no player slot arrived while Player 1 is reserved for a virtual controller.
++     * Upstream drops such events for good if the pad never gets a slot; give it one (at most once a second),
++     * so the next event is routed to its own player.
++     */
++    private void f7RescueUnassignedPad(int deviceId) {
++        long now = android.os.SystemClock.elapsedRealtime();
++        if (now - f7LastRescue < 1000) return;
++        f7LastRescue = now;
++        try {
++            controllerManager.autoAssignConnectedDevices();
++            refreshControllerMappings(false);
++            app.gamenative.f7.F7Trace.step("F7 input", "pad " + deviceId + " had no player slot while player 1 is reserved: assigned, now slot "
++                    + controllerManager.getSlotForDevice(deviceId));
++        } catch (RuntimeException e) {
++            Log.w(TAG, "F7 pad rescue failed", e);
++        }
++    }
++
+     private void setGamepadSlotConnected(int slot, boolean connected) {
+         MappedByteBuffer buffer = getGamepadBuffer(slot);
+         if (buffer == null) {
+@@ -1325,7 +1348,7 @@ public class WinHandler {
+ 
+         // Below here events fall through to Player 1's buffer. A pad that has no slot yet (the assignment
+         // settles ~300 ms after it connects) would land on the Steam Controller's slot, so drop it instead.
+-        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("motion DROPPED: player 1 reserved"); return false; }
++        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("motion DROPPED: player 1 reserved"); f7RescueUnassignedPad(event.getDeviceId()); return false; }
+ 
+         ExternalController externalController = this.currentController;
+         // Adopt newly connected controller if deviceId mismatches
+@@ -1396,7 +1419,7 @@ public class WinHandler {
+ 
+         // Same fall-through as onGenericMotionEvent: don't let an unassigned pad write Player 1's buffer
+         // while the Steam Controller holds that slot.
+-        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("key DROPPED: player 1 reserved"); return false; }
++        if (controllerManager.isSlotReserved(0)) { app.gamenative.f7.F7Input.route("key DROPPED: player 1 reserved"); f7RescueUnassignedPad(event.getDeviceId()); return false; }
+ 
+         if ((externalController == null || externalController.getDeviceId() != event.getDeviceId())
+                 && device != null && ExternalController.isGameController(device)
+-- 
+2.43.0
+

@@ -1,0 +1,1544 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 21:00:00 +0000
+Subject: [PATCH] F7: a run log of clocks, cores and threads, and a
+ hint-session (ADPF) test
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Three questions about a game that runs in Wine's processes had no answer
+without adb: which cores its busy threads sit on, what the CPU clocks and
+Samsung's caps are while it runs, and whether Android's performance hint
+service takes threads of Wine's processes and moves anything for them.
+
+More tests… gains three entries, all off by default:
+
+  Run log            f7-run.jsonl in the session's folder, one line a second:
+                     both CPU policies' clocks and caps, thermal status and
+                     headroom, frames, watts, and the game's six busiest
+                     threads with the core each last ran on. A summary every
+                     30 s (also an "F7 run" line of the launch trace) and
+                     f7-run.md at the end, with a one-line verdict.
+  Hint session       from 15 s in, a PerformanceHintManager session over the
+                     game's four busiest threads and its present threads; the
+                     target is 80 % of the frame cap's period, the reported
+                     work the busiest thread's CPU time per frame.
+  Hint session A/B   the same, off and on by turns of 60 s.
+
+adpf.session_create records whether the phone accepted the session (the
+exception's text if not), the threads, the process, the app's uid and the
+target; adpf.uclamp reads uclamp.min before and after where the kernel shows
+it. The run's record (driver, TU_DEBUG, LRZ choice, memory cap, present mode,
+display server, wrappers, Wine, FEX) opens the file.
+
+For a game without the test menu the container variables F7_RUNLOG=1 and
+F7_ADPF=on|ab do the same; both are taken out of the game's environment.
+
+Nothing here changes a core mask, a frame cap or a driver default, and
+nothing runs unless one of the switches is on.
+---
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |   4 +
+ app/src/main/java/app/gamenative/f7/F7Math.kt | 327 +++++++
+ app/src/main/java/app/gamenative/f7/F7Run.kt  | 842 ++++++++++++++++++
+ .../main/java/app/gamenative/f7/F7Session.kt  |   2 +
+ .../main/java/app/gamenative/f7/F7Tests.kt    |  17 +-
+ .../ui/screen/xserver/XServerScreen.kt        |  23 +
+ .../java/com/winlator/widget/FrameRating.java |   1 +
+ .../test/java/app/gamenative/f7/F7MathTest.kt | 178 ++++
+ 8 files changed, 1393 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Math.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Run.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7MathTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index 6447d2a52..7e252becf 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -183,6 +183,10 @@ object F7Diag {
+         }
+     }
+ 
++    /** The session's folder, or null when no session has one. */
++    @JvmStatic
++    fun folder(): File? = dir?.takeIf { id.isNotEmpty() }
++
+     /** The session's Wine-side event log (session-events.jsonl), or null before the session has a folder or Wine has written one. */
+     @JvmStatic
+     fun eventsFile(): File? = dir?.let { File(it, EVENTS) }?.takeIf { it.isFile }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Math.kt b/app/src/main/java/app/gamenative/f7/F7Math.kt
+new file mode 100644
+index 000000000..fc610cfef
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Math.kt
+@@ -0,0 +1,327 @@
++package app.gamenative.f7
++
++import java.util.Locale
++
++/**
++ * F7 run diagnostics: the parts with no Android in them, so they can be unit-tested.
++ *
++ * Three tests of the test menu switch the diagnostics on (runLog, adpfOn, adpfAb); so do
++ * two container variables, for a game without that menu (Edit container > Environment):
++ *   F7_RUNLOG=on       a once-a-second record of CPU clocks, heat, frame times and the
++ *                      game's busiest threads, with which core each one sits on
++ *   F7_ADPF=on | ab    a performance hint session over the game's busiest threads;
++ *                      ab alternates 60 s without and 60 s with it
++ * Without them nothing runs.
++ */
++object F7Math {
++    const val ENV_RUNLOG = "F7_RUNLOG"
++    const val ENV_ADPF = "F7_ADPF"
++
++    /** Threads a hint session names. */
++    const val HINT_THREADS = 4
++
++    /** Threads a sample lists. */
++    const val TOP_THREADS = 6
++
++    /** The work a frame may take, as a share of the frame period: the rest is headroom. */
++    const val TARGET_SHARE = 0.8
++
++    /** The period assumed with no frame cap: 60 frames a second. */
++    const val UNCAPPED_PERIOD_NS = 16_666_667L
++
++    const val AB_PHASE_MS = 60_000L
++
++    enum class HintMode { OFF, ON, AB }
++
++    fun parseHintMode(value: String?): HintMode =
++        when (value?.trim()?.lowercase(Locale.ROOT)) {
++            "on", "1", "true", "yes" -> HintMode.ON
++            "ab", "a/b", "toggle" -> HintMode.AB
++            else -> HintMode.OFF
++        }
++
++    fun isOn(value: String?): Boolean =
++        when (value?.trim()?.lowercase(Locale.ROOT)) {
++            "on", "1", "true", "yes" -> true
++            else -> false
++        }
++
++    /** A container variable wins over the test menu; of the two tests, the A/B wins. */
++    fun chooseHintMode(fromVariable: HintMode, testOn: Boolean, testAb: Boolean): HintMode =
++        when {
++            fromVariable != HintMode.OFF -> fromVariable
++            testAb -> HintMode.AB
++            testOn -> HintMode.ON
++            else -> HintMode.OFF
++        }
++
++    /** The frame period for a cap in frames a second; 0 or less means no cap. */
++    fun periodNanos(capFps: Int): Long =
++        if (capFps > 0) 1_000_000_000L / capFps else UNCAPPED_PERIOD_NS
++
++    /** The work time a hint session is told to aim for. */
++    fun targetNanos(capFps: Int): Long = (periodNanos(capFps) * TARGET_SHARE).toLong()
++
++    /** In A/B mode the hint is off for the first 60 s, on for the next, and so on. */
++    fun abHintOn(elapsedMs: Long): Boolean = (elapsedMs.coerceAtLeast(0L) / AB_PHASE_MS) % 2L == 1L
++
++    /**
++     * The busiest threads of a window, busiest first: at most [max], and only those that ran
++     * for at least [minShare] of the window.
++     */
++    fun pickThreads(runByTid: Map<Int, Long>, windowUnits: Long, max: Int = HINT_THREADS, minShare: Double = 0.05): IntArray {
++        if (windowUnits <= 0L) return IntArray(0)
++        val floor = windowUnits * minShare
++        return runByTid.entries
++            .filter { it.value > 0L && it.value >= floor }
++            .sortedWith(compareByDescending<Map.Entry<Int, Long>> { it.value }.thenBy { it.key })
++            .take(max)
++            .map { it.key }
++            .toIntArray()
++    }
++
++    fun sameThreads(a: IntArray, b: IntArray): Boolean = a.size == b.size && a.toSet() == b.toSet()
++
++    /**
++     * The work time to report for a window: the busiest thread's CPU time per frame. When
++     * frames come late (more than 10 % over the period) while that thread is busy for 70 % or
++     * more of the time, the whole frame interval's share is reported instead, so the session
++     * reads over target. Null when no frame was shown: there is nothing to report.
++     */
++    fun actualNanos(busiestRunNs: Long, frames: Int, windowNs: Long, capFps: Int): Long? {
++        if (frames <= 0 || windowNs <= 0L) return null
++        val interval = windowNs / frames
++        val cpuPerFrame = (busiestRunNs.coerceAtLeast(0L) / frames).coerceAtMost(interval)
++        val late = interval > periodNanos(capFps) * 1.1
++        val busy = cpuPerFrame >= interval * 0.7
++        val actual = if (late && busy) maxOf(cpuPerFrame, (interval * TARGET_SHARE).toLong()) else cpuPerFrame
++        return actual.coerceAtLeast(1L)
++    }
++
++    /** One thread's line of /proc/<pid>/task/<tid>/stat. */
++    data class Stat(val comm: String, val ticks: Long, val cpu: Int)
++
++    /** Reads the name, utime + stime (fields 14 and 15) and the last CPU (field 39) of a stat line. */
++    fun parseStat(text: String): Stat? {
++        val open = text.indexOf('(')
++        val close = text.lastIndexOf(')')
++        if (open < 0 || close <= open) return null
++        val rest = text.substring(close + 1).trim().split(' ')
++        // rest[0] is field 3 (state), so field n is rest[n - 3]
++        if (rest.size < 13) return null
++        val utime = rest[11].toLongOrNull() ?: return null
++        val stime = rest[12].toLongOrNull() ?: return null
++        val cpu = rest.getOrNull(36)?.toIntOrNull() ?: -1
++        return Stat(text.substring(open + 1, close), utime + stime, cpu)
++    }
++
++    /** The run time in nanoseconds, the first number of /proc/<tid>/schedstat. */
++    fun parseSchedstatRunNs(text: String): Long? = text.trim().split(' ').firstOrNull()?.toLongOrNull()
++
++    /** "0-5" or "0-3,6" as a list of core numbers. */
++    fun parseCpuList(text: String): List<Int> {
++        val out = ArrayList<Int>()
++        for (part in text.trim().split(',')) {
++            val p = part.trim()
++            if (p.isEmpty()) continue
++            val dash = p.indexOf('-')
++            if (dash < 0) {
++                p.toIntOrNull()?.let { out += it }
++            } else {
++                val a = p.substring(0, dash).toIntOrNull() ?: continue
++                val b = p.substring(dash + 1).toIntOrNull() ?: continue
++                for (c in a..b) out += c
++            }
++        }
++        return out
++    }
++
++    fun median(values: List<Long>): Long? {
++        if (values.isEmpty()) return null
++        val s = values.sorted()
++        return if (s.size % 2 == 1) s[s.size / 2] else (s[s.size / 2 - 1] + s[s.size / 2]) / 2
++    }
++
++    /** Frame intervals of a window, in quarter-millisecond steps up to one second. */
++    class Hist {
++        private val counts = IntArray(BUCKETS + 1)
++        var n = 0
++            private set
++        var sumNs = 0L
++            private set
++
++        fun add(deltaNs: Long) {
++            if (deltaNs <= 0L) return
++            val b = (deltaNs / BUCKET_NS).coerceAtMost(BUCKETS.toLong()).toInt()
++            counts[b]++
++            n++
++            sumNs += deltaNs
++        }
++
++        fun addAll(other: Hist) {
++            for (i in counts.indices) counts[i] += other.counts[i]
++            n += other.n
++            sumNs += other.sumNs
++        }
++
++        fun reset() {
++            counts.fill(0)
++            n = 0
++            sumNs = 0L
++        }
++
++        /** Frames a second over the intervals counted. */
++        fun avgFps(): Double? = if (n > 0 && sumNs > 0L) n * 1e9 / sumNs else null
++
++        /** The 99th-percentile frame time in milliseconds. */
++        fun p99Ms(): Double? {
++            if (n == 0) return null
++            val rank = Math.ceil(n * 0.99).toInt().coerceAtLeast(1)
++            var seen = 0
++            for (i in counts.indices) {
++                seen += counts[i]
++                if (seen >= rank) return (i + 0.5) * BUCKET_NS / 1e6
++            }
++            return null
++        }
++
++        /** The "1 % low": the frame rate of the slowest hundredth of the intervals. */
++        fun low1Fps(): Double? {
++            if (n == 0) return null
++            var want = maxOf(1, n / 100)
++            val total = want
++            var sum = 0.0
++            var i = counts.size - 1
++            while (i >= 0 && want > 0) {
++                val take = minOf(want, counts[i])
++                sum += take * (i + 0.5) * BUCKET_NS
++                want -= take
++                i--
++            }
++            val mean = sum / total
++            return if (mean > 0.0) 1e9 / mean else null
++        }
++
++        companion object {
++            const val BUCKET_NS = 250_000L
++            const val BUCKETS = 4000
++        }
++    }
++
++    /** Threads that hand frames to the GPU or the screen, by the names DXVK and VKD3D-Proton give them. */
++    fun isPresentThread(comm: String): Boolean {
++        val c = comm.lowercase(Locale.ROOT)
++        return c.contains("submit") || c.contains("swapchain") || c.contains("present") ||
++            c.contains("dxvk-queue") || c.contains("vkd3d_queue")
++    }
++
++    /** "uclamp.min : 128" in /proc/<tid>/sched; null where the kernel does not print it. */
++    fun parseUclampMin(text: String): Int? {
++        for (line in text.lineSequence()) {
++            val t = line.trim()
++            if (t.startsWith("uclamp.min")) return t.substringAfter(':', "").trim().toIntOrNull()
++        }
++        return null
++    }
++
++    /** Where one thread's samples fell: the cluster index of each sample, -1 where unknown. */
++    class Residency(val tid: Int, val comm: String, val avgPct: Int, val samplesByCluster: IntArray)
++
++    /**
++     * One line saying where the busiest thread sat and whether busy threads crowded a small
++     * cluster. [clusters] lists each cluster's cores, [maxKhz] its median frequency cap.
++     */
++    fun placementVerdict(
++        allowed: String,
++        clusters: List<List<Int>>,
++        maxKhz: List<Long?>,
++        threads: List<Residency>,
++        crowdedSamples: IntArray,
++        samples: Int,
++    ): String {
++        val sb = StringBuilder()
++        sb.append("allowed cores ").append(allowed.ifEmpty { "unknown" })
++        val top = threads.firstOrNull()
++        if (top == null || samples <= 0) return sb.append("; no busy game thread seen").toString()
++        sb.append("; busiest thread ").append(top.comm).append(" (").append(top.avgPct).append(" %): ")
++        val parts = ArrayList<String>()
++        for (k in clusters.indices) {
++            val n = top.samplesByCluster.getOrElse(k) { 0 }
++            if (n > 0) parts += "${n * 100 / maxOf(1, top.samplesByCluster.sum())} % on cpu${rangeName(clusters[k])}"
++        }
++        sb.append(if (parts.isEmpty()) "core unknown" else parts.joinToString(", "))
++        for (k in clusters.indices) {
++            val crowded = crowdedSamples.getOrElse(k) { 0 }
++            if (clusters[k].size <= 2 && crowded > 0) {
++                sb.append("; ").append(crowded * 100 / samples)
++                    .append(" % of samples had more busy threads than cores on cpu").append(rangeName(clusters[k]))
++            }
++        }
++        if (clusters.size >= 2) {
++            val first = maxKhz.getOrNull(0)
++            val last = maxKhz.getOrNull(clusters.size - 1)
++            if (first != null && last != null && first > 0L) {
++                sb.append("; clock cap cpu").append(rangeName(clusters.last())).append(" / cpu").append(rangeName(clusters[0]))
++                    .append(" = ").append(String.format(Locale.ROOT, "%.2f", last.toDouble() / first))
++                    .append(" (").append(last / 1000).append(" / ").append(first / 1000).append(" MHz)")
++            }
++        }
++        return sb.toString()
++    }
++
++    fun rangeName(cores: List<Int>): String =
++        if (cores.isEmpty()) "?" else if (cores.size == 1) "${cores[0]}" else "${cores.first()}-${cores.last()}"
++
++    /** A JSON string literal. */
++    fun quote(s: String): String {
++        val sb = StringBuilder(s.length + 2).append('"')
++        for (ch in s) {
++            when {
++                ch == '"' -> sb.append("\\\"")
++                ch == '\\' -> sb.append("\\\\")
++                ch == '\n' -> sb.append("\\n")
++                ch == '\r' -> sb.append("\\r")
++                ch == '\t' -> sb.append("\\t")
++                ch < ' ' -> sb.append(String.format(Locale.ROOT, "\\u%04x", ch.code))
++                else -> sb.append(ch)
++            }
++        }
++        return sb.append('"').toString()
++    }
++
++    /** One JSON object on one line; values are numbers, booleans, strings, lists, maps or null. */
++    fun json(fields: Map<String, Any?>): String = buildString { appendJson(this, fields) }
++
++    private fun appendJson(sb: StringBuilder, value: Any?) {
++        when (value) {
++            null -> sb.append("null")
++            is Boolean -> sb.append(value)
++            is Int, is Long -> sb.append(value)
++            is Float -> if (value.isNaN() || value.isInfinite()) sb.append("null") else sb.append(String.format(Locale.ROOT, "%.3f", value))
++            is Double -> if (value.isNaN() || value.isInfinite()) sb.append("null") else sb.append(String.format(Locale.ROOT, "%.3f", value))
++            is Map<*, *> -> {
++                sb.append('{')
++                var first = true
++                for ((k, v) in value) {
++                    if (!first) sb.append(',')
++                    first = false
++                    sb.append(quote(k.toString())).append(':')
++                    appendJson(sb, v)
++                }
++                sb.append('}')
++            }
++            is IntArray -> appendJson(sb, value.toList())
++            is Iterable<*> -> {
++                sb.append('[')
++                var first = true
++                for (v in value) {
++                    if (!first) sb.append(',')
++                    first = false
++                    appendJson(sb, v)
++                }
++                sb.append(']')
++            }
++            else -> sb.append(quote(value.toString()))
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Run.kt b/app/src/main/java/app/gamenative/f7/F7Run.kt
+new file mode 100644
+index 000000000..08441ec11
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Run.kt
+@@ -0,0 +1,842 @@
++package app.gamenative.f7
++
++import android.content.Context
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.BatteryManager
++import android.os.Build
++import android.os.PerformanceHintManager
++import android.os.Process
++import android.os.SystemClock
++import android.system.Os
++import android.system.OsConstants
++import androidx.annotation.RequiresApi
++import com.winlator.container.Container
++import com.winlator.core.envvars.EnvVars
++import timber.log.Timber
++import java.io.File
++import java.io.FileWriter
++import java.util.Locale
++import java.util.concurrent.atomic.AtomicLong
++import android.os.PowerManager as AndroidPowerManager
++import app.gamenative.powercontrol.PowerManager as GamePower
++
++/**
++ * F7 run diagnostics. Off unless a test of the test menu (runLog, adpfOn, adpfAb) or a
++ * container variable (F7_RUNLOG=1, F7_ADPF=on|ab) asks for it.
++ *
++ * While a game runs, one low-priority thread writes a line a second to f7-run.jsonl in
++ * the session's folder (Download/F7/sessions/<name>/): both CPU clusters' clocks and caps,
++ * the thermal status and headroom, the frame rate, and the game's six busiest threads with
++ * the core each one last ran on. Every 30 s it adds a summary, also as an `F7 run` line of
++ * the launch trace, and at the end a verdict, also written as text to f7-run.md.
++ *
++ * With adpfOn or adpfAb it also opens a performance hint session over the game's busiest
++ * threads, which belong to Wine's processes, not to this one. Android 16 accepts threads of
++ * the same app's other processes; whether this phone does, and whether anything moves, is
++ * what the log records. Nothing here changes a core mask, a frame cap or a driver switch.
++ */
++object F7Run {
++    private const val TAG = "F7Run"
++    private const val TICK_MS = 250L
++    private const val TICKS_PER_SECOND = 4
++    private const val SUMMARY_SECONDS = 30
++    private const val RESCAN_SECONDS = 10
++    private const val HINT_FIRST_SECONDS = 15
++    private const val RING = 8192
++    private const val RING_MASK = (RING - 1).toLong()
++    private const val BUSY_PCT = 70
++    private const val TEST_PREFIX = "f7Test."
++    const val TEST_RUN_LOG = "runLog"
++    const val TEST_ADPF_ON = "adpfOn"
++    const val TEST_ADPF_AB = "adpfAb"
++    private const val LOG_NAME = "f7-run.jsonl"
++    private const val TEXT_NAME = "f7-run.md"
++
++    private class Armed(val hint: F7Math.HintMode, val info: Map<String, Any?>)
++
++    @Volatile
++    private var armed: Armed? = null
++
++    @Volatile
++    private var appContext: Context? = null
++
++    @Volatile
++    private var running = false
++    private var worker: Thread? = null
++
++    private val frameNs = LongArray(RING)
++    private val frameIndex = AtomicLong(0L)
++
++    /** Called for every frame shown; does nothing unless a run is being recorded. */
++    @JvmStatic
++    fun onFrame() {
++        if (!running) return
++        val i = frameIndex.getAndIncrement()
++        frameNs[(i and RING_MASK).toInt()] = System.nanoTime()
++    }
++
++    /**
++     * Called with the game's final environment. Reads the tests of the test menu and the two
++     * container variables (a variable wins), and takes the variables out of the game's environment.
++     * [info] is what the run record opens with: the driver, TU_DEBUG and the rest.
++     */
++    @JvmStatic
++    fun arm(envVars: EnvVars, container: Container?, info: Map<String, Any?>) {
++        fun test(id: String) = container?.getExtra(TEST_PREFIX + id, "") == "true"
++        val envLog = envVars.has(F7Math.ENV_RUNLOG) && F7Math.isOn(envVars.get(F7Math.ENV_RUNLOG))
++        val envHint = if (envVars.has(F7Math.ENV_ADPF)) F7Math.parseHintMode(envVars.get(F7Math.ENV_ADPF)) else F7Math.HintMode.OFF
++        envVars.remove(F7Math.ENV_RUNLOG)
++        envVars.remove(F7Math.ENV_ADPF)
++        val hint = F7Math.chooseHintMode(envHint, test(TEST_ADPF_ON), test(TEST_ADPF_AB))
++        armed = if (envLog || test(TEST_RUN_LOG) || hint != F7Math.HintMode.OFF) Armed(hint, info) else null
++        Timber.tag(TAG).i("armed: run log=%s adpf=%s", armed != null, hint)
++        synchronized(this) { launch() }
++    }
++
++    /**
++     * Called by F7Session.start. The game's environment is built after it, so recording begins
++     * when both this and [arm] have been called, whichever comes second.
++     */
++    @JvmStatic
++    @Synchronized
++    fun start(context: Context) {
++        appContext = context.applicationContext
++        launch()
++    }
++
++    private fun launch() {
++        val cfg = armed ?: return
++        val app = appContext ?: return
++        if (running) return
++        F7Trace.step("F7 run", "recording to f7-run.jsonl; hint session (ADPF) mode " + cfg.hint.name.lowercase(Locale.ROOT))
++        frameIndex.set(0L)
++        running = true
++        worker = Thread({
++            try {
++                Recorder(app, cfg).run()
++            } catch (t: Throwable) {
++                Timber.tag(TAG).w(t, "run diagnostics stopped")
++            } finally {
++                running = false
++            }
++        }, "F7Run").apply {
++            isDaemon = true
++            priority = Thread.MIN_PRIORITY
++            start()
++        }
++    }
++
++    /** Called by F7Session.end: closes the hint session and writes the run's end, waiting briefly for both. */
++    @JvmStatic
++    @Synchronized
++    fun stop() {
++        armed = null
++        appContext = null
++        val w = worker
++        worker = null
++        if (!running) return
++        running = false
++        w?.interrupt()
++        runCatching { w?.join(500L) }
++    }
++
++    /** One window's figures: a 30 s summary, an A/B phase, or the whole run. */
++    private class Acc(clusters: Int) {
++        val hist = F7Math.Hist()
++        val cur = List(clusters) { ArrayList<Long>() }
++        val max = List(clusters) { ArrayList<Long>() }
++        var wattSum = 0.0
++        var wattN = 0
++        var headroomFirst = Float.NaN
++        var headroomLast = Float.NaN
++        var statusMax = -1
++        var seconds = 0
++
++        fun reset() {
++            hist.reset()
++            cur.forEach { it.clear() }
++            max.forEach { it.clear() }
++            wattSum = 0.0
++            wattN = 0
++            headroomFirst = Float.NaN
++            headroomLast = Float.NaN
++            statusMax = -1
++            seconds = 0
++        }
++
++        fun fields(): Map<String, Any?> = linkedMapOf(
++            "seconds" to seconds,
++            "frames" to hist.n,
++            "fps" to hist.avgFps(),
++            "low1_fps" to hist.low1Fps(),
++            "p99_ms" to hist.p99Ms(),
++            "cur_mhz" to cur.map { F7Math.median(it)?.div(1000) },
++            "max_mhz" to max.map { F7Math.median(it)?.div(1000) },
++            "watts" to if (wattN > 0) wattSum / wattN else null,
++            "headroom_first" to headroomFirst,
++            "headroom_last" to headroomLast,
++            "thermal_status_max" to if (statusMax >= 0) statusMax else null,
++        )
++    }
++
++    private class ThreadAcc(var comm: String, clusters: Int) {
++        var pctSum = 0L
++        var samples = 0
++        val byCluster = IntArray(clusters)
++    }
++
++    private class Recorder(private val app: Context, private val cfg: Armed) {
++        private val myPid = Process.myPid()
++        private val myUid = Process.myUid()
++        private val packageName = app.packageName
++        private val clkTck = runCatching { Os.sysconf(OsConstants._SC_CLK_TCK) }.getOrDefault(100L).coerceAtLeast(1L)
++        private val pageSize = runCatching { Os.sysconf(OsConstants._SC_PAGESIZE) }.getOrDefault(4096L).coerceAtLeast(1L)
++        private val power = app.getSystemService(AndroidPowerManager::class.java)
++        private val battery = app.getSystemService(BatteryManager::class.java)
++
++        private val policyDirs: List<File>
++        private val clusters: List<List<Int>>
++        private val clusterOfCore: Map<Int, Int>
++
++        private var out: FileWriter? = null
++        private var outDir: File? = null
++        private val startMs = SystemClock.elapsedRealtime()
++
++        // the game's process and threads
++        private var gamePid = -1
++        private var gameName = ""
++        private var allowed = ""
++        private var prevProcTicks = HashMap<Int, Long>()
++        private var prevThreadTicks = HashMap<Int, Long>()
++        private var prevThreadMs = 0L
++        private val windowTicks = HashMap<Int, Long>()
++        private val threadNames = HashMap<Int, String>()
++        private var peakRssMb = 0L
++        private var peakGpuMb = -1L
++
++        // figures
++        private val window: Acc
++        private val phase: Acc
++        private val whole: Acc
++        private val hintOn: Acc
++        private val hintOff: Acc
++        private val threads = HashMap<Int, ThreadAcc>()
++        private val crowded: IntArray
++        private var threadSamples = 0
++        private var readFrames = 0L
++        private var lastFrameNs = 0L
++
++        // the hint session
++        private var session: PerformanceHintManager.Session? = null
++        private var sessionTids = IntArray(0)
++        private var sessionTargetNs = 0L
++        private var hintPick = IntArray(0)
++        private var hintReady = false
++        private var hintEpochMs = 0L
++        private var hintWanted = false
++        private var hintFailed = false
++        private var hintReports = 0L
++        private var lastActualNs = 0L
++        private var tickFrames = 0L
++        private var prevRunNs = HashMap<Int, Long>()
++        private var lastTickNs = 0L
++        private var uclampBefore: Map<Int, Int?> = emptyMap()
++        private var uclampDueSecond = -1
++        private var accepted: Boolean? = null
++
++        init {
++            val dirs = File("/sys/devices/system/cpu/cpufreq").listFiles { f -> f.name.startsWith("policy") }
++                ?.sortedBy { it.name.removePrefix("policy").toIntOrNull() ?: 0 } ?: emptyList()
++            policyDirs = dirs
++            clusters = dirs.map { F7Math.parseCpuList(readText(File(it, "related_cpus"))?.replace(' ', ',') ?: "") }
++            val map = HashMap<Int, Int>()
++            clusters.forEachIndexed { k, cores -> cores.forEach { map[it] = k } }
++            clusterOfCore = map
++            window = Acc(clusters.size)
++            phase = Acc(clusters.size)
++            whole = Acc(clusters.size)
++            hintOn = Acc(clusters.size)
++            hintOff = Acc(clusters.size)
++            crowded = IntArray(clusters.size)
++        }
++
++        fun run() {
++            openLog()
++            event(
++                "run.start",
++                LinkedHashMap<String, Any?>(cfg.info).apply {
++                    put("adpf_mode", cfg.hint.name.lowercase(Locale.ROOT))
++                    put("app_uid", myUid)
++                    put("package", packageName)
++                    put("sdk", Build.VERSION.SDK_INT)
++                    put("model", Build.MODEL)
++                    put("clusters", clusters.map { F7Math.rangeName(it) })
++                    put("hint_supported_api", Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
++                },
++            )
++            var tick = 0L
++            try {
++                while (running) {
++                    try {
++                        Thread.sleep(TICK_MS)
++                    } catch (_: InterruptedException) {
++                        break
++                    }
++                    tick++
++                    hintTick()
++                    if (tick % TICKS_PER_SECOND == 0L) second((tick / TICKS_PER_SECOND).toInt())
++                }
++            } finally {
++                finish()
++            }
++        }
++
++        // ── once a second ────────────────────────────────────────────────────────────
++
++        private fun second(sec: Int) {
++            val nowMs = SystemClock.elapsedRealtime()
++            if (sec == 1 || sec == 5 || sec % RESCAN_SECONDS == 0) scanProcesses()
++
++            val frames = drainFrames()
++            val cur = policyDirs.map { readLong(File(it, "scaling_cur_freq")) }
++            val max = policyDirs.map { readLong(File(it, "scaling_max_freq")) }
++            val status = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching { power?.currentThermalStatus }.getOrNull() else null
++            val headroom = if (sec % 2 == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
++                runCatching { power?.getThermalHeadroom(0) }.getOrNull()
++            } else {
++                null
++            }
++            val watts = if (sec % 5 == 0) readWatts() else null
++            val top = sampleThreads(nowMs)
++
++            for (acc in listOf(window, phase, whole, if (session != null) hintOn else hintOff)) {
++                acc.seconds++
++                cur.forEachIndexed { k, v -> if (v != null) acc.cur[k] += v }
++                max.forEachIndexed { k, v -> if (v != null) acc.max[k] += v }
++                if (watts != null) {
++                    acc.wattSum += watts
++                    acc.wattN++
++                }
++                if (headroom != null && !headroom.isNaN()) {
++                    if (acc.headroomFirst.isNaN()) acc.headroomFirst = headroom
++                    acc.headroomLast = headroom
++                }
++                if (status != null && status > acc.statusMax) acc.statusMax = status
++            }
++
++            event(
++                "sample",
++                linkedMapOf(
++                    "cap" to GamePower.targetFps,
++                    "frames" to frames,
++                    "cur_khz" to cur,
++                    "max_khz" to max,
++                    "thermal_status" to status,
++                    "headroom" to headroom,
++                    "watts" to watts,
++                    "adpf" to (session != null),
++                    "pid" to if (gamePid > 0) gamePid else null,
++                    "top" to top,
++                ),
++            )
++
++            if (sec >= HINT_FIRST_SECONDS && (sec == HINT_FIRST_SECONDS || sec % RESCAN_SECONDS == 0)) pickHintThreads()
++            steerHint(nowMs)
++            if (uclampDueSecond in 0..sec) {
++                uclampDueSecond = -1
++                val after = sessionTids.associateWith { readUclamp(it) }
++                event("adpf.uclamp", linkedMapOf("before" to uclampBefore.mapKeys { it.key.toString() }, "after" to after.mapKeys { it.key.toString() }))
++            }
++            if (sec % SUMMARY_SECONDS == 0) summary()
++        }
++
++        /** Moves the frame times shown since the last call into the open windows. */
++        private fun drainFrames(): Int {
++            val end = frameIndex.get()
++            var i = maxOf(readFrames, end - RING)
++            val stride = GamePower.frameSampleStride.coerceAtLeast(1)
++            var n = 0
++            while (i < end) {
++                val t = frameNs[(i and RING_MASK).toInt()]
++                if (i % stride == 0L) {
++                    if (lastFrameNs != 0L && t > lastFrameNs) {
++                        val d = t - lastFrameNs
++                        window.hist.add(d)
++                        phase.hist.add(d)
++                        whole.hist.add(d)
++                        (if (session != null) hintOn else hintOff).hist.add(d)
++                    }
++                    lastFrameNs = t
++                    n++
++                }
++                i++
++            }
++            readFrames = end
++            return n
++        }
++
++        /** The game is the busiest of this app's other processes that is not a helper. */
++        private fun scanProcesses() {
++            val dirs = File("/proc").listFiles { f -> f.name.isNotEmpty() && f.name[0].isDigit() } ?: return
++            val now = HashMap<Int, Long>()
++            var best = -1
++            var bestDelta = 0L
++            var bestName = ""
++            var rssPages = 0L
++            for (dir in dirs) {
++                val pid = dir.name.toIntOrNull() ?: continue
++                if (pid == myPid) continue
++                try {
++                    if (Os.stat(dir.path).st_uid != myUid) continue
++                    val cmd = readText(File(dir, "cmdline"))?.substringBefore('\u0000') ?: ""
++                    if (cmd.startsWith(packageName)) continue
++                    val stat = F7Math.parseStat(readText(File(dir, "stat")) ?: continue) ?: continue
++                    now[pid] = stat.ticks
++                    readText(File(dir, "statm"))?.split(' ')?.getOrNull(1)?.toLongOrNull()?.let { rssPages += it }
++                    val prev = prevProcTicks[pid] ?: continue
++                    val delta = stat.ticks - prev
++                    val name = cmd.substringAfterLast('/').substringAfterLast('\\').ifEmpty { stat.comm }
++                    val lower = name.lowercase(Locale.ROOT)
++                    if (HELPERS.any { lower.contains(it) }) continue
++                    if (delta > bestDelta) {
++                        best = pid
++                        bestDelta = delta
++                        bestName = name
++                    }
++                } catch (_: Exception) {
++                }
++            }
++            prevProcTicks = now
++            val rssMb = rssPages * pageSize / (1024L * 1024L)
++            if (rssMb > peakRssMb) peakRssMb = rssMb
++            if (best > 0 && best != gamePid) {
++                gamePid = best
++                gameName = bestName
++                prevThreadTicks = HashMap()
++                prevThreadMs = 0L
++                windowTicks.clear()
++                event("game.process", linkedMapOf("pid" to best, "name" to bestName))
++            }
++            if (gamePid > 0) {
++                allowed = readText(File("/proc/$gamePid/status"))?.lineSequence()
++                    ?.firstOrNull { it.startsWith("Cpus_allowed_list:") }?.substringAfter(':')?.trim() ?: allowed
++                readLong(File("/sys/class/kgsl/kgsl/proc/$gamePid/gpumem_mapped"))?.let {
++                    val mb = it / (1024L * 1024L)
++                    if (mb > peakGpuMb) peakGpuMb = mb
++                }
++            }
++        }
++
++        /** The game's six busiest threads of the last second: [tid, name, core, percent]. */
++        private fun sampleThreads(nowMs: Long): List<List<Any?>> {
++            val pid = gamePid
++            if (pid <= 0) return emptyList()
++            val names = File("/proc/$pid/task").list()
++            if (names == null) {
++                gamePid = -1
++                return emptyList()
++            }
++            val dtTicks = if (prevThreadMs > 0L) (nowMs - prevThreadMs) * clkTck / 1000.0 else 0.0
++            val now = HashMap<Int, Long>(names.size * 2)
++            val rows = ArrayList<Triple<Int, F7Math.Stat, Long>>()
++            for (name in names) {
++                val tid = name.toIntOrNull() ?: continue
++                val stat = F7Math.parseStat(readText(File("/proc/$pid/task/$name/stat")) ?: continue) ?: continue
++                now[tid] = stat.ticks
++                val prev = prevThreadTicks[tid] ?: continue
++                val delta = stat.ticks - prev
++                if (delta <= 0L) continue
++                windowTicks[tid] = (windowTicks[tid] ?: 0L) + delta
++                threadNames[tid] = stat.comm
++                rows += Triple(tid, stat, delta)
++            }
++            prevThreadTicks = now
++            prevThreadMs = nowMs
++            if (dtTicks <= 0.0) return emptyList()
++            rows.sortByDescending { it.third }
++            val busyPerCluster = IntArray(clusters.size)
++            val top = ArrayList<List<Any?>>()
++            for ((index, row) in rows.withIndex()) {
++                val (tid, stat, delta) = row
++                val pct = (delta * 100.0 / dtTicks).toInt().coerceIn(0, 100)
++                val k = clusterOfCore[stat.cpu] ?: -1
++                if (pct >= BUSY_PCT && k >= 0) busyPerCluster[k]++
++                if (index < F7Math.TOP_THREADS) {
++                    top += listOf(tid, stat.comm, stat.cpu, pct)
++                    val acc = threads.getOrPut(tid) { ThreadAcc(stat.comm, clusters.size) }
++                    acc.comm = stat.comm
++                    acc.pctSum += pct
++                    acc.samples++
++                    if (k >= 0) acc.byCluster[k]++
++                }
++            }
++            threadSamples++
++            for (k in clusters.indices) if (busyPerCluster[k] > clusters[k].size) crowded[k]++
++            return top
++        }
++
++        private fun readWatts(): Double? {
++            val bm = battery ?: return null
++            val ua = runCatching { bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) }.getOrNull() ?: return null
++            if (ua == Int.MIN_VALUE || ua == 0) return null
++            val intent: Intent = runCatching { app.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) }.getOrNull() ?: return null
++            val mv = intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0)
++            if (mv <= 0) return null
++            // The sign and the unit differ between phones; this assumes microamps and drops the sign.
++            return Math.abs(ua.toDouble()) / 1e6 * mv / 1e3
++        }
++
++        // ── the hint session ─────────────────────────────────────────────────────────
++
++        /** The busiest threads of the last ten seconds, plus the ones that present frames. */
++        private fun pickHintThreads() {
++            if (cfg.hint == F7Math.HintMode.OFF || gamePid <= 0) return
++            val alive = windowTicks.filterKeys { prevThreadTicks.containsKey(it) }
++            val busiest = F7Math.pickThreads(alive, RESCAN_SECONDS * clkTck).toMutableList()
++            for ((tid, ticks) in alive.entries.sortedByDescending { it.value }) {
++                if (busiest.size >= F7Math.TOP_THREADS) break
++                if (tid !in busiest && ticks > 0L && F7Math.isPresentThread(threadNames[tid] ?: "")) busiest += tid
++            }
++            windowTicks.clear()
++            if (busiest.isEmpty()) return
++            hintPick = busiest.toIntArray()
++            if (!hintReady) {
++                hintReady = true
++                hintEpochMs = SystemClock.elapsedRealtime()
++            }
++        }
++
++        /** Opens, closes or re-aims the session to match the mode and, in A/B, the phase. */
++        private fun steerHint(nowMs: Long) {
++            if (cfg.hint == F7Math.HintMode.OFF || !hintReady || hintFailed) return
++            val want = cfg.hint == F7Math.HintMode.ON || F7Math.abHintOn(nowMs - hintEpochMs)
++            if (want != hintWanted) {
++                event("adpf.phase", LinkedHashMap<String, Any?>().apply {
++                    put("ended", if (hintWanted) "on" else "off")
++                    put("starts", if (want) "on" else "off")
++                    putAll(phase.fields())
++                })
++                phase.reset()
++                hintWanted = want
++            }
++            if (!want) {
++                closeSession()
++                return
++            }
++            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
++                hintFailed = true
++                event("adpf.session_create", linkedMapOf("accepted" to false, "exception" to "needs Android 12 or newer"))
++                return
++            }
++            val target = F7Math.targetNanos(GamePower.targetFps)
++            if (session == null) {
++                openSession(hintPick, target)
++            } else if (!F7Math.sameThreads(hintPick, sessionTids)) {
++                retarget(hintPick, target)
++            } else if (target != sessionTargetNs) {
++                runCatching { updateTarget(target) }
++                sessionTargetNs = target
++            }
++        }
++
++        @RequiresApi(Build.VERSION_CODES.S)
++        private fun openSession(tids: IntArray, target: Long) {
++            val manager = app.getSystemService(PerformanceHintManager::class.java)
++            val before = tids.associateWith { readUclamp(it) }
++            var error: String? = null
++            var made: PerformanceHintManager.Session? = null
++            var preferred: Long? = null
++            if (manager == null) {
++                error = "no PerformanceHintManager"
++            } else {
++                preferred = runCatching { manager.preferredUpdateRateNanos }.getOrNull()
++                try {
++                    made = manager.createHintSession(tids, target)
++                    if (made == null) error = "createHintSession returned null: hint sessions are not supported here"
++                } catch (t: Throwable) {
++                    error = "${t.javaClass.simpleName}: ${t.message}"
++                }
++            }
++            session = made
++            sessionTids = if (made != null) tids.copyOf() else IntArray(0)
++            sessionTargetNs = target
++            prevRunNs = HashMap()
++            lastTickNs = 0L
++            if (accepted == null || made != null) accepted = made != null
++            event(
++                "adpf.session_create",
++                linkedMapOf(
++                    "accepted" to (made != null),
++                    "exception" to error,
++                    "registered_tids" to tids.toList(),
++                    "names" to tids.map { threadNames[it] ?: "" },
++                    "wine_pid" to gamePid,
++                    "wine_name" to gameName,
++                    "app_uid" to myUid,
++                    "target_ns" to target,
++                    "cap_fps" to GamePower.targetFps,
++                    "preferred_update_rate_ns" to preferred,
++                    "uclamp_min_before" to before.mapKeys { it.key.toString() },
++                ),
++            )
++            if (made == null) {
++                hintFailed = true
++            } else {
++                uclampBefore = before
++                uclampDueSecond = ((SystemClock.elapsedRealtime() - startMs) / 1000L).toInt() + 3
++            }
++        }
++
++        @RequiresApi(Build.VERSION_CODES.S)
++        private fun retarget(tids: IntArray, target: Long) {
++            val s = session ?: return
++            var how = "setThreads"
++            var error: String? = null
++            try {
++                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
++                    setThreads(s, tids)
++                } else {
++                    how = "reopened"
++                    closeSession()
++                    openSession(tids, target)
++                    return
++                }
++                sessionTids = tids.copyOf()
++                prevRunNs = HashMap()
++            } catch (t: Throwable) {
++                error = "${t.javaClass.simpleName}: ${t.message}"
++                closeSession()
++            }
++            event(
++                "adpf.threads",
++                linkedMapOf("how" to how, "exception" to error, "tids" to tids.toList(), "names" to tids.map { threadNames[it] ?: "" }),
++            )
++        }
++
++        @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
++        private fun setThreads(s: PerformanceHintManager.Session, tids: IntArray) = s.setThreads(tids)
++
++        @RequiresApi(Build.VERSION_CODES.S)
++        private fun updateTarget(target: Long) {
++            session?.updateTargetWorkDuration(target)
++        }
++
++        @RequiresApi(Build.VERSION_CODES.S)
++        private fun report(actual: Long) {
++            session?.reportActualWorkDuration(actual)
++        }
++
++        private fun closeSession() {
++            val s = session ?: return
++            session = null
++            sessionTids = IntArray(0)
++            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { close(s) }
++        }
++
++        @RequiresApi(Build.VERSION_CODES.S)
++        private fun close(s: PerformanceHintManager.Session) = s.close()
++
++        /** Four times a second: tell the session how long the busiest thread worked per frame. */
++        private fun hintTick() {
++            val end = frameIndex.get()
++            val stride = GamePower.frameSampleStride.coerceAtLeast(1)
++            val frames = ((end - tickFrames) / stride).toInt()
++            tickFrames = end
++            if (session == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
++            val nowNs = System.nanoTime()
++            val run = HashMap<Int, Long>()
++            var busiest = 0L
++            for (tid in sessionTids) {
++                val ns = F7Math.parseSchedstatRunNs(readText(File("/proc/$tid/schedstat")) ?: continue) ?: continue
++                run[tid] = ns
++                val prev = prevRunNs[tid] ?: continue
++                if (ns - prev > busiest) busiest = ns - prev
++            }
++            val windowNs = if (lastTickNs != 0L) nowNs - lastTickNs else 0L
++            prevRunNs = run
++            lastTickNs = nowNs
++            val actual = F7Math.actualNanos(busiest, frames, windowNs, GamePower.targetFps) ?: return
++            try {
++                report(actual)
++                hintReports++
++                lastActualNs = actual
++            } catch (t: Throwable) {
++                event("adpf.report_failed", linkedMapOf("exception" to "${t.javaClass.simpleName}: ${t.message}"))
++                closeSession()
++                hintFailed = true
++            }
++        }
++
++        private fun readUclamp(tid: Int): Int? = readText(File("/proc/$tid/sched"))?.let { F7Math.parseUclampMin(it) }
++
++        // ── summaries ────────────────────────────────────────────────────────────────
++
++        private fun residencies(): List<F7Math.Residency> =
++            threads.entries
++                .filter { it.value.samples > 0 }
++                .sortedByDescending { it.value.pctSum }
++                .take(F7Math.TOP_THREADS)
++                .map { F7Math.Residency(it.key, it.value.comm, (it.value.pctSum / it.value.samples).toInt(), it.value.byCluster.copyOf()) }
++
++        private fun verdict(): String =
++            F7Math.placementVerdict(allowed, clusters, whole.max.map { F7Math.median(it) }, residencies(), crowded, threadSamples)
++
++        private fun summary() {
++            val fields = LinkedHashMap<String, Any?>(window.fields())
++            fields["adpf"] = session != null
++            fields["adpf_reports"] = hintReports
++            fields["adpf_last_actual_ns"] = if (lastActualNs > 0L) lastActualNs else null
++            fields["threads"] = residencies().map { linkedMapOf("tid" to it.tid, "comm" to it.comm, "pct" to it.avgPct, "by_cluster" to it.samplesByCluster.toList()) }
++            fields["verdict"] = verdict()
++            event("summary", fields)
++            F7Trace.step(
++                "F7 run",
++                String.format(
++                    Locale.ROOT,
++                    "30 s: %.1f fps, 1%% low %.1f, p99 %.1f ms; clocks %s of caps %s MHz; hint session %s; %s",
++                    window.hist.avgFps() ?: 0.0,
++                    window.hist.low1Fps() ?: 0.0,
++                    window.hist.p99Ms() ?: 0.0,
++                    window.cur.map { F7Math.median(it)?.div(1000) },
++                    window.max.map { F7Math.median(it)?.div(1000) },
++                    if (session != null) "on" else "off",
++                    verdict(),
++                ),
++            )
++            window.reset()
++        }
++
++        private fun finish() {
++            closeSession()
++            drainFrames()
++            val end = LinkedHashMap<String, Any?>(whole.fields())
++            end["game"] = gameName
++            end["allowed"] = allowed
++            end["peak_wine_rss_mb"] = peakRssMb
++            end["peak_gpu_mb"] = if (peakGpuMb >= 0L) peakGpuMb else null
++            end["adpf_mode"] = cfg.hint.name.lowercase(Locale.ROOT)
++            end["adpf_accepted"] = accepted
++            end["adpf_reports"] = hintReports
++            if (cfg.hint != F7Math.HintMode.OFF) {
++                end["adpf_on"] = hintOn.fields()
++                end["adpf_off"] = hintOff.fields()
++            }
++            end["verdict"] = verdict()
++            event("run.end", end)
++            F7Trace.step(
++                "F7 run",
++                "end: " + line("whole run", whole).trim().removePrefix("- ") + "; " + end["verdict"] +
++                    if (cfg.hint != F7Math.HintMode.OFF) "; hint session accepted: " + (accepted?.toString() ?: "never tried") else "",
++            )
++            writeSummaryText(end)
++            runCatching { out?.close() }
++            out = null
++        }
++
++        private fun writeSummaryText(end: Map<String, Any?>) {
++            val dir = outDir ?: return
++            val sb = StringBuilder()
++            sb.append("# GameNative F7: this run's clocks, cores and threads\n\n")
++            sb.append("- Game process: ").append(gameName.ifEmpty { "not found" }).append('\n')
++            for (key in listOf("driver", "driver_version", "tu_debug", "lrz_choice", "max_device_memory_mb", "present_mode", "display_server", "dxwrapper", "wine", "fex_preset")) {
++                cfg.info[key]?.let { sb.append("- ").append(key).append(": ").append(it).append('\n') }
++            }
++            sb.append("- Target FPS: ").append(GamePower.targetFps).append(" (0 means no cap)\n")
++            sb.append("- Seconds recorded: ").append(whole.seconds).append('\n')
++            sb.append(line("Whole run", whole))
++            sb.append("- Peak memory of Wine's processes: ").append(peakRssMb).append(" MB; GPU memory: ")
++                .append(if (peakGpuMb >= 0L) "$peakGpuMb MB" else "not readable").append('\n')
++            sb.append("- Cores and threads: ").append(end["verdict"]).append('\n')
++            if (cfg.hint != F7Math.HintMode.OFF) {
++                sb.append("\n## Hint session (ADPF)\n\n")
++                sb.append("- Mode: ").append(cfg.hint.name.lowercase(Locale.ROOT)).append('\n')
++                sb.append("- Accepted by the phone: ").append(
++                    when (accepted) {
++                        true -> "yes"
++                        false -> "no (see adpf.session_create in the .jsonl file)"
++                        null -> "never tried: the run ended before the game's threads were picked"
++                    },
++                ).append('\n')
++                sb.append("- Reports sent: ").append(hintReports).append('\n')
++                sb.append(line("With the session", hintOn))
++                sb.append(line("Without it", hintOff))
++                sb.append("\nA 60 s phase is too short for a frame-rate verdict: heat from one phase carries into the next.\n")
++            }
++            runCatching { File(dir, TEXT_NAME).writeText(sb.toString()) }
++        }
++
++        private fun line(label: String, acc: Acc): String {
++            val f = acc.fields()
++            return String.format(
++                Locale.ROOT,
++                "- %s (%d s): %s fps, 1 %% low %s, 99th-percentile frame %s ms; clocks %s MHz under caps %s MHz; %s W; thermal status up to %s\n",
++                label,
++                acc.seconds,
++                num(f["fps"]),
++                num(f["low1_fps"]),
++                num(f["p99_ms"]),
++                f["cur_mhz"],
++                f["max_mhz"],
++                num(f["watts"]),
++                f["thermal_status_max"] ?: "?",
++            )
++        }
++
++        private fun num(v: Any?): String = if (v is Double) String.format(Locale.ROOT, "%.1f", v) else "?"
++
++        // ── files ────────────────────────────────────────────────────────────────────
++
++        private fun openLog() {
++            // The session's own folder, so Export AI Diagnostics packs the file; else beside the launch trace.
++            val candidates = listOf(F7Diag.folder(), F7Trace.folder(), app.getExternalFilesDir("F7"))
++            for (dir in candidates) {
++                if (dir == null) continue
++                try {
++                    dir.mkdirs()
++                    out = FileWriter(File(dir, LOG_NAME), true)
++                    outDir = dir
++                    Timber.tag(TAG).i("run log: %s", File(dir, LOG_NAME).path)
++                    return
++                } catch (_: Exception) {
++                }
++            }
++            Timber.tag(TAG).w("no folder to write the run log to; events go to the app's log only")
++        }
++
++        private fun event(name: String, fields: Map<String, Any?>) {
++            val line = F7Math.json(
++                LinkedHashMap<String, Any?>().apply {
++                    put("e", name)
++                    put("t", (SystemClock.elapsedRealtime() - startMs) / 1000.0)
++                    put("wall_ms", System.currentTimeMillis())
++                    putAll(fields)
++                },
++            )
++            if (name != "sample") Timber.tag(TAG).i("%s", line)
++            if (name.startsWith("adpf.")) F7Trace.step("F7 adpf", line)
++            val w = out ?: return
++            try {
++                w.write(line)
++                w.write("\n")
++                w.flush()
++            } catch (_: Exception) {
++            }
++        }
++
++        private fun readText(file: File): String? = try {
++            file.readText()
++        } catch (_: Exception) {
++            null
++        }
++
++        private fun readLong(file: File): Long? = readText(file)?.trim()?.toLongOrNull()
++    }
++
++    /** Processes of a Wine session that are never the game. */
++    private val HELPERS = listOf(
++        "wineserver", "services.exe", "winedevice", "plugplay", "svchost", "rpcss", "explorer.exe", "winhandler",
++        "pulseaudio", "gamescope", "conhost", "tabtip", "start.exe", "steam", "crashhandler", "webhelper",
++        "launcher.exe", "launcherpatcher", "rockstarservice", "socialclubhelper", "rockstarerrorhandler", "playgtav",
++    )
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Session.kt b/app/src/main/java/app/gamenative/f7/F7Session.kt
+index fe61bdf85..6e1e1ce38 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Session.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Session.kt
+@@ -54,6 +54,7 @@ object F7Session {
+         val ownFg = runCatching { F7Fg.sessionStart(container) }.getOrElse { "not started: ${it.message}" }
+         if (ownFg != "off") F7Trace.step("F7 fg", ownFg)
+         runCatching { F7Meter.start(context, container, ownFg.startsWith("on")) }.onFailure { Timber.w(it, "F7 meter not started") }
++        runCatching { F7Run.start(context) }.onFailure { Timber.w(it, "F7 run log not started") }
+         val heatStep = test(container, "heatStep")
+         val loadStep = container.getExtra(EXTRA_LOAD_STEP, "")
+         val watt = test(container, "wattLog")
+@@ -66,6 +67,7 @@ object F7Session {
+         session++
+         perfThread?.interrupt()
+         perfThread = null
++        runCatching { F7Run.stop() }
+     }
+ 
+     @Volatile private var perfThread: Thread? = null
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 3142d9b15..0ff94d64d 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -67,7 +67,7 @@ object F7Tests {
+         Test("fexPerf", "FEX preset Performance (TSO off): risky",
+             "Faster CPU translation, but exact memory ordering is off; it crashed another phone. Back off at the first crash."),
+         Test("lrzOn", "LRZ on (drops nolrz): only with the Banners-AIO driver",
+-            "The driver A/B's arm B2. GameNative forces nolrz on V30 and V38 whatever this says."),
++            "The driver A/B's arm B2. GameNative forces nolrz on V30 and V38 whatever this says, unless Edit container › Graphics › Turnip LRZ (F7) is On."),
+         Test("fexMapsOff", "FEX code-map recording and upload off (app-wide)",
+             "On by default; it records the game's translated code at every launch."),
+         Test("hz30", "Screen held at 30 Hz: only with the 30 cap (untested idea)",
+@@ -101,6 +101,15 @@ object F7Tests {
+             "Only after 2.7.1 held. Same install route."),
+         Test("hz120", "Screen at 120 Hz (the panel's full rate): only with LSFG 3x",
+             "LSFG 3x shows 90 fps, which a 60 Hz panel cannot. Turns hz60 and hz30 off."),
++        Test(F7Run.TEST_RUN_LOG, "Run log: CPU clocks, heat and the game's six busiest threads with their cores, every second",
++            "Writes f7-run.jsonl and, at the end, f7-run.md into the session's folder, and an F7 run line into the trace every 30 s. " +
++                "It answers whether the game's threads sit on the prime cores and what Samsung's CPU cap is. It changes nothing in the game."),
++        Test(F7Run.TEST_ADPF_ON, "Hint session (ADPF) over the game's busiest threads: asks Android for faster cores (untested idea)",
++            "From 15 s into the session the app names the game's four busiest threads and the present thread to Android's performance hint service " +
++                "and reports how long each frame's work took against the frame cap. Whether this phone accepts Wine's threads is the first thing the trace says (F7 adpf). Turns the run log on."),
++        Test(F7Run.TEST_ADPF_AB, "Hint session A/B: 60 s without it, 60 s with it, by turns in one run",
++            "Stand still in one busy place for 5 minutes or more. f7-run.md then compares clocks, fps and watts with and without the session. " +
++                "Good for seeing the clocks move, too short for a frame-rate verdict: heat carries from one minute into the next."),
+     )
+ 
+     @JvmStatic
+@@ -489,6 +498,12 @@ object F7Tests {
+                 note += " Set the game's resolution to ${if (on) "960x540" else "1280x720"}."
+             }
+             "hz60", "dim", "hz30", "wattLog", "heatStep", "padHud", "padDebug", "padLate" -> note += " Applies from the next Play."
++            F7Run.TEST_RUN_LOG -> note += " Applies from the next Play; send the session with Export AI Diagnostics."
++            F7Run.TEST_ADPF_ON, F7Run.TEST_ADPF_AB -> {
++                val other = if (test.id == F7Run.TEST_ADPF_ON) F7Run.TEST_ADPF_AB else F7Run.TEST_ADPF_ON
++                if (on && container.getExtra(TEST_PREFIX + other, "") == "true") container.putExtra(TEST_PREFIX + other, "false")
++                note += " Applies from the next Play. Keep Quick Menu › Power Control off for this run, or two things move the clocks at once."
++            }
+             "hz120" -> {
+                 if (on) listOf("hz60", "hz30").filter { container.getExtra(TEST_PREFIX + it, "") == "true" }
+                     .forEach { setTest(context, container, tests.first { t -> t.id == it }, false) }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 53875fb95..182d15a5b 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4843,6 +4843,29 @@ private fun setupXEnvironment(
+         }
+         Timber.i("F7 Turnip LRZ: choice=%s TU_DEBUG=%s", lrzChoice ?: "default", tuDebugAfter)
+         if (lrzChoice != null) app.gamenative.f7.F7Trace.step("F7 lrz", "Turnip LRZ (F7) = $lrzChoice; TU_DEBUG=$tuDebugAfter")
++        // F7: the run log and the hint-session test read their switches here and open the run record with these.
++        runCatching {
++            app.gamenative.f7.F7Run.arm(
++                envVars,
++                container,
++                linkedMapOf(
++                    "driver" to container.getGraphicsDriver(),
++                    "driver_version" to graphicsDriverConfig.get("version"),
++                    "tu_debug" to tuDebugAfter,
++                    "lrz_choice" to (lrzChoice ?: "default"),
++                    "max_device_memory_mb" to graphicsDriverConfig.get("maxDeviceMemory", "0"),
++                    "present_mode" to graphicsDriverConfig.get("presentMode"),
++                    "present_mode_env" to envVars.get("MESA_VK_WSI_PRESENT_MODE"),
++                    "display_server" to container.getDisplayServer(),
++                    "dxwrapper" to container.getDXWrapper(),
++                    "dxwrapper_config" to container.getDXWrapperConfig(),
++                    "wine" to container.getWineVersion(),
++                    "fex_preset" to container.getFEXCorePreset(),
++                    "fex_version" to container.getFEXCoreVersion(),
++                    "cpu_list" to container.getCPUList(),
++                ),
++            )
++        }.onFailure { Timber.w(it, "F7 run log not armed") }
+ 
+         // Timber.d("3 Container drives: ${container.drives}")
+         val bindingPaths = mutableListOf<String>()
+diff --git a/app/src/main/java/com/winlator/widget/FrameRating.java b/app/src/main/java/com/winlator/widget/FrameRating.java
+index e9c612af5..8c4de4d32 100644
+--- a/app/src/main/java/com/winlator/widget/FrameRating.java
++++ b/app/src/main/java/com/winlator/widget/FrameRating.java
+@@ -70,6 +70,7 @@ public class FrameRating extends FrameLayout implements Runnable {
+ 
+     public void update(long time) {
+         FrameTimeRing.record();
++        app.gamenative.f7.F7Run.onFrame();
+         count(time);
+     }
+ 
+diff --git a/app/src/test/java/app/gamenative/f7/F7MathTest.kt b/app/src/test/java/app/gamenative/f7/F7MathTest.kt
+new file mode 100644
+index 000000000..0c3ee2209
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7MathTest.kt
+@@ -0,0 +1,178 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7MathTest {
++    @Test
++    fun hintModeIsReadFromAVariableOrTheTestMenu() {
++        assertEquals(F7Math.HintMode.ON, F7Math.parseHintMode(" On "))
++        assertEquals(F7Math.HintMode.AB, F7Math.parseHintMode("ab"))
++        assertEquals(F7Math.HintMode.AB, F7Math.parseHintMode("A/B"))
++        assertEquals(F7Math.HintMode.OFF, F7Math.parseHintMode("off"))
++        assertEquals(F7Math.HintMode.OFF, F7Math.parseHintMode(null))
++        assertTrue(F7Math.isOn("1"))
++        assertFalse(F7Math.isOn("0"))
++        assertFalse(F7Math.isOn(null))
++        // a variable wins; of the two tests, the A/B wins; nothing on means off
++        assertEquals(F7Math.HintMode.ON, F7Math.chooseHintMode(F7Math.HintMode.ON, testOn = false, testAb = true))
++        assertEquals(F7Math.HintMode.AB, F7Math.chooseHintMode(F7Math.HintMode.OFF, testOn = true, testAb = true))
++        assertEquals(F7Math.HintMode.ON, F7Math.chooseHintMode(F7Math.HintMode.OFF, testOn = true, testAb = false))
++        assertEquals(F7Math.HintMode.OFF, F7Math.chooseHintMode(F7Math.HintMode.OFF, testOn = false, testAb = false))
++    }
++
++    @Test
++    fun theTargetFollowsTheFrameCap() {
++        assertEquals(33_333_333L, F7Math.periodNanos(30))
++        assertEquals(16_666_667L, F7Math.periodNanos(0))
++        assertEquals(26_666_666L, F7Math.targetNanos(30))
++        assertEquals(13_333_333L, F7Math.targetNanos(0))
++    }
++
++    @Test
++    fun theAbTestStartsWithoutTheSession() {
++        assertFalse(F7Math.abHintOn(0L))
++        assertFalse(F7Math.abHintOn(59_999L))
++        assertTrue(F7Math.abHintOn(60_000L))
++        assertTrue(F7Math.abHintOn(119_999L))
++        assertFalse(F7Math.abHintOn(120_000L))
++        assertFalse(F7Math.abHintOn(-5L))
++    }
++
++    @Test
++    fun theBusiestThreadsArePickedBusiestFirst() {
++        val run = mapOf(11 to 900L, 12 to 40L, 13 to 500L, 14 to 0L, 15 to 300L, 16 to 200L, 17 to 100L)
++        // 12 ran under 5 % of the window and 14 not at all; four at most
++        assertArrayEquals(intArrayOf(11, 13, 15, 16), F7Math.pickThreads(run, 1000L))
++        assertArrayEquals(intArrayOf(11, 13), F7Math.pickThreads(run, 1000L, max = 2))
++        assertEquals(0, F7Math.pickThreads(run, 0L).size)
++        assertTrue(F7Math.sameThreads(intArrayOf(1, 2, 3), intArrayOf(3, 1, 2)))
++        assertFalse(F7Math.sameThreads(intArrayOf(1, 2, 3), intArrayOf(1, 2)))
++    }
++
++    @Test
++    fun theReportedWorkIsTheBusiestThreadsTimePerFrame() {
++        // 30 frames in a second at a 30 cap, the busiest thread ran 600 ms: 20 ms a frame, under the 26.7 ms target
++        assertEquals(20_000_000L, F7Math.actualNanos(600_000_000L, 30, 1_000_000_000L, 30))
++        // 20 frames in a second at a 30 cap, the thread ran 900 ms: late and busy, 45 ms a frame, over target
++        assertEquals(45_000_000L, F7Math.actualNanos(900_000_000L, 20, 1_000_000_000L, 30))
++        // 20 frames, but the thread ran only 200 ms: late for another reason (the GPU), so the plain 10 ms
++        assertEquals(10_000_000L, F7Math.actualNanos(200_000_000L, 20, 1_000_000_000L, 30))
++        // more CPU time than the window (two threads counted as one) is cut to the interval
++        assertEquals(33_333_333L, F7Math.actualNanos(2_000_000_000L, 30, 1_000_000_000L, 30))
++        assertNull(F7Math.actualNanos(600_000_000L, 0, 1_000_000_000L, 30))
++    }
++
++    @Test
++    fun aStatLineGivesNameTimeAndCore() {
++        val fields = ArrayList<String>()
++        fields += "4242"
++        fields += "(GTA5 (Enh) Main)" // a name with spaces and brackets
++        fields += "R"
++        for (n in 4..52) {
++            fields += when (n) {
++                14 -> "700"
++                15 -> "50"
++                39 -> "7"
++                else -> "0"
++            }
++        }
++        val stat = F7Math.parseStat(fields.joinToString(" "))!!
++        assertEquals("GTA5 (Enh) Main", stat.comm)
++        assertEquals(750L, stat.ticks)
++        assertEquals(7, stat.cpu)
++        assertNull(F7Math.parseStat("no brackets here"))
++        assertEquals(123456789L, F7Math.parseSchedstatRunNs("123456789 5555 42\n"))
++        assertNull(F7Math.parseSchedstatRunNs(""))
++    }
++
++    @Test
++    fun coreListsAndMedians() {
++        assertEquals(listOf(0, 1, 2, 3, 4, 5), F7Math.parseCpuList("0-5\n"))
++        assertEquals(listOf(0, 1, 2, 3, 6), F7Math.parseCpuList("0-3,6"))
++        assertEquals(listOf(6, 7), F7Math.parseCpuList("6,7"))
++        assertEquals(emptyList<Int>(), F7Math.parseCpuList(""))
++        assertEquals("0-5", F7Math.rangeName(listOf(0, 1, 2, 3, 4, 5)))
++        assertEquals("7", F7Math.rangeName(listOf(7)))
++        assertEquals(3L, F7Math.median(listOf(5L, 1L, 3L)))
++        assertEquals(2L, F7Math.median(listOf(1L, 3L)))
++        assertNull(F7Math.median(emptyList()))
++    }
++
++    @Test
++    fun frameTimesGiveFpsP99AndTheOnePercentLow() {
++        val h = F7Math.Hist()
++        repeat(99) { h.add(33_300_000L) }
++        h.add(100_000_000L)
++        assertEquals(100, h.n)
++        assertEquals(29.44, h.avgFps()!!, 0.05)
++        assertEquals(33.4, h.p99Ms()!!, 0.3)
++        assertEquals(10.0, h.low1Fps()!!, 0.1)
++        val all = F7Math.Hist()
++        all.addAll(h)
++        all.addAll(h)
++        assertEquals(200, all.n)
++        h.reset()
++        assertEquals(0, h.n)
++        assertNull(h.avgFps())
++        assertNull(h.p99Ms())
++        // a stall of over a second lands in the last bucket
++        all.add(5_000_000_000L)
++        assertTrue(all.low1Fps()!! < 2.0)
++    }
++
++    @Test
++    fun presentThreadsAreKnownByName() {
++        assertTrue(F7Math.isPresentThread("dxvk-submit"))
++        assertTrue(F7Math.isPresentThread("vkd3d_queue"))
++        assertTrue(F7Math.isPresentThread("vkd3d-swapchain"))
++        assertFalse(F7Math.isPresentThread("GTA5_Enhanced.e"))
++        assertEquals(128, F7Math.parseUclampMin("se.load.weight : 1024\nuclamp.min                                   :                  128\nuclamp.max : 1024\n"))
++        assertNull(F7Math.parseUclampMin("policy : 0\nprio : 120\n"))
++    }
++
++    @Test
++    fun theVerdictSaysWhereTheBusiestThreadSat() {
++        val clusters = listOf(listOf(0, 1, 2, 3, 4, 5), listOf(6, 7))
++        val threads = listOf(
++            F7Math.Residency(100, "GTA5 Main", 85, intArrayOf(10, 30)),
++            F7Math.Residency(101, "dxvk-submit", 40, intArrayOf(40, 0)),
++        )
++        val text = F7Math.placementVerdict("0-7", clusters, listOf(1_996_800L, 1_958_400L), threads, intArrayOf(0, 8), 40)
++        assertTrue(text, text.startsWith("allowed cores 0-7; busiest thread GTA5 Main (85 %): 25 % on cpu0-5, 75 % on cpu6-7"))
++        assertTrue(text, text.contains("20 % of samples had more busy threads than cores on cpu6-7"))
++        assertTrue(text, text.contains("clock cap cpu6-7 / cpu0-5 = 0.98 (1958 / 1996 MHz)"))
++        assertEquals(
++            "allowed cores unknown; no busy game thread seen",
++            F7Math.placementVerdict("", clusters, listOf(null, null), emptyList(), intArrayOf(0, 0), 0),
++        )
++    }
++
++    @Test
++    fun eventsAreOneLineOfJson() {
++        val line = F7Math.json(
++            linkedMapOf(
++                "e" to "adpf.session_create",
++                "accepted" to false,
++                "exception" to "SecurityException: \"tid\" 5\nnot owned",
++                "registered_tids" to intArrayOf(5, 6),
++                "target_ns" to 26_666_666L,
++                "headroom" to Float.NaN,
++                "fps" to 29.5,
++                "top" to listOf(listOf(5, "a\\b", 7, 81)),
++                "none" to null,
++            ),
++        )
++        assertEquals(
++            "{\"e\":\"adpf.session_create\",\"accepted\":false,\"exception\":\"SecurityException: \\\"tid\\\" 5\\nnot owned\"," +
++                "\"registered_tids\":[5,6],\"target_ns\":26666666,\"headroom\":null,\"fps\":29.500," +
++                "\"top\":[[5,\"a\\\\b\",7,81]],\"none\":null}",
++            line,
++        )
++        assertFalse(line.contains('\n'))
++    }
++}
+-- 
+2.43.0
+

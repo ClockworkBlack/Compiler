@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 413; pass: 413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 14.
+- Staged lines: 1390; pass: 1390; fail: 0.
+- Lines that touch an existing chain line (compare them first): 42.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -24,27 +24,68 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD25 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31` | touches D7.14: compare before folding in |
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
+| ERD1 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:11` | touches D8.24: compare before folding in |
+| ERD42 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52` | possible local clock time; touches C5.1: compare before folding in |
+| ERD45 | `chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:55` | touches O10.2: compare before folding in |
+| IHD7 | `chain-inbox/2026-12-13-installer-hang/README.md:15` | touches D13.31: compare before folding in |
+| IHD28 | `chain-inbox/2026-12-13-installer-hang/README.md:36` | touches D16.45: compare before folding in |
+| IHD31 | `chain-inbox/2026-12-13-installer-hang/README.md:39` | touches B8.3, D8.16: compare before folding in |
+| GD1 | `chain-inbox/2026-12-14-gameplay-mode/README.md:18` | touches D13.56, S17.16: compare before folding in |
+| GD2 | `chain-inbox/2026-12-14-gameplay-mode/README.md:19` | touches D13.56, L13.12: compare before folding in |
+| GD4 | `chain-inbox/2026-12-14-gameplay-mode/README.md:21` | touches D4.11, L4.6: compare before folding in |
+| GD5 | `chain-inbox/2026-12-14-gameplay-mode/README.md:22` | touches D14.13, L14.10, S14.4: compare before folding in |
+| GD6 | `chain-inbox/2026-12-14-gameplay-mode/README.md:23` | touches D17.17, S14.3: compare before folding in |
+| GD7 | `chain-inbox/2026-12-14-gameplay-mode/README.md:24` | touches L17.4, S15.8: compare before folding in |
+| GD9 | `chain-inbox/2026-12-14-gameplay-mode/README.md:26` | touches L13.14: compare before folding in |
+| GD10 | `chain-inbox/2026-12-14-gameplay-mode/README.md:27` | touches C7.3: compare before folding in |
+| GD11 | `chain-inbox/2026-12-14-gameplay-mode/README.md:28` | touches S17.16: compare before folding in |
+| GD13 | `chain-inbox/2026-12-14-gameplay-mode/README.md:30` | touches C8.5: compare before folding in |
+| GD14 | `chain-inbox/2026-12-14-gameplay-mode/README.md:31` | touches B17.1, L17.2: compare before folding in |
+| GD17 | `chain-inbox/2026-12-14-gameplay-mode/README.md:34` | touches D13.56: compare before folding in |
+| GD18 | `chain-inbox/2026-12-14-gameplay-mode/README.md:35` | touches C5.13, D4.11: compare before folding in |
+| SYD1 | `chain-inbox/2026-12-14-graphics-sync/README.md:18` | touches D15.38: compare before folding in |
+| SYD2 | `chain-inbox/2026-12-14-graphics-sync/README.md:19` | touches D17.38: compare before folding in |
+| SYD3 | `chain-inbox/2026-12-14-graphics-sync/README.md:20` | touches D15.41: compare before folding in |
+| SYD7 | `chain-inbox/2026-12-14-graphics-sync/README.md:24` | touches D16.10, D16.50: compare before folding in |
+| SYD8 | `chain-inbox/2026-12-14-graphics-sync/README.md:25` | touches D16.49: compare before folding in |
+| UD15 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:31` | touches C15.3: compare before folding in |
+| UD16 | `chain-inbox/2026-12-14-usb-gameplay-icu/README.md:32` | touches D17.16: compare before folding in |
+| WLD2 | `chain-inbox/2026-12-15-wrapper-loader-console/README.md:17` | touches D16.23, O16.5: compare before folding in |
+| MRD13 | `chain-inbox/2026-12-16-memory-research/README.md:28` | touches D10.17, D10.55: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
-RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`)
+RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD38 (`chain-inbox/2026-12-04-fold7-runs/data.md:73`), ERD27 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:37`), ERD28 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:38`), ERD34 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:44`), ERD35 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:45`), ERD42 (`chain-inbox/2026-12-11-enhanced-launcher-7014/README.md:52`), WLD21 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:36`), WLD32 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:47`), WLD33 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:48`), WLD120 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:135`), WLD123 (`chain-inbox/2026-12-15-wrapper-loader-console/README.md:136`), MRD17 (`chain-inbox/2026-12-16-memory-research/README.md:32`), MRD26 (`chain-inbox/2026-12-16-memory-research/README.md:41`), MRD35 (`chain-inbox/2026-12-16-memory-research/README.md:50`), MRD39 (`chain-inbox/2026-12-16-memory-research/README.md:54`), MRD41 (`chain-inbox/2026-12-16-memory-research/README.md:56`), MRD42 (`chain-inbox/2026-12-16-memory-research/README.md:57`), MRD45 (`chain-inbox/2026-12-16-memory-research/README.md:60`), MRD46 (`chain-inbox/2026-12-16-memory-research/README.md:61`), MRD49 (`chain-inbox/2026-12-16-memory-research/README.md:64`), MRD50 (`chain-inbox/2026-12-16-memory-research/README.md:65`)
 
 ## The queue (sections no chain line cites yet)
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
-| kit/wine | 0 | 3 | 0 |
-| kit/gamenative | 0 | 3 | 0 |
+| research | 9 | 127 | 21 |
+| kit/wine | 10 | 34 | 2 |
+| kit/gamenative | 0 | 9 | 0 |
 | kit/manifests | 0 | 0 | 0 |
 | research/pool | 1 | 5 | 0 |
 | expert | 10 | 29 | 2 |
-| research/12-fold7-heat-fix | 2 | 128 | 16 |
+| research/12-fold7-heat-fix | 8 | 133 | 18 |
 | research/13-banana-native | 9 | 15 | 8 |
 | research/13-fold7-firmware-and-android | 10 | 8 | 3 |
 | research/13-measurement-gaps | 9 | 56 | 10 |
 | research/13-wine-proton | 9 | 6 | 3 |
-| research/14-expert-measurement-gaps | 8 | 10 | 4 |
+| research/14-expert-measurement-gaps | 12 | 13 | 6 |
+| research/14-gemini-measurement-gaps | 39 | 0 | 7 |
+| research/15-gameplay-mode-spec-check | 10 | 11 | 1 |
+| research/15-gemini-adreno830-methodology | 0 | 8 | 0 |
+| research/15-gemini-platform-and-observability | 19 | 13 | 0 |
+| research/16-usb-gameplay-icu-spec-check | 8 | 8 | 1 |
+| research/17-graphics-sync-spec-check | 8 | 6 | 0 |
+| research/18-any-game-options-and-frame-generation | 3 | 2 | 1 |
+| research/19-gamescope-driver-spec-check | 3 | 1 | 1 |
+| research/20-fsr-runner-wave-size | 2 | 2 | 0 |
+| research/21-gamescope-payload-and-wave32 | 3 | 2 | 0 |
+| research/22-ray-query-stub-and-dx-sync | 2 | 3 | 1 |
+| research/23-xstate-context-fault | 5 | 1 | 1 |
+| research/24-wrapper-loader-and-console | 5 | 4 | 1 |
 | research/adreno-830 | 39 | 179 | 54 |
 | research/fps | 99 | 207 | 42 |
 | research/gamenative | 25 | 9 | 2 |
@@ -60,5 +101,19 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-expert-measurement-gaps | 2 | 2 | 2 |
+| chain-inbox/2026-12-11-enhanced-launcher-7014 | 3 | 0 | 0 |
+| chain-inbox/2026-12-13-installer-hang | 3 | 0 | 0 |
+| chain-inbox/2026-12-13-installer-mode | 1 | 2 | 0 |
+| chain-inbox/2026-12-14-gameplay-mode | 3 | 0 | 0 |
+| chain-inbox/2026-12-14-graphics-sync | 3 | 0 | 0 |
+| chain-inbox/2026-12-14-usb-gameplay-icu | 3 | 0 | 0 |
+| chain-inbox/2026-12-15-any-game-options | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-fsr-runner | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-gamescope-driver | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-gamescope-payload | 3 | 0 | 0 |
+| chain-inbox/2026-12-15-ray-query-stub | 2 | 1 | 0 |
+| chain-inbox/2026-12-15-wrapper-loader-console | 3 | 0 | 0 |
+| chain-inbox/2026-12-15-xstate-fault | 2 | 1 | 0 |
+| chain-inbox/2026-12-16-memory-research | 3 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1552 | 909 | 226 |
+| all | 1716 | 1026 | 246 |

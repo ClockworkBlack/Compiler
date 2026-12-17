@@ -1,0 +1,987 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:40:00 +0000
+Subject: [PATCH] F7: the set-up switcher and its tests on every game's menu
+
+The game's menu > Try a set-up (F7 tests), until now only on GTA V Enhanced and
+Legacy on the Steam screen, is on every game whatever its source (Steam, GOG,
+Epic, Amazon, a custom game).
+
+- F7Scope (pure rules, unit-tested) says what a game that is not GTA V gets:
+  everything except what reads GTA V's own files or Rockstar's launcher (Saves,
+  the in-game settings guide, Launcher memory, Low-memory graphics, the tests
+  launcherTrim, lowMem and padLate, the game's own FSR 3 arm).
+- Set-ups for any other game (W1-W4) change only the Wine build and the display
+  server; the driver, the DirectX layer and level and the Steam route stay.
+  GTA V keeps A-F unchanged.
+- Driver... offers System (Qualcomm) to any other game; the profiles and Back to
+  baseline leave another game's driver alone.
+- New item for games that are not GTA V: DirectX 12 level... (F7Dx12): shader
+  model (VKD3D_SHADER_MODEL) and feature level as two settings, and one profile:
+  shader model 6_6, feature level 12_1, Max Device Memory 4096 MB, fifo, cap 30.
+- F7PreStart writes an 'F7 pre-start' line for every game that is not GTA V:
+  heat, battery, cable, free storage and what the container tests; a low
+  battery is a notice, never a stop.
+---
+ app/src/main/java/app/gamenative/f7/F7Dx12.kt | 142 +++++++++++++
+ .../main/java/app/gamenative/f7/F7FrameGen.kt |   4 +-
+ .../main/java/app/gamenative/f7/F7PreStart.kt |  63 ++++++
+ .../main/java/app/gamenative/f7/F7Scope.kt    |  85 ++++++++
+ .../main/java/app/gamenative/f7/F7Setups.kt   |  61 ++++--
+ .../main/java/app/gamenative/f7/F7Tests.kt    | 186 ++++++++++--------
+ .../screen/library/appscreen/BaseAppScreen.kt |   9 +
+ .../library/appscreen/SteamAppScreen.kt       |   7 -
+ .../ui/screen/xserver/XServerScreen.kt        |   2 +
+ app/src/main/res/values/strings.xml           |   2 +-
+ .../java/app/gamenative/f7/F7ScopeTest.kt     |  85 ++++++++
+ 11 files changed, 536 insertions(+), 110 deletions(-)
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Dx12.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7PreStart.kt
+ create mode 100644 app/src/main/java/app/gamenative/f7/F7Scope.kt
+ create mode 100644 app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/f7/F7Dx12.kt b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+new file mode 100644
+index 0000000..ced3109
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Dx12.kt
+@@ -0,0 +1,142 @@
++package app.gamenative.f7
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.content.Context
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++import com.winlator.core.KeyValueSet
++import com.winlator.core.envvars.EnvVars
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * F7 build: the DirectX 12 level a game is shown, as two settings of their own (the game's menu ›
++ * Try a set-up › DirectX 12 level…). The shader model is the container variable VKD3D_SHADER_MODEL
++ * (GameNative starts a container at 6_0 and has no picker for it); the feature level is GameNative's
++ * own setting (Edit container › Graphics › VKD3D Feature Level, default 12_1), which reaches the game
++ * as VKD3D_FEATURE_LEVEL. They are independent: 6_6 goes with 12_1 or 12_0 alike. One more item sets
++ * what a DirectX 12 game on this phone was asked to run with: shader model 6_6, feature level 12_1,
++ * Max Device Memory 4096 MB, present mode fifo and a 30 cap. Nothing here is for GTA V, whose level
++ * is fixed by its own defaults (F7Defaults).
++ */
++object F7Dx12 {
++    private const val SM = "VKD3D_SHADER_MODEL"
++    private const val FL = "vkd3dFeatureLevel"
++
++    /** "shader model 6_0, feature level 12_1": for the menu and the pre-start line. */
++    @JvmStatic
++    fun now(container: Container): String = runCatching {
++        val sm = EnvVars(container.envVars).get(SM).ifEmpty { "not set" }
++        val fl = KeyValueSet(container.getDXWrapperConfig()).get(FL, "12_1")
++        "shader model $sm, feature level $fl"
++    }.getOrDefault("unread")
++
++    private fun details(container: Container): String {
++        val env = EnvVars(container.envVars)
++        val driver = KeyValueSet(container.graphicsDriverConfig)
++        return "DX Wrapper: ${container.getDXWrapper()}\n" +
++            "Shader model (VKD3D_SHADER_MODEL): ${env.get(SM).ifEmpty { "not set" }}\n" +
++            "Feature level (VKD3D_FEATURE_LEVEL): ${KeyValueSet(container.getDXWrapperConfig()).get(FL, "12_1")}\n" +
++            "Driver: ${driver.get("version").ifEmpty { "?" }}\n" +
++            "Max Device Memory (WRAPPER_VMEM_MAX_SIZE): ${driver.get("maxDeviceMemory", "0")} MB (0 = the driver's own figure)\n" +
++            "Present mode (MESA_VK_WSI_PRESENT_MODE): ${driver.get("presentMode").ifEmpty { "?" }}\n" +
++            "TU_DEBUG: ${env.get("TU_DEBUG").ifEmpty { "not set" }}\n" +
++            "VKD3D_CONFIG: ${env.get("VKD3D_CONFIG").ifEmpty { "not set" }}\n" +
++            "Frame cap: " + (if (container.getExtra("fpsLimiterEnabled", "true") != "false") container.getExtra("fpsLimiterTarget", "60") + " fps" else "off") + "\n\n" +
++            "The run's own record of these is the process.env line of f7-wine.jsonl (Export AI Diagnostics)."
++    }
++
++    fun show(context: Context, activity: Activity, appId: String) {
++        CoroutineScope(Dispatchers.Main).launch {
++            val container = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++            if (container == null || activity.isFinishing || activity.isDestroyed) return@launch
++            val items = arrayOf(
++                "Shader model…",
++                "Feature level…",
++                "DirectX 12 profile: shader model 6_6, feature level 12_1, device memory 4096 MB, fifo, cap 30",
++                "What the next Play gets",
++            )
++            AlertDialog.Builder(activity)
++                .setTitle("DirectX 12 level · now: ${now(container)}")
++                .setItems(items) { _, which ->
++                    when (which) {
++                        0 -> pick(context, activity, appId, "Shader model (VKD3D_SHADER_MODEL)", F7Scope.shaderModels,
++                            F7Scope.shaderModels.map { F7Scope.shaderModelTitle(it) }, EnvVars(container.envVars).get(SM)) { c, v -> setShaderModel(context, c, v) }
++                        1 -> pick(context, activity, appId, "Feature level (VKD3D Feature Level)", F7Scope.featureLevels,
++                            F7Scope.featureLevels.map { F7Scope.featureLevelTitle(it) }, KeyValueSet(container.getDXWrapperConfig()).get(FL, "12_1")) { c, v -> setFeatureLevel(context, c, v) }
++                        2 -> change(context, appId) { c -> profile(context, c) }
++                        3 -> AlertDialog.Builder(activity).setTitle("The next Play gets").setMessage(details(container)).setPositiveButton("Close", null).show()
++                    }
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++
++    private fun pick(
++        context: Context, activity: Activity, appId: String, title: String, values: List<String>, titles: List<String>, current: String,
++        apply: (Container, String) -> String,
++    ) {
++        var picked = values.indexOf(current)
++        AlertDialog.Builder(activity)
++            .setTitle(title)
++            .setSingleChoiceItems(titles.toTypedArray(), picked) { _, which -> picked = which }
++            .setPositiveButton("Apply") { _, _ -> values.getOrNull(picked)?.let { v -> change(context, appId) { c -> apply(c, v) } } }
++            .setNegativeButton("Close", null)
++            .show()
++    }
++
++    private fun change(context: Context, appId: String, block: (Container) -> String) {
++        CoroutineScope(Dispatchers.IO).launch {
++            val message = runCatching { block(ContainerUtils.getOrCreateContainer(context, appId)) }
++                .getOrElse { "Not changed: ${it.message ?: it.javaClass.simpleName}" }
++            withContext(Dispatchers.Main) { SnackbarManager.show(message) }
++        }
++    }
++
++    private fun setShaderModel(context: Context, container: Container, value: String): String {
++        val data = ContainerUtils.toContainerData(container)
++        val env = EnvVars(data.envVars)
++        val before = env.get(SM)
++        if (value.isEmpty()) env.remove(SM) else env.put(SM, value)
++        ContainerUtils.applyToContainer(context, container, data.copy(envVars = env.toString()))
++        F7Trace.step("F7 dx12", "shader model ${before.ifEmpty { "unset" }}->${value.ifEmpty { "unset" }}")
++        return "Shader model ${value.ifEmpty { "not set" }} from the next Play. The feature level stays " + KeyValueSet(data.dxwrapperConfig).get(FL, "12_1") + "."
++    }
++
++    private fun setFeatureLevel(context: Context, container: Container, value: String): String {
++        val data = ContainerUtils.toContainerData(container)
++        val dx = KeyValueSet(data.dxwrapperConfig)
++        val before = dx.get(FL, "12_1")
++        dx.put(FL, value)
++        ContainerUtils.applyToContainer(context, container, data.copy(dxwrapperConfig = dx.toString()))
++        F7Trace.step("F7 dx12", "feature level $before->$value")
++        return "Feature level $value from the next Play." +
++            (if (value == "12_2") " Turnip has no ray tracing: expect a crash, and go back to 12_1 or 12_0." else "") +
++            (if (value == "12_1") " If the picture is wrong, try 12_0: Turnip lacks one 12_1 feature." else "")
++    }
++
++    /** The five values of the task of 14 Dec, in one tap; TU_DEBUG keeps noconform (GameNative's default) and gains nothing else. */
++    private fun profile(context: Context, container: Container): String {
++        val data = ContainerUtils.toContainerData(container)
++        val env = EnvVars(data.envVars).apply {
++            put(SM, "6_6")
++            put("TU_DEBUG", F7Scope.withFlag(get("TU_DEBUG"), "noconform", true))
++        }
++        val dx = KeyValueSet(data.dxwrapperConfig).apply { put(FL, "12_1") }
++        val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("maxDeviceMemory", "4096"); put("presentMode", "fifo") }
++        container.putExtra("fpsLimiterEnabled", true)
++        container.putExtra("fpsLimiterTarget", 30)
++        ContainerUtils.applyToContainer(context, container, data.copy(
++            envVars = env.toString(), dxwrapperConfig = dx.toString(), graphicsDriverConfig = driver.toString(),
++        ))
++        F7Trace.step("F7 dx12", "profile: shader model 6_6, feature level 12_1, maxDeviceMemory 4096, presentMode fifo, cap 30")
++        val wrapper = data.dxwrapper
++        return "DirectX 12 profile set: shader model 6_6, feature level 12_1, device memory 4096 MB, fifo, cap 30 (Frame cap… has 40)." +
++            (if (!wrapper.equals("vkd3d", true)) " DX Wrapper is $wrapper: a DirectX 12 game needs VKD3D (Edit container › Graphics › DX Wrapper)." else "")
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+index 0f51b3b..83c5d5a 100644
+--- a/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
++++ b/app/src/main/java/app/gamenative/f7/F7FrameGen.kt
+@@ -65,6 +65,8 @@ object F7FrameGen {
+             val now = withContext(Dispatchers.IO) {
+                 runCatching { current(ContainerUtils.getOrCreateContainer(context, appId)) }.getOrDefault("off")
+             }
++            // The game's own FSR 3 arm opens a GTA V guide: any other game gets the arms that name no game.
++            val arms = arms.filter { F7Scope.frameGenArmShown(it.id, F7Scope.isGtaV(gameId, F7Tests.steam(appId))) }
+             var picked = arms.indexOfFirst { it.id == now }.coerceAtLeast(0)
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+@@ -114,7 +116,7 @@ object F7FrameGen {
+         Tune(true, 10, "Goal 30, for a game at 10 to 17 fps · a new frame every second refresh: one in-between frame a game frame, not three. At 17 fps or more the game's own frames"),
+     )
+ 
+-    /** The game's menu › Try a GTA V set-up › F7 frame generation: goal and floor… Applies from the next Play. */
++    /** The game's menu › Try a set-up › F7 frame generation: goal and floor… Applies from the next Play. */
+     fun showTuning(context: Context, activity: Activity, appId: String) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val (now, arm) = withContext(Dispatchers.IO) {
+diff --git a/app/src/main/java/app/gamenative/f7/F7PreStart.kt b/app/src/main/java/app/gamenative/f7/F7PreStart.kt
+new file mode 100644
+index 0000000..736e6a3
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7PreStart.kt
+@@ -0,0 +1,63 @@
++package app.gamenative.f7
++
++import android.content.Context
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.BatteryManager
++import android.os.Build
++import android.os.PowerManager
++import android.os.StatFs
++import android.provider.Settings
++import app.gamenative.ui.util.SnackbarManager
++import app.gamenative.utils.ContainerUtils
++import com.winlator.container.Container
++
++/**
++ * F7 build: the pre-start line of every game that is not GTA V (GTA V's own fix writes "F7 GTA V
++ * pre-start"). It labels the run in the launch trace with what the container tests and with the state
++ * the readings depend on (heat, battery, cable, free storage), and says in a notice what would spoil
++ * the run. A notice only: nothing here holds a game back, a low battery included.
++ */
++object F7PreStart {
++    @Volatile private var lastNoticeAt = 0L
++
++    /** Free bytes on the app's own storage (/data), or -1 when it cannot be read. */
++    @JvmStatic
++    fun dataFreeBytes(context: Context): Long = runCatching { StatFs(context.filesDir.path).availableBytes }.getOrDefault(-1L)
++
++    @JvmStatic
++    fun run(context: Context, appId: String, container: Container?) {
++        if (!context.packageName.endsWith(".f7") || container == null) return
++        val gameId = runCatching { ContainerUtils.extractGameIdFromContainerId(appId) }.getOrDefault(0)
++        if (F7Scope.isGtaV(gameId, F7Tests.steam(appId))) return
++        val warnings = mutableListOf<String>()
++        val notes = mutableListOf<String>()
++        runCatching {
++            notes += "game=$appId wine=${container.wineVersion} dx=${container.getDXWrapper()} display=${container.displayServer}"
++            val thermal = if (Build.VERSION.SDK_INT >= 29) {
++                (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.currentThermalStatus ?: -1
++            } else -1
++            if (thermal >= 2) warnings += "the phone is warm (thermal status $thermal): let it cool first"
++            val phantom = runCatching { Settings.Global.getString(context.contentResolver, "settings_enable_monitor_phantom_procs") }.getOrNull()
++            if (phantom == "true") warnings += "Developer options: turn on Disable child process restrictions"
++            val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
++            val level = battery?.let { b ->
++                val l = b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1); val s = b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
++                if (l >= 0 && s > 0) l * 100 / s else -1
++            } ?: -1
++            val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
++            val batteryC = (battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -10) ?: -10) / 10.0
++            val free = dataFreeBytes(context)
++            notes += "thermal=$thermal phantomMonitor=${phantom ?: "unread"} battery=$level% ${batteryC}C plugged=$plugged dataFree=" +
++                (if (free >= 0) "${free shr 20} MiB" else "unread") + "; tests: ${F7Tests.summary(container)}"
++            if (plugged && container.getExtra(F7Tests.EXTRA_COOLING, "") !in setOf("charging", "bypass")) warnings += "unplug the phone for a heat reading"
++            if (level in 0..19) warnings += "battery at $level %: Android limits the CPU when low, so this run reads low"
++        }
++        F7Trace.step("F7 pre-start", notes.joinToString("; ") + if (warnings.isEmpty()) "" else " | WARN: " + warnings.joinToString("; "))
++        val now = System.currentTimeMillis()
++        if (warnings.isNotEmpty() && now - lastNoticeAt > 60_000) {
++            lastNoticeAt = now
++            runCatching { SnackbarManager.show(warnings.joinToString("; ").replaceFirstChar { it.uppercase() }) }
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Scope.kt b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+new file mode 100644
+index 0000000..2d470b0
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/f7/F7Scope.kt
+@@ -0,0 +1,85 @@
++package app.gamenative.f7
++
++/**
++ * F7 build: which switches of the tests menu (the game's menu › Try a set-up) a game gets. The menu
++ * began as GTA V's; from patch 0077 it is on every game. What reads or writes GTA V's own files, or
++ * Rockstar's launcher, stays with GTA V; the rest names nothing of one game. Pure rules, no Android
++ * classes, so the unit tests can check them.
++ */
++object F7Scope {
++    const val GTA_V_ENHANCED = 3240220
++    const val GTA_V_LEGACY = 271590
++
++    /** GTA V on Steam: the only source whose container ids end in these numbers by design. */
++    fun isGtaV(gameId: Int, steam: Boolean = true): Boolean =
++        steam && (gameId == GTA_V_ENHANCED || gameId == GTA_V_LEGACY)
++
++    enum class Hub {
++        SETUP, CAP, DRIVER, COOLING, TESTS, SOUND, SAVES, PLAY, DIAGNOSE, GUIDE, BASELINE, COOL30, AIM,
++        LOAD_STEP, PAD_CHECK, MEMORY, FRAME_GEN, FG60, METER, FG_TUNE, LAUNCHER_MEM, LOW_MEM, DX12,
++    }
++
++    /** Saves, the in-game settings guide, launcher memory and low-memory graphics read GTA V's own files. */
++    private val gtaOnlyHub = setOf(Hub.SAVES, Hub.GUIDE, Hub.LAUNCHER_MEM, Hub.LOW_MEM)
++
++    /**
++     * GTA V's DirectX 12 level is fixed by its defaults (feature level 12_0, no shader model override:
++     * the probe of 2 Dec), so the picker is for the other games.
++     */
++    private val otherOnlyHub = setOf(Hub.DX12)
++
++    fun hub(gtaV: Boolean): List<Hub> =
++        Hub.values().filter { if (gtaV) it !in otherOnlyHub else it !in gtaOnlyHub }
++
++    /** Tests that act on Rockstar's launcher, GTA V's settings file or GTA V's process name. */
++    private val gtaOnlyTests = setOf("launcherTrim", "lowMem", "padLate")
++
++    fun testShown(id: String, gtaV: Boolean): Boolean = gtaV || id !in gtaOnlyTests
++
++    /** A test's title for a game that is not GTA V, where the GTA V wording would mislead; null keeps it. */
++    fun otherTitle(id: String): String? = when (id) {
++        "launcherLogs" -> "Start-up logs: Wine's service, process and DLL-load channels in guest-output (for a game or launcher that quits at start)"
++        "res540" -> "Render 960x540, Gamescope's FSR upscales to 1280x720"
++        "vkd3d214" -> "VKD3D 2.14.1 instead of 3.1 (the older DirectX 12 layer)"
++        else -> null
++    }
++
++    /** The game's own FSR 3 arm opens a GTA V guide; the others work on any game. */
++    fun frameGenArmShown(id: String, gtaV: Boolean): Boolean = gtaV || id != "fsr3"
++
++    /** Set-up ids: A–F are GTA V's (they also set the driver, the DirectX layer and the Steam route). */
++    val plainSetups = listOf("W1", "W2", "W3", "W4")
++
++    fun label(gtaV: Boolean): String = if (gtaV) "GTA V" else "This game"
++
++    // ---- DirectX 12 level (VKD3D-Proton), for games that are not GTA V ----
++
++    /** VKD3D_SHADER_MODEL values offered; "" removes the variable, so VKD3D-Proton reports what the driver allows. */
++    val shaderModels = listOf("6_6", "6_5", "6_0", "")
++
++    /** dxwrapperConfig vkd3dFeatureLevel values offered, safest for Turnip first. */
++    val featureLevels = listOf("12_1", "12_0", "11_1", "11_0", "12_2")
++
++    fun shaderModelTitle(v: String): String = when (v) {
++        "6_6" -> "6_6 · what DirectX 12 games of 2023 and later ask for; the probe reached 6.6 on Turnip V30 (2 Dec)"
++        "6_5" -> "6_5 · one step down, if 6_6 shows wrong shading"
++        "6_0" -> "6_0 · GameNative's default for a new container"
++        else -> "Not set · VKD3D-Proton reports the most the driver allows"
++    }
++
++    fun featureLevelTitle(v: String): String = when (v) {
++        "12_1" -> "12_1 · GameNative's default. Turnip lacks one 12_1 feature (rasterizer-ordered views): a game that uses it draws wrong"
++        "12_0" -> "12_0 · everything Turnip really has; what GTA V Enhanced runs on"
++        "11_1" -> "11_1 · for a game that only needs the DirectX 12 interface"
++        "11_0" -> "11_0 · the lowest"
++        "12_2" -> "12_2 · NOT on Turnip: it promises ray tracing the driver does not have, and games crash"
++        else -> v
++    }
++
++    /** Folds one value into a comma list of flags (TU_DEBUG, VKD3D_CONFIG); empty when nothing is left. */
++    fun withFlag(list: String, flag: String, on: Boolean): String {
++        val flags = list.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
++        if (on) { if (flag !in flags) flags += flag } else flags.remove(flag)
++        return flags.joinToString(",")
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/f7/F7Setups.kt b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+index bfd5277..acf1aad 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Setups.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Setups.kt
+@@ -17,9 +17,11 @@ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+ 
+ /**
+- * F7 build: one tap to switch GTA V's container between the set-ups worth trying first, from the game's
+- * menu ("Try a GTA V set-up"). Each set-up changes only the settings named in it; the game's files, the
+- * Wine prefix and every other setting stay. The choice is written to the launch trace.
++ * F7 build: one tap to switch a game's container between the set-ups worth trying first, from the game's
++ * menu ("Try a set-up", on every game from patch 0077). Each set-up changes only the settings named in it;
++ * the game's files, the Wine prefix and every other setting stay. The choice is written to the launch trace.
++ * GTA V's set-ups A–F also set the driver, the DirectX layer and the Steam route; any other game's W1–W4
++ * change only the Wine build and the display server.
+  */
+ object F7Setups {
+     private const val EXTRA = "f7Setup"
+@@ -46,14 +48,25 @@ object F7Setups {
+         Setup("F", "F · E on X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
+     )
+ 
+-    /** The game's menu entry opens the hub of every GTA V switch (patch 0024, F7Tests). */
++    /** Any other game: the same two axes (which Wine, which display server), nothing else touched. */
++    private fun plainSetups() = listOf(
++        Setup("W1", "1 · The newest F7 Wine installed (7014 or later), Gamescope", F7_WINE, Container.DISPLAY_SERVER_GAMESCOPE, false),
++        Setup("W2", "2 · The newest F7 Wine installed, X11 (try it when a game's window stays black on Gamescope)", F7_WINE, Container.DISPLAY_SERVER_X11, false),
++        Setup("W3", "3 · GameNative's own Wine (${Container.DEFAULT_WINE_VERSION}), Gamescope", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_GAMESCOPE, false),
++        Setup("W4", "4 · GameNative's own Wine, X11", Container.DEFAULT_WINE_VERSION, Container.DISPLAY_SERVER_X11, false),
++    ).also { check(it.map { s -> s.id } == F7Scope.plainSetups) }
++
++    /** The game's menu entry opens the hub of every switch (patch 0024, F7Tests). */
+     @JvmStatic
+     fun show(context: Context, appId: String, gameId: Int) = F7Tests.show(context, appId, gameId)
+ 
+-    /** Shown only in the F7 build, for GTA V Enhanced and Legacy. */
++    /** Shown only in the F7 build; for every game from patch 0077 (before it: GTA V Enhanced and Legacy). */
++    @JvmStatic
++    fun applies(context: Context): Boolean = context.packageName.endsWith(".f7")
++
++    /** The id the hub takes, from a container id of any source; 0 when it carries none. */
+     @JvmStatic
+-    fun applies(context: Context, gameId: Int): Boolean =
+-        context.packageName.endsWith(".f7") && (gameId == F7Defaults.GTA_V_ENHANCED || gameId == F7Defaults.GTA_V_LEGACY)
++    fun gameIdOf(appId: String): Int = runCatching { ContainerUtils.extractGameIdFromContainerId(appId) }.getOrDefault(0)
+ 
+     @JvmStatic
+     fun showSetups(context: Context, appId: String, gameId: Int) {
+@@ -64,10 +77,11 @@ object F7Setups {
+             val current = withContext(Dispatchers.IO) {
+                 runCatching { ContainerUtils.getOrCreateContainer(context, appId).getExtra(EXTRA, "") }.getOrDefault("")
+             }
+-            val list = setups()
++            val gtaV = F7Scope.isGtaV(gameId, F7Tests.steam(appId))
++            val list = if (gtaV) setups() else plainSetups()
+             var picked = list.indexOfFirst { it.id == current }
+             AlertDialog.Builder(activity)
+-                .setTitle("Try a GTA V set-up" + if (current.isNotEmpty()) " (now: $current)" else "")
++                .setTitle((if (gtaV) "Try a GTA V set-up" else "Try a set-up: only Wine and the display server change") + if (current.isNotEmpty()) " (now: $current)" else "")
+                 .setSingleChoiceItems(list.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
+                 .setPositiveButton("Apply") { _, _ ->
+                     if (picked >= 0) apply(context, appId, gameId, list[picked])
+@@ -98,7 +112,7 @@ object F7Setups {
+             var picked = caps.indexOf(if (enabled) target else 0)
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+-                .setTitle("GTA V frame cap (now: " + (if (enabled) "$target fps" else "off") + ")")
++                .setTitle("Frame cap (now: " + (if (enabled) "$target fps" else "off") + ")")
+                 .setSingleChoiceItems(titles, picked) { _, which -> picked = which }
+                 .setPositiveButton("Apply") { _, _ ->
+                     if (picked < 0) return@setPositiveButton
+@@ -129,7 +143,7 @@ object F7Setups {
+      * fallback only). Every arm keeps TU_DEBUG nolrz, as GameNative forces it only on "gen8" names and the
+      * A/B needs it the same on both sides (C12.3). Only the driver and those two variables change.
+      */
+-    private fun driverArms(context: Context, gameId: Int): List<DriverArm> {
++    private fun driverArms(context: Context, gameId: Int, gtaV: Boolean = true): List<DriverArm> {
+         val installed = runCatching { AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
+         val arms = mutableListOf(
+             DriverArm("V30", "Turnip Gen8 V30 · the default, the one that reached story mode", V30, false),
+@@ -143,20 +157,28 @@ object F7Setups {
+         if (installed.none { it.contains("AIO", true) || it.contains("Banner", true) }) {
+             arms += DriverArm("import", "Banners-AIO: not installed. Import the zip: Settings › Emulation › Driver Manager › Import ZIP", "", false)
+         }
+-        if (gameId == F7Defaults.GTA_V_LEGACY) arms += DriverArm("System", "System (Qualcomm) · Legacy's DirectX 11 fallback only", "System", false)
+-        return arms
++        if (gameId == F7Defaults.GTA_V_LEGACY && gtaV) arms += DriverArm("System", "System (Qualcomm) · Legacy's DirectX 11 fallback only", "System", false)
++        // Any other game: Qualcomm's own driver is a fair arm for DirectX 11 and older; it has no sparse
++        // aliasing, so VKD3D-Proton most likely offers no tiled resources on it (chain D15.8, D15.2).
++        if (!gtaV) arms += DriverArm("System", "System (Qualcomm) · the phone's own driver: DirectX 9 to 11 games; DirectX 12 games need Turnip here", "System", false)
++        return if (gtaV) arms else arms.map {
++            when (it.id) {
++                "V30" -> it.copy(title = "Turnip Gen8 V30 · GameNative's default for this phone")
++                else -> if (it.id.startsWith("other:")) it.copy(title = "${it.version} · imported") else it
++            }
++        }
+     }
+ 
+     internal fun showDriver(context: Context, activity: Activity, appId: String, gameId: Int) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val (arms, current) = withContext(Dispatchers.IO) {
+                 val c = runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull()
+-                driverArms(context, gameId) to (c?.getExtra(EXTRA_DRIVER, "") ?: "")
++                driverArms(context, gameId, F7Scope.isGtaV(gameId, F7Tests.steam(appId))) to (c?.getExtra(EXTRA_DRIVER, "") ?: "")
+             }
+             var picked = arms.indexOfFirst { it.id == current }
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+-                .setTitle("GTA V driver" + if (current.isNotEmpty()) " (now: $current)" else "")
++                .setTitle("Driver" + if (current.isNotEmpty()) " (now: $current)" else "")
+                 .setSingleChoiceItems(arms.map { it.title }.toTypedArray(), picked) { _, which -> picked = which }
+                 .setPositiveButton("Apply") { _, _ ->
+                     val arm = arms.getOrNull(picked) ?: return@setPositiveButton
+@@ -225,6 +247,15 @@ object F7Setups {
+                         return@runCatching "Set-up ${setup.id} needs Wine $wine: install it first (Settings › Contents)"
+                     }
+                 }
++                if (!F7Scope.isGtaV(gameId, F7Tests.steam(appId))) {
++                    // Any other game: only the Wine build and the display server. Its driver, DirectX layer and
++                    // level, and its Steam route are the container's own and stay.
++                    container.putExtra(EXTRA, setup.id)
++                    ContainerUtils.applyToContainer(context, container, data.copy(wineVersion = wine, displayServer = setup.display))
++                    F7Trace.step("F7 set-up ${setup.id}", "game=$gameId wine=${data.wineVersion}->$wine display=${data.displayServer}->${setup.display}")
++                    return@runCatching "Set-up ${setup.id} applied: Wine $wine, ${setup.display}. " +
++                        (if (wine != data.wineVersion) "The first Play on another Wine sets the prefix up again and takes longer. " else "") + "Press Play when the phone is cool."
++                }
+                 // Keep a driver picked with Driver… (patch 0023); otherwise V30.
+                 val keepDriver = container.getExtra(EXTRA_DRIVER, "").let { it.isNotEmpty() && it != "V30" }
+                 val driver = KeyValueSet(data.graphicsDriverConfig).apply { if (!keepDriver) put("version", V30) }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Tests.kt b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+index 0ff94d6..91f0178 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Tests.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Tests.kt
+@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+ 
+ /**
+- * F7 build, GTA V: one menu for every switch the heat and frame-rate tests need (the game's menu ›
+- * Try a GTA V set-up). Each switch changes only what it names, records itself in the container
++ * F7 build: one menu for every switch the heat and frame-rate tests need (every game's menu ›
++ * Try a set-up; F7Scope says which switches a game that is not GTA V gets). Each switch changes only what it names, records itself in the container
+  * (extras f7Cooling, f7Test.*) and in the launch trace, and shows in the pre-start line of every
+  * Play, so each run is labelled with what it tested. "Back to baseline" undoes them all.
+  */
+@@ -118,72 +118,63 @@ object F7Tests {
+             .filterIsInstance<Activity>().firstOrNull()
+         if (activity == null || activity.isFinishing || activity.isDestroyed) return
+         CoroutineScope(Dispatchers.Main).launch {
++            var dx12 = "?"
+             val (now, state) = withContext(Dispatchers.IO) {
+                 summary(context, appId) to runCatching {
+                     val c = ContainerUtils.getOrCreateContainer(context, appId)
++                    dx12 = F7Dx12.now(c)
+                     Triple(F7Fg.tuning(c), F7Memory.launcherLevel(c).title, c.getExtra(TEST_PREFIX + F7GameSettings.TEST, "") == "true")
+                 }.getOrDefault(Triple("?", "?", false))
+             }
+-            val items = arrayOf(
+-                "Set-up (A–F)…",
+-                "Frame cap…",
+-                "Driver…",
+-                "Cooling method…",
+-                "More tests…",
+-                "Sound…",
+-                "Saves… (snapshot and restore GTA V's saves)",
+-                "Play profile (AIO, LRZ on, quiet logs, cap 30, bare phone)",
+-                "Diagnose profile (the same with every log on)",
+-                "In-game settings to try…",
+-                "Back to baseline (C, V30, cap 30, bare phone, no tests)",
+-                "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)",
+-                "Controller feel… (finer aiming)",
+-                "Early heat warning… (acts on rising GPU load)",
+-                "Controller check… (what Android sees, the pad settings)",
+-                "Memory… (free RAM, stop other apps, why a session ended)",
+-                "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)",
+-                "FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)",
+-                "Frame meter… (fps and smoothness, with and without frame generation; a report to share)",
+-                "F7 frame generation: goal and floor… (now: ${state.first})",
+-                "Launcher memory… (now: ${state.second})",
+-                "Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…",
++            val gtaV = F7Scope.isGtaV(gameId, steam(appId))
++            val entries: Map<F7Scope.Hub, Pair<String, () -> Unit>> = mapOf(
++                F7Scope.Hub.SETUP to ((if (gtaV) "Set-up (A–F)…" else "Set-up… (which Wine, which display server)") to { F7Setups.showSetups(context, appId, gameId) }),
++                F7Scope.Hub.CAP to ("Frame cap…" to { F7Setups.showCap(context, activity, appId) }),
++                F7Scope.Hub.DRIVER to ("Driver…" to { F7Setups.showDriver(context, activity, appId, gameId) }),
++                F7Scope.Hub.COOLING to ("Cooling method…" to { showCooling(context, activity, appId) }),
++                F7Scope.Hub.TESTS to ("More tests…" to { showTests(context, activity, appId, gtaV) }),
++                F7Scope.Hub.SOUND to ("Sound…" to { showSound(context, activity, appId) }),
++                F7Scope.Hub.SAVES to ("Saves… (snapshot and restore GTA V's saves)" to { F7Saves.show(context, activity, appId, gameId) }),
++                F7Scope.Hub.PLAY to ((if (gtaV) "Play profile (AIO, LRZ on, quiet logs, cap 30, bare phone)" else "Play profile (quiet logs, cap 30, bare phone; the driver stays)") to { profile(context, appId, play = true, gtaV = gtaV) }),
++                F7Scope.Hub.DIAGNOSE to ("Diagnose profile (the same with every log on)" to { profile(context, appId, play = false, gtaV = gtaV) }),
++                F7Scope.Hub.GUIDE to ("In-game settings to try…" to { guide(context, activity, appId, "graphics") }),
++                F7Scope.Hub.BASELINE to ((if (gtaV) "Back to baseline (C, V30, cap 30, bare phone, no tests)" else "Back to baseline (cap 30, bare phone, no tests; Wine and the driver stay)") to { baseline(context, appId, gameId, gtaV) }),
++                F7Scope.Hub.COOL30 to ((if (gtaV) "Cool 30 profile (Play + 960x540 FSR, 60 Hz, dim, heat step)" else "Cool 30 profile (Play + 60 Hz, dim, heat step, early warning)") to { profile(context, appId, play = true, cool = true, gtaV = gtaV) }),
++                F7Scope.Hub.AIM to ("Controller feel… (finer aiming)" to { showAim(context, activity, appId, gtaV) }),
++                F7Scope.Hub.LOAD_STEP to ("Early heat warning… (acts on rising GPU load)" to { showLoadStep(context, activity, appId) }),
++                F7Scope.Hub.PAD_CHECK to ("Controller check… (what Android sees, the pad settings)" to {
++                    CoroutineScope(Dispatchers.Main).launch {
++                        val c = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
++                        F7Input.showCheck(activity, c)
++                    }
++                    Unit
++                }),
++                F7Scope.Hub.MEMORY to ("Memory… (free RAM, stop other apps, why a session ended)" to { F7Memory.show(context, activity) }),
++                F7Scope.Hub.FRAME_GEN to ((if (gtaV) "Frame generation… (ours, LSFG, or the game's FSR 3: on a held 30)" else "Frame generation… (ours or LSFG: on a held 30)") to { F7FrameGen.show(context, activity, appId, gameId) }),
++                F7Scope.Hub.FG60 to ("FG 60 profile (Cool 30 + F7 frame generation: 30 drawn, 60 shown)" to { profile(context, appId, play = true, cool = true, frameGen = true, gtaV = gtaV) }),
++                F7Scope.Hub.METER to ("Frame meter… (fps and smoothness, with and without frame generation; a report to share)" to { F7Meter.show(context, activity, appId) }),
++                F7Scope.Hub.FG_TUNE to ("F7 frame generation: goal and floor… (now: ${state.first})" to { F7FrameGen.showTuning(context, activity, appId) }),
++                F7Scope.Hub.LAUNCHER_MEM to ("Launcher memory… (now: ${state.second})" to { F7Memory.showLauncher(context, activity, appId) }),
++                F7Scope.Hub.LOW_MEM to ("Low-memory graphics: textures Normal, ray tracing off (now: ${if (state.third) "ON" else "off"})…" to { showLowMem(context, activity, appId) }),
++                F7Scope.Hub.DX12 to ("DirectX 12 level… (now: ${dx12})" to { F7Dx12.show(context, activity, appId) }),
+             )
++            val shown = F7Scope.hub(gtaV).mapNotNull { entries[it] }
+             AlertDialog.Builder(activity)
+-                .setTitle("GTA V tests · now: $now")
+-                .setItems(items) { _, which ->
+-                    when (which) {
+-                        0 -> F7Setups.showSetups(context, appId, gameId)
+-                        1 -> F7Setups.showCap(context, activity, appId)
+-                        2 -> F7Setups.showDriver(context, activity, appId, gameId)
+-                        3 -> showCooling(context, activity, appId)
+-                        4 -> showTests(context, activity, appId)
+-                        5 -> showSound(context, activity, appId)
+-                        6 -> F7Saves.show(context, activity, appId, gameId)
+-                        7 -> profile(context, appId, play = true)
+-                        8 -> profile(context, appId, play = false)
+-                        9 -> guide(context, activity, appId, "graphics")
+-                        10 -> baseline(context, appId, gameId)
+-                        11 -> profile(context, appId, play = true, cool = true)
+-                        12 -> showAim(context, activity, appId)
+-                        13 -> showLoadStep(context, activity, appId)
+-                        14 -> CoroutineScope(Dispatchers.Main).launch {
+-                            val c = withContext(Dispatchers.IO) { runCatching { ContainerUtils.getOrCreateContainer(context, appId) }.getOrNull() }
+-                            F7Input.showCheck(activity, c)
+-                        }
+-                        15 -> F7Memory.show(context, activity)
+-                        16 -> F7FrameGen.show(context, activity, appId, gameId)
+-                        17 -> profile(context, appId, play = true, cool = true, frameGen = true)
+-                        18 -> F7Meter.show(context, activity, appId)
+-                        19 -> F7FrameGen.showTuning(context, activity, appId)
+-                        20 -> F7Memory.showLauncher(context, activity, appId)
+-                        21 -> showLowMem(context, activity, appId)
+-                    }
+-                }
++                .setTitle((if (gtaV) "GTA V tests" else "Tests for this game") + " · now: $now")
++                .setItems(shown.map { it.first }.toTypedArray()) { _, which -> shown.getOrNull(which)?.second?.invoke() }
+                 .setNegativeButton("Close", null)
+                 .show()
+         }
+     }
+ 
++    /** Whether the container id is a Steam game's (GTA V's ids mean GTA V only there). */
++    internal fun steam(appId: String): Boolean =
++        runCatching { ContainerUtils.extractGameSourceFromContainerId(appId) == app.gamenative.data.GameSource.STEAM }.getOrDefault(false)
++
++    internal fun gtaV(container: Container): Boolean = runCatching {
++        F7Scope.isGtaV(ContainerUtils.extractGameIdFromContainerId(container.id), steam(container.id))
++    }.getOrDefault(false)
++
+     /** One line for the dialog title and the launch trace: what this container's next Play tests. */
+     @JvmStatic
+     fun summary(context: Context, appId: String): String = runCatching {
+@@ -192,8 +183,12 @@ object F7Tests {
+ 
+     @JvmStatic
+     fun summary(container: Container): String {
+-        val setup = container.getExtra("f7Setup", "").ifEmpty { "C" }
+-        val driver = container.getExtra("f7Driver", "").ifEmpty { "V30" }
++        val gtaV = gtaV(container)
++        // GTA V's containers start as set-up C on V30 (F7Defaults); any other game keeps what its container holds.
++        val setup = container.getExtra("f7Setup", "").ifEmpty { if (gtaV) "C" else "its own" }
++        val driver = container.getExtra("f7Driver", "").ifEmpty {
++            if (gtaV) "V30" else runCatching { KeyValueSet(container.graphicsDriverConfig).get("version") }.getOrDefault("").ifEmpty { "the container's driver" }
++        }
+         val capOn = container.getExtra("fpsLimiterEnabled", "true") != "false"
+         val cap = if (capOn) container.getExtra("fpsLimiterTarget", "60") else "off"
+         val cooling = container.getExtra(EXTRA_COOLING, "").ifEmpty { "unset" }
+@@ -205,7 +200,8 @@ object F7Tests {
+         val fgTune = if (F7FrameGen.current(container) == F7Fg.ARM) " (" + F7Fg.tuning(container) + ")" else ""
+         val launcher = F7Memory.launcherLevel(container).let { if (it.id.isEmpty()) "" else ", launcher memory ${it.id}" }
+         val meter = when (container.getExtra(F7Meter.EXTRA, "")) { "panel" -> ", frame meter panel"; "ab" -> ", frame meter with and without test"; else -> "" }
+-        return "set-up $setup, $driver, cap $cap, frame gen $fg$fgTune$meter$launcher, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
++        val dx = if (gtaV) "" else ", DirectX 12 ${F7Dx12.now(container)}"
++        return "set-up $setup, $driver$dx, cap $cap, frame gen $fg$fgTune$meter$launcher, cooling $cooling, tests ${if (on.isEmpty()) "none" else on.joinToString("+")}, aim $aim, early warning $warn, guide $guide"
+     }
+ 
+     private fun showCooling(context: Context, activity: Activity, appId: String) {
+@@ -245,7 +241,7 @@ object F7Tests {
+      * are the fallbacks to try when the check shows the server working but no sound from the game.
+      */
+     /** The right stick's aim curve (F7Aim): one preset per container, from the next Play. */
+-    private fun showAim(context: Context, activity: Activity, appId: String) {
++    private fun showAim(context: Context, activity: Activity, appId: String, gtaV: Boolean = true) {
+         CoroutineScope(Dispatchers.Main).launch {
+             val current = withContext(Dispatchers.IO) {
+                 runCatching { F7Aim.preset(ContainerUtils.getOrCreateContainer(context, appId)).id }.getOrDefault("off")
+@@ -261,13 +257,14 @@ object F7Tests {
+                             container.putExtra(F7Aim.EXTRA, p.id)
+                             container.saveData()
+                             F7Trace.step("F7 aim set", p.id)
+-                            "Aim: ${p.id}. In GTA V, put the first-person aim dead zone at its lowest so the slow start of the curve is not swallowed."
++                            "Aim: ${p.id}. " + (if (gtaV) "In GTA V, put the first-person aim dead zone at its lowest" else "In the game, put the aim dead zone at its lowest") +
++                                " so the slow start of the curve is not swallowed."
+                         }.getOrElse { "Aim not set: ${it.message ?: it.javaClass.simpleName}" }
+                         withContext(Dispatchers.Main) { SnackbarManager.show(message) }
+                     }
+                     dialog.dismiss()
+                 }
+-                .setNeutralButton("In-game aim settings") { _, _ -> guide(context, activity, appId, "aim") }
++                .apply { if (gtaV) setNeutralButton("In-game aim settings") { _, _ -> guide(context, activity, appId, "aim") } }
+                 .setNegativeButton("Close", null)
+                 .show()
+         }
+@@ -397,37 +394,40 @@ object F7Tests {
+         }
+     }
+ 
+-    private fun showTests(context: Context, activity: Activity, appId: String) {
++    private fun showTests(context: Context, activity: Activity, appId: String, gtaV: Boolean = true) {
++        // A game that is not GTA V does not get the tests that act on Rockstar's launcher or GTA V's files.
++        val list = tests.filter { F7Scope.testShown(it.id, gtaV) }
+         CoroutineScope(Dispatchers.Main).launch {
+             val before = withContext(Dispatchers.IO) {
+                 runCatching {
+                     val c = ContainerUtils.getOrCreateContainer(context, appId)
+-                    tests.map { c.getExtra(TEST_PREFIX + it.id, "") == "true" }.toBooleanArray()
+-                }.getOrDefault(BooleanArray(tests.size))
++                    list.map { c.getExtra(TEST_PREFIX + it.id, "") == "true" }.toBooleanArray()
++                }.getOrDefault(BooleanArray(list.size))
+             }
+             val checked = before.copyOf()
+             if (activity.isFinishing || activity.isDestroyed) return@launch
+             AlertDialog.Builder(activity)
+                 .setTitle("More tests · one change per cool session")
+-                .setMultiChoiceItems(tests.map { it.title }.toTypedArray(), checked) { _, which, isChecked -> checked[which] = isChecked }
++                .setMultiChoiceItems(list.map { if (gtaV) it.title else F7Scope.otherTitle(it.id) ?: it.title }.toTypedArray(), checked) { _, which, isChecked -> checked[which] = isChecked }
+                 .setPositiveButton("Apply") { _, _ ->
+                     CoroutineScope(Dispatchers.IO).launch {
+                         val message = runCatching {
+                             val container = ContainerUtils.getOrCreateContainer(context, appId)
+-                            val changed = tests.indices.filter { checked[it] != before[it] }
+-                            val notes = changed.map { i -> setTest(context, container, tests[i], checked[i]) }
++                            val changed = list.indices.filter { checked[it] != before[it] }
++                            val notes = changed.map { i -> setTest(context, container, list[i], checked[i]) }
+                             if (changed.size > 1) "Changed ${changed.size} things at once: a run then cannot say which helped. " + notes.joinToString(" ")
+                             else notes.joinToString(" ").ifEmpty { "Nothing changed." }
+                         }.getOrElse { "Tests not changed: ${it.message ?: it.javaClass.simpleName}" }
+-                        val res540 = tests.indexOfFirst { it.id == "res540" }
++                        val res540 = list.indexOfFirst { it.id == "res540" }
+                         withContext(Dispatchers.Main) {
+                             SnackbarManager.show(message)
+-                            if (res540 >= 0 && checked[res540] && !before[res540]) guide(context, activity, appId, "res540", arm = true)
++                            // The 960x540 guide names GTA V's own menus.
++                            if (gtaV && res540 >= 0 && checked[res540] && !before[res540]) guide(context, activity, appId, "res540", arm = true)
+                         }
+                     }
+                 }
+                 .setNeutralButton("What each does") { _, _ ->
+-                    SnackbarManager.show(tests.joinToString("  ·  ") { "${it.id}: ${it.note}" })
++                    SnackbarManager.show(list.joinToString("  ·  ") { "${it.id}: ${it.note}" })
+                 }
+                 .setNegativeButton("Close", null)
+                 .show()
+@@ -581,11 +581,12 @@ object F7Tests {
+      * bare phone, every other test off. Diagnose: the same with the logs back on. LRZ on is a lead from one
+      * reading, not a result; the LRZ A/B decides whether Play keeps it.
+      */
+-    private fun profile(context: Context, appId: String, play: Boolean, cool: Boolean = false, frameGen: Boolean = false) {
++    private fun profile(context: Context, appId: String, play: Boolean, cool: Boolean = false, frameGen: Boolean = false, gtaV: Boolean = true) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+-                val aio = runCatching { com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
++                // The AIO driver with LRZ on is GTA V's best arm (9 Dec), a lead from one game: any other game keeps its driver.
++                val aio = if (!gtaV) null else runCatching { com.winlator.contents.AdrenotoolsManager(context).enumarateInstalledDrivers() }.getOrDefault(arrayListOf())
+                     .filter { it.contains("AIO", true) || it.contains("Banner", true) }.maxOrNull()
+                 // Low-memory graphics is a setting of the game, not an arm of a test: a profile leaves it as it is.
+                 tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" && it.id != "quietLogs" && it.id != "lrzOn" && it.id != F7GameSettings.TEST }
+@@ -594,44 +595,51 @@ object F7Tests {
+                 container.putExtra("fpsLimiterEnabled", true)
+                 container.putExtra("fpsLimiterTarget", 30)
+                 F7FrameGen.off(container)
+-                val data = ContainerUtils.toContainerData(container)
+-                val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", aio ?: "Turnip Gen8 V30") }
+-                container.putExtra("f7Driver", if (aio != null) "other:$aio" else "V30")
+-                ContainerUtils.applyToContainer(context, container, data.copy(
+-                    graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(),
+-                    envVars = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }.toString(),
+-                ))
++                if (gtaV) {
++                    val data = ContainerUtils.toContainerData(container)
++                    val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", aio ?: "Turnip Gen8 V30") }
++                    container.putExtra("f7Driver", if (aio != null) "other:$aio" else "V30")
++                    ContainerUtils.applyToContainer(context, container, data.copy(
++                        graphicsDriver = "Wrapper", graphicsDriverConfig = driver.toString(),
++                        envVars = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }.toString(),
++                    ))
++                } else {
++                    container.saveData()
++                }
+                 setTest(context, container, tests.first { it.id == "quietLogs" }, play)
+-                setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
++                if (gtaV) setTest(context, container, tests.first { it.id == "lrzOn" }, aio != null)
+                 if (cool) {
+                     // Not res540: Wine's desktop, and so Rockstar's launcher, would be 960x540 too, and the launcher
+                     // quit on the one run with it (9 Dec 21:35). The game's own FSR cuts the pixels instead.
+                     if (container.getExtra(TEST_PREFIX + "res540", "") == "true") setTest(context, container, tests.first { it.id == "res540" }, false)
+                     listOf("hz60", "dim", "heatStep").forEach { id -> setTest(context, container, tests.first { it.id == id }, true) }
+                     container.putExtra(F7Session.EXTRA_LOAD_STEP, "early")
+-                    container.putExtra(F7Guide.EXTRA, "cool30")
++                    if (gtaV) container.putExtra(F7Guide.EXTRA, "cool30")
+                     container.saveData()
+                 }
+                 val fgNote = if (frameGen) " " + F7FrameGen.apply(context, container, F7FrameGen.arms.first { it.id == F7Fg.ARM }) else ""
+                 F7Trace.step("F7 profile", if (frameGen) "fg60" else if (cool) "cool30" else if (play) "play" else "diagnose")
+-                (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": ${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " +
++                (if (cool) "Cool 30 profile" else if (play) "Play profile" else "Diagnose profile") + ": " +
++                    (if (gtaV) "${aio ?: "V30 (no AIO installed)"}, LRZ ${if (aio != null) "on" else "off"}, " else "the driver as it was, ") +
+                     "logs ${if (play) "quiet" else "on"}, cap 30, bare phone." +
+-                    (if (cool) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)." else "") + fgNote
++                    (if (cool && gtaV) " 1280x720, 60 Hz, dim, heat step, early warning. Now set the game's FSR (the blue pop-up; it shows over the game too)."
++                    else if (cool) " 60 Hz, dim, heat step, early warning. If the game has an upscaler (FSR, DLSS off), set it to Performance in its own menu."
++                    else "") + fgNote
+             }.getOrElse { "Profile not set: ${it.message ?: it.javaClass.simpleName}" }
+             withContext(Dispatchers.Main) {
+                 SnackbarManager.show(message)
+-                if (cool) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "cool30") }
++                if (cool && gtaV) generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.let { guide(context, it, appId, "cool30") }
+             }
+         }
+     }
+ 
+-    private fun baseline(context: Context, appId: String, gameId: Int) {
++    private fun baseline(context: Context, appId: String, gameId: Int, gtaV: Boolean = true) {
+         CoroutineScope(Dispatchers.IO).launch {
+             val message = runCatching {
+                 val container = ContainerUtils.getOrCreateContainer(context, appId)
+                 tests.filter { container.getExtra(TEST_PREFIX + it.id, "") == "true" }
+                     .forEach { setTest(context, container, it, false) }
+-                container.putExtra("f7Driver", "V30")
++                if (gtaV) container.putExtra("f7Driver", "V30")
+                 container.putExtra(F7Session.EXTRA_LOAD_STEP, null)
+                 container.putExtra(F7Meter.EXTRA, null)
+                 container.putExtra(F7Memory.EXTRA_LAUNCHER, null)
+@@ -641,6 +649,12 @@ object F7Tests {
+                 container.putExtra(EXTRA_COOLING, "bare")
+                 container.putExtra("fpsLimiterEnabled", true)
+                 container.putExtra("fpsLimiterTarget", 30)
++                if (!gtaV) {
++                    // Any other game: its Wine, driver, DirectX level and display server are its own and stay.
++                    container.saveData()
++                    F7Trace.step("F7 baseline", "cap 30, cooling bare, tests off; Wine and driver kept")
++                    return@runCatching "Baseline: cap 30, bare phone, frame generation off, every test off. Wine, the driver and the DirectX 12 level stay as they are."
++                }
+                 val data = ContainerUtils.toContainerData(container)
+                 val driver = KeyValueSet(data.graphicsDriverConfig).apply { put("version", "Turnip Gen8 V30") }
+                 val env = EnvVars(data.envVars).apply { remove("FD_DEV_FEATURES") }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+index cac8a65..874a4f6 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/BaseAppScreen.kt
+@@ -1424,6 +1424,15 @@ abstract class BaseAppScreen {
+         // F7: installer mode (a setup program run once, with the settings a setup needs) and the diagnostics bundle,
+         // on every game's menu whatever its source.
+         if (app.gamenative.f7.F7Installer.applies(context)) {
++            // The set-up switcher and its tests (patch 0077: every game, not only GTA V).
++            menuOptions.add(
++                AppMenuOption(
++                    optionType = AppOptionMenuType.F7Setups,
++                    onClick = {
++                        app.gamenative.f7.F7Setups.show(context, libraryItem.appId, app.gamenative.f7.F7Setups.gameIdOf(libraryItem.appId))
++                    },
++                ),
++            )
+             menuOptions.add(
+                 AppMenuOption(
+                     optionType = AppOptionMenuType.F7Installer,
+diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+index a8dad4e..420dc39 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
+@@ -980,13 +980,6 @@ class SteamAppScreen : BaseAppScreen() {
+             ),
+         )
+ 
+-        if (app.gamenative.f7.F7Setups.applies(context, gameId)) {
+-            options += AppMenuOption(
+-                AppOptionMenuType.F7Setups,
+-                onClick = { app.gamenative.f7.F7Setups.show(context, appId, gameId) },
+-            )
+-        }
+-
+         if (!isInstalled || isDownloadInProgress) {
+             return options
+         }
+diff --git a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+index 182d15a..9a9e122 100644
+--- a/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
++++ b/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt
+@@ -4744,6 +4744,8 @@ private fun setupXEnvironment(
+     var gameExecutable = ""
+ 
+     if (container != null) {
++        // F7: the pre-start line of every game (GTA V's own fix, below, writes its own).
++        runCatching { app.gamenative.f7.F7PreStart.run(context, appId, container) }
+         try {
+             GameFixesRegistry.applyFor(context, appId, container)
+         } catch (e: Exception) {
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 3b3d66d..b26b30c 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -2522,7 +2522,7 @@
+     <string name="option_force_cloud_sync">Force cloud sync</string>
+     <string name="option_browse_online_saves">Browse online saves</string>
+     <string name="option_show_cd_key">Show CD key</string>
+-    <string name="option_f7_setups">Try a GTA V set-up</string>
++    <string name="option_f7_setups">Try a set-up (F7 tests)</string>
+     <string name="option_f7_gt">gt: run its setup.exe…</string>
+     <string name="option_f7_installer">Run Installer / Setup.exe…</string>
+     <string name="option_f7_diagnostics">Export AI Diagnostics…</string>
+diff --git a/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+new file mode 100644
+index 0000000..243c874
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/f7/F7ScopeTest.kt
+@@ -0,0 +1,85 @@
++package app.gamenative.f7
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class F7ScopeTest {
++    @Test
++    fun gtaVIsOnlyTheTwoSteamIds() {
++        assertTrue(F7Scope.isGtaV(3240220))
++        assertTrue(F7Scope.isGtaV(271590))
++        assertFalse(F7Scope.isGtaV(271591))
++        assertFalse(F7Scope.isGtaV(0))
++        // A custom game's id is a hash of its folder: the same number there is not GTA V.
++        assertFalse(F7Scope.isGtaV(271590, steam = false))
++    }
++
++    @Test
++    fun everyGameGetsTheSwitcherAndTheGeneralItems() {
++        val other = F7Scope.hub(gtaV = false)
++        for (item in listOf(
++            F7Scope.Hub.SETUP, F7Scope.Hub.CAP, F7Scope.Hub.DRIVER, F7Scope.Hub.COOLING, F7Scope.Hub.TESTS, F7Scope.Hub.SOUND,
++            F7Scope.Hub.PLAY, F7Scope.Hub.DIAGNOSE, F7Scope.Hub.BASELINE, F7Scope.Hub.COOL30, F7Scope.Hub.AIM, F7Scope.Hub.LOAD_STEP,
++            F7Scope.Hub.PAD_CHECK, F7Scope.Hub.MEMORY, F7Scope.Hub.FRAME_GEN, F7Scope.Hub.FG60, F7Scope.Hub.METER, F7Scope.Hub.FG_TUNE,
++            F7Scope.Hub.DX12,
++        )) assertTrue("$item", item in other)
++        assertEquals(F7Scope.Hub.SETUP, other.first())
++    }
++
++    @Test
++    fun gtaVOnlyItemsStayWithGtaV() {
++        val other = F7Scope.hub(gtaV = false)
++        val gta = F7Scope.hub(gtaV = true)
++        for (item in listOf(F7Scope.Hub.SAVES, F7Scope.Hub.GUIDE, F7Scope.Hub.LAUNCHER_MEM, F7Scope.Hub.LOW_MEM)) {
++            assertFalse("$item", item in other)
++            assertTrue("$item", item in gta)
++        }
++        // GTA V keeps the 22 items it had, in the same order; its DirectX 12 level is fixed by its defaults.
++        assertEquals(22, gta.size)
++        assertFalse(F7Scope.Hub.DX12 in gta)
++        assertEquals(F7Scope.Hub.values().toList() - F7Scope.Hub.DX12, gta)
++    }
++
++    @Test
++    fun testsThatTouchRockstarOrGtaFilesAreHiddenElsewhere() {
++        for (id in listOf("launcherTrim", "lowMem", "padLate")) {
++            assertFalse(id, F7Scope.testShown(id, gtaV = false))
++            assertTrue(id, F7Scope.testShown(id, gtaV = true))
++        }
++        for (id in listOf("quietLogs", "hz60", "dim", "noPrime", "nocb", "runLog", "launcherLogs", "padHud")) {
++            assertTrue(id, F7Scope.testShown(id, gtaV = false))
++        }
++        assertTrue(F7Scope.otherTitle("launcherLogs")!!.startsWith("Start-up logs"))
++        assertNull(F7Scope.otherTitle("hz60"))
++    }
++
++    @Test
++    fun frameGenerationArms() {
++        assertFalse(F7Scope.frameGenArmShown("fsr3", gtaV = false))
++        assertTrue(F7Scope.frameGenArmShown("fsr3", gtaV = true))
++        assertTrue(F7Scope.frameGenArmShown("lsfg2", gtaV = false))
++        assertTrue(F7Scope.frameGenArmShown("off", gtaV = false))
++    }
++
++    @Test
++    fun dx12LevelsAreIndependentLists() {
++        assertEquals("6_6", F7Scope.shaderModels.first())
++        assertTrue("" in F7Scope.shaderModels)
++        assertEquals("12_1", F7Scope.featureLevels.first())
++        // 12_2 is offered last and says why not.
++        assertEquals("12_2", F7Scope.featureLevels.last())
++        assertTrue(F7Scope.featureLevelTitle("12_2").contains("NOT on Turnip"))
++        for (v in F7Scope.shaderModels) assertTrue(F7Scope.shaderModelTitle(v).isNotEmpty())
++    }
++
++    @Test
++    fun flagLists() {
++        assertEquals("noconform", F7Scope.withFlag("", "noconform", true))
++        assertEquals("noconform,nolrz", F7Scope.withFlag("noconform, nolrz", "noconform", true))
++        assertEquals("nolrz", F7Scope.withFlag("noconform,nolrz", "noconform", false))
++        assertEquals("", F7Scope.withFlag("nocb", "nocb", false))
++    }
++}
+-- 
+2.43.0
+

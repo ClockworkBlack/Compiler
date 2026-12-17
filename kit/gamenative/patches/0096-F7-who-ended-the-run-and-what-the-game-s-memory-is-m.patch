@@ -1,0 +1,558 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 06:40:00 +0000
+Subject: [PATCH] F7: who ended the run, and what the game's memory is made of
+ (1.4.11)
+
+Five runs of 16 Dec ended three ways (Android's memory killer, the runner's
+exit code 3, a process gone without a record), and the trace could not say
+which rule of the killer acted, whether the kernel itself killed, or what
+the 15 GB of the game process was made of.
+
+- With Shizuku, Android's memory killer's own lines (logcat tag
+  lowmemorykiller) go into the trace: its settings and last kills at Play,
+  then every kill as it happens. A session that recorded no end gets the
+  killer's line for this app, with its reason, beside Android's record.
+- While memory is low, the low-memory line also carries the kernel's
+  counters (/proc/vmstat): swap out and in per second, pages read back
+  from files (what the killer calls thrashing), waits for the kernel to
+  free memory, and the kernel's own out-of-memory kills.
+- Every 10 s while low: the game process's own RAM, file pages, shared
+  memory and swap, and its count of mappings against the kernel's default
+  limit of 65,530.
+- "F7 mem end" at a session's end: the kernel's kills and swap totals.
+- Memory... > Who ended the last runs?
+- A LARP runner started with WINE_F7_MEMFD=0 gets a warning: two runs with
+  it ended sooner than the runs without.
+---
+ app/build.gradle.kts                          |   4 +-
+ app/src/main/java/app/gamenative/f7/F7Diag.kt |   6 +-
+ .../main/java/app/gamenative/f7/F7Memory.kt   | 160 +++++++++++++++++-
+ .../java/app/gamenative/f7/F7MemoryRules.kt   | 115 +++++++++++++
+ .../main/java/app/gamenative/f7/F7Runner.kt   |   4 +
+ .../app/gamenative/f7/F7MemoryRulesTest.kt    | 116 +++++++++++++
+ 6 files changed, 400 insertions(+), 5 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 640380d45..151ff31e0 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -73,8 +73,8 @@ android {
+         buildConfigField("boolean", "XR_BUILD", "false")
+         buildConfigField("boolean", "MODERN_XR", "false")
+ 
+-        versionCode = 39
+-        versionName = "1.4.10"
++        versionCode = 40
++        versionName = "1.4.11"
+ 
+         buildConfigField("boolean", "GOLD", "false")
+         fun secret(name: String) =
+diff --git a/app/src/main/java/app/gamenative/f7/F7Diag.kt b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+index a5729dc76..64567f652 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Diag.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Diag.kt
+@@ -194,7 +194,10 @@ object F7Diag {
+         }
+         val end = F7MemoryRules.killedEnd(F7MemoryRules.sessionStartMs(last.name), System.currentTimeMillis(), F7Memory.exits(context))
+         val words = F7MemoryRules.lastWords(lines)
+-        val line = F7MemoryRules.killedLine(last.name, end, words)
++        // 1.4.11: with Shizuku, the killer's own line says which of its rules ended it.
++        val killer = runCatching { F7Memory.killerSays(context, F7MemoryRules.sessionStartMs(last.name)) }.getOrNull()
++        val line = F7MemoryRules.killedLine(last.name, end, words) + (killer?.let { "; Android's memory killer's own line: $it" } ?: "")
++        if (killer != null) meta.put("killer_line", killer)
+         meta.put("end_reason", end.reason).put("duration_ms", end.durationMs).put("killed", true).put("killed_line", line)
+         if (tell) meta.put("killed_told", true)
+         if (words.isNotEmpty()) meta.put("last_words", JSONArray(words))
+@@ -830,6 +833,7 @@ object F7Diag {
+         hostEvents.filter { it["ev"] == "host.previous_exit" }.take(2).forEach { e -> e["text"]?.toString()?.takeIf { it.contains("LOW MEMORY") || it.contains("crash") }?.let { notes += "an earlier run of the app ended: $it" } }
+         // 1.4.10: a session Android ended has its last memory lines in session.json (closeOutKilled)
+         strings("last_words").forEach { notes += "before the end: $it" }
++        meta.optString("killer_line").takeIf { it.isNotEmpty() }?.let { notes += "Android's memory killer's own line: ${it.take(700)}" }
+         hostEvents.lastOrNull { it["ev"] == "host.previous_session" }?.get("text")?.toString()?.let { notes += it.take(700) }
+         // Another session's trace is never this one's: only the running session falls back to the live file.
+         val trace = runCatching {
+diff --git a/app/src/main/java/app/gamenative/f7/F7Memory.kt b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+index 9f8dbe4ee..c9e6cfe45 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Memory.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Memory.kt
+@@ -231,6 +231,15 @@ object F7Memory {
+         out.toString()
+     }.getOrNull()
+ 
++    /** A command that keeps running with the shell's rights, its output read by the caller; null without Shizuku. */
++    private fun shStream(command: String): Process? = runCatching {
++        val newProcess = Shizuku::class.java.getDeclaredMethod(
++            "newProcess", Array<String>::class.java, Array<String>::class.java, String::class.java,
++        )
++        newProcess.isAccessible = true
++        newProcess.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
++    }.getOrNull()
++
+     /** Ends cached background processes and force-stops the ticked apps; returns what it did, in words. */
+     @JvmStatic
+     fun free(context: Context, why: String): String {
+@@ -489,10 +498,140 @@ object F7Memory {
+                     runCatching { SnackbarManager.show(result) }
+                 }
+             }
++            runCatching { killerStart(context) }
+             runCatching { F7GameMode.start(context) }.onFailure { F7Trace.step("F7 game mode", "not applied: ${it.message ?: it.javaClass.simpleName}") }
+         }, "F7Memory").apply { isDaemon = true }.start()
+         val mine = ++watchGen
++        vmStart = emptyMap()
++        vmExtra = ""
++        lastAvailable = Long.MAX_VALUE
+         Thread({ fastWatch(context.applicationContext, mine) }, "F7MemWatch").apply { isDaemon = true }.start()
++        Thread({ vmWatch(mine) }, "F7MemVm").apply { isDaemon = true }.start()
++    }
++
++    // ---- who ended it (1.4.11) ----
++
++    @Volatile private var vmStart: Map<String, Long> = emptyMap()
++    @Volatile private var vmExtra = ""
++    @Volatile private var lastAvailable = Long.MAX_VALUE
++    @Volatile private var vmDirect = true
++    @Volatile private var killerLog: Process? = null
++    private val pageKb: Long by lazy { runCatching { android.system.Os.sysconf(android.system.OsConstants._SC_PAGESIZE) / 1024 }.getOrDefault(4L).coerceAtLeast(1L) }
++
++    /** /proc/vmstat: read by the app where Android lets it, else with the shell's eyes; empty when neither can. */
++    private fun vmNow(): Map<String, Long> {
++        if (vmDirect) {
++            val own = runCatching { F7MemoryRules.vmstat(File("/proc/vmstat").readText()) }.getOrDefault(emptyMap())
++            if (own.isNotEmpty()) return own
++            vmDirect = false
++        }
++        if (shell() != Shell.READY) return emptyMap()
++        return F7MemoryRules.vmstat(sh("cat /proc/vmstat", 3_000) ?: "")
++    }
++
++    /**
++     * Beside the fast watch, on a thread of its own so that the brake never waits for it: the kernel's counters every
++     * 2 s while memory is low, and every 10 s the game process's parts and its count of mappings. The fast watch puts
++     * the newest of both at the end of its low-memory line.
++     */
++    private fun vmWatch(mine: Int) {
++        var before = vmNow()
++        var beforeAt = android.os.SystemClock.elapsedRealtime()
++        vmStart = before
++        if (before.isEmpty()) F7Trace.step("F7 mem kernel", "its counters (/proc/vmstat) are readable neither by the app nor through Shizuku: no swap rates in this trace")
++        var round = 0
++        var partsText = ""
++        var wasLow = false
++        while (watchGen == mine) {
++            try { Thread.sleep(2_000) } catch (_: InterruptedException) { return }
++            if (watchGen != mine) return
++            if (lastAvailable >= F7MemoryRules.LOW_MB) { wasLow = false; continue }
++            if (!wasLow) {
++                // Memory has just become low: a fresh reading, so the first rates are over 2 s and not over the minutes before.
++                wasLow = true
++                vmNow().takeIf { it.isNotEmpty() }?.let { before = it; beforeAt = android.os.SystemClock.elapsedRealtime() }
++                continue
++            }
++            runCatching {
++                if (round++ % 5 == 0) {
++                    val g = game()
++                    partsText = if (g == null) "" else F7MemoryRules.partsText(
++                        runCatching { F7MemoryRules.parts(File("/proc/${g.first}/status").readText()) }.getOrNull(),
++                        runCatching { File("/proc/${g.first}/maps").useLines { it.count() } }.getOrDefault(0),
++                    )
++                }
++                val now = vmNow()
++                val at = android.os.SystemClock.elapsedRealtime()
++                val line = F7MemoryRules.vmLine(vmStart.ifEmpty { before }, before, now, (at - beforeAt) / 1000.0, pageKb)
++                if (now.isNotEmpty()) { if (vmStart.isEmpty()) vmStart = now; before = now; beforeAt = at }
++                vmExtra = listOfNotNull(line, partsText.takeIf { it.isNotEmpty() }).joinToString("; ")
++            }
++        }
++    }
++
++    private const val KILLER_DUMP = "logcat -d -b main,system -v epoch -s lowmemorykiller:V 2>/dev/null | grep Kill | tail -n 40"
++
++    /**
++     * At Play, with Shizuku: Android's memory killer's settings, what it ended last (the line for this app says why a
++     * session that left no end was ended), and from now on every kill as it happens, written to the trace at once.
++     * The killer ends cached and background apps before it comes to the game, so its lines show it closing in.
++     */
++    private fun killerStart(context: Context) {
++        killerStop()
++        if (shell() != Shell.READY) {
++            F7Trace.step("F7 mem killer", "unread: Shizuku is not ready, and only the shell may read Android's memory killer's lines")
++            return
++        }
++        F7Trace.step("F7 mem killer", "Android's settings: " + F7MemoryRules.killerSettings(sh("getprop", 5_000) ?: ""))
++        val last = F7MemoryRules.kills(sh(KILLER_DUMP, 6_000) ?: "")
++        val own = last.filter { context.packageName in it.text }.takeLast(3)
++        F7Trace.step("F7 mem killer", if (last.isEmpty()) "no kill in the phone's log (it keeps a few minutes)" else
++            "its last kills of this app: " + own.joinToString(" | ") { F7MemoryRules.killText(it) }.ifEmpty { "none in the log" } +
++                "; its last kill of any app: " + F7MemoryRules.killText(last.last()))
++        val process = shStream("logcat -b main,system -v epoch -T 1 -s lowmemorykiller:V 2>/dev/null") ?: return
++        killerLog = process
++        Thread({
++            var lines = 0
++            runCatching {
++                process.inputStream.bufferedReader().forEachLine { line ->
++                    val kill = F7MemoryRules.kills(line).firstOrNull() ?: return@forEachLine
++                    if (lines++ < 60) F7Trace.step("F7 mem killer", F7MemoryRules.killText(kill))
++                }
++            }
++        }, "F7MemKiller").apply { isDaemon = true }.start()
++    }
++
++    private fun killerStop(only: Process? = null) {
++        val p = killerLog ?: return
++        if (only != null && p !== only) return // a new session's stream: not this end's to stop
++        runCatching { p.destroy() }
++        killerLog = null
++    }
++
++    /**
++     * For a session that recorded no end: the killer's own lines on this app since [sinceMs], or null (no Shizuku, or
++     * the phone's log no longer holds them).
++     */
++    fun killerSays(context: Context, sinceMs: Long?): String? {
++        if (shell() != Shell.READY) return null
++        return F7MemoryRules.kills(sh(KILLER_DUMP, 2_500) ?: "")
++            .filter { context.packageName in it.text && (sinceMs == null || it.atMs >= sinceMs) }
++            .takeLast(2).joinToString(" | ") { F7MemoryRules.killText(it) }.ifEmpty { null }
++    }
++
++    /** Memory… › Who ended the last runs? */
++    private fun killerReport(context: Context): String {
++        if (shell() != Shell.READY) return "Needs Shizuku ready (How to set up Shizuku): only the shell may read Android's memory killer's lines."
++        val last = F7MemoryRules.kills(sh(KILLER_DUMP, 6_000) ?: "")
++        val own = last.filter { context.packageName in it.text }
++        return buildString {
++            append("Android's memory killer, from the phone's log (it keeps a few minutes; times are UTC).\n\nThis app:\n")
++            append(own.takeLast(4).joinToString("\n\n") { F7MemoryRules.killText(it) }.ifEmpty { "No kill of this app in the log." })
++            append("\n\nIts last kills of any app:\n")
++            append(last.takeLast(6).joinToString("\n\n") { F7MemoryRules.killText(it) }.ifEmpty { "None in the log." })
++            append("\n\nIts settings:\n" + F7MemoryRules.killerSettings(sh("getprop", 5_000) ?: ""))
++            append("\n\nA session the kernel itself ended, or one the runner ended (exit code 3), is not here: the trace's last \"F7 mem end\" line has the kernel's count.")
++        }
+     }
+ 
+     // ---- the fast watch (1.4.10) ----
+@@ -558,6 +697,7 @@ object F7Memory {
+                 val now = android.os.SystemClock.elapsedRealtime()
+                 if (m.availableMb <= 0) return@runCatching
+                 samples.addLast(now to m.availableMb)
++                lastAvailable = m.availableMb
+                 while (samples.size > 7) samples.removeFirst() // three seconds
+                 if (m.availableMb < min) min = m.availableMb
+                 val every = F7MemoryRules.lowEveryMs(m.availableMb)
+@@ -567,7 +707,7 @@ object F7Memory {
+                     F7Trace.step("F7 mem low", F7MemoryRules.lowLine(
+                         m.availableMb, m.totalMb, m.swapTotalMb - m.swapFreeMb, m.swapTotalMb,
+                         F7MemoryRules.rateMbPerS(samples.toList()), g?.third ?: 0L, g?.second ?: "?", psi(), min,
+-                    ))
++                    ) + vmExtra.let { if (it.isEmpty()) "" else "; $it" })
+                     val wall = System.currentTimeMillis()
+                     if (m.availableMb < F7MemoryRules.VERY_LOW_MB && wall - lastPressureKill > 20_000 && shell() == Shell.READY) {
+                         lastPressureKill = wall
+@@ -600,7 +740,17 @@ object F7Memory {
+ 
+     /** The session is over: the fast watch stops. */
+     @JvmStatic
+-    fun sessionEnd() { watchGen++ }
++    fun sessionEnd() {
++        watchGen++
++        val start = vmStart
++        val stream = killerLog
++        Thread({
++            runCatching { F7MemoryRules.vmEnd(start, vmNow(), pageKb)?.let { F7Trace.step("F7 mem end", it) } }
++            // The killer's lines of the last seconds arrive a moment late.
++            runCatching { Thread.sleep(1_500) }
++            killerStop(stream)
++        }, "F7MemEnd").apply { isDaemon = true }.start()
++    }
+ 
+     /** Every 30 s from the perf loop: the line, and a second sweep when RAM runs low. */
+     @JvmStatic
+@@ -715,6 +865,7 @@ object F7Memory {
+                 "Game mode: give back now (background running, battery whitelist)",
+                 "Game mode by itself when under ${String.format(Locale.US, "%,d", F7GameMode.LOW_MB)} MB is free at Play: ${if (F7GameMode.isAuto(context)) "ON" else "off"}",
+                 "Memory brake (a test): pause the game for a moment when under ${F7MemoryRules.BRAKE_MB} MB is free: ${if (brakeOn(context)) "ON" else "off"}",
++                "Who ended the last runs? (Android's memory killer's own lines)",
+             )
+             AlertDialog.Builder(activity)
+                 .setTitle("Memory · ${m.availableMb} of ${m.totalMb} MB available, swap ${m.swapTotalMb - m.swapFreeMb} of ${m.swapTotalMb} MB · Shizuku $shizuku")
+@@ -799,6 +950,11 @@ object F7Memory {
+                                 else "Memory brake off.",
+                             )
+                         }
++                        15 -> background(show = false) {
++                            val report = killerReport(context)
++                            withContext(Dispatchers.Main) { text(activity, "Who ended the last runs?", report) }
++                            ""
++                        }
+                     }
+                 }
+                 .setNegativeButton("Close", null)
+diff --git a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+index 7b3d986dd..6551a8987 100644
+--- a/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
++++ b/app/src/main/java/app/gamenative/f7/F7MemoryRules.kt
+@@ -146,4 +146,119 @@ object F7MemoryRules {
+     @JvmStatic
+     fun swapDefault(program: String, env: Map<String, String>): String? =
+         if (env.containsKey(SWAP_VAR) || !isLarpName(program)) null else "0"
++
++    // ---- who ended it, and what the game's memory is made of (1.4.11) ----
++
++    const val MEMFD_VAR = "WINE_F7_MEMFD"
++
++    /**
++     * A warning for a LARP runner started with WINE_F7_MEMFD=0, or null. Two runs of 16 Dec 2026 with it ended sooner
++     * than those without: it moves the runner's 4.5 GB of shared memory into files, and Android's memory killer counts
++     * pages read back from files as thrashing (its lmkd.cpp), not pages read back from swap.
++     */
++    @JvmStatic
++    fun memfdWarning(program: String, env: Map<String, String>): String? =
++        if (isLarpName(program) && env[MEMFD_VAR]?.trim() == "0")
++            "$MEMFD_VAR=0 is set for $program: remove it (the game's menu › Environment…). It keeps the runner's shared memory in files, " +
++                "which Android's memory killer counts against the app; two runs with it ended sooner than the runs without"
++        else null
++
++    /** A process's memory from its /proc/<pid>/status, MB: its own (anonymous) RAM, file pages, shared memory, and its own swap. */
++    class Parts(val anonMb: Long, val fileMb: Long, val sharedMb: Long, val swapMb: Long)
++
++    @JvmStatic
++    fun parts(status: String): Parts? {
++        fun mb(name: String) = Regex("(?m)^$name:\\s+(\\d+)\\s*kB").find(status)?.groupValues?.get(1)?.toLongOrNull()?.div(1024)
++        val anon = mb("RssAnon") ?: return null
++        return Parts(anon, mb("RssFile") ?: 0, mb("RssShmem") ?: 0, mb("VmSwap") ?: 0)
++    }
++
++    /** The kernel's default limit of mappings in one process (vm.max_map_count); the phone's own value is not readable. */
++    const val MAX_MAPS = 65_530
++
++    @JvmStatic
++    fun partsText(p: Parts?, maps: Int): String {
++        val out = ArrayList<String>()
++        if (p != null) out += "the game's RAM: its own ${p.anonMb} MB, files ${p.fileMb}, shared ${p.sharedMb}; its own in swap ${p.swapMb} MB"
++        if (maps > 0) out += String.format(Locale.US, "%,d mappings (the kernel's default limit is %,d%s)", maps, MAX_MAPS,
++            if (maps > MAX_MAPS * 9 / 10) ": NEAR IT, and a mapping that fails ends a program" else "")
++        return out.joinToString("; ")
++    }
++
++    /** The counters of /proc/vmstat that say what the kernel is doing about memory. */
++    @JvmStatic
++    fun vmstat(text: String): Map<String, Long> {
++        val keep = setOf("oom_kill", "pswpin", "pswpout", "workingset_refault_file", "workingset_refault_anon", "pgscan_direct", "nr_inactive_file", "nr_active_file")
++        val out = HashMap<String, Long>()
++        text.lineSequence().forEach { line ->
++            val key = line.substringBefore(' ')
++            val value = line.substringAfter(' ', "").trim().toLongOrNull() ?: return@forEach
++            if (key in keep) out[key] = value
++            else if (key.startsWith("allocstall")) out["allocstall"] = (out["allocstall"] ?: 0L) + value
++        }
++        return out
++    }
++
++    /**
++     * What moved between two readings [seconds] apart, with [start] the session's first reading: swap traffic, pages
++     * read back from files (the figure Android's killer calls thrashing is these against the file cache), how often a
++     * program had to wait for the kernel to free memory, and the kernel's own kills. Null when a reading is missing.
++     */
++    @JvmStatic
++    fun vmLine(start: Map<String, Long>, before: Map<String, Long>, now: Map<String, Long>, seconds: Double, pageKb: Long = 4): String? {
++        if (now.isEmpty() || before.isEmpty() || seconds <= 0) return null
++        fun d(key: String, from: Map<String, Long>) = ((now[key] ?: 0L) - (from[key] ?: now[key] ?: 0L)).coerceAtLeast(0)
++        fun mbPerS(key: String) = Math.round(d(key, before) * pageKb / 1024.0 / seconds)
++        val fileCache = (now["nr_inactive_file"] ?: 0L) + (now["nr_active_file"] ?: 0L)
++        val refaults = d("workingset_refault_file", start)
++        return String.format(
++            Locale.US, "swap out %d MB/s, in %d MB/s; read back from files %d MB/s (since the start %d MB, %d%% of a file cache of %d MB: " +
++                "Android's killer calls that thrashing); waits for the kernel to free memory %d/s; the kernel's own kills since the start: %d",
++            mbPerS("pswpout"), mbPerS("pswpin"), mbPerS("workingset_refault_file"), refaults * pageKb / 1024,
++            refaults * 100 / (fileCache + 1), fileCache * pageKb / 1024,
++            Math.round(d("allocstall", before) / seconds), d("oom_kill", start),
++        )
++    }
++
++    /** The session's totals for its last line. */
++    @JvmStatic
++    fun vmEnd(start: Map<String, Long>, now: Map<String, Long>, pageKb: Long = 4): String? {
++        if (start.isEmpty() || now.isEmpty()) return null
++        fun d(key: String) = ((now[key] ?: 0L) - (start[key] ?: now[key] ?: 0L)).coerceAtLeast(0)
++        val kills = d("oom_kill")
++        return String.format(
++            Locale.US, "the kernel's own out-of-memory kills during the session: %d%s; swapped out %d MB, read back %d MB; read back from files %d MB",
++            kills, if (kills > 0) " (the kernel, not Android's killer, ended a process: most likely the game's, the largest)" else "",
++            d("pswpout") * pageKb / 1024, d("pswpin") * pageKb / 1024, d("workingset_refault_file") * pageKb / 1024,
++        )
++    }
++
++    class Kill(val atMs: Long, val text: String)
++
++    /** Android's memory killer in `logcat -v epoch` lines (its tag is lowmemorykiller), oldest first: only its kills. */
++    @JvmStatic
++    fun kills(logcat: String): List<Kill> {
++        val line = Regex("^\\s*(\\d+)\\.(\\d{3})\\d*\\s+\\d+\\s+\\d+\\s+\\w\\s+lowmemorykiller\\s*:\\s*(Kill(?:ing)? .*)$")
++        return logcat.lineSequence().mapNotNull { l ->
++            val m = line.find(l) ?: return@mapNotNull null
++            Kill(m.groupValues[1].toLong() * 1000 + m.groupValues[2].toLong(), m.groupValues[3].trim())
++        }.toList()
++    }
++
++    /** One kill for the trace: UTC, never the phone's own time. */
++    @JvmStatic
++    fun killText(k: Kill): String {
++        val s = k.atMs / 1000
++        return String.format(Locale.US, "%02d:%02d:%02d UTC %s", s / 3600 % 24, s / 60 % 60, s % 60, k.text.take(280))
++    }
++
++    /** The killer's settings out of `getprop`: every property with lmk in its name, "name=value". */
++    @JvmStatic
++    fun killerSettings(getprop: String): String {
++        val row = Regex("^\\[([^\\]]+)]: \\[(.*)]$")
++        val found = getprop.lineSequence().mapNotNull { row.find(it.trim()) }
++            .filter { it.groupValues[1].contains("lmk", ignoreCase = true) }
++            .map { it.groupValues[1] + "=" + it.groupValues[2] }.toList()
++        return if (found.isEmpty()) "none readable" else found.joinToString(", ").take(900)
++    }
+ }
+diff --git a/app/src/main/java/app/gamenative/f7/F7Runner.kt b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+index d104619b4..72ea4c94b 100644
+--- a/app/src/main/java/app/gamenative/f7/F7Runner.kt
++++ b/app/src/main/java/app/gamenative/f7/F7Runner.kt
+@@ -78,6 +78,10 @@ object F7Runner {
+                 F7Trace.step("F7 mem", "${F7MemoryRules.SWAP_VAR}=$value for $name: none of the phone's swap is counted as page file, so the commit still free " +
+                     "that the runner reads is the memory really available (F7 Wine 7038 or newer; an older Wine ignores it; the game's menu › Environment… overrides it)")
+             }
++            F7RunnerRules.programNames(guestExecutable.orEmpty()).firstNotNullOfOrNull { F7MemoryRules.memfdWarning(it, env) }?.let { warning ->
++                F7Trace.step("F7 mem", warning)
++                runCatching { app.gamenative.ui.util.SnackbarManager.show(warning) }
++            }
+             val win = F7RunnerRules.programPath(guestExecutable.orEmpty()) ?: return
+             val exe = unixOf(container, win) ?: return
+             val exeDir = exe.parentFile ?: return
+diff --git a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+index 1638417e2..3ee3dff88 100644
+--- a/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
++++ b/app/src/test/java/app/gamenative/f7/F7MemoryRulesTest.kt
+@@ -120,4 +120,120 @@ class F7MemoryRulesTest {
+         assertNull(F7MemoryRules.swapDefault("vodka-legacy.exe", mapOf("WINE_F7_MAX_SWAP_MB" to "")))
+         assertNull(F7MemoryRules.swapDefault("GTA5.exe", emptyMap()))
+     }
++
++    // ---- 1.4.11: who ended it, and what the game's memory is made of ----
++
++    @Test
++    fun aLarpRunnerWithItsSharedMemoryInFilesGetsAWarning() {
++        val w = F7MemoryRules.memfdWarning("vodka-legacy.exe", mapOf("WINE_F7_MEMFD" to " 0 "))
++        assertTrue(w, w != null && w.contains("WINE_F7_MEMFD=0") && w.contains("remove it"))
++        assertNull(F7MemoryRules.memfdWarning("vodka-legacy.exe", mapOf("WINE_F7_MEMFD" to "1")))
++        assertNull(F7MemoryRules.memfdWarning("vodka-legacy.exe", emptyMap()))
++        assertNull(F7MemoryRules.memfdWarning("GTA5.exe", mapOf("WINE_F7_MEMFD" to "0")))
++    }
++
++    @Test
++    fun aProcesssPartsAreReadFromItsStatus() {
++        val status = "Name:\tmain\nVmRSS:\t 7400000 kB\nRssAnon:\t 6144000 kB\nRssFile:\t  204800 kB\nRssShmem:\t 1048576 kB\nVmSwap:\t 8704000 kB\nThreads:\t97\n"
++        val p = F7MemoryRules.parts(status)!!
++        assertEquals(6_000L, p.anonMb)
++        assertEquals(200L, p.fileMb)
++        assertEquals(1_024L, p.sharedMb)
++        assertEquals(8_500L, p.swapMb)
++        assertNull(F7MemoryRules.parts("Name:\tmain\nVmRSS:\t 7400000 kB\n"))
++        assertEquals(
++            "the game's RAM: its own 6000 MB, files 200, shared 1024; its own in swap 8500 MB; 41,200 mappings (the kernel's default limit is 65,530)",
++            F7MemoryRules.partsText(p, 41_200),
++        )
++        val near = F7MemoryRules.partsText(null, 60_000)
++        assertTrue(near, near.startsWith("60,000 mappings") && near.contains("NEAR IT"))
++        assertFalse(F7MemoryRules.partsText(null, 58_977).contains("NEAR IT"))
++        assertEquals("", F7MemoryRules.partsText(null, 0))
++    }
++
++    private val vmA = "nr_inactive_file 100000\nnr_active_file 156000\npswpin 1000\npswpout 5000\nworkingset_refault_anon 10\n" +
++        "workingset_refault_file 2000\nallocstall_dma32 1\nallocstall_normal 9\nallocstall_movable 10\npgscan_direct 77\noom_kill 0\nnr_free_pages 123\nbroken\n"
++
++    @Test
++    fun theKernelsCountersAreReadAndTheStallsSummed() {
++        val v = F7MemoryRules.vmstat(vmA)
++        assertEquals(5_000L, v["pswpout"])
++        assertEquals(20L, v["allocstall"])
++        assertEquals(0L, v["oom_kill"])
++        assertFalse(v.containsKey("nr_free_pages"))
++        assertTrue(F7MemoryRules.vmstat("").isEmpty())
++    }
++
++    @Test
++    fun theKernelLineGivesRatesOverTheGapAndTotalsSinceTheStart() {
++        val start = F7MemoryRules.vmstat(vmA)
++        // 2 s later: 256,000 pages (1,000 MB) swapped out, 51,200 (200 MB) in, 25,600 (100 MB) read back from files, 40 stalls
++        val before = start
++        val now = F7MemoryRules.vmstat(
++            "nr_inactive_file 28000\nnr_active_file 23199\npswpin 52200\npswpout 261000\nworkingset_refault_file 27600\n" +
++                "allocstall_normal 30\nallocstall_movable 30\noom_kill 1\n",
++        )
++        assertEquals(
++            "swap out 500 MB/s, in 100 MB/s; read back from files 50 MB/s (since the start 100 MB, 50% of a file cache of 199 MB: " +
++                "Android's killer calls that thrashing); waits for the kernel to free memory 20/s; the kernel's own kills since the start: 1",
++            F7MemoryRules.vmLine(start, before, now, 2.0),
++        )
++        assertNull(F7MemoryRules.vmLine(start, emptyMap(), now, 2.0))
++        assertNull(F7MemoryRules.vmLine(start, before, emptyMap(), 2.0))
++        assertNull(F7MemoryRules.vmLine(start, before, now, 0.0))
++        // a counter that went backwards (a restart of the count) never gives a negative figure
++        val back = F7MemoryRules.vmLine(now, now, start, 2.0)!!
++        assertTrue(back, back.startsWith("swap out 0 MB/s, in 0 MB/s") && back.endsWith("since the start: 0"))
++        // 16 KB pages: four times the megabytes
++        assertTrue(F7MemoryRules.vmLine(start, before, now, 2.0, 16)!!.startsWith("swap out 2000 MB/s"))
++    }
++
++    @Test
++    fun theLastLineSaysWhetherTheKernelItselfKilled() {
++        val start = F7MemoryRules.vmstat(vmA)
++        val now = F7MemoryRules.vmstat("pswpin 52200\npswpout 261000\nworkingset_refault_file 27600\noom_kill 1\n")
++        assertEquals(
++            "the kernel's own out-of-memory kills during the session: 1 (the kernel, not Android's killer, ended a process: most likely the game's, the largest); " +
++                "swapped out 1000 MB, read back 200 MB; read back from files 100 MB",
++            F7MemoryRules.vmEnd(start, now),
++        )
++        val calm = F7MemoryRules.vmEnd(start, start)!!
++        assertTrue(calm, calm.startsWith("the kernel's own out-of-memory kills during the session: 0; swapped out 0 MB"))
++        assertNull(F7MemoryRules.vmEnd(emptyMap(), now))
++        assertNull(F7MemoryRules.vmEnd(start, emptyMap()))
++    }
++
++    @Test
++    fun onlyTheKillersKillsAreKeptWithTheirTimeInUtc() {
++        // the form of Android 16's lmkd.cpp; the names and numbers are made up
++        val log = "--------- beginning of main\n" +
++            "         1797397561.482   812   812 I lowmemorykiller: Kill 'com.example.game' (23456), uid 10345, oom_score_adj 0 to free 7340032kB rss, 8388608kB swap; reason: low watermark is breached and swap is low (1024kB < 2097152kB)\n" +
++            "         1797397561.501   812   812 I lowmemorykiller: Reclaimed 7340032kB at oom_score_adj=0\n" +
++            "         1797397562.007  1500  1620 I ActivityManager: Process com.example.game (pid 23456) has died: fg  TOP \n" +
++            "1797397570.250999   812   812 W lowmemorykiller: Kill 'com.example.other' (777), uid 10001, oom_score_adj 900 to free 1024kB rss, 0kB swap; reason: device is not responding\n"
++        val k = F7MemoryRules.kills(log)
++        assertEquals(2, k.size)
++        assertEquals(1_797_397_561_482L, k[0].atMs)
++        assertTrue(k[0].text, k[0].text.startsWith("Kill 'com.example.game' (23456)") && k[0].text.endsWith("(1024kB < 2097152kB)"))
++        assertEquals(1_797_397_570_250L, k[1].atMs)
++        val s = 1_797_397_561L
++        val clock = String.format(java.util.Locale.US, "%02d:%02d:%02d UTC ", s / 3600 % 24, s / 60 % 60, s % 60)
++        assertTrue(F7MemoryRules.killText(k[0]), F7MemoryRules.killText(k[0]).startsWith(clock + "Kill 'com.example.game'"))
++        assertEquals(clock.length + 280, F7MemoryRules.killText(F7MemoryRules.Kill(k[0].atMs, "x".repeat(500))).length)
++        // another build's wording of the same line
++        assertEquals(1, F7MemoryRules.kills("1797397570.250 812 812 I lowmemorykiller: Killing 'com.example.other' (777), adj 900\n").size)
++        assertTrue(F7MemoryRules.kills("1797397570.250 812 812 I lowmemorykiller: Killed nothing\n1797397570.250 812 812 I other: Kill 'x'\n").isEmpty())
++        assertTrue(F7MemoryRules.kills("").isEmpty())
++    }
++
++    @Test
++    fun theKillersSettingsAreThePropertiesWithLmkInTheirName() {
++        val props = "[ro.build.type]: [user]\n[ro.lmk.use_minfree_levels]: [false]\n [persist.device_config.lmkd_native.thrashing_limit_critical]: [300]\n[ro.config.low_ram]: [false]\n"
++        assertEquals(
++            "ro.lmk.use_minfree_levels=false, persist.device_config.lmkd_native.thrashing_limit_critical=300",
++            F7MemoryRules.killerSettings(props),
++        )
++        assertEquals("none readable", F7MemoryRules.killerSettings("[ro.build.type]: [user]\n"))
++        assertEquals("none readable", F7MemoryRules.killerSettings(""))
++    }
+ }
+-- 
+2.43.0
+

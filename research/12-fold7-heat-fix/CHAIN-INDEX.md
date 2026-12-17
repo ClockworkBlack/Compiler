@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 44; cited by the chain: 14; not cited: 30.
-- Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 128 need a label first, 16 hold nothing to fold in.
+- Files: 51; cited by the chain: 14; not cited: 37.
+- Sections: 188; in the chain: 29; not cited yet: 159.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 8 ready to fold in, 133 need a label first, 18 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -38,6 +38,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- `runs-2026-12-04/README.md`: Fold 7 runs of 3–4 December 2026, staged for the chain
+- `runs-2026-12-04/charging-events.tsv`: Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+- `runs-2026-12-04/data.md`: Data: the Fold 7 sittings of 3 and 4 December 2026
+- `runs-2026-12-04/logic-and-conclusions.md`: Logic, conclusions and what they change in the chain
+- `runs-2026-12-04/open.md`: Open items after the 4 December runs
+- `runs-2026-12-04/readings.tsv`: Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
+- `runs-2026-12-04/timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
 - `sources.md`: Sources
 
 ## Files
@@ -550,6 +557,70 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Read from the log | **not cited yet** |
 | After | **not cited yet** |
 | Also stored | **not cited yet** |
+
+### runs-2026-12-04/README.md
+
+- **Title:** Fold 7 runs of 3–4 December 2026, staged for the chain
+- **Labels used:** [F7] [vendor] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Where these lines went | **not cited yet** |
+| Files | **not cited yet** |
+| Labels | **not cited yet** |
+| The evening in five lines | **not cited yet** |
+
+### runs-2026-12-04/charging-events.tsv
+
+- **Title:** Table (tab-separated), 18 lines; first: local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/data.md
+
+- **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
+- **Labels used:** [F7] [vendor]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| The phone's own heat table and platform | **not cited yet** |
+| The clocks against headroom, at thermal status 0 | **not cited yet** |
+| Warm-up, charging and rest | **not cited yet** |
+| Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | **not cited yet** |
+| Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | **not cited yet** |
+| Other | **not cited yet** |
+
+### runs-2026-12-04/logic-and-conclusions.md
+
+- **Title:** Logic, conclusions and what they change in the chain
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Logic | **not cited yet** |
+| Conclusions | **not cited yet** |
+| What this changes in the chain (for the session that merges it) | **not cited yet** |
+
+### runs-2026-12-04/open.md
+
+- **Title:** Open items after the 4 December runs
+- **Labels used:** [inferred]
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/readings.tsv
+
+- **Title:** Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### runs-2026-12-04/timeline.tsv
+
+- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
+- **Labels used:** none
+- **Cited as a whole by:** no line
 
 ### sources.md
 
