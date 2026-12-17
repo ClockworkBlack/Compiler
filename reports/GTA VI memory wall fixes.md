@@ -4,6 +4,24 @@
 
 **How to read this.** Labels are the project's: [F7] the owner's Fold 7's own logs, [doc] source code or documentation read, [report] a user's report, [other] another device (named), [inferred] reasoning from labelled facts, [inferred from inferred] reasoning that rests on an inference. Nothing below has run on the phone unless it carries [F7]. The three kinds of source are named where they matter: **the chain and its inbox** (the staged lines WLD97–WLD123, WLL36–WLL41, WLO24–WLO32 and the exports of 16 Dec), **the pool** (last run 14 Dec; it holds nothing on this runner), and **the web** (GitHub source, issues and release notes; kernel and Android source). Reddit and Discord were reached by none of the six research notes, and Mesa's GitLab and Qualcomm's CodeLinaro were not reachable either, so "no report found" below never means "none exists". Three sessions worked on this in parallel on 16 Dec; the plan uses what they already built (Turnip F7mem1 and F7host1, VKD3D-Proton build 5, probe 3, runner f7.4) and rebuilds none of it.
 
+## Update, 17 Dec: the 00:58 UTC run reached the world, then lost the GPU
+
+**What happened.** The run of 17 Dec, 00:58 UTC (app 1.4.18, Turnip F7mem1k, `F7_KEEP_PIPELINES=1`, plugged in, thermal status 2 then 3) reached the world in about 97 s, with the pipelines from the kept cache [F7]. It ran 0.5 to 0.9 fps for nearly five minutes, the same frame rate as the 22:37 run [F7]. It then ended in a **lost GPU device** (`0x887A0005`, `VK_ERROR_DEVICE_LOST`) at 348 s, with no kill by the kernel [F7] (staged MRD26–MRD28).
+
+**What it names.** Turnip's census of the game's own GPU device came to 6.5 GB of the kernel's 7.0 to 7.15 GB, so about 0.6 GB lies outside the game's device [F7, inferred]. Inside the device, 1.1 GB is not the runner's [F7]:
+
+- pipelines, 454 MB;
+- private memory, 396 MB; 156 MB of it sits in older layouts the driver keeps alive;
+- command streams, 231 MB, still rising about 0.8 MB/s.
+
+So private memory is a smaller lever than this report expected: about 0.15 to 0.35 GB, not 0.7 (MRD29, MRL11).
+
+**Why the device was lost: most likely a GPU timeout, unproven.** The GPU's wait per submission rose to about 1.8 s on a hot phone. Qualcomm's kernel driver times out a GPU submission after 2,000 ms on its older dispatcher. On this GPU's newer path the limit sits in GPU firmware, whose value is unread [doc, inferred] (MRD30, MRL12). The kernel's line would prove it, and it is not in the logs.
+
+**What it changes.** Paging is still the wall. But once paging is fixed, a slow GPU alone can still end a session: start cool and unplugged.
+
+**Next run:** install app 1.4.19 or newer, start cool and unplugged, then send the logcat file `Download/F7/gamenative-f7-logcat.txt` with the export (MRO12).
+
 ## Pinned GPU memory and zram leave the game 0.9 GB
 
 The run of 16 Dec, 22:37 UTC, is the model's base: app 1.4.17, runner f7.4, the F7spill1 Turnip, F7 Wine 7041, VKD3D-Proton `3.2-f7host5`, `--card-budget 4500 --stream-budget 2500`, with `LARP_STREAM_TOTAL_CAP=1`, the tiled alias pool and `LARP_WINE_NO_SPARSE=0` ([chain-inbox, WLD121 on the census branch](https://github.com/ClockworkBlack/Compiler/blob/claude/inspiring-fermat-ijre86/chain-inbox/2026-12-15-wrapper-loader-console/README.md); [notes 01](../research_notes/GTA%20VI%20memory%20wall%20fixes/01_memory_model_from_own_evidence.md)). Its steady state in the world, means over 215 to 320 s, splits the phone's 15,102 MB like this:
@@ -69,6 +87,8 @@ Every run starts cool, unplugged and over wireless adb; these are memory reading
 **We expect** the kinds other than `app` and `import` to add up to 1.2 to 1.5 GB, with `pvtmem` the largest at 768 MB or more and its growth lines naming a need above 16 KiB a fiber [inferred from inferred] (WLO31 expects the same shape). We expect `dumpsys` to show 0.1 to 0.4 GB in processes other than the game and the app; `LARP_MEM_LOG` to split the Copies pool into mirrors, windows and buffer copies and to show 541 to 692 MB on the "PC" side; `/proc/meminfo` to carry the GPU total under `Shmem` and `Unevictable` and to give the unnamed 2.1 GB its kinds; `mm_stat` near 4 GB of RAM; `bd_stat` at zero (RAM Plus writes nothing for this game); `min_ttl_ms` at 0 and no `ksm` directory. With F7mem1 the VKD3D build line should stop reading "host memory import not offered by the driver"; runner f7.4 opens no host heap, so nothing else should change [inferred].
 
 **Proved wrong if** the driver's own kinds sum to under about 0.3 GB. Then the gap is in `app` (the wrapper or VKD3D-Proton allocating outside DXGI's count) or in other processes, and Measure 2 decides; a `TU_DEBUG=bos` run follows only if `other` is large. A non-zero `min_ttl_ms`, or a kill report naming a failed multi-page allocation, would replace the "RAM ran out" reading of the kill.
+
+**Result (17 Dec, 00:58 UTC run).** The driver's own kinds came to 1.1 GB: `pipeline` 454, `pvtmem` 396 and `cs` 231 MB. The shape held, but `pvtmem` came in under 0.5 GB, so P1 is not first; freeing the older layouts is its cheap half (staged MRD29, MRL11). The adb reads were not taken [F7].
 
 **Then.** `pvtmem` at 0.5 GB or more puts patch P1 first. A large `pipeline` kind means the runner should keep fewer pipelines alive. A large descriptor kind points at heap sizes. A non-zero `bd_stat` moves RAM Plus up from last place.
 
