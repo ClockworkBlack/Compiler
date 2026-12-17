@@ -1,0 +1,1830 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 04:37:46 +0000
+Subject: [PATCH 12/19] sessionwatch, shadow, hostmem, pager, xmem: what each
+ megabyte is, in the minute line (F7)
+
+Counters only. Nothing the runner does changes: no switch, no new lock
+on a path a title or recording thread runs, no allocation where a draw
+is recorded. The counts are relaxed atomics where a thing is made and
+let go, taken down with saturating arithmetic, and the session watch
+reads them where it writes its line, once a minute and at a scene break;
+where it would have to wait for a lock a recording thread holds it
+prints the last value it read instead. A figure that is zero is left out
+of the line, as before. The new module is f7count; sessionwatch gets one
+block.
+
+Copies of title memory, by kind, each with how many, the bytes of title
+memory copied and the bytes of the buffer on 64 KiB:
+"buffer objects' copies", "taken buffers' copies", "other copies of
+memory the GPU owns", "mirrored copies of title buffers", "windows of
+title memory outside buffers", each also as "..., bytes copied" and
+"..., bytes on 64 KiB". The fed heap, memory in place and the buffers of
+pieces are not among them. Beside them "host copies of title memory
+alive, of every kind", "title memory all host copies copy, true bytes",
+"title memory copies' pool in the PC's memory"; by true length "copies
+of up to 4 KiB", "copies of over 4 KiB up to 64 KiB", "copies of over
+64 KiB up to 1 MiB", "copies of over 1 MiB"; and "buffer objects' copies
+of 64 KiB or more that start on a 64 KiB line" with "..., bytes".
+
+Streamed pieces: "streamed pieces alive", "streamed pieces alive,
+bytes", "streamed pieces in chunked buffers, bytes", "chunks with memory
+under streamed pieces, bytes", "chunk memory no live streamed piece
+uses". With LARP_F7_DIRECT_PIECES set, the bytes kept as pieces by
+reason: "streamed pieces kept: R, bytes" for R one of "not on 64 KiB",
+"short buffers", "not committed", "read-only or guarded", "pages of two
+kinds", "the GPU's memory", "the heap or byte limit", "no
+ID3D12Device13", "no heap opened", "no buffer placed", "refused a moment
+ago", "mapping changing", "release not seen", "loaded textures' pages
+given up there", "made for programs to write".
+
+Command allocators of the pool and host lists: "command allocators
+alive: direct", "... copy", "... compute"; "command allocators reset and
+free: direct", "... copy", "... compute"; "command allocators made since
+the start", "command allocator resets since the start" (the line prints
+each one's change since the last line, which is the minute's);
+"command allocators with a list's lease out", "oldest lease on a command
+allocator, frames"; "host lists alive", "host lists idle", "upload
+memory the idle host lists keep". The retirement queue's length stays
+the one figure it was.
+
+Host pipelines: "compute pipelines made and held", "compute pipelines
+used in the last minute", "compute pipelines made and never dispatched",
+"graphics pipelines made and held", "graphics pipelines used in the last
+minute", "graphics pipelines made and never drawn with".
+
+Texture objects of the texture pool, noted where one is made and where
+the host destroys it: "texture objects alive", and the pool's bytes as
+"texture objects: render targets", "texture objects: depth", "texture
+objects: unordered access", "texture objects: block-compressed with a
+full mip chain, no target or unordered access", "texture objects: the
+rest". One info line, twenty seconds after the first second with a
+thousand draws a frame and every five minutes after, lists the twenty
+largest: "session watch: the N largest texture objects of ...", each as
+width x height x depth or slices, mip levels, DXGI format, flags and MB.
+
+Heaps of pieces by kind, each with "..., bytes" and "..., free bytes":
+"heaps on the card", "upload heaps", "read-back heaps", "shared heaps in
+the PC's memory", "fixed tile heaps on the card". "streamed textures'
+blocks" with "..., bytes". "upload and staging buffers alive",
+"read-back buffers alive". "texture upload arenas held", "texture upload
+arenas spare", "texture upload arena in use, bytes cut", "staging arenas
+alive", "staging arenas, bytes cut", "pieces' upload arena, bytes cut".
+
+Pages, from a sample of a few hundred pages taken every fifty seconds.
+The watch writes its line on the thread that presents the title's
+frames, so the sample is taken by a thread of the layer's own
+(larp-f7-pages, started at the watch's first line, asleep between
+samples), which only asks the system about pages and touches none; a
+line prints the last sample:
+"streamed arena pages sampled", "streamed arena pages sampled, in RAM",
+"the streamed arena in RAM, by the sample", "streamed arena pages
+sampled, written by the write watch", "the streamed arena written by the
+write watch, by the sample"; "write-combined heap pages sampled", "the
+write-combined heap committed", "write-combined heap pages sampled, in
+RAM", "the write-combined heap in RAM, by the sample"; "page samples
+whose RAM query failed", "page samples whose write-watch read failed".
+The write watch is read without resetting it, since the layer's own
+refreshes depend on it: a page counts as written if anything wrote it
+since the layer last asked there, the load's own writes included, so the
+figure is an upper bound on the pages a game writes after their load.
+A RAM query is trusted only when a page of the thread's own stack, asked
+in the same call, reads as present; otherwise the whole sample counts as
+failed and the RAM figures are left out. The write-combined heap is
+sampled only where it is reserved on demand.
+
+Memory requests the title is refused: "XMemVirtualAlloc answered NULL",
+"XMemAllocDefault answered NULL", "streamed resource maps refused", and
+one warn line each time for the first 20 and then every 100th, with the
+size asked, the flags and the thread's last system error, which is put
+back as it was.
+---
+ crates/larp-gpu/src/allocators.rs    |  69 ++-
+ crates/larp-gpu/src/direct.rs        |  30 +
+ crates/larp-gpu/src/f7count.rs       | 824 +++++++++++++++++++++++++++
+ crates/larp-gpu/src/heaps.rs         |  13 +
+ crates/larp-gpu/src/host.rs          |  19 +
+ crates/larp-gpu/src/hostmem.rs       |  43 +-
+ crates/larp-gpu/src/lib.rs           |   2 +
+ crates/larp-gpu/src/list.rs          |  14 +
+ crates/larp-gpu/src/pager.rs         |  31 +
+ crates/larp-gpu/src/pieces.rs        |  37 ++
+ crates/larp-gpu/src/pipeline.rs      |   6 +
+ crates/larp-gpu/src/pipeline/make.rs |  28 +
+ crates/larp-gpu/src/sessionwatch.rs  |   8 +
+ crates/larp-gpu/src/shadow.rs        |  87 +++
+ crates/larp-gpu/src/sparse.rs        |   7 +
+ crates/larp-gpu/src/staging.rs       |  20 +
+ crates/larp-gpu/src/texevents.rs     |  21 +
+ crates/larp-gpu/src/wcdemand.rs      |  14 +
+ crates/larp-hle/src/modules/xmem.rs  |  43 ++
+ 19 files changed, 1311 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-gpu/src/f7count.rs
+
+diff --git a/crates/larp-gpu/src/allocators.rs b/crates/larp-gpu/src/allocators.rs
+index 6ff9f3d..d1bf0c8 100644
+--- a/crates/larp-gpu/src/allocators.rs
++++ b/crates/larp-gpu/src/allocators.rs
+@@ -121,6 +121,7 @@ fn free(pooled: Arc<Pooled>) {
+         crate::host::fail(format_args!("a command allocator did not reset ({e})"));
+     }
+     COUNTS[RESET].fetch_add(1, Relaxed);
++    F7_SINCE_START[1].fetch_add(1, Relaxed);
+     let kind = pooled.kind;
+     FREE.lock().unwrap_or_else(|e| e.into_inner())[kind].push(pooled);
+ }
+@@ -251,7 +252,11 @@ fn take(kind: usize, taken: bool) -> windows::core::Result<Arc<Pooled>> {
+             // SAFETY: plain object creation.
+             let allocator: ID3D12CommandAllocator = unsafe { host.device.CreateCommandAllocator(KINDS[kind]) }?;
+             COUNTS[ALIVE].fetch_add(1, Relaxed);
+-            Arc::new(Pooled { allocator, kind, recording: AtomicBool::new(false), state: Mutex::default() })
++            let pooled = Arc::new(Pooled { allocator, kind, recording: AtomicBool::new(false), state: Mutex::default() });
++            // F7 (f7.6 counters): known to the session watch's count from here on.
++            F7_SINCE_START[0].fetch_add(1, Relaxed);
++            F7_ALL.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::downgrade(&pooled));
++            pooled
+         }
+     };
+     lock(&pooled).taken = taken;
+@@ -293,6 +298,68 @@ const ALIVE: usize = 4;
+ /// ([`skipped`]); and allocators alive.
+ static COUNTS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
+ 
++/// F7 (f7.6 counters): since the start and never taken by a report,
++/// allocators made and allocator resets.
++static F7_SINCE_START: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++/// F7 (f7.6 counters): every allocator made, for [`figures`]: a weak
++/// reference each, added where one is made (beside the host's call that
++/// makes it) and taken out by [`figures`] once the allocator is gone.
++/// Nothing that opens, closes or resets an allocator takes this lock.
++static F7_ALL: Mutex<Vec<std::sync::Weak<Pooled>>> = Mutex::new(Vec::new());
++
++/// F7 (f7.6 counters), for the session watch's minute line: allocators
++/// alive and those reset and free, by kind; allocators made and resets
++/// since the start (the line says their change since the last); how many
++/// have a list's lease out, and the oldest of those leases in frames (the
++/// frames since a list was last opened on the allocator: all the leases of
++/// one allocator are of one frame, as a thread takes it for a frame).
++///
++/// A count that rises with the driver's live command streams says the
++/// streams are allocators kept; one that stays flat while those rise, with
++/// old leases, says lists stay open across frames.
++///
++/// Asked once a minute. No lock is waited for that a recording thread
++/// holds: an allocator whose state is locked at that moment is counted
++/// alive and its lease not looked at, and the free ones' count stays as it
++/// was last read while their table is locked.
++pub(crate) fn figures() -> Vec<(&'static str, u64)> {
++    static FREE_LAST: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++    let frame = crate::queue::presented();
++    let (mut alive, mut leased, mut oldest) = ([0u64; 3], 0u64, 0u64);
++    {
++        let mut all = F7_ALL.lock().unwrap_or_else(|e| e.into_inner());
++        all.retain(|weak| {
++            let Some(pooled) = weak.upgrade() else { return false };
++            alive[pooled.kind.min(2)] += 1;
++            if let Ok(state) = pooled.state.try_lock()
++                && state.leases != 0
++            {
++                leased += 1;
++                oldest = oldest.max(frame.saturating_sub(state.frame));
++            }
++            true
++        });
++    }
++    if let Ok(free) = FREE.try_lock() {
++        for (last, kind) in FREE_LAST.iter().zip(free.iter()) {
++            last.store(kind.len() as u64, Relaxed);
++        }
++    }
++    let free: [u64; 3] = std::array::from_fn(|i| FREE_LAST[i].load(Relaxed));
++    vec![
++        ("command allocators alive: direct", alive[DIRECT]),
++        ("command allocators alive: copy", alive[COPY]),
++        ("command allocators alive: compute", alive[COMPUTE]),
++        ("command allocators reset and free: direct", free[DIRECT]),
++        ("command allocators reset and free: copy", free[COPY]),
++        ("command allocators reset and free: compute", free[COMPUTE]),
++        ("command allocators made since the start", F7_SINCE_START[0].load(Relaxed)),
++        ("command allocator resets since the start", F7_SINCE_START[1].load(Relaxed)),
++        ("command allocators with a list's lease out", leased),
++        ("oldest lease on a command allocator, frames", oldest),
++    ]
++}
++
+ /// A submission did not send a host list: it was given back with nothing
+ /// recorded since (a title list submitted again with no reset).
+ pub(crate) fn skipped() {
+diff --git a/crates/larp-gpu/src/direct.rs b/crates/larp-gpu/src/direct.rs
+index 6ba460b..9917538 100644
+--- a/crates/larp-gpu/src/direct.rs
++++ b/crates/larp-gpu/src/direct.rs
+@@ -1365,6 +1365,36 @@ pub(crate) fn geometry_figures() -> Vec<(&'static str, u64, bool)> {
+     out
+ }
+ 
++/// F7 (f7.6 counters), for the session watch: the bytes of the buffers of
++/// streamed memory that kept their piece with the switch on, by reason
++/// ([`KEPT`]'s second column; [`geometry_figures`] has the counts), since
++/// the start. Empty while `LARP_F7_DIRECT_PIECES` is not set. The bytes
++/// of the two reasons a longer heap could serve (not on 64 KiB, short
++/// buffers) are what the next step is sized by.
++pub(crate) fn kept_bytes_figures() -> Vec<(&'static str, u64)> {
++    if !switches().2 {
++        return Vec::new();
++    }
++    const REASONS: [&str; KEEPS] = [
++        "streamed pieces kept: not on 64 KiB, bytes",
++        "streamed pieces kept: short buffers, bytes",
++        "streamed pieces kept: not committed, bytes",
++        "streamed pieces kept: read-only or guarded, bytes",
++        "streamed pieces kept: pages of two kinds, bytes",
++        "streamed pieces kept: the GPU's memory, bytes",
++        "streamed pieces kept: the heap or byte limit, bytes",
++        "streamed pieces kept: no ID3D12Device13, bytes",
++        "streamed pieces kept: no heap opened, bytes",
++        "streamed pieces kept: no buffer placed, bytes",
++        "streamed pieces kept: refused a moment ago, bytes",
++        "streamed pieces kept: mapping changing, bytes",
++        "streamed pieces kept: release not seen, bytes",
++        "streamed pieces kept: loaded textures' pages given up there, bytes",
++        "streamed pieces kept: made for programs to write, bytes",
++    ];
++    REASONS.iter().zip(&KEPT).map(|(name, kept)| (*name, kept[1].load(Relaxed))).collect()
++}
++
+ /// Whether heaps are opened for `why`: a window at either level of
+ /// `LARP_F7_DIRECT`, a title buffer's copy at level 2, memory in the pager's
+ /// arena (a window or a title buffer there) with `LARP_F7_DIRECT_PIECES` at
+diff --git a/crates/larp-gpu/src/f7count.rs b/crates/larp-gpu/src/f7count.rs
+new file mode 100644
+index 0000000..b11b454
+--- /dev/null
++++ b/crates/larp-gpu/src/f7count.rs
+@@ -0,0 +1,824 @@
++//! F7 (f7.6): what each megabyte is. Counters for the session watch's
++//! minute line (`crate::sessionwatch`), in every build, that change nothing
++//! the title or the card sees.
++//!
++//! The run of 17 Dec 2026 on a Galaxy Z Fold 7 ended about 3 GB short, and
++//! the account of the layer's pools (`crate::hostmem`) says how much each
++//! pool holds, not what it holds: whether 647 MB of title memory copies is
++//! data or rounding to 64 KiB, what 758 MB of texture objects are, whether
++//! the streamed arena's pages are in the PC's RAM or in its compressed
++//! swap. Each of the next memory steps is worth writing only for one answer
++//! to such a question, so this module asks them first:
++//!
++//! - **C1, copies by kind** (`crate::shadow` `copies_by_kind`): count, true
++//!   bytes and bytes on 64 KiB of buffer objects' copies, taken buffers',
++//!   the other copies of memory the GPU owns, mirrored copies and windows;
++//!   the copies by true length ([`size_class`]); the buffer objects' copies
++//!   a heap could be opened over in place ([`on_line`]).
++//! - **C2, streamed pieces**: live pieces and their bytes against the bytes
++//!   of the chunks that have memory for them, and the bytes kept as pieces
++//!   by reason (`crate::direct` `kept_bytes_figures`).
++//! - **C3, command allocators and lists** (`crate::allocators` `figures`).
++//! - **C4, host pipelines** made, by kind, and used in the last minute.
++//! - **C5, texture objects**: the pool's textures by class
++//!   ([`texture_class`]), and a line with the 20 largest at world entry and
++//!   every five minutes after ([`second`]).
++//! - **C6 and C8, pages**: of a sample of committed pages of the streamed
++//!   arena and of the write-combined heap, how many are in the PC's RAM,
++//!   and of the arena's how many the write watch holds as written
++//!   ([`sample`]).
++//! - **C7, heaps by kind** and upload arenas.
++//! - **Requests answered with nothing** ([`null_given`]): the title's
++//!   memory requests the runner hands NULL or FALSE, counted and said.
++//!
++//! What it costs: where a counter needs a new atomic, a relaxed add where
++//! the thing is made and one where it is let go, never on a draw. Every
++//! figure is read by [`figures`] on the thread that writes the frame line,
++//! when the session watch writes a line. That thread presents the title's
++//! frames, so the page sample is not taken there: a thread of the layer's
++//! own ([`sampler`]) takes one every [`SAMPLE_EVERY_MS`] and reads no page
++//! of the title's, and the line prints the last.
++//!
++//! The pure parts ([`size_class`], [`on_line`], [`texture_class`],
++//! [`said_at`], [`estimate`]) are apart from the reading so that they can
++//! be tested; the crate builds only for Windows.
++
++use std::collections::{BTreeMap, VecDeque};
++use std::sync::Mutex;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++
++/// Takes `n` out of a count without going under zero: a count that was
++/// never added to (a path this module does not know) stays 0 and never
++/// wraps into a figure of exabytes.
++pub(crate) fn take(a: &AtomicU64, n: u64) {
++    let _ = a.fetch_update(Relaxed, Relaxed, |v| Some(v.saturating_sub(n)));
++}
++
++/// A figure as the line takes it: one that cannot be right (a count that
++/// wrapped) is 0, which the line leaves out.
++fn sane(v: u64) -> u64 {
++    if v > 1 << 60 { 0 } else { v }
++}
++
++// ---- C1: copies by size --------------------------------------------------
++
++/// How many classes [`size_class`] has.
++pub(crate) const SIZE_CLASSES: usize = 4;
++
++/// The class of a copy by the bytes of title memory it copies: 0 up to
++/// 4 KiB, 1 up to 64 KiB (both take one 64 KiB buffer, so the first is
++/// fifteen sixteenths rounding or more), 2 up to 1 MiB, 3 above.
++pub(crate) fn size_class(len: u64) -> usize {
++    match len {
++        0..=0x1000 => 0,
++        0x1001..=0x1_0000 => 1,
++        0x1_0001..=0x10_0000 => 2,
++        _ => 3,
++    }
++}
++
++/// Whether a copy of `len` bytes at `start` is one a host heap could be
++/// opened over in place as it stands (`crate::direct` `span` and its least
++/// length without `LARP_F7_DIRECT_MIN_KB`): it starts on a 64 KiB line and
++/// is at least 64 KiB long.
++pub(crate) fn on_line(start: u64, len: u64) -> bool {
++    start % (1 << 16) == 0 && len >= 1 << 16
++}
++
++// ---- Requests answered with nothing ---------------------------------------
++
++/// Where the runner answers a memory request of the title's with nothing.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(usize)]
++pub enum Null {
++    /// `XMemVirtualAlloc` returned NULL (the 32-bit side of
++    /// `XMemAllocDefault` among them).
++    VirtualAlloc = 0,
++    /// `XMemAllocDefault`'s heap side returned NULL.
++    AllocDefault = 1,
++    /// The pager's `alloc_map` returned false.
++    StreamedMap = 2,
++}
++
++/// Since the start, by [`Null`].
++static NULLS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++
++/// Whether the `n`th answer of one kind (from 1) is said: the first 20,
++/// then every 100th. A title that asks again in a loop writes a line a
++/// hundred asks, not a line an ask.
++pub fn said_at(n: u64) -> bool {
++    n <= 20 || n % 100 == 0
++}
++
++/// Counts an answer with nothing; `Some(n)`, the count so far, where its
++/// line is to be written ([`said_at`]).
++pub fn null_given(which: Null) -> Option<u64> {
++    let n = NULLS[which as usize].fetch_add(1, Relaxed).saturating_add(1);
++    said_at(n).then_some(n)
++}
++
++// ---- C5: texture objects --------------------------------------------------
++
++/// How many classes [`texture_class`] has.
++pub(crate) const TEXTURE_CLASSES: usize = 5;
++
++/// `D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET`, `_DEPTH_STENCIL` and
++/// `_UNORDERED_ACCESS`.
++const TARGET: u32 = 1;
++const DEPTH: u32 = 2;
++const UNORDERED: u32 = 4;
++
++/// Whether a DXGI format is block-compressed: BC1 to BC5 (70 to 84), BC6H
++/// and BC7 (94 to 99).
++pub(crate) fn block_compressed(format: u32) -> bool {
++    (70..=84).contains(&format) || (94..=99).contains(&format)
++}
++
++/// Whether `mips` levels of a texture `width` by `height` are a full
++/// chain: more than one level, the smallest at most 4 texels on its longer
++/// side (a block-compressed chain ends at one block; one that goes on to
++/// 1 by 1 is full too).
++pub(crate) fn full_chain(width: u64, height: u32, mips: u16) -> bool {
++    mips >= 2 && width.max(u64::from(height)).checked_shr(u32::from(mips) - 1).unwrap_or(0) <= 4
++}
++
++/// The class of a texture object by its host description: 0 a render
++/// target, 1 depth, 2 unordered access (neither of the first two), 3
++/// block-compressed with a full mip chain and none of the three flags (the
++/// one class a mip cap could be safe for), 4 the rest.
++pub(crate) fn texture_class(flags: u32, format: u32, width: u64, height: u32, mips: u16) -> usize {
++    if flags & TARGET != 0 {
++        0
++    } else if flags & DEPTH != 0 {
++        1
++    } else if flags & UNORDERED != 0 {
++        2
++    } else if block_compressed(format) && full_chain(width, height, mips) {
++        3
++    } else {
++        4
++    }
++}
++
++/// One texture object of the pool: 24 bytes, written where the texture is
++/// made and removed where the host destroys it.
++#[derive(Clone, Copy)]
++struct Texture {
++    bytes: u64,
++    width: u32,
++    height: u32,
++    /// Depth of a volume, else array slices.
++    depth: u16,
++    mips: u16,
++    format: u16,
++    flags: u8,
++    class: u8,
++}
++
++/// The texture objects alive, by a number of this module's.
++static TEXTURES: Mutex<BTreeMap<u64, Texture>> = Mutex::new(BTreeMap::new());
++static NEXT_TEXTURE: AtomicU64 = AtomicU64::new(1);
++/// Their bytes by [`texture_class`], and how many there are.
++static TEXTURE_BYTES: [AtomicU64; TEXTURE_CLASSES] = [const { AtomicU64::new(0) }; TEXTURE_CLASSES];
++static TEXTURE_COUNT: AtomicU64 = AtomicU64::new(0);
++
++/// A texture of `desc` was made in the texture objects' pool with `bytes`
++/// of the card's memory (`crate::hostmem` `committed`): its number, for
++/// [`texture_gone`].
++pub(crate) fn texture_made(desc: &windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC, bytes: u64) -> u64 {
++    let flags = desc.Flags.0 as u32;
++    let format = desc.Format.0 as u32;
++    let class = texture_class(flags, format, desc.Width, desc.Height, desc.MipLevels);
++    let texture = Texture {
++        bytes,
++        width: desc.Width.min(u64::from(u32::MAX)) as u32,
++        height: desc.Height,
++        depth: desc.DepthOrArraySize,
++        mips: desc.MipLevels,
++        format: format.min(u32::from(u16::MAX)) as u16,
++        flags: (flags & 0xff) as u8,
++        class: class as u8,
++    };
++    let id = NEXT_TEXTURE.fetch_add(1, Relaxed);
++    TEXTURES.lock().unwrap_or_else(|e| e.into_inner()).insert(id, texture);
++    TEXTURE_BYTES[class].fetch_add(bytes, Relaxed);
++    TEXTURE_COUNT.fetch_add(1, Relaxed);
++    id
++}
++
++/// The host destroyed the texture [`texture_made`] numbered `id`.
++pub(crate) fn texture_gone(id: u64) {
++    let gone = TEXTURES.lock().unwrap_or_else(|e| e.into_inner()).remove(&id);
++    if let Some(texture) = gone {
++        take(&TEXTURE_BYTES[usize::from(texture.class).min(TEXTURE_CLASSES - 1)], texture.bytes);
++        take(&TEXTURE_COUNT, 1);
++    }
++}
++
++/// How many texture objects [`largest_line`] lists.
++const LARGEST: usize = 20;
++
++/// The line of the largest texture objects; `None` while there is none.
++fn largest_line() -> Option<String> {
++    let mut all: Vec<Texture> = Vec::with_capacity(TEXTURE_COUNT.load(Relaxed) as usize + 64);
++    // (Only the copying is under the lock: a texture made or destroyed
++    // meanwhile waits for that, not for the sorting or the line.)
++    all.extend(TEXTURES.lock().unwrap_or_else(|e| e.into_inner()).values().copied());
++    if all.is_empty() {
++        return None;
++    }
++    let total: u64 = all.iter().fold(0u64, |sum, t| sum.saturating_add(t.bytes));
++    let count = all.len();
++    all.sort_unstable_by_key(|t| std::cmp::Reverse(t.bytes));
++    all.truncate(LARGEST);
++    let listed: u64 = all.iter().fold(0u64, |sum, t| sum.saturating_add(t.bytes));
++    let list = all
++        .iter()
++        .map(|t| {
++            let flag = |bit: u32, letter: char| if u32::from(t.flags) & bit != 0 { letter } else { '-' };
++            format!(
++                "{}x{}x{} m{} f{} {}{}{} {:.1}",
++                t.width,
++                t.height,
++                t.depth,
++                t.mips,
++                t.format,
++                flag(TARGET, 'T'),
++                flag(DEPTH, 'D'),
++                flag(UNORDERED, 'U'),
++                t.bytes as f64 / 1048576.0,
++            )
++        })
++        .collect::<Vec<_>>()
++        .join("; ");
++    Some(format!(
++        "session watch: the {} largest texture objects of {count} ({} of {} MB), each as width x height x depth or \
++         slices, mip levels, DXGI format, flags (T render target, D depth, U unordered access) and MB: {list}",
++        all.len(),
++        listed >> 20,
++        total >> 20,
++    ))
++}
++
++/// Draws a frame from which a second counts as the world (as the session
++/// watch's `WORLD_DRAWS`).
++const WORLD_DRAWS: f64 = 1000.0;
++/// The line of the largest texture objects comes this long after the first
++/// second of the world (the world's textures are made in its first seconds:
++/// 600 MB in 11 s on the Fold 7), then every [`LARGEST_EVERY_MS`].
++const LARGEST_AFTER_MS: u64 = 20_000;
++const LARGEST_EVERY_MS: u64 = 300_000;
++
++/// Whether the session watch writes lines (`LARP_SESSION_WATCH`, read as
++/// that module reads it).
++fn watch_on() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        std::env::var("LARP_SESSION_WATCH").ok().is_none_or(|v| {
++            let v = v.trim();
++            v != "0"
++                && !v.eq_ignore_ascii_case("off")
++                && !v.eq_ignore_ascii_case("false")
++                && !v.eq_ignore_ascii_case("no")
++        })
++    })
++}
++
++/// Once a second, from the frame line, with the second's draws a frame:
++/// writes the line of the largest texture objects when it is due.
++pub(crate) fn second(draws: f64) {
++    /// When the line is next due, in [`crate::host::now_ms`]; 0 before the
++    /// world was first seen.
++    static DUE: AtomicU64 = AtomicU64::new(0);
++    if !watch_on() {
++        return;
++    }
++    let now = crate::host::now_ms();
++    let due = DUE.load(Relaxed);
++    if due == 0 {
++        if draws >= WORLD_DRAWS {
++            DUE.store(now.saturating_add(LARGEST_AFTER_MS).max(1), Relaxed);
++        }
++        return;
++    }
++    if now < due {
++        return;
++    }
++    DUE.store(now.saturating_add(LARGEST_EVERY_MS).max(1), Relaxed);
++    if let Some(line) = largest_line() {
++        tracing::info!("{line}");
++    }
++}
++
++// ---- C6 and C8: a sample of pages -------------------------------------------
++
++/// The host's page.
++const PAGE: usize = 4096;
++/// A sample is taken this often ([`sampler`]): the minute's line, a scene
++/// break's lines and a change of settings print the last one.
++const SAMPLE_EVERY_MS: u64 = 50_000;
++/// Addresses asked of a range, and the committed pages after which the
++/// asking stops: (the streamed arena), (the write-combined heap).
++const PROBES: [(usize, usize); 2] = [(512, 192), (256, 128)];
++
++/// What a sample of one range found.
++#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
++struct Pages {
++    /// Committed pages found among the addresses asked.
++    committed: u64,
++    /// Of them, pages in the PC's RAM by `QueryWorkingSetEx`.
++    resident: u64,
++    /// Of them, pages the write watch holds as written.
++    written: u64,
++    /// Pages whose `QueryWorkingSetEx` answer is missing or not to be
++    /// believed, and write-watch reads that failed.
++    failed: u64,
++    watch_failed: u64,
++    /// Whether [`Pages::resident`] and [`Pages::written`] were read.
++    resident_read: bool,
++    written_read: bool,
++}
++
++/// The next number of a small generator (xorshift64): which pages a sample
++/// asks about. Never 0.
++fn next(seed: &mut u64) -> u64 {
++    let mut x = (*seed).max(1);
++    x ^= x << 13;
++    x ^= x >> 7;
++    x ^= x << 17;
++    *seed = x;
++    x
++}
++
++/// `part` of `whole` as a share of `bytes`: what a sample says of a range's
++/// bytes. 0 for an empty sample.
++pub(crate) fn estimate(bytes: u64, part: u64, whole: u64) -> u64 {
++    if whole == 0 {
++        return 0;
++    }
++    (u128::from(bytes) * u128::from(part.min(whole)) / u128::from(whole)) as u64
++}
++
++/// A sample of the committed pages of `[base, base + size)`: up to
++/// `probes` page addresses drawn evenly, each asked of `VirtualQuery`,
++/// until `most` are committed; then one `QueryWorkingSetEx` for those, and,
++/// with `watch`, a `GetWriteWatch` with no reset for each.
++///
++/// Nothing here reads or writes a page of the range or changes its state:
++/// the three calls are queries. The write watch is the layer's own means
++/// of telling which pages the title wrote (`crate::watch`), and that
++/// module resets it as it asks; this read passes no reset flag, so it
++/// takes nothing from what `crate::watch` is told next. A page decommitted
++/// between two of the calls is then counted as not in RAM, or not written.
++///
++/// `QueryWorkingSetEx` under Wine reads the host's page map, which may be
++/// closed to the process: then every page reads as not in RAM. So one page
++/// that is surely in RAM (this function's own stack) is asked with the
++/// rest, and where the call fails or says that page is not there, the
++/// whole answer is counted as failed and nothing is said of RAM.
++fn sample(base: usize, size: usize, probes: usize, most: usize, watch: bool, seed: &mut u64) -> Pages {
++    use windows_sys::Win32::System::Memory::{GetWriteWatch, MEM_COMMIT, MEMORY_BASIC_INFORMATION, VirtualQuery};
++    use windows_sys::Win32::System::ProcessStatus::{K32QueryWorkingSetEx, PSAPI_WORKING_SET_EX_INFORMATION};
++    use windows_sys::Win32::System::Threading::GetCurrentProcess;
++    let mut out = Pages::default();
++    let pages = size / PAGE;
++    if base == 0 || pages == 0 {
++        return out;
++    }
++    let mut found: Vec<usize> = Vec::with_capacity(most);
++    for _ in 0..probes {
++        if found.len() >= most {
++            break;
++        }
++        let at = base + (next(seed) % pages as u64) as usize * PAGE;
++        // SAFETY: a plain query of our own address space into a zeroed
++        // structure of its size.
++        let mut info: MEMORY_BASIC_INFORMATION = unsafe { std::mem::zeroed() };
++        let got = unsafe { VirtualQuery(at as *const _, &mut info, size_of::<MEMORY_BASIC_INFORMATION>()) };
++        if got != 0 && info.State == MEM_COMMIT {
++            found.push(at);
++        }
++    }
++    out.committed = found.len() as u64;
++    if found.is_empty() {
++        return out;
++    }
++    // The page that is surely in RAM: written just now, asked last.
++    let mut here = 1u8;
++    let own = std::ptr::from_mut(&mut here) as usize & !(PAGE - 1);
++    let mut asked: Vec<PSAPI_WORKING_SET_EX_INFORMATION> = found
++        .iter()
++        .chain(std::iter::once(&own))
++        .map(|&at| PSAPI_WORKING_SET_EX_INFORMATION { VirtualAddress: at as *mut _, ..Default::default() })
++        .collect();
++    let bytes = (asked.len() * size_of::<PSAPI_WORKING_SET_EX_INFORMATION>()) as u32;
++    // SAFETY: our own process and `asked.len()` entries of the size named.
++    let answered = unsafe { K32QueryWorkingSetEx(GetCurrentProcess(), asked.as_mut_ptr().cast(), bytes) } != 0;
++    std::hint::black_box(&mut here);
++    // SAFETY: the union's plain word; bit 0 is `Valid`.
++    let valid = |entry: &PSAPI_WORKING_SET_EX_INFORMATION| unsafe { entry.VirtualAttributes.Flags } & 1 != 0;
++    if answered && asked.last().is_some_and(valid) {
++        out.resident = asked[..found.len()].iter().filter(|e| valid(e)).count() as u64;
++        out.resident_read = true;
++    } else {
++        out.failed = found.len() as u64;
++    }
++    if watch {
++        for &at in &found {
++            let mut written = [0usize; 1];
++            let (mut count, mut granularity) = (1usize, 0u32);
++            // SAFETY: one page of our own address space, room for one
++            // address; no flag, so nothing is reset.
++            let failed = unsafe {
++                GetWriteWatch(0, at as *const _, PAGE, written.as_mut_ptr().cast(), &mut count, &mut granularity)
++            } != 0;
++            if failed {
++                out.watch_failed += 1;
++            } else if count != 0 {
++                out.written += 1;
++            }
++        }
++        out.written_read = out.watch_failed < out.committed;
++    }
++    out
++}
++
++/// The last sample of the streamed arena and of the write-combined heap.
++/// Held for a copy by the thread that writes the line and for a store by
++/// [`sampler`].
++static SAMPLED: Mutex<Option<[Pages; 2]>> = Mutex::new(None);
++
++/// The last samples; none before the first is taken. The session watch
++/// writes its line on the thread that presents the title's frames, so no
++/// sample is taken here: the first call starts [`sampler`], a thread of
++/// the layer's own, and a line prints what that thread found last, at most
++/// [`SAMPLE_EVERY_MS`] old. Where the thread cannot be started the page
++/// figures are left out.
++fn pages() -> [Pages; 2] {
++    static STARTED: std::sync::Once = std::sync::Once::new();
++    STARTED.call_once(|| {
++        if let Err(e) = std::thread::Builder::new().name("larp-f7-pages".into()).spawn(sampler) {
++            tracing::warn!("session watch: no thread for the page sample ({e}); its figures are left out");
++        }
++    });
++    SAMPLED.lock().unwrap_or_else(|e| e.into_inner()).unwrap_or_default()
++}
++
++/// The thread of the page sample: a sample of both ranges every
++/// [`SAMPLE_EVERY_MS`], from the session watch's first line to the end of
++/// the run. It asks the system about pages and touches none; between
++/// samples it sleeps.
++fn sampler() {
++    loop {
++        let mut seed = crate::host::now_ms() ^ 0x9e37_79b9_7f4a_7c15;
++        let (arena, arena_size) = crate::pager::arena();
++        let (heap, heap_end) = crate::wcdemand::range();
++        let pages = [
++            sample(arena, arena_size, PROBES[0].0, PROBES[0].1, true, &mut seed),
++            sample(heap, heap_end.saturating_sub(heap), PROBES[1].0, PROBES[1].1, false, &mut seed),
++        ];
++        *SAMPLED.lock().unwrap_or_else(|e| e.into_inner()) = Some(pages);
++        std::thread::sleep(std::time::Duration::from_millis(SAMPLE_EVERY_MS));
++    }
++}
++
++// ---- C4: the frame a minute ago ---------------------------------------------
++
++/// The frame (`crate::frame::current`) that began about a minute ago: what
++/// "used in the last minute" is measured from. 1 in a run's first minute
++/// (a pipeline never used holds frame 0).
++fn frame_a_minute_ago() -> u64 {
++    /// (Milliseconds, frame) at earlier calls, oldest first, at least five
++    /// seconds apart.
++    static MARKS: Mutex<VecDeque<(u64, u64)>> = Mutex::new(VecDeque::new());
++    let (now, frame) = (crate::host::now_ms(), crate::frame::current());
++    let mut marks = MARKS.lock().unwrap_or_else(|e| e.into_inner());
++    // The newest mark that is a minute old stays first; older ones go.
++    while marks.len() >= 2 && now.saturating_sub(marks[1].0) >= 60_000 {
++        marks.pop_front();
++    }
++    let since = match marks.front() {
++        Some(&(at, then)) if now.saturating_sub(at) >= 55_000 => then.max(1),
++        _ => 1,
++    };
++    if marks.back().is_none_or(|&(at, _)| now.saturating_sub(at) >= 5_000) && marks.len() < 64 {
++        marks.push_back((now, frame));
++    }
++    since
++}
++
++// ---- The figures --------------------------------------------------------------
++
++/// For the session watch: every figure of this module as (name, value,
++/// whether bytes). The line leaves out a figure that is 0.
++pub(crate) fn figures() -> Vec<(&'static str, u64, bool)> {
++    let mut out: Vec<(&'static str, u64, bool)> = Vec::with_capacity(128);
++    let mut count = |name: &'static str, value: u64| out.push((name, sane(value), false));
++
++    // C1: the copies of title memory, by kind and by size.
++    let (kinds, sizes, on_line) = crate::shadow::copies_by_kind();
++    const KINDS: [[&str; 3]; crate::shadow::COPY_KINDS] = [
++        ["buffer objects' copies", "buffer objects' copies, bytes copied", "buffer objects' copies, bytes on 64 KiB"],
++        ["taken buffers' copies", "taken buffers' copies, bytes copied", "taken buffers' copies, bytes on 64 KiB"],
++        [
++            "other copies of memory the GPU owns",
++            "other copies of memory the GPU owns, bytes copied",
++            "other copies of memory the GPU owns, bytes on 64 KiB",
++        ],
++        [
++            "mirrored copies of title buffers",
++            "mirrored copies of title buffers, bytes copied",
++            "mirrored copies of title buffers, bytes on 64 KiB",
++        ],
++        [
++            "windows of title memory outside buffers",
++            "windows of title memory outside buffers, bytes copied",
++            "windows of title memory outside buffers, bytes on 64 KiB",
++        ],
++    ];
++    let mut bytes: Vec<(&'static str, u64)> = Vec::with_capacity(64);
++    for (names, kind) in KINDS.iter().zip(kinds) {
++        count(names[0], kind[0]);
++        bytes.push((names[1], kind[1]));
++        bytes.push((names[2], kind[2]));
++    }
++    let [copies, copied] = [0, 1].map(|i| crate::shadow::LIVE[i].load(Relaxed));
++    count("host copies of title memory alive, of every kind", copies);
++    bytes.push(("title memory all host copies copy, true bytes", copied));
++    let account = crate::hostmem::now();
++    let copies_pool = account.pools[crate::hostmem::Pool::Copies as usize];
++    bytes.push(("title memory copies' pool in the PC's memory", copies_pool[crate::hostmem::Place::Pc as usize]));
++    const SIZES: [&str; SIZE_CLASSES] = [
++        "copies of up to 4 KiB",
++        "copies of over 4 KiB up to 64 KiB",
++        "copies of over 64 KiB up to 1 MiB",
++        "copies of over 1 MiB",
++    ];
++    for (name, n) in SIZES.iter().zip(sizes) {
++        count(name, n);
++    }
++    count("buffer objects' copies of 64 KiB or more that start on a 64 KiB line", on_line[0]);
++    bytes.push(("buffer objects' copies of 64 KiB or more that start on a 64 KiB line, bytes", on_line[1]));
++
++    // C2: streamed pieces against the chunks that have memory for them,
++    // and what was kept as a piece, by reason (with the switch on).
++    let [pieces, piece_bytes, in_chunks] = crate::pieces::live();
++    let chunks = crate::sparse::held(crate::sparse::Class::Geometry);
++    count("streamed pieces alive", pieces);
++    bytes.push(("streamed pieces alive, bytes", piece_bytes));
++    bytes.push(("streamed pieces in chunked buffers, bytes", in_chunks));
++    bytes.push(("chunks with memory under streamed pieces, bytes", chunks));
++    bytes.push(("chunk memory no live streamed piece uses", chunks.saturating_sub(in_chunks)));
++    for (name, kept) in crate::direct::kept_bytes_figures() {
++        bytes.push((name, kept));
++    }
++
++    // C3: command allocators and host lists. (The retirement queue's
++    // length is in the line already: "retirement queue objects".)
++    for (name, n) in crate::allocators::figures() {
++        count(name, n);
++    }
++    count("host lists alive", crate::host::lists_alive());
++    let [idle, idle_bytes] = crate::list::idle_counts();
++    count("host lists idle", idle);
++    bytes.push(("upload memory the idle host lists keep", idle_bytes));
++
++    // C4: host pipelines made and held, and used in the last minute.
++    let [compute, compute_used, compute_never, graphics, graphics_used, graphics_never] =
++        crate::pipeline::made_counts(frame_a_minute_ago());
++    count("compute pipelines made and held", compute);
++    count("compute pipelines used in the last minute", compute_used);
++    count("compute pipelines made and never dispatched", compute_never);
++    count("graphics pipelines made and held", graphics);
++    count("graphics pipelines used in the last minute", graphics_used);
++    count("graphics pipelines made and never drawn with", graphics_never);
++
++    // C5: the texture objects' pool by class.
++    count("texture objects alive", TEXTURE_COUNT.load(Relaxed));
++    const CLASSES: [&str; TEXTURE_CLASSES] = [
++        "texture objects: render targets",
++        "texture objects: depth",
++        "texture objects: unordered access",
++        "texture objects: block-compressed with a full mip chain, no target or unordered access",
++        "texture objects: the rest",
++    ];
++    for (name, class) in CLASSES.iter().zip(&TEXTURE_BYTES) {
++        bytes.push((name, class.load(Relaxed)));
++    }
++
++    // C7: heaps by kind, the streamed textures' blocks, upload memory.
++    // (In the order of `crate::heaps::Kind`.)
++    const HEAPS: [[&str; 3]; 5] = [
++        ["heaps on the card", "heaps on the card, bytes", "heaps on the card, free bytes"],
++        ["upload heaps", "upload heaps, bytes", "upload heaps, free bytes"],
++        ["read-back heaps", "read-back heaps, bytes", "read-back heaps, free bytes"],
++        [
++            "shared heaps in the PC's memory",
++            "shared heaps in the PC's memory, bytes",
++            "shared heaps in the PC's memory, free bytes",
++        ],
++        [
++            "fixed tile heaps on the card",
++            "fixed tile heaps on the card, bytes",
++            "fixed tile heaps on the card, free bytes",
++        ],
++    ];
++    let by_kind: [[u64; 3]; 5] = crate::heaps::by_kind();
++    for (names, [heaps, size, free]) in HEAPS.iter().zip(by_kind) {
++        count(names[0], heaps);
++        bytes.push((names[1], size));
++        bytes.push((names[2], free));
++    }
++    if let Some([blocks, pooled, ..]) = crate::texheap::blocks() {
++        count("streamed textures' blocks", blocks);
++        bytes.push(("streamed textures' blocks, bytes", pooled));
++    }
++    let objects = |pool: crate::hostmem::Pool| crate::hostmem::objects(pool, crate::hostmem::Place::Pc);
++    count("upload and staging buffers alive", objects(crate::hostmem::Pool::Upload));
++    count("read-back buffers alive", objects(crate::hostmem::Pool::ReadBack));
++    let [arenas, spares, cut] = crate::texevents::arena_counts();
++    count("texture upload arenas held", arenas);
++    count("texture upload arenas spare", spares);
++    bytes.push(("texture upload arena in use, bytes cut", cut));
++    let [staging, staging_cut] = crate::staging::arena_counts();
++    count("staging arenas alive", staging);
++    bytes.push(("staging arenas, bytes cut", staging_cut));
++    bytes.push(("pieces' upload arena, bytes cut", crate::pieces::upload_cut()));
++
++    // C6 and C8: of a sample of committed pages, how many are in the PC's
++    // RAM and how many the write watch holds as written; and what that
++    // makes of the ranges' committed bytes.
++    let [arena, heap] = pages();
++    let arena_bytes = crate::pager::committed_bytes();
++    // (The line leaves a 0 out: with pages sampled and no failure said, a
++    // figure that is missing is "none of them".)
++    count("streamed arena pages sampled", arena.committed);
++    if arena.resident_read {
++        count("streamed arena pages sampled, in RAM", arena.resident);
++        bytes.push(("the streamed arena in RAM, by the sample", estimate(arena_bytes, arena.resident, arena.committed)));
++    }
++    if arena.written_read {
++        count("streamed arena pages sampled, written by the write watch", arena.written);
++        bytes.push((
++            "the streamed arena written by the write watch, by the sample",
++            estimate(arena_bytes, arena.written, arena.committed),
++        ));
++    }
++    count("write-combined heap pages sampled", heap.committed);
++    let heap_bytes = crate::wcdemand::committed_bytes();
++    bytes.push(("the write-combined heap committed", heap_bytes));
++    if heap.resident_read {
++        count("write-combined heap pages sampled, in RAM", heap.resident);
++        bytes.push(("the write-combined heap in RAM, by the sample", estimate(heap_bytes, heap.resident, heap.committed)));
++    }
++    count("page samples whose RAM query failed", arena.failed + heap.failed);
++    count("page samples whose write-watch read failed", arena.watch_failed);
++
++    // Requests of the title's answered with nothing, since the start.
++    const NULLED: [&str; 3] = [
++        "XMemVirtualAlloc answered NULL",
++        "XMemAllocDefault answered NULL",
++        "streamed resource maps refused",
++    ];
++    for (name, n) in NULLED.iter().zip(&NULLS) {
++        count(name, n.load(Relaxed));
++    }
++
++    out.extend(bytes.into_iter().map(|(name, value)| (name, sane(value), true)));
++    out
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn f76_size_classes_meet_at_4_kib_64_kib_and_1_mib() {
++        for (len, class) in [
++            (0, 0),
++            (1, 0),
++            (4096, 0),
++            (4097, 1),
++            (65536, 1),
++            (65537, 2),
++            (1 << 20, 2),
++            ((1 << 20) + 1, 3),
++            (u64::MAX, 3),
++        ] {
++            assert_eq!(size_class(len), class, "{len}");
++            assert!(size_class(len) < SIZE_CLASSES);
++        }
++    }
++
++    #[test]
++    fn f76_a_copy_is_on_the_line_only_from_64_kib_and_on_a_64_kib_start() {
++        assert!(on_line(0x1_0000, 0x1_0000));
++        assert!(on_line(0x7ff0_0000, 0x12_3456));
++        assert!(!on_line(0x1_0000, 0xffff));
++        assert!(!on_line(0x1_1000, 0x10_0000));
++        assert!(!on_line(0x1_0001, 0x10_0000));
++        assert!(!on_line(0, 0));
++    }
++
++    #[test]
++    fn f76_a_count_taken_from_never_goes_under_zero() {
++        let a = AtomicU64::new(5);
++        take(&a, 3);
++        assert_eq!(a.load(Relaxed), 2);
++        take(&a, 3);
++        assert_eq!(a.load(Relaxed), 0);
++        take(&a, u64::MAX);
++        assert_eq!(a.load(Relaxed), 0);
++        assert_eq!(sane(u64::MAX - 7), 0);
++        assert_eq!(sane(647 << 20), 647 << 20);
++    }
++
++    #[test]
++    fn f76_nulls_are_said_twenty_times_and_then_each_hundredth() {
++        let said: Vec<u64> = (1..=450).filter(|&n| said_at(n)).collect();
++        let mut expected: Vec<u64> = (1..=20).collect();
++        expected.extend([100, 200, 300, 400]);
++        assert_eq!(said, expected);
++    }
++
++    #[test]
++    fn f76_block_compressed_formats_are_bc1_to_bc7() {
++        // BC1 typeless 70 to BC5 signed 84, BC6H typeless 94 to BC7 sRGB 99.
++        for format in [70, 71, 72, 77, 80, 83, 84, 94, 95, 96, 97, 98, 99] {
++            assert!(block_compressed(format), "{format}");
++        }
++        // R8G8B8A8 28, B5G6R5 85, B8G8R8A8 87 to 93, the formats past BC7, D32 40.
++        for format in [0, 2, 10, 28, 40, 69, 85, 87, 91, 93, 100, 115] {
++            assert!(!block_compressed(format), "{format}");
++        }
++    }
++
++    #[test]
++    fn f76_a_full_chain_ends_at_four_texels_or_under() {
++        // 4096: 13 levels to 1 by 1, 11 to 4 by 4.
++        assert!(full_chain(4096, 4096, 13));
++        assert!(full_chain(4096, 4096, 11));
++        assert!(!full_chain(4096, 4096, 10));
++        assert!(!full_chain(4096, 4096, 1));
++        // The longer side counts.
++        assert!(full_chain(2048, 512, 10));
++        assert!(!full_chain(2048, 512, 9));
++        assert!(full_chain(512, 2048, 10));
++        // One level is no chain, however small; no levels, none.
++        assert!(!full_chain(4, 4, 1));
++        assert!(!full_chain(4, 4, 0));
++        assert!(full_chain(8, 8, 2));
++        // More levels than the size has: still full, and no overflow.
++        assert!(full_chain(16, 16, 200));
++    }
++
++    #[test]
++    fn f76_texture_classes_go_by_flag_first_then_format_and_chain() {
++        const BC7: u32 = 98;
++        const RGBA8: u32 = 28;
++        // Target, depth, unordered access, in that order of precedence.
++        assert_eq!(texture_class(TARGET, RGBA8, 640, 368, 1), 0);
++        assert_eq!(texture_class(TARGET | UNORDERED, RGBA8, 640, 368, 1), 0);
++        assert_eq!(texture_class(DEPTH, 40, 640, 368, 1), 1);
++        assert_eq!(texture_class(DEPTH | UNORDERED, 40, 640, 368, 1), 1);
++        assert_eq!(texture_class(UNORDERED, RGBA8, 640, 368, 1), 2);
++        // A block-compressed target or unordered-access texture is not the safe class.
++        assert_eq!(texture_class(TARGET, BC7, 1024, 1024, 11), 0);
++        assert_eq!(texture_class(UNORDERED, BC7, 1024, 1024, 11), 2);
++        // The safe class: block-compressed, a full chain, none of the flags.
++        assert_eq!(texture_class(0, BC7, 1024, 1024, 11), 3);
++        assert_eq!(texture_class(0, BC7, 1024, 1024, 9), 3);
++        // Other flags (deny shader resource 0x8, simultaneous access 0x20) do not matter.
++        assert_eq!(texture_class(0x20, BC7, 1024, 1024, 11), 3);
++        // The rest: one level, a short chain, or another format.
++        assert_eq!(texture_class(0, BC7, 1024, 1024, 1), 4);
++        assert_eq!(texture_class(0, BC7, 1024, 1024, 8), 4);
++        assert_eq!(texture_class(0, RGBA8, 1024, 1024, 11), 4);
++        for flags in 0..8 {
++            assert!(texture_class(flags, BC7, 256, 256, 9) < TEXTURE_CLASSES);
++        }
++    }
++
++    #[test]
++    fn f76_an_estimate_is_the_samples_share_of_the_bytes() {
++        assert_eq!(estimate(1600 << 20, 48, 192), 400 << 20);
++        assert_eq!(estimate(1600 << 20, 0, 192), 0);
++        assert_eq!(estimate(1600 << 20, 192, 192), 1600 << 20);
++        // An empty sample says nothing; a part over the whole is the whole.
++        assert_eq!(estimate(1600 << 20, 0, 0), 0);
++        assert_eq!(estimate(1600 << 20, 200, 192), 1600 << 20);
++        assert_eq!(estimate(u64::MAX, 1, 2), u64::MAX / 2);
++    }
++
++    #[test]
++    fn f76_the_generator_never_stops_at_zero_and_spreads_over_a_range() {
++        let mut seed = 0;
++        let mut hit = [0u32; 8];
++        for _ in 0..8000 {
++            let n = next(&mut seed);
++            assert_ne!(n, 0);
++            hit[(n % 8) as usize] += 1;
++        }
++        assert!(hit.iter().all(|&n| (800..1200).contains(&n)), "{hit:?}");
++    }
++}
+diff --git a/crates/larp-gpu/src/heaps.rs b/crates/larp-gpu/src/heaps.rs
+index 340e02e..5ccc150 100644
+--- a/crates/larp-gpu/src/heaps.rs
++++ b/crates/larp-gpu/src/heaps.rs
+@@ -873,6 +873,19 @@ pub(crate) fn counts() -> [u64; 5] {
+     ]
+ }
+ 
++/// F7 (f7.6 counters), for the session watch: by [`Kind`], the heaps held,
++/// their bytes and the bytes of them no piece takes. What is free in a
++/// kind's heaps is memory the host cannot give to anything else while one
++/// piece of each heap is taken. Under the table's lock, as [`counts`].
++pub(crate) fn by_kind() -> [[u64; 3]; KINDS] {
++    let pools = pools();
++    std::array::from_fn(|kind| {
++        pools[kind].heaps.iter().flatten().fold([0u64; 3], |[n, size, free], h| {
++            [n + 1, size.saturating_add(h.size), free.saturating_add(h.free_bytes)]
++        })
++    })
++}
++
+ pub(crate) fn trim_idle(card_pressure: bool, commit_pressure: bool, _now: u64) {
+     let mut retired = Vec::new();
+     {
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 2ca86f8..9f0ce9b 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -8109,6 +8109,10 @@ impl Host {
+         let before = private_bytes();
+         let list = self.make_list(open, compute);
+         LISTS[0].fetch_add(1, Ordering::Relaxed);
++        // F7 (f7.6 counters): alive until its drop.
++        if list.is_ok() {
++            F7_LISTS_ALIVE.fetch_add(1, Ordering::Relaxed);
++        }
+         // (May shrink while a list is made, on another thread's account:
+         // added as it is, the sum is what counts.)
+         #[cfg(feature = "diagnostics")]
+@@ -12613,9 +12617,22 @@ impl Host {
+ impl Drop for HostList {
+     fn drop(&mut self) {
+         self.finish_pending_close();
++        // F7 (f7.6 counters): no longer alive.
++        crate::f7count::take(&F7_LISTS_ALIVE, 1);
+     }
+ }
+ 
++/// F7 (f7.6 counters): host lists alive, each with its prelude's and its
++/// copy-back's lists and what it keeps for its commands: made
++/// ([`Host::new_list`] and its kin) and not dropped. Those kept idle for
++/// reuse are among them (`crate::list` `idle_counts`).
++static F7_LISTS_ALIVE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++
++/// F7 (f7.6 counters), for the session watch: [`F7_LISTS_ALIVE`].
++pub(crate) fn lists_alive() -> u64 {
++    F7_LISTS_ALIVE.load(Ordering::Relaxed)
++}
++
+ impl HostList {
+     /// The timestamp heap and its read-back buffer (diagnostics, timing on).
+     #[cfg(feature = "diagnostics")]
+@@ -16140,6 +16157,8 @@ impl Meter {
+         crate::overlay::perf::second(card_clock_line(frames, ms), copy_mb);
+         crate::hostmem::second();
+         crate::sessionwatch::second(elapsed.as_secs_f64(), fps, gpu, draws);
++        // F7 (f7.6 counters): the line of the largest texture objects, when due.
++        crate::f7count::second(draws);
+         crate::heaps::second();
+         crate::heapfeed::line(frames);
+         crate::shadow::object_direct_line(frames);
+diff --git a/crates/larp-gpu/src/hostmem.rs b/crates/larp-gpu/src/hostmem.rs
+index b3d6572..f417a47 100644
+--- a/crates/larp-gpu/src/hostmem.rs
++++ b/crates/larp-gpu/src/hostmem.rs
+@@ -191,7 +191,14 @@ pub(crate) fn committed(pool: Pool, heap: &D3D12_HEAP_PROPERTIES, resource: &ID3
+         // SAFETY: a plain query on a live device.
+         unsafe { host.device.GetResourceAllocationInfo(0, &[desc]).SizeInBytes }
+     };
+-    tag(resource, pool, place_of(heap), bytes);
++    // F7 (f7.6 counters): a texture of the texture objects' pool is noted
++    // with its shape until the host destroys it (`crate::f7count`).
++    let texture = if pool == Pool::Textures && desc.Dimension != D3D12_RESOURCE_DIMENSION_BUFFER {
++        crate::f7count::texture_made(&desc, bytes)
++    } else {
++        0
++    };
++    tag(resource, pool, place_of(heap), bytes, texture);
+ }
+ 
+ /// `heap`, made for `pool` and used whole by it, is counted into it until
+@@ -199,7 +206,7 @@ pub(crate) fn committed(pool: Pool, heap: &D3D12_HEAP_PROPERTIES, resource: &ID3
+ pub(crate) fn heap(pool: Pool, heap: &ID3D12Heap) {
+     // SAFETY: a plain query of a live heap.
+     let desc = unsafe { heap.GetDesc() };
+-    tag(heap, pool, place_of(&desc.Properties), desc.SizeInBytes);
++    tag(heap, pool, place_of(&desc.Properties), desc.SizeInBytes, 0);
+ }
+ 
+ /// A heap of `crate::heaps`' of `bytes` was made at `place`;
+@@ -218,17 +225,36 @@ pub(crate) fn heap_of_pieces_gone(place: Place, bytes: u64) {
+ pub(crate) fn piece(pool: Pool, place: Place, bytes: u64) {
+     add(pool, place, bytes);
+     IN_HEAPS[place as usize].fetch_add(bytes, Ordering::Relaxed);
++    // F7 (f7.6 counters): one more object of the pool alive.
++    OBJECTS[pool as usize][place as usize].fetch_add(1, Ordering::Relaxed);
+ }
+ 
+ /// A piece [`piece`] counted was given back.
+ pub(crate) fn piece_back(pool: Pool, place: Place, bytes: u64) {
+     sub(pool as usize, place as usize, bytes);
+     IN_HEAPS[place as usize].fetch_sub(bytes, Ordering::Relaxed);
++    // F7 (f7.6 counters): one object of the pool fewer.
++    crate::f7count::take(&OBJECTS[pool as usize][place as usize], 1);
++}
++
++/// F7 (f7.6 counters): the objects counted alive by pool and place (a
++/// committed resource or a heap used whole each, [`tag`]; a piece of a
++/// heap of `crate::heaps`' each, [`piece`]), beside [`BYTES`]: how many
++/// buffers the upload and read-back pools' bytes are.
++static OBJECTS: [[AtomicU64; 2]; N] = [const { [const { AtomicU64::new(0) }; 2] }; N];
++
++/// F7 (f7.6 counters), for the session watch: [`OBJECTS`] of `pool` at
++/// `place`.
++pub(crate) fn objects(pool: Pool, place: Place) -> u64 {
++    OBJECTS[pool as usize][place as usize].load(Ordering::Relaxed)
+ }
+ 
+ /// Counts `bytes` at `place` into `pool` until the host destroys `object`.
+-fn tag(object: &ID3D12Object, pool: Pool, place: Place, bytes: u64) {
+-    let tag = Box::into_raw(Box::new(Tag { methods: &METHODS, refs: AtomicU32::new(1), pool, place, bytes }));
++/// `texture`: its number in `crate::f7count`'s table of texture objects,
++/// taken out with it; 0 for none.
++fn tag(object: &ID3D12Object, pool: Pool, place: Place, bytes: u64, texture: u64) {
++    let tag = Box::into_raw(Box::new(Tag { methods: &METHODS, refs: AtomicU32::new(1), pool, place, bytes, texture }));
++    OBJECTS[pool as usize][place as usize].fetch_add(1, Ordering::Relaxed);
+     // SAFETY: a COM object of ours, its first field its method table; the
+     // `IUnknown` made here owns the reference it was made with.
+     let unknown = unsafe { IUnknown::from_raw(tag.cast()) };
+@@ -254,6 +280,9 @@ struct Tag {
+     pool: Pool,
+     place: Place,
+     bytes: u64,
++    /// F7 (f7.6 counters): the object's number among the texture objects
++    /// (`crate::f7count::texture_made`), 0 for none.
++    texture: u64,
+ }
+ 
+ #[repr(C)]
+@@ -297,6 +326,12 @@ impl Tag {
+             // SAFETY: the last reference: made by `Box::into_raw` in `tag`.
+             let tag = unsafe { Box::from_raw(this.cast::<Tag>()) };
+             sub(tag.pool as usize, tag.place as usize, tag.bytes);
++            // F7 (f7.6 counters): out of the objects' count and, a texture
++            // object, out of their table.
++            crate::f7count::take(&OBJECTS[tag.pool as usize][tag.place as usize], 1);
++            if tag.texture != 0 {
++                crate::f7count::texture_gone(tag.texture);
++            }
+         }
+         left
+     }
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 40d0645..dd3e934 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -123,6 +123,8 @@ mod renderopt;
+ mod rt;
+ mod sampler;
+ mod sessionwatch;
++// F7 (f7.6): what each megabyte is, for the session watch's minute line.
++pub mod f7count;
+ pub mod shader_cache;
+ pub mod shader_replace;
+ pub mod sharpen;
+diff --git a/crates/larp-gpu/src/list.rs b/crates/larp-gpu/src/list.rs
+index 6d3e9fd..8b88203 100644
+--- a/crates/larp-gpu/src/list.rs
++++ b/crates/larp-gpu/src/list.rs
+@@ -328,6 +328,20 @@ static IDLE_FULL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool:
+ /// larger allocations and 7 lists a frame were made).
+ const IDLE_MOST: (usize, u64) = (1024, 256 << 20);
+ 
++/// F7 (f7.6 counters), for the session watch: the host lists kept idle
++/// ([`IDLE`]) and the upload memory they keep between them. The pool is
++/// not waited for: where another thread has it, the figures stay as they
++/// were last read.
++pub(crate) fn idle_counts() -> [u64; 2] {
++    use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++    static LAST: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++    if let Ok(idle) = IDLE.try_lock() {
++        LAST[0].store((idle.0[0].len() + idle.0[1].len()) as u64, Relaxed);
++        LAST[1].store(idle.1, Relaxed);
++    }
++    std::array::from_fn(|i| LAST[i].load(Relaxed))
++}
++
+ /// Keep enough cleared draw states for the observed ~100-list gameplay load,
+ /// without inheriting the much larger host-list retention ceiling.
+ const SPARE_STATES_MOST: usize = 128;
+diff --git a/crates/larp-gpu/src/pager.rs b/crates/larp-gpu/src/pager.rs
+index 98787f3..a8518e3 100644
+--- a/crates/larp-gpu/src/pager.rs
++++ b/crates/larp-gpu/src/pager.rs
+@@ -1633,12 +1633,43 @@ pub unsafe fn alloc_map(map: *mut u8) -> bool {
+             true
+         }
+         Err(kind) => {
++            // F7 (f7.6 counters): the title is told false. Counted, and
++            // said the first 20 times and then every 100th.
++            if let Some(n) = crate::f7count::null_given(crate::f7count::Null::StreamedMap) {
++                // SAFETY: the caller's map, as above.
++                unsafe { refused_said(n, kind, map) };
++            }
+             backoff_refusal(kind);
+             false
+         }
+     }
+ }
+ 
++/// F7 (f7.6 counters): the line for a resource map [`alloc_map`] refused,
++/// the `n`th since the start: what it asked for, why it was refused, and
++/// the thread's last system error (of a commit the host refused; whatever
++/// set it last where the budget or the room refused). The error is put
++/// back as it was, so the title reads what it would have read.
++///
++/// # Safety
++/// As [`alloc_map`].
++unsafe fn refused_said(n: u64, kind: RefusalKind, map: *mut u8) {
++    use windows_sys::Win32::Foundation::{GetLastError, SetLastError};
++    // SAFETY: the thread's own value.
++    let error = unsafe { GetLastError() };
++    // SAFETY: the map's header and chunks, by the contract.
++    let (virtuals, physicals, bytes) = unsafe { (map.read(), map.add(1).read(), map_bytes(map)) };
++    tracing::warn!(
++        "streamed memory: a resource map is refused and the title told false ({n} since the start; the first 20 \
++         are said, then every 100th): {bytes} bytes asked in {virtuals} CPU and {physicals} GPU chunks, refused for \
++         {kind:?}; the arena has {} MB committed; the thread's last system error is {error} ({})",
++        COMMITTED.load(Relaxed) >> 20,
++        std::io::Error::from_raw_os_error(error as i32),
++    );
++    // SAFETY: the thread's own value, as it was.
++    unsafe { SetLastError(error) };
++}
++
+ /// The bytes a resource map asks for: its chunks' sizes together.
+ ///
+ /// # Safety
+diff --git a/crates/larp-gpu/src/pieces.rs b/crates/larp-gpu/src/pieces.rs
+index f65902e..12ca4bc 100644
+--- a/crates/larp-gpu/src/pieces.rs
++++ b/crates/larp-gpu/src/pieces.rs
+@@ -297,6 +297,31 @@ struct State {
+ unsafe impl Send for State {}
+ 
+ static STATE: Mutex<Option<State>> = Mutex::new(None);
++/// F7 (f7.6 counters): the pieces alive, their bytes (on 256), and of those
++/// the bytes of the pieces that lie in a large buffer whose memory is
++/// mapped in chunks (a piece with a span). Counted where a piece enters
++/// the table and where it leaves it ([`State::release`]): a piece released
++/// keeps its chunks until the submissions started before have finished, so
++/// the chunks' bytes (`crate::sparse::held`) run a little ahead of these.
++static LIVE: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++/// F7 (f7.6 counters): the bytes cut from the current upload buffer of
++/// [`UPLOAD`] bytes, as the table's lock last showed them ([`upload_cut`]).
++static UPLOAD_CUT: AtomicU64 = AtomicU64::new(0);
++
++/// F7 (f7.6 counters), for the session watch: [`LIVE`].
++pub(crate) fn live() -> [u64; 3] {
++    std::array::from_fn(|i| LIVE[i].load(Relaxed))
++}
++
++/// F7 (f7.6 counters), for the session watch: the bytes cut from the
++/// current upload buffer. The table is not waited for: where another
++/// thread has it, the figure stays as it was last read.
++pub(crate) fn upload_cut() -> u64 {
++    if let Ok(state) = STATE.try_lock() {
++        UPLOAD_CUT.store(state.as_ref().and_then(|s| s.upload.as_ref()).map_or(0, |u| u.used), Relaxed);
++    }
++    UPLOAD_CUT.load(Relaxed)
++}
+ /// Signalled when a submission took what waited.
+ static DRAINED: Condvar = Condvar::new();
+ 
+@@ -497,6 +522,12 @@ impl State {
+     /// (`crate::descriptor::stage::left`).
+     fn release(&mut self, address: u64) {
+         let Some(p) = self.pieces.remove(&address) else { return };
++        // F7 (f7.6 counters): out of the live pieces' counts.
++        crate::f7count::take(&LIVE[0], 1);
++        crate::f7count::take(&LIVE[1], p.len);
++        if p.span.is_some() {
++            crate::f7count::take(&LIVE[2], p.len);
++        }
+         crate::descriptor::stage::left(address, address + p.len.max(1));
+         for part in p.system / REACH..=(p.system + p.used.max(1) - 1) / REACH {
+             if let Some(there) = self.by_system.get_mut(&part) {
+@@ -731,6 +762,12 @@ pub fn make(object: usize, vtable: usize, system: usize, len: usize, bind: u16)
+             return None;
+         };
+         let address = slot_address(slot) + offset;
++        // F7 (f7.6 counters): into the live pieces' counts.
++        LIVE[0].fetch_add(1, Relaxed);
++        LIVE[1].fetch_add(plen, Relaxed);
++        if span.is_some() {
++            LIVE[2].fetch_add(plen, Relaxed);
++        }
+         s.next_id += 1;
+         let id = s.next_id;
+         s.pieces.insert(
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 847c34e..77f04ed 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -216,6 +216,12 @@ pub(crate) fn cache_counts() -> (u64, u64) {
+     make::cache_counts()
+ }
+ 
++/// F7 (f7.6 counters), for the session watch: the host pipelines made and
++/// held (`make::made_counts`).
++pub(crate) fn made_counts(since: u64) -> [u64; 6] {
++    make::made_counts(since)
++}
++
+ /// Whether translated DXIL blobs are shed once warmup finishes (default on;
+ /// `LARP_SHED_DXIL=0` disables). Ported from DarlingLucia `03ad2d8`.
+ fn shed_dxil_enabled_from(val: Option<&str>) -> bool {
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 606e7c8..83b7714 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -1393,6 +1393,34 @@ pub(super) fn cache_counts() -> (u64, u64) {
+     })
+ }
+ 
++/// F7 (f7.6 counters): of the title's pipelines, those whose host pipeline
++/// is made and held now, compute then graphics, and of each how many a
++/// draw or dispatch used in frame `since` or later ([`note_use`]) and how
++/// many none ever asked for: `[compute, used, never, graphics, used,
++/// never]`. A compute pipeline is made and kept at its creation, used or
++/// not ([`preload_on_creation`]); what the world never dispatches of them
++/// is what making them at the first dispatch would leave unmade. One pass
++/// under the table's lock, as [`cache_counts`] makes each minute.
++pub(super) fn made_counts(since: u64) -> [u64; 6] {
++    let shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
++    let mut out = [0u64; 6];
++    for p in shared.iter().flat_map(|map| map.values()) {
++        if !matches!(p.made.get(), Some(Some(_))) {
++            continue;
++        }
++        let at = if p.computes() { 0 } else { 3 };
++        let used = p.last_used.load(Ordering::Relaxed);
++        out[at] += 1;
++        if used != 0 && used >= since {
++            out[at + 1] += 1;
++        }
++        if p.asked.load(Ordering::Relaxed) == u64::MAX {
++            out[at + 2] += 1;
++        }
++    }
++    out
++}
++
+ /// The one pipeline with `p`'s key.
+ pub(crate) fn shared(p: Pending) -> Arc<Pending> {
+     let mut shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
+diff --git a/crates/larp-gpu/src/sessionwatch.rs b/crates/larp-gpu/src/sessionwatch.rs
+index 5664906..bc0937d 100644
+--- a/crates/larp-gpu/src/sessionwatch.rs
++++ b/crates/larp-gpu/src/sessionwatch.rs
+@@ -490,6 +490,14 @@ fn figures() -> Vec<Figure> {
+     for (name, count) in crate::backpressure::counts() {
+         out.push(Figure::count(name, count));
+     }
++    // F7 (f7.6 counters): what each megabyte is (`crate::f7count`): copies
++    // by kind and size, streamed pieces against their chunks, command
++    // allocators and lists, pipelines made and used, texture objects by
++    // class, heaps by kind, a sample of pages in RAM and written, requests
++    // answered with nothing. Counters only; a figure that is 0 is left out.
++    for (name, value, bytes) in crate::f7count::figures() {
++        out.push(if bytes { Figure::bytes(name, value) } else { Figure::count(name, value) });
++    }
+     out
+ }
+ 
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 8c93238..06dd263 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -2141,6 +2141,83 @@ pub(crate) fn uploaded_copies() -> [u64; 2] {
+     std::array::from_fn(|i| UPLOADED_LIVE[i].load(Ordering::Relaxed))
+ }
+ 
++/// F7 (f7.6 counters): how many kinds [`KIND_LIVE`] tells apart: buffer
++/// objects' copies, taken buffers', the other copies of memory the GPU
++/// owns, mirrored copies of title buffers, windows outside buffers (the
++/// GPU's and mirrored ones).
++pub(crate) const COPY_KINDS: usize = 5;
++
++/// F7 (f7.6 counters): the copies that have a buffer of their own, by kind:
++/// how many, the bytes of title memory they copy (their true lengths) and
++/// their buffers' bytes (the length on 64 KiB). Not the fed heap, title
++/// memory in place or the buffers of pieces. A kind's two byte counts apart
++/// are what its rounding to 64 KiB takes.
++static KIND_LIVE: [[AtomicU64; 3]; COPY_KINDS] = [const { [const { AtomicU64::new(0) }; 3] }; COPY_KINDS];
++/// F7 (f7.6 counters): the same copies by true length
++/// (`crate::f7count::size_class`: to 4 KiB, to 64 KiB, to 1 MiB, above).
++static SIZE_LIVE: [AtomicU64; crate::f7count::SIZE_CLASSES] =
++    [const { AtomicU64::new(0) }; crate::f7count::SIZE_CLASSES];
++/// F7 (f7.6 counters): of the buffer objects' copies, those of at least
++/// 64 KiB that start on a 64 KiB line (what a heap could be opened over in
++/// place, `crate::direct`'s `span`): how many, and the bytes they copy.
++static UPLOADED_ON_LINE: [AtomicU64; 2] = [const { AtomicU64::new(0) }; 2];
++
++/// F7 (f7.6 counters), for the session watch: [`KIND_LIVE`], [`SIZE_LIVE`]
++/// and [`UPLOADED_ON_LINE`].
++pub(crate) fn copies_by_kind() -> ([[u64; 3]; COPY_KINDS], [u64; crate::f7count::SIZE_CLASSES], [u64; 2]) {
++    let load = |a: &AtomicU64| a.load(Ordering::Relaxed);
++    (
++        std::array::from_fn(|k| std::array::from_fn(|i| load(&KIND_LIVE[k][i]))),
++        std::array::from_fn(|i| load(&SIZE_LIVE[i])),
++        std::array::from_fn(|i| load(&UPLOADED_ON_LINE[i])),
++    )
++}
++
++impl Shadow {
++    /// F7 (f7.6 counters): the row of [`KIND_LIVE`] this copy is counted
++    /// in, by fields its maker sets before the copy leaves it and nothing
++    /// changes afterwards; `None` for what is not counted there.
++    fn counted_kind(&self) -> Option<usize> {
++        if self.pieces || self.fed || self.direct.is_some() {
++            return None;
++        }
++        Some(if self.uploaded.is_some() {
++            0
++        } else if self.window {
++            4
++        } else if !self.owned {
++            3
++        } else if self.taken {
++            1
++        } else {
++            2
++        })
++    }
++
++    /// F7 (f7.6 counters): counts this copy into (`made`) or out of
++    /// [`KIND_LIVE`], [`SIZE_LIVE`] and [`UPLOADED_ON_LINE`]: once by its
++    /// maker, with its fields set, and once by its drop. A few relaxed
++    /// atomics where a copy is made and let go; nothing on a draw.
++    fn count_kind(&self, made: bool) {
++        let Some(kind) = self.counted_kind() else { return };
++        let count = |a: &AtomicU64, n: u64| {
++            if made {
++                a.fetch_add(n, Ordering::Relaxed);
++            } else {
++                crate::f7count::take(a, n);
++            }
++        };
++        count(&KIND_LIVE[kind][0], 1);
++        count(&KIND_LIVE[kind][1], self.len);
++        count(&KIND_LIVE[kind][2], self.len.next_multiple_of(1 << 16));
++        count(&SIZE_LIVE[crate::f7count::size_class(self.len)], 1);
++        if kind == 0 && crate::f7count::on_line(self.start, self.len) {
++            count(&UPLOADED_ON_LINE[0], 1);
++            count(&UPLOADED_ON_LINE[1], self.len);
++        }
++    }
++}
++
+ /// F7: copies that are title memory in place ([`Shadow::direct_copy`]):
+ /// how many, their buffers' bytes, and how many are windows outside buffers.
+ /// Not among [`OWNED_LIVE`], nor the small copies.
+@@ -2197,6 +2274,8 @@ impl Drop for Shadow {
+         }
+         LIVE[0].fetch_sub(1, Ordering::Relaxed);
+         LIVE[1].fetch_sub(self.len, Ordering::Relaxed);
++        // F7 (f7.6 counters): out of its kind's and its size's counts.
++        self.count_kind(false);
+         let window = self.window;
+         if self.mapped {
+             MAPPED[0].fetch_sub(self.len, Ordering::Relaxed);
+@@ -2764,6 +2843,8 @@ impl Shadow {
+             TAKEN_LIVE[1].fetch_add(size, Ordering::Relaxed);
+             shadow.readback = crate::copyback::readbacks::of(start as usize, len as usize);
+         }
++        // F7 (f7.6 counters): by kind (taken, the GPU's, a window) and size.
++        shadow.count_kind(true);
+         tracing::trace!(
+             start = format_args!("{start:#x}"),
+             len,
+@@ -3178,6 +3259,8 @@ impl Shadow {
+         shadow.slab = slab;
+         UPLOADED_LIVE[0].fetch_add(1, Ordering::Relaxed);
+         UPLOADED_LIVE[1].fetch_add(size, Ordering::Relaxed);
++        // F7 (f7.6 counters): by kind (a buffer object's) and size.
++        shadow.count_kind(true);
+         Some(shadow)
+     }
+ 
+@@ -6219,6 +6302,8 @@ fn mirrored(start: u64, len: u64, card_only: bool) -> Option<Shadow> {
+     if spilled {
+         shadow.place.spilled();
+     }
++    // F7 (f7.6 counters): by kind (a mirrored copy) and size.
++    shadow.count_kind(true);
+     Some(shadow)
+ }
+ 
+@@ -6881,6 +6966,8 @@ fn window_mirror(start: u64, len: u64, card_only: bool) -> Option<Shadow> {
+     if spilled {
+         shadow.place.spilled();
+     }
++    // F7 (f7.6 counters): by kind (a window) and size.
++    shadow.count_kind(true);
+     Some(shadow)
+ }
+ 
+diff --git a/crates/larp-gpu/src/sparse.rs b/crates/larp-gpu/src/sparse.rs
+index 51fe04b..8426827 100644
+--- a/crates/larp-gpu/src/sparse.rs
++++ b/crates/larp-gpu/src/sparse.rs
+@@ -629,6 +629,13 @@ fn update(queue: &ID3D12CommandQueue, ops: &mut [Op]) {
+     }
+ }
+ 
++/// F7 (f7.6 counters), for the session watch: the bytes of `class`'s
++/// chunks that have memory now ([`HELD`]: chunks a span holds or that are
++/// still mapped). One load.
++pub(crate) fn held(class: Class) -> u64 {
++    HELD[class as usize].load(Ordering::Relaxed)
++}
++
+ /// A class's counts for the ray-tracing report.
+ #[cfg(feature = "diagnostics")]
+ pub(crate) struct Counts {
+diff --git a/crates/larp-gpu/src/staging.rs b/crates/larp-gpu/src/staging.rs
+index 1d44b18..b88232e 100644
+--- a/crates/larp-gpu/src/staging.rs
++++ b/crates/larp-gpu/src/staging.rs
+@@ -36,6 +36,17 @@ const ARENA_PIECE_MOST: u64 = 4 << 20;
+ const MAX_IDLE_ARENAS: usize = 4;
+ const IDLE_MS: u64 = 5_000;
+ 
++/// F7 (f7.6 counters): over every user's [`Staging`], the arenas alive and
++/// the bytes cut from them since each was last started. Counted where an
++/// arena is added, cut from, started again and released; the users' locks
++/// are not asked.
++static F7_ARENAS: [std::sync::atomic::AtomicU64; 2] = [const { std::sync::atomic::AtomicU64::new(0) }; 2];
++
++/// F7 (f7.6 counters), for the session watch: [`F7_ARENAS`].
++pub(crate) fn arena_counts() -> [u64; 2] {
++    std::array::from_fn(|i| F7_ARENAS[i].load(std::sync::atomic::Ordering::Relaxed))
++}
++
+ /// Upload memory cut for one upload: the CPU writes the piece, and the
+ /// copy of the submission that takes it reads it.
+ pub(crate) struct Piece {
+@@ -118,6 +129,9 @@ impl<B> Staging<B> {
+             };
+             if arena.usage.reusable(finished) {
+                 if pressure || arena.usage.expired(finished, now) || idle >= MAX_IDLE_ARENAS {
++                    // F7 (f7.6 counters): out of the arenas' counts.
++                    crate::f7count::take(&F7_ARENAS[0], 1);
++                    crate::f7count::take(&F7_ARENAS[1], arena.used);
+                     released.push(slot.take().unwrap().buffer);
+                 } else {
+                     idle += 1;
+@@ -165,6 +179,8 @@ impl Staging {
+             let Some(i) = free else {
+                 return Err(want(false));
+             };
++            // F7 (f7.6 counters): what was cut from it is cut no more.
++            crate::f7count::take(&F7_ARENAS[1], self.arenas[i].as_ref().map_or(0, |a| a.used));
+             self.arenas[i].as_mut().unwrap().used = 0;
+             self.current = Some(i);
+         }
+@@ -190,6 +206,8 @@ impl Staging {
+             return Err(made);
+         }
+         let arena = Some(Arena { buffer: made.buffer, data: made.data, used: 0, usage: Usage::default() });
++        // F7 (f7.6 counters): one more arena alive.
++        F7_ARENAS[0].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+         let i = self.arenas.iter().position(Option::is_none).unwrap_or(self.arenas.len());
+         if i == self.arenas.len() {
+             self.arenas.push(arena);
+@@ -232,6 +250,8 @@ impl Staging {
+         let a = self.arenas[i].as_mut().unwrap();
+         let at = a.used;
+         a.used += piece;
++        // F7 (f7.6 counters): cut from an arena.
++        F7_ARENAS[1].fetch_add(piece, std::sync::atomic::Ordering::Relaxed);
+         a.usage.waiting += 1;
+         a.usage.idle_since = None;
+         // SAFETY: inside the arena's mapping (`ARENA` bytes).
+diff --git a/crates/larp-gpu/src/texevents.rs b/crates/larp-gpu/src/texevents.rs
+index 6cf92cf..a624eee 100644
+--- a/crates/larp-gpu/src/texevents.rs
++++ b/crates/larp-gpu/src/texevents.rs
+@@ -1381,6 +1381,27 @@ impl Queue {
+ 
+ static QUEUE: Mutex<Option<Queue>> = Mutex::new(None);
+ 
++/// F7 (f7.6 counters), for the session watch: the arenas of [`ARENA`]
++/// bytes the queue holds (the one cut from, and the spares), how many of
++/// them are spares nothing was cut from yet, and the bytes cut from the
++/// one in use. An arena the queue has replaced lives on until the uploads
++/// cut from it have run, and is not among these. The queue is not waited
++/// for: where another thread has it, the figures stay as they were last
++/// read.
++pub(crate) fn arena_counts() -> [u64; 3] {
++    static LAST: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++    if let Ok(queue) = QUEUE.try_lock() {
++        let [held, spares, cut] = queue.as_ref().map_or([0; 3], |q| {
++            let spares = q.spares.len() as u64;
++            [spares + u64::from(q.arena.is_some()), spares, q.arena.as_ref().map_or(0, |a| a.used)]
++        });
++        LAST[0].store(held, Relaxed);
++        LAST[1].store(spares, Relaxed);
++        LAST[2].store(cut, Relaxed);
++    }
++    std::array::from_fn(|i| LAST[i].load(Relaxed))
++}
++
+ /// Spare arenas kept at most ([`Queue::spares`]): each holds 32 MiB of a
+ /// heap of upload memory.
+ const SPARES: usize = 2;
+diff --git a/crates/larp-gpu/src/wcdemand.rs b/crates/larp-gpu/src/wcdemand.rs
+index ca44cbc..f7e7985 100644
+--- a/crates/larp-gpu/src/wcdemand.rs
++++ b/crates/larp-gpu/src/wcdemand.rs
+@@ -203,6 +203,20 @@ pub(crate) fn figures() -> Option<([u64; 4], [f64; 4])> {
+     Some((std::array::from_fn(|i| COUNTS[i].load(Relaxed)), per_frame))
+ }
+ 
++/// F7 (f7.6 counters), for the session watch's sample of pages: the heap's
++/// reservation as (start, end); zeros while the heap is the title's own
++/// commit.
++pub(crate) fn range() -> (usize, usize) {
++    (RANGE[0].load(Relaxed), RANGE[1].load(Relaxed))
++}
++
++/// F7 (f7.6 counters), for the session watch: the bytes of the heap
++/// committed for live allocations now ([`COUNTS`]' first; a page two
++/// allocations share is counted for each).
++pub(crate) fn committed_bytes() -> u64 {
++    COUNTS[0].load(Relaxed)
++}
++
+ /// Installs the handler for an access of the heap outside a live
+ /// allocation, once.
+ fn install() {
+diff --git a/crates/larp-hle/src/modules/xmem.rs b/crates/larp-hle/src/modules/xmem.rs
+index ada00df..e3d5f90 100644
+--- a/crates/larp-hle/src/modules/xmem.rs
++++ b/crates/larp-hle/src/modules/xmem.rs
+@@ -16,6 +16,8 @@ use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
+ use windows_sys::Win32::Foundation::{
+     CloseHandle, ERROR_COMMITMENT_LIMIT, HANDLE, INVALID_HANDLE_VALUE,
+ };
++// F7 (f7.6 counters): for the lines of requests answered NULL.
++use windows_sys::Win32::Foundation::{GetLastError, SetLastError};
+ use windows_sys::Win32::System::Memory::{
+     CreateFileMappingW, MEM_ADDRESS_REQUIREMENTS, MEM_COMMIT, MEM_EXTENDED_PARAMETER,
+     MEM_PRESERVE_PLACEHOLDER, MEM_RELEASE, MEM_REPLACE_PLACEHOLDER, MEM_RESERVE,
+@@ -178,6 +180,25 @@ pub extern "system" fn XMemVirtualAlloc(
+             constrained.into(),
+         )
+     };
++    // F7 (f7.6 counters): NULL to the title is counted, and said the first
++    // 20 times and then every 100th, with what was asked and the host's
++    // error. The error is put back as it was: the title reads what it
++    // would have read.
++    if at.is_null() {
++        // SAFETY: the thread's own value, read before anything else runs.
++        let error = unsafe { GetLastError() };
++        if let Some(n) = larp_gpu::f7count::null_given(larp_gpu::f7count::Null::VirtualAlloc) {
++            tracing::warn!(
++                "XMemVirtualAlloc: the host gave no memory and the title is handed NULL ({n} since the start; the \
++                 first 20 are said, then every 100th): {size} bytes asked at {base:p}, type {asked_kind:#x} (to the \
++                 host {kind:#x}), XMem flags {flags:#x}, protection {asked_protect:#x} (to the host {protect:#x}), \
++                 addresses {lowest:#x} to {highest:#x}; the host's error is {error} ({})",
++                std::io::Error::from_raw_os_error(error as i32),
++            );
++        }
++        // SAFETY: the thread's own value, as it was.
++        unsafe { SetLastError(error) };
++    }
+     if base.is_null() {
+         tracing::debug!(
+             size,
+@@ -336,6 +357,7 @@ fn alloc_default(
+     register: impl FnOnce(usize, Layout) -> bool,
+ ) -> *mut c_void {
+     let Some(layout) = layout(size, attributes) else {
++        default_null_said(size, attributes, "its size and alignment make no layout");
+         return std::ptr::null_mut();
+     };
+     // shortcut: the host heap's addresses lie above 2^40, unlike the
+@@ -345,6 +367,7 @@ fn alloc_default(
+     // SAFETY: the layout has a non-zero size.
+     let block = unsafe { alloc(layout) };
+     if block.is_null() {
++        default_null_said(size, attributes, "the host's heap gave no block");
+         return block.cast();
+     }
+     // SAFETY: the block holds the alignment (at least the header) and then
+@@ -361,11 +384,31 @@ fn alloc_default(
+         // SAFETY: `block` came from `alloc(layout)` above and was never
+         // published.
+         unsafe { dealloc(block, layout) };
++        default_null_said(size, attributes, "no memory for the block's record");
+         return std::ptr::null_mut();
+     }
+     user.cast()
+ }
+ 
++/// F7 (f7.6 counters): `XMemAllocDefault`'s heap side hands the title
++/// NULL, for `why`: counted, and said the first 20 times and then every
++/// 100th, with what was asked and the thread's last system error (the
++/// heap's, where the heap set one). The error is put back as it was.
++fn default_null_said(size: usize, attributes: u64, why: &str) {
++    // SAFETY: the thread's own value, read before anything else runs.
++    let error = unsafe { GetLastError() };
++    if let Some(n) = larp_gpu::f7count::null_given(larp_gpu::f7count::Null::AllocDefault) {
++        tracing::warn!(
++            "XMemAllocDefault: the title is handed NULL ({n} since the start; the first 20 are said, then every \
++             100th): {size} bytes asked with attributes {attributes:#x}; {why}; the thread's last system error is \
++             {error} ({})",
++            std::io::Error::from_raw_os_error(error as i32),
++        );
++    }
++    // SAFETY: the thread's own value, as it was.
++    unsafe { SetLastError(error) };
++}
++
+ /// Frees what [`XMemAllocDefault`] returned, given the same attributes.
+ pub extern "system" fn XMemFreeDefault(address: *mut c_void, attributes: u64) {
+     if address.is_null() {
+-- 
+2.43.0
+

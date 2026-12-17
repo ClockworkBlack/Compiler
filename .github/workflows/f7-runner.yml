@@ -21,7 +21,7 @@ on:
     inputs:
       label:
         description: "a word for the build id and the prerelease (the program logs VODKA-BUILD-ID:v0.8.5-vodka-<label>)"
-        default: "f7.5"
+        default: "f7.6"
       publish_release:
         description: "Also attach vodka-legacy.exe to a prerelease of this repository, for a download on the phone"
         type: boolean
@@ -31,7 +31,7 @@ permissions:
   contents: write   # the prerelease, never a branch
 
 env:
-  LABEL: ${{ inputs.label || 'f7.5' }}
+  LABEL: ${{ inputs.label || 'f7.6' }}
   # cgz12345/vodka-legacy, the commit of its tag v0.8.5 ("Vodka 0.7.0 runtime")
   LEGACY_COMMIT: 2a724bba509957cdc76980daaeb6b5ef175f8706
   # skuza-oss/vodka: the scaffold (v0.5.5) and the target (v0.7.0) the fork's prepare script merges
@@ -113,6 +113,10 @@ jobs:
           # back-pressure, and that none of their variables changes the warm manifest's identity. No device is needed.
           cargo test --locked -p larp-gpu --lib -- direct::tests::direct_ heapfeed::in_place_tests::direct_ f7_p2_ f7_backpressure_ runtime_changes_reuse_entries_but_description_inputs_do_not
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Patches 0012 to 0019 (f7.6): the counters' rules, the four memory switches, the span's bounds, the GPU
+          # timer's sums, the split of a queue call and the walk switch's decision. No device is needed.
+          cargo test --locked -p larp-gpu --lib -- f76_ f7_6_ f7_drop_walks_ f7gputime:: f7submit:: sessionwatch::
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check and pack
         shell: bash
@@ -136,6 +140,15 @@ jobs:
           grep -a -c "direct: the GPU uses the fed graphics heap in place" out/vodka-legacy.exe
           grep -a -c "streamed pieces kept with the switch on" out/vodka-legacy.exe
           grep -a -c "in place: let go, still held" out/vodka-legacy.exe
+          # f7.6: 0012 (counters), 0013 (four memory switches), 0014 (the span), 0015 (the page sample's switch),
+          # 0016 to 0018 (GPU time by list and by queue call, the split), 0019 (the walk probe)
+          for name in LARP_F7_PC_HEAP_MB LARP_F7_ALLOC_KEEP LARP_F7_LAZY_COMPUTE LARP_F7_COPY_GRAIN_KB \
+                      LARP_F7_COPY_GRAIN_OWNED LARP_F7_DIRECT_SPAN LARP_F7_PAGE_SAMPLE LARP_F7_GPU_TIMES \
+                      LARP_F7_SUBMIT_LISTS LARP_F7_DROP_WALKS; do
+            grep -a -c "$name" out/vodka-legacy.exe
+          done
+          grep -a -c "what each megabyte is" out/vodka-legacy.exe
+          grep -a -c "GPU times: host lists take timestamps" out/vodka-legacy.exe
           cp compiler/kit/xbox-series/runner/patches/*.patch out/
           cp vl/full070.json out/SOURCE-LEDGER.json
           {

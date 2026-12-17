@@ -116,9 +116,47 @@ A second independent reading, of patches 0008 to 0010, again found no fault that
 
 **Could not be checked by reading:** anything at run time; whether the kernel accepts one import over the heap's many mappings; and whether Wine starting a child process after an import makes the game's next write land on a new page while the GPU keeps the old one (private memory only) [inferred, from how Linux copies pages on a fork].
 
+## Patch 0012: what each megabyte is, in the log (f7.6)
+
+No behaviour changes: counters only, so the next runs can say where memory goes before more is built on guesses. Once a minute, beside the existing line, a second line begins `session watch: minute N, what each megabyte is:`. A figure at 0 is left out.
+
+- **Copies of the game's memory** by kind (`buffer objects' copies`, `taken buffers' copies`, `other copies of memory the GPU owns`, `mirrored copies of title buffers`, `windows of title memory outside buffers`), each with its count, `bytes copied` and `their buffers' bytes`. The difference of the last two is what rounding each copy up to 64 KiB costs. Also by size (`copies of up to 4 KiB` to `copies of over 1 MiB`).
+- **Streamed pieces:** alive, their bytes, `chunk memory no live streamed piece uses`, and with `LARP_F7_DIRECT_PIECES` the bytes kept as pieces by reason.
+- **Command allocators and lists:** alive, free, made and reset, by kind; `oldest lease on a command allocator, frames`.
+- **Pipelines:** `compute pipelines made and held` against `made and never dispatched`, the same for graphics.
+- **Textures** by class: render targets, depth, unordered access, `block-compressed with a full mip chain`, the rest. The fourth is what a cap on the sharpest level could reach.
+- **Pages:** a thread of its own (`larp-f7-pages`) asks Windows about a fixed sample of pages every 50 s and estimates how much of the game's arena is in RAM. It touches no page. `LARP_F7_PAGE_SAMPLE=0` turns it off.
+
+## Patch 0013: four memory switches, all off until set (f7.6)
+
+- **`LARP_F7_ALLOC_KEEP=N`** (1 to 1024; try 8). Every 5 s, command allocators that are reset, free and were not taken since the last look are released beyond N of each kind. Without it none is ever released. Read: `command allocators alive` should fall after a load and stay flat; `released since the start` growing every minute means N is too small.
+- **`LARP_F7_PC_HEAP_MB=N`** (8 to 64; try 16). The heaps of upload, read-back and shared buffers in the PC's memory, and the three upload arenas, take that size instead of 64, 32, 32 and 16 MiB. Read: "upload, staging" in the memory line (144 MB at the menus [F7]) should fall; `PC buffers larger than a heap, committed since the start` should not climb every minute.
+- **`LARP_F7_LAZY_COMPUTE=1`.** The game's 2,680 compute pipelines [F7] are made at their first dispatch, not all at the start. The dispatch waits for its pipeline and is never dropped. It acts only where the game's watchdog is known to be fed; elsewhere it stays off and says so. Expect stalls at first use of effects; run it first on a warm cache. Read: `compute pipelines not yet made` starts near 2,680 and falls slowly.
+- **`LARP_F7_COPY_GRAIN_KB=N`** (1, 2, 4, 8, 16 or 32; try 4). A copy of one of the game's buffer objects is made its length plus 4 KiB on that grid, where before each was rounded up to 64 KiB: about 10,000 copies, most of them far smaller than 64 KiB, held 647 MB [F7]. It needs VKD3D-Proton to offer tight alignment (asked once; if it does not, nothing changes and one line says so) [doc]. Only copies with a buffer of their own are shortened. **`LARP_F7_COPY_GRAIN_OWNED=1`** adds the copies of memory the GPU itself writes; without it the line `rounding the smaller grid would save of the GPU's own` shows what it would be worth, at no risk. Read: `rounding saved against 64 KiB`, and "title memory copies" among the card's pools.
+
+## Patch 0014: streamed buffers off the 64 KiB line, in place (f7.6)
+
+**`LARP_F7_DIRECT_SPAN=1`**, with `LARP_F7_DIRECT` (1 or 2) and `LARP_F7_DIRECT_PIECES=1`. Patch 0009 serves a streamed buffer in place only when it starts on a 64 KiB line; in the run of 17 Dec 03:30 UTC that left 4,458 buffers as copies beside 3,567 in place [F7]. With this switch such a buffer is served through the 64 KiB lines that hold it. Two buffers that share a line cannot both have a heap, so the second keeps its copy (`spans refused: a heap open over part of the span`), and a span whose extra bytes are more than half the buffer is refused. **It may gain little, and it is the last switch to try.** Known gap: a neighbour buffer inside a span's extra bytes that shaders write is written in the game's memory itself, not in a copy.
+
+## Patch 0015: what a reading of 0012 to 0014 found (f7.6)
+
+Two independent readings, of what runs with nothing set and of each switch when on. Neither found a crash or corruption; neither ran anything. Fixed here: a warning that could write ten lines a second while the streamed budget is full; the page sample used new pages each pass, which made its figure jump by about 80 MB; the counters said 64 KiB for a shortened copy; `LARP_F7_LAZY_COMPUTE` could let the game's own 30 s watchdog fire where nothing feeds it; a span could pin more than it saved. The counters moved to a line of their own so the old line keeps its length.
+
+## Patches 0016 to 0018: where a frame's GPU time goes, and smaller queue calls (f7.6)
+
+**Why.** In the world one kernel submit a frame held nearly all the GPU time: about 750 ms on a cool phone, about 1,800 ms on a hot one, where it passed the kernel's 2 s limit and the GPU device was lost (the driver session's runs of 17 Dec 04:38 and 04:57 UTC [F7]). The frame line's "ms on the GPU" is not GPU time: it is how long the game's threads waited for their work to land.
+
+- **`LARP_F7_GPU_TIMES=1`.** Each list the runner sends takes timestamps of the GPU's clock where its work changes kind (another set of render targets, another compute program, one of the runner's own passes). Beside the frame line, every 5 s: ms a frame by kind (the game's draws, its compute, its copies, each of the runner's passes, unattributed), the three heaviest lists with their draws and dispatches, each queue call with the lists it carried and its time, and the frame's span from first to last timestamp. Times are between timestamps; the copy queue's lists take none. Timing costs frames: compare fps with and without before trusting absolute numbers.
+- **`LARP_CARD_TIMES=1`** is older and in every build (f7.5 too): the heaviest forty kinds by program and pipeline. On this phone trust it for compute programs and the runner's passes; its split of drawing by pipeline may be wrong, as the GPU renders in tiles.
+- **`LARP_F7_SUBMIT_LISTS=N`** (1 to 64; try 4). A queue call of more than N lists is sent as consecutive calls of at most N, in the same order, so one kernel submit no longer carries the whole frame. It cannot cut one heavy list: the timer's per-call line shows whether the long submit is many lists or one.
+
+## Patch 0019: a probe for six ray-tracing programs (f7.6)
+
+**`LARP_F7_DROP_WALKS=1`** drops the dispatches of the six programs the log names with "runs with its walks"; `=<hash>,<hash>` drops only those named. On this phone they walk nothing: every ray is translated as a miss (`rt_miss=true` in the log), so **this is not expected to help.** It only shows what those programs cost, one a run. Nothing is cleared, so shadows, reflections and indirect light may show old memory: not for playing.
+
 ## Build
 
-`.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it runs the patches' own tests (the loader's, the mapping counts, the pressure table, and for f7.5 the rules of memory in place, the smaller heaps and windows and the back-pressure: 65 or so, none needs a GPU) and checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`, and the f7.5 names from `LARP_F7_DIRECT` to `LARP_F7_DIRECT_HEAP_REMAP`); the label defaults to `f7.5`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.
+`.github/workflows/f7-runner.yml` (by hand, **publish_release** for a download on the phone). Start a publishing run at the branch's head and push no workflow change while it runs: on 16 Dec GitHub refused the release of a run whose commit was no longer the head after another workflow file changed (run 5), and allowed it from the head (run 6). It follows the fork's recipe: `cgz12345/vodka-legacy` at `2a724bba` (tag v0.8.5), whose `tools/prepare-vodka070-full.py` merges `skuza-oss/vodka` at `8c65543e` and `ad61e457` (v0.7.0) into source tree `42ed93a2`; the patches here with `git am`; AMD's FidelityFX headers by the fork's `tools/fetch-ffx.ps1`; `cargo build --locked --release -p larp` on `windows-2025`. Before the pack it runs the patches' own tests (the loader's, the mapping counts, the pressure table, for f7.5 the rules of memory in place, the smaller heaps and windows and the back-pressure, and for f7.6 the counters, the four switches, the span, the GPU timer, the split and the walk probe; none needs a GPU) and checks that the program holds its build id and each patch's switch name (`LARP_LAZY_ZERO`, `LARP_F7_MOST_DROP`, `LARP_F7_ALIAS_TILED_WINE`, `LARP_STREAM_TOTAL_CAP`, the f7.5 names from `LARP_F7_DIRECT` to `LARP_F7_DIRECT_HEAP_REMAP`, and the f7.6 names from `LARP_F7_PC_HEAP_MB` to `LARP_F7_DROP_WALKS`); the label defaults to `f7.6`. The prerelease carries the program, its SHA-256, the patch, the prepare script's ledger and `SOURCE.txt` (the commits): that is its Corresponding Source. The fork's other files (shader-replace, D3D12, FSR, XeSS) are not built, fetched or published here.
 
 ## On the phone
 
@@ -127,7 +165,7 @@ A second independent reading, of patches 0008 to 0010, again found no fault that
 3. Select `vodka-legacy.exe` › **Rename** › `vodka-legacy-stock.exe` (the way back).
 4. **Import…** › **Files… (pick several)** › the downloaded `vodka-legacy.exe`.
 5. The game's menu › **Environment…**: remove `WINE_F7_MEMFD` if it is still there (two runs with `0` ended sooner, not later).
-6. Play, then **Export AI Diagnostics…**. The first log line names the build: `VODKA-BUILD-ID:v0.8.5-vodka-f7.5` (f7.4, f7.3, f7.2 and f7.1 for the builds before).
+6. Play, then **Export AI Diagnostics…**. The first log line names the build: `VODKA-BUILD-ID:v0.8.5-vodka-f7.6` (f7.5 to f7.1 for the builds before).
 
 ### The first runs on f7.5
 
@@ -139,6 +177,25 @@ One change per run, each from a cool start and unplugged, each ending with **Exp
 4. **If a run shows wrong pictures, missing geometry or a crash it did not have before:** take that run's variable out first. Only if that does not help, go back to `vodka-legacy-stock.exe` (f7.4), on which the same driver ran before.
 
 What to look for is in each patch's section above ("How to read a run"). The saving does not show in the app's count of GPU memory; it shows on the `F7 mem` lines and in how long the run lasts.
+
+### The runs on f7.6
+
+The first start on a new runner is slower once (its list of warm pipelines is rebuilt): do not judge that start. One change per run, each from a cool start and unplugged (a hot start now loses the GPU device, not only the reading), each ending with **Export AI Diagnostics…**. Variables go in the game's menu › **Environment…**. Driver: Turnip **F7mem5**.
+
+1. **The timer first, alone: `LARP_F7_GPU_TIMES=1`.** Into the world, a minute there. It names what holds the GPU's 750 ms a frame; everything below about frame rate waits for it.
+2. **The two older suspects, one a run:** `LARP_GUARD_RT_DISPATCH=1` (bounds 21 lighting programs that may run from stale numbers), then `LARP_AMBIENT=0` (the runner's own stand-in lighting passes off). Unlike the `LARP_F7_` names, these two are part of the warm list's identity: the start after setting or removing one is slower once, while the list of pipelines is rebuilt.
+3. **Memory, largest first, one a run:**
+   - launch argument `--stream-budget 2200`, then `2000` (the game's own streamed pool; stop if a load has not ended after 60 s more than usual);
+   - `LARP_F7_COPY_GRAIN_KB=4`;
+   - `LARP_F7_ALLOC_KEEP=8`, in a run of its own, not together with the driver session's `VKD3D_F7_CMD_RECYCLE`, or neither can be read;
+   - `LARP_F7_PC_HEAP_MB=16`;
+   - `LARP_F7_LAZY_COMPUTE=1` (second start of a day, so the cache is warm);
+   - `LARP_F7_COPY_GRAIN_OWNED=1`, only if the line `rounding the smaller grid would save of the GPU's own` shows it is worth it;
+   - `LARP_F7_DIRECT_SPAN=1` last.
+4. **`LARP_F7_SUBMIT_LISTS=4`** when the timer's per-call line shows the long call carries many lists.
+5. **If a run shows wrong pictures, missing geometry or a crash it did not have before:** take that run's variable out first.
+
+The counters need nothing set: every run's second minute line says where the megabytes are.
 
 ## Builds
 
