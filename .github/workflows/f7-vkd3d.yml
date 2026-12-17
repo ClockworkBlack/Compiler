@@ -26,10 +26,10 @@ on:
         default: "patches-3.2"
       label:
         description: "a word for the package names and versionName"
-        default: "f7host6"
+        default: "f7host7"
       version_code:
         description: "versionCode in profile.json"
-        default: "9326"
+        default: "9327"
       pin_build_x64:
         description: "Pin the x64 build's vkd3d_build (an earlier build's, as its d3d12core.dll holds it: 15 hex digits of the commit, and a 0 after them when the tree was dirty, as the patched dxil-spirv submodule makes it) so the pipeline blobs saved with it still load. Build 5's: 103f65795a857990; \"none\" for no pin"
         default: "103f65795a857990"
@@ -47,8 +47,8 @@ permissions:
 env:
   REF: ${{ inputs.ref || 'v3.2' }}
   PATCHES: ${{ inputs.patches || 'patches-3.2' }}
-  LABEL: ${{ inputs.label || 'f7host6' }}
-  CODE: ${{ inputs.version_code || '9326' }}
+  LABEL: ${{ inputs.label || 'f7host7' }}
+  CODE: ${{ inputs.version_code || '9327' }}
   PIN_X64: ${{ inputs.pin_build_x64 || '103f65795a857990' }}
   PIN_ARM64X: ${{ inputs.pin_build_arm64x || 'a2ef039064268740' }}
 

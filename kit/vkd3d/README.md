@@ -151,3 +151,12 @@ A new release under another tag needs a new patch to the app's pins.
 
 **Not run on the phone.**
 
+
+## Build 7: each shader's hash beside its SPIR-V module (17 Dec 2026)
+
+`patches-3.2/0007`, on top of 0001–0006. Version `3.2-f7host7`, versionCode 9327, the same pinned `vkd3d_build` as builds 5 and 6, so the saved pipelines stay.
+
+- **Why.** Turnip's shader census (patch 0007) lists about 530 shaders that spill to private memory in a run (17 Dec, 06:33 UTC [F7]: 274 compute, 257 fragment), each under the driver's own key, with no program name. Its name line needed `VKD3D_CONFIG=debug_utils` and a module handle; no run logged one.
+- **What it does.** One line per shader module, at ERR: `F7 shader: CS hash 62593a89177a9c8b module 1a2b3c4d5e6f7081 (from SPIR-V, #12).` The hash is VKD3D-Proton's FNV-1 of the DXBC/DXIL container (the runner's `host container fnv1=`; the file names `VKD3D_SHADER_DUMP_PATH` writes). The module is the first 8 bytes of the SPIR-V module's identifier, on Mesa the BLAKE3 of the SPIR-V, the same bytes Turnip F7 patch 0008 prints. `by identifier` marks a pipeline loaded from VKD3D-Proton's pipeline library by identifier. Logged once per hash and module pair, for every stage. `VKD3D_F7_SHADER_NAMES=0` turns it off. The build line reads `F7: build 3.2-f7host7`.
+- **The join.** Runner program → `host container fnv1` → this line's hash → module → Turnip's `shader of pipeline <stage> module <same 16 hex> … key <16 hex>` line → that shader's registers, waves and spills.
+- **Cost.** A few thousand lines a session in the Wine console log; no shader, pipeline or blob changes.
